@@ -1,0 +1,31 @@
+name: Workbench progress
+on:
+  push:
+    branches: [main]
+    paths: ['workbench/**', '.github/workflows/workbench-progress.yml']
+  issues:
+    types: [opened, edited, closed, reopened, assigned, unassigned, labeled, unlabeled, deleted]
+  workflow_dispatch:
+  schedule:
+    - cron: '27 12 * * *'
+permissions:
+  contents: read
+  issues: write
+concurrency:
+  group: workbench-progress
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          persist-credentials: false
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const sync = require('./workbench/sync.cjs');
+            await sync({github, context, plan: require('./workbench/plan.json')});
