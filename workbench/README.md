@@ -25,25 +25,6 @@ Baseline • 2026-11-26 • documentation review branch
 | Runtime, costs and approvals | Scripts first, free quotas, approved free AI for suitable public tasks, existing owner-reported $85 DeepSeek credit for bounded interpretation. Zero new out-of-pocket spend; no paid cross-listers. | Dry run cache hit, quota exhaustion and expired credentials. Unrelated work continues. |
 | Release and handoffs | ChatGPT, Muse and Claude share Git history, bounded orders and one combined website release. Fast feed updates need independent freshness/expiry. | Preview combined release, verify live after deployment, record rollback reference. Archive handoff ZIP to include edited originals/derivatives as appropriate, catalog, evidence, page placements, exceptions and summary. |
 
-## Working queue
+## Live progress
 
-| ID | Order | State | Evidence needed to close |
-|---|---|---|---|
-| W01 | Capture cross-platform listing spec | Documented | [Spec](listing-spec.md); native pilot tracked separately |
-| W02 | Map existing page routes, data and business-rule conflicts | Ready | Page-level audit with evidence, proposed consolidation and mobile findings |
-| W03 | Score one garment and hard good across eligible channels | Ready | Filled/unknown/inapplicable fields, publication and upfront-fee gates |
-| W04 | Test one historical item through research memory | Ready | Cited claims, unchanged repeat retrieval, photo gap, staged revision |
-| W05 | Test one sale through inventory and cleanup | Waiting for verified seller/runtime access | Matched IDs, effective stock and public read-back |
-| W06 | Test external feeds + overnight controls | Backlog | Expiry, failure isolation and morning report from real unattended run |
-
-## Handoff protocol
-
-1. Read this board, then relevant sources. Claim an ID with worker, date, intended output and acceptance check. Keep at most three active jobs as an initial operating default.
-2. Record dependencies and evidence on the same order. Save source pointers, results, unresolved claims, costs and exact next action before pausing. Create a separate decision only when Jason’s input unlocks a specific action.
-3. Use states Backlog, Ready, Claimed, Check, Waiting, Ready for release and Verified. Design work may close with a reviewed artifact. A visitor-facing job closes after live verification. Record the reviewer and date.
-4. Each handoff updates the sector row, job and dated log in the same change. Record changes to standing decisions with reason and date; surface conflicts before altering business terms. Group checked site changes into one release manifest.
-5. Morning view should count jobs by state, stale sources, decisions needed, verified outputs, cache reuse, credit used and out-of-pocket spend. Report unknown until measured. This baseline is manually maintained; automation is future work.
-
-## Dated log
-
-2026-11-26 — Established initial workbench baseline from owner directions, existing guide tracker and inventory documentation. Catalog scope and listing protocol captured. No production pilot or scheduled worker claimed.
+Open [the generated progress issue](../../issues?q=is%3Aissue+is%3Aopen+%22Workbench+%C2%B7+Progress%22+in%3Atitle) after activation. The sector table above records strategy and baseline evidence. The issue is the current work queue view. The workflow seeds missing work orders from plan.json on main, refreshes the dashboard on issue activity, and reconciles daily. Workers record evidence in their own work order and set assignment or exception labels as part of their job. Never copy statuses into a second tracker. Additional work orders include an exact `Sector: …` line matching the plan. If GitHub Actions cannot run, consult its run history before relying on the dashboard. A closed work order is not proof of production verification. Website changes still go through the batched release process.
