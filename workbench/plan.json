@@ -1,0 +1,62 @@
+{
+  "sectors": [
+    "Intake and original photos",
+    "Listing completeness and cross-posting",
+    "Inventory, shop and archive",
+    "Research and reusable memory",
+    "Prices, BOLO and Wanted",
+    "Where to Hunt and venue directory",
+    "Hot Deals",
+    "Guides, search and visual discovery",
+    "Buying, consignment and pickup",
+    "Website, brand and media",
+    "Social conversations and distribution",
+    "Connections and measurement",
+    "Runtime, costs and approvals",
+    "Release and handoffs"
+  ],
+  "jobs": [
+    {
+      "id": "W01",
+      "title": "Capture cross-platform listing spec",
+      "initial": "Documented",
+      "accept": "[Spec](listing-spec.md); native pilot tracked separately",
+      "sector": "Listing completeness and cross-posting"
+    },
+    {
+      "id": "W02",
+      "title": "Map existing page routes, data and business-rule conflicts",
+      "initial": "Ready",
+      "accept": "Page-level audit with evidence, proposed consolidation and mobile findings",
+      "sector": "Website, brand and media"
+    },
+    {
+      "id": "W03",
+      "title": "Score one garment and hard good across eligible channels",
+      "initial": "Ready",
+      "accept": "Filled/unknown/inapplicable fields, publication and upfront-fee gates",
+      "sector": "Listing completeness and cross-posting"
+    },
+    {
+      "id": "W04",
+      "title": "Test one historical item through research memory",
+      "initial": "Ready",
+      "accept": "Cited claims, unchanged repeat retrieval, photo gap, staged revision",
+      "sector": "Research and reusable memory"
+    },
+    {
+      "id": "W05",
+      "title": "Test one sale through inventory and cleanup",
+      "initial": "Waiting for verified seller/runtime access",
+      "accept": "Matched IDs, effective stock and public read-back",
+      "sector": "Inventory, shop and archive"
+    },
+    {
+      "id": "W06",
+      "title": "Test external feeds + overnight controls",
+      "initial": "Backlog",
+      "accept": "Expiry, failure isolation and morning report from real unattended run",
+      "sector": "Runtime, costs and approvals"
+    }
+  ]
+}
