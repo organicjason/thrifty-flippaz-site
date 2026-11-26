@@ -1,0 +1,75 @@
+---
+import '../styles/global.css';
+import { getCollection } from 'astro:content';
+
+interface Props {
+  title: string;
+  description?: string;
+  current?: 'shop' | 'sell' | 'archive' | 'guides' | 'home';
+}
+
+const { title, description = 'Old-school finds. Fresh flips. — Santa Cruz, CA', current } = Astro.props;
+const guides = await getCollection('guides');
+const guideCount = guides.length;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} | Thrifty Flippaz</title>
+    <meta name="description" content={description} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="icon" type="image/jpeg" href="/assets/thrifty-flippaz-logo.jpg" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="/" aria-label="Thrifty Flippaz — home">
+          <img src="/assets/thrifty-flippaz-logo.jpg" alt="Thrifty Flippaz logo" width="44" height="44" />
+          <span class="brand-name">Thrifty Flippaz<small>Santa Cruz, CA</small></span>
+        </a>
+        <nav class="main-nav" aria-label="Main">
+          <a href="/shop" class={current === 'shop' ? 'active' : ''}>Shop</a>
+          <a href="/sell" class={current === 'sell' ? 'active' : ''}>Sell to Us</a>
+          <a href="/archive" class={current === 'archive' ? 'active' : ''}>The Vault</a>
+          <a href="/guides" class={current === 'guides' ? 'active' : ''}>Guides</a>
+          <a href="/old-store-stock" class={current === 'old-store-stock' ? 'active' : ''}>Old Store Stock</a>
+        </nav>
+        <a href="/sell#quick-check" class="header-cta">Text a Photo</a>
+      </div>
+    </header>
+
+    <main>
+      <slot />
+    </main>
+
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>
+          <strong>Thrifty Flippaz</strong> — Old-school finds. Fresh flips. Santa Cruz, CA.
+        </p>
+        <p>
+          <a href="sms:+17075603071">Text 707-560-3071</a>
+          <a href="tel:+17075603071">Call 707-560-3071</a>
+          <a href="https://m.me/thewaytogetaholdofme">Messenger</a>
+          <a href="mailto:thriftyflippaz@gmail.com">thriftyflippaz@gmail.com</a>
+          <a href="https://www.ebay.com/usr/thriftyflippaz">eBay shop</a>
+        </p>
+        <p>Free local pickup at People's Coffee, 17th &amp; Brommer, Santa Cruz.</p>
+      </div>
+    </footer>
+
+    <nav class="bottom-bar" aria-label="Contact">
+      <a href="sms:+17075603071">Text / Call</a>
+      <a href="https://m.me/thewaytogetaholdofme">Messenger</a>
+      <a href="mailto:thriftyflippaz@gmail.com">Email</a>
+    </nav>
+  </body>
+</html>

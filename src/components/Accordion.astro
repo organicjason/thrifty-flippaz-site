@@ -1,0 +1,14 @@
+---
+// Accordion — native <details>/<summary>, closed by default.
+interface Props {
+  title: string;
+}
+const { title } = Astro.props;
+---
+
+<details class="accordion">
+  <summary>{title}</summary>
+  <div class="accordion-body">
+    <slot />
+  </div>
+</details>

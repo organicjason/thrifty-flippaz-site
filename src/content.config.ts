@@ -1,0 +1,95 @@
+import { defineCollection, z } from 'astro:content';
+import { glob } from 'astro/loaders';
+
+const guideCategory = z.enum([
+  'Selling',
+  'Identification',
+  'Situation',
+  'Product Story',
+  'Quick Check',
+]);
+
+const guides = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/guides' }),
+  schema: z.object({
+    title: z.string(),
+    slug: z.string(),
+    category: guideCategory,
+    snippet: z.string(),
+    order: z.number(),
+    image: z.string().optional(),
+    jumpPills: z.boolean().optional(),
+  }),
+});
+
+const productFields = {
+  title: z.string(),
+  slug: z.string(),
+  price: z.number(),
+  status: z.enum(['available', 'sold']),
+  category: z.enum(['clothes', 'coins', 'stickers', 'antiques']),
+  maker: z.string(),
+  era: z.string(),
+  keyMarks: z.string(),
+  condition: z.string(),
+  soldCompRange: z.string(),
+  included: z.string(),
+  listingUrl: z.string().optional(),
+  ebayUrl: z.string().optional(),
+  marketplaceUrl: z.string().optional(),
+  shipping: z.number().optional(),
+  stockNote: z.string().optional(),
+  bestOffer: z.boolean().optional(),
+  image: z.string().optional(),
+  guideSlug: z.string().optional(),
+};
+
+const products = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/products' }),
+  schema: z.object(productFields),
+});
+
+// The Vault: past finds, seeded from the Vice Vintage ATX highlights pull.
+// Distinct schema from products: brand/era/category/soldRange + story links.
+// Photos are BLOCKED until a logged-in browser session saves the frames,
+// so entries carry photoStatus and may have no image yet.
+const vault = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/vault' }),
+  schema: z.object({
+    title: z.string(),
+    slug: z.string(),
+    brand: z.string(),
+    era: z.string(),
+    price: z.number(),
+    dateListed: z.string(),
+    category: z.string(),
+    soldRange: z.string(),
+    storyUrlMain: z.string().optional(),
+    storyUrlDetail: z.string().optional(),
+    photoStatus: z.string(),
+    image: z.string().optional(),
+    guideSlug: z.string().optional(),
+  }),
+});
+
+const pages = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/pages' }),
+  schema: z
+    .object({
+      title: z.string(),
+      slug: z.string(),
+      headline: z.string().optional(),
+      subhead: z.string().optional(),
+      proofFeedback: z.string().optional(),
+      proofSold: z.string().optional(),
+      proofSince: z.string().optional(),
+      storeUrl: z.string().optional(),
+      payoutCollection: z.number().optional(),
+      payoutFees: z.number().optional(),
+      payoutCommission: z.number().optional(),
+      payoutOwner: z.number().optional(),
+    })
+    .passthrough(),
+});
+
+export const collections = { guides, products, pages, vault };

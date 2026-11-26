@@ -1,0 +1,55 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title="Guides — What to Look For" current="guides">
+  <div class="wrap">
+    <h1>What to Look For</h1>
+    <p>
+      Practical guides to reading labels, spotting useful details, and figuring
+      out what you have. Type to filter.
+    </p>
+
+    <input
+      class="filter-input"
+      id="guide-filter"
+      type="search"
+      placeholder="Search guides… (e.g. Levi's, vinyl, estate)"
+      aria-label="Search guides"
+    />
+
+    <ul class="index-list" id="guide-list">
+      {guides.map((g) => (
+        <li data-search={`${g.data.title} ${g.data.category}`.toLowerCase()}>
+          <a href={`/guides/${g.data.slug}`}>
+            <span class="cat">{g.data.category}</span>
+            <span class="title">{g.data.title}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+    <p class="no-results" id="no-results" hidden>No guides match that search.</p>
+  </div>
+</BaseLayout>
+
+<script>
+  const input = document.getElementById('guide-filter') as HTMLInputElement;
+  const list = document.getElementById('guide-list') as HTMLUListElement;
+  const noResults = document.getElementById('no-results') as HTMLParagraphElement;
+  const items = Array.from(list.querySelectorAll('li'));
+
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    let visible = 0;
+    for (const li of items) {
+      const hay = li.dataset.search || '';
+      const show = !q || hay.includes(q);
+      li.hidden = !show;
+      if (show) visible++;
+    }
+    noResults.hidden = visible !== 0;
+  });
+</script>

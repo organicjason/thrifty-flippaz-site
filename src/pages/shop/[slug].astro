@@ -1,0 +1,82 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import OfferBox from '../../components/OfferBox.astro';
+import { getCollection, render } from 'astro:content';
+import { effectiveStatus } from '../../lib/inventory';
+import type { CollectionEntry } from 'astro:content';
+
+export async function getStaticPaths() {
+  const products = await getCollection('products');
+  return products.map((product) => ({
+    params: { slug: product.data.slug },
+    props: { product },
+  }));
+}
+
+interface Props {
+  product: CollectionEntry<'products'>;
+}
+
+const { product } = Astro.props;
+const { Content } = await render(product);
+const available = effectiveStatus(product) === 'available';
+---
+
+<BaseLayout title={product.data.title} current="shop">
+  <div class="wrap-narrow">
+    <p><a href="/shop">← Back to Shop</a></p>
+    <h1>{product.data.title}</h1>
+
+    {available ? (
+      <div class="buy-box">
+        <p class="buy-head"><span class="tag-available">Available</span> <span class="price">${product.data.price}</span></p>
+        {product.data.stockNote ? (
+          <p class="stock-note">{product.data.stockNote}</p>
+        ) : null}
+        <p class="buy-row"><strong>Buy direct — ${product.data.price}.</strong> Pay the asking price, no fees on top. Venmo @organicjason. Free local pickup at People's Coffee, 17th &amp; Brommer — or we ship it to you, or straight to a friend as a gift. <a class="btn" href="sms:+17075603071">Text to buy direct</a></p>
+        {product.data.ebayUrl ? (
+          <p class="buy-row">On eBay — ${product.data.price}{product.data.shipping ? ` + $${product.data.shipping.toFixed(2)} shipping` : ' + shipping'}. The secure option, with eBay's buyer protection.{product.data.bestOffer ? ' Best Offer is open on eBay.' : ''} <a class="btn btn-secondary" href={product.data.ebayUrl} target="_blank" rel="noopener">Buy on eBay</a></p>
+        ) : null}
+        {product.data.marketplaceUrl ? (
+          <p class="buy-row"><strong>On Marketplace — ${product.data.price}, local pickup.</strong> Cheapest if you're local — no shipping, cash in hand. <a class="btn btn-secondary" href={product.data.marketplaceUrl} target="_blank" rel="noopener">Buy on Marketplace</a></p>
+        ) : null}
+      </div>
+    ) : (
+      <div class="status-banner sold">
+        <span><span class="tag-sold">Sold</span></span>
+        <span class="price">${product.data.price}</span>
+      </div>
+    )}
+
+    {product.data.image ? (
+      <img src={product.data.image} alt={product.data.title} style="border-radius: 12px; margin-bottom: 16px;" />
+    ) : null}
+
+    <dl class="spec-grid">
+      <div><dt>Maker / Brand</dt><dd>{product.data.maker}</dd></div>
+      <div><dt>Era / Year</dt><dd>{product.data.era}</dd></div>
+      <div><dt>Key ID Marks</dt><dd>{product.data.keyMarks}</dd></div>
+      <div><dt>Condition</dt><dd>{product.data.condition}</dd></div>
+      <div><dt>Sold-Comp Range</dt><dd class="mono">{product.data.soldCompRange}</dd></div>
+      <div><dt>What&rsquo;s Included</dt><dd>{product.data.included}</dd></div>
+    </dl>
+
+    <div class="guide-body">
+      <Content />
+    </div>
+
+    <div class="pickup-badge">
+      <span>📍</span>
+      <span><strong>Free Santa Cruz local pickup</strong> at People's Coffee, 17th &amp; Brommer. Meet in daylight, cash or arranged payment.</span>
+    </div>
+
+    {available ? (
+      <OfferBox />
+    ) : (
+      <p>
+        This one sold — if you have one like it,
+        <a href="/sell#quick-check">text us a photo</a>.
+      </p>
+    )}
+  </div>
+</BaseLayout>

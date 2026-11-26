@@ -1,0 +1,100 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection, render } from 'astro:content';
+
+// The Vault: past finds.
+// Each entry's body (What It Is / How to Spot It) is rendered from its file —
+// never summarized into generic lines. Prices are the 2020 listing prices
+// from the original stories, labeled as such, not verified sold prices.
+const entries = (await getCollection('vault')).sort((a, b) =>
+  b.data.dateListed.localeCompare(a.data.dateListed),
+);
+const rendered = await Promise.all(
+  entries.map(async (entry) => ({ entry, Content: (await render(entry)).Content })),
+);
+---
+
+<BaseLayout title="The Vault — Past Finds" current="archive">
+  <div class="wrap">
+    <h1>The Vault</h1>
+    <p>
+      Past finds, how they were identified, and what they sold for when
+      there&rsquo;s a sale on record.
+    </p>
+
+    <input
+      class="filter-input"
+      id="vault-filter"
+      type="search"
+      placeholder="Search the Vault… (title, brand, or category)"
+      aria-label="Search the Vault"
+    />
+
+    <div class="shop-window">
+    <div class="grid-2" id="vault-grid">
+      {rendered.map(({ entry: v, Content }) => (
+        <article
+          class="product-card vault-card"
+          data-search={`${v.data.title} ${v.data.brand} ${v.data.category}`.toLowerCase()}
+        >
+          <div class="thumb">
+            {v.data.image ? (
+              <img src={v.data.image} alt={v.data.title} loading="lazy" />
+            ) : v.data.storyUrlMain ? (
+              <a href={v.data.storyUrlMain} target="_blank" rel="noopener">View original story ↗</a>
+            ) : (
+              <span>Photo pending</span>
+            )}
+          </div>
+          <div class="body">
+            <h3>{v.data.title}</h3>
+            <p class="meta">{v.data.brand} · {v.data.era} · {v.data.category}</p>
+            <div class="vault-body">
+              <Content />
+            </div>
+            <p class="meta">
+              Listed {v.data.dateListed} at {v.data.soldRange} — 2020 listing price.
+            </p>
+            {v.data.guideSlug ? (
+              <a class="pill-link" href={`/guides/${v.data.guideSlug}`}>How to sell one like this →</a>
+            ) : null}
+            {v.data.storyUrlDetail ? (
+              <a class="pill-link" href={v.data.storyUrlDetail} target="_blank" rel="noopener">Detail story ↗</a>
+            ) : null}
+          </div>
+        </article>
+      ))}
+    </div>
+    </div>
+    <p class="no-results" id="no-results" hidden>Nothing in the Vault matches that search.</p>
+
+    <section class="offer-box" aria-label="Free value check">
+      <h2>Have Something Like This?</h2>
+      <p>Text a photo for a free value check.</p>
+      <div class="offer-actions">
+        <a class="btn" href="sms:+17075603071">Text a Photo</a>
+        <a class="btn btn-secondary" href="https://m.me/thewaytogetaholdofme">Messenger</a>
+        <a class="btn btn-secondary" href="mailto:thriftyflippaz@gmail.com">Email</a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  const input = document.getElementById('vault-filter') as HTMLInputElement;
+  const grid = document.getElementById('vault-grid') as HTMLDivElement;
+  const noResults = document.getElementById('no-results') as HTMLParagraphElement;
+  const cards = Array.from(grid.querySelectorAll('article'));
+
+  input.addEventListener('input', () => {
+    const q = input.value.trim().toLowerCase();
+    let visible = 0;
+    for (const card of cards) {
+      const hay = (card as HTMLElement).dataset.search || '';
+      const show = !q || hay.includes(q);
+      (card as HTMLElement).hidden = !show;
+      if (show) visible++;
+    }
+    noResults.hidden = visible !== 0;
+  });
+</script>

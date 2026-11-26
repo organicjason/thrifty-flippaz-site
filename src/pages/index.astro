@@ -1,0 +1,495 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { withEffectiveStatus } from '../lib/inventory';
+import reviews from '../data/reviews.json';
+
+const guides = await getCollection('guides');
+const vault = await getCollection('vault');
+const allProducts = withEffectiveStatus(await getCollection('products'));
+const available = allProducts.filter((p) => p.data.status === 'available');
+
+// Newest first: pull-file order, items 1–194, then the Marketplace-only
+// pieces (Stanford, Russell) and the Ice-O-Mat last.
+const shopOrder = [
+  'abs-tangerine-leather-jacket',
+  'redskins-sweater-cliff-engle',
+  'collectible-sewing-thimbles-lot',
+  'polo-ralph-lauren-rugby-shirt-90s',
+  'wrangler-cowboy-cut-13mwz-jeans',
+  'ironwood-bear-carving-fish',
+  'kantex-leathers-suede-trucker-jacket',
+  'woven-geometric-runner-wall-hanging',
+  'pokemon-card-lot-1200-holos',
+  'kristi-smart-black-frock-coat',
+  'soo-woolen-mills-hunting-knickers',
+  'scout-jamboree-1947-neckerchief',
+  'tigers-eye-bead-necklace',
+  'hand-carved-bone-statement-necklace',
+  'aau-spaau-swimming-medals-70',
+  'aau-junior-olympics-swimming-medals-10',
+  'estate-lot-pog-slammers-tokens',
+  'advertising-tokens-lot-5',
+  'heads-tails-novelty-token',
+  'antietam-centennial-trade-token-1962',
+  'el-rancho-tropicana-trade-tokens',
+  'restaurant-advertising-tokens-lot-5',
+  'gold-club-casino-tokens-2003',
+  'super-bowl-xxix-49ers-medallions',
+  'boy-scout-good-turn-pocket-token',
+  'contel-gte-lenkurt-35th-year-service-medals-lot-3',
+  'maui-dollar-lahaina-iao-needle-token',
+  'california-medals-lot-4-golden-gate-bridge-1969',
+  'ibew-neca-ohms-law-formula-wheel-medal-token',
+  'st-john-the-divine-cathedral-new-york-medal-token',
+  'harry-s-truman-president-veteran-medals-pair',
+  '1977-calgary-stampede-dollar-token',
+  'skagway-alaska-tokens-pair-1898-gold-rush',
+  'nevada-great-seal-mike-ocallaghan-medal-token',
+  'seattle-1962-century-21-worlds-fair-tokens-pair',
+  'west-yellowstone-old-faithful-souvenir-token',
+  'disneyland-1992-mickey-mouse-token-medallion',
+  'winchester-mystery-house-readers-digest-tokens-lot-4',
+  'radio-shack-cb-bonus-dollar-tokens-lot-4',
+  'maui-dollar-hawaii-iao-needle-gold-tone-token',
+  'workwear-world-one-dollar-trade-token',
+  '1996-atlanta-1998-nagano-general-mills-olympic-tokens-lot-17',
+  '1988-age-of-the-dinosaur-post-cereal-tokens-lot-6',
+  'north-shore-animal-league-cat-dog-tokens-lot-11',
+  'waves-smokehouse-saloon-san-jose-one-dollar-tokens-lot-8',
+  'hoffman-mint-9-11-enduring-freedom-liberty-eagle-tokens-lot-8',
+  'dreamcatcher-aa-na-recovery-tokens-lot-3',
+  'pisces-zodiac-astrology-medallion',
+  'nafc-nahc-smallmouth-bass-whitetail-deer-medals-pair',
+  'vintage-winged-dragon-on-crystals-dubois-window-sticker',
+  'vintage-1997-jerry-jaspar-mushroom-peace-fairy-mandala-sticker',
+  'vintage-dan-morris-ripple-junction-butterfly-mushroom-dolphin-rj266-sticker',
+  'vintage-rainforest-peace-tree-ggl-1995-window-sticker',
+  'vintage-framed-red-pink-roses-window-sticker',
+  'vintage-yellow-swallowtail-window-sticker',
+  'vintage-tribal-knot-leaf-bumper-window-sticker',
+  'vintage-stained-glass-butterfly-ksk-1998-window-sticker',
+  'vintage-earth-mangrove-sea-life-vi-1998-window-sticker',
+  'vintage-celtic-knot-peace-yin-yang-window-sticker',
+  'vintage-redwood-forest-buzz-1993-window-sticker',
+  'vintage-tree-silhouette-sunset-5x3-5in-window-sticker',
+  'vintage-dolphin-spiral-6-5in-dubois-1991-window-sticker',
+  'vintage-flame-sun-yin-yang-6-25in-window-sticker',
+  'vintage-stained-glass-waterfall-arch-6x3-25in-window-sticker',
+  'vintage-dan-morris-ripple-junction-earth-flower-butterfly-rj257-sticker',
+  'vintage-jerry-jaspar-dolphin-yin-yang-2-sided-sheet-jj-2938-sticker',
+  'vintage-humpback-whale-coral-reef-5-75x6in-window-sticker',
+  'vintage-dan-morris-ripple-junction-dragonfly-butterflies-rj230-sticker',
+  'vintage-blue-tree-frog-3-25x5in-window-sticker',
+  'vintage-1996-mushroom-people-earth-psychedelic-window-sticker',
+  'vintage-zion-reverse-printed-inside-window-decal-sticker',
+  'vintage-portal-celtic-swirl-bryon-allen-1997-window-sticker',
+  'vintage-third-eye-mushroom-6in-blue-hair-1999-window-sticker',
+  'vintage-red-butterfly-daisies-4x4-25in-window-sticker',
+  'vintage-large-red-rose-3-25x4-25in-window-sticker',
+  'vintage-mountains-winding-road-4-5in-window-sticker',
+  'vintage-leaping-dolphins-seashell-ocean-window-sticker',
+  'vintage-jerry-jaspar-mermaid-dolphin-wave-5-75in-1997-window-sticker',
+  'vintage-mushroom-landscape-buzz-1993-window-sticker',
+  'vintage-dan-morris-ripple-junction-sun-moon-heart-butterfly-rj248-sticker',
+  'vintage-dan-morris-ripple-junction-bliss-sleeping-moon-rj102-window-sticker',
+  'vintage-jerry-jaspar-sea-turtle-dolphin-mandala-5-5in-1997-window-sticker',
+  'vintage-dan-morris-ripple-junction-large-mushroom-sun-dragonfly-rj227-sticker',
+  'vintage-dan-morris-ripple-junction-butterfly-fairies-love-rj262-sticker',
+  'vintage-dan-morris-ripple-junction-vw-bus-beetles-rj267-window-sticker',
+  'vintage-dan-morris-ripple-junction-sun-moon-yin-yang-dancers-rj258-sticker',
+  'vintage-flammarion-engraving-5-5x4-5in-window-sticker',
+  'vintage-luna-moth-fairy-photo-art-dubois-window-sticker',
+  'vintage-flaming-sun-face-6in-window-sticker',
+  'vintage-leaf-butterflies-oval-1996-window-sticker',
+  'vintage-blue-flame-sun-moon-sticker',
+  'vintage-dancing-mushroom-people-sticker',
+  'vintage-koala-eucalyptus-sticker',
+  'vintage-dan-morris-sun-moon-sticker-sheet',
+  'vintage-1998-celtic-knot-cannabis-leaf-sticker',
+  'vintage-ripple-junction-dancing-bears-wheel',
+  'vintage-mosaic-tree-frogs-sticker',
+  'vintage-1986-grateful-dead-skulls-bears-sticker',
+  'vintage-leopard-celtic-corners-sticker',
+  'vintage-deadhead-rose-heart-lightning-bolt-sticker',
+  'vintage-cannabis-leaf-caduceus-sticker',
+  'vintage-mushroom-ring-dancing-figure-sticker',
+  'vintage-dan-morris-sun-earth-dolphins-sticker',
+  'vintage-insect-mandala-sticker',
+  'vintage-sleepy-sun-roses-sticker',
+  'vintage-mosaic-sun-moon-zodiac-sticker',
+  'vintage-ocean-sun-compass-sticker',
+  'vintage-peacock-sun-moon-sticker',
+  'vintage-1994-grateful-dead-steal-your-face-sticker',
+  'vintage-grateful-dead-skull-roses-sticker',
+  'dan-morris-sun-moon-eclipse-sticker-rj234',
+  'brasil-rio-ringer-t-shirt',
+  'dilbert-softwear-t-shirt',
+  'fisher-price-little-people-castle-993',
+  'ganni-j1538-jeans',
+  'mother-the-runaway-jeans',
+  'tellason-ladbroke-grove-jeans',
+  'digitalfoto-chameleon-mini-led-tube-lights',
+  'north-face-girls-puffer-jacket',
+  'litographs-siddhartha-t-shirt',
+  'sf-giants-grateful-dead-aloha-shirt',
+  'servus-honeywell-xtp-work-boots',
+  'brooks-regent-red-velvet-sneakers',
+  'nike-air-huarache-91-purple-punch',
+  'vintage-topps-nomex-coveralls',
+  'davis-sanford-traverse-tripod',
+  'bruno-mars-24k-magic-tour-jersey',
+  'vintage-hartmann-tweed-suitcase',
+  'star-wars-potf2-freeze-frame-figures-lot',
+  'fog-belt-vegetable-crate-label',
+  'kenner-star-wars-darth-vader-1978',
+  'ute-mountain-pottery-vase',
+  'vintage-racing-windbreaker',
+  'vintage-cheerleader-supply-sweater',
+  'vintage-double-bull-golden-gate-shirt',
+  'signed-ceramic-portrait-mask-sculpture',
+  'vintage-49ers-snapback-hat',
+  'walthour-art-deco-bust',
+  'mexican-serape-poncho',
+  'rainbow-brite-sprites-plush-lot',
+  'coca-cola-hostess-girl-serving-tray',
+  'wooden-wall-mirror-rack-brushes',
+  'hazel-atlas-butter-churn',
+  'tmnt-figures-lot-7',
+  'vintage-vasque-hiking-boots',
+  'large-macrame-wall-hanging',
+  'elizabeth-taylor-passion-perfume',
+  'vintage-cabelas-hiking-boots',
+  'rei-teal-hooded-nylon-jacket',
+  'jt-racing-usa-mesh-cap',
+  'montreal-expos-47-hat',
+  'chevy-hhr-passenger-mirror',
+  'rei-coop-sweatshirt-xs',
+  '49ers-windbreaker-youth-xl',
+  'spaaau-1967-swimming-medal',
+  'valley-swim-league-1966-medal',
+  'eater-get-your-yo-yos-out-ep',
+  'readymades-impostors-punk-poster-1978',
+  'ktim-1971-poster-dave-obiedo',
+  'dwight-clark-guy-mcintyre-signed-photo',
+  'dom-deluise-signed-photos',
+  'doris-day-signed-photo-dog',
+  'sherwood-schwartz-signed-photos',
+  'eli-wallach-tuco-photo-best-wishes',
+  'jane-wyatt-signed-photo',
+  'bob-denver-autograph-cut',
+  'vintage-sports-patches-lot',
+  'debbie-reynolds-autograph-book',
+  'movie-lobby-cards-lot',
+  'gummed-paper-punch-out-sheets',
+  'werner-klemperer-signed-photo',
+  'bob-totten-signed-photos',
+  'eli-wallach-tuco-photo-pete',
+  '49ers-super-bowl-xix-reunion-program',
+  'mickey-rooney-signed-photo',
+  'mary-costa-signed-photo',
+  'gene-kranz-signed-photo',
+  'rockport-ohio-school-warrants-1888',
+  'giants-phantom-tickets-2004',
+  '49ers-shirt-1984-montana-young',
+  'opal-amethyst-pendant-necklace',
+  'ruth-asawa-dragons-jacket',
+  'heelys-roller-shoes',
+  'cycling-caps-lot-2003',
+  'teissedre-storyteller-figurines',
+  'mgm-press-kit-how-the-west-was-won',
+  'dennis-the-menace-signed-sketches',
+  'santa-cruz-morning-sentinel-1921',
+  'fats-domino-signed-photo',
+  'fats-domino-ma-rainey-stamp-card',
+  'fats-domino-piano-self-portrait-sketch',
+  'fats-domino-blue-monday-sketch',
+  'pickard-great-seal-plate',
+  'vintage-nativity-set',
+  'stanford-cardinal-crewneck',
+  'russell-athletic-hoodie',
+  'ice-o-mat',
+];
+const products = [...available].sort(
+  (a, b) => shopOrder.indexOf(a.data.slug) - shopOrder.indexOf(b.data.slug)
+);
+// Counts for the shop filter buttons.
+const shopCounts = {
+  all: products.length,
+  clothes: products.filter((p) => p.data.category === 'clothes').length,
+  coins: products.filter((p) => p.data.category === 'coins').length,
+  stickers: products.filter((p) => p.data.category === 'stickers').length,
+  antiques: products.filter((p) => p.data.category === 'antiques').length,
+};
+
+
+// Only these three quotes on the homepage.
+const homeReviews = ['011butterfly', '409', 'rickcreating'].map(
+  (buyer) => reviews.find((r) => r.buyer === buyer)!
+);
+
+// Recently sold — verified sales only. The Nov 21 Marketplace sales are
+// from the inventory tracker; the coin club medals sold on eBay Nov 16.
+// No Vault items, no padding.
+const recentlySold = [
+  { title: 'Signed Ute Mountain Pottery Vase + Hand-Carved Wood Jewelry Box', price: 85, date: 'Nov 21, 2026 · Marketplace', image: '/assets/ute-mountain-pottery-vase-front.jpg', href: null },
+  { title: 'Melissa & Doug Wooden Piano', price: 20, date: 'Nov 21, 2026 · Marketplace', image: '/assets/sold-piano.jpg', href: null },
+  { title: 'Akai MPK Mini Play MK3 Keyboard', price: 50, date: 'Nov 21, 2026 · Marketplace', image: null, href: null },
+  { title: 'Renogy 100W Solar Panels — Set of 4', price: 90, date: 'Nov 21, 2026 · Marketplace', image: null, href: null },
+  { title: 'California Coin Club Medals — Lot of 5', price: 16, date: 'Nov 16, 2026 · eBay', image: '/assets/california-coin-club-medals-front.jpg', href: '/shop/california-coin-club-medals-lot-5' },
+];
+---
+
+<BaseLayout title="Old-school finds. Fresh flips." current="home">
+  <section class="hero">
+    <div class="wrap">
+      <h1>Old-school finds. Fresh flips.</h1>
+      <p class="subhead">
+        Vintage goods, collectibles, and <a href="/old-store-stock">old store stock</a>. Based in Santa Cruz, California.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-light" href="#for-sale">Shop Current Finds</a>
+        <a class="btn btn-outline-light" href="/sell">Sell to Us</a>
+      </div>
+    </div>
+  </section>
+
+  <div class="wrap">
+
+    <section class="shop-section" id="for-sale" aria-label="Current Finds">
+      <h2>Current Finds</h2>
+      <p>
+        Reasonable offers welcome. Bundles encouraged. If a few things catch
+        your eye, send us a message and we'll see what we can put together.
+      </p>
+
+      {products.length === 0 ? (
+        <p>Nothing listed right now — check back soon, or browse <a href="/archive">The Vault</a> for past finds.</p>
+      ) : (
+        <>
+          <div class="shop-search">
+            <label for="shop-search-input">Search current finds</label>
+            <input type="search" id="shop-search-input" placeholder="Try '49ers', 'DuBois', 'token'…" autocomplete="off" />
+          </div>
+          <div class="shop-filters" role="group" aria-label="Filter items by type">
+            <span class="filter-label">Refine search:</span>
+<button class="filter-btn" data-filter="all" aria-pressed="true">All ({shopCounts.all})</button>
+            <button class="filter-btn" data-filter="clothes" aria-pressed="false">Clothes ({shopCounts.clothes})</button>
+            <button class="filter-btn" data-filter="coins" aria-pressed="false">Coins ({shopCounts.coins})</button>
+            <button class="filter-btn" data-filter="stickers" aria-pressed="false">Stickers ({shopCounts.stickers})</button>
+            <button class="filter-btn" data-filter="antiques" aria-pressed="false">Antiques ({shopCounts.antiques})</button>
+          </div>
+          <p class="shop-count" id="shop-count">Showing all {shopCounts.all} items</p>
+          <p class="shop-empty" id="shop-empty" hidden>No finds match that search — try a different word, or browse <a href="/archive">The Vault</a> for past finds.</p>
+          <div class="shop-window" id="shop-window">
+            <div class="grid-2">
+              {products.map((p) => (
+                <a class="product-card" data-category={p.data.category} href={`/shop/${p.data.slug}`}>
+              <div class="thumb">
+                {p.data.image ? (
+                  <img src={p.data.image} alt={p.data.title} loading="lazy" />
+                ) : (
+                  <span>Photo coming soon</span>
+                )}
+              </div>
+              <div class="body">
+                <h3>{p.data.title}</h3>
+                <p class="price">${p.data.price}</p>
+                <p class="meta">{p.data.maker} · {p.data.era}</p>
+                <p class="channel">{p.data.marketplaceUrl && p.data.ebayUrl ? 'Marketplace · eBay · cheapest local' : p.data.marketplaceUrl ? 'Marketplace · cheapest local' : 'eBay'}</p>
+              </div>
+            </a>
+          ))}
+            </div>
+          </div>
+<script is:inline>
+  (function () {
+                var win = document.getElementById('shop-window');
+                var count = document.getElementById('shop-count');
+                var empty = document.getElementById('shop-empty');
+                var input = document.getElementById('shop-search-input');
+                if (!win || !count) return;
+                var btns = document.querySelectorAll('.shop-filters .filter-btn');
+                var cards = win.querySelectorAll('.product-card');
+                var total = cards.length;
+                var labels = { all: 'all', clothes: 'Clothes', coins: 'Coins', stickers: 'Stickers', antiques: 'Antiques' };
+                var activeFilter = 'all';
+                function applyFilters() {
+                  var q = input ? input.value.trim().toLowerCase() : '';
+                  var shown = 0;
+                  cards.forEach(function (card) {
+                    var catOk = activeFilter === 'all' || card.getAttribute('data-category') === activeFilter;
+                    var textOk = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
+                    var show = catOk && textOk;
+                    card.style.display = show ? '' : 'none';
+                    if (show) shown++;
+                  });
+                  if (q) {
+                    count.textContent = 'Showing ' + shown + ' of ' + total + ' items matching "' + input.value.trim() + '"';
+                  } else if (activeFilter === 'all') {
+                    count.textContent = 'Showing all ' + total + ' items';
+                  } else {
+                    count.textContent = 'Showing ' + shown + ' ' + labels[activeFilter] + ' items';
+                  }
+                  if (empty) empty.hidden = shown !== 0;
+                  win.scrollTop = 0;
+                }
+                btns.forEach(function (btn) {
+                  btn.addEventListener('click', function () {
+                    activeFilter = btn.getAttribute('data-filter');
+                    btns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+                    applyFilters();
+                  });
+                });
+                if (input) input.addEventListener('input', applyFilters);
+              })();
+</script>
+        </>
+      )}
+    </section>
+
+
+    <section class="recent-strip" aria-label="Recently sold">
+      <h2>Recently Sold</h2>
+      <div class="recent-row">
+        {recentlySold.map((s) => (
+          s.href ? (
+            <a class="recent-item" href={s.href}>
+              <div class="recent-thumb">
+                {s.image ? (
+                  <img src={s.image} alt={s.title} loading="lazy" />
+                ) : (
+                  <span>No photo</span>
+                )}
+                <span class="recent-sold">Sold</span>
+              </div>
+              <p class="recent-title">{s.title}</p>
+              <p class="recent-meta">Sold for ${s.price} · {s.date}</p>
+            </a>
+          ) : (
+            <div class="recent-item">
+              <div class="recent-thumb">
+                {s.image ? (
+                  <img src={s.image} alt={s.title} loading="lazy" />
+                ) : (
+                  <span>No photo</span>
+                )}
+                <span class="recent-sold">Sold</span>
+              </div>
+              <p class="recent-title">{s.title}</p>
+              <p class="recent-meta">Sold for ${s.price} · {s.date}</p>
+            </div>
+          )
+        ))}
+      </div>
+    </section>
+
+    <section class="home-section vault-window-section" aria-label="The Vault">
+      <h2>The Vault</h2>
+      <p>
+        What sold before, what it was, and what it went for.{" "}
+        <a href="/archive">Browse all {vault.length} in The Vault →</a>
+      </p>
+      <div class="shop-window">
+        <div class="grid-2">
+          {[...vault].sort((a, b) => b.data.dateListed.localeCompare(a.data.dateListed)).map((v) => (
+            <a class="product-card" href="/archive">
+              <div class="thumb">
+                {v.data.image ? (
+                  <img src={v.data.image} alt={v.data.title} loading="lazy" />
+                ) : (
+                  <span>Photo pending</span>
+                )}
+              </div>
+              <div class="body">
+                <h3>{v.data.title}</h3>
+                <p class="price">{v.data.soldRange}</p>
+                <p class="meta">{v.data.brand} · {v.data.era} · listed {v.data.dateListed}</p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="home-section story" aria-label="About Thrifty Flippaz">
+      <h2>About Thrifty Flippaz</h2>
+      <p>
+        Thrifty Flippaz has its roots in a family resale business and a
+        childhood spent at flea markets. An early knack for spotting
+        overlooked finds grew into years of buying and selling through online
+        shops, social storefronts, and brick-and-mortar retail.
+      </p>
+      <p>
+        Today, Thrifty Flippaz is an independent resale shop based in Santa
+        Cruz, California. The storefront has changed over the years. The job
+        is still the same: know what&rsquo;s worth a second look and find the
+        person who&rsquo;s been looking for it. A questionable shopping habit
+        turned out to be a pretty good business.
+      </p>
+    </section>
+
+    <section class="home-section sell-strip" aria-label="Sell to Us">
+      <h2>From One Piece to a Whole Collection</h2>
+      <p>
+        We&rsquo;re taking select collections on consignment right now. Send a
+        few photos, your location, and a rough idea of what you have — and
+        we&rsquo;ll be starting to make appointments to buy soon.
+      </p>
+      <a class="btn" href="/sell">Sell to Us</a>
+    </section>
+
+    <section class="home-section" aria-label="Guides and The Vault">
+      <nav class="hub-grid" aria-label="More from Thrifty Flippaz">
+        <a class="hub-card" href="/guides">
+          <h2>Guides</h2>
+          <p>How to identify and price what you've got — Santa Cruz rules included.</p>
+        </a>
+        <a class="hub-card" href="/archive">
+          <h2>The Vault</h2>
+          <p>{vault.length} past finds — what they were, how to spot one, what they went for.</p>
+        </a>
+      </nav>
+    </section>
+
+    <section class="reviews" aria-label="Reviews">
+      <h2>Reviews</h2>
+      <p class="reviews-summary">
+        <strong>100% positive feedback (59)</strong> on eBay —{" "}
+        <a href="https://www.ebay.com/usr/thriftyflippaz" target="_blank" rel="noopener">
+          see the full record on eBay →
+        </a>
+      </p>
+      <div class="reviews-featured">
+        {homeReviews.map((r) => (
+          <blockquote>
+            <p>“{r.quote}”</p>
+            <footer>
+              — {r.buyer ? `${r.buyer}, ` : ''}{r.item}
+              {r.when ? `, ${r.when}` : ''}
+            </footer>
+            {r.jayReply ? <p class="jay-reply">My reply: “{r.jayReply}”</p> : null}
+          </blockquote>
+        ))}
+      </div>
+    </section>
+
+    <section class="closer" aria-label="That's the store">
+      <h2>That's the store.</h2>
+      <p>
+        New finds go up as we get them, and the good stuff moves fast. Got a
+        collection, an estate, or a closet full of vintage? Consignment is
+        open now — send a photo and we&rsquo;ll tell you what it&rsquo;s worth,
+        free. Buying appointments start soon.
+      </p>
+      <div class="closer-actions">
+        <a class="btn btn-light" href="#for-sale">Shop Current Finds</a>
+        <a class="btn btn-outline-light" href="/sell">Sell to Us</a>
+        <a class="btn btn-outline-light" href="sms:+17075603071">Text a Photo</a>
+      </div>
+      <p class="fund-egg">
+        <a href="https://www.instagram.com/thriftyflippaz/" target="_blank" rel="noopener">Follow on Instagram →</a>
+      </p>
+    </section>
+  </div>
+</BaseLayout>

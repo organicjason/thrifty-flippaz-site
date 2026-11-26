@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import OfferBox from '../../components/OfferBox.astro';
+import { getCollection } from 'astro:content';
+import type { CollectionEntry } from 'astro:content';
+import { renderGuideBody } from '../../lib/markdown';
+
+export async function getStaticPaths() {
+  const guides = await getCollection('guides');
+  return guides.map((guide) => ({
+    params: { slug: guide.data.slug },
+    props: { guide },
+  }));
+}
+
+interface Props {
+  guide: CollectionEntry<'guides'>;
+}
+
+const { guide } = Astro.props;
+const { main, faq, sections } = renderGuideBody(guide.body);
+
+// Jump pills point at headings that actually exist on this page.
+// Only pills with a real target are rendered.
+const pick = (re: RegExp) => sections.find((s) => re.test(s.text));
+const jumpLinks: { href: string; label: string }[] = [];
+const sold = pick(/sold|sell for|pricing|worth|valuable/i);
+if (sold) jumpLinks.push({ href: `#${sold.id}`, label: 'Real Sold Comps' });
+const howId = pick(/look for|marker|identify|identif|spot|how to tell/i);
+if (howId) jumpLinks.push({ href: `#${howId.id}`, label: 'How to ID' });
+const rules = pick(/santa cruz|local/i);
+if (rules) jumpLinks.push({ href: `#${rules.id}`, label: 'Santa Cruz Rules' });
+const notDo = pick(/mistakes|not to do/i) ?? pick(/don't|avoid/i);
+if (notDo) jumpLinks.push({ href: `#${notDo.id}`, label: 'What Not to Do' });
+if (faq) jumpLinks.push({ href: '#faq', label: 'FAQ' });
+---
+
+<BaseLayout title={guide.data.title} current="guides">
+  <div class="wrap-narrow">
+    <p><a href="/guides">← All Guides</a> · {guide.data.category}</p>
+    <h1>{guide.data.title}</h1>
+
+    <div class="snippet-box">
+      <span class="label">In short</span>
+      {guide.data.snippet}
+    </div>
+
+    {guide.data.image ? (
+      <img src={guide.data.image} alt={guide.data.title} class="guide-hero" loading="lazy" />
+    ) : null}
+
+    {guide.data.jumpPills !== false && jumpLinks.length > 0 ? (
+      <nav class="jump-pills" aria-label="Jump to section">
+        {jumpLinks.map((l) => (
+          <a href={l.href}>{l.label}</a>
+        ))}
+      </nav>
+    ) : null}
+
+    <div class="guide-body" set:html={main} />
+
+    <OfferBox />
+
+    {faq ? (
+      <section id="faq">
+        <h2>FAQ</h2>
+        <div set:html={faq} />
+      </section>
+    ) : null}
+
+    <OfferBox />
+  </div>
+</BaseLayout>

@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+import { withEffectiveStatus } from '../../lib/inventory';
+
+const products = withEffectiveStatus(await getCollection('products'))
+  .filter((p) => p.data.status === 'available')
+  .sort((a, b) => a.data.title.localeCompare(b.data.title));
+// Counts for the shop filter buttons.
+const shopCounts = {
+  all: products.length,
+  clothes: products.filter((p) => p.data.category === 'clothes').length,
+  coins: products.filter((p) => p.data.category === 'coins').length,
+  stickers: products.filter((p) => p.data.category === 'stickers').length,
+  antiques: products.filter((p) => p.data.category === 'antiques').length,
+};
+
+---
+
+<BaseLayout title="Shop — Current Finds" current="shop">
+  <div class="wrap">
+    <h1>Current Finds</h1>
+    <p>
+      The inventory changes. The questionable shopping habit is consistent.
+      Reasonable offers welcome. Bundles encouraged.
+    </p>
+
+    {products.length === 0 ? (
+      <p>Nothing listed right now — check back soon, or browse <a href="/archive">The Vault</a> for past finds.</p>
+    ) : (
+      <>
+        <div class="shop-search">
+          <label for="shop-search-input">Search current finds</label>
+          <input type="search" id="shop-search-input" placeholder="Try '49ers', 'DuBois', 'token'…" autocomplete="off" />
+        </div>
+        <div class="shop-filters" role="group" aria-label="Filter items by type">
+          <span class="filter-label">Refine search:</span>
+<button class="filter-btn" data-filter="all" aria-pressed="true">All ({shopCounts.all})</button>
+          <button class="filter-btn" data-filter="clothes" aria-pressed="false">Clothes ({shopCounts.clothes})</button>
+          <button class="filter-btn" data-filter="coins" aria-pressed="false">Coins ({shopCounts.coins})</button>
+          <button class="filter-btn" data-filter="stickers" aria-pressed="false">Stickers ({shopCounts.stickers})</button>
+          <button class="filter-btn" data-filter="antiques" aria-pressed="false">Antiques ({shopCounts.antiques})</button>
+        </div>
+        <p class="shop-count" id="shop-count">Showing all {shopCounts.all} items</p>
+        <p class="shop-empty" id="shop-empty" hidden>No finds match that search — try a different word, or browse <a href="/archive">The Vault</a> for past finds.</p>
+        <div class="shop-window" id="shop-window">
+          <div class="grid-2">
+            {products.map((p) => (
+              <a class="product-card" data-category={p.data.category} href={`/shop/${p.data.slug}`}>
+            <div class="thumb">
+              {p.data.image ? (
+                <img src={p.data.image} alt={p.data.title} loading="lazy" />
+              ) : (
+                <span>Photo coming soon</span>
+              )}
+            </div>
+            <div class="body">
+              <h3>{p.data.title}</h3>
+              <p class="price">${p.data.price}</p>
+              <p class="meta">{p.data.maker} · {p.data.era}</p>
+                <p class="channel">{p.data.marketplaceUrl && p.data.ebayUrl ? 'Marketplace · eBay · cheapest local' : p.data.marketplaceUrl ? 'Marketplace · cheapest local' : 'eBay'}</p>
+            </div>
+          </a>
+        ))}
+            </div>
+          </div>
+<script is:inline>
+  (function () {
+                var win = document.getElementById('shop-window');
+                var count = document.getElementById('shop-count');
+                var empty = document.getElementById('shop-empty');
+                var input = document.getElementById('shop-search-input');
+                if (!win || !count) return;
+                var btns = document.querySelectorAll('.shop-filters .filter-btn');
+                var cards = win.querySelectorAll('.product-card');
+                var total = cards.length;
+                var labels = { all: 'all', clothes: 'Clothes', coins: 'Coins', stickers: 'Stickers', antiques: 'Antiques' };
+                var activeFilter = 'all';
+                function applyFilters() {
+                  var q = input ? input.value.trim().toLowerCase() : '';
+                  var shown = 0;
+                  cards.forEach(function (card) {
+                    var catOk = activeFilter === 'all' || card.getAttribute('data-category') === activeFilter;
+                    var textOk = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
+                    var show = catOk && textOk;
+                    card.style.display = show ? '' : 'none';
+                    if (show) shown++;
+                  });
+                  if (q) {
+                    count.textContent = 'Showing ' + shown + ' of ' + total + ' items matching "' + input.value.trim() + '"';
+                  } else if (activeFilter === 'all') {
+                    count.textContent = 'Showing all ' + total + ' items';
+                  } else {
+                    count.textContent = 'Showing ' + shown + ' ' + labels[activeFilter] + ' items';
+                  }
+                  if (empty) empty.hidden = shown !== 0;
+                  win.scrollTop = 0;
+                }
+                btns.forEach(function (btn) {
+                  btn.addEventListener('click', function () {
+                    activeFilter = btn.getAttribute('data-filter');
+                    btns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
+                    applyFilters();
+                  });
+                });
+                if (input) input.addEventListener('input', applyFilters);
+              })();
+</script>
+        </>
+    )}
+  </div>
+</BaseLayout>
