@@ -1,0 +1,2 @@
+# Start here
+Read [the workbench tracker](workbench/README.md) before choosing a task. It holds Jason’s strategy, current evidence, work queue and operating decisions. Open only the sector references needed for the selected job. For listings use [the listing specification](workbench/listing-spec.md). Check the latest branch and open work before claiming a job. On this review branch the tracker is the working baseline pending adoption on main.
