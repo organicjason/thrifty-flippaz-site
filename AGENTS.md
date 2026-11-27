@@ -1,5 +1,9 @@
 # Thrifty Flippaz workbench instructions
 
+## Execution gate — apply at task start
+
+Record the requested outcome, observable acceptance checks, authorized scope, and the next concrete action. On each result, evaluate the checks. While any check remains open and there is an authorized action, execute that action in this turn. Before a meaningful group of actions, briefly state the current goal, action, and observable success condition. Keep progress updates short. Resolve reversible uncertainty from evidence. When only owner authorization can advance a step, finish independent work and surface the precise approval.
+
 ## Own the outcome
 
 1. Start from the requested outcome, the current workbench record, and the latest approved decisions. Define what would count as done for each deliverable.
@@ -52,3 +56,7 @@ Use Search Console query/page trends to find questions reaching the site. Use co
 ## Keep the owner's phone checklist current
 
 Use the Immediate blockers section at the top of issue #5 as the single owner checklist. Whenever a goal gains a dependency or a connection changes state, update the list in that same turn. Put actionable owner steps first, each with a direct authenticated destination, exact button or field, the capability it unlocks, and a verification condition. Inspect available evidence before asking Jason to act. List workbench-owned checks separately, perform them within scope, and only surface the next owner authorization when its prerequisite is ready. Track setup and a successful real operation separately. Record dates and links when clearing blockers. Keep credentials inside the provider's secure form.
+
+## Final decision — apply before yielding
+
+Use the checks declared at task start. Report COMPLETE only when every check has evidence. Continue whenever an authorized action remains. Report BLOCKED only after recording the specific obstacle and exhausting independent actions. Honor an explicit pause. An iteration cap yields a checkpoint with open checks and a resume action. A host-controlled runner should apply these decisions to observed tool results and return structured status, using `automation/workbench-loop.cjs` where compatible. Treat a verified factual answer as sufficient for an information-only request.
