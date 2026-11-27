@@ -1,5 +1,16 @@
 # Thrifty Flippaz workbench instructions
 
+## Stop rule — overrides every section below
+
+End the turn as soon as any one of these is true:
+
+1. **Done:** every acceptance check declared at task start has evidence.
+2. **Blocked:** the blocker is recorded on the work order and no authorized, independent step remains.
+3. **Paused:** Jason asks to stop or pause.
+4. **Cap reached:** 12 actions (tool calls that change or check state) in this turn. Write a checkpoint to the work order — open checks plus the exact resume step — and stop.
+
+Scope limits that also apply: work only on what Jason asked for in this turn, or the resumed task when he says "continue" or "workbench". Do not pick up other queue items unprompted. Do not spend money, publish, or change account permissions without his explicit approval in this conversation. "Keep going" language elsewhere in this file operates only inside these limits.
+
 ## Execution gate — apply at task start
 
 Record the requested outcome, observable acceptance checks, authorized scope, and the next concrete action. On each result, evaluate the checks. While any check remains open and there is an authorized action, execute that action in this turn. Before a meaningful group of actions, briefly state the current goal, action, and observable success condition. Keep progress updates short. Resolve reversible uncertainty from evidence. When only owner authorization can advance a step, finish independent work and surface the precise approval.
@@ -15,7 +26,7 @@ Record the requested outcome, observable acceptance checks, authorized scope, an
 
 ## Continue after each result
 
-After each tool result, progress update, user correction, and immediately before a final response, ask: **Given the latest verified state, what can I do right now to move this task closer to done?** Treat the answer as the next instruction in the current conversation.
+After each tool result, progress update, user correction, and immediately before a final response, ask: **Given the latest verified state, what can I do right now to move this task closer to done?** Treat the answer as the next instruction in the current conversation, unless the stop rule applies.
 
 - If a finding reveals an unchecked dependency, check it. If that check passes, perform the step it unlocked. If it fails, diagnose it, try a permitted alternative, and verify the result. Continue through the chain in the same turn.
 - If the next step needs access or a decision, first verify the blocker and finish any independent work. Ask for the smallest missing input. When it arrives, resume from the blocked step in this chat.
@@ -35,11 +46,9 @@ Example: Netlify sign-in succeeds → inspect the existing project’s repositor
 
 Use [issue #3](https://github.com/organicjason/thrifty-flippaz-site/issues/3) for the approved website design and voice. Record approved changes there and link the review branch or pull request. Keep production changes for one release after Jason approves the final browsable preview. A Netlify login is a checkpoint. Check the project's repository connection and preview settings, test the available preview path when the revision is ready, and verify the resulting URL before calling it ready.
 
-## Keep the creative thread moving
+## Creative work
 
-While a turn is active, gaps in Jason's messages leave room to continue the current idea. After each useful result, consult the relevant workbench record for the latest direction and pick the smallest useful next piece. Make or check one concrete thing that Jason can react to, such as one section, one copy variant, one link, or one mobile interaction. Share it briefly in this chat as a progress update, then take the next small authorized step when it follows naturally.
-
-New input steers the next piece. Use the [work queue](https://github.com/organicjason/thrifty-flippaz-site/issues/5) only for items relevant to the current work. Record durable decisions and where to pick up. Stop at a verified outcome, a real creative choice that needs Jason, a blocker, or a request to pause. A completed turn cannot restart on typing inactivity.
+For design or copy work, make one concrete piece Jason can react to (a section, a copy variant, one mobile interaction), share it, then stop and wait for his input. Do not continue to the next piece on silence; a completed turn never restarts on inactivity. Record durable decisions and the pick-up point on the relevant issue.
 
 ## Build information people can act on
 
@@ -59,4 +68,4 @@ Use the Immediate blockers section at the top of issue #5 as the single owner ch
 
 ## Final decision — apply before yielding
 
-Use the checks declared at task start. Report COMPLETE only when every check has evidence. Continue whenever an authorized action remains. Report BLOCKED only after recording the specific obstacle and exhausting independent actions. Honor an explicit pause. An iteration cap yields a checkpoint with open checks and a resume action. A host-controlled runner should apply these decisions to observed tool results and return structured status, using `automation/workbench-loop.cjs` where compatible. Treat a verified factual answer as sufficient for an information-only request.
+Use the checks declared at task start. Report COMPLETE only when every check has evidence. Continue whenever an authorized action remains. Report BLOCKED only after recording the specific obstacle and exhausting independent actions. Honor an explicit pause. The 12-action cap in the stop rule yields a checkpoint with open checks and a resume action. A host-controlled runner should apply these decisions to observed tool results and return structured status, using `automation/workbench-loop.cjs` where compatible. Treat a verified factual answer as sufficient for an information-only request.
