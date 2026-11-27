@@ -1,6 +1,7 @@
 name: Publish live status
-# Publishes the public status file (sold flags + prices only) whenever sales
-# or product data change. Script only: runs in well under a minute.
+# Writes the public status file (sold flags + prices only) to the `status`
+# branch, which Netlify serves as a free branch deploy. Script only: runs in
+# well under a minute. Uses the built-in GITHUB_TOKEN; no extra secret.
 on:
   push:
     branches: [main]
@@ -10,7 +11,7 @@ on:
       - scripts/export-status.mjs
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 concurrency:
   group: publish-status
   cancel-in-progress: false
@@ -24,21 +25,29 @@ jobs:
           persist-credentials: false
       - name: Build status file
         run: node scripts/export-status.mjs status-out/status.json
-      - name: Publish to the public data repo
-        env:
-          GH_TOKEN: ${{ secrets.DATA_REPO_TOKEN }}
-          DATA_REPO: ${{ vars.DATA_REPO || 'organicjason/thrifty-flippaz-data' }}
-        run: |
-          if [ -z "$GH_TOKEN" ]; then
-            echo "::notice::DATA_REPO_TOKEN is not set; status file built but not published."
-            exit 0
-          fi
-          sha=$(gh api "repos/$DATA_REPO/contents/status.json" --jq .sha 2>/dev/null || true)
-          content=$(base64 -w0 status-out/status.json)
-          args=(-X PUT "repos/$DATA_REPO/contents/status.json" -f message="Update live status" -f content="$content")
-          if [ -n "$sha" ]; then args+=(-f sha="$sha"); fi
-          gh api "${args[@]}" --jq '.commit.html_url'
-      - uses: actions/upload-artifact@v4
+      - uses: actions/checkout@v4
         with:
-          name: status
-          path: status-out/status.json
+          ref: status
+          path: status-branch
+      - name: Commit if changed
+        working-directory: status-branch
+        run: |
+          python3 - <<'PY'
+          import json
+          new = json.load(open('../status-out/status.json'))
+          try:
+              old = json.load(open('status.json'))
+          except FileNotFoundError:
+              old = {}
+          strip = lambda d: {k: v for k, v in d.items() if k != 'updated'}
+          if strip(new) == strip(old):
+              print('No change; nothing to publish.')
+              open('.skip', 'w').close()
+          PY
+          if [ -f .skip ]; then exit 0; fi
+          cp ../status-out/status.json status.json
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add status.json
+          git commit -m "Update live status"
+          git push origin HEAD:status

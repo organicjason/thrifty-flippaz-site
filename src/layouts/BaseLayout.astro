@@ -9,8 +9,10 @@ interface Props {
 
 const { title, description = 'Old-school finds. Fresh flips. — Santa Cruz, CA', current } = Astro.props;
 // Live status file (sold flags + prices), read in the browser so sales show
-// without a rebuild. Unset = the page keeps its built state.
-const statusUrl = import.meta.env.PUBLIC_STATUS_URL || '';
+// without a rebuild. Set PUBLIC_STATUS_URL to "" to turn this off; if the
+// file can't be fetched, the page keeps its built state.
+// Default: the free Netlify branch deploy of the `status` branch.
+const statusUrl = import.meta.env.PUBLIC_STATUS_URL ?? 'https://status--jovial-jalebi-3998cb.netlify.app/status.json';
 ---
 
 <!doctype html>
