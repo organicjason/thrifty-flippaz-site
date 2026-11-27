@@ -1,0 +1,11 @@
+# Status branch: serves only status.json as a free Netlify branch deploy.
+# No build. Read by thriftyflippaz.com in the browser.
+[build]
+  command = ""
+  publish = "."
+
+[[headers]]
+  for = "/status.json"
+  [headers.values]
+    Access-Control-Allow-Origin = "*"
+    Cache-Control = "public, max-age=60"
