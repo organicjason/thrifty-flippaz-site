@@ -1,0 +1,49 @@
+name: Resume BOLO work order
+on:
+  pull_request:
+    paths:
+      - 'automation/bolo-handoff-test.cjs'
+      - '.github/workflows/bolo-handoff*.yml'
+permissions:
+  contents: read
+  actions: read
+jobs:
+  resume:
+    if: github.head_ref == 'workbench/finish-and-verify'
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - name: Load completed producer checkpoint for this revision
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REVISION: ${{ github.event.pull_request.head.sha }}
+        run: |
+          for attempt in {1..48}; do
+            id=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs?head_sha=$REVISION&event=pull_request" --jq '.workflow_runs[] | select(.name == "Workbench BOLO handoff test" and .conclusion == "success") | .id' | head -1)
+            if [[ -n "$id" ]]; then
+              gh run download "$id" -n first
+              echo "Producer https://github.com/$GITHUB_REPOSITORY/actions/runs/$id" >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+            sleep 5
+          done
+          exit 1
+      - run: node automation/bolo-handoff-test.cjs resume
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resumed
+          path: handoff.json
+  recovery:
+    needs: resume
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: resumed
+      - run: CHECK_LIVE=1 node automation/bolo-handoff-test.cjs recovery
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-history
+          path: handoff.json
