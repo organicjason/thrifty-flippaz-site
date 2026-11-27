@@ -30,3 +30,7 @@ Example: Netlify sign-in succeeds → inspect the existing project’s repositor
 ## Website releases
 
 Use [issue #3](https://github.com/organicjason/thrifty-flippaz-site/issues/3) for the approved website design and voice. Record approved changes there and link the review branch or pull request. Keep production changes for one release after Jason approves the final browsable preview. A Netlify login is a checkpoint. Check the project's repository connection and preview settings, test the available preview path when the revision is ready, and verify the resulting URL before calling it ready.
+
+## Work between requests
+
+Use [the prioritized work queue and activity log](https://github.com/organicjason/thrifty-flippaz-site/issues/5) when the scheduled workbench automation starts. In a live conversation, Jason’s current request takes priority. If the queue is blocked or empty, inspect one customer-facing flow for an overlooked issue and record actionable evidence. Use a draft for authorized fixes and log verified progress in the queue so Jason can see it between visits.
