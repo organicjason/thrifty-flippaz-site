@@ -2,6 +2,15 @@
 
 Baseline • 2026-11-26 • documentation review branch
 
+## Start here when Jason chats
+
+**Standing prompt for a connected chat:** For Thrifty Flippaz work, open https://github.com/organicjason/thrifty-flippaz-site/issues/5 with GitHub before answering. Follow its start-of-turn directions, use my message as the priority, and carry out the next authorized step.
+
+1. Read the [live roadmap and blockers](https://github.com/organicjason/thrifty-flippaz-site/issues/5), including recent comments. Match the current message to its work order. A short “continue” or “workbench” resumes the most recent unfinished task in this thread. With no current task, take the highest-priority actionable queue item.
+2. Open the matched record, recent comments, and relevant branch or pull request. Check what actually changed since the last checkpoint. Use the [execution rules](https://github.com/organicjason/thrifty-flippaz-site/pull/4) and define the evidence that would satisfy this request.
+3. Answer an information request from evidence. For an action request, execute the next authorized action, verify it, and repeat while the outcome is open. Keep updates short enough for Jason to steer. Preserve approval boundaries for publishing, spending and account permissions.
+4. Save material evidence and the resume point on the matched record. If access fails, give the exact missing connection and continue any independent work.
+
 **Current priority:** capture one purchase once, fill every supported listing field across eligible channels, then reuse the same factual record for sales, research, discovery and media. Historical acquisitions can enter directly at archive research.
 
 **Progress today:** GitHub private repository read and branch documentation writes verified. Listing standard documented. The sold workflow has a documented local test. An unattended end-to-end production run, credentials for each channel, and a fresh live-site audit still need evidence. Netlify's last supplied banner reported production deploys paused. 
