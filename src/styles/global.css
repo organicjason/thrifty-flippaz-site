@@ -1385,3 +1385,6 @@ details.accordion .accordion-body p:last-child {
   }
   .home-opening .photo-panel { min-height: 365px; }
 }
+
+/* Live status: a sold item leaves every grid without a rebuild. */
+.product-card.is-sold { display: none !important; }

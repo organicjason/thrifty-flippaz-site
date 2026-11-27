@@ -23,13 +23,19 @@ const available = effectiveStatus(product) === 'available';
 ---
 
 <BaseLayout title={product.data.title} current="shop">
-  <div class="wrap-narrow">
+  <div class="wrap-narrow" data-tf-product data-slug={product.data.slug} data-built-status={available ? 'available' : 'sold'}>
     <p><a href="/shop">← Back to Shop</a></p>
     <h1>{product.data.title}</h1>
 
     {available ? (
-      <div class="buy-box">
-        <p class="buy-head"><span class="tag-available">Available</span> <span class="price">${product.data.price}</span></p>
+      <div class="status-banner sold" data-tf-sold-live hidden>
+        <span><span class="tag-sold">Sold</span></span>
+        <span class="price" data-tf-price>${product.data.price}</span>
+      </div>
+    ) : null}
+    {available ? (
+      <div class="buy-box" data-tf-buy>
+        <p class="buy-head"><span class="tag-available">Available</span> <span class="price" data-tf-price>${product.data.price}</span></p>
         {product.data.stockNote ? (
           <p class="stock-note">{product.data.stockNote}</p>
         ) : null}
@@ -71,7 +77,13 @@ const available = effectiveStatus(product) === 'available';
     </div>
 
     {available ? (
-      <OfferBox />
+      <div data-tf-buy><OfferBox /></div>
+    ) : null}
+    {available ? (
+      <p data-tf-sold-live hidden>
+        This one sold — if you have one like it,
+        <a href="/sell#quick-check">text us a photo</a>.
+      </p>
     ) : (
       <p>
         This one sold — if you have one like it,

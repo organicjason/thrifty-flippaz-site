@@ -8,6 +8,9 @@ interface Props {
 }
 
 const { title, description = 'Old-school finds. Fresh flips. — Santa Cruz, CA', current } = Astro.props;
+// Live status file (sold flags + prices), read in the browser so sales show
+// without a rebuild. Unset = the page keeps its built state.
+const statusUrl = import.meta.env.PUBLIC_STATUS_URL || '';
 ---
 
 <!doctype html>
@@ -98,6 +101,41 @@ const { title, description = 'Old-school finds. Fresh flips. — Santa Cruz, CA'
             hideTargets.forEach(function (t) { observer.observe(t); });
           }
         }
+      })();
+    </script>
+    <script is:inline define:vars={{ statusUrl }}>
+      // Live sold status: marks items sold without a rebuild. It can only
+      // close an item; it never reopens one the build marked sold.
+      (function () {
+        if (!statusUrl || !window.fetch) return;
+        fetch(statusUrl, { cache: 'no-store' })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (data) {
+            if (!data || !Array.isArray(data.sold)) return;
+            var sold = new Set(data.sold);
+            var prices = data.price || {};
+            document.querySelectorAll('.product-card[data-slug]').forEach(function (card) {
+              var slug = card.getAttribute('data-slug');
+              if (sold.has(slug)) card.classList.add('is-sold');
+              var p = prices[slug];
+              var el = card.querySelector('.price');
+              if (el && typeof p === 'number') el.textContent = '$' + p;
+            });
+            var page = document.querySelector('[data-tf-product]');
+            if (page) {
+              var slug = page.getAttribute('data-slug');
+              if (sold.has(slug) && page.getAttribute('data-built-status') !== 'sold') {
+                page.querySelectorAll('[data-tf-buy]').forEach(function (el) { el.hidden = true; });
+                page.querySelectorAll('[data-tf-sold-live]').forEach(function (el) { el.hidden = false; });
+              }
+              var p = prices[slug];
+              if (typeof p === 'number') {
+                page.querySelectorAll('[data-tf-price]').forEach(function (el) { el.textContent = '$' + p; });
+              }
+            }
+            document.dispatchEvent(new CustomEvent('tf:status', { detail: data }));
+          })
+          .catch(function () {});
       })();
     </script>
   </body>

@@ -1,0 +1,7 @@
+# Only the build-skip rule lives here; build command and publish folder stay
+# as set in the Netlify UI.
+[build]
+  # Exit 0 = skip. A commit that changes nothing except the sold file does
+  # not rebuild: the live status file already shows the sale, so sales cost
+  # no production deploy credits.
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- . ':(exclude)src/data/sold-overrides.json'"

@@ -62,6 +62,7 @@ const shopCounts = {
                 var btns = document.querySelectorAll('.shop-filters .filter-btn');
                 var cards = Array.prototype.slice.call(grid.querySelectorAll('.product-card'));
                 var total = cards.length;
+                function isOpen(card) { return !card.classList.contains('is-sold'); }
                 var labels = { all: 'all', clothes: 'Clothes', coins: 'Coins', stickers: 'Stickers', antiques: 'Antiques' };
                 var activeFilter = 'all';
                 var shown = PAGE_SIZE;
@@ -74,7 +75,7 @@ const shopCounts = {
                   cards.forEach(function (card) {
                     var catOk = activeFilter === 'all' || card.getAttribute('data-category') === activeFilter;
                     var textOk = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
-                    if (catOk && textOk) matched.push(card);
+                    if (catOk && textOk && isOpen(card)) matched.push(card);
                   });
                   var visible = Math.min(shown, matched.length);
                   cards.forEach(function (card) { card.style.display = 'none'; });
@@ -84,6 +85,7 @@ const shopCounts = {
                       ? 'Showing ' + matched.length + ' items matching "' + input.value.trim() + '"'
                       : 'Showing ' + visible + ' of ' + matched.length + ' items matching "' + input.value.trim() + '"';
                   } else if (activeFilter === 'all') {
+                    total = cards.filter(isOpen).length;
                     count.textContent = visible === total
                       ? 'Showing all ' + total + ' items'
                       : 'Showing ' + visible + ' of ' + total + ' items';
@@ -106,6 +108,7 @@ const shopCounts = {
                 });
                 if (input) input.addEventListener('input', function () { shown = PAGE_SIZE; applyFilters(); });
                 if (moreBtn) moreBtn.addEventListener('click', function () { shown += PAGE_SIZE; applyFilters(); });
+                document.addEventListener('tf:status', applyFilters);
                 // Remember where the visitor was: tapping a card saves the
                 // card, the filters, and how many were showing, so coming
                 // back from the item lands on the card they opened.

@@ -1,0 +1,44 @@
+name: Publish live status
+# Publishes the public status file (sold flags + prices only) whenever sales
+# or product data change. Script only: runs in well under a minute.
+on:
+  push:
+    branches: [main]
+    paths:
+      - src/data/sold-overrides.json
+      - src/content/products/**
+      - scripts/export-status.mjs
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: publish-status
+  cancel-in-progress: false
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Build status file
+        run: node scripts/export-status.mjs status-out/status.json
+      - name: Publish to the public data repo
+        env:
+          GH_TOKEN: ${{ secrets.DATA_REPO_TOKEN }}
+          DATA_REPO: ${{ vars.DATA_REPO || 'organicjason/thrifty-flippaz-data' }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::notice::DATA_REPO_TOKEN is not set; status file built but not published."
+            exit 0
+          fi
+          sha=$(gh api "repos/$DATA_REPO/contents/status.json" --jq .sha 2>/dev/null || true)
+          content=$(base64 -w0 status-out/status.json)
+          args=(-X PUT "repos/$DATA_REPO/contents/status.json" -f message="Update live status" -f content="$content")
+          if [ -n "$sha" ]; then args+=(-f sha="$sha"); fi
+          gh api "${args[@]}" --jq '.commit.html_url'
+      - uses: actions/upload-artifact@v4
+        with:
+          name: status
+          path: status-out/status.json
