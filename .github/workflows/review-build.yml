@@ -1,0 +1,31 @@
+name: Private website review build
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.head_ref == 'site/reconcile-live-editions'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci && npm run build
+      - name: Verify storefront routes
+        run: |
+          python3 -m http.server 4173 --directory dist &
+          server=$!
+          trap 'kill "$server"' EXIT
+          for route in / /shop/ /sell/ /shop/abs-tangerine-leather-jacket/; do
+            curl --retry 4 --retry-connrefused --fail --silent --show-error "http://localhost:4173$route" -o route.html
+            test -s route.html
+          done
+          git rev-parse HEAD > dist/review-revision.txt
+      - uses: actions/upload-artifact@v4
+        with:
+          name: storefront-review
+          path: dist/
+          retention-days: 7
