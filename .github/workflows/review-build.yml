@@ -23,6 +23,42 @@ jobs:
             curl --retry 4 --retry-connrefused --fail --silent --show-error "http://localhost:4173$route" -o route.html
             test -s route.html
           done
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from urllib.request import urlopen
+          from urllib.parse import urljoin
+
+          class Links(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.links = {}
+                  self.href = None
+              def handle_starttag(self, tag, attrs):
+                  if tag == "a":
+                      self.href = dict(attrs).get("href")
+                      self.label = ""
+              def handle_data(self, data):
+                  if self.href:
+                      self.label += data
+              def handle_endtag(self, tag):
+                  if tag == "a" and self.href:
+                      self.links[self.label.strip()] = self.href
+                      self.href = None
+
+          def visit(url):
+              html = urlopen(url).read().decode()
+              page = Links()
+              page.feed(html)
+              return page.links, html
+
+          home = "http://localhost:4173/"
+          links, _ = visit(home)
+          seller, html = visit(urljoin(home, links["Sell to Us →"]))
+          assert "If your grandparents had it, we probably want it." in html
+          assert "modern designer fashion" in html
+          assert seller["Text a Photo"] == "sms:+17075603071"
+          print("Homepage → Sell to Us → Text a Photo verified")
+          PY
           git rev-parse HEAD > dist/review-revision.txt
       - uses: actions/upload-artifact@v4
         with:
