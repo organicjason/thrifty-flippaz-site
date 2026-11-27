@@ -1,0 +1,44 @@
+name: DeepSeek connection
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - .github/workflows/deepseek-connection.yml
+  workflow_dispatch:
+permissions: {}
+jobs:
+  check:
+    if: github.event_name == 'workflow_dispatch' || github.event.pull_request.head.repo.full_name == github.repository
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    steps:
+      - name: Verify API key and balance availability
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import urllib.error
+          import urllib.request
+
+          key = os.environ.get("DEEPSEEK_API_KEY")
+          if not key:
+              raise SystemExit("DEEPSEEK_API_KEY is unavailable to this workflow.")
+
+          request = urllib.request.Request(
+              "https://api.deepseek.com/user/balance",
+              headers={"Authorization": f"Bearer {key}"},
+          )
+          try:
+              with urllib.request.urlopen(request, timeout=20) as response:
+                  balance = json.load(response)
+          except urllib.error.HTTPError as error:
+              raise SystemExit(f"DeepSeek balance check failed with HTTP {error.code}.") from None
+          except (OSError, ValueError):
+              raise SystemExit("DeepSeek balance check could not read a valid response.") from None
+
+          if not isinstance(balance, dict) or balance.get("is_available") is not True:
+              raise SystemExit("DeepSeek did not report a balance available for API calls.")
+          print("DeepSeek API authentication and balance availability verified.")
+          PY
