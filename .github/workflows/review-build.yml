@@ -79,6 +79,43 @@ jobs:
           print("Product controls verified", counts)
           PY
           git rev-parse HEAD > dist/review-revision.txt
+      - name: Check calendar filters at phone width
+        run: |
+          python -m venv "$RUNNER_TEMP/calendar-test"
+          "$RUNNER_TEMP/calendar-test/bin/pip" -q install playwright==1.55.0
+          python3 -m http.server 4173 --directory dist &
+          server=$!
+          trap 'kill "$server"' EXIT
+          "$RUNNER_TEMP/calendar-test/bin/python" - <<'PY'
+          from playwright.sync_api import sync_playwright, expect
+          from datetime import datetime, timezone
+          with sync_playwright() as playwright:
+              browser = playwright.chromium.launch(channel="chrome")
+              page = browser.new_page(viewport={"width":390,"height":844}, is_mobile=True, has_touch=True)
+              page.goto("http://localhost:4173/sales-calendar/")
+              event = page.locator('.cal-card[data-status="confirmed"][data-type="estate"]').first
+              date = event.get_attribute("data-days").split(",")[-1]
+              page.clock.install(time=datetime.fromisoformat(date + "T12:00:00").replace(tzinfo=timezone.utc))
+              page.reload()
+              day = page.locator(f'.cal-day[data-date="{date}"]')
+              expect(day).to_have_attribute("aria-current","date")
+              expect(day.locator(".cal-dot").first).to_be_visible()
+              total = page.locator(".cal-card").count()
+              day.tap()
+              page.locator('[data-filter="confirmed"]').tap()
+              expect(event).to_be_visible()
+              expect(day).to_have_attribute("aria-pressed","true")
+              page.locator('[data-filter="yard"]').tap()
+              expect(event).to_be_hidden()
+              visible = page.locator(".cal-card:visible")
+              assert page.locator("#cal-no-results").is_visible() == (visible.count() == 0)
+              page.locator("#cal-show-all").tap()
+              expect(day).to_have_attribute("aria-pressed","false")
+              page.locator('[data-filter="all"]').tap()
+              expect(visible).to_have_count(total)
+              print(f"Mobile calendar verified for {date}; restored {total} listings")
+              browser.close()
+          PY
       - uses: actions/upload-artifact@v4
         with:
           name: storefront-review
