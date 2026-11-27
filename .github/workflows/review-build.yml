@@ -29,3 +29,23 @@ jobs:
           name: storefront-review
           path: dist/
           retention-days: 7
+
+      - name: Deploy draft when Netlify credentials are configured
+        if: github.event.pull_request.head.repo.full_name == github.repository
+        env:
+          NETLIFY_AUTH_TOKEN: ${{ secrets.NETLIFY_AUTH_TOKEN }}
+          NETLIFY_SITE_ID: ${{ secrets.NETLIFY_SITE_ID || vars.NETLIFY_SITE_ID }}
+        run: |
+          if [[ -z "$NETLIFY_AUTH_TOKEN" || -z "$NETLIFY_SITE_ID" ]]; then
+            [[ -n "$NETLIFY_AUTH_TOKEN" ]] || echo "Missing NETLIFY_AUTH_TOKEN"
+            [[ -n "$NETLIFY_SITE_ID" ]] || echo "Missing NETLIFY_SITE_ID"
+            echo "Draft upload skipped because credentials are incomplete." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          set -euo pipefail
+          (cd dist && zip -qr ../review-upload.zip .)
+          response=$(curl --fail --silent --show-error --oauth2-bearer "$NETLIFY_AUTH_TOKEN" -H 'Content-Type: application/zip' --data-binary @review-upload.zip "https://api.netlify.com/api/v1/sites/$NETLIFY_SITE_ID/deploys?draft=true")
+          preview=$(jq -er '.deploy_ssl_url' <<< "$response")
+          revision=$(curl --fail --silent --show-error --retry 8 --retry-all-errors --retry-delay 4 "$preview/review-revision.txt")
+          test "$revision" = "$(git rev-parse HEAD)"
+          echo "Verified draft preview: $preview" >> "$GITHUB_STEP_SUMMARY"
