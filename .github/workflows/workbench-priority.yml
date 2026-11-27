@@ -1,0 +1,40 @@
+name: Inspect workbench priority
+on:
+  pull_request:
+    paths:
+      - '.github/workflows/workbench-priority.yml'
+permissions:
+  contents: read
+  issues: read
+  pull-requests: read
+  statuses: read
+  deployments: read
+jobs:
+  inspect:
+    if: github.head_ref == 'workbench/finish-and-verify'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Select the roadmap priority and inspect preview evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          repo="repos/$GITHUB_REPOSITORY"
+          gh api "$repo/issues/5" --jq .body > roadmap.md
+          row=$(awk '/^## Working queue/{queue=1;next} queue && /^## /{exit} queue && /^\| P[0-9]+ /{print;exit}' roadmap.md)
+          [[ -n "$row" ]]
+          echo "Selected $row" >> "$GITHUB_STEP_SUMMARY"
+          case "$row" in
+            *'Verify preview path for #3'*) ;;
+            *) echo "Priority changed. This preview worker cannot execute the new row." >&2; exit 1 ;;
+          esac
+          sha=$(gh api "$repo/pulls/2" --jq .head.sha)
+          gh api "$repo/commits/$sha/status" --jq '[.statuses[] | {context,state,target_url}]' > statuses.json
+          gh api "$repo/deployments?sha=$sha" --jq '[.[] | {id,environment}]' > deployments.json
+          echo "Website revision $sha" >> "$GITHUB_STEP_SUMMARY"
+          cat statuses.json deployments.json | tee -a "$GITHUB_STEP_SUMMARY"
+          if jq -e 'length == 0' statuses.json && jq -e 'length == 0' deployments.json; then
+            echo "P1 remains open. Inspect Netlify project deploy records for this exact revision." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "P1 remains open. Inspect returned deployment/status records and open the preview." >> "$GITHUB_STEP_SUMMARY"
+          fi
