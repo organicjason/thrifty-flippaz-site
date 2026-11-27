@@ -1,0 +1,15 @@
+---
+interface Props {
+  title: string;
+  image: string;
+  heading?: 'h1' | 'h2';
+  position?: string;
+}
+const { title, image, heading: Heading = 'h1', position = 'center' } = Astro.props;
+---
+<div class="photo-panel" style={`--photo: url("/images/past-finds/${image}"); --photo-position: ${position};`}>
+  <div class="photo-panel-copy">
+    <Heading>{title}</Heading>
+    <slot />
+  </div>
+</div>

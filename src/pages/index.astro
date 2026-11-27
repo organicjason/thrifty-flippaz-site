@@ -1,4 +1,5 @@
 ---
+import PhotoPanel from "../components/PhotoPanel.astro";
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ProductCard from '../components/ProductCard.astro';
 import { getCollection } from 'astro:content';
@@ -15,25 +16,12 @@ const featured = featuredSlugs.flatMap((slug) => {
 ---
 
 <BaseLayout title="Old-school finds. Fresh flips." current="home">
-<section class="hero">
-  <div class="wrap">
-  <div class="hero-inner">
-  <div class="hero-copy">
-  <h1>Old-school finds. Fresh flips.</h1>
-  <p class="subhead">
-Vintage goods, collectibles, and <a href="/old-store-stock">old store stock</a>. Based in Santa Cruz, California.
-</p>
-  <div class="hero-actions">
-  <a class="btn btn-light" href="/shop">Browse the shop</a>
+<div class="wrap home-opening">
+    <PhotoPanel heading="h1" title="Old-school finds. Fresh flips." image="6133-vintage-shop-display-wide.webp" position="70% center">
+      <p>Vintage goods, collectibles, and <a href="/old-store-stock">old store stock</a> in Santa Cruz.</p>
+      <p><a class="btn btn-light" href="/shop">Browse the shop</a></p>
+    </PhotoPanel>
   </div>
-  </div>
-  <figure class="hero-photo">
-  <picture class="pf-banner"><source media="(min-width: 700px)" srcset="/images/past-finds/6133-vintage-shop-display-wide.webp"><img src="/images/past-finds/6133-luggage-radio-and-eye-chart.webp" alt="A red radio tops a stack of vintage suitcases beside an illuminated eye chart."></picture>
-  <figcaption>From the shop, 2015.</figcaption>
-  </figure>
-  </div>
-  </div>
-  </section>
   <div class="wrap">
   <section class="home-section featured" id="for-sale" aria-label="Featured Finds">
   <h2>Featured Finds</h2>
@@ -47,7 +35,7 @@ A selection from the shop.
     <p class="shop-all"><a href="/shop">Shop all {products.length} finds →</a></p>
   </section>
   <section class="home-section local-sales" id="local-sales" aria-label="Local Sales" data-date="2026-12-04">
-  <h2>Local Sales</h2>
+  <PhotoPanel heading="h2" title="Local Sales" image="6073-richlube-lettering-wide.webp" position="70% center"></PhotoPanel>
   <p class="local-row"> Fri Dec 4, 7:30 AM · La Selva Beach ·  <a href="/sales-calendar#la-selva-beach">La Selva Beach Estate Sale</a>
   </p>
   <p class="shop-all"><a href="/sales-calendar">Full calendar →</a></p>
@@ -66,8 +54,7 @@ A selection from the shop.
         </script>
   </section>
   <section class="home-section past-finds" aria-label="Past Finds">
-  <h2>Past Finds</h2>
-  <p>A selection of vintage cameras, toys, advertising, and salvage from the Thrifty Flippaz archive.</p>
+  <PhotoPanel heading="h2" title="Past Finds" image="6070-toy-and-train-spread-wide.webp" position="center"><p>Vintage cameras, toys, advertising, and salvage from the archive.</p></PhotoPanel>
   <div class="pf-trio">
   <a class="product-card" href="/archive/cameras">
   <div class="thumb">

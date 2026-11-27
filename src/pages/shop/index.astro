@@ -1,4 +1,5 @@
 ---
+import PhotoPanel from "../../components/PhotoPanel.astro";
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProductCard from '../../components/ProductCard.astro';
 import { getCollection } from 'astro:content';
@@ -20,11 +21,10 @@ const shopCounts = {
 
 <BaseLayout title="Shop — Current Finds" current="shop">
   <div class="wrap">
-    <h1>Current Finds</h1>
-    <p>
+    <PhotoPanel heading="h1" title="Current Finds" image="6096-leather-luggage-wide.webp" position="65% center"><p>
       The inventory changes. The questionable shopping habit is consistent.
       Reasonable offers welcome. Bundles encouraged.
-    </p>
+    </p></PhotoPanel>
 
     {products.length === 0 ? (
       <p>Nothing listed right now — check back soon, or browse <a href="/archive">The Vault</a> for past finds.</p>

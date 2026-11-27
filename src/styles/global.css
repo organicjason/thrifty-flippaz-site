@@ -1367,3 +1367,33 @@ details.accordion .accordion-body p:last-child {
     gap: 6px;
   }
 }
+
+/* The original shop photographs connect the main sections and landing pages. */
+.photo-panel {
+  display: grid;
+  align-items: end;
+  min-height: clamp(230px, 30vw, 350px);
+  margin: 0 0 24px;
+  border-radius: var(--radius);
+  overflow: hidden;
+  color: white;
+  background-color: var(--green-dark);
+  background-image: linear-gradient(90deg, rgb(14 26 20 / 94%), rgb(14 26 20 / 78%) 43%, rgb(14 26 20 / 12%) 100%), var(--photo);
+  background-size: cover;
+  background-position: var(--photo-position);
+}
+.photo-panel-copy { padding: clamp(24px, 5vw, 58px); max-width: 620px; }
+.photo-panel h1, .photo-panel h2 { color: inherit; margin: 0 0 10px; }
+.photo-panel h1 { font-size: clamp(2rem, 5vw, 4rem); line-height: 1.05; }
+.photo-panel p { margin: 0 0 12px; color: inherit; }
+.photo-panel p:last-child { margin-bottom: 0; }
+.photo-panel p a:not(.btn) { color: inherit; text-decoration: underline; }
+.home-opening .photo-panel { min-height: clamp(340px, 42vw, 520px); }
+.local-sales .photo-panel { min-height: 135px; }
+.local-sales .photo-panel-copy { padding-block: 22px; }
+@media (max-width: 560px) {
+  .photo-panel {
+    background-image: linear-gradient(0deg, rgb(14 26 20 / 96%), rgb(14 26 20 / 72%) 60%, rgb(14 26 20 / 18%)), var(--photo);
+  }
+  .home-opening .photo-panel { min-height: 365px; }
+}

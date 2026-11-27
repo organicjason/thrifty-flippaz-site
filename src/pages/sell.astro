@@ -1,4 +1,5 @@
 ---
+import PhotoPanel from "../components/PhotoPanel.astro";
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Accordion from '../components/Accordion.astro';
 import OfferBox from '../components/OfferBox.astro';
@@ -11,12 +12,11 @@ const payout = { collection: 1000, fees: 136, commission: 350, owner: 514 };
 
 <BaseLayout title="Sell to Us" current="sell">
   <div class="wrap-narrow">
-    <h1>From One Piece to a Whole Collection</h1>
-    <p>
+    <PhotoPanel heading="h1" title="From One Piece to a Whole Collection" image="6125-street-signs-and-trunks-wide.webp" position="65% center"><p>
       Send a few photos, your location, and a rough idea of what you have.
       We&rsquo;re taking select collections on consignment right now — and
       we&rsquo;ll be starting to make appointments to buy soon.
-    </p>
+    </p></PhotoPanel>
     <div class="offer-actions">
       <a class="btn" href="#get-an-offer">Get an Offer</a>
       <a class="btn btn-secondary" href="#consignment">Ask About Consignment</a>

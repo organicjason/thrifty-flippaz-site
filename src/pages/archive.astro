@@ -1,4 +1,5 @@
 ---
+import PhotoPanel from "../components/PhotoPanel.astro";
 import BaseLayout from '../layouts/BaseLayout.astro';
 import archiveIntro from '../content-fragments/archive-intro.html?raw';
 import { getCollection, render } from 'astro:content';
@@ -17,6 +18,7 @@ const rendered = await Promise.all(
 
 <BaseLayout title="Past Finds" current="archive">
   <div class="wrap">
+    <PhotoPanel heading="h1" title="Past Finds" image="6070-toy-and-train-spread-wide.webp" position="center"><p>Vintage cameras, toys, advertising, and salvage from the archive.</p></PhotoPanel>
     <Fragment set:html={archiveIntro} />
     <h2>The Vault</h2>
     <p>
