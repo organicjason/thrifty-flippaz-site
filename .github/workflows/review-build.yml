@@ -58,6 +58,25 @@ jobs:
           assert "modern designer fashion" in html
           assert seller["Text a Photo"] == "sms:+17075603071"
           print("Homepage → Sell to Us → Text a Photo verified")
+          from pathlib import Path
+          shop, _ = visit(urljoin(home, "/shop/"))
+          listed = {urljoin(home, href).rstrip("/") for href in shop.values()}
+          counts = {"available": 0, "sold": 0}
+          for item in sorted(Path("dist/shop").glob("*/index.html")):
+              url = urljoin(home, f"/shop/{item.parent.name}")
+              controls, body = visit(url + "/")
+              if 'class="tag-sold"' in body:
+                  assert url not in listed, url
+                  assert 'class="pickup-badge"' not in body, url
+                  assert 'class="buy-box"' not in body, url
+                  assert controls.get("text us a photo") == "/sell#quick-check", url
+                  counts["sold"] += 1
+              elif 'class="buy-box"' in body:
+                  assert url in listed, url
+                  assert controls.get("Text to buy direct") == "sms:+17075603071", url
+                  counts["available"] += 1
+          assert all(counts.values()), counts
+          print("Product controls verified", counts)
           PY
           git rev-parse HEAD > dist/review-revision.txt
       - uses: actions/upload-artifact@v4
