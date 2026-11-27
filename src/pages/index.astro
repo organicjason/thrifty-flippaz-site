@@ -17,22 +17,18 @@ const featured = featuredSlugs.flatMap((slug) => {
 
 <BaseLayout title="Old-school finds. Fresh flips." current="home">
 <div class="wrap home-opening">
-    <PhotoPanel heading="h1" title="Old-school finds. Fresh flips." image="6133-vintage-shop-display-wide.webp" position="70% center">
+    <section class="collage" aria-label="Thrifty Flippaz">
+      <div class="collage-copy"><h1>Old-school finds. Fresh flips.</h1>
       <p>Vintage goods, collectibles, and <a href="/old-store-stock">old store stock</a> in Santa Cruz.</p>
-      <p><a class="btn btn-light" href="/shop">Browse the shop</a></p>
-    </PhotoPanel>
+      <a class="btn btn-light" href="/shop">Browse the shop</a></div>
+    </section>
+
   </div>
   <div class="wrap">
-  <section class="home-section featured" id="for-sale" aria-label="Featured Finds">
-  <h2>Featured Finds</h2>
-  <p>
-A selection from the shop.
-</p>
-  <div class="grid-2">
-      {featured.map((product) =>
-  <ProductCard product={product} />)}
-    </div>
-    <p class="shop-all"><a href="/shop">Shop all {products.length} finds →</a></p>
+  <section class="home-section buying-band" id="sell-to-us">
+    <h2>If your grandparents had it, we probably want it.</h2>
+    <p>We buy everything from antiques and collectibles to vintage clothes and modern designer fashion. From Grandpa’s old toolbox to Grandma’s jewelry box to the designer pieces in your own closet, we’re interested in single finds and whole collections.</p>
+    <a class="btn" href="sms:+17075603071">Text a Photo</a> <a href="/sell">Sell to Us →</a>
   </section>
   <section class="home-section local-sales" id="local-sales" aria-label="Local Sales" data-date="2026-12-04">
   <PhotoPanel heading="h2" title="Local Sales" image="6073-richlube-lettering-wide.webp" position="70% center"></PhotoPanel>
@@ -52,6 +48,18 @@ A selection from the shop.
             if ((section.getAttribute('data-date') || '') < today) section.hidden = true;
           })();
         </script>
+  </section>
+  <section class="home-section"><h2>Hot Local Deals</h2><p>There are no verified local picks to show yet.</p></section>
+  <section class="home-section featured" id="for-sale" aria-label="Fresh Finds">
+  <h2>Fresh Finds</h2>
+  <p>
+A selection from the shop.
+</p>
+  <div class="grid-2">
+      {featured.map((product) =>
+  <ProductCard product={product} />)}
+    </div>
+    <p class="shop-all"><a href="/shop">Shop all {products.length} finds →</a></p>
   </section>
   <section class="home-section past-finds" aria-label="Past Finds">
   <PhotoPanel heading="h2" title="Past Finds" image="6070-toy-and-train-spread-wide.webp" position="center"><p>Vintage cameras, toys, advertising, and salvage from the archive.</p></PhotoPanel>
@@ -113,17 +121,11 @@ Today, Thrifty Flippaz is an independent resale shop based in Santa
     <p>Commission original art on vintage clothing, shoes, or designer pieces with our in-house artist.</p>
     <a href="/studio">Explore the Studio →</a>
   </section>
-  <section class="home-section sell-close" id="sell-to-us" aria-label="Sell to Us">
-  <div class="sell-copy">
-  <h2>Sell to Us</h2>
-  <p>Taking select collections on consignment in Santa Cruz. Send a few photos and your location.</p>
-  <p><a class="btn" href="sms:+17075603071">Text a photo</a></p>
-  <p class="sell-more"><a href="/sell">How consignment works →</a></p>
-  </div>
-  <blockquote class="sell-review">
-  <p>&ldquo;Problem resolved. Extremely honest seller. Thanks again!&rdquo;</p>
-  <footer>— 409, Vintage Camping GAZ Globe Trotter Stove Lot of 2</footer>
-  </blockquote>
-  </section>
+
   </div>
 </BaseLayout>
+<style>
+.collage{padding:clamp(1rem,4vw,4rem);background-color:#234533;background-image:url('/images/past-finds/6133-luggage-radio-and-eye-chart.webp'),url('/images/past-finds/6070-toy-and-train-spread-wide.webp'),url('/images/past-finds/6125-street-signs-and-trunks-wide.webp');background-position:right center,center,left center;background-size:33.4% 100%,34% 100%,33.4% 100%;background-repeat:no-repeat;border-radius:.75rem}
+.collage-copy{width:min(100%,25rem);background:rgba(17,48,31,.9);padding:1.3rem;border-radius:.5rem;color:white}.collage-copy h1{color:white}.collage-copy p a{color:inherit}.buying-band .btn{margin-right:1rem}
+@media(max-width:640px){.collage{padding-top:7rem;background-size:auto 100%,auto 100%,auto 100%;background-position:right top,center,left}.collage-copy{max-width:18rem}}
+</style>
