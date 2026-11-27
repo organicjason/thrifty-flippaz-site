@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import ProductCard from '../../components/ProductCard.astro';
 import { getCollection } from 'astro:content';
 import { withEffectiveStatus } from '../../lib/inventory';
 
@@ -35,7 +36,7 @@ const shopCounts = {
         </div>
         <div class="shop-filters" role="group" aria-label="Filter items by type">
           <span class="filter-label">Refine search:</span>
-<button class="filter-btn" data-filter="all" aria-pressed="true">All ({shopCounts.all})</button>
+          <button class="filter-btn" data-filter="all" aria-pressed="true">All ({shopCounts.all})</button>
           <button class="filter-btn" data-filter="clothes" aria-pressed="false">Clothes ({shopCounts.clothes})</button>
           <button class="filter-btn" data-filter="coins" aria-pressed="false">Coins ({shopCounts.coins})</button>
           <button class="filter-btn" data-filter="stickers" aria-pressed="false">Stickers ({shopCounts.stickers})</button>
@@ -43,67 +44,101 @@ const shopCounts = {
         </div>
         <p class="shop-count" id="shop-count">Showing all {shopCounts.all} items</p>
         <p class="shop-empty" id="shop-empty" hidden>No finds match that search — try a different word, or browse <a href="/archive">The Vault</a> for past finds.</p>
-        <div class="shop-window" id="shop-window">
-          <div class="grid-2">
-            {products.map((p) => (
-              <a class="product-card" data-category={p.data.category} href={`/shop/${p.data.slug}`}>
-            <div class="thumb">
-              {p.data.image ? (
-                <img src={p.data.image} alt={p.data.title} loading="lazy" />
-              ) : (
-                <span>Photo coming soon</span>
-              )}
-            </div>
-            <div class="body">
-              <h3>{p.data.title}</h3>
-              <p class="price">${p.data.price}</p>
-              <p class="meta">{p.data.maker} · {p.data.era}</p>
-                <p class="channel">{p.data.marketplaceUrl && p.data.ebayUrl ? 'Marketplace · eBay · cheapest local' : p.data.marketplaceUrl ? 'Marketplace · cheapest local' : 'eBay'}</p>
-            </div>
-          </a>
-        ))}
-            </div>
-          </div>
-<script is:inline>
+        <div class="grid-2" id="shop-grid">
+          {products.map((product) => <ProductCard product={product} showChannel />)}
+        </div>
+        <p class="shop-more">
+          <button class="btn btn-secondary" type="button" id="show-more" hidden>Show more</button>
+        </p>
+        <script is:inline>
   (function () {
-                var win = document.getElementById('shop-window');
+                var PAGE_SIZE = 24;
+                var grid = document.getElementById('shop-grid');
                 var count = document.getElementById('shop-count');
                 var empty = document.getElementById('shop-empty');
                 var input = document.getElementById('shop-search-input');
-                if (!win || !count) return;
+                var moreBtn = document.getElementById('show-more');
+                if (!grid || !count) return;
                 var btns = document.querySelectorAll('.shop-filters .filter-btn');
-                var cards = win.querySelectorAll('.product-card');
+                var cards = Array.prototype.slice.call(grid.querySelectorAll('.product-card'));
                 var total = cards.length;
                 var labels = { all: 'all', clothes: 'Clothes', coins: 'Coins', stickers: 'Stickers', antiques: 'Antiques' };
                 var activeFilter = 'all';
+                var shown = PAGE_SIZE;
+                var params = new URLSearchParams(window.location.search);
+                var initialFilter = params.get('category');
+                if (initialFilter && labels[initialFilter] && initialFilter !== 'all') activeFilter = initialFilter;
                 function applyFilters() {
                   var q = input ? input.value.trim().toLowerCase() : '';
-                  var shown = 0;
+                  var matched = [];
                   cards.forEach(function (card) {
                     var catOk = activeFilter === 'all' || card.getAttribute('data-category') === activeFilter;
                     var textOk = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
-                    var show = catOk && textOk;
-                    card.style.display = show ? '' : 'none';
-                    if (show) shown++;
+                    if (catOk && textOk) matched.push(card);
                   });
+                  var visible = Math.min(shown, matched.length);
+                  cards.forEach(function (card) { card.style.display = 'none'; });
+                  matched.slice(0, visible).forEach(function (card) { card.style.display = ''; });
                   if (q) {
-                    count.textContent = 'Showing ' + shown + ' of ' + total + ' items matching "' + input.value.trim() + '"';
+                    count.textContent = visible === matched.length
+                      ? 'Showing ' + matched.length + ' items matching "' + input.value.trim() + '"'
+                      : 'Showing ' + visible + ' of ' + matched.length + ' items matching "' + input.value.trim() + '"';
                   } else if (activeFilter === 'all') {
-                    count.textContent = 'Showing all ' + total + ' items';
+                    count.textContent = visible === total
+                      ? 'Showing all ' + total + ' items'
+                      : 'Showing ' + visible + ' of ' + total + ' items';
                   } else {
-                    count.textContent = 'Showing ' + shown + ' ' + labels[activeFilter] + ' items';
+                    count.textContent = visible === matched.length
+                      ? 'Showing ' + matched.length + ' ' + labels[activeFilter] + ' items'
+                      : 'Showing ' + visible + ' of ' + matched.length + ' ' + labels[activeFilter] + ' items';
                   }
-                  if (empty) empty.hidden = shown !== 0;
-                  win.scrollTop = 0;
+                  if (empty) empty.hidden = matched.length !== 0;
+                  if (moreBtn) moreBtn.hidden = visible >= matched.length;
+                }
+                function setFilter(f) {
+                  activeFilter = f;
+                  shown = PAGE_SIZE;
+                  btns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-filter') === f ? 'true' : 'false'); });
+                  applyFilters();
                 }
                 btns.forEach(function (btn) {
-                  btn.addEventListener('click', function () {
-                    activeFilter = btn.getAttribute('data-filter');
-                    btns.forEach(function (b) { b.setAttribute('aria-pressed', b === btn ? 'true' : 'false'); });
-                    applyFilters();
+                  btn.addEventListener('click', function () { setFilter(btn.getAttribute('data-filter')); });
+                });
+                if (input) input.addEventListener('input', function () { shown = PAGE_SIZE; applyFilters(); });
+                if (moreBtn) moreBtn.addEventListener('click', function () { shown += PAGE_SIZE; applyFilters(); });
+                // Remember where the visitor was: tapping a card saves the
+                // card, the filters, and how many were showing, so coming
+                // back from the item lands on the card they opened.
+                cards.forEach(function (card) {
+                  card.addEventListener('click', function () {
+                    try {
+                      sessionStorage.setItem('tf-shop-return', JSON.stringify({
+                        slug: card.getAttribute('data-slug'),
+                        y: window.scrollY,
+                        filter: activeFilter,
+                        q: input ? input.value : '',
+                        shown: shown
+                      }));
+                    } catch (e) {}
                   });
                 });
-                if (input) input.addEventListener('input', applyFilters);
+                // Restore a return from an item page.
+                var saved = null;
+                try { saved = JSON.parse(sessionStorage.getItem('tf-shop-return') || 'null'); } catch (e) {}
+                if (saved && document.referrer.indexOf('/shop/') !== -1) {
+                  sessionStorage.removeItem('tf-shop-return');
+                  if (saved.filter && labels[saved.filter]) activeFilter = saved.filter;
+                  if (saved.q && input) input.value = saved.q;
+                  if (saved.shown) shown = saved.shown;
+                  btns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-filter') === activeFilter ? 'true' : 'false'); });
+                  applyFilters();
+                  var target = saved.slug ? grid.querySelector('[data-slug="' + saved.slug + '"]') : null;
+                  if (target) target.scrollIntoView({ block: 'center' });
+                  else window.scrollTo(0, saved.y || 0);
+                } else {
+                  btns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-filter') === activeFilter ? 'true' : 'false'); });
+                  applyFilters();
+                }
               })();
 </script>
         </>

@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import archiveIntro from '../content-fragments/archive-intro.html?raw';
 import { getCollection, render } from 'astro:content';
 
 // The Vault: past finds.
@@ -14,9 +15,10 @@ const rendered = await Promise.all(
 );
 ---
 
-<BaseLayout title="The Vault — Past Finds" current="archive">
+<BaseLayout title="Past Finds" current="archive">
   <div class="wrap">
-    <h1>The Vault</h1>
+    <Fragment set:html={archiveIntro} />
+    <h2>The Vault</h2>
     <p>
       Past finds, how they were identified, and what they sold for when
       there&rsquo;s a sale on record.
@@ -30,7 +32,6 @@ const rendered = await Promise.all(
       aria-label="Search the Vault"
     />
 
-    <div class="shop-window">
     <div class="grid-2" id="vault-grid">
       {rendered.map(({ entry: v, Content }) => (
         <article
@@ -65,7 +66,7 @@ const rendered = await Promise.all(
         </article>
       ))}
     </div>
-    </div>
+
     <p class="no-results" id="no-results" hidden>Nothing in the Vault matches that search.</p>
 
     <section class="offer-box" aria-label="Free value check">

@@ -1,16 +1,13 @@
 ---
 import '../styles/global.css';
-import { getCollection } from 'astro:content';
 
 interface Props {
   title: string;
   description?: string;
-  current?: 'shop' | 'sell' | 'archive' | 'guides' | 'home';
+  current?: 'shop' | 'sell' | 'archive' | 'guides' | 'home' | 'old-store-stock' | 'sales-calendar';
 }
 
 const { title, description = 'Old-school finds. Fresh flips. — Santa Cruz, CA', current } = Astro.props;
-const guides = await getCollection('guides');
-const guideCount = guides.length;
 ---
 
 <!doctype html>
@@ -35,12 +32,14 @@ const guideCount = guides.length;
           <img src="/assets/thrifty-flippaz-logo.jpg" alt="Thrifty Flippaz logo" width="44" height="44" />
           <span class="brand-name">Thrifty Flippaz<small>Santa Cruz, CA</small></span>
         </a>
-        <nav class="main-nav" aria-label="Main">
-          <a href="/shop" class={current === 'shop' ? 'active' : ''}>Shop</a>
-          <a href="/sell" class={current === 'sell' ? 'active' : ''}>Sell to Us</a>
-          <a href="/archive" class={current === 'archive' ? 'active' : ''}>The Vault</a>
-          <a href="/guides" class={current === 'guides' ? 'active' : ''}>Guides</a>
-          <a href="/old-store-stock" class={current === 'old-store-stock' ? 'active' : ''}>Old Store Stock</a>
+        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
+        <nav class="main-nav" id="main-nav" aria-label="Main">
+          <a href="/shop" class={current === 'shop' ? 'active' : undefined} aria-current={current === 'shop' ? 'page' : undefined}>Shop</a>
+          <a href="/sell" class={current === 'sell' ? 'active' : undefined} aria-current={current === 'sell' ? 'page' : undefined}>Sell to Us</a>
+          <a href="/archive" class={current === 'archive' ? 'active' : undefined} aria-current={current === 'archive' ? 'page' : undefined}>Past Finds</a>
+          <a href="/sales-calendar" class={current === 'sales-calendar' ? 'active' : undefined} aria-current={current === 'sales-calendar' ? 'page' : undefined}>Local Sales</a>
+          <a href="/guides" class={current === 'guides' ? 'active' : undefined} aria-current={current === 'guides' ? 'page' : undefined}>Guides</a>
+          <a href="/old-store-stock" class={current === 'old-store-stock' ? 'active' : undefined} aria-current={current === 'old-store-stock' ? 'page' : undefined}>Old Store Stock</a>
         </nav>
         <a href="/sell#quick-check" class="header-cta">Text a Photo</a>
       </div>
@@ -61,15 +60,60 @@ const guideCount = guides.length;
           <a href="https://m.me/thewaytogetaholdofme">Messenger</a>
           <a href="mailto:thriftyflippaz@gmail.com">thriftyflippaz@gmail.com</a>
           <a href="https://www.ebay.com/usr/thriftyflippaz">eBay shop</a>
+          <a href="https://www.instagram.com/thriftyflippaz/">Instagram</a>
         </p>
         <p>Free local pickup at People's Coffee, 17th &amp; Brommer, Santa Cruz.</p>
       </div>
     </footer>
 
-    <nav class="bottom-bar" aria-label="Contact">
-      <a href="sms:+17075603071">Text / Call</a>
-      <a href="https://m.me/thewaytogetaholdofme">Messenger</a>
-      <a href="mailto:thriftyflippaz@gmail.com">Email</a>
-    </nav>
+    <button class="contact-fab" id="contact-fab" type="button" aria-haspopup="dialog">Contact</button>
+      <dialog class="contact-sheet" id="contact-sheet" aria-label="Contact Thrifty Flippaz">
+      <p class="sheet-title">Get in touch</p>
+      <a class="btn" href="sms:+17075603071">Text a photo</a>
+      <a class="btn btn-secondary" href="tel:+17075603071">Call</a>
+      <a class="btn btn-secondary" href="https://m.me/thewaytogetaholdofme">Messenger</a>
+      <a class="btn btn-secondary" href="mailto:thriftyflippaz@gmail.com">Email</a>
+      <button class="sheet-close" id="contact-close" type="button">Close</button>
+      </dialog>
+    <script is:inline>
+      (function () {
+        var menuBtn = document.querySelector('.menu-btn');
+        var nav = document.getElementById('main-nav');
+        if (menuBtn && nav) {
+          menuBtn.addEventListener('click', function () {
+            var open = nav.classList.toggle('open');
+            menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+          });
+          nav.querySelectorAll('a').forEach(function (a) {
+            a.addEventListener('click', function () {
+              nav.classList.remove('open');
+              menuBtn.setAttribute('aria-expanded', 'false');
+            });
+          });
+        }
+        var fab = document.getElementById('contact-fab');
+        var sheet = document.getElementById('contact-sheet');
+        var closeBtn = document.getElementById('contact-close');
+        if (fab && sheet) {
+          fab.addEventListener('click', function () { sheet.showModal(); });
+          if (closeBtn) closeBtn.addEventListener('click', function () { sheet.close(); });
+          sheet.addEventListener('click', function (e) {
+            if (e.target === sheet) sheet.close();
+          });
+          var hideTargets = [document.querySelector('.site-footer'), document.getElementById('sell-to-us')].filter(Boolean);
+          if ('IntersectionObserver' in window && hideTargets.length) {
+            var visible = new Set();
+            var observer = new IntersectionObserver(function (entries) {
+              entries.forEach(function (en) {
+                if (en.isIntersecting) visible.add(en.target);
+                else visible.delete(en.target);
+              });
+              fab.classList.toggle('is-hidden', visible.size > 0);
+            });
+            hideTargets.forEach(function (t) { observer.observe(t); });
+          }
+        }
+      })();
+    </script>
   </body>
 </html>

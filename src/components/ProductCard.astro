@@ -1,0 +1,24 @@
+---
+import type { CollectionEntry } from 'astro:content';
+
+interface Props {
+  product: CollectionEntry<'products'>;
+  showChannel?: boolean;
+}
+const { product, showChannel = false } = Astro.props;
+const { data } = product;
+const channel = data.marketplaceUrl
+  ? data.ebayUrl ? 'Marketplace · eBay · cheapest local' : 'Marketplace · cheapest local'
+  : 'eBay';
+---
+<a class="product-card" data-category={data.category} data-slug={data.slug} href={`/shop/${data.slug}`}>
+  <div class="thumb">
+    {data.image ? <img src={data.image} alt={data.title} loading="lazy" /> : <span>Photo coming soon</span>}
+  </div>
+  <div class="body">
+    <h3>{data.title}</h3>
+    <p class="price">${data.price}</p>
+    <p class="meta">{data.maker} · {data.era}</p>
+    {showChannel && <p class="channel">{channel}</p>}
+  </div>
+</a>

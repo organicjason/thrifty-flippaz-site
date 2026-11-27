@@ -1,0 +1,7 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import body from '../../content-fragments/cameras.html?raw';
+---
+<BaseLayout title={'Vintage Cameras and Film — Past Finds'} current="archive">
+  <Fragment set:html={body} />
+</BaseLayout>

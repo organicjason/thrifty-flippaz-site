@@ -1,0 +1,7 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import body from '../../content-fragments/curiosities.html?raw';
+---
+<BaseLayout title={'Clocks, Tools, and Curiosities — Past Finds'} current="archive">
+  <Fragment set:html={body} />
+</BaseLayout>

@@ -1,0 +1,8 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import body from '../content-fragments/sales-calendar.html?raw';
+---
+<BaseLayout title={'Sales Calendar'} current="sales-calendar" description="Upcoming estate sales, yard sales, and garage sales around Santa Cruz.">
+  <Fragment set:html={body} />
+</BaseLayout>
+<script is:inline type="module">const d=Array.from(document.querySelectorAll(".cal-day")),c=Array.from(document.querySelectorAll(".cal-filters button")),i=Array.from(document.querySelectorAll(".cal-card")),u=document.getElementById("cal-no-results"),f=document.getElementById("cal-reset"),y=document.getElementById("cal-show-all");let s=null,a="all";function l(){let e=0;for(const t of i){const n=a==="all"||(a==="confirmed"?t.dataset.status==="confirmed":t.dataset.type===a),r=!s||(t.dataset.days||"").split(",").includes(s),o=n&&r;t.hidden=!o,o&&e++}u.hidden=e!==0,f.hidden=!s;for(const t of d)t.setAttribute("aria-pressed",t.dataset.date===s?"true":"false"),t.classList.toggle("is-selected",t.dataset.date===s)}for(const e of d)e.addEventListener("click",()=>{s=e.dataset.date===s?null:e.dataset.date,l()});for(const e of c)e.addEventListener("click",()=>{a=e.dataset.filter;for(const t of c)t.setAttribute("aria-pressed",t===e?"true":"false");l()});y.addEventListener("click",()=>{s=null,l()});</script>
