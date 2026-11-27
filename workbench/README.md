@@ -11,6 +11,8 @@ Baseline • 2026-11-26 • documentation review branch
 3. Answer an information request from evidence. For an action request, execute the next authorized action, verify it, and repeat while the outcome is open. Keep updates short enough for Jason to steer. Preserve approval boundaries for publishing, spending and account permissions.
 4. Save material evidence and the resume point on the matched record. If access fails, give the exact missing connection and continue any independent work.
 
+For research or recurring work, apply the [research and action completion test](https://github.com/organicjason/thrifty-flippaz-site/issues/6#research-and-action-completion-test) before selecting evidence and before ending a run. Carry forward prior findings, pursue the uncertainty that changes the decision, and verify what the result unlocks.
+
 **Current priority:** capture one purchase once, fill every supported listing field across eligible channels, then reuse the same factual record for sales, research, discovery and media. Historical acquisitions can enter directly at archive research.
 
 **Progress today:** GitHub private repository read and branch documentation writes verified. Listing standard documented. The sold workflow has a documented local test. An unattended end-to-end production run, credentials for each channel, and a fresh live-site audit still need evidence. Netlify's last supplied banner reported production deploys paused. 
