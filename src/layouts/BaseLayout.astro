@@ -32,7 +32,6 @@ const { title, description = 'Old-school finds. Fresh flips. — Santa Cruz, CA'
           <img src="/assets/thrifty-flippaz-logo.jpg" alt="Thrifty Flippaz logo" width="44" height="44" />
           <span class="brand-name">Thrifty Flippaz<small>Santa Cruz, CA</small></span>
         </a>
-        <button class="menu-btn" type="button" aria-expanded="false" aria-controls="main-nav">Menu</button>
         <nav class="main-nav" id="main-nav" aria-label="Main">
           <a href="/shop" class={current === 'shop' ? 'active' : undefined} aria-current={current === 'shop' ? 'page' : undefined}>Shop</a>
           <a href="/sell" class={current === 'sell' ? 'active' : undefined} aria-current={current === 'sell' ? 'page' : undefined}>Sell to Us</a>
@@ -76,20 +75,6 @@ const { title, description = 'Old-school finds. Fresh flips. — Santa Cruz, CA'
       </dialog>
     <script is:inline>
       (function () {
-        var menuBtn = document.querySelector('.menu-btn');
-        var nav = document.getElementById('main-nav');
-        if (menuBtn && nav) {
-          menuBtn.addEventListener('click', function () {
-            var open = nav.classList.toggle('open');
-            menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-          });
-          nav.querySelectorAll('a').forEach(function (a) {
-            a.addEventListener('click', function () {
-              nav.classList.remove('open');
-              menuBtn.setAttribute('aria-expanded', 'false');
-            });
-          });
-        }
         var fab = document.getElementById('contact-fab');
         var sheet = document.getElementById('contact-sheet');
         var closeBtn = document.getElementById('contact-close');
