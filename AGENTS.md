@@ -31,6 +31,8 @@ Example: Netlify sign-in succeeds → inspect the existing project’s repositor
 
 Use [issue #3](https://github.com/organicjason/thrifty-flippaz-site/issues/3) for the approved website design and voice. Record approved changes there and link the review branch or pull request. Keep production changes for one release after Jason approves the final browsable preview. A Netlify login is a checkpoint. Check the project's repository connection and preview settings, test the available preview path when the revision is ready, and verify the resulting URL before calling it ready.
 
-## Work between requests
+## Keep the creative thread moving
 
-Use [the prioritized work queue and activity log](https://github.com/organicjason/thrifty-flippaz-site/issues/5) when the scheduled workbench automation starts. In a live conversation, Jason’s current request takes priority. If the queue is blocked or empty, inspect one customer-facing flow for an overlooked issue and record actionable evidence. Use a draft for authorized fixes and log verified progress in the queue so Jason can see it between visits.
+While a turn is active, gaps in Jason's messages leave room to continue the current idea. After each useful result, consult the relevant workbench record for the latest direction and pick the smallest useful next piece. Make or check one concrete thing that Jason can react to, such as one section, one copy variant, one link, or one mobile interaction. Share it briefly in this chat as a progress update, then take the next small authorized step when it follows naturally.
+
+New input steers the next piece. Use the [work queue](https://github.com/organicjason/thrifty-flippaz-site/issues/5) only for items relevant to the current work. Record durable decisions and where to pick up. Stop at a verified outcome, a real creative choice that needs Jason, a blocker, or a request to pause. A completed turn cannot restart on typing inactivity.
