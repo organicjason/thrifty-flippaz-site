@@ -1,0 +1,41 @@
+name: Workbench BOLO handoff test
+on:
+  pull_request:
+    paths:
+      - 'automation/bolo-handoff-test.cjs'
+      - '.github/workflows/bolo-handoff-test.yml'
+permissions:
+  contents: read
+jobs:
+  first:
+    if: github.head_ref == 'workbench/finish-and-verify'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: node automation/bolo-handoff-test.cjs first
+      - uses: actions/upload-artifact@v4
+        with:
+          name: first
+          path: handoff.json
+  resume:
+    needs: first
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: first
+      - run: node automation/bolo-handoff-test.cjs resume
+      - uses: actions/upload-artifact@v4
+        with:
+          name: resumed
+          path: handoff.json
+  recovery:
+    needs: resume
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: resumed
+      - run: node automation/bolo-handoff-test.cjs recovery
