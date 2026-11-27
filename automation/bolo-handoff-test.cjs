@@ -21,6 +21,13 @@ async function main() {
   const saved = fs.existsSync(path) ? JSON.parse(fs.readFileSync(path)) : { attempts: [], log: [] };
   assert.equal(saved.log.length, index);
   const actions = index === 2 ? Object.keys(observations) : ['listing', 'sold'];
+  if (phase === 'recovery' && process.env.CHECK_LIVE === '1') {
+    // A crawler denial or timeout gives no basis for claiming that a sale ended.
+    const fresh = await fetch(ad, { signal: AbortSignal.timeout(20000) })
+      .then(response => ({ http: response.status }))
+      .catch(error => ({ error: error.name }));
+    observations.availability = { url: ad, ...fresh, checked: new Date().toISOString() };
+  }
   let selected;
   const result = await runWorkbenchTask({
     attempted: saved.attempts, checks: ['disposition'], limit: 1,
@@ -29,7 +36,11 @@ async function main() {
     step: async ({ nextAction }) => {
       selected = nextAction;
       const data = observations[selected];
-      if (data.http === 410) saved.decision = 'Exclude from public feed. Listing is gone.';
+      if (selected === 'availability') {
+        saved.decision = [404, 410].includes(data.http)
+          ? 'Exclude from public feed. Listing is gone.'
+          : 'Hold from public feed. Current offer and positive net are unverified.';
+      }
       saved.log.push({ time: new Date().toISOString(), pid: process.pid, action: selected, data });
     }
   });
