@@ -65,10 +65,10 @@ const available = effectiveStatus(product) === 'available';
       <Content />
     </div>
 
-    <div class="pickup-badge">
+    {available && <div class="pickup-badge">
       <span>📍</span>
       <span><strong>Free Santa Cruz local pickup</strong> at People's Coffee, 17th &amp; Brommer. Meet in daylight, cash or arranged payment.</span>
-    </div>
+    </div>}
 
     {available ? (
       <OfferBox />
