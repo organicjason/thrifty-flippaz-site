@@ -12,6 +12,16 @@ def env(*names):
 
 app = env("EBAY_CLIENT_ID")
 cert = env("EBAY_CLIENT_SECRET")
+# Fall back to any eBay-looking secret names (EBAY_*, EPAPI_*, ...), matched by role.
+allsec = json.loads(os.environ.get("ALL") or "{}")
+def pick(words, avoid=()):
+    for k, v in allsec.items():
+        K = k.upper()
+        if ("EBAY" in K or "EPAPI" in K or "EPN" in K) and any(w in K for w in words) and not any(a in K for a in avoid) and v:
+            return v.strip()
+    return ""
+app = app or pick(("CLIENT_ID", "APP_ID", "APPID", "CLIENTID", "APP"), ("SECRET", "CERT", "DEV", "TOKEN"))
+cert = cert or pick(("CLIENT_SECRET", "CERT", "SECRET"), ("TOKEN",))
 if not app or not cert:
     print("Missing eBay client id/secret in environment"); sys.exit(1)
 
