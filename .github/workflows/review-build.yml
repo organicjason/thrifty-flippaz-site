@@ -155,6 +155,27 @@ jobs:
               expect(visible_cards).to_have_count(initial)
               expect(page.locator("#shop-empty")).to_be_hidden()
               print(f"Mobile shop category/search/reset passed; restored {initial} cards")
+              # Exercise a later card in a real category large enough to paginate.
+              cards = page.locator("#shop-grid .product-card")
+              category = next(
+                  name for name in ("stickers", "coins", "clothes", "antiques")
+                  if cards.locator("xpath=self::*[@data-category='" + name + "']").count() > initial
+              )
+              category_button = page.locator(f'[data-filter="{category}"]')
+              category_button.tap()
+              expect(visible_cards).to_have_count(initial)
+              page.get_by_role("button", name="Show more", exact=True).tap()
+              depth = visible_cards.count()
+              assert depth > initial
+              later = visible_cards.nth(initial)
+              slug = later.get_attribute("data-slug")
+              later.tap()
+              page.wait_for_url(f"**/shop/{slug}/")
+              page.get_by_role("link", name="← Back to Shop", exact=True).tap()
+              expect(category_button).to_have_attribute("aria-pressed", "true")
+              expect(visible_cards).to_have_count(depth)
+              expect(page.locator(f'#shop-grid [data-slug="{slug}"]')).to_be_in_viewport()
+              print(f"Shop return verified: {category}, {depth} cards, restored {slug}")
               browser.close()
           PY
       - uses: actions/upload-artifact@v4
