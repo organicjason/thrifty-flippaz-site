@@ -15,9 +15,16 @@ jobs:
           EBAY_CLIENT_ID: ${{ secrets.EBAYCLIENTID }}
           EBAY_CLIENT_SECRET: ${{ secrets.CLIENTSECRET }}
         run: python3 scripts/ebay_pull.py
+      - name: Audit
+        run: python3 scripts/listing_audit.py
+      - name: DeepSeek text cleanup (review queue)
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEKAPI || secrets.SEEKAPI }}
+          REWRITE_LIMIT: '5'
+        run: python3 scripts/deepseek_rewrite.py
       - name: Commit results
         if: always()
         run: |
           git config user.name "tf-bot"; git config user.email "tf-bot@users.noreply.github.com"
-          git add data/ebay/*.json data/ebay/photos || true
+          git add data/ebay/*.json data/ebay/*.csv data/ebay/*.md || true
           git diff --cached --quiet || (git commit -m "eBay pull results [skip ci]" && git push)
