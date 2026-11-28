@@ -11,7 +11,7 @@ shipping: 7.93
 maker: "Eater"
 era: "1970s punk"
 keyMarks: "Eater; Get Your Yo Yo's Out; white vinyl; 7 inch EP; orange sleeve; colored vinyl; limited edition"
-condition: "Used"
+condition: "Glossy vinyl, no deep scratches; sleeve has light water spots and soft corners"
 soldCompRange: ""
 included: "The 7 inch EP as pictured"
 listingUrl: "https://www.ebay.com/itm/257808471228"
@@ -23,4 +23,4 @@ Eater were one of the first wave of British punk bands, teenagers when they cut 
 
 ## Condition
 
-Used. The listing gives no damage notes beyond honest wear. What you see is what ships.
+The Label TLR 007 (1978), recorded at Dingwalls, with a 'Limited Edition' sticker on the front. The white vinyl looks glossy, with no deep scratches visible. The sleeve has light water-spot rings on the back, softly bent corners and a small mark near the bottom edge. It is stored in an outer plastic sleeve. Not play-graded.

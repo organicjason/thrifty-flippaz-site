@@ -10,7 +10,7 @@ shipping: 8.26
 maker: "Elizabeth Taylor"
 era: "Contemporary"
 keyMarks: "Elizabeth Taylor Passion; eau de toilette spray; women's; 2.5 fl oz; boxed; new with box"
-condition: "New with box"
+condition: "Sealed in factory cellophane, box undented"
 soldCompRange: ""
 included: "The perfume spray, boxed"
 listingUrl: "https://www.ebay.com/itm/257814114983"
@@ -22,4 +22,4 @@ Passion is one of Elizabeth Taylor's classic fragrances, and this is the full-si
 
 ## Condition
 
-New with box — brand new, in its box. What you see is what ships.
+Box is still in its clear factory cellophane, which is intact, with no visible dents.
