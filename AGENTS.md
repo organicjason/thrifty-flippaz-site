@@ -1,0 +1,58 @@
+# Rules for any agent working on Thrifty Flippaz
+
+The one rulebook for every agent (Claude, ChatGPT, Codex, anything else).
+These rules bind agents only. **Jay is never blocked by them**: he can change
+anything, anywhere, any time, and agents adapt to what he did.
+
+## 1. One source for the live site
+
+- **`production/cloudflare` is the website.** Every merge into it publishes
+  to thriftyflippaz.com and www.thriftyflippaz.com automatically
+  (`.github/workflows/cloudflare-pages.yml`).
+- **`main` is a mirror** of `production/cloudflare`. Never commit site changes
+  to `main` and never open site PRs against it.
+- **Never start a second edition** of the site on another branch, folder or
+  host. If something you need is missing from `production/cloudflare`, add it
+  there.
+
+## 2. One agent edits the site at a time
+
+- Before changing anything under `src/`, `public/`, `astro.config.*`,
+  `package*.json` or `.github/workflows/`, list the open PRs into
+  `production/cloudflare`. If another agent has one open, **build on top of
+  it or wait**. Do not open a competing PR.
+- All site changes go through a PR into `production/cloudflare`.
+- **Publishing is automatic (Jay's choice, 2026-11-27).** When the PR's
+  "Site check" passes and your 1280px/390px screenshots look right, merge it
+  yourself. Then tell Jay what went live, with the link. If he says "undo",
+  revert the merge commit with a new PR and merge that.
+
+## 3. After every merge (do this yourself, every time)
+
+1. Wait for the "Deploy Cloudflare Pages production" run to pass.
+2. Check that `https://www.thriftyflippaz.com/hosting-revision.txt` shows the
+   merged commit.
+3. Bring `main` back in line with a merge commit whose files equal
+   `production/cloudflare`. Never force-push.
+
+## 4. Design rules (stop drift)
+
+- The whole look lives in **`src/styles/tf.css`**. Use its classes; do not add
+  colours, fonts or one-off styles in pages.
+- Palette: green `#0B3D24`, cream `#FFF6E0`, paper `#F6EBCD`, gold `#FFC72C`,
+  rust `#C85A32`, brown `#8A5A12`. Type: Plus Jakarta Sans, JetBrains Mono.
+  Spacing in Fibonacci steps (3 5 8 13 21 34 55 89); splits near 1:1.618.
+- **The banner is locked** (`src/components/SiteHeader.astro`). Do not
+  restyle it.
+- Home picks (find of the week, gallery photo): `src/data/home.json`.
+  Radio stations: `src/data/radio.json`. Shop order: `src/data/shop-order.json`.
+- Prices, names and sold status always come from `src/content/products/` and
+  `src/data/sold-overrides.json`, through `src/lib/shop.ts`. Never hard-code them.
+- Check every visual change at 1280px and 390px wide before opening the PR,
+  and attach the screenshots.
+
+## 5. Content rules (unchanged)
+
+No invented prices, comps or testimonials. No stock or invented images.
+Contact details are canonical: text/call 707-560-3071, Messenger
+m.me/thewaytogetaholdofme, thriftyflippaz@gmail.com.

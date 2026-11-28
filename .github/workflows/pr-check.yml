@@ -1,0 +1,30 @@
+name: Site check
+
+# Runs on every proposed site change. Agents publish (merge) only when this passes.
+on:
+  pull_request:
+    branches: [production/cloudflare]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Key pages exist
+        run: |
+          for page in index.html shop/index.html sell/index.html sales-calendar/index.html archive/index.html guides/index.html studio/index.html 404.html; do
+            test -s "dist/$page" || { echo "::error::missing dist/$page"; exit 1; }
+          done
+          grep -q 'tf-banner' dist/index.html || { echo "::error::banner missing from home"; exit 1; }
+          grep -q 'tf-radio' dist/index.html || { echo "::error::radio missing from home"; exit 1; }
+          echo "Site check passed."
