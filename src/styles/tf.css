@@ -457,3 +457,7 @@ main > .wrap a:not([class]), main > .wrap-narrow a:not([class]) { color: var(--t
   .offer-actions .btn { flex: 1 1 100%; }
   .offer-box, .snippet-box, .sell-close { padding: 26px 21px !important; margin: 44px 0 !important; }
 }
+
+/* item page: ask + share row */
+.tf-item__share { display: flex; gap: 21px; align-items: center; margin-top: 13px; }
+.tf-item__share a, .tf-share { font: inherit; font-weight: 800; font-size: 15px; color: var(--tf-green); background: none; border: 0; padding: 0; cursor: pointer; text-decoration: underline; text-decoration-color: var(--tf-gold); text-decoration-thickness: 3px; text-underline-offset: 4px; }
