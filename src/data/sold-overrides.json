@@ -6,6 +6,12 @@
       "source": "local",
       "qty": 1,
       "note": "Sold at People's Coffee Nov 21, 2026 to Nathan Podshadley, $85 (Marketplace)"
+    },
+    "257839328502": {
+      "soldAt": "2026-11-27",
+      "source": "manual",
+      "qty": 1,
+      "note": "Kantex Leathers suede trucker jacket sold on eBay Nov 27, 2026; reported by Jay (sold sync missed it)"
     }
   },
   "version": 1
