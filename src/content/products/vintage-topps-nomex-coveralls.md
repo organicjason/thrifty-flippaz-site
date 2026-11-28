@@ -9,7 +9,7 @@ ebayUrl: "https://www.ebay.com/itm/257821135904"
 maker: "Topps"
 era: "Vintage"
 keyMarks: "Topps Nomex coveralls; Richmond Fire Department; navy; USA-made; firefighter jumpsuit"
-condition: "Pre-owned"
+condition: "Clean, with no stains, holes or fraying; patch fully stitched"
 soldCompRange: ""
 included: "The coveralls"
 listingUrl: "https://www.ebay.com/itm/257821135904"
@@ -21,4 +21,4 @@ Service coveralls carry their history in the wear — these did the job they wer
 
 ## Condition
 
-Pre-owned — previously used or worn. These are service coveralls, so expect the wear that comes with the job. What you see in the photo is what ships.
+Worn on a model about 5 ft 5 in. Looks clean, with no visible stains, holes or fraying. The Richmond Fire Dept. shoulder patch is intact and fully stitched.

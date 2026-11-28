@@ -10,7 +10,7 @@ shipping: 11.02
 maker: "Marcus Hamilton; Ron Ferdinand"
 era: "Vintage"
 keyMarks: "Dennis the Menace; original sketches; hard signed; inscribed; Marcus Hamilton; Ron Ferdinand; includes letter"
-condition: "Used"
+condition: "Clean: no creases, tears or stains on the sketches or letter"
 soldCompRange: ""
 included: "The signed Dennis the Menace sketches and letter as pictured"
 listingUrl: "https://www.ebay.com/itm/257814265523"
@@ -22,4 +22,4 @@ Dennis, drawn by the hands that drew him, signed for real. Original drawings wit
 
 ## Condition
 
-Used, as a vintage paper lot. The listing gives no damage notes beyond honest wear. What you see is what ships.
+Both sketches and the Hamilton letter look clean, with no visible creases, tears or stains. Kept in clear sleeves with a mailing envelope.

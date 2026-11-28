@@ -10,7 +10,7 @@ shipping: 32.20
 maker: "Hazel Atlas"
 era: "Vintage"
 keyMarks: "Hazel Atlas; glass butter churn; 4 quart; hand crank; metal top; clear glass; 12.875 in tall; square"
-condition: "Used"
+condition: "Glass clear with no chips; cast-iron top has age patina"
 soldCompRange: ""
 included: "The butter churn as pictured"
 listingUrl: "https://www.ebay.com/itm/257815579767"
@@ -22,4 +22,4 @@ Hazel Atlas made the glass kitchenware that filled American kitchens for decades
 
 ## Condition
 
-Used — previously used. A vintage glass kitchen piece, so expect the wear that comes with age and use. What you see is what ships.
+The glass jar looks clear, with no visible chips or cracks. The cast-iron gear frame has an even age patina. The metal screw lid is dulled and oxidized. The wooden crank handle is intact with worn finish.

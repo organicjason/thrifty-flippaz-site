@@ -10,7 +10,7 @@ shipping: 8.55
 maker: "Pickard"
 era: "Late 20th century (1980s)"
 keyMarks: "Pickard; Great Seal of the United States; 1782–1982; porcelain; 9.25 in; collector plate"
-condition: "New"
+condition: "No chips or rim wear; in the original box with its certificate card"
 soldCompRange: ""
 included: "The Pickard Great Seal collector plate as pictured"
 listingUrl: "https://www.ebay.com/itm/257800505972"
@@ -22,4 +22,4 @@ Two hundred years of the seal, on a plate made to be kept. Pickard is the name c
 
 ## Condition
 
-New — brand-new, unused, undamaged, as the listing states. What you see is what ships.
+Plate looks clean, with no visible chips, cracks or rim wear, and the gold banding is bright. Comes in the original blue Pickard presentation box with the commemorative certificate card. Hand-numbered backstamp (limited edition).

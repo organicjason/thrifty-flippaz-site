@@ -10,7 +10,7 @@ shipping: 8.55
 maker: "Teissedre"
 era: "1991–1993"
 keyMarks: "Teissedre; storyteller figurines; signed; Southwestern pottery; lot of 3; 1991; 1993"
-condition: "Used"
+condition: "All three intact, with no chips; bases signed and dated"
 soldCompRange: ""
 included: "The lot of 3 storyteller figurines as pictured"
 listingUrl: "https://www.ebay.com/itm/257802175281"
@@ -22,4 +22,4 @@ Storytellers, the figures with the children gathered around, made by hand and si
 
 ## Condition
 
-Used, as a vintage pottery lot. The listing gives no damage notes beyond honest wear. What you see is what ships.
+All three figures look intact, with no visible chips or cracks and bright paint. Bases are signed and dated Teissedre ©91 and ©93, with 'Handcrafted in the U.S.A.' foil labels. One base has a numbered inventory sticker and old tape residue.
