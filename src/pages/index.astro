@@ -18,13 +18,23 @@ const featured = featuredSlugs.flatMap((slug) => {
 <BaseLayout title="Old-school finds. Fresh flips." current="home">
 <div class="wrap home-opening">
     <section class="collage" aria-label="Thrifty Flippaz">
-      <div class="collage-copy"><h1>Old-school finds. Fresh flips.</h1>
-      <p>Vintage goods, collectibles, and <a href="/old-store-stock">old store stock</a> in Santa Cruz.</p>
-      <a class="btn btn-light" href="/shop">Browse the shop</a></div>
+      <div class="collage-photos" aria-hidden="true">
+        <img src="/images/past-finds/6125-shop-display-with-street-signs.webp" alt="" />
+        <img src="/images/past-finds/6070-vintage-toy-and-train-spread.webp" alt="" />
+        <img src="/images/past-finds/6133-luggage-radio-and-eye-chart.webp" alt="" />
+      </div>
+      <div class="collage-wordmark">
+        <img src="/assets/thrifty-flippaz-logo.jpg" alt="Thrifty Flippaz" width="1254" height="1254" />
+      </div>
+      <div class="collage-copy">
+        <h1>Old-school finds. <br class="collage-title-break" />Fresh flips.</h1>
+        <p>Vintage goods, collectibles, and <a href="/old-store-stock">old store stock</a> in Santa Cruz.</p>
+        <a class="btn btn-light" href="/shop">Browse the shop</a>
+      </div>
     </section>
 
   </div>
-  <div class="wrap">
+  <div class="wrap home-sections">
   <section class="home-section buying-band" id="sell-to-us">
     <h2>If your grandparents had it, we probably want it.</h2>
     <p>We buy everything from antiques and collectibles to vintage clothes and modern designer fashion. From Grandpa’s old toolbox to Grandma’s jewelry box to the designer pieces in your own closet, we’re interested in single finds and whole collections.</p>
@@ -127,5 +137,141 @@ Today, Thrifty Flippaz is an independent resale shop based in Santa
 <style>
 .collage{padding:clamp(1rem,4vw,4rem);background-color:#234533;background-image:url('/images/past-finds/6133-luggage-radio-and-eye-chart.webp'),url('/images/past-finds/6070-toy-and-train-spread-wide.webp'),url('/images/past-finds/6125-street-signs-and-trunks-wide.webp');background-position:right center,center,left center;background-size:33.4% 100%,34% 100%,33.4% 100%;background-repeat:no-repeat;border-radius:.75rem}
 .collage-copy{width:min(100%,25rem);background:rgba(17,48,31,.9);padding:1.3rem;border-radius:.5rem;color:white}.collage-copy h1{color:white}.collage-copy p a{color:inherit}.buying-band .btn{margin-right:1rem}
-@media(max-width:640px){.collage{padding-top:7rem;background-size:auto 100%,auto 100%,auto 100%;background-position:right top,center,left}.collage-copy{max-width:18rem}}
+.collage-photos,
+.collage-wordmark,
+.collage-title-break {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .home-opening {
+    margin-top: -8px;
+  }
+
+  .collage {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    align-content: end;
+    min-height: clamp(23.5rem, 98vw, 26rem);
+    overflow: hidden;
+    padding: 14px;
+    background-image: none;
+  }
+
+  .collage-photos {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    display: grid;
+    grid-template-columns: 27% 33% 40%;
+  }
+
+  .collage-photos img {
+    width: 100%;
+    height: 100%;
+    min-width: 0;
+    min-height: 0;
+    object-fit: cover;
+  }
+
+  .collage-photos img:first-child { object-position: 59% center; }
+  .collage-photos img:nth-child(2) { object-position: 45% center; }
+  .collage-photos img:last-child { object-position: 49% top; }
+
+  .collage::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(0deg, rgb(7 31 21 / .68), transparent 73%);
+  }
+
+  /* Use the clipping from the approved standalone wordmark concept. */
+  .collage-wordmark {
+    position: absolute;
+    inset: 7% auto auto 7%;
+    display: block;
+    width: clamp(7.5rem, 35vw, 10rem);
+    aspect-ratio: 1.63;
+    overflow: hidden;
+    filter: drop-shadow(0 3px 8px rgb(3 24 15 / .55));
+  }
+
+  .collage-wordmark img {
+    position: absolute;
+    top: -87.4%;
+    left: -26.5%;
+    width: 153.2%;
+    max-width: none;
+    clip-path: polygon(18.2% 40%, 21% 37.3%, 26% 35%, 30% 35%, 33% 34.6%, 36% 35.5%, 38% 38%, 42% 38.5%, 47% 39.2%, 52% 38.9%, 54% 38.8%, 59% 38.5%, 63% 35.9%, 67% 37%, 70% 39.5%, 75% 39.8%, 78% 39.6%, 80.4% 41.5%, 81.8% 45%, 81.6% 49%, 80% 54.4%, 79% 60%, 81.1% 66.7%, 79.8% 71%, 75% 73%, 70% 73.5%, 65% 73.6%, 60% 74%, 55% 74.5%, 49% 75%, 43% 75%, 39% 76.1%, 35% 76%, 31% 74.8%, 26% 74.5%, 22% 72.8%, 19% 69%, 18% 64%, 18.8% 58.8%, 19% 54%, 18.4% 48%, 18% 44%);
+  }
+
+  .collage-title-break { display: initial; }
+
+  .collage-copy {
+    width: min(100%, 16.5rem);
+    padding: 14px 16px 16px;
+    background: rgb(10 42 29 / .87);
+    border: 1px solid rgb(255 245 220 / .2);
+    border-radius: 9px;
+  }
+
+  .collage-copy h1 {
+    margin-bottom: 7px;
+    font-size: clamp(1.43rem, 6vw, 1.9rem);
+    line-height: 1.08;
+  }
+
+  .collage-copy p {
+    margin-bottom: 11px;
+    font-size: .84rem;
+    line-height: 1.45;
+  }
+
+  .collage-copy p a { text-decoration: underline; }
+
+  .collage-copy .btn {
+    padding: 10px 13px;
+    min-height: 44px;
+    font-size: .87rem;
+  }
+
+  .home-sections .home-section {
+    margin-top: 24px;
+    padding-top: 19px;
+  }
+
+  .home-sections .home-section h2 {
+    font-size: clamp(1.24rem, 5vw, 1.45rem);
+    line-height: 1.18;
+  }
+
+  .home-sections .buying-band p,
+  .home-sections .local-row {
+    font-size: .91rem;
+    line-height: 1.55;
+  }
+
+  .buying-band .btn {
+    margin-right: 10px;
+    padding-inline: 14px;
+  }
+
+  .home-sections :global(.photo-panel) {
+    min-height: 140px;
+    margin-bottom: 12px;
+  }
+
+  .home-sections :global(.photo-panel-copy) { padding: 16px; }
+
+  .home-sections :global(.photo-panel-copy p) {
+    max-width: 32ch;
+    font-size: .88rem;
+  }
+
+  .home-sections .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .home-sections :global(.product-card .body) { padding: 9px 10px; }
+  .home-sections :global(.product-card h3) { font-size: .87rem; }
+}
 </style>
