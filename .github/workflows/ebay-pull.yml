@@ -10,15 +10,10 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: List secret names (names only, never values)
-        env:
-          ALL: ${{ toJSON(secrets) }}
-        run: echo "$ALL" | jq -r 'keys[]' | grep -v github_token
       - name: Pull listing details from eBay Browse API
         env:
-          ALL: ${{ toJSON(secrets) }}
-          EBAY_CLIENT_ID: ${{ secrets.EBAY_CLIENT_ID || secrets.EBAY_APP_ID || secrets.EBAY_APPID || secrets.EBAY_API_KEY || secrets.EBAY_CLIENTID }}
-          EBAY_CLIENT_SECRET: ${{ secrets.EBAY_CLIENT_SECRET || secrets.EBAY_CERT_ID || secrets.EBAY_CERTID || secrets.EBAY_API_SECRET || secrets.EBAY_SECRET }}
+          EBAY_CLIENT_ID: ${{ secrets.EBAYCLIENTID }}
+          EBAY_CLIENT_SECRET: ${{ secrets.CLIENTSECRET }}
         run: python3 scripts/ebay_pull.py
       - name: Commit results
         if: always()
