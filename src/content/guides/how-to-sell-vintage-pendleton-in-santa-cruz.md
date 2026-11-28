@@ -33,7 +33,7 @@ From The Vault — Past Finds
 
 ### A Pendleton piece I’ve found and sold
 
-* [1980s Pendleton virgin wool skirt](/archive) — listed $48 (Oct 2020)
+* [1980s Pendleton virgin wool skirt](/archive/#vault-pendleton-wool-skirt-80s) — listed $48 (Oct 2020)
 
 Found one like this? [**Text a photo of the label for a free value check →**](sms:+17075603071) · [Browse past finds →](/archive)
 
