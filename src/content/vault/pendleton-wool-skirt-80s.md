@@ -3,6 +3,7 @@ title: "1980s Pendleton virgin wool skirt"
 slug: "pendleton-wool-skirt-80s"
 image: "/assets/vault-pendleton-wool-skirt-80s.jpg"
 brand: "Pendleton"
+guideSlug: "how-to-sell-vintage-pendleton-in-santa-cruz"
 era: "1980s"
 price: 48
 dateListed: "2020-10-06"
