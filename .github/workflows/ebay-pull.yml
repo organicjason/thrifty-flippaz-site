@@ -15,8 +15,6 @@ jobs:
           EBAY_CLIENT_ID: ${{ secrets.EBAYCLIENTID }}
           EBAY_CLIENT_SECRET: ${{ secrets.CLIENTSECRET }}
         run: python3 scripts/ebay_pull.py
-      - name: Download listing photos for review
-        run: bash scripts/ebay_photos.sh
       - name: Commit results
         if: always()
         run: |

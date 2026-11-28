@@ -57,6 +57,7 @@ for i in ids:
         "estimatedAvailabilities": d.get("estimatedAvailabilities"),
         "itemEndDate": d.get("itemEndDate"),
         "shortDescription": d.get("shortDescription"),
+        "description": d.get("description"),
         "localizedAspects": d.get("localizedAspects"),
     }
     time.sleep(0.2)
