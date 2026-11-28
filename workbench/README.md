@@ -1,3 +1,5 @@
+> **OUTDATED, read #5 instead.** As of Nov 28, 2026 the live site is `production/cloudflare` on Cloudflare Pages and the rules are in [AGENTS.md](https://github.com/organicjason/thrifty-flippaz-site/blob/production/cloudflare/AGENTS.md). Start every turn at [issue #5](https://github.com/organicjason/thrifty-flippaz-site/issues/5). Nothing below overrides those.
+
 # Thrifty Flippaz workbench
 
 Baseline • 2026-11-26 • documentation review branch
