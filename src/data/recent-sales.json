@@ -1,11 +1,49 @@
 {
-  "_note": "Verified sales only (shown in Recently sold on the home page). Price = what it actually sold for; leave price out if unknown. Products marked sold in sold-overrides.json show up automatically even if not listed here.",
+  "_note": "Verified sales only (shown in Recently sold on the home page). Price = what it actually sold for; leave price out if unknown. Products marked sold in sold-overrides.json show up automatically even if not listed here. Every sale needs an image: use the item photo, or a styled illustration (public/assets/sold-*.jpg) when no photo exists; never leave a blank card.",
   "sales": [
-    { "title": "Vintage Kantex Leathers suede trucker jacket", "date": "2026-11-27", "where": "eBay", "image": "/assets/kantex-leathers-suede-trucker-jacket-front.jpg", "slug": "kantex-leathers-suede-trucker-jacket" },
-    { "title": "Signed Ute Mountain pottery vase + hand-carved jewelry box", "price": 85, "date": "2026-11-21", "where": "Marketplace", "image": "/assets/ute-mountain-pottery-vase-front.jpg", "slug": "ute-mountain-pottery-vase" },
-    { "title": "Melissa & Doug wooden piano", "price": 20, "date": "2026-11-21", "where": "Marketplace", "image": "/assets/sold-piano.jpg" },
-    { "title": "Renogy 100W solar panels, set of 4", "price": 90, "date": "2026-11-21", "where": "Marketplace" },
-    { "title": "Akai MPK Mini Play MK3 keyboard", "price": 50, "date": "2026-11-21", "where": "Marketplace" },
-    { "title": "California coin club medals, lot of 5", "price": 16, "date": "2026-11-16", "where": "eBay", "image": "/assets/california-coin-club-medals-front.jpg", "slug": "california-coin-club-medals-lot-5" }
+    {
+      "title": "Vintage Kantex Leathers suede trucker jacket",
+      "date": "2026-11-27",
+      "where": "eBay",
+      "image": "/assets/kantex-leathers-suede-trucker-jacket-front.jpg",
+      "slug": "kantex-leathers-suede-trucker-jacket"
+    },
+    {
+      "title": "Signed Ute Mountain pottery vase + hand-carved jewelry box",
+      "price": 85,
+      "date": "2026-11-21",
+      "where": "Marketplace",
+      "image": "/assets/ute-mountain-pottery-vase-front.jpg",
+      "slug": "ute-mountain-pottery-vase"
+    },
+    {
+      "title": "Melissa & Doug wooden piano",
+      "price": 20,
+      "date": "2026-11-21",
+      "where": "Marketplace",
+      "image": "/assets/sold-piano.jpg"
+    },
+    {
+      "title": "Renogy 100W solar panels, set of 4",
+      "price": 90,
+      "date": "2026-11-21",
+      "where": "Marketplace",
+      "image": "/assets/sold-renogy-solar-panels.jpg"
+    },
+    {
+      "title": "Akai MPK Mini Play MK3 keyboard",
+      "price": 50,
+      "date": "2026-11-21",
+      "where": "Marketplace",
+      "image": "/assets/sold-akai-mpk-mini-play.jpg"
+    },
+    {
+      "title": "California coin club medals, lot of 5",
+      "price": 16,
+      "date": "2026-11-16",
+      "where": "eBay",
+      "image": "/assets/california-coin-club-medals-front.jpg",
+      "slug": "california-coin-club-medals-lot-5"
+    }
   ]
 }
