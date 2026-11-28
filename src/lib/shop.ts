@@ -74,3 +74,20 @@ export async function recentlySold(limit = 6): Promise<Sale[]> {
 export function saleDate(iso: string): string {
   return new Date(iso + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }).toUpperCase();
 }
+
+/** Market read from real sold comps: range, median, and where our price sits. */
+export function compStats(d: { price: number; comps?: { price: number }[] }) {
+  const ps = (d.comps ?? []).map((c) => c.price).sort((a, b) => a - b);
+  if (!ps.length) return null;
+  const n = ps.length;
+  const median = n % 2 ? ps[(n - 1) / 2] : (ps[n / 2 - 1] + ps[n / 2]) / 2;
+  const low = ps[0];
+  const high = ps[n - 1];
+  let position: string;
+  if (d.price < low) position = 'under every recent sale';
+  else if (d.price > high) position = 'above recent sales';
+  else if (d.price < median * 0.9) position = 'below the market middle';
+  else if (d.price <= median * 1.1) position = 'right at the market middle';
+  else position = 'at the upper end of the market';
+  return { low, high, median, n, position };
+}

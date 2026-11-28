@@ -495,3 +495,28 @@ main > .wrap a:not([class]), main > .wrap-narrow a:not([class]) { color: var(--t
 .tf-comps__note { margin: 13px 0 0; font-weight: 800; color: var(--tf-green); font-size: 15px; }
 @media (max-width: 760px) { .tf-comps th:nth-child(3), .tf-comps td:nth-child(3) { display: none; } }
 .tf-comps td:first-child { white-space: nowrap; font-size: 13px; }
+
+/* market value panel */
+.tf-value { margin: 21px 0; background: var(--tf-green); color: var(--tf-paper); border-radius: 13px; padding: 21px; }
+.tf-value__row { display: grid; grid-template-columns: 1.618fr 1fr; gap: 13px; }
+.tf-value__row span { display: flex; flex-direction: column; gap: 3px; }
+.tf-value__row small { font-family: var(--font-mono); font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--tf-gold); font-weight: 700; }
+.tf-value__row b { font-size: 26px; font-weight: 800; line-height: 1.1; }
+.tf-value__row em { font-style: normal; font-size: 13px; opacity: .85; }
+.tf-value__why { margin: 13px 0 0; font-size: 15px; line-height: 1.5; }
+.tf-value__guide { list-style: none; margin: 13px 0 0; padding: 0; border-top: 1px solid rgba(255,255,255,.2); }
+.tf-value__guide li { display: flex; justify-content: space-between; gap: 13px; padding: 8px 0; border-bottom: 1px solid rgba(255,255,255,.12); font-size: 14px; }
+.tf-value__guide b { white-space: nowrap; color: var(--tf-gold); }
+.tf-value__cta { margin: 13px 0 0; font-weight: 800; color: var(--tf-gold); }
+.tf-comps__list { list-style: none; margin: 0; padding: 0; }
+.tf-comps__item { display: grid; grid-template-columns: 55px 1fr auto; gap: 13px; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(11,61,36,.12); text-decoration: none; color: var(--tf-green); }
+.tf-comps__thumb { width: 55px; height: 55px; border-radius: 8px; overflow: hidden; background: var(--tf-green); display: grid; place-items: center; }
+.tf-comps__thumb img { width: 100%; height: 100%; object-fit: cover; }
+.tf-comps__thumb span { font-family: var(--font-mono); font-size: 10px; font-weight: 700; color: var(--tf-gold); letter-spacing: .08em; text-transform: uppercase; }
+.tf-comps__txt { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.tf-comps__txt b { font-size: 14px; font-weight: 700; }
+.tf-comps__txt em { font-style: normal; font-size: 12px; color: var(--tf-brown); }
+.tf-comps__price { font-weight: 800; font-size: 16px; }
+.tf-card__mkt { display: block; font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; color: var(--tf-brown); margin-top: 2px; }
+.tf-comps__item--nothumb { grid-template-columns: 1fr auto; }
+.tf-value__ask { margin: 13px 0 0; font-size: 15px; font-weight: 700; color: var(--tf-gold); }

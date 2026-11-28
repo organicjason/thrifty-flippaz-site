@@ -13,6 +13,28 @@ maker: "Cliff Engle Ltd."
 era: "1980s"
 keyMarks: "Official NFL licensed, RN 01017, Made in USA"
 condition: "Good — light pilling, one tiny spot near collar, white stripes show a very light pink tint in spots (color bleed, common on these knits)"
+priceWhy: "Washington knits from Cliff Engle that sold lately went $25–$45, but those were plainer 90s Pro Line styles. The 80s striped crewneck — chest wordmark, gold-white-gold sleeve stripes, made in USA — sells like the Jets and Steelers versions, $79–$90. Ours is that 80s crewneck, so it sits with them, minus a little for the pilling and light stripe tint. Best offer is open."
+valueGuide:
+  - when: "80s Cliff Engle striped crewneck (any team)"
+    range: "$79–$90"
+  - when: "Washington Cliff Engle, plainer 90s styles"
+    range: "$25–$45"
+asking:
+  - title: "1980s Washington Redskins Cliff Engle sweater, never worn, XL"
+    price: 159.99
+    source: "eBay"
+    url: "https://www.ebay.com/itm/286765354737"
+    seen: "2026-11-28"
+  - title: "1980s Washington Redskins Cliff Engle coaches sweater, 2XL"
+    price: 99.99
+    source: "eBay"
+    url: "https://www.ebay.com/itm/336015066341"
+    seen: "2026-11-28"
+  - title: "Washington Redskins Cliff Engle sweater, red, M"
+    price: 90
+    source: "eBay"
+    url: "https://www.ebay.com/itm/205684743990"
+    seen: "2026-11-28"
 comps:
   - title: "Washington Redskins Pro Line sweater, Cliff Engle, deadstock, L"
     price: 45

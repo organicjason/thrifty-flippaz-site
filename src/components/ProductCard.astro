@@ -1,6 +1,6 @@
 ---
 import type { Product } from '../lib/shop';
-import { money, shortTitle } from '../lib/shop';
+import { money, shortTitle, compStats } from '../lib/shop';
 interface Props {
   product: Product;
   dark?: boolean;
@@ -9,6 +9,7 @@ interface Props {
 }
 const { product, dark = false, lazy = true } = Astro.props;
 const d = product.data;
+const cs = compStats(d);
 ---
 <a class:list={['tf-card', { 'tf-card--dark': dark }]} href={`/shop/${d.slug}`} data-category={d.category} data-search={`${d.title} ${d.maker} ${d.era} ${d.keyMarks}`.toLowerCase()}>
   <span class="tf-card__photo">
@@ -20,4 +21,5 @@ const d = product.data;
     <span class="tf-card__price">{money(d.price)}</span>
   </span>
   <span class="tf-card__era">{d.era}</span>
+  {cs && <span class="tf-card__mkt">Sells {money(Math.round(cs.low))}–{money(Math.round(cs.high))}</span>}
 </a>
