@@ -331,3 +331,6 @@ body { background: var(--tf-cream); }
   .tf-footer__legal { margin: 0 21px; padding: 21px 0 26px; }
 }
 @media (min-width: 761px) { .tf-footer { padding-bottom: 0; } }
+
+/* Contact bar: phones only. Desktop already has Text a photo in the banner and footer. */
+@media (min-width: 761px) { .bottom-bar { display: none !important; } }
