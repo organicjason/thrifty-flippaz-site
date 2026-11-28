@@ -11,7 +11,7 @@ maker: "NFL"
 era: "1995 (Super Bowl XXIX, 1994 season)"
 keyMarks: "Pair of medallions; San Francisco 49ers; Super Bowl XXIX; gold coin images; Super Slammers"
 condition: "Not specified — circulated"
-soldCompRange: "Asking $15 — priced at $15 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The pair as pictured"
 listingUrl: "https://www.ebay.com/itm/257830520096"
 image: "/assets/49ers-super-bowl-medallions-front.jpg"
@@ -23,7 +23,3 @@ Two medallions, one pair, from the 1994 season championship. Super Slammers, gol
 ## Condition
 
 Circulated, ungraded, and uncertified. The listing doesn't specify condition beyond that, so what you see in the photo is what ships.
-
-## What it's worth
-
-$15 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

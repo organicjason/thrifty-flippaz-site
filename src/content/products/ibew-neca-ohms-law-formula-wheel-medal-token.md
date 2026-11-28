@@ -12,7 +12,7 @@ maker: "IBEW; NECA"
 era: "Undated"
 keyMarks: "IBEW; NECA; Electrical Apprenticeship; Ohms Law Formula Wheel; bronze"
 condition: "Not specified — circulated"
-soldCompRange: "Asking $12.5 — priced at $12.5 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The medal token as pictured"
 listingUrl: "https://www.ebay.com/itm/257830520103"
 image: "/assets/ibew-neca-ohms-law-formula-wheel-medal-token-front.jpg"
@@ -24,7 +24,3 @@ Issued by the IBEW and NECA — the electrical workers' union and the contractor
 ## Condition
 
 Circulated, ungraded, and uncertified. The listing doesn't specify condition beyond that, so what you see in the photo is what ships.
-
-## What it's worth
-
-$12.50 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

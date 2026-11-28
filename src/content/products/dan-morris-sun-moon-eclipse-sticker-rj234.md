@@ -11,7 +11,7 @@ maker: "Ripple Junction"
 era: "Vintage"
 keyMarks: "Dan Morris; RJ234; sun and moon eclipse face; celestial; psychedelic art; vintage stock on original backing"
 condition: "New — vintage stock on original backing"
-soldCompRange: "Asking $9.99 — priced at $9.99 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The RJ234 sticker as pictured"
 listingUrl: "https://www.ebay.com/itm/257827804861"
 image: "/assets/dan-morris-sun-moon-eclipse-sticker-rj234-front.jpg"
@@ -23,7 +23,3 @@ Dan Morris's celestial faces are the heart of the Ripple Junction run, and the s
 ## Condition
 
 New — vintage stock on its original backing. What you see in the photo is what ships.
-
-## What it's worth
-
-$9.99 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

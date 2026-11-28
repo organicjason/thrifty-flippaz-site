@@ -11,7 +11,7 @@ maker: "MGM"
 era: "1960s"
 keyMarks: "MGM; How the West Was Won; 70mm; Man from UNCLE; Daktari; press kit"
 condition: "Condition not stated in the listing"
-soldCompRange: "Asking $45 — priced at $45 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The MGM press kit as pictured"
 listingUrl: "https://www.ebay.com/itm/257801964435"
 image: "/assets/mgm-press-kit-how-the-west-was-won-front.jpg"
@@ -23,7 +23,3 @@ The paper the studio sent out when the movie was the event, not the afterthought
 ## Condition
 
 The listing doesn't state a condition — judge it from the photos. What you see is what ships.
-
-## What it's worth
-
-Listed at $45 — that's the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

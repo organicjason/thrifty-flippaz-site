@@ -12,7 +12,7 @@ maker: "Mary Costa"
 era: "Vintage"
 keyMarks: "Signed by Mary Costa; 5 x 5 in color photo; Sleeping Beauty Aurora; personalized to Frank; original"
 condition: "Used"
-soldCompRange: "Asking $25.50 — priced at $25.50 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The signed 5x5 photo as pictured"
 listingUrl: "https://www.ebay.com/itm/257807117238"
 image: "/assets/mary-costa-signed-photo-front.jpg"
@@ -24,7 +24,3 @@ Costa was Aurora, and for Disney collectors her signature on a Sleeping Beauty i
 ## Condition
 
 Used. The listing gives no damage notes beyond honest wear. What you see is what ships.
-
-## What it's worth
-
-Listed at $25.50 — that's the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

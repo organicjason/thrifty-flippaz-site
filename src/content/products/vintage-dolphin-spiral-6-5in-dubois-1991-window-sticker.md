@@ -12,7 +12,7 @@ maker: "DuBois"
 era: "1991"
 keyMarks: "DuBois; 1991; dolphin spiral; 6.5in; blue and purple; white dolphin silhouettes"
 condition: "New — new old stock, unused, on original backing"
-soldCompRange: "Asking $8.99 — priced at $8.99 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The sticker as pictured"
 listingUrl: "https://www.ebay.com/itm/257827804812"
 image: "/assets/vintage-dolphin-spiral-6-5in-dubois-1991-window-sticker-front.jpg"
@@ -24,7 +24,3 @@ DuBois did a whole run of these window stickers — dragons, moons, suns, and se
 ## Condition
 
 New — new old stock, unused, on its original backing. What you see in the photo is what ships.
-
-## What it's worth
-
-$8.99 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

@@ -12,7 +12,7 @@ maker: "Assorted"
 era: "Vintage"
 keyMarks: "Gummed paper punch-out activity sheets; animal cutouts; paper toy; mixed lot"
 condition: "Used"
-soldCompRange: "Asking $25 — priced at $25 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The activity sheets as pictured"
 listingUrl: "https://www.ebay.com/itm/257807191670"
 image: "/assets/gummed-paper-punch-out-sheets-front.jpg"
@@ -24,7 +24,3 @@ Unpunched sheets are the ones that survived. Paper ephemera this fragile mostly 
 ## Condition
 
 Used. The listing gives no damage notes beyond honest wear. What you see is what ships.
-
-## What it's worth
-
-Listed at $25 — that's the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

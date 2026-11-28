@@ -12,7 +12,7 @@ maker: "DuBois"
 era: "Vintage"
 keyMarks: "DuBois; luna moth fairy; photo art; translucent wings; seated on textured brown step"
 condition: "New — new old stock, unused, on original backing"
-soldCompRange: "Asking $4.99 — priced at $4.99 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The sticker as pictured"
 listingUrl: "https://www.ebay.com/itm/257827804838"
 image: "/assets/vintage-luna-moth-fairy-photo-art-dubois-window-sticker-front.jpg"
@@ -24,7 +24,3 @@ This one is a photograph, not a drawing, which sets it apart from the rest of th
 ## Condition
 
 New — new old stock, unused, on its original backing. What you see in the photo is what ships.
-
-## What it's worth
-
-$4.99 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

@@ -11,7 +11,7 @@ maker: "Brooks"
 era: "Contemporary"
 keyMarks: "Brooks Regent; style code 110205-1D-662; men's 10.5; red velvet suede with gold; maroon, gold, black"
 condition: "Pre-owned — Good"
-soldCompRange: "Asking $34.95 — priced at $34.95 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The sneakers as pictured"
 listingUrl: "https://www.ebay.com/itm/257823642200"
 image: "/assets/brooks-regent-red-velvet-sneakers.jpg"
@@ -23,7 +23,3 @@ The red velvet suede is the whole point: a runner built to be noticed, with the 
 ## Condition
 
 Pre-owned, good — gently used, in good condition, with a few signs of wear as you'd expect. What you see in the photo is what ships.
-
-## What it's worth
-
-$34.95 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

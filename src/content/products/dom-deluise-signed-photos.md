@@ -12,7 +12,7 @@ maker: "Dom DeLuise"
 era: "Vintage"
 keyMarks: "Signed by Dom DeLuise; lot of 2 black-and-white photos; personalized to Peter and Derrick; original"
 condition: "Not specified"
-soldCompRange: "Asking $33.25 — priced at $33.25 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The 2 signed photos as pictured"
 listingUrl: "https://www.ebay.com/itm/257807244590"
 image: "/assets/dom-deluise-signed-photos-front.jpg"
@@ -24,7 +24,3 @@ Two original signed photographs, not reprints, each made out to someone by name.
 ## Condition
 
 The listing doesn't state a condition — judge it from the photos. What you see is what ships.
-
-## What it's worth
-
-Listed at $33.25 — that's the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

@@ -12,7 +12,7 @@ maker: "Debbie Reynolds"
 era: "Vintage"
 keyMarks: "Signed by Debbie Reynolds; gold-toned autograph book; embossed gold leaf pattern; Autographs text; one signature; original"
 condition: "Not specified"
-soldCompRange: "Asking $45 — priced at $45 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The autograph book as pictured"
 listingUrl: "https://www.ebay.com/itm/257807206078"
 image: "/assets/debbie-reynolds-autograph-book-front.jpg"
@@ -24,7 +24,3 @@ The book itself is the object: a gold-covered autograph book from the era when f
 ## Condition
 
 The listing doesn't state a condition — judge it from the photos. What you see is what ships.
-
-## What it's worth
-
-Listed at $45 — that's the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

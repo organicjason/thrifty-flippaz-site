@@ -11,7 +11,7 @@ maker: "Hallmark"
 era: "1983"
 keyMarks: "Rainbow Brite Sprites; Hallmark; 1983; lot of 2 plush; purple and yellow; small (6-14 in)"
 condition: "Used"
-soldCompRange: "Asking $25 — priced at $25 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The 2 plush Sprites as a lot"
 listingUrl: "https://www.ebay.com/itm/257815601277"
 image: "/assets/rainbow-brite-sprites-plush-lot-front.jpg"
@@ -23,7 +23,3 @@ The Sprites were Rainbow Brite's little companions, and these are the original 1
 ## Condition
 
 Used — previously used. Vintage plush, so expect the wear that comes with age and being loved. What you see is what ships.
-
-## What it's worth
-
-Listed at $25 — that's the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

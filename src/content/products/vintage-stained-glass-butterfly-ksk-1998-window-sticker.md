@@ -12,7 +12,7 @@ maker: "ksk"
 era: "1998"
 keyMarks: "ksk; 1998; stained-glass butterfly; colorful wings; purple, yellow, red, blue"
 condition: "New — new old stock, unused, on original backing"
-soldCompRange: "Asking $7.99 — priced at $7.99 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The sticker as pictured"
 listingUrl: "https://www.ebay.com/itm/257827804807"
 image: "/assets/vintage-stained-glass-butterfly-ksk-1998-window-sticker-front.jpg"
@@ -24,7 +24,3 @@ The stained-glass look is the point: the butterfly's wings are divided into colo
 ## Condition
 
 New — new old stock, unused, on its original backing. What you see in the photo is what ships.
-
-## What it's worth
-
-$7.99 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

@@ -11,7 +11,7 @@ maker: "GANNI"
 era: "Contemporary"
 keyMarks: "GANNI; MPN J1538; paneled; rigid cotton denim; women's 26; straight; 5-pocket"
 condition: "Pre-owned — Good"
-soldCompRange: "Asking $35 — priced at $35 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The GANNI jeans as pictured"
 listingUrl: "https://www.ebay.com/itm/257825868777"
 image: "/assets/ganni-j1538-jeans-front.jpg"
@@ -23,7 +23,3 @@ The paneling is what sets the J1538 apart: seamed panels that give the straight 
 ## Condition
 
 Pre-owned, good — gently used, with a few signs of wear, as the listing states. What you see in the photo is what ships.
-
-## What it's worth
-
-$35 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

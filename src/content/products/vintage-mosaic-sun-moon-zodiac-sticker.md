@@ -11,7 +11,7 @@ maker: "Blue Hair"
 era: "1999"
 keyMarks: "Mosaic sun and moon zodiac; blue; Blue Hair, 1999; vintage stock on original backing"
 condition: "New — vintage new old stock, unused on original backing"
-soldCompRange: "Asking $8.99 — priced at $8.99 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The sticker as pictured"
 listingUrl: "https://www.ebay.com/itm/257827804856"
 image: "/assets/vintage-mosaic-sun-moon-zodiac-sticker-front.jpg"
@@ -23,7 +23,3 @@ The mosaic treatment is what makes this one: the sun, the moon, and the zodiac a
 ## Condition
 
 New — vintage new old stock, unused, on its original backing. What you see in the photo is what ships.
-
-## What it's worth
-
-$8.99 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

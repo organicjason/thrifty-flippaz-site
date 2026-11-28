@@ -10,7 +10,7 @@ maker: "Russell Athletic"
 era: "2000s+ (assembled in Mexico)"
 keyMarks: "Woven R hem tag, branded zipper pull, assembled in Mexico"
 condition: "Good — zipper works, drawstrings present, faint lighter patch on upper back"
-soldCompRange: "Asking $20–$35 — priced at $25 (asking prices, not verified sold)"
+soldCompRange: ""
 included: "The hoodie as pictured"
 listingUrl: "https://www.facebook.com/marketplace/item/1599033918661990"
 image: "/assets/russell-hoodie-front.jpg"
@@ -36,7 +36,3 @@ Measurements, laid flat:
 - Hem: 15"
 
 Men's Medium on the tag.
-
-## What it's worth
-
-Plain Russell zip hoodies in Medium are asking $20–$35 across current listings — asking prices, not sold prices, stated plainly. The $25 sits inside that range for a clean, working everyday hoodie. No verified sold price is claimed here — we don't have one to show.

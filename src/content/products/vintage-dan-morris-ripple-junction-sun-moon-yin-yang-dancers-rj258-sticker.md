@@ -12,7 +12,7 @@ maker: "Dan Morris; Ripple Junction"
 era: "Vintage"
 keyMarks: "Dan Morris; Ripple Junction; RJ258; sun; moon; yin-yang; dancers; purple-blue cosmos; floral accents"
 condition: "New — new old stock, unused, on original backing"
-soldCompRange: "Asking $9.99 — priced at $9.99 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The sticker as pictured"
 listingUrl: "https://www.ebay.com/itm/257827804836"
 image: "/assets/vintage-dan-morris-ripple-junction-sun-moon-yin-yang-dancers-rj258-sticker-front.jpg"
@@ -24,7 +24,3 @@ The dancers give this one its movement: the sun, the moon, and the yin-yang arra
 ## Condition
 
 New — new old stock, unused, on its original backing. What you see in the photo is what ships.
-
-## What it's worth
-
-$9.99 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

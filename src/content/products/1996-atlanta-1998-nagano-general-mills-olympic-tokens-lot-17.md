@@ -12,7 +12,7 @@ maker: "General Mills"
 era: "1996; 1998"
 keyMarks: "General Mills; 1996 Atlanta; 1998 Nagano; USA Olympic tokens; lot of 17; silver; torch design"
 condition: "Not specified — circulated"
-soldCompRange: "Asking $20 — priced at $20 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The 17 tokens as pictured"
 listingUrl: "https://www.ebay.com/itm/257830520083"
 image: "/assets/1996-atlanta-1998-nagano-general-mills-olympic-tokens-lot-17-front.jpg"
@@ -24,7 +24,3 @@ Two Games in one lot: Atlanta's summer Games and Nagano's winter Games, both car
 ## Condition
 
 Circulated, ungraded, and uncertified. The listing doesn't specify condition beyond that, so what you see in the photo is what ships.
-
-## What it's worth
-
-$20 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

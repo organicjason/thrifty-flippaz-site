@@ -11,7 +11,7 @@ maker: "Unbranded"
 era: "Vintage"
 keyMarks: "Gray koala in a blue eucalyptus tree; red berries; purple border; 4x4.75in; vintage stock on original backing"
 condition: "New — vintage new old stock, unused on original backing"
-soldCompRange: "Asking $7.99 — priced at $7.99 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The sticker as pictured"
 listingUrl: "https://www.ebay.com/itm/257827804843"
 image: "/assets/vintage-koala-eucalyptus-sticker.jpg"
@@ -23,7 +23,3 @@ It's a gentle, pretty nature sticker: the gray koala tucked into the blue tree, 
 ## Condition
 
 New — vintage new old stock, unused, on its original backing. What you see in the photo is what ships.
-
-## What it's worth
-
-$7.99 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

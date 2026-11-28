@@ -12,7 +12,7 @@ maker: "San Francisco 49ers — DAV"
 era: "Vintage"
 keyMarks: "Signed by Dwight Clark and Guy McIntyre; San Francisco 49ers; DAV photo; dual autograph; original"
 condition: "Not specified"
-soldCompRange: "Asking $26.25 — priced at $26.25 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The signed photo as pictured"
 listingUrl: "https://www.ebay.com/itm/257807247595"
 image: "/assets/dwight-clark-guy-mcintyre-signed-photo-front.jpg"
@@ -24,7 +24,3 @@ Clark is the Catch; McIntyre was the guard who helped make the line that made it
 ## Condition
 
 The listing doesn't state a condition — judge it from the photos. What you see is what ships.
-
-## What it's worth
-
-Listed at $26.25 — that's the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

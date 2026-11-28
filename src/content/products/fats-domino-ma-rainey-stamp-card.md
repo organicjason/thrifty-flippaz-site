@@ -11,7 +11,7 @@ maker: "Fats Domino"
 era: "Vintage"
 keyMarks: "Fats Domino; Ma Rainey; blues singer; stamp design card; signed"
 condition: "Condition not stated in the listing"
-soldCompRange: "Asking $34.30 — priced at $34.30 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The signed Ma Rainey stamp design card as pictured"
 listingUrl: "https://www.ebay.com/itm/257801532937"
 image: "/assets/fats-domino-ma-rainey-stamp-card-front.jpg"
@@ -23,7 +23,3 @@ Two legends on one small card: Ma Rainey's name, Fats's hand. A stamp design car
 ## Condition
 
 The listing doesn't state a condition — judge it from the photos. What you see is what ships.
-
-## What it's worth
-
-Listed at $34.30 — that's the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

@@ -11,7 +11,7 @@ maker: "Cheerleader Supply Co."
 era: "Vintage"
 keyMarks: "Cheerleader Supply Co.; size 38; white with red and black stripes; Orlon acrylic; pullover; long sleeve"
 condition: "Pre-owned — Excellent"
-soldCompRange: "Asking $35 — priced at $35 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The sweater"
 listingUrl: "https://www.ebay.com/itm/257817596041"
 image: "/assets/vintage-cheerleader-supply-sweater-front.jpg"
@@ -23,7 +23,3 @@ The white with red and black stripes is the cheer sweater in its most recognizab
 ## Condition
 
 Pre-owned, excellent — previously worn, in excellent condition. What you see in the photo is what ships.
-
-## What it's worth
-
-$35 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

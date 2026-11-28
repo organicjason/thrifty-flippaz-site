@@ -11,7 +11,7 @@ maker: "DigitalFoto"
 era: "Contemporary"
 keyMarks: "DigitalFoto Chameleon Mini; RGB LED tube lights; lot of 2 with sleeves and adapters; 2500-8500K color temperature"
 condition: "Used"
-soldCompRange: "Asking $80 — priced at $80 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The two LED tube lights as pictured, with sleeves and adapters"
 listingUrl: "https://www.ebay.com/itm/257824140646"
 image: "/assets/digitalfoto-chameleon-mini-led-tube-lights.jpg"
@@ -23,7 +23,3 @@ Pocket-size, battery powered, portable — the kind of light that lives in a cam
 ## Condition
 
 Used — previously used, with some signs of cosmetic wear possible. The lights are sold as a working pair with their sleeves and adapters.
-
-## What it's worth
-
-Listed at $80 — that's the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

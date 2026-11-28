@@ -12,7 +12,7 @@ maker: "AAU / SPAAAU"
 era: "Vintage"
 keyMarks: "70+ swimming medals; AAU and SPAAAU; cased"
 condition: "Not specified — sold as a collection"
-soldCompRange: "Asking $145 — priced at $145 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The medal collection as pictured"
 listingUrl: "https://www.ebay.com/itm/257830904093"
 image: "/assets/aau-spaau-swimming-medals-70-front.jpg"
@@ -24,7 +24,3 @@ Seventy-plus medals in one collection, sold as a single lot, not pieced out. Thi
 ## Condition
 
 Condition isn't specified in the listing beyond the lot being vintage and cased. Sold as a collection, as pictured.
-
-## What it's worth
-
-$145 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

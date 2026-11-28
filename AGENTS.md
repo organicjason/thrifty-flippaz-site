@@ -54,9 +54,12 @@ anything, anywhere, any time, and agents adapt to what he did.
 - Check every visual change at 1280px and 390px wide before opening the PR,
   and attach the screenshots.
 
-## 5. Content rules (unchanged)
+## 5. Content rules
 
-No invented prices, comps or testimonials. No stock or invented images.
+No invented prices, comps or testimonials. **Never publish "no comps found" or
+"asking price, not verified" filler.** If real sold comps exist, add them to
+the product's `comps:` list (title, price, date sold, source, url); the item
+page renders the table. If none are found yet, say nothing about comps. No stock or invented images.
 Contact details are canonical: text/call 707-560-3071, Messenger
 m.me/thewaytogetaholdofme, thriftyflippaz@gmail.com.
 

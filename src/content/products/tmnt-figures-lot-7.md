@@ -11,7 +11,7 @@ maker: "Playmates"
 era: "Vintage"
 keyMarks: "Teenage Mutant Ninja Turtles; lot of 7 figures; Michelangelo, Bebop, Rocksteady, Splinter; vintage action figures"
 condition: "Used"
-soldCompRange: "Asking $35 — priced at $35 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The 7 figures as pictured"
 listingUrl: "https://www.ebay.com/itm/257815545313"
 image: "/assets/tmnt-figures-lot-7.jpg"
@@ -23,7 +23,3 @@ The original TMNT toy run is the one that built the franchise, and Bebop and Roc
 ## Condition
 
 Used — previously used. A mixed lot, so condition varies figure to figure; the lot is priced as a lot. What you see is what ships.
-
-## What it's worth
-
-Listed at $35 — that's the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

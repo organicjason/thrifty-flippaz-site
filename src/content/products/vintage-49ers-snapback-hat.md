@@ -11,7 +11,7 @@ maker: "Sports Specialties"
 era: "Vintage"
 keyMarks: "Sports Specialties; San Francisco 49ers snapback; red; officially licensed NFL; one size; made in Korea"
 condition: "Used"
-soldCompRange: "Asking $27 — priced at $27 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The hat"
 listingUrl: "https://www.ebay.com/itm/257826120555"
 image: "/assets/vintage-49ers-snapback-hat-front.jpg"
@@ -23,7 +23,3 @@ The red snapback is the classic 49ers hat: the team color, the licensed mark, th
 ## Condition
 
 Used — previously used. A vintage cap, so expect the wear that comes with age and use. What you see in the photo is what ships.
-
-## What it's worth
-
-$27 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

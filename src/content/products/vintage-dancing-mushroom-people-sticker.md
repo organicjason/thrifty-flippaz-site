@@ -11,7 +11,7 @@ maker: "Unbranded"
 era: "Vintage"
 keyMarks: "Strip of dancing mushroom people; blue, green, orange, and purple with white outlines; vintage stock on original backing"
 condition: "New — vintage new old stock, unused on original backing"
-soldCompRange: "Asking $5.99 — priced at $5.99 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The sticker as pictured"
 listingUrl: "https://www.ebay.com/itm/257827804842"
 image: "/assets/vintage-dancing-mushroom-people-sticker.jpg"
@@ -23,7 +23,3 @@ The strip format is what makes this one fun: a row of dancing mushroom people in
 ## Condition
 
 New — vintage new old stock, unused, on its original backing. What you see in the photo is what ships.
-
-## What it's worth
-
-$5.99 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

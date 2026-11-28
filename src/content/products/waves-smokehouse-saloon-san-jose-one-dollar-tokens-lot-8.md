@@ -12,7 +12,7 @@ maker: "Waves Smokehouse & Saloon"
 era: "Undated"
 keyMarks: "Waves Smokehouse & Saloon; San Jose, CA; 1 Dollar; lot of 8; silver; ornate black text"
 condition: "Not specified — circulated"
-soldCompRange: "Asking $20 — priced at $20 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The 8 tokens as pictured"
 listingUrl: "https://www.ebay.com/itm/257830520086"
 image: "/assets/waves-smokehouse-saloon-san-jose-one-dollar-tokens-lot-8-front.jpg"
@@ -24,7 +24,3 @@ Eight tokens, one lot, all denominated 1 Dollar, all from the same San Jose salo
 ## Condition
 
 Circulated, ungraded, and uncertified. The listing doesn't specify condition beyond that, so what you see in the photo is what ships.
-
-## What it's worth
-
-$20 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

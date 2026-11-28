@@ -12,7 +12,7 @@ maker: "Dilbert Software"
 era: "1990s"
 keyMarks: "Dilbert Software; Dogbert; Christmas holiday theme; white; men's L"
 condition: "Pre-owned — Good"
-soldCompRange: "Asking $24.99 — priced at $24.99 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The Dilbert t-shirt as pictured"
 listingUrl: "https://www.ebay.com/itm/257827644782"
 image: "/assets/dilbert-softwear-t-shirt-front.jpg"
@@ -24,7 +24,3 @@ Dilbert Softwear was the office-humor label of the 90s, and Dogbert in a holiday
 ## Condition
 
 Pre-owned, good — gently used, with a few signs of wear, as the listing states. What you see in the photo is what ships.
-
-## What it's worth
-
-$24.99 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

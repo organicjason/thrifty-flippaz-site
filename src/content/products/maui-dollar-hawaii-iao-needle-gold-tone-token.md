@@ -12,7 +12,7 @@ maker: "Unknown"
 era: "Undated"
 keyMarks: "1 Maui Dollar; Hawaii; Iao Needle; Lahaina; First Capital; gold tone; ocean wave design"
 condition: "Not specified — circulated"
-soldCompRange: "Asking $6 — priced at $6 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The token as pictured"
 listingUrl: "https://www.ebay.com/itm/257830520114"
 image: "/assets/maui-dollar-hawaii-iao-needle-gold-tone-token-front.jpg"
@@ -24,7 +24,3 @@ A 1 Maui Dollar piece with the Iao Needle scene and the wave design carried arou
 ## Condition
 
 Circulated, ungraded, and uncertified. The listing doesn't specify condition beyond that, so what you see in the photo is what ships.
-
-## What it's worth
-
-$6 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

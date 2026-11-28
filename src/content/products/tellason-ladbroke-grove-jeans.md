@@ -11,7 +11,7 @@ maker: "Tellason"
 era: "Contemporary"
 keyMarks: "Tellason Ladbroke Grove model; men's 28; black; slim tapered; USA-made with Japanese denim; inseam 34 in"
 condition: "Pre-owned — Excellent"
-soldCompRange: "Asking $45 — priced at $45 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The jeans"
 listingUrl: "https://www.ebay.com/itm/257825825646"
 image: "/assets/tellason-ladbroke-grove-jeans-front.jpg"
@@ -23,7 +23,3 @@ A clean pair of USA-made Tellasons in a hard-to-find small waist: the 28 with a 
 ## Condition
 
 Pre-owned, excellent — previously worn, in excellent condition. What you see in the photo is what ships.
-
-## What it's worth
-
-$45 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

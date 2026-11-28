@@ -41,13 +41,16 @@ const pageUrl = `https://thriftyflippaz.com/shop/${d.slug}/`;
 const smsBody = (msg: string) => `sms:+17075603071?&body=${encodeURIComponent(msg)}`;
 const buyText = smsBody(`Hi! I'd like to buy the ${main.trim()} (${money(d.price)}). Is it still available? ${pageUrl}`);
 const askText = smsBody(`Hi! Question about the ${main.trim()}: ${pageUrl}`);
+const comps = [...(d.comps ?? [])].sort((a, b) => b.date.localeCompare(a.date));
+const compPrices = comps.map((c) => c.price).sort((a, b) => a - b);
+const compRange = compPrices.length ? `${money(compPrices[0])}–${money(compPrices[compPrices.length - 1])}` : '';
 const specs: [string, string][] = [
   ['Maker', d.maker],
   ['Era', d.era],
   ['Marks', d.keyMarks],
   ['Condition', d.condition],
   ['Included', d.included],
-  ['Price basis', d.soldCompRange],
+  ['Recent sales', compRange ? `${compRange} (${comps.length} sold)` : d.soldCompRange],
 ].filter(([, v]) => v && v.trim()) as [string, string][];
 ---
 
@@ -117,6 +120,26 @@ const specs: [string, string][] = [
           <dl class="tf-item__specs">
             {specs.map(([k, v]) => <div class="tf-spec"><dt>{k.toUpperCase()}</dt><dd>{v}</dd></div>)}
           </dl>
+
+          {comps.length > 0 && (
+            <div class="tf-comps">
+              <h2>What it's worth: recent sales</h2>
+              <table>
+                <thead><tr><th>Sold</th><th>Item</th><th>Where</th><th>Price</th></tr></thead>
+                <tbody>
+                  {comps.map((c) => (
+                    <tr>
+                      <td>{new Date(c.date + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</td>
+                      <td>{c.url ? <a href={c.url} target="_blank" rel="noopener nofollow">{c.title}</a> : c.title}</td>
+                      <td>{c.source}</td>
+                      <td>{money(c.price)}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+              <p class="tf-comps__note">Ours: {money(d.price)}. Range of these sales: {compRange}.</p>
+            </div>
+          )}
 
           <div class="tf-item__body"><Content /></div>
 

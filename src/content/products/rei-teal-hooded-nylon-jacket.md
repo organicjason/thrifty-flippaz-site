@@ -11,7 +11,7 @@ maker: "REI"
 era: "Vintage"
 keyMarks: "REI; teal hooded nylon jacket; women's 12; made in USA; windbreaker shell; zip and snap front; hooded"
 condition: "Pre-owned — Good"
-soldCompRange: "Asking $21 — priced at $21 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The jacket as pictured"
 listingUrl: "https://www.ebay.com/itm/257813965408"
 image: "/assets/rei-teal-hooded-nylon-jacket.jpg"
@@ -23,7 +23,3 @@ A hooded nylon shell in that teal is a piece of REI's history — the era when t
 ## Condition
 
 Pre-owned, good — gently used, in good condition, with a few signs of wear as you'd expect on a vintage jacket. What you see in the photo is what ships.
-
-## What it's worth
-
-$21 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

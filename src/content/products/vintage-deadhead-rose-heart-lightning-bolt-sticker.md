@@ -11,7 +11,7 @@ maker: "Unbranded"
 era: "Vintage"
 keyMarks: "Red rose, purple leaves, lightning bolt; white background; 5.5x4.75in; vintage stock on original backing"
 condition: "New — vintage new old stock, unused on original backing"
-soldCompRange: "Asking $7.99 — priced at $7.99 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The sticker as pictured"
 listingUrl: "https://www.ebay.com/itm/257827804850"
 image: "/assets/vintage-deadhead-rose-heart-lightning-bolt-sticker.jpg"
@@ -23,7 +23,3 @@ The rose and the lightning bolt are the two halves of the Deadhead look in one d
 ## Condition
 
 New — vintage new old stock, unused, on its original backing. What you see in the photo is what ships.
-
-## What it's worth
-
-$7.99 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

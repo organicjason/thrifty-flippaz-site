@@ -11,7 +11,7 @@ maker: "Davis & Sanford"
 era: "Contemporary"
 keyMarks: "Davis & Sanford Traverse TR-553-228; travel tripod; ball head; foldable; 53 in max height; 2.6 lb aluminum; no quick-release plate"
 condition: "Used"
-soldCompRange: "Asking $55 — priced at $55 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The tripod"
 listingUrl: "https://www.ebay.com/itm/257821131169"
 image: "/assets/davis-sanford-traverse-tripod-front.jpg"
@@ -23,7 +23,3 @@ A light travel tripod built to pack down and go. The one thing missing: the quic
 ## Condition
 
 Used — previously used, with some signs of cosmetic wear possible. No quick-release plate included — that's the missing piece, stated in the listing title.
-
-## What it's worth
-
-Listed at $55 — that's the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

@@ -12,7 +12,7 @@ maker: "Unbranded"
 era: "Vintage"
 keyMarks: "Rio de Janeiro; yellow with green ringer; embroidered; soccer theme; men's L"
 condition: "Pre-owned — Good"
-soldCompRange: "Asking $20 — priced at $20 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The Brasil ringer t-shirt as pictured"
 listingUrl: "https://www.ebay.com/itm/257827654187"
 image: "/assets/brasil-rio-ringer-t-shirt-front.jpg"
@@ -24,7 +24,3 @@ The embroidery is the detail: Rio de Janeiro stitched in, not printed on, over t
 ## Condition
 
 Pre-owned, good — gently used, with a few signs of wear, as the listing states. What you see in the photo is what ships.
-
-## What it's worth
-
-$20 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

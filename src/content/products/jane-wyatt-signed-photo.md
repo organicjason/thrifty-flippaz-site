@@ -12,7 +12,7 @@ maker: "Jane Wyatt"
 era: "Vintage"
 keyMarks: "Signed by Jane Wyatt; black-and-white photo; Father Knows Best and Star Trek; in protective sleeve; original"
 condition: "Not specified"
-soldCompRange: "Asking $22.50 — priced at $22.50 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The signed photo as pictured"
 listingUrl: "https://www.ebay.com/itm/257807226393"
 image: "/assets/jane-wyatt-signed-photo-front.jpg"
@@ -24,7 +24,3 @@ Two roles, two audiences — the television mother of the fifties and the Vulcan
 ## Condition
 
 The listing doesn't state a condition — judge it from the photos. What you see is what ships.
-
-## What it's worth
-
-Listed at $22.50 — that's the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

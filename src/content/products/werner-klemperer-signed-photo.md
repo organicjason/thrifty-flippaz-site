@@ -12,7 +12,7 @@ maker: "Werner Klemperer"
 era: "Vintage"
 keyMarks: "Signed by Werner Klemperer; 8 x 10 in black-and-white photo; Hogan's Heroes; Colonel Klink; blue autograph; not personalized"
 condition: "Not specified"
-soldCompRange: "Asking $33.75 — priced at $33.75 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The signed 8x10 photo as pictured"
 listingUrl: "https://www.ebay.com/itm/257807165549"
 image: "/assets/werner-klemperer-signed-photo-front.jpg"
@@ -24,7 +24,3 @@ Klink is the role everyone remembers, and this is the shot to have signed: Klemp
 ## Condition
 
 The listing doesn't state a condition — judge it from the photos. What you see is what ships.
-
-## What it's worth
-
-Listed at $33.75 — that's the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

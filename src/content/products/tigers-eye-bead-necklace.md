@@ -12,7 +12,7 @@ maker: "Boho"
 era: "Vintage"
 keyMarks: "Tiger's eye gemstone beads; carved butterscotch tones; beaded necklace; men's / unisex"
 condition: "Pre-owned — Good"
-soldCompRange: "Asking $25 — priced at $25 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The necklace as pictured"
 listingUrl: "https://www.ebay.com/itm/257831106878"
 image: "/assets/tigers-eye-bead-necklace-front.jpg"
@@ -24,7 +24,3 @@ The stone does the talking: that warm, banded shimmer tiger's eye is known for. 
 ## Condition
 
 Pre-owned, in good condition — gently used, with a few light signs of wear for a vintage necklace. What you see is what ships.
-
-## What it's worth
-
-Listed at $25 — that's the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

@@ -12,7 +12,7 @@ maker: "Calgary Stampede"
 era: "1977"
 keyMarks: "Calgary Stampede; 1977; Indian Treaty Centennial; boot privy; 1 Dollar; silver obverse; Canadian flag"
 condition: "Not specified — circulated"
-soldCompRange: "Asking $7.5 — priced at $7.5 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The token as pictured"
 listingUrl: "https://www.ebay.com/itm/257830520106"
 image: "/assets/1977-calgary-stampede-dollar-token-front.jpg"
@@ -24,7 +24,3 @@ The Stampede struck these for its centennial year, and the treaty centennial is 
 ## Condition
 
 Circulated, ungraded, and uncertified. The listing doesn't specify condition beyond that, so what you see in the photo is what ships.
-
-## What it's worth
-
-$7.50 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

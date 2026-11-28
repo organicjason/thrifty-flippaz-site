@@ -12,7 +12,7 @@ maker: "Unknown"
 era: "1962"
 keyMarks: "Seattle; 1962; Century 21; Worlds Fair; 1 Dollar; pair; gold tone; ornate borders"
 condition: "Not specified — circulated"
-soldCompRange: "Asking $10 — priced at $10 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The pair of tokens as pictured"
 listingUrl: "https://www.ebay.com/itm/257830520109"
 image: "/assets/seattle-1962-century-21-worlds-fair-tokens-pair-front.jpg"
@@ -24,7 +24,3 @@ Two tokens, one pair, both dated 1962 and denominated 1 Dollar. Trade tokens, no
 ## Condition
 
 Circulated, ungraded, and uncertified. The listing doesn't specify condition beyond that, so what you see in the photo is what ships.
-
-## What it's worth
-
-$10 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

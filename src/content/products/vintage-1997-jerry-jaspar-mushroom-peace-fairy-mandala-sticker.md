@@ -12,7 +12,7 @@ maker: "Jerry Jaspar"
 era: "1997"
 keyMarks: "Jerry Jaspar; 1997; mushroom; peace fairy; mandala; 5.5 inch; fantasy and nature"
 condition: "New — new old stock, unused, on original backing"
-soldCompRange: "Asking $9.99 — priced at $9.99 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The sticker as pictured"
 listingUrl: "https://www.ebay.com/itm/257827804801"
 image: "/assets/vintage-1997-jerry-jaspar-mushroom-peace-fairy-mandala-sticker-front.jpg"
@@ -24,7 +24,3 @@ Jaspar's 1997 mandala designs are the ones people remember from this run: detail
 ## Condition
 
 New — new old stock, unused, on its original backing. What you see in the photo is what ships.
-
-## What it's worth
-
-$9.99 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.
