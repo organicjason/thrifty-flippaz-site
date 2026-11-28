@@ -16,26 +16,15 @@ const featured = featuredSlugs.flatMap((slug) => {
 ---
 
 <BaseLayout title="Old-school finds. Fresh flips." current="home">
-<div class="home-opening">
-  <div class="wrap opening-frame">
+<div class="wrap home-opening">
     <section class="collage" aria-label="Thrifty Flippaz">
-      <div class="collage-photos" aria-hidden="true">
-        <img src="/images/past-finds/6125-shop-display-with-street-signs.webp" alt="" />
-        <img src="/images/past-finds/6070-vintage-toy-and-train-spread.webp" alt="" />
-      </div>
-      <div class="collage-copy">
-        <h1>Old-school finds. <br />Fresh flips.</h1>
-        <p>Vintage goods, collectibles, and <a href="/old-store-stock">old store stock</a> in Santa Cruz.</p>
-        <a class="btn btn-light" href="/shop">Browse the shop</a>
-      </div>
-      <div class="collage-wordmark">
-        <img src="/assets/thrifty-flippaz-logo.jpg" alt="Thrifty Flippaz" width="1254" height="1254" />
-      </div>
-      <img class="collage-radio" src="/images/past-finds/6133-luggage-radio-and-eye-chart.webp" alt="Red radio on stacked vintage suitcases beside an eye chart" width="707" height="704" />
+      <div class="collage-copy"><h1>Old-school finds. Fresh flips.</h1>
+      <p>Vintage goods, collectibles, and <a href="/old-store-stock">old store stock</a> in Santa Cruz.</p>
+      <a class="btn btn-light" href="/shop">Browse the shop</a></div>
     </section>
+
   </div>
-</div>
-  <div class="wrap home-sections">
+  <div class="wrap">
   <section class="home-section buying-band" id="sell-to-us">
     <h2>If your grandparents had it, we probably want it.</h2>
     <p>We buy everything from antiques and collectibles to vintage clothes and modern designer fashion. From Grandpa’s old toolbox to Grandma’s jewelry box to the designer pieces in your own closet, we’re interested in single finds and whole collections.</p>
@@ -43,11 +32,9 @@ const featured = featuredSlugs.flatMap((slug) => {
   </section>
   <section class="home-section local-sales" id="local-sales" aria-label="Local Sales" data-date="2026-12-05">
   <PhotoPanel heading="h2" title="Local Sales" image="6073-richlube-lettering-wide.webp" position="70% center"></PhotoPanel>
-  <div class="local-details">
   <p class="local-row"> Dec 4–5, 7:30 AM–2:30 PM · La Selva Beach ·  <a href="/sales-calendar#la-selva-beach">La Selva Beach Estate Sale</a>
   </p>
   <p class="shop-all"><a href="/sales-calendar">Full calendar →</a></p>
-  </div>
   <script is:inline>
           (function () {
             var section = document.getElementById('local-sales');
@@ -62,7 +49,7 @@ const featured = featuredSlugs.flatMap((slug) => {
           })();
         </script>
   </section>
-  <section class="home-section local-deals"><h2>Hot Local Deals</h2><p>There are no verified local picks to show yet.</p></section>
+  <section class="home-section"><h2>Hot Local Deals</h2><p>There are no verified local picks to show yet.</p></section>
   <section class="home-section featured" id="for-sale" aria-label="Fresh Finds">
   <h2>Fresh Finds</h2>
   <p>
@@ -138,260 +125,7 @@ Today, Thrifty Flippaz is an independent resale shop based in Santa
   </div>
 </BaseLayout>
 <style>
-  :global(body:has(.home-opening) .site-header) {
-    background: #faf7ee;
-    border-bottom: 1px solid var(--line);
-  }
-
-  :global(body:has(.home-opening) .brand-name),
-  :global(body:has(.home-opening) .main-nav a) {
-    color: var(--green-dark);
-  }
-
-  :global(body:has(.home-opening) .brand-name small) { color: var(--ink-soft); }
-  :global(body:has(.home-opening) .main-nav a:hover) { background: #e9ecdf; }
-
-  :global(body:has(.home-opening) .header-cta) {
-    color: white;
-    background: var(--green-dark);
-  }
-
-  .home-opening {
-    margin-top: -24px;
-    padding: clamp(16px, 3.2vw, 42px) 0;
-    background: #294737;
-  }
-
-  .opening-frame { max-width: 1120px; }
-
-  .collage {
-    position: relative;
-    isolation: isolate;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    grid-template-rows: minmax(clamp(20rem, 33vw, 25rem), auto);
-    gap: 12px;
-    overflow: hidden;
-    border-radius: 12px;
-    background: var(--green-dark);
-  }
-
-  .collage-photos {
-    position: absolute;
-    inset: 0 33.7% 0 0;
-    z-index: -2;
-    overflow: hidden;
-  }
-
-  .collage-photos img {
-    position: absolute;
-    height: 100%;
-    object-fit: cover;
-  }
-
-  .collage-photos img:first-child {
-    left: 0;
-    width: 67%;
-    object-position: 52% center;
-  }
-
-  .collage-photos img:nth-child(2) {
-    right: 0;
-    width: 68%;
-    object-position: 40% 40%;
-    mask-image: linear-gradient(90deg, transparent, black 38%);
-  }
-
-  .collage-photos::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(90deg, rgb(7 30 19 / .20), rgb(7 30 19 / .28));
-  }
-
-  /* Reuse the lettering cutout from the original hero concepts. */
-  .collage-wordmark {
-    grid-area: 1 / 2;
-    position: relative;
-    place-self: center;
-    width: min(83%, 215px);
-    aspect-ratio: 1.63;
-    overflow: hidden;
-    filter: drop-shadow(0 3px 8px rgb(3 24 15 / .55));
-  }
-
-  .collage-wordmark img {
-    position: absolute;
-    top: -87.4%;
-    left: -26.5%;
-    width: 153.2%;
-    max-width: none;
-    clip-path: polygon(18.2% 40%, 21% 37.3%, 26% 35%, 30% 35%, 33% 34.6%, 36% 35.5%, 38% 38%, 42% 38.5%, 47% 39.2%, 52% 38.9%, 54% 38.8%, 59% 38.5%, 63% 35.9%, 67% 37%, 70% 39.5%, 75% 39.8%, 78% 39.6%, 80.4% 41.5%, 81.8% 45%, 81.6% 49%, 80% 54.4%, 79% 60%, 81.1% 66.7%, 79.8% 71%, 75% 73%, 70% 73.5%, 65% 73.6%, 60% 74%, 55% 74.5%, 49% 75%, 43% 75%, 39% 76.1%, 35% 76%, 31% 74.8%, 26% 74.5%, 22% 72.8%, 19% 69%, 18% 64%, 18.8% 58.8%, 19% 54%, 18.4% 48%, 18% 44%);
-  }
-
-  .collage-radio {
-    grid-area: 1 / 3;
-    width: 100%;
-    height: 100%;
-    min-height: 0;
-    object-fit: cover;
-    object-position: 53% center;
-  }
-
-  .collage-copy {
-    grid-area: 1 / 1;
-    align-self: center;
-    position: relative;
-    margin: clamp(10px, 2vw, 24px) 0 clamp(10px, 2vw, 24px) clamp(10px, 2vw, 24px);
-    padding: clamp(12px, 1.9vw, 23px);
-    color: white;
-    background: rgb(8 37 25 / .84);
-    border: 1px solid rgb(255 245 220 / .24);
-    border-radius: 10px;
-  }
-
-  .collage-copy h1 {
-    margin-bottom: .4em;
-    color: inherit;
-    font-size: clamp(1.48rem, 2.6vw, 2.15rem);
-    line-height: 1.07;
-  }
-
-  .collage-copy p {
-    margin-bottom: .8em;
-    line-height: 1.45;
-  }
-
-  .collage-copy p a { color: inherit; text-decoration: underline; }
-  .buying-band .btn { margin-right: 12px; }
-
-  @media (max-width: 700px) {
-    .home-opening { padding-block: 12px; }
-
-    .collage {
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      grid-template-rows: clamp(9rem, 46vw, 13rem) auto;
-      gap: 0;
-    }
-
-    .collage-photos { inset: 0; }
-
-    .collage-photos img:first-child {
-      width: 83%;
-      object-position: 55% 50%;
-    }
-
-    .collage-photos img:nth-child(2) {
-      width: 71%;
-      object-position: 45% 63%;
-    }
-
-    .collage-photos::after {
-      background: radial-gradient(ellipse at 27% 23%, rgb(7 30 19 / .48), transparent 50%),
-        linear-gradient(0deg, rgb(7 30 19 / .19), transparent 76%);
-    }
-
-    .collage-wordmark {
-      grid-area: 1 / 1;
-      width: min(87%, 154px);
-    }
-
-    .collage-radio {
-      grid-area: 1 / 2;
-      object-position: center 35%;
-      mask-image: linear-gradient(180deg, black 85%, transparent);
-    }
-
-    .collage-copy {
-      grid-area: 2 / 1 / 3 / -1;
-      justify-self: start;
-      width: min(82%, 17rem);
-      margin: 12px;
-      padding: 12px 13px;
-    }
-
-    .collage-copy h1 { font-size: clamp(1.15rem, 5.3vw, 1.45rem); }
-
-    .collage-copy p {
-      font-size: .84rem;
-      margin-bottom: 9px;
-    }
-
-    .collage-copy .btn {
-      min-height: 44px;
-      padding: 10px 12px;
-      font-size: .86rem;
-    }
-
-    .home-sections .home-section {
-      margin-top: 24px;
-      padding-top: 18px;
-    }
-
-    .home-sections .buying-band {
-      margin-top: 0;
-      padding-top: 21px;
-      border-top: 0;
-    }
-
-    .home-sections .home-section h2 {
-      font-size: clamp(1.24rem, 5vw, 1.45rem);
-      line-height: 1.18;
-    }
-
-    .home-sections .buying-band p,
-    .home-sections .local-row {
-      font-size: .91rem;
-      line-height: 1.55;
-    }
-
-    .buying-band .btn { padding-inline: 14px; }
-
-    .home-sections :global(.photo-panel) {
-      min-height: 130px;
-      margin-bottom: 12px;
-      background-image: linear-gradient(0deg, #073620, rgb(7 54 32 / 42%) 57%, transparent), var(--photo);
-    }
-
-    .home-sections :global(.photo-panel-copy) { padding: 16px; }
-    .home-sections :global(.photo-panel h2:last-child) { margin-bottom: 0; }
-    .home-sections :global(.photo-panel-copy p) { max-width: 32ch; font-size: .88rem; }
-
-    .home-sections .local-sales :global(.photo-panel) {
-      margin-bottom: 0;
-      border-radius: var(--radius) var(--radius) 0 0;
-      border-bottom: 0;
-    }
-
-    .local-details {
-      padding: 13px 15px;
-      border: 1px solid var(--line);
-      border-top: 0;
-      border-radius: 0 0 var(--radius) var(--radius);
-      background: #fbf5e5;
-    }
-
-    .local-details .local-row,
-    .local-details .shop-all { margin: 0; }
-    .local-details .shop-all { margin-top: 7px; }
-    .local-details .local-row a { display: block; font-weight: 700; }
-
-    .local-deals > p { margin-bottom: 0; color: var(--ink-soft); }
-
-    .home-sections .grid-2,
-    .home-sections .pf-trio {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-    }
-
-    .home-sections .pf-trio > :last-child { grid-column: 1 / -1; }
-    .home-sections .pf-trio > :last-child .thumb { aspect-ratio: 2 / 1; }
-    .home-sections :global(.product-card .body) { padding: 9px 10px; }
-    .home-sections :global(.product-card h3) {
-      font-size: .87rem;
-      -webkit-line-clamp: 3;
-    }
-    .home-sections :global(.product-card .price) { margin-bottom: 4px; }
-    .pf-about-lead img { aspect-ratio: 4 / 3; object-fit: cover; }
-  }
+.collage{padding:clamp(1rem,4vw,4rem);background-color:#234533;background-image:url('/images/past-finds/6133-luggage-radio-and-eye-chart.webp'),url('/images/past-finds/6070-toy-and-train-spread-wide.webp'),url('/images/past-finds/6125-street-signs-and-trunks-wide.webp');background-position:right center,center,left center;background-size:33.4% 100%,34% 100%,33.4% 100%;background-repeat:no-repeat;border-radius:.75rem}
+.collage-copy{width:min(100%,25rem);background:rgba(17,48,31,.9);padding:1.3rem;border-radius:.5rem;color:white}.collage-copy h1{color:white}.collage-copy p a{color:inherit}.buying-band .btn{margin-right:1rem}
+@media(max-width:640px){.collage{padding-top:7rem;background-size:auto 100%,auto 100%,auto 100%;background-position:right top,center,left}.collage-copy{max-width:18rem}}
 </style>
