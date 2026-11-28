@@ -16,10 +16,15 @@ def get(url):
         return json.load(urllib.request.urlopen(url, timeout=30))
     except urllib.error.HTTPError as e:
         return {"error": e.code, "body": e.read()[:300].decode(errors="replace")}
-for host in ("https://graph.instagram.com", "https://graph.facebook.com/v21.0"):
-    me = get(f"{host}/me?fields=user_id,id,username,account_type,media_count&access_token={tok}")
-    print(host, "->", json.dumps(me)[:400])
-    if "username" in me or "user_id" in me:
-        uid = me.get("user_id") or me.get("id")
-        print("publish limit ->", json.dumps(get(f"{host}/{uid}/content_publishing_limit?access_token={tok}"))[:300])
-        break
+fb = "https://graph.facebook.com/v21.0"
+me = get(f"{fb}/me?fields=id,name&access_token={tok}")
+print("facebook me ->", json.dumps(me)[:200])
+perms = get(f"{fb}/me/permissions?access_token={tok}")
+print("granted ->", ", ".join(p["permission"] for p in perms.get("data", []) if p.get("status") == "granted") or json.dumps(perms)[:200])
+acc = get(f"{fb}/me/accounts?fields=name,instagram_business_account{{id,username}}&access_token={tok}")
+print("pages ->", json.dumps([{"page": a.get("name"), "ig": a.get("instagram_business_account")} for a in acc.get("data", [])]) if "data" in acc else json.dumps(acc)[:300])
+for a in acc.get("data", []):
+    ig = a.get("instagram_business_account")
+    if ig:
+        print("ig account ->", json.dumps(get(f"{fb}/{ig['id']}?fields=username,media_count,followers_count&access_token={tok}"))[:200])
+        print("publish limit ->", json.dumps(get(f"{fb}/{ig['id']}/content_publishing_limit?access_token={tok}"))[:200])
