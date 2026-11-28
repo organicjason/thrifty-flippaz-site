@@ -2,7 +2,7 @@
 // Home: Banner → Two doors → Drop board → One object → Gallery wall → Reviews.
 // Picks live in src/data/home.json; everything else comes from product files.
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { availableProducts, money, shortTitle } from '../lib/shop';
+import { availableProducts, money, shortTitle, recentlySold, saleDate } from '../lib/shop';
 import home from '../data/home.json';
 import reviews from '../data/reviews.json';
 
@@ -14,6 +14,7 @@ const fow = bySlug.get(home.findOfWeek.slug);
 const gal = bySlug.get(home.gallery.slug);
 const homeReviews = home.reviews.map((b) => reviews.find((r) => r.buyer === b)).filter(Boolean) as typeof reviews;
 const total = available.length;
+const sold = await recentlySold(6);
 ---
 
 <BaseLayout
@@ -74,6 +75,29 @@ const total = available.length;
           </a>
         ))}
         <a class="tf-drop__all" href="/shop"><b>{total}</b><span>finds in the shop</span><small>SEE ALL →</small></a>
+      </div>
+    </section>
+  )}
+
+  {sold.length > 0 && (
+    <section class="tf-sold" aria-label="Recently sold">
+      <div class="tf-wrap">
+        <div class="tf-sold__head">
+          <h2 class="tf-h tf-sold__h">Recently sold. <em>Gone home.</em></h2>
+          <p>Real sales from the last few weeks.</p>
+        </div>
+        <div class="tf-sold__grid">
+          {sold.map((s) => {
+            const body = (
+              <>
+                <span class="tf-sold__photo">{s.image ? <img src={s.image} alt={s.title} loading="lazy" /> : <span class="tf-sold__noimg">{s.title}</span>}<span class="tf-sticker tf-sticker--rust tf-sold__stamp">Sold</span></span>
+                <span class="tf-sold__name">{s.title}</span>
+                <span class="tf-sold__meta">{s.price ? `${money(s.price)} · ` : ''}{saleDate(s.date)}{s.where ? ` · ${s.where.toUpperCase()}` : ''}</span>
+              </>
+            );
+            return s.slug ? <a class="tf-sold__card" href={`/shop/${s.slug}`}>{body}</a> : <div class="tf-sold__card">{body}</div>;
+          })}
+        </div>
       </div>
     </section>
   )}
