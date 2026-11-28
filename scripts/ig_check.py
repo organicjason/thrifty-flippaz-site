@@ -4,7 +4,7 @@ names = json.loads(os.environ.get("ALL") or "{}")
 print("secret names:", ", ".join(k for k in names if k.lower() != "github_token"))
 tok = ""
 for k, v in names.items():
-    if k.upper() in ("METATOKEN2", "IGTOKEN", "IG_TOKEN", "INSTAGRAM_TOKEN", "INSTAGRAMTOKEN", "IGACCESSTOKEN", "INSTAGRAM_ACCESS_TOKEN"):
+    if k.upper() in ("INSTAGRAMAPI2", "IGTOKEN", "IG_TOKEN", "INSTAGRAM_TOKEN", "INSTAGRAMTOKEN", "IGACCESSTOKEN", "INSTAGRAM_ACCESS_TOKEN"):
         tok = (v or "").strip(); print("using secret", k)
 if not tok:
     cand = [k for k in names if "IG" in k.upper() or "INSTA" in k.upper() or "META" in k.upper()]
@@ -16,6 +16,11 @@ def get(url):
         return json.load(urllib.request.urlopen(url, timeout=30))
     except urllib.error.HTTPError as e:
         return {"error": e.code, "body": e.read()[:300].decode(errors="replace")}
+ig = get(f"https://graph.instagram.com/me?fields=user_id,username,account_type,media_count&access_token={tok}")
+print("instagram login ->", json.dumps(ig)[:300])
+if "username" in ig:
+    print("publish limit ->", json.dumps(get(f"https://graph.instagram.com/{ig.get('user_id')}/content_publishing_limit?access_token={tok}"))[:200])
+    raise SystemExit(0)
 fb = "https://graph.facebook.com/v21.0"
 me = get(f"{fb}/me?fields=id,name&access_token={tok}")
 print("facebook me ->", json.dumps(me)[:200])
