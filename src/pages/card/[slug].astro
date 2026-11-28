@@ -1,0 +1,88 @@
+---
+/**
+ * Instagram story frames for one item: 1080x1920, same kit as the site.
+ * Not linked anywhere and noindex. scripts/ig_render.mjs screenshots each
+ * .frame to JPEG. Frame 3 appears only when the item has real sold comps.
+ */
+import '../../styles/tf.css';
+import { allProducts, money, shortTitle, compStats, CATEGORY_LABELS } from '../../lib/shop';
+export async function getStaticPaths() {
+  return (await allProducts()).map((p) => ({ params: { slug: p.data.slug }, props: { p } }));
+}
+const { p } = Astro.props;
+const d = p.data;
+const cs = compStats(d);
+const facts = [d.maker, d.era, d.keyMarks].filter(Boolean).join(' · ');
+---
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="robots" content="noindex" />
+  <title>{d.title}</title>
+  <style>
+    body { margin: 0; background: #111; }
+    .frame { width: 1080px; height: 1920px; position: relative; overflow: hidden; background: var(--tf-green); color: var(--tf-cream); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; margin-bottom: 20px; }
+    .bar { position: absolute; left: 0; right: 0; top: 0; height: 89px; background: var(--tf-cream); color: var(--tf-green); display: flex; align-items: center; justify-content: space-between; padding: 0 55px; font-weight: 800; font-size: 34px; letter-spacing: .02em; }
+    .bar small { font-family: var(--font-mono, monospace); font-size: 22px; letter-spacing: .16em; text-transform: uppercase; color: var(--tf-brown); }
+    .photo { position: absolute; left: 55px; right: 55px; top: 144px; height: 1131px; border-radius: 34px; overflow: hidden; background: var(--tf-paper); }
+    .photo img { width: 100%; height: 100%; object-fit: cover; }
+    .eyebrow { font-family: var(--font-mono, monospace); font-size: 26px; letter-spacing: .18em; text-transform: uppercase; color: var(--tf-gold); font-weight: 700; }
+    .h { font-size: 68px; line-height: 1.08; font-weight: 800; margin: 13px 0 0; }
+    .low { position: absolute; left: 55px; right: 55px; bottom: 144px; }
+    .price { display: inline-block; margin-top: 34px; background: var(--tf-gold); color: var(--tf-green); font-weight: 800; font-size: 76px; padding: 13px 34px; border-radius: 21px; }
+    .gold { position: absolute; left: 0; right: 0; bottom: 0; height: 21px; background: var(--tf-gold); }
+    .facts { font-size: 40px; line-height: 1.45; margin-top: 34px; color: var(--tf-cream); opacity: .92; }
+    .big { font-size: 120px; font-weight: 800; line-height: 1; margin: 21px 0; }
+    .row { display: flex; justify-content: space-between; font-size: 38px; padding: 21px 0; border-bottom: 2px solid rgba(255,246,224,.18); }
+    .row b { color: var(--tf-gold); }
+    .cta { font-size: 46px; font-weight: 800; margin-top: 55px; }
+    .url { font-family: var(--font-mono, monospace); font-size: 34px; letter-spacing: .08em; color: var(--tf-gold); margin-top: 21px; }
+  </style>
+</head>
+<body>
+  <section class="frame" data-frame="1">
+    <div class="bar"><span>THRIFTY FLIPPAZ</span><small>{CATEGORY_LABELS[d.category]}</small></div>
+    <div class="photo">{d.image && <img src={d.image} alt="" />}</div>
+    <div class="low">
+      <div class="eyebrow">{d.era || 'New in the shop'}</div>
+      <h1 class="h">{shortTitle(d.title, 70)}</h1>
+      <div class="price">{money(d.price)}</div>
+    </div>
+    <div class="gold"></div>
+  </section>
+
+  <section class="frame" data-frame="2">
+    <div class="bar"><span>THRIFTY FLIPPAZ</span><small>The details</small></div>
+    <div class="low" style="top:233px;bottom:auto">
+      <div class="eyebrow">What it is</div>
+      <h1 class="h">{shortTitle(d.title, 90)}</h1>
+      {facts && <p class="facts">{facts}</p>}
+      {d.condition && <><div class="eyebrow" style="margin-top:55px">Condition</div><p class="facts">{d.condition}</p></>}
+    </div>
+    <div class="photo" style="top:auto;bottom:89px;height:700px">{d.image && <img src={d.image} alt="" />}</div>
+    <div class="gold"></div>
+  </section>
+
+  {cs && (
+    <section class="frame" data-frame="3">
+      <div class="bar"><span>THRIFTY FLIPPAZ</span><small>What it's worth</small></div>
+      <div class="low" style="top:233px;bottom:auto">
+        <div class="eyebrow">Recent sales</div>
+        <div class="big">{money(Math.round(cs.low))}–{money(Math.round(cs.high))}</div>
+        <p class="facts" style="margin-top:0">{cs.n} sold · middle {money(Math.round(cs.median))}</p>
+        {(d.comps ?? []).slice(0, 4).map((c) => <div class="row"><span>{shortTitle(c.title, 34)}</span><b>{money(c.price)}</b></div>)}
+        <p class="cta" style="margin-top:55px">Ours: {money(d.price)}</p>
+      </div>
+      <div class="photo" style="top:auto;bottom:89px;height:560px">{d.image && <img src={d.image} alt="" />}</div>
+      <div class="gold"></div>
+    </section>
+  )}
+
+  <section class="frame" data-frame="4">
+    <div class="bar"><span>THRIFTY FLIPPAZ</span><small>Get it</small></div>
+    <div class="photo" style="height:844px">{d.image && <img src={d.image} alt="" />}</div>
+    <div class="low">
+      <div class="price" style="margin-top:0">{money(d.price)}</div>
+      <p class="cta">DM us to buy, or shop the link in bio</p>
+      <div class="url">THRIFTYFLIPPAZ.COM</div>
+    </div>
