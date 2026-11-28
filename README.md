@@ -1,5 +1,7 @@
 # Thrifty Flippaz — Astro site
 
+> **Agents and people: read [AGENTS.md](AGENTS.md) first.** `production/cloudflare` is the live site; every merge publishes to thriftyflippaz.com through Cloudflare Pages. `main` is only a mirror.
+
 Static site for thriftyflippaz.com. Astro + sitemap, no framework JS.
 
 ## Run
@@ -39,5 +41,4 @@ place are clearly marked and must be replaced, not edited into real content.
   `storyUrlMain` ("View original story") — never stock or invented images.
 - Contact (canonical): Messenger https://m.me/thewaytogetaholdofme,
   email thriftyflippaz@gmail.com, call/text +1 707-560-3071.
-- Design: #FAF9F6 bg, #1A1A1A ink, #2C4C3B green CTAs, #C85A32 rust for SOLD
-  tags/active highlights only. Plus Jakarta Sans UI, JetBrains Mono stats.
+- Design: see the design rules in AGENTS.md; everything lives in `src/styles/tf.css`.

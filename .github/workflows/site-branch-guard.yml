@@ -1,0 +1,28 @@
+name: Site branch guard
+
+# Site changes must go to production/cloudflare (see AGENTS.md).
+# This fails any pull request into main that changes the website.
+on:
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  guard:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Block site changes aimed at main
+        run: |
+          changed=$(git diff --name-only "origin/${{ github.base_ref }}...${{ github.event.pull_request.head.sha }}" \
+            | grep -E '^(src/|public/|astro\.config|package(-lock)?\.json)' || true)
+          if [ -n "$changed" ]; then
+            echo "::error::Website changes go to production/cloudflare, not main. See AGENTS.md."
+            echo "$changed"
+            exit 1
+          fi
+          echo "No website files changed."
