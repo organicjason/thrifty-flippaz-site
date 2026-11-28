@@ -37,6 +37,10 @@ const more = [
   ...pool.filter((p) => p.data.category !== d.category),
 ].slice(0, 4);
 
+const pageUrl = `https://thriftyflippaz.com/shop/${d.slug}/`;
+const smsBody = (msg: string) => `sms:+17075603071?&body=${encodeURIComponent(msg)}`;
+const buyText = smsBody(`Hi! I'd like to buy the ${main.trim()} (${money(d.price)}). Is it still available? ${pageUrl}`);
+const askText = smsBody(`Hi! Question about the ${main.trim()}: ${pageUrl}`);
 const specs: [string, string][] = [
   ['Maker', d.maker],
   ['Era', d.era],
@@ -92,7 +96,7 @@ const specs: [string, string][] = [
           {available ? (
             <>
               <div class="tf-item__buy">
-                <a class="tf-btn tf-btn--gold" href="sms:+17075603071">Text to buy direct · {money(d.price)}</a>
+                <a class="tf-btn tf-btn--gold" href={buyText}>Text to buy direct · {money(d.price)}</a>
                 {d.ebayUrl && <a class="tf-btn tf-btn--green" href={d.ebayUrl} target="_blank" rel="noopener">Buy on eBay</a>}
                 {d.marketplaceUrl && <a class="tf-btn tf-btn--line" href={d.marketplaceUrl} target="_blank" rel="noopener">Marketplace</a>}
               </div>
@@ -101,6 +105,10 @@ const specs: [string, string][] = [
                 {d.ebayUrl && <> <strong>eBay</strong> is the secure option, with buyer protection.{d.bestOffer ? ' Best Offer is open there.' : ''}</>}
                 {d.marketplaceUrl && <> <strong>Marketplace</strong> is cheapest if you're local: no shipping, cash in hand.</>}
               </p>
+              <div class="tf-item__share">
+                <a href={askText}>Ask a question</a>
+                <button type="button" class="tf-share" data-url={pageUrl} data-title={d.title}>Share this find</button>
+              </div>
             </>
           ) : (
             <div class="tf-item__sold">This one sold. If you have one like it, <a href="/sell#quick-check">text us a photo</a>.</div>
@@ -128,4 +136,13 @@ const specs: [string, string][] = [
       </div>
     </section>
   )}
+  <script is:inline>
+    document.querySelectorAll('.tf-share').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var url = b.getAttribute('data-url'), title = b.getAttribute('data-title');
+        if (navigator.share) { navigator.share({ title: title, url: url }).catch(function () {}); }
+        else if (navigator.clipboard) { navigator.clipboard.writeText(url).then(function () { b.textContent = 'Link copied'; setTimeout(function () { b.textContent = 'Share this find'; }, 2000); }); }
+      });
+    });
+  </script>
 </BaseLayout>
