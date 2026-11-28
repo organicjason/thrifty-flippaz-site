@@ -41,7 +41,15 @@ Real numbers
 
 ## What decides the price, and where the numbers come from
 
-Every Pendleton price on this site comes from **sold** listings, never asking prices: completed sales of the same garment type, label era, size range and condition. This page will carry dated sold comps once they are checked against completed sales, and no number goes up before then. What moves a sold price:
+A US-made Pendleton wool skirt, size 14, brought **$22.50** at an Indiana estate auction on May 6, 2026. The auction charged a separate 15% buyer fee and offered shipping without listing a price. [View the auction result.](https://greatlakes.hibid.com/lot/296660696/pendleton-wool-skirt-vintage-womens-size-14-made)
+
+Three eBay sales show how much the comparison can change even among plaid pleated wool skirts. These are the item prices shown on the completed listings, with the shipping quotes shown separately. Each seller allowed offers, so the final amount a buyer paid could differ.
+
+* Sept 22, 2026 — Blue plaid long skirt, size 10. **$13.00** plus $10.60 shipping. [View the skirt.](https://www.ebay.com/itm/366682679489)
+* Oct 8, 2026 — US-made multicolor plaid midi, size 10. **$34.99** plus $7.99 shipping. [View the skirt.](https://www.ebay.com/itm/407232790011)
+* Oct 23, 2026 — Plaid A-line midi, size 12. **$24.00** plus $11.70 shipping. [View the skirt.](https://www.ebay.com/itm/128099979305)
+
+For a closer match to your skirt, start with the cut, measured waist and condition. The $48 in our Vault entry was its asking price in 2020.
 
 * **Garment type:** the Board Shirt, the '49er jacket, blankets and robes, and everyday wool shirts are separate markets with separate buyers. They are priced against their own sold listings.
 * **Label era:** an older US-made label and a modern imported label are not the same item, even in the same plaid.
