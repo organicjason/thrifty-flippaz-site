@@ -114,6 +114,26 @@ jobs:
               page.locator('[data-filter="all"]').tap()
               expect(visible).to_have_count(total)
               print(f"Mobile calendar verified for {date}; restored {total} listings")
+              for width in [320, 390, 1280]:
+                  page.set_viewport_size({"width":width,"height":844})
+                  page.goto("http://localhost:4173/")
+                  for label, path in [("Shop","shop"), ("Sell to Us","sell")]:
+                      nav = page.get_by_role("navigation", name="Main", exact=True)
+                      link = nav.get_by_role("link", name=label, exact=True)
+                      expect(link).to_be_in_viewport()
+                      link.tap()
+                      page.wait_for_url(f"**/{path}/")
+                      expect(nav.get_by_role("link", name=label, exact=True)).to_have_attribute("aria-current","page")
+                      page.get_by_role("link", name="Thrifty Flippaz — home").tap()
+                      page.wait_for_url("http://localhost:4173/")
+                  contact = page.locator("#contact-fab")
+                  contact.focus()
+                  contact.press("Enter")
+                  expect(page.get_by_role("dialog")).to_be_visible()
+                  page.keyboard.press("Escape")
+                  expect(page.get_by_role("dialog")).to_be_hidden()
+                  expect(contact).to_be_focused()
+                  print(f"Home, Shop, Sell and contact dismissal passed at {width}px")
               browser.close()
           PY
       - uses: actions/upload-artifact@v4
