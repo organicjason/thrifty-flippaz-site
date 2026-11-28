@@ -10,7 +10,7 @@ shipping: 12.95
 maker: "Unbranded"
 era: "Contemporary"
 keyMarks: "Large macrame wall hanging; handwoven; boho fiber art; handmade; bohemian style"
-condition: "Used"
+condition: "Clean cord and even fringe; no breaks or loose knots"
 soldCompRange: ""
 included: "The wall hanging"
 listingUrl: "https://www.ebay.com/itm/257814126318"
@@ -22,4 +22,4 @@ The kind of piece that fills a wall without a frame: knotted fiber, bohemian sty
 
 ## Condition
 
-Used — previously used. A handmade fiber piece, so the knots and fringe are part of the object as listed. What you see is what ships.
+Cream cotton-style cord on a wooden dowel with a rope hanger. Diamond-knot body with a front pocket and even fringe. Looks clean, with no visible stains, loose knots or breaks.

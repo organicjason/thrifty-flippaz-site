@@ -10,7 +10,7 @@ shipping: 7.85
 maker: "Fats Domino"
 era: "Vintage"
 keyMarks: "Fats Domino; signed 8x10 black and white photo; Best Always; estate find"
-condition: "Condition not stated in the listing"
+condition: "Even light toning; no creases or tears in the image"
 soldCompRange: ""
 included: "The signed 8x10 photo as pictured"
 listingUrl: "https://www.ebay.com/itm/257801876132"
@@ -22,4 +22,4 @@ Domino's piano and voice built rock and roll, and a signed 8x10 of him is the pi
 
 ## Condition
 
-The listing doesn't state a condition — judge it from the photos. What you see is what ships.
+Photo stored in a clear sleeve with a price sticker on the sleeve, not on the photo. Even, light toning; no creases or tears visible in the image area. Only one photo was posted, so the back and corners are not shown.

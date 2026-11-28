@@ -11,7 +11,7 @@ shipping: 52.49
 maker: "Unbranded — Chevrolet HHR fitment"
 era: "2006–2011"
 keyMarks: "Passenger side, right; power adjustment; bolt-on; silver; new in box"
-condition: "New — brand-new, unused, unopened, undamaged, in its original packaging"
+condition: "New in the opened DEPO box; glass and housing clean"
 soldCompRange: ""
 included: "The mirror assembly as pictured"
 listingUrl: "https://www.ebay.com/itm/257813915725"
@@ -23,4 +23,4 @@ The kind of part you buy because the old one met a parking lot post. New in its 
 
 ## Condition
 
-New — brand-new, unused, unopened, undamaged, in its original packaging. What you see is what ships.
+DEPO part 335-5427R3EC1 (replacement for GM1321369), right-side power mirror, non-heated, with a chrome cap. Glass and housing look clean and unscratched. Still in its protective bag inside the original DEPO box; the box has been opened and has marker writing and a storage label on it.
