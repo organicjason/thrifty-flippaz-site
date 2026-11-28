@@ -22,9 +22,12 @@ anything, anywhere, any time, and agents adapt to what he did.
   `production/cloudflare`. If another agent has one open, **build on top of
   it or wait**. Do not open a competing PR.
 - All site changes go through a PR into `production/cloudflare`.
-- Merging publishes, so an agent merges only after Jay says go.
+- **Publishing is automatic (Jay's choice, 2026-11-27).** When the PR's
+  "Site check" passes and your 1280px/390px screenshots look right, merge it
+  yourself. Then tell Jay what went live, with the link. If he says "undo",
+  revert the merge commit with a new PR and merge that.
 
-## 3. After every merge
+## 3. After every merge (do this yourself, every time)
 
 1. Wait for the "Deploy Cloudflare Pages production" run to pass.
 2. Check that `https://www.thriftyflippaz.com/hosting-revision.txt` shows the
