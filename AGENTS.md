@@ -48,6 +48,9 @@ anything, anywhere, any time, and agents adapt to what he did.
   Radio stations: `src/data/radio.json`. Shop order: `src/data/shop-order.json`.
 - Prices, names and sold status always come from `src/content/products/` and
   `src/data/sold-overrides.json`, through `src/lib/shop.ts`. Never hard-code them.
+- **No empty photo blocks, anywhere.** Every card, tile and slot gets an
+  image: the item's own photo, a related shop photo, or a styled illustration
+  that matches the site's warm film look. Never ship a placeholder.
 - Check every visual change at 1280px and 390px wide before opening the PR,
   and attach the screenshots.
 
