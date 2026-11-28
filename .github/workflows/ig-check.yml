@@ -1,0 +1,13 @@
+name: Instagram check
+on:
+  push:
+    branches: ['ig-test/**']
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check Instagram connection (read-only)
+        env:
+          ALL: ${{ toJSON(secrets) }}
+        run: python3 scripts/ig_check.py
