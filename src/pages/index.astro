@@ -100,7 +100,7 @@ const total = available.length;
           </div>
           <div class="tf-object__actions">
             <a class="tf-btn tf-btn--gold" href={`/shop/${fow.data.slug}`}>Buy it</a>
-            <a class="tf-btn tf-btn--line-light" href="sms:+17075603071">{fow.data.bestOffer ? 'Make an offer' : 'Ask about it'}</a>
+            <a class="tf-btn tf-btn--line-light" href={`sms:+17075603071?&body=${encodeURIComponent(`Hi! About the ${fow.data.title.split(/\s[—–]\s/)[0]} on your site: https://thriftyflippaz.com/shop/${fow.data.slug}/`)}`}>{fow.data.bestOffer ? 'Make an offer' : 'Ask about it'}</a>
           </div>
           <p class="tf-object__more">{total} finds in the shop · <a href="/shop">Browse all →</a></p>
         </div>
