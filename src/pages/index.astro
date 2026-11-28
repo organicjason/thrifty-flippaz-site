@@ -24,7 +24,7 @@ const total = available.length;
       <span class="tf-door__text">
         <span class="tf-eyebrow tf-eyebrow--gold">I want to buy</span>
         <h1 class="tf-door__h">Shop the dig.</h1>
-        <p class="tf-door__sub">Leather, knits, signs, signed stuff. {total} one-offs, real prices.</p>
+        <p class="tf-door__sub">Leather, knits, signs, signed stuff. {total} finds, real prices.</p>
         <span class="tf-btn tf-btn--gold">Shop finds →</span>
       </span>
     </a>
@@ -45,7 +45,7 @@ const total = available.length;
       <div class="tf-ticker" aria-hidden="true"><span class="tf-ticker__run">JUST DUG UP  ★  {tickerText}  ★  JUST DUG UP  ★  {tickerText}  ★  </span></div>
       <div class="tf-drop__head">
         <h2 class="tf-h tf-h--light tf-drop__h">This week’s<br /><em>dig.</em></h2>
-        <p class="tf-drop__aside">Fresh off estate sales. One of each, priced to move. When it’s gone, it’s gone.<br /><a href="/shop">See all {total} finds →</a></p>
+        <p class="tf-drop__aside">Fresh off estate sales, priced to move. When it’s gone, it’s gone.<br /><a href="/shop">See all {total} finds →</a></p>
       </div>
       <div class="tf-drop__grid">
         {drop.map((p) => (
@@ -78,13 +78,13 @@ const total = available.length;
             <dl style="margin:0">
               {home.findOfWeek.specs.map(([k, v]) => <div class="tf-spec"><dt>{k}</dt><dd>{v}</dd></div>)}
             </dl>
-            <div class="tf-object__price"><b>{money(fow.data.price)}</b><span class="tf-eyebrow" style="font-size:12px">{fow.data.bestOffer ? 'Offers welcome' : 'One only'}</span></div>
+            <div class="tf-object__price"><b>{money(fow.data.price)}</b>{fow.data.bestOffer && <span class="tf-eyebrow" style="font-size:12px">Offers welcome</span>}</div>
           </div>
           <div class="tf-object__actions">
             <a class="tf-btn tf-btn--gold" href={`/shop/${fow.data.slug}`}>Buy it</a>
             <a class="tf-btn tf-btn--line-light" href="sms:+17075603071">{fow.data.bestOffer ? 'Make an offer' : 'Ask about it'}</a>
           </div>
-          <p class="tf-object__more">1 of {total} one-offs in the shop · <a href="/shop">Browse all →</a></p>
+          <p class="tf-object__more">{total} finds in the shop · <a href="/shop">Browse all →</a></p>
         </div>
       </div>
     </section>

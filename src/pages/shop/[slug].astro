@@ -62,7 +62,7 @@ const specs: [string, string][] = [
           <div class="tf-item__price">
             <b>{money(d.price)}</b>
             {available && d.shipping ? <span class="tf-eyebrow" style="font-size:12px">+ {money(d.shipping)} shipping on eBay</span> : null}
-            {available ? (d.stockNote ? <span class="tf-sticker tf-sticker--rust">{d.stockNote.replace(/\.$/, '')}</span> : null) : <span class="tf-sticker tf-sticker--rust">Sold</span>}
+            {available ? (d.stockNote && !/^one (only|of)/i.test(d.stockNote) ? <span class="tf-sticker tf-sticker--rust">{d.stockNote.replace(/\.$/, '')}</span> : null) : <span class="tf-sticker tf-sticker--rust">Sold</span>}
           </div>
 
           {available ? (
