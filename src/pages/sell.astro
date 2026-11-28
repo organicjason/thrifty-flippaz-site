@@ -1,4 +1,5 @@
 ---
+import PhotoPanel from "../components/PhotoPanel.astro";
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Accordion from '../components/Accordion.astro';
 import OfferBox from '../components/OfferBox.astro';
@@ -9,31 +10,23 @@ import OfferBox from '../components/OfferBox.astro';
 const payout = { collection: 1000, fees: 136, commission: 350, owner: 514 };
 ---
 
-<BaseLayout title="Sell to Us — Thrifty Flippaz" current="sell">
+<BaseLayout title="Sell to Us" current="sell">
   <div class="wrap-narrow">
-    <h1>From One Piece to a Whole Collection</h1>
-    <p>
-      Send a few photos, your location, and a rough idea of what you have.
-      We&rsquo;re taking select collections on consignment right now — and
-      we&rsquo;ll be starting to make appointments to buy soon.
-    </p>
+    <PhotoPanel heading="h1" title="If your grandparents had it, we probably want it." image="6125-street-signs-and-trunks-wide.webp" position="65% center"><p>
+      We buy everything from antiques and collectibles to vintage clothes and modern designer fashion.
+      Send a photo of a single find or a whole collection.
+    </p></PhotoPanel>
     <div class="offer-actions">
-      <a class="btn" href="#get-an-offer">Get an Offer</a>
+      <a class="btn" href="sms:+17075603071">Text a Photo</a>
       <a class="btn btn-secondary" href="#consignment">Ask About Consignment</a>
       <a class="btn btn-secondary" href="#free-pickup">Just Want Them Gone?</a>
     </div>
 
-    <h2 id="get-an-offer">Get an Offer <span class="tag-coming-soon">Coming soon</span></h2>
+    <h2 id="get-an-offer">What to send</h2>
     <p>
-      We&rsquo;re doing consignment right now. Feel free to send a picture of
-      your item anytime — we&rsquo;ll be starting to make appointments to buy
-      soon. When appointments open, send a wide shot and a close-up of any
-      label or maker&rsquo;s mark, plus where you are and a rough idea of what
-      you have. Offers depend on what&rsquo;s in the lot: condition, demand,
-      and what it actually sells for.
-    </p>
-    <p>
-      <a class="btn" href="sms:+17075603071">Send Photos of Your Item</a>
+      Start with a photo of the whole item or collection. Include a close-up of any
+      label, signature or maker’s mark, and tell us your town. If you're clearing
+      a house or working around a pickup deadline, include that too.
     </p>
 
     <h2 id="consignment">Ask About Consignment</h2>

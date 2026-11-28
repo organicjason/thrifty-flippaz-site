@@ -33,7 +33,7 @@ const BAND_AFTER = 8;
       </div>
 
       {products.length === 0 ? (
-        <p class="tf-shop__empty">Nothing listed right now. Check back soon, or browse <a href="/archive">The Vault</a> for past finds.</p>
+        <p class="tf-shop__empty">Nothing listed right now. Check back soon, or browse <a href="/archive">Past Finds</a> for past finds.</p>
       ) : (
         <div class="tf-grid" id="tf-grid">
           {products.map((p, i) => (
@@ -49,7 +49,7 @@ const BAND_AFTER = 8;
           ))}
         </div>
       )}
-      <p class="tf-shop__empty" id="tf-empty" hidden>No finds match that. Try a different word, or browse <a href="/archive">The Vault</a> for past finds.</p>
+      <p class="tf-shop__empty" id="tf-empty" hidden>No finds match that. Try a different word, or browse <a href="/archive">Past Finds</a> for past finds.</p>
       <div class="tf-shop__more"><button class="tf-btn tf-btn--line" id="tf-more" hidden>Load more</button></div>
     </div>
   </section>
@@ -69,7 +69,7 @@ const BAND_AFTER = 8;
       var filter = 'all';
       var limit = PAGE;
       var params = new URLSearchParams(location.search);
-      if (params.get('c')) filter = params.get('c');
+      var cat = params.get('category') || params.get('c'); if (cat && root.querySelector('.tf-pill[data-filter="' + cat + '"]')) filter = cat;
       if (params.get('q') && input) input.value = params.get('q');
       function apply() {
         var q = input ? input.value.trim().toLowerCase() : '';

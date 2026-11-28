@@ -1,0 +1,307 @@
+<div class="wrap">
+  <h1>Sales Calendar</h1>
+  <p>
+    Estate sales, yard sales, and garage sales in the Santa Cruz area — plus a
+    few worth the drive over the hill. San Jose and Campbell sit past the
+    25-mile line; everything else is in the usual circle: Santa Cruz, Live Oak,
+    Soquel, Capitola, Watsonville, and Corralitos.
+  </p>
+  <p class="cal-fresh">
+    Calendar for November 26–December 10, 2026. Check the organizer’s listing before heading out.
+  </p>
+  <p class="cal-note">
+    <strong>In Santa Cruz itself this weekend (Nov 27–29):</strong> no sales
+    listed yet — most estate sales post about a week ahead.
+  </p>
+  <div
+    class="cal-grid"
+    role="group"
+    aria-label="Pick a day to filter the sales"
+  >
+    <span class="cal-dow" aria-hidden="true">Sun</span
+    ><span class="cal-dow" aria-hidden="true">Mon</span
+    ><span class="cal-dow" aria-hidden="true">Tue</span
+    ><span class="cal-dow" aria-hidden="true">Wed</span
+    ><span class="cal-dow" aria-hidden="true">Thu</span
+    ><span class="cal-dow" aria-hidden="true">Fri</span
+    ><span class="cal-dow" aria-hidden="true">Sat</span>
+    <span class="cal-blank" aria-hidden="true"></span
+    ><span class="cal-blank" aria-hidden="true"></span
+    ><span class="cal-blank" aria-hidden="true"></span
+    ><span class="cal-blank" aria-hidden="true"></span>
+    <button
+      type="button"
+      class="cal-day"
+      data-date="2026-11-26"
+      aria-pressed="false"
+    >
+      <span class="cal-num">26</span> </button
+    ><button
+      type="button"
+      class="cal-day has-sales"
+      data-date="2026-11-27"
+      aria-pressed="false"
+    >
+      <span class="cal-num">27</span>
+      <span class="cal-dots" aria-label="3 sales">
+        <span class="cal-dot"></span><span class="cal-dot"></span
+        ><span class="cal-dot"></span>
+      </span> </button
+    ><button
+      type="button"
+      class="cal-day has-sales"
+      data-date="2026-11-28"
+      aria-pressed="false"
+    >
+      <span class="cal-num">28</span>
+      <span class="cal-dots" aria-label="4 sales">
+        <span class="cal-dot"></span><span class="cal-dot"></span
+        ><span class="cal-dot"></span><span class="cal-dot"></span>
+      </span> </button
+    ><button
+      type="button"
+      class="cal-day has-sales"
+      data-date="2026-11-29"
+      aria-pressed="false"
+    >
+      <span class="cal-num">29</span>
+      <span class="cal-dots" aria-label="2 sales">
+        <span class="cal-dot"></span><span class="cal-dot"></span>
+      </span> </button
+    ><button
+      type="button"
+      class="cal-day"
+      data-date="2026-11-30"
+      aria-pressed="false"
+    >
+      <span class="cal-num">30</span> </button
+    ><button
+      type="button"
+      class="cal-day"
+      data-date="2026-12-01"
+      aria-pressed="false"
+    >
+      <span class="cal-num">1</span> </button
+    ><button
+      type="button"
+      class="cal-day"
+      data-date="2026-12-02"
+      aria-pressed="false"
+    >
+      <span class="cal-num">2</span> </button
+    ><button
+      type="button"
+      class="cal-day"
+      data-date="2026-12-03"
+      aria-pressed="false"
+    >
+      <span class="cal-num">3</span> </button
+    ><button
+      type="button"
+      class="cal-day has-sales"
+      data-date="2026-12-04"
+      aria-pressed="false"
+    >
+      <span class="cal-num">4</span>
+      <span class="cal-dots" aria-label="1 sale">
+        <span class="cal-dot"></span>
+      </span> </button
+    ><button
+      type="button"
+      class="cal-day has-sales"
+      data-date="2026-12-05"
+      aria-pressed="false"
+    >
+      <span class="cal-num">5</span>
+      <span class="cal-dots" aria-label="1 sale"><span class="cal-dot"></span></span> </button
+    ><button
+      type="button"
+      class="cal-day"
+      data-date="2026-12-06"
+      aria-pressed="false"
+    >
+      <span class="cal-num">6</span> </button
+    ><button
+      type="button"
+      class="cal-day"
+      data-date="2026-12-07"
+      aria-pressed="false"
+    >
+      <span class="cal-num">7</span> </button
+    ><button
+      type="button"
+      class="cal-day"
+      data-date="2026-12-08"
+      aria-pressed="false"
+    >
+      <span class="cal-num">8</span> </button
+    ><button
+      type="button"
+      class="cal-day"
+      data-date="2026-12-09"
+      aria-pressed="false"
+    >
+      <span class="cal-num">9</span> </button
+    ><button
+      type="button"
+      class="cal-day"
+      data-date="2026-12-10"
+      aria-pressed="false"
+    >
+      <span class="cal-num">10</span>
+    </button>
+  </div>
+  <p class="cal-reset" id="cal-reset" hidden>
+    <button type="button" id="cal-show-all">Show all days →</button>
+  </p>
+  <nav class="jump-pills cal-filters" aria-label="Filter sales">
+    <button type="button" data-filter="all" aria-pressed="true">All</button>
+    <button type="button" data-filter="estate" aria-pressed="false"
+      >Estate sales</button
+    >
+    <button type="button" data-filter="yard" aria-pressed="false"
+      >Yard &amp; garage sales</button
+    >
+    <button type="button" data-filter="confirmed" aria-pressed="false"
+      >Confirmed only</button
+    >
+  </nav>
+  <div id="cal-list">
+    <article
+      class="cal-card"
+      id="san-jose-estate"
+      data-type="estate"
+      data-status="unconfirmed"
+      data-days="2026-11-27,2026-11-28,2026-11-29"
+    >
+      <div class="cal-card-head">
+        <h3>San Jose Estate Sale</h3>
+        <span class="cal-tag cal-tag-unconfirmed">Not confirmed yet</span>
+      </div>
+      <p class="meta">
+        Fri, Nov 27 · Sat, Nov 28 · Sun, Nov 29 — Fri–Sun, 10 AM
+      </p>
+      <p class="meta">San Jose · Address in the listing</p>
+      <p class="meta">
+        Source:
+        <a
+          href="https://www.spottedflips.com/sales/ca/santa-cruz"
+          target="_blank"
+          rel="noopener"
+          >Spotted ↗</a
+        >
+      </p> </article
+    ><article
+      class="cal-card"
+      id="watsonville-estate"
+      data-type="estate"
+      data-status="unconfirmed"
+      data-days="2026-11-27,2026-11-28"
+    >
+      <div class="cal-card-head">
+        <h3>Watsonville Estate Sale</h3>
+        <span class="cal-tag cal-tag-unconfirmed">Not confirmed yet</span>
+      </div>
+      <p class="meta"> Fri, Nov 27 · Sat, Nov 28 — Fri–Sat, 7 AM </p>
+      <p class="meta">Watsonville · Address in the listing</p>
+      <p class="meta">
+        Source:
+        <a
+          href="https://www.spottedflips.com/sales/ca/santa-cruz"
+          target="_blank"
+          rel="noopener"
+          >Spotted ↗</a
+        >
+      </p> </article
+    ><article
+      class="cal-card"
+      id="san-jose-garage"
+      data-type="yard"
+      data-status="unconfirmed"
+      data-days="2026-11-27,2026-11-28,2026-11-29"
+    >
+      <div class="cal-card-head">
+        <h3>Weekend Garage Sale</h3>
+        <span class="cal-tag cal-tag-unconfirmed">Not confirmed yet</span>
+      </div>
+      <p class="meta">
+        Fri, Nov 27 · Sat, Nov 28 · Sun, Nov 29 — Weekend — hours in the listing
+      </p>
+      <p class="meta">San Jose · Address in the listing</p>
+      <p class="meta">
+        Source:
+        <a
+          href="https://www.spottedflips.com/sales/ca/santa-cruz"
+          target="_blank"
+          rel="noopener"
+          >Spotted (Craigslist) ↗</a
+        >
+      </p> </article
+    ><article
+      class="cal-card"
+      id="campbell-yard"
+      data-type="yard"
+      data-status="unconfirmed"
+      data-days="2026-11-28"
+    >
+      <div class="cal-card-head">
+        <h3>Saturday Multi-Family Yard Sale</h3>
+        <span class="cal-tag cal-tag-unconfirmed">Not confirmed yet</span>
+      </div>
+      <p class="meta"> Sat, Nov 28 — Sat, 9 AM </p>
+      <p class="meta">Campbell · Address in the listing</p>
+      <p class="meta">
+        Source:
+        <a
+          href="https://www.spottedflips.com/sales/ca/santa-cruz"
+          target="_blank"
+          rel="noopener"
+          >Spotted (Craigslist) ↗</a
+        >
+      </p> </article
+    ><article
+      class="cal-card"
+      id="la-selva-beach"
+      data-type="estate"
+      data-status="confirmed"
+      data-days="2026-12-04,2026-12-05"
+    >
+      <div class="cal-card-head">
+        <h3>La Selva Beach Estate Sale</h3>
+        <span class="cal-tag cal-tag-confirmed">Confirmed</span>
+      </div>
+      <p class="meta">Friday and Saturday, December 4–5 · 7:30 AM–2:30 PM both days</p>
+      <p class="meta">La Selva Beach · The organizer releases the address Thursday, December 3 at 6 PM.</p>
+      <p class="meta">Perfectly Placed Estate Sales</p>
+      <p
+        >A lifetime of art, books, travel, and collecting — antique furniture,
+        mid-century glassware, vintage toys.</p
+      >
+      <p class="meta">
+        Source:
+        <a
+          href="https://estatesales.org/estate-sales/ca/watsonville/95076/la-selva-beach-estate-sale-2473926"
+          target="_blank"
+          rel="noopener"
+          >EstateSales.org ↗</a
+        >
+      </p>
+    </article>
+  </div>
+  <p class="no-results" id="cal-no-results" hidden
+    >Nothing matches — try another day or filter.</p
+  >
+  <section class="offer-box" aria-label="Submit a sale">
+    <h2>Spotted a sale? Send it in</h2>
+    <p
+      >Running an estate sale, yard sale, or garage sale in the area? Send the
+      date, time, and address and we&rsquo;ll add it to the calendar.</p
+    >
+    <div class="offer-actions">
+      <a class="btn" href="mailto:thriftyflippaz@gmail.com">Email a Sale</a>
+      <a class="btn btn-secondary" href="https://m.me/thewaytogetaholdofme"
+        >Messenger</a
+      >
+    </div>
+  </section>
+</div>

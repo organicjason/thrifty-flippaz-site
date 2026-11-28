@@ -1,4 +1,5 @@
 ---
+import PhotoPanel from "../../components/PhotoPanel.astro";
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 
@@ -7,11 +8,10 @@ const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.d
 
 <BaseLayout title="Guides — What to Look For" current="guides">
   <div class="wrap">
-    <h1>What to Look For</h1>
-    <p>
+    <PhotoPanel heading="h1" title="What to Look For" image="6100-tower-lens-and-bellows-wide.webp" position="65% center"><p>
       Practical guides to reading labels, spotting useful details, and figuring
       out what you have. Type to filter.
-    </p>
+    </p></PhotoPanel>
 
     <input
       class="filter-input"

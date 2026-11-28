@@ -50,7 +50,7 @@ const specs: [string, string][] = [
 <BaseLayout title={d.title} current="shop" description={`${d.title}. ${money(d.price)}. Thrifty Flippaz, Santa Cruz.`}>
   <section class="tf-item">
     <div class="tf-wrap">
-      <div class="tf-crumb"><a href="/shop">Shop</a> / <a href={`/shop?c=${d.category}`}>{CATEGORY_LABELS[d.category]}</a> / <span>{lead} {accent}</span></div>
+      <div class="tf-crumb"><a href="/shop">Shop</a> / <a href={`/shop?category=${d.category}`}>{CATEGORY_LABELS[d.category]}</a> / <span>{lead} {accent}</span></div>
       <div class="tf-item__cols">
         <div class="tf-item__gallery">
           {d.image ? <img src={d.image} alt={d.title} /> : <div class="tf-card__nophoto" style="aspect-ratio:3/4">Photo coming soon</div>}
@@ -88,7 +88,7 @@ const specs: [string, string][] = [
 
           <div class="tf-item__body"><Content /></div>
 
-          <div class="tf-item__pickup">📍 <strong>Free Santa Cruz local pickup</strong> at People's Coffee, 17th &amp; Brommer. Meet in daylight, cash or arranged payment.</div>
+          {available && <div class="tf-item__pickup">📍 <strong>Free Santa Cruz local pickup</strong> at People's Coffee, 17th &amp; Brommer. Meet in daylight, cash or arranged payment.</div>}
         </div>
       </div>
     </div>

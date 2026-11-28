@@ -5,6 +5,7 @@ interface Props {
   product: Product;
   dark?: boolean;
   lazy?: boolean;
+  showChannel?: boolean;
 }
 const { product, dark = false, lazy = true } = Astro.props;
 const d = product.data;

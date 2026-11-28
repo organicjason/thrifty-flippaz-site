@@ -4,17 +4,14 @@ import '../styles/tf.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { ClientRouter } from 'astro:transitions';
-import { getCollection } from 'astro:content';
 
 interface Props {
   title: string;
   description?: string;
-  current?: 'shop' | 'sell' | 'archive' | 'guides' | 'home' | 'old-store-stock';
+  current?: 'shop' | 'sell' | 'archive' | 'guides' | 'home' | 'old-store-stock' | 'sales-calendar';
 }
 
 const { title, description = 'Old-school finds. Fresh flips. — Santa Cruz, CA', current } = Astro.props;
-const guides = await getCollection('guides');
-const guideCount = guides.length;
 ---
 
 <!doctype html>
@@ -43,10 +40,40 @@ const guideCount = guides.length;
 
     <SiteFooter />
 
-    <nav class="bottom-bar" aria-label="Contact">
-      <a href="sms:+17075603071">Text / Call</a>
-      <a href="https://m.me/thewaytogetaholdofme">Messenger</a>
-      <a href="mailto:thriftyflippaz@gmail.com">Email</a>
-    </nav>
+    <button class="contact-fab" id="contact-fab" type="button" aria-haspopup="dialog">Contact</button>
+      <dialog class="contact-sheet" id="contact-sheet" aria-label="Contact Thrifty Flippaz">
+      <p class="sheet-title">Get in touch</p>
+      <a class="btn" href="sms:+17075603071">Text a photo</a>
+      <a class="btn btn-secondary" href="tel:+17075603071">Call</a>
+      <a class="btn btn-secondary" href="https://m.me/thewaytogetaholdofme">Messenger</a>
+      <a class="btn btn-secondary" href="mailto:thriftyflippaz@gmail.com">Email</a>
+      <button class="sheet-close" id="contact-close" type="button">Close</button>
+      </dialog>
+    <script is:inline>
+      (function () {
+        var fab = document.getElementById('contact-fab');
+        var sheet = document.getElementById('contact-sheet');
+        var closeBtn = document.getElementById('contact-close');
+        if (fab && sheet) {
+          fab.addEventListener('click', function () { sheet.showModal(); });
+          if (closeBtn) closeBtn.addEventListener('click', function () { sheet.close(); });
+          sheet.addEventListener('click', function (e) {
+            if (e.target === sheet) sheet.close();
+          });
+          var hideTargets = [document.querySelector('.tf-footer'), document.getElementById('sell-to-us')].filter(Boolean);
+          if ('IntersectionObserver' in window && hideTargets.length) {
+            var visible = new Set();
+            var observer = new IntersectionObserver(function (entries) {
+              entries.forEach(function (en) {
+                if (en.isIntersecting) visible.add(en.target);
+                else visible.delete(en.target);
+              });
+              fab.classList.toggle('is-hidden', visible.size > 0);
+            });
+            hideTargets.forEach(function (t) { observer.observe(t); });
+          }
+        }
+      })();
+    </script>
   </body>
 </html>

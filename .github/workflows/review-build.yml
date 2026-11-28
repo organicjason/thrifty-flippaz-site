@@ -1,0 +1,147 @@
+name: Private website review build
+on: pull_request
+permissions:
+  contents: read
+jobs:
+  build:
+    if: github.head_ref == 'site/reconcile-live-editions'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci && npm run build
+      - name: Verify storefront routes
+        run: |
+          python3 -m http.server 4173 --directory dist &
+          server=$!
+          trap 'kill "$server"' EXIT
+          for route in / /shop/ /sell/ /shop/abs-tangerine-leather-jacket/; do
+            curl --retry 4 --retry-connrefused --fail --silent --show-error "http://localhost:4173$route" -o route.html
+            test -s route.html
+          done
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from urllib.request import urlopen
+          from urllib.parse import urljoin
+
+          class Links(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.links = {}
+                  self.href = None
+              def handle_starttag(self, tag, attrs):
+                  if tag == "a":
+                      self.href = dict(attrs).get("href")
+                      self.label = ""
+              def handle_data(self, data):
+                  if self.href:
+                      self.label += data
+              def handle_endtag(self, tag):
+                  if tag == "a" and self.href:
+                      self.links[self.label.strip()] = self.href
+                      self.href = None
+
+          def visit(url):
+              html = urlopen(url).read().decode()
+              page = Links()
+              page.feed(html)
+              return page.links, html
+
+          home = "http://localhost:4173/"
+          links, _ = visit(home)
+          seller, html = visit(urljoin(home, links["Sell to Us →"]))
+          assert "If your grandparents had it, we probably want it." in html
+          assert "modern designer fashion" in html
+          assert seller["Text a Photo"] == "sms:+17075603071"
+          print("Homepage → Sell to Us → Text a Photo verified")
+          from pathlib import Path
+          shop, _ = visit(urljoin(home, "/shop/"))
+          listed = {urljoin(home, href).rstrip("/") for href in shop.values()}
+          counts = {"available": 0, "sold": 0}
+          for item in sorted(Path("dist/shop").glob("*/index.html")):
+              url = urljoin(home, f"/shop/{item.parent.name}")
+              controls, body = visit(url + "/")
+              if 'class="tag-sold"' in body:
+                  assert url not in listed, url
+                  assert 'class="pickup-badge"' not in body, url
+                  assert 'class="buy-box"' not in body, url
+                  assert controls.get("text us a photo") == "/sell#quick-check", url
+                  counts["sold"] += 1
+              elif 'class="buy-box"' in body:
+                  assert url in listed, url
+                  assert controls.get("Text to buy direct") == "sms:+17075603071", url
+                  counts["available"] += 1
+          assert all(counts.values()), counts
+          print("Product controls verified", counts)
+          PY
+          git rev-parse HEAD > dist/review-revision.txt
+      - name: Check calendar filters at phone width
+        run: |
+          python -m venv "$RUNNER_TEMP/calendar-test"
+          "$RUNNER_TEMP/calendar-test/bin/pip" -q install playwright==1.55.0
+          python3 -m http.server 4173 --directory dist &
+          server=$!
+          trap 'kill "$server"' EXIT
+          "$RUNNER_TEMP/calendar-test/bin/python" - <<'PY'
+          from playwright.sync_api import sync_playwright, expect
+          from datetime import datetime, timezone
+          with sync_playwright() as playwright:
+              browser = playwright.chromium.launch(channel="chrome")
+              page = browser.new_page(viewport={"width":390,"height":844}, is_mobile=True, has_touch=True)
+              page.goto("http://localhost:4173/sales-calendar/")
+              event = page.locator('.cal-card[data-status="confirmed"][data-type="estate"]').first
+              date = event.get_attribute("data-days").split(",")[-1]
+              page.clock.install(time=datetime.fromisoformat(date + "T12:00:00").replace(tzinfo=timezone.utc))
+              page.reload()
+              day = page.locator(f'.cal-day[data-date="{date}"]')
+              expect(day).to_have_attribute("aria-current","date")
+              expect(day.locator(".cal-dot").first).to_be_visible()
+              total = page.locator(".cal-card").count()
+              day.tap()
+              page.locator('[data-filter="confirmed"]').tap()
+              expect(event).to_be_visible()
+              expect(day).to_have_attribute("aria-pressed","true")
+              page.locator('[data-filter="yard"]').tap()
+              expect(event).to_be_hidden()
+              visible = page.locator(".cal-card:visible")
+              assert page.locator("#cal-no-results").is_visible() == (visible.count() == 0)
+              page.locator("#cal-show-all").tap()
+              expect(day).to_have_attribute("aria-pressed","false")
+              page.locator('[data-filter="all"]').tap()
+              expect(visible).to_have_count(total)
+              print(f"Mobile calendar verified for {date}; restored {total} listings")
+              for width in [320, 390, 1280]:
+                  page.set_viewport_size({"width":width,"height":844})
+                  page.goto("http://localhost:4173/")
+                  for label, path in [("Shop","shop"), ("Sell to Us","sell")]:
+                      nav = page.get_by_role("navigation", name="Main", exact=True)
+                      link = nav.get_by_role("link", name=label, exact=True)
+                      expect(link).to_be_in_viewport()
+                      link.tap()
+                      page.wait_for_url(f"**/{path}/")
+                      expect(nav.get_by_role("link", name=label, exact=True)).to_have_attribute("aria-current","page")
+                      page.get_by_role("link", name="Thrifty Flippaz — home").tap()
+                      page.wait_for_url("http://localhost:4173/")
+                  print(f"Home, Shop and Sell navigation passed at {width}px")
+                  if width < 720:
+                      page.get_by_role("navigation", name="Main", exact=True).get_by_role("link", name="Shop", exact=True).tap()
+                      page.wait_for_url("**/shop/")
+                      contact = page.get_by_role("button", name="Contact", exact=True)
+                      expect(contact).to_be_visible()
+                      contact.tap()
+                      expect(page.get_by_role("dialog")).to_be_visible()
+                      page.keyboard.press("Escape")
+                      expect(page.get_by_role("dialog")).to_be_hidden()
+                      expect(contact).to_be_focused()
+                      print(f"Mobile contact dismissal and focus verified at {width}px")
+              browser.close()
+          PY
+      - uses: actions/upload-artifact@v4
+        with:
+          name: storefront-review
+          path: dist/
+          retention-days: 7
