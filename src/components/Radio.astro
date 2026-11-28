@@ -22,30 +22,23 @@ const pos = (f: string) => pct(parseFloat(f));
   </button>
 
   <section class="tf-radio__panel" id="tf-radio-panel" aria-label="TF Radio" inert>
-    <header class="tf-radio__head">
-      <span class="tf-radio__brand">TF RADIO <b class="tf-radio__onair">ON AIR</b></span>
+    <div class="tf-radio__top">
+      <div class="tf-radio__tv"><div id="tf-radio-yt"></div><span class="tf-radio__static" aria-hidden="true"></span></div>
+      <div class="tf-radio__station">
+        <span class="tf-radio__freq">88.5 FM</span>
+        <strong class="tf-radio__name">Superfly FM</strong>
+        <p class="tf-radio__now" aria-live="polite"><span>Press play</span></p>
+        <span class="tf-radio__tag" hidden>Chicago soul</span>
+      </div>
       <button class="tf-radio__min" type="button" aria-label="Minimize radio">—</button>
-    </header>
-
+    </div>
     <div class="tf-radio__dial" role="radiogroup" aria-label="Stations">
       <span class="tf-radio__ticks" aria-hidden="true"></span>
-      {[88, 92, 96, 100, 104, 108].map((n) => <span class="tf-radio__num" style={`left:${pct(n)}`} aria-hidden="true">{n}</span>)}
       {stations.map((s, i) => (
-        <button class="tf-radio__stop" type="button" role="radio" aria-checked="false" data-i={i} style={`left:${pos(s.freq)}`} aria-label={`${s.name}, ${s.freq} FM`}></button>
+        <button class="tf-radio__stop" type="button" role="radio" aria-checked="false" data-i={i} style={`left:${pos(s.freq)}`} aria-label={`${s.name}, ${s.freq} FM`} title={`${s.freq} ${s.name}`}></button>
       ))}
       <span class="tf-radio__needle" aria-hidden="true"></span>
     </div>
-
-    <div class="tf-radio__station">
-      <span class="tf-radio__freq">88.5 FM</span>
-      <strong class="tf-radio__name">Superfly FM</strong>
-      <span class="tf-radio__tag">Chicago soul</span>
-    </div>
-
-    <div class="tf-radio__tv"><div id="tf-radio-yt"></div><span class="tf-radio__static" aria-hidden="true">Tap play to tune in</span></div>
-
-    <p class="tf-radio__now" aria-live="polite"><span>Press play. The needle’s waiting.</span></p>
-
     <div class="tf-radio__controls">
       <button class="tf-radio__prev" type="button" aria-label="Previous station">◀◀</button>
       <button class="tf-radio__play" type="button" aria-label="Play">▶</button>
@@ -165,7 +158,7 @@ const pos = (f: string) => pct(parseFloat(f));
               }
             },
             onError: () => {
-              if (++tries > stations[si].playlists.length) { now.textContent = 'Station’s off the air. Try another.'; paintState(false); return; }
+              if (++tries > stations[si].playlists.length) { now.textContent = 'Off the air. Try another.'; paintState(false); return; }
               pi++; cue(wantPlay);
             },
           },
