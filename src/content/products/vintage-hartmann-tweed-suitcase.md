@@ -11,7 +11,23 @@ maker: "Hartmann"
 era: "Vintage"
 keyMarks: "Hartmann; tweed suitcase; leather trim; paisley lining; combination lock; leather handle; garment straps; made in USA"
 condition: "Pre-owned"
+priceWhy: "Hartmann tweed-and-leather cases are the ones people hunt for. Four rolling uprights sold between $70 and $100 this year. Ours is the classic hand-carry: no wheels, but it has the combination lock and the paisley lining. That puts it in the middle of the market, not the top."
+valueGuide:
+  - when: "Rolling upright, tweed & leather, used"
+    range: "$70–$100"
 comps:
+  - title: "Hartmann tweed & leather rolling upright, 22 in. expandable"
+    price: 99.99
+    date: "2025-08-01"
+    source: "eBay"
+    url: "https://www.ebay.com/itm/177230099272"
+    note: "rolling"
+  - title: "Hartmann tweed & leather rolling travel bag, 24×16 in."
+    price: 88
+    date: "2025-07-19"
+    source: "eBay"
+    url: "https://www.ebay.com/itm/226457865053"
+    note: "rolling"
   - title: "Hartmann tweed & leather rolling suitcase, 23 in."
     price: 90
     date: "2025-08-02"
