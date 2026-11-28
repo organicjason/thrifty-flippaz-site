@@ -1,0 +1,46 @@
+{
+  "_note": "TF Radio stations. Each station is a list of YouTube playlist IDs (official album playlists). The radio picks one at random and moves to the next album when it ends, or if YouTube refuses one. Add or swap IDs here; nothing else changes.",
+  "stations": [
+    {
+      "freq": "88.5",
+      "name": "Superfly FM",
+      "tag": "Chicago soul · Curtis Mayfield",
+      "playlists": [
+        "OLAK5uy_nne7Ukk3DTJY2evNDezqyazunQdjg2h8E",
+        "OLAK5uy_lX1X2aCaNKwJwFyrdCcZS_otrEGypJOBA",
+        "PLc60gkdW0bcH8Zz8UPMRubocxFbZCv-i-"
+      ]
+    },
+    {
+      "freq": "93.1",
+      "name": "Mothership",
+      "tag": "P-Funk · Parliament & Bootsy",
+      "playlists": [
+        "OLAK5uy_k5BKg6aR7SkE69hOjKtbSTVMLYr-6AftU",
+        "OLAK5uy_lFjBwU1RJrxajUmXqYt4dKwxK-iqUs-P8",
+        "OLAK5uy_mO0b55C62RHCUwvkvfwNO5mKmnliHdnnI"
+      ]
+    },
+    {
+      "freq": "98.7",
+      "name": "Memphis Grease",
+      "tag": "Stax organ grooves · Booker T. & the M.G.'s",
+      "playlists": [
+        "OLAK5uy_m0UNTVTUzCK-AwyFcIbQ6hwTSV3Jra6hQ",
+        "OLAK5uy_kQxJEBDR90XXxs3zOWts4Fy7XWaXfxVZc",
+        "OLAK5uy_nFFOjeLDlMZuQ7-0RGmqYP49bWuN942Nw"
+      ]
+    },
+    {
+      "freq": "104.3",
+      "name": "Shining Star",
+      "tag": "Horns & harmony · EWF, Kool, Rufus, AWB",
+      "playlists": [
+        "OLAK5uy_nOZoqYKs7rDlrfo_5lm2MJ_SVaUiQr_Js",
+        "OLAK5uy_mNfKWC24okNAMWaww_3yMXMZ84S8W16vU",
+        "OLAK5uy_l5Ey7lSE78A6gusFGtUqiNfHmZ_z_2zBs",
+        "OLAK5uy_kIeRlU95CSac77s6dbqmoaGHa2m4WUIC8"
+      ]
+    }
+  ]
+}
