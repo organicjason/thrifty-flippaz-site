@@ -1,0 +1,78 @@
+name: Deploy Cloudflare Pages production
+
+on:
+  push:
+    branches: [production/cloudflare]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: cloudflare-pages-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      CLOUDFLARE_ACCOUNT_ID: a55044847801a4b899ac92ef999a9364
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Check production output
+        run: |
+          for page in index.html shop/index.html sell/index.html sales-calendar/index.html archive/index.html guides/index.html; do
+            test -s "dist/$page"
+          done
+          test -s dist/sitemap-index.xml
+          printf '%s\n' "$GITHUB_SHA" > dist/hosting-revision.txt
+      - name: Install the pinned deploy CLI
+        run: npm install --prefix "$RUNNER_TEMP/pages-deploy" --no-save --no-package-lock wrangler@4.169.0
+      - name: Deploy hosting verification preview
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_PAGES_API_TOKEN }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "::error::Set the CLOUDFLARE_PAGES_API_TOKEN repository secret."
+            exit 1
+          fi
+          "$RUNNER_TEMP/pages-deploy/node_modules/.bin/wrangler" pages deploy dist --project-name=thrifty-flippaz --branch=hosting-verification
+      - name: Verify staged release
+        env:
+          SITE_URL: https://hosting-verification.thrifty-flippaz.pages.dev
+        run: |
+          for attempt in {1..12}; do
+            if [ "$(curl -fsS --max-time 8 "$SITE_URL/hosting-revision.txt?sha=$GITHUB_SHA" || true)" = "$GITHUB_SHA" ]; then
+              break
+            fi
+            if [ "$attempt" = 12 ]; then exit 1; fi
+            sleep 5
+          done
+          for path in / /shop/ /sell/ /sales-calendar/ /archive/ /guides/ /sitemap-index.xml; do
+            curl -fsSL --max-time 15 -o /dev/null "$SITE_URL$path"
+          done
+      - name: Deploy verified release to production
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_PAGES_API_TOKEN }}
+        run: |
+          "$RUNNER_TEMP/pages-deploy/node_modules/.bin/wrangler" pages deploy dist --project-name=thrifty-flippaz --branch=main
+      - name: Verify live release on both addresses
+        run: |
+          for host in https://thriftyflippaz.com https://www.thriftyflippaz.com; do
+            for attempt in {1..12}; do
+              if [ "$(curl -fsSL --max-time 8 "$host/hosting-revision.txt?sha=$GITHUB_SHA" || true)" = "$GITHUB_SHA" ]; then
+                break
+              fi
+              if [ "$attempt" = 12 ]; then exit 1; fi
+              sleep 5
+            done
+            for path in / /shop/ /sell/ /sales-calendar/ /archive/ /guides/ /sitemap-index.xml; do
+              curl -fsSL --max-time 15 -o /dev/null "$host$path"
+            done
+          done
