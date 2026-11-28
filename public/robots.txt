@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://thriftyflippaz.com/sitemap-index.xml

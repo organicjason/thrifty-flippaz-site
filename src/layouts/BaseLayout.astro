@@ -9,9 +9,26 @@ interface Props {
   title: string;
   description?: string;
   current?: 'shop' | 'sell' | 'archive' | 'guides' | 'home' | 'old-store-stock' | 'sales-calendar';
+  /** Share image (path or URL). Defaults to the branded card. */
+  image?: string;
+  type?: 'website' | 'product' | 'article';
+  /** Structured data for Google (schema.org), one object or a list. */
+  jsonld?: object | object[];
 }
 
-const { title, description = 'Old-school finds. Fresh flips. — Santa Cruz, CA', current } = Astro.props;
+const {
+  title,
+  description = 'Old-school finds. Fresh flips. — Santa Cruz, CA',
+  current,
+  image = '/assets/tf/og-default.jpg',
+  type = 'website',
+  jsonld,
+} = Astro.props;
+const site = Astro.site ?? new URL('https://thriftyflippaz.com');
+const canonical = new URL(Astro.url.pathname, site).href;
+const shareImage = new URL(image, site).href;
+const fullTitle = `${title} | Thrifty Flippaz`;
+const ld = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
 ---
 
 <!doctype html>
@@ -19,8 +36,20 @@ const { title, description = 'Old-school finds. Fresh flips. — Santa Cruz, CA'
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title} | Thrifty Flippaz</title>
+    <title>{fullTitle}</title>
     <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:site_name" content="Thrifty Flippaz" />
+    <meta property="og:type" content={type === 'product' ? 'product' : type} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={shareImage} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={shareImage} />
+    {ld.map((o) => <script type="application/ld+json" set:html={JSON.stringify(o)} />)}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
