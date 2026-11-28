@@ -16,7 +16,25 @@ const homeReviews = home.reviews.map((b) => reviews.find((r) => r.buyer === b)).
 const total = available.length;
 ---
 
-<BaseLayout title="Old-school finds. Fresh flips." current="home">
+<BaseLayout
+  title="Old-school finds. Fresh flips."
+  current="home"
+  description={`Vintage resale in Santa Cruz, CA. ${total} finds for sale, from estate sales, and we buy: text a photo for a free offer.`}
+  jsonld={{
+    '@context': 'https://schema.org',
+    '@type': 'Store',
+    name: 'Thrifty Flippaz',
+    url: 'https://thriftyflippaz.com/',
+    image: 'https://thriftyflippaz.com/assets/tf/og-default.jpg',
+    logo: 'https://thriftyflippaz.com/assets/tf/logo-float-shadow.webp',
+    telephone: '+1-707-560-3071',
+    email: 'thriftyflippaz@gmail.com',
+    slogan: 'Old-school finds. Fresh flips.',
+    areaServed: 'Santa Cruz County, CA',
+    address: { '@type': 'PostalAddress', addressLocality: 'Santa Cruz', addressRegion: 'CA', addressCountry: 'US' },
+    sameAs: ['https://www.instagram.com/thriftyflippaz/', 'https://www.ebay.com/usr/thriftyflippaz'],
+  }}
+>
   <section class="tf-doors" aria-label="Buy or sell">
     <a class="tf-door" href="/shop">
       <img src={home.doors.buyImage} alt="" />
