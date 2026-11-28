@@ -4,7 +4,7 @@ names = json.loads(os.environ.get("ALL") or "{}")
 print("secret names:", ", ".join(k for k in names if k.lower() != "github_token"))
 tok = ""
 for k, v in names.items():
-    if k.upper() in ("IGTOKEN", "IG_TOKEN", "INSTAGRAM_TOKEN", "INSTAGRAMTOKEN", "IGACCESSTOKEN", "INSTAGRAM_ACCESS_TOKEN"):
+    if k.upper() in ("METATOKEN2", "IGTOKEN", "IG_TOKEN", "INSTAGRAM_TOKEN", "INSTAGRAMTOKEN", "IGACCESSTOKEN", "INSTAGRAM_ACCESS_TOKEN"):
         tok = (v or "").strip(); print("using secret", k)
 if not tok:
     cand = [k for k in names if "IG" in k.upper() or "INSTA" in k.upper() or "META" in k.upper()]
