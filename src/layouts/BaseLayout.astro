@@ -1,5 +1,9 @@
 ---
 import '../styles/global.css';
+import '../styles/tf.css';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import { ClientRouter } from 'astro:transitions';
 
 interface Props {
   title: string;
@@ -24,46 +28,17 @@ const { title, description = 'Old-school finds. Fresh flips. — Santa Cruz, CA'
       rel="stylesheet"
     />
     <link rel="icon" type="image/jpeg" href="/assets/thrifty-flippaz-logo.jpg" />
+    <meta name="theme-color" content="#0B3D24" />
+    <ClientRouter />
   </head>
   <body>
-    <header class="site-header">
-      <div class="header-inner">
-        <a class="brand" href="/" aria-label="Thrifty Flippaz — home">
-          <img src="/assets/thrifty-flippaz-logo.jpg" alt="Thrifty Flippaz logo" width="44" height="44" />
-          <span class="brand-name">Thrifty Flippaz<small>Santa Cruz, CA</small></span>
-        </a>
-        <nav class="main-nav" id="main-nav" aria-label="Main">
-          <a href="/shop" class={current === 'shop' ? 'active' : undefined} aria-current={current === 'shop' ? 'page' : undefined}>Shop</a>
-          <a href="/sell" class={current === 'sell' ? 'active' : undefined} aria-current={current === 'sell' ? 'page' : undefined}>Sell to Us</a>
-          <a href="/archive" class={current === 'archive' ? 'active' : undefined} aria-current={current === 'archive' ? 'page' : undefined}>Past Finds</a>
-          <a href="/sales-calendar" class={current === 'sales-calendar' ? 'active' : undefined} aria-current={current === 'sales-calendar' ? 'page' : undefined}>Local Sales</a>
-          <a href="/guides" class={current === 'guides' ? 'active' : undefined} aria-current={current === 'guides' ? 'page' : undefined}>Guides</a>
-        </nav>
-        <a href="/sell#quick-check" class="header-cta">Text a Photo</a>
-      </div>
-    </header>
+    <SiteHeader current={current} />
 
     <main>
       <slot />
     </main>
 
-    <footer class="site-footer">
-      <div class="wrap">
-        <p>
-          <strong>Thrifty Flippaz</strong> — Old-school finds. Fresh flips. Santa Cruz, CA.
-        </p>
-        <p>
-          <a href="sms:+17075603071">Text 707-560-3071</a>
-          <a href="tel:+17075603071">Call 707-560-3071</a>
-          <a href="https://m.me/thewaytogetaholdofme">Messenger</a>
-          <a href="mailto:thriftyflippaz@gmail.com">thriftyflippaz@gmail.com</a>
-          <a href="https://www.ebay.com/usr/thriftyflippaz">eBay shop</a>
-          <a href="https://www.instagram.com/thriftyflippaz/">Instagram</a>
-          <a href="/studio">Studio</a>
-        </p>
-        <p>Free local pickup at People's Coffee, 17th &amp; Brommer, Santa Cruz.</p>
-      </div>
-    </footer>
+    <SiteFooter />
 
     <button class="contact-fab" id="contact-fab" type="button" aria-haspopup="dialog">Contact</button>
       <dialog class="contact-sheet" id="contact-sheet" aria-label="Contact Thrifty Flippaz">
@@ -85,7 +60,7 @@ const { title, description = 'Old-school finds. Fresh flips. — Santa Cruz, CA'
           sheet.addEventListener('click', function (e) {
             if (e.target === sheet) sheet.close();
           });
-          var hideTargets = [document.querySelector('.site-footer'), document.getElementById('sell-to-us')].filter(Boolean);
+          var hideTargets = [document.querySelector('.tf-footer'), document.getElementById('sell-to-us')].filter(Boolean);
           if ('IntersectionObserver' in window && hideTargets.length) {
             var visible = new Set();
             var observer = new IntersectionObserver(function (entries) {

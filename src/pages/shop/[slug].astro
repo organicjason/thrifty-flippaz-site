@@ -1,9 +1,11 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import OfferBox from '../../components/OfferBox.astro';
+import ProductCard from '../../components/ProductCard.astro';
 import { getCollection, render } from 'astro:content';
-import { effectiveStatus } from '../../lib/inventory';
 import type { CollectionEntry } from 'astro:content';
+import { effectiveStatus } from '../../lib/inventory';
+import { availableProducts, CATEGORY_LABELS, money } from '../../lib/shop';
 
 export async function getStaticPaths() {
   const products = await getCollection('products');
@@ -18,65 +20,88 @@ interface Props {
 }
 
 const { product } = Astro.props;
+const d = product.data;
 const { Content } = await render(product);
 const available = effectiveStatus(product) === 'available';
+
+const [main, ...rest] = d.title.split(/\s[—–]\s/);
+const words = main.trim().split(/\s+/);
+const accentCount = words.length > 3 ? 2 : 1;
+const lead = words.slice(0, -accentCount).join(' ');
+const accent = words.slice(-accentCount).join(' ');
+const subtitle = rest.join(' · ');
+
+const pool = (await availableProducts()).filter((p) => p.data.slug !== d.slug && p.data.image);
+const more = [
+  ...pool.filter((p) => p.data.category === d.category),
+  ...pool.filter((p) => p.data.category !== d.category),
+].slice(0, 4);
+
+const specs: [string, string][] = [
+  ['Maker', d.maker],
+  ['Era', d.era],
+  ['Marks', d.keyMarks],
+  ['Condition', d.condition],
+  ['Included', d.included],
+  ['Price basis', d.soldCompRange],
+].filter(([, v]) => v && v.trim()) as [string, string][];
 ---
 
-<BaseLayout title={product.data.title} current="shop">
-  <div class="wrap-narrow">
-    <p><a href="/shop">← Back to Shop</a></p>
-    <h1>{product.data.title}</h1>
+<BaseLayout title={d.title} current="shop" description={`${d.title}. ${money(d.price)}. Thrifty Flippaz, Santa Cruz.`}>
+  <section class="tf-item">
+    <div class="tf-wrap">
+      <div class="tf-crumb"><a href="/shop">Shop</a> / <a href={`/shop?category=${d.category}`}>{CATEGORY_LABELS[d.category]}</a> / <span>{lead} {accent}</span></div>
+      <div class="tf-item__cols">
+        <div class="tf-item__gallery">
+          {d.image ? <img src={d.image} alt={d.title} /> : <div class="tf-card__nophoto" style="aspect-ratio:3/4">Photo coming soon</div>}
+        </div>
+        <div class="tf-item__info">
+          <span class="tf-eyebrow">{CATEGORY_LABELS[d.category]}{subtitle ? ` · ${subtitle}` : ''}</span>
+          <h1 class="tf-h tf-item__h">{lead} <em>{accent}</em></h1>
 
-    {available ? (
-      <div class="buy-box">
-        <p class="buy-head"><span class="tag-available">Available</span> <span class="price">${product.data.price}</span></p>
-        {product.data.stockNote ? (
-          <p class="stock-note">{product.data.stockNote}</p>
-        ) : null}
-        <p class="buy-row"><strong>Buy direct — ${product.data.price}.</strong> Pay the asking price, no fees on top. Venmo @organicjason. Free local pickup at People's Coffee, 17th &amp; Brommer — or we ship it to you, or straight to a friend as a gift. <a class="btn" href="sms:+17075603071">Text to buy direct</a></p>
-        {product.data.ebayUrl ? (
-          <p class="buy-row">On eBay — ${product.data.price}{product.data.shipping ? ` + $${product.data.shipping.toFixed(2)} shipping` : ' + shipping'}. The secure option, with eBay's buyer protection.{product.data.bestOffer ? ' Best Offer is open on eBay.' : ''} <a class="btn btn-secondary" href={product.data.ebayUrl} target="_blank" rel="noopener">Buy on eBay</a></p>
-        ) : null}
-        {product.data.marketplaceUrl ? (
-          <p class="buy-row"><strong>On Marketplace — ${product.data.price}, local pickup.</strong> Cheapest if you're local — no shipping, cash in hand. <a class="btn btn-secondary" href={product.data.marketplaceUrl} target="_blank" rel="noopener">Buy on Marketplace</a></p>
-        ) : null}
+          <div class="tf-item__price">
+            <b>{money(d.price)}</b>
+            {available && d.shipping ? <span class="tf-eyebrow" style="font-size:12px">+ {money(d.shipping)} shipping on eBay</span> : null}
+            {available ? (d.stockNote ? <span class="tf-sticker tf-sticker--rust">{d.stockNote.replace(/\.$/, '')}</span> : null) : <span class="tf-sticker tf-sticker--rust">Sold</span>}
+          </div>
+
+          {available ? (
+            <>
+              <div class="tf-item__buy">
+                <a class="tf-btn tf-btn--gold" href="sms:+17075603071">Text to buy direct · {money(d.price)}</a>
+                {d.ebayUrl && <a class="tf-btn tf-btn--green" href={d.ebayUrl} target="_blank" rel="noopener">Buy on eBay</a>}
+                {d.marketplaceUrl && <a class="tf-btn tf-btn--line" href={d.marketplaceUrl} target="_blank" rel="noopener">Marketplace</a>}
+              </div>
+              <p class="tf-item__note">
+                <strong>Buy direct:</strong> pay the asking price, no fees on top. Venmo @organicjason. Free local pickup, or we ship it to you or straight to a friend as a gift.
+                {d.ebayUrl && <> <strong>eBay</strong> is the secure option, with buyer protection.{d.bestOffer ? ' Best Offer is open there.' : ''}</>}
+                {d.marketplaceUrl && <> <strong>Marketplace</strong> is cheapest if you're local: no shipping, cash in hand.</>}
+              </p>
+            </>
+          ) : (
+            <div class="tf-item__sold">This one sold. If you have one like it, <a href="/sell#quick-check">text us a photo</a>.</div>
+          )}
+
+          <dl class="tf-item__specs">
+            {specs.map(([k, v]) => <div class="tf-spec"><dt>{k.toUpperCase()}</dt><dd>{v}</dd></div>)}
+          </dl>
+
+          <div class="tf-item__body"><Content /></div>
+
+          {available && <div class="tf-item__pickup">📍 <strong>Free Santa Cruz local pickup</strong> at People's Coffee, 17th &amp; Brommer. Meet in daylight, cash or arranged payment.</div>}
+        </div>
       </div>
-    ) : (
-      <div class="status-banner sold">
-        <span><span class="tag-sold">Sold</span></span>
-        <span class="price">${product.data.price}</span>
-      </div>
-    )}
-
-    {product.data.image ? (
-      <img src={product.data.image} alt={product.data.title} style="border-radius: 12px; margin-bottom: 16px;" />
-    ) : null}
-
-    <dl class="spec-grid">
-      <div><dt>Maker / Brand</dt><dd>{product.data.maker}</dd></div>
-      <div><dt>Era / Year</dt><dd>{product.data.era}</dd></div>
-      <div><dt>Key ID Marks</dt><dd>{product.data.keyMarks}</dd></div>
-      <div><dt>Condition</dt><dd>{product.data.condition}</dd></div>
-      <div><dt>Sold-Comp Range</dt><dd class="mono">{product.data.soldCompRange}</dd></div>
-      <div><dt>What&rsquo;s Included</dt><dd>{product.data.included}</dd></div>
-    </dl>
-
-    <div class="guide-body">
-      <Content />
     </div>
+  </section>
 
-    {available && <div class="pickup-badge">
-      <span>📍</span>
-      <span><strong>Free Santa Cruz local pickup</strong> at People's Coffee, 17th &amp; Brommer. Meet in daylight, cash or arranged payment.</span>
-    </div>}
+  {available && <div class="tf-wrap" style="padding-bottom:55px"><OfferBox /></div>}
 
-    {available ? (
-      <OfferBox />
-    ) : (
-      <p>
-        This one sold — if you have one like it,
-        <a href="/sell#quick-check">text us a photo</a>.
-      </p>
-    )}
-  </div>
+  {more.length > 0 && (
+    <section class="tf-more" aria-label="More from the dig">
+      <div class="tf-wrap">
+        <div class="tf-more__head"><h2 class="tf-h tf-h--light" style="font-size:34px">More from <em>the dig.</em></h2><a href="/shop">See all →</a></div>
+        <div class="tf-more__grid">{more.map((p) => <ProductCard product={p} dark />)}</div>
+      </div>
+    </section>
+  )}
 </BaseLayout>

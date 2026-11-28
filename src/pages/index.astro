@@ -1,131 +1,125 @@
 ---
-import PhotoPanel from "../components/PhotoPanel.astro";
+// Home: Banner → Two doors → Drop board → One object → Gallery wall → Reviews.
+// Picks live in src/data/home.json; everything else comes from product files.
 import BaseLayout from '../layouts/BaseLayout.astro';
-import ProductCard from '../components/ProductCard.astro';
-import { getCollection } from 'astro:content';
-import { withEffectiveStatus } from '../lib/inventory';
+import { availableProducts, money, shortTitle } from '../lib/shop';
+import home from '../data/home.json';
+import reviews from '../data/reviews.json';
 
-const products = withEffectiveStatus(await getCollection('products'))
-  .filter((item) => item.data.status === 'available');
-const featuredSlugs = ['abs-tangerine-leather-jacket', 'ironwood-bear-carving-fish', 'vintage-winged-dragon-on-crystals-dubois-window-sticker', 'aau-spaau-swimming-medals-70', 'fisher-price-little-people-castle-993', 'scout-jamboree-1947-neckerchief'];
-const bySlug = new Map(products.map((item) => [item.data.slug, item]));
-const featured = featuredSlugs.flatMap((slug) => {
-  const item = bySlug.get(slug);
-  return item ? [item] : [];
-});
+const available = await availableProducts();
+const bySlug = new Map(available.map((p) => [p.data.slug, p]));
+const drop = available.filter((p) => p.data.image).slice(0, home.dropCount);
+const tickerText = drop.map((p) => `${shortTitle(p.data.title, 40).toUpperCase()} ${money(p.data.price)}`).join('  ★  ');
+const fow = bySlug.get(home.findOfWeek.slug);
+const gal = bySlug.get(home.gallery.slug);
+const homeReviews = home.reviews.map((b) => reviews.find((r) => r.buyer === b)).filter(Boolean) as typeof reviews;
+const total = available.length;
 ---
 
 <BaseLayout title="Old-school finds. Fresh flips." current="home">
-<div class="wrap home-opening">
-    <section class="collage" aria-label="Thrifty Flippaz">
-      <div class="collage-copy"><h1>Old-school finds. Fresh flips.</h1>
-      <p>Vintage goods, collectibles, and <a href="/old-store-stock">old store stock</a> in Santa Cruz.</p>
-      <a class="btn btn-light" href="/shop">Browse the shop</a></div>
+  <section class="tf-doors" aria-label="Buy or sell">
+    <a class="tf-door" href="/shop">
+      <img src={home.doors.buyImage} alt="" />
+      <span class="tf-door__shade"></span>
+      <span class="tf-door__text">
+        <span class="tf-eyebrow tf-eyebrow--gold">I want to buy</span>
+        <h1 class="tf-door__h">Shop the dig.</h1>
+        <p class="tf-door__sub">Leather, knits, signs, signed stuff. {total} one-offs, real prices.</p>
+        <span class="tf-btn tf-btn--gold">Shop finds →</span>
+      </span>
+    </a>
+    <a class="tf-door tf-door--sell" href="/sell">
+      <img src={home.doors.sellImage} alt="" />
+      <span class="tf-door__shade"></span>
+      <span class="tf-door__text">
+        <span class="tf-eyebrow tf-eyebrow--gold">I want to sell</span>
+        <h2 class="tf-door__h">Got old stuff?</h2>
+        <p class="tf-door__sub">Text us a photo of one item for a free, no-obligation value check.</p>
+        <span class="tf-btn tf-btn--cream">Text a photo →</span>
+      </span>
+    </a>
+  </section>
+
+  {drop.length > 0 && (
+    <section class="tf-drop" aria-label="Just dug up">
+      <div class="tf-ticker" aria-hidden="true"><span class="tf-ticker__run">JUST DUG UP  ★  {tickerText}  ★  JUST DUG UP  ★  {tickerText}  ★  </span></div>
+      <div class="tf-drop__head">
+        <h2 class="tf-h tf-h--light tf-drop__h">This week’s<br /><em>dig.</em></h2>
+        <p class="tf-drop__aside">Fresh off estate sales. One of each, priced to move. When it’s gone, it’s gone.<br /><a href="/shop">See all {total} finds →</a></p>
+      </div>
+      <div class="tf-drop__grid">
+        {drop.map((p) => (
+          <a class="tf-drop__cell" href={`/shop/${p.data.slug}`}>
+            <img src={p.data.image} alt={p.data.title} loading="lazy" />
+            <span class="tf-drop__name">{shortTitle(p.data.title, 40)}</span>
+            <span class="tf-sticker tf-sticker--gold">{money(p.data.price)}</span>
+          </a>
+        ))}
+        <a class="tf-drop__all" href="/shop"><b>{total}</b><span>finds in the shop</span><small>SEE ALL →</small></a>
+      </div>
     </section>
+  )}
 
-  </div>
-  <div class="wrap">
-  <section class="home-section buying-band" id="sell-to-us">
-    <h2>If your grandparents had it, we probably want it.</h2>
-    <p>We buy everything from antiques and collectibles to vintage clothes and modern designer fashion. From Grandpa’s old toolbox to Grandma’s jewelry box to the designer pieces in your own closet, we’re interested in single finds and whole collections.</p>
-    <a class="btn" href="sms:+17075603071">Text a Photo</a> <a href="/sell">Sell to Us →</a>
-  </section>
-  <section class="home-section local-sales" id="local-sales" aria-label="Local Sales" data-date="2026-12-05">
-  <PhotoPanel heading="h2" title="Local Sales" image="6073-richlube-lettering-wide.webp" position="70% center"></PhotoPanel>
-  <p class="local-row"> Dec 4–5, 7:30 AM–2:30 PM · La Selva Beach ·  <a href="/sales-calendar#la-selva-beach">La Selva Beach Estate Sale</a>
-  </p>
-  <p class="shop-all"><a href="/sales-calendar">Full calendar →</a></p>
-  <script is:inline>
-          (function () {
-            var section = document.getElementById('local-sales');
-            if (!section) return;
-            var today = new Intl.DateTimeFormat('sv-SE', {
-              timeZone: 'America/Los_Angeles',
-              year: 'numeric',
-              month: '2-digit',
-              day: '2-digit'
-            }).format(new Date());
-            if ((section.getAttribute('data-date') || '') < today) section.hidden = true;
-          })();
-        </script>
-  </section>
-  <section class="home-section"><h2>Hot Local Deals</h2><p>There are no verified local picks to show yet.</p></section>
-  <section class="home-section featured" id="for-sale" aria-label="Fresh Finds">
-  <h2>Fresh Finds</h2>
-  <p>
-A selection from the shop.
-</p>
-  <div class="grid-2">
-      {featured.map((product) =>
-  <ProductCard product={product} />)}
-    </div>
-    <p class="shop-all"><a href="/shop">Shop all {products.length} finds →</a></p>
-  </section>
-  <section class="home-section past-finds" aria-label="Past Finds">
-  <PhotoPanel heading="h2" title="Past Finds" image="6070-toy-and-train-spread-wide.webp" position="center"><p>Vintage cameras, toys, advertising, and salvage from the archive.</p></PhotoPanel>
-  <div class="pf-trio">
-  <a class="product-card" href="/archive/cameras">
-  <div class="thumb">
-  <img src="/images/past-finds/6100-tower-folding-camera.webp" alt="Tower folding camera with its bellows extended and 110 mm lens lettering visible." loading="lazy">
-  </div>
-  <div class="body">
-  <h3>Tower Folding Camera</h3>
-  <p class="meta">Tower folding camera with its bellows extended and 110 mm lens lettering visible.</p>
-  </div>
-  </a>
-  <a class="product-card" href="/archive">
-  <div class="thumb">
-  <img src="/assets/vault-max-mara-alpaca-wool-coat-90s.jpg" alt="1990s Max Mara alpaca and wool coat" loading="lazy">
-  </div>
-  <div class="body">
-  <h3>1990s Max Mara alpaca and wool coat</h3>
-  <p class="price">Listed at $2000</p>
-  <p class="meta">Max Mara · 1990s · The Vault</p>
-  </div>
-  </a>
-  <a class="product-card" href="/shop/california-coin-club-medals-lot-5">
-  <div class="thumb">
-  <img src="/assets/california-coin-club-medals-front.jpg" alt="Coin Club Medals, Lot of 5" loading="lazy">
-  </div>
-  <div class="body">
-  <h3>Coin Club Medals, Lot of 5</h3>
-  <p class="price">Sold for $16</p>
-  <p class="meta">Nov 16, 2026 · eBay</p>
-  </div>
-  </a>
-  </div>
-  <p class="shop-all"><a href="/archive">Explore Past Finds →</a></p>
-  <div class="pf-history">
-  <h3>About Thrifty Flippaz</h3>
-  <p>
-Thrifty Flippaz has its roots in a family resale business and a
-          childhood spent at flea markets. An early knack for spotting
-          overlooked finds grew into years of buying and selling through online
-          shops, social storefronts, and brick-and-mortar retail.
-</p>
-  <p>
-Today, Thrifty Flippaz is an independent resale shop based in Santa
-          Cruz, California. The storefront has changed over the years. The job
-          is still the same: know what&rsquo;s worth a second look and find the
-          person who&rsquo;s been looking for it. A questionable shopping habit
-          turned out to be a pretty good business.
-</p>
-  <figure class="pf-about-lead">
-  <picture class="pf-banner"><source media="(min-width: 700px)" srcset="/images/past-finds/6125-street-signs-and-trunks-wide.webp"><img src="/images/past-finds/6125-shop-display-with-street-signs.webp" alt="Street signs, stacked trunks, and a shop display from 2015."></picture>
-  <figcaption>Street signs, stacked trunks, and a shop display from 2015.</figcaption>
-  </figure>
-  </div>
-  </section>
-  <section class="home-section" aria-labelledby="studio-heading">
-    <h2 id="studio-heading">Studio</h2>
-    <p>Commission original art on vintage clothing, shoes, or designer pieces with our in-house artist.</p>
-    <a href="/studio">Explore the Studio →</a>
-  </section>
+  {fow && (
+    <section class="tf-object" aria-label="Find of the week">
+      <div class="tf-object__floor"></div>
+      <div class="tf-object__mark" aria-hidden="true">{home.findOfWeek.watermark}</div>
+      <div class="tf-object__inner">
+        <div class="tf-object__copy">
+          <span class="tf-eyebrow">Find of the week</span>
+          <h2 class="tf-h tf-object__h">{home.findOfWeek.headline}<br /><em>{home.findOfWeek.headlineAccent}</em></h2>
+          <p>{home.findOfWeek.blurb}</p>
+        </div>
+        <div class="tf-object__stage" data-mark={home.findOfWeek.watermark}>
+          <img class="tf-object__img" src={home.findOfWeek.cutout} alt={fow.data.title} loading="lazy" />
+        </div>
+        <div class="tf-object__dark">
+          <div class="tf-object__specs">
+            <dl style="margin:0">
+              {home.findOfWeek.specs.map(([k, v]) => <div class="tf-spec"><dt>{k}</dt><dd>{v}</dd></div>)}
+            </dl>
+            <div class="tf-object__price"><b>{money(fow.data.price)}</b><span class="tf-eyebrow" style="font-size:12px">{fow.data.bestOffer ? 'Offers welcome' : 'One only'}</span></div>
+          </div>
+          <div class="tf-object__actions">
+            <a class="tf-btn tf-btn--gold" href={`/shop/${fow.data.slug}`}>Buy it</a>
+            <a class="tf-btn tf-btn--line-light" href="sms:+17075603071">{fow.data.bestOffer ? 'Make an offer' : 'Ask about it'}</a>
+          </div>
+          <p class="tf-object__more">1 of {total} one-offs in the shop · <a href="/shop">Browse all →</a></p>
+        </div>
+      </div>
+    </section>
+  )}
 
-  </div>
+  {gal && gal.data.image && (
+    <section class="tf-gallery" aria-label="Featured find">
+      <img src={gal.data.image} alt={gal.data.title} loading="lazy" />
+      <div class="tf-gallery__shade"></div>
+      <div class="tf-gallery__text">
+        <div>
+          <span class="tf-eyebrow tf-eyebrow--gold">{home.gallery.eyebrow}</span>
+          <h2 class="tf-h tf-h--light tf-gallery__h">{home.gallery.headline}<br />{home.gallery.headlineEnd}</h2>
+        </div>
+        <div class="tf-gallery__buy">
+          <span>{home.gallery.label}</span>
+          <a href={`/shop/${gal.data.slug}`}>Shop it · {money(gal.data.price)} →</a>
+        </div>
+      </div>
+    </section>
+  )}
+
+  {homeReviews.length > 0 && (
+    <section class="tf-reviews" aria-label="Reviews">
+      <div class="tf-wrap">
+        <span class="tf-eyebrow">What buyers say</span>
+        <div class="tf-reviews__grid">
+          {homeReviews.map((r) => (
+            <blockquote class="tf-review">
+              <p>“{r.quote}”</p>
+              <footer>{r.buyer} · {r.item}</footer>
+            </blockquote>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
 </BaseLayout>
-<style>
-.collage{padding:clamp(1rem,4vw,4rem);background-color:#234533;background-image:url('/images/past-finds/6133-luggage-radio-and-eye-chart.webp'),url('/images/past-finds/6070-toy-and-train-spread-wide.webp'),url('/images/past-finds/6125-street-signs-and-trunks-wide.webp');background-position:right center,center,left center;background-size:33.4% 100%,34% 100%,33.4% 100%;background-repeat:no-repeat;border-radius:.75rem}
-.collage-copy{width:min(100%,25rem);background:rgba(17,48,31,.9);padding:1.3rem;border-radius:.5rem;color:white}.collage-copy h1{color:white}.collage-copy p a{color:inherit}.buying-band .btn{margin-right:1rem}
-@media(max-width:640px){.collage{padding-top:7rem;background-size:auto 100%,auto 100%,auto 100%;background-position:right top,center,left}.collage-copy{max-width:18rem}}
-</style>

@@ -1,0 +1,40 @@
+---
+import Radio from './Radio.astro';
+// Locked banner (Object 1). Green band, Instagram strip under glass with a
+// gold underline, edge-to-edge cream tagline bar, floating logo that breaks
+// across all three. Do not restyle without updating the design canvas.
+interface Props {
+  current?: string;
+}
+const { current } = Astro.props;
+const tiles = ['6103', '6040', '6067', '6111', '6132', '6061', '6054', '6134', '6113'];
+const nav = [
+  { href: '/shop', label: 'Shop', key: 'shop' },
+  { href: '/sell', label: 'Sell to Us', key: 'sell' },
+  { href: '/archive', label: 'Past Finds', key: 'archive' },
+  { href: '/sales-calendar', label: 'Local Sales', key: 'sales-calendar' },
+  { href: '/guides', label: 'Guides', key: 'guides' },
+];
+---
+<header class="tf-banner">
+  <div class="tf-banner__strip">
+    <div class="tf-banner__tiles" aria-hidden="true">
+      {tiles.map((t) => <img src={`/assets/tf/ig/${t}.webp`} alt="" width="189" height="189" />)}
+    </div>
+    <div class="tf-banner__glass" aria-hidden="true"></div>
+    <nav class="tf-banner__nav" aria-label="Main">
+      {nav.map((n) => (
+        <a href={n.href} class={current === n.key ? 'is-current' : ''} aria-current={current === n.key ? 'page' : undefined}>{n.label}</a>
+      ))}
+    </nav>
+    <a class="tf-banner__cta" href="sms:+17075603071">Text a photo</a>
+  </div>
+  <div class="tf-banner__bar">
+    <p class="tf-banner__tagline">Old-school finds. <span>Fresh flips.</span></p>
+    <span class="tf-banner__place">SANTA CRUZ, CA</span>
+  </div>
+  <Radio />
+  <a class="tf-banner__logo" href="/" aria-label="Thrifty Flippaz home">
+    <img src="/assets/tf/logo-float-shadow.webp" alt="Thrifty Flippaz" width="470" height="437" />
+  </a>
+</header>
