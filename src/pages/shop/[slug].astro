@@ -50,7 +50,7 @@ const specs: [string, string][] = [
   ['Marks', d.keyMarks],
   ['Condition', d.condition],
   ['Included', d.included],
-  ['Recent sales', compRange ? `${compRange} (${comps.length} sold)` : d.soldCompRange],
+  ...(compRange || d.soldCompRange ? [['Recent sales', compRange ? `${compRange} (${comps.length} sold)` : d.soldCompRange] as [string, string]] : []),
 ].filter(([, v]) => v && v.trim()) as [string, string][];
 ---
 

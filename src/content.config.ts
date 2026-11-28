@@ -32,7 +32,7 @@ const productFields = {
   era: z.string(),
   keyMarks: z.string(),
   condition: z.string(),
-  soldCompRange: z.string(),
+  soldCompRange: z.string().default(""),
   included: z.string(),
   listingUrl: z.string().optional(),
   ebayUrl: z.string().optional(),

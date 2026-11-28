@@ -11,7 +11,17 @@ maker: "Hartmann"
 era: "Vintage"
 keyMarks: "Hartmann; tweed suitcase; leather trim; paisley lining; combination lock; leather handle; garment straps; made in USA"
 condition: "Pre-owned"
-soldCompRange: ""
+comps:
+  - title: "Hartmann tweed & leather rolling suitcase, 23 in."
+    price: 90
+    date: "2025-08-02"
+    source: "eBay"
+    url: "https://www.ebay.com/itm/297495394476"
+  - title: "Hartmann tweed & leather rolling suitcase, 22×14×9 in."
+    price: 70
+    date: "2025-04-25"
+    source: "eBay"
+    url: "https://www.ebay.com/itm/167329697029"
 included: "The suitcase"
 listingUrl: "https://www.ebay.com/itm/257819509080"
 image: "/assets/vintage-hartmann-tweed-suitcase-front.jpg"

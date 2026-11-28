@@ -13,7 +13,27 @@ maker: "Cliff Engle Ltd."
 era: "1980s"
 keyMarks: "Official NFL licensed, RN 01017, Made in USA"
 condition: "Good — light pilling, one tiny spot near collar, white stripes show a very light pink tint in spots (color bleed, common on these knits)"
-soldCompRange: ""
+comps:
+  - title: "Washington Redskins Pro Line sweater, Cliff Engle, deadstock, L"
+    price: 45
+    date: "2025-07-29"
+    source: "eBay"
+    url: "https://www.ebay.com/itm/396566419862"
+  - title: "Washington Redskins sweater, Cliff Engle, XL"
+    price: 25
+    date: "2025-10-03"
+    source: "eBay"
+    url: "https://www.ebay.com/itm/357700343820"
+  - title: "1980s New York Jets Cliff Engle V-neck sweater, XL"
+    price: 89.99
+    date: "2025-05-30"
+    source: "eBay"
+    url: "https://www.ebay.com/itm/146543994446"
+  - title: "Pittsburgh Steelers Cliff Engle embroidered sweater, XL"
+    price: 78.75
+    date: "2025-09-20"
+    source: "eBay"
+    url: "https://www.ebay.com/itm/187160191245"
 included: "The sweater as pictured"
 listingUrl: "https://www.facebook.com/marketplace/item/2169523147284917"
 image: "/assets/redskins-sweater-front.jpg"
