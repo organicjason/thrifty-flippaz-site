@@ -12,7 +12,7 @@ maker: "Bryon Allen"
 era: "1997"
 keyMarks: "Bryon Allen; 1997; portal; Celtic swirl; round; purple, red, and yellow; gold center"
 condition: "New — new old stock, unused, on original backing"
-soldCompRange: "Asking $7.99 — priced at $7.99 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The sticker as pictured"
 listingUrl: "https://www.ebay.com/itm/257827804822"
 image: "/assets/vintage-portal-celtic-swirl-bryon-allen-1997-window-sticker-front.jpg"
@@ -24,7 +24,3 @@ The swirl pulls the eye to the gold center, which is exactly what a portal desig
 ## Condition
 
 New — new old stock, unused, on its original backing. What you see in the photo is what ships.
-
-## What it's worth
-
-$7.99 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

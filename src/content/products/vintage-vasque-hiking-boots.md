@@ -11,7 +11,7 @@ maker: "Vasque"
 era: "Vintage"
 keyMarks: "Vasque; leather mountaineering hiking boots; men's 9; black; made in Italy; Vibram soles; lace-up"
 condition: "Pre-owned — Excellent"
-soldCompRange: "Asking $31.50 — priced at $31.50 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The boots"
 listingUrl: "https://www.ebay.com/itm/257814482194"
 image: "/assets/vintage-vasque-hiking-boots-front.jpg"
@@ -23,7 +23,3 @@ Full-grain leather uppers on Vibram soles, made in Italy: that's the mountaineer
 ## Condition
 
 Pre-owned, excellent — previously worn, in excellent condition. What you see in the photo is what ships.
-
-## What it's worth
-
-$31.50 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

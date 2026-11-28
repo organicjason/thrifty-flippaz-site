@@ -11,7 +11,7 @@ maker: "Hazel Atlas"
 era: "Vintage"
 keyMarks: "Hazel Atlas; glass butter churn; 4 quart; hand crank; metal top; clear glass; 12.875 in tall; square"
 condition: "Used"
-soldCompRange: "Asking $55.25 — priced at $55.25 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The butter churn as pictured"
 listingUrl: "https://www.ebay.com/itm/257815579767"
 image: "/assets/hazel-atlas-butter-churn.jpg"
@@ -23,7 +23,3 @@ Hazel Atlas made the glass kitchenware that filled American kitchens for decades
 ## Condition
 
 Used — previously used. A vintage glass kitchen piece, so expect the wear that comes with age and use. What you see is what ships.
-
-## What it's worth
-
-Listed at $55.25 — that's the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

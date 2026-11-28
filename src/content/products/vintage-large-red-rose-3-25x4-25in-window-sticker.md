@@ -12,7 +12,7 @@ maker: "Unknown"
 era: "Vintage"
 keyMarks: "Large red rose; 3.25x4.25in; green leaves; white background"
 condition: "New — new old stock, unused, on original backing"
-soldCompRange: "Asking $6.99 — priced at $6.99 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The sticker as pictured"
 listingUrl: "https://www.ebay.com/itm/257827804825"
 image: "/assets/vintage-large-red-rose-3-25x4-25in-window-sticker-front.jpg"
@@ -24,7 +24,3 @@ One big rose is the whole design, and that's the appeal: no clutter, just the fl
 ## Condition
 
 New — new old stock, unused, on its original backing. What you see in the photo is what ships.
-
-## What it's worth
-
-$6.99 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

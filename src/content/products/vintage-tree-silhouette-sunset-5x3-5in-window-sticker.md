@@ -12,7 +12,7 @@ maker: "Unknown"
 era: "Vintage"
 keyMarks: "Tree silhouette; sunset; 5x3.5in; red, orange, and yellow; black branches"
 condition: "New — new old stock, unused, on original backing"
-soldCompRange: "Asking $7.99 — priced at $7.99 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The sticker as pictured"
 listingUrl: "https://www.ebay.com/itm/257827804811"
 image: "/assets/vintage-tree-silhouette-sunset-5x3-5in-window-sticker-front.jpg"
@@ -24,7 +24,3 @@ The black branches against the sunset are the whole picture: a tree in silhouett
 ## Condition
 
 New — new old stock, unused, on its original backing. What you see in the photo is what ships.
-
-## What it's worth
-
-$7.99 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

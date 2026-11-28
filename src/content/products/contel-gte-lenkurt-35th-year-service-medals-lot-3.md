@@ -12,7 +12,7 @@ maker: "Contel; GTE Lenkurt"
 era: "Undated"
 keyMarks: "3 medals; Contel; GTE Lenkurt; 35th Year Service; gold Chinese characters; ornate borders"
 condition: "Not specified — circulated"
-soldCompRange: "Asking $9 — priced at $9 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The 3 medals as pictured"
 listingUrl: "https://www.ebay.com/itm/257830520099"
 image: "/assets/contel-gte-lenkurt-35th-year-service-medals-lot-3-front.jpg"
@@ -24,7 +24,3 @@ Three medals, one lot, small enough to hold in your palm. Telecommunications his
 ## Condition
 
 Circulated, ungraded, and uncertified. The listing doesn't specify condition beyond that, so what you see in the photo is what ships.
-
-## What it's worth
-
-$9 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

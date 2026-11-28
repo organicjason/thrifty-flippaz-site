@@ -12,7 +12,7 @@ maker: "Disney"
 era: "1992"
 keyMarks: "Disney; Disneyland; 1992; Mickey Mouse; cutout; gold tone; circular graphic"
 condition: "Not specified — circulated"
-soldCompRange: "Asking $8.5 — priced at $8.5 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The token medallion as pictured"
 listingUrl: "https://www.ebay.com/itm/257830520111"
 image: "/assets/disneyland-1992-mickey-mouse-token-medallion-front.jpg"
@@ -24,7 +24,3 @@ Dated 1992, cutout Mickey, gold tone — a souvenir medallion, not a coin. One p
 ## Condition
 
 Circulated, ungraded, and uncertified. The listing doesn't specify condition beyond that, so what you see in the photo is what ships.
-
-## What it's worth
-
-$8.50 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

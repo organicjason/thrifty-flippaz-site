@@ -11,7 +11,7 @@ maker: "Ripple Junction"
 era: "Vintage"
 keyMarks: "Seven dancing bears, moon phase, stars, colorful cosmic background; design number RJ269; mini bears missing"
 condition: "Used — the mini bears are missing from this one, as noted in the listing"
-soldCompRange: "Asking $5.99 — priced at $5.99 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The sticker as pictured"
 listingUrl: "https://www.ebay.com/itm/257827804846"
 image: "/assets/vintage-ripple-junction-dancing-bears-wheel.jpg"
@@ -23,7 +23,3 @@ The wheel itself is still here: the seven bears, the moon phase, the stars, and 
 ## Condition
 
 Used. The mini bears are missing from this sticker, as the listing says. What you see in the photo is what ships.
-
-## What it's worth
-
-$5.99 is the asking price, stated plainly, priced as a used piece with a known flaw. No verified sold price is claimed here — we don't have one to show.

@@ -12,7 +12,7 @@ maker: "AA; NA"
 era: "Undated"
 keyMarks: "AA; NA; Dreamcatcher; Recovery; Prayer; Sobriety; lot of 3; gold; ornate circular motifs"
 condition: "Not specified — circulated"
-soldCompRange: "Asking $7.5 — priced at $7.5 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The 3 medallions as pictured"
 listingUrl: "https://www.ebay.com/itm/257830520088"
 image: "/assets/dreamcatcher-aa-na-recovery-tokens-lot-3-front.jpg"
@@ -24,7 +24,3 @@ Three medallions, one lot, all with the dreamcatcher design and engraved text. T
 ## Condition
 
 Circulated, ungraded, and uncertified. The listing doesn't specify condition beyond that, so what you see in the photo is what ships.
-
-## What it's worth
-
-$7.50 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

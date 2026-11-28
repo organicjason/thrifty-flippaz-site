@@ -11,7 +11,7 @@ maker: "Mixed brands"
 era: "2003"
 keyMarks: "Tour de France 2003; Bianchi; Liquigas; Stone; Walz; lot of 7; new with tags"
 condition: "New with tags"
-soldCompRange: "Asking $50 — priced at $50 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The lot of 7 cycling caps as pictured"
 listingUrl: "https://www.ebay.com/itm/257803580042"
 image: "/assets/cycling-caps-lot-2003-front.jpg"
@@ -23,7 +23,3 @@ Seven caps, four teams, all unworn: the lot is the point. A collector gets the s
 ## Condition
 
 New with tags — brand-new, unused, in the original condition, as the listing states. What you see in the photo is what ships.
-
-## What it's worth
-
-$50 is the asking price for the lot, stated plainly. No verified sold price is claimed here — we don't have one to show.

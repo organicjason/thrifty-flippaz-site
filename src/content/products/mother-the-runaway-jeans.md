@@ -11,7 +11,7 @@ maker: "MOTHER"
 era: "Contemporary"
 keyMarks: "MOTHER The Runaway model; size 27; blue distressed denim; skinny flare leg; made in USA"
 condition: "Pre-owned — Excellent"
-soldCompRange: "Asking $55 — priced at $55 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The jeans"
 listingUrl: "https://www.ebay.com/itm/257825855298"
 image: "/assets/mother-the-runaway-jeans-front.jpg"
@@ -23,7 +23,3 @@ MOTHER is the Los Angeles denim label, and the Runaway is the cut that made its 
 ## Condition
 
 Pre-owned, excellent — previously worn, in excellent condition. What you see in the photo is what ships.
-
-## What it's worth
-
-$55 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

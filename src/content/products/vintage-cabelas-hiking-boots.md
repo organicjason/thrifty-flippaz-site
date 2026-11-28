@@ -11,7 +11,7 @@ maker: "Cabela's"
 era: "Vintage"
 keyMarks: "Cabela's; hiking boots; women's 7.5 B; brown suede and nylon; made in Korea; lace-up"
 condition: "Pre-owned — Excellent"
-soldCompRange: "Asking $39 — priced at $39 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The boots"
 listingUrl: "https://www.ebay.com/itm/257814006140"
 image: "/assets/vintage-cabelas-hiking-boots-front.jpg"
@@ -23,7 +23,3 @@ The brown suede and nylon build is the vintage hiking boot formula — sturdy wh
 ## Condition
 
 Pre-owned, excellent — previously worn, in excellent condition. What you see in the photo is what ships.
-
-## What it's worth
-
-$39 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

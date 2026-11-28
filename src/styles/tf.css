@@ -483,3 +483,14 @@ main > .wrap a:not([class]), main > .wrap-narrow a:not([class]) { color: var(--t
   .tf-sold__head p { text-align: left; margin-top: 8px; font-size: 14px; }
   .tf-sold__grid { grid-template-columns: 1fr 1fr; gap: 21px 13px; margin-top: 21px; }
 }
+
+/* item page: sold comps */
+.tf-comps { margin-top: 34px; background: var(--tf-paper); border-radius: 13px; padding: 21px; border-bottom: 5px solid var(--tf-gold); }
+.tf-comps h2 { font-family: var(--font-mono); font-weight: 700; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--tf-brown); margin: 0 0 10px; }
+.tf-comps table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.tf-comps th { text-align: left; font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; color: var(--tf-brown); font-weight: 700; padding: 6px 8px 6px 0; border-bottom: 2px solid rgba(11,61,36,.2); }
+.tf-comps td { padding: 9px 8px 9px 0; border-bottom: 1px solid rgba(11,61,36,.12); color: var(--tf-green); vertical-align: top; }
+.tf-comps td:last-child, .tf-comps th:last-child { text-align: right; font-weight: 800; padding-right: 0; white-space: nowrap; }
+.tf-comps td a { color: var(--tf-green); }
+.tf-comps__note { margin: 13px 0 0; font-weight: 800; color: var(--tf-green); font-size: 15px; }
+@media (max-width: 760px) { .tf-comps th:nth-child(3), .tf-comps td:nth-child(3) { display: none; } }

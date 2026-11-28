@@ -11,7 +11,7 @@ maker: "Gold Club; Global Gaming Expo"
 era: "2003"
 keyMarks: "Pair of casino tokens; Gold Club, Sparks Nevada; Global Gaming Expo 2003; gold-toned"
 condition: "Not specified — circulated"
-soldCompRange: "Asking $12 — priced at $12 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The pair as pictured"
 listingUrl: "https://www.ebay.com/itm/257830520095"
 image: "/assets/gold-club-casino-tokens-front.jpg"
@@ -23,7 +23,3 @@ Two tokens, one pair, both from the 2003 expo. Casino tokens, gold-toned, sold t
 ## Condition
 
 Circulated, ungraded, and uncertified. The listing doesn't specify condition beyond that, so what you see in the photo is what ships.
-
-## What it's worth
-
-$12 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

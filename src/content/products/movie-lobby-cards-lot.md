@@ -12,7 +12,7 @@ maker: "Assorted studios"
 era: "Vintage"
 keyMarks: "24 original lobby cards; horror, western, serials; Corridors of Blood; bold yellow titles"
 condition: "Not specified"
-soldCompRange: "Asking $52.50 — priced at $52.50 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The 24 lobby cards as pictured"
 listingUrl: "https://www.ebay.com/itm/257807202546"
 image: "/assets/movie-lobby-cards-lot-front.jpg"
@@ -24,7 +24,3 @@ Lobby cards are the paper that sold the movie in the lobby, and a lot of twenty-
 ## Condition
 
 The listing doesn't state a condition — judge it from the photos. Sold as a lot, as pictured.
-
-## What it's worth
-
-Listed at $52.50 — that's the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

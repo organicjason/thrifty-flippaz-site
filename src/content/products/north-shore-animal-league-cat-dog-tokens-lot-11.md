@@ -12,7 +12,7 @@ maker: "North Shore Animal League"
 era: "Undated"
 keyMarks: "North Shore Animal League; cat; dog; lot of 11; Good Luck; member medallions; silver, gold, bronze"
 condition: "Not specified — circulated"
-soldCompRange: "Asking $16 — priced at $16 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The 11 tokens as pictured"
 listingUrl: "https://www.ebay.com/itm/257830520085"
 image: "/assets/north-shore-animal-league-cat-dog-tokens-lot-11-front.jpg"
@@ -24,7 +24,3 @@ Eleven tokens, one lot — cats and dogs, three finishes, various sizes, all fro
 ## Condition
 
 Circulated, ungraded, and uncertified. The listing doesn't specify condition beyond that, so what you see in the photo is what ships.
-
-## What it's worth
-
-$16 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

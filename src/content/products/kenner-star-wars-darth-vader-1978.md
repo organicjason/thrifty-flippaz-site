@@ -11,7 +11,7 @@ maker: "Kenner"
 era: "1978"
 keyMarks: "Kenner Star Wars 1978; Darth Vader 14 inch figure; cloth cape; no lightsaber; Hong Kong; Episode IV - A New Hope"
 condition: "Used"
-soldCompRange: "Asking $25 — priced at $25 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The figure with cloth cape as pictured"
 listingUrl: "https://www.ebay.com/itm/257819032645"
 image: "/assets/kenner-star-wars-darth-vader-1978.jpg"
@@ -23,7 +23,3 @@ The big Kenner Vader is the one collectors remember from the shelf — fourteen 
 ## Condition
 
 Used — previously used. The cloth cape is included; the lightsaber is not — that's disclosed in the listing title and it's the one thing to know before buying.
-
-## What it's worth
-
-Listed at $25 — that's the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

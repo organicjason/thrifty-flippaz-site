@@ -12,7 +12,7 @@ maker: "Wrangler"
 era: "Cowboy Cut 13MWZ"
 keyMarks: "13MWZ model; brown leather patch; yellow ProRodeo tag; 36x32"
 condition: "New with tags"
-soldCompRange: "Asking $40 — priced at $40 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The jeans as pictured"
 listingUrl: "https://www.ebay.com/itm/257846412918"
 image: "/assets/wrangler-jeans-front.jpg"
@@ -24,7 +24,3 @@ The 13MWZ is the work jean, in the cut that built the name: original fit, straig
 ## Condition
 
 New with tags. Dark wash denim, cotton, machine washable. Waist 36", inseam 32". What you see in the photo is what ships.
-
-## What it's worth
-
-$40 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

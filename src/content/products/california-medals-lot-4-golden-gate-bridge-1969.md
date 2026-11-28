@@ -12,7 +12,7 @@ maker: "Unknown"
 era: "1969"
 keyMarks: "4 medals; 1969; Golden Gate Bridge; SF Mint; cable car; Portola; two gold eagle, two bronze"
 condition: "Not specified — circulated"
-soldCompRange: "Asking $20 — priced at $20 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The 4 medals as pictured"
 listingUrl: "https://www.ebay.com/itm/257830520102"
 image: "/assets/california-medals-lot-4-golden-gate-bridge-1969-front.jpg"
@@ -24,7 +24,3 @@ Four subjects, one year: the bridge, the mint, the cable car, and Portola, split
 ## Condition
 
 Circulated, ungraded, and uncertified. The listing doesn't specify condition beyond that, so what you see in the photo is what ships.
-
-## What it's worth
-
-$20 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

@@ -12,7 +12,7 @@ maker: "Eli Wallach"
 era: "Vintage"
 keyMarks: "Signed by Eli Wallach as Tuco; The Good, the Bad and the Ugly; black-and-white photo; blue autograph; gold accents; not personalized"
 condition: "Not specified"
-soldCompRange: "Asking $48 — priced at $48 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The signed photo as pictured"
 listingUrl: "https://www.ebay.com/itm/257807236409"
 image: "/assets/eli-wallach-tuco-photo-front.jpg"
@@ -24,7 +24,3 @@ Tuco is the role that made Wallach immortal, and this is the shot everyone wants
 ## Condition
 
 The listing doesn't state a condition — judge it from the photos. What you see is what ships.
-
-## What it's worth
-
-Listed at $48 — that's the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

@@ -11,7 +11,7 @@ maker: "Unbranded"
 era: "Vintage"
 keyMarks: "nativity set; 5 pieces; gold tone metal; painted clay; handmade; folk art; Christmas"
 condition: "Used"
-soldCompRange: "Asking $30 — priced at $30 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The 5-piece nativity set as pictured"
 listingUrl: "https://www.ebay.com/itm/257800494540"
 image: "/assets/vintage-nativity-set-front.jpg"
@@ -23,7 +23,3 @@ The kind of set that comes out every Christmas and goes back in the box in Janua
 ## Condition
 
 Used, as a vintage set. The listing gives no damage notes beyond honest wear. What you see is what ships.
-
-## What it's worth
-
-Listed at $30 — that's the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

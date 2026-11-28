@@ -12,7 +12,7 @@ maker: "Unknown"
 era: "Vintage"
 keyMarks: "Leaping dolphins; seashell; ocean; two leaping dolphin figures; blue water; yellow seashell accents"
 condition: "New — new old stock, unused, on original backing"
-soldCompRange: "Asking $6.99 — priced at $6.99 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The sticker as pictured"
 listingUrl: "https://www.ebay.com/itm/257827804827"
 image: "/assets/vintage-leaping-dolphins-seashell-ocean-window-sticker-front.jpg"
@@ -24,7 +24,3 @@ Two dolphins mid-leap give this one its motion — it's a design about the jump,
 ## Condition
 
 New — new old stock, unused, on its original backing. What you see in the photo is what ships.
-
-## What it's worth
-
-$6.99 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

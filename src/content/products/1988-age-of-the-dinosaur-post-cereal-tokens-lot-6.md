@@ -12,7 +12,7 @@ maker: "Post"
 era: "1988"
 keyMarks: "Post; 1988; Age of the Dinosaur; lot of 6; brontosaurus; triceratops; silver"
 condition: "Not specified — circulated"
-soldCompRange: "Asking $14 — priced at $14 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The 6 tokens as pictured"
 listingUrl: "https://www.ebay.com/itm/257830520084"
 image: "/assets/1988-age-of-the-dinosaur-post-cereal-tokens-lot-6-front.jpg"
@@ -24,7 +24,3 @@ Post put these in the box, and kids kept them — that's why they still turn up 
 ## Condition
 
 Circulated, ungraded, and uncertified. The listing doesn't specify condition beyond that, so what you see in the photo is what ships.
-
-## What it's worth
-
-$14 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

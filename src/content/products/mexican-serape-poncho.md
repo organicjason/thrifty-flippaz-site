@@ -11,7 +11,7 @@ maker: "Unbranded"
 era: "Vintage"
 keyMarks: "Mexican serape poncho; burgundy with multicolor stripes; fringe hem; adult; striped"
 condition: "Used"
-soldCompRange: "Asking $75 — priced at $75 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The poncho as pictured"
 listingUrl: "https://www.ebay.com/itm/257815619803"
 image: "/assets/mexican-serape-poncho.jpg"
@@ -23,7 +23,3 @@ The burgundy base with pink-accented multicolor striping is the pattern that mak
 ## Condition
 
 Used — previously used. A vintage textile, so expect the wear that comes with age and use. What you see in the photo is what ships.
-
-## What it's worth
-
-$75 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

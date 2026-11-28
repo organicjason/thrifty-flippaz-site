@@ -11,7 +11,7 @@ maker: "Ripple Junction"
 era: "Vintage"
 keyMarks: "Dan Morris artwork; moon, sun, Earth, and floral medallion; 4 circles on one sheet; design number RJ276; vintage stock on original backing"
 condition: "New — vintage new old stock, unused on original backing"
-soldCompRange: "Asking $8.99 — priced at $8.99 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The sticker sheet as pictured"
 listingUrl: "https://www.ebay.com/itm/257827804844"
 image: "/assets/vintage-dan-morris-sun-moon-sticker-sheet.jpg"
@@ -23,7 +23,3 @@ Four designs for the price of one sheet, and each circle stands on its own — t
 ## Condition
 
 New — vintage new old stock, unused, on its original backing. What you see in the photo is what ships.
-
-## What it's worth
-
-$8.99 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

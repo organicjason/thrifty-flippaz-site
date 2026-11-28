@@ -11,7 +11,7 @@ maker: "Cardinal"
 era: "Contemporary"
 keyMarks: "Cardinal; Ruth Asawa School of the Arts; dragons; black; snap closure; varsity style; school theme"
 condition: "Pre-owned — Good"
-soldCompRange: "Asking $50 — priced at $50 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The Ruth Asawa dragons jacket as pictured"
 listingUrl: "https://www.ebay.com/itm/257803830327"
 image: "/assets/ruth-asawa-dragons-jacket-front.jpg"
@@ -23,7 +23,3 @@ Ruth Asawa School of the Arts is the San Francisco art school, and the dragon is
 ## Condition
 
 Pre-owned, good — gently used, with a few signs of wear, as the listing states. What you see in the photo is what ships.
-
-## What it's worth
-
-$50 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

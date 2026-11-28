@@ -12,7 +12,7 @@ maker: "Unknown"
 era: "Vintage"
 keyMarks: "Flaming sun face; 6in; round; white; fiery sun face; yellow-orange solar flares"
 condition: "New — new old stock, unused, on original backing"
-soldCompRange: "Asking $8.99 — priced at $8.99 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The sticker as pictured"
 listingUrl: "https://www.ebay.com/itm/257827804839"
 image: "/assets/vintage-flaming-sun-face-6in-window-sticker-front.jpg"
@@ -24,7 +24,3 @@ A sun with a face is one of the oldest window-sticker ideas, and this one leans 
 ## Condition
 
 New — new old stock, unused, on its original backing. What you see in the photo is what ships.
-
-## What it's worth
-
-$8.99 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

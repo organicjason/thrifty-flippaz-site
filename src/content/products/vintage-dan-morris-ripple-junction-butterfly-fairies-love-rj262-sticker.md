@@ -12,7 +12,7 @@ maker: "Dan Morris; Ripple Junction"
 era: "Vintage"
 keyMarks: "Dan Morris; Ripple Junction; RJ262; butterfly fairies; LOVE; two winged fairy stickers; rainbow floral; cosmic background"
 condition: "New — new old stock, unused, on original backing"
-soldCompRange: "Asking $9.99 — priced at $9.99 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The sticker as pictured"
 listingUrl: "https://www.ebay.com/itm/257827804834"
 image: "/assets/vintage-dan-morris-ripple-junction-butterfly-fairies-love-rj262-sticker-front.jpg"
@@ -24,7 +24,3 @@ Two fairies share this design, and the contrast is the point — rainbow florals
 ## Condition
 
 New — new old stock, unused, on its original backing. What you see in the photo is what ships.
-
-## What it's worth
-
-$9.99 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

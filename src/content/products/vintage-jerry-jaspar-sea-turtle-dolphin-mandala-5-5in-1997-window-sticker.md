@@ -12,7 +12,7 @@ maker: "Jerry Jaspar"
 era: "1997"
 keyMarks: "Jerry Jaspar; 1997; sea turtle; dolphin; mandala; 5.5in; round; blue center; orange, purple, and yellow fish"
 condition: "New — new old stock, unused, on original backing"
-soldCompRange: "Asking $9.99 — priced at $9.99 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The sticker as pictured"
 listingUrl: "https://www.ebay.com/itm/257827804832"
 image: "/assets/vintage-jerry-jaspar-sea-turtle-dolphin-mandala-5-5in-1997-window-sticker-front.jpg"
@@ -24,7 +24,3 @@ The mandala does the work here: the sea turtle and dolphin sit inside a round, c
 ## Condition
 
 New — new old stock, unused, on its original backing. What you see in the photo is what ships.
-
-## What it's worth
-
-$9.99 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

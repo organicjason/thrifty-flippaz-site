@@ -12,7 +12,7 @@ maker: "GGL"
 era: "1995"
 keyMarks: "GGL; 1995; rainforest; peace tree; black, green, and brown tree"
 condition: "New — new old stock, unused, on original backing"
-soldCompRange: "Asking $8.99 — priced at $8.99 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The sticker as pictured"
 listingUrl: "https://www.ebay.com/itm/257827804803"
 image: "/assets/vintage-rainforest-peace-tree-ggl-1995-window-sticker-front.jpg"
@@ -24,7 +24,3 @@ The tree is the whole design: black, green, and brown, standing as a peace tree 
 ## Condition
 
 New — new old stock, unused, on its original backing. What you see in the photo is what ships.
-
-## What it's worth
-
-$8.99 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

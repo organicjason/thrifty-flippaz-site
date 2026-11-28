@@ -11,7 +11,7 @@ maker: "Unbranded"
 era: "Vintage"
 keyMarks: "Vintage racing style windbreaker; fits M; gray with blue and white stripes; yellow arm patch; USA flag theme; unlined; zip front"
 condition: "Pre-owned — Good"
-soldCompRange: "Asking $17.50 — priced at $17.50 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The windbreaker as pictured"
 listingUrl: "https://www.ebay.com/itm/257817597666"
 image: "/assets/vintage-racing-windbreaker.jpg"
@@ -23,7 +23,3 @@ The gray body with the blue and white striping and the yellow arm patch is the r
 ## Condition
 
 Pre-owned, good — gently used, in good condition, with a few signs of wear as you'd expect on a vintage jacket. What you see in the photo is what ships.
-
-## What it's worth
-
-$17.50 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

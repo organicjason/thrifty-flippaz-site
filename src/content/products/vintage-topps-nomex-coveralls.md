@@ -10,7 +10,7 @@ maker: "Topps"
 era: "Vintage"
 keyMarks: "Topps Nomex coveralls; Richmond Fire Department; navy; USA-made; firefighter jumpsuit"
 condition: "Pre-owned"
-soldCompRange: "Asking $28 — priced at $28 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The coveralls"
 listingUrl: "https://www.ebay.com/itm/257821135904"
 image: "/assets/vintage-topps-nomex-coveralls-front.jpg"
@@ -22,7 +22,3 @@ Service coveralls carry their history in the wear — these did the job they wer
 ## Condition
 
 Pre-owned — previously used or worn. These are service coveralls, so expect the wear that comes with the job. What you see in the photo is what ships.
-
-## What it's worth
-
-$28 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

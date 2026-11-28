@@ -11,7 +11,7 @@ maker: "Pizza Hut; A&W; Dairy Queen; Round Table Pizza"
 era: "Undated"
 keyMarks: "5 tokens; Pizza Hut, A&W, Dairy Queen, Round Table Pizza; restaurant advertising / promotional tokens"
 condition: "Not specified — circulated"
-soldCompRange: "Asking $11.50 — priced at $11.50 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The 5 tokens as pictured"
 listingUrl: "https://www.ebay.com/itm/257830520094"
 image: "/assets/restaurant-advertising-tokens-lot-5-front.jpg"
@@ -23,7 +23,3 @@ Five tokens, one lot — promotional pieces, not currency, not casino chips. Fou
 ## Condition
 
 Circulated, ungraded, and uncertified. The listing doesn't specify condition beyond that, so what you see in the photo is what ships.
-
-## What it's worth
-
-$11.50 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

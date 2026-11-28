@@ -42,6 +42,18 @@ const productFields = {
   bestOffer: z.boolean().optional(),
   image: z.string().optional(),
   guideSlug: z.string().optional(),
+  /** Real sold comparables: same or near-identical items that actually sold. */
+  comps: z
+    .array(
+      z.object({
+        title: z.string(),
+        price: z.number(),
+        date: z.string(), // YYYY-MM-DD the comp sold
+        source: z.string(), // eBay, Poshmark, auction house, ...
+        url: z.string().optional(),
+      }),
+    )
+    .optional(),
 };
 
 const products = defineCollection({

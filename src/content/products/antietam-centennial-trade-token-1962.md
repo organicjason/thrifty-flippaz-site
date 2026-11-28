@@ -11,7 +11,7 @@ maker: "Unknown"
 era: "1962"
 keyMarks: "1962 Antietam Centennial; Dunker Church; 50 cents; Civil War centennial; Maryland"
 condition: "Not specified — circulated"
-soldCompRange: "Asking $7.50 — priced at $7.50 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The token as pictured"
 listingUrl: "https://www.ebay.com/itm/257830520092"
 image: "/assets/antietam-token-front.jpg"
@@ -23,7 +23,3 @@ Note the date: 1962 is the centennial year, not the battle year. This is a trade
 ## Condition
 
 Circulated, ungraded, and uncertified. The listing doesn't specify condition beyond that, so what you see in the photo is what ships.
-
-## What it's worth
-
-$7.50 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

@@ -12,7 +12,7 @@ maker: "San Francisco 49ers"
 era: "1994"
 keyMarks: "1994; Super Bowl XIX Reunion; Eddie DeBartolo Jr. autograph; program 8.5 x 11 in; Golden Gate Bridge cover; World Champion 49ers"
 condition: "Not specified"
-soldCompRange: "Asking $50 — priced at $50 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The reunion program as pictured"
 listingUrl: "https://www.ebay.com/itm/257807129378"
 image: "/assets/49ers-super-bowl-xix-reunion-program-front.jpg"
@@ -24,7 +24,3 @@ Ten years after the 49ers beat Miami in Super Bowl XIX, the team came back toget
 ## Condition
 
 The listing doesn't state a condition — judge it from the photos. What you see is what ships.
-
-## What it's worth
-
-Listed at $50 — that's the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

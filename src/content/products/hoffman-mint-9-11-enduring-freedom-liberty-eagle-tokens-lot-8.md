@@ -12,7 +12,7 @@ maker: "Hoffman Mint"
 era: "Undated"
 keyMarks: "Hoffman Mint; 9-11; Enduring Freedom; Liberty Eagle; lot of 8; gold eagle design; LIBERTY text"
 condition: "Not specified — circulated"
-soldCompRange: "Asking $14 — priced at $14 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The 8 tokens as pictured"
 listingUrl: "https://www.ebay.com/itm/257830520087"
 image: "/assets/hoffman-mint-9-11-enduring-freedom-liberty-eagle-tokens-lot-8-front.jpg"
@@ -24,7 +24,3 @@ Eight tokens, one lot, all from Hoffman Mint with the same gold eagle and LIBERT
 ## Condition
 
 Circulated, ungraded, and uncertified. The listing doesn't specify condition beyond that, so what you see in the photo is what ships.
-
-## What it's worth
-
-$14 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

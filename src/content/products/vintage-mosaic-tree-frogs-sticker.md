@@ -11,7 +11,7 @@ maker: "Blue Hair"
 era: "1999"
 keyMarks: "Six mosaic tree frogs in green and black; 6in; Blue Hair, 1999; vintage stock on original backing"
 condition: "New — vintage new old stock, unused on original backing"
-soldCompRange: "Asking $8.99 — priced at $8.99 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The sticker as pictured"
 listingUrl: "https://www.ebay.com/itm/257827804847"
 image: "/assets/vintage-mosaic-tree-frogs-sticker.jpg"
@@ -23,7 +23,3 @@ Six frogs share the circle, each one built from green-and-black mosaic pieces on
 ## Condition
 
 New — vintage new old stock, unused, on its original backing. What you see in the photo is what ships.
-
-## What it's worth
-
-$8.99 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

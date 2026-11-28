@@ -12,7 +12,7 @@ maker: "VI"
 era: "1998"
 keyMarks: "VI; 1998; earth; mangrove; sea life; marine life; celestial; nature"
 condition: "New — new old stock, unused, on original backing"
-soldCompRange: "Asking $6.99 — priced at $6.99 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The sticker as pictured"
 listingUrl: "https://www.ebay.com/itm/257827804808"
 image: "/assets/vintage-earth-mangrove-sea-life-vi-1998-window-sticker-front.jpg"
@@ -24,7 +24,3 @@ The mangrove and the sea life put this one on the nature side of the window-stic
 ## Condition
 
 New — new old stock, unused, on its original backing. What you see in the photo is what ships.
-
-## What it's worth
-
-$6.99 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

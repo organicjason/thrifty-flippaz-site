@@ -11,7 +11,7 @@ maker: "Unknown"
 era: "Undated"
 keyMarks: "Novelty token; two-sided; 'Heads Tails' with couple figurine; humor theme"
 condition: "Not specified — circulated"
-soldCompRange: "Asking $7.50 — priced at $7.50 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The token as pictured"
 listingUrl: "https://www.ebay.com/itm/257830520091"
 image: "/assets/heads-tails-token-front.jpg"
@@ -23,7 +23,3 @@ Two-sided, silver, with the couple figurine built right into the piece. A novelt
 ## Condition
 
 Circulated, ungraded, and uncertified. The listing doesn't specify condition beyond that, so what you see in the photo is what ships.
-
-## What it's worth
-
-$7.50 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

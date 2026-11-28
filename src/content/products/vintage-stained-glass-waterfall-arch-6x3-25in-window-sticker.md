@@ -12,7 +12,7 @@ maker: "Unknown"
 era: "Vintage"
 keyMarks: "Stained-glass; waterfall arch; 6x3.25in; rainbow-green forest scene"
 condition: "New — new old stock, unused, on original backing"
-soldCompRange: "Asking $8.99 — priced at $8.99 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The sticker as pictured"
 listingUrl: "https://www.ebay.com/itm/257827804814"
 image: "/assets/vintage-stained-glass-waterfall-arch-6x3-25in-window-sticker-front.jpg"
@@ -24,7 +24,3 @@ The arch shape is what makes this one: a stained-glass waterfall and forest scen
 ## Condition
 
 New — new old stock, unused, on its original backing. What you see in the photo is what ships.
-
-## What it's worth
-
-$8.99 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.
