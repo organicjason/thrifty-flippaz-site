@@ -494,3 +494,4 @@ main > .wrap a:not([class]), main > .wrap-narrow a:not([class]) { color: var(--t
 .tf-comps td a { color: var(--tf-green); }
 .tf-comps__note { margin: 13px 0 0; font-weight: 800; color: var(--tf-green); font-size: 15px; }
 @media (max-width: 760px) { .tf-comps th:nth-child(3), .tf-comps td:nth-child(3) { display: none; } }
+.tf-comps td:first-child { white-space: nowrap; font-size: 13px; }
