@@ -1,6 +1,6 @@
 # Thrifty Flippaz — Astro site
 
-> **Agents and people: read [AGENTS.md](AGENTS.md) first.** `production/cloudflare` is the live site; every merge publishes to thriftyflippaz.com through Cloudflare Pages. `main` is only a mirror.
+> **Agents: read [AGENTS.md](AGENTS.md) first.** `production/cloudflare` is the live site; every merge publishes to thriftyflippaz.com through Cloudflare Pages. `main` is only a mirror.
 
 Static site for thriftyflippaz.com. Astro + sitemap, no framework JS.
 

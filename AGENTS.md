@@ -1,7 +1,8 @@
 # Rules for any agent working on Thrifty Flippaz
 
-Read this before touching the website code. It applies to every agent
-(Claude, ChatGPT, Codex, or anything else) and to people.
+The one rulebook for every agent (Claude, ChatGPT, Codex, anything else).
+These rules bind agents only. **Jay is never blocked by them**: he can change
+anything, anywhere, any time, and agents adapt to what he did.
 
 ## 1. One source for the live site
 
@@ -21,8 +22,7 @@ Read this before touching the website code. It applies to every agent
   `production/cloudflare`. If another agent has one open, **build on top of
   it or wait**. Do not open a competing PR.
 - All site changes go through a PR into `production/cloudflare`.
-- **Jay approves every merge.** Merging publishes, so no agent merges without
-  his yes in the chat.
+- Merging publishes, so an agent merges only after Jay says go.
 
 ## 3. After every merge
 
