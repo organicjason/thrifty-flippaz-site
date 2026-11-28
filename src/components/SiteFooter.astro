@@ -1,0 +1,63 @@
+---
+// Footer: Instagram strip bookends the banner, then logo, tagline, links.
+// Contact details are canonical; do not change.
+const tiles = ['6103', '6134', '6067', '6111', '6113', '6132', '6061'];
+const cols = [
+  {
+    head: 'SHOP',
+    links: [
+      ['All finds', '/shop'],
+      ['Antiques', '/shop?category=antiques'],
+      ['Clothes', '/shop?category=clothes'],
+      ['Coins & tokens', '/shop?category=coins'],
+      ['Stickers', '/shop?category=stickers'],
+    ],
+  },
+  {
+    head: 'SELL',
+    links: [
+      ['Text a photo', 'sms:+17075603071'],
+      ['How selling works', '/sell'],
+      ['Past finds', '/archive'],
+      ['Local sales', '/sales-calendar'],
+      ['Guides', '/guides'],
+    ],
+  },
+  {
+    head: 'FIND US',
+    links: [
+      ['Text 707-560-3071', 'sms:+17075603071'],
+      ['Messenger', 'https://m.me/thewaytogetaholdofme'],
+      ['thriftyflippaz@gmail.com', 'mailto:thriftyflippaz@gmail.com'],
+      ['Call 707-560-3071', 'tel:+17075603071'],
+      ['eBay shop', 'https://www.ebay.com/usr/thriftyflippaz'],
+      ['Instagram', 'https://www.instagram.com/thriftyflippaz/'],
+      ['Studio', '/studio'],
+    ],
+  },
+];
+---
+<footer class="tf-footer">
+  <a class="tf-footer__strip" href="sms:+17075603071">
+    <span class="tf-footer__tiles" aria-hidden="true">
+      {tiles.map((t) => <img src={`/assets/tf/ig/${t}.webp`} alt="" loading="lazy" />)}
+    </span>
+    <span class="tf-footer__call">Got something old? <b>Text a photo →</b></span>
+  </a>
+  <div class="tf-footer__main">
+    <div class="tf-footer__brand">
+      <img src="/assets/tf/logo-float-shadow.webp" alt="Thrifty Flippaz" width="210" loading="lazy" />
+      <p>Old-school finds. <span>Fresh flips.</span></p>
+      <p class="tf-footer__pickup">Free local pickup at People's Coffee, 17th &amp; Brommer, Santa Cruz.</p>
+    </div>
+    <div class="tf-footer__cols">
+      {cols.map((c) => (
+        <div>
+          <div class="tf-eyebrow tf-eyebrow--gold">{c.head}</div>
+          {c.links.map(([label, href]) => <a href={href}>{label}</a>)}
+        </div>
+      ))}
+    </div>
+  </div>
+  <div class="tf-footer__legal"><span>© {new Date().getFullYear()} THRIFTY FLIPPAZ</span><span>SANTA CRUZ, CA</span></div>
+</footer>

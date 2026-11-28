@@ -1,24 +1,23 @@
 ---
-import type { CollectionEntry } from 'astro:content';
-
+import type { Product } from '../lib/shop';
+import { money, shortTitle } from '../lib/shop';
 interface Props {
-  product: CollectionEntry<'products'>;
+  product: Product;
+  dark?: boolean;
+  lazy?: boolean;
   showChannel?: boolean;
 }
-const { product, showChannel = false } = Astro.props;
-const { data } = product;
-const channel = data.marketplaceUrl
-  ? data.ebayUrl ? 'Marketplace · eBay · cheapest local' : 'Marketplace · cheapest local'
-  : 'eBay';
+const { product, dark = false, lazy = true } = Astro.props;
+const d = product.data;
 ---
-<a class="product-card" data-category={data.category} data-slug={data.slug} href={`/shop/${data.slug}`}>
-  <div class="thumb">
-    {data.image ? <img src={data.image} alt={data.title} loading="lazy" /> : <span>Photo coming soon</span>}
-  </div>
-  <div class="body">
-    <h3>{data.title}</h3>
-    <p class="price">${data.price}</p>
-    <p class="meta">{data.maker} · {data.era}</p>
-    {showChannel && <p class="channel">{channel}</p>}
-  </div>
+<a class:list={['tf-card', { 'tf-card--dark': dark }]} href={`/shop/${d.slug}`} data-category={d.category} data-search={`${d.title} ${d.maker} ${d.era} ${d.keyMarks}`.toLowerCase()}>
+  <span class="tf-card__photo">
+    {d.image ? <img src={d.image} alt={d.title} loading={lazy ? 'lazy' : 'eager'} /> : <span class="tf-card__nophoto">Photo coming soon</span>}
+  </span>
+  {d.bestOffer && <span class="tf-sticker tf-sticker--rust tf-card__offer">Best offer</span>}
+  <span class="tf-card__row">
+    <span class="tf-card__name">{shortTitle(d.title)}</span>
+    <span class="tf-card__price">{money(d.price)}</span>
+  </span>
+  <span class="tf-card__era">{d.era}</span>
 </a>

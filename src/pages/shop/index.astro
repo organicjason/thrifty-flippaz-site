@@ -1,147 +1,100 @@
 ---
-import PhotoPanel from "../../components/PhotoPanel.astro";
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import ProductCard from '../../components/ProductCard.astro';
-import { getCollection } from 'astro:content';
-import { withEffectiveStatus } from '../../lib/inventory';
+import { availableProducts, categoryCounts, CATEGORY_LABELS } from '../../lib/shop';
 
-const products = withEffectiveStatus(await getCollection('products'))
-  .filter((p) => p.data.status === 'available')
-  .sort((a, b) => a.data.title.localeCompare(b.data.title));
-// Counts for the shop filter buttons.
-const shopCounts = {
-  all: products.length,
-  clothes: products.filter((p) => p.data.category === 'clothes').length,
-  coins: products.filter((p) => p.data.category === 'coins').length,
-  stickers: products.filter((p) => p.data.category === 'stickers').length,
-  antiques: products.filter((p) => p.data.category === 'antiques').length,
-};
-
+const products = await availableProducts();
+const counts = categoryCounts(products);
+const PAGE = 24;
+const BAND_AFTER = 8;
 ---
 
 <BaseLayout title="Shop — Current Finds" current="shop">
-  <div class="wrap">
-    <PhotoPanel heading="h1" title="Current Finds" image="6096-leather-luggage-wide.webp" position="65% center"><p>
-      The inventory changes. The questionable shopping habit is consistent.
-      Reasonable offers welcome. Bundles encouraged.
-    </p></PhotoPanel>
+  <section class="tf-shop" id="tf-shop" data-page={PAGE}>
+    <div class="tf-wrap">
+      <div class="tf-shop__head">
+        <div>
+          <span class="tf-eyebrow">The shop · Santa Cruz</span>
+          <h1 class="tf-h tf-shop__h">{counts.all} finds. <em>One of each.</em></h1>
+        </div>
+        <label class="tf-search">
+          <span aria-hidden="true">⌕</span>
+          <input type="search" id="tf-q" placeholder="Search the dig: “leather”, “49ers”, “token”…" autocomplete="off" aria-label="Search current finds" />
+        </label>
+      </div>
+      <div class="tf-shop__bar">
+        <div class="tf-pills" role="group" aria-label="Filter by type">
+          <button class="tf-pill" data-filter="all" aria-pressed="true">All <small>{counts.all}</small></button>
+          {Object.entries(CATEGORY_LABELS).map(([key, label]) => (
+            <button class="tf-pill" data-filter={key} aria-pressed="false">{label} <small>{counts[key]}</small></button>
+          ))}
+        </div>
+        <p class="tf-shop__count" id="tf-count" aria-live="polite">Showing all {counts.all}</p>
+      </div>
 
-    {products.length === 0 ? (
-      <p>Nothing listed right now — check back soon, or browse <a href="/archive">The Vault</a> for past finds.</p>
-    ) : (
-      <>
-        <div class="shop-search">
-          <label for="shop-search-input">Search current finds</label>
-          <input type="search" id="shop-search-input" placeholder="Try '49ers', 'DuBois', 'token'…" autocomplete="off" />
+      {products.length === 0 ? (
+        <p class="tf-shop__empty">Nothing listed right now. Check back soon, or browse <a href="/archive">Past Finds</a> for past finds.</p>
+      ) : (
+        <div class="tf-grid" id="tf-grid">
+          {products.map((p, i) => (
+            <>
+              <ProductCard product={p} lazy={i > 7} />
+              {i === BAND_AFTER - 1 && (
+                <a class="tf-band" href="sms:+17075603071">
+                  <span><span class="tf-eyebrow tf-eyebrow--gold">Sell to us</span><span class="tf-band__h">Got something like this <em>in a closet?</em></span></span>
+                  <span class="tf-btn tf-btn--gold">Text a photo →</span>
+                </a>
+              )}
+            </>
+          ))}
         </div>
-        <div class="shop-filters" role="group" aria-label="Filter items by type">
-          <span class="filter-label">Refine search:</span>
-          <button class="filter-btn" data-filter="all" aria-pressed="true">All ({shopCounts.all})</button>
-          <button class="filter-btn" data-filter="clothes" aria-pressed="false">Clothes ({shopCounts.clothes})</button>
-          <button class="filter-btn" data-filter="coins" aria-pressed="false">Coins ({shopCounts.coins})</button>
-          <button class="filter-btn" data-filter="stickers" aria-pressed="false">Stickers ({shopCounts.stickers})</button>
-          <button class="filter-btn" data-filter="antiques" aria-pressed="false">Antiques ({shopCounts.antiques})</button>
-        </div>
-        <p class="shop-count" id="shop-count">Showing all {shopCounts.all} items</p>
-        <p class="shop-empty" id="shop-empty" hidden>No finds match that search — try a different word, or browse <a href="/archive">The Vault</a> for past finds.</p>
-        <div class="grid-2" id="shop-grid">
-          {products.map((product) => <ProductCard product={product} showChannel />)}
-        </div>
-        <p class="shop-more">
-          <button class="btn btn-secondary" type="button" id="show-more" hidden>Show more</button>
-        </p>
-        <script is:inline>
-  (function () {
-                var PAGE_SIZE = 24;
-                var grid = document.getElementById('shop-grid');
-                var count = document.getElementById('shop-count');
-                var empty = document.getElementById('shop-empty');
-                var input = document.getElementById('shop-search-input');
-                var moreBtn = document.getElementById('show-more');
-                if (!grid || !count) return;
-                var btns = document.querySelectorAll('.shop-filters .filter-btn');
-                var cards = Array.prototype.slice.call(grid.querySelectorAll('.product-card'));
-                var total = cards.length;
-                var labels = { all: 'all', clothes: 'Clothes', coins: 'Coins', stickers: 'Stickers', antiques: 'Antiques' };
-                var activeFilter = 'all';
-                var shown = PAGE_SIZE;
-                var params = new URLSearchParams(window.location.search);
-                var initialFilter = params.get('category');
-                if (initialFilter && labels[initialFilter] && initialFilter !== 'all') activeFilter = initialFilter;
-                function applyFilters() {
-                  var q = input ? input.value.trim().toLowerCase() : '';
-                  var matched = [];
-                  cards.forEach(function (card) {
-                    var catOk = activeFilter === 'all' || card.getAttribute('data-category') === activeFilter;
-                    var textOk = !q || card.textContent.toLowerCase().indexOf(q) !== -1;
-                    if (catOk && textOk) matched.push(card);
-                  });
-                  var visible = Math.min(shown, matched.length);
-                  cards.forEach(function (card) { card.style.display = 'none'; });
-                  matched.slice(0, visible).forEach(function (card) { card.style.display = ''; });
-                  if (q) {
-                    count.textContent = visible === matched.length
-                      ? 'Showing ' + matched.length + ' items matching "' + input.value.trim() + '"'
-                      : 'Showing ' + visible + ' of ' + matched.length + ' items matching "' + input.value.trim() + '"';
-                  } else if (activeFilter === 'all') {
-                    count.textContent = visible === total
-                      ? 'Showing all ' + total + ' items'
-                      : 'Showing ' + visible + ' of ' + total + ' items';
-                  } else {
-                    count.textContent = visible === matched.length
-                      ? 'Showing ' + matched.length + ' ' + labels[activeFilter] + ' items'
-                      : 'Showing ' + visible + ' of ' + matched.length + ' ' + labels[activeFilter] + ' items';
-                  }
-                  if (empty) empty.hidden = matched.length !== 0;
-                  if (moreBtn) moreBtn.hidden = visible >= matched.length;
-                }
-                function setFilter(f) {
-                  activeFilter = f;
-                  shown = PAGE_SIZE;
-                  btns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-filter') === f ? 'true' : 'false'); });
-                  applyFilters();
-                }
-                btns.forEach(function (btn) {
-                  btn.addEventListener('click', function () { setFilter(btn.getAttribute('data-filter')); });
-                });
-                if (input) input.addEventListener('input', function () { shown = PAGE_SIZE; applyFilters(); });
-                if (moreBtn) moreBtn.addEventListener('click', function () { shown += PAGE_SIZE; applyFilters(); });
-                // Remember where the visitor was: tapping a card saves the
-                // card, the filters, and how many were showing, so coming
-                // back from the item lands on the card they opened.
-                cards.forEach(function (card) {
-                  card.addEventListener('click', function () {
-                    try {
-                      sessionStorage.setItem('tf-shop-return', JSON.stringify({
-                        slug: card.getAttribute('data-slug'),
-                        y: window.scrollY,
-                        filter: activeFilter,
-                        q: input ? input.value : '',
-                        shown: shown
-                      }));
-                    } catch (e) {}
-                  });
-                });
-                // Restore a return from an item page.
-                var saved = null;
-                try { saved = JSON.parse(sessionStorage.getItem('tf-shop-return') || 'null'); } catch (e) {}
-                if (saved && document.referrer.indexOf('/shop/') !== -1) {
-                  sessionStorage.removeItem('tf-shop-return');
-                  if (saved.filter && labels[saved.filter]) activeFilter = saved.filter;
-                  if (saved.q && input) input.value = saved.q;
-                  if (saved.shown) shown = saved.shown;
-                  btns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-filter') === activeFilter ? 'true' : 'false'); });
-                  applyFilters();
-                  var target = saved.slug ? grid.querySelector('[data-slug="' + saved.slug + '"]') : null;
-                  if (target) target.scrollIntoView({ block: 'center' });
-                  else window.scrollTo(0, saved.y || 0);
-                } else {
-                  btns.forEach(function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-filter') === activeFilter ? 'true' : 'false'); });
-                  applyFilters();
-                }
-              })();
-</script>
-        </>
-    )}
-  </div>
+      )}
+      <p class="tf-shop__empty" id="tf-empty" hidden>No finds match that. Try a different word, or browse <a href="/archive">Past Finds</a> for past finds.</p>
+      <div class="tf-shop__more"><button class="tf-btn tf-btn--line" id="tf-more" hidden>Load more</button></div>
+    </div>
+  </section>
+
+  <script is:inline>
+    (function () {
+      var root = document.getElementById('tf-shop');
+      var grid = document.getElementById('tf-grid');
+      if (!root || !grid) return;
+      var PAGE = parseInt(root.getAttribute('data-page'), 10) || 24;
+      var cards = Array.prototype.slice.call(grid.querySelectorAll('.tf-card'));
+      var pills = root.querySelectorAll('.tf-pill');
+      var input = document.getElementById('tf-q');
+      var count = document.getElementById('tf-count');
+      var empty = document.getElementById('tf-empty');
+      var more = document.getElementById('tf-more');
+      var filter = 'all';
+      var limit = PAGE;
+      var params = new URLSearchParams(location.search);
+      var cat = params.get('category') || params.get('c'); if (cat && root.querySelector('.tf-pill[data-filter="' + cat + '"]')) filter = cat;
+      if (params.get('q') && input) input.value = params.get('q');
+      function apply() {
+        var q = input ? input.value.trim().toLowerCase() : '';
+        var matches = cards.filter(function (c) {
+          return (filter === 'all' || c.getAttribute('data-category') === filter) &&
+            (!q || c.getAttribute('data-search').indexOf(q) !== -1);
+        });
+        var set = new Set(matches.slice(0, limit));
+        cards.forEach(function (c) { c.hidden = !set.has(c); });
+        root.classList.toggle('is-filtering', !!q || filter !== 'all');
+        pills.forEach(function (b) { b.setAttribute('aria-pressed', String(b.getAttribute('data-filter') === filter)); });
+        var shown = Math.min(limit, matches.length);
+        count.textContent = q ? 'Showing ' + shown + ' of ' + matches.length + ' matching “' + input.value.trim() + '”'
+          : (filter === 'all' && shown === matches.length ? 'Showing all ' + matches.length : 'Showing ' + shown + ' of ' + matches.length);
+        empty.hidden = matches.length !== 0;
+        var left = matches.length - shown;
+        more.hidden = left <= 0;
+        more.textContent = 'Load more · ' + left + ' more finds';
+      }
+      pills.forEach(function (b) {
+        b.addEventListener('click', function () { filter = b.getAttribute('data-filter'); limit = PAGE; apply(); });
+      });
+      if (input) input.addEventListener('input', function () { limit = PAGE; apply(); });
+      more.addEventListener('click', function () { limit += PAGE; apply(); });
+      apply();
+    })();
+  </script>
 </BaseLayout>

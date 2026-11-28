@@ -1,0 +1,116 @@
+---
+// TF Radio: a tiny car-radio display that lives in the banner.
+// Three buttons (play/pause, change station, mute) and a sound-bar meter.
+// Music comes from official YouTube album playlists in src/data/radio.json.
+// Keeps playing across page changes (transition:persist) and never autoplays.
+import radio from '../data/radio.json';
+const stations = radio.stations;
+const first = stations[0];
+---
+<div class="tf-dial" id="tf-radio" data-stations={JSON.stringify(stations)} transition:persist="tf-radio">
+  <button class="tf-dial__play" type="button" aria-label="Play radio">
+    <svg class="tf-dial__i-play" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M3 1.5v9l7.5-4.5z" fill="currentColor"/></svg>
+    <svg class="tf-dial__i-pause" viewBox="0 0 12 12" width="11" height="11" aria-hidden="true"><path d="M2.5 1.5h2.6v9H2.5zM6.9 1.5h2.6v9H6.9z" fill="currentColor"/></svg>
+  </button>
+  <span class="tf-dial__eq" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+  <button class="tf-dial__station" type="button" aria-label={`Station ${first.freq} ${first.name}. Change station`}>
+    <b class="tf-dial__freq">{first.freq}</b><span class="tf-dial__name">{first.name}</span>
+  </button>
+  <button class="tf-dial__mute" type="button" aria-label="Mute radio">
+    <svg class="tf-dial__i-on" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 6h3l4-3v10L5 10H2z" fill="currentColor"/><path d="M11 5.5a3.5 3.5 0 0 1 0 5M12.8 3.5a6 6 0 0 1 0 9" stroke="currentColor" stroke-width="1.5" fill="none" stroke-linecap="round"/></svg>
+    <svg class="tf-dial__i-off" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M2 6h3l4-3v10L5 10H2z" fill="currentColor"/><path d="M11 6l4 4M15 6l-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>
+  </button>
+  <div class="tf-dial__yt" aria-hidden="true"><div id="tf-radio-yt"></div></div>
+</div>
+
+<script>
+  type Station = { freq: string; name: string; tag: string; playlists: string[] };
+  declare global { interface Window { YT: any; onYouTubeIframeAPIReady?: () => void } }
+
+  const root = document.getElementById('tf-radio');
+  if (root && !root.dataset.ready) {
+    root.dataset.ready = '1';
+    const stations: Station[] = JSON.parse(root.dataset.stations || '[]');
+    const playBtn = root.querySelector('.tf-dial__play') as HTMLButtonElement;
+    const stBtn = root.querySelector('.tf-dial__station') as HTMLButtonElement;
+    const muteBtn = root.querySelector('.tf-dial__mute') as HTMLButtonElement;
+    const store = {
+      get(k: string, d: string) { try { return localStorage.getItem('tfr:' + k) ?? d; } catch { return d; } },
+      set(k: string, v: string) { try { localStorage.setItem('tfr:' + k, v); } catch {} },
+    };
+    let si = Math.min(parseInt(store.get('station', '0'), 10) || 0, stations.length - 1);
+    let pi = Math.floor(Math.random() * stations[si].playlists.length);
+    let muted = store.get('muted', '0') === '1';
+    let player: any = null, ready = false, tries = 0, wantPlay = false;
+
+    const paint = () => {
+      const s = stations[si];
+      root.querySelector('.tf-dial__freq')!.textContent = s.freq;
+      root.querySelector('.tf-dial__name')!.textContent = s.name;
+      stBtn.setAttribute('aria-label', `Station ${s.freq} ${s.name}. Change station`);
+      root.classList.toggle('is-muted', muted);
+      muteBtn.setAttribute('aria-label', muted ? 'Unmute radio' : 'Mute radio');
+    };
+    const setPlaying = (on: boolean) => {
+      root.classList.toggle('is-playing', on);
+      playBtn.setAttribute('aria-label', on ? 'Pause radio' : 'Play radio');
+    };
+    const loadYT = () => new Promise<void>((res) => {
+      if (window.YT && window.YT.Player) return res();
+      const prev = window.onYouTubeIframeAPIReady;
+      window.onYouTubeIframeAPIReady = () => { prev && prev(); res(); };
+      const s = document.createElement('script');
+      s.src = 'https://www.youtube.com/iframe_api';
+      document.head.appendChild(s);
+    });
+    const cue = () => {
+      const list = stations[si].playlists;
+      player.loadPlaylist({ list: list[pi % list.length], listType: 'playlist', index: 0 });
+      setTimeout(() => { try { player.setShuffle(true); } catch {} }, 600);
+    };
+    const ensure = async () => {
+      if (player) return;
+      await loadYT();
+      await new Promise<void>((res) => {
+        player = new window.YT.Player('tf-radio-yt', {
+          width: 200, height: 200,
+          playerVars: { playsinline: 1, controls: 0, rel: 0, iv_load_policy: 3, disablekb: 1 },
+          events: {
+            onReady: () => { ready = true; player.setVolume(80); muted ? player.mute() : player.unMute(); res(); },
+            onStateChange: (e: any) => {
+              const S = window.YT.PlayerState;
+              if (e.data === S.PLAYING) {
+                tries = 0; root.classList.remove('is-tuning'); setPlaying(true);
+                const t = player.getVideoData()?.title; if (t) root.title = `Now playing: ${t}`;
+              } else if (e.data === S.PAUSED) setPlaying(false);
+              else if (e.data === S.ENDED) { pi++; cue(); }
+            },
+            onError: () => {
+              if (++tries > stations[si].playlists.length) { root.classList.remove('is-tuning'); setPlaying(false); return; }
+              pi++; if (wantPlay) cue();
+            },
+          },
+        });
+      });
+    };
+
+    playBtn.addEventListener('click', async () => {
+      if (root.classList.contains('is-playing')) { wantPlay = false; player?.pauseVideo(); setPlaying(false); return; }
+      wantPlay = true; root.classList.add('is-tuning');
+      const fresh = !player;
+      await ensure();
+      if (fresh || !player.getPlaylist?.()) cue(); else player.playVideo();
+    });
+    stBtn.addEventListener('click', async () => {
+      si = (si + 1) % stations.length; store.set('station', String(si));
+      pi = Math.floor(Math.random() * stations[si].playlists.length); tries = 0;
+      paint();
+      if (wantPlay && ready) { root.classList.add('is-tuning'); cue(); }
+    });
+    muteBtn.addEventListener('click', () => {
+      muted = !muted; store.set('muted', muted ? '1' : '0'); paint();
+      if (player && ready) muted ? player.mute() : player.unMute();
+    });
+    paint();
+  }
+</script>
