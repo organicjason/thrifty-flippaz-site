@@ -19,7 +19,8 @@ jobs:
         run: python3 scripts/listing_audit.py
       - name: DeepSeek text cleanup (review queue)
         env:
-          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEKAPI || secrets.SEEKAPI }}
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEKAPI }}
+          DEEPSEEK_API_KEY_2: ${{ secrets.SEEKAPI }}
           REWRITE_LIMIT: '5'
         run: python3 scripts/deepseek_rewrite.py
       - name: Commit results

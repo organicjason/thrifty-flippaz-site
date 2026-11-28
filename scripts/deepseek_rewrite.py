@@ -2,8 +2,16 @@
 without adding facts. A script check rejects any rewrite that adds a number or
 capitalized name that wasn't in the source. Output: data/ebay/rewrites.json
 (review queue; nothing is published from here)."""
-import csv, html, json, os, re, sys, urllib.request
-key = (os.environ.get("DEEPSEEK_API_KEY") or "").strip()
+import csv, html, json, os, re, sys, urllib.error, urllib.request
+keys = [k for k in ((os.environ.get("DEEPSEEK_API_KEY") or "").strip(), (os.environ.get("DEEPSEEK_API_KEY_2") or "").strip()) if k]
+key = keys[0] if keys else ""
+# pick the first key that authenticates
+for k in keys:
+    try:
+        urllib.request.urlopen(urllib.request.Request("https://api.deepseek.com/user/balance", headers={"Authorization": "Bearer " + k}), timeout=30)
+        key = k; print("key", keys.index(k) + 1, "ok"); break
+    except urllib.error.HTTPError as e:
+        print("key", keys.index(k) + 1, "rejected:", e.code)
 if not key:
     print("No DeepSeek key"); sys.exit(1)
 LIMIT = int(os.environ.get("REWRITE_LIMIT", "20"))
@@ -26,6 +34,7 @@ RULES = (
 def facts(s):
     return set(re.findall(r"\d+(?:\.\d+)?", s)) | set(re.findall(r"\b[A-Z][a-zA-Z']{2,}\b", s))
 n = 0
+fails = 0
 for row in audit:
     if n >= LIMIT: break
     iid = row["item_id"]
@@ -38,8 +47,14 @@ for row in audit:
         headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"})
     try:
         out = json.loads(json.load(urllib.request.urlopen(req, timeout=120))["choices"][0]["message"]["content"])["description"].strip()
+    except urllib.error.HTTPError as e:
+        print("fail", iid, e.code, e.read()[:200].decode(errors="replace")); fails += 1
+        if fails >= 3: break
+        continue
     except Exception as e:
-        print("fail", iid, type(e).__name__); continue
+        print("fail", iid, type(e).__name__); fails += 1
+        if fails >= 3: break
+        continue
     added = sorted(facts(out) - facts(src + " " + (v.get("title") or "")))
     done[iid] = {"title": v.get("title"), "before": src, "after": out,
                  "status": "rejected: added " + ", ".join(added) if added else "ready for review"}
