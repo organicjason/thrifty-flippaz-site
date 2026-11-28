@@ -33,14 +33,23 @@ jobs:
                   super().__init__()
                   self.links = {}
                   self.href = None
+                  self.channels = {}
+                  self.channel_text = None
               def handle_starttag(self, tag, attrs):
+                  if tag == "p" and "channel" in dict(attrs).get("class", "").split() and self.href:
+                      self.channel_text = ""
                   if tag == "a":
                       self.href = dict(attrs).get("href")
                       self.label = ""
               def handle_data(self, data):
+                  if self.channel_text is not None:
+                      self.channel_text += data
                   if self.href:
                       self.label += data
               def handle_endtag(self, tag):
+                  if tag == "p" and self.channel_text is not None:
+                      self.channels[self.href.rstrip("/")] = self.channel_text.strip()
+                      self.channel_text = None
                   if tag == "a" and self.href:
                       self.links[self.label.strip()] = self.href
                       self.href = None
@@ -59,8 +68,11 @@ jobs:
           assert seller["Text a Photo"] == "sms:+17075603071"
           print("Homepage → Sell to Us → Text a Photo verified")
           from pathlib import Path
-          shop, _ = visit(urljoin(home, "/shop/"))
+          shop, shop_html = visit(urljoin(home, "/shop/"))
           listed = {urljoin(home, href).rstrip("/") for href in shop.values()}
+          catalog = Links()
+          catalog.feed(shop_html)
+          channel_errors = []
           counts = {"available": 0, "sold": 0}
           for item in sorted(Path("dist/shop").glob("*/index.html")):
               url = urljoin(home, f"/shop/{item.parent.name}")
@@ -74,7 +86,13 @@ jobs:
               elif 'class="buy-box"' in body:
                   assert url in listed, url
                   assert controls.get("Text to buy direct") == "sms:+17075603071", url
+                  channel = catalog.channels["/shop/" + item.parent.name]
+                  for name in ("eBay", "Marketplace"):
+                      if (name in channel) != ("Buy on " + name in controls):
+                          channel_errors.append((item.parent.name, name))
                   counts["available"] += 1
+          print("Shop channel mismatches:", len(channel_errors), channel_errors[:5])
+          assert not channel_errors
           assert all(counts.values()), counts
           print("Product controls verified", counts)
           PY
