@@ -56,3 +56,30 @@ anything, anywhere, any time, and agents adapt to what he did.
 No invented prices, comps or testimonials. No stock or invented images.
 Contact details are canonical: text/call 707-560-3071, Messenger
 m.me/thewaytogetaholdofme, thriftyflippaz@gmail.com.
+
+## 6. The daily run (the automation loop)
+
+A scheduled agent runs this every night. Anyone can run it by hand too.
+
+1. **Read the queue.** Open issues labelled `recurring` and `queue`
+   (repo organicjason/thrifty-flippaz-site).
+2. **Recurring duties first**, if due today (Pacific time) and not already
+   done this cycle. The issue title says the day. Do each fully.
+3. **Then one `queue` item**, oldest first. Skip any labelled `needs-jay`.
+   Finish it end to end, or finish a clear slice and say what's left.
+4. **Every site change:** PR into `production/cloudflare` → wait for
+   "Site check" → screenshots at 1280px and 390px look right → merge →
+   deploy passes → `hosting-revision.txt` on www shows the merge → sync `main`
+   (merge commit, no force).
+5. **Report on the issue** you worked: what changed, the live link, and what's
+   next. Close it when done (recurring issues stay open).
+6. **Blocked on something only Jay can do** (a login, a key, a payment, a
+   judgement call)? Open or update one issue labelled `needs-jay` with: what it
+   unlocks, the shortest phone path, the exact button, and how to tell it
+   worked. Then move on to the next item. Never wait.
+7. **End with a short summary comment on issue #5**: date, what went live,
+   what's blocked.
+
+Scripts before AI: if a duty can be done by a script in `.github/workflows/`
+or `scripts/`, write the script once and let it run, instead of redoing it by
+hand each time.
