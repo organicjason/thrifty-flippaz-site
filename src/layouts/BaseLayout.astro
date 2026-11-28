@@ -3,7 +3,6 @@ import '../styles/global.css';
 import '../styles/tf.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import Radio from '../components/Radio.astro';
 import { ClientRouter } from 'astro:transitions';
 import { getCollection } from 'astro:content';
 
@@ -43,8 +42,6 @@ const guideCount = guides.length;
     </main>
 
     <SiteFooter />
-
-    <Radio />
 
     <nav class="bottom-bar" aria-label="Contact">
       <a href="sms:+17075603071">Text / Call</a>
