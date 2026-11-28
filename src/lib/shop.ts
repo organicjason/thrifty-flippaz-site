@@ -3,6 +3,8 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 import { withEffectiveStatus } from './inventory';
 import shopOrder from '../data/shop-order.json';
+import recentSales from '../data/recent-sales.json';
+import overrides from '../data/sold-overrides.json';
 
 export type Product = CollectionEntry<'products'>;
 
@@ -49,4 +51,26 @@ export function shortTitle(title: string, max = 48): string {
   let t = title.split(/\s[—–-]\s/)[0].trim();
   if (t.length > max) t = t.slice(0, max).replace(/\s+\S*$/, '') + '…';
   return t;
+}
+
+export type Sale = { title: string; price?: number; date: string; where?: string; image?: string; slug?: string };
+
+/** Verified recent sales, newest first: recent-sales.json plus any product
+ *  marked sold (with its override date) that isn't already listed. */
+export async function recentlySold(limit = 6): Promise<Sale[]> {
+  const listed: Sale[] = [...(recentSales as { sales: Sale[] }).sales];
+  const have = new Set(listed.map((s) => s.slug).filter(Boolean));
+  const ov = (overrides as { items: Record<string, { soldAt: string }> }).items ?? {};
+  for (const p of await allProducts()) {
+    if (p.data.status !== 'sold' || have.has(p.data.slug)) continue;
+    const id = (p.data.ebayUrl || p.data.listingUrl || '').match(/itm\/(\d+)/)?.[1];
+    const o = (id && ov[id]) || ov[p.data.slug];
+    if (!o) continue;
+    listed.push({ title: shortTitle(p.data.title, 60), date: o.soldAt, image: p.data.image, slug: p.data.slug });
+  }
+  return listed.sort((a, b) => b.date.localeCompare(a.date)).slice(0, limit);
+}
+
+export function saleDate(iso: string): string {
+  return new Date(iso + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }).toUpperCase();
 }
