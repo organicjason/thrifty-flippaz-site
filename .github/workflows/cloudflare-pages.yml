@@ -37,10 +37,10 @@ jobs:
         run: npm install --prefix "$RUNNER_TEMP/pages-deploy" --no-save --no-package-lock wrangler@4.169.0
       - name: Deploy hosting verification preview
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_PAGES_API_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_PAGES_API_TOKEN || secrets.CLOUDFLARE }}
         run: |
           if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
-            echo "::error::Set the CLOUDFLARE_PAGES_API_TOKEN repository secret."
+            echo "::error::Set the CLOUDFLARE_PAGES_API_TOKEN or CLOUDFLARE repository secret."
             exit 1
           fi
           "$RUNNER_TEMP/pages-deploy/node_modules/.bin/wrangler" pages deploy dist --project-name=thrifty-flippaz --branch=hosting-verification
@@ -61,7 +61,7 @@ jobs:
           test "$(curl -sSL --max-time 15 -o /dev/null -w '%{http_code}' "$SITE_URL/hosting-check-missing-page/")" = 404
       - name: Deploy verified release to production
         env:
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_PAGES_API_TOKEN }}
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_PAGES_API_TOKEN || secrets.CLOUDFLARE }}
         run: |
           "$RUNNER_TEMP/pages-deploy/node_modules/.bin/wrangler" pages deploy dist --project-name=thrifty-flippaz --branch=main
       - name: Verify live release on both addresses
