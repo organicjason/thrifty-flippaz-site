@@ -3,6 +3,7 @@ name: Deploy Cloudflare Pages production
 on:
   push:
     branches: [production/cloudflare]
+  workflow_dispatch:
 
 permissions:
   contents: read

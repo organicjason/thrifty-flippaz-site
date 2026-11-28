@@ -1,0 +1,49 @@
+name: Sync data written to main into the live site
+
+# Scripts outside GitHub (the Apps Script sold sync, the Mark Sold phone app)
+# write to the repo's default branch, main. The live site is
+# production/cloudflare. This copies their data files across and publishes,
+# so sales show up on thriftyflippaz.com with no one touching anything.
+on:
+  push:
+    branches: [main]
+    paths:
+      - src/data/sold-overrides.json
+      - src/content/products/**
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: sync-from-main
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: production/cloudflare
+          fetch-depth: 0
+      - name: Copy data files from main
+        id: copy
+        run: |
+          git fetch origin main
+          git checkout origin/main -- src/data/sold-overrides.json src/content/products
+          if git diff --cached --quiet; then
+            echo "changed=false" >> "$GITHUB_OUTPUT"; echo "Nothing new."
+          else
+            git config user.name "tf-sync"
+            git config user.email "tf-sync@users.noreply.github.com"
+            git commit -m "Sync sold status and products from main"
+            git push origin HEAD:production/cloudflare
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Publish
+        if: steps.copy.outputs.changed == 'true'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run cloudflare-pages.yml --ref production/cloudflare
