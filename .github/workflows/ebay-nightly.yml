@@ -20,10 +20,18 @@ jobs:
         run: python3 scripts/ebay_pull.py
       - name: Score completeness
         run: python3 scripts/listing_audit.py
+      - name: DeepSeek text cleanup (review queue only)
+        continue-on-error: true
+        env:
+          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEKAPI2 }}
+          REWRITE_LIMIT: '20'
+        run: |
+          git fetch origin ebay-data && git show FETCH_HEAD:data/ebay/rewrites.json > data/ebay/rewrites.json 2>/dev/null || true
+          python3 scripts/deepseek_rewrite.py
       - name: Save results to the ebay-data branch
         run: |
           git config user.name "tf-bot"; git config user.email "tf-bot@users.noreply.github.com"
-          cp data/ebay/items.json data/ebay/missing.json data/ebay/audit.csv data/ebay/audit.md data/ebay/item-ids.txt /tmp/
+          cp data/ebay/rewrites.json /tmp/ 2>/dev/null || true; cp data/ebay/items.json data/ebay/missing.json data/ebay/audit.csv data/ebay/audit.md data/ebay/item-ids.txt /tmp/
           if git fetch origin ebay-data; then git checkout -B ebay-data FETCH_HEAD; else git checkout --orphan ebay-data && git rm -rfq .; fi
-          mkdir -p data/ebay && cp /tmp/items.json /tmp/missing.json /tmp/audit.csv /tmp/audit.md /tmp/item-ids.txt data/ebay/
+          mkdir -p data/ebay && cp /tmp/rewrites.json data/ebay/ 2>/dev/null || true; cp /tmp/items.json /tmp/missing.json /tmp/audit.csv /tmp/audit.md /tmp/item-ids.txt data/ebay/
           git add data/ebay && (git diff --cached --quiet || git commit -qm "eBay audit $(date -u +%F)") && git push origin ebay-data
