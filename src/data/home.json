@@ -1,0 +1,30 @@
+{
+  "_note": "Home page picks. Prices, names and sold status always come from the product files; a section hides itself if its item sells.",
+  "doors": {
+    "buyImage": "/assets/kantex-leathers-suede-trucker-jacket-front.jpg",
+    "sellImage": "/assets/tf/ig/6113.webp"
+  },
+  "dropCount": 5,
+  "findOfWeek": {
+    "slug": "walthour-art-deco-bust",
+    "cutout": "/assets/tf/cutouts/walthour-art-deco-bust.webp",
+    "watermark": "ART DECO",
+    "headline": "She’s been waiting",
+    "headlineAccent": "for the right shelf.",
+    "blurb": "Heavy, signed, and turning heads from across the room.",
+    "specs": [
+      ["MAKER", "Signed Walthour"],
+      ["ERA", "Art Deco style"],
+      ["FINISH", "Verdigris on marble base"],
+      ["WEIGHT", "13 lb"]
+    ]
+  },
+  "gallery": {
+    "slug": "vintage-hartmann-tweed-suitcase",
+    "eyebrow": "New in · found in Santa Cruz",
+    "headline": "Packed for",
+    "headlineEnd": "somewhere good.",
+    "label": "Hartmann tweed suitcase, vintage"
+  },
+  "reviews": ["011butterfly", "409", "rickcreating"]
+}

@@ -1,0 +1,22 @@
+---
+import type { Product } from '../lib/shop';
+import { money, shortTitle } from '../lib/shop';
+interface Props {
+  product: Product;
+  dark?: boolean;
+  lazy?: boolean;
+}
+const { product, dark = false, lazy = true } = Astro.props;
+const d = product.data;
+---
+<a class:list={['tf-card', { 'tf-card--dark': dark }]} href={`/shop/${d.slug}`} data-category={d.category} data-search={`${d.title} ${d.maker} ${d.era} ${d.keyMarks}`.toLowerCase()}>
+  <span class="tf-card__photo">
+    {d.image ? <img src={d.image} alt={d.title} loading={lazy ? 'lazy' : 'eager'} /> : <span class="tf-card__nophoto">Photo coming soon</span>}
+  </span>
+  {d.bestOffer && <span class="tf-sticker tf-sticker--rust tf-card__offer">Best offer</span>}
+  <span class="tf-card__row">
+    <span class="tf-card__name">{shortTitle(d.title)}</span>
+    <span class="tf-card__price">{money(d.price)}</span>
+  </span>
+  <span class="tf-card__era">{d.era}</span>
+</a>
