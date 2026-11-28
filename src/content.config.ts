@@ -51,9 +51,19 @@ const productFields = {
         date: z.string(), // YYYY-MM-DD the comp sold
         source: z.string(), // eBay, Poshmark, auction house, ...
         url: z.string().optional(),
+        image: z.string().optional(), // thumbnail of the comp itself
+        note: z.string().optional(), // how it differs from ours
       }),
     )
     .optional(),
+  /** Live asking prices elsewhere (not sales), with the day we checked. */
+  asking: z
+    .array(z.object({ title: z.string(), price: z.number(), source: z.string(), url: z.string(), seen: z.string() }))
+    .optional(),
+  /** Plain reason our price sits where it does against the comps. */
+  priceWhy: z.string().optional(),
+  /** What it's worth by shape: [{ when: 'Clean, no flaws', range: '$80–$90' }] */
+  valueGuide: z.array(z.object({ when: z.string(), range: z.string() })).optional(),
 };
 
 const products = defineCollection({

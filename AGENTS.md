@@ -59,7 +59,13 @@ anything, anywhere, any time, and agents adapt to what he did.
 No invented prices, comps or testimonials. **Never publish "no comps found" or
 "asking price, not verified" filler.** If real sold comps exist, add them to
 the product's `comps:` list (title, price, date sold, source, url); the item
-page renders the table. If none are found yet, say nothing about comps. No stock or invented images.
+page renders the table. If none are found yet, say nothing about comps.
+Each researched item also gets: `priceWhy` (one specific paragraph: what the
+comps show, which ones match ours and why our price sits where it does),
+`valueGuide` (price by version or condition, with every range backed by the comps),
+and `asking` (live asking prices elsewhere, marked as asking, with the day
+seen). Add a comp `image` only when the photo URL is the sold listing's own.
+Never put a placeholder thumbnail in its place. No stock or invented images.
 Contact details are canonical: text/call 707-560-3071, Messenger
 m.me/thewaytogetaholdofme, thriftyflippaz@gmail.com.
 

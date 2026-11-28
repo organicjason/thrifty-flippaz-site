@@ -5,7 +5,7 @@ import ProductCard from '../../components/ProductCard.astro';
 import { getCollection, render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import { effectiveStatus } from '../../lib/inventory';
-import { availableProducts, CATEGORY_LABELS, money } from '../../lib/shop';
+import { availableProducts, CATEGORY_LABELS, money, compStats } from '../../lib/shop';
 
 export async function getStaticPaths() {
   const products = await getCollection('products');
@@ -43,6 +43,8 @@ const buyText = smsBody(`Hi! I'd like to buy the ${main.trim()} (${money(d.price
 const askText = smsBody(`Hi! Question about the ${main.trim()}: ${pageUrl}`);
 const comps = [...(d.comps ?? [])].sort((a, b) => b.date.localeCompare(a.date));
 const compPrices = comps.map((c) => c.price).sort((a, b) => a - b);
+const cs = compStats(d);
+const asking = [...(d.asking ?? [])].sort((a, b) => a.price - b.price);
 const compRange = compPrices.length ? `${money(compPrices[0])}–${money(compPrices[compPrices.length - 1])}` : '';
 const specs: [string, string][] = [
   ['Maker', d.maker],
@@ -96,6 +98,25 @@ const specs: [string, string][] = [
             {available ? (d.stockNote && !/^one\b.*\bonly\b/i.test(d.stockNote) ? <span class="tf-sticker tf-sticker--rust">{d.stockNote.replace(/\.$/, '')}</span> : null) : <span class="tf-sticker tf-sticker--rust">Sold</span>}
           </div>
 
+          {cs && (
+            <div class="tf-value">
+              <div class="tf-value__row">
+                <span><small>Market</small><b>{money(Math.round(cs.low))}–{money(Math.round(cs.high))}</b><em>{cs.n} recent sales · middle {money(Math.round(cs.median))}</em></span>
+                <span><small>Ours</small><b>{money(d.price)}</b><em>{cs.position}</em></span>
+              </div>
+              {asking.length > 0 && (
+                <p class="tf-value__ask">Others are asking {money(Math.round(asking[0].price))}{asking.length > 1 ? `–${money(Math.round(asking[asking.length - 1].price))}` : ''} for similar ones right now{d.price <= asking[asking.length - 1].price ? '.  Ours isn’t the most expensive — it’s the one that shows its work.' : '.'}</p>
+              )}
+              {d.priceWhy && <p class="tf-value__why">{d.priceWhy}</p>}
+              {d.valueGuide && d.valueGuide.length > 0 && (
+                <ul class="tf-value__guide">
+                  {d.valueGuide.map((v) => <li><span>{v.when}</span><b>{v.range}</b></li>)}
+                </ul>
+              )}
+              {available && <p class="tf-value__cta">This one, at fair market value: {money(d.price)}.</p>}
+            </div>
+          )}
+
           {available ? (
             <>
               <div class="tf-item__buy">
@@ -123,20 +144,34 @@ const specs: [string, string][] = [
 
           {comps.length > 0 && (
             <div class="tf-comps">
-              <h2>What it's worth: recent sales</h2>
-              <table>
-                <thead><tr><th>Sold</th><th>Item</th><th>Where</th><th>Price</th></tr></thead>
-                <tbody>
-                  {comps.map((c) => (
-                    <tr>
-                      <td>{new Date(c.date + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</td>
-                      <td>{c.url ? <a href={c.url} target="_blank" rel="noopener nofollow">{c.title}</a> : c.title}</td>
-                      <td>{c.source}</td>
-                      <td>{money(c.price)}</td>
-                    </tr>
-                  ))}
-                </tbody>
-              </table>
+              <h2>Similar items that sold</h2>
+              <ul class="tf-comps__list">
+                {comps.map((c) => (
+                  <li>
+                    <a href={c.url} target="_blank" rel="noopener nofollow" class:list={['tf-comps__item', { 'tf-comps__item--nothumb': !c.image }]}>
+                      {c.image && <span class="tf-comps__thumb"><img src={c.image} alt={c.title} loading="lazy" referrerpolicy="no-referrer" /></span>}
+                      <span class="tf-comps__txt">
+                        <b>{c.title}</b>
+                        <em>Sold {new Date(c.date + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })} · {c.source}{c.note ? ` · ${c.note}` : ''}</em>
+                      </span>
+                      <span class="tf-comps__price">{money(c.price)}</span>
+                    </a>
+                  </li>
+                ))}
+              </ul>
+              {asking.length > 0 && (
+                <>
+                  <h2 style="margin-top:21px">Listed elsewhere (asking, not sold)</h2>
+                  <ul class="tf-comps__list">
+                    {asking.map((a) => (
+                      <li><a href={a.url} target="_blank" rel="noopener nofollow" class="tf-comps__item tf-comps__item--nothumb">
+                        <span class="tf-comps__txt"><b>{a.title}</b><em>Asking · {a.source} · seen {new Date(a.seen + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</em></span>
+                        <span class="tf-comps__price">{money(a.price)}</span>
+                      </a></li>
+                    ))}
+                  </ul>
+                </>
+              )}
               <p class="tf-comps__note">Ours: {money(d.price)}. Range of these sales: {compRange}.</p>
             </div>
           )}
