@@ -11,7 +11,7 @@ maker: "Yujean"
 era: "1989"
 keyMarks: "Round blue flame sun moon design; yellow-black moon phases; 5in; vintage stock on original backing"
 condition: "New — vintage new old stock, unused on original backing"
-soldCompRange: "Asking $8.99 — priced at $8.99 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The sticker as pictured"
 listingUrl: "https://www.ebay.com/itm/257827804841"
 image: "/assets/vintage-blue-flame-sun-moon-sticker.jpg"
@@ -23,7 +23,3 @@ Yujean's late-eighties celestial designs are the quiet classics of the window-st
 ## Condition
 
 New — vintage new old stock, unused, on its original backing. What you see in the photo is what ships.
-
-## What it's worth
-
-$8.99 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

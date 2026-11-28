@@ -12,7 +12,7 @@ maker: "Doris Day"
 era: "Vintage"
 keyMarks: "Signed by Doris Day; 8 x 10 in color photo; white dog Honey on leash; signed in blue ink; personalized to Peter; not authenticated"
 condition: "Not specified"
-soldCompRange: "Asking $35 — priced at $35 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The signed 8x10 photo as pictured"
 listingUrl: "https://www.ebay.com/itm/257807242148"
 image: "/assets/doris-day-signed-photo-front.jpg"
@@ -24,7 +24,3 @@ Day with the dog, the way half her fans remember her best. The listing states th
 ## Condition
 
 The listing doesn't state a condition — judge it from the photos. What you see is what ships.
-
-## What it's worth
-
-Listed at $35 — that's the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

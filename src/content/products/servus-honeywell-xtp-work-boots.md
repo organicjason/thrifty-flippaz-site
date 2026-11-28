@@ -11,7 +11,7 @@ maker: "Servus by Honeywell"
 era: "Contemporary"
 keyMarks: "Servus XTP model 75109; men's size 14; steel toe; black PVC; knee-high pull-on; made in USA"
 condition: "New without box — brand new, never used, no box"
-soldCompRange: "Asking $26.60 — priced at $26.60 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The boots as pictured"
 listingUrl: "https://www.ebay.com/itm/257823648210"
 image: "/assets/servus-honeywell-xtp-work-boots.jpg"
@@ -23,7 +23,3 @@ A size 14 steel-toe in new condition is a hard find, and the knee-high PVC pull-
 ## Condition
 
 New without box — brand new and never used, just without the box. What you see in the photo is what ships.
-
-## What it's worth
-
-$26.60 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

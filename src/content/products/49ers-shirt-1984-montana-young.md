@@ -12,7 +12,7 @@ maker: "RP Sportswear"
 era: "1984"
 keyMarks: "1984; San Francisco 49ers; RP Sportswear; Joe Montana; Steve Young signatures; size L; cotton/polyester"
 condition: "Used"
-soldCompRange: "Asking $30 — priced at $30 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The shirt as pictured"
 listingUrl: "https://www.ebay.com/itm/257807024528"
 image: "/assets/49ers-shirt-1984-montana-young-front.jpg"
@@ -24,7 +24,3 @@ The 1984 team went 15–1 and won Super Bowl XIX, and this is the shirt from tha
 ## Condition
 
 Used, with honest wear and no damage notes beyond that in the listing. What you see in the photo is what ships.
-
-## What it's worth
-
-$30 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

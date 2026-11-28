@@ -12,7 +12,7 @@ maker: "Blue Hair"
 era: "1999"
 keyMarks: "Blue Hair; 1999; third-eye; mushroom; 6in; large blue mushroom head; colorful mushroom bodies"
 condition: "New — new old stock, unused, on original backing"
-soldCompRange: "Asking $8.99 — priced at $8.99 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The sticker as pictured"
 listingUrl: "https://www.ebay.com/itm/257827804823"
 image: "/assets/vintage-third-eye-mushroom-6in-blue-hair-1999-window-sticker-front.jpg"
@@ -24,7 +24,3 @@ The big blue mushroom head dominates the round design, with the colorful mushroo
 ## Condition
 
 New — new old stock, unused, on its original backing. What you see in the photo is what ships.
-
-## What it's worth
-
-$8.99 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

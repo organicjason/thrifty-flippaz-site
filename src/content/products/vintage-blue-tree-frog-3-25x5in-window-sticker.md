@@ -12,7 +12,7 @@ maker: "Unknown"
 era: "Vintage"
 keyMarks: "Blue tree frog; 3.25x5in; green background; red legs; yellow measuring tape"
 condition: "New — new old stock, unused, on original backing"
-soldCompRange: "Asking $6.99 — priced at $6.99 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The sticker as pictured"
 listingUrl: "https://www.ebay.com/itm/257827804819"
 image: "/assets/vintage-blue-tree-frog-3-25x5in-window-sticker-front.jpg"
@@ -24,7 +24,3 @@ It's a bright, simple nature sticker: one frog, bold colors, nothing else compet
 ## Condition
 
 New — new old stock, unused, on its original backing. What you see in the photo is what ships.
-
-## What it's worth
-
-$6.99 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

@@ -11,7 +11,7 @@ maker: "Unbranded"
 era: "Vintage"
 keyMarks: "Green and red cannabis leaf with caduceus; 3.75x4in; vintage stock on original backing"
 condition: "New — vintage new old stock, unused on original backing"
-soldCompRange: "Asking $6.99 — priced at $6.99 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The sticker as pictured"
 listingUrl: "https://www.ebay.com/itm/257827804851"
 image: "/assets/vintage-cannabis-leaf-caduceus-sticker.jpg"
@@ -23,7 +23,3 @@ The caduceus gives this one its meaning: it's the medical symbol paired with the
 ## Condition
 
 New — vintage new old stock, unused, on its original backing. What you see in the photo is what ships.
-
-## What it's worth
-
-$6.99 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

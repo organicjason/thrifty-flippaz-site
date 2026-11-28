@@ -11,7 +11,7 @@ maker: "Ripple Junction"
 era: "Vintage"
 keyMarks: "Dan Morris artwork; dolphins, sun, moon, stars, heart, and Earth; design number RJ250; vintage stock on original backing"
 condition: "New — vintage new old stock, unused on original backing"
-soldCompRange: "Asking $9.99 — priced at $9.99 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The sticker as pictured"
 listingUrl: "https://www.ebay.com/itm/257827804853"
 image: "/assets/vintage-dan-morris-sun-earth-dolphins-sticker.jpg"
@@ -23,7 +23,3 @@ It's a crowded design in the best way: the dolphins, the sun and moon, the stars
 ## Condition
 
 New — vintage new old stock, unused, on its original backing. What you see in the photo is what ships.
-
-## What it's worth
-
-$9.99 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

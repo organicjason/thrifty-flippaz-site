@@ -12,7 +12,7 @@ maker: "Bob Denver"
 era: "Vintage"
 keyMarks: "Signed by Bob Denver; autograph cut; blue ink; inscribed to Peter; Gilligan's Island and Dobie Gillis; original"
 condition: "Not specified"
-soldCompRange: "Asking $28 — priced at $28 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The signed autograph cut as pictured"
 listingUrl: "https://www.ebay.com/itm/257807219750"
 image: "/assets/bob-denver-autograph-cut-front.jpg"
@@ -24,7 +24,3 @@ Denver was Gilligan on Gilligan's Island and Dobie Gillis — two of television'
 ## Condition
 
 The listing doesn't state a condition — judge it from the photos. What you see is what ships.
-
-## What it's worth
-
-Listed at $28 — that's the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

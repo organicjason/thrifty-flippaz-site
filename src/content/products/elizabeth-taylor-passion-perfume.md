@@ -11,7 +11,7 @@ maker: "Elizabeth Taylor"
 era: "Contemporary"
 keyMarks: "Elizabeth Taylor Passion; eau de toilette spray; women's; 2.5 fl oz; boxed; new with box"
 condition: "New with box"
-soldCompRange: "Asking $14.45 — priced at $14.45 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The perfume spray, boxed"
 listingUrl: "https://www.ebay.com/itm/257814114983"
 image: "/assets/elizabeth-taylor-passion-perfume-front.jpg"
@@ -23,7 +23,3 @@ Passion is one of Elizabeth Taylor's classic fragrances, and this is the full-si
 ## Condition
 
 New with box — brand new, in its box. What you see is what ships.
-
-## What it's worth
-
-Listed at $14.45 — that's the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

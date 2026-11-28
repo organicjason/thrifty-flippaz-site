@@ -12,7 +12,7 @@ maker: "Dan Morris; Ripple Junction"
 era: "Vintage"
 keyMarks: "Dan Morris; Ripple Junction; RJ248; sun; moon; heart; butterfly; psychedelic art; celestial; insects"
 condition: "New — new old stock, unused, on original backing"
-soldCompRange: "Asking $9.99 — priced at $9.99 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The sticker as pictured"
 listingUrl: "https://www.ebay.com/itm/257827804830"
 image: "/assets/vintage-dan-morris-ripple-junction-sun-moon-heart-butterfly-rj248-sticker-front.jpg"
@@ -24,7 +24,3 @@ Four familiar symbols share this design — sun, moon, heart, butterfly — and 
 ## Condition
 
 New — new old stock, unused, on its original backing. What you see in the photo is what ships.
-
-## What it's worth
-
-$9.99 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

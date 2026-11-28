@@ -11,7 +11,7 @@ maker: "Kenner"
 era: "1990s"
 keyMarks: "Kenner Star Wars Power of the Force 2 Freeze Frame; lot of 7; Luke Skywalker, Princess Leia, Han Solo, Chewbacca, Biggs Darklighter, 8D8, C-3PO; original, 1990-1999"
 condition: "Used"
-soldCompRange: "Asking $24.50 — priced at $24.50 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The 7 figures as a lot"
 listingUrl: "https://www.ebay.com/itm/257819057828"
 image: "/assets/star-wars-potf2-freeze-frame-figures-lot-front.jpg"
@@ -23,7 +23,3 @@ The core heroes and a couple of deep cuts — Biggs and 8D8 are the figures that
 ## Condition
 
 Used — previously used. A mixed lot, so condition varies figure to figure; the lot is priced as a lot. What you see is what ships.
-
-## What it's worth
-
-Listed at $24.50 — that's the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

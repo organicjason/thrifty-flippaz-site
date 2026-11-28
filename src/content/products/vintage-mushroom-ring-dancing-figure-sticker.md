@@ -11,7 +11,7 @@ maker: "Unbranded"
 era: "Vintage"
 keyMarks: "Round mushroom ring dancing figure; brown caps, colorful mushroom accents, BEETLE HIVE text; vintage stock on original backing"
 condition: "New — vintage new old stock, unused on original backing"
-soldCompRange: "Asking $5.99 — priced at $5.99 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The sticker as pictured"
 listingUrl: "https://www.ebay.com/itm/257827804852"
 image: "/assets/vintage-mushroom-ring-dancing-figure-sticker.jpg"
@@ -23,7 +23,3 @@ The ring is the design: mushrooms arranged in a circle around a dancing figure, 
 ## Condition
 
 New — vintage new old stock, unused, on its original backing. What you see in the photo is what ships.
-
-## What it's worth
-
-$5.99 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

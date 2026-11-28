@@ -12,7 +12,7 @@ maker: "Mixed Brands"
 era: "Undated"
 keyMarks: "Winchester Mystery House; Readers Digest; Good Luck; lot of 4; green and silver circular designs"
 condition: "Not specified — circulated"
-soldCompRange: "Asking $7.5 — priced at $7.5 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The 4 tokens as pictured"
 listingUrl: "https://www.ebay.com/itm/257830520112"
 image: "/assets/winchester-mystery-house-readers-digest-tokens-lot-4-front.jpg"
@@ -24,7 +24,3 @@ Four tokens, one lot, all with the green and silver circular designs. Good Luck 
 ## Condition
 
 Circulated, ungraded, and uncertified. The listing doesn't specify condition beyond that, so what you see in the photo is what ships.
-
-## What it's worth
-
-$7.50 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

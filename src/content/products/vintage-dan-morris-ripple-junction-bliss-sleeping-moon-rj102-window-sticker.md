@@ -12,7 +12,7 @@ maker: "Dan Morris; Ripple Junction"
 era: "Vintage"
 keyMarks: "Dan Morris; Ripple Junction; RJ102; Bliss; sleeping moon; blue and orange moon phases; floral accents"
 condition: "New — new old stock, unused, on original backing"
-soldCompRange: "Asking $8.99 — priced at $8.99 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The sticker as pictured"
 listingUrl: "https://www.ebay.com/itm/257827804831"
 image: "/assets/vintage-dan-morris-ripple-junction-bliss-sleeping-moon-rj102-window-sticker-front.jpg"
@@ -24,7 +24,3 @@ The sleeping moon is one of Dan Morris's gentler designs: a resting face among t
 ## Condition
 
 New — new old stock, unused, on its original backing. What you see in the photo is what ships.
-
-## What it's worth
-
-$8.99 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

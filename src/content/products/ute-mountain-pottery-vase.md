@@ -11,7 +11,7 @@ maker: "Ute Mountain Pottery"
 era: "Contemporary"
 keyMarks: "Ute Mountain Pottery; signed Ute Mtn EE-3; blue geometric; ceramic vase; handmade; Ute tribal affiliation"
 condition: "Used"
-soldCompRange: "Asking $30 — priced at $30 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The vase"
 listingUrl: "https://www.ebay.com/itm/257817899117"
 image: "/assets/ute-mountain-pottery-vase-front.jpg"
@@ -23,7 +23,3 @@ Ute Mountain Pottery is the tribal enterprise of the Ute Mountain Ute Tribe in s
 ## Condition
 
 Used — previously used. A handmade ceramic piece, so the finish and glaze are part of the object as listed. What you see is what ships.
-
-## What it's worth
-
-Listed at $30 — that's the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

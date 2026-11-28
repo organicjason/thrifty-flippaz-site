@@ -13,7 +13,7 @@ maker: "Cliff Engle Ltd."
 era: "1980s"
 keyMarks: "Official NFL licensed, RN 01017, Made in USA"
 condition: "Good — light pilling, one tiny spot near collar, white stripes show a very light pink tint in spots (color bleed, common on these knits)"
-soldCompRange: "Asking $60–$130 — priced at $85 (asking prices, not verified sold)"
+soldCompRange: ""
 included: "The sweater as pictured"
 listingUrl: "https://www.facebook.com/marketplace/item/2169523147284917"
 image: "/assets/redskins-sweater-front.jpg"
@@ -41,7 +41,3 @@ Measurements, laid flat:
 - Neck across: 7"
 
 Men's Medium on the tag.
-
-## What it's worth
-
-The same sweater in Medium is asking $60–$130 across current listings — that's asking prices, not sold prices, and this page says so plainly. The $85 sits inside that range: the condition is honest, the license and maker check out, and the color bleed is priced in, not wished away. No verified sold price is claimed here — we don't have one to show.

@@ -11,7 +11,7 @@ maker: "Unbranded"
 era: "Vintage"
 keyMarks: "Yellow-faced sleepy sun with rosy pink flowers in a blue sky; black border; 5.5x4.25in; vintage stock on original backing"
 condition: "New — vintage new old stock, unused on original backing"
-soldCompRange: "Asking $6.99 — priced at $6.99 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The sticker as pictured"
 listingUrl: "https://www.ebay.com/itm/257827804855"
 image: "/assets/vintage-sleepy-sun-roses-sticker.jpg"
@@ -23,7 +23,3 @@ The sleepy face is what makes this one: a sun that's resting rather than blazing
 ## Condition
 
 New — vintage new old stock, unused, on its original backing. What you see in the photo is what ships.
-
-## What it's worth
-
-$6.99 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

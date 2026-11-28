@@ -12,7 +12,7 @@ maker: "Eater"
 era: "1970s punk"
 keyMarks: "Eater; Get Your Yo Yo's Out; white vinyl; 7 inch EP; orange sleeve; colored vinyl; limited edition"
 condition: "Used"
-soldCompRange: "Asking $39.99 — priced at $39.99 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The 7 inch EP as pictured"
 listingUrl: "https://www.ebay.com/itm/257808471228"
 image: "/assets/eater-get-your-yo-yos-out-ep-front.jpg"
@@ -24,7 +24,3 @@ Eater were one of the first wave of British punk bands, teenagers when they cut 
 ## Condition
 
 Used. The listing gives no damage notes beyond honest wear. What you see is what ships.
-
-## What it's worth
-
-Listed at $39.99 — that's the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

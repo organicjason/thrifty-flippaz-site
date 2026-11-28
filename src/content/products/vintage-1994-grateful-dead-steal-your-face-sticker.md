@@ -11,7 +11,7 @@ maker: "Unbranded"
 era: "1994"
 keyMarks: "Round Steal Your Face design; red-blue lightning bolt and skull; 5.25in; Grateful Dead Productions; vintage stock on original backing"
 condition: "New — vintage new old stock, unused on original backing"
-soldCompRange: "Asking $11.99 — priced at $11.99 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The sticker as pictured"
 listingUrl: "https://www.ebay.com/itm/257827804859"
 image: "/assets/vintage-1994-grateful-dead-steal-your-face-sticker.jpg"
@@ -23,7 +23,3 @@ Steal Your Face is the Dead's most recognizable mark, and the round window stick
 ## Condition
 
 New — vintage new old stock, unused, on its original backing. What you see in the photo is what ships.
-
-## What it's worth
-
-$11.99 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

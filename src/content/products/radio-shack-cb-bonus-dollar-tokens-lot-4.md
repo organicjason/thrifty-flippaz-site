@@ -12,7 +12,7 @@ maker: "Radio Shack"
 era: "Undated"
 keyMarks: "Radio Shack; Citizens Band; Bonus Dollar; CB; lot of 4; silver; ornate engraved border; $1 Off"
 condition: "Not specified — circulated"
-soldCompRange: "Asking $5.99 — priced at $5.99 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The 4 tokens as pictured"
 listingUrl: "https://www.ebay.com/itm/257830520113"
 image: "/assets/radio-shack-cb-bonus-dollar-tokens-lot-4-front.jpg"
@@ -24,7 +24,3 @@ Four tokens, one lot, each good for $1 off — a promotional piece from the CB e
 ## Condition
 
 Circulated, ungraded, and uncertified. The listing doesn't specify condition beyond that, so what you see in the photo is what ships.
-
-## What it's worth
-
-$5.99 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

@@ -12,7 +12,7 @@ maker: "Unknown"
 era: "Undated"
 keyMarks: "West Yellowstone, Montana; Old Faithful; wildlife; national park; gold tone; deer; eagle"
 condition: "Not specified — circulated"
-soldCompRange: "Asking $7.5 — priced at $7.5 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The token as pictured"
 listingUrl: "https://www.ebay.com/itm/257830520110"
 image: "/assets/west-yellowstone-old-faithful-souvenir-token-front.jpg"
@@ -24,7 +24,3 @@ One token, gold tone, with Old Faithful and the deer and eagle on it. A national
 ## Condition
 
 Circulated, ungraded, and uncertified. The listing doesn't specify condition beyond that, so what you see in the photo is what ships.
-
-## What it's worth
-
-$7.50 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

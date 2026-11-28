@@ -12,7 +12,7 @@ maker: "San Francisco Giants"
 era: "2004"
 keyMarks: "2004; San Francisco Giants; phantom postseason tickets; uncut sheet of 10; SBC Park; original"
 condition: "Not specified"
-soldCompRange: "Asking $21 — priced at $21 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The uncut sheet as pictured"
 listingUrl: "https://www.ebay.com/itm/257807032859"
 image: "/assets/giants-phantom-tickets-2004-front.jpg"
@@ -24,7 +24,3 @@ An uncut sheet of ten 2004 San Francisco Giants phantom postseason tickets from 
 ## Condition
 
 The listing doesn't state a condition — judge it from the photos. What you see is what ships.
-
-## What it's worth
-
-Listed at $21 — that's the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

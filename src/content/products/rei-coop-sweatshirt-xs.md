@@ -12,7 +12,7 @@ maker: "REI Co-op"
 era: "Contemporary"
 keyMarks: "REI Co-op; olive green; white mountain logo patch on chest; raglan sleeves; fleece; size XS"
 condition: "Pre-owned — Excellent"
-soldCompRange: "Asking $17.50 — priced at $17.50 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The sweatshirt as pictured"
 listingUrl: "https://www.ebay.com/itm/257813894266"
 image: "/assets/rei-coop-sweatshirt-front.jpg"
@@ -24,7 +24,3 @@ The white mountain patch is the mark, and the raglan sleeves and fleece build ar
 ## Condition
 
 Pre-owned — excellent. Previously worn, in excellent condition. What you see in the photo is what ships.
-
-## What it's worth
-
-$17.50 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

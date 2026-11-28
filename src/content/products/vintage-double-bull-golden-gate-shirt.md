@@ -11,7 +11,7 @@ maker: "Double Bull"
 era: "Vintage"
 keyMarks: "Double Bull; Golden Gate Bridge graphic; white; single stitch; fits M; cotton/rayon; San Francisco theme"
 condition: "Pre-owned — Good"
-soldCompRange: "Asking $25 — priced at $25 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The shirt"
 listingUrl: "https://www.ebay.com/itm/257817585026"
 image: "/assets/vintage-double-bull-golden-gate-shirt-front.jpg"
@@ -23,7 +23,3 @@ The Golden Gate graphic is the San Francisco souvenir in its best form — a whi
 ## Condition
 
 Pre-owned, good — gently used, in good condition, with a few signs of wear as you'd expect on a vintage tee. What you see in the photo is what ships.
-
-## What it's worth
-
-$25 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

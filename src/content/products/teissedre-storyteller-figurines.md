@@ -11,7 +11,7 @@ maker: "Teissedre"
 era: "1991–1993"
 keyMarks: "Teissedre; storyteller figurines; signed; Southwestern pottery; lot of 3; 1991; 1993"
 condition: "Used"
-soldCompRange: "Asking $39 — priced at $39 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The lot of 3 storyteller figurines as pictured"
 listingUrl: "https://www.ebay.com/itm/257802175281"
 image: "/assets/teissedre-storyteller-figurines-front.jpg"
@@ -23,7 +23,3 @@ Storytellers, the figures with the children gathered around, made by hand and si
 ## Condition
 
 Used, as a vintage pottery lot. The listing gives no damage notes beyond honest wear. What you see is what ships.
-
-## What it's worth
-
-Listed at $39 — that's the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

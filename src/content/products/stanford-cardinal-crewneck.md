@@ -10,7 +10,7 @@ maker: "Stanford — university seal print"
 era: "2020 print (not 90s vintage)"
 keyMarks: "Arched STANFORD, Leland Stanford Junior University seal ('ORGANIZED 1891'), Made in USA"
 condition: "Near-mint — graphics perfect, one tiny overprint spot, very light pilling on cuff edges"
-soldCompRange: "Asking $25–$70 — priced at $40 (asking prices, not verified sold)"
+soldCompRange: ""
 included: "The sweatshirt as pictured"
 listingUrl: "https://www.facebook.com/marketplace/item/1846513286682561"
 image: "/assets/stanford-crewneck-front.jpg"
@@ -36,7 +36,3 @@ Measurements, laid flat:
 - Hem: 20"
 
 Men's Large on the tag.
-
-## What it's worth
-
-Large Stanford crewnecks are asking $25–$70 across current listings, most of them $30–$55 — asking prices, not sold prices, stated plainly. The $40 sits in the middle of that: near-mint condition and a sharp, complete graphic, priced as a 2020 print rather than a vintage piece. No verified sold price is claimed here — we don't have one to show.

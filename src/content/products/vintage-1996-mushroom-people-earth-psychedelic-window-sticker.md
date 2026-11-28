@@ -12,7 +12,7 @@ maker: "Unknown"
 era: "1996"
 keyMarks: "1996; mushroom people; earth; psychedelic; round; red and white mushrooms; blue earth"
 condition: "New — new old stock, unused, on original backing"
-soldCompRange: "Asking $6.99 — priced at $6.99 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The sticker as pictured"
 listingUrl: "https://www.ebay.com/itm/257827804820"
 image: "/assets/vintage-1996-mushroom-people-earth-psychedelic-window-sticker-front.jpg"
@@ -24,7 +24,3 @@ It's a small, cheerful piece of mid-nineties psychedelic art: the mushroom peopl
 ## Condition
 
 New — new old stock, unused, on its original backing. What you see in the photo is what ships.
-
-## What it's worth
-
-$6.99 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

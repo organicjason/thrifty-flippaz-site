@@ -11,7 +11,7 @@ maker: "ST"
 era: "1998"
 keyMarks: "Round insect mandala; orange, purple, and green leaf patterns; 5in diameter; ST, 1998; vintage stock on original backing"
 condition: "New — vintage new old stock, unused on original backing"
-soldCompRange: "Asking $7.99 — priced at $7.99 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The sticker as pictured"
 listingUrl: "https://www.ebay.com/itm/257827804854"
 image: "/assets/vintage-insect-mandala-sticker.jpg"
@@ -23,7 +23,3 @@ The mandala format suits this one: the insects and leaves are arranged in a circ
 ## Condition
 
 New — vintage new old stock, unused, on its original backing. What you see in the photo is what ships.
-
-## What it's worth
-
-$7.99 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

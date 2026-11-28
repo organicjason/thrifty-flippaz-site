@@ -12,7 +12,7 @@ maker: "Unknown"
 era: "Vintage"
 keyMarks: "ZION; reverse printed; inside window decal; 5 x 5.75 inch; colorful lion; eye; HOLS text; rainbow background"
 condition: "New — new old stock, unused, on original backing"
-soldCompRange: "Asking $8.99 — priced at $8.99 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The sticker as pictured"
 listingUrl: "https://www.ebay.com/itm/257827804821"
 image: "/assets/vintage-zion-reverse-printed-inside-window-decal-sticker-front.jpg"
@@ -24,7 +24,3 @@ Reverse printed means it's made to be stuck on the inside of the glass and read 
 ## Condition
 
 New — new old stock, unused, on its original backing. What you see in the photo is what ships.
-
-## What it's worth
-
-$8.99 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

@@ -11,7 +11,7 @@ maker: "American Art Works"
 era: "1936 design"
 keyMarks: "Coca-Cola Hostess Girl; metal serving tray; 1936 design; American Art Works; soda advertising"
 condition: "Used"
-soldCompRange: "Asking $40 — priced at $40 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The tray"
 listingUrl: "https://www.ebay.com/itm/257815597561"
 image: "/assets/coca-cola-hostess-girl-serving-tray-front.jpg"
@@ -23,7 +23,3 @@ This is the design every Coke collector recognizes, and American Art Works is th
 ## Condition
 
 Used — previously used. A vintage advertising tray, so expect the wear that comes with age and use. What you see is what ships.
-
-## What it's worth
-
-Listed at $40 — that's the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

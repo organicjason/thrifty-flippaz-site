@@ -11,7 +11,7 @@ maker: "JT Racing"
 era: "Contemporary"
 keyMarks: "JT Racing USA; red and gold laurel mesh cap; Yupoong Flexfit; size L/XL; baseball cap; mesh back"
 condition: "Pre-owned — Excellent"
-soldCompRange: "Asking $25 — priced at $25 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The cap as pictured"
 listingUrl: "https://www.ebay.com/itm/257813939000"
 image: "/assets/jt-racing-usa-mesh-cap.jpg"
@@ -23,7 +23,3 @@ The gold laurel over red is the JT team look, done on a Flexfit mesh-back cap th
 ## Condition
 
 Pre-owned, excellent — previously worn, in excellent condition. What you see in the photo is what ships.
-
-## What it's worth
-
-$25 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

@@ -11,7 +11,7 @@ maker: "AAU / SPAAAU"
 era: "Vintage"
 keyMarks: "10 swimming medals; AAU Junior Olympics and SPAAAU; cased"
 condition: "Not specified — sold as a lot"
-soldCompRange: "Asking $65 — priced at $65 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The medal lot as pictured"
 listingUrl: "https://www.ebay.com/itm/257830888192"
 image: "/assets/aau-junior-olympics-swimming-medals-10-front.jpg"
@@ -23,7 +23,3 @@ Ten medals in one cased lot, sold together, not pieced out. These are the medals
 ## Condition
 
 Condition isn't specified in the listing beyond the lot being vintage and cased. Sold as a lot, as pictured.
-
-## What it's worth
-
-$65 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

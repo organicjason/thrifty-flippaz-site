@@ -11,7 +11,7 @@ maker: "Fog Belt"
 era: "Vintage"
 keyMarks: "Fog Belt; vegetable crate label; Davenport, California; vintage original; new old stock; black and green; Selected Vegetables"
 condition: "New — vintage new old stock, unused"
-soldCompRange: "Asking $3.99 — priced at $3.99 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The crate label as pictured"
 listingUrl: "https://www.ebay.com/itm/257819045294"
 image: "/assets/fog-belt-vegetable-crate-label.jpg"
@@ -23,7 +23,3 @@ Davenport is just up the coast from Santa Cruz, and Fog Belt was the local label
 ## Condition
 
 New — a brand-new, unused, undamaged vintage crate label. What you see is what ships.
-
-## What it's worth
-
-Listed at $3.99 each — that's the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show. More than 10 available; buy 4 or more and they're $2.00 each on eBay.

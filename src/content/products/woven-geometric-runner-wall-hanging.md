@@ -12,7 +12,7 @@ maker: "Mexican folk textile"
 era: "Vintage"
 keyMarks: "Woven geometric diamond pattern; fringed edges; black, red and beige"
 condition: "Used"
-soldCompRange: "Asking $30 — priced at $30 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The runner as pictured"
 listingUrl: "https://www.ebay.com/itm/257835506417"
 image: "/assets/serape-runner-front.jpg"
@@ -24,7 +24,3 @@ The fringed edges are the folk-textile tell, and the diamond pattern is the desi
 ## Condition
 
 Used, as a vintage textile. The listing gives no damage notes beyond honest wear. What you see is what ships.
-
-## What it's worth
-
-Listed at $30 — that's the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

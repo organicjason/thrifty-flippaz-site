@@ -12,7 +12,7 @@ maker: "Unknown"
 era: "1996"
 keyMarks: "Leaf; butterflies; oval; 1996; blue and purple plants; yellow butterflies; white background"
 condition: "New — new old stock, unused, on original backing"
-soldCompRange: "Asking $7.99 — priced at $7.99 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The sticker as pictured"
 listingUrl: "https://www.ebay.com/itm/257827804840"
 image: "/assets/vintage-leaf-butterflies-oval-1996-window-sticker-front.jpg"
@@ -24,7 +24,3 @@ The oval shape suits this one: the plants and butterflies are arranged to fill t
 ## Condition
 
 New — new old stock, unused, on its original backing. What you see in the photo is what ships.
-
-## What it's worth
-
-$7.99 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

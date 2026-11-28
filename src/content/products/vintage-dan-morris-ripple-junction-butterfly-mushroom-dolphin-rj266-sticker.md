@@ -12,7 +12,7 @@ maker: "Dan Morris; Ripple Junction"
 era: "Vintage"
 keyMarks: "Dan Morris; Ripple Junction; RJ266; butterfly; mushroom; dolphin; psychedelic art; marine life; insects"
 condition: "New — new old stock, unused, on original backing"
-soldCompRange: "Asking $10.99 — priced at $10.99 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The sticker as pictured"
 listingUrl: "https://www.ebay.com/itm/257827804802"
 image: "/assets/vintage-dan-morris-ripple-junction-butterfly-mushroom-dolphin-rj266-sticker-front.jpg"
@@ -24,7 +24,3 @@ This is Dan Morris at his most packed-in: three subjects that don't usually shar
 ## Condition
 
 New — new old stock, unused, on its original backing. What you see in the photo is what ships.
-
-## What it's worth
-
-$10.99 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

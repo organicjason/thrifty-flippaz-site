@@ -10,7 +10,7 @@ maker: "Buzz"
 era: "1993"
 keyMarks: "Square white sticker; blue sun compass, purple moon phases, green coastal scene with mountains; Buzz, 1993; vintage stock on original backing"
 condition: "New — vintage new old stock, unused on original backing"
-soldCompRange: "Asking $8.99 — priced at $8.99 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The sticker as pictured"
 listingUrl: "https://www.ebay.com/itm/257827804857"
 image: "/assets/vintage-ocean-sun-compass-sticker.jpg"
@@ -22,7 +22,3 @@ Three ideas share this square: the sun compass, the moon phases, and the coast b
 ## Condition
 
 New — vintage new old stock, unused, on its original backing. What you see in the photo is what ships.
-
-## What it's worth
-
-$8.99 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

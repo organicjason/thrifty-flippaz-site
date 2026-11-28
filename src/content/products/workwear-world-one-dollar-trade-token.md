@@ -12,7 +12,7 @@ maker: "Workwear World"
 era: "Undated"
 keyMarks: "Workwear World; 1 Dollar; No Cash Value; promotional trade token; silver; ornate Y-shaped logo"
 condition: "Not specified — circulated"
-soldCompRange: "Asking $5 — priced at $5 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The token as pictured"
 listingUrl: "https://www.ebay.com/itm/257830520115"
 image: "/assets/workwear-world-one-dollar-trade-token-front.jpg"
@@ -24,7 +24,3 @@ One token, silver, with the ornate Y-shaped logo on both faces and "No Cash Valu
 ## Condition
 
 Circulated, ungraded, and uncertified. The listing doesn't specify condition beyond that, so what you see in the photo is what ships.
-
-## What it's worth
-
-$5 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

@@ -12,7 +12,7 @@ maker: "Dan Morris; Ripple Junction"
 era: "Vintage"
 keyMarks: "Dan Morris; Ripple Junction; RJ267; VW bus; Beetles; psychedelic bus; moon graphics"
 condition: "New — new old stock, unused, on original backing"
-soldCompRange: "Asking $9.99 — priced at $9.99 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The sticker as pictured"
 listingUrl: "https://www.ebay.com/itm/257827804835"
 image: "/assets/vintage-dan-morris-ripple-junction-vw-bus-beetles-rj267-window-sticker-front.jpg"
@@ -24,7 +24,3 @@ The VW bus is the star here, with Beetles alongside it and the moon worked into 
 ## Condition
 
 New — new old stock, unused, on its original backing. What you see in the photo is what ships.
-
-## What it's worth
-
-$9.99 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

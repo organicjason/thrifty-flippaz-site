@@ -11,7 +11,7 @@ maker: "Litographs"
 era: "Contemporary"
 keyMarks: "Litographs; Hermann Hesse Siddhartha book text graphic; men's M; gray; Buddha graphic on front; Siddhartha and Hesse text on sleeves"
 condition: "Pre-owned — Excellent"
-soldCompRange: "Asking $22.50 — priced at $22.50 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The T-shirt as pictured"
 listingUrl: "https://www.ebay.com/itm/257824112030"
 image: "/assets/litographs-siddhartha-t-shirt.jpg"
@@ -23,7 +23,3 @@ It's a book-nerd tee in the truest sense: the print isn't a picture of the book,
 ## Condition
 
 Pre-owned, excellent — previously worn, in excellent condition. What you see in the photo is what ships.
-
-## What it's worth
-
-$22.50 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

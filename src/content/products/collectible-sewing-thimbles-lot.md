@@ -12,7 +12,7 @@ maker: "Assorted makers"
 era: "Vintage and contemporary originals"
 keyMarks: "Assorted materials, colors, and sizes; vintage originals and contemporary originals"
 condition: "Used — a mixed lot of thimbles in various materials, colors, and sizes"
-soldCompRange: "Asking $60 — priced at $60 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The thimble lot as pictured"
 listingUrl: "https://www.ebay.com/itm/257857612650"
 image: "/assets/thimbles-lot-front.jpg"
@@ -24,7 +24,3 @@ Thimbles are collected as objects in their own right, and a mixed lot is how col
 ## Condition
 
 Used, as a collected lot. Condition varies piece to piece, as it does in any mixed lot, and the lot is priced as a lot. What you see is what ships.
-
-## What it's worth
-
-Listed at $60 — that's the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

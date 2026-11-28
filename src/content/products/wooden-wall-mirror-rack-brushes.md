@@ -11,7 +11,7 @@ maker: "Unbranded"
 era: "Vintage"
 keyMarks: "Wooden wall mirror rack; 3 brushes; clothes grooming set; 4 pieces total; wood"
 condition: "Used"
-soldCompRange: "Asking $38.50 — priced at $38.50 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The mirror rack and 3 brushes as pictured"
 listingUrl: "https://www.ebay.com/itm/257815587713"
 image: "/assets/wooden-wall-mirror-rack-brushes.jpg"
@@ -23,7 +23,3 @@ The kind of thing that hung by the door in another era, for the last look before
 ## Condition
 
 Used — previously used. A vintage wood piece, so expect the wear that comes with age and use. What you see is what ships.
-
-## What it's worth
-
-Listed at $38.50 — that's the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

@@ -12,7 +12,7 @@ maker: "Valley Swim League"
 era: "1966"
 keyMarks: "1966; Valley Swim League; boys 9–10; 100 yard freestyle; 2nd place; red ribbon; silver eagle emblem"
 condition: "Used"
-soldCompRange: "Asking $9.50 — priced at $9.50 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The medal and ribbon as pictured"
 listingUrl: "https://www.ebay.com/itm/257812412903"
 image: "/assets/valley-swim-league-1966-medal-front.jpg"
@@ -24,7 +24,3 @@ One medal, red fabric ribbon, silver eagle emblem. The event is right on the med
 ## Condition
 
 Used. The listing gives no damage notes beyond honest wear.
-
-## What it's worth
-
-$9.50 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

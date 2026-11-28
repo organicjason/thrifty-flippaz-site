@@ -11,7 +11,7 @@ maker: "Boy Scouts"
 era: "Undated"
 keyMarks: "Good Turn; On My Honor; Be Prepared; fleur-de-lis; I WILL DO MY BEST"
 condition: "Not specified — circulated"
-soldCompRange: "Asking $8 — priced at $8 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The token as pictured"
 listingUrl: "https://www.ebay.com/itm/257830520098"
 image: "/assets/boy-scout-good-turn-pocket-token-front.jpg"
@@ -23,7 +23,3 @@ Good Turn tokens were pocket pieces — carried, not spent. This one is circulat
 ## Condition
 
 Circulated, ungraded, and uncertified. The listing doesn't specify condition beyond that, so what you see in the photo is what ships.
-
-## What it's worth
-
-$8 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

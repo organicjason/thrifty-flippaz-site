@@ -12,7 +12,7 @@ maker: "Unknown"
 era: "Undated"
 keyMarks: "Pisces; Zodiac; Astrology; Feb 20 Mar 20; fish; sun; horoscope; bronze; gold fish emblem; solar calendar"
 condition: "Not specified — circulated"
-soldCompRange: "Asking $7.5 — priced at $7.5 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The medallion as pictured"
 listingUrl: "https://www.ebay.com/itm/257830520089"
 image: "/assets/pisces-zodiac-astrology-medallion-front.jpg"
@@ -24,7 +24,3 @@ One medallion, bronze with the gold fish emblem and the solar calendar on it. Th
 ## Condition
 
 Circulated, ungraded, and uncertified. The listing doesn't specify condition beyond that, so what you see in the photo is what ships.
-
-## What it's worth
-
-$7.50 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

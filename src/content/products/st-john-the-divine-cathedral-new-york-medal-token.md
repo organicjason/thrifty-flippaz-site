@@ -12,7 +12,7 @@ maker: "Cathedral Church of St. John the Divine"
 era: "Undated"
 keyMarks: "Cathedral Church of St. John the Divine; candles; gold stars; cathedral design; bronze"
 condition: "Not specified — circulated"
-soldCompRange: "Asking $10 — priced at $10 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The medal token as pictured"
 listingUrl: "https://www.ebay.com/itm/257830520104"
 image: "/assets/st-john-the-divine-cathedral-new-york-medal-token-front.jpg"
@@ -24,7 +24,3 @@ One medal token, bronze, with the candles and gold stars around the cathedral. A
 ## Condition
 
 Circulated, ungraded, and uncertified. The listing doesn't specify condition beyond that, so what you see in the photo is what ships.
-
-## What it's worth
-
-$10 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.

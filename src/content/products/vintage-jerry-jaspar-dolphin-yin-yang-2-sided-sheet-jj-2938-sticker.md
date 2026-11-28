@@ -12,7 +12,7 @@ maker: "Jerry Jaspar"
 era: "2000"
 keyMarks: "Jerry Jaspar; JJ-2938; 2000; dolphin; yin-yang; 2-sided sheet; blue circular graphic; white background; orange sun"
 condition: "New — new old stock, unused, on original backing"
-soldCompRange: "Asking $8.99 — priced at $8.99 (asking price, not verified sold)"
+soldCompRange: ""
 included: "The sticker as pictured"
 listingUrl: "https://www.ebay.com/itm/257827804816"
 image: "/assets/vintage-jerry-jaspar-dolphin-yin-yang-2-sided-sheet-jj-2938-sticker-front.jpg"
@@ -24,7 +24,3 @@ The two-sided sheet is the detail that matters: it's made to be seen from both s
 ## Condition
 
 New — new old stock, unused, on its original backing. What you see in the photo is what ships.
-
-## What it's worth
-
-$8.99 is the asking price, stated plainly. No verified sold price is claimed here — we don't have one to show.
