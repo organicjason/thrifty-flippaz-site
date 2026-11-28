@@ -1,0 +1,29 @@
+name: eBay nightly audit
+on:
+  schedule:
+    - cron: '17 9 * * *'   # 1:17 AM Pacific
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Refresh item ids from the site
+        run: |
+          { cat data/ebay/item-ids.txt; grep -ho 'ebay.com/itm/[0-9]*' src/content/products/*.md | cut -d/ -f3; } | sort -u > /tmp/ids && mv /tmp/ids data/ebay/item-ids.txt
+      - name: Pull live listings from eBay
+        env:
+          EBAY_CLIENT_ID: ${{ secrets.EBAYCLIENTID }}
+          EBAY_CLIENT_SECRET: ${{ secrets.CLIENTSECRET }}
+        run: python3 scripts/ebay_pull.py
+      - name: Score completeness
+        run: python3 scripts/listing_audit.py
+      - name: Save results to the ebay-data branch
+        run: |
+          git config user.name "tf-bot"; git config user.email "tf-bot@users.noreply.github.com"
+          cp data/ebay/items.json data/ebay/missing.json data/ebay/audit.csv data/ebay/audit.md data/ebay/item-ids.txt /tmp/
+          if git fetch origin ebay-data; then git checkout -B ebay-data FETCH_HEAD; else git checkout --orphan ebay-data && git rm -rfq .; fi
+          mkdir -p data/ebay && cp /tmp/items.json /tmp/missing.json /tmp/audit.csv /tmp/audit.md /tmp/item-ids.txt data/ebay/
+          git add data/ebay && (git diff --cached --quiet || git commit -qm "eBay audit $(date -u +%F)") && git push origin ebay-data
