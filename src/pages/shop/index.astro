@@ -43,7 +43,7 @@ const shopCounts = {
           <button class="filter-btn" data-filter="antiques" aria-pressed="false">Antiques ({shopCounts.antiques})</button>
         </div>
         <p class="shop-count" id="shop-count">Showing all {shopCounts.all} items</p>
-        <p class="shop-empty" id="shop-empty" hidden>No finds match that search — try a different word, or browse <a href="/archive">The Vault</a> for past finds.</p>
+        <p class="shop-empty" id="shop-empty" hidden>No finds match these filters. <button class="btn btn-secondary" type="button" id="shop-clear">Clear search and filters</button> or browse <a href="/archive">The Vault</a> for past finds.</p>
         <div class="grid-2" id="shop-grid">
           {products.map((product) => <ProductCard product={product} showChannel />)}
         </div>
@@ -103,6 +103,11 @@ const shopCounts = {
                 }
                 btns.forEach(function (btn) {
                   btn.addEventListener('click', function () { setFilter(btn.getAttribute('data-filter')); });
+                });
+                document.getElementById('shop-clear').addEventListener('click', function () {
+                  input.value = '';
+                  setFilter('all');
+                  input.focus();
                 });
                 if (input) input.addEventListener('input', function () { shown = PAGE_SIZE; applyFilters(); });
                 if (moreBtn) moreBtn.addEventListener('click', function () { shown += PAGE_SIZE; applyFilters(); });
