@@ -1,0 +1,222 @@
+---
+// TF Radio: floating vintage soul & funk radio, powered by the YouTube
+// IFrame Player API (no API key). Stations live in src/data/radio.json.
+// Persists across page changes (transition:persist in BaseLayout), never
+// autoplays, and remembers station / mute / open state per visitor.
+import radio from '../data/radio.json';
+const stations = radio.stations;
+const MIN = 88, MAX = 108;
+const pct = (n: number) => `calc(14px + (100% - 28px) * ${((n - MIN) / (MAX - MIN)).toFixed(4)})`;
+const pos = (f: string) => pct(parseFloat(f));
+---
+<div class="tf-radio" id="tf-radio" data-stations={JSON.stringify(stations)} transition:persist="tf-radio">
+  <button class="tf-radio__fab" type="button" aria-expanded="false" aria-controls="tf-radio-panel" aria-label="Open TF Radio">
+    <span class="tf-radio__knob" aria-hidden="true">
+      <svg viewBox="0 0 32 32" width="26" height="26"><rect x="3" y="10" width="26" height="17" rx="4" fill="none" stroke="currentColor" stroke-width="2.6"/><path d="M9 10 22 4" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><circle cx="11" cy="18.5" r="4" fill="currentColor"/><path d="M19 15h6M19 19h6M19 23h4" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+    </span>
+    <span class="tf-radio__bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+    <span class="tf-radio__fablabel">TF Radio</span>
+  </button>
+  <button class="tf-radio__quickmute" type="button" aria-label="Mute radio" hidden>
+    <span class="tf-radio__ico-on" aria-hidden="true">🔊</span><span class="tf-radio__ico-off" aria-hidden="true">🔇</span>
+  </button>
+
+  <section class="tf-radio__panel" id="tf-radio-panel" aria-label="TF Radio" inert>
+    <header class="tf-radio__head">
+      <span class="tf-radio__brand">TF RADIO <b class="tf-radio__onair">ON AIR</b></span>
+      <button class="tf-radio__min" type="button" aria-label="Minimize radio">—</button>
+    </header>
+
+    <div class="tf-radio__dial" role="radiogroup" aria-label="Stations">
+      <span class="tf-radio__ticks" aria-hidden="true"></span>
+      {[88, 92, 96, 100, 104, 108].map((n) => <span class="tf-radio__num" style={`left:${pct(n)}`} aria-hidden="true">{n}</span>)}
+      {stations.map((s, i) => (
+        <button class="tf-radio__stop" type="button" role="radio" aria-checked="false" data-i={i} style={`left:${pos(s.freq)}`} aria-label={`${s.name}, ${s.freq} FM`}></button>
+      ))}
+      <span class="tf-radio__needle" aria-hidden="true"></span>
+    </div>
+
+    <div class="tf-radio__station">
+      <span class="tf-radio__freq">88.5 FM</span>
+      <strong class="tf-radio__name">Superfly FM</strong>
+      <span class="tf-radio__tag">Chicago soul</span>
+    </div>
+
+    <div class="tf-radio__tv"><div id="tf-radio-yt"></div><span class="tf-radio__static" aria-hidden="true">Tap play to tune in</span></div>
+
+    <p class="tf-radio__now" aria-live="polite"><span>Press play. The needle’s waiting.</span></p>
+
+    <div class="tf-radio__controls">
+      <button class="tf-radio__prev" type="button" aria-label="Previous station">◀◀</button>
+      <button class="tf-radio__play" type="button" aria-label="Play">▶</button>
+      <button class="tf-radio__next" type="button" aria-label="Next station">▶▶</button>
+      <button class="tf-radio__mute" type="button" aria-label="Mute">
+        <span class="tf-radio__ico-on" aria-hidden="true">🔊</span><span class="tf-radio__ico-off" aria-hidden="true">🔇</span>
+      </button>
+      <input class="tf-radio__vol" type="range" min="0" max="100" value="70" aria-label="Volume" />
+    </div>
+  </section>
+</div>
+
+<script>
+  type Station = { freq: string; name: string; tag: string; playlists: string[] };
+  declare global { interface Window { YT: any; onYouTubeIframeAPIReady?: () => void } }
+
+  const root = document.getElementById('tf-radio');
+  if (root && !root.dataset.ready) {
+    root.dataset.ready = '1';
+    const stations: Station[] = JSON.parse(root.dataset.stations || '[]');
+    const $ = <T extends Element>(s: string) => root.querySelector(s) as T;
+    const fab = $<HTMLButtonElement>('.tf-radio__fab');
+    const panel = $<HTMLElement>('.tf-radio__panel');
+    const quick = $<HTMLButtonElement>('.tf-radio__quickmute');
+    const playBtn = $<HTMLButtonElement>('.tf-radio__play');
+    const muteBtn = $<HTMLButtonElement>('.tf-radio__mute');
+    const vol = $<HTMLInputElement>('.tf-radio__vol');
+    const now = $<HTMLElement>('.tf-radio__now span');
+    const needle = $<HTMLElement>('.tf-radio__needle');
+    const stops = Array.from(root.querySelectorAll<HTMLButtonElement>('.tf-radio__stop'));
+
+    const store = {
+      get(k: string, d: string) { try { return localStorage.getItem('tfr:' + k) ?? d; } catch { return d; } },
+      set(k: string, v: string) { try { localStorage.setItem('tfr:' + k, v); } catch {} },
+    };
+
+    let si = Math.min(parseInt(store.get('station', '0'), 10) || 0, stations.length - 1);
+    let pi = 0;
+    let player: any = null;
+    let ready = false;
+    let wantPlay = false;
+    let muted = store.get('muted', '0') === '1';
+    let tries = 0;
+    vol.value = store.get('vol', '70');
+
+    const pos = (f: string) => `calc(14px + (100% - 28px) * ${((parseFloat(f) - 88) / 20).toFixed(4)})`;
+
+    function paintStation() {
+      const s = stations[si];
+      $('.tf-radio__freq').textContent = `${s.freq} FM`;
+      $('.tf-radio__name').textContent = s.name;
+      $('.tf-radio__tag').textContent = s.tag;
+      needle.style.left = pos(s.freq);
+      stops.forEach((b, i) => b.setAttribute('aria-checked', String(i === si)));
+    }
+    function paintState(playing: boolean) {
+      root!.classList.toggle('is-playing', playing);
+      playBtn.textContent = playing ? '❚❚' : '▶';
+      playBtn.setAttribute('aria-label', playing ? 'Pause' : 'Play');
+      quick.hidden = !playing && !root!.classList.contains('was-played');
+    }
+    function paintMute() {
+      root!.classList.toggle('is-muted', muted);
+      [muteBtn, quick].forEach((b) => b.setAttribute('aria-label', muted ? 'Unmute radio' : 'Mute radio'));
+    }
+    function setOpen(open: boolean) {
+      panel.inert = !open;
+      fab.setAttribute('aria-expanded', String(open));
+      root!.classList.toggle('is-open', open);
+      store.set('open', open ? '1' : '0');
+    }
+
+    function loadYT(): Promise<void> {
+      if (window.YT && window.YT.Player) return Promise.resolve();
+      return new Promise((res) => {
+        const prev = window.onYouTubeIframeAPIReady;
+        window.onYouTubeIframeAPIReady = () => { prev && prev(); res(); };
+        const s = document.createElement('script');
+        s.src = 'https://www.youtube.com/iframe_api';
+        document.head.appendChild(s);
+      });
+    }
+
+    function pickAlbum() {
+      const list = stations[si].playlists;
+      pi = Math.floor(Math.random() * list.length);
+    }
+    function cue(play: boolean) {
+      const list = stations[si].playlists;
+      const id = list[pi % list.length];
+      if (!player) return;
+      const args = { list: id, listType: 'playlist', index: 0 };
+      play ? player.loadPlaylist(args) : player.cuePlaylist(args);
+      setTimeout(() => { try { player.setShuffle(true); } catch {} }, 600);
+    }
+    async function ensurePlayer() {
+      if (player) return;
+      await loadYT();
+      await new Promise<void>((res) => {
+        player = new window.YT.Player('tf-radio-yt', {
+          width: '100%', height: '100%',
+          playerVars: { listType: 'playlist', list: stations[si].playlists[pi], playsinline: 1, controls: 0, rel: 0, iv_load_policy: 3, disablekb: 1 },
+          events: {
+            onReady: () => { ready = true; player.setVolume(parseInt(vol.value, 10)); muted ? player.mute() : player.unMute(); res(); },
+            onStateChange: (e: any) => {
+              const S = window.YT.PlayerState;
+              if (e.data === S.PLAYING) {
+                tries = 0;
+                root!.classList.add('was-played');
+                const t = player.getVideoData()?.title;
+                if (t) now.textContent = t;
+                paintState(true);
+              } else if (e.data === S.PAUSED) {
+                paintState(false);
+              } else if (e.data === S.ENDED) {
+                pi++; cue(true);
+              }
+            },
+            onError: () => {
+              if (++tries > stations[si].playlists.length) { now.textContent = 'Station’s off the air. Try another.'; paintState(false); return; }
+              pi++; cue(wantPlay);
+            },
+          },
+        });
+      });
+    }
+
+    async function play() {
+      wantPlay = true;
+      root!.classList.add('is-tuning');
+      now.textContent = 'Tuning in…';
+      await ensurePlayer();
+      root!.classList.remove('is-tuning');
+      if (player.getPlaylist && player.getPlaylist()) player.playVideo(); else cue(true);
+    }
+    function pause() { wantPlay = false; player?.pauseVideo(); paintState(false); }
+
+    async function tune(i: number) {
+      si = (i + stations.length) % stations.length;
+      store.set('station', String(si));
+      paintStation();
+      pickAlbum(); tries = 0;
+      root!.classList.add('is-tuning');
+      setTimeout(() => root!.classList.remove('is-tuning'), 700);
+      if (player && ready) { now.textContent = 'Tuning in…'; cue(true); wantPlay = true; }
+      else await play();
+    }
+
+    fab.addEventListener('click', () => setOpen(!root!.classList.contains('is-open')));
+    $('.tf-radio__min').addEventListener('click', () => setOpen(false));
+    playBtn.addEventListener('click', () => (root!.classList.contains('is-playing') ? pause() : play()));
+    $('.tf-radio__prev').addEventListener('click', () => tune(si - 1));
+    $('.tf-radio__next').addEventListener('click', () => tune(si + 1));
+    stops.forEach((b) => b.addEventListener('click', () => tune(parseInt(b.dataset.i || '0', 10))));
+    const toggleMute = () => {
+      muted = !muted; store.set('muted', muted ? '1' : '0'); paintMute();
+      if (player && ready) muted ? player.mute() : player.unMute();
+    };
+    muteBtn.addEventListener('click', toggleMute);
+    quick.addEventListener('click', toggleMute);
+    vol.addEventListener('input', () => {
+      store.set('vol', vol.value);
+      if (player && ready) player.setVolume(parseInt(vol.value, 10));
+      if (muted && parseInt(vol.value, 10) > 0) toggleMute();
+    });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && root!.classList.contains('is-open')) setOpen(false); });
+
+    setOpen(false);
+    pickAlbum();
+    paintStation();
+    paintMute();
+    paintState(false);
+  }
+</script>

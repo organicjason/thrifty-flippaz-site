@@ -3,6 +3,8 @@ import '../styles/global.css';
 import '../styles/tf.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
+import Radio from '../components/Radio.astro';
+import { ClientRouter } from 'astro:transitions';
 import { getCollection } from 'astro:content';
 
 interface Props {
@@ -31,6 +33,7 @@ const guideCount = guides.length;
     />
     <link rel="icon" type="image/jpeg" href="/assets/thrifty-flippaz-logo.jpg" />
     <meta name="theme-color" content="#0B3D24" />
+    <ClientRouter />
   </head>
   <body>
     <SiteHeader current={current} />
@@ -40,6 +43,8 @@ const guideCount = guides.length;
     </main>
 
     <SiteFooter />
+
+    <Radio />
 
     <nav class="bottom-bar" aria-label="Contact">
       <a href="sms:+17075603071">Text / Call</a>
