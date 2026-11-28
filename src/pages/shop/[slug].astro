@@ -47,7 +47,31 @@ const specs: [string, string][] = [
 ].filter(([, v]) => v && v.trim()) as [string, string][];
 ---
 
-<BaseLayout title={d.title} current="shop" description={`${d.title}. ${money(d.price)}. Thrifty Flippaz, Santa Cruz.`}>
+<BaseLayout
+  title={d.title}
+  current="shop"
+  type="product"
+  image={d.image}
+  description={`${d.title}. ${money(d.price)}${available ? '' : ' (sold)'}. ${d.era} · ${d.maker}. Thrifty Flippaz, Santa Cruz, CA.`}
+  jsonld={{
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: d.title,
+    sku: d.slug,
+    ...(d.image ? { image: new URL(d.image, 'https://thriftyflippaz.com').href } : {}),
+    ...(d.maker && !/^(unknown|unbranded|n\/a)/i.test(d.maker) ? { brand: { '@type': 'Brand', name: d.maker } } : {}),
+    description: `${d.title}. ${d.condition}`,
+    offers: {
+      '@type': 'Offer',
+      url: `https://thriftyflippaz.com/shop/${d.slug}/`,
+      priceCurrency: 'USD',
+      price: d.price,
+      availability: available ? 'https://schema.org/InStock' : 'https://schema.org/SoldOut',
+      itemCondition: 'https://schema.org/UsedCondition',
+      seller: { '@type': 'Organization', name: 'Thrifty Flippaz' },
+    },
+  }}
+>
   <section class="tf-item">
     <div class="tf-wrap">
       <div class="tf-crumb"><a href="/shop">Shop</a> / <a href={`/shop?category=${d.category}`}>{CATEGORY_LABELS[d.category]}</a> / <span>{lead} {accent}</span></div>
