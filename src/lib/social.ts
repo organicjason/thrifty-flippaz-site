@@ -4,7 +4,7 @@ import { money, CATEGORY_LABELS } from './shop';
 export const SITE = 'https://thriftyflippaz.com';
 
 /** First real paragraph of the item write-up, plain text. */
-export function lede(p: Product, max = 320): string {
+export function lede(p: Product, max = 650): string {
   const para = (p.body ?? '')
     .split(/\n\s*\n/)
     .map((s) => s.trim())
@@ -57,6 +57,14 @@ export function hashtags(p: Product): string[] {
 }
 
 /** Instagram caption. The first line is the search headline: what someone would type into Google. */
+/** "Measurements, laid flat:" bullets from the write-up, as one line. */
+export function measurements(p: Product): string {
+  const m = (p.body ?? '').match(/Measurements[^\n]*:\s*\n((?:\s*- [^\n]+\n?)+)/i);
+  if (!m) return '';
+  const parts = m[1].split('\n').map((l) => l.replace(/^\s*-\s*/, '').replace(/\s*\([^)]*\)\s*$/, '').replace(/:\s*/, ' ').trim()).filter(Boolean);
+  return parts.length ? `Measurements (flat): ${parts.join(' · ')}` : '';
+}
+
 export function caption(p: Product): string {
   const d = p.data;
   const facts = [d.maker, d.era, d.keyMarks].filter((x) => x && !/unknown|not stated/i.test(x)).join(' · ');
@@ -66,6 +74,7 @@ export function caption(p: Product): string {
     lede(p),
     '',
     d.condition ? `Condition: ${d.condition}` : '',
+    measurements(p),
     facts,
     '',
     `Shop it: thriftyflippaz.com/shop/${d.slug} (link in bio)`,
