@@ -37,6 +37,7 @@ const rendered = await Promise.all(
     <div class="grid-2" id="vault-grid">
       {rendered.map(({ entry: v, Content }) => (
         <article
+          id={`vault-${v.data.slug}`}
           class="product-card vault-card"
           data-search={`${v.data.title} ${v.data.brand} ${v.data.category}`.toLowerCase()}
         >
