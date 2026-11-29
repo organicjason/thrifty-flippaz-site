@@ -134,3 +134,16 @@ hand each time.
   verified by `public/googlea5b9b6c8dc4e283f.html`. **Never delete that file.**
 - IndexNow (Bing, Yahoo, Yandex): `.github/workflows/indexnow.yml` submits every
   sitemap URL after each production deploy. Key file `public/16b85b28459289745515f69d5fe74bc2.txt` — keep it.
+
+## 10. Facebook Marketplace (Jay Sunshine profile — Pages can't use Marketplace)
+
+No API exists for personal Marketplace listings, and click-bots risk the account.
+The repeatable path:
+1. `npm run build && python3 scripts/marketplace_export.py` → `data/marketplace/marketplace_bulk.csv`
+   (every available item not in `data/marketplace/already-listed.txt` / without `marketplaceUrl`).
+2. Upload it at https://www.facebook.com/marketplace/create/bulk → "Upload a spreadsheet".
+   Facebook creates drafts (text only).
+3. Add one photo per draft (URLs in `data/marketplace/photos.json`), publish in batches of
+   10–20 a day so Facebook doesn't flag bulk posting.
+4. Add each published item's id to `already-listed.txt` (or set `marketplaceUrl`).
+When an item sells, mark it sold on Marketplace too (nightly audit lists sold items).
