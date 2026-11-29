@@ -115,7 +115,8 @@ hand each time.
 ## 8. Instagram nightly publisher
 
 - `.github/workflows/ig-nightly.yml` runs `scripts/ig_publish.py` every hour,
-  8:41 AM–9:41 PM Pacific (~28 posts/day; IG allows 100, spread out to avoid spam flags). It reads `/feeds/instagram.json`, skips items listed in
+  8:41 AM–9:41 PM Pacific, **1 item per run at a random minute (~14/day)**. Jay can't risk
+  spam/bot flags: never raise the pace without his OK. It reads `/feeds/instagram.json`, skips items listed in
   `data/ig/posted.json` (branch `ig-data`), and takes the next `IG_PER_RUN`
   (repo variable, default 2).
 - **LIVE since 2026-11-29** (Jay said "just start posting"). Pause by setting repo
@@ -143,7 +144,8 @@ The repeatable path:
    (every available item not in `data/marketplace/already-listed.txt` / without `marketplaceUrl`).
 2. Upload it at https://www.facebook.com/marketplace/create/bulk → "Upload a spreadsheet".
    Facebook creates drafts (text only).
-3. Add one photo per draft (URLs in `data/marketplace/photos.json`), publish in batches of
-   10–20 a day so Facebook doesn't flag bulk posting.
+3. Add one photo per draft (`data/marketplace/photos.json` has the local photo path and
+   Facebook category). **Pacing rule (Jay, 2026-11-29): at most 8 new Marketplace listings a
+   day, 3–10 minutes apart at random. Never faster — a bulk/bot flag would cost him the account.**
 4. Add each published item's id to `already-listed.txt` (or set `marketplaceUrl`).
 When an item sells, mark it sold on Marketplace too (nightly audit lists sold items).
