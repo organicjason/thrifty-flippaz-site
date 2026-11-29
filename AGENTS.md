@@ -111,3 +111,7 @@ hand each time.
   isn't known. Hedging is not honesty; it is missing information.
 - An item the audit reports as sold on eBay but available on the site gets added
   to `src/data/sold-overrides.json` the same night.
+- Hashtags (`src/lib/social.ts`): **5 max** — Instagram's cap since Dec 2025.
+  2 specific (maker if searchable, else era/category) + `#santacruzvintage`
+  `#bayareavintage` + `#thriftyflippaz`. No `#santacruz` (swamped by mountain
+  biking and Bolivia). The searchable words go in the caption's first line.
