@@ -1,0 +1,33 @@
+name: Instagram nightly
+on:
+  schedule:
+    - cron: '41 0 * * *'   # 4:41 PM Pacific (standard time)
+  workflow_dispatch:
+  push:
+    branches: ['ig-test/**']   # test runs are always dry
+permissions:
+  contents: write
+concurrency: ig-nightly
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Load what has already been posted
+        run: |
+          mkdir -p data/ig
+          git fetch origin ig-data 2>/dev/null && git show FETCH_HEAD:data/ig/posted.json > data/ig/posted.json 2>/dev/null || echo '{}' > data/ig/posted.json
+      - name: Build tonight's posts (posts only when IG_PUBLISH=1)
+        env:
+          IG_TOKEN: ${{ secrets.METATOKEN2 }}
+          IG_PUBLISH: ${{ github.event_name == 'push' && '0' || vars.IG_PUBLISH || '0' }}
+          IG_PER_RUN: ${{ vars.IG_PER_RUN || '2' }}
+        run: python3 scripts/ig_publish.py
+      - name: Save the posted list to the ig-data branch
+        if: github.event_name != 'push'
+        run: |
+          git config user.name "tf-bot"; git config user.email "tf-bot@users.noreply.github.com"
+          cp data/ig/posted.json data/ig/plan.md /tmp/
+          if git fetch origin ig-data; then git checkout -B ig-data FETCH_HEAD; else git checkout --orphan ig-data && git rm -rfq .; fi
+          mkdir -p data/ig && cp /tmp/posted.json /tmp/plan.md data/ig/
+          git add data/ig && (git diff --cached --quiet || git commit -qm "Instagram run $(date -u +%F)") && git push origin ig-data
