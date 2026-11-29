@@ -19,8 +19,8 @@ Newer words from Jay win over this list; record them here the same day.
    apart; never raise a pace without Jay's OK.
 4. **Posting is approved and live** (Instagram + Facebook Page, 2026-11-29). All inventory
    goes to Marketplace too, except restricted imagery (drug-related/nude designs are eBay-only).
-5. **Cheap first:** scripts and GitHub Actions (free) → DeepSeek (Jay's credits) → Claude
-   only for judgment. Don't burn credits on work a script can do.
+5. **Cheap first:** scripts and GitHub Actions (free) → DeepSeek worker `tf-deepseek`
+   (label an issue `deepseek`; see docs/AUTOMATIONS.md) → Claude only to plan, review, judge. Don't burn credits on work a script can do.
 6. **Don't hand problems back to Jay.** Solve blockers; when only Jay can act, give the one
    smallest action with the exact link, logged under "Needs Jay" in `docs/AUTOMATIONS.md`.
    Don't invent tasks or bring up unrelated projects. We are not working on FORGE.
