@@ -21,6 +21,8 @@ do not share chat history. Last updated 2026-11-29 by the cloud session.
 - Never invent prices, comps, facts or claims. No filler/hedging text on the site
   ("no comps found", "not verified", "please inspect photos").
 - Don't make up tasks or bring up unrelated projects. Finish what he asked.
+- **Pace everything slowly** (max ~14 IG/FB posts a day, max 8 Marketplace listings a day,
+  random gaps). Jay can't afford a bot/bulk flag.
 - Ask before anything public (posting), deleting, money, or creating accounts.
 - He types all passwords, 2FA codes and pastes tokens himself. Never print tokens.
 - Scripts first, AI second. Automation must run in the cloud (GitHub Actions) free.
@@ -61,7 +63,7 @@ pages_manage_posts; Meta data-access window needs re-approval ~every 90 days, ne
 | Workflow | What | State |
 |---|---|---|
 | `ebay-nightly.yml` | 1:17 AM PT: eBay Browse API pull → completeness audit → DeepSeek rewrite queue → `ebay-data` branch | live |
-| `ig-nightly.yml` ("Instagram publisher") | hourly 8:41 AM–9:41 PM PT, 2 items/run → Instagram grid + Facebook Page photo post, same caption (FB gets the real shop link) | **LIVE since 2026-11-29.** Pause with repo variable `IG_PUBLISH=0`. |
+| `ig-nightly.yml` ("Instagram publisher") | hourly 8:41 AM–9:41 PM PT, 1 item/run at a random minute (~14/day) → Instagram grid + Facebook Page photo post, same caption (FB gets the real shop link) | **LIVE since 2026-11-29.** Pause with repo variable `IG_PUBLISH=0`. |
 | `indexnow.yml` | after each deploy + daily 6:23 AM PT: submits all sitemap URLs to Bing/Yahoo (key file `public/16b85b28459289745515f69d5fe74bc2.txt`) | live, returned 200 |
 | `pr-check.yml` | "Site check" on PRs | live |
 
