@@ -148,4 +148,6 @@ The repeatable path:
    Facebook category). **Pacing rule (Jay, 2026-11-29): at most 8 new Marketplace listings a
    day, 3–10 minutes apart at random. Never faster — a bulk/bot flag would cost him the account.**
 4. Add each published item's id to `already-listed.txt` (or set `marketplaceUrl`).
+**Never list drug-related (cannabis, mushroom/psychedelic) or nude imagery on Marketplace** —
+Facebook prohibits it; those stickers are eBay-only. The export script filters them.
 When an item sells, mark it sold on Marketplace too (nightly audit lists sold items).

@@ -112,6 +112,20 @@ never Jay.
 | J7 | Gmail connector on thriftyflippaz Gmail, not organicjason. | optional | — |
 | J8 | Shipping labels/payouts/fees not tracked in one place. | 🔴 | Comes with A4 sales log. |
 
+## K. Added after reviewing the rest of Jay's chats
+| | Problem | Status | Fix |
+|---|---|---|---|
+| K1 | **Restricted imagery**: cannabis/mushroom/psychedelic/nude sticker designs are eBay-only (Facebook prohibits them). 13 such items. | 🟡 | Marketplace script filters them ✅. 2 such drafts were uploaded before the filter (Jerry Jaspar Mushroom Peace Fairy, RJ266 Butterfly Mushroom Dolphin) — Facebook's delete didn't take; never publish them, delete from the phone. Also review whether they belong in Instagram/Page posting. |
+| K2 | **Stickers sell on eBay as 7 themed multi-variation listings** (with RJ catalog numbers, maker attributions: Jerry Jaspar, Dan Morris/Ripple Junction, ksk, Blue Hair, Buzz, VI, GGL, M. DuBois), but the site lists 62 single stickers. 129 stickers from 15 designs were pending recount/condition. | 🔴 | Decide one structure; site and eBay should match. Volume pricing 2=5%/3=10%/4+=15%, discount cap 25%. |
+| K3 | **eBay bulk CSV** needs hosted images — the site now hosts every photo. | 🔴 | Generate eBay File Exchange/Seller Hub CSV from the site (photo URLs from thriftyflippaz.com/assets) once C1 or Seller Hub upload is used. |
+| K4 | **Photo pipeline**: eBay 24-photo cap → collages (token sorter `sort_token_photos.ps1`, Barbie 24-photo set), per-listing folders, cover image first, 1600px. | 🟡 one-off scripts | Fold into intake (B1) as one reusable script in the repo. |
+| K5 | **Authentication decisions**: estate autographs sold raw (decided); possible Hattie McDaniel and 49ers shirt (Montana/Young) worth JSA LOA ($75–150); Topps pin-ups are facsimile; Rolex is a reproduction (don't list as Rolex). | 🟡 | Keep an "authenticate before listing" flag on items; never title unverified names. |
+| K6 | **Tokens**: 114 tokens → 33 eBay listings (`ebay_listings_final.csv`, item specifics, Group IDs); several need diameters/legibility checks. | 🟡 on site partly | Reconcile with site items; finish open checks. |
+| K7 | **Terapeak** (free in eBay Seller Hub) is the real sold-price source. | 🔴 | Use it for comps via Jay's logged-in Chrome (browser step) or eBay Marketplace Insights if ever granted. |
+| K8 | **Taxes and money**: 20% tax set-aside example, fees/shipping/supplies before splits, bankroll goal. | 🔴 | Sales log (A4/J8) with set-aside column. |
+| K9 | **Best Offer rules / auctions**: auto-accept/decline thresholds, BIN vs 7-day auction choices, 10% drop after 2 weeks. | 🔴 | Part of eBay write scripts (C1) + price-drop job (A3). |
+| K10 | **Old trackers** (Marketplace price tracker artifact, Stockroom) hold data not in the repo. | 🔴 | Export both into the repo inventory (A1). |
+
 ---
 
 ## What only Jay can do
@@ -121,6 +135,8 @@ never Jay.
 4. Pick the business phone number (J5).
 5. Yes/no: Google Business Profile, Merchant Center, Instagram Shop (G2, G3, F8).
 6. Choose the archive category list for highlights (F3).
+8. Decide sticker structure: 7 eBay variation listings vs 62 singles (K2).
+9. Delete 2 mushroom-sticker drafts on Marketplace from the phone (K1).
 7. One Meta click per quarter (J4).
 
 ## Order of work
