@@ -18,6 +18,7 @@ States: **LIVE** runs on its own · **SCRIPT** works, run on demand · **PARTIAL
 
 | Workflow | Trigger | How it runs | Where | Pacing | State | Left to do |
 |---|---|---|---|---|---|---|
+| Mobile Shop buyer path | On demand during inventory review | `scripts/check_shop_paths.py --item SLUG SEARCH` (run with Python and Playwright Chromium) | Local or preview, defaults to live read-only | Sequential, one card per item | SCRIPT | Checks the visible seller URL; checkout is outside scope |
 | **DeepSeek worker (tf-deepseek)** | issue labelled `deepseek`, or `/deepseek …` comment | `deepseek-agent.yml` → Aider + DeepSeek (`DEEPSEEKAPI2`) → branch `deepseek/issue-N` → build → PR | GitHub | 1 task per issue | LIVE | Claude writes the ticket and reviews the PR; no browser tasks |
 | Publish site changes | merge to `production/cloudflare` | `cloudflare-pages.yml` | GitHub | — | LIVE | — |
 | PR safety check | every PR | `pr-check.yml` ("Site check") | GitHub | — | LIVE | — |
