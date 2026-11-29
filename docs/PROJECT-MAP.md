@@ -32,7 +32,7 @@ never Jay.
 | B1 | New items only get in by chatting with Claude. | 🔴 | Drop photos into one Google Drive folder (or text them) → nightly AI identifies maker/model/marks/era from photos (no filler) → drafts product file + listing text → Jay approves. |
 | B2 | **Measurements** missing (35 of 38 clothing items). | 🔴 physical | Shoot-and-measure list → Jay types numbers into one sheet/form → script writes them in. |
 | B3 | Photos: no-empty-photo-blocks rule; cutouts for Find of the week. | 🟡 | Recurring #16 does cutouts; intake adds photo checks. |
-| B4 | Identification accuracy (wrong brand reads, facsimile vs real signatures, reprints vs originals, fakes like the Rolex). | 🟡 | Intake prompt checklist + "verify" flag; never publish unverified autograph/brand claims. |
+| B4 | Identification accuracy (wrong brand reads, facsimile vs real signatures, reprints vs originals). | 🟡 | Intake prompt checklist + "verify" flag; never publish unverified autograph/brand claims. |
 
 ## C. Selling channels
 | | Channel | Status | Problem | Fix |
