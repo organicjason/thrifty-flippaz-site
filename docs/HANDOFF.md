@@ -72,6 +72,12 @@ pickup/shipping line, **5 hashtags max** (IG cap since Dec 2025): 2 specific +
 
 ## What happened recently (newest first)
 
+- **2026-11-29 (desktop session):** Laptop open items closed out: `ipconfig /flushdns`
+  + `nslookup` both default and via 1.1.1.1 now match the correct IPs (104.21.60.95 /
+  172.67.195.129), and `curl -I https://thriftyflippaz.com` returns 200 — no DNS/Wi-Fi
+  block on this machine. `gh auth login --web` completed, logged in as organicjason.
+  Git identity set to name `organicjason`, email `organicjason@gmail.com`. Old FORGE
+  git identity/hooks/processes on this laptop removed per the note above.
 - **2026-11-29:** Site is live and loads publicly (verified from outside). Google had
   only the homepage indexed; the sitemap page list showed "Couldn't fetch" on Nov 27.
   Fixed: Search Console verified, both sitemaps resubmitted, live test passes (valid
@@ -97,9 +103,7 @@ pickup/shipping line, **5 hashtags max** (IG cap since Dec 2025): 2 specific +
   ("bing yes") · Google Merchant Center free listings ("merchant yes") ·
   Google Business Profile (issue #25; he runs it as a service-area business from his
   van — confirm before using the 343 Soquel Ave address that's on the FB Page).
-- Laptop: DNS fix above; `gh auth login --web --git-protocol https` (the code goes into
-  https://github.com/login/device); set git identity to name `organicjason` and his
-  organicjason Gmail address (ask him to confirm it).
+- ~~Laptop: DNS fix, `gh auth login`, git identity~~ — done 2026-11-29 (desktop session).
 - 35 of 38 clothing items have no measurements (shoot-and-measure list).
 - GitHub issues: #42 night-shift damage control, #40 IG Shop + Google listings,
   #37 IG connect (done except go-live), #33 comps for every item, #25 GBP.
