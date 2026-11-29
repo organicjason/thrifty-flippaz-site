@@ -16,13 +16,14 @@ PUBLISH = os.environ.get("IG_PUBLISH", "0").strip() == "1"
 PER_RUN = int(os.environ.get("IG_PER_RUN", "2") or 2)
 STATE = "data/ig/posted.json"
 PLAN = "data/ig/plan.md"
+UA = {"User-Agent": "Mozilla/5.0 (compatible; tf-ig-publisher/1.0; +https://www.thriftyflippaz.com)"}
 WARN_DAYS = 21  # warn this long before Meta's data-access window ends
 
 
 def call(url, data=None):
     body = urllib.parse.urlencode(data).encode() if data is not None else None
     try:
-        return json.load(urllib.request.urlopen(url, data=body, timeout=60))
+        return json.load(urllib.request.urlopen(urllib.request.Request(url, data=body, headers=UA), timeout=60))
     except urllib.error.HTTPError as e:
         try:
             return {"error": json.loads(e.read().decode(errors="replace")).get("error", {"code": e.code})}
@@ -32,7 +33,7 @@ def call(url, data=None):
 
 def reachable(url):
     try:
-        req = urllib.request.Request(url, method="HEAD")
+        req = urllib.request.Request(url, method="HEAD", headers=UA)
         r = urllib.request.urlopen(req, timeout=30)
         return r.status == 200 and "image" in (r.headers.get("Content-Type") or "")
     except Exception:
