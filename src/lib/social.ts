@@ -30,19 +30,21 @@ const CAT_TAG: Record<string, string[]> = {
   coins: ['coincollecting', 'numismatics'],
   stickers: ['vintagestickers', 'stickercollection'],
 };
+const PLACE_TAGS = ['#santacruz', '#santacruzvintage', '#bayareavintage'];
 
-/** 5 specific hashtags: maker, era, category, place, brand. Specific beats broad. */
+/**
+ * Three layers, 8 tags max: the item (maker, era), the category (2), the place (3), the brand.
+ * Specific beats broad; the place tags are what local "near me" searches match.
+ */
 export function hashtags(p: Product): string[] {
   const d = p.data;
-  const out = new Set<string>();
+  const item: string[] = [];
   const maker = (d.maker || '').split(/[,;(]/)[0].replace(/\b(Inc|Ltd|Co|Corp|LLC)\.?\b/gi, '').trim();
-  if (maker && maker.length <= 24 && !/unknown|unbranded|unmarked/i.test(maker)) out.add(tag(maker));
+  if (maker && maker.length <= 24 && !/unknown|unbranded|unmarked|various|mixed/i.test(maker)) item.push(tag(maker));
   const era = ERA_TAG.find(([re]) => re.test(d.era || ''));
-  if (era) out.add('#' + era[1]);
-  for (const t of CAT_TAG[d.category] ?? []) if (out.size < 4) out.add('#' + t);
-  out.add('#santacruzvintage');
-  out.add('#thriftyflippaz');
-  return [...out].slice(0, 6);
+  if (era) item.push('#' + era[1]);
+  const cat = (CAT_TAG[d.category] ?? []).map((t) => '#' + t);
+  return [...new Set([...item, ...cat, ...PLACE_TAGS, '#thriftyflippaz'])].slice(0, 8);
 }
 
 /** Instagram caption. The first line is the search headline: what someone would type into Google. */
@@ -50,7 +52,7 @@ export function caption(p: Product): string {
   const d = p.data;
   const facts = [d.maker, d.era, d.keyMarks].filter((x) => x && !/unknown|not stated/i.test(x)).join(' · ');
   const lines = [
-    `${d.title} — ${money(d.price)}`,
+    `${d.title} — for sale in Santa Cruz, CA — ${money(d.price)}`,
     '',
     lede(p),
     '',
@@ -58,7 +60,7 @@ export function caption(p: Product): string {
     facts,
     '',
     `Shop it: thriftyflippaz.com/shop/${d.slug} (link in bio)`,
-    'Santa Cruz, CA · local pickup or shipped',
+    'Local pickup in Santa Cruz · ships anywhere in the US',
     '',
     hashtags(p).join(' '),
   ];
