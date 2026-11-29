@@ -1,0 +1,50 @@
+# Automation registry — the core of Thrifty Flippaz
+
+**The rule (Jay, 2026-11-29): we work out a task once, then it becomes a script and
+an entry here. Nothing gets done by hand twice.** Every time a workflow is figured out
+in a chat, the agent that figured it out must, before finishing:
+
+1. Save the steps as a script in `scripts/` (or a workflow in `.github/workflows/`).
+2. Add or update its row below: trigger, script, where it runs, pacing, state, what's left.
+3. If a step can't be scripted (platform limit), write the exact reason and the smallest
+   human action, and log it under "Needs Jay".
+
+Agents read this file before doing any task. If a task here is marked live, use the
+script — don't redo it by hand. If it's not here yet, the task isn't finished until it is.
+
+States: **LIVE** runs on its own · **SCRIPT** works, run on demand · **PARTIAL** · **TODO**
+
+## Registry
+
+| Workflow | Trigger | How it runs | Where | Pacing | State | Left to do |
+|---|---|---|---|---|---|---|
+| Publish site changes | merge to `production/cloudflare` | `cloudflare-pages.yml` | GitHub | — | LIVE | — |
+| PR safety check | every PR | `pr-check.yml` ("Site check") | GitHub | — | LIVE | — |
+| eBay pull + audit + sold detect | nightly 1:17 AM | `ebay-nightly.yml` → `ebay_pull.py`, `listing_audit.py` | GitHub | — | LIVE | — |
+| Description cleanup (AI) | nightly | `deepseek_rewrite.py` (DeepSeek, review queue) | GitHub | 20/night | LIVE | apply approved rewrites automatically |
+| Instagram + Facebook Page posts | hourly 8:41a–9:41p, random minute | `ig-nightly.yml` → `ig_publish.py` | GitHub | 1/run (~14/day) | LIVE | stories (cards) |
+| Search engine submit | after deploy + daily | `indexnow.yml` → `indexnow.py` | GitHub | — | LIVE | — |
+| Product feed (Meta/Google) | every deploy | `/feeds/catalog.xml` | site | — | LIVE | connect Merchant Center / IG Shop |
+| IG post queue + story cards | every deploy | `/feeds/instagram.json`, `/card/<slug>/` | site | — | LIVE | — |
+| Captions + hashtags | every deploy | `src/lib/social.ts` (5 tags, keyword first line) | site | — | LIVE | — |
+| Marketplace upload file | on demand | `marketplace_export.py` → xlsx (50/file), filters restricted imagery | anywhere | — | SCRIPT | — |
+| Marketplace finish + publish | daily | Chrome on Jay's laptop: category + photo per draft, publish | laptop browser | **max 8/day, 3–10 min gaps** | PARTIAL | scheduled job needs Jay's direct request |
+| Nightly site agent (guides, calendar, find of week, health, comps) | nightly 1:17 AM | scheduled Claude run, AGENTS.md §6 | cloud | — | LIVE | move routine parts to scripts (cost) |
+| Promo / reel video | on demand | Remotion project (`tf-motion`) | cloud | — | PARTIAL | series generator + B-roll library |
+| eBay edits (titles, prices, end sold, create) | nightly | — | GitHub | dry-run first | TODO | needs eBay user token (Jay) |
+| Sold sync everywhere | nightly | — | GitHub + laptop browser | — | TODO | one sold list feeding all channels |
+| Price drops (30-day turnover) | nightly | — | GitHub | −10% after 14 days | TODO | — |
+| Intake: photos → item page | photos dropped in Drive | — | cloud | — | TODO | — |
+| Photo prep (collages, 24-cap, folders) | on intake | — (one-off scripts existed) | cloud | — | TODO | fold into intake |
+| Comps research | nightly | — | GitHub (DeepSeek) | 5 items/night | TODO | — |
+| eBay bulk CSV from site | on demand | — | anywhere | — | TODO | photos hosted on site |
+
+## Needs Jay (smallest possible action)
+
+- eBay: one sign-in + paste one token → unlocks eBay edits.
+- Ask for the daily Marketplace job; leave laptop + Chrome on → unlocks Marketplace publish.
+- Delete 2 mushroom-sticker Marketplace drafts on the phone.
+- Measure clothing; pick one business phone number; sticker structure (7 variation listings vs singles).
+- One Meta re-approval click about every 90 days (next ≈ late Feb 2027).
+
+See `docs/PROJECT-MAP.md` for every open problem and `docs/HANDOFF.md` for accounts and history.
