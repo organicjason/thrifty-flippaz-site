@@ -78,8 +78,10 @@ jobs:
           BUILD="${{ steps.build.outcome }}"
           URL=$(gh pr list --head "deepseek/issue-$N" --json url --jq '.[0].url')
           if [ -z "$URL" ]; then
+            # Repo setting blocks Actions from opening PRs; then Claude opens it from the compare link.
             URL=$(gh pr create --base production/cloudflare --head "deepseek/issue-$N" \
               --title "tf-deepseek: #$N ${{ github.event.issue.title }}" \
-              --body "Worker PR for #$N by tf-deepseek (Aider + DeepSeek). Build: **$BUILD**. Needs review before merge (PRs opened by Actions don't trigger Site check; the build above is the check).")
+              --body "Worker PR for #$N by tf-deepseek (Aider + DeepSeek). Build: **$BUILD**. Needs review before merge (PRs opened by Actions don't trigger Site check; the build above is the check).") \
+              || URL="https://github.com/${{ github.repository }}/compare/production/cloudflare...deepseek/issue-$N (branch ready - Claude opens the PR)"
           fi
           gh issue comment "$N" --body "tf-deepseek: done → $URL (build: $BUILD)"
