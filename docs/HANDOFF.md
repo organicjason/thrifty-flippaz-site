@@ -66,6 +66,7 @@ pages_manage_posts; Meta data-access window needs re-approval ~every 90 days, ne
 | `ig-nightly.yml` ("Instagram publisher") | hourly 8:41 AM–9:41 PM PT, 1 item/run at a random minute (~14/day) → Instagram grid + Facebook Page photo post, same caption (FB gets the real shop link) | **LIVE since 2026-11-29.** Pause with repo variable `IG_PUBLISH=0`. |
 | `indexnow.yml` | after each deploy + daily 6:23 AM PT: submits all sitemap URLs to Bing/Yahoo (key file `public/16b85b28459289745515f69d5fe74bc2.txt`) | live, returned 200 |
 | `pr-check.yml` | "Site check" on PRs | live |
+| DeepSeek worker (tf-deepseek) | label an issue `deepseek` and `.github/workflows/deepseek-agent.yml` runs Aider + DeepSeek (secret `DEEPSEEKAPI2`), builds, and opens a PR for review. Details in `docs/AUTOMATIONS.md`. | live |
 
 Captions (`src/lib/social.ts`): first line `Title — for sale in Santa Cruz, CA — $price`,
 full description paragraph, condition, measurements, maker/era/marks, shop link,
