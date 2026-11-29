@@ -4,6 +4,51 @@ The one rulebook for every agent (Claude, ChatGPT, Codex, anything else).
 These rules bind agents only. **Jay is never blocked by them**: he can change
 anything, anywhere, any time, and agents adapt to what he did.
 
+## 0. Jay's goals (2026-11-29) — these win over anything older
+
+When any file, issue, comment or memory disagrees with this list, this list wins.
+Newer words from Jay win over this list; record them here the same day.
+
+1. **Work it out once, script it, register it.** Every workflow ends as a script or
+   workflow plus a row in `docs/AUTOMATIONS.md`. Nothing is done by hand twice; chat-driven
+   clicking is the last resort and must end in a script.
+2. **Everything automated, end to end:** inventory → site → eBay → Instagram → Facebook Page
+   → Marketplace → sold everywhere. Jay finds, photographs, measures, ships.
+3. **Slow, human pacing on every account** (Jay can't afford a bot/bulk flag): Instagram +
+   Facebook Page 1 post/hour at a random minute (~14/day); Marketplace max 8/day, 3–10 min
+   apart; never raise a pace without Jay's OK.
+4. **Posting is approved and live** (Instagram + Facebook Page, 2026-11-29). All inventory
+   goes to Marketplace too, except restricted imagery (drug-related/nude designs are eBay-only).
+5. **Cheap first:** scripts and GitHub Actions (free) → DeepSeek (Jay's credits) → Claude
+   only for judgment. Don't burn credits on work a script can do.
+6. **Don't hand problems back to Jay.** Solve blockers; when only Jay can act, give the one
+   smallest action with the exact link, logged under "Needs Jay" in `docs/AUTOMATIONS.md`.
+   Don't invent tasks or bring up unrelated projects. We are not working on FORGE.
+7. **One thread of truth:** `CLAUDE.md` → `docs/AUTOMATIONS.md`, `docs/HANDOFF.md`,
+   `docs/PROJECT-MAP.md`, this file. Agents keep them current before finishing.
+8. **organicjason** (Gmail, GitHub, Chrome profile) is the anchor account. Jay types every
+   password/code and pastes every token himself.
+9. Unchanged and still binding: one live branch, automatic publishing when checks pass,
+   no invented prices/comps/facts, real sold comps, no filler or hedging text.
+
+### Older directions this replaces
+- Issue #3 "preview, then one release after Jason signs off" → replaced by automatic
+  publishing (Jay, 2026-11-27) and §0.
+- `automation/README.md` "do NOT automate taking down other listings" (2026-11-25) →
+  goal is now full sold sync across channels (§0.2); until eBay write access and the
+  Marketplace job exist, the alert-and-confirm flow stays as the fallback.
+- `automation/README.md` and README mentions of Netlify / zip uploads → Cloudflare Pages only.
+- README "clean empty photo slot" for Vault entries → §4: no empty photo blocks.
+- Issue #5 "Other agents don't edit site code" → any Claude session may open PRs under §2
+  (one editor at a time); ChatGPT and others still don't edit or deploy.
+- Issue #37 Instagram-login setup → done through Facebook Login (`METATOKEN2`), live.
+
+### Open conflicts that need Jay (not guessed)
+- **Business phone:** AGENTS/README say 707-560-3071; the Facebook Page shows +1 346-406-8995.
+- **Van mentions:** README says "no vans/cars mentions"; the Google Business Profile plan
+  (issue #5) uses a video of the van with the logo.
+- **Stickers:** 62 single listings on the site vs 7 eBay variation listings planned.
+
 ## 1. One source for the live site
 
 - **`production/cloudflare` is the website.** Every merge into it publishes

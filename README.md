@@ -1,6 +1,6 @@
 # Thrifty Flippaz — Astro site
 
-> **Agents: read [AGENTS.md](AGENTS.md) first.** `production/cloudflare` is the live site; every merge publishes to thriftyflippaz.com through Cloudflare Pages. `main` is only a mirror.
+> **Agents: read [CLAUDE.md](CLAUDE.md) → docs/AUTOMATIONS.md and [AGENTS.md](AGENTS.md) §0 first.** `production/cloudflare` is the live site; every merge publishes to thriftyflippaz.com through Cloudflare Pages. `main` is only a mirror.
 
 Static site for thriftyflippaz.com. Astro + sitemap, no framework JS.
 
@@ -37,8 +37,8 @@ place are clearly marked and must be replaced, not edited into real content.
 
 - No Depop link (no handle on file). No cash-buyout offer. No Vice Vintage ATX
   branding, no vans/cars mentions. No invented prices, comps, or testimonials.
-- Vault entries with no image render a clean empty photo slot linking to
-  `storyUrlMain` ("View original story") — never stock or invented images.
+- No empty photo blocks (AGENTS.md §4): a missing image gets a related shop photo or a
+  styled illustration in the site's look — never presented as the item itself.
 - Contact (canonical): Messenger https://m.me/thewaytogetaholdofme,
   email thriftyflippaz@gmail.com, call/text +1 707-560-3071.
 - Design: see the design rules in AGENTS.md; everything lives in `src/styles/tf.css`.

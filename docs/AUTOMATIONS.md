@@ -32,7 +32,8 @@ States: **LIVE** runs on its own · **SCRIPT** works, run on demand · **PARTIAL
 | Nightly site agent (guides, calendar, find of week, health, comps) | nightly 1:17 AM | scheduled Claude run, AGENTS.md §6 | cloud | — | LIVE | move routine parts to scripts (cost) |
 | Promo / reel video | on demand | Remotion project (`tf-motion`) | cloud | — | PARTIAL | series generator + B-roll library |
 | eBay edits (titles, prices, end sold, create) | nightly | — | GitHub | dry-run first | TODO | needs eBay user token (Jay) |
-| Sold sync everywhere | nightly | — | GitHub + laptop browser | — | TODO | one sold list feeding all channels |
+| Sold → site (eBay email / Mark Sold app) | eBay sale email, or tap in Mark Sold app | Apps Script → `src/data/sold-overrides.json` on `main` → `sync-from-main.yml` | Google Apps Script + GitHub | every 15 min | PARTIAL | eBay emails land in organicjason Gmail; script must read that inbox — verify it fires |
+| Sold sync to other channels | on any sale | — | GitHub + laptop browser | — | TODO | end eBay listing (needs token), mark Marketplace sold (daily job) |
 | Price drops (30-day turnover) | nightly | — | GitHub | −10% after 14 days | TODO | — |
 | Intake: photos → item page | photos dropped in Drive | — | cloud | — | TODO | — |
 | Photo prep (collages, 24-cap, folders) | on intake | — (one-off scripts existed) | cloud | — | TODO | fold into intake |
