@@ -55,6 +55,7 @@ Claude reviews the PR diff and merges (Site check doesn't auto-run on bot PRs; t
 - Run `automation/windows/setup-deepseek.bat` on the laptop, log in once in "DeepSeek Chrome" → Marketplace runs daily on its own.
 - Delete 2 mushroom-sticker Marketplace drafts on the phone.
 - Measure clothing; pick one business phone number; sticker structure (7 variation listings vs singles).
+- Bing Webmaster Tools (https://www.bing.com/webmasters): sign in as organicjason, add thriftyflippaz.com (import from Google Search Console), submit `/sitemap-index.xml`. Then Bing Places (https://www.bingplaces.com) import from Google Business Profile. Fixes Yahoo/Bing confusing the shop with Thrifty Car Rental.
 - One Meta re-approval click about every 90 days (next ≈ late Feb 2027).
 
 See `docs/PROJECT-MAP.md` for every open problem and `docs/HANDOFF.md` for accounts and history.

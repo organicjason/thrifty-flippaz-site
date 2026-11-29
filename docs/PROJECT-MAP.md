@@ -76,7 +76,7 @@ never Jay.
 ## G. Discovery & marketing
 | | Piece | Status | Fix |
 |---|---|---|---|
-| G1 | Google / Bing / Yahoo indexing | ✅ submitted 11-29 | Wait days–weeks. |
+| G1 | Google / Bing / Yahoo indexing | ✅ submitted 11-29 | Wait days–weeks. 11-29: Yahoo's AI summary confused the shop with Thrifty Car Rental (thrifty.com) — home schema now carries a description, a not-affiliated line and the Facebook Page in `sameAs`. Jay: verify site in Bing Webmaster Tools + Bing Places (Yahoo runs on Bing). |
 | G2 | **Google Business Profile** (#25) | 🔴 | Only if Jay genuinely serves customers in person in Santa Cruz County (service-area, hidden address). Phone mismatch to resolve first (see J5). |
 | G3 | **Merchant Center** free Shopping listings (#40) | 🔴 | Jay yes; feed already built. |
 | G4 | Windsor.ai reporting (#25) | 🔴 | Decide if still wanted. |
