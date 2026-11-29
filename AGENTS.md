@@ -139,7 +139,7 @@ hand each time.
 
 No API exists for personal Marketplace listings, and click-bots risk the account.
 The repeatable path:
-1. `npm run build && python3 scripts/marketplace_export.py` → `data/marketplace/marketplace_bulk.csv`
+1. `npm run build && python3 scripts/marketplace_export.py` → `data/marketplace/marketplace_bulk_N.xlsx` (50 per file, Facebook template layout)
    (every available item not in `data/marketplace/already-listed.txt` / without `marketplaceUrl`).
 2. Upload it at https://www.facebook.com/marketplace/create/bulk → "Upload a spreadsheet".
    Facebook creates drafts (text only).
