@@ -127,3 +127,10 @@ hand each time.
   2 specific (maker if searchable, else era/category) + `#santacruzvintage`
   `#bayareavintage` + `#thriftyflippaz`. No `#santacruz` (swamped by mountain
   biking and Bolivia). The searchable words go in the caption's first line.
+
+## 9. Search engines
+
+- Google Search Console: URL-prefix property `https://thriftyflippaz.com/`,
+  verified by `public/googlea5b9b6c8dc4e283f.html`. **Never delete that file.**
+- IndexNow (Bing, Yahoo, Yandex): `.github/workflows/indexnow.yml` submits every
+  sitemap URL after each production deploy. Key file `public/16b85b28459289745515f69d5fe74bc2.txt` — keep it.
