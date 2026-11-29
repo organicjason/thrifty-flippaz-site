@@ -114,8 +114,8 @@ hand each time.
 
 ## 8. Instagram nightly publisher
 
-- `.github/workflows/ig-nightly.yml` runs `scripts/ig_publish.py` at 4:41 PM
-  Pacific. It reads `/feeds/instagram.json`, skips items listed in
+- `.github/workflows/ig-nightly.yml` runs `scripts/ig_publish.py` every hour,
+  8:41 AM–9:41 PM Pacific (~28 posts/day; IG allows 100, spread out to avoid spam flags). It reads `/feeds/instagram.json`, skips items listed in
   `data/ig/posted.json` (branch `ig-data`), and takes the next `IG_PER_RUN`
   (repo variable, default 2).
 - **Dry run unless the repo variable `IG_PUBLISH` is `1`.** Only Jay turns it
