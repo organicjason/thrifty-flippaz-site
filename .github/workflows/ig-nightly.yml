@@ -17,10 +17,10 @@ jobs:
         run: |
           mkdir -p data/ig
           git fetch origin ig-data 2>/dev/null && git show FETCH_HEAD:data/ig/posted.json > data/ig/posted.json 2>/dev/null || echo '{}' > data/ig/posted.json
-      - name: Build tonight's posts (posts only when IG_PUBLISH=1)
+      - name: Build tonight's posts (live; pause with repo variable IG_PUBLISH=0)
         env:
           IG_TOKEN: ${{ secrets.METATOKEN2 }}
-          IG_PUBLISH: ${{ github.event_name == 'push' && '0' || vars.IG_PUBLISH || '0' }}
+          IG_PUBLISH: ${{ github.event_name == 'push' && '0' || vars.IG_PUBLISH || '1' }}   # LIVE since 2026-11-29 (Jay: "just start posting"); set repo variable IG_PUBLISH=0 to pause
           IG_PER_RUN: ${{ vars.IG_PER_RUN || '2' }}
         run: python3 scripts/ig_publish.py
       - name: Save the posted list to the ig-data branch

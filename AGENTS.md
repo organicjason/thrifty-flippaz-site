@@ -118,8 +118,8 @@ hand each time.
   8:41 AM–9:41 PM Pacific (~28 posts/day; IG allows 100, spread out to avoid spam flags). It reads `/feeds/instagram.json`, skips items listed in
   `data/ig/posted.json` (branch `ig-data`), and takes the next `IG_PER_RUN`
   (repo variable, default 2).
-- **Dry run unless the repo variable `IG_PUBLISH` is `1`.** Only Jay turns it
-  on. Pushes to `ig-test/**` are always dry.
+- **LIVE since 2026-11-29** (Jay said "just start posting"). Pause by setting repo
+  variable `IG_PUBLISH=0`. Pushes to `ig-test/**` are always dry.
 - Token: secret `METATOKEN2` (never expires; Meta's data-access window must be
   renewed about every 90 days — the run warns 21 days ahead). Never print it.
 - Tonight's plan and results: `data/ig/plan.md` on `ig-data`, and the run summary.
