@@ -28,7 +28,8 @@ States: **LIVE** runs on its own · **SCRIPT** works, run on demand · **PARTIAL
 | IG post queue + story cards | every deploy | `/feeds/instagram.json`, `/card/<slug>/` | site | — | LIVE | — |
 | Captions + hashtags | every deploy | `src/lib/social.ts` (5 tags, keyword first line) | site | — | LIVE | — |
 | Marketplace upload file | on demand | `marketplace_export.py` → xlsx (50/file), filters restricted imagery | anywhere | — | SCRIPT | — |
-| Marketplace finish + publish | daily | Chrome on Jay's laptop: category + photo per draft, publish | laptop browser | **max 8/day, 3–10 min gaps** | PARTIAL | scheduled job needs Jay's direct request |
+| DeepSeek laptop worker | once (setup) | `automation/windows/setup-deepseek.bat` → Claude Code on DeepSeek ("DeepSeek Agent" shortcut), Browser Use, "DeepSeek Chrome" profile (CDP 9222) | Jay's laptop | — | SCRIPT | Jay runs setup + logs in once in DeepSeek Chrome |
+| Marketplace finish + publish | daily 11:37 + random 0–40 min | `automation/windows/marketplace.py` (Browser Use + DeepSeek): live feed → edit matching draft or create, category + photo, publish; `--dry` to preview | Jay's laptop (Task Scheduler) | **max 8/day, 3–10 min gaps** | SCRIPT | first watched run; listed ids live in `%USERPROFILE%\tf-deepseek\listed.json` (sync to `already-listed.txt` later) |
 | Nightly site agent (guides, calendar, find of week, health, comps) | nightly 1:17 AM | scheduled Claude run, AGENTS.md §6 | cloud | — | LIVE | move routine parts to scripts (cost) |
 | Promo / reel video | on demand | Remotion project (`tf-motion`) | cloud | — | PARTIAL | series generator + B-roll library |
 | eBay edits (titles, prices, end sold, create) | nightly | — | GitHub | dry-run first | TODO | needs eBay user token (Jay) |
@@ -43,7 +44,7 @@ States: **LIVE** runs on its own · **SCRIPT** works, run on demand · **PARTIAL
 ## Needs Jay (smallest possible action)
 
 - eBay: one sign-in + paste one token → unlocks eBay edits.
-- Ask for the daily Marketplace job; leave laptop + Chrome on → unlocks Marketplace publish.
+- Run `automation/windows/setup-deepseek.bat` on the laptop, log in once in "DeepSeek Chrome" → Marketplace runs daily on its own.
 - Delete 2 mushroom-sticker Marketplace drafts on the phone.
 - Measure clothing; pick one business phone number; sticker structure (7 variation listings vs singles).
 - One Meta re-approval click about every 90 days (next ≈ late Feb 2027).
