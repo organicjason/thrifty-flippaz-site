@@ -22,7 +22,13 @@ export function lede(p: Product, max = 320): string {
   return out.trim();
 }
 
-const tag = (s: string) => '#' + s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]/g, '');
+const tag = (s: string) => '#' + s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]/g, '');
+const SHORT_OK = new Set(['#nfl', '#rei', '#mgm', '#ibew']);
+/** A maker tag is only worth a slot if a shopper could search it. */
+const goodMakerTag = (raw: string, t: string) =>
+  !/assorted|unknown|unbranded|unmarked|various|mixed/i.test(raw) &&
+  (raw.match(/[./]/g) || []).length < 3 &&
+  (t.length >= 5 || SHORT_OK.has(t));
 const ERA_TAG: [RegExp, string][] = [[/19?20s/, '1920s'], [/19?30s/, '1930s'], [/19?40s/, '1940s'], [/19?50s/, '1950s'], [/19?60s/, '1960s'], [/19?70s/, '1970s'], [/19?80s/, '80svintage'], [/19?90s/, '90svintage'], [/18\d\d/, 'antique']];
 const CAT_TAG: Record<string, string[]> = {
   clothes: ['vintageclothing', 'vintagefashion'],
@@ -30,21 +36,24 @@ const CAT_TAG: Record<string, string[]> = {
   coins: ['coincollecting', 'numismatics'],
   stickers: ['vintagestickers', 'stickercollection'],
 };
-const PLACE_TAGS = ['#santacruz', '#santacruzvintage', '#bayareavintage'];
+// #santacruz alone is 4.8M posts, mostly mountain biking and Bolivia: too broad to help.
+const PLACE_TAGS = ['#santacruzvintage', '#bayareavintage'];
 
 /**
- * Three layers, 8 tags max: the item (maker, era), the category (2), the place (3), the brand.
- * Specific beats broad; the place tags are what local "near me" searches match.
+ * Instagram caps posts at 5 hashtags (Dec 2025) and says a few specific tags beat
+ * generic ones. So: 2 specific (maker, era, else category), 2 place, 1 brand.
+ * The caption's first line carries the searchable words ("for sale in Santa Cruz, CA").
  */
 export function hashtags(p: Product): string[] {
   const d = p.data;
   const item: string[] = [];
-  const maker = (d.maker || '').split(/[,;(]/)[0].replace(/\b(Inc|Ltd|Co|Corp|LLC)\.?\b/gi, '').trim();
-  if (maker && maker.length <= 24 && !/unknown|unbranded|unmarked|various|mixed/i.test(maker)) item.push(tag(maker));
+  const maker = (d.maker || '').split(/[,;(/]/)[0].replace(/\b(Inc|Ltd|Co|Corp|LLC)\.?\b/gi, '').trim();
+  if (maker && maker.length <= 24 && goodMakerTag(maker, tag(maker))) item.push(tag(maker));
   const era = ERA_TAG.find(([re]) => re.test(d.era || ''));
   if (era) item.push('#' + era[1]);
   const cat = (CAT_TAG[d.category] ?? []).map((t) => '#' + t);
-  return [...new Set([...item, ...cat, ...PLACE_TAGS, '#thriftyflippaz'])].slice(0, 8);
+  const specific = [...new Set([...item, ...cat])].slice(0, 2);
+  return [...specific, ...PLACE_TAGS, '#thriftyflippaz'].slice(0, 5);
 }
 
 /** Instagram caption. The first line is the search headline: what someone would type into Google. */

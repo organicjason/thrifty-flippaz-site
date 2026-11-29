@@ -123,3 +123,7 @@ hand each time.
 - Token: secret `METATOKEN2` (never expires; Meta's data-access window must be
   renewed about every 90 days — the run warns 21 days ahead). Never print it.
 - Tonight's plan and results: `data/ig/plan.md` on `ig-data`, and the run summary.
+- Hashtags (`src/lib/social.ts`): **5 max** — Instagram's cap since Dec 2025.
+  2 specific (maker if searchable, else era/category) + `#santacruzvintage`
+  `#bayareavintage` + `#thriftyflippaz`. No `#santacruz` (swamped by mountain
+  biking and Bolivia). The searchable words go in the caption's first line.
