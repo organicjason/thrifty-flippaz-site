@@ -3,12 +3,16 @@ on:
   workflow_run:
     workflows: ["Deploy Cloudflare Pages production"]
     types: [completed]
+  schedule:
+    - cron: '23 14 * * *'   # daily 6:23 AM Pacific, also retries if Bing was still verifying
   workflow_dispatch:
 jobs:
   ping:
-    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - name: Submit every sitemap URL to IndexNow (Bing, Yahoo, Yandex)
-        run: sleep 60 && python3 scripts/indexnow.py
+        run: |
+          [ "${{ github.event_name }}" = workflow_run ] && sleep 60
+          python3 scripts/indexnow.py
