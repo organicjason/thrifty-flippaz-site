@@ -1,0 +1,16 @@
+# Site item ids already live on Facebook Marketplace (Jay Sunshine profile). One per line.
+# The export skips these, plus any item with marketplaceUrl set in its .md file.
+abs-tangerine-leather-jacket
+redskins-sweater-cliff-engle
+polo-ralph-lauren-rugby-shirt-90s
+north-face-girls-puffer-jacket
+sf-giants-grateful-dead-aloha-shirt
+servus-honeywell-xtp-work-boots
+brooks-regent-red-velvet-sneakers
+vintage-racing-windbreaker
+vintage-49ers-snapback-hat
+rei-teal-hooded-nylon-jacket
+49ers-windbreaker-youth-xl
+stanford-cardinal-crewneck
+russell-athletic-hoodie
+collectible-sewing-thimbles-lot
