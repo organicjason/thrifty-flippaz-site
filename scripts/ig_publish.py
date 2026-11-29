@@ -1,4 +1,7 @@
-"""Nightly Instagram grid publisher for @thriftyflippaz.
+"""Instagram + Facebook Page publisher for Thriftyflippaz.
+
+Each item goes to the @thriftyflippaz grid and, when the token has
+pages_manage_posts, to the Thriftyflippaz Facebook Page as a photo post.
 
 Reads the site's post queue (/feeds/instagram.json), skips anything already
 posted (data/ig/posted.json on the ig-data branch), and takes the next few.
@@ -7,12 +10,13 @@ Dry run by default: it checks every photo URL and writes the plan, but posts
 nothing. It posts only when IG_PUBLISH=1 (a repo variable Jay turns on).
 Never prints the token.
 """
-import json, os, sys, time, urllib.error, urllib.parse, urllib.request
+import json, os, re, sys, time, urllib.error, urllib.parse, urllib.request
 
 SITE = os.environ.get("SITE", "https://www.thriftyflippaz.com")
 FB = "https://graph.facebook.com/v21.0"
 TOKEN = (os.environ.get("IG_TOKEN") or "").strip()
 PUBLISH = os.environ.get("IG_PUBLISH", "0").strip() == "1"
+FB_WANTED = os.environ.get("FB_PUBLISH", "1").strip() != "0"
 PER_RUN = int(os.environ.get("IG_PER_RUN", "2") or 2)
 STATE = "data/ig/posted.json"
 PLAN = "data/ig/plan.md"
@@ -47,7 +51,10 @@ def main():
     if not isinstance(queue, list):
         print("could not read the post queue:", queue); sys.exit(1)
 
-    todo = [q for q in queue if q["id"] not in posted]
+    def done(q):
+        r = posted.get(q["id"], {})
+        return bool(r.get("media_id")) and (bool(r.get("fb_id")) or not FB_WANTED)
+    todo = [q for q in queue if not done(q)]
     picks, skipped = [], []
     for q in todo:
         if len(picks) >= PER_RUN:
@@ -64,9 +71,14 @@ def main():
         lines.append("No IG_TOKEN secret available, so nothing can post.")
         finish(lines, posted); sys.exit(1 if PUBLISH else 0)
 
-    acc = call(f"{FB}/me/accounts?fields=name,instagram_business_account&access_token={TOKEN}")
-    ig_id = next((a["instagram_business_account"]["id"] for a in acc.get("data", [])
-                  if a.get("instagram_business_account")), None)
+    acc = call(f"{FB}/me/accounts?fields=name,access_token,instagram_business_account&access_token={TOKEN}")
+    page = next((a for a in acc.get("data", []) if a.get("instagram_business_account")), None)
+    ig_id = page["instagram_business_account"]["id"] if page else None
+    perms = {x["permission"] for x in call(f"{FB}/me/permissions?access_token={TOKEN}").get("data", [])
+             if x.get("status") == "granted"}
+    fb_ok = FB_WANTED and page is not None and "pages_manage_posts" in perms and page.get("access_token")
+    lines.append("Facebook Page: " + ("posting too" if fb_ok else
+                 "skipped (token needs pages_manage_posts)" if FB_WANTED else "off"))
     if not ig_id:
         lines.append(f"Could not find the Instagram account through the token: {json.dumps(acc)[:200]}")
         finish(lines, posted); sys.exit(1)
@@ -94,28 +106,52 @@ def main():
         lines.append("```\n" + q["caption"] + "\n```")
         if not PUBLISH:
             continue
-        params = {"image_url": q["image_url"], "caption": q["caption"],
-                  "alt_text": q.get("alt_text", ""), "access_token": TOKEN}
-        c = call(f"{FB}/{ig_id}/media", params)
-        if "error" in c and "alt_text" in json.dumps(c["error"]):
-            params.pop("alt_text"); c = call(f"{FB}/{ig_id}/media", params)
-        if "id" not in c:
-            lines.append(f"FAILED to create: {json.dumps(c.get('error'))[:200]}"); continue
-        for _ in range(12):
-            st = call(f"{FB}/{c['id']}?fields=status_code&access_token={TOKEN}").get("status_code")
-            if st in ("FINISHED", "ERROR", "EXPIRED"):
-                break
-            time.sleep(5)
-        if st != "FINISHED":
-            lines.append(f"FAILED: container status {st}"); continue
-        p = call(f"{FB}/{ig_id}/media_publish", {"creation_id": c["id"], "access_token": TOKEN})
-        if "id" not in p:
-            lines.append(f"FAILED to publish: {json.dumps(p.get('error'))[:200]}"); continue
-        link = call(f"{FB}/{p['id']}?fields=permalink&access_token={TOKEN}").get("permalink", "")
-        posted[q["id"]] = {"media_id": p["id"], "permalink": link, "at": int(time.time())}
-        lines.append(f"POSTED: {link}")
+        rec = posted.setdefault(q["id"], {})
+        if not rec.get("media_id"):
+            link = post_instagram(q, ig_id, lines)
+            if link is not None:
+                rec.update({"media_id": link[0], "permalink": link[1], "at": int(time.time())})
+                lines.append(f"INSTAGRAM: {link[1]}")
+        if fb_ok and not rec.get("fb_id"):
+            r = call(f"{FB}/{page['id']}/photos", {"url": q["image_url"], "message": fb_text(q["caption"]),
+                                                    "access_token": page["access_token"]})
+            if r.get("post_id") or r.get("id"):
+                rec["fb_id"] = r.get("post_id") or r["id"]
+                lines.append(f"FACEBOOK: https://www.facebook.com/{rec['fb_id']}")
+            else:
+                lines.append(f"FAILED on Facebook: {json.dumps(r.get('error'))[:200]}")
+        if not rec:
+            posted.pop(q["id"], None)
 
     finish(lines, posted)
+
+
+def fb_text(caption):
+    """Facebook links work in posts, so swap 'link in bio' for the real link."""
+    return re.sub(r"Shop it: (thriftyflippaz\.com/\S+) \(link in bio\)", r"Shop it: https://\1", caption)
+
+
+def post_instagram(q, ig_id, lines):
+    params = {"image_url": q["image_url"], "caption": q["caption"],
+              "alt_text": q.get("alt_text", ""), "access_token": TOKEN}
+    c = call(f"{FB}/{ig_id}/media", params)
+    if "error" in c and "alt_text" in json.dumps(c["error"]):
+        params.pop("alt_text"); c = call(f"{FB}/{ig_id}/media", params)
+    if "id" not in c:
+        lines.append(f"FAILED to create: {json.dumps(c.get('error'))[:200]}"); return None
+    st = None
+    for _ in range(12):
+        st = call(f"{FB}/{c['id']}?fields=status_code&access_token={TOKEN}").get("status_code")
+        if st in ("FINISHED", "ERROR", "EXPIRED"):
+            break
+        time.sleep(5)
+    if st != "FINISHED":
+        lines.append(f"FAILED: container status {st}"); return None
+    p = call(f"{FB}/{ig_id}/media_publish", {"creation_id": c["id"], "access_token": TOKEN})
+    if "id" not in p:
+        lines.append(f"FAILED to publish: {json.dumps(p.get('error'))[:200]}"); return None
+    link = call(f"{FB}/{p['id']}?fields=permalink&access_token={TOKEN}").get("permalink", "")
+    return p["id"], link
 
 
 def finish(lines, posted):
