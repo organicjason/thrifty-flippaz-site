@@ -1,3 +1,9 @@
+> **Updated 2026-11-29 — read AGENTS.md §0 first.** Hosting is Cloudflare Pages (not Netlify;
+> ignore the Netlify/zip steps below). The 2026-11-25 "do not automate takedowns" scope is
+> superseded by the goal of full sold sync across channels; this alert flow is the fallback
+> until eBay write access and the Marketplace job exist. eBay sale emails go to the
+> organicjason Gmail — the Apps Script must read that inbox (or forward to it).
+
 # Thrifty Flippaz — sold-status automation
 
 Free, website-only. When an item sells on eBay, the site updates itself.
