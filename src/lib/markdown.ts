@@ -25,8 +25,8 @@ export function renderMarkdown(md: string): string {
 
 /**
  * Render a guide body:
- * - Every <table> is wrapped in a <figure> labeled
- *   "Verified eBay Sold Prices — Not Asking Prices".
+ * - Tables whose header mentions "sold" are wrapped in a <figure> labeled
+ *   "Sold Prices — Not Asking Prices". Other tables render plain.
  * - The FAQ section (heading "## Questions ... ask next" — every guide's
  *   questions section uses that form) is rendered as <details>
  *   accordions, one per "###" question.
@@ -47,9 +47,13 @@ export function renderGuideBody(md: string): {
   }
 
   let main = renderMarkdown(mainMd);
-  // Label every table as verified sold prices, not asking prices.
-  main = main.replace(/<table>([\s\S]*?)<\/table>/g, (_m, inner) => {
-    return `<figure class="sold-comp-table"><figcaption>Verified eBay Sold Prices — Not Asking Prices</figcaption><table>${inner}</table></figure>`;
+  // Label sold-price tables (a header cell that says "sold") as sold
+  // prices, not asking prices. Identification, routing and time tables
+  // carry no prices, so they get no price caption.
+  main = main.replace(/<table>([\s\S]*?)<\/table>/g, (m, inner) => {
+    const head = (inner.match(/<thead>([\s\S]*?)<\/thead>/) || [, ''])[1];
+    if (!/sold/i.test(head.replace(/<[^>]+>/g, ' '))) return m;
+    return `<figure class="sold-comp-table"><figcaption>Sold Prices — Not Asking Prices</figcaption><table>${inner}</table></figure>`;
   });
 
   let faq = '';
