@@ -1,7 +1,7 @@
 name: Instagram publisher
 on:
   schedule:
-    - cron: '41 0-5,16-23 * * *'   # hourly, 8:41 AM–9:41 PM Pacific: 14 runs x 2 = ~28 posts/day
+    - cron: '41 0-5,16-23 * * *'   # hourly, 8:41 AM–9:41 PM Pacific: 14 runs x 1 = ~14 posts/day, random minute
   workflow_dispatch:
   push:
     branches: ['ig-test/**']   # test runs are always dry
@@ -21,8 +21,11 @@ jobs:
         env:
           IG_TOKEN: ${{ secrets.METATOKEN2 }}
           IG_PUBLISH: ${{ github.event_name == 'push' && '0' || vars.IG_PUBLISH || '1' }}   # LIVE since 2026-11-29 (Jay: "just start posting"); set repo variable IG_PUBLISH=0 to pause
-          IG_PER_RUN: ${{ vars.IG_PER_RUN || '2' }}
-        run: python3 scripts/ig_publish.py
+          IG_PER_RUN: ${{ vars.IG_PER_RUN || '1' }}
+        run: |
+          # random 0-25 min delay so posts never land on a fixed schedule (anti-bot pacing)
+          [ "${{ github.event_name }}" = schedule ] && sleep $((RANDOM % 1500))
+          python3 scripts/ig_publish.py
       - name: Save the posted list to the ig-data branch
         if: github.event_name != 'push'
         run: |
