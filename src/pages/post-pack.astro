@@ -6,7 +6,7 @@
  */
 import '../styles/tf.css';
 import { availableProducts, money } from '../lib/shop';
-import { caption } from '../lib/social';
+import { caption, altText } from '../lib/social';
 const items = (await availableProducts()).filter((p) => p.data.image);
 ---
 <html lang="en">
@@ -29,6 +29,9 @@ const items = (await availableProducts()).filter((p) => p.data.image);
     .meta span { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--tf-brown); }
     .meta b { font-size: 18px; font-weight: 800; background: var(--tf-gold); padding: 3px 10px; border-radius: 8px; }
     textarea { width: calc(100% - 26px); margin: 13px; height: 150px; font: 500 14px/1.45 'Plus Jakarta Sans', system-ui, sans-serif; color: var(--tf-green); background: var(--tf-cream); border: 1px solid rgba(11,61,36,.2); border-radius: 8px; padding: 10px; box-sizing: border-box; }
+    .lbl { margin: 13px 13px -6px; font: 700 11px 'JetBrains Mono', monospace; letter-spacing: .14em; text-transform: uppercase; color: var(--tf-brown); }
+    .lbl small { text-transform: none; letter-spacing: 0; font-weight: 500; }
+    textarea.alt { height: 70px; }
     .row { display: flex; gap: 8px; padding: 0 13px 13px; }
     .row button, .row a { flex: 1; font: 800 15px 'Plus Jakarta Sans', system-ui, sans-serif; padding: 13px; border-radius: 10px; border: 0; text-align: center; text-decoration: none; }
     .copy { background: var(--tf-green); color: var(--tf-cream); }
@@ -41,16 +44,20 @@ const items = (await availableProducts()).filter((p) => p.data.image);
 <body>
   <header>
     <b>Post Pack</b> · {items.length} items
-    <p>Press and hold a photo → Save. Tap Copy caption → paste in Instagram. Tick “posted” to fade it.</p>
+    <p>Press and hold a photo → Save. Copy caption → paste. Copy alt text → Advanced settings → Alt text. Tag location <b>Santa Cruz, California</b>. Tick “posted”.</p>
   </header>
   <main class="grid">
     {items.map((p) => (
       <article class="post" data-id={p.data.slug}>
         <img src={p.data.image} alt={p.data.title} loading="lazy" />
         <div class="meta"><span>{p.data.category}</span><b>{money(p.data.price)}</b></div>
-        <textarea readonly>{caption(p)}</textarea>
+        <p class="lbl">Caption</p>
+        <textarea readonly class="cap">{caption(p)}</textarea>
+        <p class="lbl">Alt text <small>(Advanced settings → Alt text)</small></p>
+        <textarea readonly class="alt">{altText(p)}</textarea>
         <div class="row">
-          <button class="copy" type="button">Copy caption</button>
+          <button class="copy" type="button" data-src="cap">Copy caption</button>
+          <button class="copy" type="button" data-src="alt">Copy alt text</button>
           <a class="open" href={`/shop/${p.data.slug}/`}>Item page</a>
         </div>
         <label class="mark"><input type="checkbox" class="posted-box" /> posted</label>
@@ -70,13 +77,15 @@ const items = (await availableProducts()).filter((p) => p.data.image);
         post.classList.toggle('posted', box.checked);
         try { localStorage.setItem(KEY, JSON.stringify(posted)); } catch {}
       });
-      const btn = post.querySelector<HTMLButtonElement>('.copy')!;
-      const ta = post.querySelector<HTMLTextAreaElement>('textarea')!;
-      btn.addEventListener('click', async () => {
-        try { await navigator.clipboard.writeText(ta.value); }
-        catch { ta.focus(); ta.select(); document.execCommand('copy'); }
-        btn.textContent = 'Copied ✓'; btn.classList.add('done');
-        setTimeout(() => { btn.textContent = 'Copy caption'; btn.classList.remove('done'); }, 1800);
+      post.querySelectorAll<HTMLButtonElement>('.copy').forEach((btn) => {
+        const ta = post.querySelector<HTMLTextAreaElement>('textarea.' + btn.dataset.src)!;
+        const label = btn.textContent;
+        btn.addEventListener('click', async () => {
+          try { await navigator.clipboard.writeText(ta.value); }
+          catch { ta.focus(); ta.select(); document.execCommand('copy'); }
+          btn.textContent = 'Copied ✓'; btn.classList.add('done');
+          setTimeout(() => { btn.textContent = label; btn.classList.remove('done'); }, 1800);
+        });
       });
     });
   </script>
