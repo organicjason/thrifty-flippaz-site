@@ -32,4 +32,6 @@ for a in acc.get("data", []):
     ig = a.get("instagram_business_account")
     if ig:
         print("ig account ->", json.dumps(get(f"{fb}/{ig['id']}?fields=username,media_count,followers_count&access_token={tok}"))[:200])
+        d = get(f"{fb}/debug_token?input_token={tok}&access_token={tok}").get("data", {})
+        print("token expires_at ->", d.get("expires_at"), "(0 = never) | data_access_expires_at ->", d.get("data_access_expires_at"))
         print("publish limit ->", json.dumps(get(f"{fb}/{ig['id']}/content_publishing_limit?access_token={tok}"))[:200])
