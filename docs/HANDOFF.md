@@ -1,0 +1,112 @@
+# Handoff for any Claude working with Jay on Thrifty Flippaz
+
+Read this whole file first, then AGENTS.md. It is the shared memory between the
+cloud Claude (claude.ai) and the desktop Claude on Jay's Windows computer, which
+do not share chat history. Last updated 2026-11-29 by the cloud session.
+
+## Who and what
+
+- **Jay** (GitHub: organicjason). Runs **Thrifty Flippaz**: vintage resale in Santa Cruz, CA.
+  Sells on eBay (seller since ~2012), Facebook Marketplace, the site, and Instagram/Facebook.
+  Works out of his van and car. Mostly on his iPhone; sometimes on an HP Windows laptop
+  (night shifts with Wi-Fi). In selling mode, not buying.
+- **We are NOT working on FORGE.** Old FORGE settings on the laptop (git identity
+  "FORGE Agent", FORGE notes) are stale. Ignore them.
+
+## How Jay wants you to work (follow strictly)
+
+- Terse, direct. Do the work; don't hand him steps you can do yourself.
+- Say one short line about what you're about to do **before** running commands.
+- **Always give the exact link** to any page, and open it in the browser if you can.
+- Never invent prices, comps, facts or claims. No filler/hedging text on the site
+  ("no comps found", "not verified", "please inspect photos").
+- Don't make up tasks or bring up unrelated projects. Finish what he asked.
+- Ask before anything public (posting), deleting, money, or creating accounts.
+- He types all passwords, 2FA codes and pastes tokens himself. Never print tokens.
+- Scripts first, AI second. Automation must run in the cloud (GitHub Actions) free.
+
+## Accounts
+
+| Thing | Detail |
+|---|---|
+| Google | The **organicjason** Gmail is the anchor for logins and recovery on every account. The **thriftyflippaz** Gmail also exists (the cloud Claude's Gmail connector is on that one). |
+| GitHub | `organicjason` · repo `organicjason/thrifty-flippaz-site` (private) |
+| Chrome profile | **organicjason** (the old "Blake Blake" profile is retired) |
+| Facebook | Personal profile **Jay Sunshine**. Business Page **Thriftyflippaz** (id 1445882415278612, new-Pages profile id 61597202333236), linked to Instagram. A duplicate Page "Thriftyflippaz " (id 1406530982550778) exists — **parked, Jay said leave it**. |
+| Instagram | **@thriftyflippaz** (business, id 17841462711395491) |
+| Meta app | "Thriftyflippaz publisher" App ID 2936518273389631, contact email = the organicjason Gmail. Unused 2nd app "Thriftyflippaz publisher 1" (2650197232150767). |
+| Hosting | Cloudflare Pages (DNS on Cloudflare: elijah/ullis.ns.cloudflare.com). Netlify is retired. |
+| Google Search Console | URL-prefix property `https://thriftyflippaz.com/` under the organicjason Google account, verified 2026-11-29 by `public/googlea5b9b6c8dc4e283f.html` (never delete). |
+
+## GitHub secrets (names only)
+
+`METATOKEN2` (Facebook user token, never expires; has instagram_content_publish +
+pages_manage_posts; Meta data-access window needs re-approval ~every 90 days, next
+≈ late Feb 2027) · `EBAYCLIENTID` · `CLIENTSECRET` (eBay) · `DEEPSEEKAPI2` (works;
+`DEEPSEEKAPI` is dead) · `CLOUDFLARE`. Old/unused: METATOKEN, INSTAGRAMAPI2, METAAPPID, SEEKAPI.
+
+## The site
+
+- Astro 5 static site. **Live branch `production/cloudflare`** — every merge deploys.
+  `main` is a mirror (sync with a merge commit, never force-push).
+- Flow: branch → PR into production/cloudflare → "Site check" passes → merge →
+  wait for "Deploy Cloudflare Pages production" → sync main. See AGENTS.md §1–3.
+- ~195 items in `src/content/products/*.md`; comps panel (`comps`, `asking`,
+  `priceWhy`, `valueGuide`), guides, archive, sell page, shop.
+- Feeds: `/feeds/catalog.xml` (Meta/Google product feed), `/feeds/instagram.json`
+  (post queue), `/card/<slug>/` story frames, `/post-pack` manual posting page.
+
+## Automations (GitHub Actions)
+
+| Workflow | What | State |
+|---|---|---|
+| `ebay-nightly.yml` | 1:17 AM PT: eBay Browse API pull → completeness audit → DeepSeek rewrite queue → `ebay-data` branch | live |
+| `ig-nightly.yml` ("Instagram publisher") | hourly 8:41 AM–9:41 PM PT, 2 items/run → Instagram grid + Facebook Page photo post, same caption (FB gets the real shop link) | **DRY RUN — posts nothing until repo variable `IG_PUBLISH=1`. Only Jay turns it on (he says "post").** |
+| `indexnow.yml` | after each deploy + daily 6:23 AM PT: submits all sitemap URLs to Bing/Yahoo (key file `public/16b85b28459289745515f69d5fe74bc2.txt`) | live, returned 200 |
+| `pr-check.yml` | "Site check" on PRs | live |
+
+Captions (`src/lib/social.ts`): first line `Title — for sale in Santa Cruz, CA — $price`,
+full description paragraph, condition, measurements, maker/era/marks, shop link,
+pickup/shipping line, **5 hashtags max** (IG cap since Dec 2025): 2 specific +
+`#santacruzvintage #bayareavintage #thriftyflippaz`.
+
+## What happened recently (newest first)
+
+- **2026-11-29:** Site is live and loads publicly (verified from outside). Google had
+  only the homepage indexed; the sitemap page list showed "Couldn't fetch" on Nov 27.
+  Fixed: Search Console verified, both sitemaps resubmitted, live test passes (valid
+  Product + Merchant listing data), indexing requested for home, shop, sell, guides
+  and 4 items. Bing/Yahoo had nothing → IndexNow added (200 OK).
+  **Jay's laptop can't open the site in its browsers/console** while public DNS is
+  correct (104.21.60.95 / 172.67.195.129) → local DNS cache, or the Wi-Fi blocking
+  new domains. Fix on the laptop: `ipconfig /flushdns`, then compare
+  `nslookup thriftyflippaz.com` vs `nslookup thriftyflippaz.com 1.1.1.1`.
+  His laptop Chrome's address bar also searches through a Yahoo redirect (`hsimp=yhs`),
+  likely an extension/hijacker; he asked not to be given cleanup steps for it.
+- **2026-11-28 night:** Facebook Page made to match the site (logo profile pic,
+  photo-wall cover, bio, Instagram link, "Learn more" button → /shop/).
+  pages_manage_posts added to the Meta app; new never-expiring token saved as
+  METATOKEN2; dry run confirms "Facebook Page: posting too". Captions now include
+  measurements and full specifics. Publisher sped up to ~28/day (all items ≈ 1 week).
+- **2026-11-27/28:** Comps panel, eBay API + nightly audit, DeepSeek queue,
+  Instagram API connected, promo video (Remotion), damage control after lost logins.
+
+## Open items
+
+- **Waiting on Jay's yes:** turn on posting ("post") · Bing Webmaster account
+  ("bing yes") · Google Merchant Center free listings ("merchant yes") ·
+  Google Business Profile (issue #25; he runs it as a service-area business from his
+  van — confirm before using the 343 Soquel Ave address that's on the FB Page).
+- Laptop: DNS fix above; `gh auth login --web --git-protocol https` (the code goes into
+  https://github.com/login/device); set git identity to name `organicjason` and his
+  organicjason Gmail address (ask him to confirm it).
+- 35 of 38 clothing items have no measurements (shoot-and-measure list).
+- GitHub issues: #42 night-shift damage control, #40 IG Shop + Google listings,
+  #37 IG connect (done except go-live), #33 comps for every item, #25 GBP.
+
+## Gotchas
+
+- Cloudflare 403s scripts without a browser-like User-Agent (send one).
+- Claude in Chrome can't open `chrome://` pages or claude.ai Settings/Connectors.
+- The cloud Claude cannot reach the laptop's shell; the desktop Claude can.
+  Report laptop results back to Jay so he can paste them to the cloud session.
