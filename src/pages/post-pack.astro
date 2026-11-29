@@ -1,0 +1,84 @@
+---
+/**
+ * Post Pack: hand-posting helper for Instagram from a phone.
+ * Each available item: photo (press-and-hold to save) + ready caption with a
+ * Copy button. Not linked anywhere, noindex, excluded from the sitemap.
+ */
+import '../styles/tf.css';
+import { availableProducts, money } from '../lib/shop';
+import { caption } from '../lib/social';
+const items = (await availableProducts()).filter((p) => p.data.image);
+---
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Post Pack · Thrifty Flippaz</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=JetBrains+Mono:wght@700&display=swap" rel="stylesheet" />
+  <style>
+    body { margin: 0; background: var(--tf-cream); color: var(--tf-green); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    header { position: sticky; top: 0; z-index: 2; background: var(--tf-green); color: var(--tf-cream); padding: 13px 21px; border-bottom: 5px solid var(--tf-gold); }
+    header b { font-size: 21px; font-weight: 800; }
+    header p { margin: 5px 0 0; font-size: 13px; opacity: .9; }
+    .grid { display: grid; gap: 21px; padding: 21px; max-width: 640px; margin: 0 auto; }
+    .post { background: var(--tf-paper); border-radius: 13px; overflow: hidden; border-bottom: 5px solid var(--tf-gold); }
+    .post img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; display: block; background: #ddd; -webkit-touch-callout: default; }
+    .meta { display: flex; justify-content: space-between; align-items: center; padding: 13px 13px 0; gap: 8px; }
+    .meta span { font-family: 'JetBrains Mono', monospace; font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--tf-brown); }
+    .meta b { font-size: 18px; font-weight: 800; background: var(--tf-gold); padding: 3px 10px; border-radius: 8px; }
+    textarea { width: calc(100% - 26px); margin: 13px; height: 150px; font: 500 14px/1.45 'Plus Jakarta Sans', system-ui, sans-serif; color: var(--tf-green); background: var(--tf-cream); border: 1px solid rgba(11,61,36,.2); border-radius: 8px; padding: 10px; box-sizing: border-box; }
+    .row { display: flex; gap: 8px; padding: 0 13px 13px; }
+    .row button, .row a { flex: 1; font: 800 15px 'Plus Jakarta Sans', system-ui, sans-serif; padding: 13px; border-radius: 10px; border: 0; text-align: center; text-decoration: none; }
+    .copy { background: var(--tf-green); color: var(--tf-cream); }
+    .copy.done { background: var(--tf-rust); }
+    .open { background: var(--tf-cream); color: var(--tf-green); border: 2px solid var(--tf-green) !important; }
+    .mark { display: block; margin: 0 13px 13px; font-size: 13px; }
+    .post.posted { opacity: .45; }
+  </style>
+</head>
+<body>
+  <header>
+    <b>Post Pack</b> · {items.length} items
+    <p>Press and hold a photo → Save. Tap Copy caption → paste in Instagram. Tick “posted” to fade it.</p>
+  </header>
+  <main class="grid">
+    {items.map((p) => (
+      <article class="post" data-id={p.data.slug}>
+        <img src={p.data.image} alt={p.data.title} loading="lazy" />
+        <div class="meta"><span>{p.data.category}</span><b>{money(p.data.price)}</b></div>
+        <textarea readonly>{caption(p)}</textarea>
+        <div class="row">
+          <button class="copy" type="button">Copy caption</button>
+          <a class="open" href={`/shop/${p.data.slug}/`}>Item page</a>
+        </div>
+        <label class="mark"><input type="checkbox" class="posted-box" /> posted</label>
+      </article>
+    ))}
+  </main>
+  <script>
+    const KEY = 'tf-postpack-posted';
+    let posted: string[] = [];
+    try { posted = JSON.parse(localStorage.getItem(KEY) || '[]'); } catch {}
+    document.querySelectorAll<HTMLElement>('.post').forEach((post) => {
+      const id = post.dataset.id || '';
+      const box = post.querySelector<HTMLInputElement>('.posted-box')!;
+      if (posted.includes(id)) { box.checked = true; post.classList.add('posted'); }
+      box.addEventListener('change', () => {
+        posted = box.checked ? [...new Set([...posted, id])] : posted.filter((x) => x !== id);
+        post.classList.toggle('posted', box.checked);
+        try { localStorage.setItem(KEY, JSON.stringify(posted)); } catch {}
+      });
+      const btn = post.querySelector<HTMLButtonElement>('.copy')!;
+      const ta = post.querySelector<HTMLTextAreaElement>('textarea')!;
+      btn.addEventListener('click', async () => {
+        try { await navigator.clipboard.writeText(ta.value); }
+        catch { ta.focus(); ta.select(); document.execCommand('copy'); }
+        btn.textContent = 'Copied ✓'; btn.classList.add('done');
+        setTimeout(() => { btn.textContent = 'Copy caption'; btn.classList.remove('done'); }, 1800);
+      });
+    });
+  </script>
+</body>
+</html>
