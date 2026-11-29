@@ -12,6 +12,9 @@ import csv, glob, json, os, re
 from openpyxl import Workbook
 
 OUT = "data/marketplace"
+# Facebook Marketplace prohibits drug-related and nude imagery (Jay: these designs are eBay-only).
+RESTRICTED = re.compile(r"cannabis|marijuana|weed|\b420\b|mushroom|shroom|psychedel|third.eye|nude|naked|topless|bong|pot leaf|hemp", re.I)
+
 COND = [("like new", "Used - Like New"), ("excellent", "Used - Like New"), ("new", "New"),
         ("very good", "Used - Good"), ("good", "Used - Good"), ("fair", "Used - Fair")]
 
@@ -28,7 +31,7 @@ def main():
     skip = listed_ids()
     rows, photos = [], []
     for x in queue:
-        if x["id"] in skip:
+        if x["id"] in skip or RESTRICTED.search(x["caption"].split("\n")[0]):
             continue
         lines = x["caption"].split("\n")
         title = lines[0].split(" — for sale in Santa Cruz")[0][:150]
