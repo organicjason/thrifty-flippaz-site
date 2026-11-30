@@ -32,6 +32,7 @@ jobs:
         run: |
           git config user.name "tf-bot"; git config user.email "tf-bot@users.noreply.github.com"
           cp data/ebay/rewrites.json /tmp/ 2>/dev/null || true; cp data/ebay/items.json data/ebay/missing.json data/ebay/audit.csv data/ebay/audit.md data/ebay/item-ids.txt /tmp/
+          git reset -q --hard && git clean -fdq data/   # files are safe in /tmp; clear them so the branch switch can't collide
           if git fetch origin ebay-data; then git checkout -B ebay-data FETCH_HEAD; else git checkout --orphan ebay-data && git rm -rfq .; fi
           mkdir -p data/ebay && cp /tmp/rewrites.json data/ebay/ 2>/dev/null || true; cp /tmp/items.json /tmp/missing.json /tmp/audit.csv /tmp/audit.md /tmp/item-ids.txt data/ebay/
           git add data/ebay && (git diff --cached --quiet || git commit -qm "eBay audit $(date -u +%F)") && git push origin ebay-data
