@@ -95,9 +95,11 @@ def music():
             try:
                 r = get("https://api.openverse.org/v1/audio/?" + urllib.parse.urlencode(
                     {"q": q, "license": "cc0", "category": "music", "filter_dead": "true", "page_size": 20}))
-            except Exception:
-                continue
-            for t in r.get("results", []):
+            except Exception as e:
+                print(f"openverse '{q}': {e}"); continue
+            res = r.get("results", [])
+            print(f"openverse '{q}': {r.get('result_count')} found, {len(res)} returned, durations {[t.get('duration') for t in res[:5]]}")
+            for t in res:
                 if t.get("url") and (t.get("duration") or 0) >= 12000 and t.get("license") == "cc0":
                     _tracks.append({k: t.get(k) for k in ("id", "title", "creator", "url", "license", "license_url", "foreign_landing_url")})
     random.shuffle(_tracks)
@@ -105,9 +107,10 @@ def music():
         try:
             data = get(t["url"], raw=True)
             if len(data) > 50_000:
+                print(f"music: {t['title']} by {t['creator']} ({t['license']})")
                 return t, data
-        except Exception:
-            pass
+        except Exception as e:
+            print(f"music download failed {t['url'][:60]}: {e}")
         _tracks.remove(t)
     return None, None
 
@@ -168,6 +171,8 @@ def reel(item, path):
 
 
 def main():
+    if os.environ.get("GITHUB_REF_NAME", "").startswith("media-run/music"):
+        print("music-only test:", music()[0]); return
     os.makedirs(f"{OUT}/reels", exist_ok=True); os.makedirs(f"{OUT}/sold", exist_ok=True)
     queue = get(f"{SITE}/feeds/instagram.json")
     try:
