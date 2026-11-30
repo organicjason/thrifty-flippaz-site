@@ -12,7 +12,7 @@ Stateless rolling window: each night it renders the next WINDOW unposted items a
 Pages project only holds media for posts that haven't gone out yet. Only real data is drawn:
 title and price from the site feed, sale facts from /feeds/sold.json.
 """
-import datetime, io, json, os, random, re, shutil, subprocess, sys, urllib.parse, urllib.request
+import html, datetime, io, json, os, random, re, shutil, subprocess, sys, urllib.parse, urllib.request
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
@@ -104,6 +104,11 @@ def audio_level(path):
     return (float(m.group(1)), float(x.group(1))) if m and x else None
 
 
+# Jay, 2026-11-30: library music rejected ("same repeated audio"). Videos render SILENT; Jay saves them
+# from the review page and adds music in the Instagram app. Nothing picks music automatically.
+MUSIC = False
+
+
 def music():
     """A CC0 (no credit needed, commercial OK) music track from Openverse; None if unavailable."""
     global _tracks
@@ -157,7 +162,7 @@ def remotion_reel(item, path):
              if c and not GENERIC.match(c.replace(" condition", ""))]
     chrome = shutil.which("google-chrome") or shutil.which("chromium")
     for attempt in range(2):                     # a silent result gets one retry with another track
-        track, data = music()
+        track, data = music() if MUSIC else (None, None)
         if data:
             loud(data, f"{job}/music.mp3")
         props = {"title": r.get("title") or item["caption"].split(" — ")[0], "detail": r.get("detail"),
@@ -167,6 +172,8 @@ def remotion_reel(item, path):
                f"--props={job}/props.json", "--log=error", "--concurrency=2"] + ([f"--browser-executable={chrome}"] if chrome else [])
         if subprocess.run(cmd, cwd=REELS, stdout=subprocess.DEVNULL).returncode != 0:
             return None
+        if not MUSIC:
+            return {"music": None, "audio_db": None}   # silent on purpose
         lvl = audio_level(path)
         print(f"audio check {item['id']} (try {attempt + 1}): {lvl}")
         if lvl and lvl[0] > -35:
@@ -184,7 +191,7 @@ def sold_video(sale, path):
         smart_crop(get(sale["image"], raw=True)).save(f"{job}/sold.jpg", quality=88)
     except Exception:
         return False
-    track, data = music()
+    track, data = music() if MUSIC else (None, None)
     if data:
         loud(data, f"{job}/music.mp3")
     json.dump({"title": sale["title"], "photo": "job/sold.jpg", "music": "job/music.mp3" if data else None}, open(f"{job}/props.json", "w"))
@@ -192,7 +199,7 @@ def sold_video(sale, path):
     cmd = ["npx", "remotion", "render", "src/index.jsx", "Sold", os.path.abspath(path), f"--props={job}/props.json",
            "--log=error", "--concurrency=2"] + ([f"--browser-executable={chrome}"] if chrome else [])
     ok = subprocess.run(cmd, cwd=REELS, stdout=subprocess.DEVNULL).returncode == 0
-    if ok:
+    if ok and MUSIC:
         lvl = audio_level(path)
         print(f"audio check sold {sale['slug']}: {lvl}")
         if not lvl or lvl[0] <= -35:
@@ -257,6 +264,7 @@ def main():
         if res:
             manifest["reels"][q["id"]] = f"{MEDIA}/reels/{q['id']}.mp4"
             manifest.setdefault("music", {})[q["id"]] = res["music"]
+            manifest.setdefault("captions", {})[q["id"]] = q.get("caption", "")
     cutoff = (datetime.date.today() - datetime.timedelta(days=14)).isoformat()
     for s in get(f"{SITE}/feeds/sold.json"):
         if s["date"] < cutoff:
@@ -285,16 +293,21 @@ def main():
         ok = "APPROVED" if rid in approved else "waiting for review"
         m = (manifest.get("music") or {}).get(rid)
         credit = f'Music: {m["title"]} by {m["creator"]} ({m["license"].upper()}, <a href="{m["foreign_landing_url"]}">source</a>)' if m else "No music"
-        cards.append(f'<div class="c"><b>R{i}</b> · {rid}<br><small>{ok}</small><br><small style="color:#aaa">{credit}</small><video src="{url}" controls playsinline preload="metadata"></video></div>')
+        cap = html.escape((manifest.get("captions") or {}).get(rid, ""))
+        cards.append(f'<div class="c"><b>R{i}</b> · {rid}<video src="{url}" controls playsinline preload="metadata"></video>'
+                     f'<a class="b" href="{url}" download="{rid}.mp4">Save video</a><textarea readonly rows="5">{cap}</textarea></div>')
     for i, s in enumerate(manifest["sold"], 1):
         ok = "APPROVED" if "sold:" + s["slug"] in approved else "waiting for review"
-        media_html = f'<video src="{s["video"]}" controls playsinline preload="metadata"></video>' if s.get("video") else f'<img src="{s["url"]}">'
-        cards.append(f'<div class="c"><b>S{i}</b> · SOLD {s["slug"]}<br><small>{ok}</small>{media_html}</div>')
+        media_html = (f'<video src="{s["video"]}" controls playsinline preload="metadata"></video><a class="b" href="{s["video"]}" download="sold-{s["slug"]}.mp4">Save video</a>'
+                      if s.get("video") else f'<img src="{s["url"]}"><a class="b" href="{s["url"]}" download="sold-{s["slug"]}.jpg">Save image</a>')
+        cards.append(f'<div class="c"><b>S{i}</b> · SOLD {s["slug"]}{media_html}</div>')
     open(f"{OUT}/index.html", "w").write(
         "<!doctype html><meta name=viewport content='width=device-width,initial-scale=1'><title>Review: Reels and SOLD cards</title>"
         "<style>body{font:16px system-ui;margin:12px;background:#111;color:#eee}.c{margin:0 0 28px}video,img{width:100%;max-width:420px;"
-        "display:block;margin-top:6px;border-radius:8px}small{color:#f5be3c}</style>"
-        "<h2>Waiting for your OK</h2><p>Nothing here posts until you approve it. Tell Claude e.g. \"approve R1 R3 S2\" or \"approve all\".</p>"
+        "display:block;margin-top:6px;border-radius:8px}small{color:#f5be3c}.b{display:inline-block;margin:8px 0;padding:10px 16px;background:#f5be3c;color:#111;border-radius:20px;font-weight:700;text-decoration:none}"
+        "textarea{width:100%;max-width:420px;background:#222;color:#eee;border:0;border-radius:8px;padding:8px}</style>"
+        "<h2>Your videos</h2><p>These are silent on purpose. Save one, open Instagram, make a Reel or Story from it, add a song from Instagram's music, "
+        "and paste the caption. Nothing here posts by itself.</p>"
         + "".join(cards))
     print(f"reels: {len(manifest['reels'])}, sold cards: {len(manifest['sold'])}")
 
