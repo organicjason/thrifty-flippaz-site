@@ -192,16 +192,19 @@ async function run(env, force = false) {
 
   try {
     const tok = env.IG_TOKEN;
-    const queue = await call(`${env.SITE}/feeds/instagram.json`);
-    if (!Array.isArray(queue)) return ["could not read the post queue"];
-    const done = (q) => { const r = posted[q.id] || {}; return !!r.media_id && !!r.fb_id; };
+    // tiny id list + one item (the full list costs too much CPU for the free plan's 10 ms)
+    const ids = await call(`${env.SITE}/feeds/ig-ids.json`);
+    if (!Array.isArray(ids)) return ["could not read the post queue"];
+    const done = (id) => { const r = posted[id] || {}; return !!r.media_id && !!r.fb_id; };
     const reposts = JSON.parse((await env.STATE.get("reposts")) || "[]");
     const nPosts = Object.values(posted).filter((r) => r.media_id).length;
-    let q = queue.find((x) => !done(x));
+    let qid = ids.find((id) => !done(id));
     let repost = false;
-    const rq = reposts.map((id) => queue.find((x) => x.id === id)).find(Boolean);   // still for sale
-    if (rq && (!q || nPosts % REPOST_EVERY === REPOST_EVERY - 1)) { q = rq; repost = true; }
-    if (!q) return ["queue empty: everything is posted"];
+    const rid = reposts.find((id) => ids.includes(id));   // still for sale
+    if (rid && (!qid || nPosts % REPOST_EVERY === REPOST_EVERY - 1)) { qid = rid; repost = true; }
+    if (!qid) return ["queue empty: everything is posted"];
+    const q = await call(`${env.SITE}/feeds/ig/${qid}.json`);
+    if (!q.id) return [`could not read item ${qid}`];
     // hashtag test: swap the place-tag pair
     const tagset = (nPosts % TAGSETS.length);
     const caption = (repost ? "Still available.\n" : "") + q.caption.replace(TAGSETS[0].join(" "), TAGSETS[tagset].join(" "));
@@ -282,13 +285,27 @@ async function run(env, force = false) {
 }
 
 export default {
+  // Await the run directly: scheduled() may run up to 15 min, but ctx.waitUntil() work is cut
+  // off after ~30 s (Cloudflare docs), which killed every post during its random-minute wait.
   async scheduled(event, env, ctx) {
-    ctx.waitUntil(run(env).then((log) => console.log(log.join(" | "))));
+    const log = await run(env);
+    console.log(log.join(" | "));
   },
   async fetch(req, env) {
     const url = new URL(req.url);
     if (url.pathname === "/posted.json") {
       return new Response((await env.STATE.get("posted")) || "{}", { headers: { "Content-Type": "application/json" } });
+    }
+    if (url.pathname === "/dry") {   // read-only check: what would post next (posts nothing)
+      const posted = JSON.parse((await env.STATE.get("posted")) || "{}");
+      const ids = await call(`${env.SITE}/feeds/ig-ids.json`);
+      const qid = Array.isArray(ids) ? ids.find((id) => !(posted[id] && posted[id].media_id && posted[id].fb_id)) : null;
+      const q = qid ? await call(`${env.SITE}/feeds/ig/${qid}.json`) : {};
+      const manifest = await call(`${MEDIA}/manifest.json`);
+      const meta = JSON.parse((await env.STATE.get("meta")) || "{}");
+      return Response.json({ queue: Array.isArray(ids) ? ids.length : ids, next: qid, photos: (q.images || []).length,
+        reel_ready: !!(manifest.reels && manifest.reels[qid]), reel_approved: (manifest.approved || []).includes(qid),
+        pace_now: pace(Math.floor(Date.now() / 1000)), meta });
     }
     if (url.pathname === "/status") {
       return new Response((await env.STATE.get("meta")) || "{}", { headers: { "Content-Type": "application/json" } });
