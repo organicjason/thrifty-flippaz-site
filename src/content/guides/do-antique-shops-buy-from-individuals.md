@@ -1,0 +1,26 @@
+---
+title: "Do antique shops buy from individuals?"
+slug: "do-antique-shops-buy-from-individuals"
+category: "Selling"
+snippet: "Yes, antique shops buy from individuals. They pay a wholesale price, because they carry the piece until it sells. Call or send photos first, bring the item clean but unrestored, and know what the same piece recently sold for. For pieces with collector demand online, consignment or selling online usually nets more."
+jumpPills: false
+order: 44
+---
+> **The short answer:** Yes, antique shops buy from individuals. They pay a wholesale price, because they carry the piece until it sells. Call or send photos first, bring the item clean but unrestored, and know what the same piece recently sold for. For pieces with collector demand online, consignment or selling online usually nets more.
+
+## How to sell to antique shops
+
+1. **Call or send photos first.** Shops buy for what their customers want, and many buy by appointment.
+2. **Bring it as found.** Don't refinish, polish or repair.
+3. **Know the sold price.** Look up recent completed sales of the same piece, not asking prices.
+4. **Ask how they pay** and whether they'd take it on consignment instead.
+
+## Why the offer is lower than the sold price
+
+The shop pays for the space, waits for a buyer and takes the risk. That's what you trade for cash today. For furniture and local decorative pieces, it's often the right trade. For small, shippable pieces with a national collector following, it usually isn't.
+
+## Around Santa Cruz
+
+Shops along Pacific Ave and Soquel Ave buy outright for their floors. Estate sale companies and consignment cover whole households. The full list is in [Where to sell antiques and collectibles in Santa Cruz](/guides/where-to-sell-antiques-and-collectibles-in-santa-cruz/).
+
+Related: [Where to sell antiques near me for cash](/guides/where-to-sell-antiques-near-me-for-cash/)
