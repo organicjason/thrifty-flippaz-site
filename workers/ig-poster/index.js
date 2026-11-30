@@ -167,7 +167,7 @@ async function soldStory(env, meta, now) {
   if (!page) return ["sold story: no page"];
   const log = [];
   let ig, fb;
-  if (s.video) {   // motion SOLD story on Instagram; Facebook gets the still card
+  if (AUTO_VIDEO && s.video) {   // motion SOLD story on Instagram; Facebook gets the still card
     const igId = page.instagram_business_account.id;
     const c = await call(`${FB}/${igId}/media`, { media_type: "STORIES", video_url: s.video, access_token: tok });
     let st = null;
@@ -229,7 +229,8 @@ async function run(env, force = false) {
     const manifest = await call(`${MEDIA}/manifest.json`);
     // Jay reviews generated media first: only ids in manifest.approved may post.
     const approved = manifest.approved || [];
-    const reelUrl = !repost && approved.includes(q.id) && manifest.reels && manifest.reels[q.id];
+    // Jay 2026-11-30: videos are posted by Jay in the Instagram app (he adds the music); never automatically.
+    const reelUrl = AUTO_VIDEO && !repost && approved.includes(q.id) && manifest.reels && manifest.reels[q.id];
     const track = reelUrl && manifest.music && manifest.music[q.id];
     const reelCaption = track && track.license !== "cc0"   // CC BY music needs a credit line
       ? `${caption}\n\nMusic: "${track.title}" by ${track.creator} (CC BY, ${track.foreign_landing_url})` : caption;
@@ -305,6 +306,7 @@ async function run(env, force = false) {
   }
 }
 
+const AUTO_VIDEO = false; // Jay 2026-11-30: no automatic Reels or video Stories; he posts videos himself with in-app music
 const PAUSED = true; // Jay 2026-11-30: stop all posts (feed posts and Stories)
 
 export default {
