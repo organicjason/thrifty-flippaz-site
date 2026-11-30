@@ -59,6 +59,7 @@ Claude reviews the PR diff and merges (Site check doesn't auto-run on bot PRs; t
 ## Needs Jay (smallest possible action)
 
 - eBay: one sign-in + paste one token → unlocks eBay edits.
+- Turn on "Automatically approve" for the nightly scheduled task (#92) → nightly run can open web pages for research again.
 - Run `automation/windows/setup-deepseek.bat` on the laptop, log in once in "DeepSeek Chrome" → Marketplace runs daily on its own.
 - Delete 2 mushroom-sticker Marketplace drafts on the phone.
 - Measure clothing; pick one business phone number; sticker structure (7 variation listings vs singles).
