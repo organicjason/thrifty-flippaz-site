@@ -91,23 +91,35 @@ def music():
     global _tracks
     if _tracks is None:
         _tracks = []
-        for q in ("upbeat", "funk", "groove", "retro", "hip hop beat"):
+        searches = [({"q": q, "license": "cc0"}, True) for q in ("upbeat music loop", "funk loop", "hip hop beat", "groove loop", "retro music")]
+        searches += [({"q": q, "license_type": "commercial", "category": "music"}, False) for q in ("upbeat", "funk", "lofi")]
+        for params, cc0 in searches:
+            q = params["q"]
             try:
-                r = get("https://api.openverse.org/v1/audio/?" + urllib.parse.urlencode(
-                    {"q": q, "license": "cc0", "category": "music", "filter_dead": "true", "page_size": 20}))
-            except Exception:
-                continue
-            for t in r.get("results", []):
-                if t.get("url") and (t.get("duration") or 0) >= 12000 and t.get("license") == "cc0":
-                    _tracks.append({k: t.get(k) for k in ("id", "title", "creator", "url", "license", "license_url", "foreign_landing_url")})
+                r = get("https://api.openverse.org/v1/audio/?" + urllib.parse.urlencode({**params, "filter_dead": "true", "page_size": 20}))
+            except Exception as e:
+                print(f"openverse '{q}': {e}"); continue
+            res = r.get("results", [])
+            print(f"openverse '{q}': {r.get('result_count')} found, {len(res)} returned, durations {[t.get('duration') for t in res[:5]]}")
+            for t in res:
+                tags = " ".join((x.get("name") or "") for x in (t.get("tags") or [])).lower() + " " + (t.get("title") or "").lower()
+                if not t.get("url") or not (15000 <= (t.get("duration") or 0) <= 180000):
+                    continue
+                if t.get("license") not in ("cc0", "by"):          # by-sa/nc/nd excluded
+                    continue
+                if cc0 and not re.search(r"music|loop|beat|groove|funk|melod|song|instrumental", tags):
+                    continue
+                _tracks.append({**{k: t.get(k) for k in ("id", "title", "creator", "url", "license", "license_url", "foreign_landing_url")}, "cc0_first": cc0})
     random.shuffle(_tracks)
+    _tracks.sort(key=lambda t: not t.get("cc0_first"))          # CC0 (no credit needed) before CC BY
     for t in list(_tracks):
         try:
             data = get(t["url"], raw=True)
             if len(data) > 50_000:
+                print(f"music: {t['title']} by {t['creator']} ({t['license']})")
                 return t, data
-        except Exception:
-            pass
+        except Exception as e:
+            print(f"music download failed {t['url'][:60]}: {e}")
         _tracks.remove(t)
     return None, None
 
@@ -136,6 +148,22 @@ def remotion_reel(item, path):
            f"--props={job}/props.json", "--log=error", "--concurrency=2"] + ([f"--browser-executable={chrome}"] if chrome else [])
     ok = subprocess.run(cmd, cwd=REELS, stdout=subprocess.DEVNULL).returncode == 0
     return {"music": track} if ok else None
+
+
+def sold_video(sale, path):
+    job = os.path.join(REELS, "public", "job"); shutil.rmtree(job, ignore_errors=True); os.makedirs(job)
+    try:
+        smart_crop(get(sale["image"], raw=True)).save(f"{job}/sold.jpg", quality=88)
+    except Exception:
+        return False
+    track, data = music()
+    if data:
+        open(f"{job}/music.mp3", "wb").write(data)
+    json.dump({"title": sale["title"], "photo": "job/sold.jpg", "music": "job/music.mp3" if data else None}, open(f"{job}/props.json", "w"))
+    chrome = shutil.which("google-chrome") or shutil.which("chromium")
+    cmd = ["npx", "remotion", "render", "src/index.jsx", "Sold", os.path.abspath(path), f"--props={job}/props.json",
+           "--log=error", "--concurrency=2"] + ([f"--browser-executable={chrome}"] if chrome else [])
+    return subprocess.run(cmd, cwd=REELS, stdout=subprocess.DEVNULL).returncode == 0
 
 
 def reel(item, path):
@@ -168,6 +196,17 @@ def reel(item, path):
 
 
 def main():
+    if os.environ.get("GITHUB_REF_NAME", "").startswith("media-run/music"):
+        for params in ({"q": "music", "license": "cc0"}, {"license": "cc0", "category": "music"},
+                       {"q": "upbeat", "license": "cc0"}, {"q": "beat", "license": "cc0", "source": "freesound"},
+                       {"q": "upbeat", "license_type": "commercial", "category": "music"},
+                       {"q": "loop", "license": "cc0", "category": "music"}, {"q": "upbeat"}):
+            try:
+                r = get("https://api.openverse.org/v1/audio/?" + urllib.parse.urlencode({**params, "page_size": 5}))
+                print("TEST", params, "->", r.get("result_count"), [(t.get("license"), t.get("category"), t.get("duration"), (t.get("source") or "")) for t in r.get("results", [])[:3]])
+            except Exception as e:
+                print("TEST", params, "-> error", e)
+        return
     os.makedirs(f"{OUT}/reels", exist_ok=True); os.makedirs(f"{OUT}/sold", exist_ok=True)
     queue = get(f"{SITE}/feeds/instagram.json")
     try:
@@ -192,7 +231,10 @@ def main():
         except Exception:
             continue
         im.save(f"{OUT}/sold/{s['slug']}.jpg", quality=90)
-        manifest["sold"].append({**{k: s[k] for k in ("slug", "title", "date")}, "url": f"{MEDIA}/sold/{s['slug']}.jpg"})
+        entry = {**{k: s[k] for k in ("slug", "title", "date")}, "url": f"{MEDIA}/sold/{s['slug']}.jpg"}
+        if sold_video(s, f"{OUT}/sold/{s['slug']}.mp4"):
+            entry["video"] = f"{MEDIA}/sold/{s['slug']}.mp4"
+        manifest["sold"].append(entry)
     try:
         approved = json.load(open("data/media-approved.json")).get("approved", [])
     except Exception:
@@ -208,7 +250,8 @@ def main():
         cards.append(f'<div class="c"><b>R{i}</b> · {rid}<br><small>{ok}</small><br><small style="color:#aaa">{credit}</small><video src="{url}" controls playsinline preload="metadata"></video></div>')
     for i, s in enumerate(manifest["sold"], 1):
         ok = "APPROVED" if "sold:" + s["slug"] in approved else "waiting for review"
-        cards.append(f'<div class="c"><b>S{i}</b> · SOLD {s["slug"]}<br><small>{ok}</small><img src="{s["url"]}"></div>')
+        media_html = f'<video src="{s["video"]}" controls playsinline preload="metadata"></video>' if s.get("video") else f'<img src="{s["url"]}">'
+        cards.append(f'<div class="c"><b>S{i}</b> · SOLD {s["slug"]}<br><small>{ok}</small>{media_html}</div>')
     open(f"{OUT}/index.html", "w").write(
         "<!doctype html><meta name=viewport content='width=device-width,initial-scale=1'><title>Review: Reels and SOLD cards</title>"
         "<style>body{font:16px system-ui;margin:12px;background:#111;color:#eee}.c{margin:0 0 28px}video,img{width:100%;max-width:420px;"
