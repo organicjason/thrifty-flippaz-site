@@ -158,7 +158,8 @@ async function soldStory(env, meta, now) {
   if (meta.last_sold_story && now - meta.last_sold_story < 20 * 60) return [];
   const manifest = await call(`${MEDIA}/manifest.json`);
   const doneSold = JSON.parse((await env.STATE.get("sold_done")) || "[]");
-  const s = (manifest.sold || []).find((x) => !doneSold.includes(x.slug));
+  const approved = manifest.approved || [];
+  const s = (manifest.sold || []).find((x) => !doneSold.includes(x.slug) && approved.includes("sold:" + x.slug));
   if (!s) return [];
   const tok = env.IG_TOKEN;
   const acc = await call(`${FB}/me/accounts?fields=access_token,instagram_business_account&access_token=${tok}`);
@@ -205,7 +206,9 @@ async function run(env, force = false) {
     const tagset = (nPosts % TAGSETS.length);
     const caption = (repost ? "Still available.\n" : "") + q.caption.replace(TAGSETS[0].join(" "), TAGSETS[tagset].join(" "));
     const manifest = await call(`${MEDIA}/manifest.json`);
-    const reelUrl = !repost && manifest.reels && manifest.reels[q.id];
+    // Jay reviews generated media first: only ids in manifest.approved may post.
+    const approved = manifest.approved || [];
+    const reelUrl = !repost && approved.includes(q.id) && manifest.reels && manifest.reels[q.id];
 
     const acc = await call(`${FB}/me/accounts?fields=name,access_token,instagram_business_account,location&access_token=${tok}`);
     const page = (acc.data || []).find((a) => a.instagram_business_account);
