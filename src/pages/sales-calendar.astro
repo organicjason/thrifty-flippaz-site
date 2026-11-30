@@ -1,12 +1,98 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import body from '../content-fragments/sales-calendar.html?raw';
+import cal from '../data/sales-calendar.json';
+
+// Everything below is built from src/data/sales-calendar.json (issue #15).
+type Sale = (typeof cal.sales)[number] & { blurb?: string; organizer?: string };
+const sales = cal.sales as Sale[];
+
+const iso = (d: Date) => d.toISOString().slice(0, 10);
+const parse = (s: string) => new Date(`${s}T12:00:00Z`);
+const days: string[] = [];
+for (let d = parse(cal.from); d <= parse(cal.to); d.setUTCDate(d.getUTCDate() + 1)) days.push(iso(d));
+const lead = parse(cal.from).getUTCDay();
+const count = (day: string) => sales.filter((s) => s.days.includes(day)).length;
+const month = (s: string) => parse(s).toLocaleDateString('en-US', { month: 'long', timeZone: 'UTC' });
+const dayNum = (s: string) => parse(s).getUTCDate();
+const range = month(cal.from) === month(cal.to)
+  ? `${month(cal.from)} ${dayNum(cal.from)}–${dayNum(cal.to)}`
+  : `${month(cal.from)} ${dayNum(cal.from)}–${month(cal.to)} ${dayNum(cal.to)}`;
+const year = parse(cal.to).getUTCFullYear();
+const dows = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 ---
 <BaseLayout title={'Sales Calendar'} current="sales-calendar" description="Upcoming estate sales, yard sales, and garage sales around Santa Cruz.">
-  <Fragment set:html={body} />
+<div class="wrap">
+  <h1>Sales Calendar</h1>
+  <p>
+    Estate sales, yard sales, and garage sales in the Santa Cruz area — plus a
+    few worth the drive over the hill. San Jose and Campbell sit past the
+    25-mile line; everything else is in the usual circle: Santa Cruz, Live Oak,
+    Soquel, Capitola, Watsonville, and Corralitos.
+  </p>
+  <p class="cal-fresh">
+    Calendar for {range}, {year}. Check the organizer’s listing before heading out.
+  </p>
+  {cal.note && <p class="cal-note" set:html={cal.note} />}
+  <div class="cal-grid" role="group" aria-label="Pick a day to filter the sales">
+    {dows.map((d) => <span class="cal-dow" aria-hidden="true">{d}</span>)}
+    {Array.from({ length: lead }).map(() => <span class="cal-blank" aria-hidden="true"></span>)}
+    {days.map((day) => {
+      const n = count(day);
+      return (
+        <button type="button" class:list={['cal-day', { 'has-sales': n > 0 }]} data-date={day} aria-pressed="false">
+          <span class="cal-num">{dayNum(day)}</span>
+          {n > 0 && (
+            <span class="cal-dots" aria-label={`${n} sale${n === 1 ? '' : 's'}`}>
+              {Array.from({ length: n }).map(() => <span class="cal-dot"></span>)}
+            </span>
+          )}
+        </button>
+      );
+    })}
+  </div>
+  <p class="cal-reset" id="cal-reset" hidden>
+    <button type="button" id="cal-show-all">Show all days →</button>
+  </p>
+  <nav class="jump-pills cal-filters" aria-label="Filter sales">
+    <button type="button" data-filter="all" aria-pressed="true">All</button>
+    <button type="button" data-filter="estate" aria-pressed="false">Estate sales</button>
+    <button type="button" data-filter="yard" aria-pressed="false">Yard &amp; garage sales</button>
+    <button type="button" data-filter="confirmed" aria-pressed="false">Confirmed only</button>
+  </nav>
+  <div id="cal-list">
+    {sales.map((s) => (
+      <article class="cal-card" id={s.id} data-type={s.type} data-status={s.status} data-days={s.days.join(',')} data-end={s.days[s.days.length - 1]}>
+        <div class="cal-card-head">
+          <h3>{s.title}</h3>
+          {s.status === 'confirmed'
+            ? <span class="cal-tag cal-tag-confirmed">Confirmed</span>
+            : <span class="cal-tag cal-tag-unconfirmed">Not confirmed yet</span>}
+        </div>
+        <p class="meta">{s.when}</p>
+        <p class="meta">{s.where}</p>
+        {s.organizer && <p class="meta">{s.organizer}</p>}
+        {s.blurb && <p>{s.blurb}</p>}
+        <p class="meta">Source: <a href={s.source.url} target="_blank" rel="noopener">{s.source.label} ↗</a></p>
+      </article>
+    ))}
+  </div>
+  <p class="no-results" id="cal-no-results" hidden>Nothing matches — try another day or filter.</p>
+  <section class="offer-box" aria-label="Submit a sale">
+    <h2>Spotted a sale? Send it in</h2>
+    <p>Running an estate sale, yard sale, or garage sale in the area? Send the date, time, and address and we&rsquo;ll add it to the calendar.</p>
+    <div class="offer-actions">
+      <a class="btn" href="mailto:thriftyflippaz@gmail.com">Email a Sale</a>
+      <a class="btn btn-secondary" href="https://m.me/thewaytogetaholdofme">Messenger</a>
+    </div>
+  </section>
+</div>
 </BaseLayout>
 <script is:inline type="module">
   const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Los_Angeles' }).format(new Date());
+  // Past sales drop off on their own between refreshes.
+  for (const card of document.querySelectorAll('.cal-card[data-end]')) {
+    if (card.dataset.end < today) card.remove();
+  }
   const currentDay = document.querySelector(`.cal-day[data-date="${today}"]`);
   if (currentDay) {
     currentDay.classList.add('is-today');
