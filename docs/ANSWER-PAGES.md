@@ -1,0 +1,51 @@
+# Answer pages: the recipe (what Google asks for, checked 2026-11-30)
+
+Google's own rules, from Search Central (sources at the bottom):
+- One distinct question per page; title = the searched words; unique title and description per page (the template uses the snippet as the description).
+- Answer completely in the first sentence of the snippet; original, first-hand, complete; a clear byline (template adds it).
+- No writing to a word count; no near-duplicate pages for the same answer: merge them. Google calls mass near-duplicates "scaled content abuse" and "doorway abuse", however they are made.
+- AI drafts are fact-checked by a person before publishing.
+- Structured data: Article + BreadcrumbList are added by the template. FAQ rich results stopped showing in Google in 2026 and HowTo in 2023, so no FAQ markup.
+- Featured snippets can't be targeted; a clear direct answer is the only lever.
+
+Sources: developers.google.com/search/docs/fundamentals/creating-helpful-content · /essentials/spam-policies · /appearance/title-link · /appearance/snippet · /appearance/featured-snippets · /fundamentals/using-gen-ai-content · /appearance/structured-data/search-gallery · /search/updates
+
+## Writer brief (give this to any writer, human, Claude or DeepSeek)
+
+
+Repo is checked out at /home/claude/thrifty-flippaz-site (branch site/questions-batch-3). Write ONLY new files in src/content/guides/. Do NOT run git, do NOT edit any other file, do NOT build. Another agent publishes.
+
+## One page per question, as a Markdown file: src/content/guides/<slug>.md
+```
+---
+title: "<the search, written as a natural question/title — keep the searched words, e.g. Are my old Legos worth anything?>"
+slug: "<slug made from the title, lowercase, hyphens, no apostrophes>"
+category: "Selling"   # or "Identification"
+snippet: "<40–70 words. Answers the question completely in the FIRST sentence, then the 1–2 facts that matter most. Stands alone. No hype.>"
+jumpPills: false
+order: <your assigned numbers, one per page>
+---
+<body>
+```
+Escape any double quote inside title/snippet as “ ” or use single curly quotes. Body must NOT repeat the snippet and must NOT include a contact/offer block (the template adds both).
+
+## Body structure (Google-friendly, people-first)
+- 3–5 `## ` sections, each heading phrased as a real follow-up question a searcher would type (e.g. "## How do I tell if my Barbie is vintage?").
+- Under each: short paragraphs or tight bullet lists, concrete and specific (marks, model numbers, what to look for, what lowers value, what to photograph).
+- One practical checklist or numbered steps somewhere.
+- Where it genuinely fits, a short local angle: Santa Cruz County, local pickup, meetups at 17th & Brommer (People's Coffee, Live Oak). Don't force it.
+- End with `Related: ` and 2–3 links to existing guides as `[Title](/guides/<slug>/)` — ONLY slugs from the list below or slugs in your own batch.
+- If you state any fact you looked up (a law, a tax rule, a store's address/hours/what it buys, a maker's dates), end with `## Sources` and list the URLs you actually opened.
+- 450–750 words. No filler, no hedging boilerplate, no "in conclusion", no "one of each"/"one-off"/"one only".
+
+## Hard rules (the owner's rules — breaking them means the page is thrown out)
+- NEVER invent prices, sold comps, statistics, percentages, store names, addresses, hours or testimonials. No dollar figures at all unless copied from a sold listing/auction result you actually opened, with its date and link. Prefer describing what drives value over numbers.
+- Local businesses: name one ONLY if you opened its own website or an official listing that states it buys/consigns that item, and give only what that page says. If you can't verify, describe the type of buyer instead ("coin dealers", "estate sale companies").
+- Facts must be ones you're sure of or verified. Uncertain → leave it out.
+- Tax/legal pages: cite IRS/official pages you opened, keep it general, add one line "This isn't tax advice; check with a tax professional."
+- Thrifty Flippaz facts you MAY use (all true): buys antiques, collectibles, vintage clothes and designer fashion (text a photo to 707-560-3071 to find out if they'll buy it); consignment: 35% commission of gross sale, eBay fees come out of proceeds, 90-day selling window, monthly itemised statement, no sale no cost; free local pickup across Santa Cruz County by arrangement; sells online to national buyers. Do NOT say they pay cash on the spot.
+- Web research: you can only open a URL after it appears in a WebSearch result. So: WebSearch first, then fetch a result URL. If a fetch is refused, use another result.
+- Near-duplicate questions (same answer, different words): write ONE page covering both and say so in your report. Google penalizes mass-produced near-duplicate pages ("scaled content abuse"), so every page must answer something the others don't.
+
+## Your report back (short)
+List: file written | question number(s) covered | any facts you couldn't verify and left out | merged duplicates.

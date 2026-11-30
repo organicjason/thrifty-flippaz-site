@@ -17,7 +17,7 @@ At both, a buyer looks through your clothes, picks what fits their racks, and ma
 
 ## How much do you get for selling clothes for cash?
 
-Neither shop publishes a rate, and it changes with the piece. Two things are true everywhere:
+Crossroads publishes its rates, as a share of its own selling price, on its [Buy/Sell/Trade page](https://crossroadstrading.com/buy-sell-trade). Freestyle doesn't post one, so ask. Two things are true everywhere:
 
 * You're paid on what the shop **picks**, not on the whole bag.
 * Cash is usually offered at a lower amount than store trade. If you'd shop there anyway, trade is worth asking about.
