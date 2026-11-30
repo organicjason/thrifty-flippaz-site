@@ -24,6 +24,7 @@ jobs:
         env:
           CF: ${{ secrets.CLOUDFLARE }}
           META: ${{ secrets.METATOKEN2 }}
+          GHK: ${{ secrets.GH_DISPATCH }}
         run: |
           set -o pipefail
           T="$(printf '%s' "$CF" | tr -d '[:space:]')"; H="Authorization: Bearer $T"
@@ -56,6 +57,14 @@ jobs:
           # Meta token as an encrypted secret (from GitHub's METATOKEN2; never printed)
           jq -n --arg v "$(printf '%s' "$META" | tr -d '[:space:]')" '{name:"IG_TOKEN",text:$v,type:"secret_text"}' > /tmp/s.json
           R=$(curl -s -X PUT -H "$H" -H 'Content-Type: application/json' --data-binary @/tmp/s.json "$API/accounts/$A/workers/scripts/$NAME/secrets"); rm -f /tmp/s.json; ok "$R" "set token"
+
+          # GitHub key that lets the timer start the daily GitHub jobs (secret GH_DISPATCH; never printed)
+          if [ -n "$GHK" ]; then
+            jq -n --arg v "$(printf '%s' "$GHK" | tr -d '[:space:]')" '{name:"GH_DISPATCH",text:$v,type:"secret_text"}' > /tmp/s.json
+            R=$(curl -s -X PUT -H "$H" -H 'Content-Type: application/json' --data-binary @/tmp/s.json "$API/accounts/$A/workers/scripts/$NAME/secrets"); rm -f /tmp/s.json; ok "$R" "set GitHub key"
+          else
+            echo "::warning::secret GH_DISPATCH not set yet: daily GitHub jobs won't be started by the timer"
+          fi
 
           # timer: every 10 minutes (the code itself only posts 8 AM–10 PM PT, 50–75 min apart)
           R=$(curl -s -X PUT -H "$H" -H 'Content-Type: application/json' -d '[{"cron":"*/10 * * * *"}]' "$API/accounts/$A/workers/scripts/$NAME/schedules"); ok "$R" "set timer"

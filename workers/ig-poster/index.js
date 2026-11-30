@@ -21,6 +21,19 @@ const MEDIA = "https://tf-media.pages.dev";   // Reels + SOLD cards (scripts/mak
 const TAGSETS = [["#santacruzvintage", "#bayareavintage"], ["#vintagefinds", "#thriftfinds"], ["#vintageshop", "#resellercommunity"]];
 const REPOST_EVERY = 6;                       // every 6th post slot is a winner repost, when there are any
 
+// Daily GitHub jobs, started by this timer (GitHub's own schedule skipped almost every run:
+// 4 timed runs in 2 days across all jobs, 2026-11-28..30). Pacific time; each fires once a day
+// between its time and 7 AM. Skips a job that already ran since its time today (GitHub's own
+// schedule or a manual run), so the two never double up. Needs Worker secret GH_DISPATCH
+// (fine-grained token, this repo only, Actions: write), set by ig-worker-deploy.yml.
+const REPO = "organicjason/thrifty-flippaz-site";
+const KICKS = [
+  { wf: "ebay-nightly.yml", h: 1, m: 17 },
+  { wf: "media.yml", h: 4, m: 47 },
+  { wf: "ig-stats.yml", h: 5, m: 13 },
+  { wf: "indexnow.yml", h: 6, m: 23 },
+];
+
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const rand = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
 
@@ -45,6 +58,48 @@ function pacific(ts) {
     timeZone: "America/Los_Angeles", hour: "numeric", hourCycle: "h23", weekday: "short",
   }).formatToParts(d).map((p) => [p.type, p.value]));
   return { hour: Number(parts.hour), weekday: parts.weekday };
+}
+
+function pacificClock(ts) {
+  const parts = Object.fromEntries(new Intl.DateTimeFormat("en-CA", {
+    timeZone: "America/Los_Angeles", year: "numeric", month: "2-digit", day: "2-digit",
+    hour: "numeric", minute: "numeric", hourCycle: "h23",
+  }).formatToParts(new Date(ts * 1000)).map((p) => [p.type, p.value]));
+  return { day: `${parts.year}-${parts.month}-${parts.day}`, min: Number(parts.hour) * 60 + Number(parts.minute) };
+}
+
+// Start each due GitHub job once a day. Result per job is kept in KV "kicks" and shown on /status.
+async function kicks(env) {
+  const now = Math.floor(Date.now() / 1000);
+  const { day, min } = pacificClock(now);
+  if (min >= START_HOUR * 60) return;   // only before posting hours: keeps posting runs under the request cap
+  const due = KICKS.filter((k) => min >= k.h * 60 + k.m);
+  if (!due.length) return;
+  const state = JSON.parse((await env.STATE.get("kicks")) || "{}");
+  const todo = due.filter((k) => !(state[k.wf] && state[k.wf].day === day));
+  if (!todo.length) return;
+  const gh = { ...UA, Accept: "application/vnd.github+json", "X-GitHub-Api-Version": "2022-11-28" };
+  for (const k of todo) {
+    const at = new Date(now * 1000).toISOString();
+    if (!env.GH_DISPATCH) { state[k.wf] = { day, at, result: "no GitHub key yet (secret GH_DISPATCH)" }; continue; }
+    const h = { ...gh, Authorization: `Bearer ${env.GH_DISPATCH}` };
+    const since = new Date((now - (min - (k.h * 60 + k.m)) * 60) * 1000).toISOString();
+    let result;
+    try {
+      const r = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${k.wf}/runs?per_page=1&created=%3E%3D${since}`, { headers: h });
+      const j = await r.json().catch(() => ({}));
+      if (r.ok && j.total_count > 0) result = `already ran: ${j.workflow_runs[0].html_url}`;
+      else {
+        const d = await fetch(`https://api.github.com/repos/${REPO}/actions/workflows/${k.wf}/dispatches`,
+          { method: "POST", headers: { ...h, "Content-Type": "application/json" }, body: JSON.stringify({ ref: "main" }) });
+        const dj = await d.json().catch(() => ({}));
+        result = d.ok ? `started${dj.html_url ? ": " + dj.html_url : ""}` : `failed ${d.status}: ${String(dj.message || "").slice(0, 120)}`;
+      }
+    } catch (e) { result = `failed: ${String(e).slice(0, 120)}`; }
+    // a failed start is retried on the next timer tick (up to 7 AM); started/skipped counts as done today
+    state[k.wf] = { day: result.startsWith("failed") ? null : day, at, result };
+  }
+  await env.STATE.put("kicks", JSON.stringify(state));
 }
 
 // 12-hour blocks starting 7 AM Pacific; the pace flips each block and the pattern shifts daily.
@@ -309,6 +364,7 @@ export default {
   // Await the run directly: scheduled() may run up to 15 min, but ctx.waitUntil() work is cut
   // off after ~30 s (Cloudflare docs), which killed every post during its random-minute wait.
   async scheduled(event, env, ctx) {
+    await kicks(env).catch((e) => console.log(`kicks error: ${e}`));
     const log = await run(env);
     console.log(log.join(" | "));
   },
@@ -329,7 +385,9 @@ export default {
         pace_now: pace(Math.floor(Date.now() / 1000)), meta });
     }
     if (url.pathname === "/status") {
-      return new Response((await env.STATE.get("meta")) || "{}", { headers: { "Content-Type": "application/json" } });
+      const meta = JSON.parse((await env.STATE.get("meta")) || "{}");
+      const k = JSON.parse((await env.STATE.get("kicks")) || "{}");
+      return Response.json({ ...meta, kicks: k, github_key: !!env.GH_DISPATCH });
     }
     return new Response("Thrifty Flippaz poster. /posted.json, /status\n");
   },

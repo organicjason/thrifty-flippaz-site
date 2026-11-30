@@ -4,7 +4,8 @@ name: Post media (Reels + Just-sold cards)
 # which the Cloudflare poster reads. ~5 GitHub minutes a night.
 on:
   schedule:
-    - cron: '47 12 * * *'   # 4:47 AM Pacific, before posting starts
+    - cron: '47 12 * * *'   # 4:47 AM Pacific, before posting starts (backup; the Cloudflare poster's timer starts it)
+  workflow_dispatch:
   push:
     branches: [production/cloudflare, 'media-run/**']
     paths: ['scripts/make_media.py', '.github/workflows/media.yml', 'data/media-approved.json', 'reels/src/**']
