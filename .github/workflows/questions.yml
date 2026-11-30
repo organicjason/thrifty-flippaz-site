@@ -1,0 +1,28 @@
+name: Search questions (autocomplete)
+on:
+  push:
+    branches: ['research/**']
+    paths: ['data/questions/seeds.txt', 'scripts/search_questions.py', '.github/workflows/questions.yml']
+  schedule:
+    - cron: '23 11 * * 1'   # Mondays 3:23 AM Pacific
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: '3.12' }
+      - run: python3 scripts/search_questions.py
+      - name: Save to the research-data branch
+        run: |
+          git config user.name "tf-bot"; git config user.email "tf-bot@users.noreply.github.com"
+          cp data/questions/questions.csv data/questions/questions.md /tmp/
+          git reset -q --hard && git clean -fdq data/
+          if git fetch origin research-data; then git checkout -B research-data FETCH_HEAD; else git checkout --orphan research-data && git rm -rfq .; fi
+          mkdir -p data/questions && cp /tmp/questions.csv /tmp/questions.md data/questions/
+          git add data/questions && (git diff --cached --quiet || git commit -qm "Search questions $(date -u +%F)") && git push origin research-data
+          head -c 60000 data/questions/questions.md >> "$GITHUB_STEP_SUMMARY"
