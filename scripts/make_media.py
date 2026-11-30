@@ -86,6 +86,24 @@ def smart_crop(img_bytes):
 
 
 _tracks = None
+def loud(data, path):
+    """Write the track loudness-normalized to -14 LUFS so it plays at normal social-video volume."""
+    raw = path + ".raw"
+    open(raw, "wb").write(data)
+    r = subprocess.run(["ffmpeg", "-loglevel", "error", "-y", "-i", raw, "-t", "40", "-af",
+                        "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "44100", "-ac", "2", path])
+    os.remove(raw)
+    if r.returncode:
+        open(path, "wb").write(data)
+
+
+def audio_level(path):
+    """Mean/max volume of a rendered video, or None if it has no audio."""
+    r = subprocess.run(["ffmpeg", "-i", path, "-af", "volumedetect", "-f", "null", "-"], capture_output=True, text=True)
+    m = re.search(r"mean_volume: (-?[\d.]+) dB", r.stderr); x = re.search(r"max_volume: (-?[\d.]+) dB", r.stderr)
+    return (float(m.group(1)), float(x.group(1))) if m and x else None
+
+
 def music():
     """A CC0 (no credit needed, commercial OK) music track from Openverse; None if unavailable."""
     global _tracks
@@ -139,7 +157,7 @@ def remotion_reel(item, path):
              if c and not GENERIC.match(c.replace(" condition", ""))]
     track, data = music()
     if data:
-        open(f"{job}/music.mp3", "wb").write(data)
+        loud(data, f"{job}/music.mp3")
     props = {"title": r.get("title") or item["caption"].split(" — ")[0], "detail": r.get("detail"),
              "price": item["price"], "chips": chips[:4], "photos": photos, "music": "job/music.mp3" if data else None}
     json.dump(props, open(f"{job}/props.json", "w"))
@@ -147,7 +165,11 @@ def remotion_reel(item, path):
     cmd = ["npx", "remotion", "render", "src/index.jsx", "Reel", os.path.abspath(path),
            f"--props={job}/props.json", "--log=error", "--concurrency=2"] + ([f"--browser-executable={chrome}"] if chrome else [])
     ok = subprocess.run(cmd, cwd=REELS, stdout=subprocess.DEVNULL).returncode == 0
-    return {"music": track} if ok else None
+    if not ok:
+        return None
+    lvl = audio_level(path)
+    print(f"audio check {item['id']}: {lvl}")
+    return {"music": track, "audio_db": lvl}
 
 
 def sold_video(sale, path):
@@ -158,12 +180,15 @@ def sold_video(sale, path):
         return False
     track, data = music()
     if data:
-        open(f"{job}/music.mp3", "wb").write(data)
+        loud(data, f"{job}/music.mp3")
     json.dump({"title": sale["title"], "photo": "job/sold.jpg", "music": "job/music.mp3" if data else None}, open(f"{job}/props.json", "w"))
     chrome = shutil.which("google-chrome") or shutil.which("chromium")
     cmd = ["npx", "remotion", "render", "src/index.jsx", "Sold", os.path.abspath(path), f"--props={job}/props.json",
            "--log=error", "--concurrency=2"] + ([f"--browser-executable={chrome}"] if chrome else [])
-    return subprocess.run(cmd, cwd=REELS, stdout=subprocess.DEVNULL).returncode == 0
+    ok = subprocess.run(cmd, cwd=REELS, stdout=subprocess.DEVNULL).returncode == 0
+    if ok:
+        print(f"audio check sold {sale['slug']}: {audio_level(path)}")
+    return ok
 
 
 def reel(item, path):
@@ -236,7 +261,10 @@ def main():
             entry["video"] = f"{MEDIA}/sold/{s['slug']}.mp4"
         manifest["sold"].append(entry)
     try:
-        approved = json.load(open("data/media-approved.json")).get("approved", [])
+        ap = json.load(open("data/media-approved.json"))
+        approved = ap.get("approved", [])
+        if ap.get("auto_approve"):      # Jay approved the template: everything it makes is approved
+            approved = sorted(set(approved) | set(manifest["reels"]) | {"sold:" + x["slug"] for x in manifest["sold"]})
     except Exception:
         approved = []
     manifest["approved"] = approved
