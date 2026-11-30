@@ -25,7 +25,7 @@ States: **LIVE** runs on its own · **SCRIPT** works, run on demand · **PARTIAL
 | Description cleanup (AI) | nightly | `deepseek_rewrite.py` (DeepSeek, review queue) | GitHub | 20/night | LIVE | apply approved rewrites automatically |
 | Instagram + Facebook Page posts | hourly 8:41a–9:41p, random minute | `ig-nightly.yml` → `ig_publish.py` | GitHub | 1/run (~14/day) | LIVE | stories (cards) |
 | Search engine submit | after deploy + daily | `indexnow.yml` → `indexnow.py` | GitHub | — | LIVE | — |
-| Product feed (Meta/Google) | every deploy | `/feeds/catalog.xml` | site | — | LIVE | connect Merchant Center / IG Shop |
+| Product feed (Meta/Google) | every deploy; Google fetches daily | `/feeds/catalog.xml` (per-item `g:shipping` from each item's saved price) | site | — | LIVE | Merchant Center connected 2026-11-29 (lower 48, USPS Ground Advantage, $8 backup rate, 30-day returns, policy `/shipping-returns`); IG Shop still to connect; exact per-ZIP rates need eBay weights |
 | IG post queue + story cards | every deploy | `/feeds/instagram.json`, `/card/<slug>/` | site | — | LIVE | — |
 | Captions + hashtags | every deploy | `src/lib/social.ts` (5 tags, keyword first line) | site | — | LIVE | — |
 | Marketplace upload file | on demand | `marketplace_export.py` → xlsx (50/file), filters restricted imagery | anywhere | — | SCRIPT | — |
