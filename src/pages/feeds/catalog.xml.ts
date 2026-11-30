@@ -28,6 +28,7 @@ ${items.map((p) => {
 <g:availability>${sold ? 'out of stock' : 'in stock'}</g:availability>
 <g:condition>${googleCondition(p)}</g:condition>
 <g:price>${d.price.toFixed(2)} USD</g:price>
+${typeof d.shipping === 'number' ? `<g:shipping><g:country>US</g:country><g:service>USPS</g:service><g:price>${d.shipping.toFixed(2)} USD</g:price></g:shipping>` : ''}
 ${d.maker && !/unknown|unbranded|unmarked|not stated/i.test(d.maker) ? `<g:brand>${esc(d.maker.slice(0, 100))}</g:brand>` : '<g:identifier_exists>no</g:identifier_exists>'}
 <g:google_product_category>${esc(GCAT[d.category] ?? 'Arts & Entertainment')}</g:google_product_category>
 <g:product_type>${esc(d.category)}</g:product_type>
