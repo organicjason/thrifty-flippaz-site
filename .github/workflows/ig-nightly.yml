@@ -4,7 +4,7 @@ on:
     - cron: '*/20 0-5,16-23 * * *'   # wakes every 20 min, 8 AM–10 PM Pacific; posts only if 50+ min since last post (~1/hour, random minute)
   workflow_dispatch:
   push:
-    branches: ['ig-test/**']   # test runs are always dry
+    branches: ['ig-test/**', 'ig-live/**']   # ig-test/** = dry run; ig-live/** = real post (same gap rule), for test pushes
 permissions:
   contents: write
 concurrency: ig-nightly
@@ -22,14 +22,14 @@ jobs:
       - name: Build tonight's posts (live; pause with repo variable IG_PUBLISH=0)
         env:
           IG_TOKEN: ${{ secrets.METATOKEN2 }}
-          IG_PUBLISH: ${{ github.event_name == 'push' && '0' || vars.IG_PUBLISH || '1' }}   # LIVE since 2026-11-29 (Jay: "just start posting"); set repo variable IG_PUBLISH=0 to pause
+          IG_PUBLISH: ${{ (github.event_name == 'push' && !startsWith(github.ref_name, 'ig-live/')) && '0' || vars.IG_PUBLISH || '1' }}   # LIVE since 2026-11-29 (Jay: "just start posting"); set repo variable IG_PUBLISH=0 to pause
           IG_PER_RUN: ${{ vars.IG_PER_RUN || '1' }}
         run: |
           # random 0-15 min delay so posts never land on a fixed schedule (anti-bot pacing)
           [ "${{ github.event_name }}" = schedule ] && sleep $((RANDOM % 900))
           python3 scripts/ig_publish.py
       - name: Save the posted list to the ig-data branch
-        if: github.event_name != 'push'
+        if: github.event_name != 'push' || startsWith(github.ref_name, 'ig-live/')
         run: |
           git config user.name "tf-bot"; git config user.email "tf-bot@users.noreply.github.com"
           cp data/ig/posted.json /tmp/; cp data/ig/plan.md /tmp/ 2>/dev/null || true
