@@ -30,6 +30,12 @@ Newer words from Jay win over this list; record them here the same day.
    password/code and pastes every token himself.
 9. Unchanged and still binding: one live branch, automatic publishing when checks pass,
    no invented prices/comps/facts, real sold comps, no filler or hedging text.
+10. **Flag, don't invent (Jay, 2026-11-29).** When identifying or grading items (photos,
+    listings, sorting), state only what a photo, tag or listing actually shows. Anything
+    uncertain (possible damage, unsure match, unreadable tag) goes on a **flag list** as a
+    question for Jay, never into condition notes, titles or descriptions as fact. Flags never
+    block work: keep sorting, posting and listing everything else; just leave the flagged
+    detail out until Jay confirms. Example: a molded sole edge is not "crumbling".
 
 ### Older directions this replaces
 - Issue #3 "preview, then one release after Jason signs off" → replaced by automatic
