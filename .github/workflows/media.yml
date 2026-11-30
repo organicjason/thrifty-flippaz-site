@@ -7,22 +7,26 @@ on:
     - cron: '47 12 * * *'   # 4:47 AM Pacific, before posting starts
   push:
     branches: [production/cloudflare, 'media-run/**']
-    paths: ['scripts/make_media.py', '.github/workflows/media.yml', 'data/media-approved.json']
+    paths: ['scripts/make_media.py', '.github/workflows/media.yml', 'data/media-approved.json', 'reels/src/**']
 permissions:
   contents: read
 concurrency: media
 jobs:
   build:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 45
     env:
       CLOUDFLARE_ACCOUNT_ID: a55044847801a4b899ac92ef999a9364
     steps:
       - uses: actions/checkout@v4
-      - name: Render
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Render (Remotion Reels + SOLD cards)
         run: |
           sudo apt-get update -qq >/dev/null && sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-dejavu-core >/dev/null
-          pip install -q pillow
+          pip install -q pillow smartcrop
+          (cd reels && npm install --no-audit --no-fund --silent)
           python3 scripts/make_media.py
       - name: Host on Cloudflare Pages (tf-media)
         env:
