@@ -18,7 +18,7 @@ image: "/assets/teissedre-storyteller-figurines-front.jpg"
 ---
 A lot of 3 Teissedre storyteller figurines — signed Southwestern pottery from 1991 and 1993.
 
-Storytellers, the figures with the children gathered around, made by hand and signed by the maker. Three figures, two years, one maker — a small signed group, sold together. The signature is on the pieces themselves, and the 1991 and 1993 dates are part of the listing: two years of one maker's storytellers, kept together as a lot.
+Storytellers, the figures with the children gathered around, made by hand and signed by the maker. Three figures, two years, one maker — a small signed group, sold together. The signature is on the pieces themselves, and they're dated 1991 and 1993: two years of one maker's storytellers, kept together as a lot.
 
 ## Condition
 

@@ -22,8 +22,6 @@ Available
 
 $25
 
-Price matches the live Facebook Marketplace listing
-
 [Buy on Marketplace →](https://www.facebook.com/marketplace/item/1965684157740110)
 
 - **Maker / Brand:** Rival Mfg. Co. — Kansas City, MO, U.S.A.
@@ -32,7 +30,7 @@ Price matches the live Facebook Marketplace listing
 - **Condition & Testing:** Used – Fair, honest wear · Untested with ice
 - **Sold-Comp Range:** ~$15–$40 sold — not asking prices
 - **Included Items:** Crank, handle, hinged lid, crushing mechanism
-- **Model Number:** Not stated in the listing — stamped on the base
+- **Model Number:** Stamped on the base — ask us
 - **Price:** $25 — this one, in Santa Cruz
 
 Free local pickup — People’s Coffee, 17th & Brommer, Santa Cruz
@@ -80,20 +78,16 @@ Comparable Vogue countertop crushers — the 455 and its siblings — cluster at
 
 05 — This one, specifically
 
-## This one, specifically — the honest listing read
+## This one, specifically
 
-Everything in this section comes straight from the live listing — “Vintage Ice-O-Mat Ice Crusher – Red & Chrome,” Facebook Marketplace listing 1965684157740110, Santa Cruz, listed 13 Oct 2026, checked 20 Nov 2026 and still Available:
+Ours is in Santa Cruz and still available:
 
 * **What it is:** an original vintage hand-crank Ice-O-Mat ice crusher with the classic chrome housing and red metal base — the 1950s Vogue form described above.
-* **Condition:** Used – Fair, in the listing's own grading.
+* **Condition:** used, fair.
 * **What's included:** complete — original crank, handle, hinged lid, and internal crushing mechanism all present.
 * **What's wrong:** authentic vintage wear, including paint loss and scratches. It's a used 1950s kitchen machine and it looks like one — no attempt has been made to dress that up.
 * **Tested or untested:** **untested with ice.** Said plainly, because it's the thing a buyer most needs to know: the parts are all there, and it has not been run with ice to prove the crush.
-* **Model number:** not stated in the listing. It's stamped on the base — ask, and it can be read off and confirmed before you come out.
-
-**One pricing note, in the open**
-
-The listing's *title* still shows $45 — that's stale text. The listing's price field and its description both say **$25**, and $25 is the price. This page shows $25 because $25 is what's being asked.
+* **Model number:** stamped on the base. Ask and we'll read it off for you before you come out.
 
 06 — For sale
 
@@ -149,7 +143,7 @@ No — the Vogue countertop crushers are hand-crank machines. Ice goes in under 
 
 ### Does this one actually work?
 
-Honest answer: it's complete — crank, handle, lid, and crushing mechanism all present — and it is **untested with ice**, exactly as the listing says. It's priced at $25, inside the $15–$40 sold range, with that unknown left in rather than polished over.
+Honest answer: it's complete — crank, handle, lid, and crushing mechanism all present — and it is **untested with ice**. It's priced at $25, inside the $15–$40 sold range, with that unknown left in rather than polished over.
 
 ### How old is it, exactly?
 

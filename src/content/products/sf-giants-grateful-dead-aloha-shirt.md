@@ -10,7 +10,7 @@ shipping: 9.41
 maker: "Unbranded"
 era: "2025"
 keyMarks: "SF Giants x Grateful Dead Sixty Years So Far 2025; aloha button-up shirt; size L; short sleeve; polyester; multicolor"
-condition: "Condition not specified on the listing"
+condition: "Shown in the photos"
 soldCompRange: ""
 included: "The shirt"
 listingUrl: "https://www.ebay.com/itm/257824103500"
@@ -22,4 +22,4 @@ The 2025 anniversary is the occasion — sixty years of the Dead, marked with th
 
 ## Condition
 
-The listing doesn't specify a condition, so we won't guess at one — what you see in the listing photo is what you get.
+The photos show this exact shirt, wear and all. Text us for close-ups of anything you want a better look at.

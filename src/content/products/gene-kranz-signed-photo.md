@@ -23,4 +23,4 @@ Mission Control is where Kranz's name belongs, and a signed photo of the flight 
 
 ## Condition
 
-Used. The listing gives no damage notes beyond honest wear. What you see is what ships.
+Used, with honest wear. What you see is what ships.

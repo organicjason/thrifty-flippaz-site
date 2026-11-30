@@ -11,7 +11,7 @@ shipping: 7.85
 maker: "Jane Wyatt"
 era: "Vintage"
 keyMarks: "Signed by Jane Wyatt; black-and-white photo; Father Knows Best and Star Trek; in protective sleeve; original"
-condition: "Not specified"
+condition: "Shown in the photos"
 soldCompRange: ""
 included: "The signed photo as pictured"
 listingUrl: "https://www.ebay.com/itm/257807226393"
@@ -23,4 +23,4 @@ Two roles, two audiences — the television mother of the fifties and the Vulcan
 
 ## Condition
 
-The listing doesn't state a condition — judge it from the photos. What you see is what ships.
+The photos show this exact piece, wear and all. Text us for close-ups of anything you want a better look at.

@@ -23,4 +23,4 @@ Seventy-three pieces of the same district, same years: a real lot for a paper co
 
 ## Condition
 
-Used. The listing gives no damage notes beyond honest wear. What you see is what ships.
+Used, with honest wear. What you see is what ships.

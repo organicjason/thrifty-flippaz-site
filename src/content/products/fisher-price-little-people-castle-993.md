@@ -23,4 +23,4 @@ The Little People that lived in every toy box of the era. Five figures, one lot 
 
 ## Condition
 
-Used, as a vintage toy lot. The listing gives no damage notes beyond honest wear. What you see is what ships.
+Used, as a vintage toy lot. Honest wear for its age. What you see is what ships.

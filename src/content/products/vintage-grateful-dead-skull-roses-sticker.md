@@ -18,7 +18,7 @@ image: "/assets/vintage-grateful-dead-skull-roses-sticker.jpg"
 ---
 A Grateful Dead skull roses sticker — round and white, 6 inches, with red roses, yellow sunflowers, and green leaves ringed around a skull, from Grateful Dead Merchandising. New old stock, still on its original backing, never stuck to anything.
 
-The skull ringed with flowers is one of the Dead's most-loved images — the roses and sunflowers soften the skull without hiding it. One has already sold from this listing, and the ones left are the same new old stock on the same original backing.
+The skull ringed with flowers is one of the Dead's most-loved images — the roses and sunflowers soften the skull without hiding it. One has already sold, and the ones left are the same new old stock on the same original backing.
 
 ## Condition
 

@@ -22,4 +22,4 @@ Two medallions, one pair, from the 1994 season championship. Super Slammers, gol
 
 ## Condition
 
-Circulated, ungraded, and uncertified. The listing doesn't specify condition beyond that, so what you see in the photo is what ships.
+Circulated, ungraded and uncertified. The photos show the exact coin you'll get.

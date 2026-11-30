@@ -18,7 +18,7 @@ image: "/assets/elizabeth-taylor-passion-perfume-front.jpg"
 ---
 Elizabeth Taylor Passion eau de toilette spray, women's, 2.5 fl oz, boxed — new with box.
 
-Passion is one of Elizabeth Taylor's classic fragrances, and this is the full-size spray in its box, unopened. The 2.5 fl oz size is the full-size bottle, not a mini or a sample. A boxed, new bottle at a modest price — the kind of listing that suits a wearer, not a collector.
+Passion is one of Elizabeth Taylor's classic fragrances, and this is the full-size spray in its box, unopened. The 2.5 fl oz size is the full-size bottle, not a mini or a sample. A boxed, new bottle at a modest price — one for a wearer, not a collector.
 
 ## Condition
 

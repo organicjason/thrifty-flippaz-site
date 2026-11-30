@@ -23,4 +23,4 @@ The 1984 team went 15–1 and won Super Bowl XIX, and this is the shirt from tha
 
 ## Condition
 
-Used, with honest wear and no damage notes beyond that in the listing. What you see in the photo is what ships.
+Used, with honest wear. What you see in the photo is what ships.

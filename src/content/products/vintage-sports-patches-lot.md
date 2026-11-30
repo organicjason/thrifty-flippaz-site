@@ -11,7 +11,7 @@ shipping: 7.85
 maker: "Assorted teams"
 era: "Vintage"
 keyMarks: "9 round fabric patches; LA Raiders, Houston Colts, Astros, Reds, Orioles; Chief with feathered headdress"
-condition: "Not specified"
+condition: "Shown in the photos"
 soldCompRange: ""
 included: "The 9 patches as pictured"
 listingUrl: "https://www.ebay.com/itm/257807213736"
@@ -23,4 +23,4 @@ The kind of lot that goes on a jacket, a bag, or a board, one patch at a time. N
 
 ## Condition
 
-The listing doesn't state a condition — judge it from the photos. Sold as a lot, as pictured.
+The photos show this exact piece, wear and all. Text us for close-ups of anything you want a better look at. Sold as a lot, as pictured.

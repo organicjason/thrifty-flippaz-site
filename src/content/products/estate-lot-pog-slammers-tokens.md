@@ -23,4 +23,4 @@ One lot, 175+ pieces, mixed composition, sold as-is. The POG slammers are the mi
 
 ## Condition
 
-Condition isn't specified in the listing beyond the lot being vintage and sold as-is. Sold as an estate lot, as pictured.
+Vintage, sold as-is; the photos show what's in the lot. Sold as an estate lot, as pictured.

@@ -22,4 +22,4 @@ The big Kenner Vader is the one collectors remember from the shelf — fourteen 
 
 ## Condition
 
-Used — previously used. The cloth cape is included; the lightsaber is not — that's disclosed in the listing title and it's the one thing to know before buying.
+Used — previously used. The cloth cape is included; the lightsaber is not — the one thing to know before buying.

@@ -23,4 +23,4 @@ The kind of piece that sits on a desk or a shelf and gets picked up every time s
 
 ## Condition
 
-Used, as a vintage carving. The listing gives no damage notes beyond honest wear. What you see is what ships.
+Used, as a vintage carving. Honest wear for its age. What you see is what ships.

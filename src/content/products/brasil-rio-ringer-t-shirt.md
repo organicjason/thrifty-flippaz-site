@@ -23,4 +23,4 @@ The embroidery is the detail: Rio de Janeiro stitched in, not printed on, over t
 
 ## Condition
 
-Pre-owned, good — gently used, with a few signs of wear, as the listing states. What you see in the photo is what ships.
+Pre-owned, good — gently used, with a few signs of wear. What you see in the photo is what ships.
