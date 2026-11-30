@@ -44,12 +44,38 @@ if (rules) jumpLinks.push({ href: `#${rules.id}`, label: 'Santa Cruz Rules' });
 const notDo = pick(/mistakes|not to do/i) ?? pick(/don't|avoid/i);
 if (notDo) jumpLinks.push({ href: `#${notDo.id}`, label: 'What Not to Do' });
 if (faq) jumpLinks.push({ href: '#faq', label: 'FAQ' });
+const url = `https://thriftyflippaz.com/guides/${guide.data.slug}/`;
+// Google: show who wrote it (byline) and where the page sits (breadcrumb). Article + BreadcrumbList are
+// still supported rich-result types; FAQ markup no longer shows in Search (2026), so none is added.
+const ld = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Article',
+      headline: guide.data.title,
+      description: desc,
+      mainEntityOfPage: url,
+      author: { '@type': 'Organization', name: 'Thrifty Flippaz', url: 'https://thriftyflippaz.com/' },
+      publisher: { '@type': 'Organization', name: 'Thrifty Flippaz', url: 'https://thriftyflippaz.com/' },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: 'https://thriftyflippaz.com/' },
+        { '@type': 'ListItem', position: 2, name: 'Guides', item: 'https://thriftyflippaz.com/guides/' },
+        { '@type': 'ListItem', position: 3, name: guide.data.title, item: url },
+      ],
+    },
+  ],
+};
 ---
 
 <BaseLayout title={guide.data.title} current="guides" description={desc}>
   <div class="wrap-narrow">
     <p><a href="/guides">← All Guides</a> · {guide.data.category}</p>
     <h1>{guide.data.title}</h1>
+    <p class="meta">By Thrifty Flippaz, vintage and antique buyers in Santa Cruz, CA</p>
+    <script type="application/ld+json" set:html={JSON.stringify(ld)} />
 
     <div class="snippet-box">
       <span class="label">In short</span>

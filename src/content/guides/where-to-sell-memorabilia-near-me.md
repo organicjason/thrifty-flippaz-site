@@ -1,0 +1,55 @@
+---
+title: "Where to sell memorabilia near me"
+slug: "where-to-sell-memorabilia-near-me"
+category: "Selling"
+snippet: "Sell memorabilia to the buyer who collects that exact subject: music and movie pieces to pop-culture collectors, political and advertising pieces to specialist dealers and auctions, and local history to regional collectors. Most of those buyers are online, so the best local move is a dealer or consigner who lists it nationally. Identification and authenticity decide the price more than age."
+jumpPills: false
+order: 105
+---
+## What counts as memorabilia, and who buys each kind?
+
+Memorabilia is anything kept because of who or what it's connected to. The buyer depends on the subject, so sort before you shop it around:
+
+* **Music:** concert posters, tour programs, backstage passes, fan-club items, promo material from record labels. Bought by collectors of that band, and by poster collectors.
+* **Movies and TV:** studio posters, lobby cards, press kits, promotional giveaways, toys tied to a release. Bought by collectors of that film or franchise.
+* **Political:** campaign buttons, posters, convention items. A specialist field with its own collectors.
+* **Advertising and brands:** store displays, signs, trays, promotional items from soda, beer, oil and tobacco companies.
+* **Local history:** Santa Cruz Boardwalk souvenirs, old county fair items, surf contest posters, local business giveaways. Usually worth most to people who live here or grew up here.
+
+Sports memorabilia is its own market. See [Where to sell sports collectibles near me](/guides/where-to-sell-sports-collectibles-near-me/).
+
+## How do I tell if my memorabilia is real or a reproduction?
+
+Reproductions are the biggest value killer in this category, especially for posters, signs and autographs. Before you price anything:
+
+1. **Look for printer and studio information.** Original movie posters and concert posters often carry printing credits, dates or numbers in the margins. Check them against a known original online.
+2. **Check the size.** Reproductions are often printed at standard poster sizes that don't match the original.
+3. **Look at the printing up close.** A modern dot pattern on what should be an old lithograph or screen print is a warning sign.
+4. **Be skeptical of autographs.** An unauthenticated signature sells as a maybe. Serious buyers want a recognised third-party authentication.
+5. **Write down provenance.** Where it came from, who owned it, a ticket stub or photo from the event. A believable story backed by paper helps.
+
+## What lowers the value?
+
+* Tape, pinholes, trimmed margins and tears on posters and paper.
+* Sun fading, water stains and smoke smell.
+* Signs that have been repainted or "restored" without saying so.
+* Mixed lots where a few strong pieces are buried in common souvenirs. Pull the good pieces out and sell them on their own.
+
+## Where can I sell memorabilia near Santa Cruz?
+
+* **Specialist dealers and auction houses** for high-end, authenticated pieces. They reach serious collectors but are selective.
+* **Local antique and collectible shops** buy at a price that leaves them room to resell. Quick, but you give up the margin.
+* **Marketplace and local listings** suit bulky or local-interest pieces, where a Santa Cruz buyer cares more than a national one.
+* **Thrifty Flippaz** buys collectibles outright or takes them on consignment and sells them online to national buyers. Consignment is 35% of the gross sale, eBay fees come out of proceeds, there's a 90-day selling window and a monthly itemised statement, and if it doesn't sell, it costs you nothing. Free pickup across Santa Cruz County can be arranged, or meet at 17th & Brommer (People's Coffee, Live Oak).
+
+## What should I photograph before asking anyone?
+
+* The whole piece, front and back.
+* Any printing, copyright or date lines.
+* Signatures, close up.
+* Damage, honestly.
+* Any paperwork or provenance.
+
+Text those photos to 707-560-3071 to find out whether it's something Thrifty Flippaz will buy or consign.
+
+Related: [Where to sell collectibles near me for cash](/guides/where-to-sell-collectibles-near-me-for-cash/) · [Is my item worth anything? Send a photo and find out](/guides/is-my-item-worth-anything-send-a-photo-and-find-out/) · [What are old porcelain signs worth?](/guides/what-are-old-porcelain-signs-worth/)
