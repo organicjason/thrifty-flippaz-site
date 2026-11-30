@@ -12,6 +12,7 @@ Output: data/ig/dedupe-report.md and .json (committed to ig-data by the workflow
 import json, os, re, sys, time, urllib.parse, urllib.request
 
 FB = "https://graph.facebook.com/v21.0"
+FB_DEL = "https://graph.facebook.com/v26.0"   # Meta's IG Media delete docs use v26.0
 TOK = os.environ["META"]
 DELETE = os.environ.get("DELETE") == "1"
 SINCE = "2026-11-20"   # posting started 2026-11-29; anything older is left alone
@@ -97,7 +98,7 @@ def main():
                    "kept": d["keep"].get("permalink") or d["keep"].get("permalink_url")}
             if DELETE:
                 tok = TOK if chan == "instagram" else ptok
-                r = call(f"{FB}/{item['id']}?" + urllib.parse.urlencode({"access_token": tok}), method="DELETE")
+                r = call(f"{FB_DEL}/{item['id']}?" + urllib.parse.urlencode({"access_token": tok}), method="DELETE")
                 row["deleted"] = bool(r.get("success")) and "error" not in r
                 if "error" in r:
                     row["error"] = r["error"].get("message", str(r["error"]))
