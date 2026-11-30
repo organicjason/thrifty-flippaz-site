@@ -1,5 +1,5 @@
 {
- "_note": "Jay approves generated media before it posts. Reel: item id. SOLD card: \"sold:<slug>\". Add ids here (Claude does it when Jay says which).",
+ "_note": "Jay approves generated media. auto_approve=true (Jay, 2026-11-29: 'auto approve and keep making them that way'): everything rendered from the approved templates posts; the review page stays up for spot checks. To stop, set auto_approve false.",
  "approved": [
   "polo-ralph-lauren-rugby-shirt-90s",
   "ironwood-bear-carving-fish",
@@ -13,6 +13,8 @@
  ],
  "log": [
   "2026-11-29 Jay approved first 6 Remotion Reels (\"those look good\")",
-  "2026-11-29 Jay approved SOLD motion stories S1-S3 (\"Looks good\")"
- ]
+  "2026-11-29 Jay approved SOLD motion stories S1-S3 (\"Looks good\")",
+  "2026-11-29 Jay switched on auto-approve for the Reel and SOLD templates"
+ ],
+ "auto_approve": true
 }

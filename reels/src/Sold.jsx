@@ -92,7 +92,7 @@ export const Sold = ({ title, photo, music }) => {
   const { durationInFrames } = useVideoConfig();
   return (
     <AbsoluteFill style={{ background: GREEN }}>
-      {music ? <Audio src={src(music)} volume={(f) => interpolate(f, [0, 8, durationInFrames - 15, durationInFrames], [0, 0.8, 0.8, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })} /> : null}
+      {music ? <Audio src={src(music)} volume={(f) => interpolate(f, [0, 8, durationInFrames - 15, durationInFrames], [0, 1, 1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })} /> : null}
       <Sequence durationInFrames={A}><StampScene photo={photo} title={title} /></Sequence>
       <Sequence from={A} durationInFrames={B}><PackScene /></Sequence>
       <Sequence from={A + B} durationInFrames={C}><EndScene /></Sequence>
