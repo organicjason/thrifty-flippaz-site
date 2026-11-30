@@ -17,6 +17,21 @@ jobs:
         run: |
           mkdir -p data/ig
           git fetch origin ig-data 2>/dev/null && git show FETCH_HEAD:data/ig/posted.json > data/ig/posted.json 2>/dev/null || echo '{}' > data/ig/posted.json
+      - name: Merge the post list from the Cloudflare poster (if live)
+        env:
+          CF: ${{ secrets.CLOUDFLARE }}
+        run: |
+          git show FETCH_HEAD:data/ig/worker.json > /tmp/worker.json 2>/dev/null || exit 0
+          KID=$(jq -r .kv /tmp/worker.json); T="$(printf '%s' "$CF" | tr -d '[:space:]')"
+          curl -sf -H "Authorization: Bearer $T" "https://api.cloudflare.com/client/v4/accounts/a55044847801a4b899ac92ef999a9364/storage/kv/namespaces/$KID/values/posted" > /tmp/kv.json || exit 0
+          python3 - <<'PY'
+          import json
+          p = json.load(open("data/ig/posted.json")); kv = json.load(open("/tmp/kv.json"))
+          for k, r in kv.items():
+              p[k] = {**p.get(k, {}), **r}   # Cloudflare record wins; stats snapshots (h24/h72) kept
+          json.dump(p, open("data/ig/posted.json", "w"), indent=1)
+          print(len(kv), "posts from Cloudflare merged")
+          PY
       - name: Pull stats and write the report
         env:
           IG_TOKEN: ${{ secrets.METATOKEN2 }}

@@ -1,0 +1,78 @@
+name: Deploy Cloudflare poster (Instagram + Facebook)
+# Puts workers/ig-poster on Cloudflare with a 10-minute timer, using secrets already in GitHub:
+# CLOUDFLARE (needs Account → Workers Scripts: Edit + Workers KV Storage: Edit) and METATOKEN2
+# (stored as an encrypted Worker secret, never printed). First deploy copies the posted list
+# from the ig-data branch so nothing reposts, then writes data/ig/worker.json on ig-data,
+# which tells the GitHub publisher to stand down.
+on:
+  push:
+    branches: [production/cloudflare, 'cf-deploy/**']   # cf-deploy/** = retry without code changes
+    paths: ['workers/ig-poster/**', '.github/workflows/ig-worker-deploy.yml']
+permissions:
+  contents: write
+concurrency: ig-worker-deploy
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      A: a55044847801a4b899ac92ef999a9364
+      NAME: tf-ig-poster
+      API: https://api.cloudflare.com/client/v4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy
+        env:
+          CF: ${{ secrets.CLOUDFLARE }}
+          META: ${{ secrets.METATOKEN2 }}
+        run: |
+          set -o pipefail
+          T="$(printf '%s' "$CF" | tr -d '[:space:]')"; H="Authorization: Bearer $T"
+          ok() { echo "$1" | jq -e '.success' >/dev/null || { echo "::error::$2: $(echo "$1" | jq -c '.errors')"; exit 1; }; }
+
+          # storage (KV) for the posted list
+          KID=$(curl -s -H "$H" "$API/accounts/$A/storage/kv/namespaces?per_page=100" | jq -r '.result[]? | select(.title=="tf-ig-state") | .id')
+          if [ -z "$KID" ]; then
+            R=$(curl -s -X POST -H "$H" -H 'Content-Type: application/json' -d '{"title":"tf-ig-state"}' "$API/accounts/$A/storage/kv/namespaces"); ok "$R" "create storage"
+            KID=$(echo "$R" | jq -r .result.id)
+          fi
+          echo "storage: $KID"
+
+          # first time only: copy the posted list from ig-data so nothing reposts
+          CODE=$(curl -s -o /dev/null -w '%{http_code}' -H "$H" "$API/accounts/$A/storage/kv/namespaces/$KID/values/posted")
+          if [ "$CODE" != 200 ]; then
+            git fetch -q origin ig-data && git show FETCH_HEAD:data/ig/posted.json > /tmp/posted.json || echo '{}' > /tmp/posted.json
+            R=$(curl -s -X PUT -H "$H" --data-binary @/tmp/posted.json "$API/accounts/$A/storage/kv/namespaces/$KID/values/posted"); ok "$R" "seed posted list"
+            echo "seeded $(jq 'length' /tmp/posted.json) posted items"
+          fi
+
+          # upload the code
+          jq -n --arg kid "$KID" '{main_module:"index.js",compatibility_date:"2025-01-01",
+            bindings:[{type:"kv_namespace",name:"STATE",namespace_id:$kid},{type:"plain_text",name:"SITE",text:"https://www.thriftyflippaz.com"}],
+            keep_bindings:["secret_text"]}' > /tmp/meta.json
+          R=$(curl -s -X PUT -H "$H" -F "metadata=@/tmp/meta.json;type=application/json" \
+               -F "index.js=@workers/ig-poster/index.js;type=application/javascript+module" \
+               "$API/accounts/$A/workers/scripts/$NAME"); ok "$R" "upload code"
+
+          # Meta token as an encrypted secret (from GitHub's METATOKEN2; never printed)
+          jq -n --arg v "$(printf '%s' "$META" | tr -d '[:space:]')" '{name:"IG_TOKEN",text:$v,type:"secret_text"}' > /tmp/s.json
+          R=$(curl -s -X PUT -H "$H" -H 'Content-Type: application/json' --data-binary @/tmp/s.json "$API/accounts/$A/workers/scripts/$NAME/secrets"); rm -f /tmp/s.json; ok "$R" "set token"
+
+          # timer: every 10 minutes (the code itself only posts 8 AM–10 PM PT, 50–75 min apart)
+          R=$(curl -s -X PUT -H "$H" -H 'Content-Type: application/json' -d '[{"cron":"*/10 * * * *"}]' "$API/accounts/$A/workers/scripts/$NAME/schedules"); ok "$R" "set timer"
+
+          # read-only status page on workers.dev (optional)
+          SUB=$(curl -s -H "$H" "$API/accounts/$A/workers/subdomain" | jq -r '.result.subdomain // empty')
+          URL=""
+          if [ -n "$SUB" ]; then
+            curl -s -X POST -H "$H" -H 'Content-Type: application/json' -d '{"enabled":true}' "$API/accounts/$A/workers/scripts/$NAME/subdomain" >/dev/null
+            URL="https://$NAME.$SUB.workers.dev"
+          fi
+          echo "live. status page: ${URL:-none}"
+          jq -n --arg kid "$KID" --arg url "$URL" --arg at "$(date -u +%FT%TZ)" '{kv:$kid,url:$url,live_since:$at}' > /tmp/worker.json
+
+      - name: Tell the GitHub publisher to stand down (ig-data/data/ig/worker.json)
+        run: |
+          git config user.name "tf-bot"; git config user.email "tf-bot@users.noreply.github.com"
+          git fetch -q origin ig-data && git checkout -q -f -B ig-data FETCH_HEAD
+          mkdir -p data/ig && cp /tmp/worker.json data/ig/worker.json
+          git add data/ig/worker.json && (git diff --cached --quiet || git commit -qm "Cloudflare poster live") && git push -q origin ig-data

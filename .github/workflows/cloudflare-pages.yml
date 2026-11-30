@@ -25,6 +25,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Pull eBay listing photos for the post feed
+        run: git fetch -q origin ebay-data && git show FETCH_HEAD:data/ebay/items.json > src/data/ebay-items.json || echo '{}' > src/data/ebay-items.json
       - run: npm run build
       - name: Check production output
         run: |
