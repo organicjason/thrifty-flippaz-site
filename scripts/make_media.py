@@ -125,8 +125,26 @@ def main():
             continue
         im.save(f"{OUT}/sold/{s['slug']}.jpg", quality=90)
         manifest["sold"].append({**{k: s[k] for k in ("slug", "title", "date")}, "url": f"{MEDIA}/sold/{s['slug']}.jpg"})
+    try:
+        approved = json.load(open("data/media-approved.json")).get("approved", [])
+    except Exception:
+        approved = []
+    manifest["approved"] = approved
     json.dump(manifest, open(f"{OUT}/manifest.json", "w"), indent=1)
-    open(f"{OUT}/index.html", "w").write("<!doctype html><title>tf-media</title>Thrifty Flippaz post media.\n")
+    # Review page: everything waiting for Jay's OK (nothing here posts until approved)
+    cards = []
+    for i, (rid, url) in enumerate(manifest["reels"].items(), 1):
+        ok = "APPROVED" if rid in approved else "waiting for review"
+        cards.append(f'<div class="c"><b>R{i}</b> · {rid}<br><small>{ok}</small><video src="{url}" controls playsinline preload="metadata"></video></div>')
+    for i, s in enumerate(manifest["sold"], 1):
+        ok = "APPROVED" if "sold:" + s["slug"] in approved else "waiting for review"
+        cards.append(f'<div class="c"><b>S{i}</b> · SOLD {s["slug"]}<br><small>{ok}</small><img src="{s["url"]}"></div>')
+    open(f"{OUT}/index.html", "w").write(
+        "<!doctype html><meta name=viewport content='width=device-width,initial-scale=1'><title>Review: Reels and SOLD cards</title>"
+        "<style>body{font:16px system-ui;margin:12px;background:#111;color:#eee}.c{margin:0 0 28px}video,img{width:100%;max-width:420px;"
+        "display:block;margin-top:6px;border-radius:8px}small{color:#f5be3c}</style>"
+        "<h2>Waiting for your OK</h2><p>Nothing here posts until you approve it. Tell Claude e.g. \"approve R1 R3 S2\" or \"approve all\".</p>"
+        + "".join(cards))
     print(f"reels: {len(manifest['reels'])}, sold cards: {len(manifest['sold'])}")
 
 
