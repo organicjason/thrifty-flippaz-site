@@ -16,6 +16,10 @@ const START_HOUR = 7, END_HOUR = 23;          // Pacific
 const PACES = { A: [30, 45], B: [20, 30] };   // minutes between posts
 const GAP_MIN = PACES.B[0];
 const MAX_PHOTOS = 8;                         // keeps one run under the free plan's 50 requests
+const MEDIA = "https://tf-media.pages.dev";   // Reels + SOLD cards (scripts/make_media.py)
+// Hashtag test: the two place tags rotate per post; stats rank the sets (tagset field).
+const TAGSETS = [["#santacruzvintage", "#bayareavintage"], ["#vintagefinds", "#thriftfinds"], ["#vintageshop", "#resellercommunity"]];
+const REPOST_EVERY = 6;                       // every 6th post slot is a winner repost, when there are any
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const rand = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
@@ -102,6 +106,32 @@ async function postInstagram(q, igId, tok, locId, log) {
   return [mid, link];
 }
 
+async function postReel(q, url, caption, igId, tok, locId, log) {
+  const p = { media_type: "REELS", video_url: url, caption, share_to_feed: "true", access_token: tok };
+  if (locId) p.location_id = locId;
+  let c = await call(`${FB}/${igId}/media`, p);
+  if (c.error && JSON.stringify(c.error).toLowerCase().includes("location")) { delete p.location_id; c = await call(`${FB}/${igId}/media`, p); }
+  if (!c.id) { log.push(`reel create failed: ${JSON.stringify(c.error).slice(0, 200)}`); return null; }
+  let st = null;
+  for (let i = 0; i < 20; i++) {           // video processing: up to ~5 min
+    await sleep(15000);
+    st = (await call(`${FB}/${c.id}?fields=status_code&access_token=${tok}`)).status_code;
+    if (["FINISHED", "ERROR", "EXPIRED"].includes(st)) break;
+  }
+  if (st !== "FINISHED") { log.push(`reel status ${st}`); return null; }
+  const r = await call(`${FB}/${igId}/media_publish`, { creation_id: c.id, access_token: tok });
+  if (!r.id) { log.push(`reel publish failed: ${JSON.stringify(r.error).slice(0, 200)}`); return null; }
+  return [r.id, (await call(`${FB}/${r.id}?fields=permalink&access_token=${tok}`)).permalink || ""];
+}
+
+async function stories(imageUrl, igId, tok, page, log) {
+  const c = await call(`${FB}/${igId}/media`, { image_url: imageUrl, media_type: "STORIES", access_token: tok });
+  const ig = c.id ? (await publish(c.id, igId, tok, log)) || "failed" : "failed";
+  const ph = await call(`${FB}/${page.id}/photos`, { url: imageUrl, published: "false", access_token: page.access_token });
+  const st = ph.id ? await call(`${FB}/${page.id}/photo_stories`, { photo_id: ph.id, access_token: page.access_token }) : ph;
+  return [ig, st.post_id || (st.success ? "ok" : "failed")];
+}
+
 const fbText = (cap) => cap.replace(/Shop it: (thriftyflippaz\.com\/\S+) \(link in bio\)/, "Shop it: https://$1");
 
 async function postFacebook(q, page) {
@@ -123,6 +153,25 @@ async function postFacebook(q, page) {
   return call(`${FB}/${page.id}/photos`, { url: q.image_url, message: fbText(q.caption), access_token: tok });
 }
 
+// "Just sold" Stories: one per waiting run, for verified sales in the last 14 days (cards from make_media.py).
+async function soldStory(env, meta, now) {
+  if (meta.last_sold_story && now - meta.last_sold_story < 20 * 60) return [];
+  const manifest = await call(`${MEDIA}/manifest.json`);
+  const doneSold = JSON.parse((await env.STATE.get("sold_done")) || "[]");
+  const s = (manifest.sold || []).find((x) => !doneSold.includes(x.slug));
+  if (!s) return [];
+  const tok = env.IG_TOKEN;
+  const acc = await call(`${FB}/me/accounts?fields=access_token,instagram_business_account&access_token=${tok}`);
+  const page = (acc.data || []).find((a) => a.instagram_business_account);
+  if (!page) return ["sold story: no page"];
+  const log = [];
+  const [ig, fb] = await stories(s.url, page.instagram_business_account.id, tok, page, log);
+  doneSold.push(s.slug);
+  await env.STATE.put("sold_done", JSON.stringify(doneSold.slice(-200)));
+  await env.STATE.put("meta", JSON.stringify({ ...meta, last_sold_story: now }));
+  return [`sold story ${s.slug}: instagram ${ig === "failed" ? "skipped" : "posted"}, facebook ${fb === "failed" ? "skipped" : "posted"}`, ...log];
+}
+
 async function run(env, force = false) {
   const log = [];
   const now = Math.floor(Date.now() / 1000);
@@ -131,10 +180,13 @@ async function run(env, force = false) {
 
   const posted = JSON.parse((await env.STATE.get("posted")) || "{}");
   const meta = JSON.parse((await env.STATE.get("meta")) || "{}");
-  const last = Math.max(0, ...Object.values(posted).map((r) => r.at || 0));
+  const last = Math.max(meta.last_post_at || 0, ...Object.values(posted).map((r) => r.at || 0));
   const gap = (meta.next_gap_min || GAP_MIN) * 60;
-  if (!force && now - last < gap) return [`waiting: last post ${Math.round((now - last) / 60)} min ago, gap ${gap / 60}`];
   if (meta.busy_until && meta.busy_until > now) return ["another run is posting"];
+  if (!force && now - last < gap) {
+    const w = [`waiting: last post ${Math.round((now - last) / 60)} min ago, gap ${gap / 60}`];
+    return w.concat(await soldStory(env, meta, now).catch((e) => [`sold story error: ${e}`]));
+  }
   await env.STATE.put("meta", JSON.stringify({ ...meta, busy_until: now + 600 }));
 
   try {
@@ -142,8 +194,18 @@ async function run(env, force = false) {
     const queue = await call(`${env.SITE}/feeds/instagram.json`);
     if (!Array.isArray(queue)) return ["could not read the post queue"];
     const done = (q) => { const r = posted[q.id] || {}; return !!r.media_id && !!r.fb_id; };
-    const q = queue.find((x) => !done(x));
+    const reposts = JSON.parse((await env.STATE.get("reposts")) || "[]");
+    const nPosts = Object.values(posted).filter((r) => r.media_id).length;
+    let q = queue.find((x) => !done(x));
+    let repost = false;
+    const rq = reposts.map((id) => queue.find((x) => x.id === id)).find(Boolean);   // still for sale
+    if (rq && (!q || nPosts % REPOST_EVERY === REPOST_EVERY - 1)) { q = rq; repost = true; }
     if (!q) return ["queue empty: everything is posted"];
+    // hashtag test: swap the place-tag pair
+    const tagset = (nPosts % TAGSETS.length);
+    const caption = (repost ? "Still available.\n" : "") + q.caption.replace(TAGSETS[0].join(" "), TAGSETS[tagset].join(" "));
+    const manifest = await call(`${MEDIA}/manifest.json`);
+    const reelUrl = !repost && manifest.reels && manifest.reels[q.id];
 
     const acc = await call(`${FB}/me/accounts?fields=name,access_token,instagram_business_account,location&access_token=${tok}`);
     const page = (acc.data || []).find((a) => a.instagram_business_account);
@@ -154,15 +216,34 @@ async function run(env, force = false) {
     // random minute: wait 0–9 min (wall-clock wait is free on Workers)
     if (!force) await sleep(rand(0, 540) * 1000);
 
+    if (repost) {
+      const rec = posted[q.id];
+      log.push(`repost: ${q.id}`);
+      const r = await postInstagram({ ...q, caption }, igId, tok, locId, log);
+      const f = await postFacebook({ ...q, caption }, page);
+      const at = Math.floor(Date.now() / 1000);
+      (rec.reposts = rec.reposts || []).push({ at, media_id: r && r[0], permalink: r && r[1], fb_id: f.post_id || f.id || null });
+      await env.STATE.put("reposts", JSON.stringify(reposts.filter((id) => id !== q.id)));
+      if (r) { rec.at_last_repost = at; log.push(`instagram: ${r[1]}`); }
+      await env.STATE.put("posted", JSON.stringify(posted));
+      const p = PACES[pace(at)];
+      await env.STATE.put("meta", JSON.stringify({ ...meta, next_gap_min: rand(p[0], p[1]), busy_until: 0, last_post_at: at, last_run: { at, log } }));
+      return log;
+    }
     const rec = posted[q.id] || {};
     log.push(`item: ${q.id} ($${q.price})`);
     if (!rec.media_id) {
-      const r = await postInstagram(q, igId, tok, locId, log);
+      let r = null, format = (q.images || []).length > 1 ? "carousel" : "photo";
+      if (reelUrl) {
+        r = await postReel(q, reelUrl, caption, igId, tok, locId, log);
+        if (r) { format = "reel"; log.push("format: reel"); }
+      }
+      if (!r) r = await postInstagram({ ...q, caption }, igId, tok, locId, log);
       if (r) {
         const at = Math.floor(Date.now() / 1000); const t = pacific(at);
         Object.assign(rec, { media_id: r[0], permalink: r[1], at, hour_pt: t.hour, weekday: t.weekday,
-          category: q.category, price: q.price, tags: (q.caption.match(/#\w+/g) || []), photos: (q.images || []).length,
-          pace: pace(at),
+          category: q.category, price: q.price, tags: (caption.match(/#\w+/g) || []), photos: (q.images || []).length,
+          pace: pace(at), format, tagset: TAGSETS[tagset].join(" "),
           via: "cloudflare" });
         log.push(`instagram: ${r[1]}`);
       }
@@ -173,7 +254,9 @@ async function run(env, force = false) {
       log.push(`instagram story: ${rec.story_id === "failed" ? "skipped" : "posted"}`);
     }
     if (!rec.fb_id) {
-      const r = await postFacebook(q, page);
+      const r = rec.format === "reel"
+        ? await call(`${FB}/${page.id}/videos`, { file_url: reelUrl, description: fbText(caption), access_token: page.access_token })
+        : await postFacebook({ ...q, caption }, page);
       if (r.post_id || r.id) { rec.fb_id = r.post_id || r.id; log.push(`facebook: https://www.facebook.com/${rec.fb_id}`); }
       else log.push(`facebook failed: ${JSON.stringify(r.error).slice(0, 200)}`);
     }
@@ -187,7 +270,7 @@ async function run(env, force = false) {
     await env.STATE.put("posted", JSON.stringify(posted));
     const lastLog = { at: now, log };
     const p = PACES[pace(Math.floor(Date.now() / 1000))];
-    await env.STATE.put("meta", JSON.stringify({ next_gap_min: rand(p[0], p[1]), busy_until: 0, last_run: lastLog }));
+    await env.STATE.put("meta", JSON.stringify({ ...meta, next_gap_min: rand(p[0], p[1]), busy_until: 0, last_run: lastLog }));
     return log;
   } catch (e) {
     await env.STATE.put("meta", JSON.stringify({ ...meta, busy_until: 0 }));

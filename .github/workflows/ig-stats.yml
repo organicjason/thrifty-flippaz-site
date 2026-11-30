@@ -36,6 +36,14 @@ jobs:
         env:
           IG_TOKEN: ${{ secrets.METATOKEN2 }}
         run: python3 scripts/ig_stats.py
+      - name: Hand repost winners to the Cloudflare poster
+        env:
+          CF: ${{ secrets.CLOUDFLARE }}
+        run: |
+          [ -f data/ig/reposts.json ] && [ -f /tmp/worker.json ] || exit 0
+          KID=$(jq -r .kv /tmp/worker.json); T="$(printf '%s' "$CF" | tr -d '[:space:]')"
+          curl -s -X PUT -H "Authorization: Bearer $T" --data-binary @data/ig/reposts.json \
+            "https://api.cloudflare.com/client/v4/accounts/a55044847801a4b899ac92ef999a9364/storage/kv/namespaces/$KID/values/reposts" | jq -c .success
       - name: Save to the ig-data branch
         run: |
           git config user.name "tf-bot"; git config user.email "tf-bot@users.noreply.github.com"
