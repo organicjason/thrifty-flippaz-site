@@ -305,10 +305,14 @@ async function run(env, force = false) {
   }
 }
 
+const PAUSED = true; // Jay 2026-11-30: stop all posts (feed posts and Stories)
+
 export default {
   // Await the run directly: scheduled() may run up to 15 min, but ctx.waitUntil() work is cut
   // off after ~30 s (Cloudflare docs), which killed every post during its random-minute wait.
   async scheduled(event, env, ctx) {
+    // PAUSED (Jay, 2026-11-30: "Stop all posts"). Nothing posts until this line is removed.
+    if (PAUSED) { console.log("paused by Jay 2026-11-30"); return; }
     const log = await run(env);
     console.log(log.join(" | "));
   },
