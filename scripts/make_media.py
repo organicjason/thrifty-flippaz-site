@@ -1,0 +1,134 @@
+"""Builds post media the Cloudflare poster uses, and hosts it at https://tf-media.pages.dev:
+
+  reels/<id>.mp4   9:16 slideshow Reel (eBay photos, slow zoom, title + price bar), for every
+                   other upcoming item, so Reels and carousels alternate (stats compare them)
+  sold/<slug>.jpg  9:16 "SOLD" Story card for each verified sale in the last 14 days
+  manifest.json    {"reels": {id: url}, "sold": [{slug, title, date, url}]}
+
+Stateless rolling window: each night it renders the next WINDOW unposted items again, so the
+Pages project only holds media for posts that haven't gone out yet. Only real data is drawn:
+title and price from the site feed, sale facts from /feeds/sold.json.
+"""
+import datetime, io, json, os, subprocess, sys, urllib.request
+
+from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
+
+SITE = "https://www.thriftyflippaz.com"
+POSTER = "https://tf-ig-poster.thriftyflippaz.workers.dev"
+MEDIA = "https://tf-media.pages.dev"
+OUT = "out"
+WINDOW = int(os.environ.get("REEL_WINDOW", "40"))   # upcoming items considered (~1 day of posts)
+W, H = 1080, 1920
+UA = {"User-Agent": "Mozilla/5.0 (compatible; tf-media/1.0; +https://www.thriftyflippaz.com)"}
+FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
+
+
+def get(url, raw=False):
+    b = urllib.request.urlopen(urllib.request.Request(url, headers=UA), timeout=60).read()
+    return b if raw else json.loads(b)
+
+
+def font(size):
+    try:
+        return ImageFont.truetype(FONT, size)
+    except Exception:
+        return ImageFont.load_default()
+
+
+def frame(img_bytes):
+    """Photo centered on a blurred fill of itself, 1080x1920."""
+    im = ImageOps.exif_transpose(Image.open(io.BytesIO(img_bytes))).convert("RGB")
+    bg = ImageOps.fit(im, (W, H)).filter(ImageFilter.GaussianBlur(40))
+    bg = Image.blend(bg, Image.new("RGB", (W, H), (20, 20, 20)), 0.35)
+    fg = ImageOps.contain(im, (W - 60, H - 520))
+    bg.paste(fg, ((W - fg.width) // 2, 260 + (H - 520 - fg.height) // 2))
+    return bg
+
+
+def wrap(d, text, f, width):
+    words, lines, cur = text.split(), [], ""
+    for w in words:
+        t = (cur + " " + w).strip()
+        if d.textlength(t, font=f) <= width:
+            cur = t
+        else:
+            lines.append(cur); cur = w
+    lines.append(cur)
+    return lines[:3]
+
+
+def bar(im, title, line2, banner=None):
+    d = ImageDraw.Draw(im)
+    if banner:
+        f = font(170)
+        d.rectangle([0, 40, W, 240], fill=(200, 30, 30))
+        d.text((W // 2, 140), banner, font=f, fill="white", anchor="mm")
+    d.rectangle([0, H - 300, W, H], fill=(15, 15, 15))
+    f1, f2 = font(46), font(40)
+    y = H - 270
+    for ln in wrap(d, title, f1, W - 80):
+        d.text((40, y), ln, font=f1, fill="white"); y += 58
+    d.text((40, H - 80), line2, font=f2, fill=(245, 190, 60))
+    return im
+
+
+def reel(item, path):
+    tmp = f"/tmp/reel_{item['id']}"
+    os.makedirs(tmp, exist_ok=True)
+    frames = []
+    for i, u in enumerate((item.get("images") or [])[:6]):
+        try:
+            im = frame(get(u, raw=True))
+        except Exception:
+            continue
+        title = item["caption"].split("\n")[0].split(" — for sale in Santa Cruz")[0]
+        im = bar(im, title, f"${item['price']:g}  ·  thriftyflippaz.com")
+        p = f"{tmp}/{i}.jpg"; im.save(p, quality=90); frames.append(p)
+    if len(frames) < 3:
+        return False
+    per = 1.7
+    inputs, filt = [], []
+    for i, p in enumerate(frames):
+        inputs += ["-loop", "1", "-t", str(per), "-i", p]
+        filt.append(f"[{i}:v]scale=1188:2112,zoompan=z='min(zoom+0.0009,1.1)':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
+                    f":d={int(per * 30)}:s={W}x{H}:fps=30,setsar=1[v{i}]")
+    filt.append("".join(f"[v{i}]" for i in range(len(frames))) + f"concat=n={len(frames)}:v=1:a=0,format=yuv420p[v]")
+    n = len(frames)
+    cmd = ["ffmpeg", "-y", "-loglevel", "error", *inputs, "-f", "lavfi", "-t", str(per * n), "-i",
+           "anullsrc=channel_layout=stereo:sample_rate=44100", "-filter_complex", ";".join(filt),
+           "-map", "[v]", "-map", f"{n}:a", "-c:v", "libx264", "-preset", "veryfast", "-crf", "23",
+           "-c:a", "aac", "-shortest", "-movflags", "+faststart", path]
+    return subprocess.run(cmd).returncode == 0
+
+
+def main():
+    os.makedirs(f"{OUT}/reels", exist_ok=True); os.makedirs(f"{OUT}/sold", exist_ok=True)
+    queue = get(f"{SITE}/feeds/instagram.json")
+    try:
+        posted = get(f"{POSTER}/posted.json")
+    except Exception:
+        posted = {}
+    upcoming = [q for q in queue if not (posted.get(q["id"], {}).get("media_id"))][:WINDOW]
+    manifest = {"built": datetime.datetime.utcnow().isoformat() + "Z", "reels": {}, "sold": []}
+    for i, q in enumerate(upcoming):
+        if i % 2 or len(q.get("images") or []) < 3:      # every other item -> Reel; others stay carousels
+            continue
+        if reel(q, f"{OUT}/reels/{q['id']}.mp4"):
+            manifest["reels"][q["id"]] = f"{MEDIA}/reels/{q['id']}.mp4"
+    cutoff = (datetime.date.today() - datetime.timedelta(days=14)).isoformat()
+    for s in get(f"{SITE}/feeds/sold.json"):
+        if s["date"] < cutoff:
+            continue
+        try:
+            im = bar(frame(get(s["image"], raw=True)), s["title"], "More finds: thriftyflippaz.com", banner="SOLD")
+        except Exception:
+            continue
+        im.save(f"{OUT}/sold/{s['slug']}.jpg", quality=90)
+        manifest["sold"].append({**{k: s[k] for k in ("slug", "title", "date")}, "url": f"{MEDIA}/sold/{s['slug']}.jpg"})
+    json.dump(manifest, open(f"{OUT}/manifest.json", "w"), indent=1)
+    open(f"{OUT}/index.html", "w").write("<!doctype html><title>tf-media</title>Thrifty Flippaz post media.\n")
+    print(f"reels: {len(manifest['reels'])}, sold cards: {len(manifest['sold'])}")
+
+
+if __name__ == "__main__":
+    main()
