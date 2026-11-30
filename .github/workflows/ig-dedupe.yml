@@ -1,0 +1,29 @@
+name: Remove duplicate IG/FB posts
+# Push to cleanup/dry-** = list duplicates only. Push to cleanup/delete-** = delete them (oldest copy kept).
+on:
+  push:
+    branches: ['cleanup/**']
+    paths: ['scripts/ig_dedupe.py', '.github/workflows/ig-dedupe.yml']
+permissions:
+  contents: write
+concurrency: ig-dedupe
+jobs:
+  dedupe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Find (and maybe delete) duplicates
+        env:
+          META: ${{ secrets.METATOKEN2 }}
+          DELETE: ${{ startsWith(github.ref_name, 'cleanup/delete-') && '1' || '0' }}
+        run: python3 scripts/ig_dedupe.py
+      - name: Save report to ig-data
+        run: |
+          git config user.name "tf-bot"; git config user.email "tf-bot@users.noreply.github.com"
+          cp data/ig/dedupe-report.md data/ig/dedupe-report.json /tmp/
+          git reset -q --hard && git clean -fdq data/
+          git fetch origin ig-data && git checkout -B ig-data FETCH_HEAD
+          mkdir -p data/ig && cp /tmp/dedupe-report.md /tmp/dedupe-report.json data/ig/
+          git add data/ig && (git diff --cached --quiet || git commit -qm "Duplicate-post report $(date -u +%F)") && git push origin ig-data
+          cat data/ig/dedupe-report.md >> "$GITHUB_STEP_SUMMARY"
