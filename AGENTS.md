@@ -4,6 +4,8 @@ The one rulebook for every agent (Claude, ChatGPT, Codex, anything else).
 These rules bind agents only. **Jay is never blocked by them**: he can change
 anything, anywhere, any time, and agents adapt to what he did.
 
+**PAUSED (Jay, 2026-11-30: "Stop all posts"):** Instagram and Facebook posting is off: `PAUSED = true` in `workers/ig-poster/index.js` and `IG_PUBLISH: '0'` in `ig-nightly.yml`. Do not resume any posting until Jay says so.
+
 ## 0. Jay's goals (2026-11-29) — these win over anything older
 
 **Jay, 2026-11-30: automation must out-work one person on a bad day. A nightly run
