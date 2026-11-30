@@ -2,13 +2,19 @@
 // OfferBox — the free quick-check offer, embedded mid-page and at the
 // bottom of guide pages. Contact details are canonical; do not change.
 import offer from '../data/offer.json';
+// `topic` pre-fills the text message so every lead says which page sent it (Jay, 2026-11-30).
+interface Props { topic?: string }
+const { topic } = Astro.props;
+const body = topic ? `Hi! I saw your page "${topic}" on thriftyflippaz.com. Here's a photo of what I have:` : '';
+// `?&body=` is the form both iPhone and Android Messages read.
+const sms = body ? `sms:+17075603071?&body=${encodeURIComponent(body)}` : 'sms:+17075603071';
 ---
 <section class="offer-box" aria-label="Free value check">
   <h2>Found one like this?</h2>
   {offer.cashOnSpot && <p><strong>{offer.cashLine}</strong></p>}
   <p>Text a photo of one item to 707-560-3071 for a free, no-obligation value check.</p>
   <div class="offer-actions">
-    <a class="btn" href="sms:+17075603071">Text a Photo</a>
+    <a class="btn" href={sms}>Text a Photo</a>
     <a class="btn btn-secondary" href="https://m.me/thewaytogetaholdofme">Messenger</a>
     <a class="btn btn-secondary" href="mailto:thriftyflippaz@gmail.com">Email</a>
   </div>
