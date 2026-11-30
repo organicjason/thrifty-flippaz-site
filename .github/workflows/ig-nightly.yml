@@ -24,7 +24,7 @@ jobs:
       - name: Build tonight's posts (live; pause with repo variable IG_PUBLISH=0)
         env:
           IG_TOKEN: ${{ secrets.METATOKEN2 }}
-          IG_PUBLISH: ${{ (github.event_name == 'push' && !startsWith(github.ref_name, 'ig-live/')) && '0' || vars.IG_PUBLISH || '1' }}   # LIVE since 2026-11-29 (Jay: "just start posting"); set repo variable IG_PUBLISH=0 to pause
+          IG_PUBLISH: '0'   # PAUSED by Jay 2026-11-30 ("stop all posts"). Was: vars.IG_PUBLISH. Restore only on Jay's word.
           IG_PER_RUN: ${{ vars.IG_PER_RUN || '1' }}
         run: |
           # no idle wait: waiting minutes are billed (private repo, 2,000 free min/month)
