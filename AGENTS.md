@@ -36,6 +36,11 @@ Newer words from Jay win over this list; record them here the same day.
     question for Jay, never into condition notes, titles or descriptions as fact. Flags never
     block work: keep sorting, posting and listing everything else; just leave the flagged
     detail out until Jay confirms. Example: a molded sole edge is not "crumbling".
+11. **Never guess (Jay, 2026-11-29).** Every link, button name, menu path, setup step and
+    fact you give Jay must be verified first: checked against a current official source,
+    or actually done/observed. A link must be tested for how it behaves on his device (his
+    iPhone opens Facebook links in the Business Suite app). If something can't be verified,
+    say plainly that it is unverified; never present a guess as fact.
 
 ### Older directions this replaces
 - Issue #3 "preview, then one release after Jason signs off" → replaced by automatic
