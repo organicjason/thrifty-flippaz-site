@@ -1,0 +1,33 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+// Policy as set by Jay, 2026-11-29. Google Merchant Center checks this page against its settings:
+// keep the two in sync (Merchant Center → Shipping and returns).
+---
+
+<BaseLayout title="Shipping & Returns" description="How Thrifty Flippaz ships orders and handles returns: USPS shipping priced per item, free local pickup in Santa Cruz, and 30-day returns.">
+  <div class="wrap-narrow">
+    <h1>Shipping &amp; Returns</h1>
+
+    <h2 id="shipping">Shipping</h2>
+    <ul>
+      <li>We ship within the United States with USPS.</li>
+      <li>Shipping cost is figured per item and shown with each listing. Bigger or heavier pieces cost more to ship.</li>
+      <li>Orders ship within 1–3 business days. Delivery usually takes 2–5 business days after that.</li>
+      <li>Free local pickup at People's Coffee, 17th &amp; Brommer, Santa Cruz. Text <a href="sms:+17075603071">707-560-3071</a> to set a time.</li>
+      <li>Want it sent to a friend as a gift? Just tell us the address.</li>
+    </ul>
+
+    <h2 id="returns">Returns</h2>
+    <ul>
+      <li>Returns are accepted within <strong>30 days</strong> of delivery.</li>
+      <li>The buyer pays return shipping.</li>
+      <li>Clothing must be returned in the exact condition it arrived: unworn, unwashed, unaltered and free of any odor. Every piece is UV-inspected before it ships and again when it comes back.</li>
+      <li>We reserve the right to refuse a return on a case-by-case basis.</li>
+      <li>A <strong>15% restocking fee</strong> is taken out of the refund.</li>
+      <li>The refund goes back the way you paid once the item arrives back with us.</li>
+      <li>To start a return, text <a href="sms:+17075603071">707-560-3071</a> or email <a href="mailto:thriftyflippaz@gmail.com">thriftyflippaz@gmail.com</a> and we'll send the return address.</li>
+    </ul>
+
+    <p>Bought it on eBay or Facebook Marketplace? That platform's own return rules apply to that order.</p>
+  </div>
+</BaseLayout>
