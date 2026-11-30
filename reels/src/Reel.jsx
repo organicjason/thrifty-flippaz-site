@@ -101,7 +101,7 @@ export const Reel = ({ title, detail, price, chips = [], photos = [], music }) =
   const priceText = Number(price) % 1 ? Number(price).toFixed(2) : String(price);
   return (
     <AbsoluteFill style={{ background: INK }}>
-      {music ? <Audio src={staticSrc(music)} volume={(f) => interpolate(f, [0, 10, durationInFrames - 20, durationInFrames], [0, 0.8, 0.8, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })} /> : null}
+      {music ? <Audio src={staticSrc(music)} volume={(f) => interpolate(f, [0, 10, durationInFrames - 20, durationInFrames], [0, 1, 1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })} /> : null}
       <Sequence durationInFrames={HOOK}>
         <Photo src={staticSrc(photos[0])} punch len={HOOK} /><Shade top={0.7} /><Hook title={title} detail={detail} price={priceText} />
       </Sequence>
