@@ -31,6 +31,6 @@ jobs:
         run: |
           git config user.name "tf-bot"; git config user.email "tf-bot@users.noreply.github.com"
           cp data/ig/posted.json data/ig/plan.md /tmp/
-          if git fetch origin ig-data; then git checkout -B ig-data FETCH_HEAD; else git checkout --orphan ig-data && git rm -rfq .; fi
+          if git fetch origin ig-data; then git checkout -f -B ig-data FETCH_HEAD; else git checkout --orphan ig-data && git rm -rfq .; fi
           mkdir -p data/ig && cp /tmp/posted.json /tmp/plan.md data/ig/
           git add data/ig && (git diff --cached --quiet || git commit -qm "Instagram run $(date -u +%F)") && git push origin ig-data
