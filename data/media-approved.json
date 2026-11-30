@@ -1,1 +1,14 @@
-{"_note": "Jay approves generated media before it posts. Reel: item id. SOLD card: \"sold:<slug>\". Add ids here (Claude does it when Jay says which).", "approved": []}
+{
+ "_note": "Jay approves generated media before it posts. Reel: item id. SOLD card: \"sold:<slug>\". Add ids here (Claude does it when Jay says which).",
+ "approved": [
+  "polo-ralph-lauren-rugby-shirt-90s",
+  "ironwood-bear-carving-fish",
+  "pokemon-card-lot-1200-holos",
+  "soo-woolen-mills-hunting-knickers",
+  "tigers-eye-bead-necklace",
+  "estate-lot-pog-slammers-tokens"
+ ],
+ "log": [
+  "2026-11-29 Jay approved first 6 Remotion Reels (\"those look good\")"
+ ]
+}
