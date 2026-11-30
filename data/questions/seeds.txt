@@ -1,29 +1,28 @@
-# One seed per line. The script expands each with question words and a-z.
-santa cruz vintage
-vintage santa cruz
-sell clothes santa cruz
-sell vintage clothes santa cruz
-where to sell clothes santa cruz
-cash for clothes santa cruz
-sell clothes for cash today
-where to sell vintage clothes
-sell vintage clothes for cash
-sell antiques santa cruz
-who buys antiques santa cruz
-estate sale santa cruz
-estate cleanout santa cruz
-sell inherited items
-what to do with inherited stuff
-how much is my vintage
-is my vintage worth
-how to tell if vintage
-sell collectibles near me
-sell vintage near me
-where to sell antiques
-thrift store santa cruz
-consignment santa cruz
-pawn shop santa cruz
-sell stuff for cash near me
-buy sell trade santa cruz
+# Round 2 (2026-11-30): intents round 1 didn't cover.
+antique appraisal santa cruz
+free appraisal near me
+appraisal for antiques near me
+estate buyout near me
+estate buyers near me
+junk removal santa cruz
+clothing donation pickup santa cruz
+moving sale santa cruz
+vintage santa cruz skateboard
+santa cruz skateboards vintage worth
+nhs skateboard vintage
+vintage surfboard worth
+vintage stickers
+vintage band poster worth
+sell vintage guitar
+sell vintage books
+sell old paper money
+old dollar bill worth
+vintage video games worth
+sell vintage board games
+vintage sports jersey worth
+sell antique rugs
+sell antique knives
+vintage shop santa cruz
 vintage clothing capitola
-sell stuff watsonville
+vender ropa usada watsonville
+donde vender antiguedades
