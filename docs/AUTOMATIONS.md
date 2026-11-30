@@ -34,7 +34,7 @@ States: **LIVE** runs on its own · **SCRIPT** works, run on demand · **PARTIAL
 | What-hits stats | nightly 5:13 AM PT | `ig-stats.yml` → `ig_stats.py`: views/reach/engagement at 24h + 3 days per post → `data/ig/report.md` (ig-data branch), ranked by hour, weekday, item type, price, pace, format, hashtag set | GitHub | — | LIVE | after ~50+ measured posts, shift posting hours toward winners |
 | IG post queue + story cards | every deploy | `/feeds/instagram.json`, `/card/<slug>/` | site | — | LIVE | — |
 | Captions + hashtags | every deploy | `src/lib/social.ts` (5 tags, keyword first line) | site | — | LIVE | — |
-| Local Sales calendar refresh | Mon + Thu (issue #15), nightly agent | edit only `src/data/sales-calendar.json` (from/to, sales with sources); `src/pages/sales-calendar.astro` builds grid, dots, counts; past sales hide themselves in the browser | site | 2×/week | PARTIAL | research still by hand (listing sites block the cloud shell; unattended runs need web-fetch approval) |
+| Local Sales calendar refresh | Mon + Thu (issue #15), nightly agent | edit only `src/data/sales-calendar.json` (from/to, sales with sources); `src/pages/sales-calendar.astro` builds grid, dots, counts; past sales hide themselves in the browser | site | 2×/week | PARTIAL | research still by hand (listing sites block the cloud shell; open sale pages only after finding them through a web search — links copied from comments are refused) |
 | Marketplace upload file | on demand | `marketplace_export.py` → xlsx (50/file), filters restricted imagery | anywhere | — | SCRIPT | — |
 | DeepSeek laptop worker | once (setup) | `automation/windows/setup-deepseek.bat` → Claude Code on DeepSeek ("DeepSeek Agent" shortcut), Browser Use, "DeepSeek Chrome" profile (CDP 9222) | Jay's laptop | — | SCRIPT | Jay runs setup + logs in once in DeepSeek Chrome |
 | Marketplace finish + publish | daily 11:37 + random 0–40 min | `automation/windows/marketplace.py` (Browser Use + DeepSeek): live feed → edit matching draft or create, category + photo, publish; `--dry` to preview | Jay's laptop (Task Scheduler) | **max 8/day, 3–10 min gaps** | SCRIPT | first watched run; listed ids live in `%USERPROFILE%\tf-deepseek\listed.json` (sync to `already-listed.txt` later) |
@@ -59,7 +59,6 @@ Claude reviews the PR diff and merges (Site check doesn't auto-run on bot PRs; t
 ## Needs Jay (smallest possible action)
 
 - eBay: one sign-in + paste one token → unlocks eBay edits.
-- Turn on "Automatically approve" for the nightly scheduled task (#92) → nightly run can open web pages for research again.
 - Run `automation/windows/setup-deepseek.bat` on the laptop, log in once in "DeepSeek Chrome" → Marketplace runs daily on its own.
 - Delete 2 mushroom-sticker Marketplace drafts on the phone.
 - Measure clothing; pick one business phone number; sticker structure (7 variation listings vs singles).
