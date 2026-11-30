@@ -7,7 +7,7 @@ on:
     - cron: '47 12 * * *'   # 4:47 AM Pacific, before posting starts
   push:
     branches: [production/cloudflare, 'media-run/**']
-    paths: ['scripts/make_media.py', '.github/workflows/media.yml']
+    paths: ['scripts/make_media.py', '.github/workflows/media.yml', 'data/media-approved.json']
 permissions:
   contents: read
 concurrency: media
