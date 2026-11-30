@@ -11,7 +11,7 @@ shipping: 7.93
 maker: "Mickey Rooney"
 era: "Vintage"
 keyMarks: "Signed by Mickey Rooney; 8 x 10 in color photo; brown coat, white hat, gold necklace; inscribed to Peter; original; 2 available"
-condition: "Not specified"
+condition: "Shown in the photos"
 soldCompRange: ""
 included: "One signed 8x10 photo as pictured"
 listingUrl: "https://www.ebay.com/itm/257807126405"
@@ -23,4 +23,4 @@ Rooney worked from childhood to old age, and this is his signature on a color pr
 
 ## Condition
 
-The listing doesn't state a condition — judge it from the photos. What you see is what ships.
+The photos show this exact piece, wear and all. Text us for close-ups of anything you want a better look at.

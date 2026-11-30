@@ -23,4 +23,4 @@ The colorway reads 90s from across the room: white body, red striping, the quart
 
 ## Condition
 
-Pre-owned, in good condition — gently used, with the usual light signs of wear for a 90s knit. No damage called out in the listing. What you see in the photo is what ships.
+Pre-owned, in good condition — gently used, with the usual light signs of wear for a 90s knit. What you see in the photo is what ships.

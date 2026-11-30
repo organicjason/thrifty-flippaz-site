@@ -22,4 +22,4 @@ Never worn, but the heel cages have cracks, which is the defect and the reason f
 
 ## Condition
 
-New with defects — brand new, never worn, but the heel cages have cracks. That's disclosed in the listing title and it's the whole story on condition: unworn shoes with a known flaw. What you see in the photo is what ships.
+New with defects — brand new, never worn, but the heel cages have cracks. That's the whole story on condition: unworn shoes with a known flaw. What you see in the photo is what ships.

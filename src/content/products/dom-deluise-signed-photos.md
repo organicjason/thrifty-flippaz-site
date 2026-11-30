@@ -11,7 +11,7 @@ shipping: 8.35
 maker: "Dom DeLuise"
 era: "Vintage"
 keyMarks: "Signed by Dom DeLuise; lot of 2 black-and-white photos; personalized to Peter and Derrick; original"
-condition: "Not specified"
+condition: "Shown in the photos"
 soldCompRange: ""
 included: "The 2 signed photos as pictured"
 listingUrl: "https://www.ebay.com/itm/257807244590"
@@ -23,4 +23,4 @@ Two original signed photographs, not reprints, each made out to someone by name.
 
 ## Condition
 
-The listing doesn't state a condition — judge it from the photos. What you see is what ships.
+The photos show this exact piece, wear and all. Text us for close-ups of anything you want a better look at.

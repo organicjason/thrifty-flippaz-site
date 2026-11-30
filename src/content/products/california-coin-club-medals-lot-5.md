@@ -20,7 +20,7 @@ Five clubs, five years, one lot — the Bay Area coin club circuit in miniature.
 
 ## Condition
 
-Circulated, ungraded, and uncertified. The listing doesn't specify condition beyond that. Sold as a lot, as pictured.
+Circulated, ungraded and uncertified; the photos show each piece. Sold as a lot, as pictured.
 
 ## What it sold for
 

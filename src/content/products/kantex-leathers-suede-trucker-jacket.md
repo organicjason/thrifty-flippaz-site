@@ -22,4 +22,4 @@ The western snap front is the trucker detail that dates it, and the brown suede 
 
 ## Condition
 
-Pre-owned, in good condition — gently used, with the usual light signs of wear for a vintage suede jacket. No damage called out in the listing. What you see in the photo is what ships.
+Pre-owned, in good condition — gently used, with the usual light signs of wear for a vintage suede jacket. What you see in the photo is what ships.

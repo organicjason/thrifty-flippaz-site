@@ -23,4 +23,4 @@ One medal token, bronze with gold tone, the Great Seal and the governor's name i
 
 ## Condition
 
-Circulated, ungraded, and uncertified. The listing doesn't specify condition beyond that, so what you see in the photo is what ships.
+Circulated, ungraded and uncertified. The photos show the exact coin you'll get.

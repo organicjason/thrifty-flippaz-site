@@ -11,7 +11,7 @@ shipping: 8.35
 maker: "San Francisco Giants"
 era: "2004"
 keyMarks: "2004; San Francisco Giants; phantom postseason tickets; uncut sheet of 10; SBC Park; original"
-condition: "Not specified"
+condition: "Shown in the photos"
 soldCompRange: ""
 included: "The uncut sheet as pictured"
 listingUrl: "https://www.ebay.com/itm/257807032859"
@@ -23,4 +23,4 @@ An uncut sheet of ten 2004 San Francisco Giants phantom postseason tickets from 
 
 ## Condition
 
-The listing doesn't state a condition — judge it from the photos. What you see is what ships.
+The photos show this exact piece, wear and all. Text us for close-ups of anything you want a better look at.

@@ -23,4 +23,4 @@ The Cooperstown line is '47's vintage team marks, done properly: officially lice
 
 ## Condition
 
-Used. The listing gives no damage notes beyond honest wear. What you see in the photo is what ships.
+Used, with honest wear. What you see in the photo is what ships.

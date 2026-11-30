@@ -23,4 +23,4 @@ A youth windbreaker in team colors is the kind of thing that gets worn to every 
 
 ## Condition
 
-Used, with honest wear and no damage notes beyond that in the listing. What you see in the photo is what ships.
+Used, with honest wear. What you see in the photo is what ships.

@@ -2,7 +2,7 @@
 import PhotoPanel from "../components/PhotoPanel.astro";
 import BaseLayout from '../layouts/BaseLayout.astro';
 import archiveIntro from '../content-fragments/archive-intro.html?raw';
-import { getCollection, render } from 'astro:content';
+import { getCollection } from 'astro:content';
 
 // The Vault: past finds.
 // Each entry's body (What It Is / How to Spot It) is rendered from its file —
@@ -11,66 +11,38 @@ import { getCollection, render } from 'astro:content';
 const entries = (await getCollection('vault')).sort((a, b) =>
   b.data.dateListed.localeCompare(a.data.dateListed),
 );
-const rendered = await Promise.all(
-  entries.map(async (entry) => ({ entry, Content: (await render(entry)).Content })),
-);
+const catLabel: Record<string, string> = {
+  clothing: 'Vintage Clothing', footwear: 'Sneakers and Shoes', accessories: 'Accessories', bags: 'Bags',
+  luggage: 'Vintage Luggage', art: 'Art', furniture: 'Furniture', housewares: 'Housewares', signs: 'Vintage Advertising',
+};
 ---
 
 <BaseLayout title="Past Finds" current="archive">
   <div class="wrap">
     <PhotoPanel heading="h1" title="Past Finds" image="6070-toy-and-train-spread-wide.webp" position="center"><p>Vintage cameras, toys, advertising, and salvage from the archive.</p></PhotoPanel>
     <Fragment set:html={archiveIntro} />
-    <h2>The Vault</h2>
-    <p>
-      Past finds, how they were identified, and what they sold for when
-      there&rsquo;s a sale on record.
-    </p>
-
-    <input
-      class="filter-input"
-      id="vault-filter"
-      type="search"
-      placeholder="Search the Vault… (title, brand, or category)"
-      aria-label="Search the Vault"
-    />
-
-    <div class="grid-2" id="vault-grid">
-      {rendered.map(({ entry: v, Content }) => (
-        <article
-          id={`vault-${v.data.slug}`}
-          class="product-card vault-card"
-          data-search={`${v.data.title} ${v.data.brand} ${v.data.category}`.toLowerCase()}
-        >
-          <div class="thumb">
-            {v.data.image ? (
-              <img src={v.data.image} alt={v.data.title} loading="lazy" />
-            ) : v.data.storyUrlMain ? (
-              <a href={v.data.storyUrlMain} target="_blank" rel="noopener">View original story ↗</a>
-            ) : (
-              <span>Photo pending</span>
-            )}
-          </div>
-          <div class="body">
-            <h3>{v.data.title}</h3>
-            <p class="meta">{v.data.brand} · {v.data.era} · {v.data.category}</p>
-            <div class="vault-body">
-              <Content />
-            </div>
-            <p class="meta">
-              Listed {v.data.dateListed} at {v.data.soldRange} — 2020 listing price.
-            </p>
+    {/* Vault finds use the same photo cards as the gallery above: one Past Finds grid. */}
+    <div class="pf-grid" id="vault-grid">
+      {entries.map((v) => {
+        const what = (v.body.split('## What It Is')[1] || '').split('##')[0].trim();
+        const label = catLabel[v.data.category] ?? v.data.category;
+        return (
+          <figure class="pf-figure" id={`vault-${v.data.slug}`}>
             {v.data.guideSlug ? (
-              <a class="pill-link" href={`/guides/${v.data.guideSlug}`}>How to sell one like this →</a>
-            ) : null}
-            {v.data.storyUrlDetail ? (
-              <a class="pill-link" href={v.data.storyUrlDetail} target="_blank" rel="noopener">Detail story ↗</a>
-            ) : null}
-          </div>
-        </article>
-      ))}
+              <a href={`/guides/${v.data.guideSlug}/`} aria-label={`${v.data.title} — how to sell one like this`}>
+                <img src={v.data.image} alt={v.data.title} loading="lazy" />
+              </a>
+            ) : (
+              <img src={v.data.image} alt={v.data.title} loading="lazy" />
+            )}
+            <figcaption>
+              <span class="pf-tag">{label}</span> <strong>{v.data.title}.</strong> {what}{' '}
+              Listed at {v.data.soldRange} in {v.data.dateListed.slice(0, 4)}.
+            </figcaption>
+          </figure>
+        );
+      })}
     </div>
-
-    <p class="no-results" id="no-results" hidden>Nothing in the Vault matches that search.</p>
 
     <section class="offer-box" aria-label="Free value check">
       <h2>Have Something Like This?</h2>
@@ -83,22 +55,3 @@ const rendered = await Promise.all(
     </section>
   </div>
 </BaseLayout>
-
-<script>
-  const input = document.getElementById('vault-filter') as HTMLInputElement;
-  const grid = document.getElementById('vault-grid') as HTMLDivElement;
-  const noResults = document.getElementById('no-results') as HTMLParagraphElement;
-  const cards = Array.from(grid.querySelectorAll('article'));
-
-  input.addEventListener('input', () => {
-    const q = input.value.trim().toLowerCase();
-    let visible = 0;
-    for (const card of cards) {
-      const hay = (card as HTMLElement).dataset.search || '';
-      const show = !q || hay.includes(q);
-      (card as HTMLElement).hidden = !show;
-      if (show) visible++;
-    }
-    noResults.hidden = visible !== 0;
-  });
-</script>

@@ -23,4 +23,4 @@ One medallion, bronze with the gold fish emblem and the solar calendar on it. Th
 
 ## Condition
 
-Circulated, ungraded, and uncertified. The listing doesn't specify condition beyond that, so what you see in the photo is what ships.
+Circulated, ungraded and uncertified. The photos show the exact coin you'll get.

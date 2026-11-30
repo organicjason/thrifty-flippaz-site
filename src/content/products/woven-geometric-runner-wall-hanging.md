@@ -23,4 +23,4 @@ The fringed edges are the folk-textile tell, and the diamond pattern is the desi
 
 ## Condition
 
-Used, as a vintage textile. The listing gives no damage notes beyond honest wear. What you see is what ships.
+Used, as a vintage textile. Honest wear for its age. What you see is what ships.

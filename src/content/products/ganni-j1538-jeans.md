@@ -22,4 +22,4 @@ The paneling is what sets the J1538 apart: seamed panels that give the straight 
 
 ## Condition
 
-Pre-owned, good — gently used, with a few signs of wear, as the listing states. What you see in the photo is what ships.
+Pre-owned, good — gently used, with a few signs of wear. What you see in the photo is what ships.

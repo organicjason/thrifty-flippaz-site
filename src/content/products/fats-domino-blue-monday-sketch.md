@@ -10,7 +10,7 @@ shipping: 7.85
 maker: "Fats Domino"
 era: "Vintage"
 keyMarks: "Fats Domino; original drawing; Blue Monday; turntable; signed; estate find"
-condition: "Condition not stated in the listing"
+condition: "Shown in the photos"
 soldCompRange: ""
 included: "The signed Blue Monday sketch as pictured"
 listingUrl: "https://www.ebay.com/itm/257801522202"
@@ -22,4 +22,4 @@ The song, drawn by the man who sang it. An original drawing, not a print — the
 
 ## Condition
 
-The listing doesn't state a condition — judge it from the photos. What you see is what ships.
+The photos show this exact piece, wear and all. Text us for close-ups of anything you want a better look at.

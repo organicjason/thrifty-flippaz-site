@@ -523,3 +523,6 @@ main > .wrap a:not([class]), main > .wrap-narrow a:not([class]) { color: var(--t
 
 /* Long URLs in guide sources must wrap on phones (2026-11-30). */
 .guide-body a { overflow-wrap: anywhere; }
+
+/* Vault finds are story graphics with their title at the top: keep it in frame (2026-11-30). */
+#vault-grid .pf-figure img { object-position: top; }

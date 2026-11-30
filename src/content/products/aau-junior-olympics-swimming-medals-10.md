@@ -22,4 +22,4 @@ Ten medals in one cased lot, sold together, not pieced out. These are the medals
 
 ## Condition
 
-Condition isn't specified in the listing beyond the lot being vintage and cased. Sold as a lot, as pictured.
+Vintage and cased; the photos show every piece. Sold as a lot, as pictured.

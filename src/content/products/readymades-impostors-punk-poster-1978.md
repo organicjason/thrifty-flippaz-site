@@ -11,7 +11,7 @@ shipping: 7.93
 maker: "Readymades / Impostors"
 era: "1978"
 keyMarks: "1978; Readymades; Impostors; 676; punk Christmas poster; Petaluma Showcase; original"
-condition: "Not specified"
+condition: "Shown in the photos"
 soldCompRange: ""
 included: "The poster as pictured"
 listingUrl: "https://www.ebay.com/itm/257817619759"
@@ -23,4 +23,4 @@ The kind of paper that mostly got taped to a telephone pole and rained on; this 
 
 ## Condition
 
-The listing doesn't state a condition — judge it from the photos. What you see is what ships.
+The photos show this exact piece, wear and all. Text us for close-ups of anything you want a better look at.

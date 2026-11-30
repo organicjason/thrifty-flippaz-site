@@ -11,7 +11,7 @@ shipping: 7.85
 maker: "KTIM 100.9 FM"
 era: "1971"
 keyMarks: "1971; KTIM 100.9 FM; Dave Obiedo; rock evening poster; Marin radio; 11 x 18 in; original"
-condition: "Not specified"
+condition: "Shown in the photos"
 soldCompRange: ""
 included: "The poster as pictured"
 listingUrl: "https://www.ebay.com/itm/257817624704"
@@ -23,4 +23,4 @@ KTIM was the Marin County station that carried the Bay Area rock scene into peop
 
 ## Condition
 
-The listing doesn't state a condition — judge it from the photos. What you see is what ships.
+The photos show this exact piece, wear and all. Text us for close-ups of anything you want a better look at.

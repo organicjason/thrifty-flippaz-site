@@ -11,7 +11,7 @@ shipping: 11.02
 maker: "Assorted studios"
 era: "Vintage"
 keyMarks: "24 original lobby cards; horror, western, serials; Corridors of Blood; bold yellow titles"
-condition: "Not specified"
+condition: "Shown in the photos"
 soldCompRange: ""
 included: "The 24 lobby cards as pictured"
 listingUrl: "https://www.ebay.com/itm/257807202546"
@@ -23,4 +23,4 @@ Lobby cards are the paper that sold the movie in the lobby, and a lot of twenty-
 
 ## Condition
 
-The listing doesn't state a condition — judge it from the photos. Sold as a lot, as pictured.
+The photos show this exact piece, wear and all. Text us for close-ups of anything you want a better look at. Sold as a lot, as pictured.

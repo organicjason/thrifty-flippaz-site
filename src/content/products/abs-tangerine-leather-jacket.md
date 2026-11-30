@@ -41,6 +41,3 @@ Measurements, laid flat:
 
 Women's size 4 on the tag.
 
-## What it's worth
-
-We could not find a sold comp for this exact jacket — no other orange A.B.S. racer in this style turned up in the same listings. So there's no sold range to quote, and this page won't invent one. The $145 is a scarcity price: the only one of its kind we can find, in a color that doesn't come around again. If a comp surfaces, the price gets revisited.

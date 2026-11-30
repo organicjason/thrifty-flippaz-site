@@ -11,7 +11,7 @@ shipping: 8.26
 maker: "Debbie Reynolds"
 era: "Vintage"
 keyMarks: "Signed by Debbie Reynolds; gold-toned autograph book; embossed gold leaf pattern; Autographs text; one signature; original"
-condition: "Not specified"
+condition: "Shown in the photos"
 soldCompRange: ""
 included: "The autograph book as pictured"
 listingUrl: "https://www.ebay.com/itm/257807206078"
@@ -23,4 +23,4 @@ The book itself is the object: a gold-covered autograph book from the era when f
 
 ## Condition
 
-The listing doesn't state a condition — judge it from the photos. What you see is what ships.
+The photos show this exact piece, wear and all. Text us for close-ups of anything you want a better look at.

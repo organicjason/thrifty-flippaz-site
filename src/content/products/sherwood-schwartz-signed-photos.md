@@ -11,7 +11,7 @@ shipping: 8.26
 maker: "Sherwood Schwartz"
 era: "2002"
 keyMarks: "Signed by Sherwood Schwartz; lot of 2 photos; Gilligan's Island and Brady Bunch; personalized; original"
-condition: "Not specified"
+condition: "Shown in the photos"
 soldCompRange: ""
 included: "The 2 signed photos as pictured"
 listingUrl: "https://www.ebay.com/itm/257807240249"
@@ -23,4 +23,4 @@ The creator of two shows that never left television. Two signed photos, personal
 
 ## Condition
 
-The listing doesn't state a condition — judge it from the photos. What you see is what ships.
+The photos show this exact piece, wear and all. Text us for close-ups of anything you want a better look at.

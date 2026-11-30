@@ -23,4 +23,4 @@ Costa was Aurora, and for Disney collectors her signature on a Sleeping Beauty i
 
 ## Condition
 
-Used. The listing gives no damage notes beyond honest wear. What you see is what ships.
+Used, with honest wear. What you see is what ships.

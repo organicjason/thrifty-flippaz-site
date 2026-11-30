@@ -10,7 +10,7 @@ shipping: 8.26
 maker: "Santa Cruz Morning Sentinel"
 era: "1921"
 keyMarks: "1921; Santa Cruz Morning Sentinel; World Series; Babe Ruth; New York Yankees; Oct 12"
-condition: "Condition not stated in the listing"
+condition: "Shown in the photos"
 soldCompRange: ""
 included: "The 1921 Santa Cruz Morning Sentinel newspaper as pictured"
 listingUrl: "https://www.ebay.com/itm/257801939231"
@@ -22,4 +22,4 @@ A hundred-year-old hometown paper from the Series itself. A World Series front p
 
 ## Condition
 
-The listing doesn't state a condition — judge it from the photos. What you see is what ships.
+The photos show this exact piece, wear and all. Text us for close-ups of anything you want a better look at.
