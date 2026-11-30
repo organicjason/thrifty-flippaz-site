@@ -1,0 +1,35 @@
+---
+title: "What kind of clothes do consignment shops take?"
+slug: "what-kind-of-clothes-do-consignment-shops-take"
+category: "Selling"
+snippet: "Consignment and buy-sell-trade shops take clean, current, in-season, name-brand clothes with no stains, holes or pilling, plus designer pieces. They pass on fast fashion, worn basics and anything out of season. In Santa Cruz, Crossroads Trading looks for name-brand and designer clothing. Vintage is its own market: shops take some, but the best pieces sell to collectors."
+jumpPills: false
+order: 39
+---
+> **The short answer:** Consignment and buy-sell-trade shops take clean, current, in-season, name-brand clothes with no stains, holes or pilling, plus designer pieces. They pass on fast fashion, worn basics and anything out of season. In Santa Cruz, Crossroads Trading looks for name-brand and designer clothing. Vintage is its own market: shops take some, but the best pieces sell to collectors.
+
+## What do consignment shops take?
+
+* **Name-brand and designer** clothing, shoes and bags in clean, wearable condition.
+* **Current styles** their customers will buy this month.
+* **In-season** pieces: coats in fall, shorts in spring.
+
+## What do they usually turn down?
+
+* Stains, holes, pilling, missing buttons, stretched collars.
+* Fast-fashion basics they can't resell above their own cost.
+* Out-of-season items, even good ones.
+
+## How to sell clothes to consignment stores
+
+1. Wash and press. Presentation decides the yes.
+2. Bring a small, edited stack rather than a bag of everything.
+3. Ask how they pay: consignment (paid when it sells), cash now, or store trade. Crossroads Trading and Freestyle Clothing Exchange both offer cash or trade.
+4. Pull anything vintage or labelled designer first, and get it looked at separately.
+
+## Local places that take clothes
+
+* **Crossroads Trading**, 811 Pacific Ave, Santa Cruz. Buys gently used clothing for cash or trade. Open 11 AM–7 PM every day, with a drop-off selling option ([store page](https://crossroadstrading.com/location/santa-cruz-pacific-ave/)). They look for name-brand and designer clothing.
+* **Freestyle Clothing Exchange**, 100-B Pacific Ave, Santa Cruz. Women-owned buy-sell-trade shop that takes clothes "for cash or trade", including vintage ([downtown listing](https://downtownsantacruz.com/go/freestyle-clothing-exchange)).
+
+Related: [Where to sell clothes in Santa Cruz](/guides/where-to-sell-clothes-in-santa-cruz/)

@@ -1,0 +1,33 @@
+---
+title: "Where to sell clothes in Santa Cruz"
+slug: "where-to-sell-clothes-in-santa-cruz"
+category: "Selling"
+snippet: "Downtown Santa Cruz has two buy-sell-trade shops on Pacific Ave that pay cash or store trade for clothes: Crossroads Trading at 811 Pacific Ave (open 11 AM–7 PM daily) and Freestyle Clothing Exchange at 100-B Pacific Ave. They buy what they can resell in the shop. Vintage pieces, labelled designer items and anything a collector searches for by name usually bring more sold online, which is what Thrifty Flippaz does for you."
+jumpPills: false
+order: 35
+---
+> **The short answer:** Downtown Santa Cruz has two buy-sell-trade shops on Pacific Ave that pay cash or store trade for clothes: Crossroads Trading at 811 Pacific Ave (open 11 AM–7 PM daily) and Freestyle Clothing Exchange at 100-B Pacific Ave. They buy what they can resell in the shop. Vintage pieces, labelled designer items and anything a collector searches for by name usually bring more sold online, which is what Thrifty Flippaz does for you.
+
+## Where can I sell my clothes in Santa Cruz today?
+
+* **Crossroads Trading**, 811 Pacific Ave, Santa Cruz. Buys gently used clothing for cash or trade. Open 11 AM–7 PM every day, with a drop-off selling option ([store page](https://crossroadstrading.com/location/santa-cruz-pacific-ave/)). They look for name-brand and designer clothing.
+* **Freestyle Clothing Exchange**, 100-B Pacific Ave, Santa Cruz. Women-owned buy-sell-trade shop that takes clothes "for cash or trade", including vintage ([downtown listing](https://downtownsantacruz.com/go/freestyle-clothing-exchange)).
+
+Both pay **cash or trade**. Neither publishes its payout percentage, so ask at the counter which you're being offered before you agree.
+
+## What's the best place to sell clothes in Santa Cruz?
+
+It depends on what's in the bag.
+
+* **Current, in-season, name-brand clothes:** a buy-sell-trade counter. You're done in one visit.
+* **Vintage:** old band tees, '70s–'90s denim, Pendleton, old workwear, anything with a union tag. A counter buys it at a shop price. Collectors online pay for the exact piece. Send a photo before you sell it over the counter.
+* **Designer pieces:** labelled, high-end items reach their buyers online, where people search for the exact brand and style.
+* **A whole closet from a cleanout:** we pick it up free across Santa Cruz County, pull what sells and donate the rest ([how pickup works](/sell)).
+
+## How do I get the most for my clothes?
+
+* Wash, fold and bring them on hangers if you can. Counters pass on wrinkled, stained or pilled pieces.
+* Bring what's in season. Shops buy for the rack they're filling now.
+* Pull out anything old with a distinctive tag before you go, and photograph the tag. That's the stuff worth a second opinion.
+
+Related: [Where to sell vintage clothes for cash in person](/guides/where-to-sell-vintage-clothes-for-cash-in-person/) · [Who buys vintage clothing near me?](/guides/who-buys-vintage-clothing-near-me/)

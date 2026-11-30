@@ -18,7 +18,18 @@ interface Props {
 }
 
 const { guide } = Astro.props;
-const { main, faq, sections } = renderGuideBody(guide.body);
+const rendered = renderGuideBody(guide.body);
+const { faq, sections } = rendered;
+// The "In short" box already shows the snippet; drop the body's repeat of it.
+const main = rendered.main.replace(/<blockquote>\s*<p>\s*<strong>The short answer:?<\/strong>[\s\S]*?<\/blockquote>/i, '');
+// Search-result description: the snippet, cut at a sentence end near 160 characters.
+const desc = (() => {
+  const t = guide.data.snippet.replace(/\s+/g, ' ').trim();
+  if (t.length <= 160) return t;
+  const cut = t.slice(0, 160);
+  const end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('? '));
+  return end > 80 ? cut.slice(0, end + 1) : cut.slice(0, cut.lastIndexOf(' ')) + '…';
+})();
 
 // Jump pills point at headings that actually exist on this page.
 // Only pills with a real target are rendered.
@@ -35,7 +46,7 @@ if (notDo) jumpLinks.push({ href: `#${notDo.id}`, label: 'What Not to Do' });
 if (faq) jumpLinks.push({ href: '#faq', label: 'FAQ' });
 ---
 
-<BaseLayout title={guide.data.title} current="guides">
+<BaseLayout title={guide.data.title} current="guides" description={desc}>
   <div class="wrap-narrow">
     <p><a href="/guides">← All Guides</a> · {guide.data.category}</p>
     <h1>{guide.data.title}</h1>
