@@ -1,29 +1,14 @@
-# Instagram run 2026-11-29 13:48 UTC
-Mode: **dry run (nothing posted)**
-Queue: 195 items, 0 already posted, 195 left.
+# Instagram run 2026-11-30 03:55 UTC
+Mode: **PUBLISH**
+Queue: 195 items, 1 already posted, 194 left.
 
 Facebook Page: posting too
 Token data access ends in 89 days.
-Posts used in the last 24h: 0
+Location tag: the Page's location
+Posts used in the last 24h: 1
 
-## abs-tangerine-leather-jacket  ($145)
-Photo: https://thriftyflippaz.com/assets/abs-jacket-front.jpg
-```
-A.B.S. by Allen Schwartz Tangerine Leather Jacket — Women's 4 — for sale in Santa Cruz, CA — $145
-
-A band-collar cafe racer in bright tangerine leather, women's size 4, made in the USA in the late 1990s or early 2000s. A.B.S. by Allen Schwartz — the label that dressed a whole era of going-out jackets — and this one is the color nobody else has: a vivid orange that stops a room. The tag carries Style 2731060, Cut 8170, and the brass zipper hardware and vivid orange acetate lining complete the cut.
-
-Condition: Very good — light scuffing on one shoulder seam, light patina on brass zipper hardware, one tiny loose thread at left shoulder seam
-Measurements (flat): Pit to pit 16" · Front length 23.5" · Back length 19" · Sleeves 23.5" · Shoulder to shoulder 15" · Neck, flat 14.5"
-A.B.S. by Allen Schwartz · Late 1990s–early 2000s · Style 2731060, Cut 8170; Made in USA
-
-Shop it: thriftyflippaz.com/shop/abs-tangerine-leather-jacket (link in bio)
-Local pickup in Santa Cruz · ships anywhere in the US
-
-#90svintage #vintageclothing #santacruzvintage #bayareavintage #thriftyflippaz
-```
 ## redskins-sweater-cliff-engle  ($85)
-Photo: https://thriftyflippaz.com/assets/redskins-sweater-front.jpg
+Photo: https://thriftyflippaz.com/assets/redskins-sweater-front.jpg  (post gets 10 photo(s))
 ```
 Vintage 1980s Washington Redskins Sweater — Cliff Engle Pro Line, Men's M — for sale in Santa Cruz, CA — $85
 
@@ -38,3 +23,8 @@ Local pickup in Santa Cruz · ships anywhere in the US
 
 #cliffengle #80svintage #santacruzvintage #bayareavintage #thriftyflippaz
 ```
+Carousel: 10 photos
+INSTAGRAM: https://www.instagram.com/p/DgWfRtakvF2/
+INSTAGRAM STORY: posted
+FACEBOOK: https://www.facebook.com/1445882415278612_122095263519573411
+FACEBOOK STORY: posted
