@@ -1,0 +1,30 @@
+name: Instagram stats (what hits)
+# Nightly: snapshot views/reach/engagement for each post at 24h and 3 days, rank posting
+# hour / weekday / item type / price -> data/ig/report.md on the ig-data branch.
+on:
+  schedule:
+    - cron: '13 13 * * *'   # 5:13 AM Pacific, before posting starts
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: ig-nightly   # same group as the publisher so they never write posted.json at once
+jobs:
+  stats:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Load posts
+        run: |
+          mkdir -p data/ig
+          git fetch origin ig-data 2>/dev/null && git show FETCH_HEAD:data/ig/posted.json > data/ig/posted.json 2>/dev/null || echo '{}' > data/ig/posted.json
+      - name: Pull stats and write the report
+        env:
+          IG_TOKEN: ${{ secrets.METATOKEN2 }}
+        run: python3 scripts/ig_stats.py
+      - name: Save to the ig-data branch
+        run: |
+          git config user.name "tf-bot"; git config user.email "tf-bot@users.noreply.github.com"
+          cp data/ig/posted.json data/ig/report.md /tmp/
+          if git fetch origin ig-data; then git checkout -f -B ig-data FETCH_HEAD; else git checkout --orphan ig-data && git rm -rfq .; fi
+          mkdir -p data/ig && cp /tmp/posted.json /tmp/report.md data/ig/
+          git add data/ig && (git diff --cached --quiet || git commit -qm "Instagram stats $(date -u +%F)") && git push origin ig-data
