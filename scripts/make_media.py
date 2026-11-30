@@ -155,21 +155,27 @@ def remotion_reel(item, path):
     r = item.get("reel") or {}
     chips = [c for c in (r.get("maker"), r.get("era"), r.get("condition") and f"{r['condition']} condition")
              if c and not GENERIC.match(c.replace(" condition", ""))]
-    track, data = music()
-    if data:
-        loud(data, f"{job}/music.mp3")
-    props = {"title": r.get("title") or item["caption"].split(" — ")[0], "detail": r.get("detail"),
-             "price": item["price"], "chips": chips[:4], "photos": photos, "music": "job/music.mp3" if data else None}
-    json.dump(props, open(f"{job}/props.json", "w"))
     chrome = shutil.which("google-chrome") or shutil.which("chromium")
-    cmd = ["npx", "remotion", "render", "src/index.jsx", "Reel", os.path.abspath(path),
-           f"--props={job}/props.json", "--log=error", "--concurrency=2"] + ([f"--browser-executable={chrome}"] if chrome else [])
-    ok = subprocess.run(cmd, cwd=REELS, stdout=subprocess.DEVNULL).returncode == 0
-    if not ok:
-        return None
-    lvl = audio_level(path)
-    print(f"audio check {item['id']}: {lvl}")
-    return {"music": track, "audio_db": lvl}
+    for attempt in range(2):                     # a silent result gets one retry with another track
+        track, data = music()
+        if data:
+            loud(data, f"{job}/music.mp3")
+        props = {"title": r.get("title") or item["caption"].split(" — ")[0], "detail": r.get("detail"),
+                 "price": item["price"], "chips": chips[:4], "photos": photos, "music": "job/music.mp3" if data else None}
+        json.dump(props, open(f"{job}/props.json", "w"))
+        cmd = ["npx", "remotion", "render", "src/index.jsx", "Reel", os.path.abspath(path),
+               f"--props={job}/props.json", "--log=error", "--concurrency=2"] + ([f"--browser-executable={chrome}"] if chrome else [])
+        if subprocess.run(cmd, cwd=REELS, stdout=subprocess.DEVNULL).returncode != 0:
+            return None
+        lvl = audio_level(path)
+        print(f"audio check {item['id']} (try {attempt + 1}): {lvl}")
+        if lvl and lvl[0] > -35:
+            return {"music": track, "audio_db": lvl}
+        if track in (_tracks or []):
+            _tracks.remove(track)                  # that track is dead air; never use it again this run
+    print(f"dropped {item['id']}: still silent after retry")
+    os.remove(path)
+    return None
 
 
 def sold_video(sale, path):
@@ -187,7 +193,11 @@ def sold_video(sale, path):
            "--log=error", "--concurrency=2"] + ([f"--browser-executable={chrome}"] if chrome else [])
     ok = subprocess.run(cmd, cwd=REELS, stdout=subprocess.DEVNULL).returncode == 0
     if ok:
-        print(f"audio check sold {sale['slug']}: {audio_level(path)}")
+        lvl = audio_level(path)
+        print(f"audio check sold {sale['slug']}: {lvl}")
+        if not lvl or lvl[0] <= -35:
+            print(f"sold video {sale['slug']} silent: Instagram gets the still card instead")
+            os.remove(path); return False
     return ok
 
 
