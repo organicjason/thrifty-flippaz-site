@@ -21,7 +21,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Render
         run: |
-          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null
+          sudo apt-get update -qq >/dev/null && sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-dejavu-core >/dev/null
           pip install -q pillow
           python3 scripts/make_media.py
       - name: Host on Cloudflare Pages (tf-media)
