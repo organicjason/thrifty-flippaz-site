@@ -1,0 +1,35 @@
+name: Post media (Reels + Just-sold cards)
+# Renders Reels for every other upcoming item and SOLD Story cards for recent verified sales,
+# then hosts them on the Cloudflare Pages project tf-media (https://tf-media.pages.dev),
+# which the Cloudflare poster reads. ~5 GitHub minutes a night.
+on:
+  schedule:
+    - cron: '47 12 * * *'   # 4:47 AM Pacific, before posting starts
+  push:
+    branches: [production/cloudflare, 'media-run/**']
+    paths: ['scripts/make_media.py', '.github/workflows/media.yml']
+permissions:
+  contents: read
+concurrency: media
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    env:
+      CLOUDFLARE_ACCOUNT_ID: a55044847801a4b899ac92ef999a9364
+    steps:
+      - uses: actions/checkout@v4
+      - name: Render
+        run: |
+          sudo apt-get install -y -qq ffmpeg fonts-dejavu-core >/dev/null
+          pip install -q pillow
+          python3 scripts/make_media.py
+      - name: Host on Cloudflare Pages (tf-media)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE }}
+        run: |
+          export CLOUDFLARE_API_TOKEN="$(printf '%s' "$CLOUDFLARE_API_TOKEN" | tr -d '[:space:]')"
+          npm install --prefix "$RUNNER_TEMP/w" --no-save --no-package-lock wrangler@4.169.0 >/dev/null
+          WR="$RUNNER_TEMP/w/node_modules/.bin/wrangler"
+          $WR pages project create tf-media --production-branch=main 2>/dev/null || true
+          $WR pages deploy out --project-name=tf-media --branch=main --commit-dirty=true

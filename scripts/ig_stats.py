@@ -118,7 +118,7 @@ def main():
                      "eng": ig.get("total_interactions", sum(ig.get(x, 0) for x in ("likes", "comments", "saved", "shares"))),
                      "fb": fb.get("reach", 0) + fb.get("reactions", 0), "hour": r.get("hour_pt"),
                      "day": r.get("weekday"), "cat": r.get("category") or "?", "band": band(r.get("price")),
-                     "link": r.get("permalink", ""), "pace": r.get("pace") or "1/hour"})
+                     "link": r.get("permalink", ""), "pace": r.get("pace") or "1/hour", "format": r.get("format") or "?", "tagset": r.get("tagset") or "#santacruzvintage #bayareavintage", "at": r.get("at", 0)})
 
     out = [f"# What hits — {datetime.now(PT):%Y-%m-%d %H:%M} PT", "",
            f"{len(posted)} posts made, {len(rows)} with stats so far (each is measured 24h and 3 days after posting).", ""]
@@ -148,9 +148,21 @@ def main():
         table("By item type", lambda x: x["cat"])
         table("By price", lambda x: x["band"], ["<$15", "$15–39", "$40–99", "$100+"])
         table("By posting pace (B = 20–30 min apart, A = 30–45)", lambda x: x["pace"])
+        table("By format (reel / carousel / photo)", lambda x: x["format"])
+        table("By hashtag set", lambda x: x["tagset"])
         out += ["## Top 10 posts", "", "| views | item | when | link |", "|---|---|---|---|"]
         for x in sorted(rows, key=lambda x: -x["views"])[:10]:
             out.append(f"| {x['views']} | {x['id']} | {x['day']} {x['hour']}:00 | {x['link']} |")
+
+    # Winners to repost: still for sale, first posted 30+ days ago, top quarter by views.
+    live = set(feed)
+    if rows:
+        cut = sorted(x["views"] for x in rows)[int(len(rows) * 0.75)]
+        winners = [x["id"] for x in sorted(rows, key=lambda x: -x["views"])
+                   if x["views"] >= cut and x["id"] in live and now - (x["at"] or now) >= 30 * 86400
+                   and now - (posted[x["id"]].get("at_last_repost") or 0) >= 30 * 86400][:20]
+        json.dump(winners, open("data/ig/reposts.json", "w"))
+        out += ["", f"## Queued to repost ({len(winners)})", ""] + [f"- {w}" for w in winners]
 
     text = "\n".join(out) + "\n"
     open(REPORT, "w").write(text)

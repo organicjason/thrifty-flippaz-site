@@ -2,3 +2,4 @@ node_modules
 dist
 .astro
 src/data/ebay-items.json
+__pycache__/
