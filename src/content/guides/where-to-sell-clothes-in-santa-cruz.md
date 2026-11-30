@@ -13,7 +13,7 @@ order: 35
 * **Crossroads Trading**, 811 Pacific Ave, Santa Cruz. Buys gently used clothing for cash or trade. Open 11 AM–7 PM every day, with a drop-off selling option ([store page](https://crossroadstrading.com/location/santa-cruz-pacific-ave/)). They look for name-brand and designer clothing.
 * **Freestyle Clothing Exchange**, 100-B Pacific Ave, Santa Cruz. Women-owned buy-sell-trade shop that takes clothes "for cash or trade", including vintage ([downtown listing](https://downtownsantacruz.com/go/freestyle-clothing-exchange)).
 
-Both pay **cash or trade**. Neither publishes its payout percentage, so ask at the counter which you're being offered before you agree.
+Both pay **cash or trade**. Crossroads publishes its payout rates on its [Buy/Sell/Trade page](https://crossroadstrading.com/buy-sell-trade); at Freestyle, ask at the counter which you're being offered before you agree.
 
 ## What's the best place to sell clothes in Santa Cruz?
 

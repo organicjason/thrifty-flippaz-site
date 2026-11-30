@@ -520,3 +520,6 @@ main > .wrap a:not([class]), main > .wrap-narrow a:not([class]) { color: var(--t
 .tf-card__mkt { display: block; font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; color: var(--tf-brown); margin-top: 2px; }
 .tf-comps__item--nothumb { grid-template-columns: 1fr auto; }
 .tf-value__ask { margin: 13px 0 0; font-size: 15px; font-weight: 700; color: var(--tf-gold); }
+
+/* Long URLs in guide sources must wrap on phones (2026-11-30). */
+.guide-body a { overflow-wrap: anywhere; }
