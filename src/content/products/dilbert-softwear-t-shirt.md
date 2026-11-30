@@ -23,4 +23,4 @@ Dilbert Softwear was the office-humor label of the 90s, and Dogbert in a holiday
 
 ## Condition
 
-Pre-owned, good — gently used, with a few signs of wear, as the listing states. What you see in the photo is what ships.
+Pre-owned, good — gently used, with a few signs of wear. What you see in the photo is what ships.

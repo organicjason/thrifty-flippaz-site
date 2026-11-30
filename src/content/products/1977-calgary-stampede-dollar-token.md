@@ -23,4 +23,4 @@ The Stampede struck these for its centennial year, and the treaty centennial is 
 
 ## Condition
 
-Circulated, ungraded, and uncertified. The listing doesn't specify condition beyond that, so what you see in the photo is what ships.
+Circulated, ungraded and uncertified. The photos show the exact coin you'll get.

@@ -10,7 +10,7 @@ shipping: 7.85
 maker: "Fats Domino"
 era: "Vintage"
 keyMarks: "Fats Domino; original drawing; piano self portrait; signed; estate find"
-condition: "Condition not stated in the listing"
+condition: "Shown in the photos"
 soldCompRange: ""
 included: "The signed piano self portrait sketch as pictured"
 listingUrl: "https://www.ebay.com/itm/257801530001"
@@ -22,4 +22,4 @@ Fats drawing himself at the keys — a self portrait in the most literal sense, 
 
 ## Condition
 
-The listing doesn't state a condition — judge it from the photos. What you see is what ships.
+The photos show this exact piece, wear and all. Text us for close-ups of anything you want a better look at.

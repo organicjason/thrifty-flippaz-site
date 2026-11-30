@@ -23,4 +23,4 @@ One medal, red fabric ribbon, silver eagle emblem. The event is right on the med
 
 ## Condition
 
-Used. The listing gives no damage notes beyond honest wear.
+Used, with honest wear.

@@ -10,7 +10,7 @@ shipping: 11.02
 maker: "MGM"
 era: "1960s"
 keyMarks: "MGM; How the West Was Won; 70mm; Man from UNCLE; Daktari; press kit"
-condition: "Condition not stated in the listing"
+condition: "Shown in the photos"
 soldCompRange: ""
 included: "The MGM press kit as pictured"
 listingUrl: "https://www.ebay.com/itm/257801964435"
@@ -22,4 +22,4 @@ The paper the studio sent out when the movie was the event, not the afterthought
 
 ## Condition
 
-The listing doesn't state a condition — judge it from the photos. What you see is what ships.
+The photos show this exact piece, wear and all. Text us for close-ups of anything you want a better look at.

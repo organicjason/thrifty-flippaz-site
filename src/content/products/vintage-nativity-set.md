@@ -22,4 +22,4 @@ The kind of set that comes out every Christmas and goes back in the box in Janua
 
 ## Condition
 
-Used, as a vintage set. The listing gives no damage notes beyond honest wear. What you see is what ships.
+Used, as a vintage set. Honest wear for its age. What you see is what ships.

@@ -22,4 +22,4 @@ A light travel tripod built to pack down and go. The one thing missing: the quic
 
 ## Condition
 
-Used — previously used, with some signs of cosmetic wear possible. No quick-release plate included — that's the missing piece, stated in the listing title.
+Used — previously used, with some signs of cosmetic wear possible. No quick-release plate included — that's the missing piece.

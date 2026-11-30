@@ -22,4 +22,4 @@ The kind of piece that catches the light before you notice the chain. Opal as th
 
 ## Condition
 
-Pre-owned, good — gently used, with a few signs of wear, as the listing states. What you see is what ships.
+Pre-owned, good — gently used, with a few signs of wear. What you see is what ships.

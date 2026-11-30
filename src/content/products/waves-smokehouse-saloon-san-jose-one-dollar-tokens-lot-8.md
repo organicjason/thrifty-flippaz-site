@@ -23,4 +23,4 @@ Eight tokens, one lot, all denominated 1 Dollar, all from the same San Jose salo
 
 ## Condition
 
-Circulated, ungraded, and uncertified. The listing doesn't specify condition beyond that, so what you see in the photo is what ships.
+Circulated, ungraded and uncertified. The photos show the exact coin you'll get.

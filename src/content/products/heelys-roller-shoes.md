@@ -22,4 +22,4 @@ Purple and black patent with the gold Heelys logo on the side: the wheels are in
 
 ## Condition
 
-New without tags — brand-new, unused, and unworn, as the listing states. What you see in the photo is what ships.
+New without tags — brand-new, unused, and unworn. What you see in the photo is what ships.

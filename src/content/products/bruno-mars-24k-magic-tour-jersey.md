@@ -10,7 +10,7 @@ shipping: 8.43
 maker: "Mitchell & Ness"
 era: "Contemporary"
 keyMarks: "Bruno Mars 24K Magic Tour; Hooligan All-Stars jersey; size S; Mitchell & Ness; teal with purple text and orange basketball graphic"
-condition: "Condition not specified on the listing"
+condition: "Shown in the photos"
 soldCompRange: ""
 included: "The jersey as pictured"
 listingUrl: "https://www.ebay.com/itm/257820906945"
@@ -22,4 +22,4 @@ Mitchell & Ness doing tour merch is the draw here: the jersey cut, the basketbal
 
 ## Condition
 
-The listing doesn't specify a condition, so we won't guess at one — what you see in the listing photo is what you get.
+The photos show this exact shirt, wear and all. Text us for close-ups of anything you want a better look at.

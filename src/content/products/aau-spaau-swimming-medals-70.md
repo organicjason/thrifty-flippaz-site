@@ -23,4 +23,4 @@ Seventy-plus medals in one collection, sold as a single lot, not pieced out. Thi
 
 ## Condition
 
-Condition isn't specified in the listing beyond the lot being vintage and cased. Sold as a collection, as pictured.
+Vintage and cased; the photos show every piece. Sold as a collection, as pictured.

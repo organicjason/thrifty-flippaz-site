@@ -11,7 +11,7 @@ shipping: 8.26
 maker: "Bob Totten"
 era: "Vintage"
 keyMarks: "Signed by Bob Totten; black-and-white photos; Gunsmoke and The Magnificent Seven director; handwritten notes; inscribed to Glen; original"
-condition: "Not specified"
+condition: "Shown in the photos"
 soldCompRange: ""
 included: "The signed photos as pictured"
 listingUrl: "https://www.ebay.com/itm/257807152161"
@@ -23,4 +23,4 @@ Totten directed television's longest-running western and one of the great wester
 
 ## Condition
 
-The listing doesn't state a condition — judge it from the photos. What you see is what ships.
+The photos show this exact piece, wear and all. Text us for close-ups of anything you want a better look at.
