@@ -1,7 +1,10 @@
 """Builds post media the Cloudflare poster uses, and hosts it at https://tf-media.pages.dev:
 
-  reels/<id>.mp4   9:16 slideshow Reel (eBay photos, slow zoom, title + price bar), for every
-                   other upcoming item, so Reels and carousels alternate (stats compare them)
+  reels/<id>.mp4   9:16 Reel rendered with Remotion (reels/src/Reel.jsx): 1.5 s hook with headline +
+                   price, fast whip cuts through smart-cropped eBay photos with info chips, price
+                   reveal, end card; CC0 music from Openverse (track + license recorded). Every
+                   other upcoming item, so Reels and carousels alternate (stats compare them).
+                   Nothing posts until Jay approves it (data/media-approved.json).
   sold/<slug>.jpg  9:16 "SOLD" Story card for each verified sale in the last 14 days
   manifest.json    {"reels": {id: url}, "sold": [{slug, title, date, url}]}
 
@@ -9,7 +12,7 @@ Stateless rolling window: each night it renders the next WINDOW unposted items a
 Pages project only holds media for posts that haven't gone out yet. Only real data is drawn:
 title and price from the site feed, sale facts from /feeds/sold.json.
 """
-import datetime, io, json, os, subprocess, sys, urllib.request
+import datetime, io, json, os, random, re, shutil, subprocess, sys, urllib.parse, urllib.request
 
 from PIL import Image, ImageDraw, ImageFilter, ImageFont, ImageOps
 
@@ -17,7 +20,9 @@ SITE = "https://www.thriftyflippaz.com"
 POSTER = "https://tf-ig-poster.thriftyflippaz.workers.dev"
 MEDIA = "https://tf-media.pages.dev"
 OUT = "out"
-WINDOW = int(os.environ.get("REEL_WINDOW", "40"))   # upcoming items considered (~1 day of posts)
+WINDOW = int(os.environ.get("REEL_WINDOW", "30"))   # upcoming items considered (~1 day of posts)
+REELS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "reels")
+GENERIC = re.compile(r"^(vintage|used|pre-?owned|unknown|assorted|various|n/?a)$", re.I)
 W, H = 1080, 1920
 UA = {"User-Agent": "Mozilla/5.0 (compatible; tf-media/1.0; +https://www.thriftyflippaz.com)"}
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
@@ -72,6 +77,67 @@ def bar(im, title, line2, banner=None):
     return im
 
 
+def smart_crop(img_bytes):
+    import smartcrop
+    im = ImageOps.exif_transpose(Image.open(io.BytesIO(img_bytes))).convert("RGB")
+    im.thumbnail((1600, 1600))
+    r = smartcrop.SmartCrop().crop(im, W, H)["top_crop"]
+    return im.crop((r["x"], r["y"], r["x"] + r["width"], r["y"] + r["height"])).resize((W, H), Image.LANCZOS)
+
+
+_tracks = None
+def music():
+    """A CC0 (no credit needed, commercial OK) music track from Openverse; None if unavailable."""
+    global _tracks
+    if _tracks is None:
+        _tracks = []
+        for q in ("upbeat", "funk", "groove", "retro", "hip hop beat"):
+            try:
+                r = get("https://api.openverse.org/v1/audio/?" + urllib.parse.urlencode(
+                    {"q": q, "license": "cc0", "category": "music", "filter_dead": "true", "page_size": 20}))
+            except Exception:
+                continue
+            for t in r.get("results", []):
+                if t.get("url") and (t.get("duration") or 0) >= 12000 and t.get("license") == "cc0":
+                    _tracks.append({k: t.get(k) for k in ("id", "title", "creator", "url", "license", "license_url", "foreign_landing_url")})
+    random.shuffle(_tracks)
+    for t in list(_tracks):
+        try:
+            data = get(t["url"], raw=True)
+            if len(data) > 50_000:
+                return t, data
+        except Exception:
+            pass
+        _tracks.remove(t)
+    return None, None
+
+
+def remotion_reel(item, path):
+    job = os.path.join(REELS, "public", "job"); shutil.rmtree(job, ignore_errors=True); os.makedirs(job)
+    photos = []
+    for i, u in enumerate((item.get("images") or [])[:7]):
+        try:
+            smart_crop(get(u, raw=True)).save(f"{job}/p{i}.jpg", quality=88); photos.append(f"job/p{i}.jpg")
+        except Exception:
+            continue
+    if len(photos) < 3:
+        return None
+    r = item.get("reel") or {}
+    chips = [c for c in (r.get("maker"), r.get("era"), r.get("condition") and f"{r['condition']} condition")
+             if c and not GENERIC.match(c.replace(" condition", ""))]
+    track, data = music()
+    if data:
+        open(f"{job}/music.mp3", "wb").write(data)
+    props = {"title": r.get("title") or item["caption"].split(" — ")[0], "detail": r.get("detail"),
+             "price": item["price"], "chips": chips[:4], "photos": photos, "music": "job/music.mp3" if data else None}
+    json.dump(props, open(f"{job}/props.json", "w"))
+    chrome = shutil.which("google-chrome") or shutil.which("chromium")
+    cmd = ["npx", "remotion", "render", "src/index.jsx", "Reel", os.path.abspath(path),
+           f"--props={job}/props.json", "--log=error", "--concurrency=2"] + ([f"--browser-executable={chrome}"] if chrome else [])
+    ok = subprocess.run(cmd, cwd=REELS, stdout=subprocess.DEVNULL).returncode == 0
+    return {"music": track} if ok else None
+
+
 def reel(item, path):
     tmp = f"/tmp/reel_{item['id']}"
     os.makedirs(tmp, exist_ok=True)
@@ -113,8 +179,10 @@ def main():
     for i, q in enumerate(upcoming):
         if i % 2 or len(q.get("images") or []) < 3:      # every other item -> Reel; others stay carousels
             continue
-        if reel(q, f"{OUT}/reels/{q['id']}.mp4"):
+        res = remotion_reel(q, f"{OUT}/reels/{q['id']}.mp4")
+        if res:
             manifest["reels"][q["id"]] = f"{MEDIA}/reels/{q['id']}.mp4"
+            manifest.setdefault("music", {})[q["id"]] = res["music"]
     cutoff = (datetime.date.today() - datetime.timedelta(days=14)).isoformat()
     for s in get(f"{SITE}/feeds/sold.json"):
         if s["date"] < cutoff:
@@ -135,7 +203,9 @@ def main():
     cards = []
     for i, (rid, url) in enumerate(manifest["reels"].items(), 1):
         ok = "APPROVED" if rid in approved else "waiting for review"
-        cards.append(f'<div class="c"><b>R{i}</b> · {rid}<br><small>{ok}</small><video src="{url}" controls playsinline preload="metadata"></video></div>')
+        m = (manifest.get("music") or {}).get(rid)
+        credit = f'Music: {m["title"]} by {m["creator"]} ({m["license"].upper()}, <a href="{m["foreign_landing_url"]}">source</a>)' if m else "No music"
+        cards.append(f'<div class="c"><b>R{i}</b> · {rid}<br><small>{ok}</small><br><small style="color:#aaa">{credit}</small><video src="{url}" controls playsinline preload="metadata"></video></div>')
     for i, s in enumerate(manifest["sold"], 1):
         ok = "APPROVED" if "sold:" + s["slug"] in approved else "waiting for review"
         cards.append(f'<div class="c"><b>S{i}</b> · SOLD {s["slug"]}<br><small>{ok}</small><img src="{s["url"]}"></div>')
