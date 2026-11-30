@@ -172,7 +172,16 @@ def reel(item, path):
 
 def main():
     if os.environ.get("GITHUB_REF_NAME", "").startswith("media-run/music"):
-        print("music-only test:", music()[0]); return
+        for params in ({"q": "music", "license": "cc0"}, {"license": "cc0", "category": "music"},
+                       {"q": "upbeat", "license": "cc0"}, {"q": "beat", "license": "cc0", "source": "freesound"},
+                       {"q": "upbeat", "license_type": "commercial", "category": "music"},
+                       {"q": "loop", "license": "cc0", "category": "music"}, {"q": "upbeat"}):
+            try:
+                r = get("https://api.openverse.org/v1/audio/?" + urllib.parse.urlencode({**params, "page_size": 5}))
+                print("TEST", params, "->", r.get("result_count"), [(t.get("license"), t.get("category"), t.get("duration"), (t.get("source") or "")) for t in r.get("results", [])[:3]])
+            except Exception as e:
+                print("TEST", params, "-> error", e)
+        return
     os.makedirs(f"{OUT}/reels", exist_ok=True); os.makedirs(f"{OUT}/sold", exist_ok=True)
     queue = get(f"{SITE}/feeds/instagram.json")
     try:
