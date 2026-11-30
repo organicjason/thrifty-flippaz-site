@@ -1,6 +1,8 @@
 // Thrifty Flippaz Instagram + Facebook Page poster, on Cloudflare's timer (free, doesn't skip).
 // Same rules as scripts/ig_publish.py, which stands down once this is live:
-//   - posts 8 AM–10 PM Pacific, one item at a time, 50–75 random minutes apart, random minute
+//   - posts 7 AM–11 PM Pacific, one item at a time, random minute. Pace alternates in 12-hour
+//     blocks (Jay, 2026-11-29): "B" 20–30 min apart, "A" 30–45 min apart. 7 AM–7 PM and 7 PM–7 AM
+//     swap pace every day, so every hour gets both paces and the stats can compare them.
 //   - carousel from the item's eBay photos (feed "images"), else the site photo
 //   - Instagram post + Story, Facebook Page post (all photos) + Story, Page location tag
 //   - records hour/day/type/price/tags per post for the what-hits stats
@@ -10,8 +12,9 @@
 
 const FB = "https://graph.facebook.com/v21.0";
 const UA = { "User-Agent": "Mozilla/5.0 (compatible; tf-ig-poster/1.0; +https://www.thriftyflippaz.com)" };
-const START_HOUR = 8, END_HOUR = 22;          // Pacific
-const GAP_MIN = 50, GAP_MAX = 75;             // minutes between posts
+const START_HOUR = 7, END_HOUR = 23;          // Pacific
+const PACES = { A: [30, 45], B: [20, 30] };   // minutes between posts
+const GAP_MIN = PACES.B[0];
 const MAX_PHOTOS = 8;                         // keeps one run under the free plan's 50 requests
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -38,6 +41,14 @@ function pacific(ts) {
     timeZone: "America/Los_Angeles", hour: "numeric", hourCycle: "h23", weekday: "short",
   }).formatToParts(d).map((p) => [p.type, p.value]));
   return { hour: Number(parts.hour), weekday: parts.weekday };
+}
+
+// 12-hour blocks starting 7 AM Pacific; the pace flips each block and the pattern shifts daily.
+function pace(ts) {
+  const { hour } = pacific(ts);
+  const day = Math.floor((ts - 8 * 3600) / 86400);   // Pacific-ish day number
+  const evening = hour >= 19 || hour < 7 ? 1 : 0;
+  return (day + evening) % 2 === 0 ? "B" : "A";
 }
 
 async function publish(cid, igId, tok, log) {
@@ -151,6 +162,7 @@ async function run(env, force = false) {
         const at = Math.floor(Date.now() / 1000); const t = pacific(at);
         Object.assign(rec, { media_id: r[0], permalink: r[1], at, hour_pt: t.hour, weekday: t.weekday,
           category: q.category, price: q.price, tags: (q.caption.match(/#\w+/g) || []), photos: (q.images || []).length,
+          pace: pace(at),
           via: "cloudflare" });
         log.push(`instagram: ${r[1]}`);
       }
@@ -174,7 +186,8 @@ async function run(env, force = false) {
     if (Object.keys(rec).length) posted[q.id] = rec;
     await env.STATE.put("posted", JSON.stringify(posted));
     const lastLog = { at: now, log };
-    await env.STATE.put("meta", JSON.stringify({ next_gap_min: rand(GAP_MIN, GAP_MAX), busy_until: 0, last_run: lastLog }));
+    const p = PACES[pace(Math.floor(Date.now() / 1000))];
+    await env.STATE.put("meta", JSON.stringify({ next_gap_min: rand(p[0], p[1]), busy_until: 0, last_run: lastLog }));
     return log;
   } catch (e) {
     await env.STATE.put("meta", JSON.stringify({ ...meta, busy_until: 0 }));

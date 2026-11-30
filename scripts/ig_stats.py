@@ -118,7 +118,7 @@ def main():
                      "eng": ig.get("total_interactions", sum(ig.get(x, 0) for x in ("likes", "comments", "saved", "shares"))),
                      "fb": fb.get("reach", 0) + fb.get("reactions", 0), "hour": r.get("hour_pt"),
                      "day": r.get("weekday"), "cat": r.get("category") or "?", "band": band(r.get("price")),
-                     "link": r.get("permalink", "")})
+                     "link": r.get("permalink", ""), "pace": r.get("pace") or "1/hour"})
 
     out = [f"# What hits — {datetime.now(PT):%Y-%m-%d %H:%M} PT", "",
            f"{len(posted)} posts made, {len(rows)} with stats so far (each is measured 24h and 3 days after posting).", ""]
@@ -147,6 +147,7 @@ def main():
         table("By weekday", lambda x: x["day"] or "?", ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"])
         table("By item type", lambda x: x["cat"])
         table("By price", lambda x: x["band"], ["<$15", "$15–39", "$40–99", "$100+"])
+        table("By posting pace (B = 20–30 min apart, A = 30–45)", lambda x: x["pace"])
         out += ["## Top 10 posts", "", "| views | item | when | link |", "|---|---|---|---|"]
         for x in sorted(rows, key=lambda x: -x["views"])[:10]:
             out.append(f"| {x['views']} | {x['id']} | {x['day']} {x['hour']}:00 | {x['link']} |")
