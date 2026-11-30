@@ -6,6 +6,9 @@ anything, anywhere, any time, and agents adapt to what he did.
 
 ## 0. Jay's goals (2026-11-29) — these win over anything older
 
+**Jay, 2026-11-30: automation must out-work one person on a bad day. A nightly run
+that ships one change is a failure.** Volume of finished, correct work is the measure.
+
 When any file, issue, comment or memory disagrees with this list, this list wins.
 Newer words from Jay win over this list; record them here the same day.
 
@@ -133,8 +136,13 @@ A scheduled agent runs this every night. Anyone can run it by hand too.
    (repo organicjason/thrifty-flippaz-site).
 2. **Recurring duties first**, if due today (Pacific time) and not already
    done this cycle. The issue title says the day. Do each fully.
-3. **Then one `queue` item**, oldest first. Skip any labelled `needs-jay`.
-   Finish it end to end, or finish a clear slice and say what's left.
+3. **Then work the queue for the whole session** (Jay, 2026-11-30: one change a
+   night is not acceptable). Oldest first, skip `needs-jay`, and keep taking the next
+   item until the session runs out. Several small site changes can share one PR.
+   Finish each item end to end, or ship a real slice and move to the next.
+   **Blocked is not done:** when a page won't open, search for it and open the search
+   result; when a source is down, use another; when one item truly stalls, go to the
+   next. Never end a run with work left in the queue and an hour unspent.
 4. **Every site change:** PR into `production/cloudflare` → wait for
    "Site check" → screenshots at 1280px and 390px look right → merge →
    deploy passes → `hosting-revision.txt` on www shows the merge → sync `main`
@@ -145,7 +153,8 @@ A scheduled agent runs this every night. Anyone can run it by hand too.
    judgement call)? Open or update one issue labelled `needs-jay` with: what it
    unlocks, the shortest phone path, the exact button, and how to tell it
    worked. Then move on to the next item. Never wait.
-7. **End with a short summary comment on issue #5**: date, what went live,
+7. **Docs and notes ride in the run's last PR**, not in PRs of their own.
+8. **End with a short summary comment on issue #5**: date, what went live,
    what's blocked.
 
 Scripts before AI: if a duty can be done by a script in `.github/workflows/`
