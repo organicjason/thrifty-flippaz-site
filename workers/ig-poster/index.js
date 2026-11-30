@@ -166,7 +166,25 @@ async function soldStory(env, meta, now) {
   const page = (acc.data || []).find((a) => a.instagram_business_account);
   if (!page) return ["sold story: no page"];
   const log = [];
-  const [ig, fb] = await stories(s.url, page.instagram_business_account.id, tok, page, log);
+  let ig, fb;
+  if (s.video) {   // motion SOLD story on Instagram; Facebook gets the still card
+    const igId = page.instagram_business_account.id;
+    const c = await call(`${FB}/${igId}/media`, { media_type: "STORIES", video_url: s.video, access_token: tok });
+    let st = null;
+    for (let i = 0; c.id && i < 16; i++) {
+      await sleep(15000);
+      st = (await call(`${FB}/${c.id}?fields=status_code&access_token=${tok}`)).status_code;
+      if (["FINISHED", "ERROR", "EXPIRED"].includes(st)) break;
+    }
+    const pub = st === "FINISHED" ? await call(`${FB}/${igId}/media_publish`, { creation_id: c.id, access_token: tok }) : {};
+    ig = pub.id || "failed";
+    if (!pub.id) log.push(`sold video story: ${st || JSON.stringify(c.error || {}).slice(0, 150)}`);
+    const ph = await call(`${FB}/${page.id}/photos`, { url: s.url, published: "false", access_token: page.access_token });
+    const fs = ph.id ? await call(`${FB}/${page.id}/photo_stories`, { photo_id: ph.id, access_token: page.access_token }) : ph;
+    fb = fs.post_id || (fs.success ? "ok" : "failed");
+  } else {
+    [ig, fb] = await stories(s.url, page.instagram_business_account.id, tok, page, log);
+  }
   doneSold.push(s.slug);
   await env.STATE.put("sold_done", JSON.stringify(doneSold.slice(-200)));
   await env.STATE.put("meta", JSON.stringify({ ...meta, last_sold_story: now }));
@@ -212,6 +230,9 @@ async function run(env, force = false) {
     // Jay reviews generated media first: only ids in manifest.approved may post.
     const approved = manifest.approved || [];
     const reelUrl = !repost && approved.includes(q.id) && manifest.reels && manifest.reels[q.id];
+    const track = reelUrl && manifest.music && manifest.music[q.id];
+    const reelCaption = track && track.license !== "cc0"   // CC BY music needs a credit line
+      ? `${caption}\n\nMusic: "${track.title}" by ${track.creator} (CC BY, ${track.foreign_landing_url})` : caption;
 
     const acc = await call(`${FB}/me/accounts?fields=name,access_token,instagram_business_account,location&access_token=${tok}`);
     const page = (acc.data || []).find((a) => a.instagram_business_account);
@@ -241,7 +262,7 @@ async function run(env, force = false) {
     if (!rec.media_id) {
       let r = null, format = (q.images || []).length > 1 ? "carousel" : "photo";
       if (reelUrl) {
-        r = await postReel(q, reelUrl, caption, igId, tok, locId, log);
+        r = await postReel(q, reelUrl, reelCaption, igId, tok, locId, log);
         if (r) { format = "reel"; log.push("format: reel"); }
       }
       if (!r) r = await postInstagram({ ...q, caption }, igId, tok, locId, log);
