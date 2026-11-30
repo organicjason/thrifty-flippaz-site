@@ -3,3 +3,6 @@ dist
 .astro
 src/data/ebay-items.json
 __pycache__/
+reels/node_modules/
+reels/public/job/
+reels/public/tmp/

@@ -1,0 +1,15 @@
+{
+  "name": "tf-reels",
+  "private": true,
+  "description": "Thrifty Flippaz Reel template (Remotion). Rendered nightly by .github/workflows/media.yml via scripts/make_media.py.",
+  "scripts": { "render": "remotion render src/index.jsx Reel" },
+  "dependencies": {
+    "@fontsource/jetbrains-mono": "5.1.1",
+    "@fontsource/plus-jakarta-sans": "5.1.1",
+    "@remotion/cli": "4.0.380",
+    "@remotion/fonts": "4.0.380",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.380"
+  }
+}

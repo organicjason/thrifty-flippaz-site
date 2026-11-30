@@ -21,6 +21,14 @@ export async function GET() {
     category: p.data.category,
     ebay_id,
     images: imgs.length >= 2 ? imgs : [SITE + p.data.image],
+    // Reel text: real listing fields only (never made up)
+    reel: {
+      title: p.data.title.split(' — ')[0],
+      detail: p.data.title.split(' — ').slice(1).join(' — ') || null,
+      maker: p.data.maker && !/unknown|unbranded|unmarked|not stated|assorted/i.test(p.data.maker) ? p.data.maker.split(/[,;(]/)[0].trim() : null,
+      era: p.data.era && !/unknown|not stated/i.test(p.data.era) ? p.data.era : null,
+      condition: p.data.condition ? p.data.condition.split(/\s[—-]\s/)[0].trim() : null,
+    },
   };
   });
   return new Response(JSON.stringify(out, null, 1), { headers: { 'Content-Type': 'application/json' } });
