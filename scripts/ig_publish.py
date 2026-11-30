@@ -58,6 +58,9 @@ def reachable(url):
 
 def main():
     os.makedirs("data/ig", exist_ok=True)
+    if os.path.exists("data/ig/worker.json"):
+        print("The Cloudflare poster (workers/ig-poster) is live and does the posting. This job stands down.")
+        return
     posted = json.load(open(STATE)) if os.path.exists(STATE) else {}
     queue = call(f"{SITE}/feeds/instagram.json")
     if not isinstance(queue, list):
