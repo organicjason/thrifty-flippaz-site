@@ -1,9 +1,20 @@
 {
  "abs-tangerine-leather-jacket": {
-  "media_id": "recovered-2026-11-29",
+  "media_id": "18129703927808191",
   "permalink": "https://www.instagram.com/p/DgV94jJjpJq/",
   "at": 1764457462,
-  "fb_id": "1445882415278612_122095140183573411"
+  "fb_id": "1445882415278612_122095140183573411",
+  "hour_pt": 15,
+  "weekday": "Sat",
+  "category": "clothes",
+  "price": 145,
+  "tags": [
+   "#90svintage",
+   "#vintageclothing",
+   "#santacruzvintage",
+   "#bayareavintage",
+   "#thriftyflippaz"
+  ]
  },
  "redskins-sweater-cliff-engle": {
   "media_id": "18102765236440214",
@@ -23,5 +34,177 @@
   "story_id": "17919704874493649",
   "fb_id": "1445882415278612_122095263519573411",
   "fb_story_id": "1624801242158234"
+ },
+ "collectible-sewing-thimbles-lot": {
+  "media_id": "18441231079177534",
+  "permalink": "https://www.instagram.com/p/DgWj9iZjQww/",
+  "at": 1796013422,
+  "hour_pt": 20,
+  "weekday": "Sun",
+  "category": "antiques",
+  "price": 60,
+  "tags": [
+   "#antiques",
+   "#vintagefinds",
+   "#vintageshop",
+   "#resellercommunity",
+   "#thriftyflippaz"
+  ],
+  "photos": 10,
+  "pace": "A",
+  "format": "carousel",
+  "tagset": "#vintageshop #resellercommunity",
+  "via": "cloudflare",
+  "story_id": "17918321823472812",
+  "fb_id": "1445882415278612_122095277127573411",
+  "fb_story_id": "1807542477212727"
+ },
+ "polo-ralph-lauren-rugby-shirt-90s": {
+  "media_id": "18010580891791418",
+  "permalink": "https://www.instagram.com/p/DgWowVzkq3S/",
+  "at": 1796015939,
+  "hour_pt": 21,
+  "weekday": "Sun",
+  "category": "clothes",
+  "price": 49,
+  "tags": [
+   "#poloralphlauren",
+   "#90svintage",
+   "#santacruzvintage",
+   "#bayareavintage",
+   "#thriftyflippaz"
+  ],
+  "photos": 9,
+  "pace": "A",
+  "format": "carousel",
+  "tagset": "#santacruzvintage #bayareavintage",
+  "via": "cloudflare",
+  "story_id": "17958202179339022",
+  "fb_id": "1445882415278612_122095292751573411",
+  "fb_story_id": "2479216872898121"
+ },
+ "wrangler-cowboy-cut-13mwz-jeans": {
+  "media_id": "17947583535090143",
+  "permalink": "https://www.instagram.com/p/DgWt8aRDfp9/",
+  "at": 1796018657,
+  "hour_pt": 22,
+  "weekday": "Sun",
+  "category": "clothes",
+  "price": 40,
+  "tags": [
+   "#wrangler",
+   "#vintageclothing",
+   "#vintagefinds",
+   "#thriftfinds",
+   "#thriftyflippaz"
+  ],
+  "photos": 7,
+  "pace": "A",
+  "format": "carousel",
+  "tagset": "#vintagefinds #thriftfinds",
+  "via": "cloudflare",
+  "story_id": "17884411203543088",
+  "fb_id": "1445882415278612_122095308999573411",
+  "fb_story_id": "1682839356813249"
+ },
+ "ironwood-bear-carving-fish": {
+  "media_id": "18104050559536942",
+  "permalink": "https://www.instagram.com/reel/DgWzww5zYnK/",
+  "at": 1796021735,
+  "hour_pt": 22,
+  "weekday": "Sun",
+  "category": "antiques",
+  "price": 45,
+  "tags": [
+   "#antiques",
+   "#vintagefinds",
+   "#vintageshop",
+   "#resellercommunity",
+   "#thriftyflippaz"
+  ],
+  "photos": 10,
+  "pace": "A",
+  "format": "reel",
+  "tagset": "#vintageshop #resellercommunity",
+  "via": "cloudflare",
+  "story_id": "18187900231427006",
+  "fb_id": "1140658548697933",
+  "fb_story_id": "1103265029341038"
+ },
+ "woven-geometric-runner-wall-hanging": {
+  "media_id": "17900215941416755",
+  "permalink": "https://www.instagram.com/reel/DgXrm1ihT0N/",
+  "at": 1796051007,
+  "hour_pt": 7,
+  "weekday": "Mon",
+  "category": "antiques",
+  "price": 30,
+  "tags": [
+   "#mexicanfolktextile",
+   "#antiques",
+   "#santacruzvintage",
+   "#bayareavintage",
+   "#thriftyflippaz"
+  ],
+  "photos": 3,
+  "pace": "A",
+  "format": "reel",
+  "tagset": "#santacruzvintage #bayareavintage",
+  "via": "cloudflare",
+  "story_id": "17890835157496438",
+  "fb_id": "1026684253091855",
+  "fb_story_id": "2033662890639431"
+ },
+ "pokemon-card-lot-1200-holos": {
+  "media_id": "18135743270495519",
+  "permalink": "https://www.instagram.com/p/DgXxwu6FePs/",
+  "at": 1796054213,
+  "hour_pt": 7,
+  "weekday": "Mon",
+  "category": "antiques",
+  "price": 30.49,
+  "tags": [
+   "#pokemontcg",
+   "#antiques",
+   "#vintagefinds",
+   "#thriftfinds",
+   "#thriftyflippaz"
+  ],
+  "photos": 9,
+  "pace": "A",
+  "format": "carousel",
+  "tagset": "#vintagefinds #thriftfinds",
+  "via": "cloudflare",
+  "story_id": "18653101318039648",
+  "fb_id": "1445882415278612_122095575381573411",
+  "fb_story_id": "1930951641226109"
+ },
+ "kristi-smart-black-frock-coat": {
+  "media_id": "18183094885450040",
+  "permalink": "https://www.instagram.com/reel/DgX28szTXYW/",
+  "at": 1796056954,
+  "hour_pt": 8,
+  "weekday": "Mon",
+  "category": "clothes",
+  "price": 80,
+  "tags": [
+   "#kristismart",
+   "#vintageclothing",
+   "#vintageshop",
+   "#resellercommunity",
+   "#thriftyflippaz"
+  ],
+  "photos": 7,
+  "pace": "A",
+  "format": "reel",
+  "tagset": "#vintageshop #resellercommunity",
+  "via": "cloudflare",
+  "story_id": "18199586029393640",
+  "fb_id": "1694083115587401",
+  "fb_story_id": "1143700451403000"
+ },
+ "soo-woolen-mills-hunting-knickers": {
+  "fb_id": "1445882415278612_122095625139573411",
+  "fb_story_id": "895558670285441"
  }
 }
