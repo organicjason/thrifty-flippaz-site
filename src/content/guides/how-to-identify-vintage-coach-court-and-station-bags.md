@@ -34,12 +34,12 @@ Real numbers
 
 ## What comparable Courts sold for
 
-Every number here is a completed sale, dated and linked. None of them is an asking price.
+Every row here is a completed sale, dated and linked. None of them is an asking price. One eBay sale took a Best Offer, so its final amount isn't shown; that row says so.
 
 | Date (2026) | What sold | Item amount | Shipping shown |
 | --- | --- | ---: | ---: |
 | Aug 21 | [Black Court 9870, nickel hardware](https://www.ebay.com/itm/127879921077) (eBay) | $165 | $18.50 |
-| Jul 21 | [Black Court 9870, silver-tone hardware](https://www.ebay.com/itm/117133967617) (eBay) | $175 | $6.99 |
+| Jul 21 | [Black Court 9870, silver-tone hardware](https://www.ebay.com/itm/117133967617) (eBay) | Final amount unverified ($175 displayed, Best Offer) | $6.99 |
 | Oct 6 | [Black Court 9870, Michigan estate auction](https://hibid.com/en/lot/321472900/coach-court-bag-style--9870-vintage-black-leather) (HiBid) | $76 | Not reported |
 
 The two eBay listings are the starting point for a black Court with silver-tone hardware. The July listing had Best Offer turned on, so the amount it actually sold for may have been lower than the $175 shown. Both are national results; neither tells you what a Santa Cruz buyer would pay for a Station, or for a Court missing its strap.

@@ -65,13 +65,13 @@ const facts = [d.maker, d.era, d.keyMarks].filter(Boolean).join(' · ');
 
   {cs && (
     <section class="frame" data-frame="3">
-      <div class="bar"><span>THRIFTY FLIPPAZ</span><small>What it's worth</small></div>
+      <div class="bar"><span>THRIFTY FLIPPAZ</span><small>What similar ones sold for</small></div>
       <div class="low" style="top:233px;bottom:auto">
-        <div class="eyebrow">Recent sales</div>
+        <div class="eyebrow">Comparable sales</div>
         <div class="big">{money(Math.round(cs.low))}–{money(Math.round(cs.high))}</div>
-        <p class="facts" style="margin-top:0">{cs.n} sold · middle {money(Math.round(cs.median))}</p>
+        <p class="facts" style="margin-top:0">{cs.n} sold{cs.period ? `, ${cs.period}` : ''} · middle {money(Math.round(cs.median))}</p>
         {(d.comps ?? []).slice(0, 4).map((c) => <div class="row"><span>{shortTitle(c.title, 34)}</span><b>{money(c.price)}</b></div>)}
-        <p class="cta" style="margin-top:55px">Ours: {money(d.price)}</p>
+        <p class="cta" style="margin-top:55px">Our asking price: {money(d.price)}</p>
       </div>
       <div class="photo" style="top:auto;bottom:89px;height:560px">{d.image && <img src={d.image} alt="" />}</div>
       <div class="gold"></div>

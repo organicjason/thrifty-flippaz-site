@@ -52,7 +52,7 @@ const specs: [string, string][] = [
   ['Marks', d.keyMarks],
   ['Condition', d.condition],
   ['Included', d.included],
-  ...(compRange || d.soldCompRange ? [['Recent sales', compRange ? `${compRange} (${comps.length} sold)` : d.soldCompRange] as [string, string]] : []),
+  ...(compRange || d.soldCompRange ? [['Comparable sales', compRange ? `${compRange} (${comps.length} sold${cs?.period ? `, ${cs.period}` : ''})` : d.soldCompRange] as [string, string]] : []),
 ].filter(([, v]) => v && v.trim()) as [string, string][];
 ---
 
@@ -101,8 +101,8 @@ const specs: [string, string][] = [
           {cs && (
             <div class="tf-value">
               <div class="tf-value__row">
-                <span><small>Market</small><b>{money(Math.round(cs.low))}–{money(Math.round(cs.high))}</b><em>{cs.n} recent sales · middle {money(Math.round(cs.median))}</em></span>
-                <span><small>Ours</small><b>{money(d.price)}</b><em>{cs.position}</em></span>
+                <span><small>Comparable sales</small><b>{money(Math.round(cs.low))}–{money(Math.round(cs.high))}</b><em>{cs.n} sold{cs.period ? `, ${cs.period}` : ''} · middle {money(Math.round(cs.median))}</em></span>
+                <span><small>Our asking price</small><b>{money(d.price)}</b><em>{cs.position}</em></span>
               </div>
               {asking.length > 0 && (
                 <p class="tf-value__ask">Others are asking {money(Math.round(asking[0].price))}{asking.length > 1 ? `–${money(Math.round(asking[asking.length - 1].price))}` : ''} for similar ones right now{d.price <= asking[asking.length - 1].price ? '.  Ours isn’t the most expensive — it’s the one that shows its work.' : '.'}</p>
@@ -113,7 +113,6 @@ const specs: [string, string][] = [
                   {d.valueGuide.map((v) => <li><span>{v.when}</span><b>{v.range}</b></li>)}
                 </ul>
               )}
-              {available && <p class="tf-value__cta">This one, at fair market value: {money(d.price)}.</p>}
             </div>
           )}
 
