@@ -75,19 +75,35 @@ export function saleDate(iso: string): string {
   return new Date(iso + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric' }).toUpperCase();
 }
 
-/** Market read from real sold comps: range, median, and where our price sits. */
-export function compStats(d: { price: number; comps?: { price: number }[] }) {
-  const ps = (d.comps ?? []).map((c) => c.price).sort((a, b) => a - b);
+/** Comparison read from dated sold comps: range, median, the period the sales
+ *  cover, and where our asking price sits against them. Never claims "recent"
+ *  or "fair market value": the comps can be old or a different version. */
+export function compStats(d: { price: number; comps?: { price: number; date?: string }[] }) {
+  const comps = d.comps ?? [];
+  const ps = comps.map((c) => c.price).sort((a, b) => a - b);
   if (!ps.length) return null;
   const n = ps.length;
   const median = n % 2 ? ps[(n - 1) / 2] : (ps[n / 2 - 1] + ps[n / 2]) / 2;
   const low = ps[0];
   const high = ps[n - 1];
   let position: string;
-  if (d.price < low) position = 'under every recent sale';
-  else if (d.price > high) position = 'above recent sales';
-  else if (d.price < median * 0.9) position = 'below the market middle';
-  else if (d.price <= median * 1.1) position = 'right at the market middle';
-  else position = 'at the upper end of the market';
-  return { low, high, median, n, position };
+  if (d.price < low) position = 'under every comparison sale';
+  else if (d.price > high) position = 'above every comparison sale';
+  else if (d.price < median * 0.9) position = 'below the comparison middle';
+  else if (d.price <= median * 1.1) position = 'near the comparison middle';
+  else position = 'at the upper end of the comparisons';
+  const ys = comps.map((c) => (c.date ?? '').slice(0, 4)).filter((y) => /^\d{4}$/.test(y)).sort();
+  const years = ys.length ? (ys[0] === ys[ys.length - 1] ? ys[0] : `${ys[0]}–${ys[ys.length - 1]}`) : '';
+  return { low, high, median, n, position, period: compPeriod(comps.map((c) => c.date ?? '')), years };
+}
+
+/** "2025", "Apr–Aug 2025" or "Nov 2024–Mar 2026" from ISO sale dates. */
+export function compPeriod(dates: string[]): string {
+  const ds = dates.filter((x) => /^\d{4}-\d{2}/.test(x)).sort();
+  if (!ds.length) return '';
+  const M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const [a, b] = [ds[0], ds[ds.length - 1]];
+  const [ya, ma, yb, mb] = [a.slice(0, 4), M[+a.slice(5, 7) - 1], b.slice(0, 4), M[+b.slice(5, 7) - 1]];
+  if (ya !== yb) return `${ma} ${ya}–${mb} ${yb}`;
+  return ma === mb ? `${ma} ${ya}` : `${ma}–${mb} ${ya}`;
 }

@@ -9,16 +9,16 @@ ebayUrl: "https://www.ebay.com/itm/257827804851"
 shipping: 1.75
 maker: "Unbranded"
 era: "Vintage"
-keyMarks: "Green and red cannabis leaf with caduceus; 3.75x4in; vintage stock on original backing"
+keyMarks: "Green cannabis leaf; caduceus with yellow snakes, purple staff and red-orange wings; 3.75x4in; vintage stock on original backing"
 condition: "New — vintage new old stock, unused on original backing"
 soldCompRange: ""
 included: "The sticker as pictured"
 listingUrl: "https://www.ebay.com/itm/257827804851"
 image: "/assets/vintage-cannabis-leaf-caduceus-sticker.jpg"
 ---
-A vintage cannabis leaf caduceus sticker — a green-and-red leaf with a caduceus, 3.75 by 4 inches. New old stock, still on its original backing, never stuck to anything.
+A vintage cannabis leaf caduceus sticker — a green leaf behind a caduceus with yellow snakes, a purple staff and red-orange wings, 3.75 by 4 inches. New old stock, still on its original backing, never stuck to anything.
 
-The caduceus gives this one its meaning: it's the medical symbol paired with the leaf, so it reads as a medical-marijuana design rather than a plain leaf sticker. The green-and-red coloring keeps it bold on a window, and at 3.75 by 4 inches it's a compact size that fits just about anywhere.
+The caduceus gives this one its meaning: it's the medical symbol paired with the leaf, so it reads as a medical-marijuana design rather than a plain leaf sticker. The bright colors keep it bold on a window, and at 3.75 by 4 inches it's a compact size that fits just about anywhere.
 
 ## Condition
 
