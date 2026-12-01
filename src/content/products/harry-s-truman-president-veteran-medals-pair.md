@@ -1,5 +1,5 @@
 ---
-title: "Harry S Truman US President American Veteran Honoring Freedom Medals — Pair"
+title: "Harry S. Truman Presidential Token and American Veteran Flag-Raising Medal — Two Pieces"
 slug: "harry-s-truman-president-veteran-medals-pair"
 price: 6.5
 stockNote: "One only."
@@ -9,17 +9,17 @@ category: "coins"
 ebayUrl: "https://www.ebay.com/itm/257830520105"
 shipping: 7.85
 maker: "Unknown"
-era: "1971"
-keyMarks: "Harry S Truman; US President; American Veteran; Honoring Freedom; pair; gold text; shield design"
+era: "Undated"
+keyMarks: "Truman portrait with 1884 and 1945, President of the United States; Truman biography reverse ending Died Dec 26 1972; Honoring the American Veteran flag raising; Preserving American Freedom"
 condition: "Not specified — circulated"
 soldCompRange: ""
-included: "The pair of medals as pictured"
+included: "Both pieces as pictured"
 listingUrl: "https://www.ebay.com/itm/257830520105"
 image: "/assets/harry-s-truman-president-veteran-medals-pair-front.jpg"
 ---
-A pair of Harry S. Truman medals — US President, American Veteran, Honoring Freedom, gold text and shield design. Presidential history in a pair, the kind of lot that goes to someone building a presidents set.
+Two pieces sold together. The first is a Harry S. Truman token: his portrait on the front with the dates 1884 and 1945 and "President of the United States," and a biography on the back that ends with his death date, Dec. 26, 1972. The second is an American Veteran medal: a flag raising on one side, "Honoring the American Veteran," and soldiers on the other, "Preserving American Freedom."
 
-Both medals carry the Truman name and the Honoring Freedom theme, dated 1971 on the medals. Two pieces, sold as a pair, as pictured.
+A small lot for someone collecting presidential tokens or veterans' medals.
 
 ## Condition
 

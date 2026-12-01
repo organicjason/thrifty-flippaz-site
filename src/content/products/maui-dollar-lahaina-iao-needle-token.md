@@ -10,16 +10,16 @@ ebayUrl: "https://www.ebay.com/itm/257830520100"
 shipping: 7.67
 maker: "Unknown"
 era: "Undated"
-keyMarks: "1 Maui Dollar; Lahaina; Iao Needle; First Capital; gold tone; island scene"
+keyMarks: "1 Maui Dollar; Lahaina First Capital; Hawaii; shield between two sailing ships; Iao Needle; Maui No Ka Oi; The Valley Isle; gold tone"
 condition: "Not specified — circulated"
 soldCompRange: ""
 included: "The token as pictured"
 listingUrl: "https://www.ebay.com/itm/257830520100"
 image: "/assets/maui-dollar-lahaina-iao-needle-token-front.jpg"
 ---
-A Maui Dollar token from Lahaina — gold tone, engraved island scene, Iao Needle and "First Capital" on the face. The souvenir tokens Hawaii shops used to hand out, now a little piece of the Valley Isle for a collector's drawer.
+A gold-tone Maui Dollar souvenir token. One face reads "Maui Dollar" and "Lahaina First Capital," with a shield under a "Hawaii" banner between two sailing ships. The other face shows Iao Needle with clouds above, "Maui No Ka Oi" and "The Valley Isle." A souvenir token, not currency.
 
-A 1 Maui Dollar piece with the engraved island scene and the Iao Needle landmark. One piece, sold as pictured — and there's a companion Maui Dollar token in the shop, same island, different face.
+There is a second Maui Dollar of the same design in the shop, listed on its own: [the other Maui Dollar](/shop/maui-dollar-hawaii-iao-needle-gold-tone-token/).
 
 ## Condition
 
