@@ -60,7 +60,7 @@ Newer words from Jay win over this list; record them here the same day.
 - Issue #37 Instagram-login setup → done through Facebook Login (`METATOKEN2`), live.
 
 ### Open conflicts that need Jay (not guessed)
-- **Business phone:** AGENTS/README say 707-560-3071; the Facebook Page shows +1 346-406-8995.
+- **Business phone (settled, Jay 2026-12-02):** 707-560-3071 (VoIP) is the only public number: site, captions, videos, end cards. 346-406-8995 is Jay's real line and stays private; never publish it. The Facebook Page still shows 346 until Jay changes it.
 - **Van mentions:** README says "no vans/cars mentions"; the Google Business Profile plan
   (issue #5) uses a video of the van with the logo.
 - **Stickers:** 62 single listings on the site vs 7 eBay variation listings planned.
@@ -160,6 +160,14 @@ A scheduled agent runs this every night. Anyone can run it by hand too.
 7. **Docs and notes ride in the run's last PR**, not in PRs of their own.
 8. **End with a short summary comment on issue #5**: date, what went live,
    what's blocked.
+9. **Guide ID photos (every night, Jay 2026-12-02: every guide rich with identification
+   photos).** On branch `guide-images-data`, open each `<slug>/r<N>/sheet.jpg` that has no
+   `picks.json` yet. For every numbered candidate decide: **correct** (it clearly shows the
+   point the guide describes), **wrong** (worth showing because image search returns it and it
+   misleads: say why), or skip. Write `r<N>/picks.json` (format in `scripts/guide_images/apply.py`):
+   caption states only what the photo shows, tied to the guide's words; alt text plain. Push.
+   The 2:33 AM job inserts them on a `guide-photos/<date>` branch; open/merge that PR under §2/§4.
+   Licenses are filtered to CC0 / public domain / CC BY / CC BY-SA; never add any other image.
 
 Scripts before AI: if a duty can be done by a script in `.github/workflows/`
 or `scripts/`, write the script once and let it run, instead of redoing it by
