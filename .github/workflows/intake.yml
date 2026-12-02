@@ -25,7 +25,7 @@ jobs:
     timeout-minutes: 30
     env:
       GH_TOKEN: ${{ github.token }}
-      FOLDER: ${{ inputs.folder || vars.INTAKE_FOLDER }}
+      FOLDER: ${{ inputs.folder || vars.INTAKE_FOLDER || 'https://drive.google.com/drive/folders/13lOakVlfcNvp6nNapP0kbHmAIBV-KJ9G' }}  # TF Intake (thriftyflippaz@gmail.com)
     steps:
       - uses: actions/checkout@v4
       - name: Setup
