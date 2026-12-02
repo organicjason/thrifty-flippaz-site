@@ -112,6 +112,8 @@ Newer words from Jay win over this list; record them here the same day.
 - **No empty photo blocks, anywhere.** Every card, tile and slot gets an
   image: the item's own photo, a related shop photo, or a styled illustration
   that matches the site's warm film look. Never ship a placeholder.
+- **No "one of each", "one-off" or "one only" phrasing** anywhere buyers see it (pages,
+  feeds, captions). Site check fails on it.
 - Check every visual change at 1280px and 390px wide before opening the PR,
   and attach the screenshots.
 

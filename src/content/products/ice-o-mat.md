@@ -103,7 +103,6 @@ $25
 
 * **Pickup:** Santa Cruz, at People's Coffee, 17th and Brommer (Live Oak) — the regular public meetup spot.
 * **The listing:** [Facebook Marketplace No. 1965684157740110](https://www.facebook.com/marketplace/item/1965684157740110) — photos of this exact item are there.
-* **First come:** one only.
 
 [Message on Facebook](https://m.me/thewaytogetaholdofme)
 

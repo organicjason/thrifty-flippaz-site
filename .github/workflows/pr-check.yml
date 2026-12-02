@@ -28,3 +28,10 @@ jobs:
           grep -q 'tf-banner' dist/index.html || { echo "::error::banner missing from home"; exit 1; }
           grep -q 'tf-radio' dist/index.html || { echo "::error::radio missing from home"; exit 1; }
           echo "Site check passed."
+      - name: No banned stock phrasing (AGENTS.md §4)
+        run: |
+          if grep -rliE "one only|one-off|one of each" dist --include=*.html --include=*.xml --include=*.json; then
+            echo "::error::'one only' / 'one-off' / 'one of each' phrasing found in the files above"; exit 1
+          fi
+      - name: No broken internal links, images or missing titles/descriptions
+        run: python3 scripts/site_health.py --dist dist --all --out site-health.md || { cat site-health.md >> "$GITHUB_STEP_SUMMARY"; exit 1; }

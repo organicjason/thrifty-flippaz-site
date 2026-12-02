@@ -15,6 +15,8 @@ Use a magnifying glass or your phone camera zoomed in, and check clasps, inside 
 3. **Antique and period pieces.** Handmade work, old-style clasps, mourning jewellery, cameos, hair work, older settings. See [How to tell if vintage jewelry is valuable](/guides/how-to-tell-if-vintage-jewelry-is-valuable/).
 4. **Unmarked costume jewelry.** Often sold as a lot, unless the designs are striking.
 
+Deciding whether to take one offer for the whole box? See what a signed brooch and two mixed lots actually sold for: [Selling an inherited jewelry box: one lot or piece by piece?](/guides/selling-an-inherited-jewelry-box-one-lot-or-piece-by-piece/)
+
 Watches go in their own pile. See [How to identify vintage watches](/guides/how-to-identify-vintage-watches/).
 
 ## Should I sell inherited gold for scrap?

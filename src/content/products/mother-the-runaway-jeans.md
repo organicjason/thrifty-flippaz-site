@@ -12,6 +12,23 @@ era: "Contemporary"
 keyMarks: "MOTHER The Runaway model; size 27; blue distressed denim; skinny flare leg; made in USA"
 condition: "Pre-owned — Excellent"
 soldCompRange: ""
+priceWhy: "Two size-27 MOTHER flares sold on eBay in August and September 2026, both new without tags: the Wild & Sweet slim flare for $69.86 and a beige flare for $45. Ours is a pre-owned pair in excellent condition in distressed blue, so neither is an exact match, but they show where this size and cut has been selling. Our $55 asking price sits between them."
+valueGuide:
+  - when: "Size 27 MOTHER flare, new without tags (eBay, Aug–Sep 2026)"
+    range: "$45–$70"
+comps:
+  - title: "MOTHER Wild & Sweet slim flare jeans, size 27, new without tags"
+    price: 69.86
+    date: "2026-08-13"
+    source: "eBay"
+    url: "https://www.ebay.com/itm/267733030835"
+    note: "new without tags, different wash"
+  - title: "MOTHER beige flare jeans, size 27, new without tags"
+    price: 45
+    date: "2026-09-08"
+    source: "eBay"
+    url: "https://www.ebay.com/itm/377407019846"
+    note: "new without tags, beige"
 included: "The jeans"
 listingUrl: "https://www.ebay.com/itm/257825855298"
 image: "/assets/mother-the-runaway-jeans-front.jpg"
