@@ -60,7 +60,7 @@ Newer words from Jay win over this list; record them here the same day.
 - Issue #37 Instagram-login setup → done through Facebook Login (`METATOKEN2`), live.
 
 ### Open conflicts that need Jay (not guessed)
-- **Business phone:** AGENTS/README say 707-560-3071; the Facebook Page shows +1 346-406-8995. Jay, 2026-12-02: 346-406-8995 is his real line; 707-560-3071 is a VoIP number. Which one buyers should text is still to confirm.
+- **Business phone (settled, Jay 2026-12-02):** 707-560-3071 (VoIP) is the only public number: site, captions, videos, end cards. 346-406-8995 is Jay's real line and stays private; never publish it. The Facebook Page still shows 346 until Jay changes it.
 - **Van mentions:** README says "no vans/cars mentions"; the Google Business Profile plan
   (issue #5) uses a video of the van with the logo.
 - **Stickers:** 62 single listings on the site vs 7 eBay variation listings planned.
