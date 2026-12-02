@@ -104,6 +104,8 @@ def internal_path(ref, page_url):
     u = urllib.parse.urlparse(urllib.parse.urljoin(page_url, ref))
     if u.scheme not in ("http", "https") or u.netloc not in SITE_HOSTS:
         return None
+    if u.path.startswith("/cdn-cgi/"):  # Cloudflare's own (email obfuscation etc.), not our pages
+        return None
     return u.path or "/"
 
 
@@ -139,7 +141,7 @@ def main():
     base = (a.live or "https://www.thriftyflippaz.com").rstrip("/")
 
     problems = {"sitemap": [], "missing title": [], "missing description": [], "empty img": [],
-                "broken internal": [], "broken external": [], "radio": []}
+                "broken internal": [], "radio": [], "external: check by hand": []}
 
     urls = sitemap_urls_live(base) if a.live else sitemap_urls_dist(a.dist)
     if not urls:
@@ -215,13 +217,15 @@ def main():
                 # 401/403/429/999 are bot walls (eBay, Facebook, LinkedIn), not dead links
                 if st in (404, 410) or (isinstance(st, str) and "ERR" in st and "Timeout" not in st):
                     on = sorted(external[u])
-                    problems["broken external"].append(f"{u} → {st} (e.g. {on[0]})")
+                    problems["external: check by hand"].append(f"{u} → {st} (e.g. {on[0]})")
 
     radio_n = 0
     if a.live:
         problems["radio"], radio_n = check_radio(root)
 
-    total = sum(len(v) for v in problems.values())
+    # External sites often answer bots with 403/404/resets while working in a browser,
+    # so they are listed for a manual look but never fail the run.
+    total = sum(len(v) for k, v in problems.items() if not k.startswith("external"))
     lines = [f"## Site health — {'live ' + base if a.live else 'build ' + a.dist}",
              "",
              f"Pages checked: {len(urls)} · internal refs checked: {len(internal)}"
@@ -229,6 +233,8 @@ def main():
              + (f" · radio playlists: {radio_n}" if a.live else ""),
              "",
              "**All clear.**" if total == 0 else f"**{total} problem(s).**", ""]
+    if problems["external: check by hand"]:
+        lines += ["External links below answered the crawler with 404/410 or no connection. Open each in a browser; fix only the ones that are dead there too.", ""]
     for k, v in problems.items():
         if v:
             lines.append(f"### {k} ({len(v)})")
