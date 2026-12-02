@@ -94,7 +94,9 @@ export function compStats(d: { price: number; comps?: { price: number; date?: st
   else position = 'at the upper end of the comparisons';
   const ys = comps.map((c) => (c.date ?? '').slice(0, 4)).filter((y) => /^\d{4}$/.test(y)).sort();
   const years = ys.length ? (ys[0] === ys[ys.length - 1] ? ys[0] : `${ys[0]}–${ys[ys.length - 1]}`) : '';
-  return { low, high, median, n, position, period: compPeriod(comps.map((c) => c.date ?? '')), years };
+  const [rl, rh] = [Math.round(low), Math.round(high)];
+  const range = rl === rh ? `$${rl}` : `$${rl}–$${rh}`;
+  return { low, high, range, median, n, position, period: compPeriod(comps.map((c) => c.date ?? '')), years };
 }
 
 /** "2025", "Apr–Aug 2025" or "Nov 2024–Mar 2026" from ISO sale dates. */

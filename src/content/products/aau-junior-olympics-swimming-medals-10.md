@@ -12,6 +12,17 @@ era: "Vintage"
 keyMarks: "10 swimming medals; AAU Junior Olympics and SPAAAU; cased"
 condition: "Not specified — sold as a lot"
 soldCompRange: ""
+priceWhy: "Ten 1970s AAU swimming and diving medals with ribbon pins sold on eBay on September 26, 2026 for $39.99 plus $8.15 shipping. That matches ours on count and sport. Ours are AAU Junior Olympics and SPAAAU regional awards and come in cases; what the cases and regional awards add hasn't been shown by a sale. Our $65 asking price sits above that result for that reason."
+valueGuide:
+  - when: "10 AAU swimming/diving medals, ribbon pins, no cases (eBay, Sep 2026)"
+    range: "$39.99 (one sale)"
+comps:
+  - title: "Ten 1970s AAU swimming/diving medals with ribbon pins"
+    price: 39.99
+    date: "2026-09-26"
+    source: "eBay"
+    url: "https://www.ebay.com/itm/256963444980"
+    note: "no cases; +$8.15 shipping"
 included: "The medal lot as pictured"
 listingUrl: "https://www.ebay.com/itm/257830888192"
 image: "/assets/aau-junior-olympics-swimming-medals-10-front.jpg"

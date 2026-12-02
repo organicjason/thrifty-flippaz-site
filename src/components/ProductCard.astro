@@ -21,5 +21,5 @@ const cs = compStats(d);
     <span class="tf-card__price">{money(d.price)}</span>
   </span>
   <span class="tf-card__era">{d.era}</span>
-  {cs && <span class="tf-card__mkt">Similar sold {money(Math.round(cs.low))}–{money(Math.round(cs.high))}{cs.years ? ` (${cs.years})` : ''}</span>}
+  {cs && <span class="tf-card__mkt">Similar sold {cs.range}{cs.years ? ` (${cs.years})` : ''}</span>}
 </a>

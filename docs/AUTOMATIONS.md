@@ -20,7 +20,8 @@ States: **LIVE** runs on its own · **SCRIPT** works, run on demand · **PARTIAL
 |---|---|---|---|---|---|---|
 | **DeepSeek worker (tf-deepseek)** | issue labelled `deepseek`, or `/deepseek …` comment | `deepseek-agent.yml` → Aider + DeepSeek (`DEEPSEEKAPI2`) → branch `deepseek/issue-N` → build → PR | GitHub | 1 task per issue | LIVE | Claude writes the ticket and reviews the PR; no browser tasks |
 | Publish site changes | merge to `production/cloudflare` | `cloudflare-pages.yml` | GitHub | — | LIVE | — |
-| PR safety check | every PR | `pr-check.yml` ("Site check") | GitHub | — | LIVE | — |
+| PR safety check | every PR | `pr-check.yml` ("Site check"): build, key pages, banned "one only/one-off/one of each" phrasing, `site_health.py --dist dist --all` (broken internal links/images, missing titles/descriptions) | GitHub | — | LIVE | — |
+| Weekly site health (#17) | Wednesdays 2:43 AM PT + manual | `site-health.yml` → `scripts/site_health.py --live … --external`: sitemap, titles/descriptions, internal + external links (404/410), images, TF Radio playlists via YouTube oEmbed → run summary + comment on #17 | GitHub | 1/week | LIVE (from 2026-12-02) | GitHub cron is unreliable (see PR #96); nightly agent checks #17 got its Wednesday comment and runs `workflow_dispatch` if not |
 | eBay pull + audit + sold detect | nightly 1:17 AM | `ebay-nightly.yml` → `ebay_pull.py`, `listing_audit.py` | GitHub | — | LIVE | — |
 | Description cleanup (AI) | nightly | `deepseek_rewrite.py` (DeepSeek, review queue) | GitHub | 20/night | LIVE | apply approved rewrites automatically |
 | Instagram + Facebook Page posts | hourly 8:41a–9:41p, random minute | `ig-nightly.yml` → `ig_publish.py` | GitHub | 1/run (~14/day) | LIVE | stories (cards) |
