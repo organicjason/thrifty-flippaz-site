@@ -1,0 +1,86 @@
+name: Hunt videos (Drive folder -> Reels)
+# Jay drops a hunt's raw clips/photos in one Google Drive folder shared "Anyone with the link".
+# stage=prepare: download, contact sheets + manifest -> branch hunt-data, hunts/<slug>/.
+#   A Claude session reads the sheets, writes hunts/<slug>/plan.json, Jay approves it.
+# stage=render: download again, render every video in the plan in the Thrifty Flippaz Reel look
+#   (silent; Jay adds music in Instagram) -> unlisted page on the tf-media Pages project
+#   (preview branch, never the poster's production site) + GitHub release hunt-<slug>.
+# Never posts anything. ~3-8 GitHub minutes per stage.
+on:
+  workflow_dispatch:
+    inputs:
+      stage:
+        description: prepare or render
+        type: choice
+        options: [prepare, render]
+        default: prepare
+      slug:
+        description: hunt name, e.g. 2026-12-02-goodwill
+        required: true
+      folder:
+        description: Google Drive folder link (prepare only; render reuses the saved one)
+        required: false
+permissions:
+  contents: write
+concurrency: hunt-reels-${{ inputs.slug }}
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      SLUG: ${{ inputs.slug }}
+      FOLDER: ${{ inputs.folder }}
+      CLOUDFLARE_ACCOUNT_ID: a55044847801a4b899ac92ef999a9364
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Tools
+        run: |
+          sudo apt-get update -qq >/dev/null && sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null
+          pip install -q pillow pillow-heif fonttools brotli gdown numpy
+          echo "$SLUG" | grep -Eq '^[a-z0-9][a-z0-9-]{2,40}$' || { echo "::error::slug must be lowercase letters, digits and dashes"; exit 1; }
+      - name: Data branch (hunt-data)
+        run: |
+          git config user.name "tf-hunt-bot"; git config user.email "tf-hunt-bot@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin hunt-data >/dev/null; then
+            git fetch -q --depth=1 origin hunt-data:refs/remotes/origin/hunt-data && git worktree add -q -B hunt-data data origin/hunt-data
+          else
+            git worktree add -q --orphan -b hunt-data data && echo "Hunt videos data. See .github/workflows/hunt-reels.yml" > data/README.md
+          fi
+      - name: Prepare (sheets + manifest)
+        if: inputs.stage == 'prepare'
+        run: |
+          [ -n "$FOLDER" ] || { echo "::error::prepare needs the Drive folder link"; exit 1; }
+          python3 scripts/hunt_reels/prepare.py --folder "$FOLDER" --slug "$SLUG" --out work
+          mkdir -p "data/hunts/$SLUG" && rm -rf "data/hunts/$SLUG/sheets"
+          cp -r work/sheets work/manifest.json "data/hunts/$SLUG/"
+          cd data && git add -A && git commit -qm "hunt $SLUG: sheets + manifest" && git push -q origin hunt-data
+          {
+            echo "### Hunt $SLUG prepared"
+            python3 -c "import json;m=json.load(open('hunts/$SLUG/manifest.json'));[print(f\"- {f['name']}: {f['kind']}\" + (f\", {f['seconds']}s\" if f.get('seconds') else '')) for f in m['files']]"
+            echo; echo "Next: a Claude session writes hunts/$SLUG/plan.json on hunt-data, then run stage=render."
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Render
+        if: inputs.stage == 'render'
+        run: |
+          P="data/hunts/$SLUG"
+          [ -f "$P/plan.json" ] || { echo "::error::no plan yet: $P/plan.json"; exit 1; }
+          F="${FOLDER:-$(python3 -c "import json;print(json.load(open('$P/manifest.json'))['folder'] or '')")}"
+          python3 -c "import gdown,sys; sys.exit(0 if gdown.download_folder(url='$F', output='raw', quiet=True, remaining_ok=True) else 1)"
+          python3 scripts/hunt_reels/render.py --plan "$P/plan.json" --src raw --out out
+          ls -la out
+      - name: Publish (tf-media preview + release)
+        if: inputs.stage == 'render'
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE }}
+        run: |
+          export CLOUDFLARE_API_TOKEN="$(printf '%s' "$CLOUDFLARE_API_TOKEN" | tr -d '[:space:]')"
+          npm install --prefix "$RUNNER_TEMP/w" --no-save --no-package-lock wrangler@4.169.0 >/dev/null
+          BR="hunt-$(echo "$SLUG" | tr -cd 'a-z0-9-' | cut -c1-23)"
+          "$RUNNER_TEMP/w/node_modules/.bin/wrangler" pages deploy out --project-name=tf-media --branch="$BR" --commit-dirty=true | tee deploy.log
+          gh release delete "hunt-$SLUG" -y --cleanup-tag 2>/dev/null || true
+          gh release create "hunt-$SLUG" out/*.mp4 --title "Hunt $SLUG" --notes "Silent hunt videos (add music in Instagram). Page: https://$BR.tf-media.pages.dev" --target "${GITHUB_SHA}"
+          URLS="$(grep -o 'https://[a-z0-9.-]*pages.dev' deploy.log | sort -u | paste -sd, -)"
+          echo "{\"page\": \"https://$BR.tf-media.pages.dev\", \"deploy_urls\": \"$URLS\", \"release\": \"hunt-$SLUG\", \"sha\": \"$GITHUB_SHA\"}" > "data/hunts/$SLUG/published.json"
+          cd data && git add -A && git commit -qm "hunt $SLUG: published" && git push -q origin hunt-data
+          echo "### Hunt $SLUG rendered: https://$BR.tf-media.pages.dev" >> "$GITHUB_STEP_SUMMARY"
