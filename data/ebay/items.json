@@ -133,10 +133,10 @@
     "deliveryOptions": [
      "SELLER_ARRANGED_LOCAL_PICKUP"
     ],
-    "estimatedAvailabilityStatus": "IN_STOCK",
-    "estimatedAvailableQuantity": 1,
-    "estimatedRemainingQuantity": 1,
-    "estimatedSoldQuantity": 0
+    "estimatedAvailabilityStatus": "OUT_OF_STOCK",
+    "estimatedAvailableQuantity": 0,
+    "estimatedRemainingQuantity": 0,
+    "estimatedSoldQuantity": 1
    }
   ],
   "images": [
@@ -145,7 +145,7 @@
    "https://i.ebayimg.com/images/g/tb4AAeSw3XNq0X-C/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/8~4AAeSwY9Vq0X-C/s-l1600.jpg"
   ],
-  "itemEndDate": null,
+  "itemEndDate": "2026-12-01T01:45:14.000Z",
   "localizedAspects": [
    {
     "name": "Antique",
@@ -6240,112 +6240,6 @@
   "price": "28.00",
   "shortDescription": "Navy Topps Nomex fire-service jumpsuit with Richmond Fire Department shoulder patch, collar, long sleeves and chest pockets. Made in USA. Pre-owned with signs of use; inspect label and condition photos. Seller estimates a small fit and suitability around 5 feet 5 inches tall, but tagged size and exact measurements are unconfirmed. Sold as vintage clothing, not certified protective equipment.",
   "title": "Vintage Topps Nomex Coveralls Richmond Fire Department Navy USA Jumpsuit"
- },
- "257822665619": {
-  "condition": "New with defects",
-  "conditionDescription": null,
-  "conditionDescriptors": null,
-  "description": "<p>Nike Air Huarache 91 QS Purple Punch, men's US 9.5, style AH8049-001, 2018 release. White, black and purple uppers. Unworn with defects: aging/cracks at black heel-cage flex points and blue inventory number 35 on bottom plates. No original box. Please inspect final defect photo and close-ups. Structural durability is unverified; no assurance of suitability for wear. Includes exact pair pictured, securely boxed.</p>",
-  "estimatedAvailabilities": [
-   {
-    "deliveryOptions": [
-     "SELLER_ARRANGED_LOCAL_PICKUP"
-    ],
-    "estimatedAvailabilityStatus": "IN_STOCK",
-    "estimatedAvailableQuantity": 1,
-    "estimatedRemainingQuantity": 1,
-    "estimatedSoldQuantity": 0
-   }
-  ],
-  "images": [
-   "https://i.ebayimg.com/images/g/7AEAAeSwlHlq4pGE/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/n6YAAeSwGFdq4nqZ/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/O0EAAeSwYsZq4npe/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/lEoAAeSwRh5q4nqL/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/~koAAeSwy-tq4npv/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/uGEAAeSwNlRq4nqA/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/N1kAAeSwYNlq4npS/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/URcAAeSwIvJq4nqS/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/A7YAAeSwXRRq4npW/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/-4UAAeSwAD5q4nqM/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/X-IAAeSwuRxq4nqS/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/OsAAAeSw6glq4npO/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/wTwAAeSwGqJq4pJW/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/D7IAAeSw0MBq4npP/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/D6cAAeSwLlJq4npW/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/nZAAAeSwGFdq4npS/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/CTMAAeSwJ7tq4nph/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/EOsAAeSwo1Nq4npZ/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/AMQAAeSwsWpq4nqO/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/NpYAAeSwJU5q4nqK/s-l1600.jpg",
-   "https://i.ebayimg.com/images/g/OUEAAeSwKLdq4nqc/s-l1600.jpg"
-  ],
-  "itemEndDate": null,
-  "localizedAspects": [
-   {
-    "name": "Closure",
-    "type": "STRING",
-    "value": "Lace Up"
-   },
-   {
-    "name": "Product Line",
-    "type": "STRING",
-    "value": "Nike Air Huarache"
-   },
-   {
-    "name": "Year Manufactured",
-    "type": "STRING",
-    "value": "2018"
-   },
-   {
-    "name": "Brand",
-    "type": "STRING",
-    "value": "Nike"
-   },
-   {
-    "name": "Style Code",
-    "type": "STRING",
-    "value": "AH8049-001"
-   },
-   {
-    "name": "Type",
-    "type": "STRING",
-    "value": "Athletic"
-   },
-   {
-    "name": "Department",
-    "type": "STRING",
-    "value": "Men"
-   },
-   {
-    "name": "Release Year",
-    "type": "STRING",
-    "value": "2018"
-   },
-   {
-    "name": "US Shoe Size",
-    "type": "STRING",
-    "value": "9.5"
-   },
-   {
-    "name": "Color",
-    "type": "STRING",
-    "value": "Black"
-   },
-   {
-    "name": "Model",
-    "type": "STRING",
-    "value": "Nike Air Huarache"
-   },
-   {
-    "name": "Style",
-    "type": "STRING",
-    "value": "Sneaker"
-   }
-  ],
-  "price": "38.50",
-  "shortDescription": "Nike Air Huarache 91 QS Purple Punch, men's US 9.5, style AH8049-001, 2018 release. White, black and purple uppers. Unworn with defects: aging/cracks at black heel-cage flex points and blue inventory number 35 on bottom plates. No original box. Please inspect final defect photo and close-ups. Structural durability is unverified; no assurance of suitability for wear. Includes exact pair pictured, securely boxed.",
-  "title": "Nike Air Huarache 91 QS Purple Punch Mens 9.5 AH8049-001 Heel Cage Cracks"
  },
  "257823642200": {
   "condition": "Pre-owned - Good",
@@ -13713,16 +13607,16 @@
     "deliveryOptions": [
      "SELLER_ARRANGED_LOCAL_PICKUP"
     ],
-    "estimatedAvailabilityStatus": "IN_STOCK",
-    "estimatedAvailableQuantity": 1,
-    "estimatedRemainingQuantity": 1,
-    "estimatedSoldQuantity": 0
+    "estimatedAvailabilityStatus": "OUT_OF_STOCK",
+    "estimatedAvailableQuantity": 0,
+    "estimatedRemainingQuantity": 0,
+    "estimatedSoldQuantity": 1
    }
   ],
   "images": [
    "https://i.ebayimg.com/images/g/~2cAAeSwOZRq6OWA/s-l1600.jpg"
   ],
-  "itemEndDate": null,
+  "itemEndDate": "2026-12-01T20:56:33.000Z",
   "localizedAspects": [
    {
     "name": "Type",
