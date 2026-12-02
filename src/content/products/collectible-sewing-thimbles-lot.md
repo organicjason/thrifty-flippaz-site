@@ -13,6 +13,17 @@ era: "Vintage and contemporary originals"
 keyMarks: "Assorted materials, colors, and sizes; vintage originals and contemporary originals"
 condition: "Used — a mixed lot of thimbles in various materials, colors, and sizes"
 soldCompRange: ""
+priceWhy: "Our lot is 53 thimbles as pictured, porcelain and metal. A collection of 50+ porcelain and metal thimbles with a wall display sold at Jim Racine Auctions on August 20, 2026 for $72. That's close on count and mix, but it included the display, and the auction didn't price the display separately. Our $60 asking price is below that result, without a display."
+valueGuide:
+  - when: "50+ porcelain and metal thimbles, with wall display (auction, Aug 2026)"
+    range: "$72 (one sale)"
+comps:
+  - title: "Thimble collection in wall rack, 50+ porcelain and metal thimbles"
+    price: 72
+    date: "2026-08-20"
+    source: "Jim Racine Auctions (HiBid)"
+    url: "https://hibid.com/lot/318185709/thimble-collection-in-wall-tack---50--thimbles"
+    note: "includes wall display; shipping not shown"
 included: "The thimble lot as pictured"
 listingUrl: "https://www.ebay.com/itm/257857612650"
 image: "/assets/thimbles-lot-front.jpg"

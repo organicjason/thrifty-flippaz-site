@@ -68,7 +68,7 @@ const facts = [d.maker, d.era, d.keyMarks].filter(Boolean).join(' · ');
       <div class="bar"><span>THRIFTY FLIPPAZ</span><small>What similar ones sold for</small></div>
       <div class="low" style="top:233px;bottom:auto">
         <div class="eyebrow">Comparable sales</div>
-        <div class="big">{money(Math.round(cs.low))}–{money(Math.round(cs.high))}</div>
+        <div class="big">{cs.range}</div>
         <p class="facts" style="margin-top:0">{cs.n} sold{cs.period ? `, ${cs.period}` : ''} · middle {money(Math.round(cs.median))}</p>
         {(d.comps ?? []).slice(0, 4).map((c) => <div class="row"><span>{shortTitle(c.title, 34)}</span><b>{money(c.price)}</b></div>)}
         <p class="cta" style="margin-top:55px">Our asking price: {money(d.price)}</p>

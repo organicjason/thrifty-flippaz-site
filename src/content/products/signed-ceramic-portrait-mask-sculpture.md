@@ -18,7 +18,7 @@ image: "/assets/signed-ceramic-portrait-mask-sculpture.jpg"
 ---
 A signed ceramic portrait face mask, wall sculpture from 2003 — a textured art piece, made to hang. The face is modeled in relief with a rough, hand-worked finish, signed by the artist.
 
-It's the kind of studio piece that reads better on a wall than on a shelf: the texture catches the light and the face does the rest. Signed, dated 2003 — a one-off studio piece, not a production run.
+It's the kind of studio piece that reads better on a wall than on a shelf: the texture catches the light and the face does the rest. Signed and dated 2003.
 
 ## Condition
 

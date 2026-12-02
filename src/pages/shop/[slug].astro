@@ -101,7 +101,7 @@ const specs: [string, string][] = [
           {cs && (
             <div class="tf-value">
               <div class="tf-value__row">
-                <span><small>Comparable sales</small><b>{money(Math.round(cs.low))}–{money(Math.round(cs.high))}</b><em>{cs.n} sold{cs.period ? `, ${cs.period}` : ''} · middle {money(Math.round(cs.median))}</em></span>
+                <span><small>Comparable sales</small><b>{cs.range}</b><em>{cs.n} sold{cs.period ? `, ${cs.period}` : ''}{cs.n > 1 ? ` · middle ${money(Math.round(cs.median))}` : ''}</em></span>
                 <span><small>Our asking price</small><b>{money(d.price)}</b><em>{cs.position}</em></span>
               </div>
               {asking.length > 0 && (

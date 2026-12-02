@@ -1,0 +1,41 @@
+name: Site health (weekly, issue #17)
+
+# Live crawl of thriftyflippaz.com: every sitemap page has a title + description,
+# no broken internal links or images, no dead external links (404/410), sitemap
+# resolves, and every TF Radio playlist still resolves through YouTube oEmbed.
+# Results go to the run summary and, on schedule/manual runs, a comment on issue #17.
+on:
+  schedule:
+    - cron: '43 10 * * 3'   # Wednesdays 2:43 AM Pacific (3:43 during DST)
+  workflow_dispatch:
+  pull_request:
+    branches: [production/cloudflare]
+    paths: ['scripts/site_health.py', '.github/workflows/site-health.yml']
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  crawl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Crawl the live site
+        id: crawl
+        run: |
+          set +e
+          python3 scripts/site_health.py --live https://www.thriftyflippaz.com --external --out site-health.md
+          echo "status=$?" >> "$GITHUB_OUTPUT"
+          cat site-health.md >> "$GITHUB_STEP_SUMMARY"
+      - name: Report on issue #17
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          { cat site-health.md; echo; echo "Run: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}"; } > body.md
+          gh api repos/${{ github.repository }}/issues/17/comments -F body=@body.md > /dev/null
+      - name: Fail when something is broken
+        if: steps.crawl.outputs.status != '0'
+        run: exit 1
