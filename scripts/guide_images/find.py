@@ -28,6 +28,8 @@ PER_POINT = 4
 
 
 def get_json(url, tries=3):
+    """Parsed JSON, or None when the request failed (timeout, HTTP error, bad body).
+    None is NOT an empty result: callers must not count it toward the stopping rule."""
     for i in range(tries):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA})
@@ -35,7 +37,7 @@ def get_json(url, tries=3):
         except Exception as e:  # rate limits / transient
             if i == tries - 1:
                 print("  ! fetch failed:", url[:90], e)
-                return {}
+                return None
             time.sleep(3 * (i + 1))
 
 
@@ -106,7 +108,10 @@ def commons(query):
                                 "gsrnamespace": 6, "gsrlimit": 10, "prop": "imageinfo", "iiprop": "url|extmetadata|mime",
                                 "iiurlwidth": 1200, "iiextmetadatafilter": "LicenseShortName|LicenseUrl|Artist|ImageDescription"})
     out = []
-    for p in (get_json("https://commons.wikimedia.org/w/api.php?" + q).get("query", {}).get("pages", {}) or {}).values():
+    j = get_json("https://commons.wikimedia.org/w/api.php?" + q)
+    if j is None:
+        return None
+    for p in (j.get("query", {}).get("pages", {}) or {}).values():
         ii = (p.get("imageinfo") or [{}])[0]
         if not ii.get("mime", "").startswith("image/") or ii.get("mime") == "image/svg+xml":
             continue
@@ -124,7 +129,11 @@ def commons(query):
 def openverse(query):
     q = urllib.parse.urlencode({"q": query, "license_type": "commercial", "page_size": 8, "mature": "false"})
     out = []
-    for r in get_json("https://api.openverse.org/v1/images/?" + q).get("results", []):
+    j = get_json("https://api.openverse.org/v1/images/?" + q)
+    time.sleep(1.2)  # anonymous Openverse: about 1 request a second
+    if j is None:
+        return None
+    for r in j.get("results", []):
         lic = (r.get("license") or "").lower()
         if lic not in ("cc0", "pdm", "by", "by-sa"):
             continue
@@ -132,7 +141,6 @@ def openverse(query):
         out.append({"source": r.get("source") or r.get("provider") or "Openverse", "page": r.get("foreign_landing_url"),
                     "image": r.get("url"), "license": name, "license_url": r.get("license_url", ""),
                     "creator": (r.get("creator") or "")[:80], "title": (r.get("title") or "")[:80]})
-    time.sleep(1.2)  # anonymous Openverse: about 1 request a second
     return out
 
 
@@ -211,21 +219,38 @@ def search_round(st):
             p["done"] = True
             continue
         q = p["query"] + nxt
-        tried.append(q)
         seen = set(p.setdefault("seen", []))
-        new = []
-        for c in commons(q) + openverse(q):
+        results = [commons(q), openverse(q)]
+        failed = any(r is None for r in results)  # a provider timed out / errored
+        new, thumb_failed = [], False
+        for c in [c for r in results if r for c in r]:
             if c["image"] and c["image"] not in seen:
-                seen.add(c["image"])
                 c["_im"] = thumb(c["image"])
                 if c["_im"]:
+                    seen.add(c["image"])  # only images we actually got count as seen
                     new.append(c)
+                else:
+                    bad = p.setdefault("thumb_fail", {})
+                    bad[c["image"]] = bad.get(c["image"], 0) + 1
+                    if bad[c["image"]] >= 3:
+                        seen.add(c["image"])  # dead link three runs running: unusable, stop retrying it
+                    else:
+                        thumb_failed = True
             if len(new) >= PER_POINT:
                 break
         p["seen"] = sorted(seen)
-        p["dry"] = 0 if new else p.get("dry", 0) + 1
-        if p["dry"] >= DRY_LIMIT:
-            p["done"] = True
+        if new:
+            tried.append(q)
+            p["dry"] = 0
+        elif failed or thumb_failed:
+            # Inconclusive: keep the variant and the dry count for the next run (no false "complete").
+            p["inconclusive"] = p.get("inconclusive", 0) + 1
+            print(f"  ~ {p['point']}: search failed, will retry '{q}' next run")
+        else:
+            tried.append(q)  # both providers answered and nothing new turned up
+            p["dry"] = p.get("dry", 0) + 1
+            if p["dry"] >= DRY_LIMIT:
+                p["done"] = True
         found.append({"point": p["point"], "query": q, "anchor": p.get("anchor", ""), "candidates": new})
     return found
 
