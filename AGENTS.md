@@ -160,6 +160,14 @@ A scheduled agent runs this every night. Anyone can run it by hand too.
 7. **Docs and notes ride in the run's last PR**, not in PRs of their own.
 8. **End with a short summary comment on issue #5**: date, what went live,
    what's blocked.
+9. **Guide ID photos (every night, Jay 2026-12-02: every guide rich with identification
+   photos).** On branch `guide-images-data`, open each `<slug>/r<N>/sheet.jpg` that has no
+   `picks.json` yet. For every numbered candidate decide: **correct** (it clearly shows the
+   point the guide describes), **wrong** (worth showing because image search returns it and it
+   misleads: say why), or skip. Write `r<N>/picks.json` (format in `scripts/guide_images/apply.py`):
+   caption states only what the photo shows, tied to the guide's words; alt text plain. Push.
+   The 2:33 AM job inserts them on a `guide-photos/<date>` branch; open/merge that PR under §2/§4.
+   Licenses are filtered to CC0 / public domain / CC BY / CC BY-SA; never add any other image.
 
 Scripts before AI: if a duty can be done by a script in `.github/workflows/`
 or `scripts/`, write the script once and let it run, instead of redoing it by
