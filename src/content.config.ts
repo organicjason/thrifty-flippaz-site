@@ -48,6 +48,7 @@ const productFields = {
       z.object({
         title: z.string(),
         price: z.number(),
+        shipping: z.number().optional(), // shipping the buyer paid, as shown on the sale
         date: z.string(), // YYYY-MM-DD the comp sold
         source: z.string(), // eBay, Poshmark, auction house, ...
         url: z.string().optional(),
