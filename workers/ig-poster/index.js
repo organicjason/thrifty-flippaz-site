@@ -307,7 +307,7 @@ async function run(env, force = false) {
 }
 
 const AUTO_VIDEO = false; // Jay 2026-11-30: no automatic Reels or video Stories; he posts videos himself with in-app music
-const PAUSED = false; // Jay 2026-12-03: posting back on (was paused 2026-11-30, "Stop all posts")
+const PAUSED = true; // paused 2026-12-03: duplicate posts reported by Jay, fixing the run lock
 
 export default {
   // Await the run directly: scheduled() may run up to 15 min, but ctx.waitUntil() work is cut
