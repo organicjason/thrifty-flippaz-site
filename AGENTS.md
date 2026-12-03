@@ -93,7 +93,11 @@ Newer words from Jay win over this list; record them here the same day.
   yourself. Then tell Jay what went live, with the link. If he says "undo",
   revert the merge commit with a new PR and merge that.
 
-## 3. After every merge (do this yourself, every time)
+## 3. After every merge (automatic since 2026-12-03; don't wait on it)
+
+The deploy verifies `hosting-revision.txt` on www and apex itself, and `sync-main.yml` brings `main`
+in line after every successful deploy. Agents merge and move on; check the run only if it fails.
+What those jobs do:
 
 1. Wait for the "Deploy Cloudflare Pages production" run to pass.
 2. Check that `https://www.thriftyflippaz.com/hosting-revision.txt` shows the
