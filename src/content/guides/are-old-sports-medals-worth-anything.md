@@ -34,7 +34,7 @@ Completed auction results. Prices with a buyer's premium say so; shipping is not
 
 **What these show:**
 
-* **Unmarked medals with no name sell by the box.** Twenty-three medals from school and invitational meets brought one $5 bid.
+* **Plain medals with no name sell as a group.** Twenty-three track, basketball and running medals and charms brought one $5 bid.
 * **A whole career with proof sells as a story.** The Fletcher collection was 29 medals, but the frame, the name plate and the Hall of Champions letter are what made it a single, documented lot.
 * **Gold content and a famous winner stack.** The two Jeffrey Evans lots sold on the same day from the same estate. Old gold-toned sporting medals without a named winner brought $207.40; the 10K medal won by an Olympic champion brought $1,586.
 
