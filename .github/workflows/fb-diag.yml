@@ -1,0 +1,27 @@
+name: Facebook post check (one-off, read-only)
+on:
+  push:
+    branches: ['diag/fb-posts']
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          TOK: ${{ secrets.METATOKEN2 }}
+        run: |
+          G=https://graph.facebook.com/v21.0
+          T="$(printf '%s' "$TOK" | tr -d '[:space:]')"
+          ACC=$(curl -s "$G/me/accounts?fields=id,name,access_token,tasks&access_token=$T")
+          echo "pages:"; echo "$ACC" | jq -c '.data[] | {id, name, tasks}'
+          PT=$(echo "$ACC" | jq -r '.data[] | select(.id=="1445882415278612") | .access_token')
+          echo "== the Redskins post"
+          curl -s "$G/1445882415278612_122097719667573411?fields=id,created_time,is_published,is_hidden,is_expired,status_type,privacy,permalink_url,message&access_token=$PT" | jq -c '. | .message |= (.[0:80])'
+          echo "== Page published_posts (latest 8)"
+          curl -s "$G/1445882415278612/published_posts?fields=id,created_time,status_type,is_published,permalink_url,message&limit=8&access_token=$PT" | jq -c '.data[]? | {id, created_time, status_type, is_published, permalink_url, m: (.message // "" | .[0:60])}'
+          echo "== Page feed (latest 8)"
+          curl -s "$G/1445882415278612/feed?fields=id,created_time,from,message&limit=8&access_token=$PT" | jq -c '.data[]? | {id, created_time, from: .from.name, m: (.message // "" | .[0:60])}'
+          echo "== Page settings"
+          curl -s "$G/1445882415278612?fields=name,link,is_published,verification_status,fan_count&access_token=$PT" | jq -c .
+          echo "== app mode"
+          curl -s "$G/debug_token?input_token=$T&access_token=$T" | jq -c '.data | {app_id, application, type, is_valid, scopes}'
+          curl -s "$G/2936518273389631?fields=name,link&access_token=$T" | jq -c .
