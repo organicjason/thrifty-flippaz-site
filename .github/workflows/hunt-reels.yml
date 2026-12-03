@@ -5,6 +5,7 @@ name: Hunt videos (Drive folder -> Reels)
 # stage=render: download again, render every video in the plan in the Thrifty Flippaz Reel look
 #   (silent; Jay adds music in Instagram) -> unlisted page on the tf-media Pages project
 #   (preview branch, never the poster's production site) + GitHub release hunt-<slug>.
+# stage=broll: download a B-roll folder, shrink every clip -> branch hunt-data, broll/ (for intros).
 # Never posts anything. ~3-8 GitHub minutes per stage.
 on:
   workflow_dispatch:
@@ -12,7 +13,7 @@ on:
       stage:
         description: prepare or render
         type: choice
-        options: [prepare, render]
+        options: [prepare, render, broll]
         default: prepare
       slug:
         description: hunt name, e.g. 2026-12-02-goodwill
@@ -60,6 +61,14 @@ jobs:
             python3 -c "import json;m=json.load(open('hunts/$SLUG/manifest.json'));[print(f\"- {f['name']}: {f['kind']}\" + (f\", {f['seconds']}s\" if f.get('seconds') else '')) for f in m['files']]"
             echo; echo "Next: a Claude session writes hunts/$SLUG/plan.json on hunt-data, then run stage=render."
           } >> "$GITHUB_STEP_SUMMARY"
+      - name: B-roll library (shrunk clips + sheets)
+        if: inputs.stage == 'broll'
+        run: |
+          [ -n "$FOLDER" ] || { echo "::error::broll needs the Drive folder link"; exit 1; }
+          python3 -c "import gdown,sys; sys.exit(0 if gdown.download_folder(url='$FOLDER', output='raw', quiet=True, remaining_ok=True) else 1)"
+          python3 scripts/hunt_reels/broll.py --src raw --out data/broll
+          cd data && git add -A && git commit -qm "broll: $SLUG" && git push -q origin hunt-data
+          { echo "### B-roll library updated"; cat broll/index.json; } >> "$GITHUB_STEP_SUMMARY"
       - name: Render
         if: inputs.stage == 'render'
         run: |
