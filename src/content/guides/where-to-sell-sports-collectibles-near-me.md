@@ -16,6 +16,7 @@ Sort the pile into groups, because each one sells differently:
 * **Programs, ticket stubs and media guides.** Championship games, World Series, opening days and milestone games draw the most interest.
 * **Pennants, pins, bobbleheads and stadium giveaways.** Bought by fans of that team, often for display.
 * **Vintage equipment.** Old leather football helmets, wooden rackets, early gloves. Bought as decor and by collectors of the sport.
+* **Medals from meets and races.** Swim, track and school medals. Check the edges for gold or sterling stamps and keep any record of who won them. See [Are old sports medals worth anything?](/guides/are-old-sports-medals-worth-anything/)
 
 ## How do I know if a signed item is real?
 
