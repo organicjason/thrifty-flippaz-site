@@ -4,7 +4,12 @@ The one rulebook for every agent (Claude, ChatGPT, Codex, anything else).
 These rules bind agents only. **Jay is never blocked by them**: he can change
 anything, anywhere, any time, and agents adapt to what he did.
 
-**PAUSED (Jay, 2026-11-30: "Stop all posts"):** Instagram and Facebook posting is off: `PAUSED = true` in `workers/ig-poster/index.js` and `IG_PUBLISH: '0'` in `ig-nightly.yml`. Do not resume any posting until Jay says so.
+**Posting is back on (Jay, 2026-12-03: "populate Instagram and Facebook today… no double jobs, one flow"; was paused 2026-11-30).**
+One publisher only: the Cloudflare poster `workers/ig-poster` (`PAUSED = false`); GitHub `ig-nightly.yml` stays off (`IG_PUBLISH: '0'`).
+One queue: `src/lib/postQueue.ts` → `/feeds/ig-ids.json`: this week's local-sales post first, then shop items with a
+sold-prices or guide card after every 4th item (`src/data/social-posts.json`); cards rendered by `scripts/social_cards.mjs` on deploy.
+Pace "between one and two" an hour: 30–60 min apart at a random minute, 7 AM–11 PM (~20/day). Restricted sticker
+imagery (drug-related, nude) never goes to Instagram or Facebook (Jay, 2026-12-03). To stop everything: `PAUSED = true`.
 
 ## 0. Jay's goals (2026-11-29) — these win over anything older
 
@@ -20,7 +25,7 @@ Newer words from Jay win over this list; record them here the same day.
 2. **Everything automated, end to end:** inventory → site → eBay → Instagram → Facebook Page
    → Marketplace → sold everywhere. Jay finds, photographs, measures, ships.
 3. **Slow, human pacing on every account** (Jay can't afford a bot/bulk flag): Instagram +
-   Facebook Page 1 post/hour at a random minute (~14/day); Marketplace max 8/day, 3–10 min
+   Facebook Page 1–2 posts/hour, 30–60 min apart at a random minute (~20/day, Jay 2026-12-03); Marketplace max 8/day, 3–10 min
    apart; never raise a pace without Jay's OK.
 4. **Posting is approved and live** (Instagram + Facebook Page, 2026-11-29). All inventory
    goes to Marketplace too, except restricted imagery (drug-related/nude designs are eBay-only).

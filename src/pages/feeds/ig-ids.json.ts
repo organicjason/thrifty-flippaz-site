@@ -1,7 +1,7 @@
-/** Tiny post queue for the Cloudflare poster: just ids in shop order (keeps each run under the
- *  free plan's 10 ms CPU per cron run). Full item data: /feeds/ig/<id>.json */
-import { GET as full } from './instagram.json';
+/** Tiny post queue for the Cloudflare poster: just ids in posting order (keeps each run under the
+ *  free plan's 10 ms CPU per cron run). Full post data: /feeds/ig/<id>.json. One flow: src/lib/postQueue.ts */
+import { postQueue } from '../../lib/postQueue';
 export async function GET() {
-  const items = JSON.parse(await (await full()).text()) as { id: string }[];
-  return new Response(JSON.stringify(items.map((x) => x.id)), { headers: { 'Content-Type': 'application/json' } });
+  const q = await postQueue();
+  return new Response(JSON.stringify(q.map((x) => x.id)), { headers: { 'Content-Type': 'application/json' } });
 }

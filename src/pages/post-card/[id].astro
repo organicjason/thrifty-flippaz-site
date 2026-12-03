@@ -1,0 +1,94 @@
+---
+/**
+ * Feed cards for content posts (weekend sales, sold prices, guides): 1080x1350, site kit.
+ * Not linked anywhere and noindex. scripts/social_cards.mjs screenshots #card to
+ * /assets/tf/posts/<id>.jpg on every deploy; the poster posts that JPEG.
+ */
+import '../../styles/tf.css';
+import { contentPosts, type QueueItem } from '../../lib/postQueue';
+export async function getStaticPaths() {
+  return (await contentPosts()).map((q) => ({ params: { id: q.id }, props: { q } }));
+}
+const { q } = Astro.props as { q: QueueItem };
+const c = (q.card || {}) as any;
+const M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const dd = (iso: string) => { const d = new Date(iso + 'T12:00:00Z'); return `${M[d.getUTCMonth()]} ${d.getUTCDate()}`; };
+const clip = (s: string, n: number) => {
+  if (!s || s.length <= n) return s;
+  const cut = s.slice(0, n);
+  const end = cut.lastIndexOf('. ');
+  return end > n * 0.5 ? cut.slice(0, end + 1) : cut.slice(0, cut.lastIndexOf(' ')).replace(/[;,:—–-]+$/, '') + '…';
+};
+---
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="robots" content="noindex" />
+  <title>{q.id}</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" />
+  <style>
+    body { margin: 0; background: #111; }
+    #card { width: 1080px; height: 1350px; position: relative; overflow: hidden; background: var(--tf-green); color: var(--tf-cream); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; box-sizing: border-box; padding: 89px 89px 0; }
+    .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 29px; letter-spacing: .16em; text-transform: uppercase; color: var(--tf-gold); font-weight: 700; margin: 0; }
+    .h { font-size: 76px; line-height: 1.05; font-weight: 800; letter-spacing: -0.03em; margin: 21px 0 0; }
+    .p { font-size: 37px; line-height: 1.38; margin: 34px 0 0; color: var(--tf-cream); opacity: .92; }
+    .foot { position: absolute; left: 0; right: 0; bottom: 0; height: 144px; background: var(--tf-cream); color: var(--tf-green); display: flex; align-items: center; justify-content: space-between; padding: 0 89px; font-weight: 800; font-size: 34px; }
+    .foot small { font-family: 'JetBrains Mono', monospace; font-size: 24px; letter-spacing: .12em; text-transform: uppercase; color: var(--tf-brown); }
+    .sale { border-top: 3px solid rgba(255,246,224,.22); padding: 21px 0; }
+    .sale b { display: block; font-size: 38px; font-weight: 800; }
+    .sale span { display: block; font-size: 29px; margin-top: 5px; opacity: .9; }
+    .tag { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 20px; letter-spacing: .1em; text-transform: uppercase; padding: 3px 10px; border-radius: 3px; margin-left: 13px; vertical-align: middle; background: var(--tf-gold); color: var(--tf-green); }
+    .tag--no { background: transparent; border: 2px solid var(--tf-gold); color: var(--tf-gold); }
+    .photo { position: absolute; left: 89px; right: 89px; top: 89px; height: 555px; border-radius: 34px; overflow: hidden; background: var(--tf-paper); }
+    .photo img { width: 100%; height: 100%; object-fit: cover; }
+    .below { position: absolute; left: 89px; right: 89px; top: 678px; }
+    .big { font-size: 96px; font-weight: 800; letter-spacing: -0.04em; color: var(--tf-gold); line-height: 1; margin: 13px 0 0; }
+    .ours { font-size: 40px; font-weight: 800; margin: 21px 0 0; }
+    .guide .h { font-size: 84px; }
+    .rule { width: 144px; height: 8px; background: var(--tf-rust); border-radius: 4px; margin: 34px 0 0; }
+  </style>
+</head>
+<body>
+  <div id="card" class={q.kind}>
+    {q.kind === 'sales' && (
+      <>
+        <p class="eyebrow">Local sales · {dd(c.from)}–{dd(c.to)}</p>
+        <h1 class="h">Estate &amp; yard sales near Santa Cruz</h1>
+        <div style="margin-top:34px">
+          {c.sales.slice(0, 5).map((s: any) => (
+            <div class="sale">
+              <b>{s.title}<span class:list={['tag', { 'tag--no': s.status !== 'confirmed' }]} style="display:inline-block">{s.status === 'confirmed' ? 'Confirmed' : 'Not confirmed'}</span></b>
+              <span>{s.when}</span>
+              <span>{s.where}</span>
+            </div>
+          ))}
+        </div>
+      </>
+    )}
+    {q.kind === 'comps' && (
+      <>
+        <div class="photo"><img src={c.image} alt="" /></div>
+        <div class="below">
+          <p class="eyebrow">What it sells for</p>
+          <h1 class="h" style="font-size:52px">{c.title}</h1>
+          <p class="big">{c.range}</p>
+          <p class="p" style="margin-top:13px;font-size:31px">Similar ones sold · {c.n} {c.n === 1 ? 'sale' : 'sales'} · {c.period}</p>
+          <p class="ours">Ours: {c.ours}</p>
+        </div>
+      </>
+    )}
+    {q.kind === 'guide' && (
+      <>
+        <p class="eyebrow">Thrifty Flippaz guide</p>
+        <h1 class="h">{c.title}</h1>
+        <div class="rule"></div>
+        <p class="p" style="font-size:40px">{clip(c.snippet, 420)}</p>
+      </>
+    )}
+    <div class="foot">
+      <span>Thrifty Flippaz</span>
+      <small>{q.kind === 'sales' ? 'thriftyflippaz.com/sales-calendar' : q.kind === 'guide' ? 'Full guide · link in bio' : 'thriftyflippaz.com/shop'}</small>
+    </div>
+  </div>
+</body>
+</html>
