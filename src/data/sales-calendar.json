@@ -1,43 +1,95 @@
 {
   "_how": "Refresh Mondays and Thursdays (issue #15). Edit only this file: set from/to (14 days), list sales with real sources. The page builds the day grid, dots and counts, and hides sales whose last day has passed. Never invent addresses or times; use \"Hours in the listing\" when unverified.",
-  "from": "2026-11-30",
-  "to": "2026-12-13",
-  "updated": "2026-11-30",
+  "from": "2026-12-03",
+  "to": "2026-12-17",
+  "updated": "2026-12-03",
   "note": "",
   "sales": [
     {
       "id": "silverleaf-san-jose",
       "title": "San Jose Estate Sale",
       "type": "estate",
-      "status": "unconfirmed",
-      "days": ["2026-12-03", "2026-12-04", "2026-12-05"],
-      "when": "Thu–Sat, December 3–5 · Hours in the listing",
-      "where": "San Jose (95128) · The organizer releases the address Thursday morning.",
-      "organizer": "SilverLeaf Estate Sales",
-      "source": { "label": "EstateSales.net", "url": "https://frontdoor.estatesales.net/CA/San-Jose/95128/5176122" }
+      "status": "confirmed",
+      "days": [
+        "2026-12-03",
+        "2026-12-04",
+        "2026-12-05"
+      ],
+      "when": "Thu–Sat, December 3–5 · Thu–Fri 9 AM–3 PM, Sat 7:30 AM–noon",
+      "where": "San Jose (95128) · The organizer releases the address Thursday, December 3 after 6 AM.",
+      "organizer": "SilverLeaf Estate Liquidating",
+      "source": {
+        "label": "EstateSales.net",
+        "url": "https://frontdoor.estatesales.net/CA/San-Jose/95128/5176122"
+      }
     },
     {
       "id": "la-selva-beach",
       "title": "La Selva Beach Estate Sale",
       "type": "estate",
       "status": "confirmed",
-      "days": ["2026-12-04", "2026-12-05"],
+      "days": [
+        "2026-12-04",
+        "2026-12-05"
+      ],
       "when": "Friday and Saturday, December 4–5 · 8 AM–2 PM both days",
       "where": "La Selva Beach · The organizer releases the address Thursday, December 3 at 6 PM.",
       "organizer": "Perfectly Placed Estate Sales",
       "blurb": "A lifetime of art, books, travel, and collecting — antique furniture, mid-century glassware, vintage toys.",
-      "source": { "label": "EstateSales.org", "url": "https://estatesales.org/estate-sales/ca/watsonville/95076/la-selva-beach-estate-sale-2473926" }
+      "source": {
+        "label": "EstateSales.org",
+        "url": "https://estatesales.org/estate-sales/ca/watsonville/95076/la-selva-beach-estate-sale-2473926"
+      }
+    },
+    {
+      "id": "love-animals-santa-cruz",
+      "title": "Love Animals Benefit Shop Flea Market & Yard Sale",
+      "type": "yard",
+      "status": "unconfirmed",
+      "days": [
+        "2026-12-05"
+      ],
+      "when": "Saturday, December 5 · 10 AM–5 PM",
+      "where": "21521 E Cliff Dr, Santa Cruz · Yard sale out front; the flea market in the side lot runs if the weather allows.",
+      "organizer": "Love Animals Benefit Shop",
+      "blurb": "Monthly fundraiser for the shop: dishes, ornaments and holiday gifts.",
+      "source": {
+        "label": "Yard Sale Treasure Map",
+        "url": "https://yardsaletreasuremap.com/US/California/Santa-Cruz/21521-E-Cliff-Dr/39010825/userlisting.html"
+      }
+    },
+    {
+      "id": "moving-sale-san-jose-dec5",
+      "title": "San Jose Moving Sale",
+      "type": "yard",
+      "status": "unconfirmed",
+      "days": [
+        "2026-12-05"
+      ],
+      "when": "Saturday, December 5 · 9 AM–2 PM",
+      "where": "San Jose · Address in the listing.",
+      "source": {
+        "label": "Yard Sale Treasure Map",
+        "url": "https://yardsaletreasuremap.com/US/California/San-Jose/1651-Santa-Lucia-Dr/39009855/userlisting.html"
+      }
     },
     {
       "id": "aptos-pacliq",
       "title": "Aptos Estate Sale",
       "type": "estate",
       "status": "confirmed",
-      "days": ["2026-12-11", "2026-12-12", "2026-12-13"],
+      "days": [
+        "2026-12-11",
+        "2026-12-12",
+        "2026-12-13"
+      ],
       "when": "Fri–Sun, December 11–13 · Fri–Sat 9 AM–3 PM, Sun 9 AM–1 PM",
       "where": "Aptos · The organizer emails the address to subscribers the evening before.",
       "organizer": "Pacific Liquidators",
-      "source": { "label": "Pacific Liquidators", "url": "https://pacliq.com/upcoming-sales/" }
+      "source": {
+        "label": "Pacific Liquidators",
+        "url": "https://pacliq.com/upcoming-sales/"
+      }
     }
   ]
 }

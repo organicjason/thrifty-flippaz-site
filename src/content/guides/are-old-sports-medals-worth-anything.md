@@ -2,12 +2,12 @@
 title: "Are old sports medals worth anything?"
 slug: "are-old-sports-medals-worth-anything"
 category: "Selling"
-snippet: "Most old sports medals sell for a few dollars each or less; what lifts one is gold or silver content, the person who won it, and paperwork that proves it. A box of 23 unmarked track and basketball medals brought $5 at auction in November 2026, while a 1924 swimming medal stamped 10K and won by an Olympic champion sold for $1,586 in September 2026."
+snippet: "Most old sports medals sell for a few dollars each or less; what lifts one is gold or silver content, the person who won it, and paperwork that proves it. A lot of 23 vintage athletic medals and charms brought $5 at auction in November 2026, while a 1924 swimming medal stamped 10K and won by a former Olympian sold for $1,586 in September 2026."
 order: 121
 ---
 A drawer of old medals usually comes from one person's years of meets: swim, track, wrestling, school relays. Before anyone prices the drawer, turn each medal over and read the edge. A metal stamp, an engraved name or a date can separate a $5 box from a medal worth hundreds.
 
-> **The short answer:** Most old sports medals sell for a few dollars each or less; what lifts one is gold or silver content, the person who won it, and paperwork that proves it. A box of 23 unmarked track and basketball medals brought $5 at auction in November 2026, while a 1924 swimming medal stamped 10K and won by an Olympic champion sold for $1,586 in September 2026.
+> **The short answer:** Most old sports medals sell for a few dollars each or less; what lifts one is gold or silver content, the person who won it, and paperwork that proves it. A lot of 23 vintage athletic medals and charms brought $5 at auction in November 2026, while a 1924 swimming medal stamped 10K and won by a former Olympian sold for $1,586 in September 2026.
 
 <figure class="tf-idfig"><img src="/assets/spaaau-1967-swimming-medal-front.jpg" alt="A 1967 SPA AAU swimming medal on its red ribbon, with swimmers on the front" loading="lazy"><figcaption>The organization is struck right on the front: SPA AAU on this 1967 swimming medal from the shop.</figcaption></figure>
 
