@@ -1,0 +1,13 @@
+name: Redirect check (one-off)
+on:
+  push:
+    branches: ['diag/**']
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          for u in https://thriftyflippaz.com/ https://thriftyflippaz.com/shop/ https://thriftyflippaz.com/shop https://www.thriftyflippaz.com/shop/ http://thriftyflippaz.com/ https://thriftyflippaz.com/guides/how-to-identify-vintage-pyrex/ https://thriftyflippaz.com/sitemap-index.xml https://thriftyflippaz.com/sitemap-0.xml; do
+            echo "== $u"; curl -sS -o /dev/null -A "Mozilla/5.0 (compatible; Googlebot/2.1)" -w "%{http_code} -> %{redirect_url}\n" "$u"
+          done
+          echo "== sitemap sample"; curl -sS -A "Mozilla/5.0" https://thriftyflippaz.com/sitemap-0.xml | grep -o '<loc>[^<]*' | head -5
