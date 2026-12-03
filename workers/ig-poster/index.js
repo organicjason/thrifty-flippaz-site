@@ -1,7 +1,7 @@
 // Thrifty Flippaz Instagram + Facebook Page poster, on Cloudflare's timer (free, doesn't skip).
 // Same rules as scripts/ig_publish.py, which stands down once this is live:
-//   - posts 7 AM–11 PM Pacific, one item at a time, random minute. Pace alternates in 12-hour
-//     blocks (Jay, 2026-11-29): "B" 20–30 min apart, "A" 30–45 min apart. 7 AM–7 PM and 7 PM–7 AM
+//   - posts 7 AM–11 PM Pacific, one post at a time, random minute. Pace (Jay, 2026-12-03: "between
+//     one and two" an hour) alternates in 12-hour blocks: "B" 30–45 min apart, "A" 40–60 min apart. 7 AM–7 PM and 7 PM–7 AM
 //     swap pace every day, so every hour gets both paces and the stats can compare them.
 //   - carousel from the item's eBay photos (feed "images"), else the site photo
 //   - Instagram post + Story, Facebook Page post (all photos) + Story, Page location tag
@@ -13,7 +13,7 @@
 const FB = "https://graph.facebook.com/v21.0";
 const UA = { "User-Agent": "Mozilla/5.0 (compatible; tf-ig-poster/1.0; +https://www.thriftyflippaz.com)" };
 const START_HOUR = 7, END_HOUR = 23;          // Pacific
-const PACES = { A: [30, 45], B: [20, 30] };   // minutes between posts
+const PACES = { A: [40, 60], B: [30, 45] };   // minutes between posts (~1–2 an hour, ~20/day)
 const GAP_MIN = PACES.B[0];
 const MAX_PHOTOS = 8;                         // keeps one run under the free plan's 50 requests
 const MEDIA = "https://tf-media.pages.dev";   // Reels + SOLD cards (scripts/make_media.py)
@@ -132,7 +132,7 @@ async function stories(imageUrl, igId, tok, page, log) {
   return [ig, st.post_id || (st.success ? "ok" : "failed")];
 }
 
-const fbText = (cap) => cap.replace(/Shop it: (thriftyflippaz\.com\/\S+) \(link in bio\)/, "Shop it: https://$1");
+const fbText = (cap) => cap.replace(/(Shop it|Read it|Full calendar with links): (thriftyflippaz\.com\/\S+) \(link in bio\)/, "$1: https://$2");
 
 async function postFacebook(q, page) {
   const tok = page.access_token;
@@ -307,14 +307,14 @@ async function run(env, force = false) {
 }
 
 const AUTO_VIDEO = false; // Jay 2026-11-30: no automatic Reels or video Stories; he posts videos himself with in-app music
-const PAUSED = true; // Jay 2026-11-30: stop all posts (feed posts and Stories)
+const PAUSED = false; // Jay 2026-12-03: posting back on (was paused 2026-11-30, "Stop all posts")
 
 export default {
   // Await the run directly: scheduled() may run up to 15 min, but ctx.waitUntil() work is cut
   // off after ~30 s (Cloudflare docs), which killed every post during its random-minute wait.
   async scheduled(event, env, ctx) {
-    // PAUSED (Jay, 2026-11-30: "Stop all posts"). Nothing posts until this line is removed.
-    if (PAUSED) { console.log("paused by Jay 2026-11-30"); return; }
+    // PAUSED = true stops every post (feed posts and Stories).
+    if (PAUSED) { console.log("paused"); return; }
     const log = await run(env);
     console.log(log.join(" | "));
   },

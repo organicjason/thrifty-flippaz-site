@@ -1,0 +1,16 @@
+{
+  "_how": "Content posts mixed into the one Instagram + Facebook queue (src/lib/postQueue.ts, Jay 2026-12-03). Cards are rendered to JPEG on every deploy by scripts/social_cards.mjs. Add guide slugs here to feature them; sold-price cards come automatically from items with real comps; the weekend-sales post comes from src/data/sales-calendar.json.",
+  "everyNth": 4,
+  "guides": [
+    "are-old-sports-medals-worth-anything",
+    "selling-an-inherited-jewelry-box-one-lot-or-piece-by-piece",
+    "how-to-identify-vintage-pyrex",
+    "how-to-identify-vintage-coach-court-and-station-bags",
+    "how-to-sell-vintage-pendleton-in-santa-cruz",
+    "what-are-old-porcelain-signs-worth",
+    "how-to-sell-autographs-and-signed-photos-in-santa-cruz",
+    "how-much-are-vintage-levis-worth",
+    "are-vintage-ties-worth-anything",
+    "are-my-old-records-worth-anything"
+  ]
+}

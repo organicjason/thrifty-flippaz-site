@@ -28,6 +28,13 @@ jobs:
       - name: Pull eBay listing photos for the post feed
         run: git fetch -q origin ebay-data && git show FETCH_HEAD:data/ebay/items.json > src/data/ebay-items.json || echo '{}' > src/data/ebay-items.json
       - run: npm run build
+      - name: Render post cards (weekend sales, sold prices, guides) for the one post queue
+        # scripts/social_cards.mjs: a card that fails to render is dropped from /feeds/ig-ids.json, never posted blank
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pw" --no-save --no-package-lock playwright@1.63.0
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
+          NODE_PATH="$RUNNER_TEMP/pw/node_modules" node scripts/social_cards.mjs dist
+          test -s dist/feeds/ig-ids.json
       - name: Check production output
         run: |
           for page in index.html shop/index.html sell/index.html sales-calendar/index.html archive/index.html guides/index.html; do
