@@ -202,6 +202,8 @@ async function run(env, force = false) {
   const last = Math.max(meta.last_post_at || 0, ...Object.values(posted).map((r) => r.at || 0));
   const gap = (meta.next_gap_min || GAP_MIN) * 60;
   if (meta.busy_until && meta.busy_until > now) return ["another run is posting"];
+  // Meta said "request limit reached / we restrict certain activity": stop everything for 24 h, no retries.
+  if (meta.blocked_until && meta.blocked_until > now) return [`blocked by Meta until ${new Date(meta.blocked_until * 1000).toISOString()}: ${meta.blocked_reason || ""}`];
   if (!force && now - last < gap) {
     const w = [`waiting: last post ${Math.round((now - last) / 60)} min ago, gap ${gap / 60}`];
     return w.concat(await soldStory(env, meta, now).catch((e) => [`sold story error: ${e}`]));
@@ -213,7 +215,8 @@ async function run(env, force = false) {
     // tiny id list + one item (the full list costs too much CPU for the free plan's 10 ms)
     const ids = await call(`${env.SITE}/feeds/ig-ids.json`);
     if (!Array.isArray(ids)) return ["could not read the post queue"];
-    const done = (id) => { const r = posted[id] || {}; return !!r.media_id && !!r.fb_id; };
+    // done = posted on both; also skip a post attempted in the last 24 h that didn't finish (never hammer one post)
+    const done = (id) => { const r = posted[id] || {}; return (!!r.media_id && !!r.fb_id) || (!!r.attempt_at && now - r.attempt_at < 86400); };
     const reposts = JSON.parse((await env.STATE.get("reposts")) || "[]");
     const nPosts = Object.values(posted).filter((r) => r.media_id).length;
     let qid = ids.find((id) => !done(id));
@@ -260,6 +263,17 @@ async function run(env, force = false) {
     }
     const rec = posted[q.id] || {};
     log.push(`item: ${q.id} ($${q.price})`);
+    if (!rec.media_id && rec.attempt_at) {
+      // an earlier attempt errored: Instagram sometimes publishes anyway. Look before posting again.
+      const head = caption.split("\n")[0].slice(0, 60);
+      const recent = await call(`${FB}/${igId}/media?fields=id,caption,permalink,timestamp&limit=15&access_token=${tok}`);
+      const hit = (recent.data || []).find((m) => (m.caption || "").startsWith(head));
+      if (hit) { Object.assign(rec, { media_id: hit.id, permalink: hit.permalink, at: Math.floor(Date.parse(hit.timestamp) / 1000) || now, found_after_error: true }); log.push(`instagram: already live after an earlier error: ${hit.permalink}`); }
+    }
+    if (!rec.media_id || !rec.fb_id) {
+      rec.attempt_at = now; posted[q.id] = rec;
+      await env.STATE.put("posted", JSON.stringify(posted));   // saved before posting, so a crash can't cause a repeat
+    }
     if (!rec.media_id) {
       let r = null, format = (q.images || []).length > 1 ? "carousel" : "photo";
       if (reelUrl) {
@@ -285,7 +299,7 @@ async function run(env, force = false) {
       const r = rec.format === "reel"
         ? await call(`${FB}/${page.id}/videos`, { file_url: reelUrl, description: fbText(caption), access_token: page.access_token })
         : await postFacebook({ ...q, caption }, page);
-      if (r.post_id || r.id) { rec.fb_id = r.post_id || r.id; log.push(`facebook: https://www.facebook.com/${rec.fb_id}`); }
+      if (r.post_id || r.id) { rec.fb_id = r.post_id || r.id; log.push(`facebook: https://www.facebook.com/${rec.fb_id}`); posted[q.id] = rec; await env.STATE.put("posted", JSON.stringify(posted)); }
       else log.push(`facebook failed: ${JSON.stringify(r.error).slice(0, 200)}`);
     }
     if (rec.fb_id && !rec.fb_story_id) {
@@ -298,7 +312,10 @@ async function run(env, force = false) {
     await env.STATE.put("posted", JSON.stringify(posted));
     const lastLog = { at: now, log };
     const p = PACES[pace(Math.floor(Date.now() / 1000))];
-    await env.STATE.put("meta", JSON.stringify({ ...meta, next_gap_min: rand(p[0], p[1]), busy_until: 0, last_run: lastLog }));
+    const limit = log.find((l) => /request limit|restrict certain activity|2207051|"code":4[,}]|"code":32[,}]|"code":17[,}]/i.test(l));
+    const extra = limit ? { blocked_until: now + 86400, blocked_reason: limit.slice(0, 160) } : {};
+    // last_post_at on every attempt (success or not), so a failure still waits the full gap
+    await env.STATE.put("meta", JSON.stringify({ ...meta, ...extra, next_gap_min: rand(p[0], p[1]), busy_until: 0, last_post_at: now, last_run: lastLog }));
     return log;
   } catch (e) {
     await env.STATE.put("meta", JSON.stringify({ ...meta, busy_until: 0 }));
@@ -307,7 +324,7 @@ async function run(env, force = false) {
 }
 
 const AUTO_VIDEO = false; // Jay 2026-11-30: no automatic Reels or video Stories; he posts videos himself with in-app music
-const PAUSED = false; // Jay 2026-12-03: posting back on (was paused 2026-11-30, "Stop all posts")
+const PAUSED = true; // paused 2026-12-03 after duplicate posts; set false on Jay's word to resume
 
 export default {
   // Await the run directly: scheduled() may run up to 15 min, but ctx.waitUntil() work is cut
