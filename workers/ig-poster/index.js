@@ -13,7 +13,7 @@
 const FB = "https://graph.facebook.com/v21.0";
 const UA = { "User-Agent": "Mozilla/5.0 (compatible; tf-ig-poster/1.0; +https://www.thriftyflippaz.com)" };
 const START_HOUR = 7, END_HOUR = 23;          // Pacific
-const PACES = { A: [40, 60], B: [30, 45] };   // minutes between posts (~1–2 an hour, ~20/day)
+const PACES = { A: [55, 75], B: [45, 60] };   // minutes between posts: ~1 an hour while restarting after the Dec 3 limit (Jay asked 1–2/h)
 const GAP_MIN = PACES.B[0];
 const MAX_PHOTOS = 8;                         // keeps one run under the free plan's 50 requests
 const MEDIA = "https://tf-media.pages.dev";   // Reels + SOLD cards (scripts/make_media.py)
@@ -263,12 +263,19 @@ async function run(env, force = false) {
     }
     const rec = posted[q.id] || {};
     log.push(`item: ${q.id} ($${q.price})`);
-    if (!rec.media_id && rec.attempt_at) {
-      // an earlier attempt errored: Instagram sometimes publishes anyway. Look before posting again.
-      const head = caption.split("\n")[0].slice(0, 60);
+    const head = caption.split("\n")[0].slice(0, 60);
+    if (!rec.media_id) {
+      // Always look before posting: an earlier attempt may have gone live without being recorded
+      // (Meta sometimes publishes and still returns an error). Never post the same caption twice.
       const recent = await call(`${FB}/${igId}/media?fields=id,caption,permalink,timestamp&limit=15&access_token=${tok}`);
       const hit = (recent.data || []).find((m) => (m.caption || "").startsWith(head));
-      if (hit) { Object.assign(rec, { media_id: hit.id, permalink: hit.permalink, at: Math.floor(Date.parse(hit.timestamp) / 1000) || now, found_after_error: true }); log.push(`instagram: already live after an earlier error: ${hit.permalink}`); }
+      if (hit) { Object.assign(rec, { media_id: hit.id, permalink: hit.permalink, at: Math.floor(Date.parse(hit.timestamp) / 1000) || now, found_live: true, story_id: rec.story_id || "skipped (found live)" }); log.push(`instagram: already live, not posting again: ${hit.permalink}`); }
+    }
+    if (!rec.fb_id) {
+      const fbHead = fbText(caption).split("\n")[0].slice(0, 60);
+      const recentFb = await call(`${FB}/${page.id}/posts?fields=id,message&limit=15&access_token=${page.access_token}`);
+      const fhit = (recentFb.data || []).find((m) => (m.message || "").startsWith(fbHead));
+      if (fhit) { rec.fb_id = fhit.id; rec.fb_story_id = rec.fb_story_id || "skipped (found live)"; log.push(`facebook: already live, not posting again: ${fhit.id}`); }
     }
     if (!rec.media_id || !rec.fb_id) {
       rec.attempt_at = now; posted[q.id] = rec;
@@ -324,7 +331,7 @@ async function run(env, force = false) {
 }
 
 const AUTO_VIDEO = false; // Jay 2026-11-30: no automatic Reels or video Stories; he posts videos himself with in-app music
-const PAUSED = true; // paused 2026-12-03 after duplicate posts; set false on Jay's word to resume
+const PAUSED = false; // Jay 2026-12-03: resume after the duplicate fix, with a test post
 
 export default {
   // Await the run directly: scheduled() may run up to 15 min, but ctx.waitUntil() work is cut
