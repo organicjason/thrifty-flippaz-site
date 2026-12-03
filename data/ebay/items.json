@@ -1,4 +1,58 @@
 {
+ "256963444980": {
+  "condition": null,
+  "conditionDescription": "vintage condition",
+  "conditionDescriptors": null,
+  "description": "A lot of 10 vintage Diving-Swimming Medals with red white &amp; blue ribbons-pins. 1970's, AAU, measure 7/8\" to 1.25\" and in&nbsp;vintage condition.<div><br></div><div><br></div><div>Thank you for looking!<br><div><br></div><div>Bin B-20, #13</div></div>",
+  "estimatedAvailabilities": [
+   {
+    "deliveryOptions": [
+     "SELLER_ARRANGED_LOCAL_PICKUP"
+    ],
+    "estimatedAvailabilityStatus": "OUT_OF_STOCK",
+    "estimatedAvailableQuantity": 0,
+    "estimatedRemainingQuantity": 0,
+    "estimatedSoldQuantity": 1
+   }
+  ],
+  "images": [
+   "https://i.ebayimg.com/images/g/jI4AAOSw~NdoQbjc/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/a1gAAOSw4rZoQbhF/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/vtAAAOSw~V9oQbhN/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/iEMAAOSw-~9oQbhZ/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/XZkAAOSw6C1oQbhi/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/ndsAAOSwJtpoQbhp/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/ns8AAOSw5zRoQbiF/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/UXoAAOSwIStoQbiO/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/0CYAAOSw6ONoQbiV/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/ChUAAOSwu71oQbia/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/T1sAAOSwCCxoQbii/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/6HYAAOSw~C9oQbip/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/rNwAAOSwIh1oQbiz/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/bxgAAOSwAxZoQbjG/s-l1600.jpg"
+  ],
+  "itemEndDate": "2026-09-26T14:11:53.000Z",
+  "localizedAspects": [
+   {
+    "name": "Sport",
+    "type": "STRING",
+    "value": "Diving Swimming"
+   },
+   {
+    "name": "Year",
+    "type": "STRING",
+    "value": "1970"
+   },
+   {
+    "name": "Vintage",
+    "type": "STRING",
+    "value": "Yes"
+   }
+  ],
+  "price": "39.99",
+  "shortDescription": "Bin B-20, #13.",
+  "title": "Vintage Diving Swimming Medals w-Ribbons Pins 1970's AAU Lot of 10"
+ },
  "257800379626": {
   "condition": "New",
   "conditionDescription": null,
@@ -16173,5 +16227,129 @@
   "price": "145.00",
   "shortDescription": "A\u00b7B\u00b7S by Allen Schwartz Tangerine Leather Jacket \u2014 Women's 4 Vintage late 90s / early 2000s band-collar cafe racer in tangerine genuine leather. Made in USA. Acetate lining, front zip with leather pull, two zip pockets, brass snap collar. Style 2731060, Cut 8170. Very clean \u2014 a few tiny blemishes (light seam wear, hardware patina, shown in close-ups). Measurements: pit to pit 16\", shoulder to shoulder 15\", sleeves 23.5\", front length 23.5\", back length 19\", neck flat 14.5\".",
   "title": "ABS by Allen Schwartz Orange Leather cafe racer Jacket Womens 4 Short Full Zip "
+ },
+ "377407019846": {
+  "condition": "New without tags",
+  "conditionDescription": null,
+  "conditionDescriptors": null,
+  "description": "The Mother the runaway Flare Jeans in Beige, size 27, are a stylish and versatile addition to any woman's wardrobe. Made of comfortable cotton denim with a stretch for added flexibility. Machine washable for easy care, these jeans are a must-have for the fashion-forward woman seeking a casual yet chic look.",
+  "estimatedAvailabilities": [
+   {
+    "estimatedAvailabilityStatus": "OUT_OF_STOCK",
+    "estimatedAvailableQuantity": 0,
+    "estimatedRemainingQuantity": 0,
+    "estimatedSoldQuantity": 1
+   }
+  ],
+  "images": [
+   "https://i.ebayimg.com/images/g/gE8AAeSwR-dqWA1l/s-l1600.jpg",
+   "https://i.ebayimg.com/images/g/560AAeSwYlFqWA1m/s-l1600.jpg"
+  ],
+  "itemEndDate": "2026-09-08T10:29:39.000Z",
+  "localizedAspects": [
+   {
+    "name": "Brand",
+    "type": "STRING",
+    "value": "Mother"
+   },
+   {
+    "name": "Size Type",
+    "type": "STRING",
+    "value": "Regular"
+   },
+   {
+    "name": "Size",
+    "type": "STRING",
+    "value": "27"
+   },
+   {
+    "name": "Department",
+    "type": "STRING",
+    "value": "Women"
+   },
+   {
+    "name": "Type",
+    "type": "STRING",
+    "value": "Jeans"
+   },
+   {
+    "name": "Waist Size",
+    "type": "STRING",
+    "value": "27 in"
+   },
+   {
+    "name": "Features",
+    "type": "STRING",
+    "value": "Pockets, Stretch"
+   },
+   {
+    "name": "Pattern",
+    "type": "STRING",
+    "value": "Solid"
+   },
+   {
+    "name": "Fabric Type",
+    "type": "STRING",
+    "value": "Denim"
+   },
+   {
+    "name": "Material",
+    "type": "STRING",
+    "value": "Cotton"
+   },
+   {
+    "name": "Closure",
+    "type": "STRING",
+    "value": "Zip"
+   },
+   {
+    "name": "Vintage",
+    "type": "STRING",
+    "value": "No"
+   },
+   {
+    "name": "Handmade",
+    "type": "STRING",
+    "value": "No"
+   },
+   {
+    "name": "Personalize",
+    "type": "STRING",
+    "value": "No"
+   },
+   {
+    "name": "Season",
+    "type": "STRING",
+    "value": "Fall, Spring, Summer"
+   },
+   {
+    "name": "Pocket Type",
+    "type": "STRING",
+    "value": "5-Pocket Design"
+   },
+   {
+    "name": "Garment Care",
+    "type": "STRING",
+    "value": "Machine Washable"
+   },
+   {
+    "name": "Color",
+    "type": "STRING",
+    "value": "Beige"
+   },
+   {
+    "name": "Fit",
+    "type": "STRING",
+    "value": "Regular"
+   },
+   {
+    "name": "Style",
+    "type": "STRING",
+    "value": "Flared"
+   }
+  ],
+  "price": "45.00",
+  "shortDescription": "The Mother the runaway Flare Jeans in Beige, size 27, are a stylish and versatile addition to any woman's wardrobe. Made of comfortable cotton denim with a stretch for added flexibility. Machine washable for easy care, these jeans are a must-have for the fashion-forward woman seeking a casual yet chic look.",
+  "title": "Mother the runaway Flare Jeans Beige size 27"
  }
 }
