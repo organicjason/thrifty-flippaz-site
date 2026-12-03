@@ -19,12 +19,14 @@ valueGuide:
 comps:
   - title: "MOTHER Wild & Sweet slim flare jeans, size 27, new without tags"
     price: 69.86
+    shipping: 9.86
     date: "2026-08-13"
     source: "eBay"
     url: "https://www.ebay.com/itm/267733030835"
     note: "new without tags, different wash"
   - title: "MOTHER beige flare jeans, size 27, new without tags"
     price: 45
+    shipping: 13.70
     date: "2026-09-08"
     source: "eBay"
     url: "https://www.ebay.com/itm/377407019846"
