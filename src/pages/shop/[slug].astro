@@ -153,7 +153,7 @@ const specs: [string, string][] = [
                         <b>{c.title}</b>
                         <em>Sold {new Date(c.date + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })} · {c.source}{c.note ? ` · ${c.note}` : ''}</em>
                       </span>
-                      <span class="tf-comps__price">{money(c.price)}</span>
+                      <span class="tf-comps__price">{money(c.price)}{c.shipping != null ? ` + ${money(c.shipping)} shipping` : ''}</span>
                     </a>
                   </li>
                 ))}
