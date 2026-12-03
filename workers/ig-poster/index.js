@@ -203,7 +203,11 @@ async function run(env, force = false) {
   const gap = (meta.next_gap_min || GAP_MIN) * 60;
   if (meta.busy_until && meta.busy_until > now) return ["another run is posting"];
   // Meta said "request limit reached / we restrict certain activity": stop everything for 24 h, no retries.
-  if (meta.blocked_until && meta.blocked_until > now) return [`blocked by Meta until ${new Date(meta.blocked_until * 1000).toISOString()}: ${meta.blocked_reason || ""}`];
+  // Jay 2026-12-03: a Meta limit pauses only the channel that hit it. Instagram paused -> Facebook keeps posting,
+  // and Instagram catches up on those posts after the pause. (blocked_until = Instagram pause, kept for old state.)
+  const igBlocked = !!(meta.blocked_until && meta.blocked_until > now);
+  if (meta.fb_blocked_until && meta.fb_blocked_until > now && igBlocked) return [`Instagram and Facebook both paused by Meta (IG until ${new Date(meta.blocked_until * 1000).toISOString()})`];
+  const fbBlocked = !!(meta.fb_blocked_until && meta.fb_blocked_until > now);
   if (!force && now - last < gap) {
     const w = [`waiting: last post ${Math.round((now - last) / 60)} min ago, gap ${gap / 60}`];
     return w.concat(await soldStory(env, meta, now).catch((e) => [`sold story error: ${e}`]));
@@ -216,14 +220,21 @@ async function run(env, force = false) {
     const ids = await call(`${env.SITE}/feeds/ig-ids.json`);
     if (!Array.isArray(ids)) return ["could not read the post queue"];
     // done = posted on both; also skip a post attempted in the last 24 h that didn't finish (never hammer one post)
-    const done = (id) => { const r = posted[id] || {}; return (!!r.media_id && !!r.fb_id) || (!!r.attempt_at && now - r.attempt_at < 86400); };
+    const recent = (t) => !!t && now - t < 86400;
+    const done = (id) => {
+      const r = posted[id] || {};
+      const igDone = !!r.media_id || igBlocked || recent(r.attempt_at);
+      const fbDone = !!r.fb_id || fbBlocked || recent(r.fb_attempt_at);
+      return igDone && fbDone;
+    };
     const reposts = JSON.parse((await env.STATE.get("reposts")) || "[]");
     const nPosts = Object.values(posted).filter((r) => r.media_id).length;
     let qid = ids.find((id) => !done(id));
     let repost = false;
     const rid = reposts.find((id) => ids.includes(id));   // still for sale
-    if (rid && (!qid || nPosts % REPOST_EVERY === REPOST_EVERY - 1)) { qid = rid; repost = true; }
-    if (!qid) return ["queue empty: everything is posted"];
+    if (rid && !igBlocked && !fbBlocked && (!qid || nPosts % REPOST_EVERY === REPOST_EVERY - 1)) { qid = rid; repost = true; }
+    if (!qid) return [igBlocked ? "Instagram paused; nothing left for Facebook" : "queue empty: everything is posted"];
+    if (igBlocked) log.push(`Instagram paused by Meta until ${new Date(meta.blocked_until * 1000).toISOString()}: Facebook only`);
     const q = await call(`${env.SITE}/feeds/ig/${qid}.json`);
     if (!q.id) return [`could not read item ${qid}`];
     // hashtag test: swap the place-tag pair
@@ -264,24 +275,26 @@ async function run(env, force = false) {
     const rec = posted[q.id] || {};
     log.push(`item: ${q.id} ($${q.price})`);
     const head = caption.split("\n")[0].slice(0, 60);
-    if (!rec.media_id) {
+    if (!rec.media_id && !igBlocked) {
       // Always look before posting: an earlier attempt may have gone live without being recorded
       // (Meta sometimes publishes and still returns an error). Never post the same caption twice.
       const recent = await call(`${FB}/${igId}/media?fields=id,caption,permalink,timestamp&limit=15&access_token=${tok}`);
       const hit = (recent.data || []).find((m) => (m.caption || "").startsWith(head));
       if (hit) { Object.assign(rec, { media_id: hit.id, permalink: hit.permalink, at: Math.floor(Date.parse(hit.timestamp) / 1000) || now, found_live: true, story_id: rec.story_id || "skipped (found live)" }); log.push(`instagram: already live, not posting again: ${hit.permalink}`); }
     }
-    if (!rec.fb_id) {
+    if (!rec.fb_id && !fbBlocked) {
       const fbHead = fbText(caption).split("\n")[0].slice(0, 60);
       const recentFb = await call(`${FB}/${page.id}/posts?fields=id,message&limit=15&access_token=${page.access_token}`);
       const fhit = (recentFb.data || []).find((m) => (m.message || "").startsWith(fbHead));
       if (fhit) { rec.fb_id = fhit.id; rec.fb_story_id = rec.fb_story_id || "skipped (found live)"; log.push(`facebook: already live, not posting again: ${fhit.id}`); }
     }
-    if (!rec.media_id || !rec.fb_id) {
-      rec.attempt_at = now; posted[q.id] = rec;
+    if ((!rec.media_id && !igBlocked) || (!rec.fb_id && !fbBlocked)) {
+      if (!rec.media_id && !igBlocked) rec.attempt_at = now;
+      if (!rec.fb_id && !fbBlocked) rec.fb_attempt_at = now;
+      posted[q.id] = rec;
       await env.STATE.put("posted", JSON.stringify(posted));   // saved before posting, so a crash can't cause a repeat
     }
-    if (!rec.media_id) {
+    if (!rec.media_id && !igBlocked) {
       let r = null, format = (q.images || []).length > 1 ? "carousel" : "photo";
       if (reelUrl) {
         r = await postReel(q, reelUrl, reelCaption, igId, tok, locId, log);
@@ -302,7 +315,7 @@ async function run(env, force = false) {
       rec.story_id = c.id ? (await publish(c.id, igId, tok, log)) || "failed" : "failed";
       log.push(`instagram story: ${rec.story_id === "failed" ? "skipped" : "posted"}`);
     }
-    if (!rec.fb_id) {
+    if (!rec.fb_id && !fbBlocked) {
       const r = rec.format === "reel"
         ? await call(`${FB}/${page.id}/videos`, { file_url: reelUrl, description: fbText(caption), access_token: page.access_token })
         : await postFacebook({ ...q, caption }, page);
@@ -319,8 +332,14 @@ async function run(env, force = false) {
     await env.STATE.put("posted", JSON.stringify(posted));
     const lastLog = { at: now, log };
     const p = PACES[pace(Math.floor(Date.now() / 1000))];
-    const limit = log.find((l) => /request limit|restrict certain activity|2207051|"code":4[,}]|"code":32[,}]|"code":17[,}]/i.test(l));
-    const extra = limit ? { blocked_until: now + 86400, blocked_reason: limit.slice(0, 160) } : {};
+    // a Meta limit pauses only the channel that hit it, for 24 h
+    const LIMIT = /request limit|restrict certain activity|2207051|"code":4[,}]|"code":32[,}]|"code":17[,}]/i;
+    const fbLimit = log.find((l) => l.startsWith("facebook") && LIMIT.test(l));
+    const igLimit = log.find((l) => !l.startsWith("facebook") && LIMIT.test(l));
+    const extra = {
+      ...(igLimit ? { blocked_until: now + 86400, blocked_reason: igLimit.slice(0, 160) } : {}),
+      ...(fbLimit ? { fb_blocked_until: now + 86400, fb_blocked_reason: fbLimit.slice(0, 160) } : {}),
+    };
     // last_post_at on every attempt (success or not), so a failure still waits the full gap
     await env.STATE.put("meta", JSON.stringify({ ...meta, ...extra, next_gap_min: rand(p[0], p[1]), busy_until: 0, last_post_at: now, last_run: lastLog }));
     return log;
