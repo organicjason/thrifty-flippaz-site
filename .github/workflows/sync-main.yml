@@ -1,0 +1,35 @@
+name: Sync main after deploy
+# AGENTS.md §3 done by GitHub, not by an agent watching (Jay 2026-12-03: stop the token burn).
+# After every successful production deploy (which already verifies hosting-revision.txt on www
+# and apex), bring main back in line with a merge commit whose files equal production/cloudflare.
+# Never force-pushes. Pushes made with GITHUB_TOKEN don't start other workflows, so no loop
+# with sync-from-main.yml.
+on:
+  workflow_run:
+    workflows: ["Deploy Cloudflare Pages production"]
+    types: [completed]
+permissions:
+  contents: write
+concurrency:
+  group: sync-main
+  cancel-in-progress: false
+jobs:
+  sync:
+    if: github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.head_branch == 'production/cloudflare'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Merge production into main
+        run: |
+          git config user.name "tf-sync"; git config user.email "tf-sync@users.noreply.github.com"
+          git fetch origin production/cloudflare
+          if git diff --quiet HEAD origin/production/cloudflare; then echo "main already matches production" >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          git merge --no-ff -X theirs origin/production/cloudflare -m "Sync main with production/cloudflare (${{ github.event.workflow_run.head_sha }})"
+          # files must equal production exactly (removes anything only main had)
+          git checkout origin/production/cloudflare -- . && git diff --cached --quiet || git commit -qm "Match production files exactly"
+          git diff --quiet HEAD origin/production/cloudflare || { echo "::error::main still differs from production"; exit 1; }
+          git push origin HEAD:main
+          echo "main synced to production ${{ github.event.workflow_run.head_sha }}" >> "$GITHUB_STEP_SUMMARY"
