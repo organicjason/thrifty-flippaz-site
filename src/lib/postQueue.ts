@@ -1,0 +1,173 @@
+/**
+ * The one Instagram + Facebook Page post queue (Jay, 2026-12-03: "no double jobs, one flow").
+ * The Cloudflare poster (workers/ig-poster) reads it through /feeds/ig-ids.json and
+ * /feeds/ig/<id>.json. Order: this week's local sales post first, then shop items with a
+ * content post (sold prices, then a guide, alternating) after every `everyNth` items.
+ * Restricted imagery (drug-related, nude) never enters the queue: Jay 2026-12-03, same filter
+ * as scripts/marketplace_export.py. Content cards are rendered to JPEG on every deploy by
+ * scripts/social_cards.mjs from /post-card/<id>/; posts whose card failed are dropped there.
+ */
+import { getCollection } from 'astro:content';
+import { availableProducts, compStats, money, shortTitle, type Product } from './shop';
+import { SITE, caption, altText, hashtags } from './social';
+import cal from '../data/sales-calendar.json';
+import cfg from '../data/social-posts.json';
+import { readFileSync } from 'node:fs';
+
+export const RESTRICTED = /cannabis|marijuana|weed|\b420\b|mushroom|shroom|psychedel|third.eye|nude|naked|topless|bong|pot leaf|hemp/i;
+export const isRestricted = (p: Product) => RESTRICTED.test(caption(p).split('\n')[0]) || RESTRICTED.test(p.data.title);
+
+const PLACE = '#santacruzvintage #bayareavintage #thriftyflippaz';
+const CONTACT = 'Got something to sell? Text a photo: 707-560-3071';
+const M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const day = (iso: string) => { const d = new Date(iso + 'T12:00:00Z'); return `${DOW[d.getUTCDay()]} ${M[d.getUTCMonth()]} ${d.getUTCDate()}`; };
+const card = (id: string) => `${SITE}/assets/tf/posts/${id}.jpg`;
+
+export type QueueItem = {
+  id: string; kind: 'item' | 'sales' | 'comps' | 'guide';
+  image_url: string; images: string[]; caption: string; alt_text: string;
+  price: number | null; category: string; ebay_id?: string | null; card_url?: string;
+  reel?: unknown; card?: Record<string, unknown>;
+};
+
+/** Pacific calendar date as YYYY-MM-DD. */
+function todayPT(): string {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Los_Angeles' }).format(new Date());
+}
+
+/** Sales from today through Sunday (the coming weekend), from the Local Sales calendar. */
+export function weekendSales() {
+  const from = todayPT();
+  const d = new Date(from + 'T12:00:00Z');
+  const toD = new Date(d.getTime() + ((7 - d.getUTCDay()) % 7) * 86400000);
+  const to = toD.toISOString().slice(0, 10);
+  const sales = cal.sales.filter((s) => s.days.some((x) => x >= from && x <= to));
+  return { from, to, sales };
+}
+
+function salesPost(): QueueItem | null {
+  const { from, to, sales } = weekendSales();
+  if (sales.length < 2) return null;
+  const id = `sales-${from}-to-${to}`;
+  const lines = sales.map((s) => {
+    const town = (s.where || '').split(' · ')[0];
+    return `• ${s.title} (${s.status === 'confirmed' ? 'confirmed' : 'not confirmed'}): ${s.when}. ${town}.`;
+  });
+  return {
+    id, kind: 'sales', price: null, category: 'sales',
+    image_url: card(id), images: [card(id)],
+    alt_text: `Estate and yard sales near Santa Cruz, ${day(from)} to ${day(to)}`,
+    caption: [
+      `Estate and yard sales near Santa Cruz this week (${day(from)}–${day(to)})`, '',
+      ...lines, '',
+      'Hours and addresses change; check the organizer listing before you go.',
+      'Full calendar with links: thriftyflippaz.com/sales-calendar (link in bio)', '',
+      `#estatesale #yardsale ${PLACE}`,
+    ].join('\n'),
+    card: { from, to, sales: sales.map((s) => ({ title: s.title, when: s.when, where: (s.where || '').split(' · ')[0], status: s.status, type: s.type })) },
+  };
+}
+
+function compsPost(p: Product): QueueItem | null {
+  const d = p.data;
+  const cs = compStats(d);
+  if (!cs || !d.image) return null;
+  const id = `sold-prices-${d.slug}`;
+  const comps = [...(d.comps ?? [])].sort((a, b) => (a.date < b.date ? 1 : -1));
+  const lines = comps.slice(0, 6).map((c) => {
+    const dt = new Date(c.date + 'T12:00:00Z');
+    const when = `${M[dt.getUTCMonth()]} ${dt.getUTCDate()}, ${dt.getUTCFullYear()}`;
+    return `• ${money(c.price)}${c.shipping != null ? ` + ${money(c.shipping)} shipping` : ''}: ${c.title} (${c.source}, ${when})`;
+  });
+  return {
+    id, kind: 'comps', price: d.price, category: 'comps',
+    image_url: card(id), images: [card(id)],
+    alt_text: `What a ${shortTitle(d.title, 60)} sells for: similar ones sold for ${cs.range}`,
+    caption: [
+      `What does a ${shortTitle(d.title, 70)} sell for?`, '',
+      `Similar ones sold (${cs.n} ${cs.n === 1 ? 'sale' : 'sales'}, ${cs.period}):`,
+      ...lines, '',
+      `Ours: ${money(d.price)}.`,
+      `Shop it: thriftyflippaz.com/shop/${d.slug} (link in bio)`, '',
+      hashtags(p).join(' '),
+    ].join('\n').slice(0, 2200),
+    card: { title: shortTitle(d.title, 44), image: d.image, range: cs.range, n: cs.n, period: cs.period, ours: money(d.price) },
+  };
+}
+
+async function guidePosts(): Promise<QueueItem[]> {
+  const all = await getCollection('guides');
+  return cfg.guides.flatMap((slug) => {
+    const g = all.find((x) => x.data.slug === slug);
+    if (!g) return [];
+    const id = `guide-${slug}`;
+    return [{
+      id, kind: 'guide' as const, price: null, category: 'guide',
+      image_url: card(id), images: [card(id)],
+      alt_text: g.data.title,
+      caption: [
+        g.data.title, '', g.data.snippet, '',
+        `Read it: thriftyflippaz.com/guides/${slug}/ (link in bio)`,
+        CONTACT, '',
+        `#thriftingtips #vintagecollector ${PLACE}`,
+      ].join('\n').slice(0, 2200),
+      card: { title: g.data.title, snippet: g.data.snippet },
+    }];
+  });
+}
+
+let EBAY: Record<string, { images?: string[] }> = {};
+try { EBAY = JSON.parse(readFileSync('src/data/ebay-items.json', 'utf8')); } catch { EBAY = {}; }
+
+export function itemPost(p: Product): QueueItem {
+  const d = p.data;
+  const ebay_id = (d.ebayUrl || '').match(/itm\/(\d+)/)?.[1] ?? null;
+  const imgs = ((ebay_id && EBAY[ebay_id]?.images) || []).filter(Boolean).slice(0, 10);
+  return {
+    id: d.slug, kind: 'item',
+    image_url: SITE + d.image,
+    card_url: `${SITE}/card/${d.slug}/`,
+    caption: caption(p),
+    alt_text: altText(p),
+    price: d.price,
+    category: d.category,
+    ebay_id,
+    images: imgs.length >= 2 ? imgs : [SITE + d.image],
+    reel: {
+      title: d.title.split(' — ')[0],
+      detail: d.title.split(' — ').slice(1).join(' — ') || null,
+      maker: d.maker && !/unknown|unbranded|unmarked|not stated|assorted/i.test(d.maker) ? d.maker.split(/[,;(]/)[0].trim() : null,
+      era: d.era && !/unknown|not stated/i.test(d.era) ? d.era : null,
+      condition: d.condition ? d.condition.split(/\s[—-]\s/)[0].trim() : null,
+    },
+  };
+}
+
+/** Content posts only (sales, sold prices, guides): what /post-card/ renders. */
+export async function contentPosts(): Promise<QueueItem[]> {
+  const items = (await availableProducts()).filter((p) => p.data.image && !isRestricted(p));
+  const s = salesPost();
+  return [...(s ? [s] : []), ...items.map(compsPost).filter((x): x is QueueItem => !!x), ...(await guidePosts())];
+}
+
+/** The full queue in posting order. */
+export async function postQueue(): Promise<QueueItem[]> {
+  const items = (await availableProducts()).filter((p) => p.data.image && !isRestricted(p));
+  const content = await contentPosts();
+  const sales = content.filter((c) => c.kind === 'sales');
+  const comps = content.filter((c) => c.kind === 'comps');
+  const guides = content.filter((c) => c.kind === 'guide');
+  const extra: QueueItem[] = [];
+  for (let i = 0; i < Math.max(comps.length, guides.length); i++) {
+    if (comps[i]) extra.push(comps[i]);
+    if (guides[i]) extra.push(guides[i]);
+  }
+  const out: QueueItem[] = [...sales];
+  const n = Math.max(1, cfg.everyNth);
+  items.forEach((p, i) => {
+    out.push(itemPost(p));
+    if ((i + 1) % n === 0 && extra.length) out.push(extra.shift()!);
+  });
+  return out.concat(extra);
+}
