@@ -193,6 +193,9 @@ body { background: var(--tf-cream); }
   .tf-object__more { display: none; }
 }
 @media (min-width: 1001px) { .tf-object__stage { display: contents; } .tf-object__dark { display: contents; } }
+/* Wide (landscape) cutouts: set "wide": true on findOfWeek in home.json. */
+@media (min-width: 1001px) { .tf-object__img--wide { left: calc(50% + 21px); transform: translateX(-50%); bottom: 89px; height: auto; width: clamp(233px, calc(100vw - 810px), 466px); } }
+@media (max-width: 1000px) { .tf-object__stage .tf-object__img--wide { height: auto; width: min(92%, 466px); } }
 
 /* ---------- home: gallery wall ---------- */
 .tf-gallery { position: relative; height: 610px; background: var(--tf-green); overflow: hidden; border-bottom: 5px solid var(--tf-gold); }

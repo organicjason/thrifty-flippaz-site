@@ -2,7 +2,7 @@
   "_how": "Refresh Mondays and Thursdays (issue #15). Edit only this file: set from/to (14 days), list sales with real sources. The page builds the day grid, dots and counts, and hides sales whose last day has passed. Never invent addresses or times; use \"Hours in the listing\" when unverified.",
   "from": "2026-12-03",
   "to": "2026-12-17",
-  "updated": "2026-12-03",
+  "updated": "2026-12-04",
   "note": "",
   "sales": [
     {
@@ -16,7 +16,7 @@
         "2026-12-05"
       ],
       "when": "Thu–Sat, December 3–5 · Thu–Fri 9 AM–3 PM, Sat 7:30 AM–noon",
-      "where": "San Jose (95128) · The organizer releases the address Thursday, December 3 after 6 AM.",
+      "where": "San Jose (95128) · Address in the organizer listing (released Thursday, December 3 at 6 AM).",
       "organizer": "SilverLeaf Estate Liquidating",
       "source": {
         "label": "EstateSales.net",
@@ -33,7 +33,7 @@
         "2026-12-05"
       ],
       "when": "Friday and Saturday, December 4–5 · 8 AM–2 PM both days",
-      "where": "La Selva Beach · The organizer releases the address Thursday, December 3 at 6 PM.",
+      "where": "La Selva Beach · The organizer's release time (Thursday, December 3 at 6 PM) has passed; check the organizer listing for the address.",
       "organizer": "Perfectly Placed Estate Sales",
       "blurb": "A lifetime of art, books, travel, and collecting — antique furniture, mid-century glassware, vintage toys.",
       "source": {

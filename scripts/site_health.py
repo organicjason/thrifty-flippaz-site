@@ -41,11 +41,14 @@ class Page(HTMLParser):
             self.noindex = True
         elif tag == "a" and a.get("href"):
             self.links.append(a["href"])
-        elif tag == "img":
+        elif tag in ("img", "source"):
             src = (a.get("src") or "").strip()
             if src:
                 self.images.append(src)
-            elif not a.get("srcset"):
+            # Responsive images: every srcset candidate ("url 2x, url 800w") is a reference too.
+            srcset = [c.strip().split()[0] for c in (a.get("srcset") or "").split(",") if c.strip()]
+            self.images += srcset
+            if tag == "img" and not src and not srcset:
                 self.empty_imgs += 1
         elif tag == "link" and (a.get("rel") or "") in ("icon", "stylesheet", "apple-touch-icon") and a.get("href"):
             self.images.append(a["href"])

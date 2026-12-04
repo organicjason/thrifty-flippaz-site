@@ -122,7 +122,7 @@ const sold = await recentlySold(6);
           <p>{home.findOfWeek.blurb}</p>
         </div>
         <div class="tf-object__stage" data-mark={home.findOfWeek.watermark}>
-          <img class="tf-object__img" src={home.findOfWeek.cutout} alt={fow.data.title} loading="lazy" />
+          <img class={`tf-object__img${(home.findOfWeek as { wide?: boolean }).wide ? ' tf-object__img--wide' : ''}`} src={home.findOfWeek.cutout} alt={fow.data.title} loading="lazy" />
         </div>
         <div class="tf-object__dark">
           <div class="tf-object__specs">
