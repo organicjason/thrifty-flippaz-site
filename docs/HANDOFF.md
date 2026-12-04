@@ -34,7 +34,7 @@ do not share chat history. Last updated 2026-11-29 by the cloud session.
 | Google | The **organicjason** Gmail is the anchor for logins and recovery on every account. The **thriftyflippaz** Gmail also exists (the cloud Claude's Gmail connector is on that one). |
 | GitHub | `organicjason` · repo `organicjason/thrifty-flippaz-site` (private) |
 | Chrome profile | **organicjason** (the old "Blake Blake" profile is retired) |
-| Facebook | Personal profile **Jay Sunshine**. Business Page **Thriftyflippaz** (id 1445882415278612, new-Pages profile id 61597202333236), linked to Instagram. A duplicate Page "Thriftyflippaz " (id 1406530982550778) exists — **parked, Jay said leave it**. |
+| Facebook | Personal profile **Jay Sunshine**. Business Page **Thriftyflippaz** (id 1445882415278612, link https://www.facebook.com/1445882415278612; its post permalinks use profile id 122095751415573411; the old note "61597202333236" did not resolve through the Graph API on 2026-12-03), linked to Instagram. **Checked 2026-12-03: 0 followers / 0 likes, and the Page still lists 346-406-8995**; posts are published and public but reach almost no one until the Page has followers. A duplicate Page "Thriftyflippaz " (id 1406530982550778) exists — **parked, Jay said leave it**. |
 | Instagram | **@thriftyflippaz** (business, id 17841462711395491) |
 | Meta app | "Thriftyflippaz publisher" App ID 2936518273389631, contact email = the organicjason Gmail. Unused 2nd app "Thriftyflippaz publisher 1" (2650197232150767). |
 | Hosting | Cloudflare Pages (DNS on Cloudflare: elijah/ullis.ns.cloudflare.com). Netlify is retired. |
@@ -74,6 +74,16 @@ pickup/shipping line, **5 hashtags max** (IG cap since Dec 2025): 2 specific +
 `#santacruzvintage #bayareavintage #thriftyflippaz`.
 
 ## What happened recently (newest first)
+
+- **2026-12-03 (cloud session):** Posting back on through one queue (#111). Instagram answered
+  "Application request limit reached / we restrict certain activity" (code 4, subcode 2207051) **but
+  published anyway**; the old poster retried every 10 min → duplicate Instagram posts (Jay deleted them).
+  Fixed (#117–#119): check live posts before posting, one attempt per 24 h, a limit pauses only that
+  channel. Facebook posts were live and public all along; the Page has **0 followers**, so they reach no one.
+  Google: Search Console showed 132 pages "Page with redirect" → internal links had no trailing slash (fixed #112);
+  business schema (#113). Windsor.ai connected to Search Console (free plan = 1 account). DeepSeek worker
+  proven (#115/#116); it can't open PRs until the repo setting "Allow GitHub Actions to create and approve
+  pull requests" is on (Jay). main now syncs itself after each deploy (`sync-main.yml`).
 
 - **2026-11-29 (desktop session):** Laptop open items closed out: `ipconfig /flushdns`
   + `nslookup` both default and via 1.1.1.1 now match the correct IPs (104.21.60.95 /
