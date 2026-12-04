@@ -1,0 +1,16 @@
+{
+  "offers": [
+    {
+      "slugs": [
+        "fats-domino-blue-monday-sketch",
+        "fats-domino-piano-self-portrait-sketch"
+      ],
+      "offer": 100,
+      "plusShipping": true,
+      "counter": 125,
+      "status": "pending",
+      "note": "Buyer offered $100 for the pair plus shipping; Jay countered $125. Not sold until Jay confirms.",
+      "date": "2026-12-04"
+    }
+  ]
+}

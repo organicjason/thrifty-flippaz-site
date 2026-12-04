@@ -2,6 +2,26 @@
   "_note": "Verified sales only (shown in Recently sold on the home page). Price = what it actually sold for; leave price out if unknown. Products marked sold in sold-overrides.json show up automatically even if not listed here. Every sale needs an image: use the item photo, or a styled illustration (public/assets/sold-*.jpg) when no photo exists; never leave a blank card.",
   "sales": [
     {
+      "title": "Vintage 90s Polo Ralph Lauren rugby shirt",
+      "price": 60,
+      "date": "2026-12-04",
+      "where": "Marketplace",
+      "image": "/assets/polo-rugby-front.jpg",
+      "slug": "polo-ralph-lauren-rugby-shirt-90s",
+      "story": "90s Polo Ralph Lauren rugby, size XL, 1/4 zip. Picked it up for $7.99, sold it on Marketplace for $60 cash.",
+      "paid": 7.99
+    },
+    {
+      "title": "Vintage thimble collection, 53 porcelain and metal thimbles",
+      "price": 30,
+      "date": "2026-12-04",
+      "where": "Marketplace",
+      "image": "/assets/thimbles-lot-front.jpg",
+      "slug": "collectible-sewing-thimbles-lot",
+      "story": "This thimble collection went to a gentleman who's been collecting thimbles for his wife since the day they got married. Couldn't help it: he got a great deal, $30 cash. It came to us in a mixed lot for pennies, and now it's going home to a real collection.",
+      "paidNote": "came in a mixed lot, for pennies"
+    },
+    {
       "title": "Vintage Kantex Leathers suede trucker jacket",
       "date": "2026-11-27",
       "where": "eBay",
