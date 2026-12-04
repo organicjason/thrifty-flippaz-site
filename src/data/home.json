@@ -6,25 +6,42 @@
   },
   "dropCount": 5,
   "findOfWeek": {
-    "slug": "walthour-art-deco-bust",
-    "cutout": "/assets/tf/cutouts/walthour-art-deco-bust.webp",
-    "watermark": "ART DECO",
-    "headline": "She’s been waiting",
-    "headlineAccent": "for the right shelf.",
-    "blurb": "Heavy, signed, and turning heads from across the room.",
+    "slug": "ironwood-bear-carving-fish",
+    "cutout": "/assets/tf/cutouts/ironwood-bear-carving-fish.webp",
+    "watermark": "IRONWOOD",
+    "headline": "Carved slow,",
+    "headlineAccent": "heavy on purpose.",
+    "blurb": "Solid ironwood, carved in the round. Pick it up and the weight tells you what it is.",
     "specs": [
-      ["MAKER", "Signed Walthour"],
-      ["ERA", "Art Deco style"],
-      ["FINISH", "Verdigris on marble base"],
-      ["WEIGHT", "13 lb"]
-    ]
+      [
+        "WOOD",
+        "Hand-carved ironwood"
+      ],
+      [
+        "SUBJECT",
+        "Bear with a fish"
+      ],
+      [
+        "ERA",
+        "Vintage"
+      ],
+      [
+        "MAKER",
+        "Unmarked"
+      ]
+    ],
+    "wide": true
   },
   "gallery": {
-    "slug": "vintage-hartmann-tweed-suitcase",
-    "eyebrow": "New in · found in Santa Cruz",
-    "headline": "Packed for",
-    "headlineEnd": "somewhere good.",
-    "label": "Hartmann tweed suitcase, vintage"
+    "slug": "heelys-roller-shoes",
+    "eyebrow": "Unworn · men's 8 / women's 9.5",
+    "headline": "Walk in.",
+    "headlineEnd": "Roll out.",
+    "label": "Heelys roller shoes, purple patent"
   },
-  "reviews": ["011butterfly", "409", "rickcreating"]
+  "reviews": [
+    "011butterfly",
+    "409",
+    "rickcreating"
+  ]
 }
