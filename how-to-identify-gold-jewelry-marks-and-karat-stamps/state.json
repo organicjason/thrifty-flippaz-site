@@ -1,0 +1,102 @@
+{
+ "slug": "how-to-identify-gold-jewelry-marks-and-karat-stamps",
+ "guide": "src/content/guides/how-to-identify-gold-jewelry-marks-and-karat-stamps.md",
+ "title": "How to identify gold jewelry: marks and karat stamps",
+ "round": 1,
+ "points": [
+  {
+   "point": "Karat stamp",
+   "query": "gold ring hallmark stamp inside band",
+   "anchor": "Look for the stamp, usually on the clasp, the inner band",
+   "tried": [
+    "gold ring hallmark stamp inside band"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Fineness number",
+   "query": "gold jewelry fineness hallmark 585",
+   "anchor": "Fineness number (417, 585, 750, 916, 999)",
+   "tried": [
+    "gold jewelry fineness hallmark 585"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "GF gold-filled mark",
+   "query": "gold filled jewelry stamp 1/20 12K GF",
+   "anchor": "GF means gold-filled (a bonded layer, a small fraction of solid value)",
+   "tried": [
+    "gold filled jewelry stamp 1/20 12K GF"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "GP/HGE/RGP plating marks",
+   "query": "gold plated jewelry stamp HGE RGP",
+   "anchor": "GP / HGE / RGP mean plated (essentially no melt value)",
+   "tried": [
+    "gold plated jewelry stamp HGE RGP"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "925 sterling mark",
+   "query": "sterling silver 925 stamp jewelry",
+   "anchor": "925 means the piece is sterling silver, whatever its colour",
+   "tried": [
+    "sterling silver 925 stamp jewelry"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/2053/2131454038_1820eb149b_m.jpg",
+    "https://live.staticflickr.com/4246/33968090714_3539142fcf_b.jpg"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Maker's mark / hallmarks",
+   "query": "silver hallmarks assay office maker mark",
+   "anchor": "Maker's mark / hallmarks",
+   "tried": [
+    "silver hallmarks assay office maker mark"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Silver_sela_spoon_%28FindID_947882-1098791%29.jpg/1280px-Silver_sela_spoon_%28FindID_947882-1098791%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/A_silver_plated_copper_alloy_finger_ring%2C_Post_Medieval_to_Modern_in_date._%28FindID_740299%29.jpg/1280px-A_silver_plated_copper_alloy_finger_ring%2C_Post_Medieval_to_Modern_in_date._%28FindID_740299%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Modern_silver_closed_top_thimble_%28FindID_518802%29.jpg/1280px-Modern_silver_closed_top_thimble_%28FindID_518802%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/6/63/A_silver_plated_copper_alloy_finger_ring%2C_Post_Medieval_to_Modern_in_date._%28FindID_740299%29.jpg"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Stone marks & settings",
+   "query": "diamond ring setting stamp DIA band",
+   "anchor": "Stone marks & settings",
+   "tried": [
+    "diamond ring setting stamp DIA band"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Whole-piece photo",
+   "query": "vintage gold necklace full view",
+   "anchor": "Karat stamp + maker's mark + a photo of the whole piece",
+   "tried": [
+    "vintage gold necklace full view"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Signa_vol_3_ouida.djvu/page1-1280px-Signa_vol_3_ouida.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/The_works_of_George_Eliot_%28Cabinet_Edition_-_Volume_14%29.djvu/page1-960px-The_works_of_George_Eliot_%28Cabinet_Edition_-_Volume_14%29.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Love_in_Hindu_Literature.djvu/page1-1280px-Love_in_Hindu_Literature.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Eliot_-_Middlemarch%2C_vol._I%2C_1871.djvu/page1-1280px-Eliot_-_Middlemarch%2C_vol._I%2C_1871.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  }
+ ],
+ "complete": false
+}

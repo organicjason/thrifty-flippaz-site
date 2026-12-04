@@ -1,0 +1,184 @@
+{
+ "slug": "how-to-identify-vintage-cameras",
+ "guide": "src/content/guides/how-to-identify-vintage-cameras.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "Body maker & model",
+   "query": "vintage camera top plate engraving",
+   "anchor": "Engravings and badges on the top plate, prism housing, and front",
+   "candidates": []
+  },
+  {
+   "point": "Body serial number",
+   "query": "vintage camera serial number engraving",
+   "anchor": "Engraved on the top plate, rear, or accessory shoe",
+   "candidates": [
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/89853469@N00/51952050501",
+     "image": "https://live.staticflickr.com/65535/51952050501_f21c0f666b.jpg",
+     "license": "CC0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "creator": "titrisol",
+     "title": "Zeiss Ikon Serial-Numbers in Folding cameras ~1950s",
+     "code": "1A"
+    }
+   ]
+  },
+  {
+   "point": "Lens identity",
+   "query": "camera lens front ring markings",
+   "anchor": "The ring around the front element: maker, lens name, focal length",
+   "candidates": [
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/25797459@N06/29373979653",
+     "image": "https://live.staticflickr.com/8621/29373979653_84a400b142_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "zaphad1",
+     "title": "Canonet ql17",
+     "code": "2A"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/44124348109@N01/53744369733",
+     "image": "https://live.staticflickr.com/65535/53744369733_928106960a_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "jurvetson",
+     "title": "Apollo Data Acquisition Camera (DAC)",
+     "code": "2B"
+    },
+    {
+     "source": "wikimedia",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=148696840",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/4/42/Maurer_308_DAC.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Steve Jurvetson",
+     "title": "Maurer 308 DAC",
+     "code": "2C"
+    }
+   ]
+  },
+  {
+   "point": "Format & type",
+   "query": "medium format twin lens camera",
+   "anchor": "35mm vs medium format (120 film \u2014 larger negatives, twin-lens and system cameras)",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Rolleicord,_Focusing_Screen.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Rolleicord%2C_Focusing_Screen.jpg/1280px-Rolleicord%2C_Focusing_Screen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Fluffigkatt",
+     "title": "Rolleicord, Focusing Screen.jpg",
+     "code": "3A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Rolleicord-01.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/0/05/Rolleicord-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 3.0",
+     "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+     "creator": "Jojo659 at German Wikipedia",
+     "title": "Rolleicord-01.jpg",
+     "code": "3B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Rolleicord_(14186537264).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Rolleicord_%2814186537264%29.jpg/1280px-Rolleicord_%2814186537264%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "creator": "Vincent_AF from Rotterdam, Netherlands",
+     "title": "Rolleicord (14186537264).jpg",
+     "code": "3C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Rolleicord_1955.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Rolleicord_1955.jpg/1280px-Rolleicord_1955.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "creator": "Plismo",
+     "title": "Rolleicord 1955.jpg",
+     "code": "3D"
+    }
+   ]
+  },
+  {
+   "point": "Lens glass",
+   "query": "camera lens fungus haze inspection",
+   "anchor": "Shine a phone light through the lens: fungus (web-like patches), haze (milky film)",
+   "candidates": []
+  },
+  {
+   "point": "Case, caps & accessories",
+   "query": "vintage camera leather case lens caps",
+   "anchor": "Original case, lens caps, hoods, filters, manuals, extra lenses and backs",
+   "candidates": [
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/80682954@N00/5417840645",
+     "image": "https://live.staticflickr.com/5053/5417840645_0cd5e8cb02_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Nesster",
+     "title": "Ernemann Folding Reflex Cameras 1926",
+     "code": "4A"
+    }
+   ]
+  },
+  {
+   "point": "Counterfeit luxury badges",
+   "query": "soviet leica copy rangefinder camera",
+   "anchor": "Engraving quality, serial ranges, and construction details expose them",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Autoportrait_au_zorki_(8325683664).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Autoportrait_au_zorki_%288325683664%29.jpg/1280px-Autoportrait_au_zorki_%288325683664%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "creator": "jacme31",
+     "title": "Autoportrait au zorki (8325683664).jpg",
+     "code": "5A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Kiev_4A_black_(365-239)_(6091574502).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Kiev_4A_black_%28365-239%29_%286091574502%29.jpg/1280px-Kiev_4A_black_%28365-239%29_%286091574502%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "creator": "Robert Couse-Baker from Sacramento, California",
+     "title": "Kiev 4A black (365-239) (6091574502).jpg",
+     "code": "5B"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/23042180@N00/8325683664",
+     "image": "https://live.staticflickr.com/8353/8325683664_c9c49b9e91_b.jpg",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+     "creator": "jacme31",
+     "title": "Autoportrait au zorki",
+     "code": "5C"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/25217744@N06/4853102776",
+     "image": "https://live.staticflickr.com/4075/4853102776_38fbb04dea_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "glen edelson",
+     "title": "FED-2 Rangefinder",
+     "code": "5D"
+    }
+   ]
+  }
+ ]
+}

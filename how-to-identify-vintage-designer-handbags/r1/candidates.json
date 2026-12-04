@@ -1,0 +1,60 @@
+{
+ "slug": "how-to-identify-vintage-designer-handbags",
+ "guide": "src/content/guides/how-to-identify-vintage-designer-handbags.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "Date code / serial tag",
+   "query": "vintage handbag interior label",
+   "anchor": "A stamped or tagged code inside \u2014 leather tab, pocket seam, interior label",
+   "candidates": []
+  },
+  {
+   "point": "Hardware engravings",
+   "query": "vintage handbag metal clasp closeup",
+   "anchor": "weight in the hand, clean engraving, smooth action",
+   "candidates": []
+  },
+  {
+   "point": "Stitching",
+   "query": "handbag stitching detail closeup",
+   "anchor": "Even spacing, straight lines, consistent stitch counts, no loose ends",
+   "candidates": []
+  },
+  {
+   "point": "Lining",
+   "query": "vintage handbag interior lining",
+   "anchor": "Lining material, logo treatment, and interior construction correct for the model",
+   "candidates": []
+  },
+  {
+   "point": "Pattern alignment",
+   "query": "monogram canvas pattern seam",
+   "anchor": "on monogram canvas, pattern alignment at seams",
+   "candidates": [
+    {
+     "source": "europeana",
+     "page": "https://collections.vam.ac.uk/item/O115886",
+     "image": "https://media.vam.ac.uk/media/thira/collection_images/2011FD/2011FD8661_jpg_l.jpg",
+     "license": "CC BY 4.0",
+     "license_url": "https://creativecommons.org/licenses/by/4.0/",
+     "creator": "",
+     "title": "Bridal costume of wool, velvet, gold braid decoration and metalwork. The costume",
+     "code": "1A"
+    }
+   ]
+  },
+  {
+   "point": "Logos & heat stamps",
+   "query": "leather heat stamp logo closeup",
+   "anchor": "Heat stamps and logos \u2014 font, spacing, depth, placement",
+   "candidates": []
+  },
+  {
+   "point": "Dust bag, box, papers",
+   "query": "vintage handbag dust bag box",
+   "anchor": "dust bag, box, strap, lock and keys where the model has them",
+   "candidates": []
+  }
+ ]
+}

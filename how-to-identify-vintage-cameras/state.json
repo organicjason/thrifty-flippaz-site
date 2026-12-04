@@ -1,0 +1,97 @@
+{
+ "slug": "how-to-identify-vintage-cameras",
+ "guide": "src/content/guides/how-to-identify-vintage-cameras.md",
+ "title": "How to identify vintage cameras",
+ "round": 1,
+ "points": [
+  {
+   "point": "Body maker & model",
+   "query": "vintage camera top plate engraving",
+   "anchor": "Engravings and badges on the top plate, prism housing, and front",
+   "tried": [
+    "vintage camera top plate engraving"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Body serial number",
+   "query": "vintage camera serial number engraving",
+   "anchor": "Engraved on the top plate, rear, or accessory shoe",
+   "tried": [
+    "vintage camera serial number engraving"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/65535/51952050501_f21c0f666b.jpg"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Lens identity",
+   "query": "camera lens front ring markings",
+   "anchor": "The ring around the front element: maker, lens name, focal length",
+   "tried": [
+    "camera lens front ring markings"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/65535/53744369733_928106960a_b.jpg",
+    "https://live.staticflickr.com/8621/29373979653_84a400b142_b.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/4/42/Maurer_308_DAC.jpg"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Format & type",
+   "query": "medium format twin lens camera",
+   "anchor": "35mm vs medium format (120 film \u2014 larger negatives, twin-lens and system cameras)",
+   "tried": [
+    "medium format twin lens camera"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Rolleicord_%2814186537264%29.jpg/1280px-Rolleicord_%2814186537264%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Rolleicord_1955.jpg/1280px-Rolleicord_1955.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Rolleicord%2C_Focusing_Screen.jpg/1280px-Rolleicord%2C_Focusing_Screen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/0/05/Rolleicord-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Lens glass",
+   "query": "camera lens fungus haze inspection",
+   "anchor": "Shine a phone light through the lens: fungus (web-like patches), haze (milky film)",
+   "tried": [
+    "camera lens fungus haze inspection"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Case, caps & accessories",
+   "query": "vintage camera leather case lens caps",
+   "anchor": "Original case, lens caps, hoods, filters, manuals, extra lenses and backs",
+   "tried": [
+    "vintage camera leather case lens caps"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/5053/5417840645_0cd5e8cb02_b.jpg"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Counterfeit luxury badges",
+   "query": "soviet leica copy rangefinder camera",
+   "anchor": "Engraving quality, serial ranges, and construction details expose them",
+   "tried": [
+    "soviet leica copy rangefinder camera"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/4075/4853102776_38fbb04dea_b.jpg",
+    "https://live.staticflickr.com/8353/8325683664_c9c49b9e91_b.jpg",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Kiev_4A_black_%28365-239%29_%286091574502%29.jpg/1280px-Kiev_4A_black_%28365-239%29_%286091574502%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/Autoportrait_au_zorki_%288325683664%29.jpg/1280px-Autoportrait_au_zorki_%288325683664%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  }
+ ],
+ "complete": false
+}

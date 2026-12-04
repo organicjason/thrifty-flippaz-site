@@ -1,0 +1,92 @@
+{
+ "slug": "how-to-identify-vintage-coach-court-and-station-bags",
+ "guide": "src/content/guides/how-to-identify-vintage-coach-court-and-station-bags.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "Front measurements",
+   "query": "vintage leather flap bag measuring tape",
+   "anchor": "Measure across the base, then up to the top of the body",
+   "candidates": []
+  },
+  {
+   "point": "Inside pocket closure",
+   "query": "vintage bag interior zippered pocket",
+   "anchor": "Open the flap and look at the inside pocket",
+   "candidates": []
+  },
+  {
+   "point": "Outside back pocket",
+   "query": "vintage leather bag back pocket",
+   "anchor": "Full-width outside back pocket",
+   "candidates": [
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/96753330@N02/8915685423",
+     "image": "https://live.staticflickr.com/7389/8915685423_5bcd8a664b_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "JooJoobs.Etsy.com",
+     "title": "The back of the briefcase",
+     "code": "1A"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/34380191@N08/4678320714",
+     "image": "https://live.staticflickr.com/4038/4678320714_b6cb1d245e_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Nordiska museet",
+     "title": "NMA.0052883_03",
+     "code": "1B"
+    }
+   ]
+  },
+  {
+   "point": "Gusseted front pocket",
+   "query": "vintage leather bag front pocket",
+   "anchor": "Gusseted front pocket beneath the flap",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Barbour--cupid_en_route.djvu",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Barbour--cupid_en_route.djvu/page1-1280px-Barbour--cupid_en_route.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Ralph Henry Barbour",
+     "title": "Barbour--cupid en route.djvu",
+     "code": "2A"
+    }
+   ]
+  },
+  {
+   "point": "Interior stamp",
+   "query": "vintage leather bag interior stamp",
+   "anchor": "photograph the entire interior stamp and keep any original paperwork",
+   "candidates": []
+  },
+  {
+   "point": "Strap clips",
+   "query": "vintage bag metal strap clips",
+   "anchor": "the lower corners and both strap clips",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Amazing_Stories-1929-02.djvu",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Amazing_Stories-1929-02.djvu/page1-960px-Amazing_Stories-1929-02.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Experimenter Publishing",
+     "title": "Amazing Stories-1929-02.djvu",
+     "code": "3A"
+    }
+   ]
+  },
+  {
+   "point": "Turnlock closure",
+   "query": "vintage leather bag turnlock closure",
+   "anchor": "Say whether the turnlock closes and whether the strap is included",
+   "candidates": []
+  }
+ ]
+}

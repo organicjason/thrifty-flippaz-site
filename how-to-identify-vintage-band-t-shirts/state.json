@@ -1,0 +1,81 @@
+{
+ "slug": "how-to-identify-vintage-band-t-shirts",
+ "guide": "src/content/guides/how-to-identify-vintage-band-t-shirts.md",
+ "title": "How to identify vintage band T-shirts",
+ "round": 1,
+ "points": [
+  {
+   "point": "Single stitch hem",
+   "query": "single stitch t-shirt hem closeup",
+   "anchor": "Single row of stitching at the bottom hem and sleeve hems",
+   "tried": [
+    "single stitch t-shirt hem closeup"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Copyright date",
+   "query": "copyright date printed on t-shirt",
+   "anchor": "A \u00a9 date and licensing line printed near the graphic",
+   "tried": [
+    "copyright date printed on t-shirt"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Ambigram_Ideal%2C_polysymmetrical_logo_printed_on_a_green_T-shirt.jpg/1280px-Ambigram_Ideal%2C_polysymmetrical_logo_printed_on_a_green_T-shirt.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Hanukkah_t-shirt%2C_printed_in_the_Metallica_font.jpg/1280px-Hanukkah_t-shirt%2C_printed_in_the_Metallica_font.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Wikipedian_Tahmid_from_Rajshahi_Bangladesh_posing_wearing_a_Wikipedia_logo_printed_t-shirt_%281%29.jpg/1280px-Wikipedian_Tahmid_from_Rajshahi_Bangladesh_posing_wearing_a_Wikipedia_logo_printed_t-shirt_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/e/e1/Printed_T-shirt_having_print_of_B_R_Ambedkar.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Tag style",
+   "query": "vintage t-shirt manufacturer tag label",
+   "anchor": "The blank manufacturer's tag \u2014 brand, design, size format, origin",
+   "tried": [
+    "vintage t-shirt manufacturer tag label"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Printed_program_for_The_Wizard_of_Oz_on_April_20%2C_1903_at_the_Majestic_Theatre_on_Broadway.djvu/page1-960px-Printed_program_for_The_Wizard_of_Oz_on_April_20%2C_1903_at_the_Majestic_Theatre_on_Broadway.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a4/Popular_Magazine_v077_n03_1925-08-20.Street_%26_Smith_%28LB-Darwin-IA%29.djvu/page1-960px-Popular_Magazine_v077_n03_1925-08-20.Street_%26_Smith_%28LB-Darwin-IA%29.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Print feel",
+   "query": "cracked screen print on old t-shirt",
+   "anchor": "thin, cracked, faded into the fabric vs thick and rubbery",
+   "tried": [
+    "cracked screen print on old t-shirt"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Hugh_Pendexter--Tiberius_Smith.djvu/page1-500px-Hugh_Pendexter--Tiberius_Smith.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e1/Over_the_Sliprails_-_1900.djvu/page1-960px-Over_the_Sliprails_-_1900.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ea/Ruth_Fielding_on_the_St._Lawrence.djvu/page1-1280px-Ruth_Fielding_on_the_St._Lawrence.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Tour dates",
+   "query": "vintage concert tour t-shirt back dates",
+   "anchor": "City/date lists, usually on the back",
+   "tried": [
+    "vintage concert tour t-shirt back dates"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Fabric and fit",
+   "query": "vintage cotton t-shirt fabric texture",
+   "anchor": "Thinner, softer fabric; period cut vs modern boxy blanks",
+   "tried": [
+    "vintage cotton t-shirt fabric texture"
+   ],
+   "seen": [],
+   "dry": 1
+  }
+ ],
+ "complete": false
+}

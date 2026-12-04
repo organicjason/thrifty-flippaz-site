@@ -1,0 +1,79 @@
+{
+ "slug": "how-to-identify-vintage-pokemon-cards",
+ "guide": "src/content/guides/how-to-identify-vintage-pokemon-cards.md",
+ "title": "How to identify vintage Pok\u00e9mon cards",
+ "round": 1,
+ "points": [
+  {
+   "point": "Copyright line",
+   "query": "Pokemon card copyright text closeup",
+   "anchor": "The small print at the card's base \u2014 \u00a91999\u20132003 Wizards of the Coast",
+   "tried": [
+    "Pokemon card copyright text closeup"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Set symbol & number",
+   "query": "Pokemon card set symbol number",
+   "anchor": "The small icon right of the artwork (Base Set has none), and the collection number",
+   "tried": [
+    "Pokemon card set symbol number"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "First-edition stamp",
+   "query": "Pokemon first edition stamp card",
+   "anchor": "A small circular \u201cEdition 1\u201d stamp below the artwork's left side",
+   "tried": [
+    "Pokemon first edition stamp card"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Shadowless frame",
+   "query": "shadowless base set pokemon card",
+   "anchor": "no drop shadow behind the artwork box, thinner HP numerals",
+   "tried": [
+    "shadowless base set pokemon card"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Rarity symbol & holo",
+   "query": "Pokemon card rarity symbol holo pattern",
+   "anchor": "Circle (common), diamond (uncommon), star (rare) at the bottom",
+   "tried": [
+    "Pokemon card rarity symbol holo pattern"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Language & card back",
+   "query": "Japanese Pokemon card back vintage",
+   "anchor": "English vs Japanese text; Japanese vintage cards have different backs",
+   "tried": [
+    "Japanese Pokemon card back vintage"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Condition",
+   "query": "worn vintage pokemon card edges",
+   "anchor": "Centering, edge whitening, corner wear, surface scratches",
+   "tried": [
+    "worn vintage pokemon card edges"
+   ],
+   "seen": [],
+   "dry": 1
+  }
+ ],
+ "complete": false
+}

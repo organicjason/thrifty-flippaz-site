@@ -1,0 +1,101 @@
+{
+ "slug": "how-to-identify-vintage-denim-beyond-levis-lee-wrangler-and-other-brands",
+ "guide": "src/content/guides/how-to-identify-vintage-denim-beyond-levis-lee-wrangler-and-other-brands.md",
+ "title": "How to identify vintage denim \u2014 beyond Levi's: Lee, Wrangler, and other brands",
+ "round": 1,
+ "points": [
+  {
+   "point": "Lee hair-on-hide patch",
+   "query": "vintage leather patch denim jeans",
+   "anchor": "Lee's early patches were hair-on-hide (real cowhide with the hair on)",
+   "tried": [
+    "vintage leather patch denim jeans"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Union Made labels",
+   "query": "union made clothing label vintage",
+   "anchor": "Small \u201cUnion Made\u201d tags in seams \u2014 Amalgamated Clothing Workers and successors",
+   "tried": [
+    "union made clothing label vintage"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Popular_Magazine_v074_n06_1925-01-07.Street_%26_Smith_%28LB-Darwin-IA%29.djvu/page1-960px-Popular_Magazine_v074_n06_1925-01-07.Street_%26_Smith_%28LB-Darwin-IA%29.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Life_in_the_Old_World_-_Vol._I.djvu/page1-1280px-Life_in_the_Old_World_-_Vol._I.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Selvedge ID line",
+   "query": "selvedge denim outseam edge",
+   "anchor": "A coloured line (often red, also other colours) woven into the outseam edge",
+   "tried": [
+    "selvedge denim outseam edge"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Wrangler W stitch",
+   "query": "Wrangler jeans back pocket stitching",
+   "anchor": "The \u201cW\u201d stitching on back pockets, the rope-logo patch",
+   "tried": [
+    "Wrangler jeans back pocket stitching"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Wrangler_jeans_back_detail_%282026-01-27%29.jpg/1280px-Wrangler_jeans_back_detail_%282026-01-27%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Wrangler_13MWZ_jeans_back_detail_%282026-01-27%29_2.jpg/1280px-Wrangler_13MWZ_jeans_back_detail_%282026-01-27%29_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/7/7d/Wrangler_jeans_back_detail_%282026-01-27%29.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/e/ed/Wrangler_13MWZ_jeans_back_detail_%282026-01-27%29_2.jpg"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Lee lazy-S stitch",
+   "query": "Lee jeans back pocket stitch",
+   "anchor": "The lazy-S arc stitch on back pockets; \u201cUnion Made\u201d labels",
+   "tried": [
+    "Lee jeans back pocket stitch"
+   ],
+   "seen": [
+    "https://mm.dimu.org/image/022yi14gokrL?dimension=1200x1200"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Branded hardware",
+   "query": "vintage denim rivets buttons closeup",
+   "anchor": "Branded rivets and shank buttons, chain-stitched hems (a roping effect at the cuff)",
+   "tried": [
+    "vintage denim rivets buttons closeup"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Chain-stitch hems",
+   "query": "chain stitch denim hem cuff",
+   "anchor": "Chain-stitch hems and period hardware are hard to fake convincingly",
+   "tried": [
+    "chain stitch denim hem cuff"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Storm Rider blanket lining",
+   "query": "blanket lined denim jacket collar",
+   "anchor": "the Storm Rider's blanket lining and corduroy collar on jackets",
+   "tried": [
+    "blanket lined denim jacket collar"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/A_Matter_Of_Business_by_Sinclair_Lewis.djvu/page1-1280px-A_Matter_Of_Business_by_Sinclair_Lewis.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  }
+ ],
+ "complete": false
+}

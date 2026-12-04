@@ -1,0 +1,86 @@
+{
+ "slug": "how-to-identify-vintage-coach-court-and-station-bags",
+ "guide": "src/content/guides/how-to-identify-vintage-coach-court-and-station-bags.md",
+ "title": "How to identify a vintage Coach Court or Station bag",
+ "round": 1,
+ "points": [
+  {
+   "point": "Front measurements",
+   "query": "vintage leather flap bag measuring tape",
+   "anchor": "Measure across the base, then up to the top of the body",
+   "tried": [
+    "vintage leather flap bag measuring tape"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Inside pocket closure",
+   "query": "vintage bag interior zippered pocket",
+   "anchor": "Open the flap and look at the inside pocket",
+   "tried": [
+    "vintage bag interior zippered pocket"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Outside back pocket",
+   "query": "vintage leather bag back pocket",
+   "anchor": "Full-width outside back pocket",
+   "tried": [
+    "vintage leather bag back pocket"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/4038/4678320714_b6cb1d245e_b.jpg",
+    "https://live.staticflickr.com/7389/8915685423_5bcd8a664b_b.jpg"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Gusseted front pocket",
+   "query": "vintage leather bag front pocket",
+   "anchor": "Gusseted front pocket beneath the flap",
+   "tried": [
+    "vintage leather bag front pocket"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Barbour--cupid_en_route.djvu/page1-1280px-Barbour--cupid_en_route.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Interior stamp",
+   "query": "vintage leather bag interior stamp",
+   "anchor": "photograph the entire interior stamp and keep any original paperwork",
+   "tried": [
+    "vintage leather bag interior stamp"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Strap clips",
+   "query": "vintage bag metal strap clips",
+   "anchor": "the lower corners and both strap clips",
+   "tried": [
+    "vintage bag metal strap clips"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Amazing_Stories-1929-02.djvu/page1-960px-Amazing_Stories-1929-02.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Turnlock closure",
+   "query": "vintage leather bag turnlock closure",
+   "anchor": "Say whether the turnlock closes and whether the strap is included",
+   "tried": [
+    "vintage leather bag turnlock closure"
+   ],
+   "seen": [],
+   "dry": 1
+  }
+ ],
+ "complete": false
+}

@@ -1,0 +1,88 @@
+{
+ "slug": "how-to-find-out-what-a-vintage-item-is-worth",
+ "guide": "src/content/guides/how-to-find-out-what-a-vintage-item-is-worth.md",
+ "title": "How to find out what a vintage item is worth",
+ "round": 1,
+ "points": [
+  {
+   "point": "Maker's marks and stamps",
+   "query": "pottery maker mark underside",
+   "anchor": "Maker's marks and stamps on the base, back or underside",
+   "tried": [
+    "pottery maker mark underside"
+   ],
+   "seen": [
+    "https://upload.wikimedia.org/wikipedia/commons/1/14/Jug_MET_SF2007_68_mark.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/3/30/Roman_samian_vessel_sherd%2C_with_makers_mark_%28FindID_108379-90180%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/7/76/Incised_Glidden_Pottery_Mark.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/b/b4/Roman_samian_vessel_sherd%2C_with_makers_mark_%28FindID_108379%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Labels and tags",
+   "query": "vintage clothing union label tag",
+   "anchor": "Labels and tags in clothing, bags and shoes",
+   "tried": [
+    "vintage clothing union label tag"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Life_in_the_Old_World_-_Vol._I.djvu/page1-1280px-Life_in_the_Old_World_-_Vol._I.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Model and serial numbers",
+   "query": "vintage camera serial number plate",
+   "anchor": "Model and serial numbers on cameras, audio gear, radios",
+   "tried": [
+    "vintage camera serial number plate"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Bristol_Blenheim_I_%E2%80%98L6739_-_YP-Q%E2%80%99_%28G-BPIV%29_%2819695142135%29.jpg/1280px-Bristol_Blenheim_I_%E2%80%98L6739_-_YP-Q%E2%80%99_%28G-BPIV%29_%2819695142135%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Bristol_Blenheim_I_%E2%80%98L6739_-_YP-Q%E2%80%99_%28G-BPIV%29_%2821904093124%29.jpg/1280px-Bristol_Blenheim_I_%E2%80%98L6739_-_YP-Q%E2%80%99_%28G-BPIV%29_%2821904093124%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Bristol_Blenheim_I_%E2%80%98L6739_-_YP-Q%E2%80%99_%28G-BPIV%29_%2819668889026%29.jpg/1280px-Bristol_Blenheim_I_%E2%80%98L6739_-_YP-Q%E2%80%99_%28G-BPIV%29_%2819668889026%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Bristol_Blenheim_I_%E2%80%98L6739_-_YP-Q%E2%80%99_%28G-BPIV%29_%2822537932511%29.jpg/1280px-Bristol_Blenheim_I_%E2%80%98L6739_-_YP-Q%E2%80%99_%28G-BPIV%29_%2822537932511%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Signatures",
+   "query": "signed pottery base signature",
+   "anchor": "Signatures on art, jewellery and pottery",
+   "tried": [
+    "signed pottery base signature"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Patent numbers and dates",
+   "query": "vintage patent number stamp",
+   "anchor": "Patent numbers and dates, which tell you the earliest",
+   "tried": [
+    "vintage patent number stamp"
+   ],
+   "seen": [
+    "https://ids.si.edu/ids/deliveryService?id=NMAAHC-39B224C5F1CD2_5001",
+    "https://ids.si.edu/ids/deliveryService?id=NMAAHC-39B224C5F1CD2_5003",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Late-1950s_Gibson_Les_Paul_Custom%2C_modified_by_Les_Paul_with_low_impedance_pickups%2C_microphone_jack%2C_and_controls_%28possibly_the_prototype_of_Les_Paul_Personal_in_1969%29_-_Rock_and_Roll_Hall_of_Fame_%282014-07-12_13.04.12_by_Zurich_99%29.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Weird_Tales_Volume_45_Number_3_%281953-07%29.djvu/page1-1280px-Weird_Tales_Volume_45_Number_3_%281953-07%29.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Original box and paperwork",
+   "query": "vintage item original box packaging",
+   "anchor": "Original finish, parts, box and paperwork",
+   "tried": [
+    "vintage item original box packaging"
+   ],
+   "seen": [
+    "https://upload.wikimedia.org/wikipedia/commons/7/7b/Caixa_%28De_Queijo%29_-_Embalagem_%281-07-04-000-07584-00-00-01%29%2C_Acervo_do_Museu_Paulista_da_USP.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  }
+ ],
+ "complete": false
+}

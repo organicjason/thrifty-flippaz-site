@@ -1,0 +1,158 @@
+{
+ "slug": "how-to-identify-gold-jewelry-marks-and-karat-stamps",
+ "guide": "src/content/guides/how-to-identify-gold-jewelry-marks-and-karat-stamps.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "Karat stamp",
+   "query": "gold ring hallmark stamp inside band",
+   "anchor": "Look for the stamp, usually on the clasp, the inner band",
+   "candidates": []
+  },
+  {
+   "point": "Fineness number",
+   "query": "gold jewelry fineness hallmark 585",
+   "anchor": "Fineness number (417, 585, 750, 916, 999)",
+   "candidates": []
+  },
+  {
+   "point": "GF gold-filled mark",
+   "query": "gold filled jewelry stamp 1/20 12K GF",
+   "anchor": "GF means gold-filled (a bonded layer, a small fraction of solid value)",
+   "candidates": []
+  },
+  {
+   "point": "GP/HGE/RGP plating marks",
+   "query": "gold plated jewelry stamp HGE RGP",
+   "anchor": "GP / HGE / RGP mean plated (essentially no melt value)",
+   "candidates": []
+  },
+  {
+   "point": "925 sterling mark",
+   "query": "sterling silver 925 stamp jewelry",
+   "anchor": "925 means the piece is sterling silver, whatever its colour",
+   "candidates": [
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/97651299@N00/33968090714",
+     "image": "https://live.staticflickr.com/4246/33968090714_3539142fcf_b.jpg",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+     "creator": "Carol (vanhookc)",
+     "title": "45. Silver - a Precious Metal - Explored",
+     "code": "1A"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/22002293@N04/2131454038",
+     "image": "https://live.staticflickr.com/2053/2131454038_1820eb149b_m.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "perfectjewels",
+     "title": "Victorian Porcelain Portrait Brooch",
+     "code": "1B"
+    }
+   ]
+  },
+  {
+   "point": "Maker's mark / hallmarks",
+   "query": "silver hallmarks assay office maker mark",
+   "anchor": "Maker's mark / hallmarks",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:A_silver_plated_copper_alloy_finger_ring,_Post_Medieval_to_Modern_in_date._(FindID_740299).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/63/A_silver_plated_copper_alloy_finger_ring%2C_Post_Medieval_to_Modern_in_date._%28FindID_740299%29.jpg/1280px-A_silver_plated_copper_alloy_finger_ring%2C_Post_Medieval_to_Modern_in_date._%28FindID_740299%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "creator": "Colchester and Ipswich Museum Service, Ben Paites, 2015-10-01 10:38:34",
+     "title": "A silver plated copper alloy finger ring, Post Medieval to Modern in date. (FindID 740299).jpg",
+     "code": "2A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Modern_silver_closed_top_thimble_(FindID_518802).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Modern_silver_closed_top_thimble_%28FindID_518802%29.jpg/1280px-Modern_silver_closed_top_thimble_%28FindID_518802%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "The Portable Antiquities Scheme, Alex Whitlock, 2012-09-01 16:22:15",
+     "title": "Modern silver closed top thimble (FindID 518802).jpg",
+     "code": "2B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Silver_sela_spoon_(FindID_947882-1098791).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Silver_sela_spoon_%28FindID_947882-1098791%29.jpg/1280px-Silver_sela_spoon_%28FindID_947882-1098791%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "creator": "Kent County Council, Jo Ahmet, 2020-04-02 13:47:26",
+     "title": "Silver sela spoon (FindID 947882-1098791).jpg",
+     "code": "2C"
+    },
+    {
+     "source": "wikimedia",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=76708062",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/6/63/A_silver_plated_copper_alloy_finger_ring%2C_Post_Medieval_to_Modern_in_date._%28FindID_740299%29.jpg",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+     "creator": "Colchester and Ipswich Museum Service, Ben Paites, 2015-10-01 10:38:34",
+     "title": "<div class='fn'> A silver plated copper alloy finger ring, Post Medieval to Mode",
+     "code": "2D"
+    }
+   ]
+  },
+  {
+   "point": "Stone marks & settings",
+   "query": "diamond ring setting stamp DIA band",
+   "anchor": "Stone marks & settings",
+   "candidates": []
+  },
+  {
+   "point": "Whole-piece photo",
+   "query": "vintage gold necklace full view",
+   "anchor": "Karat stamp + maker's mark + a photo of the whole piece",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Eliot_-_Middlemarch,_vol._I,_1871.djvu",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Eliot_-_Middlemarch%2C_vol._I%2C_1871.djvu/page1-1280px-Eliot_-_Middlemarch%2C_vol._I%2C_1871.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "George Eliot",
+     "title": "Eliot - Middlemarch, vol. I, 1871.djvu",
+     "code": "3A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Love_in_Hindu_Literature.djvu",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Love_in_Hindu_Literature.djvu/page1-1280px-Love_in_Hindu_Literature.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Sarkar, Benoy Kumar, 1887-1949",
+     "title": "Love in Hindu Literature.djvu",
+     "code": "3B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Signa_vol_3_ouida.djvu",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Signa_vol_3_ouida.djvu/page1-1280px-Signa_vol_3_ouida.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Ouida, 1839-1908",
+     "title": "Signa vol 3 ouida.djvu",
+     "code": "3C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:The_works_of_George_Eliot_(Cabinet_Edition_-_Volume_14).djvu",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/The_works_of_George_Eliot_%28Cabinet_Edition_-_Volume_14%29.djvu/page1-960px-The_works_of_George_Eliot_%28Cabinet_Edition_-_Volume_14%29.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "George Eliot",
+     "title": "The works of George Eliot (Cabinet Edition - Volume 14).djvu",
+     "code": "3D"
+    }
+   ]
+  }
+ ]
+}

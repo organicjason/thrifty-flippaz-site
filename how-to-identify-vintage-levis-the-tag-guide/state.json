@@ -1,0 +1,104 @@
+{
+ "slug": "how-to-identify-vintage-levis-the-tag-guide",
+ "guide": "src/content/guides/how-to-identify-vintage-levis-the-tag-guide.md",
+ "title": "How to identify vintage Levi's: the tag guide",
+ "round": 1,
+ "points": [
+  {
+   "point": "Red tab lettering",
+   "query": "Levi's red tab jeans",
+   "anchor": "\u201cLEVI'S\u201d in all capitals (called Big E) means pre-1971",
+   "tried": [
+    "Levi's red tab jeans"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Levi%27s_501_%27150th_Birhday%27_Red_Tab_%282025-12-28%29.jpg/1280px-Levi%27s_501_%27150th_Birhday%27_Red_Tab_%282025-12-28%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Levi%27s_501_Red_Tab_variants_%282026-01-24%29.jpg/1280px-Levi%27s_501_Red_Tab_variants_%282026-01-24%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Levi%27s_501_%27big_E%27_Red_Tab_%282025-12-30%29.jpg/1280px-Levi%27s_501_%27big_E%27_Red_Tab_%282025-12-30%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Levi%27s_501_%27small_e%27_Red_Tab_%282025-12-29%29.jpg/1280px-Levi%27s_501_%27small_e%27_Red_Tab_%282025-12-29%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Hem stitching",
+   "query": "jeans hem stitching detail",
+   "anchor": "a single-stitch hem generally means pre-1983 on 501s",
+   "tried": [
+    "jeans hem stitching detail"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Selvedge ID",
+   "query": "selvedge denim red line edge",
+   "anchor": "a selvedge edge with a red line means vintage 501s",
+   "tried": [
+    "selvedge denim red line edge"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Back patch material",
+   "query": "Levi's two horse leather patch",
+   "anchor": "leather two-horse patch is older (used until 1954)",
+   "tried": [
+    "Levi's two horse leather patch"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Care label",
+   "query": "vintage clothing care label",
+   "anchor": "Care labels appear from the early 1970s onward",
+   "tried": [
+    "vintage clothing care label"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Popular_Magazine_v074_n06_1925-01-07.Street_%26_Smith_%28LB-Darwin-IA%29.djvu/page1-960px-Popular_Magazine_v074_n06_1925-01-07.Street_%26_Smith_%28LB-Darwin-IA%29.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Aristophanes_%28Collins%29.djvu/page1-1280px-Aristophanes_%28Collins%29.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Daphne%2C_an_Autumn_Pastoral.djvu/page1-1280px-Daphne%2C_an_Autumn_Pastoral.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Life_in_the_Old_World_-_Vol._I.djvu/page1-1280px-Life_in_the_Old_World_-_Vol._I.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Country of origin",
+   "query": "made in USA clothing label",
+   "anchor": "\u201cMade in USA\u201d on the labels",
+   "tried": [
+    "made in USA clothing label"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/1997_Johnny_Cash_Signature_Martin_D-42_guitar%2C_white_shirt_and_June_Carter%27s_clothing%2C_and_June_Carter_Cash_Funeral_Program_and_Johnny_Cash_Poem_%282003%29_-_Johnny_Cash_Museum_%282015-04-09_13.18.40_by_prayitnophotography%29.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/San_Francisco_%28CA%2C_USA%29%2C_The_Pride_Triangle%2C_Informationstafeln_--_2022_--_3052.jpg/1280px-San_Francisco_%28CA%2C_USA%29%2C_The_Pride_Triangle%2C_Informationstafeln_--_2022_--_3052.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Newport_%28Rhode_Island%2C_USA%29%2C_Thames_Street_--_2006_--_3117.jpg/1280px-Newport_%28Rhode_Island%2C_USA%29%2C_Thames_Street_--_2006_--_3117.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/c/ca/British_War_Relief_Society_of_America_Sends_Clothing_To_Britain%2C_1941_D2085.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Orange tab",
+   "query": "Levi's orange tab jeans",
+   "anchor": "The fashion line, launched in 1969",
+   "tried": [
+    "Levi's orange tab jeans"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Button stamps",
+   "query": "jeans back button stamp",
+   "anchor": "Numbers/letters stamped on the back of the top button",
+   "tried": [
+    "jeans back button stamp"
+   ],
+   "seen": [],
+   "dry": 1
+  }
+ ],
+ "complete": false
+}

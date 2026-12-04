@@ -1,0 +1,81 @@
+{
+ "slug": "how-to-identify-vintage-designer-handbags",
+ "guide": "src/content/guides/how-to-identify-vintage-designer-handbags.md",
+ "title": "How to identify vintage designer handbags",
+ "round": 1,
+ "points": [
+  {
+   "point": "Date code / serial tag",
+   "query": "vintage handbag interior label",
+   "anchor": "A stamped or tagged code inside \u2014 leather tab, pocket seam, interior label",
+   "tried": [
+    "vintage handbag interior label"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Hardware engravings",
+   "query": "vintage handbag metal clasp closeup",
+   "anchor": "weight in the hand, clean engraving, smooth action",
+   "tried": [
+    "vintage handbag metal clasp closeup"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Stitching",
+   "query": "handbag stitching detail closeup",
+   "anchor": "Even spacing, straight lines, consistent stitch counts, no loose ends",
+   "tried": [
+    "handbag stitching detail closeup"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Lining",
+   "query": "vintage handbag interior lining",
+   "anchor": "Lining material, logo treatment, and interior construction correct for the model",
+   "tried": [
+    "vintage handbag interior lining"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Pattern alignment",
+   "query": "monogram canvas pattern seam",
+   "anchor": "on monogram canvas, pattern alignment at seams",
+   "tried": [
+    "monogram canvas pattern seam"
+   ],
+   "seen": [
+    "https://media.vam.ac.uk/media/thira/collection_images/2011FD/2011FD8661_jpg_l.jpg"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Logos & heat stamps",
+   "query": "leather heat stamp logo closeup",
+   "anchor": "Heat stamps and logos \u2014 font, spacing, depth, placement",
+   "tried": [
+    "leather heat stamp logo closeup"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Dust bag, box, papers",
+   "query": "vintage handbag dust bag box",
+   "anchor": "dust bag, box, strap, lock and keys where the model has them",
+   "tried": [
+    "vintage handbag dust bag box"
+   ],
+   "seen": [],
+   "dry": 1
+  }
+ ],
+ "complete": false
+}
