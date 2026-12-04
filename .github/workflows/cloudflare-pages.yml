@@ -27,6 +27,8 @@ jobs:
       - run: npm ci
       - name: Pull eBay listing photos for the post feed
         run: git fetch -q origin ebay-data && git show FETCH_HEAD:data/ebay/items.json > src/data/ebay-items.json || echo '{}' > src/data/ebay-items.json
+      - name: Pull what the poster already published (one feed post per item)
+        run: curl -fsS --max-time 20 -A "Mozilla/5.0 (compatible; tf-deploy)" https://tf-ig-poster.thriftyflippaz.workers.dev/posted.json -o src/data/posted.json || echo '{}' > src/data/posted.json
       - run: npm run build
       - name: Render post cards (weekend sales, sold prices, guides) for the one post queue
         # scripts/social_cards.mjs: a card that fails to render is dropped from /feeds/ig-ids.json, never posted blank

@@ -144,30 +144,53 @@ export function itemPost(p: Product): QueueItem {
   };
 }
 
+// What the poster already published (fetched into the build by cloudflare-pages.yml from the
+// poster's /posted.json). Empty when unavailable: then nothing is treated as posted.
+let POSTED: Record<string, { media_id?: string; fb_id?: string }> = {};
+try { POSTED = JSON.parse(readFileSync('src/data/posted.json', 'utf8')); } catch { POSTED = {}; }
+const wasPosted = (id: string) => !!(POSTED[id] && (POSTED[id].media_id || POSTED[id].fb_id));
+
+/**
+ * Jay 2026-12-03: one feed post per item, ever. An item with real sold comps gets the sold-prices
+ * card INSTEAD of its regular post, and only if its regular post hasn't gone out already.
+ */
+function compsFor(items: Product[]) {
+  return items
+    .filter((p) => !wasPosted(p.data.slug))
+    .map(compsPost)
+    .filter((x): x is QueueItem => !!x);
+}
+
 /** Content posts only (sales, sold prices, guides): what /post-card/ renders. */
 export async function contentPosts(): Promise<QueueItem[]> {
   const items = (await availableProducts()).filter((p) => p.data.image && !isRestricted(p));
   const s = salesPost();
-  return [...(s ? [s] : []), ...items.map(compsPost).filter((x): x is QueueItem => !!x), ...(await guidePosts())];
+  return [...(s ? [s] : []), ...compsFor(items), ...(await guidePosts())];
+}
+
+/** Fair rotation through categories (one of each kind in turn, shop order kept within each), so the feed
+ *  never shows two of the same kind back to back while every kind still has items. */
+function mixCategories<T extends { category: string }>(list: T[]): T[] {
+  const groups = new Map<string, T[]>();
+  for (const x of list) { if (!groups.has(x.category)) groups.set(x.category, []); groups.get(x.category)!.push(x); }
+  const out: T[] = [];
+  while (out.length < list.length) {
+    for (const g of groups.values()) if (g.length) out.push(g.shift()!);
+  }
+  return out;
 }
 
 /** The full queue in posting order. */
 export async function postQueue(): Promise<QueueItem[]> {
-  const items = (await availableProducts()).filter((p) => p.data.image && !isRestricted(p));
+  const products = (await availableProducts()).filter((p) => p.data.image && !isRestricted(p));
   const content = await contentPosts();
   const sales = content.filter((c) => c.kind === 'sales');
   const comps = content.filter((c) => c.kind === 'comps');
   const guides = content.filter((c) => c.kind === 'guide');
-  const extra: QueueItem[] = [];
-  for (let i = 0; i < Math.max(comps.length, guides.length); i++) {
-    if (comps[i]) extra.push(comps[i]);
-    if (guides[i]) extra.push(guides[i]);
-  }
-  const out: QueueItem[] = [...sales];
-  const n = Math.max(1, cfg.everyNth);
-  items.forEach((p, i) => {
-    out.push(itemPost(p));
-    if ((i + 1) % n === 0 && extra.length) out.push(extra.shift()!);
-  });
-  return out.concat(extra);
+  // the sold-prices card replaces that item's regular post
+  const replaced = new Set(comps.map((c) => c.id.replace(/^sold-prices-/, '')));
+  const all = products.filter((p) => !replaced.has(p.data.slug)).map(itemPost).concat(comps, guides);
+  // the week's sales post first, then already-published posts (the poster skips them), then the rest
+  // in a fair rotation: clothes, antiques, coins, stickers, sold prices, guide, repeat
+  return [...sales, ...all.filter((q) => wasPosted(q.id)), ...mixCategories(all.filter((q) => !wasPosted(q.id)))];
 }
