@@ -1,19 +1,18 @@
 # Listing completeness audit
 
-196 active listings · average score 71/100 · 34 complete
+195 active listings · average score 71/100 · 34 complete
 ## Sold on eBay, still for sale on the site
 
-- ibew-neca-ohms-law-formula-wheel-medal-token (eBay 257830520103) sold on eBay but still available on the site
-- pickard-great-seal-plate (eBay 257800505972) sold on eBay but still available on the site
+- fisher-price-little-people-castle-993 (eBay 257827639483) sold on eBay but still available on the site
 
 
 | Gap | Listings |
 |---|---|
 | photos | 121 |
 | hedging | 72 |
-| size | 51 |
+| size | 50 |
 | condition | 19 |
-| item specifics | 16 |
+| item specifics | 15 |
 | description | 3 |
 
 ## Worst 25
