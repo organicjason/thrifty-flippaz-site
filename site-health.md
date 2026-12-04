@@ -1,5 +1,5 @@
 ## Site health — build dist
 
-Pages checked: 550 · internal refs checked: 661
+Pages checked: 553 · internal refs checked: 659
 
 **All clear.**
