@@ -6,3 +6,4 @@ __pycache__/
 reels/node_modules/
 reels/public/job/
 reels/public/tmp/
+src/data/posted.json

@@ -127,9 +127,8 @@ async function postReel(q, url, caption, igId, tok, locId, log) {
 async function stories(imageUrl, igId, tok, page, log) {
   const c = await call(`${FB}/${igId}/media`, { image_url: imageUrl, media_type: "STORIES", access_token: tok });
   const ig = c.id ? (await publish(c.id, igId, tok, log)) || "failed" : "failed";
-  const ph = await call(`${FB}/${page.id}/photos`, { url: imageUrl, published: "false", access_token: page.access_token });
-  const st = ph.id ? await call(`${FB}/${page.id}/photo_stories`, { photo_id: ph.id, access_token: page.access_token }) : ph;
-  return [ig, st.post_id || (st.success ? "ok" : "failed")];
+  // Jay 2026-12-03: no Facebook Stories (they repeat the feed post right next to them). Instagram only.
+  return [ig, "off"];
 }
 
 const fbText = (cap) => cap.replace(/(Shop it|Read it|Full calendar with links): (thriftyflippaz\.com\/\S+) \(link in bio\)/, "$1: https://$2");
@@ -179,9 +178,7 @@ async function soldStory(env, meta, now) {
     const pub = st === "FINISHED" ? await call(`${FB}/${igId}/media_publish`, { creation_id: c.id, access_token: tok }) : {};
     ig = pub.id || "failed";
     if (!pub.id) log.push(`sold video story: ${st || JSON.stringify(c.error || {}).slice(0, 150)}`);
-    const ph = await call(`${FB}/${page.id}/photos`, { url: s.url, published: "false", access_token: page.access_token });
-    const fs = ph.id ? await call(`${FB}/${page.id}/photo_stories`, { photo_id: ph.id, access_token: page.access_token }) : ph;
-    fb = fs.post_id || (fs.success ? "ok" : "failed");
+    fb = "off";   // no Facebook Stories
   } else {
     [ig, fb] = await stories(s.url, page.instagram_business_account.id, tok, page, log);
   }
@@ -322,12 +319,7 @@ async function run(env, force = false) {
       if (r.post_id || r.id) { rec.fb_id = r.post_id || r.id; log.push(`facebook: https://www.facebook.com/${rec.fb_id}`); posted[q.id] = rec; await env.STATE.put("posted", JSON.stringify(posted)); }
       else log.push(`facebook failed: ${JSON.stringify(r.error).slice(0, 200)}`);
     }
-    if (rec.fb_id && !rec.fb_story_id) {
-      const ph = await call(`${FB}/${page.id}/photos`, { url: q.image_url, published: "false", access_token: page.access_token });
-      const st = ph.id ? await call(`${FB}/${page.id}/photo_stories`, { photo_id: ph.id, access_token: page.access_token }) : ph;
-      rec.fb_story_id = st.post_id || (st.success ? "ok" : "failed");
-      log.push(`facebook story: ${rec.fb_story_id === "failed" ? "skipped" : "posted"}`);
-    }
+    if (rec.fb_id && !rec.fb_story_id) rec.fb_story_id = "off";   // Jay 2026-12-03: no Facebook Stories
     if (Object.keys(rec).length) posted[q.id] = rec;
     await env.STATE.put("posted", JSON.stringify(posted));
     const lastLog = { at: now, log };
