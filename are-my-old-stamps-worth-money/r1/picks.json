@@ -1,0 +1,25 @@
+{
+ "figures": [
+  {
+   "code": "1C",
+   "verdict": "correct",
+   "caption": "A stamp with its design sitting evenly inside the perforated edges.",
+   "alt": "Green and brown Basutoland stamp with perforated edges",
+   "anchor": "well centred within the perforations, with bright colour and, for unused stamps, original, undisturbed gum."
+  },
+  {
+   "code": "2B",
+   "verdict": "correct",
+   "caption": "A 1912 Aurora expedition cover addressed to New Zealand, with several stamps and postmarks.",
+   "alt": "Old envelope with stamps, postmarks and handwritten address",
+   "anchor": "Covers (envelopes) with interesting postmarks, routes or early airmail."
+  },
+  {
+   "code": "3B",
+   "verdict": "correct",
+   "caption": "An inverted-frame error on a 1922 Jamaica corner pair: the frame and lettering are upside down around the upright centre picture.",
+   "alt": "Pair of orange Jamaica stamps with upside-down frames",
+   "anchor": "missing colours, inverted designs, missing perforations. Most claimed errors turn out to be ordinary"
+  }
+ ]
+}

@@ -1,0 +1,11 @@
+{
+ "figures": [
+  {
+   "code": "3D",
+   "verdict": "correct",
+   "caption": "Two LEGO Ninjago boxes. The set number is printed small under the age range in the top-left corner of each box.",
+   "alt": "Two LEGO Ninjago set boxes stacked",
+   "anchor": "Every LEGO set has a set number. It's printed on the box and on the front of the instruction booklet."
+  }
+ ]
+}

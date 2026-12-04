@@ -1,0 +1,25 @@
+{
+ "figures": [
+  {
+   "code": "1B",
+   "verdict": "correct",
+   "caption": "The serial number stamped on a plate in the bed of a Singer Model 27: a letter followed by digits.",
+   "alt": "Stamped serial number plate on a black Singer machine bed",
+   "anchor": "Singer stamped a serial number on its machines, and the numbers were issued in series identified by letter prefixes"
+  },
+  {
+   "code": "1C",
+   "verdict": "correct",
+   "caption": "Gold decals and the SINGER name on the black arm of a Singer Model 27.",
+   "alt": "Black Singer sewing machine arm with gold decals",
+   "anchor": "Crisp gold decals and shiny black paint add appeal. Worn, flaking decals lower it."
+  },
+  {
+   "code": "3B",
+   "verdict": "correct",
+   "caption": "A Singer treadle base with cast-iron legs and foot plate under a wooden cabinet.",
+   "alt": "Singer treadle sewing machine cabinet with iron base",
+   "anchor": "Ornate treadle bases and cabinets have decorative buyers"
+  }
+ ]
+}

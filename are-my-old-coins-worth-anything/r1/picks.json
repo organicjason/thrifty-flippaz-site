@@ -1,0 +1,18 @@
+{
+  "figures": [
+    {
+      "code": "5A",
+      "verdict": "correct",
+      "caption": "A 1955 doubled die Lincoln cent: the date and lettering appear twice, slightly offset.",
+      "alt": "1955 Lincoln cent with doubled date and lettering",
+      "anchor": "Doubled dies, off-centre strikes and other mint errors interest specialists."
+    },
+    {
+      "code": "6A",
+      "verdict": "correct",
+      "caption": "A 1969 United States Mint proof set, still in its original plastic case.",
+      "alt": "1969 US Mint proof set in its plastic case",
+      "anchor": "Don't remove coins from original mint or proof packaging."
+    }
+  ]
+}

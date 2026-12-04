@@ -1,0 +1,18 @@
+{
+ "figures": [
+  {
+   "code": "1B",
+   "verdict": "correct",
+   "caption": "A \"big E\" red tab on Levi's 501s: LEVI'S in all capital letters.",
+   "alt": "Red Levi's tab reading LEVI'S in capitals on a back pocket",
+   "anchor": "Pre-1971 Big E Levi's, with no care tag, are what serious collectors hunt."
+  },
+  {
+   "code": "1C",
+   "verdict": "correct",
+   "caption": "A \"small e\" red tab on Levi's 501s: Levi's with a lower-case e.",
+   "alt": "Red Levi's tab with a lower-case e on a back pocket",
+   "anchor": "Pre-1971 Big E Levi's, with no care tag, are what serious collectors hunt."
+  }
+ ]
+}
