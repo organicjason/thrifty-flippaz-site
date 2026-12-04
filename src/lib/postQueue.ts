@@ -192,5 +192,8 @@ export async function postQueue(): Promise<QueueItem[]> {
   const all = products.filter((p) => !replaced.has(p.data.slug)).map(itemPost).concat(comps, guides);
   // the week's sales post first, then already-published posts (the poster skips them), then the rest
   // in a fair rotation: clothes, antiques, coins, stickers, sold prices, guide, repeat
-  return [...sales, ...all.filter((q) => wasPosted(q.id)), ...mixCategories(all.filter((q) => !wasPosted(q.id)))];
+  // "first" (src/data/social-posts.json): new finds post next, right after the sales post
+  const first = ((cfg as { first?: string[] }).first ?? []).map((id) => all.find((q) => q.id === id && !wasPosted(q.id))).filter((q): q is QueueItem => !!q);
+  const rest = all.filter((q) => !first.includes(q));
+  return [...sales, ...first, ...rest.filter((q) => wasPosted(q.id)), ...mixCategories(rest.filter((q) => !wasPosted(q.id)))];
 }
