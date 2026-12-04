@@ -1,0 +1,193 @@
+{
+ "slug": "are-my-old-legos-worth-anything",
+ "guide": "src/content/guides/are-my-old-legos-worth-anything.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "Set number",
+   "query": "LEGO set box number",
+   "anchor": "Every LEGO set has a set number. It's printed on the box",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Alexander_and_Chris_Van_Tulleken_at_BAFTA_Children%27s_Academy_Awards_2015.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Alexander_and_Chris_Van_Tulleken_at_BAFTA_Children%27s_Academy_Awards_2015.jpg/1280px-Alexander_and_Chris_Van_Tulleken_at_BAFTA_Children%27s_Academy_Awards_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 3.0",
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "creator": "Beau's Toy Farm",
+     "title": "Alexander and Chris Van Tulleken at BAFTA Children's Academy Awards 2015.jpg",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Lego_Star_Wars_-_Set_10188_Death_Star_(6884610997).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Lego_Star_Wars_-_Set_10188_Death_Star_%286884610997%29.jpg/1280px-Lego_Star_Wars_-_Set_10188_Death_Star_%286884610997%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "creator": "InSapphoWeTrust from Los Angeles, California, USA",
+     "title": "Lego Star Wars - Set 10188 Death Star (6884610997).jpg",
+     "code": "1B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Paul_King_at_BAFTA_Children%27s_Academy_Awards_2015.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Paul_King_at_BAFTA_Children%27s_Academy_Awards_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY 3.0",
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "creator": "Beau's Toy Farm",
+     "title": "Paul King at BAFTA Children's Academy Awards 2015.jpg",
+     "code": "1C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Sam_Nixon_and_Mark_Rhodes_at_BAFTA_Children%27s_Academy_Awards_2015.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Sam_Nixon_and_Mark_Rhodes_at_BAFTA_Children%27s_Academy_Awards_2015.jpg/1280px-Sam_Nixon_and_Mark_Rhodes_at_BAFTA_Children%27s_Academy_Awards_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 3.0",
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "creator": "Beau's Toy Farm",
+     "title": "Sam Nixon and Mark Rhodes at BAFTA Children's Academy Awards 2015.jpg",
+     "code": "1D"
+    }
+   ]
+  },
+  {
+   "point": "Minifigure printing and accessories",
+   "query": "LEGO minifigure accessories",
+   "anchor": "Their printing and accessories often point straight to a theme",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Border_Report,_Armory_-_Flickr_-_Brian_Rinker_Creative.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Border_Report%2C_Armory_-_Flickr_-_Brian_Rinker_Creative.jpg/1280px-Border_Report%2C_Armory_-_Flickr_-_Brian_Rinker_Creative.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "creator": "Brian Rinker",
+     "title": "Border Report, Armory - Flickr - Brian Rinker Creative.jpg",
+     "code": "2A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Brickarms_demo_(2918436300).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Brickarms_demo_%282918436300%29.jpg/1280px-Brickarms_demo_%282918436300%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "creator": "Bill Ward from El Cerrito, CA, USA",
+     "title": "Brickarms demo (2918436300).jpg",
+     "code": "2B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Lego_Deep_Sea_Explorer.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Lego_Deep_Sea_Explorer.jpg/1280px-Lego_Deep_Sea_Explorer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "creator": "Andrew Lee from Hermosa Beach, United States",
+     "title": "Lego Deep Sea Explorer.jpg",
+     "code": "2C"
+    }
+   ]
+  },
+  {
+   "point": "Distinctive printed pieces",
+   "query": "LEGO printed panel piece",
+   "anchor": "Distinctive printed or unusual pieces, like printed panels, large baseplates",
+   "candidates": []
+  },
+  {
+   "point": "Instruction booklets",
+   "query": "LEGO instruction booklet",
+   "anchor": "Instruction booklets hiding in the bottom of the bin",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Lego_Architecture_21003_-_Seattle_Space_Needle_(7134945443).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Lego_Architecture_21003_-_Seattle_Space_Needle_%287134945443%29.jpg/1280px-Lego_Architecture_21003_-_Seattle_Space_Needle_%287134945443%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "creator": "InSapphoWeTrust from Los Angeles, California, USA",
+     "title": "Lego Architecture 21003 - Seattle Space Needle (7134945443).jpg",
+     "code": "3A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Lego_Architecture_21016_-_Sungnyemun_%EC%88%AD%EB%A1%80%EB%AC%B8_%E5%B4%87%E7%A6%AE%E9%96%80_(7539107440).jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Lego_Architecture_21016_-_Sungnyemun_%EC%88%AD%EB%A1%80%EB%AC%B8_%E5%B4%87%E7%A6%AE%E9%96%80_%287539107440%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "creator": "InSapphoWeTrust from Los Angeles, California, USA",
+     "title": "Lego Architecture 21016 - Sungnyemun \uc22d\ub840\ubb38 \u5d07\u79ae\u9580 (7539107440).jpg",
+     "code": "3B"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/65402716@N07/7593546348",
+     "image": "https://live.staticflickr.com/7274/7593546348_df18f5ff60_b.jpg",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+     "creator": "Apojove",
+     "title": "Curiosity's new friend, Hayabusa!",
+     "code": "3C"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/38451115@N04/6654890623",
+     "image": "https://live.staticflickr.com/7029/6654890623_875be4c9f0_b.jpg",
+     "license": "CC0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "creator": "pasukaru76",
+     "title": "Ninjago Loot",
+     "code": "3D"
+    }
+   ]
+  },
+  {
+   "point": "LEGO logo on studs",
+   "query": "LEGO logo on brick stud",
+   "anchor": "genuine bricks have the LEGO logo on each stud",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:BrickSlopesIconSmall.png",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/6/6d/BrickSlopesIconSmall.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "StevePoulsen",
+     "title": "BrickSlopesIconSmall.png",
+     "code": "4A"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/21649179@N00/2550528695",
+     "image": "https://live.staticflickr.com/3093/2550528695_1299aee06d_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "fdecomite",
+     "title": "legoland",
+     "code": "4B"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/157013498@N02/49637398521",
+     "image": "https://live.staticflickr.com/65535/49637398521_11c1b0708e_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Flounder's Bricks",
+     "title": "Flounder's Bricks",
+     "code": "4C"
+    }
+   ]
+  },
+  {
+   "point": "Sealed box",
+   "query": "vintage LEGO sealed box",
+   "anchor": "An unopened box is the top of the market for any set",
+   "candidates": []
+  },
+  {
+   "point": "Boxes and instructions",
+   "query": "vintage LEGO box and instructions",
+   "anchor": "Boxes and instructions. Even used, they add to a complete set",
+   "candidates": []
+  }
+ ]
+}

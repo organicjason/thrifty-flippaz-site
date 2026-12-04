@@ -1,0 +1,281 @@
+{
+ "slug": "are-my-old-coins-worth-anything",
+ "guide": "src/content/guides/are-my-old-coins-worth-anything.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "Coin date",
+   "query": "old US coin date closeup",
+   "anchor": "Check the date first. It's the quickest way to sort a jar.",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:1921_alabama_centennial_2x2_closeup.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/6/66/1921_alabama_centennial_2x2_closeup.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "The original uploader was Bobby131313 at English Wikipedia.",
+     "title": "1921 alabama centennial 2x2 closeup.jpg",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Del_Monte_note.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/7/7f/Del_Monte_note.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "PMG",
+     "title": "Del Monte note.jpg",
+     "code": "1B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Jefferson_Two_Dollar_Bill_Closeup.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Jefferson_Two_Dollar_Bill_Closeup.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "",
+     "title": "Jefferson Two Dollar Bill Closeup.jpg",
+     "code": "1C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Lynn_Malerba%27s_signature_on_a_5$_bill.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Lynn_Malerba%27s_signature_on_a_5%24_bill.jpg/1280px-Lynn_Malerba%27s_signature_on_a_5%24_bill.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Caravansera",
+     "title": "Lynn Malerba's signature on a 5$ bill.jpg",
+     "code": "1D"
+    }
+   ]
+  },
+  {
+   "point": "Coin edge",
+   "query": "silver coin edge reeded",
+   "anchor": "look at the edge of a dime or quarter",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Coin_of_Fath-Ali_Shah_Qajar,_minted_in_Isfahan,_dated_1829-1830.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/5/5f/Coin_of_Fath-Ali_Shah_Qajar%2C_minted_in_Isfahan%2C_dated_1829-1830.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 2.5",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
+     "creator": "CNG coins",
+     "title": "Coin of Fath-Ali Shah Qajar, minted in Isfahan, dated 1829-1830.jpg",
+     "code": "2A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Great_Central_Fair_-_Philadelphia_American_Civil_War_token_coin_(June_1864)_Charlelibb1_01.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/b/bb/Great_Central_Fair_-_Philadelphia_American_Civil_War_token_coin_%28June_1864%29_Charlelibb1_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Great Central Fair.",
+     "title": "Great Central Fair - Philadelphia American Civil War token coin (June 1864) Charlelibb1 01.jpg",
+     "code": "2B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Great_Central_Fair_-_Philadelphia_American_Civil_War_token_coin_(June_1864)_Charlelibb1_02.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/2/2c/Great_Central_Fair_-_Philadelphia_American_Civil_War_token_coin_%28June_1864%29_Charlelibb1_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Great Central Fair.",
+     "title": "Great Central Fair - Philadelphia American Civil War token coin (June 1864) Charlelibb1 02.jpg",
+     "code": "2C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Utrecht_Province_2_Stuiver_1785._Reeded_edge._vz%2B_-_MA-Shops.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Utrecht_Province_2_Stuiver_1785._Reeded_edge._vz%2B_-_MA-Shops.jpg/1280px-Utrecht_Province_2_Stuiver_1785._Reeded_edge._vz%2B_-_MA-Shops.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "The government of the Lordship of Utrecht, Republic of the 7 (seven) United Neth",
+     "title": "Utrecht Province 2 Stuiver 1785. Reeded edge. vz+ - MA-Shops.jpg",
+     "code": "2D"
+    }
+   ]
+  },
+  {
+   "point": "Mint mark letter",
+   "query": "US coin mint mark letter",
+   "anchor": "The mint mark is a small letter (such as D, S, O or CC)",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:1945_Oct_22_Ho_Chi_Minh_letter_to_US_Chairman_Foreign_Affairs_Association_p1.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/1945_Oct_22_Ho_Chi_Minh_letter_to_US_Chairman_Foreign_Affairs_Association_p1.jpg/1280px-1945_Oct_22_Ho_Chi_Minh_letter_to_US_Chairman_Foreign_Affairs_Association_p1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Ho Chi Minh",
+     "title": "1945 Oct 22 Ho Chi Minh letter to US Chairman Foreign Affairs Association p1.jpg",
+     "code": "3A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:A._Loudon_Snowden,_Coiner,_signature_on_letter_from_the_United_States_Mint_Chief_Coiner%27s_Department,_Philadelphia,_Pennsylvania_on_4_January_1875_(cropped).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/A._Loudon_Snowden%2C_Coiner%2C_signature_on_letter_from_the_United_States_Mint_Chief_Coiner%27s_Department%2C_Philadelphia%2C_Pennsylvania_on_4_January_1875_%28cropped%29.jpg/1280px-A._Loudon_Snowden%2C_Coiner%2C_signature_on_letter_from_the_United_States_Mint_Chief_Coiner%27s_Department%2C_Philadelphia%2C_Pennsylvania_on_4_January_1875_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "U.S. Mint",
+     "title": "A. Loudon Snowden, Coiner, signature on letter from the United States Mint Chief Coiner's Department, Philadelphia, Pennsylvania on 4 January 1875 (cropped).jpg",
+     "code": "3B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:A._Loudon_Snowden,_Coiner,_signature_on_letter_from_the_United_States_Mint_Chief_Coiner%27s_Department,_Philadelphia,_Pennsylvania_on_4_January_1875_(page_4_crop).jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/b/bf/A._Loudon_Snowden%2C_Coiner%2C_signature_on_letter_from_the_United_States_Mint_Chief_Coiner%27s_Department%2C_Philadelphia%2C_Pennsylvania_on_4_January_1875_%28page_4_crop%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "U.S. Mint",
+     "title": "A. Loudon Snowden, Coiner, signature on letter from the United States Mint Chief Coiner's Department, Philadelphia, Pennsylvania on 4 January 1875 (page 4 crop).jpg",
+     "code": "3C"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/58827557@N06/16339306676",
+     "image": "https://live.staticflickr.com/8676/16339306676_96d381b649_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Clint__Budd",
+     "title": "EB Butterfly",
+     "code": "3D"
+    }
+   ]
+  },
+  {
+   "point": "Condition and wear",
+   "query": "worn silver coin surface detail",
+   "anchor": "Sharp details, original surface and little wear",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Context_103_Spit_3._2_silver_coins_cleaned_for_ID_October_2017,_one_worn,_one_with_crisp_detail._X2_jugate_male_and_female,_r._possibly_Nero_and_Agrippina_Junior,_his_mother._Rv_elephants_pulling_car_(FindID_863568-634340).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Context_103_Spit_3._2_silver_coins_cleaned_for_ID_October_2017%2C_one_worn%2C_one_with_crisp_detail._X2_jugate_male_and_female%2C_r._possibly_Nero_and_Agrippina_Junior%2C_his_mother._Rv_elephants_pulling_car_%28FindID_863568-634340%29.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "creator": "The British Museum, Pippa Pearce, 2017-10-23 16:24:02",
+     "title": "Context 103 Spit 3. 2 silver coins cleaned for ID October 2017, one worn, one with crisp detail. X2 jugate male and female, r. possibly Nero and Agrippina Junior, his mother. Rv elephants pulling car (FindID 863568-634340).jpg",
+     "code": "4A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Iron_Age_Coin,_Silver_Unit_(FindID_561740).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Iron_Age_Coin%2C_Silver_Unit_%28FindID_561740%29.jpg/1280px-Iron_Age_Coin%2C_Silver_Unit_%28FindID_561740%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "creator": "Birmingham Museums Trust, Helen Glenn, 2014-05-08 16:05:10",
+     "title": "Iron Age Coin, Silver Unit (FindID 561740).jpg",
+     "code": "4B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Iron_Age_coin,_Silver_unit_of_Tasciovanus_(FindID_119533).jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/0/0a/Iron_Age_coin%2C_Silver_unit_of_Tasciovanus_%28FindID_119533%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "The Portable Antiquities Scheme, Julian Watters, 2006-01-18 15:46:00",
+     "title": "Iron Age coin, Silver unit of Tasciovanus (FindID 119533).jpg",
+     "code": "4C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Medieval_Coin,_Silver_Long_Cross_Penny_of_Edward_I_(FindID_759848).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Medieval_Coin%2C_Silver_Long_Cross_Penny_of_Edward_I_%28FindID_759848%29.jpg/1280px-Medieval_Coin%2C_Silver_Long_Cross_Penny_of_Edward_I_%28FindID_759848%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "creator": "Sussex Archaeological Society, Stephanie Smith, 2016-01-07 13:22:54",
+     "title": "Medieval Coin, Silver Long Cross Penny of Edward I (FindID 759848).jpg",
+     "code": "4D"
+    }
+   ]
+  },
+  {
+   "point": "Mint errors",
+   "query": "doubled die coin error",
+   "anchor": "Doubled dies, off-centre strikes and other mint errors",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:1955_doubled_die_Lincoln_cent.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/1955_doubled_die_Lincoln_cent.jpg/1280px-1955_doubled_die_Lincoln_cent.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Lost Dutchman Rare Coins for image, Victor David Brenner for coin",
+     "title": "1955 doubled die Lincoln cent.jpg",
+     "code": "5A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Doubled_Die_Reverse_on_1958_Chile_1_Peso_coin.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Doubled_Die_Reverse_on_1958_Chile_1_Peso_coin.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Jespinos",
+     "title": "Doubled Die Reverse on 1958 Chile 1 Peso coin.jpg",
+     "code": "5B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Doubled_die1955_Lincoln_cent.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Doubled_die1955_Lincoln_cent.jpg/1280px-Doubled_die1955_Lincoln_cent.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Professional Coin Grading Service",
+     "title": "Doubled die1955 Lincoln cent.jpg",
+     "code": "5C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Great_Britain_dateless_double_Obverse_Mule_Halfpenny_Edward_VII_1902_to_1910,_Error_Coin._Obverse.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Great_Britain_dateless_double_Obverse_Mule_Halfpenny_Edward_VII_1902_to_1910%2C_Error_Coin._Obverse.jpg/1280px-Great_Britain_dateless_double_Obverse_Mule_Halfpenny_Edward_VII_1902_to_1910%2C_Error_Coin._Obverse.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Berlin-George",
+     "title": "Great Britain dateless double Obverse Mule Halfpenny Edward VII 1902 to 1910, Error Coin. Obverse.jpg",
+     "code": "5D"
+    }
+   ]
+  },
+  {
+   "point": "Grading slab",
+   "query": "PCGS NGC graded coin slab",
+   "anchor": "graded and sealed by PCGS or NGC",
+   "candidates": []
+  },
+  {
+   "point": "Original mint packaging",
+   "query": "US mint proof set packaging",
+   "anchor": "Don't remove coins from original mint or proof packaging.",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:A_1969_United_States_Mint_Proof_Set.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/0/05/A_1969_United_States_Mint_Proof_Set.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Billjones94",
+     "title": "A 1969 United States Mint Proof Set.jpg",
+     "code": "6A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:The_Smart_Set_(Volume_53,_Number_2).djvu",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/The_Smart_Set_%28Volume_53%2C_Number_2%29.djvu/page1-1280px-The_Smart_Set_%28Volume_53%2C_Number_2%29.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "",
+     "title": "The Smart Set (Volume 53, Number 2).djvu",
+     "code": "6B"
+    }
+   ]
+  },
+  {
+   "point": "Holder or slab",
+   "query": "coin in plastic holder slab",
+   "anchor": "anything in a holder, slab or mint packaging",
+   "candidates": []
+  }
+ ]
+}

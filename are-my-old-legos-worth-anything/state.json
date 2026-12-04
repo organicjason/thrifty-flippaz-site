@@ -1,0 +1,97 @@
+{
+ "slug": "are-my-old-legos-worth-anything",
+ "guide": "src/content/guides/are-my-old-legos-worth-anything.md",
+ "title": "Are my old Legos worth anything?",
+ "round": 1,
+ "points": [
+  {
+   "point": "Set number",
+   "query": "LEGO set box number",
+   "anchor": "Every LEGO set has a set number. It's printed on the box",
+   "tried": [
+    "LEGO set box number"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Alexander_and_Chris_Van_Tulleken_at_BAFTA_Children%27s_Academy_Awards_2015.jpg/1280px-Alexander_and_Chris_Van_Tulleken_at_BAFTA_Children%27s_Academy_Awards_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Lego_Star_Wars_-_Set_10188_Death_Star_%286884610997%29.jpg/1280px-Lego_Star_Wars_-_Set_10188_Death_Star_%286884610997%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Sam_Nixon_and_Mark_Rhodes_at_BAFTA_Children%27s_Academy_Awards_2015.jpg/1280px-Sam_Nixon_and_Mark_Rhodes_at_BAFTA_Children%27s_Academy_Awards_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/d/d9/Paul_King_at_BAFTA_Children%27s_Academy_Awards_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Minifigure printing and accessories",
+   "query": "LEGO minifigure accessories",
+   "anchor": "Their printing and accessories often point straight to a theme",
+   "tried": [
+    "LEGO minifigure accessories"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Brickarms_demo_%282918436300%29.jpg/1280px-Brickarms_demo_%282918436300%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Border_Report%2C_Armory_-_Flickr_-_Brian_Rinker_Creative.jpg/1280px-Border_Report%2C_Armory_-_Flickr_-_Brian_Rinker_Creative.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Lego_Deep_Sea_Explorer.jpg/1280px-Lego_Deep_Sea_Explorer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Distinctive printed pieces",
+   "query": "LEGO printed panel piece",
+   "anchor": "Distinctive printed or unusual pieces, like printed panels, large baseplates",
+   "tried": [
+    "LEGO printed panel piece"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Instruction booklets",
+   "query": "LEGO instruction booklet",
+   "anchor": "Instruction booklets hiding in the bottom of the bin",
+   "tried": [
+    "LEGO instruction booklet"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/7029/6654890623_875be4c9f0_b.jpg",
+    "https://live.staticflickr.com/7274/7593546348_df18f5ff60_b.jpg",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Lego_Architecture_21003_-_Seattle_Space_Needle_%287134945443%29.jpg/1280px-Lego_Architecture_21003_-_Seattle_Space_Needle_%287134945443%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/f/f1/Lego_Architecture_21016_-_Sungnyemun_%EC%88%AD%EB%A1%80%EB%AC%B8_%E5%B4%87%E7%A6%AE%E9%96%80_%287539107440%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "LEGO logo on studs",
+   "query": "LEGO logo on brick stud",
+   "anchor": "genuine bricks have the LEGO logo on each stud",
+   "tried": [
+    "LEGO logo on brick stud"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/3093/2550528695_1299aee06d_b.jpg",
+    "https://live.staticflickr.com/65535/49637398521_11c1b0708e_b.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/6/6d/BrickSlopesIconSmall.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Sealed box",
+   "query": "vintage LEGO sealed box",
+   "anchor": "An unopened box is the top of the market for any set",
+   "tried": [
+    "vintage LEGO sealed box"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Boxes and instructions",
+   "query": "vintage LEGO box and instructions",
+   "anchor": "Boxes and instructions. Even used, they add to a complete set",
+   "tried": [
+    "vintage LEGO box and instructions"
+   ],
+   "seen": [],
+   "dry": 1
+  }
+ ],
+ "complete": false
+}

@@ -1,0 +1,76 @@
+{
+ "slug": "how-much-is-my-vintage-louis-vuitton-worth",
+ "guide": "src/content/guides/how-much-is-my-vintage-louis-vuitton-worth.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "Date code stamp",
+   "query": "Louis Vuitton date code stamp",
+   "anchor": "a small stamped code usually on a leather tab",
+   "candidates": []
+  },
+  {
+   "point": "Made in stamp",
+   "query": "Louis Vuitton Made in France stamp",
+   "anchor": "The letters should match the \"Made in\" stamp",
+   "candidates": []
+  },
+  {
+   "point": "Vachetta leather patina",
+   "query": "vintage Louis Vuitton vachetta patina",
+   "anchor": "the untreated tan trim and handles",
+   "candidates": []
+  },
+  {
+   "point": "Corners and piping",
+   "query": "vintage Louis Vuitton bag corners",
+   "anchor": "Rubbed-through corners are a common flaw",
+   "candidates": []
+  },
+  {
+   "point": "Handles and strap anchors",
+   "query": "vintage Louis Vuitton handles straps",
+   "anchor": "Cracking and tears",
+   "candidates": []
+  },
+  {
+   "point": "Interior lining",
+   "query": "vintage Louis Vuitton bag interior",
+   "anchor": "Sticky or peeling lining in some older pieces",
+   "candidates": []
+  },
+  {
+   "point": "Hardware lock and keys",
+   "query": "vintage Louis Vuitton lock and keys",
+   "anchor": "Missing locks, keys or charms, tarnish and broken zips",
+   "candidates": []
+  },
+  {
+   "point": "Dust bag and box",
+   "query": "Louis Vuitton dust bag and box",
+   "anchor": "the original lock and keys, dust bag, box and receipt",
+   "candidates": [
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/8599338@N04/3907638302",
+     "image": "https://live.staticflickr.com/2591/3907638302_fa8dfb9a86_b.jpg",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+     "creator": "achimh",
+     "title": "beautiful",
+     "code": "1A"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/8599338@N04/3907314428",
+     "image": "https://live.staticflickr.com/2483/3907314428_5687613462_b.jpg",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+     "creator": "achimh",
+     "title": "stunning",
+     "code": "1B"
+    }
+   ]
+  }
+ ]
+}

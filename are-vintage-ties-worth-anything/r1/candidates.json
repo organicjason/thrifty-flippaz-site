@@ -1,0 +1,210 @@
+{
+ "slug": "are-vintage-ties-worth-anything",
+ "guide": "src/content/guides/are-vintage-ties-worth-anything.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "Label",
+   "query": "vintage necktie label tag",
+   "anchor": "Check the label, the fabric and the construction too.",
+   "candidates": []
+  },
+  {
+   "point": "Blade",
+   "query": "necktie blade front wide end",
+   "anchor": "Stains on the blade, the front of the wide end.",
+   "candidates": []
+  },
+  {
+   "point": "Tip and edges",
+   "query": "old necktie frayed tip",
+   "anchor": "Fraying at the tip or edges, pulled threads, or a loose lining.",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Edgar_Wallace_-_The_Green_Rust.djvu",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Edgar_Wallace_-_The_Green_Rust.djvu/page1-1280px-Edgar_Wallace_-_The_Green_Rust.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Edgar Wallace",
+     "title": "Edgar Wallace - The Green Rust.djvu",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Manhattan_Transfer_(John_Dos_Passos,_1925).djvu",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Manhattan_Transfer_%28John_Dos_Passos%2C_1925%29.djvu/page1-1280px-Manhattan_Transfer_%28John_Dos_Passos%2C_1925%29.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "John Dos Passos",
+     "title": "Manhattan Transfer (John Dos Passos, 1925).djvu",
+     "code": "1B"
+    }
+   ]
+  },
+  {
+   "point": "Knot creases and shine",
+   "query": "worn necktie knot crease",
+   "anchor": "Permanent knot creases and shine from years of tying.",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Waifs_and_Strays_(1917).djvu",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Waifs_and_Strays_%281917%29.djvu/page1-1280px-Waifs_and_Strays_%281917%29.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "O. Henry",
+     "title": "Waifs and Strays (1917).djvu",
+     "code": "2A"
+    }
+   ]
+  },
+  {
+   "point": "Hand-painted design",
+   "query": "hand painted vintage necktie",
+   "anchor": "Fading on a hand-painted design.",
+   "candidates": []
+  },
+  {
+   "point": "Moth damage",
+   "query": "moth holes wool fabric",
+   "anchor": "Moth damage on wool and knits.",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Lady%27s_2-piece_wool_suit-_long-sleeved_jacket,_skirt;_Dark_brown_coat_%26_skirt;_coat_with_velvet_collar_%26_cuffs,_wide_lapels_(9e932a2a-5301-4d27-97a3-74d43a8c18a5).jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Lady%27s_2-piece_wool_suit-_long-sleeved_jacket%2C_skirt%3B_Dark_brown_coat_%26_skirt%3B_coat_with_velvet_collar_%26_cuffs%2C_wide_lapels_%289e932a2a-5301-4d27-97a3-74d43a8c18a5%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "National Park Service Picture \u2013 Courtesy of Hot Springs National Park Archives",
+     "title": "Lady's 2-piece wool suit- long-sleeved jacket, skirt; Dark brown coat & skirt; coat with velvet collar & cuffs, wide lapels (9e932a2a-5301-4d27-97a3-74d43a8c18a5).jpg",
+     "code": "3A"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/95267793@N00/2548641550",
+     "image": "https://live.staticflickr.com/3002/2548641550_b9abca72bb_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Denna Jones",
+     "title": "Vintage dressing gown label",
+     "code": "3B"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/95267793@N00/2548641534",
+     "image": "https://live.staticflickr.com/3028/2548641534_70decd5b57_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Denna Jones",
+     "title": "Vintage Dressing Gown",
+     "code": "3C"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/95267793@N00/2548641500",
+     "image": "https://live.staticflickr.com/3188/2548641500_01cdd131b6_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Denna Jones",
+     "title": "Vintage Dressing Gown",
+     "code": "3D"
+    }
+   ]
+  },
+  {
+   "point": "Designer label",
+   "query": "vintage clothing designer label",
+   "anchor": "ties from well-known fashion houses or old department-store and haberdasher labels.",
+   "candidates": [
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/17557997@N02/3638011059",
+     "image": "https://live.staticflickr.com/3651/3638011059_517a91eba2.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Calsidyrose",
+     "title": "Reyn Spooner Label",
+     "code": "4A"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/24029425@N06/9670239911",
+     "image": "https://live.staticflickr.com/3684/9670239911_d8a8325301_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Boston Public Library",
+     "title": "The pants will go certain but the waist band never. Do not tease baby elephant. ",
+     "code": "4B"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/24029425@N06/9670239497",
+     "image": "https://live.staticflickr.com/5348/9670239497_679bba4130_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Boston Public Library",
+     "title": "Its lucky he's got those waist bands on they'll stand the strain. Stark's 'uniqu",
+     "code": "4C"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/24029425@N06/9673466808",
+     "image": "https://live.staticflickr.com/2868/9673466808_9c476b9fa7_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Boston Public Library",
+     "title": "Saved again by those waist bands. They can't give. Mayflower. Stark's 'unique' w",
+     "code": "4D"
+    }
+   ]
+  },
+  {
+   "point": "Back of tie",
+   "query": "necktie back lining",
+   "anchor": "the blade laid flat, the label, the back, and any flaws.",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:A_portrait_of_six_girls_-_DPLA_-_9e3defb14f144467bd0254202ba652b8.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/A_portrait_of_six_girls_-_DPLA_-_9e3defb14f144467bd0254202ba652b8.jpg/1280px-A_portrait_of_six_girls_-_DPLA_-_9e3defb14f144467bd0254202ba652b8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "",
+     "title": "A portrait of six girls - DPLA - 9e3defb14f144467bd0254202ba652b8.jpg",
+     "code": "5A"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/83307029@N00/25976092",
+     "image": "https://live.staticflickr.com/23/25976092_8e20461aa2_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Wetsun",
+     "title": "Bars",
+     "code": "5B"
+    },
+    {
+     "source": "smithsonian_african_american_history_museum",
+     "page": "https://nmaahc.si.edu/object/nmaahc_2015.182.4.1-.3",
+     "image": "https://ids.si.edu/ids/deliveryService?id=NMAAHC-2015_182_4_1_001-000001",
+     "license": "CC0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "creator": "Unidentified and Hickok Leather",
+     "title": "Blazer, tie, and belt worn by Ted Corbitt for the 1952 Helsinki XV Olympics",
+     "code": "5C"
+    },
+    {
+     "source": "smithsonian_african_american_history_museum",
+     "page": "https://nmaahc.si.edu/object/nmaahc_2015.182.4.1-.3",
+     "image": "https://ids.si.edu/ids/deliveryService?id=NMAAHC-2015_182_4_2_001-000001",
+     "license": "CC0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "creator": "Unidentified and Hickok Leather",
+     "title": "Blazer, tie, and belt worn by Ted Corbitt for the 1952 Helsinki XV Olympics",
+     "code": "5D"
+    }
+   ]
+  }
+ ]
+}

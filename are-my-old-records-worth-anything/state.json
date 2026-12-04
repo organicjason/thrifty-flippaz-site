@@ -1,0 +1,109 @@
+{
+ "slug": "are-my-old-records-worth-anything",
+ "guide": "src/content/guides/are-my-old-records-worth-anything.md",
+ "title": "Are my old records worth anything?",
+ "round": 1,
+ "points": [
+  {
+   "point": "Record label design and logo",
+   "query": "vinyl record center label",
+   "anchor": "Its design and logo changed over the years, and collectors use them to date a pressing",
+   "tried": [
+    "vinyl record center label"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/The_Beatles_-_First_Pressings_-_She_Loves_You_%281963-08-23._Parlophone_R5055._SideB._I%E2%80%99ll_Get_You%29%2C_I_Want_To_Hold_Your_Hand_%281963-11-29._Parlophone_R5084._SideB._This_Boy%29_-_%28taken_on_2018-11-24_by_H._Michael_Karshis%29.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Everlasting_Love_by_The_Love_Affair_%28UK_single_side_A%29.tif/lossless-page1-500px-Everlasting_Love_by_The_Love_Affair_%28UK_single_side_A%29.tif.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Dunkla_recordings_vinyl_center_label.png/1280px-Dunkla_recordings_vinyl_center_label.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/8/8f/Everlasting_Love_by_The_Love_Affair_%28UK_single_side_A%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Matrix number in run-out area",
+   "query": "vinyl record run-out groove matrix",
+   "anchor": "scratched or stamped into the run-out area between the last track and the label",
+   "tried": [
+    "vinyl record run-out groove matrix"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Cover printer credits and catalogue number",
+   "query": "vintage record sleeve back cover",
+   "anchor": "Printer credits, catalogue number, and whether it says \"reissue\" anywhere",
+   "tried": [
+    "vintage record sleeve back cover"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/2457/3586254522_7720680e97_b.jpg",
+    "https://live.staticflickr.com/8323/8388468852_9603b0d0ca_b.jpg",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Judge_v089_n2285_%281925-08-15.Leslie-Judge%29_%28Darwin-IA%29.djvu/page1-960px-Judge_v089_n2285_%281925-08-15.Leslie-Judge%29_%28Darwin-IA%29.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/The_Black_Cat_v16no05_%281911-02%29.djvu/page1-500px-The_Black_Cat_v16no05_%281911-02%29.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Reissue wording on cover",
+   "query": "record album cover reissue",
+   "anchor": "whether it says \"reissue\" anywhere",
+   "tried": [
+    "record album cover reissue"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/45-33_alternative_cover.png/1280px-45-33_alternative_cover.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/1/1b/L.L._Cool_J_-_Bigger_and_Deffer_%28BAD%29_%28Inside_Booklet-Album%29_%28US-1995%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/6/66/Ellington-Black-Brown-Beige-78.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/9/9b/ACDC_Back_in_Black_Album_Cover_1980s_US_CD_reissue.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Inserts, posters and lyric sheets",
+   "query": "vinyl record inserts poster lyric sheet",
+   "anchor": "Records with their extras: inserts, posters, lyric sheets, stickers, obi strips",
+   "tried": [
+    "vinyl record inserts poster lyric sheet"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Obi strips on Japanese pressings",
+   "query": "Japanese vinyl obi strip",
+   "anchor": "obi strips on Japanese pressings",
+   "tried": [
+    "Japanese vinyl obi strip"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Scratches, scuffs and warping",
+   "query": "scratched warped vinyl record",
+   "anchor": "Scratches you can feel with a fingernail",
+   "tried": [
+    "scratched warped vinyl record"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Cover wear and damage",
+   "query": "worn record cover ring wear",
+   "anchor": "Cover wear: ring wear, split seams, writing, water damage",
+   "tried": [
+    "worn record cover ring wear"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Early_Medieval_silver-gilt_sword_ring_%28FindID_564979%29.jpg/1280px-Early_Medieval_silver-gilt_sword_ring_%28FindID_564979%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Finger_ring_%28FindID_63357%29.jpg/1280px-Finger_ring_%28FindID_63357%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/6/61/Early-Medieval_Sword-Ring_%28FindID_198734%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/f/f2/Finger_ring_%28FindID_63357-26724%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  }
+ ],
+ "complete": false
+}

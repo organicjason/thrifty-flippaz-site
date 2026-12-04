@@ -1,0 +1,102 @@
+{
+ "slug": "how-much-is-my-vintage-singer-sewing-machine-worth",
+ "guide": "src/content/guides/how-much-is-my-vintage-singer-sewing-machine-worth.md",
+ "title": "How much is my vintage Singer sewing machine worth?",
+ "round": 1,
+ "points": [
+  {
+   "point": "Serial number",
+   "query": "Singer sewing machine serial number",
+   "anchor": "Singer stamped a serial number on its machines",
+   "tried": [
+    "Singer sewing machine serial number"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Singer_Model_27_1910_08.jpg/1280px-Singer_Model_27_1910_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/CANVAS_AND_FABRIC_WORKSHOP_-_FORWARD_LOOKING_AFT_STARBOARD_TO_PORT_SHOWING_WOOD_WORKTABLE_AND_HEAVY_DUTY_SINGER_SEWING_MACHINE_SERIAL_-4329._-_U.S.S._HORNET%2C_Puget_Sound_Naval_HAER_WASH%2C18-BREM%2C3-92.tif/lossy-page1-1280px-thumbnail.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Singer_Model_27_1910_07.jpg/1280px-Singer_Model_27_1910_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Singer_Model_27_1910_06.jpg/1280px-Singer_Model_27_1910_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Letter prefix",
+   "query": "vintage Singer sewing machine badge",
+   "anchor": "identified by letter prefixes (such as AA, AE, EE or JE)",
+   "tried": [
+    "vintage Singer sewing machine badge"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Featherweight serial location",
+   "query": "Singer Featherweight sewing machine underside",
+   "anchor": "the serial number is on the underside of the machine near a corner",
+   "tried": [
+    "Singer Featherweight sewing machine underside"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Model paperwork",
+   "query": "vintage sewing machine manual",
+   "anchor": "The manual or any paperwork, if you have it",
+   "tried": [
+    "vintage sewing machine manual"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/1038/1402652119_412f7218f6_b.jpg",
+    "https://live.staticflickr.com/7281/8731536143_b8d23639b2_b.jpg",
+    "https://live.staticflickr.com/7286/8732660308_ff2e801467_b.jpg",
+    "https://live.staticflickr.com/7288/8731544147_734b7426c4_b.jpg"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Gold decals",
+   "query": "vintage Singer sewing machine gold decals",
+   "anchor": "Crisp gold decals and shiny black paint add appeal",
+   "tried": [
+    "vintage Singer sewing machine gold decals"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Original accessories",
+   "query": "vintage sewing machine attachments bobbins",
+   "anchor": "The original case, bobbin case, bobbins, attachments, manual and pedal",
+   "tried": [
+    "vintage sewing machine attachments bobbins"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Treadle cabinet",
+   "query": "antique treadle sewing machine cabinet",
+   "anchor": "Ornate treadle bases and cabinets have decorative buyers",
+   "tried": [
+    "antique treadle sewing machine cabinet"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/3289/3113257030_6eb82044c6_b.jpg",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Popular_Science_Monthly_Volume_92.djvu/page1-1280px-Popular_Science_Monthly_Volume_92.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Wiring condition",
+   "query": "vintage sewing machine wiring cord",
+   "anchor": "Cracked or brittle wiring. Don't plug in a machine with damaged cords",
+   "tried": [
+    "vintage sewing machine wiring cord"
+   ],
+   "seen": [],
+   "dry": 1
+  }
+ ],
+ "complete": false
+}

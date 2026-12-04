@@ -1,0 +1,89 @@
+{
+ "slug": "are-my-old-dolls-worth-anything",
+ "guide": "src/content/guides/are-my-old-dolls-worth-anything.md",
+ "title": "Are my old dolls worth anything?",
+ "round": 1,
+ "points": [
+  {
+   "point": "Head or neck mark",
+   "query": "antique bisque doll head mark",
+   "anchor": "The back of the head or neck, under the wig if it lifts",
+   "tried": [
+    "antique bisque doll head mark"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Shoulder plate mark",
+   "query": "composition doll shoulder plate mark",
+   "anchor": "Some composition dolls are marked on the back or on the shoulder plate",
+   "tried": [
+    "composition doll shoulder plate mark"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Vanity_Fair_1848.djvu/page1-1280px-Vanity_Fair_1848.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Lower back mark",
+   "query": "vintage plastic doll back mark",
+   "anchor": "The lower back or buttocks on many 20th-century plastic and vinyl dolls",
+   "tried": [
+    "vintage plastic doll back mark"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Clothing tag",
+   "query": "vintage doll dress clothing tag",
+   "anchor": "Clothing tags sewn into dresses, which name the maker on many mid-century dolls",
+   "tried": [
+    "vintage doll dress clothing tag"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/3733/14127421588_e1120504a1_b.jpg",
+    "https://live.staticflickr.com/5727/20818783285_9b651bee44_b.jpg"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Wrist tag and box",
+   "query": "vintage doll wrist tag box",
+   "anchor": "Wrist tags, boxes and paperwork, if they survived",
+   "tried": [
+    "vintage doll wrist tag box"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Once_a_Clown%2C_Always_a_Clown.djvu/page1-1280px-Once_a_Clown%2C_Always_a_Clown.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Crazing cracks",
+   "query": "composition doll crazing cracks paint",
+   "anchor": "fine cracks in the paint called crazing",
+   "tried": [
+    "composition doll crazing cracks paint"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Original packaging",
+   "query": "vintage doll original box packaging",
+   "anchor": "Original packaging adds a lot for 20th-century dolls",
+   "tried": [
+    "vintage doll original box packaging"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Barbour--cupid_en_route.djvu/page1-1280px-Barbour--cupid_en_route.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Cap%27n_Joey%27s_JCap%27n_Joey%27s_Jazza-Ka-Jazza_v01n06_1922-Fall_%28Darwin-IA%29.djvu/page1-960px-Cap%27n_Joey%27s_JCap%27n_Joey%27s_Jazza-Ka-Jazza_v01n06_1922-Fall_%28Darwin-IA%29.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  }
+ ],
+ "complete": false
+}

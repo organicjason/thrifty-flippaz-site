@@ -1,0 +1,113 @@
+{
+ "slug": "are-my-old-dolls-worth-anything",
+ "guide": "src/content/guides/are-my-old-dolls-worth-anything.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "Head or neck mark",
+   "query": "antique bisque doll head mark",
+   "anchor": "The back of the head or neck, under the wig if it lifts",
+   "candidates": []
+  },
+  {
+   "point": "Shoulder plate mark",
+   "query": "composition doll shoulder plate mark",
+   "anchor": "Some composition dolls are marked on the back or on the shoulder plate",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Vanity_Fair_1848.djvu",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Vanity_Fair_1848.djvu/page1-1280px-Vanity_Fair_1848.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "William Makepeace Thackeray",
+     "title": "Vanity Fair 1848.djvu",
+     "code": "1A"
+    }
+   ]
+  },
+  {
+   "point": "Lower back mark",
+   "query": "vintage plastic doll back mark",
+   "anchor": "The lower back or buttocks on many 20th-century plastic and vinyl dolls",
+   "candidates": []
+  },
+  {
+   "point": "Clothing tag",
+   "query": "vintage doll dress clothing tag",
+   "anchor": "Clothing tags sewn into dresses, which name the maker on many mid-century dolls",
+   "candidates": [
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/68923389@N02/14127421588",
+     "image": "https://live.staticflickr.com/3733/14127421588_e1120504a1_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "RomitaGirl67",
+     "title": "TAG GAME: Dolls in Denim",
+     "code": "2A"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/68923389@N02/20818783285",
+     "image": "https://live.staticflickr.com/5727/20818783285_9b651bee44_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "RomitaGirl67",
+     "title": "TAG GAME! Which doll re-ignited your interest in dolls?",
+     "code": "2B"
+    }
+   ]
+  },
+  {
+   "point": "Wrist tag and box",
+   "query": "vintage doll wrist tag box",
+   "anchor": "Wrist tags, boxes and paperwork, if they survived",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Once_a_Clown,_Always_a_Clown.djvu",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Once_a_Clown%2C_Always_a_Clown.djvu/page1-1280px-Once_a_Clown%2C_Always_a_Clown.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "DeWolf Hopper (1858\u20131935), Wesley Winans Stout (1890\u20131971)",
+     "title": "Once a Clown, Always a Clown.djvu",
+     "code": "3A"
+    }
+   ]
+  },
+  {
+   "point": "Crazing cracks",
+   "query": "composition doll crazing cracks paint",
+   "anchor": "fine cracks in the paint called crazing",
+   "candidates": []
+  },
+  {
+   "point": "Original packaging",
+   "query": "vintage doll original box packaging",
+   "anchor": "Original packaging adds a lot for 20th-century dolls",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Barbour--cupid_en_route.djvu",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Barbour--cupid_en_route.djvu/page1-1280px-Barbour--cupid_en_route.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Ralph Henry Barbour",
+     "title": "Barbour--cupid en route.djvu",
+     "code": "4A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Cap%27n_Joey%27s_JCap%27n_Joey%27s_Jazza-Ka-Jazza_v01n06_1922-Fall_(Darwin-IA).djvu",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Cap%27n_Joey%27s_JCap%27n_Joey%27s_Jazza-Ka-Jazza_v01n06_1922-Fall_%28Darwin-IA%29.djvu/page1-960px-Cap%27n_Joey%27s_JCap%27n_Joey%27s_Jazza-Ka-Jazza_v01n06_1922-Fall_%28Darwin-IA%29.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "",
+     "title": "Cap'n Joey's JCap'n Joey's Jazza-Ka-Jazza v01n06 1922-Fall (Darwin-IA).djvu",
+     "code": "4B"
+    }
+   ]
+  }
+ ]
+}

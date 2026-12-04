@@ -1,0 +1,101 @@
+{
+ "slug": "are-my-old-stamps-worth-money",
+ "guide": "src/content/guides/are-my-old-stamps-worth-money.md",
+ "title": "Are my old stamps worth money?",
+ "round": 1,
+ "points": [
+  {
+   "point": "Perforations",
+   "query": "stamp perforations close up",
+   "anchor": "well centred within the perforations, with bright colour",
+   "tried": [
+    "stamp perforations close up"
+   ],
+   "seen": [
+    "https://upload.wikimedia.org/wikipedia/commons/0/00/Basutoland_1961_12%C2%BD_Cent_Surcharged_Stamp_Aeroplane_Over_Lancers_Gap_GB-BA_65a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/5/5c/Basutoland_1961_3%C2%BD_Cent_Surcharged_Stamp_Maletsunyane_Falls_GB-BA_62a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/9/9d/Basutoland_1961_5_Cent_Surcharged_Stamp_Herd_Boy_With_Lesiba_GB-BA_63a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/f/f3/Head_Dress_pin_side_one_close_up_%28FindID_53892%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Original gum",
+   "query": "unused stamp original gum back",
+   "anchor": "for unused stamps, original, undisturbed gum",
+   "tried": [
+    "unused stamp original gum back"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Postmarks on covers",
+   "query": "old envelope postmark stamp cover",
+   "anchor": "Covers (envelopes) with interesting postmarks, routes or early airmail",
+   "tried": [
+    "old envelope postmark stamp cover"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Envelope_-_Boonville_Address-000.jpg/1280px-Envelope_-_Boonville_Address-000.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/CIWL_envelope_Constantinople_%281912%29.jpg/1280px-CIWL_envelope_Constantinople_%281912%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/8/8b/Aurora_cover_Tasmania_and_Victoria_Land_1912.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/f/fe/1897_cover_India_to_South_Australia_Friedrich_C._Krichauff.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Errors and varieties",
+   "query": "stamp error inverted design",
+   "anchor": "missing colours, inverted designs, missing perforations",
+   "tried": [
+    "stamp error inverted design"
+   ],
+   "seen": [
+    "https://upload.wikimedia.org/wikipedia/commons/1/19/Jamaica_1922_inverted-frame_error_corner_pair.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/3/3a/Stamp_of_Finland_-_1927_-_Colnect_581113_-_2_-_Coat_of_Arms_m_17_-_Saarinen_Design_WM_Posthorn_14%C2%BC_x_14%C2%BE_-_back.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/7/77/Stamp_of_Finland_-_1927_-_Colnect_581114_-_2_-_Coat_of_Arms_m_17_-_Saarinen_Design_WM_Posthorn_14%C2%BC_x_14_-_back.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/b/bb/Central_Lithuania_1921_MiNr036B_KDhalf_B002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Hinge marks",
+   "query": "stamp album hinge marks",
+   "anchor": "Hinge marks and disturbed gum on unused stamps",
+   "tried": [
+    "stamp album hinge marks"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Catalogue numbers",
+   "query": "stamp catalogue page numbers",
+   "anchor": "Standard catalogues (Scott in the US) number every stamp",
+   "tried": [
+    "stamp catalogue page numbers"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/2714/4203786560_030ccc1266_b.jpg",
+    "https://live.staticflickr.com/5065/5588153575_1dddc90da7_b.jpg",
+    "https://live.staticflickr.com/7280/8154876172_17fc12cdf5_b.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/b/bf/Stamps_of_Azerbaijan%2C_2018-1514.jpg"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Toning and stains",
+   "query": "old stamps toning stains",
+   "anchor": "Fading, toning and stains from damp storage",
+   "tried": [
+    "old stamps toning stains"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Chats_on_old_miniatures.djvu/page1-960px-Chats_on_old_miniatures.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  }
+ ],
+ "complete": false
+}

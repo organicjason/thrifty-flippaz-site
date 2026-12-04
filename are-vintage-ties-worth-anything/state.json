@@ -1,0 +1,109 @@
+{
+ "slug": "are-vintage-ties-worth-anything",
+ "guide": "src/content/guides/are-vintage-ties-worth-anything.md",
+ "title": "Are vintage ties worth anything?",
+ "round": 1,
+ "points": [
+  {
+   "point": "Label",
+   "query": "vintage necktie label tag",
+   "anchor": "Check the label, the fabric and the construction too.",
+   "tried": [
+    "vintage necktie label tag"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Blade",
+   "query": "necktie blade front wide end",
+   "anchor": "Stains on the blade, the front of the wide end.",
+   "tried": [
+    "necktie blade front wide end"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Tip and edges",
+   "query": "old necktie frayed tip",
+   "anchor": "Fraying at the tip or edges, pulled threads, or a loose lining.",
+   "tried": [
+    "old necktie frayed tip"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Manhattan_Transfer_%28John_Dos_Passos%2C_1925%29.djvu/page1-1280px-Manhattan_Transfer_%28John_Dos_Passos%2C_1925%29.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Edgar_Wallace_-_The_Green_Rust.djvu/page1-1280px-Edgar_Wallace_-_The_Green_Rust.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Knot creases and shine",
+   "query": "worn necktie knot crease",
+   "anchor": "Permanent knot creases and shine from years of tying.",
+   "tried": [
+    "worn necktie knot crease"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Waifs_and_Strays_%281917%29.djvu/page1-1280px-Waifs_and_Strays_%281917%29.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Hand-painted design",
+   "query": "hand painted vintage necktie",
+   "anchor": "Fading on a hand-painted design.",
+   "tried": [
+    "hand painted vintage necktie"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Moth damage",
+   "query": "moth holes wool fabric",
+   "anchor": "Moth damage on wool and knits.",
+   "tried": [
+    "moth holes wool fabric"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/3002/2548641550_b9abca72bb_b.jpg",
+    "https://live.staticflickr.com/3028/2548641534_70decd5b57_b.jpg",
+    "https://live.staticflickr.com/3188/2548641500_01cdd131b6_b.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/2/2e/Lady%27s_2-piece_wool_suit-_long-sleeved_jacket%2C_skirt%3B_Dark_brown_coat_%26_skirt%3B_coat_with_velvet_collar_%26_cuffs%2C_wide_lapels_%289e932a2a-5301-4d27-97a3-74d43a8c18a5%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Designer label",
+   "query": "vintage clothing designer label",
+   "anchor": "ties from well-known fashion houses or old department-store and haberdasher labels.",
+   "tried": [
+    "vintage clothing designer label"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/2868/9673466808_9c476b9fa7_b.jpg",
+    "https://live.staticflickr.com/3651/3638011059_517a91eba2.jpg",
+    "https://live.staticflickr.com/3684/9670239911_d8a8325301_b.jpg",
+    "https://live.staticflickr.com/5348/9670239497_679bba4130_b.jpg"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Back of tie",
+   "query": "necktie back lining",
+   "anchor": "the blade laid flat, the label, the back, and any flaws.",
+   "tried": [
+    "necktie back lining"
+   ],
+   "seen": [
+    "https://ids.si.edu/ids/deliveryService?id=NMAAHC-2015_182_4_1_001-000001",
+    "https://ids.si.edu/ids/deliveryService?id=NMAAHC-2015_182_4_2_001-000001",
+    "https://live.staticflickr.com/23/25976092_8e20461aa2_b.jpg",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/A_portrait_of_six_girls_-_DPLA_-_9e3defb14f144467bd0254202ba652b8.jpg/1280px-A_portrait_of_six_girls_-_DPLA_-_9e3defb14f144467bd0254202ba652b8.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  }
+ ],
+ "complete": false
+}

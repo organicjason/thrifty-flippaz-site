@@ -1,0 +1,89 @@
+{
+ "slug": "are-old-videos-worth-anything",
+ "guide": "src/content/guides/are-old-videos-worth-anything.md",
+ "title": "Are old videos worth anything?",
+ "round": 1,
+ "points": [
+  {
+   "point": "Factory-sealed tapes",
+   "query": "sealed VHS tape shrink wrap",
+   "anchor": "Factory-sealed tapes in good shape. Collectors want them unopened",
+   "tried": [
+    "sealed VHS tape shrink wrap"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Early releases in original big boxes or hard cases",
+   "query": "early VHS hard case box",
+   "anchor": "Early releases from the first years of home video, especially in their original big boxes",
+   "tried": [
+    "early VHS hard case box"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Promotional and screener tapes",
+   "query": "promotional screener VHS tape",
+   "anchor": "Promotional and screener tapes made for video stores or press rather than for sale",
+   "tried": [
+    "promotional screener VHS tape"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Rental-store stickers and cases",
+   "query": "video rental store sticker VHS",
+   "anchor": "Rental-store stickers and cases (some horror collectors like them; most buyers don't)",
+   "tried": [
+    "video rental store sticker VHS"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Mould as white spots",
+   "query": "mold on VHS tape white spots",
+   "anchor": "Mould, which shows as white spots on the tape and spreads",
+   "tried": [
+    "mold on VHS tape white spots"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Missing original box or replacement case",
+   "query": "VHS tape replacement case",
+   "anchor": "Missing original box or a replacement case",
+   "tried": [
+    "VHS tape replacement case"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Unfamiliar small label",
+   "query": "small independent video label VHS",
+   "anchor": "Pull out anything horror, cult, promotional or from an unfamiliar small label",
+   "tried": [
+    "small independent video label VHS"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Photograph spines and covers together",
+   "query": "VHS tape spines on shelf",
+   "anchor": "photograph the spines and covers together",
+   "tried": [
+    "VHS tape spines on shelf"
+   ],
+   "seen": [],
+   "dry": 1
+  }
+ ],
+ "complete": false
+}

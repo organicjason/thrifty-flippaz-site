@@ -1,0 +1,117 @@
+{
+ "slug": "are-my-old-coins-worth-anything",
+ "guide": "src/content/guides/are-my-old-coins-worth-anything.md",
+ "title": "Are my old coins worth anything?",
+ "round": 1,
+ "points": [
+  {
+   "point": "Coin date",
+   "query": "old US coin date closeup",
+   "anchor": "Check the date first. It's the quickest way to sort a jar.",
+   "tried": [
+    "old US coin date closeup"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Lynn_Malerba%27s_signature_on_a_5%24_bill.jpg/1280px-Lynn_Malerba%27s_signature_on_a_5%24_bill.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/4/4b/Jefferson_Two_Dollar_Bill_Closeup.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/6/66/1921_alabama_centennial_2x2_closeup.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/7/7f/Del_Monte_note.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Coin edge",
+   "query": "silver coin edge reeded",
+   "anchor": "look at the edge of a dime or quarter",
+   "tried": [
+    "silver coin edge reeded"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Utrecht_Province_2_Stuiver_1785._Reeded_edge._vz%2B_-_MA-Shops.jpg/1280px-Utrecht_Province_2_Stuiver_1785._Reeded_edge._vz%2B_-_MA-Shops.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/2/2c/Great_Central_Fair_-_Philadelphia_American_Civil_War_token_coin_%28June_1864%29_Charlelibb1_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/5/5f/Coin_of_Fath-Ali_Shah_Qajar%2C_minted_in_Isfahan%2C_dated_1829-1830.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/b/bb/Great_Central_Fair_-_Philadelphia_American_Civil_War_token_coin_%28June_1864%29_Charlelibb1_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Mint mark letter",
+   "query": "US coin mint mark letter",
+   "anchor": "The mint mark is a small letter (such as D, S, O or CC)",
+   "tried": [
+    "US coin mint mark letter"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/8676/16339306676_96d381b649_b.jpg",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/1945_Oct_22_Ho_Chi_Minh_letter_to_US_Chairman_Foreign_Affairs_Association_p1.jpg/1280px-1945_Oct_22_Ho_Chi_Minh_letter_to_US_Chairman_Foreign_Affairs_Association_p1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/A._Loudon_Snowden%2C_Coiner%2C_signature_on_letter_from_the_United_States_Mint_Chief_Coiner%27s_Department%2C_Philadelphia%2C_Pennsylvania_on_4_January_1875_%28cropped%29.jpg/1280px-A._Loudon_Snowden%2C_Coiner%2C_signature_on_letter_from_the_United_States_Mint_Chief_Coiner%27s_Department%2C_Philadelphia%2C_Pennsylvania_on_4_January_1875_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/b/bf/A._Loudon_Snowden%2C_Coiner%2C_signature_on_letter_from_the_United_States_Mint_Chief_Coiner%27s_Department%2C_Philadelphia%2C_Pennsylvania_on_4_January_1875_%28page_4_crop%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Condition and wear",
+   "query": "worn silver coin surface detail",
+   "anchor": "Sharp details, original surface and little wear",
+   "tried": [
+    "worn silver coin surface detail"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Medieval_Coin%2C_Silver_Long_Cross_Penny_of_Edward_I_%28FindID_759848%29.jpg/1280px-Medieval_Coin%2C_Silver_Long_Cross_Penny_of_Edward_I_%28FindID_759848%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Context_103_Spit_3._2_silver_coins_cleaned_for_ID_October_2017%2C_one_worn%2C_one_with_crisp_detail._X2_jugate_male_and_female%2C_r._possibly_Nero_and_Agrippina_Junior%2C_his_mother._Rv_elephants_pulling_car_%28FindID_863568-634340%29.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Iron_Age_Coin%2C_Silver_Unit_%28FindID_561740%29.jpg/1280px-Iron_Age_Coin%2C_Silver_Unit_%28FindID_561740%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/0/0a/Iron_Age_coin%2C_Silver_unit_of_Tasciovanus_%28FindID_119533%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Mint errors",
+   "query": "doubled die coin error",
+   "anchor": "Doubled dies, off-centre strikes and other mint errors",
+   "tried": [
+    "doubled die coin error"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/83/Great_Britain_dateless_double_Obverse_Mule_Halfpenny_Edward_VII_1902_to_1910%2C_Error_Coin._Obverse.jpg/1280px-Great_Britain_dateless_double_Obverse_Mule_Halfpenny_Edward_VII_1902_to_1910%2C_Error_Coin._Obverse.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/1955_doubled_die_Lincoln_cent.jpg/1280px-1955_doubled_die_Lincoln_cent.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Doubled_die1955_Lincoln_cent.jpg/1280px-Doubled_die1955_Lincoln_cent.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/3/3a/Doubled_Die_Reverse_on_1958_Chile_1_Peso_coin.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Grading slab",
+   "query": "PCGS NGC graded coin slab",
+   "anchor": "graded and sealed by PCGS or NGC",
+   "tried": [
+    "PCGS NGC graded coin slab"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Original mint packaging",
+   "query": "US mint proof set packaging",
+   "anchor": "Don't remove coins from original mint or proof packaging.",
+   "tried": [
+    "US mint proof set packaging"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/The_Smart_Set_%28Volume_53%2C_Number_2%29.djvu/page1-1280px-The_Smart_Set_%28Volume_53%2C_Number_2%29.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/0/05/A_1969_United_States_Mint_Proof_Set.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Holder or slab",
+   "query": "coin in plastic holder slab",
+   "anchor": "anything in a holder, slab or mint packaging",
+   "tried": [
+    "coin in plastic holder slab"
+   ],
+   "seen": [],
+   "dry": 1
+  }
+ ],
+ "complete": false
+}

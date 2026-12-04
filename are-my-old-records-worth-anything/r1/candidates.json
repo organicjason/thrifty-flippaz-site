@@ -1,0 +1,219 @@
+{
+ "slug": "are-my-old-records-worth-anything",
+ "guide": "src/content/guides/are-my-old-records-worth-anything.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "Record label design and logo",
+   "query": "vinyl record center label",
+   "anchor": "Its design and logo changed over the years, and collectors use them to date a pressing",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Dunkla_recordings_vinyl_center_label.png",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Dunkla_recordings_vinyl_center_label.png/1280px-Dunkla_recordings_vinyl_center_label.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "DNLBRC",
+     "title": "Dunkla recordings vinyl center label.png",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Everlasting_Love_by_The_Love_Affair_(UK_single_side_A).png",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/8/8f/Everlasting_Love_by_The_Love_Affair_%28UK_single_side_A%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "CBS Records",
+     "title": "Everlasting Love by The Love Affair (UK single side A).png",
+     "code": "1B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Everlasting_Love_by_The_Love_Affair_(UK_single_side_A).tif",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/Everlasting_Love_by_The_Love_Affair_%28UK_single_side_A%29.tif/lossless-page1-500px-Everlasting_Love_by_The_Love_Affair_%28UK_single_side_A%29.tif.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "CBS Records",
+     "title": "Everlasting Love by The Love Affair (UK single side A).tif",
+     "code": "1C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:The_Beatles_-_First_Pressings_-_She_Loves_You_(1963-08-23._Parlophone_R5055._SideB._I%E2%80%99ll_Get_You),_I_Want_To_Hold_Your_Hand_(1963-11-29._Parlophone_R5084._SideB._This_Boy)_-_(taken_on_2018-11-24_by_H._Michael_Karshis).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/The_Beatles_-_First_Pressings_-_She_Loves_You_%281963-08-23._Parlophone_R5055._SideB._I%E2%80%99ll_Get_You%29%2C_I_Want_To_Hold_Your_Hand_%281963-11-29._Parlophone_R5084._SideB._This_Boy%29_-_%28taken_on_2018-11-24_by_H._Michael_Karshis%29.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "creator": "H. Michael Karshis from San Antonio, USA",
+     "title": "The Beatles - First Pressings - She Loves You (1963-08-23. Parlophone R5055. SideB. I\u2019ll Get You), I Want To Hold Your Hand (1963-11-29. Parlophone R5084. SideB. This Boy) - (taken on 2018-11-24 by H. Michael Karshis).jpg",
+     "code": "1D"
+    }
+   ]
+  },
+  {
+   "point": "Matrix number in run-out area",
+   "query": "vinyl record run-out groove matrix",
+   "anchor": "scratched or stamped into the run-out area between the last track and the label",
+   "candidates": []
+  },
+  {
+   "point": "Cover printer credits and catalogue number",
+   "query": "vintage record sleeve back cover",
+   "anchor": "Printer credits, catalogue number, and whether it says \"reissue\" anywhere",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Judge_v089_n2285_(1925-08-15.Leslie-Judge)_(Darwin-IA).djvu",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Judge_v089_n2285_%281925-08-15.Leslie-Judge%29_%28Darwin-IA%29.djvu/page1-960px-Judge_v089_n2285_%281925-08-15.Leslie-Judge%29_%28Darwin-IA%29.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "",
+     "title": "Judge v089 n2285 (1925-08-15.Leslie-Judge) (Darwin-IA).djvu",
+     "code": "2A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:The_Black_Cat_v16no05_(1911-02).djvu",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/The_Black_Cat_v16no05_%281911-02%29.djvu/page1-500px-The_Black_Cat_v16no05_%281911-02%29.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "many authors",
+     "title": "The Black Cat v16no05 (1911-02).djvu",
+     "code": "2B"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/88133570@N00/8388468852",
+     "image": "https://live.staticflickr.com/8323/8388468852_9603b0d0ca_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Marc Wathieu",
+     "title": "FRVR28 : Android 80 : Suburban Robot",
+     "code": "2C"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/11076844@N00/3586254522",
+     "image": "https://live.staticflickr.com/2457/3586254522_7720680e97_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Piano Piano!",
+     "title": "Victor Borge - Borge's Back",
+     "code": "2D"
+    }
+   ]
+  },
+  {
+   "point": "Reissue wording on cover",
+   "query": "record album cover reissue",
+   "anchor": "whether it says \"reissue\" anywhere",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:45-33_alternative_cover.png",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/45-33_alternative_cover.png/1280px-45-33_alternative_cover.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "LCD Soundsystem",
+     "title": "45-33 alternative cover.png",
+     "code": "3A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:ACDC_Back_in_Black_Album_Cover_1980s_US_CD_reissue.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/9/9b/ACDC_Back_in_Black_Album_Cover_1980s_US_CD_reissue.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Atlantic Records\n\nThe original uploader was Helltopay27 at English Wikipedia.",
+     "title": "ACDC Back in Black Album Cover 1980s US CD reissue.jpg",
+     "code": "3B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Ellington-Black-Brown-Beige-78.png",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/6/66/Ellington-Black-Brown-Beige-78.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Victor Records, 1944",
+     "title": "Ellington-Black-Brown-Beige-78.png",
+     "code": "3C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:L.L._Cool_J_-_Bigger_and_Deffer_(BAD)_(Inside_Booklet-Album)_(US-1995).jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/1/1b/L.L._Cool_J_-_Bigger_and_Deffer_%28BAD%29_%28Inside_Booklet-Album%29_%28US-1995%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Def Jam RecordingsEric Haze (Cover Design)",
+     "title": "L.L. Cool J - Bigger and Deffer (BAD) (Inside Booklet-Album) (US-1995).jpg",
+     "code": "3D"
+    }
+   ]
+  },
+  {
+   "point": "Inserts, posters and lyric sheets",
+   "query": "vinyl record inserts poster lyric sheet",
+   "anchor": "Records with their extras: inserts, posters, lyric sheets, stickers, obi strips",
+   "candidates": []
+  },
+  {
+   "point": "Obi strips on Japanese pressings",
+   "query": "Japanese vinyl obi strip",
+   "anchor": "obi strips on Japanese pressings",
+   "candidates": []
+  },
+  {
+   "point": "Scratches, scuffs and warping",
+   "query": "scratched warped vinyl record",
+   "anchor": "Scratches you can feel with a fingernail",
+   "candidates": []
+  },
+  {
+   "point": "Cover wear and damage",
+   "query": "worn record cover ring wear",
+   "anchor": "Cover wear: ring wear, split seams, writing, water damage",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Early-Medieval_Sword-Ring_(FindID_198734).jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/6/61/Early-Medieval_Sword-Ring_%28FindID_198734%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Isle of Wight Council, Frank Basford, 2007-10-30 16:25:58",
+     "title": "Early-Medieval Sword-Ring (FindID 198734).jpg",
+     "code": "4A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Early_Medieval_silver-gilt_sword_ring_(FindID_564979).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Early_Medieval_silver-gilt_sword_ring_%28FindID_564979%29.jpg/1280px-Early_Medieval_silver-gilt_sword_ring_%28FindID_564979%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Isle of Wight Council, Lucy Ellis, 2013-06-25 14:15:07",
+     "title": "Early Medieval silver-gilt sword ring (FindID 564979).jpg",
+     "code": "4B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Finger_ring_(FindID_63357).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c3/Finger_ring_%28FindID_63357%29.jpg/1280px-Finger_ring_%28FindID_63357%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Derby Museums Trust, Rachel Atherton, 2004-06-01 15:44:19",
+     "title": "Finger ring (FindID 63357).jpg",
+     "code": "4C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Finger_ring_(FindID_63357-26724).jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Finger_ring_%28FindID_63357-26724%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Derby Museums Trust, Rachel Atherton, 2004-06-01 15:44:19",
+     "title": "Finger ring (FindID 63357-26724).jpg",
+     "code": "4D"
+    }
+   ]
+  }
+ ]
+}
