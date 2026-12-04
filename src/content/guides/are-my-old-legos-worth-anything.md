@@ -10,6 +10,8 @@ order: 89
 
 Every LEGO set has a set number. It's printed on the box and on the front of the instruction booklet. If you still have either, you're most of the way there.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/are-my-old-legos-worth-anything/r1-3D.webp" alt="Two LEGO Ninjago set boxes stacked" width="768" height="1024" loading="lazy" /><figcaption>Two LEGO Ninjago boxes. The set number is printed small under the age range in the top-left corner of each box.<span class="tf-idfig__credit">Photo: <a href="https://www.flickr.com/photos/38451115@N04/6654890623" rel="noopener" target="_blank">pasukaru76</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener" target="_blank">CC0</a>, via flickr</span></figcaption></figure>
+
 If you only have loose bricks, look for:
 
 * **Minifigures.** Their printing and accessories often point straight to a theme and set.

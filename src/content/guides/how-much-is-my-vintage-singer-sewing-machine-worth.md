@@ -10,6 +10,8 @@ order: 101
 
 Singer stamped a serial number on its machines, and the numbers were issued in series identified by letter prefixes (such as AA, AE, EE or JE); some series have no letter prefix at all. The International Sewing Machine Collectors' Society (ISMACS) publishes a free Singer serial number database organised by those prefixes. Singer itself has pulled much of its own dating information from its website, so ISMACS is the usual place collectors check.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/how-much-is-my-vintage-singer-sewing-machine-worth/r1-1B.webp" alt="Stamped serial number plate on a black Singer machine bed" width="1200" height="812" loading="lazy" /><figcaption>The serial number stamped on a plate in the bed of a Singer Model 27: a letter followed by digits.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Singer_Model_27_1910_06.jpg" rel="noopener" target="_blank">Cephas</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 Two things to know when you look yours up:
 
 * **The date is when the batch of numbers was assigned**, not the day your machine was finished. Machines were typically assembled in the weeks after, so treat the year as reliable and the exact date as approximate.
@@ -31,6 +33,10 @@ The serial dates the machine but doesn't always tell you the model. The model nu
 * **Decals and finish.** Crisp gold decals and shiny black paint add appeal. Worn, flaking decals lower it.
 * **Completeness.** The original case, bobbin case, bobbins, attachments, manual and pedal.
 * **Cabinets and treadles.** Ornate treadle bases and cabinets have decorative buyers, but they're heavy and sell locally.
+
+<figure class="tf-idfig"><img src="/assets/guide-photos/how-much-is-my-vintage-singer-sewing-machine-worth/r1-3B.webp" alt="Singer treadle sewing machine cabinet with iron base" width="1024" height="782" loading="lazy" /><figcaption>A Singer treadle base with cast-iron legs and foot plate under a wooden cabinet.<span class="tf-idfig__credit">Photo: <a href="https://www.flickr.com/photos/7365168@N03/3113257030" rel="noopener" target="_blank">Hammer51012</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="license noopener" target="_blank">CC BY-SA 2.0</a>, via flickr</span></figcaption></figure>
+
+<figure class="tf-idfig"><img src="/assets/guide-photos/how-much-is-my-vintage-singer-sewing-machine-worth/r1-1C.webp" alt="Black Singer sewing machine arm with gold decals" width="1200" height="800" loading="lazy" /><figcaption>Gold decals and the SINGER name on the black arm of a Singer Model 27.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Singer_Model_27_1910_07.jpg" rel="noopener" target="_blank">Cephas</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
 
 ## What lowers the value?
 
