@@ -12,6 +12,7 @@ import { availableProducts, compStats, money, shortTitle, type Product } from '.
 import { SITE, caption, altText, hashtags } from './social';
 import cal from '../data/sales-calendar.json';
 import cfg from '../data/social-posts.json';
+import recent from '../data/recent-sales.json';
 import { readFileSync } from 'node:fs';
 
 export const RESTRICTED = /cannabis|marijuana|weed|\b420\b|mushroom|shroom|psychedel|third.eye|nude|naked|topless|bong|pot leaf|hemp/i;
@@ -25,7 +26,7 @@ const day = (iso: string) => { const d = new Date(iso + 'T12:00:00Z'); return `$
 const card = (id: string) => `${SITE}/assets/tf/posts/${id}.jpg`;
 
 export type QueueItem = {
-  id: string; kind: 'item' | 'sales' | 'comps' | 'guide';
+  id: string; kind: 'item' | 'sales' | 'comps' | 'guide' | 'sold';
   image_url: string; images: string[]; caption: string; alt_text: string;
   price: number | null; category: string; ebay_id?: string | null; card_url?: string;
   reel?: unknown; card?: Record<string, unknown>;
@@ -96,6 +97,34 @@ function compsPost(p: Product): QueueItem | null {
   };
 }
 
+type RecentSale = { title: string; price?: number; date: string; where?: string; image?: string | null; slug?: string; story?: string; paid?: number; paidNote?: string };
+
+/** Just-sold feed posts (Jay 2026-12-04: "turn that into some content"): every sale in recent-sales.json
+ *  with a `story` (written by scripts/record_update.py from Jay's update), from the last 14 days. */
+function soldPosts(): QueueItem[] {
+  const cutoff = new Date(Date.now() - 14 * 86400000).toISOString().slice(0, 10);
+  return ((recent as { sales: RecentSale[] }).sales || [])
+    .filter((x) => x.story && x.image && x.slug && x.date >= cutoff)
+    .map((x) => {
+      const id = `sold-${x.slug}`;
+      const price = x.price != null ? money(x.price) : null;
+      return {
+        id, kind: 'sold' as const, price: x.price ?? null, category: 'sold',
+        image_url: card(id), images: [card(id)],
+        alt_text: `Just sold: ${x.title}`,
+        caption: [
+          `Just sold: ${x.title}${price ? ` (${price}${x.where ? `, ${x.where}` : ''})` : ''}`, '',
+          x.story!, '',
+          'Got something like this sitting around? Text a photo for a free offer: 707-560-3071',
+          'More finds: thriftyflippaz.com/shop (link in bio)', '',
+          `#justsold #thriftflip ${PLACE}`,
+        ].join('\n').slice(0, 2200),
+        card: { title: x.title, image: x.image, price, date: x.date, where: x.where ?? null, story: x.story,
+          paid: x.paid != null ? money(x.paid) : (x.paidNote ?? null) },
+      };
+    });
+}
+
 async function guidePosts(): Promise<QueueItem[]> {
   const all = await getCollection('guides');
   return cfg.guides.flatMap((slug) => {
@@ -161,11 +190,11 @@ function compsFor(items: Product[]) {
     .filter((x): x is QueueItem => !!x);
 }
 
-/** Content posts only (sales, sold prices, guides): what /post-card/ renders. */
+/** Content posts only (sales, just sold, sold prices, guides): what /post-card/ renders. */
 export async function contentPosts(): Promise<QueueItem[]> {
   const items = (await availableProducts()).filter((p) => p.data.image && !isRestricted(p));
   const s = salesPost();
-  return [...(s ? [s] : []), ...compsFor(items), ...(await guidePosts())];
+  return [...(s ? [s] : []), ...soldPosts(), ...compsFor(items), ...(await guidePosts())];
 }
 
 /** Fair rotation through categories (one of each kind in turn, shop order kept within each), so the feed
@@ -185,6 +214,8 @@ export async function postQueue(): Promise<QueueItem[]> {
   const products = (await availableProducts()).filter((p) => p.data.image && !isRestricted(p));
   const content = await contentPosts();
   const sales = content.filter((c) => c.kind === 'sales');
+  // just-sold posts go out next, while the news is fresh (the poster skips any already posted)
+  const justSold = content.filter((c) => c.kind === 'sold');
   const comps = content.filter((c) => c.kind === 'comps');
   const guides = content.filter((c) => c.kind === 'guide');
   // the sold-prices card replaces that item's regular post
@@ -195,5 +226,5 @@ export async function postQueue(): Promise<QueueItem[]> {
   // "first" (src/data/social-posts.json): new finds post next, right after the sales post
   const first = ((cfg as { first?: string[] }).first ?? []).map((id) => all.find((q) => q.id === id && !wasPosted(q.id))).filter((q): q is QueueItem => !!q);
   const rest = all.filter((q) => !first.includes(q));
-  return [...sales, ...first, ...rest.filter((q) => wasPosted(q.id)), ...mixCategories(rest.filter((q) => !wasPosted(q.id)))];
+  return [...sales, ...justSold.filter((q) => !wasPosted(q.id)), ...first, ...rest.filter((q) => wasPosted(q.id)), ...mixCategories(rest.filter((q) => !wasPosted(q.id)))];
 }

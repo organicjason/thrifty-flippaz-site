@@ -1,0 +1,21 @@
+{
+  "costs": [
+    {
+      "slugs": [
+        "fats-domino-blue-monday-sketch",
+        "fats-domino-piano-self-portrait-sketch"
+      ],
+      "paid": 200,
+      "note": "Part of an estate haul: $200 for an entire bin of autographed items (Jay: 'made a ton of money on it')",
+      "date": "2026-12-04"
+    },
+    {
+      "slugs": [
+        "collectible-sewing-thimbles-lot"
+      ],
+      "paid": null,
+      "note": "Came in a mixed lot with a bunch of other stuff, for pennies",
+      "date": "2026-12-04"
+    }
+  ]
+}

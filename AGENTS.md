@@ -145,31 +145,35 @@ m.me/thewaytogetaholdofme, thriftyflippaz@gmail.com.
 
 A scheduled agent runs this every night. Anyone can run it by hand too.
 
-1. **Read the queue.** Open issues labelled `recurring` and `queue`
+1. **Read the queue.** Open issues labelled `update`, `recurring` and `queue`
    (repo organicjason/thrifty-flippaz-site).
-2. **Recurring duties first**, if due today (Pacific time) and not already
+2. **Sales updates before anything else:** open issues labelled `update` (and anything Jay said
+   in chat about sales, offers or costs). Write `data/sales/updates/<date>.json` from his words
+   only, run `scripts/record_update.py`, ship it in a PR, reply on the issue with what went live and
+   the "Only Jay can do" list, close it. Offers are never sold until Jay says sold.
+3. **Recurring duties next**, if due today (Pacific time) and not already
    done this cycle. The issue title says the day. Do each fully.
-3. **Then work the queue for the whole session** (Jay, 2026-11-30: one change a
+4. **Then work the queue for the whole session** (Jay, 2026-11-30: one change a
    night is not acceptable). Oldest first, skip `needs-jay`, and keep taking the next
    item until the session runs out. Several small site changes can share one PR.
    Finish each item end to end, or ship a real slice and move to the next.
    **Blocked is not done:** when a page won't open, search for it and open the search
    result; when a source is down, use another; when one item truly stalls, go to the
    next. Never end a run with work left in the queue and an hour unspent.
-4. **Every site change:** PR into `production/cloudflare` → wait for
+5. **Every site change:** PR into `production/cloudflare` → wait for
    "Site check" → screenshots at 1280px and 390px look right → merge →
    deploy passes → `hosting-revision.txt` on www shows the merge → sync `main`
    (merge commit, no force).
-5. **Report on the issue** you worked: what changed, the live link, and what's
+6. **Report on the issue** you worked: what changed, the live link, and what's
    next. Close it when done (recurring issues stay open).
-6. **Blocked on something only Jay can do** (a login, a key, a payment, a
+7. **Blocked on something only Jay can do** (a login, a key, a payment, a
    judgement call)? Open or update one issue labelled `needs-jay` with: what it
    unlocks, the shortest phone path, the exact button, and how to tell it
    worked. Then move on to the next item. Never wait.
-7. **Docs and notes ride in the run's last PR**, not in PRs of their own.
-8. **End with a short summary comment on issue #5**: date, what went live,
+8. **Docs and notes ride in the run's last PR**, not in PRs of their own.
+9. **End with a short summary comment on issue #5**: date, what went live,
    what's blocked.
-9. **Guide ID photos (every night, Jay 2026-12-02: every guide rich with identification
+10. **Guide ID photos (every night, Jay 2026-12-02: every guide rich with identification
    photos).** On branch `guide-images-data`, open each `<slug>/r<N>/sheet.jpg` that has no
    `picks.json` yet. For every numbered candidate decide: **correct** (it clearly shows the
    point the guide describes), **wrong** (worth showing because image search returns it and it
