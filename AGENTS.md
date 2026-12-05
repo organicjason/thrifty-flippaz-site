@@ -185,6 +185,15 @@ A scheduled agent runs this every night. Anyone can run it by hand too.
 11. **Guide depth (Jay 2026-12-05).** Rebuild 2 guides a night to the standard in `docs/ANSWER-PAGES.md`
    ("Guide depth standard"), most Search Console impressions first. Ships in the night's PR.
 
+12. **Daily BOLO hits list (Jay 2026-12-05: "use sources like that to make daily bolo hits lists as guides").**
+   `python3 scripts/new_bolo.py` makes `src/content/guides/bolo-hits-<date>.md` (category BOLO; the guides
+   index features the newest). Ideas come from public reseller BOLO lists and roundups (Vendoo, Money Talks
+   News "If You Find This Thrift Shopping, Buy It", sold-data roundups); credit the list that flagged each item.
+   **An item goes on only with a dated sold result that was opened and linked** (HiBid `hibid.com/lot/<n>`,
+   MaxSold, auction houses; eBay /itm/ pages and reddit don't open from the cloud). Include a "didn't make the
+   cut" item when the data says a flagged brand sells low. No item repeats within 30 days. Aim for 5; ship
+   what's verified. Rides in the night's PR.
+
 Scripts before AI: if a duty can be done by a script in `.github/workflows/`
 or `scripts/`, write the script once and let it run, instead of redoing it by
 hand each time.
