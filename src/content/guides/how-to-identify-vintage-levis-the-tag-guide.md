@@ -28,6 +28,10 @@ Work down this list on any old pair. No single marker prices a pair; together th
 | **Model number** | 501, 505, 517 and others on the patch/labels | **501** = button-fly straight leg, the most collected. **505** = zip-fly straight leg. **517** = bootcut. |
 | **Button stamps** | Numbers/letters stamped on the back of the top button | The stamp identifies the **factory** that made the pair — a cross-check collectors use to confirm era and origin. |
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/how-to-identify-vintage-levis-the-tag-guide/r1-1C.webp" alt="Levi&#x27;s 501 back pocket with a red tab reading Levi&#x27;s with a small e" width="1200" height="900" loading="lazy" /><figcaption>A small e red tab: Levi&#x27;s with a lowercase e, used from 1971 onward.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Levi%27s_501_%27small_e%27_Red_Tab_(2025-12-29).jpg" rel="noopener" target="_blank">Olgierd Rudak</a>, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" rel="license noopener" target="_blank">CC0</a>, via Wikimedia Commons</span></figcaption></figure>
+
+<figure class="tf-idfig"><img src="/assets/guide-photos/how-to-identify-vintage-levis-the-tag-guide/r1-1B.webp" alt="Levi&#x27;s 501 back pocket with a red tab reading LEVI&#x27;S in capitals" width="1200" height="900" loading="lazy" /><figcaption>A Big E red tab: LEVI&#x27;S in all capitals, the pre-1971 lettering.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Levi%27s_501_%27big_E%27_Red_Tab_(2025-12-30).jpg" rel="noopener" target="_blank">Olgierd Rudak</a>, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" rel="license noopener" target="_blank">CC0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 Photograph each marker you find — tab, hem, outseam, patch, labels, button stamp. Those six photos are the whole identification, and they're exactly what the quick check at the bottom of this page runs on.
 
 From The Vault — Past Finds
