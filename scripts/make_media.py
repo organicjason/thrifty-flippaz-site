@@ -80,6 +80,19 @@ def bar(im, title, line2, banner=None):
     return im
 
 
+def fit_frame(img_bytes):
+    """Whole photo, nothing cut off: the photo fitted inside 1080x1920, centred on a blurred,
+    darkened fill made from the same photo (Jay 2026-12-05: crops cut items and text off)."""
+    im = ImageOps.exif_transpose(Image.open(io.BytesIO(img_bytes))).convert("RGB")
+    bg = ImageOps.fit(im, (W, H), Image.LANCZOS).filter(ImageFilter.GaussianBlur(40))
+    bg = Image.blend(bg, Image.new("RGB", (W, H), (0, 0, 0)), 0.45)
+    fg = im.copy(); fg.thumbnail((W, H), Image.LANCZOS)
+    if fg.width < W and fg.height < H:          # small photo: scale up to fill the width
+        r = min(W / fg.width, H / fg.height); fg = im.resize((round(im.width * r), round(im.height * r)), Image.LANCZOS)
+    bg.paste(fg, ((W - fg.width) // 2, (H - fg.height) // 2))
+    return bg
+
+
 def smart_crop(img_bytes):
     import smartcrop
     im = ImageOps.exif_transpose(Image.open(io.BytesIO(img_bytes))).convert("RGB")
@@ -155,7 +168,7 @@ def remotion_reel(item, path):
     photos = []
     for i, u in enumerate((item.get("images") or [])[:7]):
         try:
-            smart_crop(get(u, raw=True)).save(f"{job}/p{i}.jpg", quality=88); photos.append(f"job/p{i}.jpg")
+            fit_frame(get(u, raw=True)).save(f"{job}/p{i}.jpg", quality=88); photos.append(f"job/p{i}.jpg")
         except Exception:
             continue
     if len(photos) < 3:
@@ -191,7 +204,7 @@ def remotion_reel(item, path):
 def sold_video(sale, path):
     job = os.path.join(REELS, "public", "job"); shutil.rmtree(job, ignore_errors=True); os.makedirs(job)
     try:
-        smart_crop(get(sale["image"], raw=True)).save(f"{job}/sold.jpg", quality=88)
+        fit_frame(get(sale["image"], raw=True)).save(f"{job}/sold.jpg", quality=88)
     except Exception:
         return False
     track, data = music() if MUSIC else (None, None)
