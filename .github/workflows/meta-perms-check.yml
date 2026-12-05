@@ -13,6 +13,6 @@ jobs:
           T: ${{ secrets.METATOKEN2 }}
         run: |
           TOK="$(printf '%s' "$T" | tr -d '[:space:]')"
-          curl -s "https://graph.facebook.com/v21.0/me/permissions?access_token=$TOK" | jq -r '.data[]? | "\(.permission) \(.status)"; .error.message // empty'
+          curl -s "https://graph.facebook.com/v21.0/me/permissions?access_token=$TOK" | jq -r '(.data[]? | "\(.permission) \(.status)"), (.error.message // empty)'
           echo "--- pages"
           curl -s "https://graph.facebook.com/v21.0/me/accounts?fields=name,id,tasks&access_token=$TOK" | jq -r '.data[]? | "\(.name) \(.id) \(.tasks|join(","))"'
