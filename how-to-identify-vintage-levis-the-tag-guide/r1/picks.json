@@ -1,0 +1,18 @@
+{
+  "figures": [
+    {
+      "code": "1B",
+      "verdict": "correct",
+      "caption": "A Big E red tab: LEVI'S in all capitals, the pre-1971 lettering.",
+      "alt": "Levi's 501 back pocket with a red tab reading LEVI'S in capitals",
+      "anchor": "“LEVI'S” in all capitals vs “Levi's” with a small e"
+    },
+    {
+      "code": "1C",
+      "verdict": "correct",
+      "caption": "A small e red tab: Levi's with a lowercase e, used from 1971 onward.",
+      "alt": "Levi's 501 back pocket with a red tab reading Levi's with a small e",
+      "anchor": "“LEVI'S” in all capitals vs “Levi's” with a small e"
+    }
+  ]
+}

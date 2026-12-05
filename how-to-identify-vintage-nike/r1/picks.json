@@ -1,0 +1,11 @@
+{
+  "figures": [
+    {
+      "code": "1D",
+      "verdict": "correct",
+      "caption": "Nike sneakers worn by Big Boi of Outkast: the swoosh alone on the side panel, with no NIKE wordmark beside it.",
+      "alt": "Pair of red, white, yellow and blue Nike sneakers seen from the side",
+      "anchor": "Swoosh shape; swoosh alone vs swoosh with the NIKE wordmark"
+    }
+  ]
+}

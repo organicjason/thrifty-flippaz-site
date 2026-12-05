@@ -1,0 +1,18 @@
+{
+  "figures": [
+    {
+      "code": "2A",
+      "verdict": "correct",
+      "caption": "Canon Canonet QL17: the ring around the front element reads CANON LENS 40mm 1:1.7, the lens's focal length and maximum aperture.",
+      "alt": "Canon Canonet QL17 front, with the lens ring circled",
+      "anchor": "The ring around the front element: maker, lens name, focal length"
+    },
+    {
+      "code": "3D",
+      "verdict": "correct",
+      "caption": "A Rolleicord: a twin-lens camera for 120 medium-format film, with the viewing lens above the taking lens.",
+      "alt": "Front of a Rolleicord twin-lens reflex camera",
+      "anchor": "35mm vs medium format (120 film"
+    }
+  ]
+}
