@@ -9,6 +9,7 @@
 // State lives in KV (binding STATE): "posted" (same shape as data/ig/posted.json), "meta".
 // Secrets: IG_TOKEN (Meta token, set by the deploy job from GitHub's METATOKEN2). Never logged.
 // Read-only endpoint: /posted.json (used by the nightly stats job and the GitHub publisher).
+// Also answers questions in comments on our own posts (replies(), below); status under meta.replies in /status.
 
 const FB = "https://graph.facebook.com/v21.0";
 const UA = { "User-Agent": "Mozilla/5.0 (compatible; tf-ig-poster/1.0; +https://www.thriftyflippaz.com)" };
@@ -341,6 +342,101 @@ async function run(env, force = false) {
   }
 }
 
+// ---- Comment replies (Jay 2026-12-05: "automated follow system", no follow/like bots) ----
+// Answers questions under our own Instagram + Facebook Page posts, from the item's own feed data only
+// (price + link + phone). Never likes, follows or DMs anyone. Human pace: one pass every 20 min,
+// 7 AM–11 PM PT, max 3 replies a pass and 20 a day, comments 5 min–3 days old, 30–120 s between replies.
+// Turns itself on only when the token has the comment permissions (checked every 6 h).
+const REPLY_PERMS = { ig: ["instagram_manage_comments"], fb: ["pages_manage_engagement", "pages_read_user_content"] };
+const ASKS = /\?|\$|\b(price|how much|cost|available|avail|still|size|measure|measurements|ship|shipping|sold|buy|interested|want it|dm|pm|info|offer|trade|hold|pick ?up|local|where)\b/i;
+const SHOP = "https://thriftyflippaz.com/shop/";
+
+function money(p) {
+  const n = Number(p);
+  return Number.isFinite(n) && n > 0 ? `$${n % 1 ? n.toFixed(2) : n}` : null;
+}
+
+async function replyText(env, qid, user) {
+  const at = user ? `@${user} ` : "";
+  const q = qid ? await call(`${env.SITE}/feeds/ig/${qid}.json`) : {};
+  const price = q && q.kind === "item" ? money(q.price) : null;
+  if (price) return `${at}Thanks for asking! It's ${price}. Photos, size and details: ${SHOP}${q.id}/ or text 707-560-3071.`;
+  return `${at}Thanks! Text 707-560-3071 or message us anytime. What's for sale right now: ${SHOP}`;
+}
+
+async function replies(env) {
+  const now = Math.floor(Date.now() / 1000);
+  const { hour } = pacific(now);
+  if (hour < START_HOUR || hour >= END_HOUR) return ["replies: outside hours"];
+  const meta = JSON.parse((await env.STATE.get("meta")) || "{}");
+  const r = meta.replies || {};
+  if (r.at && now - r.at < 20 * 60) return ["replies: checked recently"];
+  const tok = env.IG_TOKEN;
+  let perms = r.perms;
+  if (!perms || now - (r.perms_at || 0) > 6 * 3600) {
+    const pj = await call(`${FB}/me/permissions?access_token=${tok}`);
+    perms = (pj.data || []).filter((x) => x.status === "granted").map((x) => x.permission);
+    r.perms_at = now;
+  }
+  const igOn = REPLY_PERMS.ig.every((x) => perms.includes(x));
+  const fbOn = REPLY_PERMS.fb.every((x) => perms.includes(x));
+  const day = new Date((now - 8 * 3600) * 1000).toISOString().slice(0, 10);
+  if (r.day !== day) { r.day = day; r.today = 0; }
+  const log = [];
+  const save = async () => {
+    const m = JSON.parse((await env.STATE.get("meta")) || "{}");
+    await env.STATE.put("meta", JSON.stringify({ ...m, replies: { ...r, perms, at: now, ig_on: igOn, fb_on: fbOn,
+      missing: [...REPLY_PERMS.ig, ...REPLY_PERMS.fb].filter((x) => !perms.includes(x)), last: log } }));
+  };
+  if (!igOn && !fbOn) { log.push("off: token lacks comment permissions"); await save(); return log; }
+
+  const replied = new Set(JSON.parse((await env.STATE.get("replied")) || "[]"));
+  const posted = JSON.parse((await env.STATE.get("posted")) || "{}");
+  const byIg = {}, byFb = {};
+  for (const [id, rec] of Object.entries(posted)) {
+    if (rec.media_id) byIg[rec.media_id] = id;
+    if (rec.fb_id) { byFb[rec.fb_id] = id; byFb[String(rec.fb_id).split("_").pop()] = id; }
+  }
+  const acc = await call(`${FB}/me/accounts?fields=access_token,instagram_business_account{id,username}&access_token=${tok}`);
+  const page = (acc.data || []).find((a) => a.instagram_business_account);
+  if (!page) { log.push("can't see the Page"); await save(); return log; }
+  const me = page.instagram_business_account.username;
+  const fresh = (iso) => { const t = Date.parse(iso) / 1000; return now - t > 300 && now - t < 3 * 86400; };
+  const todo = [];   // {where, id, text}
+  if (igOn) {
+    const m = await call(`${FB}/${page.instagram_business_account.id}/media?fields=id,comments.limit(25){id,text,username,timestamp,replies{username}}&limit=12&access_token=${tok}`);
+    for (const post of m.data || []) for (const c of (post.comments && post.comments.data) || []) {
+      if (replied.has(c.id) || c.username === me || !fresh(c.timestamp) || /https?:\/\//i.test(c.text || "") || !ASKS.test(c.text || "")) continue;
+      if (((c.replies && c.replies.data) || []).some((x) => x.username === me)) { replied.add(c.id); continue; }
+      todo.push({ where: "ig", id: c.id, qid: byIg[post.id], user: c.username });
+    }
+  }
+  if (fbOn) {
+    const f = await call(`${FB}/${page.id}/feed?fields=id,comments.limit(25){id,message,from,created_time,comments.limit(10){from}}&limit=12&access_token=${page.access_token}`);
+    for (const post of f.data || []) for (const c of (post.comments && post.comments.data) || []) {
+      if (replied.has(c.id) || (c.from && c.from.id === page.id) || !fresh(c.created_time) || /https?:\/\//i.test(c.message || "") || !ASKS.test(c.message || "")) continue;
+      if (((c.comments && c.comments.data) || []).some((x) => x.from && x.from.id === page.id)) { replied.add(c.id); continue; }
+      todo.push({ where: "fb", id: c.id, qid: byFb[post.id] || byFb[post.id.split("_").pop()] });
+    }
+  }
+  let n = 0;
+  for (const t of todo) {
+    if (n >= 3 || r.today >= 20) break;
+    if (n) await sleep(rand(30, 120) * 1000);
+    const text = await replyText(env, t.qid, t.where === "ig" ? t.user : null);
+    const res = t.where === "ig"
+      ? await call(`${FB}/${t.id}/replies`, { message: text, access_token: tok })
+      : await call(`${FB}/${t.id}/comments`, { message: text, access_token: page.access_token });
+    replied.add(t.id);   // one attempt per comment, success or not
+    if (res.id) { n++; r.today++; log.push(`${t.where} reply`); }
+    else { log.push(`${t.where} error ${JSON.stringify(res.error || {}).slice(0, 120)}`); if (res.error && [4, 17, 32, 613].includes(res.error.code)) break; }
+  }
+  await env.STATE.put("replied", JSON.stringify([...replied].slice(-1000)));
+  if (!todo.length) log.push("nothing to answer");
+  await save();
+  return log;
+}
+
 const AUTO_VIDEO = false; // Jay 2026-11-30: no automatic Reels or video Stories; he posts videos himself with in-app music
 const PAUSED = false; // Jay 2026-12-03: resume after the duplicate fix, with a test post
 
@@ -350,8 +446,9 @@ export default {
   async scheduled(event, env, ctx) {
     // PAUSED = true stops every post (feed posts and Stories).
     if (PAUSED) { console.log("paused"); return; }
+    const rl = await replies(env).catch((e) => [`replies error: ${String(e).slice(0, 200)}`]);
     const log = await run(env);
-    console.log(log.join(" | "));
+    console.log([...rl, ...log].join(" | "));
   },
   async fetch(req, env) {
     const url = new URL(req.url);
