@@ -156,13 +156,28 @@ def main():
 
     # Winners to repost: still for sale, first posted 30+ days ago, top quarter by views.
     live = set(feed)
+    winners = []
     if rows:
         cut = sorted(x["views"] for x in rows)[int(len(rows) * 0.75)]
         winners = [x["id"] for x in sorted(rows, key=lambda x: -x["views"])
                    if x["views"] >= cut and x["id"] in live and now - (x["at"] or now) >= 30 * 86400
                    and now - (posted[x["id"]].get("at_last_repost") or 0) >= 30 * 86400][:20]
-        json.dump(winners, open("data/ig/reposts.json", "w"))
-        out += ["", f"## Queued to repost ({len(winners)})", ""] + [f"- {w}" for w in winners]
+    if len(rows) < 15:
+        # No usable stats (Instagram insights blocked, or too few posts yet): repost the best items
+        # still for sale instead ($25+, 3+ photos, first posted 14+ days ago, not reposted in 14 days),
+        # priciest first. Jay 2026-12-05: the good items posted once and never came back.
+        def pr(q):
+            try:
+                return float(q.get("price") or 0)
+            except (TypeError, ValueError):
+                return 0.0
+        winners = [k for k, q in sorted(feed.items(), key=lambda kv: -pr(kv[1]))
+                   if q.get("kind", "item") == "item" and pr(q) >= 25 and len(q.get("images") or []) >= 3
+                   and k in posted and posted[k].get("media_id")
+                   and now - (posted[k].get("at") or now) >= 14 * 86400
+                   and now - (posted[k].get("at_last_repost") or 0) >= 14 * 86400][:20]
+    json.dump(winners, open("data/ig/reposts.json", "w"))
+    out += ["", f"## Queued to repost ({len(winners)})", ""] + [f"- {w}" for w in winners]
 
     text = "\n".join(out) + "\n"
     open(REPORT, "w").write(text)

@@ -209,6 +209,29 @@ function mixCategories<T extends { category: string }>(list: T[]): T[] {
   return out;
 }
 
+/**
+ * Quality tiers (Jay 2026-12-05: the feed had filled with $7 tokens, stickers and text cards).
+ * A: $25+ with 3+ photos (or its sold-prices card). B: 3+ photos or $15+. C: everything else
+ * (1-photo low-price items, guide cards). C posts at most once per LOW_EVERY posts.
+ */
+const LOW_EVERY = 6;
+const tier = (q: QueueItem): 'A' | 'B' | 'C' => {
+  if (q.kind === 'guide') return 'C';
+  const photos = (q.images || []).length, price = Number(q.price || 0);
+  if (q.kind === 'comps' || (price >= 25 && photos >= 3)) return 'A';
+  return photos >= 3 || price >= 15 ? 'B' : 'C';
+};
+function byQuality(list: QueueItem[]): QueueItem[] {
+  const good = [...mixCategories(list.filter((q) => tier(q) === 'A')), ...mixCategories(list.filter((q) => tier(q) === 'B'))];
+  const low = mixCategories(list.filter((q) => tier(q) === 'C'));
+  const out: QueueItem[] = [];
+  while (good.length || low.length) {
+    out.push(...good.splice(0, LOW_EVERY - 1));
+    if (low.length) out.push(low.shift()!);
+  }
+  return out;
+}
+
 /** The full queue in posting order. */
 export async function postQueue(): Promise<QueueItem[]> {
   const products = (await availableProducts()).filter((p) => p.data.image && !isRestricted(p));
@@ -222,9 +245,10 @@ export async function postQueue(): Promise<QueueItem[]> {
   const replaced = new Set(comps.map((c) => c.id.replace(/^sold-prices-/, '')));
   const all = products.filter((p) => !replaced.has(p.data.slug)).map(itemPost).concat(comps, guides);
   // the week's sales post first, then already-published posts (the poster skips them), then the rest
-  // in a fair rotation: clothes, antiques, coins, stickers, sold prices, guide, repeat
+  // best first (byQuality): $25+ multi-photo items in a category rotation, then the rest, with
+  // low-value posts (1-photo cheap items, guide cards) at most 1 in LOW_EVERY
   // "first" (src/data/social-posts.json): new finds post next, right after the sales post
   const first = ((cfg as { first?: string[] }).first ?? []).map((id) => all.find((q) => q.id === id && !wasPosted(q.id))).filter((q): q is QueueItem => !!q);
   const rest = all.filter((q) => !first.includes(q));
-  return [...sales, ...justSold.filter((q) => !wasPosted(q.id)), ...first, ...rest.filter((q) => wasPosted(q.id)), ...mixCategories(rest.filter((q) => !wasPosted(q.id)))];
+  return [...sales, ...justSold.filter((q) => !wasPosted(q.id)), ...first, ...rest.filter((q) => wasPosted(q.id)), ...byQuality(rest.filter((q) => !wasPosted(q.id)))];
 }

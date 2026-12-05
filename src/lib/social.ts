@@ -65,20 +65,39 @@ export function measurements(p: Product): string {
   return parts.length ? `Measurements (flat): ${parts.join(' · ')}` : '';
 }
 
+/** Condition worth saying: drops "Not specified", "Used", "Previously used" and similar non-information. */
+export function conditionLine(c?: string): string {
+  const t = (c || '').trim();
+  if (!t || /not specified|unknown|not stated|^(used|pre-?owned|previously used)\.?$/i.test(t)) return '';
+  return t.replace(/\s+[—–-]\s+/g, ', ').replace(/^pre-?owned, /i, '');
+}
+
+/**
+ * Instagram + Facebook caption (Jay 2026-12-05: the old one read like an eBay listing, with filler
+ * lines like "Condition: Not specified" and "Undated · Unbranded"). Shape, after his own Nov posts:
+ * hook line (the item's `hook`, written for people, else its short name) / the write-up / the details
+ * that matter (size or variant, condition, measurements) / price + where / link / tags.
+ * Only facts from the listing; nothing is made up.
+ */
 export function caption(p: Product): string {
   const d = p.data;
-  const facts = [d.maker, d.era, d.keyMarks].filter((x) => x && !/unknown|not stated/i.test(x)).join(' · ');
+  const [name, ...rest] = d.title.split(' — ');
+  const variant = rest.join(' — ');
+  const cond = conditionLine(d.condition);
+  const condText = !cond ? '' : /condition|\bnew\b|\bnos\b|with tags/i.test(cond) ? cond
+    : /^(excellent|very good|good|fair|mint|near mint|like new)\b/i.test(cond) ? `${cond} condition` : `Condition: ${cond}`;
+  const details = [variant, variant.toLowerCase().includes(cond.toLowerCase()) ? '' : condText]
+    .filter(Boolean).join(' · ');
   const lines = [
-    `${d.title} — for sale in Santa Cruz, CA — ${money(d.price)}`,
+    (d as { hook?: string }).hook || name,
     '',
     lede(p),
     '',
-    d.condition ? `Condition: ${d.condition}` : '',
+    details,
     measurements(p),
-    facts,
     '',
+    `${money(d.price)} · 📍 Santa Cruz pickup, or we ship anywhere in the US`,
     `Shop it: thriftyflippaz.com/shop/${d.slug} (link in bio)`,
-    'Local pickup in Santa Cruz · ships anywhere in the US',
     '',
     hashtags(p).join(' '),
   ];
