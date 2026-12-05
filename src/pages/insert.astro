@@ -1,0 +1,54 @@
+---
+/**
+ * Package insert: four thank-you cards per letter sheet (each 4.25 x 5.5 in), with QR codes to
+ * Instagram and the Facebook Page. Print at 100% ("Actual size"), cut on the dotted lines, one per order.
+ * Not linked anywhere and noindex (kept out of the sitemap in astro.config.mjs).
+ * QR images: scripts/make_follow_qr.py. Same kit as the site (tf.css colours and type).
+ */
+import '../styles/tf.css';
+const cards = [0, 1, 2, 3];
+---
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <title>Package insert | Thrifty Flippaz</title>
+  <style>
+    @page { size: letter; margin: 0; }
+    body { margin: 0; background: var(--tf-paper); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; }
+    .how { max-width: 8.5in; margin: 21px auto; padding: 0 16px; color: var(--tf-green); font-size: 15px; line-height: 1.5; }
+    .sheet { width: 8.5in; height: 11in; margin: 0 auto 34px; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; background: var(--tf-cream); }
+    .ins { box-sizing: border-box; padding: 0.3in; border: 1px dashed rgba(11,61,36,.35); display: flex; flex-direction: column; align-items: center; text-align: center; color: var(--tf-green); }
+    .logo { width: 1.9in; height: auto; }
+    .thanks { font-weight: 800; font-size: 19px; letter-spacing: -0.02em; margin: 8px 0 3px; }
+    .sub { font-size: 12.5px; line-height: 1.4; margin: 0 0 13px; }
+    .sub b { color: var(--tf-rust); }
+    .qrs { display: flex; gap: 0.25in; }
+    .qr { display: flex; flex-direction: column; align-items: center; }
+    .qr img { width: 1.25in; height: 1.25in; display: block; }
+    .qr span { font-family: var(--font-mono, monospace); font-weight: 700; font-size: 10px; letter-spacing: .12em; text-transform: uppercase; margin-top: 5px; }
+    .foot { margin-top: auto; font-size: 11.5px; line-height: 1.45; border-top: 3px solid var(--tf-gold); padding-top: 8px; width: 100%; }
+    .foot b { font-weight: 800; }
+    @media print { body { background: none; } .how { display: none; } .sheet { margin: 0; } }
+    @media screen and (max-width: 860px) { .sheet { transform: scale(calc((100vw - 16px) / 8.5in)); transform-origin: top left; margin: 0 8px calc((100vw - 16px) * 11 / 8.5 - 11in); } }
+  </style>
+</head>
+<body>
+  <p class="how"><b>Package insert.</b> Print this page at 100% ("Actual size") on plain or card stock, cut on the dotted lines, and drop one card in each order.</p>
+  <div class="sheet">
+    {cards.map(() => (
+      <div class="ins">
+        <img class="logo" src="/assets/tf/logo-float-shadow.webp" alt="Thrifty Flippaz" />
+        <p class="thanks">Thanks for your order!</p>
+        <p class="sub">New finds go up <b>every day</b>.<br />Scan to follow and see them first.</p>
+        <div class="qrs">
+          <div class="qr"><img src="/assets/tf/qr-instagram.svg" alt="QR code for Instagram @thriftyflippaz" /><span>Instagram</span></div>
+          <div class="qr"><img src="/assets/tf/qr-facebook.svg" alt="QR code for the Thrifty Flippaz Facebook Page" /><span>Facebook</span></div>
+        </div>
+        <p class="foot"><b>@thriftyflippaz</b> · thriftyflippaz.com<br />Got something old? Text a photo: <b>707-560-3071</b></p>
+      </div>
+    ))}
+  </div>
+</body>
+</html>
