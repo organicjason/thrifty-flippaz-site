@@ -4,6 +4,7 @@ slug: "how-to-sell-vintage-jackets-in-santa-cruz"
 category: "Selling"
 snippet: "Identify the jacket by its labels, zippers, and construction first, then price it from recent sold listings for the same jacket in the same size range. A used Schott Perfecto typically sells for $200–$450 on eBay; a vintage Levi's trucker for $75–$250 (early “Big E” examples go far higher); a USA-made vintage Carhartt Detroit for $60–$180. Locally, the same jackets get priced for a rack and bought at a fraction of it. Denim deep-dive: [the Levi's tag guide](/guides/how-to-identify-vintage-levis-the-tag-guide) is the full Levi's tag guide."
 order: 5
+shop: ["jacket", "windbreaker"]
 ---
 Jackets are the strongest single category in vintage clothing — leather, denim, military, and workwear all have national buyers searching by brand, era, and size. They're also the easiest to misprice: the difference between a $40 jacket and a $400 jacket is usually a label, a zipper, and ten minutes of checking.
 

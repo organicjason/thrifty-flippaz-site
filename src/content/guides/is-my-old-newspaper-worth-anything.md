@@ -5,6 +5,9 @@ category: "Identification"
 snippet: "Most saved old newspapers are worth little, because people kept the same big-event issues in huge numbers and many famous issues are reprints. Value comes from genuine age, a rare or important original, and good condition. The American Antiquarian Society notes the Ulster County Gazette reporting Washington's death has been reprinted over sixty times, with only two originals known."
 jumpPills: false
 order: 109
+seoTitle: "Is My Old Newspaper Worth Anything? Spotting Reprints"
+seoDescription: "Most saved newspapers are worth little: people kept the same big-event issues and many famous ones are reprints. Age, rarity and condition decide value."
+shop: ["newspaper"]
 ---
 ## Why are most old newspapers not valuable?
 

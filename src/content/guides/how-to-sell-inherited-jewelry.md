@@ -5,6 +5,7 @@ category: "Selling"
 snippet: "To sell inherited jewelry, sort it first: solid gold and silver, signed designer or antique pieces, real gemstones, and costume jewelry. Each sells differently. Signed and antique pieces are worth more as jewelry than as metal, so don't sell them by weight. Check every piece for karat and maker stamps before taking anything to a gold buyer."
 jumpPills: false
 order: 114
+shop: ["necklace"]
 ---
 ## How do I sort an inherited jewelry box?
 

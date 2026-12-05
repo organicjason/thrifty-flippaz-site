@@ -5,6 +5,7 @@ category: "Selling"
 snippet: "Sell sports collectibles by type: cards go to card shops or online card buyers, authenticated autographs and game-used items to sports auction houses, and everything else (bobbleheads, pennants, programs, team giveaways) to fans of that team through online or local listings. Authentication and condition drive the price; an unauthenticated signature or a faded pennant sells for far less."
 jumpPills: false
 order: 106
+shop: ["49ers", "giants", "expos", "redskins", "sports patches"]
 ---
 ## What kinds of sports collectibles have buyers?
 

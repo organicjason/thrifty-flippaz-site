@@ -4,6 +4,8 @@ slug: "how-to-identify-vintage-pokemon-cards"
 category: "Identification"
 snippet: "Identify a card by reading five things: the copyright line — ©1999–2003 Wizards of the Coast marks the vintage era; the set and number — the card's number out of the set total (e.g., 4/102) and any set symbol; the first-edition stamp — a small “Edition 1” circle on early sets, which multiplies value; the artwork frame — “shadowless” Base Set cards lack the drop shadow behind the art box and are scarcer than the standard printing; and the rarity symbol and holo pattern — star for rare, and holographic finish in several era-specific patterns. Then condition — centering, edges, corners, surface — decides what that identified card is worth."
 order: 26
+seoTitle: "How to Identify Vintage Pokémon Cards: 5 Things to Check"
+shop: ["pokémon"]
 ---
 [the Pokémon-cards guide](/guides/how-to-sell-pokemon-cards-in-santa-cruz) covers selling a Pokémon collection; this is its identification companion — how to tell, card by card, what you actually have. The difference between a base card and its first-edition, shadowless twin is invisible to anyone who doesn't know where to look, and it's worth more than the rest of the binder combined.
 

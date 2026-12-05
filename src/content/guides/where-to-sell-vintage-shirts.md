@@ -5,6 +5,7 @@ category: "Selling"
 snippet: "Sell vintage shirts online, where buyers search by print, brand and era, or through a consignment seller who lists them for you. Graphic tees, band and tour shirts, Hawaiian rayons, western pearl-snaps and wool flannels are what collectors look for. A local buy-sell-trade counter suits newer shirts. Vintage pieces sell better to collectors."
 jumpPills: false
 order: 63
+shop: ["single stitch", "ringer", "rugby"]
 ---
 ## Which kinds of vintage shirts sell?
 
