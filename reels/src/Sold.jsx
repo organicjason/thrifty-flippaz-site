@@ -11,11 +11,11 @@ const src = (s) => (s && /^https?:/.test(s) ? s : staticFile(s));
 
 const A = 54, B = 72, C = 54;                       // photo+stamp, packing scene, end card (frames)
 export const soldDuration = () => A + B + C;
-const SAFE_TOP = 230, SAFE_BOTTOM = 440;
+const SAFE_TOP = 300, SAFE_BOTTOM = 440;   // inside Instagram's UI and the feed's 4:5 crop (see Reel.jsx)
 
 const StampScene = ({ photo, title }) => {
   const f = useCurrentFrame(); const { fps } = useVideoConfig();
-  const zoom = interpolate(f, [0, A], [1.18, 1.0], { easing: Easing.out(Easing.cubic) });
+  const zoom = interpolate(f, [0, A], [1.06, 1.0], { easing: Easing.out(Easing.cubic) });   // photo is a full fitted frame
   const hit = spring({ frame: f - 10, fps, config: { damping: 8, stiffness: 260 } });
   const shake = f > 10 && f < 22 ? Math.sin(f * 2.3) * (22 - f) * 1.6 : 0;
   return (
@@ -25,7 +25,7 @@ const StampScene = ({ photo, title }) => {
       </AbsoluteFill>
       <AbsoluteFill style={{ background: 'linear-gradient(180deg, rgba(0,0,0,.55), rgba(0,0,0,0) 35%, rgba(0,0,0,0) 60%, rgba(0,0,0,.55))' }} />
       <AbsoluteFill style={{ padding: `${SAFE_TOP}px 64px`, justifyContent: 'flex-start' }}>
-        <div style={{ fontFamily: 'Jakarta', fontWeight: 800, fontSize: title.length > 40 ? 64 : 78, color: '#fff', lineHeight: 1.05,
+        <div style={{ fontFamily: 'Jakarta', fontWeight: 800, fontSize: title.length > 60 ? 56 : title.length > 40 ? 64 : 78, color: '#fff', lineHeight: 1.05, overflowWrap: 'anywhere',
           textShadow: '0 6px 28px rgba(0,0,0,.6)' }}>{title}</div>
       </AbsoluteFill>
       <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center' }}>
