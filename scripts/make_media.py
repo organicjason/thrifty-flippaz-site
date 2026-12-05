@@ -10,7 +10,7 @@
   manifest.json    {"reels": {id: url}, "sold": [{slug, title, date, url}]}
 
 Stateless: each night it renders the current picks again, so the Pages project only holds media
-for items that are still for sale.
+for items that are still for sale. Only real data is drawn:
 title and price from the site feed, sale facts from /feeds/sold.json.
 """
 import html, datetime, io, json, os, random, re, shutil, subprocess, sys, urllib.parse, urllib.request
