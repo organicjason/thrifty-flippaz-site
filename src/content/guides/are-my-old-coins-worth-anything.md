@@ -28,6 +28,8 @@ Collector value, which depends on:
 * **Errors and varieties.** Doubled dies, off-centre strikes and other mint errors interest specialists.
 * **Grading.** Valuable coins are often graded and sealed by PCGS or NGC, which collectors trust.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/are-my-old-coins-worth-anything/r1-5A.webp" alt="1955 Lincoln cent with doubled date and lettering" width="1190" height="1200" loading="lazy" /><figcaption>A 1955 doubled die Lincoln cent: the date and lettering appear twice, slightly offset.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:1955_doubled_die_Lincoln_cent.jpg" rel="noopener" target="_blank">Lost Dutchman Rare Coins for image, Victor David Brenner for coin</a>, Public domain, via Wikimedia Commons</span></figcaption></figure>
+
 ## What should I never do to old coins?
 
 **Don't clean them.** Polishing, scrubbing, dipping or even wiping removes the original surface, and collectors can tell straight away. A cleaned coin sells for much less than the same coin left alone.
@@ -37,6 +39,8 @@ Also:
 * Hold coins by the edges.
 * Don't remove coins from original mint or proof packaging.
 * Keep rolls, sets and albums together as you found them.
+
+<figure class="tf-idfig"><img src="/assets/guide-photos/are-my-old-coins-worth-anything/r1-6A.webp" alt="1969 US Mint proof set in its plastic case" width="1200" height="1179" loading="lazy" /><figcaption>A 1969 United States Mint proof set, still in its original plastic case.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:A_1969_United_States_Mint_Proof_Set.jpg" rel="noopener" target="_blank">Billjones94</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
 
 ## How do I sort a coin collection?
 

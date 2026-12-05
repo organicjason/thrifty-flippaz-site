@@ -34,6 +34,8 @@ Look at:
 2. **The matrix number** scratched or stamped into the run-out area between the last track and the label.
 3. **The cover.** Printer credits, catalogue number, and whether it says "reissue" anywhere.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/are-my-old-records-worth-anything/r1-1B.webp" alt="Orange CBS record label for Everlasting Love by The Love Affair" width="591" height="589" loading="lazy" /><figcaption>A CBS single label with the CBS logo at the top. Label designs and logos like this one are what collectors use to date a pressing.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Everlasting_Love_by_The_Love_Affair_(UK_single_side_A).png" rel="noopener" target="_blank">CBS Records</a>, Public domain, via Wikimedia Commons</span></figcaption></figure>
+
 Then match those details on Discogs, where each release lists its pressings and variants. The [vinyl identification guide](/guides/how-to-identify-vintage-vinyl-records/) explains how to read labels and run-out codes.
 
 ## How much does condition matter?

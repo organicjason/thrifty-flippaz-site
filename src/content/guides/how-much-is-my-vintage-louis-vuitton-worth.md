@@ -43,6 +43,8 @@ The coated canvas is tough; the parts around it wear out first. Buyers look clos
 
 What adds: the original lock and keys, dust bag, box and receipt, and a bag that holds its shape.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/how-much-is-my-vintage-louis-vuitton-worth/r1-1A.webp" alt="Brown Louis Vuitton box and tan dust bag" width="1024" height="768" loading="lazy" /><figcaption>A Louis Vuitton box with a printed tan dust bag beside it.<span class="tf-idfig__credit">Photo: <a href="https://www.flickr.com/photos/8599338@N04/3907638302" rel="noopener" target="_blank">achimh</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="license noopener" target="_blank">CC BY-SA 2.0</a>, via flickr</span></figcaption></figure>
+
 ## How do I check what it actually sells for?
 
 1. Search the model, size and canvas on eBay and filter to **sold** listings.
