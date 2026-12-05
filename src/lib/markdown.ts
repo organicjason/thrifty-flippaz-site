@@ -56,6 +56,19 @@ export function renderGuideBody(md: string): {
     return `<figure class="sold-comp-table"><figcaption>Sold Prices — Not Asking Prices</figcaption><table>${inner}</table></figure>`;
   });
 
+  // Wide tables scroll sideways inside their own box on phones instead of widening the page.
+  main = main.replace(/<table>/g, '<div class="guide-table"><table>').replace(/<\/table>/g, '</table></div>');
+
+  // Short label lines written above a heading ("The local angle", "Real numbers") render as a small
+  // section label, not a stray paragraph; one left dangling at the very end is dropped.
+  main = main
+    .replace(/<p>([^<.?!:]{1,40})<\/p>\s*(<h2 )/g, '<p class="tf-eyebrow guide-kicker">$1</p>\n$2')
+    .replace(/<p>([^<.?!:]{1,40})<\/p>\s*$/, '');
+  // Callout boxes: a blockquote that opens with **Worth knowing:** / **Tip:** or **Red flag:**.
+  main = main
+    .replace(/<blockquote>(\s*<p><strong>(?:Worth knowing|Tip)\b)/g, '<blockquote class="tf-callout">$1')
+    .replace(/<blockquote>(\s*<p><strong>Red flag\b)/g, '<blockquote class="tf-callout tf-callout--flag">$1');
+
   let faq = '';
   if (faqMd) {
     // Split the FAQ section on ### question headings.
@@ -79,7 +92,7 @@ export function renderGuideBody(md: string): {
 
   // H2 sections of the rendered body, for jump-to pills.
   const sections = [...main.matchAll(/<h2 id="([^"]+)">([\s\S]*?)<\/h2>/g)].map(
-    (m) => ({ id: m[1], text: m[2].replace(/<[^>]+>/g, '').trim() }),
+    (m) => ({ id: m[1], text: m[2].replace(/<[^>]+>/g, '').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&').trim() }),
   );
 
   return { main, faq, sections };

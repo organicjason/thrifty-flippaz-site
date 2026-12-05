@@ -39,6 +39,10 @@ const shopItems = shopWords.length
   ? (await availableProducts()).filter((p) => shopWords.some((w) => p.data.title.toLowerCase().includes(w))).slice(0, 4)
   : [];
 
+// "In this guide": every section, plus the FAQ, when there are 4+ (replaces the jump pills then).
+const toc = [...sections, ...(faq ? [{ id: 'faq', text: 'Questions people ask next' }] : [])];
+const readMin = Math.max(1, Math.round((guide.body ?? '').split(/\s+/).filter(Boolean).length / 220));
+
 // Jump pills point at headings that actually exist on this page.
 // Only pills with a real target are rendered.
 const pick = (re: RegExp) => sections.find((s) => re.test(s.text));
@@ -82,7 +86,7 @@ const ld = {
   <div class="wrap-narrow">
     <p><a href="/guides">← All Guides</a> · {guide.data.category}</p>
     <h1>{guide.data.title}</h1>
-    <p class="meta">By Thrifty Flippaz, vintage and antique buyers in Santa Cruz, CA</p>
+    <p class="meta">By Thrifty Flippaz, vintage and antique buyers in Santa Cruz, CA · {readMin} min read</p>
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
 
     <div class="snippet-box">
@@ -94,7 +98,12 @@ const ld = {
       <img src={guide.data.image} alt={guide.data.title} class="guide-hero" loading="lazy" />
     ) : null}
 
-    {guide.data.jumpPills !== false && jumpLinks.length > 0 ? (
+    {toc.length >= 4 ? (
+      <nav class="guide-toc" aria-label="In this guide">
+        <p class="tf-eyebrow">In this guide</p>
+        <ol>{toc.map((s) => <li><a href={`#${s.id}`}>{s.text}</a></li>)}</ol>
+      </nav>
+    ) : guide.data.jumpPills !== false && jumpLinks.length > 0 ? (
       <nav class="jump-pills" aria-label="Jump to section">
         {jumpLinks.map((l) => (
           <a href={l.href}>{l.label}</a>

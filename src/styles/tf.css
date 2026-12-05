@@ -538,6 +538,19 @@ main > .wrap a:not([class]), main > .wrap-narrow a:not([class]) { color: var(--t
 #vault-grid .pf-figure img { object-position: top; }
 
 /* Guide identification photos (scripts/guide_images, 2026-12-02): licensed photo + caption + credit. */
+.guide-body .guide-table { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+.guide-body .guide-table table { min-width: 100%; }
+.guide-toc { margin: 34px 0; padding: 21px 26px; background: var(--tf-paper); border-radius: 13px; border-left: 5px solid var(--tf-gold); }
+.guide-toc ol { margin: 8px 0 0; padding-left: 21px; }
+.guide-toc li { margin: 5px 0; line-height: 1.4; }
+.guide-toc a { color: var(--tf-green); font-weight: 700; text-decoration: none; }
+.guide-toc a:hover { text-decoration: underline; }
+.guide-body .guide-kicker { margin: 55px 0 -13px; }
+.guide-body .tf-callout { margin: 21px 0; padding: 16px 21px; background: var(--tf-paper); border-left: 5px solid var(--tf-gold); border-radius: 0 13px 13px 0; color: var(--tf-green); }
+.guide-body .tf-callout p { margin: 0 0 8px; }
+.guide-body .tf-callout p:last-child { margin-bottom: 0; }
+.guide-body .tf-callout--flag { border-left-color: var(--tf-rust); }
+.guide-body .tf-callout--flag strong:first-child { color: var(--tf-rust); }
 .guide-body .tf-idfig { margin: 21px 0 34px; padding: 0; background: var(--tf-paper, #F6EBCD); border-radius: 13px; overflow: hidden; border-bottom: 5px solid var(--tf-gold); max-width: 610px; }
 .guide-body .tf-idfig img { display: block; width: 100%; height: auto; max-height: 610px; object-fit: contain; background: #fff; }
 .guide-body .tf-idfig figcaption { padding: 13px 16px 16px; font-size: 15px; line-height: 1.5; color: var(--tf-green); }

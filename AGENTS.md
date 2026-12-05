@@ -182,6 +182,9 @@ A scheduled agent runs this every night. Anyone can run it by hand too.
    The 2:33 AM job inserts them on a `guide-photos/<date>` branch; open/merge that PR under §2/§4.
    Licenses are filtered to CC0 / public domain / CC BY / CC BY-SA; never add any other image.
 
+11. **Guide depth (Jay 2026-12-05).** Rebuild 2 guides a night to the standard in `docs/ANSWER-PAGES.md`
+   ("Guide depth standard"), most Search Console impressions first. Ships in the night's PR.
+
 Scripts before AI: if a duty can be done by a script in `.github/workflows/`
 or `scripts/`, write the script once and let it run, instead of redoing it by
 hand each time.

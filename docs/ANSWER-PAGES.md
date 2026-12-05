@@ -49,3 +49,20 @@ Escape any double quote inside title/snippet as “ ” or use single curly quot
 
 ## Your report back (short)
 List: file written | question number(s) covered | any facts you couldn't verify and left out | merged duplicates.
+
+
+## Guide depth standard (Jay 2026-12-05: "my guides should be this helpful")
+
+Model: https://luxedetect.com/blog/authenticate-oakley-sunglasses-guide. Ours: `/guides/how-to-identify-vintage-levis-the-tag-guide/` (rebuilt 2026-12-05). An identification guide has:
+
+1. **Checks ranked by how much each tells you**, in one table: rank · check · older/real · later/fake · what it proves alone.
+2. **One section per main check** with its own "older vs later" (or "real vs fake") table, and photos from the guide-photo pipeline (`picks.json`; "wrong" picks show what misleads).
+3. **Callouts**: a blockquote starting `**Worth knowing:**` (gold box) or `**Red flag:**` (rust box). Use for the one trap per check.
+4. **What doesn't prove it on its own** (packaging, tags, "Made in USA", wear).
+5. **A numbered checklist with a decision rule** ("three or more older answers that agree, and no modern tag…").
+6. **When to get a second opinion**, with the exact photos to take.
+7. **FAQ** under `## Questions … next` (renders as accordions), **Sources** with the URLs actually opened, Related links.
+8. No filler: no in-body contact blocks (the template adds the offer), no "awaiting filing", no empty Vault blocks, no unverified facts.
+
+The template adds the "In this guide" contents (4+ sections), the read time, the section labels and phone-scrolling tables.
+**Nightly:** rebuild 2 guides a night to this standard, the ones with the most Search Console impressions first (Windsor.ai `searchconsole`, page field), facts only from the guide's existing sources or ones opened that night.
