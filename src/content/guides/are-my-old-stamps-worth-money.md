@@ -21,6 +21,12 @@ That doesn't mean a collection is worthless. The American Philatelic Society not
 * **Specialised collections** of one country or topic, built carefully over years.
 * **Errors and varieties**: missing colours, inverted designs, missing perforations. Most claimed errors turn out to be ordinary, so get them checked.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/are-my-old-stamps-worth-money/r1-3B.webp" alt="Pair of orange Jamaica stamps with upside-down frames" width="524" height="376" loading="lazy" /><figcaption>An inverted-frame error on a 1922 Jamaica corner pair: the frame and lettering are upside down around the upright centre picture.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Jamaica_1922_inverted-frame_error_corner_pair.jpg" rel="noopener" target="_blank">British Government.</a>, Public domain, via Wikimedia Commons</span></figcaption></figure>
+
+<figure class="tf-idfig"><img src="/assets/guide-photos/are-my-old-stamps-worth-money/r1-2B.webp" alt="Old envelope with stamps, postmarks and handwritten address" width="1100" height="872" loading="lazy" /><figcaption>A 1912 Aurora expedition cover addressed to New Zealand, with several stamps and postmarks.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Aurora_cover_Tasmania_and_Victoria_Land_1912.jpg" rel="noopener" target="_blank">British Government</a>, Public domain, via Wikimedia Commons</span></figcaption></figure>
+
+<figure class="tf-idfig"><img src="/assets/guide-photos/are-my-old-stamps-worth-money/r1-1C.webp" alt="Green and brown Basutoland stamp with perforated edges" width="477" height="394" loading="lazy" /><figcaption>A stamp with its design sitting evenly inside the perforated edges.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Basutoland_1961_5_Cent_Surcharged_Stamp_Herd_Boy_With_Lesiba_GB-BA_63a.jpg" rel="noopener" target="_blank">De La Rue &amp; Co. Ltd. | Government Printer, Pretoria (O)</a>, Public domain, via Wikimedia Commons</span></figcaption></figure>
+
 ## What lowers a stamp's value?
 
 * Thin spots, tears and creases.

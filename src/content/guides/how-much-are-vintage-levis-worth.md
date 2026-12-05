@@ -15,6 +15,10 @@ Probably something, and possibly a lot. It depends on which group they fall into
 * **Pre-1971 Big E Levi's**, with no care tag, are what serious collectors hunt. Levi Strauss & Co. dates the Big E to before 1971 and says care tags were added in the 1970s.
 * **Jeans and jackets with no tab** may be very early (Levi's had no red tab before 1936), or a later pair with the tab cut off. Someone needs to look at the other details.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/how-much-are-vintage-levis-worth/r1-1C.webp" alt="Red Levi&#x27;s tab with a lower-case e on a back pocket" width="1200" height="900" loading="lazy" /><figcaption>A &quot;small e&quot; red tab on Levi&#x27;s 501s: Levi&#x27;s with a lower-case e.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Levi%27s_501_%27small_e%27_Red_Tab_(2025-12-29).jpg" rel="noopener" target="_blank">Olgierd Rudak</a>, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" rel="license noopener" target="_blank">CC0</a>, via Wikimedia Commons</span></figcaption></figure>
+
+<figure class="tf-idfig"><img src="/assets/guide-photos/how-much-are-vintage-levis-worth/r1-1B.webp" alt="Red Levi&#x27;s tab reading LEVI&#x27;S in capitals on a back pocket" width="1200" height="900" loading="lazy" /><figcaption>A &quot;big E&quot; red tab on Levi&#x27;s 501s: LEVI&#x27;S in all capital letters.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Levi%27s_501_%27big_E%27_Red_Tab_(2025-12-30).jpg" rel="noopener" target="_blank">Olgierd Rudak</a>, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" rel="license noopener" target="_blank">CC0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 Not sure which group you have? Start with [how to tell if you have vintage Levi's](/guides/how-to-tell-if-you-have-vintage-levis/).
 
 ## What decides what a vintage pair sells for?

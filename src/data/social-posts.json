@@ -2,6 +2,7 @@
   "_how": "Content posts mixed into the one Instagram + Facebook queue (src/lib/postQueue.ts, Jay 2026-12-03). Cards are rendered to JPEG on every deploy by scripts/social_cards.mjs. Add guide slugs here to feature them; sold-price cards come automatically from items with real comps; the weekend-sales post comes from src/data/sales-calendar.json. \"first\": item slugs that post next, right after the weekend-sales post (new finds).",
   "everyNth": 4,
   "guides": [
+    "are-pogs-worth-anything",
     "are-old-sports-medals-worth-anything",
     "selling-an-inherited-jewelry-box-one-lot-or-piece-by-piece",
     "how-to-identify-vintage-pyrex",
