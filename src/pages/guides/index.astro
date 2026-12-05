@@ -3,7 +3,10 @@ import PhotoPanel from "../../components/PhotoPanel.astro";
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getCollection } from 'astro:content';
 
-const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.data.order);
+const all = await getCollection('guides');
+// Daily BOLO lists (slug bolo-hits-YYYY-MM-DD): newest one featured on top, all of them newest first.
+const bolo = all.filter((g) => g.data.category === 'BOLO').sort((a, b) => b.data.slug.localeCompare(a.data.slug));
+const guides = [...bolo, ...all.filter((g) => g.data.category !== 'BOLO').sort((a, b) => a.data.order - b.data.order)];
 ---
 
 <BaseLayout title="Guides — What to Look For" current="guides">
@@ -12,6 +15,10 @@ const guides = (await getCollection('guides')).sort((a, b) => a.data.order - b.d
       Practical guides to reading labels, spotting useful details, and figuring
       out what you have. Type to filter.
     </p></PhotoPanel>
+
+    {bolo[0] && (
+      <p class="guide-bolo-latest"><span class="tf-eyebrow">Today's BOLO hits</span><br /><a href={`/guides/${bolo[0].data.slug}/`}>{bolo[0].data.title} →</a></p>
+    )}
 
     <input
       class="filter-input"

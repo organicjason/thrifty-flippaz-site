@@ -7,6 +7,7 @@ const guideCategory = z.enum([
   'Situation',
   'Product Story',
   'Quick Check',
+  'BOLO',
 ]);
 
 const guides = defineCollection({

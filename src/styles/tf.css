@@ -540,6 +540,8 @@ main > .wrap a:not([class]), main > .wrap-narrow a:not([class]) { color: var(--t
 /* Guide identification photos (scripts/guide_images, 2026-12-02): licensed photo + caption + credit. */
 .guide-body .guide-table { overflow-x: auto; -webkit-overflow-scrolling: touch; }
 .guide-body .guide-table table { min-width: 100%; }
+.guide-bolo-latest { margin: 21px 0; padding: 16px 21px; background: var(--tf-paper); border-left: 5px solid var(--tf-gold); border-radius: 0 13px 13px 0; }
+.guide-bolo-latest a { color: var(--tf-green); font-weight: 800; font-size: 19px; text-decoration: none; }
 .guide-toc { margin: 34px 0; padding: 21px 26px; background: var(--tf-paper); border-radius: 13px; border-left: 5px solid var(--tf-gold); }
 .guide-toc ol { margin: 8px 0 0; padding-left: 21px; }
 .guide-toc li { margin: 5px 0; line-height: 1.4; }
