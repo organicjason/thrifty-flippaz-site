@@ -5,6 +5,7 @@ category: "Identification"
 snippet: "Some old records are worth real money, but most are not: value depends on which album it is, which pressing you have, and the condition of the vinyl and cover. Original pressings of in-demand rock, jazz, soul, blues and punk albums in clean condition sell well. Worn copies of best-selling easy-listening, classical and soundtrack albums usually don't."
 jumpPills: false
 order: 80
+shop: ["vinyl"]
 ---
 ## Which old records tend to be worth money?
 

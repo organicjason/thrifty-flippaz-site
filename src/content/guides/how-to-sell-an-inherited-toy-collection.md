@@ -5,6 +5,7 @@ category: "Selling"
 snippet: "Sort the collection into singles and lots before you sell anything. Pieces that clear about $20 after fees — boxed or carded figures, complete sets, redline-era Hot Wheels, G1 Transformers, tin toys with maker's marks — get sold one by one on eBay, where collectors search for the exact piece. The commons get bundled into lots by line and era. Original Star Wars figures sell for $15–$80 loose and $100–$600+ still carded; redline Hot Wheels (1968–77) for $20–$250+ by model and colour. One lot price for everything is the most expensive shortcut in this category."
 image: "/assets/vintage-tin-toy-shelves.jpg"
 order: 8
+shop: ["kenner", "fisher price", "ninja turtles", "rainbow brite"]
 ---
 A toy collection is the most uneven pile there is: most of it is common, and a small share — boxed, complete, or the right line from the right years — carries most of the money. Sold as one lot to the first buyer, you get paid for the common 80% and give away the valuable 20%. This guide shows the sort that separates them.
 

@@ -4,6 +4,7 @@ slug: "what-are-old-porcelain-signs-worth"
 category: "Selling"
 snippet: "Porcelain signs sell on four things: the exact sign (brand, product, and whether it's a small pump plate or a large station sign), the date stamped along the edge, the condition of the enamel, and whether it's real porcelain at all. Texaco Fire-Chief pump plates about 18 in wide sold at auction from $183 to $1,107 in 2025. The gap was condition: a dull, browned plate with rusting holes brought $183, while plates graded 9.0 with full gloss brought $799.50 and $1,107."
 order: 34
+seoTitle: "What Are Old Porcelain Signs Worth? Real Auction Prices"
 ---
 Old porcelain signs are one of the few garage finds where the same logo can be worth $150 or more than $1,000. The sign itself doesn't change. The size, the date and above all the condition of the enamel do. This guide uses one well-recorded sign, the Texaco Fire-Chief gasoline pump plate, to show how a porcelain sign gets priced. Then it shows you what to photograph for your own.
 

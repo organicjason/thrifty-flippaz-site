@@ -4,6 +4,8 @@ slug: "how-to-identify-vintage-denim-beyond-levis-lee-wrangler-and-other-brands"
 category: "Identification"
 snippet: "For any non-Levi's pair, read: the back patch — Lee's early patches were hair-on-hide (real cowhide with the hair on) before leather and then printed versions, and patch material brackets the era; the labels and union tags — Lee and Wrangler both carried union-made labels for decades, and “Made in USA” plus a union tag is a pre-1990s signal across brands; the selvedge ID — a coloured line on the outseam (visible on the cuff) marks loom-state denim on better vintage pairs; the stitching and hardware — Wrangler's “W” back-pocket stitch and rope logo, Lee's lazy-S pocket stitch, branded rivets and buttons; and the model — Lee Riders and Storm Rider jackets, Wrangler's 13MWZ cowboy cut, are named, searched products. As with Levi's: the markers date the pair, condition and size set the bracket, sold comps set the price."
 order: 30
+seoTitle: "How to Date Vintage Lee and Wrangler Jeans (Beyond Levi's)"
+shop: ["wrangler"]
 ---
 [the Levi's tag guide](/guides/how-to-identify-vintage-levis-the-tag-guide) is the full Levi's tag guide. This is the rest of the denim drawer: Lee and Wrangler built their own collector markets with their own markers — hair-on-hide patches, union labels, selvedge lines, and stitch signatures — and workwear brands like Carhartt have joined them. The markers differ by brand; the method doesn't.
 

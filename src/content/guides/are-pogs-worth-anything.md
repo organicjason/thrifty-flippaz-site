@@ -4,6 +4,7 @@ slug: "are-pogs-worth-anything"
 category: "Selling"
 snippet: "Most pogs are worth very little: ordinary 1990s caps sell by the lot for a few dollars, and the Milkcap Mania collector site puts typical sets at around $2–$5. A lot of brass pogs and other milk caps brought $5 at auction in October 2024, and a single brass O.J. Simpson slammer brought $15 the same month."
 order: 122
+shop: ["pog"]
 ---
 Pogs came home from school by the tube in the mid-1990s, and plenty of those tubes are still in closets and garage boxes. Before you price a binder of them, know what the market does with them: it buys most pogs by the pile, and pays for a single piece only when that piece is something people search for by name.
 

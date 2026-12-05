@@ -76,7 +76,7 @@ never Jay.
 ## G. Discovery & marketing
 | | Piece | Status | Fix |
 |---|---|---|---|
-| G1 | Google / Bing / Yahoo indexing | ✅ submitted 11-29 | Wait days–weeks. |
+| G1 | Google / Bing / Yahoo indexing | 🟡 indexed, low reach | Search Console (2026-12-05): impressions began Dec 2, ~250 in 30 days, 5 clicks; sitemap 334 URLs, 0 errors. No searches for the business name yet; only 5 of 200 shop pages seen. Fixed: home title leads with name + Santa Cruz, retitled 11 page-1 guides, guides link to matching shop items. Biggest remaining levers need Jay: Google Business Profile (G2), Merchant Center free listings (G3), Facebook Page followers. |
 | G2 | **Google Business Profile** (#25) | 🔴 | Only if Jay genuinely serves customers in person in Santa Cruz County (service-area, hidden address). Phone mismatch to resolve first (see J5). |
 | G3 | **Merchant Center** free Shopping listings (#40) | 🔴 | Jay yes; feed already built. |
 | G4 | Windsor.ai reporting (#25) | 🔴 | Decide if still wanted. |

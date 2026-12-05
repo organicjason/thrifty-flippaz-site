@@ -5,6 +5,7 @@ category: "Identification"
 snippet: "Check the stamps first: karat marks like 10K, 14K or 18K, 925 or Sterling for silver, and GF or RGP for gold-filled or plated pieces. Then look for a maker's signature on the clasp or back. Collectors seek signed costume jewelry from makers like Trifari, Miriam Haskell, Eisenberg and Weiss. Condition matters: missing stones, worn plating and broken clasps lower value."
 jumpPills: false
 order: 50
+shop: ["necklace"]
 ---
 ## How to tell if your vintage jewelry is worth anything
 

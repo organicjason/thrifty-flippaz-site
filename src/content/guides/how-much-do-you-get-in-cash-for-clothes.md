@@ -5,6 +5,8 @@ category: "Selling"
 snippet: "At a buy-sell-trade store you get a share of the price the shop will put on the rack, not of what you paid. Crossroads Trading, which has a store on Pacific Ave in Santa Cruz, publishes its rate: 25–40% of its shop price in cash, or 45% in store trade. You're paid only on the pieces the buyer picks."
 jumpPills: false
 order: 55
+seoTitle: "How Much Cash Do You Get for Clothes? Crossroads Pays 25–40%"
+seoDescription: "Buy-sell-trade stores pay a share of their own shop price: Crossroads Trading publishes 25–40% in cash or 45% in store trade, on the pieces it picks."
 ---
 ## How do clothing resale stores work out what to pay?
 

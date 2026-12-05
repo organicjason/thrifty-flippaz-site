@@ -7,6 +7,8 @@ import { ClientRouter } from 'astro:transitions';
 
 interface Props {
   title: string;
+  /** Full <title> as written, without the " | Thrifty Flippaz" suffix being added. */
+  fullTitle?: string;
   description?: string;
   current?: 'shop' | 'sell' | 'archive' | 'guides' | 'home' | 'old-store-stock' | 'sales-calendar';
   /** Share image (path or URL). Defaults to the branded card. */
@@ -18,6 +20,7 @@ interface Props {
 
 const {
   title,
+  fullTitle: fullTitleProp,
   description = 'Old-school finds. Fresh flips. — Santa Cruz, CA',
   current,
   image = '/assets/tf/og-default.jpg',
@@ -27,7 +30,7 @@ const {
 const site = Astro.site ?? new URL('https://thriftyflippaz.com');
 const canonical = new URL(Astro.url.pathname, site).href;
 const shareImage = new URL(image, site).href;
-const fullTitle = `${title} | Thrifty Flippaz`;
+const fullTitle = fullTitleProp ?? `${title} | Thrifty Flippaz`;
 const ld = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
 ---
 
