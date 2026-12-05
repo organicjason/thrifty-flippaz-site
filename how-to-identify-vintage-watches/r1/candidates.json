@@ -1,0 +1,231 @@
+{
+ "slug": "how-to-identify-vintage-watches",
+ "guide": "src/content/guides/how-to-identify-vintage-watches.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "Brand & model",
+   "query": "vintage watch dial branding",
+   "anchor": "Dial branding, model names, case shape and size",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Lippincotts_Monthly_Magazine-30.djvu",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Lippincotts_Monthly_Magazine-30.djvu/page1-1280px-Lippincotts_Monthly_Magazine-30.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "",
+     "title": "Lippincotts Monthly Magazine-30.djvu",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Vintage_Microsonic_Men%27s_Electronic_Digital_Wrist_Watch,_Imprinted_La_Cloche_On_The_Dial_(The_House_Brand_For_W._Bell_%26_Company),_Red_LED_Display,_Swiss-Made_Case,_Dated_May_1976_On_The_Inside_Of_The_Watch_(25473703231).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Vintage_Microsonic_Men%27s_Electronic_Digital_Wrist_Watch%2C_Imprinted_La_Cloche_On_The_Dial_%28The_House_Brand_For_W._Bell_%26_Company%29%2C_Red_LED_Display%2C_Swiss-Made_Case%2C_Dated_May_1976_On_The_Inside_Of_The_Watch_%2825473703231%29.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "creator": "Joe Haupt from USA",
+     "title": "Vintage Microsonic Men's Electronic Digital Wrist Watch, Imprinted La Cloche On The Dial (The House Brand For W. Bell & Company), Red LED Display, Swiss-Made Case, Dated May 1976 On The Inside Of The Watch (25473703231).jpg",
+     "code": "1B"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/76491533@N00/7597498726",
+     "image": "https://live.staticflickr.com/8148/7597498726_e1913eb8d7_b.jpg",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+     "creator": "GuySie",
+     "title": "Huguenin Vintage Watch - patina on dial",
+     "code": "1C"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/76491533@N00/7597487858",
+     "image": "https://live.staticflickr.com/7270/7597487858_8fd5e604b8_b.jpg",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+     "creator": "GuySie",
+     "title": "Huguenin Vintage Watch",
+     "code": "1D"
+    }
+   ]
+  },
+  {
+   "point": "Movement markings",
+   "query": "watch movement calibre markings",
+   "anchor": "Maker and calibre markings on the mechanism",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Condor15(4).djvu",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Condor15%284%29.djvu/page1-1280px-Condor15%284%29.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Cooper Ornithological Club",
+     "title": "Condor15(4).djvu",
+     "code": "2A"
+    }
+   ]
+  },
+  {
+   "point": "Dial originality",
+   "query": "vintage watch dial patina lume",
+   "anchor": "Printing quality, lume plots, patina \u2014 and signs of refinishing",
+   "candidates": []
+  },
+  {
+   "point": "Case markings",
+   "query": "watch case reference number between lugs",
+   "anchor": "Reference numbers (often between the lugs), hallmarks and metal stamps",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Weird_Tales_Volume_36_Number_12_(1943-07).djvu",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Weird_Tales_Volume_36_Number_12_%281943-07%29.djvu/page1-1280px-Weird_Tales_Volume_36_Number_12_%281943-07%29.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "various authors",
+     "title": "Weird Tales Volume 36 Number 12 (1943-07).djvu",
+     "code": "3A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Weird_Tales_Volume_46_Number_3_(1954-07).djvu",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Weird_Tales_Volume_46_Number_3_%281954-07%29.djvu/page1-1280px-Weird_Tales_Volume_46_Number_3_%281954-07%29.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "various authors",
+     "title": "Weird Tales Volume 46 Number 3 (1954-07).djvu",
+     "code": "3B"
+    }
+   ]
+  },
+  {
+   "point": "Serial number",
+   "query": "vintage watch serial number engraving",
+   "anchor": "Engraved serial \u2014 on the case (often between the lugs) or on the movement",
+   "candidates": []
+  },
+  {
+   "point": "Hands, crown & crystal",
+   "query": "vintage watch hands crown crystal",
+   "anchor": "Correct style hands, signed/unsigned crown, period crystal",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Chameri_Quartz_watch.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/1/11/Chameri_Quartz_watch.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "Francis Flinch",
+     "title": "Chameri Quartz watch.jpg",
+     "code": "4A"
+    },
+    {
+     "source": "wikimedia",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=122575106",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/1/11/Chameri_Quartz_watch.jpg",
+     "license": "CC0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "Francis Flinch",
+     "title": "Chameri Quartz watch",
+     "code": "4B"
+    }
+   ]
+  },
+  {
+   "point": "Box & papers",
+   "query": "vintage watch box and papers",
+   "anchor": "original packaging and documents add a real premium",
+   "candidates": [
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/63490482@N03/8353766515",
+     "image": "https://live.staticflickr.com/8227/8353766515_7dd31132f1_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "rich701",
+     "title": "Frankford EL Construction, 1913, 963 Beech Street Power Station",
+     "code": "5A"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/62213282@N00/4444141007",
+     "image": "https://live.staticflickr.com/4062/4444141007_15c2e55a6b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Crunchy Footsteps",
+     "title": "Carding cotton at Picacho Peak, Arizona",
+     "code": "5B"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/57835982@N06/5379862090",
+     "image": "https://live.staticflickr.com/5287/5379862090_2ae92519b5_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Rita H Cobbs",
+     "title": "Recycled Coffee Cup Sleeve into a Vintage Mini Album",
+     "code": "5C"
+    },
+    {
+     "source": "rawpixel",
+     "page": "https://www.rawpixel.com/image/9612531/image-paper-art-vintage",
+     "image": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA5L21ldDU0MTM2LWltYWdlLmpwZw.jpg",
+     "license": "CC0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "creator": "themet",
+     "title": "D\u014dran (Square Leather Box Used",
+     "code": "5D"
+    }
+   ]
+  },
+  {
+   "point": "Hallmarks",
+   "query": "gold hallmark stamp inside watch case",
+   "anchor": "small stamped marks, usually inside the case back or on the lugs",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Pocket_Watch_(48708811876).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Pocket_Watch_%2848708811876%29.jpg/1280px-Pocket_Watch_%2848708811876%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "creator": "Auckland Museum  Collections from Auckland, Aotearoa New Zealand",
+     "title": "Pocket Watch (48708811876).jpg",
+     "code": "6A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Watch,_pocket_(AM_2004.44.73-12).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Watch%2C_pocket_%28AM_2004.44.73-12%29.jpg/1280px-Watch%2C_pocket_%28AM_2004.44.73-12%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 4.0",
+     "license_url": "https://creativecommons.org/licenses/by/4.0",
+     "creator": "Unknown authorUnknown author",
+     "title": "Watch, pocket (AM 2004.44.73-12).jpg",
+     "code": "6B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Watch,_pocket_(AM_2004.44.73-13).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/Watch%2C_pocket_%28AM_2004.44.73-13%29.jpg/1280px-Watch%2C_pocket_%28AM_2004.44.73-13%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 4.0",
+     "license_url": "https://creativecommons.org/licenses/by/4.0",
+     "creator": "Unknown authorUnknown author",
+     "title": "Watch, pocket (AM 2004.44.73-13).jpg",
+     "code": "6C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Watch,_pocket_(AM_2004.44.73-2).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Watch%2C_pocket_%28AM_2004.44.73-2%29.jpg/1280px-Watch%2C_pocket_%28AM_2004.44.73-2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 4.0",
+     "license_url": "https://creativecommons.org/licenses/by/4.0",
+     "creator": "Unknown authorUnknown author",
+     "title": "Watch, pocket (AM 2004.44.73-2).jpg",
+     "code": "6D"
+    }
+   ]
+  }
+ ]
+}

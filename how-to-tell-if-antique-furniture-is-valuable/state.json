@@ -1,0 +1,65 @@
+{
+ "slug": "how-to-tell-if-antique-furniture-is-valuable",
+ "guide": "src/content/guides/how-to-tell-if-antique-furniture-is-valuable.md",
+ "title": "How to tell if antique furniture is valuable",
+ "round": 1,
+ "points": [
+  {
+   "point": "Labels and stamps",
+   "query": "antique furniture maker label",
+   "anchor": "Labels and stamps: inside drawers, on the back, under the top",
+   "tried": [
+    "antique furniture maker label"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Dovetails",
+   "query": "hand cut dovetail drawer joint",
+   "anchor": "Uneven, hand-cut dovetails point older; perfectly uniform ones are machine-cut",
+   "tried": [
+    "hand cut dovetail drawer joint"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Wood and backs",
+   "query": "antique drawer bottom saw marks",
+   "anchor": "secondary woods on backs and drawer bottoms showing hand-plane or saw marks",
+   "tried": [
+    "antique drawer bottom saw marks"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Two_Magics.djvu/page1-1280px-Two_Magics.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Dr_Adriaan_%281918%29.djvu/page1-1280px-Dr_Adriaan_%281918%29.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Waverley_Novels%2C_vol._29_%281831%29.djvu/page1-960px-Waverley_Novels%2C_vol._29_%281831%29.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Finish and hardware",
+   "query": "antique furniture original brass pulls",
+   "anchor": "original finish and pulls add value",
+   "tried": [
+    "antique furniture original brass pulls"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/American_furniture%2C_miniatures%2C_family_relics%2C_property_of_Theodore_Parkman_Carter.djvu/page1-960px-American_furniture%2C_miniatures%2C_family_relics%2C_property_of_Theodore_Parkman_Carter.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Damage",
+   "query": "antique veneer loss water ring",
+   "anchor": "veneer loss, water rings, cracks, wobbly joints",
+   "tried": [
+    "antique veneer loss water ring"
+   ],
+   "seen": [],
+   "dry": 1
+  }
+ ],
+ "complete": false
+}

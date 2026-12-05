@@ -1,0 +1,105 @@
+{
+ "slug": "how-to-tell-if-antique-gold-is-real",
+ "guide": "src/content/guides/how-to-tell-if-antique-gold-is-real.md",
+ "title": "How to tell if antique gold is real",
+ "round": 1,
+ "points": [
+  {
+   "point": "Karat stamp",
+   "query": "gold jewelry hallmark stamp",
+   "anchor": "Modern gold jewelry is usually stamped with its karat",
+   "tried": [
+    "gold jewelry hallmark stamp"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Plating marks",
+   "query": "gold filled jewelry stamp",
+   "anchor": "Look for plating marks: GF, RGP, GP, GEP, HGE",
+   "tried": [
+    "gold filled jewelry stamp"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Fraction marks",
+   "query": "rolled gold plate mark",
+   "anchor": "a fraction such as 1/20 or 1/40 before a karat",
+   "tried": [
+    "rolled gold plate mark"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/3921/14925605682_34a6bd6f03.jpg",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/The_Blue_and_Gold_%281919%29.djvu/page1-1280px-The_Blue_and_Gold_%281919%29.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Cup_of_Gold_%28DJVU%29.djvu/page1-1280px-Cup_of_Gold_%28DJVU%29.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Silver_plate_showing_a_Sasanian_king_killing_a_fallow_deer%2C_ca._4th_century.jpg/1280px-Silver_plate_showing_a_Sasanian_king_killing_a_fallow_deer%2C_ca._4th_century.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Worn high-wear spots",
+   "query": "worn gold ring shank",
+   "anchor": "Check the high-wear spots: ring shanks, clasp edges, chain links",
+   "tried": [
+    "worn gold ring shank"
+   ],
+   "seen": [
+    "https://d1lfxha3ugu3d4.cloudfront.net/images/opencollection/objects/size4/08.480.199_front_PS9.jpg",
+    "https://d1lfxha3ugu3d4.cloudfront.net/images/opencollection/objects/size4/CUR.08.480.199_view1_erg2.jpg",
+    "https://d1lfxha3ugu3d4.cloudfront.net/images/opencollection/objects/size4/CUR.08.480.199_view2_erg2.jpg",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/A_complete_Roman_cast_copper_alloy_finger_ring_key%2C_43-410_AD._%28FindID_278970%29.jpg/1280px-A_complete_Roman_cast_copper_alloy_finger_ring_key%2C_43-410_AD._%28FindID_278970%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Magnet test",
+   "query": "magnet testing jewelry",
+   "anchor": "Use a strong magnet. Gold isn't magnetic",
+   "tried": [
+    "magnet testing jewelry"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Colour and flaking",
+   "query": "peeling gold plated jewelry",
+   "anchor": "Solid gold doesn't flake, peel or turn green",
+   "tried": [
+    "peeling gold plated jewelry"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Acid test stone",
+   "query": "gold acid test stone",
+   "anchor": "A jeweler rubs the piece on a test stone",
+   "tried": [
+    "gold acid test stone"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "XRF analysis",
+   "query": "XRF gold analyzer",
+   "anchor": "XRF analysis, used by many gold buyers and refiners",
+   "tried": [
+    "XRF gold analyzer"
+   ],
+   "seen": [
+    "https://upload.wikimedia.org/wikipedia/commons/3/31/Hallmarking_Bangle_XRF.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/4/4c/Post_medival_golden_fingerring_%28FindID_735415%29.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/4/4c/Post_medival_golden_fingerring_%28FindID_735415%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/8/89/Post_Medieval_golden_finger_ring_%28FindID_735415%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/e/ea/Post_Medieval_golden_fingerring_%28FindID_735415%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  }
+ ],
+ "complete": false
+}

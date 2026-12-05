@@ -1,0 +1,84 @@
+{
+ "slug": "how-to-tell-if-antique-is-silver",
+ "guide": "src/content/guides/how-to-tell-if-antique-is-silver.md",
+ "title": "How to tell if antique silver is real",
+ "round": 1,
+ "points": [
+  {
+   "point": "Sterling stamps",
+   "query": "sterling silver hallmark stamp",
+   "anchor": "\"Sterling\" or \"925\" on American and many other pieces",
+   "tried": [
+    "sterling silver hallmark stamp"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/27/Modern_silver_Mount_%28FindID_609511%29.jpg/1280px-Modern_silver_Mount_%28FindID_609511%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Post_Medieval_silver_buckle_frame_%28FindID_286367%29.jpg/1280px-Post_Medieval_silver_buckle_frame_%28FindID_286367%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d8/Post-Medieval_silver_Mount_%28FindID_609514%29.jpg/1280px-Post-Medieval_silver_Mount_%28FindID_609514%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Post-Medieval_Silver_Salt_Spoon_%28FindID_580173%29.jpg/1280px-Post-Medieval_Silver_Salt_Spoon_%28FindID_580173%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "British hallmarks",
+   "query": "British silver hallmarks walking lion",
+   "anchor": "British sterling carries hallmarks, including a walking lion",
+   "tried": [
+    "British silver hallmarks walking lion"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/An_unidentified_sillver_artefact_%28FindID_440620%29.jpg/1280px-An_unidentified_sillver_artefact_%28FindID_440620%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/DUR-19E172_%28FindID_859192%29.jpg/1280px-DUR-19E172_%28FindID_859192%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Modern%2C_Walking_stick_foil_%28FindID_423055%29.jpg/1280px-Modern%2C_Walking_stick_foil_%28FindID_423055%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Post-Medieval_Silver_Salt_Spoon_%28FindID_580173%29.jpg/1280px-Post-Medieval_Silver_Salt_Spoon_%28FindID_580173%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Coin silver mark",
+   "query": "coin silver spoon hallmark",
+   "anchor": "may be marked \"Coin\" or \"Pure Coin\"",
+   "tried": [
+    "coin silver spoon hallmark"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Silver plate marks",
+   "query": "silverplate EPNS hallmark marks",
+   "anchor": "Marks like EP, EPNS, EPC, Silverplate, Quadruple Plate",
+   "tried": [
+    "silverplate EPNS hallmark marks"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Maker's name only",
+   "query": "antique silver maker mark",
+   "anchor": "A maker's name with no purity mark",
+   "tried": [
+    "antique silver maker mark"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/65535/54103996934_31e35a4922_b.jpg",
+    "https://live.staticflickr.com/8371/8473913575_5d17843071_b.jpg",
+    "https://live.staticflickr.com/8439/7846365936_c2129dfc08.jpg",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Elizabeth_I_bell_salt%2C_maker%27s_mark_NR_conjoined%2C_London%2C_1591-1592%2C_silver%2C_gilt_-_Portland_Art_Museum_-_Portland%2C_Oregon_-_DSC08861.jpg/1280px-Elizabeth_I_bell_salt%2C_maker%27s_mark_NR_conjoined%2C_London%2C_1591-1592%2C_silver%2C_gilt_-_Portland_Art_Museum_-_Portland%2C_Oregon_-_DSC08861.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Worn plate spots",
+   "query": "worn silverplate brass showing through",
+   "anchor": "Worn spots on edges and high points showing yellow brass",
+   "tried": [
+    "worn silverplate brass showing through"
+   ],
+   "seen": [],
+   "dry": 1
+  }
+ ],
+ "complete": false
+}

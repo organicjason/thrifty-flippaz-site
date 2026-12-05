@@ -1,0 +1,149 @@
+{
+ "slug": "how-to-tell-if-an-antique-is-valuable",
+ "guide": "src/content/guides/how-to-tell-if-an-antique-is-valuable.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "Maker's mark or signature",
+   "query": "antique maker's mark signature",
+   "anchor": "a known maker's mark or signature is the biggest single factor",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:1635_Blaeu_Map_Guiana,_Venezuela,_and_El_Dorado_-_Geographicus_-_Guiana-blaeu-1635.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/1635_Blaeu_Map_Guiana%2C_Venezuela%2C_and_El_Dorado_-_Geographicus_-_Guiana-blaeu-1635.jpg/1280px-1635_Blaeu_Map_Guiana%2C_Venezuela%2C_and_El_Dorado_-_Geographicus_-_Guiana-blaeu-1635.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Willem Blaeu",
+     "title": "1635 Blaeu Map Guiana, Venezuela, and El Dorado - Geographicus - Guiana-blaeu-1635.jpg",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Europe_and_Elsewhere_(1923)_by_Mark_Twain.djvu",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Europe_and_Elsewhere_%281923%29_by_Mark_Twain.djvu/page1-960px-Europe_and_Elsewhere_%281923%29_by_Mark_Twain.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Mark Twain",
+     "title": "Europe and Elsewhere (1923) by Mark Twain.djvu",
+     "code": "1B"
+    }
+   ]
+  },
+  {
+   "point": "Original finish",
+   "query": "antique furniture original finish patina",
+   "anchor": "original finish, parts and hardware",
+   "candidates": []
+  },
+  {
+   "point": "Original parts and hardware",
+   "query": "antique hardware drawer pulls hinges",
+   "anchor": "original finish, parts and hardware",
+   "candidates": []
+  },
+  {
+   "point": "Repairs and refinishing",
+   "query": "antique furniture repair restoration",
+   "anchor": "Repairs, refinishing and replaced parts cut value",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Promenade_Antiques,_Worcester_Road,_Malvern_-_geograph.org.uk_-_1323386.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Promenade_Antiques%2C_Worcester_Road%2C_Malvern_-_geograph.org.uk_-_1323386.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "creator": "Bob Embleton",
+     "title": "Promenade Antiques, Worcester Road, Malvern - geograph.org.uk - 1323386.jpg",
+     "code": "2A"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/21678559@N06/6108724865",
+     "image": "https://live.staticflickr.com/6069/6108724865_a2e75ca7a1_b.jpg",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+     "creator": "Robert Cutts",
+     "title": "Clothall Church",
+     "code": "2B"
+    },
+    {
+     "source": "geographorguk",
+     "page": "https://www.geograph.org.uk/photo/1921984",
+     "image": "https://s0.geograph.org.uk/geophotos/01/92/19/1921984_2e2477b0.jpg",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+     "creator": "Evelyn Simak",
+     "title": "St Margaret's church in Kings Lynn - carved bench ends",
+     "code": "2C"
+    },
+    {
+     "source": "wikimedia",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=14057440",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Promenade_Antiques%2C_Worcester_Road%2C_Malvern_-_geograph.org.uk_-_1323386.jpg",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+     "creator": "Bob Embleton",
+     "title": "Promenade Antiques, Worcester Road, Malvern - geograph.org.uk - 1323386",
+     "code": "2D"
+    }
+   ]
+  },
+  {
+   "point": "Documented provenance",
+   "query": "antique provenance receipt family records",
+   "anchor": "documented history, receipts or family records",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Patrick_Henry_Davenport_-_Portrait_Of_John_Robert_Allen.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Patrick_Henry_Davenport_-_Portrait_Of_John_Robert_Allen.jpg/1280px-Patrick_Henry_Davenport_-_Portrait_Of_John_Robert_Allen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Patrick Henry Davenport",
+     "title": "Patrick Henry Davenport - Portrait Of John Robert Allen.jpg",
+     "code": "3A"
+    }
+   ]
+  },
+  {
+   "point": "Close-up mark photograph",
+   "query": "antique hallmark close up photograph",
+   "anchor": "Find the mark, and photograph it close up",
+   "candidates": []
+  },
+  {
+   "point": "Sold results comparison",
+   "query": "auction sold results antique",
+   "anchor": "Search sold results for the same maker and piece",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:David_de_la_Mar_-_Mother_and_child_in_a_farm_interior.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/4/42/David_de_la_Mar_-_Mother_and_child_in_a_farm_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "David de la Mar",
+     "title": "David de la Mar - Mother and child in a farm interior.jpg",
+     "code": "4A"
+    },
+    {
+     "source": "wikimedia",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=16416668",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/3/32/Artgate_Fondazione_Cariplo_-_Molteni_Giuseppe%2C_La_confessione.jpg",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+     "creator": "Giuseppe Molteni",
+     "title": "<div class='fn'> <div style='font-size:0.9em;display:inline-block;'>Italian: <di",
+     "code": "4B"
+    }
+   ]
+  },
+  {
+   "point": "Condition chips and refinishing",
+   "query": "antique chipped refinished condition",
+   "anchor": "A chipped or refinished piece won't sell like a perfect one",
+   "candidates": []
+  }
+ ]
+}

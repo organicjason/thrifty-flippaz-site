@@ -1,0 +1,94 @@
+{
+ "slug": "how-to-identify-vintage-polo-ralph-lauren",
+ "guide": "src/content/guides/how-to-identify-vintage-polo-ralph-lauren.md",
+ "title": "How to identify vintage Polo Ralph Lauren",
+ "round": 1,
+ "points": [
+  {
+   "point": "Neck label",
+   "query": "vintage Polo Ralph Lauren neck label",
+   "anchor": "\u201cPolo by Ralph Lauren\u201d wording and label style",
+   "tried": [
+    "vintage Polo Ralph Lauren neck label"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Pony logo",
+   "query": "Polo Ralph Lauren embroidered pony logo",
+   "anchor": "Embroidered polo-player pony \u2014 small on the chest, or oversized",
+   "tried": [
+    "Polo Ralph Lauren embroidered pony logo"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Country of origin",
+   "query": "Made in USA clothing label vintage",
+   "anchor": "\u201cMade in USA\u201d on the label",
+   "tried": [
+    "Made in USA clothing label vintage"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Care tags",
+   "query": "vintage clothing care tag label",
+   "anchor": "Care-tag presence, wording, and layout",
+   "tried": [
+    "vintage clothing care tag label"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/58/Daphne%2C_an_Autumn_Pastoral.djvu/page1-1280px-Daphne%2C_an_Autumn_Pastoral.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Printed_program_for_The_Wizard_of_Oz_on_April_20%2C_1903_at_the_Majestic_Theatre_on_Broadway.djvu/page1-960px-Printed_program_for_The_Wizard_of_Oz_on_April_20%2C_1903_at_the_Majestic_Theatre_on_Broadway.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Life_in_the_Old_World_-_Vol._I.djvu/page1-1280px-Life_in_the_Old_World_-_Vol._I.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Owen_Wister_-_Dragon_of_Wantley.djvu/page1-1280px-Owen_Wister_-_Dragon_of_Wantley.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Single stitching",
+   "query": "single stitch t-shirt hem vintage",
+   "anchor": "Single row of stitching at the hem and sleeves",
+   "tried": [
+    "single stitch t-shirt hem vintage"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Fabric and construction",
+   "query": "vintage knit fabric seams buttons",
+   "anchor": "Heavier knits, quality buttons, finished seams",
+   "tried": [
+    "vintage knit fabric seams buttons"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Counterfeit pony embroidery",
+   "query": "embroidered horse logo stitching closeup",
+   "anchor": "Sloppy embroidery \u2014 a misshapen horse or rider, loose threads",
+   "tried": [
+    "embroidered horse logo stitching closeup"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Label inconsistencies",
+   "query": "vintage garment label stitching closeup",
+   "anchor": "misspelled wording, cheap label material, or a label style",
+   "tried": [
+    "vintage garment label stitching closeup"
+   ],
+   "seen": [],
+   "dry": 1
+  }
+ ],
+ "complete": false
+}

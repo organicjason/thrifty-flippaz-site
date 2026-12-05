@@ -1,0 +1,124 @@
+{
+ "slug": "how-to-tell-if-an-antique-book-is-a-first-edition",
+ "guide": "src/content/guides/how-to-tell-if-an-antique-book-is-a-first-edition.md",
+ "title": "How to tell if an antique book is a first edition",
+ "round": 1,
+ "points": [
+  {
+   "point": "Number line / printer's key",
+   "query": "number line copyright page book",
+   "anchor": "a row of numbers on the copyright page, called a number line",
+   "tried": [
+    "number line copyright page book"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Page_of_Calligraphy_from_a_Shahnama_%28Book_of_Kings%29_of_Firdausi_MET_1985.404.2r.jpeg/1280px-Page_of_Calligraphy_from_a_Shahnama_%28Book_of_Kings%29_of_Firdausi_MET_1985.404.2r.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Book_of_Hours_%28Use_of_Metz%29_Fol._27r%2C_Decorated_Initials.tif/lossy-page1-1280px-Book_of_Hours_%28Use_of_Metz%29_Fol._27r%2C_Decorated_Initials.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Page_of_Calligraphy_from_a_Shahnama_%28Book_of_Kings%29_of_Firdausi_MET_1985.404.2v.jpeg/1280px-Page_of_Calligraphy_from_a_Shahnama_%28Book_of_Kings%29_of_Firdausi_MET_1985.404.2v.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/4/49/Page_of_Calligraphy_from_a_Shahnama_%28Book_of_Kings%29_MET_sf1982-476-4r.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Lowest number in the line",
+   "query": "copyright page printing numbers book",
+   "anchor": "the lowest number shows the printing",
+   "tried": [
+    "copyright page printing numbers book"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/7267/7645377312_1c678a6cb0_b.jpg",
+    "https://live.staticflickr.com/8015/7645379578_26cc3c683d_b.jpg",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Page_number.jpg/1280px-Page_number.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/3/3f/Proposals_for_printing_in_monthly_numbers%2C_The_history_of_the_Popes%2C_from_St_Fleuron_T107654-3.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "\"First Edition\" statement",
+   "query": "first edition statement copyright page",
+   "anchor": "left \"First Edition\" or \"First Printing\" on the copyright page",
+   "tried": [
+    "first edition statement copyright page"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Middlemarch_%28First_Edition_Volume_2%29.djvu/page1-1280px-Middlemarch_%28First_Edition_Volume_2%29.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Copyright_Office_Compendium_3rd_Edition_-_Introduction.djvu/page1-1280px-Copyright_Office_Compendium_3rd_Edition_-_Introduction.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/An_Appeal_to_All_That_Doubt%2C_first_edition_of_1742.jpg/1280px-An_Appeal_to_All_That_Doubt%2C_first_edition_of_1742.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/9/9e/First_edition_of_The_Olive_Press_front_page_-_November_2006.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Title-page date",
+   "query": "title page date antique book",
+   "anchor": "The title-page date. Compare it to the year the work was first published",
+   "tried": [
+    "title page date antique book"
+   ],
+   "seen": [
+    "https://upload.wikimedia.org/wikipedia/commons/4/43/Illustrated_book%2C_print%2C_title-page_%28BM_1904%2C0206.118%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/5/54/Homer_Antique_Book_Title_page.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/6/69/Hondius%2C_Henricus_2_Title_Page_Italiae_Sclavoniae%2C_Et_Graeciae_tabula_geographice%2C_Per_Gerardum_Mercatorem....jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/f/f2/Antique-books-woodward.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Edition statement on title page",
+   "query": "second edition title page book",
+   "anchor": "\"Second edition\", \"new edition\" or similar on the title page",
+   "tried": [
+    "second edition title page book"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Borchert%2C_Drau%C3%9Fen_vor_der_T%C3%BCr%2C_first_edition_%281947%29%2C_title_page.jpg/1280px-Borchert%2C_Drau%C3%9Fen_vor_der_T%C3%BCr%2C_first_edition_%281947%29%2C_title_page.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Elegiac_Sonnets_and_Other_Poems_2nd_Edition_Title_Page.png/1280px-Elegiac_Sonnets_and_Other_Poems_2nd_Edition_Title_Page.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Picturesque_Burlington_-_a_handbook_of_Burlington%2C_Vermont%2C_and_Lake_Champlain_%28title_page%2C_second_edition%2C_1894%29.jpg/1280px-Picturesque_Burlington_-_a_handbook_of_Burlington%2C_Vermont%2C_and_Lake_Champlain_%28title_page%2C_second_edition%2C_1894%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/9/99/An_address_to_the_people_of_England%2C_Scotland%2C_and_Ireland_2nd_edition_title_page.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Publisher and place",
+   "query": "publisher imprint title page book",
+   "anchor": "The publisher and place. First editions of a work were often",
+   "tried": [
+    "publisher imprint title page book"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Manual_for_the_Study_of_Musical_Notation_by_Filimon_Koridze_%E2%80%93_ornamental_title_page_%28Tiflis%2C_1895%29.jpg/1280px-Manual_for_the_Study_of_Musical_Notation_by_Filimon_Koridze_%E2%80%93_ornamental_title_page_%28Tiflis%2C_1895%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Window_gardening_for_town_and_country_title_page_and_front_endpaper_verso.jpg/1280px-Window_gardening_for_town_and_country_title_page_and_front_endpaper_verso.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/C188a565_03.jpg/1280px-C188a565_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/e/ef/Aran_Islands_title_page.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Points (typos, ads, binding)",
+   "query": "antique book binding ads rear",
+   "anchor": "small differences (typos, ads at the back, binding colors)",
+   "tried": [
+    "antique book binding ads rear"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/4049/4351373749_5446a3596f_b.jpg",
+    "https://live.staticflickr.com/4065/4352122084_29b61f2acf_b.jpg",
+    "https://live.staticflickr.com/4066/4349593006_d020895836_b.jpg",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Popular_Magazine_v03_n02_1904-12.Street_%26_Smith_%28LB-Darwin-IA%29.djvu/page1-960px-Popular_Magazine_v03_n02_1904-12.Street_%26_Smith_%28LB-Darwin-IA%29.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Dust jacket with price on flap",
+   "query": "vintage dust jacket book price flap",
+   "anchor": "whether its front flap still shows a price",
+   "tried": [
+    "vintage dust jacket book price flap"
+   ],
+   "seen": [],
+   "dry": 1
+  }
+ ],
+ "complete": false
+}

@@ -1,0 +1,102 @@
+{
+ "slug": "how-to-tell-if-an-antique-is-valuable",
+ "guide": "src/content/guides/how-to-tell-if-an-antique-is-valuable.md",
+ "title": "How to tell if an antique is valuable",
+ "round": 1,
+ "points": [
+  {
+   "point": "Maker's mark or signature",
+   "query": "antique maker's mark signature",
+   "anchor": "a known maker's mark or signature is the biggest single factor",
+   "tried": [
+    "antique maker's mark signature"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/1635_Blaeu_Map_Guiana%2C_Venezuela%2C_and_El_Dorado_-_Geographicus_-_Guiana-blaeu-1635.jpg/1280px-1635_Blaeu_Map_Guiana%2C_Venezuela%2C_and_El_Dorado_-_Geographicus_-_Guiana-blaeu-1635.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Europe_and_Elsewhere_%281923%29_by_Mark_Twain.djvu/page1-960px-Europe_and_Elsewhere_%281923%29_by_Mark_Twain.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Original finish",
+   "query": "antique furniture original finish patina",
+   "anchor": "original finish, parts and hardware",
+   "tried": [
+    "antique furniture original finish patina"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Original parts and hardware",
+   "query": "antique hardware drawer pulls hinges",
+   "anchor": "original finish, parts and hardware",
+   "tried": [
+    "antique hardware drawer pulls hinges"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Repairs and refinishing",
+   "query": "antique furniture repair restoration",
+   "anchor": "Repairs, refinishing and replaced parts cut value",
+   "tried": [
+    "antique furniture repair restoration"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/6069/6108724865_a2e75ca7a1_b.jpg",
+    "https://s0.geograph.org.uk/geophotos/01/92/19/1921984_2e2477b0.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/a/a4/Promenade_Antiques%2C_Worcester_Road%2C_Malvern_-_geograph.org.uk_-_1323386.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/a/a4/Promenade_Antiques%2C_Worcester_Road%2C_Malvern_-_geograph.org.uk_-_1323386.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Documented provenance",
+   "query": "antique provenance receipt family records",
+   "anchor": "documented history, receipts or family records",
+   "tried": [
+    "antique provenance receipt family records"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Patrick_Henry_Davenport_-_Portrait_Of_John_Robert_Allen.jpg/1280px-Patrick_Henry_Davenport_-_Portrait_Of_John_Robert_Allen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Close-up mark photograph",
+   "query": "antique hallmark close up photograph",
+   "anchor": "Find the mark, and photograph it close up",
+   "tried": [
+    "antique hallmark close up photograph"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Sold results comparison",
+   "query": "auction sold results antique",
+   "anchor": "Search sold results for the same maker and piece",
+   "tried": [
+    "auction sold results antique"
+   ],
+   "seen": [
+    "https://upload.wikimedia.org/wikipedia/commons/3/32/Artgate_Fondazione_Cariplo_-_Molteni_Giuseppe%2C_La_confessione.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/4/42/David_de_la_Mar_-_Mother_and_child_in_a_farm_interior.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Condition chips and refinishing",
+   "query": "antique chipped refinished condition",
+   "anchor": "A chipped or refinished piece won't sell like a perfect one",
+   "tried": [
+    "antique chipped refinished condition"
+   ],
+   "seen": [],
+   "dry": 1
+  }
+ ],
+ "complete": false
+}

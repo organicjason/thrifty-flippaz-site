@@ -1,0 +1,178 @@
+{
+ "slug": "how-to-tell-if-antique-gold-is-real",
+ "guide": "src/content/guides/how-to-tell-if-antique-gold-is-real.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "Karat stamp",
+   "query": "gold jewelry hallmark stamp",
+   "anchor": "Modern gold jewelry is usually stamped with its karat",
+   "candidates": []
+  },
+  {
+   "point": "Plating marks",
+   "query": "gold filled jewelry stamp",
+   "anchor": "Look for plating marks: GF, RGP, GP, GEP, HGE",
+   "candidates": []
+  },
+  {
+   "point": "Fraction marks",
+   "query": "rolled gold plate mark",
+   "anchor": "a fraction such as 1/20 or 1/40 before a karat",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Cup_of_Gold_(DJVU).djvu",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Cup_of_Gold_%28DJVU%29.djvu/page1-1280px-Cup_of_Gold_%28DJVU%29.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "John Steinbeck",
+     "title": "Cup of Gold (DJVU).djvu",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Silver_plate_showing_a_Sasanian_king_killing_a_fallow_deer,_ca._4th_century.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Silver_plate_showing_a_Sasanian_king_killing_a_fallow_deer%2C_ca._4th_century.jpg/1280px-Silver_plate_showing_a_Sasanian_king_killing_a_fallow_deer%2C_ca._4th_century.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Unknown authorUnknown author",
+     "title": "Silver plate showing a Sasanian king killing a fallow deer, ca. 4th century.jpg",
+     "code": "1B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:The_Blue_and_Gold_(1919).djvu",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/The_Blue_and_Gold_%281919%29.djvu/page1-1280px-The_Blue_and_Gold_%281919%29.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Ohio) Findlay Senior High School (Findlay",
+     "title": "The Blue and Gold (1919).djvu",
+     "code": "1C"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/60109376@N00/14925605682",
+     "image": "https://live.staticflickr.com/3921/14925605682_34a6bd6f03.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "rikkis_refuge",
+     "title": "Rikki's Refuge Re-Tail",
+     "code": "1D"
+    }
+   ]
+  },
+  {
+   "point": "Worn high-wear spots",
+   "query": "worn gold ring shank",
+   "anchor": "Check the high-wear spots: ring shanks, clasp edges, chain links",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:A_complete_Roman_cast_copper_alloy_finger_ring_key,_43-410_AD._(FindID_278970).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/A_complete_Roman_cast_copper_alloy_finger_ring_key%2C_43-410_AD._%28FindID_278970%29.jpg/1280px-A_complete_Roman_cast_copper_alloy_finger_ring_key%2C_43-410_AD._%28FindID_278970%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Museum of London, Felicity Winkley, 2010-01-13 12:34:02",
+     "title": "A complete Roman cast copper alloy finger ring key, 43-410 AD. (FindID 278970).jpg",
+     "code": "2A"
+    },
+    {
+     "source": "brooklynmuseum",
+     "page": "https://www.brooklynmuseum.org/opencollection/objects/3247",
+     "image": "https://d1lfxha3ugu3d4.cloudfront.net/images/opencollection/objects/size4/CUR.08.480.199_view2_erg2.jpg",
+     "license": "CC BY 3.0",
+     "license_url": "https://creativecommons.org/licenses/by/3.0/",
+     "creator": "",
+     "title": "Cowrie-Shaped Amulet in Gold Ring",
+     "code": "2B"
+    },
+    {
+     "source": "brooklynmuseum",
+     "page": "https://www.brooklynmuseum.org/opencollection/objects/3247",
+     "image": "https://d1lfxha3ugu3d4.cloudfront.net/images/opencollection/objects/size4/CUR.08.480.199_view1_erg2.jpg",
+     "license": "CC BY 3.0",
+     "license_url": "https://creativecommons.org/licenses/by/3.0/",
+     "creator": "",
+     "title": "Cowrie-Shaped Amulet in Gold Ring",
+     "code": "2C"
+    },
+    {
+     "source": "brooklynmuseum",
+     "page": "https://www.brooklynmuseum.org/opencollection/objects/3247",
+     "image": "https://d1lfxha3ugu3d4.cloudfront.net/images/opencollection/objects/size4/08.480.199_front_PS9.jpg",
+     "license": "CC BY 3.0",
+     "license_url": "https://creativecommons.org/licenses/by/3.0/",
+     "creator": "",
+     "title": "Cowrie-Shaped Amulet in Gold Ring",
+     "code": "2D"
+    }
+   ]
+  },
+  {
+   "point": "Magnet test",
+   "query": "magnet testing jewelry",
+   "anchor": "Use a strong magnet. Gold isn't magnetic",
+   "candidates": []
+  },
+  {
+   "point": "Colour and flaking",
+   "query": "peeling gold plated jewelry",
+   "anchor": "Solid gold doesn't flake, peel or turn green",
+   "candidates": []
+  },
+  {
+   "point": "Acid test stone",
+   "query": "gold acid test stone",
+   "anchor": "A jeweler rubs the piece on a test stone",
+   "candidates": []
+  },
+  {
+   "point": "XRF analysis",
+   "query": "XRF gold analyzer",
+   "anchor": "XRF analysis, used by many gold buyers and refiners",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Post_Medieval_golden_finger_ring_(FindID_735415).jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/8/89/Post_Medieval_golden_finger_ring_%28FindID_735415%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "creator": "National Museum Wales , Wenke Domscheit, 2015-08-07 14:16:36",
+     "title": "Post Medieval golden finger ring (FindID 735415).jpg",
+     "code": "3A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Post_Medieval_golden_fingerring_(FindID_735415).jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/e/ea/Post_Medieval_golden_fingerring_%28FindID_735415%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "creator": "National Museum Wales , Wenke Domscheit, 2015-08-07 14:16:45",
+     "title": "Post Medieval golden fingerring (FindID 735415).jpg",
+     "code": "3B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Post_medival_golden_fingerring_(FindID_735415).jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Post_medival_golden_fingerring_%28FindID_735415%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "creator": "National Museum Wales , Wenke Domscheit, 2015-08-07 14:16:25",
+     "title": "Post medival golden fingerring (FindID 735415).jpg",
+     "code": "3C"
+    },
+    {
+     "source": "wikimedia",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=76765200",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/4/4c/Post_medival_golden_fingerring_%28FindID_735415%29.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "National Museum Wales , Wenke Domscheit, 2015-08-07 14:16:25",
+     "title": "<div class='fn'> Post medival golden fingerring</div>",
+     "code": "3D"
+    }
+   ]
+  }
+ ]
+}

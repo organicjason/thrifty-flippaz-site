@@ -1,0 +1,79 @@
+{
+ "slug": "how-to-identify-vintage-sneakers",
+ "guide": "src/content/guides/how-to-identify-vintage-sneakers.md",
+ "title": "How to identify vintage sneakers",
+ "round": 1,
+ "points": [
+  {
+   "point": "Size tag format",
+   "query": "vintage sneaker size tag inside",
+   "anchor": "The inside tag's layout, fonts, and information order",
+   "tried": [
+    "vintage sneaker size tag inside"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Date & factory codes",
+   "query": "vintage shoe manufacturing date code tag",
+   "anchor": "Number sequences on the tag encoding production date and factory",
+   "tried": [
+    "vintage shoe manufacturing date code tag"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Country of origin",
+   "query": "made in USA shoe label vintage",
+   "anchor": "Made in USA, England, Japan, Korea, Taiwan vs later production countries",
+   "tried": [
+    "made in USA shoe label vintage"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Style code & box label",
+   "query": "vintage sneaker shoebox label",
+   "anchor": "matched against the box label's name, code, and colourway description",
+   "tried": [
+    "vintage sneaker shoebox label"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Branding details",
+   "query": "vintage sneaker heel logo counter",
+   "anchor": "Heel logos/counters, tongue labels, insole prints",
+   "tried": [
+    "vintage sneaker heel logo counter"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Materials & construction",
+   "query": "vintage sneaker stitching sole tooling",
+   "anchor": "Leather grade, suede quality, stitching, glue lines, sole tooling",
+   "tried": [
+    "vintage sneaker stitching sole tooling"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Condition \u2014 soles first",
+   "query": "crumbling polyurethane sneaker midsole",
+   "anchor": "Midsole firmness (gentle flex), cracking, crumbling, separation",
+   "tried": [
+    "crumbling polyurethane sneaker midsole"
+   ],
+   "seen": [],
+   "dry": 1
+  }
+ ],
+ "complete": false
+}

@@ -1,0 +1,353 @@
+{
+ "slug": "how-to-tell-if-antique-glass-is-valuable",
+ "guide": "src/content/guides/how-to-tell-if-antique-glass-is-valuable.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "Maker's mark or label",
+   "query": "antique glass maker mark",
+   "anchor": "a moulded, etched or acid-stamped maker's mark, or a paper label",
+   "candidates": [
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/22002293@N04/2131455668",
+     "image": "https://live.staticflickr.com/2335/2131455668_0b420f56c8_m.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "perfectjewels",
+     "title": "Antique 18K French Cherub Cupid Miniature Painting",
+     "code": "1A"
+    },
+    {
+     "source": "wikimedia",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=55431410",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Medieval_-_Post_Medieval_lead_alloy_window_came_and_glass_%28FindID_554911%29.jpg",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "creator": "Museum of London, Kate Sumnall, 2013-04-11 13:41:00",
+     "title": "<div class='fn'> Medieval - Post Medieval lead alloy window came and glass</div>",
+     "code": "1B"
+    },
+    {
+     "source": "wikimedia",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=55429114",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/3/34/A_post_medieval_lead_alloy_fragment_of_window_came_dating_AD1500_-_1800_%28FindID_570167%29.jpg",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "creator": "Museum of London, Kate Sumnall, 2013-09-25 10:38:20",
+     "title": "<div class='fn'> A post medieval lead alloy fragment of window came dating AD150",
+     "code": "1C"
+    },
+    {
+     "source": "wikimedia",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=55434247",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Post_Medieval_window_came_%28FindID_519688%29.jpg",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+     "creator": "Museum of London, Kate Sumnall, 2012-09-06 20:57:22",
+     "title": "<div class='fn'> Post Medieval window came</div>",
+     "code": "1D"
+    }
+   ]
+  },
+  {
+   "point": "Pontil mark",
+   "query": "pontil mark glass base",
+   "anchor": "a rough or polished circle on the base",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Roman_Glass_Hemispherical_Cup._Drawing,_Frank_Basford_(FindID_209278).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Roman_Glass_Hemispherical_Cup._Drawing%2C_Frank_Basford_%28FindID_209278%29.jpg/1280px-Roman_Glass_Hemispherical_Cup._Drawing%2C_Frank_Basford_%28FindID_209278%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "creator": "Frank Basford, Frank Basford, 2008-02-11 12:09:18",
+     "title": "Roman Glass Hemispherical Cup. Drawing, Frank Basford (FindID 209278).jpg",
+     "code": "2A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Roman_glass_sherd,_base_of_jug_(FindID_225908).jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Roman_glass_sherd%2C_base_of_jug_%28FindID_225908%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Museum of Antiquities of the University and Society of Antiquaries of Newcastle ",
+     "title": "Roman glass sherd, base of jug (FindID 225908).jpg",
+     "code": "2B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Roman_glass_vessel_base_fragment_(side)._(FindID_113499).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Roman_glass_vessel_base_fragment_%28side%29._%28FindID_113499%29.jpg/1280px-Roman_glass_vessel_base_fragment_%28side%29._%28FindID_113499%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Derby Museums Trust, Rachel Atherton, 2005-11-16 10:10:19",
+     "title": "Roman glass vessel base fragment (side). (FindID 113499).jpg",
+     "code": "2C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Roman_glass_vessel_base_fragment_(top_%26_bottom)._(FindID_113499).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Roman_glass_vessel_base_fragment_%28top_%26_bottom%29._%28FindID_113499%29.jpg/1280px-Roman_glass_vessel_base_fragment_%28top_%26_bottom%29._%28FindID_113499%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Derby Museums Trust, Rachel Atherton, 2005-11-16 10:10:19",
+     "title": "Roman glass vessel base fragment (top & bottom). (FindID 113499).jpg",
+     "code": "2D"
+    }
+   ]
+  },
+  {
+   "point": "Mould seams",
+   "query": "glass mould seam pressed",
+   "anchor": "pressed and mould-blown glass shows seams",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:HOARD_(FindID_791556).jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/a/a6/HOARD_%28FindID_791556%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "creator": "The Portable Antiquities Scheme, Stuart Noon, 2016-06-28 16:21:50",
+     "title": "HOARD (FindID 791556).jpg",
+     "code": "3A"
+    }
+   ]
+  },
+  {
+   "point": "Colour and pattern",
+   "query": "Depression glass pattern colour",
+   "anchor": "many collectors buy by pattern and colour",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Brooch_(FindID_949134-1102660).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Brooch_%28FindID_949134-1102660%29.jpg/1280px-Brooch_%28FindID_949134-1102660%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "creator": "Birmingham Museums Trust, Rod Trevaskus, 2020-05-05 09:39:24",
+     "title": "Brooch (FindID 949134-1102660).jpg",
+     "code": "4A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Brooch_-_Roman_(FindID_949134-1102836).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/Brooch_-_Roman_%28FindID_949134-1102836%29.jpg/1280px-Brooch_-_Roman_%28FindID_949134-1102836%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "creator": "Birmingham Museums Trust, Rod Trevaskus, 2020-05-06 08:25:35",
+     "title": "Brooch - Roman (FindID 949134-1102836).jpg",
+     "code": "4B"
+    },
+    {
+     "source": "wikimedia",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=97195572",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/b/ba/Brooch_%28FindID_949134-1102660%29.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Birmingham Museums Trust, Rod Trevaskus, 2020-05-05 09:39:24",
+     "title": "<div class='fn'> Brooch</div>",
+     "code": "4C"
+    },
+    {
+     "source": "wikimedia",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=55751127",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Roman%2C_Umbonate_Plate_Brooch_Detail_%28FindID_520501-399793%29.jpg",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "creator": "Birmingham Museums Trust, Peter Reavill, 2012-10-10 12:20:59",
+     "title": "<div class='fn'> Roman: Umbonate Plate Brooch Detail</div>",
+     "code": "4D"
+    }
+   ]
+  },
+  {
+   "point": "UV glow",
+   "query": "uranium glass UV light",
+   "anchor": "uranium glass glows bright green under a UV flashlight",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Glass_flacon_under_UV_light-1380.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Glass_flacon_under_UV_light-1380.jpg/1280px-Glass_flacon_under_UV_light-1380.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Raimond Spekking",
+     "title": "Glass flacon under UV light-1380.jpg",
+     "code": "5A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Glass_flacon_under_UV_light-1381.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Glass_flacon_under_UV_light-1381.jpg/1280px-Glass_flacon_under_UV_light-1381.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Raimond Spekking",
+     "title": "Glass flacon under UV light-1381.jpg",
+     "code": "5B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Glass_flacon_under_UV_light-1393.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Glass_flacon_under_UV_light-1393.jpg/1280px-Glass_flacon_under_UV_light-1393.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Raimond Spekking",
+     "title": "Glass flacon under UV light-1393.jpg",
+     "code": "5C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Uranglas-Schale,_Art_Deco,_under_UV_light-1371.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/17/Uranglas-Schale%2C_Art_Deco%2C_under_UV_light-1371.jpg/1280px-Uranglas-Schale%2C_Art_Deco%2C_under_UV_light-1371.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Raimond Spekking",
+     "title": "Uranglas-Schale, Art Deco, under UV light-1371.jpg",
+     "code": "5D"
+    }
+   ]
+  },
+  {
+   "point": "Rim and base chips",
+   "query": "chipped glass rim base",
+   "anchor": "Chips, especially on rims and bases",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Birds_through_an_opera_glass_(1898,_Riverside_Library_for_Young_People,_3).djvu",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Birds_through_an_opera_glass_%281898%2C_Riverside_Library_for_Young_People%2C_3%29.djvu/page1-960px-Birds_through_an_opera_glass_%281898%2C_Riverside_Library_for_Young_People%2C_3%29.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Florence Merriam Bailey",
+     "title": "Birds through an opera glass (1898, Riverside Library for Young People, 3).djvu",
+     "code": "6A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Glass,_wine_(AM_11689-4).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Glass%2C_wine_%28AM_11689-4%29.jpg/1280px-Glass%2C_wine_%28AM_11689-4%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 4.0",
+     "license_url": "https://creativecommons.org/licenses/by/4.0",
+     "creator": "Unknown authorUnknown author",
+     "title": "Glass, wine (AM 11689-4).jpg",
+     "code": "6B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Glass,_wine_(AM_14955-4).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Glass%2C_wine_%28AM_14955-4%29.jpg/1280px-Glass%2C_wine_%28AM_14955-4%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 4.0",
+     "license_url": "https://creativecommons.org/licenses/by/4.0",
+     "creator": "Unknown authorUnknown author",
+     "title": "Glass, wine (AM 14955-4).jpg",
+     "code": "6C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Glass,_wine_(AM_330-1).jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/1/16/Glass%2C_wine_%28AM_330-1%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY 4.0",
+     "license_url": "https://creativecommons.org/licenses/by/4.0",
+     "creator": "Unknown authorUnknown author",
+     "title": "Glass, wine (AM 330-1).jpg",
+     "code": "6D"
+    }
+   ]
+  },
+  {
+   "point": "Cracks catching light",
+   "query": "crack line glass light",
+   "anchor": "a line that catches the light",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Roman_glass_bead_(FindID_78041).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Roman_glass_bead_%28FindID_78041%29.jpg/1280px-Roman_glass_bead_%28FindID_78041%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Colchester Museums, Caroline McDonald, 2004-10-14 10:21:55",
+     "title": "Roman glass bead (FindID 78041).jpg",
+     "code": "7A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Roman_glass_bead_(FindID_78155).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Roman_glass_bead_%28FindID_78155%29.jpg/1280px-Roman_glass_bead_%28FindID_78155%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Colchester Museums, Caroline McDonald, 2004-10-14 10:25:18",
+     "title": "Roman glass bead (FindID 78155).jpg",
+     "code": "7B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Roman_glass_bead_from_above_(FindID_78041).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Roman_glass_bead_from_above_%28FindID_78041%29.jpg/1280px-Roman_glass_bead_from_above_%28FindID_78041%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Colchester Museums, Caroline McDonald, 2004-10-14 10:22:50",
+     "title": "Roman glass bead from above (FindID 78041).jpg",
+     "code": "7C"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/61135621@N03/7488700260",
+     "image": "https://live.staticflickr.com/8026/7488700260_7d306f7f1d_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "MTAPhotos",
+     "title": "'Brooklyn Seeds' 3",
+     "code": "7D"
+    }
+   ]
+  },
+  {
+   "point": "Sick glass staining",
+   "query": "cloudy glass staining inside",
+   "anchor": "Cloudy staining inside (\"sick glass\") that won't wash out",
+   "candidates": [
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/53339478@N06/5681171546",
+     "image": "https://live.staticflickr.com/5070/5681171546_bdc27c708a_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "mith17",
+     "title": "Trinity Church",
+     "code": "8A"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/72794895@N00/116495011",
+     "image": "https://live.staticflickr.com/43/116495011_50d9e10cb2_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "zappowbang",
+     "title": "stained glass windows",
+     "code": "8B"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/72794895@N00/116495026",
+     "image": "https://live.staticflickr.com/53/116495026_49b1f72e1e_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "zappowbang",
+     "title": "stained glass windows",
+     "code": "8C"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/23165290@N00/48929762072",
+     "image": "https://live.staticflickr.com/65535/48929762072_fcc355288b_b.jpg",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+     "creator": "Tim Evanson",
+     "title": "Stevenson Burke mausoleum window - Lake View Cemetery",
+     "code": "8D"
+    }
+   ]
+  }
+ ]
+}

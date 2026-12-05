@@ -1,0 +1,110 @@
+{
+ "slug": "how-to-identify-vintage-pyrex",
+ "guide": "src/content/guides/how-to-identify-vintage-pyrex.md",
+ "title": "How to identify vintage Pyrex",
+ "round": 1,
+ "points": [
+  {
+   "point": "Pattern",
+   "query": "vintage Pyrex bowl pattern",
+   "anchor": "the pattern \u2014 the printed design, which has a collector name",
+   "tried": [
+    "vintage Pyrex bowl pattern"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/4074/4893192392_5fbe355ffe_b.jpg",
+    "https://live.staticflickr.com/4116/4892594919_d9e88eef6b_b.jpg",
+    "https://live.staticflickr.com/4142/4893192290_bd5a892a3d_b.jpg",
+    "https://live.staticflickr.com/4143/4893192252_1503066b06_b.jpg"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Backstamp",
+   "query": "Pyrex glass base stamp",
+   "anchor": "the backstamp \u2014 the moulded text on the base",
+   "tried": [
+    "Pyrex glass base stamp"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Model number",
+   "query": "Pyrex bowl model number base",
+   "anchor": "the model number, which identifies the exact piece and size",
+   "tried": [
+    "Pyrex bowl model number base"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "The glass",
+   "query": "opaque white milk glass bowl",
+   "anchor": "vintage opal Pyrex is milky white glass with the pattern printed",
+   "tried": [
+    "opaque white milk glass bowl"
+   ],
+   "seen": [
+    "https://d1lfxha3ugu3d4.cloudfront.net/images/opencollection/objects/size4/CUR.1994.165.72.jpg",
+    "https://live.staticflickr.com/65535/54259269907_6108a9c547_b.jpg",
+    "https://mm.dimu.org/image/032yhzx9HGZu?dimension=1200x1200",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5c/Heisey_glass_%281280_Winged_Scroll_sugar_bowl_with_lid%3B_Opal%29_%28~1899-1901%29.jpg/1280px-Heisey_glass_%281280_Winged_Scroll_sugar_bowl_with_lid%3B_Opal%29_%28~1899-1901%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Lids & completeness",
+   "query": "vintage glass bowl lid",
+   "anchor": "Original glass lids, divided dishes with lids, refrigerator sets",
+   "tried": [
+    "vintage glass bowl lid"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/5050/5240767550_32f054e855_b.jpg",
+    "https://live.staticflickr.com/5170/5240170025_383648708d_b.jpg",
+    "https://live.staticflickr.com/5282/5240170095_4c984425b7_b.jpg",
+    "https://live.staticflickr.com/5285/5240170227_224e2d2b43_b.jpg"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Condition",
+   "query": "worn scratched glass bowl surface",
+   "anchor": "Pattern shine and colour saturation, utensil scratches inside, chips",
+   "tried": [
+    "worn scratched glass bowl surface"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Photography_in_a_nut_shell%3B_or%2C_The_experience_of_an_artist_in_photography%2C_on_paper%2C_glass_and_silver_%281858%29.djvu/page1-1280px-Photography_in_a_nut_shell%3B_or%2C_The_experience_of_an_artist_in_photography%2C_on_paper%2C_glass_and_silver_%281858%29.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Modern lowercase pyrex",
+   "query": "modern pyrex glass baking dish",
+   "anchor": "Modern \u201cpyrex\u201d (lowercase): the brand passed to new owners",
+   "tried": [
+    "modern pyrex glass baking dish"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/29/Book_of_record_of_the_time_capsule_of_cupaloy_%28New_York_World%27s_fair%2C_1939%29.djvu/page1-1280px-Book_of_record_of_the_time_capsule_of_cupaloy_%28New_York_World%27s_fair%2C_1939%29.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Other makers' opalware",
+   "query": "Fire-King jadeite bowl",
+   "anchor": "Fire-King, Glasbake, Federal, and Hazel Atlas made similar patterned opal glass",
+   "tried": [
+    "Fire-King jadeite bowl"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/3318/3659874694_9df95c42b0.jpg"
+   ],
+   "dry": 0
+  }
+ ],
+ "complete": false
+}

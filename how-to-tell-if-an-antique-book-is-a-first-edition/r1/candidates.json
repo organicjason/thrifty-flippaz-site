@@ -1,0 +1,342 @@
+{
+ "slug": "how-to-tell-if-an-antique-book-is-a-first-edition",
+ "guide": "src/content/guides/how-to-tell-if-an-antique-book-is-a-first-edition.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "Number line / printer's key",
+   "query": "number line copyright page book",
+   "anchor": "a row of numbers on the copyright page, called a number line",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Book_of_Hours_(Use_of_Metz)_Fol._27r,_Decorated_Initials.tif",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Book_of_Hours_%28Use_of_Metz%29_Fol._27r%2C_Decorated_Initials.tif/lossy-page1-1280px-Book_of_Hours_%28Use_of_Metz%29_Fol._27r%2C_Decorated_Initials.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Unknown artistUnknown artist",
+     "title": "Book of Hours (Use of Metz) Fol. 27r, Decorated Initials.tif",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Page_of_Calligraphy_from_a_Shahnama_(Book_of_Kings)_MET_sf1982-476-4r.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/4/49/Page_of_Calligraphy_from_a_Shahnama_%28Book_of_Kings%29_MET_sf1982-476-4r.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "Ferdowsi",
+     "title": "Page of Calligraphy from a Shahnama (Book of Kings) MET sf1982-476-4r.jpg",
+     "code": "1B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Page_of_Calligraphy_from_a_Shahnama_(Book_of_Kings)_of_Firdausi_MET_1985.404.2r.jpeg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Page_of_Calligraphy_from_a_Shahnama_%28Book_of_Kings%29_of_Firdausi_MET_1985.404.2r.jpeg/1280px-Page_of_Calligraphy_from_a_Shahnama_%28Book_of_Kings%29_of_Firdausi_MET_1985.404.2r.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "Ferdowsi",
+     "title": "Page of Calligraphy from a Shahnama (Book of Kings) of Firdausi MET 1985.404.2r.jpeg",
+     "code": "1C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Page_of_Calligraphy_from_a_Shahnama_(Book_of_Kings)_of_Firdausi_MET_1985.404.2v.jpeg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Page_of_Calligraphy_from_a_Shahnama_%28Book_of_Kings%29_of_Firdausi_MET_1985.404.2v.jpeg/1280px-Page_of_Calligraphy_from_a_Shahnama_%28Book_of_Kings%29_of_Firdausi_MET_1985.404.2v.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "Ferdowsi",
+     "title": "Page of Calligraphy from a Shahnama (Book of Kings) of Firdausi MET 1985.404.2v.jpeg",
+     "code": "1D"
+    }
+   ]
+  },
+  {
+   "point": "Lowest number in the line",
+   "query": "copyright page printing numbers book",
+   "anchor": "the lowest number shows the printing",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Page_number.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Page_number.jpg/1280px-Page_number.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "creator": "\u041b.\u041f. \u0414\u0436\u0435\u043f\u043a\u043e",
+     "title": "Page number.jpg",
+     "code": "2A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Proposals_for_printing_in_monthly_numbers,_The_history_of_the_Popes,_from_St_Fleuron_T107654-3.png",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/3/3f/Proposals_for_printing_in_monthly_numbers%2C_The_history_of_the_Popes%2C_from_St_Fleuron_T107654-3.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Bruys, Fran\u00e7ois",
+     "title": "Proposals for printing in monthly numbers, The history of the Popes, from St Fleuron T107654-3.png",
+     "code": "2B"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/24029425@N06/7645379578",
+     "image": "https://live.staticflickr.com/8015/7645379578_26cc3c683d_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Boston Public Library",
+     "title": "All men are by nature equally free! And independent! And have certain inherent r",
+     "code": "2C"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/24029425@N06/7645377312",
+     "image": "https://live.staticflickr.com/7267/7645377312_1c678a6cb0_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Boston Public Library",
+     "title": "I tremble for my country when I remember that God is just and that his justice c",
+     "code": "2D"
+    }
+   ]
+  },
+  {
+   "point": "\"First Edition\" statement",
+   "query": "first edition statement copyright page",
+   "anchor": "left \"First Edition\" or \"First Printing\" on the copyright page",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:An_Appeal_to_All_That_Doubt,_first_edition_of_1742.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/An_Appeal_to_All_That_Doubt%2C_first_edition_of_1742.jpg/1280px-An_Appeal_to_All_That_Doubt%2C_first_edition_of_1742.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Hanengerda",
+     "title": "An Appeal to All That Doubt, first edition of 1742.jpg",
+     "code": "3A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Copyright_Office_Compendium_3rd_Edition_-_Introduction.djvu",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Copyright_Office_Compendium_3rd_Edition_-_Introduction.djvu/page1-1280px-Copyright_Office_Compendium_3rd_Edition_-_Introduction.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "U.S. Copyright Office",
+     "title": "Copyright Office Compendium 3rd Edition - Introduction.djvu",
+     "code": "3B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:First_edition_of_The_Olive_Press_front_page_-_November_2006.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/9/9e/First_edition_of_The_Olive_Press_front_page_-_November_2006.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY 4.0",
+     "license_url": "https://creativecommons.org/licenses/by/4.0",
+     "creator": "JoshuaParfitt",
+     "title": "First edition of The Olive Press front page - November 2006.jpg",
+     "code": "3C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Middlemarch_(First_Edition_Volume_2).djvu",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Middlemarch_%28First_Edition_Volume_2%29.djvu/page1-1280px-Middlemarch_%28First_Edition_Volume_2%29.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "George Eliot",
+     "title": "Middlemarch (First Edition Volume 2).djvu",
+     "code": "3D"
+    }
+   ]
+  },
+  {
+   "point": "Title-page date",
+   "query": "title page date antique book",
+   "anchor": "The title-page date. Compare it to the year the work was first published",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Antique-books-woodward.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Antique-books-woodward.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Liam Quin",
+     "title": "Antique-books-woodward.jpg",
+     "code": "4A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Homer_Antique_Book_Title_page.webp",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/5/54/Homer_Antique_Book_Title_page.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Unknown authorUnknown author",
+     "title": "Homer Antique Book Title page.webp",
+     "code": "4B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Hondius,_Henricus_2_Title_Page_Italiae_Sclavoniae,_Et_Graeciae_tabula_geographice,_Per_Gerardum_Mercatorem....jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/6/69/Hondius%2C_Henricus_2_Title_Page_Italiae_Sclavoniae%2C_Et_Graeciae_tabula_geographice%2C_Per_Gerardum_Mercatorem....jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Henricus Hondius II",
+     "title": "Hondius, Henricus 2 Title Page Italiae Sclavoniae, Et Graeciae tabula geographice, Per Gerardum Mercatorem....jpg",
+     "code": "4C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Illustrated_book,_print,_title-page_(BM_1904,0206.118).jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/4/43/Illustrated_book%2C_print%2C_title-page_%28BM_1904%2C0206.118%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Published by:   Matthes Maler",
+     "title": "Illustrated book, print, title-page (BM 1904,0206.118).jpg",
+     "code": "4D"
+    }
+   ]
+  },
+  {
+   "point": "Edition statement on title page",
+   "query": "second edition title page book",
+   "anchor": "\"Second edition\", \"new edition\" or similar on the title page",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:An_address_to_the_people_of_England,_Scotland,_and_Ireland_2nd_edition_title_page.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/9/99/An_address_to_the_people_of_England%2C_Scotland%2C_and_Ireland_2nd_edition_title_page.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Catharine Macaulay",
+     "title": "An address to the people of England, Scotland, and Ireland 2nd edition title page.jpg",
+     "code": "5A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Borchert,_Drau%C3%9Fen_vor_der_T%C3%BCr,_first_edition_(1947),_title_page.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Borchert%2C_Drau%C3%9Fen_vor_der_T%C3%BCr%2C_first_edition_%281947%29%2C_title_page.jpg/1280px-Borchert%2C_Drau%C3%9Fen_vor_der_T%C3%BCr%2C_first_edition_%281947%29%2C_title_page.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Wolfgang Borchert (book author)",
+     "title": "Borchert, Drau\u00dfen vor der T\u00fcr, first edition (1947), title page.jpg",
+     "code": "5B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Elegiac_Sonnets_and_Other_Poems_2nd_Edition_Title_Page.png",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Elegiac_Sonnets_and_Other_Poems_2nd_Edition_Title_Page.png/1280px-Elegiac_Sonnets_and_Other_Poems_2nd_Edition_Title_Page.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Internet Archive",
+     "title": "Elegiac Sonnets and Other Poems 2nd Edition Title Page.png",
+     "code": "5C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Picturesque_Burlington_-_a_handbook_of_Burlington,_Vermont,_and_Lake_Champlain_(title_page,_second_edition,_1894).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Picturesque_Burlington_-_a_handbook_of_Burlington%2C_Vermont%2C_and_Lake_Champlain_%28title_page%2C_second_edition%2C_1894%29.jpg/1280px-Picturesque_Burlington_-_a_handbook_of_Burlington%2C_Vermont%2C_and_Lake_Champlain_%28title_page%2C_second_edition%2C_1894%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Auld, Joseph, 1848-1921",
+     "title": "Picturesque Burlington - a handbook of Burlington, Vermont, and Lake Champlain (title page, second edition, 1894).jpg",
+     "code": "5D"
+    }
+   ]
+  },
+  {
+   "point": "Publisher and place",
+   "query": "publisher imprint title page book",
+   "anchor": "The publisher and place. First editions of a work were often",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Aran_Islands_title_page.png",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Aran_Islands_title_page.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "John Millington Synge",
+     "title": "Aran Islands title page.png",
+     "code": "6A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:C188a565_03.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c7/C188a565_03.jpg/1280px-C188a565_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "Southwold1966",
+     "title": "C188a565 03.jpg",
+     "code": "6B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Manual_for_the_Study_of_Musical_Notation_by_Filimon_Koridze_%E2%80%93_ornamental_title_page_(Tiflis,_1895).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Manual_for_the_Study_of_Musical_Notation_by_Filimon_Koridze_%E2%80%93_ornamental_title_page_%28Tiflis%2C_1895%29.jpg/1280px-Manual_for_the_Study_of_Musical_Notation_by_Filimon_Koridze_%E2%80%93_ornamental_title_page_%28Tiflis%2C_1895%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Cover designer uncredited.",
+     "title": "Manual for the Study of Musical Notation by Filimon Koridze \u2013 ornamental title page (Tiflis, 1895).jpg",
+     "code": "6C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Window_gardening_for_town_and_country_title_page_and_front_endpaper_verso.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Window_gardening_for_town_and_country_title_page_and_front_endpaper_verso.jpg/1280px-Window_gardening_for_town_and_country_title_page_and_front_endpaper_verso.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "Meikle, Andrew",
+     "title": "Window gardening for town and country title page and front endpaper verso.jpg",
+     "code": "6D"
+    }
+   ]
+  },
+  {
+   "point": "Points (typos, ads, binding)",
+   "query": "antique book binding ads rear",
+   "anchor": "small differences (typos, ads at the back, binding colors)",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Popular_Magazine_v03_n02_1904-12.Street_%26_Smith_(LB-Darwin-IA).djvu",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Popular_Magazine_v03_n02_1904-12.Street_%26_Smith_%28LB-Darwin-IA%29.djvu/page1-960px-Popular_Magazine_v03_n02_1904-12.Street_%26_Smith_%28LB-Darwin-IA%29.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "",
+     "title": "Popular Magazine v03 n02 1904-12.Street & Smith (LB-Darwin-IA).djvu",
+     "code": "7A"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/29570076@N06/4351373749",
+     "image": "https://live.staticflickr.com/4049/4351373749_5446a3596f_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Yale Law Library",
+     "title": "Italy M58 18 1567, inside rear cover",
+     "code": "7B"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/29570076@N06/4349593006",
+     "image": "https://live.staticflickr.com/4066/4349593006_d020895836_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Yale Law Library",
+     "title": "Italy M58 18 1567, inside rear cover",
+     "code": "7C"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/29570076@N06/4352122084",
+     "image": "https://live.staticflickr.com/4065/4352122084_29b61f2acf_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Yale Law Library",
+     "title": "Italy M58 18 1567, inside rear cover",
+     "code": "7D"
+    }
+   ]
+  },
+  {
+   "point": "Dust jacket with price on flap",
+   "query": "vintage dust jacket book price flap",
+   "anchor": "whether its front flap still shows a price",
+   "candidates": []
+  }
+ ]
+}
