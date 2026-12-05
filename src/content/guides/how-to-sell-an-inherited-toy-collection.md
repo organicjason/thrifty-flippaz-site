@@ -38,6 +38,7 @@ Typical **sold** ranges on eBay. Guidance, not a quote — model, colour, comple
 | **LEGO sets (retired)** | $30–$300 | Verified completeness, instructions, box, minifigures. Sold by set number, never by the tub. |
 | **Tin & wind-up toys** | $40–$400 | Maker's mark, working mechanism, original paint. Reproductions exist — marks decide. |
 | **Common modern toys (1990s–today, loose)** | Lot pricing | Sold by line/era lots; a few licensed lines (early Pokémon, some Beanie-era pieces) break out as singles. |
+| **Pogs and slammers (1990s)** | Lot pricing | Ordinary caps sell by the lot for a few dollars; named slammers and sealed packs are the exceptions. See [Are pogs worth anything?](/guides/are-pogs-worth-anything/) |
 
 The comparison that matters: a dealer buying the whole collection in one visit prices the valuable fifth at his resale margin and the commons at nearly nothing. Separated and sold from sold comps, the same collection's eBay pile follows the [the inherited-collection guide](/guides/how-to-sell-an-inherited-collection-in-santa-cruz-county) split, at a competitive consignment percentage on consignment, with the commons still sold as lots rather than given away inside someone else's deal.
 
