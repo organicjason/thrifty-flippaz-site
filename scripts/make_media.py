@@ -2,14 +2,15 @@
 
   reels/<id>.mp4   9:16 Reel rendered with Remotion (reels/src/Reel.jsx): 1.5 s hook with headline +
                    price, fast whip cuts through smart-cropped eBay photos with info chips, price
-                   reveal, end card; CC0 music from Openverse (track + license recorded). Every
-                   other upcoming item, so Reels and carousels alternate (stats compare them).
-                   Nothing posts until Jay approves it (data/media-approved.json).
+                   reveal, end card. Silent: Jay posts Reels himself and adds music in Instagram.
+                   Picks (Jay 2026-12-05): his best available items, priced $REEL_MIN_PRICE+ (25)
+                   with REEL_MIN_PHOTOS+ (3) photos, highest price first, up to REEL_MAX (10) a night,
+                   whether or not the item was already posted as a photo.
   sold/<slug>.jpg  9:16 "SOLD" Story card for each verified sale in the last 14 days
   manifest.json    {"reels": {id: url}, "sold": [{slug, title, date, url}]}
 
-Stateless rolling window: each night it renders the next WINDOW unposted items again, so the
-Pages project only holds media for posts that haven't gone out yet. Only real data is drawn:
+Stateless: each night it renders the current picks again, so the Pages project only holds media
+for items that are still for sale. Only real data is drawn:
 title and price from the site feed, sale facts from /feeds/sold.json.
 """
 import html, datetime, io, json, os, random, re, shutil, subprocess, sys, urllib.parse, urllib.request
@@ -20,7 +21,9 @@ SITE = "https://www.thriftyflippaz.com"
 POSTER = "https://tf-ig-poster.thriftyflippaz.workers.dev"
 MEDIA = "https://tf-media.pages.dev"
 OUT = "out"
-WINDOW = int(os.environ.get("REEL_WINDOW", "30"))   # upcoming items considered (~1 day of posts)
+REEL_MAX = int(os.environ.get("REEL_MAX", "10"))            # Reels per night (each ~1–2 min to render)
+REEL_MIN_PRICE = float(os.environ.get("REEL_MIN_PRICE", "25"))
+REEL_MIN_PHOTOS = int(os.environ.get("REEL_MIN_PHOTOS", "3"))
 REELS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "reels")
 GENERIC = re.compile(r"^(vintage|used|pre-?owned|unknown|assorted|various|n/?a)$", re.I)
 W, H = 1080, 1920
@@ -251,15 +254,16 @@ def main():
         return
     os.makedirs(f"{OUT}/reels", exist_ok=True); os.makedirs(f"{OUT}/sold", exist_ok=True)
     queue = get(f"{SITE}/feeds/instagram.json")
-    try:
-        posted = get(f"{POSTER}/posted.json")
-    except Exception:
-        posted = {}
-    upcoming = [q for q in queue if not (posted.get(q["id"], {}).get("media_id"))][:WINDOW]
+    def price(q):
+        try:
+            return float(q.get("price") or 0)
+        except (TypeError, ValueError):
+            return 0.0
+    picks = sorted((q for q in queue if price(q) >= REEL_MIN_PRICE and len(q.get("images") or []) >= REEL_MIN_PHOTOS),
+                   key=price, reverse=True)[:REEL_MAX]
+    print(f"reel picks ({len(picks)}): " + ", ".join(f"{q['id']} ${q.get('price')}" for q in picks))
     manifest = {"built": datetime.datetime.utcnow().isoformat() + "Z", "reels": {}, "sold": []}
-    for i, q in enumerate(upcoming):
-        if i % 2 or len(q.get("images") or []) < 3:      # every other item -> Reel; others stay carousels
-            continue
+    for q in picks:
         res = remotion_reel(q, f"{OUT}/reels/{q['id']}.mp4")
         if res:
             manifest["reels"][q["id"]] = f"{MEDIA}/reels/{q['id']}.mp4"
