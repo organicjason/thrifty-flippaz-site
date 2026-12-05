@@ -1,5 +1,6 @@
 // Thrifty Flippaz Reel: 1.5 s hook -> fast detail cuts with info chips -> price reveal -> end card.
-// All text comes from the listing (title, detail, price, chips); photos are pre-cropped 9:16.
+// All text comes from the listing (title, detail, price, chips). Photos arrive as full 9:16 frames:
+// the whole photo on a blurred fill (scripts/make_media.py fit_frame), so nothing is cropped off.
 import React from 'react';
 import {
   AbsoluteFill, Audio, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing,
@@ -14,16 +15,19 @@ const staticSrc = (s) => (s && /^https?:/.test(s) ? s : staticFile(s));
 const HOOK = 48, CUT = 22, PRICE = 36, END = 42;
 export const reelDuration = (p) => HOOK + Math.max(0, (p.photos || []).length - 1) * CUT + PRICE + END;
 
-// Instagram covers ~220 px at the top and ~420 px at the bottom with its own UI: keep text between.
-const SAFE_TOP = 230, SAFE_BOTTOM = 440;
+// Instagram covers ~220 px at the top and ~420 px at the bottom with its own UI, and the feed and
+// profile grid show only the middle 4:5 / 3:4 (top and bottom ~285 px cut). Keep text inside both.
+const SAFE_TOP = 300, SAFE_BOTTOM = 440, SIDE = 64;
+const titleSize = (t) => (t.length > 60 ? 62 : t.length > 40 ? 74 : 90);
 
 const Photo = ({ src, dir = 1, len, punch = false }) => {
   const f = useCurrentFrame();
+  // gentle motion only: the frame already holds the whole photo, so big zooms would crop it again
   const s = punch
-    ? interpolate(f, [0, 10, len], [1.35, 1.06, 1.0], { extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) })
-    : interpolate(f, [0, len], [1.08, 1.16]);
-  const x = punch ? 0 : interpolate(f, [0, len], [dir * -30, dir * 30]);
-  const whip = punch ? 0 : interpolate(f, [0, 5], [dir * 220, 0], { extrapolateRight: 'clamp', easing: Easing.out(Easing.quad) });
+    ? interpolate(f, [0, 10, len], [1.1, 1.02, 1.0], { extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) })
+    : interpolate(f, [0, len], [1.0, 1.04]);
+  const x = punch ? 0 : interpolate(f, [0, len], [dir * -10, dir * 10]);
+  const whip = punch ? 0 : interpolate(f, [0, 5], [dir * 120, 0], { extrapolateRight: 'clamp', easing: Easing.out(Easing.quad) });
   const blur = punch ? 0 : interpolate(f, [0, 5], [18, 0], { extrapolateRight: 'clamp' });
   return (
     <AbsoluteFill style={{ overflow: 'hidden', background: INK }}>
@@ -42,10 +46,11 @@ const Hook = ({ title, detail, price }) => {
   const up = 0.55 + 0.45 * spring({ frame: f, fps, config: { damping: 14, stiffness: 180 } });
   const tag = spring({ frame: f - 10, fps, config: { damping: 10, stiffness: 200 } });
   return (
-    <AbsoluteFill style={{ padding: `${SAFE_TOP}px 64px ${SAFE_BOTTOM}px`, justifyContent: 'flex-start' }}>
+    <AbsoluteFill style={{ padding: `${SAFE_TOP}px ${SIDE}px ${SAFE_BOTTOM}px`, justifyContent: 'flex-start' }}>
       <div style={{ transform: `translateY(${(1 - up) * 120}px)` }}>
         <div style={{ fontFamily: 'Mono', fontSize: 34, color: GOLD, letterSpacing: 4, marginBottom: 14 }}>JUST FOUND · SANTA CRUZ</div>
-        <div style={{ fontFamily: 'Jakarta', fontWeight: 800, fontSize: title.length > 40 ? 76 : 92, lineHeight: 1.02,
+        <div style={{ fontFamily: 'Jakarta', fontWeight: 800, fontSize: titleSize(title), lineHeight: 1.04,
+          overflowWrap: 'anywhere',
           color: '#fff', textShadow: '0 6px 30px rgba(0,0,0,.6)' }}>{title}</div>
         {detail ? <div style={{ fontFamily: 'Jakarta', fontWeight: 800, fontSize: 44, color: CREAM, marginTop: 18,
           textShadow: '0 4px 20px rgba(0,0,0,.6)' }}>{detail}</div> : null}
@@ -59,12 +64,14 @@ const Hook = ({ title, detail, price }) => {
 
 const Chip = ({ text }) => {
   const f = useCurrentFrame(); const { fps } = useVideoConfig();
-  const p = spring({ frame: f - 2, fps, config: { damping: 12, stiffness: 220 } });
+  // settles in ~4 frames and starts on screen, so the label is readable for the whole cut
+  const p = spring({ frame: f, fps, config: { damping: 20, stiffness: 420 } });
   return (
-    <AbsoluteFill style={{ justifyContent: 'flex-end', padding: `0 64px ${SAFE_BOTTOM + 20}px` }}>
-      <div style={{ alignSelf: 'flex-start', transform: `translateX(${(1 - p) * -500}px)`,
-        background: GREEN, color: GOLD, fontFamily: 'Mono', fontWeight: 700, fontSize: 54, padding: '16px 32px',
-        borderRadius: 999, border: `3px solid ${GOLD}`, boxShadow: '0 8px 26px rgba(0,0,0,.45)' }}>{text}</div>
+    <AbsoluteFill style={{ justifyContent: 'flex-end', padding: `0 ${SIDE}px ${SAFE_BOTTOM + 20}px` }}>
+      <div style={{ alignSelf: 'flex-start', maxWidth: 1080 - 2 * SIDE, boxSizing: 'border-box', opacity: Math.min(1, p * 1.5),
+        transform: `translateX(${(1 - p) * -40}px)`, lineHeight: 1.15,
+        background: GREEN, color: GOLD, fontFamily: 'Mono', fontWeight: 700, fontSize: text.length > 22 ? 42 : 52, padding: '16px 32px',
+        borderRadius: 40, border: `3px solid ${GOLD}`, boxShadow: '0 8px 26px rgba(0,0,0,.45)' }}>{text}</div>
     </AbsoluteFill>
   );
 };
