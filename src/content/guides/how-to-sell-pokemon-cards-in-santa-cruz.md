@@ -4,6 +4,7 @@ slug: "how-to-sell-pokemon-cards-in-santa-cruz"
 category: "Selling"
 snippet: "Never sell a binder or box for a flat offer before it's been sorted. Sort by era, rarity, and condition: Wizards of the Coast era (1999–2003) holos and keys are where most of the value lives; bulk commons are worth pennies each no matter the era. A base-set Charizard in good shape sells for a few hundred dollars raw, and graded copies go higher — sometimes much higher. Local card shops typically pay about 50–70% of market value in cash. Grading is worth it only for clean, high-value cards — the fees and the wait eat everything else."
 order: 9
+shop: ["pokémon"]
 ---
 A Pokémon binder is the most mispriced object in any estate or childhood closet. Ninety-nine percent of it is bulk worth pennies — and the other one percent can be worth more than everything else in the room. The whole game is finding that one percent before anyone makes you an offer on the binder as a whole.
 

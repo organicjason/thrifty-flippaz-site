@@ -5,6 +5,7 @@ category: "Identification"
 snippet: "To identify a pressing, read: the label — its design, logo style, and text layout changed across pressing eras, so the label variant brackets when and where a record was pressed; the deadwax/matrix numbers — the codes stamped or etched in the runout area identify the exact pressing and mastering; and the cover — construction, printer marks, and details like laminated vs matte finish and flipback sleeves separate original covers from later ones. A first pressing — the earliest label/matrix combination for that title — is usually the collectible one. Match all three against a discography database entry before calling any record a first pressing."
 image: "/assets/vinyl-record-fair.jpg"
 order: 15
+shop: ["vinyl"]
 ---
 The same album can exist as a dozen different pressings, and the market prices them like different records — because they are. The identification lives in three places: the label, the deadwax (the runout groove area near the label), and the cover. This guide shows you what to read in each.
 

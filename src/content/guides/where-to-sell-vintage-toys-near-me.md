@@ -5,6 +5,7 @@ category: "Selling"
 snippet: "Sell vintage toys where collectors of that exact line are looking: valuable single pieces online to national buyers, common toys locally in lots, and a big mixed collection through a consigner who sorts it for you. Toy shops and collectible stores near you buy outright, but they pay a resale margin below what the piece brings from a collector."
 jumpPills: false
 order: 88
+shop: ["kenner", "fisher price", "ninja turtles", "rainbow brite"]
 ---
 ## Who actually buys vintage toys locally?
 

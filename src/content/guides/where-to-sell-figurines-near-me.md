@@ -5,6 +5,7 @@ category: "Selling"
 snippet: "Sell figurines by maker: named porcelain makers and collectible lines sell best online to collectors searching for that exact piece, while unmarked or souvenir figurines usually sell locally or in a mixed lot. Turn each one over first. The mark on the base, the model number and perfect condition decide the price, and a chip or repair cuts it sharply."
 jumpPills: false
 order: 107
+shop: ["figurines"]
 ---
 ## How do I find out who made my figurine?
 

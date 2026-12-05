@@ -19,6 +19,11 @@ const guides = defineCollection({
     order: z.number(),
     image: z.string().optional(),
     jumpPills: z.boolean().optional(),
+    // Search-result title and description, when the page title isn't the best words for search.
+    seoTitle: z.string().optional(),
+    seoDescription: z.string().optional(),
+    // Words matched against available shop item titles; matches show as "From the shop".
+    shop: z.array(z.string()).optional(),
   }),
 });
 

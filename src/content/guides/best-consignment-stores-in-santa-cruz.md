@@ -5,6 +5,7 @@ category: "Selling"
 snippet: "Two Santa Cruz County shops are listed as consignment stores: Jet Set Bohemian in Aptos (8049 Soquel Dr), which takes designer and fine-label clothing, and Tumbleweed Found, an estate consignment boutique on Center Street downtown. Crossroads Trading on Pacific Ave mostly buys outright. The chain says some of its stores also consign high-end designer pieces."
 jumpPills: false
 order: 57
+seoTitle: "Best Consignment Stores in Santa Cruz and Aptos"
 ---
 ## Which Santa Cruz shops take things on consignment?
 

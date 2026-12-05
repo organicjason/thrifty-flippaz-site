@@ -5,6 +5,9 @@ category: "Selling"
 snippet: "Sell vintage Hawaiian shirts online, where aloha shirt collectors search by maker and era, either yourself or through a consignment seller. The ones collectors chase most are from the 'golden age,' the early 1930s to early 1950s: rayon or silk, coconut buttons, long collars, and labels like Kamehameha, Kahala or Watumull's. Background color, number of colors and size all move the price."
 jumpPills: false
 order: 62
+seoTitle: "Where to Sell Vintage Hawaiian Shirts: What Collectors Want"
+seoDescription: "Aloha shirt collectors buy online by maker and era. The most wanted are 1930s–1950s rayon or silk with coconut buttons and labels like Kamehameha."
+shop: ["aloha"]
 ---
 ## How do I tell if my Hawaiian shirt is actually vintage?
 

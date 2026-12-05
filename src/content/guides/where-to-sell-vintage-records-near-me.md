@@ -5,6 +5,7 @@ category: "Selling"
 snippet: "Near you, sell vintage records to a used record store for a quick sale, at a record fair or swap meet, or through a local listing for a bulk lot. For valuable pressings, selling online to collectors on Discogs or eBay, or through a consigner who does that for you, usually brings more because you reach every buyer looking for that exact pressing."
 jumpPills: false
 order: 81
+shop: ["vinyl"]
 ---
 ## What are my options for selling records locally?
 

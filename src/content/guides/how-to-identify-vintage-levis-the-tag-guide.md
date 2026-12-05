@@ -4,6 +4,7 @@ slug: "how-to-identify-vintage-levis-the-tag-guide"
 category: "Identification"
 snippet: "The fastest checks, in order: the red tab — “LEVI'S” in all capitals (called Big E) means pre-1971; “Levi's” (little e) means 1971 onward. The hem — a single-stitch hem generally means pre-1983 on 501s. The inside outseam — a selvedge edge with a red line means vintage 501s. The back patch — leather two-horse patch is older (used until 1954); paper/cardboard came after. Care labels appear from the early 1970s onward, so no care label suggests older. Made in USA generally means pre-2004, when Levi's US factories closed. Big E and 1960s selvedge pairs sit at the top of the market — if you find one, the offer at the bottom of this page is for you."
 order: 10
+seoTitle: "How to Read a Vintage Levi's Tag: Red Tab, Patch, Care Label"
 ---
 Two pairs of old jeans can look identical on a hanger and be fifty years — and a thousand dollars — apart. The difference is written on the pair itself: the capitalisation of a tiny red tab, the stitching on a hem, the material of a patch. This guide walks through every marker, what each one means, and what makes a pair valuable.
 

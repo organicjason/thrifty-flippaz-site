@@ -5,6 +5,8 @@ category: "Selling"
 snippet: "Sell an antique quilt to textile and quilt collectors, antique dealers who handle textiles, or online, where quilt buyers search by pattern and era. Hand-quilted quilts in strong designs and good condition have the most buyers; worn, stained or cut quilts sell to crafters for much less. Don't wash it before selling. Photograph it whole, flat, in daylight."
 jumpPills: false
 order: 98
+seoTitle: "Where to Sell Antique Quilts (and Which Ones Sell)"
+seoDescription: "Antique quilts sell to quilt and textile collectors, dealers who handle textiles, or online, where buyers search by pattern and era. Don't wash it first."
 ---
 ## Who buys antique quilts?
 

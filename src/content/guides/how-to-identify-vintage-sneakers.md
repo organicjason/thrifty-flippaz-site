@@ -4,6 +4,7 @@ slug: "how-to-identify-vintage-sneakers"
 category: "Identification"
 snippet: "Identify a pair by: the size tag — its layout changed by era, and it carries the production date/factory codes and the country of origin (USA, England, Japan, Korea, and Taiwan mark earlier production eras for the big brands); the style code on the tag and box label, which identifies the exact model and colourway; the materials and construction — leather quality, stitching, sole tooling; and the branding details — heel and tongue logos, which changed across reissues. Then the vintage-specific condition check: midsole crumbling. Polyurethane soles degrade with age whether worn or not, and a crumbling pair is a display piece, priced as one."
 order: 27
+shop: ["sneakers", "nike air", "heelys"]
 ---
 A vintage sneaker's identity is printed inside it. The size tag — its format, its factory and date codes, its country of origin — dates a pair more reliably than its silhouette, and the box label confirms the exact model and colourway. This guide shows you where the evidence lives, and the one condition problem that decides whether a vintage pair is a collectible or a display piece.
 

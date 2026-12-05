@@ -4,6 +4,7 @@ slug: "are-old-sports-medals-worth-anything"
 category: "Selling"
 snippet: "Most old sports medals sell for a few dollars each or less; what lifts one is gold or silver content, the person who won it, and paperwork that proves it. A lot of 23 vintage athletic medals and charms brought $5 at auction in November 2026, while a 1924 swimming medal stamped 10K and won by a former Olympian sold for $1,586 in September 2026."
 order: 121
+shop: ["swimming medal", "swim league"]
 ---
 A drawer of old medals usually comes from one person's years of meets: swim, track, wrestling, school relays. Before anyone prices the drawer, turn each medal over and read the edge. A metal stamp, an engraved name or a date can separate a $5 box from a medal worth hundreds.
 
