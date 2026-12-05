@@ -1,0 +1,19 @@
+name: Instagram history check
+# Read-only: lists our recent Instagram posts (date, type, photo count, likes, comments, caption start). Never prints the token.
+on:
+  push:
+    branches: ['check/ig-history']
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - env:
+          T: ${{ secrets.METATOKEN2 }}
+        run: |
+          TOK="$(printf '%s' "$T" | tr -d '[:space:]')"
+          IG=$(curl -s "https://graph.facebook.com/v21.0/me/accounts?fields=instagram_business_account&access_token=$TOK" | jq -r '[.data[] | select(.instagram_business_account) | .instagram_business_account.id][0]')
+          curl -s "https://graph.facebook.com/v21.0/$IG?fields=followers_count,follows_count,media_count&access_token=$TOK" | jq -c .
+          curl -s "https://graph.facebook.com/v21.0/$IG/media?fields=timestamp,media_type,like_count,comments_count,caption,children{id}&limit=100&access_token=$TOK" \
+            | jq -r '.data[] | "\(.timestamp[0:16]) \(.media_type) photos=\((.children.data // [1]) | length) likes=\(.like_count) comments=\(.comments_count) | \((.caption // "") | gsub("\n"; " / ") | .[0:220])"'
