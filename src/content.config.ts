@@ -47,6 +47,8 @@ const productFields = {
   bestOffer: z.boolean().optional(),
   image: z.string().optional(),
   guideSlug: z.string().optional(),
+  // Optional first line for Instagram/Facebook captions, in Jay's voice (src/lib/social.ts).
+  hook: z.string().optional(),
   /** Real sold comparables: same or near-identical items that actually sold. */
   comps: z
     .array(
