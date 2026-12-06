@@ -1,0 +1,94 @@
+{
+ "slug": "is-my-old-rolex-worth-anything",
+ "guide": "src/content/guides/is-my-old-rolex-worth-anything.md",
+ "title": "Is my old Rolex worth anything?",
+ "round": 1,
+ "points": [
+  {
+   "point": "Reference number engraving",
+   "query": "Rolex case between lugs engraving",
+   "anchor": "engraved on the side of the case between the lugs",
+   "tried": [
+    "Rolex case between lugs engraving"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Serial number engraving",
+   "query": "vintage Rolex serial number lugs",
+   "anchor": "engraved between the lugs at the 6 o'clock end",
+   "tried": [
+    "vintage Rolex serial number lugs"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Rehaut serial engraving",
+   "query": "Rolex rehaut inner ring engraving",
+   "anchor": "the inner ring between the dial and the crystal",
+   "tried": [
+    "Rolex rehaut inner ring engraving"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Solid case back",
+   "query": "vintage Rolex Oyster case back",
+   "anchor": "vintage Oyster watches have solid case backs",
+   "tried": [
+    "vintage Rolex Oyster case back"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Engraving quality",
+   "query": "watch case engraving close up",
+   "anchor": "Engravings that look shallow, rough or uneven",
+   "tried": [
+    "watch case engraving close up"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Dial text",
+   "query": "vintage watch dial text macro",
+   "anchor": "Dial text that is blurry, misaligned or misspelled",
+   "tried": [
+    "vintage watch dial text macro"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Bracelet feel",
+   "query": "vintage watch bracelet links",
+   "anchor": "A light, rattly bracelet",
+   "tried": [
+    "vintage watch bracelet links"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/4110/4946664601_3957f8a60f_b.jpg",
+    "https://live.staticflickr.com/65535/51329370332_c16749b073_b.jpg",
+    "https://live.staticflickr.com/65535/51330925975_372ceae108_b.jpg",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/At_Dawn_and_Dusk.djvu/page1-960px-At_Dawn_and_Dusk.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Warranty papers",
+   "query": "vintage watch warranty papers",
+   "anchor": "original warranty papers that match the serial number",
+   "tried": [
+    "vintage watch warranty papers"
+   ],
+   "seen": [],
+   "dry": 1
+  }
+ ],
+ "complete": false
+}

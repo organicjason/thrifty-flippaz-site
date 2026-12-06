@@ -1,0 +1,60 @@
+{
+ "slug": "how-to-tell-if-vintage-corningware-is-valuable",
+ "guide": "src/content/guides/how-to-tell-if-vintage-corningware-is-valuable.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "Glassy white body",
+   "query": "CorningWare Pyroceram white casserole",
+   "anchor": "A smooth, hard, glassy white body that feels dense",
+   "candidates": []
+  },
+  {
+   "point": "Base name marking",
+   "query": "Corning Ware base stamp marking",
+   "anchor": "The CORNING WARE name moulded or printed on the base",
+   "candidates": []
+  },
+  {
+   "point": "Size and model code",
+   "query": "vintage cookware base model number",
+   "anchor": "often with a size and a model code",
+   "candidates": []
+  },
+  {
+   "point": "Classic side pattern",
+   "query": "Blue Cornflower CorningWare pattern",
+   "anchor": "A classic pattern printed on the side",
+   "candidates": []
+  },
+  {
+   "point": "Lid material",
+   "query": "CorningWare glass lid casserole",
+   "anchor": "Early lids were sometimes Pyroceram; later lids are glass",
+   "candidates": []
+  },
+  {
+   "point": "Original box",
+   "query": "vintage CorningWare box packaging",
+   "anchor": "pieces with their original boxes",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Cap%27n_Joey%27s_JCap%27n_Joey%27s_Jazza-Ka-Jazza_v01n06_1922-Fall_(Darwin-IA).djvu",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Cap%27n_Joey%27s_JCap%27n_Joey%27s_Jazza-Ka-Jazza_v01n06_1922-Fall_%28Darwin-IA%29.djvu/page1-960px-Cap%27n_Joey%27s_JCap%27n_Joey%27s_Jazza-Ka-Jazza_v01n06_1922-Fall_%28Darwin-IA%29.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "",
+     "title": "Cap'n Joey's JCap'n Joey's Jazza-Ka-Jazza v01n06 1922-Fall (Darwin-IA).djvu",
+     "code": "1A"
+    }
+   ]
+  },
+  {
+   "point": "Crisp pattern condition",
+   "query": "Blue Cornflower CorningWare dish",
+   "anchor": "A bright, unstained white body and crisp pattern",
+   "candidates": []
+  }
+ ]
+}

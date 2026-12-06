@@ -1,0 +1,96 @@
+{
+ "slug": "is-my-old-rolex-worth-anything",
+ "guide": "src/content/guides/is-my-old-rolex-worth-anything.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "Reference number engraving",
+   "query": "Rolex case between lugs engraving",
+   "anchor": "engraved on the side of the case between the lugs",
+   "candidates": []
+  },
+  {
+   "point": "Serial number engraving",
+   "query": "vintage Rolex serial number lugs",
+   "anchor": "engraved between the lugs at the 6 o'clock end",
+   "candidates": []
+  },
+  {
+   "point": "Rehaut serial engraving",
+   "query": "Rolex rehaut inner ring engraving",
+   "anchor": "the inner ring between the dial and the crystal",
+   "candidates": []
+  },
+  {
+   "point": "Solid case back",
+   "query": "vintage Rolex Oyster case back",
+   "anchor": "vintage Oyster watches have solid case backs",
+   "candidates": []
+  },
+  {
+   "point": "Engraving quality",
+   "query": "watch case engraving close up",
+   "anchor": "Engravings that look shallow, rough or uneven",
+   "candidates": []
+  },
+  {
+   "point": "Dial text",
+   "query": "vintage watch dial text macro",
+   "anchor": "Dial text that is blurry, misaligned or misspelled",
+   "candidates": []
+  },
+  {
+   "point": "Bracelet feel",
+   "query": "vintage watch bracelet links",
+   "anchor": "A light, rattly bracelet",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:At_Dawn_and_Dusk.djvu",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/At_Dawn_and_Dusk.djvu/page1-960px-At_Dawn_and_Dusk.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "1858-1905. Victor J. (Victor James) Daley",
+     "title": "At Dawn and Dusk.djvu",
+     "code": "1A"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/8143264@N08/4946664601",
+     "image": "https://live.staticflickr.com/4110/4946664601_3957f8a60f_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "viviannedraper",
+     "title": "Time for the blues8, set for men",
+     "code": "1B"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/51764518@N02/51329370332",
+     "image": "https://live.staticflickr.com/65535/51329370332_c16749b073_b.jpg",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+     "creator": "France1978",
+     "title": "Vintage Zenith TimeCommand Swiss-Made Men's Quartz Watch (Inside View), Silver D",
+     "code": "1C"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/51764518@N02/51330925975",
+     "image": "https://live.staticflickr.com/65535/51330925975_372ceae108_b.jpg",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+     "creator": "France1978",
+     "title": "Vintage Zenith TimeCommand Swiss-Made Men's Quartz Watch, Silver Dial With Stain",
+     "code": "1D"
+    }
+   ]
+  },
+  {
+   "point": "Warranty papers",
+   "query": "vintage watch warranty papers",
+   "anchor": "original warranty papers that match the serial number",
+   "candidates": []
+  }
+ ]
+}

@@ -1,0 +1,138 @@
+{
+ "slug": "how-to-tell-if-you-have-vintage-levis",
+ "guide": "src/content/guides/how-to-tell-if-you-have-vintage-levis.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "Red tab lettering",
+   "query": "Levi's red tab jeans",
+   "anchor": "a tab reading \"LEVI'S\" in all capitals (the \"Big E\")",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Levi%27s_501_%27150th_Birhday%27_Red_Tab_(2025-12-28).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Levi%27s_501_%27150th_Birhday%27_Red_Tab_%282025-12-28%29.jpg/1280px-Levi%27s_501_%27150th_Birhday%27_Red_Tab_%282025-12-28%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "Olgierd Rudak",
+     "title": "Levi's 501 '150th Birhday' Red Tab (2025-12-28).jpg",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Levi%27s_501_%27big_E%27_Red_Tab_(2025-12-30).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Levi%27s_501_%27big_E%27_Red_Tab_%282025-12-30%29.jpg/1280px-Levi%27s_501_%27big_E%27_Red_Tab_%282025-12-30%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "Olgierd Rudak",
+     "title": "Levi's 501 'big E' Red Tab (2025-12-30).jpg",
+     "code": "1B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Levi%27s_501_%27small_e%27_Red_Tab_(2025-12-29).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Levi%27s_501_%27small_e%27_Red_Tab_%282025-12-29%29.jpg/1280px-Levi%27s_501_%27small_e%27_Red_Tab_%282025-12-29%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "Olgierd Rudak",
+     "title": "Levi's 501 'small e' Red Tab (2025-12-29).jpg",
+     "code": "1C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Levi%27s_501_Red_Tab_variants_(2026-01-24).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Levi%27s_501_Red_Tab_variants_%282026-01-24%29.jpg/1280px-Levi%27s_501_Red_Tab_variants_%282026-01-24%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Olgierd Rudak",
+     "title": "Levi's 501 Red Tab variants (2026-01-24).jpg",
+     "code": "1D"
+    }
+   ]
+  },
+  {
+   "point": "Care tag",
+   "query": "vintage Levi's care tag label",
+   "anchor": "Levi's began adding care tags in the 1970s",
+   "candidates": []
+  },
+  {
+   "point": "Single felled inseam",
+   "query": "jeans felled inseam inside leg",
+   "anchor": "a single felled inseam: one flat, folded seam running down the inner leg",
+   "candidates": []
+  },
+  {
+   "point": "Back patch",
+   "query": "Levi's leather back patch jeans",
+   "anchor": "the back patch, hem stitching, selvedge and the button stamp",
+   "candidates": []
+  },
+  {
+   "point": "Hem stitching",
+   "query": "jeans hem stitching close up",
+   "anchor": "the back patch, hem stitching, selvedge and the button stamp",
+   "candidates": []
+  },
+  {
+   "point": "Selvedge",
+   "query": "selvedge denim edge seam",
+   "anchor": "the back patch, hem stitching, selvedge and the button stamp",
+   "candidates": [
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/25646902@N00/5699568568",
+     "image": "https://live.staticflickr.com/2418/5699568568_34c622cd0c_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "section215",
+     "title": "IHSH-27bk",
+     "code": "2A"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/25646902@N00/5699550342",
+     "image": "https://live.staticflickr.com/5023/5699550342_e7b25d7331_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "section215",
+     "title": "IHSH-27bk",
+     "code": "2B"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/25646902@N00/5699588282",
+     "image": "https://live.staticflickr.com/2587/5699588282_1c5f8e392b_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "section215",
+     "title": "IHSH-27bk",
+     "code": "2C"
+    }
+   ]
+  },
+  {
+   "point": "Button stamp",
+   "query": "Levi's jeans button back stamp",
+   "anchor": "the back patch, hem stitching, selvedge and the button stamp",
+   "candidates": []
+  },
+  {
+   "point": "Production tag batwing logo",
+   "query": "Levi's red batwing logo tag",
+   "anchor": "production tags sewn inside the waistband, some with a red batwing logo",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Levi%27s_Zwolle.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/Levi%27s_Zwolle.jpg/1280px-Levi%27s_Zwolle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Deerpeter",
+     "title": "Levi's Zwolle.jpg",
+     "code": "3A"
+    }
+   ]
+  }
+ ]
+}

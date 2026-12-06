@@ -1,0 +1,81 @@
+{
+ "slug": "how-to-tell-if-vintage-corningware-is-valuable",
+ "guide": "src/content/guides/how-to-tell-if-vintage-corningware-is-valuable.md",
+ "title": "How to tell if vintage CorningWare is valuable",
+ "round": 1,
+ "points": [
+  {
+   "point": "Glassy white body",
+   "query": "CorningWare Pyroceram white casserole",
+   "anchor": "A smooth, hard, glassy white body that feels dense",
+   "tried": [
+    "CorningWare Pyroceram white casserole"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Base name marking",
+   "query": "Corning Ware base stamp marking",
+   "anchor": "The CORNING WARE name moulded or printed on the base",
+   "tried": [
+    "Corning Ware base stamp marking"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Size and model code",
+   "query": "vintage cookware base model number",
+   "anchor": "often with a size and a model code",
+   "tried": [
+    "vintage cookware base model number"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Classic side pattern",
+   "query": "Blue Cornflower CorningWare pattern",
+   "anchor": "A classic pattern printed on the side",
+   "tried": [
+    "Blue Cornflower CorningWare pattern"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Lid material",
+   "query": "CorningWare glass lid casserole",
+   "anchor": "Early lids were sometimes Pyroceram; later lids are glass",
+   "tried": [
+    "CorningWare glass lid casserole"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Original box",
+   "query": "vintage CorningWare box packaging",
+   "anchor": "pieces with their original boxes",
+   "tried": [
+    "vintage CorningWare box packaging"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Cap%27n_Joey%27s_JCap%27n_Joey%27s_Jazza-Ka-Jazza_v01n06_1922-Fall_%28Darwin-IA%29.djvu/page1-960px-Cap%27n_Joey%27s_JCap%27n_Joey%27s_Jazza-Ka-Jazza_v01n06_1922-Fall_%28Darwin-IA%29.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Crisp pattern condition",
+   "query": "Blue Cornflower CorningWare dish",
+   "anchor": "A bright, unstained white body and crisp pattern",
+   "tried": [
+    "Blue Cornflower CorningWare dish"
+   ],
+   "seen": [],
+   "dry": 1
+  }
+ ],
+ "complete": false
+}

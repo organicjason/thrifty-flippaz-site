@@ -1,0 +1,94 @@
+{
+ "slug": "is-my-old-stereo-equipment-worth-anything",
+ "guide": "src/content/guides/is-my-old-stereo-equipment-worth-anything.md",
+ "title": "Is my old stereo equipment worth anything?",
+ "round": 1,
+ "points": [
+  {
+   "point": "Metal faceplate and wood case",
+   "query": "vintage stereo receiver wood case",
+   "anchor": "larger, heavier models with metal faceplates and wood cases",
+   "tried": [
+    "vintage stereo receiver wood case"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Back panel model plate",
+   "query": "stereo receiver back panel label",
+   "anchor": "Look on the back panel, usually on a metal plate or sticker",
+   "tried": [
+    "stereo receiver back panel label"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Original box and manual",
+   "query": "vintage stereo original box manual",
+   "anchor": "Original box, manual and remote where they existed",
+   "tried": [
+    "vintage stereo original box manual"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Speaker foam surrounds",
+   "query": "speaker foam surround rot",
+   "anchor": "Rotted speaker surrounds (the foam ring around the cone often crumbles with age)",
+   "tried": [
+    "speaker foam surround rot"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Original knobs",
+   "query": "vintage amplifier control knobs",
+   "anchor": "Clean faceplate, original knobs, intact wood case",
+   "tried": [
+    "vintage amplifier control knobs"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/3814/9322772117_495cb57ae5_b.jpg",
+    "https://live.staticflickr.com/5059/5522940913_901fa0f779_b.jpg",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Details_of_a_classic_guitar_amplifier_showing_control_knobs_and_switches_resting_on_a_wooden_surface.jpg/1280px-Details_of_a_classic_guitar_amplifier_showing_control_knobs_and_switches_resting_on_a_wooden_surface.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Keith_Richards%27_1959_Gibson_Les_Paul_Standard%28serial_9_3182%29_-_Play_It_Loud._MET_%282019-05-13_19-09-12_by_Eden%2C_Janine_and_Jim%29.jpg/1280px-Keith_Richards%27_1959_Gibson_Les_Paul_Standard%28serial_9_3182%29_-_Play_It_Loud._MET_%282019-05-13_19-09-12_by_Eden%2C_Janine_and_Jim%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Dial lamps and meters",
+   "query": "stereo receiver dial lights meters",
+   "anchor": "dead lamps behind the dial, crackling channels",
+   "tried": [
+    "stereo receiver dial lights meters"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Turntable lid cracks",
+   "query": "vintage turntable dust cover lid",
+   "anchor": "Missing knobs, cracked lids on turntables, water or smoke damage",
+   "tried": [
+    "vintage turntable dust cover lid"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Matching speaker pairs",
+   "query": "pair of vintage floorstanding speakers",
+   "anchor": "Matching pairs of speakers in similar condition",
+   "tried": [
+    "pair of vintage floorstanding speakers"
+   ],
+   "seen": [],
+   "dry": 1
+  }
+ ],
+ "complete": false
+}

@@ -1,0 +1,301 @@
+{
+ "slug": "what-collectibles-are-worth-money",
+ "guide": "src/content/guides/what-collectibles-are-worth-money.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "Maker's mark",
+   "query": "maker's mark pottery stamp",
+   "anchor": "Maker's mark, model number, set number, issue number, catalogue number or pressing code",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Nampeyo,_Hopi_pottery_maker,_seated,_with_examples_of_her_work,_1900_-_NARA_-_520084.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Nampeyo%2C_Hopi_pottery_maker%2C_seated%2C_with_examples_of_her_work%2C_1900_-_NARA_-_520084.jpg/1280px-Nampeyo%2C_Hopi_pottery_maker%2C_seated%2C_with_examples_of_her_work%2C_1900_-_NARA_-_520084.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Henry Peabody",
+     "title": "Nampeyo, Hopi pottery maker, seated, with examples of her work, 1900 - NARA - 520084.jpg",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Nampeyo,_Hopi_pottery_maker,_seated,_with_examples_of_her_work,_1900_-_NARA_-_520084.tif",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Nampeyo%2C_Hopi_pottery_maker%2C_seated%2C_with_examples_of_her_work%2C_1900_-_NARA_-_520084.tif/lossy-page1-1280px-Nampeyo%2C_Hopi_pottery_maker%2C_seated%2C_with_examples_of_her_work%2C_1900_-_NARA_-_520084.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Unknown authorUnknown author or not provided",
+     "title": "Nampeyo, Hopi pottery maker, seated, with examples of her work, 1900 - NARA - 520084.tif",
+     "code": "1B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Roman_imported_Samian_Ware-Terre_Sigillata_pottery_ware_base_fragment_no_makers_mark_70_%E2%80%93_240AD._-_(FindID_289419).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Roman_imported_Samian_Ware-Terre_Sigillata_pottery_ware_base_fragment_no_makers_mark_70_%E2%80%93_240AD._-_%28FindID_289419%29.jpg/1280px-Roman_imported_Samian_Ware-Terre_Sigillata_pottery_ware_base_fragment_no_makers_mark_70_%E2%80%93_240AD._-_%28FindID_289419%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "The Portable Antiquities Scheme, Stuart Noon, 2010-02-24 16:00:09",
+     "title": "Roman imported Samian Ware-Terre Sigillata pottery ware base fragment no makers mark 70 \u2013 240AD. - (FindID 289419).jpg",
+     "code": "1C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Roman_pottery_mortarium.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Roman_pottery_mortarium.jpg/1280px-Roman_pottery_mortarium.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "creator": "AgTigress",
+     "title": "Roman pottery mortarium.jpg",
+     "code": "1D"
+    }
+   ]
+  },
+  {
+   "point": "Model number",
+   "query": "vintage toy model number",
+   "anchor": "Maker's mark, model number, set number, issue number, catalogue number or pressing code",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:1978_Ford_Transit_%2B_vintage_tractor_(15174247556).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/1978_Ford_Transit_%2B_vintage_tractor_%2815174247556%29.jpg/1280px-1978_Ford_Transit_%2B_vintage_tractor_%2815174247556%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "creator": "Riley from Christchurch, New Zealand",
+     "title": "1978 Ford Transit + vintage tractor (15174247556).jpg",
+     "code": "2A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Terenure,_Co._Dublin_-_Ireland_(6038296794).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Terenure%2C_Co._Dublin_-_Ireland_%286038296794%29.jpg/1280px-Terenure%2C_Co._Dublin_-_Ireland_%286038296794%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "creator": "Mic from Reading - Berkshire, United Kingdom",
+     "title": "Terenure, Co. Dublin - Ireland (6038296794).jpg",
+     "code": "2B"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/7552532@N07/48907749927",
+     "image": "https://live.staticflickr.com/65535/48907749927_e5b05feb6c_b.jpg",
+     "license": "Public domain",
+     "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "creator": "ATOMIC Hot Links",
+     "title": "Southern Pacific 2-8-8-4 'Yellowstone' vs Union Pacific BIG BOY",
+     "code": "2C"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/7552532@N07/48899804756",
+     "image": "https://live.staticflickr.com/65535/48899804756_bf7e338583_b.jpg",
+     "license": "Public domain",
+     "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "creator": "ATOMIC Hot Links",
+     "title": "Union Pacific BIG BOY vs C&O Allegheny (in photo above)",
+     "code": "2D"
+    }
+   ]
+  },
+  {
+   "point": "Set number",
+   "query": "Lego set number box",
+   "anchor": "Maker's mark, model number, set number, issue number, catalogue number or pressing code",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Alexander_and_Chris_Van_Tulleken_at_BAFTA_Children%27s_Academy_Awards_2015.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Alexander_and_Chris_Van_Tulleken_at_BAFTA_Children%27s_Academy_Awards_2015.jpg/1280px-Alexander_and_Chris_Van_Tulleken_at_BAFTA_Children%27s_Academy_Awards_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 3.0",
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "creator": "Beau's Toy Farm",
+     "title": "Alexander and Chris Van Tulleken at BAFTA Children's Academy Awards 2015.jpg",
+     "code": "3A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Lego_Star_Wars_-_Set_10188_Death_Star_(6884610997).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Lego_Star_Wars_-_Set_10188_Death_Star_%286884610997%29.jpg/1280px-Lego_Star_Wars_-_Set_10188_Death_Star_%286884610997%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "creator": "InSapphoWeTrust from Los Angeles, California, USA",
+     "title": "Lego Star Wars - Set 10188 Death Star (6884610997).jpg",
+     "code": "3B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Paul_King_at_BAFTA_Children%27s_Academy_Awards_2015.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/d/d9/Paul_King_at_BAFTA_Children%27s_Academy_Awards_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY 3.0",
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "creator": "Beau's Toy Farm",
+     "title": "Paul King at BAFTA Children's Academy Awards 2015.jpg",
+     "code": "3C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Sam_Nixon_and_Mark_Rhodes_at_BAFTA_Children%27s_Academy_Awards_2015.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Sam_Nixon_and_Mark_Rhodes_at_BAFTA_Children%27s_Academy_Awards_2015.jpg/1280px-Sam_Nixon_and_Mark_Rhodes_at_BAFTA_Children%27s_Academy_Awards_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 3.0",
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "creator": "Beau's Toy Farm",
+     "title": "Sam Nixon and Mark Rhodes at BAFTA Children's Academy Awards 2015.jpg",
+     "code": "3D"
+    }
+   ]
+  },
+  {
+   "point": "Issue number",
+   "query": "comic book issue number cover",
+   "anchor": "Maker's mark, model number, set number, issue number, catalogue number or pressing code",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Cover_of_Archie_and_Me_no._5.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Cover_of_Archie_and_Me_no._5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Cover artist: Bob White (1928 - 2005)",
+     "title": "Cover of Archie and Me no. 5.jpg",
+     "code": "4A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Four_Color_-_Calvin_and_the_Colonel_-_Issue_1354_(April-June_1962)_-_Front_Cover.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Four_Color_-_Calvin_and_the_Colonel_-_Issue_1354_%28April-June_1962%29_-_Front_Cover.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Dell Publishing and Kayro Productions",
+     "title": "Four Color - Calvin and the Colonel - Issue 1354 (April-June 1962) - Front Cover.jpg",
+     "code": "4B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Miss_Fury_(cover_art).jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/3/31/Miss_Fury_%28cover_art%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "June Tarp\u00e9 Mills",
+     "title": "Miss Fury (cover art).jpg",
+     "code": "4C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Reptisaurus_issue_3_-_Charlton_Comics.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/e/e0/Reptisaurus_issue_3_-_Charlton_Comics.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Charlton Comics",
+     "title": "Reptisaurus issue 3 - Charlton Comics.jpg",
+     "code": "4D"
+    }
+   ]
+  },
+  {
+   "point": "Pressing code",
+   "query": "vinyl record matrix runout",
+   "anchor": "Maker's mark, model number, set number, issue number, catalogue number or pressing code",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Abraham,_Martin_and_John_by_Dion_US_vinyl_side-A.png",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/8/80/Abraham%2C_Martin_and_John_by_Dion_US_vinyl_side-A.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Laurie Records",
+     "title": "Abraham, Martin and John by Dion US vinyl side-A.png",
+     "code": "5A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:I_Say_a_Little_Prayer_by_Aretha_Franklin_US_vinyl_side_B.png",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/9/96/I_Say_a_Little_Prayer_by_Aretha_Franklin_US_vinyl_side_B.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Atlantic Records",
+     "title": "I Say a Little Prayer by Aretha Franklin US vinyl side B.png",
+     "code": "5B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:I_Say_a_Little_Prayer_by_Aretha_Franklin_US_vinyl_side_B.tif",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/I_Say_a_Little_Prayer_by_Aretha_Franklin_US_vinyl_side_B.tif/lossless-page1-500px-I_Say_a_Little_Prayer_by_Aretha_Franklin_US_vinyl_side_B.tif.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Atlantic Records",
+     "title": "I Say a Little Prayer by Aretha Franklin US vinyl side B.tif",
+     "code": "5C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Love_won%27t_let_me_wait_by_major_harris_US_vinyl_side_A.png",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Love_won%27t_let_me_wait_by_major_harris_US_vinyl_side_A.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Atlantic Records",
+     "title": "Love won't let me wait by major harris US vinyl side A.png",
+     "code": "5D"
+    }
+   ]
+  },
+  {
+   "point": "Grading slab",
+   "query": "graded trading card slab",
+   "anchor": "Grading slabs, signatures with provenance, maker's marks",
+   "candidates": []
+  },
+  {
+   "point": "Original box",
+   "query": "vintage toy box packaging",
+   "anchor": "Box, accessories, instructions, lids, the full set",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Barbour--cupid_en_route.djvu",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Barbour--cupid_en_route.djvu/page1-1280px-Barbour--cupid_en_route.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Ralph Henry Barbour",
+     "title": "Barbour--cupid en route.djvu",
+     "code": "6A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:S%C3%A9gur_Old_French_Fairy_Tales.djvu",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/S%C3%A9gur_Old_French_Fairy_Tales.djvu/page1-1280px-S%C3%A9gur_Old_French_Fairy_Tales.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "S\u00e9gur, Sophie, comtesse de",
+     "title": "S\u00e9gur Old French Fairy Tales.djvu",
+     "code": "6B"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/88645472@N00/4434733036",
+     "image": "https://live.staticflickr.com/4004/4434733036_009f252b4c_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "crackdog",
+     "title": "Little Orphan Annie Game, 1927",
+     "code": "6C"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/47103505@N04/6877258312",
+     "image": "https://live.staticflickr.com/7079/6877258312_90f66a891f_b.jpg",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+     "creator": "Lapichon",
+     "title": "Favoris semaine 13",
+     "code": "6D"
+    }
+   ]
+  },
+  {
+   "point": "Tag protector",
+   "query": "plush toy tag protector",
+   "anchor": "Plush toys bought to keep and stored in tag protectors",
+   "candidates": []
+  }
+ ]
+}

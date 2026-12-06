@@ -1,0 +1,333 @@
+{
+ "slug": "is-my-old-book-worth-anything",
+ "guide": "src/content/guides/is-my-old-book-worth-anything.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "Title page details",
+   "query": "antique book title page",
+   "anchor": "Note the full title, author, publisher and the date on the title page",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Antique-books-woodward.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/f/f2/Antique-books-woodward.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Liam Quin",
+     "title": "Antique-books-woodward.jpg",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Homer_Antique_Book_Title_page.webp",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/5/54/Homer_Antique_Book_Title_page.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Unknown authorUnknown author",
+     "title": "Homer Antique Book Title page.webp",
+     "code": "1B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Hondius,_Henricus_2_Title_Page_Italiae_Sclavoniae,_Et_Graeciae_tabula_geographice,_Per_Gerardum_Mercatorem....jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/6/69/Hondius%2C_Henricus_2_Title_Page_Italiae_Sclavoniae%2C_Et_Graeciae_tabula_geographice%2C_Per_Gerardum_Mercatorem....jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Henricus Hondius II",
+     "title": "Hondius, Henricus 2 Title Page Italiae Sclavoniae, Et Graeciae tabula geographice, Per Gerardum Mercatorem....jpg",
+     "code": "1C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Illustrated_book,_print,_title-page_(BM_1904,0206.118).jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/4/43/Illustrated_book%2C_print%2C_title-page_%28BM_1904%2C0206.118%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Published by:   Matthes Maler",
+     "title": "Illustrated book, print, title-page (BM 1904,0206.118).jpg",
+     "code": "1D"
+    }
+   ]
+  },
+  {
+   "point": "Copyright page printing line",
+   "query": "book copyright page edition statement",
+   "anchor": "Read the copyright page (the back of the title page) for edition and printing statements",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:The_American_Boy%27s_Handy_Book_edition_3.djvu",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/The_American_Boy%27s_Handy_Book_edition_3.djvu/page1-1280px-The_American_Boy%27s_Handy_Book_edition_3.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Daniel Carter Beard",
+     "title": "The American Boy's Handy Book edition 3.djvu",
+     "code": "2A"
+    }
+   ]
+  },
+  {
+   "point": "Dust jacket and flap price",
+   "query": "vintage book dust jacket",
+   "anchor": "Note whether there's a dust jacket, and whether its price is still on the front flap",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Cooking_For_the_Freezer_by_Myra_Waldo.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Cooking_For_the_Freezer_by_Myra_Waldo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Photo by Bill Hughes",
+     "title": "Cooking For the Freezer by Myra Waldo.jpg",
+     "code": "3A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Cooking_For_the_Freezer_by_Myra_Waldo_(cropped).jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/e/e4/Cooking_For_the_Freezer_by_Myra_Waldo_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Photo by Bill Hughes",
+     "title": "Cooking For the Freezer by Myra Waldo (cropped).jpg",
+     "code": "3B"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/8790226@N06/4380386807",
+     "image": "https://live.staticflickr.com/2696/4380386807_dff7087ba2_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "karen horton",
+     "title": "Baby Doll by Tennessee Williams",
+     "code": "3C"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/8790226@N06/2216081044",
+     "image": "https://live.staticflickr.com/2197/2216081044_192dbd0852_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "karen horton",
+     "title": "lustig_wanderer",
+     "code": "3D"
+    }
+   ]
+  },
+  {
+   "point": "Author signature or inscription",
+   "query": "signed book author inscription",
+   "anchor": "Signed by the author, or with a notable inscription or provenance",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Dava_Sobel_book_inscription.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Dava_Sobel_book_inscription.jpg/1280px-Dava_Sobel_book_inscription.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Jay Dobkin",
+     "title": "Dava Sobel book inscription.jpg",
+     "code": "4A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Inscription_de_Narbonne.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/e/ef/Inscription_de_Narbonne.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Joseph Jacobs, Israel L\u00e9vi, Executive Committee of the Editorial Board of the Je",
+     "title": "Inscription de Narbonne.jpg",
+     "code": "4B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Inscription_on_a_copy_of_book_signed_by_Donald_H._Haider_to_Paul_O%27Neill.webp",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Inscription_on_a_copy_of_book_signed_by_Donald_H._Haider_to_Paul_O%27Neill.webp/1280px-Inscription_on_a_copy_of_book_signed_by_Donald_H._Haider_to_Paul_O%27Neill.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Donald H. Haider",
+     "title": "Inscription on a copy of book signed by Donald H. Haider to Paul O'Neill.webp",
+     "code": "4C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Richard_and_Cherry_Kearton_signed_book_page.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Richard_and_Cherry_Kearton_signed_book_page.jpg/1280px-Richard_and_Cherry_Kearton_signed_book_page.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Richard Kearton / Cherry Kearton",
+     "title": "Richard and Cherry Kearton signed book page.jpg",
+     "code": "4D"
+    }
+   ]
+  },
+  {
+   "point": "Ex-library stamps and pockets",
+   "query": "library book pocket stamp",
+   "anchor": "Ex-library copies with stamps, pockets and labels",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Cowie%27s_Printer%27s_pocket-book_and_manual.djvu",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Cowie%27s_Printer%27s_pocket-book_and_manual.djvu/page1-1280px-Cowie%27s_Printer%27s_pocket-book_and_manual.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "George Cowie (1801 - 1860)",
+     "title": "Cowie's Printer's pocket-book and manual.djvu",
+     "code": "5A"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/17557997@N02/6033051189",
+     "image": "https://live.staticflickr.com/6076/6033051189_e19d771ac4_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Calsidyrose",
+     "title": "Card Pocket",
+     "code": "5B"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/24029425@N06/10713718413",
+     "image": "https://live.staticflickr.com/2892/10713718413_15aecfe98e_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Boston Public Library",
+     "title": "Harper's October",
+     "code": "5C"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/58558794@N07/28402585026",
+     "image": "https://live.staticflickr.com/8168/28402585026_a0832ac996_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Provenance Online Project",
+     "title": "Other paste-in from Penn Libraries Schimmel Fiction 78.7",
+     "code": "5D"
+    }
+   ]
+  },
+  {
+   "point": "Foxing and water stains",
+   "query": "foxing brown spots old book",
+   "anchor": "Mold, foxing (brown spots), water stains and smells",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Browning_-_The_Ring_and_the_book,_1912.djvu",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Browning_-_The_Ring_and_the_book%2C_1912.djvu/page1-1280px-Browning_-_The_Ring_and_the_book%2C_1912.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Robert Browning",
+     "title": "Browning - The Ring and the book, 1912.djvu",
+     "code": "6A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:The_brown_fairy_book.djvu",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/The_brown_fairy_book.djvu/page1-1280px-The_brown_fairy_book.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "",
+     "title": "The brown fairy book.djvu",
+     "code": "6B"
+    }
+   ]
+  },
+  {
+   "point": "Tape repairs",
+   "query": "book repaired with tape",
+   "anchor": "Repairs with tape",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Book_tape.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Book_tape.jpg/1280px-Book_tape.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Argey",
+     "title": "Book tape.jpg",
+     "code": "7A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:The_Royal_Book_of_Oz.djvu",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/The_Royal_Book_of_Oz.djvu/page1-1280px-The_Royal_Book_of_Oz.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Ruth Plumly Thompson / John R. Neill",
+     "title": "The Royal Book of Oz.djvu",
+     "code": "7B"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/14458815@N04/6808507864",
+     "image": "https://live.staticflickr.com/7179/6808507864_6543af17a9_b.jpg",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+     "creator": "Affordable Binding Equipment",
+     "title": "Bookbinding Sewing Frame",
+     "code": "7C"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/59606411@N00/1952891345",
+     "image": "https://live.staticflickr.com/2418/1952891345_c99d3706f7_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "spatulated",
+     "title": "In my bag",
+     "code": "7D"
+    }
+   ]
+  },
+  {
+   "point": "Original color plates and bindings",
+   "query": "antique book color plates leather binding",
+   "anchor": "Original color plates, fine leather bindings and decorative cloth covers",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:The_Red_Book_Magazine_December_1922.djvu",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/The_Red_Book_Magazine_December_1922.djvu/page1-960px-The_Red_Book_Magazine_December_1922.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "",
+     "title": "The Red Book Magazine December 1922.djvu",
+     "code": "8A"
+    },
+    {
+     "source": "smithsonian_cooper_hewitt_museum",
+     "page": "https://collection.cooperhewitt.org/view/objects/asitem/id/278781",
+     "image": "https://ids.si.edu/ids/deliveryService?id=CHSDM-278781_04-000001",
+     "license": "CC0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "creator": "Louis Bosse, French, active ca. 1767 \u2013 1777",
+     "title": "COLLECTION DE DESSINS Des Po\u00ebles de formes antique et modern, de l\u2019invention et ",
+     "code": "8B"
+    },
+    {
+     "source": "smithsonian_cooper_hewitt_museum",
+     "page": "https://collection.cooperhewitt.org/view/objects/asitem/id/278781",
+     "image": "https://ids.si.edu/ids/deliveryService?id=CHSDM-278781_01-000001",
+     "license": "CC0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "creator": "Louis Bosse, French, active ca. 1767 \u2013 1777",
+     "title": "COLLECTION DE DESSINS Des Po\u00ebles de formes antique et modern, de l\u2019invention et ",
+     "code": "8C"
+    },
+    {
+     "source": "smithsonian_cooper_hewitt_museum",
+     "page": "https://collection.cooperhewitt.org/view/objects/asitem/id/278781",
+     "image": "https://ids.si.edu/ids/deliveryService?id=CHSDM-278781_02-000001",
+     "license": "CC0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "creator": "Louis Bosse, French, active ca. 1767 \u2013 1777",
+     "title": "COLLECTION DE DESSINS Des Po\u00ebles de formes antique et modern, de l\u2019invention et ",
+     "code": "8D"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "slug": "how-to-tell-if-vintage-jewelry-is-valuable",
+ "guide": "src/content/guides/how-to-tell-if-vintage-jewelry-is-valuable.md",
+ "title": "How to tell if vintage jewelry is valuable",
+ "round": 1,
+ "points": [
+  {
+   "point": "Metal stamps",
+   "query": "gold jewelry hallmark stamp",
+   "anchor": "Metal stamps: 10K, 14K, 18K (gold); 925 or Sterling (silver)",
+   "tried": [
+    "gold jewelry hallmark stamp"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Gold-filled or plated marks",
+   "query": "gold filled jewelry mark",
+   "anchor": "GF, RGP or \"1/20 12K\" mean gold-filled or plated",
+   "tried": [
+    "gold filled jewelry mark"
+   ],
+   "seen": [
+    "https://upload.wikimedia.org/wikipedia/commons/6/6b/Etruscan_Jewelry_%282%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Maker's signature",
+   "query": "vintage jewelry maker signature",
+   "anchor": "a maker's name on the clasp, back or a small tag",
+   "tried": [
+    "vintage jewelry maker signature"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Stone settings",
+   "query": "vintage jewelry claw setting stone",
+   "anchor": "real stones are cold to the touch and often set in closed or claw settings",
+   "tried": [
+    "vintage jewelry claw setting stone"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/The_Farm_and_Fruit_of_Old_a_translation_in_verse_of_the_1st_and_2nd_Georgics_of_Virgil%2C_by_a_market-gardener_%281862%29.djvu/page1-960px-The_Farm_and_Fruit_of_Old_a_translation_in_verse_of_the_1st_and_2nd_Georgics_of_Virgil%2C_by_a_market-gardener_%281862%29.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Rhinestone construction",
+   "query": "vintage rhinestone jewelry close up",
+   "anchor": "Many costume pieces use glued-in rhinestones",
+   "tried": [
+    "vintage rhinestone jewelry close up"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Condition flaws",
+   "query": "vintage jewelry broken clasp",
+   "anchor": "missing stones, darkened or flaking plating and broken clasps all cut value",
+   "tried": [
+    "vintage jewelry broken clasp"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Signed costume maker names",
+   "query": "Trifari jewelry signature mark",
+   "anchor": "signed pieces from known makers, such as Trifari, Miriam Haskell, Eisenberg, Weiss, Coro and Sherman",
+   "tried": [
+    "Trifari jewelry signature mark"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Clasp close-up photo",
+   "query": "vintage jewelry clasp close up",
+   "anchor": "Photograph every stamp and signature close up, plus the clasp",
+   "tried": [
+    "vintage jewelry clasp close up"
+   ],
+   "seen": [],
+   "dry": 1
+  }
+ ],
+ "complete": false
+}

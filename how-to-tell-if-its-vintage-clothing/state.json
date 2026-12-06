@@ -1,0 +1,104 @@
+{
+ "slug": "how-to-tell-if-its-vintage-clothing",
+ "guide": "src/content/guides/how-to-tell-if-its-vintage-clothing.md",
+ "title": "How to tell if it\\u2019s vintage clothing",
+ "round": 1,
+ "points": [
+  {
+   "point": "Union label",
+   "query": "union label clothing tag",
+   "anchor": "older tags often have union labels, a US-made line",
+   "tried": [
+    "union label clothing tag"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Stroop_Report_-_Warsaw_Ghetto_Uprising_06b.jpg/1280px-Stroop_Report_-_Warsaw_Ghetto_Uprising_06b.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/The_Soviet_Union_1990_CPA_6205_stamp_with_label_%28Koroghlu%2C_Turkmen_epic_poem._Sleeping_woman._man_with_lute._I._KIychev%29.jpg/1280px-The_Soviet_Union_1990_CPA_6205_stamp_with_label_%28Koroghlu%2C_Turkmen_epic_poem._Sleeping_woman._man_with_lute._I._KIychev%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/0/01/The_Soviet_Union_1990_CPA_6205_stamp_%28Koroghlu%2C_Turkmen_epic_poem._Sleeping_woman._man_with_lute._I._KIychev%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/1/1e/The_Soviet_Union_1990_CPA_6205_stamp_%28Koroghlu%2C_Turkmen_epic_poem._Sleeping_woman._man_with_lute._I._KIychev%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Made in USA line",
+   "query": "made in usa clothing label",
+   "anchor": "\"Made in USA\" on brands that moved production overseas",
+   "tried": [
+    "made in usa clothing label"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/1997_Johnny_Cash_Signature_Martin_D-42_guitar%2C_white_shirt_and_June_Carter%27s_clothing%2C_and_June_Carter_Cash_Funeral_Program_and_Johnny_Cash_Poem_%282003%29_-_Johnny_Cash_Museum_%282015-04-09_13.18.40_by_prayitnophotography%29.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/San_Francisco_%28CA%2C_USA%29%2C_The_Pride_Triangle%2C_Informationstafeln_--_2022_--_3052.jpg/1280px-San_Francisco_%28CA%2C_USA%29%2C_The_Pride_Triangle%2C_Informationstafeln_--_2022_--_3052.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/ba/Newport_%28Rhode_Island%2C_USA%29%2C_Thames_Street_--_2006_--_3117.jpg/1280px-Newport_%28Rhode_Island%2C_USA%29%2C_Thames_Street_--_2006_--_3117.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/c/ca/British_War_Relief_Society_of_America_Sends_Clothing_To_Britain%2C_1941_D2085.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Older logos",
+   "query": "vintage clothing brand label",
+   "anchor": "older logos, and no washing-machine care symbols all point older",
+   "tried": [
+    "vintage clothing brand label"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Myer_Spring_Summer_Fashion_Launch_%286032251555%29.jpg/1280px-Myer_Spring_Summer_Fashion_Launch_%286032251555%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Jennifer_Hawkins_%286032625972%29.jpg/1280px-Jennifer_Hawkins_%286032625972%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Myer_Spring_Summer_Fashion_Launch_Kris_Smith_%286032251567%29.jpg/1280px-Myer_Spring_Summer_Fashion_Launch_Kris_Smith_%286032251567%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Myer_Spring_Summer_Fashion_Launch_%286032287627%29.jpg/1280px-Myer_Spring_Summer_Fashion_Launch_%286032287627%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "No care symbols",
+   "query": "clothing care label symbols",
+   "anchor": "no washing-machine care symbols all point older",
+   "tried": [
+    "clothing care label symbols"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Erik_Pevernagie_-_Mr_Jones%27s_label.jpg/1280px-Erik_Pevernagie_-_Mr_Jones%27s_label.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/Merfeld%2C_Wildpferdefang%2C_Vorprogramm_--_2014_--_0622.jpg/1280px-Merfeld%2C_Wildpferdefang%2C_Vorprogramm_--_2014_--_0622.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Label_with_care_symbols.JPG/1280px-Label_with_care_symbols.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Merfeld%2C_Wildpferdefang%2C_Vorprogramm_--_2014_--_0614.jpg/1280px-Merfeld%2C_Wildpferdefang%2C_Vorprogramm_--_2014_--_0614.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Single-stitch hems",
+   "query": "single stitch t-shirt hem",
+   "anchor": "older T-shirts often have a single line of stitching on the sleeve",
+   "tried": [
+    "single stitch t-shirt hem"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Old zippers",
+   "query": "vintage metal zipper Talon",
+   "anchor": "metal zippers from older makers like Talon, Scovill or Conmar",
+   "tried": [
+    "vintage metal zipper Talon"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Sizing marks",
+   "query": "vintage clothing size tag",
+   "anchor": "often marked by chest or waist measurement rather than S/M/L",
+   "tried": [
+    "vintage clothing size tag"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Till_boken_-_utst%C3%A4llningen_Kunglig_Vintage_-_Livrustkammaren_-_87639.tif/lossy-page1-1280px-Till_boken_-_utst%C3%A4llningen_Kunglig_Vintage_-_Livrustkammaren_-_87639.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Till_boken_-_utst%C3%A4llningen_Kunglig_Vintage_-_Livrustkammaren_-_87617.tif/lossy-page1-1280px-Till_boken_-_utst%C3%A4llningen_Kunglig_Vintage_-_Livrustkammaren_-_87617.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Till_boken_-_utst%C3%A4llningen_Kunglig_Vintage_-_Livrustkammaren_-_87638.tif/lossy-page1-1280px-Till_boken_-_utst%C3%A4llningen_Kunglig_Vintage_-_Livrustkammaren_-_87638.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Till_boken_-_utst%C3%A4llningen_Kunglig_Vintage_-_Livrustkammaren_-_87618.tif/lossy-page1-1280px-Till_boken_-_utst%C3%A4llningen_Kunglig_Vintage_-_Livrustkammaren_-_87618.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  }
+ ],
+ "complete": false
+}

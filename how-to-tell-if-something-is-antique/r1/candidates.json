@@ -1,0 +1,225 @@
+{
+ "slug": "how-to-tell-if-something-is-antique",
+ "guide": "src/content/guides/how-to-tell-if-something-is-antique.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "Maker's mark or patent date",
+   "query": "antique maker mark stamp",
+   "anchor": "a maker's name, a patent date or a country of origin",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:ATSF_Holloware_MakersMark_Dscn0982_mark_crop.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/1/1a/ATSF_Holloware_MakersMark_Dscn0982_mark_crop.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY 2.5",
+     "license_url": "https://creativecommons.org/licenses/by/2.5",
+     "creator": "Lar",
+     "title": "ATSF Holloware MakersMark Dscn0982 mark crop.jpg",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Southern_Antiques_-_Burroughs_-_1931.djvu",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f3/Southern_Antiques_-_Burroughs_-_1931.djvu/page1-1280px-Southern_Antiques_-_Burroughs_-_1931.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Paul H. Burroughs",
+     "title": "Southern Antiques - Burroughs - 1931.djvu",
+     "code": "1B"
+    },
+    {
+     "source": "wikimedia",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=56469070",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Roman_strainer_handle%2C_makers_mark._%28FindID_122492-92579%29.jpg",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "creator": "West Yorkshire Archaeology Service, Anna Marshall, 2006-02-14 15:42:13",
+     "title": "<div class='fn'> Roman strainer handle, makers mark.</div>",
+     "code": "1C"
+    },
+    {
+     "source": "wikimedia",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=56469080",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/6/61/Roman_strainer_handle_%28FindID_122492-92565%29.jpg",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "creator": "West Yorkshire Archaeology Service, Anna Marshall, 2006-02-14 15:42:13",
+     "title": "<div class='fn'> Roman strainer handle, makers mark.</div>",
+     "code": "1D"
+    }
+   ]
+  },
+  {
+   "point": "Country of origin mark",
+   "query": "made in country origin stamp",
+   "anchor": "required to be marked with their country of origin",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:1959_Philippines_6c_Philippine_flag_stamp_FDC.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/1959_Philippines_6c_Philippine_flag_stamp_FDC.jpg/1280px-1959_Philippines_6c_Philippine_flag_stamp_FDC.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Unknown authorUnknown author",
+     "title": "1959 Philippines 6c Philippine flag stamp FDC.jpg",
+     "code": "2A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:A_postage_stamp_from_the_Republic_of_Mirdita_(1921).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f2/A_postage_stamp_from_the_Republic_of_Mirdita_%281921%29.jpg/1280px-A_postage_stamp_from_the_Republic_of_Mirdita_%281921%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Presian2007",
+     "title": "A postage stamp from the Republic of Mirdita (1921).jpg",
+     "code": "2B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Hungary_1903_revenue_stamp_30_filler.png",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Hungary_1903_revenue_stamp_30_filler.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "D\u00f6re Tivadar, scanned by RokTheCroat",
+     "title": "Hungary 1903 revenue stamp 30 filler.png",
+     "code": "2C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:The_Soviet_Union_1991_CPA_6339_stamp_back_contrasted_(Airships._Albatross)_1200dpi.png",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/The_Soviet_Union_1991_CPA_6339_stamp_back_contrasted_%28Airships._Albatross%29_1200dpi.png/1280px-The_Soviet_Union_1991_CPA_6339_stamp_back_contrasted_%28Airships._Albatross%29_1200dpi.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "USSR Post (\u0440\u0438\u0441\u0443\u043d\u043e\u043a \u0420. \u0421\u0442\u0440\u0435\u043b\u044c\u043d\u0438\u043a\u043e\u0432\u0430).",
+     "title": "The Soviet Union 1991 CPA 6339 stamp back contrasted (Airships. Albatross) 1200dpi.png",
+     "code": "2D"
+    }
+   ]
+  },
+  {
+   "point": "Hand-cut dovetails",
+   "query": "hand cut dovetail joint",
+   "anchor": "uneven dovetails, hand-cut nails, slight differences between",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Dovetail_corner,_Full-scribe,_hand-hewn_logs.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Dovetail_corner%2C_Full-scribe%2C_hand-hewn_logs.jpg/1280px-Dovetail_corner%2C_Full-scribe%2C_hand-hewn_logs.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "creator": "Robert W. Chambers",
+     "title": "Dovetail corner, Full-scribe, hand-hewn logs.jpg",
+     "code": "3A"
+    }
+   ]
+  },
+  {
+   "point": "Honest wear pattern",
+   "query": "worn antique furniture surface",
+   "anchor": "worn where hands, feet and use touched it",
+   "candidates": [
+    {
+     "source": "wikimedia",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=75095080",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/c/c9/Post-Medieval_%2C_Furniture_Mount_%28FindID_848983%29.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "York Museums Trust, Rebecca Griffiths, 2017-05-24 10:45:45",
+     "title": "<div class='fn'> Post-Medieval : Furniture Mount</div>",
+     "code": "4A"
+    },
+    {
+     "source": "wikimedia",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=56564020",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Roman_%27bell_stud%27_furniture_fitting_%28FindID_83711-46580%29.jpg",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+     "creator": "Colchester Museums, Caroline McDonald, 2004-12-23 14:21:36",
+     "title": "<div class='fn'> Roman 'bell stud' furniture fitting</div>",
+     "code": "4B"
+    },
+    {
+     "source": "wikimedia",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=55500650",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/3/33/Post_Medieval%2C_Furniture_Fitting_%28FindID_418976%29.jpg",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "creator": "Birmingham Museums Trust, Peter Reavill, 2010-12-06 13:02:15",
+     "title": "<div class='fn'> Post Medieval: Furniture Fitting</div>",
+     "code": "4C"
+    },
+    {
+     "source": "wikimedia",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=55416992",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/a/aa/Post-medieval_%2C_Furniture_Fitting_%28FindID_583896%29.jpg",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+     "creator": "York Museums Trust, Rebecca Griffiths, 2013-11-12 14:33:46",
+     "title": "<div class='fn'> Post-medieval : Furniture Fitting</div>",
+     "code": "4D"
+    }
+   ]
+  },
+  {
+   "point": "Old screw slots",
+   "query": "vintage slotted wood screw",
+   "anchor": "old screws have uneven, off-centre slots",
+   "candidates": []
+  },
+  {
+   "point": "Modern Phillips screws",
+   "query": "phillips head screw close up",
+   "anchor": "modern Phillips screws in \"original\" spots",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:PCscrew6-32-large.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/9/9c/PCscrew6-32-large.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Reswobslc at English Wikipedia",
+     "title": "PCscrew6-32-large.jpg",
+     "code": "5A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:The_Present_State_and_Prospects_of_the_Port_Phillip_District_of_New_South_Wales.djvu",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/The_Present_State_and_Prospects_of_the_Port_Phillip_District_of_New_South_Wales.djvu/page1-500px-The_Present_State_and_Prospects_of_the_Port_Phillip_District_of_New_South_Wales.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Charles Griffith",
+     "title": "The Present State and Prospects of the Port Phillip District of New South Wales.djvu",
+     "code": "5B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:WoodDeck-2797.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d3/WoodDeck-2797.jpg/1280px-WoodDeck-2797.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "creator": "Loadmaster (David R. Tribble)\n\n\n\n\n\n\nThis image was made by Loadmaster (David R. ",
+     "title": "WoodDeck-2797.jpg",
+     "code": "5C"
+    }
+   ]
+  },
+  {
+   "point": "Misspelled or oversized mark",
+   "query": "antique pottery maker mark",
+   "anchor": "A mark that's misspelled, crisp on a worn piece",
+   "candidates": [
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/36910487@N07/4527080789",
+     "image": "https://live.staticflickr.com/4064/4527080789_775deebbf4_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "TheLivingRoominKenmore",
+     "title": "SOLD: Glazed urn, no maker's mark",
+     "code": "6A"
+    }
+   ]
+  }
+ ]
+}

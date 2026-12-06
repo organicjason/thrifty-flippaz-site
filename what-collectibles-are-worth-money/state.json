@@ -1,0 +1,119 @@
+{
+ "slug": "what-collectibles-are-worth-money",
+ "guide": "src/content/guides/what-collectibles-are-worth-money.md",
+ "title": "What collectibles are worth money?",
+ "round": 1,
+ "points": [
+  {
+   "point": "Maker's mark",
+   "query": "maker's mark pottery stamp",
+   "anchor": "Maker's mark, model number, set number, issue number, catalogue number or pressing code",
+   "tried": [
+    "maker's mark pottery stamp"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Roman_imported_Samian_Ware-Terre_Sigillata_pottery_ware_base_fragment_no_makers_mark_70_%E2%80%93_240AD._-_%28FindID_289419%29.jpg/1280px-Roman_imported_Samian_Ware-Terre_Sigillata_pottery_ware_base_fragment_no_makers_mark_70_%E2%80%93_240AD._-_%28FindID_289419%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Nampeyo%2C_Hopi_pottery_maker%2C_seated%2C_with_examples_of_her_work%2C_1900_-_NARA_-_520084.tif/lossy-page1-1280px-Nampeyo%2C_Hopi_pottery_maker%2C_seated%2C_with_examples_of_her_work%2C_1900_-_NARA_-_520084.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Nampeyo%2C_Hopi_pottery_maker%2C_seated%2C_with_examples_of_her_work%2C_1900_-_NARA_-_520084.jpg/1280px-Nampeyo%2C_Hopi_pottery_maker%2C_seated%2C_with_examples_of_her_work%2C_1900_-_NARA_-_520084.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Roman_pottery_mortarium.jpg/1280px-Roman_pottery_mortarium.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Model number",
+   "query": "vintage toy model number",
+   "anchor": "Maker's mark, model number, set number, issue number, catalogue number or pressing code",
+   "tried": [
+    "vintage toy model number"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/65535/48899804756_bf7e338583_b.jpg",
+    "https://live.staticflickr.com/65535/48907749927_e5b05feb6c_b.jpg",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/1978_Ford_Transit_%2B_vintage_tractor_%2815174247556%29.jpg/1280px-1978_Ford_Transit_%2B_vintage_tractor_%2815174247556%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Terenure%2C_Co._Dublin_-_Ireland_%286038296794%29.jpg/1280px-Terenure%2C_Co._Dublin_-_Ireland_%286038296794%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Set number",
+   "query": "Lego set number box",
+   "anchor": "Maker's mark, model number, set number, issue number, catalogue number or pressing code",
+   "tried": [
+    "Lego set number box"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Alexander_and_Chris_Van_Tulleken_at_BAFTA_Children%27s_Academy_Awards_2015.jpg/1280px-Alexander_and_Chris_Van_Tulleken_at_BAFTA_Children%27s_Academy_Awards_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7a/Lego_Star_Wars_-_Set_10188_Death_Star_%286884610997%29.jpg/1280px-Lego_Star_Wars_-_Set_10188_Death_Star_%286884610997%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f7/Sam_Nixon_and_Mark_Rhodes_at_BAFTA_Children%27s_Academy_Awards_2015.jpg/1280px-Sam_Nixon_and_Mark_Rhodes_at_BAFTA_Children%27s_Academy_Awards_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/d/d9/Paul_King_at_BAFTA_Children%27s_Academy_Awards_2015.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Issue number",
+   "query": "comic book issue number cover",
+   "anchor": "Maker's mark, model number, set number, issue number, catalogue number or pressing code",
+   "tried": [
+    "comic book issue number cover"
+   ],
+   "seen": [
+    "https://upload.wikimedia.org/wikipedia/commons/0/0f/Cover_of_Archie_and_Me_no._5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/3/31/Miss_Fury_%28cover_art%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/e/e0/Reptisaurus_issue_3_-_Charlton_Comics.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/f/f5/Four_Color_-_Calvin_and_the_Colonel_-_Issue_1354_%28April-June_1962%29_-_Front_Cover.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Pressing code",
+   "query": "vinyl record matrix runout",
+   "anchor": "Maker's mark, model number, set number, issue number, catalogue number or pressing code",
+   "tried": [
+    "vinyl record matrix runout"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/I_Say_a_Little_Prayer_by_Aretha_Franklin_US_vinyl_side_B.tif/lossless-page1-500px-I_Say_a_Little_Prayer_by_Aretha_Franklin_US_vinyl_side_B.tif.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/8/80/Abraham%2C_Martin_and_John_by_Dion_US_vinyl_side-A.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/9/96/I_Say_a_Little_Prayer_by_Aretha_Franklin_US_vinyl_side_B.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/f/f5/Love_won%27t_let_me_wait_by_major_harris_US_vinyl_side_A.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Grading slab",
+   "query": "graded trading card slab",
+   "anchor": "Grading slabs, signatures with provenance, maker's marks",
+   "tried": [
+    "graded trading card slab"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Original box",
+   "query": "vintage toy box packaging",
+   "anchor": "Box, accessories, instructions, lids, the full set",
+   "tried": [
+    "vintage toy box packaging"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/4004/4434733036_009f252b4c_b.jpg",
+    "https://live.staticflickr.com/7079/6877258312_90f66a891f_b.jpg",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Barbour--cupid_en_route.djvu/page1-1280px-Barbour--cupid_en_route.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/S%C3%A9gur_Old_French_Fairy_Tales.djvu/page1-1280px-S%C3%A9gur_Old_French_Fairy_Tales.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Tag protector",
+   "query": "plush toy tag protector",
+   "anchor": "Plush toys bought to keep and stored in tag protectors",
+   "tried": [
+    "plush toy tag protector"
+   ],
+   "seen": [],
+   "dry": 1
+  }
+ ],
+ "complete": false
+}

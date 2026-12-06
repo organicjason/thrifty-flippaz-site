@@ -1,0 +1,114 @@
+{
+ "slug": "is-my-old-newspaper-worth-anything",
+ "guide": "src/content/guides/is-my-old-newspaper-worth-anything.md",
+ "title": "Is my old newspaper worth anything?",
+ "round": 1,
+ "points": [
+  {
+   "point": "Reprint notice words",
+   "query": "old newspaper reprint notice",
+   "anchor": "Many reprints say so, if you read the small print",
+   "tried": [
+    "old newspaper reprint notice"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2e/Newspaper_comments_about_purchase_of_the_%22Old_Capitol%22_at_Corydon_-_DPLA_-_b01061d939c4ed4ba20175dfb72f70dd_%28page_2%29.jpg/1280px-Newspaper_comments_about_purchase_of_the_%22Old_Capitol%22_at_Corydon_-_DPLA_-_b01061d939c4ed4ba20175dfb72f70dd_%28page_2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Newspaper_comments_about_purchase_of_the_%22Old_Capitol%22_at_Corydon_-_DPLA_-_b01061d939c4ed4ba20175dfb72f70dd_%28page_3%29.jpg/1280px-Newspaper_comments_about_purchase_of_the_%22Old_Capitol%22_at_Corydon_-_DPLA_-_b01061d939c4ed4ba20175dfb72f70dd_%28page_3%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Newspaper_comments_about_purchase_of_the_%22Old_Capitol%22_at_Corydon_-_DPLA_-_b01061d939c4ed4ba20175dfb72f70dd_%28page_1%29.jpg/1280px-Newspaper_comments_about_purchase_of_the_%22Old_Capitol%22_at_Corydon_-_DPLA_-_b01061d939c4ed4ba20175dfb72f70dd_%28page_1%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d2/Tatler_-_1898-9_reprint_-_Volume_1.djvu/page1-1280px-Tatler_-_1898-9_reprint_-_Volume_1.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Paper type rag vs pulp",
+   "query": "rag paper texture close up",
+   "anchor": "Before the 1870s, newspapers were printed mainly on paper made from cotton and linen rags",
+   "tried": [
+    "rag paper texture close up"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/7095/7331739206_d61f3306c8_b.jpg"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Chain lines held to light",
+   "query": "laid paper chain lines",
+   "anchor": "Handmade paper shows chain lines about an inch apart",
+   "tried": [
+    "laid paper chain lines"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Antique_Laid_Paper%2C_Paris_1746.jpg/1280px-Antique_Laid_Paper%2C_Paris_1746.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/5/52/Antique_Laid_Paper%2C_Paris_1746.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/f/fd/41467_2021_21326_Fig6_HTML.png"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Size and page count",
+   "query": "broadsheet newspaper pages measure",
+   "anchor": "the easiest way to tell if you've got an original or a reprint is to break out a tape measure",
+   "tried": [
+    "broadsheet newspaper pages measure"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Out-of-era ads and pictures",
+   "query": "vintage newspaper advertisement page",
+   "anchor": "Ads for products that came later",
+   "tried": [
+    "vintage newspaper advertisement page"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/1953_Gem_Razor_Ad_with_Mickey_Mantle.jpg/1280px-1953_Gem_Razor_Ad_with_Mickey_Mantle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/65/Court_No._6_Motel%2C_circa_1950s_-_Gary%2C_Indiana_%2851963937164%29.jpg/1280px-Court_No._6_Motel%2C_circa_1950s_-_Gary%2C_Indiana_%2851963937164%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/2/2d/Citzen_and_Country_4_May_1900_Advertisement.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/f/f8/Donald_Crisp_%281937%29_vintage_photo_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Long s and typeface",
+   "query": "long s early printing type",
+   "anchor": "Late-1700s papers use the long \u201cs\u201d",
+   "tried": [
+    "long s early printing type"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/5677/22391562245_1903ff7e95.jpg",
+    "https://live.staticflickr.com/727/21770469693_a2cb332b56.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/f/f2/General_Post_Office_-_Calcutta.jpg"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Ink smear detail",
+   "query": "newspaper headline ink smudge",
+   "anchor": "An ink smear between the \u201cA\u201d and \u201cR\u201d of \u201cWAR!\u201d",
+   "tried": [
+    "newspaper headline ink smudge"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Completeness of issue",
+   "query": "old newspaper front page clipping",
+   "anchor": "Whole issue, every page",
+   "tried": [
+    "old newspaper front page clipping"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Nahid_newspaper_front_page_1920s_Tehran.png/1280px-Nahid_newspaper_front_page_1920s_Tehran.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/Roswell_Daily_Record._July_8%2C_1947._RAAF_Captures_Flying_Saucer_On_Ranch_in_Roswell_Region._Full_front_page.jpg/1280px-Roswell_Daily_Record._July_8%2C_1947._RAAF_Captures_Flying_Saucer_On_Ranch_in_Roswell_Region._Full_front_page.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Kayhan_newspaper%2C_1982-04-21%2C_Page_01.jpg/1280px-Kayhan_newspaper%2C_1982-04-21%2C_Page_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/6/62/Front-page_headline_from_The_Tribune_newspaper_reporting_on_the_bombing_of_the_Central_Legislative_Assembly%2C_Wednesday%2C_10_April_1929.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  }
+ ],
+ "complete": false
+}

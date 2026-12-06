@@ -1,0 +1,124 @@
+{
+ "slug": "is-my-old-book-worth-anything",
+ "guide": "src/content/guides/is-my-old-book-worth-anything.md",
+ "title": "Is my old book worth anything?",
+ "round": 1,
+ "points": [
+  {
+   "point": "Title page details",
+   "query": "antique book title page",
+   "anchor": "Note the full title, author, publisher and the date on the title page",
+   "tried": [
+    "antique book title page"
+   ],
+   "seen": [
+    "https://upload.wikimedia.org/wikipedia/commons/4/43/Illustrated_book%2C_print%2C_title-page_%28BM_1904%2C0206.118%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/5/54/Homer_Antique_Book_Title_page.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/6/69/Hondius%2C_Henricus_2_Title_Page_Italiae_Sclavoniae%2C_Et_Graeciae_tabula_geographice%2C_Per_Gerardum_Mercatorem....jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/f/f2/Antique-books-woodward.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Copyright page printing line",
+   "query": "book copyright page edition statement",
+   "anchor": "Read the copyright page (the back of the title page) for edition and printing statements",
+   "tried": [
+    "book copyright page edition statement"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/The_American_Boy%27s_Handy_Book_edition_3.djvu/page1-1280px-The_American_Boy%27s_Handy_Book_edition_3.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Dust jacket and flap price",
+   "query": "vintage book dust jacket",
+   "anchor": "Note whether there's a dust jacket, and whether its price is still on the front flap",
+   "tried": [
+    "vintage book dust jacket"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/2197/2216081044_192dbd0852_b.jpg",
+    "https://live.staticflickr.com/2696/4380386807_dff7087ba2_b.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/d/d4/Cooking_For_the_Freezer_by_Myra_Waldo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/e/e4/Cooking_For_the_Freezer_by_Myra_Waldo_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Author signature or inscription",
+   "query": "signed book author inscription",
+   "anchor": "Signed by the author, or with a notable inscription or provenance",
+   "tried": [
+    "signed book author inscription"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Richard_and_Cherry_Kearton_signed_book_page.jpg/1280px-Richard_and_Cherry_Kearton_signed_book_page.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Dava_Sobel_book_inscription.jpg/1280px-Dava_Sobel_book_inscription.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Inscription_on_a_copy_of_book_signed_by_Donald_H._Haider_to_Paul_O%27Neill.webp/1280px-Inscription_on_a_copy_of_book_signed_by_Donald_H._Haider_to_Paul_O%27Neill.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/e/ef/Inscription_de_Narbonne.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Ex-library stamps and pockets",
+   "query": "library book pocket stamp",
+   "anchor": "Ex-library copies with stamps, pockets and labels",
+   "tried": [
+    "library book pocket stamp"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/2892/10713718413_15aecfe98e_b.jpg",
+    "https://live.staticflickr.com/6076/6033051189_e19d771ac4_b.jpg",
+    "https://live.staticflickr.com/8168/28402585026_a0832ac996_b.jpg",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Cowie%27s_Printer%27s_pocket-book_and_manual.djvu/page1-1280px-Cowie%27s_Printer%27s_pocket-book_and_manual.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Foxing and water stains",
+   "query": "foxing brown spots old book",
+   "anchor": "Mold, foxing (brown spots), water stains and smells",
+   "tried": [
+    "foxing brown spots old book"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3a/The_brown_fairy_book.djvu/page1-1280px-The_brown_fairy_book.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9f/Browning_-_The_Ring_and_the_book%2C_1912.djvu/page1-1280px-Browning_-_The_Ring_and_the_book%2C_1912.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Tape repairs",
+   "query": "book repaired with tape",
+   "anchor": "Repairs with tape",
+   "tried": [
+    "book repaired with tape"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/2418/1952891345_c99d3706f7_b.jpg",
+    "https://live.staticflickr.com/7179/6808507864_6543af17a9_b.jpg",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/The_Royal_Book_of_Oz.djvu/page1-1280px-The_Royal_Book_of_Oz.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4b/Book_tape.jpg/1280px-Book_tape.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Original color plates and bindings",
+   "query": "antique book color plates leather binding",
+   "anchor": "Original color plates, fine leather bindings and decorative cloth covers",
+   "tried": [
+    "antique book color plates leather binding"
+   ],
+   "seen": [
+    "https://ids.si.edu/ids/deliveryService?id=CHSDM-278781_01-000001",
+    "https://ids.si.edu/ids/deliveryService?id=CHSDM-278781_02-000001",
+    "https://ids.si.edu/ids/deliveryService?id=CHSDM-278781_04-000001",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/The_Red_Book_Magazine_December_1922.djvu/page1-960px-The_Red_Book_Magazine_December_1922.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  }
+ ],
+ "complete": false
+}
