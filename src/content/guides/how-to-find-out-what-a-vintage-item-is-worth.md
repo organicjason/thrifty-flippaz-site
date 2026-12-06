@@ -16,6 +16,8 @@ Value depends on the exact item, not the general type. Look for:
 * **Signatures** on art, jewellery and pottery.
 * **Patent numbers and dates**, which tell you the earliest a piece could have been made.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/how-to-find-out-what-a-vintage-item-is-worth/r1-1A.webp" alt="Glidden Pottery name and logo pressed into a clay base" width="184" height="212" loading="lazy" /><figcaption>An incised Glidden Pottery mark on the base of a piece: the maker&#x27;s name you search first.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Incised_Glidden_Pottery_Mark.png" rel="noopener" target="_blank">Museumlovers</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 Photograph each mark clearly and search it. Reverse image search can help when there's no mark. The identification guides on this site cover specific categories, from [vintage Levi's](/guides/how-to-identify-vintage-levis-the-tag-guide/) to [Pyrex](/guides/how-to-identify-vintage-pyrex/) to [watches](/guides/how-to-identify-vintage-watches/).
 
 ## Step 2: Where do I find what it actually sells for?
