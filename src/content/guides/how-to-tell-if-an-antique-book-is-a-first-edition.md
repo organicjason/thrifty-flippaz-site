@@ -27,6 +27,8 @@ Antique books mostly don't tell you. Before 1900, publishers generally did not m
 * **The publisher and place.** First editions of a work were often from a particular publisher in a particular city.
 * **Points.** For collected titles, bibliographers record small differences (typos, ads at the back, binding colors) that separate the first issue from later ones. These are specific to each book and need a bibliography or a specialist bookseller.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/how-to-tell-if-an-antique-book-is-a-first-edition/r1-5C.webp" alt="Title page of Elegiac Sonnets reading The Second Edition" width="918" height="1200" loading="lazy" /><figcaption>An edition statement on the title page: this copy of Charlotte Smith&#x27;s Elegiac Sonnets reads &quot;The Second Edition&quot;.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Elegiac_Sonnets_and_Other_Poems_2nd_Edition_Title_Page.png" rel="noopener" target="_blank">Internet Archive</a>, Public domain, via Wikimedia Commons</span></figcaption></figure>
+
 ## A quick check, step by step
 
 1. Write down the title, author, publisher, place and date from the title page.

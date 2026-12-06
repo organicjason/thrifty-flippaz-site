@@ -22,6 +22,8 @@ The marker checklist
 | **Serial number** | Engraved serial — on the case (often between the lugs) or on the movement | Dates the watch within the maker's numbering system and cross-checks the reference and movement era. |
 | **Hands, crown & crystal** | Correct style hands, signed/unsigned crown, period crystal | Correctness of the small parts separates an original watch from an assembled one — each replacement is a disclosure and a price factor. |
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/how-to-identify-vintage-watches/r1-1D.webp" alt="Vintage gold-tone Huguenin wristwatch on a leather strap" width="1024" height="683" loading="lazy" /><figcaption>Dial branding: the maker&#x27;s name is printed on the dial of this vintage Huguenin wristwatch.<span class="tf-idfig__credit">Photo: <a href="https://www.flickr.com/photos/76491533@N00/7597487858" rel="noopener" target="_blank">GuySie</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="license noopener" target="_blank">CC BY-SA 2.0</a>, via flickr</span></figcaption></figure>
+
 Photograph the dial straight-on, the case back, both lug areas if numbers are visible, and any box or papers. Do *not* try to open the case yourself — if the movement needs checking, that step belongs to a watchmaker, and it's arranged before any high-value claim is made.
 
 What makes it valuable

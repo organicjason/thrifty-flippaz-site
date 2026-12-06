@@ -14,6 +14,8 @@ order: 54
 * **Colour and pattern:** many collectors buy by pattern and colour, such as Depression glass patterns.
 * **UV light:** uranium glass glows bright green under a UV flashlight.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/how-to-tell-if-antique-glass-is-valuable/r1-5D.webp" alt="Uranium glass bowl glowing green under ultraviolet light" width="1200" height="675" loading="lazy" /><figcaption>Uranium glass under a UV light: this Art Deco bowl glows bright green.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Uranglas-Schale,_Art_Deco,_under_UV_light-1371.jpg" rel="noopener" target="_blank">Raimond Spekking</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 ## What lowers the value
 
 * Chips, especially on rims and bases. Run a finger gently around the edge.

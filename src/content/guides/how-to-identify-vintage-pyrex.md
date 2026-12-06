@@ -9,6 +9,8 @@ Pyrex identification is pattern identification. Corning produced patterned opal 
 
 > **The short answer:** Identify a piece by: the pattern — the printed design, which has a collector name (Butterprint, Gooseberry, Snowflake, Friendship, and hundreds more); the backstamp — the moulded text on the base, where an all-capitals “PYREX” marks Corning-era production and the shape of the stamp helps date it; the model number, which identifies the exact piece and size; and the glass itself — vintage opal Pyrex is milky white glass with the pattern printed on the outside. Condition then decides the price: dishwasher damage — faded, etched, matte pattern — is the great value-killer in this category.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/how-to-identify-vintage-pyrex/r1-1B.webp" alt="Close-up of a white Pyrex bowl with a blue printed band pattern" width="1000" height="750" loading="lazy" /><figcaption>A printed pattern on white opal Pyrex: this bowl&#x27;s blue band is the pattern collectors call Horizon Blue.<span class="tf-idfig__credit">Photo: <a href="https://www.flickr.com/photos/47600671@N04/4892594919" rel="noopener" target="_blank">GranniesKitchen</a>, <a href="https://creativecommons.org/licenses/by/2.0/" rel="license noopener" target="_blank">CC BY 2.0</a>, via flickr</span></figcaption></figure>
+
 The marker checklist
 
 ## What to look for — each marker, and what it means
