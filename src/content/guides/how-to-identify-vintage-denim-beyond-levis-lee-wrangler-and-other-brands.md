@@ -26,6 +26,8 @@ The marker checklist
 | **Other brands worth the look** | Carhartt (double-knee work pants, chore coats), OshKosh, Big Mac and other workwear lines, early Gap and store brands | Workwear is its own collector market — US-made Carhartt double-knees are the modern example of a work garment that became a searched collectible. Same method: labels, origin, condition, comps. |
 | **Condition, fade & size** | Honest wear patterns (whiskers, honeycombs, train-track cuff fades), repairs, true measured waist and inseam | Not identification — the price bracket. Natural fade is character; damage is damage; and vintage sizes run small, so measured size (not tagged size) is what buyers pay on. |
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/how-to-identify-vintage-denim-beyond-levis-lee-wrangler-and-other-brands/r1-2A.webp" alt="Back pocket of Wrangler 13MWZ jeans with W-shaped stitching and a Wrangler patch" width="900" height="1200" loading="lazy" /><figcaption>Wrangler 13MWZ back pocket: the W stitch and the leather Wrangler patch.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Wrangler_13MWZ_jeans_back_detail_(2026-01-27)_2.jpg" rel="noopener" target="_blank">Olgierd Rudak</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 Photograph the back patch, every label, both back pockets, a cuff turned up (selvedge and hem), and the button. Patch + labels + pockets are the whole identification kit for the quick check ([the free photo check](/guides/is-my-item-worth-anything-send-a-photo-and-find-out)).
 
 What makes it valuable
