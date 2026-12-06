@@ -4,6 +4,7 @@ slug: "how-to-sell-an-inherited-vinyl-record-collection"
 category: "Selling"
 snippet: "Don't sell the collection by the crate until the keys are pulled. In most collections, roughly nine records in ten are common pressings worth a few dollars each, and the remaining tenth — first pressings, in-demand titles in clean condition — carry most of the money. A dealer buying the whole crate prices it as commons with a margin. The keys, identified by label and deadwax ([the vinyl-records guide](/guides/how-to-identify-vintage-vinyl-records)) and priced from sold listings, belong on eBay or Discogs in front of the buyers searching for that exact pressing."
 order: 17
+shop: ["vinyl"]
 ---
 A record collection is the most common inherited collection in Santa Cruz — and the most commonly under-sold, because it gets priced by the crate when its value lives in a small number of individual pressings. This guide is the selling companion to [the vinyl-records guide](/guides/how-to-identify-vintage-vinyl-records), which covers identifying the pressings themselves.
 

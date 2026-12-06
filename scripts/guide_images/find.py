@@ -25,6 +25,18 @@ UA = "ThriftyFlippazGuidePhotos/1.0 (https://thriftyflippaz.com; thriftyflippaz@
 OK_LICENSE = re.compile(r"^(cc0|public domain|pd|pdm|cc by(-sa)?( \d(\.\d)?)?.*)$", re.I)
 BAD_LICENSE = re.compile(r"\b(nc|nd|non-?commercial|no ?deriv|fair use|gfdl)\b", re.I)
 PER_POINT = 4
+# Real photos only: book/magazine scans (djvu, pdf), TIFF archive masters and archaeology finds
+# (Portable Antiquities Scheme "FindID") kept filling review sheets with unusable candidates (2026-12-06).
+PHOTO_MIME = {"image/jpeg", "image/png", "image/webp"}
+JUNK_TITLE = re.compile(r"FindID|\.(djvu|pdf|tiff?)\b|\bpage \d+\b|\bvol(ume)?\.? ?\d+", re.I)
+STOP = set("a an and the of for with on in to or vs old vintage antique real fake how what is are".split())
+
+
+def relevant(title, query):
+    """Keep a candidate only if its title shares a real word with the query (drops random hits)."""
+    words = {w for w in re.findall(r"[a-z0-9']+", query.lower()) if len(w) > 2 and w not in STOP}
+    have = set(re.findall(r"[a-z0-9']+", (title or "").lower()))
+    return bool(words & have) and not JUNK_TITLE.search(title or "")
 
 
 def get_json(url, tries=3):
@@ -73,7 +85,8 @@ def points_deepseek(meta, body):
         "This is a buyer's guide from a vintage resale shop. List the 4 to 8 things a reader must SEE to "
         "identify or value the item (tags, labels, marks, stamps, stitching, logos, packaging details). "
         "Only things the guide itself says. For each give: point (short label), query (3-6 word image search "
-        "query for Wikimedia Commons that would show it, no brand-new products), anchor (an exact phrase of "
+        "query for Wikimedia Commons that would show it; it MUST include the item or brand name, e.g. "
+        "'Pyrex backstamp' not 'glass bowl bottom'; no brand-new products), anchor (an exact phrase of "
         "6-12 words copied from the guide paragraph that discusses it). Reply as JSON {\"points\": [...]}.\n\n"
         f"TITLE: {meta.get('title')}\n\n{body[:9000]}")
     data = json.dumps({"model": "deepseek-chat", "temperature": 0.2, "response_format": {"type": "json_object"},
@@ -108,7 +121,7 @@ def commons(query):
     out = []
     for p in (get_json("https://commons.wikimedia.org/w/api.php?" + q).get("query", {}).get("pages", {}) or {}).values():
         ii = (p.get("imageinfo") or [{}])[0]
-        if not ii.get("mime", "").startswith("image/") or ii.get("mime") == "image/svg+xml":
+        if ii.get("mime") not in PHOTO_MIME:
             continue
         em = ii.get("extmetadata", {})
         lic = em.get("LicenseShortName", {}).get("value", "")
@@ -215,7 +228,7 @@ def search_round(st):
         seen = set(p.setdefault("seen", []))
         new = []
         for c in commons(q) + openverse(q):
-            if c["image"] and c["image"] not in seen:
+            if c["image"] and c["image"] not in seen and relevant(c.get("title"), q):
                 seen.add(c["image"])
                 c["_im"] = thumb(c["image"])
                 if c["_im"]:

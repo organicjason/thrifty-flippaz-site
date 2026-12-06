@@ -5,6 +5,7 @@ category: "Selling"
 snippet: "Sell memorabilia to the buyer who collects that exact subject: music and movie pieces to pop-culture collectors, political and advertising pieces to specialist dealers and auctions, and local history to regional collectors. Most of those buyers are online, so the best local move is a dealer or consigner who lists it nationally. Identification and authenticity decide the price more than age."
 jumpPills: false
 order: 105
+shop: ["lobby cards", "press kit", "poster"]
 ---
 ## What counts as memorabilia, and who buys each kind?
 

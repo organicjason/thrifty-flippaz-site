@@ -5,6 +5,7 @@ category: "Selling"
 snippet: "The vintage clothing that sells best is what buyers search for by name: band and tour tees, old Levi's and other denim, workwear, Pendleton, letterman and leather jackets, vintage sportswear and designer pieces. Condition, size and the tag decide the price. Generic old clothes without a recognisable name or era sell slowly. Check sold listings, not asking prices."
 jumpPills: false
 order: 41
+shop: ["coveralls", "redskins", "49ers shirt"]
 ---
 > **The short answer:** The vintage clothing that sells best is what buyers search for by name: band and tour tees, old Levi's and other denim, workwear, Pendleton, letterman and leather jackets, vintage sportswear and designer pieces. Condition, size and the tag decide the price. Generic old clothes without a recognisable name or era sell slowly. Check sold listings, not asking prices.
 

@@ -212,7 +212,8 @@ hand each time.
   "not confirmed", "no X is claimed"). State what is known plainly; leave out what
   isn't known. Hedging is not honesty; it is missing information.
 - An item the audit reports as sold on eBay but available on the site gets added
-  to `src/data/sold-overrides.json` the same night.
+  to `src/data/sold-overrides.json` automatically by `scripts/ebay_sold_sync.py` in the
+  nightly eBay job (since 2026-12-06). If the audit still lists one, add it by hand the same night.
 
 ## 8. Instagram nightly publisher
 

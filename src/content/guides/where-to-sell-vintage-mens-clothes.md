@@ -5,6 +5,7 @@ category: "Selling"
 snippet: "Vintage men's clothing sells best online, where collectors search by brand and era: old workwear, military surplus, denim, leather and wool jackets, band tees and western shirts. In Santa Cruz, Moon Zooom on Pacific Ave carries men's vintage from the '80s and earlier and buys if you call ahead. For pieces collectors chase, consigning online usually pays more."
 jumpPills: false
 order: 61
+shop: ["coveralls", "wool hunting", "mountaineering"]
 ---
 ## What vintage men's clothing actually sells?
 

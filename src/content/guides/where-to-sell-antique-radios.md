@@ -5,6 +5,8 @@ category: "Selling"
 snippet: "Sell antique radios to radio collectors: through a radio club auction, a dealer, or online listings that reach collectors searching by maker and model. Small tabletop sets in colourful early plastics and good cabinets ship and sell best; big floor consoles are usually a local sale. In the Bay Area, the California Historical Radio Society auctions radios from estates for a percentage."
 jumpPills: false
 order: 111
+seoTitle: "Where to Sell Antique Radios: Clubs, Dealers or Online"
+seoDescription: "Sell to radio collectors through a club auction, a dealer, or online by maker and model. Tabletop sets ship and sell best; big floor consoles sell locally."
 ---
 ## What kind of antique radio do I have?
 
