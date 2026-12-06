@@ -195,4 +195,4 @@ Flat on a spare bed if you can, or rolled. Keep it out of attics, basements and 
 * Brunk Auctions, How to Consign: https://brunkauctions.com/how-to-consign/
 * eBay, Selling fees: https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822
 
-Related: [How to tell if something is antique](/guides/how-to-tell-if-something-is-antique/) · [Where to sell antiques on consignment](/guides/where-to-sell-antiques-on-consignment/) · [How to sell an inherited collection in Santa Cruz County](/guides/how-to-sell-an-inherited-collection-in-santa-cruz-county/)
+Related: [How to tell if something is antique](/guides/how-to-tell-if-something-is-antique/) · [Where to sell antiques on consignment](/guides/where-to-sell-antiques-on-consignment/) · [How to sell an inherited collection in Santa Cruz County](/guides/how-to-sell-an-inherited-collection-in-santa-cruz-county/) · [How much is my vintage Singer sewing machine worth?](/guides/how-much-is-my-vintage-singer-sewing-machine-worth/)

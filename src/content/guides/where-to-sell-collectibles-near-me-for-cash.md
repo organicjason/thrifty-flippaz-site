@@ -25,4 +25,4 @@ order: 43
 
 Match your exact piece (maker, model, edition, condition) to recent **sold** results, not asking prices. Boxes, paperwork and complete sets add value; damage and missing parts take it away.
 
-Related: [Where to sell antiques near me for cash](/guides/where-to-sell-antiques-near-me-for-cash/) · [Where to sell antiques and collectibles in Santa Cruz](/guides/where-to-sell-antiques-and-collectibles-in-santa-cruz/)
+Related: [Where to sell antiques near me for cash](/guides/where-to-sell-antiques-near-me-for-cash/) · [Where to sell antiques and collectibles in Santa Cruz](/guides/where-to-sell-antiques-and-collectibles-in-santa-cruz/) · [How to sell autographs and signed photos in Santa Cruz](/guides/how-to-sell-autographs-and-signed-photos-in-santa-cruz/) · [Where to sell vintage cameras near me](/guides/where-to-sell-vintage-cameras-near-me/)

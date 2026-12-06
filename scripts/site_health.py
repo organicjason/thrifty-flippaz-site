@@ -144,7 +144,8 @@ def main():
     base = (a.live or "https://www.thriftyflippaz.com").rstrip("/")
 
     problems = {"sitemap": [], "missing title": [], "missing description": [], "empty img": [],
-                "broken internal": [], "radio": [], "external: check by hand": []}
+                "broken internal": [], "radio": [], "external: check by hand": [],
+                "note: guide shop box empty": []}
 
     urls = sitemap_urls_live(base) if a.live else sitemap_urls_dist(a.dist)
     if not urls:
@@ -222,13 +223,28 @@ def main():
                     on = sorted(external[u])
                     problems["external: check by hand"].append(f"{u} → {st} (e.g. {on[0]})")
 
+    # Guides with `shop:` words whose built page shows no "From the shop" box: every word matches
+    # nothing for sale right now. Listed so the words get refreshed; never fails the run (a sale can cause it).
+    if a.dist:
+        gdir = os.path.join(root, "src", "content", "guides")
+        for fn in sorted(os.listdir(gdir)):
+            if not fn.endswith(".md"):
+                continue
+            fm = open(os.path.join(gdir, fn), encoding="utf-8").read().split("\n---", 1)[0]
+            m = re.search(r"^shop:\s*(.+)$", fm, re.M)
+            if not m:
+                continue
+            page = os.path.join(a.dist, "guides", fn[:-3], "index.html")
+            if os.path.exists(page) and 'aria-label="From the shop"' not in open(page, encoding="utf-8").read():
+                problems["note: guide shop box empty"].append(f"/guides/{fn[:-3]}/ shop words {m.group(1).strip()} match nothing for sale")
+
     radio_n = 0
     if a.live:
         problems["radio"], radio_n = check_radio(root)
 
     # External sites often answer bots with 403/404/resets while working in a browser,
     # so they are listed for a manual look but never fail the run.
-    total = sum(len(v) for k, v in problems.items() if not k.startswith("external"))
+    total = sum(len(v) for k, v in problems.items() if not k.startswith(("external", "note")))
     lines = [f"## Site health — {'live ' + base if a.live else 'build ' + a.dist}",
              "",
              f"Pages checked: {len(urls)} · internal refs checked: {len(internal)}"

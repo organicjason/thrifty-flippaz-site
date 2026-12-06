@@ -3,6 +3,8 @@ title: "How to sell a stamp collection"
 slug: "how-to-sell-a-stamp-collection"
 category: "Selling"
 snippet: "Sort the collection first, then send each part to the buyer who pays for it: higher-value stamps and covers to a stamp auction house, mid-range material to a stamp dealer, and modern unused US stamps to the post office as postage. Get more than one offer; the American Philatelic Society says it's reasonable for an offer to stay open 30 days."
+seoTitle: "How to Sell a Stamp Collection: Auction, Dealer or Postage"
+seoDescription: "Sort it first: better stamps and covers to a stamp auction, mid-range to a dealer, modern unused US stamps used as postage. Checklist and buyers compared."
 order: 18
 ---
 A stamp collection is rarely sold as one thing. The American Philatelic Society (APS) says most of a collection's value usually sits in a small part of it, and the buyer who pays best for that part is not the buyer who pays best for the rest. So this guide has two halves: first, sorting what you have so you know which part is which; then, where each part sells, using only the terms each organization publishes. Whether your stamps are worth anything at all is covered in [Are my old stamps worth money?](/guides/are-my-old-stamps-worth-money/); this page starts where that one ends.

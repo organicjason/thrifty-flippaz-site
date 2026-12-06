@@ -22,4 +22,4 @@ order: 49
 
 A signed or antique piece can be worth far more than its melt weight. Photograph every stamp and signature with your phone close up, and get a second opinion first.
 
-Related: [How to tell if vintage jewelry is valuable](/guides/how-to-tell-if-vintage-jewelry-is-valuable/)
+Related: [How to tell if vintage jewelry is valuable](/guides/how-to-tell-if-vintage-jewelry-is-valuable/) · [Is my old Rolex worth anything?](/guides/is-my-old-rolex-worth-anything/) · [Selling an inherited jewelry box: one lot or piece by piece?](/guides/selling-an-inherited-jewelry-box-one-lot-or-piece-by-piece/) · [How to tell if antique gold is real](/guides/how-to-tell-if-antique-gold-is-real/)

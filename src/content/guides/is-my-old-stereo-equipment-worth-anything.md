@@ -55,4 +55,4 @@ Big receivers and speakers are heavy and easily damaged in shipping, so local bu
 
 Thrifty Flippaz sells online to national buyers, with free pickup across Santa Cruz County by arrangement. Text a photo of the front and the model plate to 707-560-3071 to find out whether they'll buy or consign it.
 
-Related: [How to identify vintage vinyl records](/guides/how-to-identify-vintage-vinyl-records/) · [Where to sell antique radios](/guides/where-to-sell-antique-radios/) · [How to find out what a vintage item is worth](/guides/how-to-find-out-what-a-vintage-item-is-worth/)
+Related: [How to identify vintage vinyl records](/guides/how-to-identify-vintage-vinyl-records/) · [Where to sell antique radios](/guides/where-to-sell-antique-radios/) · [How to find out what a vintage item is worth](/guides/how-to-find-out-what-a-vintage-item-is-worth/) · [Where to sell vintage cameras near me](/guides/where-to-sell-vintage-cameras-near-me/)
