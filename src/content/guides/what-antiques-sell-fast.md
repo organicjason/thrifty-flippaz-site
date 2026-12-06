@@ -5,6 +5,8 @@ category: "Selling"
 snippet: "Antiques sell fast when buyers can search for them by name and use or display them today: marked sterling silver and gold, signed or maker-marked pottery and glass, mid-century furniture by known makers, cast iron cookware, advertising signs, and small, shippable decorative pieces. Large formal furniture, china sets and crystal stemware sell slowly because many families are selling the same things."
 jumpPills: false
 order: 75
+seoTitle: "What Antiques Sell Fast? What Moves Quickly and What Sits"
+seoDescription: "Marked silver and gold, signed pottery and glass, mid-century furniture, cast iron and advertising signs sell fast. Brown furniture and china sets sit."
 ---
 ## What do fast-selling antiques have in common?
 

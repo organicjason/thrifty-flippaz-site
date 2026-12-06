@@ -5,8 +5,8 @@ category: "Selling"
 snippet: "Consignment and buy-sell-trade shops take clean, current, in-season, name-brand clothes with no stains, holes or pilling, plus designer pieces. They pass on fast fashion, worn basics and anything out of season. In Santa Cruz, Crossroads Trading looks for name-brand and designer clothing. Vintage is its own market: shops take some, but the best pieces sell to collectors."
 jumpPills: false
 order: 39
-seoTitle: "What Clothes Do Consignment Shops Take? (Santa Cruz)"
-seoDescription: "Consignment and buy-sell-trade shops take clean, current, in-season name-brand and designer clothes, and pass on fast fashion, worn basics and off-season pieces."
+seoTitle: "What Clothes Do Consignment Shops Take and Turn Down?"
+seoDescription: "Consignment shops take clean, current, in-season name-brand and designer clothes. They pass on fast fashion, worn basics, stains and off-season pieces."
 ---
 > **The short answer:** Consignment and buy-sell-trade shops take clean, current, in-season, name-brand clothes with no stains, holes or pilling, plus designer pieces. They pass on fast fashion, worn basics and anything out of season. In Santa Cruz, Crossroads Trading looks for name-brand and designer clothing. Vintage is its own market: shops take some, but the best pieces sell to collectors.
 

@@ -5,6 +5,7 @@ category: "Identification"
 snippet: "Clothing is usually called vintage at about 20 years old; Etsy uses 20 years as its vintage rule. To tell the age, read the tag: older tags often have union labels, a US-made line, no care symbols, and fabric content in a different style. Single-stitch hems on tees and old zippers like Talon also point older. Photograph the tag and send it for a free check."
 jumpPills: false
 order: 40
+shop: ["single stitch", "made in usa"]
 ---
 > **The short answer:** Clothing is usually called vintage at about 20 years old; Etsy uses 20 years as its vintage rule. To tell the age, read the tag: older tags often have union labels, a US-made line, no care symbols, and fabric content in a different style. Single-stitch hems on tees and old zippers like Talon also point older. Photograph the tag and send it for a free check.
 
