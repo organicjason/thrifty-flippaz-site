@@ -4,6 +4,7 @@ slug: "what-is-this-old-ice-crusher-a-1950s-rival-ice-o-mat-and-this-one-is-for-
 category: "Product Story"
 snippet: "It's a hand-crank countertop ice crusher made by the Rival Manufacturing Company of Kansas City, Missouri — the red-base, polished-chrome-top form is Rival's “Vogue” line from the 1950s, part of the Ice-O-Mat family Rival had been making since it debuted the home ice crusher in 1938. The one pictured in the listing below is for sale in Santa Cruz for $25."
 order: 31
+shop: ["ice-o-mat"]
 ---
 This is the first product story on Thrifty Flippaz: a page that answers the “what is this?” question about one specific item — what it is, who made it, what era it's from, how that was figured out from the marks on it — and then says the plain part out loud: this exact one is mine, and it's for sale.
 

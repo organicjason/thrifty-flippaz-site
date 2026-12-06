@@ -50,4 +50,13 @@ What to grab at thrift stores, yard sales and estate sales around Santa Cruz thi
 
 Related: [How to find out what a vintage item is worth](/guides/how-to-find-out-what-a-vintage-item-is-worth/)
 ''')
+# Put the new list first in the social queue (src/data/social-posts.json); only the newest BOLO list stays queued.
+import json as _json
+_sp = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "src", "data", "social-posts.json")
+_cfg = _json.load(open(_sp, encoding="utf-8"))
+_slug = os.path.basename(path)[:-3]
+_cfg["guides"] = [_slug] + [g for g in _cfg["guides"] if not g.startswith("bolo-hits-")]
+with open(_sp, "w", encoding="utf-8") as _f:
+    _json.dump(_cfg, _f, indent=2, ensure_ascii=False)
+    _f.write("\n")
 print(path)

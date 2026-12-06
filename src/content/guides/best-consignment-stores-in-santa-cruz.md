@@ -6,6 +6,7 @@ snippet: "Two Santa Cruz County shops are listed as consignment stores: Jet Set 
 jumpPills: false
 order: 57
 seoTitle: "Best Consignment Stores in Santa Cruz and Aptos"
+seoDescription: "Jet Set Bohemian in Aptos consigns designer clothing; Tumbleweed Found downtown is an estate consignment boutique. What to ask any shop before you consign."
 ---
 ## Which Santa Cruz shops take things on consignment?
 

@@ -5,6 +5,8 @@ category: "Selling"
 snippet: "In San Jose, Crossroads Trading buys used clothes, shoes and accessories for cash or trade at two stores: 1959 West San Carlos St and 1008 Blossom Hill Rd. Secondhand clothing chain 2nd STREET also buys at its Strawberry Park store, 603 Saratoga Ave. These are resale counters, so they pay on what they pick for their racks."
 jumpPills: false
 order: 56
+seoTitle: "Where to Sell Used Clothes in San Jose: 3 Stores That Buy"
+seoDescription: "Crossroads Trading buys for cash or trade at 1959 W San Carlos St and 1008 Blossom Hill Rd; 2nd STREET buys at 603 Saratoga Ave. What they pay and take."
 ---
 ## Which San Jose stores buy used clothes?
 

@@ -5,6 +5,8 @@ category: "Selling"
 snippet: "Yes, antique shops buy from individuals. They pay a wholesale price, because they carry the piece until it sells. Call or send photos first, bring the item clean but unrestored, and know what the same piece recently sold for. For pieces with collector demand online, consignment or selling online usually nets more."
 jumpPills: false
 order: 44
+seoTitle: "Do Antique Shops Buy From Individuals? Yes, at Wholesale"
+seoDescription: "Yes. Antique shops buy from individuals at a wholesale price, since they hold the piece until it sells. How to sell to one, and when consignment pays more."
 ---
 > **The short answer:** Yes, antique shops buy from individuals. They pay a wholesale price, because they carry the piece until it sells. Call or send photos first, bring the item clean but unrestored, and know what the same piece recently sold for. For pieces with collector demand online, consignment or selling online usually nets more.
 

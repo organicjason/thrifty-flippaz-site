@@ -4,7 +4,8 @@ slug: "how-to-identify-vintage-polo-ralph-lauren"
 category: "Identification"
 snippet: "Check four things: the neck label (“Polo by Ralph Lauren” is the classic mainline label), the embroidered pony (small pony is the classic standard; the oversized big pony is a later fashion style), where it was made (Made in USA appears on older pieces), and — on tees — the stitching (single stitch points to an older shirt). Care-tag style helps bracket the era. Pieces that stack several older markers are the ones worth a sold-comp check before they go anywhere."
 order: 11
-seoTitle: "How to Identify Vintage Polo Ralph Lauren: Label, Pony, Tags"
+seoTitle: "How to Identify Vintage Polo Ralph Lauren: 4 Things to Check"
+seoDescription: "Check the \"Polo by Ralph Lauren\" neck label, small vs. big pony, Made in USA, and single stitching on tees. Care tags help date it. Plus fakes to spot."
 shop: ["polo ralph lauren"]
 ---
 Polo is everywhere in Santa Cruz closets — and most of it is ordinary. A small share is genuinely vintage: older labels, US-made pieces, single-stitch tees. The markers below separate the two, so you know what you have before it goes in the donation bag or onto a rack at counter prices.

@@ -5,6 +5,8 @@ category: "Selling"
 snippet: "Selling inherited items is taxable only on the gain: what you sell for above your basis. Per the IRS, the basis of inherited property is generally its fair market value on the date the person died (or an alternate valuation date if the estate chose one). Sell for more and the difference is a taxable gain; a loss on personal-use items isn't deductible."
 jumpPills: false
 order: 113
+seoTitle: "Is Selling Inherited Items Taxable? Only the Gain Over Basis"
+seoDescription: "Only the gain is taxed: the sale price above your basis, generally fair market value on the date of death. Losses on personal items aren't deductible."
 ---
 This isn't tax advice; check with a tax professional.
 
