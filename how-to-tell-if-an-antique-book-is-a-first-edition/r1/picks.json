@@ -1,0 +1,11 @@
+{
+  "figures": [
+    {
+      "code": "5C",
+      "verdict": "correct",
+      "caption": "An edition statement on the title page: this copy of Charlotte Smith's Elegiac Sonnets reads \"The Second Edition\".",
+      "alt": "Title page of Elegiac Sonnets reading The Second Edition",
+      "anchor": "\"Second edition\", \"new edition\" or similar on the title page"
+    }
+  ]
+}
