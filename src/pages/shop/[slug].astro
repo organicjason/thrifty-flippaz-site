@@ -22,7 +22,9 @@ interface Props {
 const { product } = Astro.props;
 const d = product.data;
 const { Content } = await render(product);
-const available = effectiveStatus(product) === 'available';
+const status = effectiveStatus(product);
+const available = status === 'available';
+const sold = status === 'sold';
 
 const [main, ...rest] = d.title.split(/\s[—–]\s/);
 const words = main.trim().split(/\s+/);
@@ -61,7 +63,7 @@ const specs: [string, string][] = [
   current="shop"
   type="product"
   image={d.image}
-  description={`${d.title}. ${money(d.price)}${available ? '' : ' (sold)'}. ${d.era} · ${d.maker}. Thrifty Flippaz, Santa Cruz, CA.`}
+  description={`${d.title}. ${money(d.price)}${available ? '' : sold ? ' (sold)' : ' (temporarily unavailable)'}. ${d.era} · ${d.maker}. Thrifty Flippaz, Santa Cruz, CA.`}
   jsonld={{
     '@context': 'https://schema.org',
     '@type': 'Product',
@@ -75,7 +77,7 @@ const specs: [string, string][] = [
       url: `https://thriftyflippaz.com/shop/${d.slug}/`,
       priceCurrency: 'USD',
       price: d.price,
-      availability: available ? 'https://schema.org/InStock' : 'https://schema.org/SoldOut',
+      availability: available ? 'https://schema.org/InStock' : sold ? 'https://schema.org/SoldOut' : 'https://schema.org/OutOfStock',
       itemCondition: 'https://schema.org/UsedCondition',
       seller: { '@type': 'Organization', name: 'Thrifty Flippaz' },
     },
@@ -95,7 +97,7 @@ const specs: [string, string][] = [
           <div class="tf-item__price">
             <b>{money(d.price)}</b>
             {available && d.shipping ? <span class="tf-eyebrow" style="font-size:12px">+ {money(d.shipping)} shipping on eBay</span> : null}
-            {available ? (d.stockNote && !/^one\b.*\bonly\b/i.test(d.stockNote) ? <span class="tf-sticker tf-sticker--rust">{d.stockNote.replace(/\.$/, '')}</span> : null) : <span class="tf-sticker tf-sticker--rust">Sold</span>}
+            {available ? (d.stockNote && !/^one\b.*\bonly\b/i.test(d.stockNote) ? <span class="tf-sticker tf-sticker--rust">{d.stockNote.replace(/\.$/, '')}</span> : null) : <span class="tf-sticker tf-sticker--rust">{sold ? 'Sold' : 'Temporarily unavailable'}</span>}
           </div>
 
           {cs && (
@@ -133,8 +135,10 @@ const specs: [string, string][] = [
                 <button type="button" class="tf-share" data-url={pageUrl} data-title={d.title}>Share this find</button>
               </div>
             </>
-          ) : (
+          ) : sold ? (
             <div class="tf-item__sold">This one sold. If you have one like it, <a href="/sell#quick-check">text us a photo</a>.</div>
+          ) : (
+            <div class="tf-item__sold">This item is temporarily unavailable.</div>
           )}
 
           <dl class="tf-item__specs">

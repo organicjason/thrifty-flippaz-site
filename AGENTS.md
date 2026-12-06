@@ -203,7 +203,7 @@ hand each time.
 - `.github/workflows/ebay-nightly.yml` pulls every listing through the eBay
   Browse API (secrets `EBAYCLIENTID`, `CLIENTSECRET`) at 1:17 AM Pacific and
   writes `data/ebay/items.json` and `audit.md` to the `ebay-data` branch. Read that
-  branch for live price, stock (sold = OUT_OF_STOCK), photos and the ad's own text.
+  branch for live price, reported stock, photos and the ad's own text.
 - The audit scores completeness: condition specifics, measurements, 4+ photos,
   5+ item specifics, no filler. Fix gaps from the photos and facts you can see.
   Gaps that need hands (photos, measurements) go on Jay's shoot list, highest
@@ -211,8 +211,12 @@ hand each time.
 - Never bulk-rewrite listing text into hedges ("please inspect photographs",
   "not confirmed", "no X is claimed"). State what is known plainly; leave out what
   isn't known. Hedging is not honesty; it is missing information.
-- An item the audit reports as sold on eBay but available on the site gets added
-  to `src/data/sold-overrides.json` the same night.
+- Process availability conflicts from the latest audit the same night. Put eBay
+  item IDs with unconfirmed stock conflicts in `src/data/availability-holds.json`.
+  The shop and promotion feeds honor that hold. Use `sold-overrides.json` only
+  for a confirmed completed transaction or a verified manual sale. Keep holds
+  when the audit lacks an item, and verify an explicit in-stock result before
+  removing a hold. Confirmed sales take precedence.
 
 ## 8. Instagram nightly publisher
 
