@@ -52,7 +52,7 @@ Check sold listings for your maker and mark to see what similar dolls actually b
 
 Doll collectors buy by maker, mould and condition, and most of them shop online. Thrifty Flippaz buys collectibles and sells collector dolls on consignment to national buyers, with free local pickup across Santa Cruz County by arrangement. Text photos of the doll and its marks to 707-560-3071 to find out if they'll buy it.
 
-Related: [What is my vintage Barbie worth?](/guides/what-is-my-vintage-barbie-worth/) · [How to sell an inherited toy collection](/guides/how-to-sell-an-inherited-toy-collection/) · [How to tell if something is antique](/guides/how-to-tell-if-something-is-antique/)
+Related: [What is my vintage Barbie worth?](/guides/what-is-my-vintage-barbie-worth/) · [How to sell an inherited toy collection](/guides/how-to-sell-an-inherited-toy-collection/) · [How to tell if something is antique](/guides/how-to-tell-if-something-is-antique/) · [Are my old Legos worth anything?](/guides/are-my-old-legos-worth-anything/)
 
 ## Sources
 

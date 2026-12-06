@@ -22,4 +22,4 @@ order: 51
 
 Sterling is worth at least its silver weight, and more for good patterns and makers. Silver plate is worth much less and sells for its design and use.
 
-Related: [Is my old silverware worth anything?](/guides/is-my-old-silverware-worth-anything/)
+Related: [Is my old silverware worth anything?](/guides/is-my-old-silverware-worth-anything/) · [Is my old gold jewelry worth anything?](/guides/is-my-old-gold-jewelry-worth-anything/) · [Best place to sell coins for cash](/guides/best-place-to-sell-coins-for-cash/) · [Are my old coins worth anything?](/guides/are-my-old-coins-worth-anything/)

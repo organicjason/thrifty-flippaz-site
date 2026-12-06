@@ -23,4 +23,4 @@ Costume jewelry isn't precious metal, but signed pieces from known makers, such 
 * Don't clean with harsh chemicals or soak rhinestone pieces; water gets behind the stones.
 * Photograph every stamp and signature close up, plus the clasp.
 
-Related: [Where to sell antique jewelry near me for cash](/guides/where-to-sell-antique-jewelry-near-me-for-cash/)
+Related: [Where to sell antique jewelry near me for cash](/guides/where-to-sell-antique-jewelry-near-me-for-cash/) · [How to tell if antique gold is real](/guides/how-to-tell-if-antique-gold-is-real/) · [Selling an inherited jewelry box: one lot or piece by piece?](/guides/selling-an-inherited-jewelry-box-one-lot-or-piece-by-piece/) · [Is my old gold jewelry worth anything?](/guides/is-my-old-gold-jewelry-worth-anything/)

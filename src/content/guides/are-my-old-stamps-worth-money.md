@@ -53,7 +53,7 @@ Large boxes of common modern stamps usually sell best as a single lot.
 
 Around Santa Cruz County, Thrifty Flippaz buys collectibles and can look over an album or box. Text photos of the album pages to 707-560-3071 to find out if they'll buy it. The full selling process is in the [stamp collection guide](/guides/how-to-sell-a-stamp-collection/).
 
-Related: [How to sell a stamp collection](/guides/how-to-sell-a-stamp-collection/) · [How to sell an inherited collection in Santa Cruz County](/guides/how-to-sell-an-inherited-collection-in-santa-cruz-county/) · [What collectibles are worth money?](/guides/what-collectibles-are-worth-money/)
+Related: [How to sell a stamp collection](/guides/how-to-sell-a-stamp-collection/) · [How to sell an inherited collection in Santa Cruz County](/guides/how-to-sell-an-inherited-collection-in-santa-cruz-county/) · [What collectibles are worth money?](/guides/what-collectibles-are-worth-money/) · [Is my old newspaper worth anything?](/guides/is-my-old-newspaper-worth-anything/)
 
 ## Sources
 

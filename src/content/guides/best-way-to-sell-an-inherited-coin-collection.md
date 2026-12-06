@@ -50,4 +50,4 @@ Thrifty Flippaz handles collectibles and antiques, and can tell you whether a co
 
 Photos of the albums, sets and any standout coins (both sides) can be texted to 707-560-3071.
 
-Related: [How to sell an inherited collection in Santa Cruz County](/guides/how-to-sell-an-inherited-collection-in-santa-cruz-county/) · [How to sell a stamp collection](/guides/how-to-sell-a-stamp-collection/) · [How long does it really take to sell an inherited collection yourself?](/guides/how-long-does-it-really-take-to-sell-an-inherited-collection-yourself/)
+Related: [How to sell an inherited collection in Santa Cruz County](/guides/how-to-sell-an-inherited-collection-in-santa-cruz-county/) · [How to sell a stamp collection](/guides/how-to-sell-a-stamp-collection/) · [How long does it really take to sell an inherited collection yourself?](/guides/how-long-does-it-really-take-to-sell-an-inherited-collection-yourself/) · [Are my old stamps worth money?](/guides/are-my-old-stamps-worth-money/)

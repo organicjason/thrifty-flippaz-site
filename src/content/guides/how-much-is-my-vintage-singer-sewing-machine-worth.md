@@ -57,7 +57,7 @@ The serial dates the machine but doesn't always tell you the model. The model nu
 
 Thrifty Flippaz buys antiques and collectibles and sells to national buyers online, which suits portable machines like Featherweights. Heavy treadle and cabinet machines usually do better locally. Text photos of the machine, the serial number and accessories to 707-560-3071. Pickup is free across Santa Cruz County by arrangement.
 
-Related: [How to tell if something is antique](/guides/how-to-tell-if-something-is-antique/) · [How to tell if an antique is valuable](/guides/how-to-tell-if-an-antique-is-valuable/) · [Where to sell antique furniture](/guides/where-to-sell-antique-furniture/)
+Related: [How to tell if something is antique](/guides/how-to-tell-if-something-is-antique/) · [How to tell if an antique is valuable](/guides/how-to-tell-if-an-antique-is-valuable/) · [Where to sell antique furniture](/guides/where-to-sell-antique-furniture/) · [Where to sell antique quilts](/guides/where-to-sell-antique-quilts/)
 
 ## Sources
 

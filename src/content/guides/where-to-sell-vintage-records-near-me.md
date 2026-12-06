@@ -48,7 +48,7 @@ Call any record store before you haul crates in: not every shop buys used vinyl,
 
 Thrifty Flippaz buys collectibles, including records, and sells the better pressings on consignment to national buyers: 35% commission of the gross sale, eBay fees out of the proceeds, a 90-day selling window, a monthly itemised statement, and no sale, no cost. Free local pickup across Santa Cruz County by arrangement, or meet at 17th & Brommer (People's Coffee) in Live Oak. Text a photo to 707-560-3071 to find out if they'll buy it.
 
-Related: [Are my old records worth anything?](/guides/are-my-old-records-worth-anything/) · [How to sell an inherited vinyl record collection](/guides/how-to-sell-an-inherited-vinyl-record-collection/) · [How to identify vintage vinyl records](/guides/how-to-identify-vintage-vinyl-records/)
+Related: [Are my old records worth anything?](/guides/are-my-old-records-worth-anything/) · [How to sell an inherited vinyl record collection](/guides/how-to-sell-an-inherited-vinyl-record-collection/) · [How to identify vintage vinyl records](/guides/how-to-identify-vintage-vinyl-records/) · [Is my old stereo equipment worth anything?](/guides/is-my-old-stereo-equipment-worth-anything/)
 
 ## Sources
 

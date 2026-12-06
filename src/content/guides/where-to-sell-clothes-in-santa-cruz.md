@@ -32,4 +32,4 @@ It depends on what's in the bag.
 * Bring what's in season. Shops buy for the rack they're filling now.
 * Pull out anything old with a distinctive tag before you go, and photograph the tag. That's the stuff worth a second opinion.
 
-Related: [Where to sell vintage clothes for cash in person](/guides/where-to-sell-vintage-clothes-for-cash-in-person/) · [Who buys vintage clothing near me?](/guides/who-buys-vintage-clothing-near-me/)
+Related: [Where to sell vintage clothes for cash in person](/guides/where-to-sell-vintage-clothes-for-cash-in-person/) · [Who buys vintage clothing near me?](/guides/who-buys-vintage-clothing-near-me/) · [Where to sell used clothes in San Jose](/guides/where-to-sell-used-clothes-in-san-jose/) · [Best thrift stores in Santa Cruz](/guides/best-thrift-stores-in-santa-cruz/)

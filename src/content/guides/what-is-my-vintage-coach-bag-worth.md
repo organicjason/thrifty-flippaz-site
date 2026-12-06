@@ -47,7 +47,7 @@ Counterfeit Coach bags exist, including copies of vintage styles. Things buyers 
 
 Thrifty Flippaz buys and consigns designer fashion, including vintage Coach. Text those photos to 707-560-3071 to find out what it's likely to sell as. If you're near Live Oak, you can bring it to 17th & Brommer (People's Coffee) by arrangement, or have a closetful picked up free in Santa Cruz County.
 
-Related: [How to identify a vintage Coach Court or Station bag](/guides/how-to-identify-vintage-coach-court-and-station-bags/) · [How to sell designer handbags in Santa Cruz](/guides/how-to-sell-designer-handbags-in-santa-cruz/) · [How to identify vintage designer handbags](/guides/how-to-identify-vintage-designer-handbags/)
+Related: [How to identify a vintage Coach Court or Station bag](/guides/how-to-identify-vintage-coach-court-and-station-bags/) · [How to sell designer handbags in Santa Cruz](/guides/how-to-sell-designer-handbags-in-santa-cruz/) · [How to identify vintage designer handbags](/guides/how-to-identify-vintage-designer-handbags/) · [How much is my vintage Louis Vuitton worth?](/guides/how-much-is-my-vintage-louis-vuitton-worth/)
 
 ## Sources
 

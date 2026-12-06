@@ -3,6 +3,8 @@ title: "How to sell a vintage fur coat in California"
 slug: "how-to-sell-a-vintage-fur-coat-in-california"
 category: "Selling"
 snippet: "You can sell a vintage fur coat in California if it's used: Fish and Game Code section 2023 bans selling new fur products in the state from January 1, 2023, but exempts a “used fur product,” meaning fur worn or used by a consumer. Penal Code section 653o separately bans selling products of listed animals, such as leopard, ocelot, tiger and sea otter."
+seoTitle: "How to Sell a Vintage Fur Coat in California (Used Is Legal)"
+seoDescription: "California's 2023 fur sale ban exempts used fur. Which animals are still banned, how to tell what you have, and selling, consigning or donating it."
 order: 6
 ---
 California's fur law stopped the sale of new fur. It did not stop the sale of a coat someone has already worn. The questions that matter for a coat out of a family closet are narrower: is it really used, is it really fur, and what animal is it. This guide sets out what the statute allows, route by route, how to tell what you have, and what to photograph before you sell. This isn't legal advice.

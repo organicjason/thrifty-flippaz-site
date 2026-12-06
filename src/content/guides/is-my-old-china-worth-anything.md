@@ -27,4 +27,4 @@ Turn a plate over. The **backstamp** usually names the maker, often the pattern,
 
 Don't put old china with gold or platinum trim in the dishwasher. It wears the trim off.
 
-Related: [How to tell if an antique is valuable](/guides/how-to-tell-if-an-antique-is-valuable/)
+Related: [How to tell if an antique is valuable](/guides/how-to-tell-if-an-antique-is-valuable/) · [Where to sell figurines near me](/guides/where-to-sell-figurines-near-me/) · [How to tell if vintage CorningWare is valuable](/guides/how-to-tell-if-vintage-corningware-is-valuable/) · [What sells best at estate sales?](/guides/what-sells-best-at-estate-sales/)

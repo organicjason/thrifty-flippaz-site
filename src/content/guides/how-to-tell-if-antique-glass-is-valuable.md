@@ -24,4 +24,4 @@ order: 54
 
 Individual pieces in a sought-after pattern sell to collectors. Everyday glass sells best locally or in lots. Send photos of the base, any mark and the piece held up to the light.
 
-Related: [How to tell if an antique is valuable](/guides/how-to-tell-if-an-antique-is-valuable/) · [Vintage Pyrex](/guides/how-to-identify-vintage-pyrex/)
+Related: [How to tell if an antique is valuable](/guides/how-to-tell-if-an-antique-is-valuable/) · [Vintage Pyrex](/guides/how-to-identify-vintage-pyrex/) · [Where to sell antique lamps](/guides/where-to-sell-antique-lamps/) · [Where to sell figurines near me](/guides/where-to-sell-figurines-near-me/)

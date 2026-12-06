@@ -27,4 +27,4 @@ order: 45
 
 Photograph any marks, the underside and the back, and send them for a free opinion.
 
-Related: [How to tell if an antique is valuable](/guides/how-to-tell-if-an-antique-is-valuable/) · [How to tell if it's vintage clothing](/guides/how-to-tell-if-its-vintage-clothing/)
+Related: [How to tell if an antique is valuable](/guides/how-to-tell-if-an-antique-is-valuable/) · [How to tell if it's vintage clothing](/guides/how-to-tell-if-its-vintage-clothing/) · [Where to sell antique clocks](/guides/where-to-sell-antique-clocks/) · [How much is my vintage Singer sewing machine worth?](/guides/how-much-is-my-vintage-singer-sewing-machine-worth/)

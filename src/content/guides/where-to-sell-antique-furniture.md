@@ -25,4 +25,4 @@ Small pieces with a known maker's label, and sought-after designs, can bring mor
 * Give real measurements.
 * Don't refinish it before selling.
 
-Related: [How to tell if antique furniture is valuable](/guides/how-to-tell-if-antique-furniture-is-valuable/)
+Related: [How to tell if antique furniture is valuable](/guides/how-to-tell-if-antique-furniture-is-valuable/) · [Where to sell antique lamps](/guides/where-to-sell-antique-lamps/) · [Where to sell antique paintings](/guides/where-to-sell-antique-paintings/) · [Where to sell antique clocks](/guides/where-to-sell-antique-clocks/)
