@@ -4506,10 +4506,10 @@
     "deliveryOptions": [
      "SELLER_ARRANGED_LOCAL_PICKUP"
     ],
-    "estimatedAvailabilityStatus": "IN_STOCK",
-    "estimatedAvailableQuantity": 1,
-    "estimatedRemainingQuantity": 1,
-    "estimatedSoldQuantity": 0
+    "estimatedAvailabilityStatus": "OUT_OF_STOCK",
+    "estimatedAvailableQuantity": 0,
+    "estimatedRemainingQuantity": 0,
+    "estimatedSoldQuantity": 1
    }
   ],
   "images": [
@@ -4522,7 +4522,7 @@
    "https://i.ebayimg.com/images/g/Q~UAAeSwmOtq3nna/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/h5UAAeSw03Nq3nna/s-l1600.jpg"
   ],
-  "itemEndDate": null,
+  "itemEndDate": "2026-12-06T02:02:42.000Z",
   "localizedAspects": [
    {
     "name": "Certificate of Authenticity (COA)",
@@ -4571,7 +4571,7 @@
    }
   ],
   "price": "350.00",
-  "shortDescription": "Signed Walthour bust with stylized facial profiles, closed eyes and swept-back textured hair. Green verdigris-style finish over unconfirmed casting material, on black marble base with white veining. Incised Walthour signature and copyright symbol. Approximately 13 lb including base. Exact age and casting material unknown; not represented as solid bronze or a period 1920s-30s work. Surface wear and small base chip shown. Includes exact sculpture pictured.",
+  "shortDescription": null,
   "title": "Walthour Signed Art Deco Style Bust Verdigris Finish Marble Base 13 lb"
  },
  "257817569915": {
@@ -15905,7 +15905,7 @@
    "https://i.ebayimg.com/images/g/3tsAAeSw14tq88TE/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/-GgAAeSwQuhq88S5/s-l1600.jpg"
   ],
-  "itemEndDate": null,
+  "itemEndDate": "2026-12-05T21:03:21.000Z",
   "localizedAspects": [
    {
     "name": "Brand",
@@ -16004,7 +16004,7 @@
    }
   ],
   "price": "60.00",
-  "shortDescription": "Collectible Sewing Thimbles Lot, Assorted Materials & Designs, Mixed Originals",
+  "shortDescription": null,
   "title": "Collectible Sewing Thimbles Lot, Assorted Materials & Designs, Mixed Originals"
  },
  "257870238488": {
@@ -16017,10 +16017,10 @@
     "deliveryOptions": [
      "SELLER_ARRANGED_LOCAL_PICKUP"
     ],
-    "estimatedAvailabilityStatus": "IN_STOCK",
-    "estimatedAvailableQuantity": 1,
-    "estimatedRemainingQuantity": 1,
-    "estimatedSoldQuantity": 0
+    "estimatedAvailabilityStatus": "OUT_OF_STOCK",
+    "estimatedAvailableQuantity": 0,
+    "estimatedRemainingQuantity": 0,
+    "estimatedSoldQuantity": 1
    }
   ],
   "images": [
@@ -16040,7 +16040,7 @@
    "https://i.ebayimg.com/images/g/T54AAeSw50hrBefd/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/V7oAAeSwHsRrBeff/s-l1600.jpg"
   ],
-  "itemEndDate": null,
+  "itemEndDate": "2026-12-06T04:37:08.000Z",
   "localizedAspects": [
    {
     "name": "Brand",
