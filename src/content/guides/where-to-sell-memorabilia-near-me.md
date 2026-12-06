@@ -53,4 +53,4 @@ Reproductions are the biggest value killer in this category, especially for post
 
 Text those photos to 707-560-3071 to find out whether it's something Thrifty Flippaz will buy or consign.
 
-Related: [Where to sell collectibles near me for cash](/guides/where-to-sell-collectibles-near-me-for-cash/) · [Is my item worth anything? Send a photo and find out](/guides/is-my-item-worth-anything-send-a-photo-and-find-out/) · [What are old porcelain signs worth?](/guides/what-are-old-porcelain-signs-worth/)
+Related: [Where to sell collectibles near me for cash](/guides/where-to-sell-collectibles-near-me-for-cash/) · [Is my item worth anything? Send a photo and find out](/guides/is-my-item-worth-anything-send-a-photo-and-find-out/) · [What are old porcelain signs worth?](/guides/what-are-old-porcelain-signs-worth/) · [How to sell autographs and signed photos in Santa Cruz](/guides/how-to-sell-autographs-and-signed-photos-in-santa-cruz/)

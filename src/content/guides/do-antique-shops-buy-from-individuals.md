@@ -25,4 +25,4 @@ The shop pays for the space, waits for a buyer and takes the risk. That's what y
 
 Shops along Pacific Ave and Soquel Ave buy outright for their floors. Estate sale companies and consignment cover whole households. The full list is in [Where to sell antiques and collectibles in Santa Cruz](/guides/where-to-sell-antiques-and-collectibles-in-santa-cruz/).
 
-Related: [Where to sell antiques near me for cash](/guides/where-to-sell-antiques-near-me-for-cash/)
+Related: [Where to sell antiques near me for cash](/guides/where-to-sell-antiques-near-me-for-cash/) · [Buying and selling antiques and collectibles in Santa Cruz](/guides/buying-and-selling-antiques-collectibles-in-santa-cruz/) · [Best antique stores in Santa Cruz](/guides/best-antique-stores-in-santa-cruz/)

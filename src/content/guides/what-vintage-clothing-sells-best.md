@@ -24,4 +24,4 @@ shop: ["coveralls", "redskins", "49ers shirt"]
 * **Size:** measured flat, because vintage sizes run differently.
 * **Sold history:** what the same piece actually sold for recently. Asking prices aren't sales.
 
-Related: [Who buys vintage clothing near me?](/guides/who-buys-vintage-clothing-near-me/)
+Related: [Who buys vintage clothing near me?](/guides/who-buys-vintage-clothing-near-me/) · [Where to sell vintage dresses near me](/guides/where-to-sell-vintage-dresses-near-me/) · [Where to sell vintage Y2K clothes](/guides/where-to-sell-vintage-y2k-clothes/) · [Are vintage ties worth anything?](/guides/are-vintage-ties-worth-anything/)

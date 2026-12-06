@@ -45,7 +45,7 @@ Pull out the books that look promising (early dates, first-edition statements, s
 
 Thrifty Flippaz sells antiques and collectibles online to national buyers. Text a photo of the title page, copyright page and the book's spine to 707-560-3071 to find out if one is worth selling on its own.
 
-Related: [How to tell if an antique book is a first edition](/guides/how-to-tell-if-an-antique-book-is-a-first-edition/) · [How to tell if an antique is valuable](/guides/how-to-tell-if-an-antique-is-valuable/) · [How to sell a comic book collection](/guides/how-to-sell-a-comic-book-collection/)
+Related: [How to tell if an antique book is a first edition](/guides/how-to-tell-if-an-antique-book-is-a-first-edition/) · [How to tell if an antique is valuable](/guides/how-to-tell-if-an-antique-is-valuable/) · [How to sell a comic book collection](/guides/how-to-sell-a-comic-book-collection/) · [Is my old newspaper worth anything?](/guides/is-my-old-newspaper-worth-anything/)
 
 ## Sources
 

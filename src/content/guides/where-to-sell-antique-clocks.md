@@ -3,6 +3,8 @@ title: "Where to sell antique clocks"
 slug: "where-to-sell-antique-clocks"
 category: "Selling"
 snippet: "Sell an antique clock through a clock auction or specialist when it has a known maker and its original movement, to clock repairers, dealers or an NAWCC chapter mart when it needs work, and locally when it's a tall case clock that's hard to ship. The maker, an original mechanical movement and whether it runs drive most of the price."
+seoTitle: "Where to Sell Antique Clocks: Auction, Dealer or Local"
+seoDescription: "A known maker with its original movement suits a clock auction; repairers, dealers and NAWCC marts take clocks needing work. What to check before selling."
 jumpPills: false
 order: 100
 ---

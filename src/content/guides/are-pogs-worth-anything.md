@@ -58,4 +58,4 @@ Yes. Spread the collection out for one photo, then add close-ups of the slammers
 * [Milk caps (game), Wikipedia](https://en.wikipedia.org/wiki/Milk_caps_(game))
 * [Milkcap Mania: Frequently Asked Questions](https://www.milkcapmania.co.uk/FAQ.html)
 
-Related: [How to sell an inherited toy collection](/guides/how-to-sell-an-inherited-toy-collection/) · [What collectibles are worth money?](/guides/what-collectibles-are-worth-money/) · [How to price collectibles to sell](/guides/how-to-price-collectibles-to-sell/)
+Related: [How to sell an inherited toy collection](/guides/how-to-sell-an-inherited-toy-collection/) · [What collectibles are worth money?](/guides/what-collectibles-are-worth-money/) · [How to price collectibles to sell](/guides/how-to-price-collectibles-to-sell/) · [How to identify vintage Pokémon cards](/guides/how-to-identify-vintage-pokemon-cards/)

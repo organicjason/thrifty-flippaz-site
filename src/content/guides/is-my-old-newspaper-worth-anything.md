@@ -189,4 +189,4 @@ Don't throw it out unchecked. Lay the papers flat, note each masthead and date, 
 * [Canadian Conservation Institute: Basic care of paper documents and newspaper clippings](https://www.canada.ca/en/conservation-institute/services/care-objects/paper-books/basic-care-documents-newspaper-clippings.html)
 * [New York State Library: Newspaper Appraisers, Collectors and Dealers](https://www.nysl.nysed.gov/nysnp/appraisers.htm)
 
-Related: [How to tell if something is antique](/guides/how-to-tell-if-something-is-antique/) · [Is my old book worth anything?](/guides/is-my-old-book-worth-anything/) · [How to find out what a vintage item is worth](/guides/how-to-find-out-what-a-vintage-item-is-worth/)
+Related: [How to tell if something is antique](/guides/how-to-tell-if-something-is-antique/) · [Is my old book worth anything?](/guides/is-my-old-book-worth-anything/) · [How to find out what a vintage item is worth](/guides/how-to-find-out-what-a-vintage-item-is-worth/) · [How to tell if an antique book is a first edition](/guides/how-to-tell-if-an-antique-book-is-a-first-edition/)

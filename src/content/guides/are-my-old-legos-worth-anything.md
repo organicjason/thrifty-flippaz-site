@@ -52,7 +52,7 @@ Anything left over after that becomes a bulk lot, sold by weight to builders.
 
 Local Marketplace listings work for bulk bins, because they're heavy to ship. Complete and sealed sets reach more buyers online, where collectors search by set number. Thrifty Flippaz takes collectibles like these on consignment and sells them to national buyers, with free pickup across Santa Cruz County by arrangement. Text a photo of the bin, any boxes and the minifigures to 707-560-3071 to find out if it's worth sorting.
 
-Related: [Where to sell vintage toys near me](/guides/where-to-sell-vintage-toys-near-me/) · [How to sell an inherited toy collection](/guides/how-to-sell-an-inherited-toy-collection/) · [Is my item worth anything? Send a photo and find out](/guides/is-my-item-worth-anything-send-a-photo-and-find-out/)
+Related: [Where to sell vintage toys near me](/guides/where-to-sell-vintage-toys-near-me/) · [How to sell an inherited toy collection](/guides/how-to-sell-an-inherited-toy-collection/) · [Is my item worth anything? Send a photo and find out](/guides/is-my-item-worth-anything-send-a-photo-and-find-out/) · [Are pogs worth anything?](/guides/are-pogs-worth-anything/)
 
 ## Sources
 

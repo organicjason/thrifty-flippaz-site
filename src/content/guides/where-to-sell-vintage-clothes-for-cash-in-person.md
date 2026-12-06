@@ -24,4 +24,4 @@ order: 38
 
 A counter pays you today for what it can sell on its rack. A collector pays for the exact piece. For everyday clothes, the counter wins on time. For a rare tee, old Levi's or a labelled jacket, the difference can be most of the value.
 
-Related: [Who buys vintage clothing near me?](/guides/who-buys-vintage-clothing-near-me/) · [Where can I sell my clothes for cash today?](/guides/where-can-i-sell-my-clothes-for-cash-today/)
+Related: [Who buys vintage clothing near me?](/guides/who-buys-vintage-clothing-near-me/) · [Where can I sell my clothes for cash today?](/guides/where-can-i-sell-my-clothes-for-cash-today/) · [Where to sell vintage Y2K clothes](/guides/where-to-sell-vintage-y2k-clothes/) · [How to identify vintage sneakers](/guides/how-to-identify-vintage-sneakers/)
