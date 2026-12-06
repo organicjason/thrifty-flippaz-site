@@ -22,6 +22,8 @@ The marker checklist
 | **Care labels** | Care-label presence, symbols, and layout | Care-label styles changed across eras and help confirm the tag evidence. |
 | **Stitching & construction** | Single-stitch hems on older tees; overall build quality | Single stitch points older on tees (see [the band-tee guide](/guides/how-to-identify-vintage-band-t-shirts)); construction should match the era the tag claims. |
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/how-to-identify-vintage-nike/r1-1D.webp" alt="Pair of red, white, yellow and blue Nike sneakers seen from the side" width="1200" height="757" loading="lazy" /><figcaption>Nike sneakers worn by Big Boi of Outkast: the swoosh alone on the side panel, with no NIKE wordmark beside it.<span class="tf-idfig__credit">Photo: <a href="https://nmaahc.si.edu/object/nmaahc_2016.121.4ab" rel="noopener" target="_blank">Nike Inc., American, founded 1971</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener" target="_blank">CC0</a>, via smithsonian_african_american_history_museum</span></figcaption></figure>
+
 Photograph the neck tag, the full inner tag (style number included), the swoosh, and the hem. Those four photos are the identification — and exactly what the quick check below runs on.
 
 What makes it valuable

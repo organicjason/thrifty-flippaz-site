@@ -39,6 +39,10 @@ The tab on the right back pocket is the first thing to read, every time.
 
 > **Red flag:** A Big E tab on a pair with a modern care tag, a modern size label or a recent production tag is almost certainly a reissue. Levi's says the Big E returned on premium products in 2018, and its Levi's Vintage Clothing reissues always show the full mark.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/how-to-identify-vintage-levis-the-tag-guide/r1-1B.webp" alt="Levi&#x27;s 501 back pocket with a red tab reading LEVI&#x27;S in capitals" width="1200" height="900" loading="lazy" /><figcaption>A Big E red tab: LEVI&#x27;S in all capitals, the pre-1971 lettering.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Levi%27s_501_%27big_E%27_Red_Tab_(2025-12-30).jpg" rel="noopener" target="_blank">Olgierd Rudak</a>, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" rel="license noopener" target="_blank">CC0</a>, via Wikimedia Commons</span></figcaption></figure>
+
+<figure class="tf-idfig"><img src="/assets/guide-photos/how-to-identify-vintage-levis-the-tag-guide/r1-1C.webp" alt="Levi&#x27;s 501 back pocket with a red tab reading Levi&#x27;s with a small e" width="1200" height="900" loading="lazy" /><figcaption>A small e red tab: Levi&#x27;s with a lowercase e, used from 1971 onward.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Levi%27s_501_%27small_e%27_Red_Tab_(2025-12-29).jpg" rel="noopener" target="_blank">Olgierd Rudak</a>, <a href="http://creativecommons.org/publicdomain/zero/1.0/deed.en" rel="license noopener" target="_blank">CC0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 ## The tags inside: care, size and production
 
 Turn the jeans inside out. Care tags arrived in the 1970s, and production tags sewn inside the waistband appear in the 1970s too, some with a red batwing logo. A pair with no care tag and other older signs points earlier.
