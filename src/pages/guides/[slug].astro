@@ -1,14 +1,13 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import OfferBox from '../../components/OfferBox.astro';
-import { getCollection } from 'astro:content';
-import type { CollectionEntry } from 'astro:content';
+import { allGuides, type Guide } from '../../lib/guides';
 import { renderGuideBody } from '../../lib/markdown';
 import ProductCard from '../../components/ProductCard.astro';
 import { availableProducts } from '../../lib/shop';
 
 export async function getStaticPaths() {
-  const guides = await getCollection('guides');
+  const guides = await allGuides();
   return guides.map((guide) => ({
     params: { slug: guide.data.slug },
     props: { guide },
@@ -16,18 +15,18 @@ export async function getStaticPaths() {
 }
 
 interface Props {
-  guide: CollectionEntry<'guides'>;
+  guide: Guide;
 }
 
 const { guide } = Astro.props;
 const rendered = renderGuideBody(guide.body ?? '', guide.data.title);
 const { faq, sections, tail } = rendered;
 // Related guides as cards (title + read time), like the best guide sites' "Related guides" grid.
-const allGuides = await getCollection('guides');
-const minsOf = (g: CollectionEntry<'guides'>) => Math.max(1, Math.round((g.body ?? '').split(/\s+/).filter(Boolean).length / 220));
+const everyGuide = await allGuides();
+const minsOf = (g: Guide) => Math.max(1, Math.round((g.body ?? '').split(/\s+/).filter(Boolean).length / 220));
 const relatedCards = rendered.related
   .map((r) => {
-    const g = allGuides.find((x) => r.href.replace(/\/$/, '').endsWith('/' + x.data.slug));
+    const g = everyGuide.find((x) => r.href.replace(/\/$/, '').endsWith('/' + x.data.slug));
     return g ? { href: `/guides/${g.data.slug}/`, title: g.data.title, category: g.data.category, mins: minsOf(g) } : null;
   })
   .filter(Boolean) as { href: string; title: string; category: string; mins: number }[];

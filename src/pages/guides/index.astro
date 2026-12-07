@@ -1,9 +1,9 @@
 ---
 import PhotoPanel from "../../components/PhotoPanel.astro";
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getCollection } from 'astro:content';
+import { allGuides } from '../../lib/guides';
 
-const all = await getCollection('guides');
+const all = await allGuides();
 // Daily BOLO lists (slug bolo-hits-YYYY-MM-DD): newest one featured on top, all of them newest first.
 const bolo = all.filter((g) => g.data.category === 'BOLO').sort((a, b) => b.data.slug.localeCompare(a.data.slug));
 const guides = [...bolo, ...all.filter((g) => g.data.category !== 'BOLO').sort((a, b) => a.data.order - b.data.order)];

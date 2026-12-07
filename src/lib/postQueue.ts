@@ -12,6 +12,7 @@ import { availableProducts, compStats, money, shortTitle, type Product } from '.
 import { SITE, caption, altText, hashtags } from './social';
 import cal from '../data/sales-calendar.json';
 import cfg from '../data/social-posts.json';
+import { allGuides } from './guides';
 import recent from '../data/recent-sales.json';
 import { readFileSync } from 'node:fs';
 
@@ -126,7 +127,7 @@ function soldPosts(): QueueItem[] {
 }
 
 async function guidePosts(): Promise<QueueItem[]> {
-  const all = await getCollection('guides');
+  const all = await allGuides();
   return cfg.guides.flatMap((slug) => {
     const g = all.find((x) => x.data.slug === slug);
     if (!g) return [];
