@@ -28,10 +28,10 @@ jobs:
           git show -s --format=%cI FETCH_HEAD > src/data/ebay-audit-time.txt
       - run: npm run build
       - name: Install the crosslisting browser driver
-        run: npm install --no-save --package-lock=false playwright@1.65.2
+        run: npm install --no-save --package-lock=false --ignore-scripts playwright@1.65.2
       - name: Independent crosslisting queues stay isolated
         run: |
-          browser="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || true)"
+          # GitHub-hosted runners already include Chrome; avoid a second browser download.\n          browser="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || true)"
           test -n "$browser" || { echo "::error::No hosted Chrome/Chromium executable found"; exit 1; }
           CHROMIUM_PATH="$browser" node --experimental-strip-types scripts/platform-ledger-check.mjs
       - name: Key pages exist
