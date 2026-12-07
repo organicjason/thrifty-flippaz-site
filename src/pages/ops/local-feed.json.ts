@@ -1,4 +1,5 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import { isLocalStockAvailable, marketplaceRegistry, marketplaceStatus, parseMarketplaceRegistry } from '../../lib/marketplace-status';
 import { availableProducts } from '../../lib/shop';
 import { isRestricted, RESTRICTED } from '../../lib/postQueue';
 import { SITE, conditionLine, lede, measurements } from '../../lib/social';
@@ -19,11 +20,12 @@ function plain(text: string) {
 }
 
 export async function GET() {
+  const listed = parseMarketplaceRegistry(readFileSync(marketplaceRegistry, 'utf8'));
   const feed = (await availableProducts()).flatMap((product) => {
     const d = product.data;
     if (isRestricted(product) || RESTRICTED.test([d.slug, d.keyMarks, d.image, product.body].join(' '))) return [];
     if (!Number.isFinite(d.price) || d.price < 0 ||
-      /\b(?:out of stock|sold out|0\s+(?:available|in stock))\b/i.test(d.stockNote ?? '')) return [];
+      !isLocalStockAvailable(d.stockNote)) return [];
 
     // The shop's primary photo is the canonical local asset.
     if (!d.image?.startsWith('/assets/') || !existsSync(`public${d.image}`)) return [];
@@ -47,6 +49,7 @@ export async function GET() {
       price: d.price,
       category: d.category,
       condition: plain(d.condition),
+      facebook: marketplaceStatus(d, listed),
       description: [...new Set(description), pickup].join('\n\n'),
       images: [image.href],
     }];

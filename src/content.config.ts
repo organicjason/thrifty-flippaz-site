@@ -44,6 +44,8 @@ const productFields = {
   listingUrl: z.string().optional(),
   ebayUrl: z.string().optional(),
   marketplaceUrl: z.string().optional(),
+  // Record only after the seller checks Marketplace and confirms this item has no listing.
+  marketplaceNotPostedOn: z.string().date().optional(),
   shipping: z.number().optional(),
   stockNote: z.string().optional(),
   bestOffer: z.boolean().optional(),

@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Thrifty Flippaz Local Crosslister
 // @namespace    https://thriftyflippaz.com/
-// @version      1.0.0
+// @version      1.1.0
 // @match        https://*.craigslist.org/*
 // @match        https://facebook.com/*
 // @match        https://*.facebook.com/*
@@ -19,6 +19,14 @@
   const limit = 8;
   const minimumGap = 3 * 60 * 1000;
   const countKey = 'tf-crosslister-marketplace';
+  const postedKey = 'tf-crosslister-posted';
+  const selectionKey = 'tf-crosslister-last-marketplace-item';
+  const statuses = {
+    not_posted: 'Not on Facebook',
+    unknown: 'Needs review',
+    posted: 'Already posted',
+    all: 'All inventory',
+  };
   const draftKey = 'tf-crosslister-craigslist-photos';
   const dateFormat = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles' });
   const normalize = (value) => value.trim().toLowerCase().replace(/\s+/g, ' ');
@@ -162,6 +170,9 @@
       select { flex: 1; width: 0; background: #FFF6E0; }
       button { flex: none; background: #FFC72C; cursor: pointer; }
       button:disabled { opacity: .65; cursor: default; }
+      .filters { display: flex; gap: 8px; align-items: center; margin-bottom: 5px; }
+      .filters select { width: auto; }
+      .item-status { margin-top: 5px; color: #FFC72C; overflow-wrap: anywhere; }
       footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 5px; }
       p { margin: 0; flex: 1 1 150px; }
       .photos { display: flex; gap: 8px; overflow: auto; margin-top: 8px; }
@@ -169,23 +180,125 @@
     </style>
     <section aria-label="Thrifty Flippaz crosslister">
       <header><strong>Thrifty Flippaz</strong><span id="count" hidden></span></header>
+      <label class="filters" for="tf-queue">Facebook queue
+        <select id="tf-queue">
+          <option value="not_posted">Not on Facebook</option>
+          <option value="unknown">Needs review</option>
+          <option value="posted">Already posted</option>
+          <option value="all">All inventory</option>
+        </select>
+      </label>
       <div class="controls">
         <select aria-label="Inventory item"><option value="">Loading inventory…</option></select>
         <button id="fill" type="button" disabled>Fill Listing</button>
       </div>
-      <footer><p role="status" aria-live="polite"></p><button id="save" type="button" hidden>Save Photos</button></footer>
+      <p class="item-status" hidden></p>
+      <footer>
+        <p role="status" aria-live="polite"></p>
+        <button id="save" type="button" hidden>Save Photos</button>
+        <button id="mark" type="button" hidden>Mark as posted</button>
+        <button id="undo" type="button" hidden>Undo local mark</button>
+      </footer>
       <div class="photos" hidden></div>
     </section>`;
-  const select = shadow.querySelector('select');
+  const select = shadow.querySelector('[aria-label="Inventory item"]');
+  const filter = shadow.querySelector('#tf-queue');
+  const itemStatus = shadow.querySelector('.item-status');
+  const mark = shadow.querySelector('#mark');
+  const undo = shadow.querySelector('#undo');
   const fill = shadow.querySelector('#fill');
   const save = shadow.querySelector('#save');
-  const status = shadow.querySelector('p');
+  const status = shadow.querySelector('[role=status]');
   const count = shadow.querySelector('#count');
   const gallery = shadow.querySelector('.photos');
   const inventory = new Map();
   let savedFiles = [];
   let loading = false;
+  let loaded = false;
+  let localMarks = {};
+  let storageAvailable = true;
   let busy = false;
+
+  function readMarks() {
+    if (!facebook) return;
+    try {
+      const marks = JSON.parse(localStorage.getItem(postedKey) || '{}');
+      if (!marks || typeof marks !== 'object' || Array.isArray(marks)) throw new Error('Invalid marks');
+      localMarks = marks;
+      storageAvailable = true;
+    } catch {
+      storageAvailable = false;
+    }
+  }
+
+  function localMark(slug) {
+    return Object.prototype.hasOwnProperty.call(localMarks, slug) ? localMarks[slug] : null;
+  }
+
+  function effectiveStatus(item) {
+    if (localMark(item.slug) || item.facebook?.status === 'posted') return 'posted';
+    if (item.facebook?.status === 'not_posted' && item.facebook.evidence?.length) return 'not_posted';
+    return 'unknown';
+  }
+
+  function canFill(item) {
+    return item && (!facebook || (storageAvailable && /^\/marketplace\/create(?:\/|$)/.test(location.pathname)
+      && effectiveStatus(item) !== 'posted'));
+  }
+
+  function refreshControls() {
+    const item = inventory.get(select.value);
+    const statusLabel = item && effectiveStatus(item);
+    fill.disabled = busy || !canFill(item);
+    fill.hidden = facebook && !/^\/marketplace\/create(?:\/|$)/.test(location.pathname);
+    mark.hidden = !facebook || !storageAvailable || !item || statusLabel === 'posted';
+    undo.hidden = !facebook || !storageAvailable || !item || !localMark(item.slug);
+    mark.disabled = undo.disabled = busy;
+    itemStatus.hidden = !item || filter.value === 'not_posted';
+    itemStatus.textContent = item ? statuses[statusLabel] + (localMark(item.slug) ? ' · marked on this device' : '') : '';
+  }
+
+  function renderQueue(preferred = select.value) {
+    const options = [];
+    for (const item of inventory.values()) {
+      const itemState = effectiveStatus(item);
+      if (filter.value !== 'all' && filter.value !== itemState) continue;
+      const label = filter.value === 'not_posted' ? '' : `${statuses[itemState]} · `;
+      options.push(new Option(`${label}$${item.price} · ${item.title}`, item.slug));
+    }
+    select.replaceChildren(new Option(options.length ? 'Choose an item' : 'No items in this queue', ''), ...options);
+    select.value = options.some((option) => option.value === preferred) ? preferred : '';
+    refreshControls();
+    if (!storageAvailable) status.textContent = 'Safari storage is unavailable. Marketplace fills are paused.';
+    else if (!options.length && filter.value === 'not_posted') status.textContent = 'No confirmed items. Check Needs review.';
+    else status.textContent = '';
+  }
+
+  function updateLocalMark(remove) {
+    const item = inventory.get(select.value);
+    if (!facebook || !item || busy) return;
+    readMarks();
+    if (!storageAvailable || (remove ? !localMark(item.slug) : effectiveStatus(item) === 'posted')) return;
+    const question = remove
+      ? `Remove the local posted mark for “${item.title}”?`
+      : `Confirm you already published “${item.title}” on Facebook Marketplace. Save a posted mark on this device?`;
+    if (!window.confirm(question)) return;
+    try {
+      const next = { ...localMarks };
+      if (remove) delete next[item.slug];
+      else next[item.slug] = new Date().toISOString();
+      localStorage.setItem(postedKey, JSON.stringify(next));
+      localMarks = next;
+      resetPhotos();
+      renderQueue();
+      status.textContent = remove ? 'Local mark removed.' : 'Marked as posted on this device. Undo from Already posted.';
+    } catch {
+      status.textContent = 'Safari could not save the change.';
+    }
+  }
+
+  mark.addEventListener('click', () => updateLocalMark(false));
+  undo.addEventListener('click', () => updateLocalMark(true));
 
   function refreshCount() {
     if (!facebook) return;
@@ -241,7 +354,15 @@
   async function fillListing({ photosOnly = false } = {}) {
     const item = inventory.get(select.value);
     if (!item || busy) return;
-    busy = fill.disabled = select.disabled = true;
+    readMarks();
+    if (!canFill(item)) {
+      renderQueue();
+      return;
+    }
+    if (facebook && effectiveStatus(item) === 'unknown' &&
+      !window.confirm(`Have you checked Facebook Marketplace and confirmed “${item.title}” is not already listed?`)) return;
+    busy = fill.disabled = select.disabled = filter.disabled = true;
+    refreshControls();
     resetPhotos();
     try {
       const title = facebook ? field(['title'], 'input[name="title"]')
@@ -307,38 +428,59 @@
       status.textContent = 'Could not finish the fill. Check the form before retrying.';
     } finally {
       busy = false;
-      select.disabled = false;
-      fill.disabled = !inventory.has(select.value);
+      select.disabled = filter.disabled = false;
+      refreshControls();
     }
   }
 
   fill.addEventListener('click', () => fillListing());
   select.addEventListener('change', () => {
     resetPhotos();
-    fill.disabled = !inventory.has(select.value);
+    if (facebook) {
+      try { sessionStorage.setItem(selectionKey, select.value); } catch { /* Select again after navigation. */ }
+    }
+    refreshControls();
     status.textContent = '';
+  });
+  filter.addEventListener('change', () => {
+    resetPhotos();
+    renderQueue();
   });
   window.addEventListener('storage', (event) => {
     if (event.key === countKey) refreshCount();
+    if (facebook && (event.key === postedKey || event.key === null) && loaded) {
+      readMarks();
+      if (!busy) {
+        resetPhotos();
+        renderQueue();
+      }
+    }
   });
 
   async function loadInventory() {
-    if (loading || inventory.size) return;
+    if (loading || loaded) return;
     loading = true;
     try {
       const items = JSON.parse(await request(`${site}/ops/local-feed.json`, 'text'));
-      select.replaceChildren(new Option('Choose an item', ''));
       for (const item of items) {
         if (!item.slug || !item.title || !Number.isFinite(item.price) ||
           !item.images?.length || !item.images.every((url) => url.startsWith(`${site}/assets/`))) continue;
         inventory.set(item.slug, item);
-        select.add(new Option(`$${item.price} · ${item.title}`, item.slug));
       }
-      if (!inventory.size) status.textContent = 'No available inventory.';
+      loaded = true;
+      readMarks();
       const pending = !facebook && photoInput() && craigslistPhotoStep();
       if (pending && inventory.has(pending)) {
-        select.value = pending;
+        filter.value = effectiveStatus(inventory.get(pending));
+        renderQueue(pending);
         await fillListing({ photosOnly: true });
+      } else {
+        let previous = '';
+        if (facebook && !/^\/marketplace\/create(?:\/|$)/.test(location.pathname)) {
+          try { previous = sessionStorage.getItem(selectionKey) || ''; } catch { /* Optional context. */ }
+          if (inventory.has(previous)) filter.value = effectiveStatus(inventory.get(previous));
+        }
+        renderQueue(previous);
       }
     } catch {
       select.replaceChildren(new Option('Inventory unavailable', ''));
@@ -348,12 +490,16 @@
     }
   }
 
-  // Marketplace navigates inside the same document. Only show the tool on creation routes.
+  // Keep the mark action available after Marketplace returns to its selling or item page.
+  let lastPath = '';
   function updateRoute() {
-    const active = facebook ? /^\/marketplace\/create(?:\/|$)/.test(location.pathname)
+    if (lastPath === location.pathname && host.isConnected) return;
+    lastPath = location.pathname;
+    const active = facebook ? /^\/marketplace\/(?:create|you|item)(?:\/|$)/.test(location.pathname)
       : location.hostname === 'post.craigslist.org' || /\/posting(?:\/|$)/.test(location.pathname);
     if (!active || host.isConnected) {
       if (!active) host.remove();
+      else refreshControls();
       return;
     }
     document.body.append(host);

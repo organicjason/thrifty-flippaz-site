@@ -14,12 +14,14 @@ script — don't redo it by hand. If it's not here yet, the task isn't finished 
 
 States: **LIVE** runs on its own · **SCRIPT** works, run on demand · **PARTIAL** · **TODO**
 
+The crosslister treats `data/marketplace/already-listed.txt` and product `marketplaceUrl` fields as evidence of Marketplace posting. Add a product's `marketplaceNotPostedOn: "YYYY-MM-DD"` only after Jay confirms there is no Marketplace listing. Posted evidence takes precedence. Instagram and Facebook Page post IDs, spreadsheet rows, photo manifests, and missing entries are insufficient to classify a Marketplace listing. Local marks stay in the browser's Facebook origin and can be undone there. Run the targeted checks with the built site, Playwright, and Chromium using `node --experimental-strip-types scripts/crosslister-check.mjs`.
+
 ## Registry
 
 | Workflow | Trigger | How it runs | Where | Pacing | State | Left to do |
 |---|---|---|---|---|---|---|
 | **DeepSeek worker (tf-deepseek)** | issue labelled `deepseek`, or `/deepseek …` comment | `deepseek-agent.yml` → Aider + DeepSeek (`DEEPSEEKAPI2`) → branch `deepseek/issue-N` → build → PR | GitHub | 1 task per issue | LIVE | Claude writes the ticket and reviews the PR; no browser tasks |
-| iPhone local crosslister | every site build; Fill Listing tap in Safari | `src/pages/ops/local-feed.json.ts` renders the canonical shop inventory to `/ops/local-feed.json`; `public/ops/tf-crosslister.user.js` fills Craigslist and Facebook Marketplace drafts | Cloudflare Pages + iOS Userscripts | Marketplace max 8 fills per Pacific day, at least 3 minutes apart per Safari origin | SCRIPT | Install at `/ops/install-crosslister/`; review the fields and photos, choose any remaining options and publish manually |
+| iPhone local crosslister | every site build; Fill Listing tap in Safari | `src/pages/ops/local-feed.json.ts` renders the canonical shop inventory to `/ops/local-feed.json`; `public/ops/tf-crosslister.user.js` fills Craigslist and Facebook Marketplace drafts | Cloudflare Pages + iOS Userscripts | Marketplace max 8 fills per Pacific day, at least 3 minutes apart per Safari origin | SCRIPT | Install at `/ops/install-crosslister/`; update the installed script to v1.1; publish manually, then confirm and mark locally |
 | Publish site changes | merge to `production/cloudflare` | `cloudflare-pages.yml` | GitHub | — | LIVE | — |
 | Sync main after deploy | every successful production deploy | `sync-main.yml` (workflow_run): merge commit so main's files equal production; never force-push. The deploy itself verifies hosting-revision.txt on www + apex, so agents don't wait on deploys | GitHub | — | LIVE (2026-12-03) | — |
 | PR safety check | every PR | `pr-check.yml` ("Site check"): build, key pages, banned "one only/one-off/one of each" phrasing, `site_health.py --dist dist --all` (broken internal links/images incl. every `srcset` candidate since 2026-12-04, missing titles/descriptions; since 2026-12-06 also lists, without failing, guides whose `shop:` words match nothing for sale) | GitHub | — | LIVE | — |
