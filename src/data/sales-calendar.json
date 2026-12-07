@@ -1,76 +1,61 @@
 {
   "_how": "Refresh Mondays and Thursdays (issue #15). Edit only this file: set from/to (14 days), list sales with real sources. The page builds the day grid, dots and counts, and hides sales whose last day has passed. Never invent addresses or times; use \"Hours in the listing\" when unverified.",
-  "from": "2026-12-03",
-  "to": "2026-12-17",
-  "updated": "2026-12-04",
+  "from": "2026-12-07",
+  "to": "2026-12-21",
+  "updated": "2026-12-07",
   "note": "",
   "sales": [
     {
-      "id": "silverleaf-san-jose",
-      "title": "San Jose Estate Sale",
-      "type": "estate",
+      "id": "aptos-gardening-supplies-sale",
+      "title": "Aptos Gardening Supplies Garage Sale",
+      "type": "yard",
       "status": "confirmed",
       "days": [
-        "2026-12-03",
-        "2026-12-04",
-        "2026-12-05"
+        "2026-12-07",
+        "2026-12-11",
+        "2026-12-12"
       ],
-      "when": "Thu–Sat, December 3–5 · Thu–Fri 9 AM–3 PM, Sat 7:30 AM–noon",
-      "where": "San Jose (95128) · Address in the organizer listing (released Thursday, December 3 at 6 AM).",
-      "organizer": "SilverLeaf Estate Liquidating",
+      "when": "Mon Dec 7, Fri Dec 11, Sat Dec 12 · Hours in the listing",
+      "where": "Aptos · Saint Andrews Dr near St Andrews Way (cross streets in the listing)",
+      "blurb": "Plastic pots, compost bins, watering cans, microgreen trays and grow tents, $5–$50.",
       "source": {
-        "label": "EstateSales.net",
-        "url": "https://frontdoor.estatesales.net/CA/San-Jose/95128/5176122"
+        "label": "Craigslist",
+        "url": "https://www.craigslist.org/view/d/aptos-gardening-supplies/4KRM4zuh17EAkNvuDQ9qLH"
       }
     },
     {
-      "id": "la-selva-beach",
-      "title": "La Selva Beach Estate Sale",
-      "type": "estate",
+      "id": "aptos-sewing-supplies-sale",
+      "title": "Aptos Sewing Supplies Sale",
+      "type": "yard",
       "status": "confirmed",
       "days": [
-        "2026-12-04",
-        "2026-12-05"
+        "2026-12-07",
+        "2026-12-18"
       ],
-      "when": "Friday and Saturday, December 4–5 · 8 AM–2 PM both days",
-      "where": "La Selva Beach · The organizer's release time (Thursday, December 3 at 6 PM) has passed; check the organizer listing for the address.",
-      "organizer": "Perfectly Placed Estate Sales",
-      "blurb": "A lifetime of art, books, travel, and collecting — antique furniture, mid-century glassware, vintage toys.",
+      "when": "Mon Dec 7 and Fri Dec 18 · Hours in the listing",
+      "where": "Aptos · Saint Andrews Dr near St Andrews Way (cross streets in the listing)",
+      "blurb": "Industrial blind-stitch machine with table, mannequin, skirt hangers, ironing board, free work table.",
       "source": {
-        "label": "EstateSales.org",
-        "url": "https://estatesales.org/estate-sales/ca/watsonville/95076/la-selva-beach-estate-sale-2473926"
+        "label": "Craigslist",
+        "url": "https://www.craigslist.org/view/d/aptos-sewing-supplies-sale/pYLecDtJfYcvBBfN2P39f8"
       }
     },
     {
-      "id": "love-animals-santa-cruz",
-      "title": "Love Animals Benefit Shop Flea Market & Yard Sale",
+      "id": "campbell-moving-sale-dec7",
+      "title": "Campbell Moving Sale: Sofa Bed, Mattress, Dining Table",
       "type": "yard",
-      "status": "unconfirmed",
+      "status": "confirmed",
       "days": [
-        "2026-12-05"
+        "2026-12-07",
+        "2026-12-08",
+        "2026-12-09"
       ],
-      "when": "Saturday, December 5 · 10 AM–5 PM",
-      "where": "21521 E Cliff Dr, Santa Cruz · Yard sale out front; the flea market in the side lot runs if the weather allows.",
-      "organizer": "Love Animals Benefit Shop",
-      "blurb": "Monthly fundraiser for the shop: dishes, ornaments and holiday gifts.",
+      "when": "Mon–Wed, December 7–9 · Hours in the listing",
+      "where": "Campbell · Campbell Ave near Winchester Blvd (cross streets in the listing)",
+      "blurb": "Sofa bed recliner, queen mattress and frame, dining table with chairs, household items; must go by 12/13.",
       "source": {
-        "label": "Yard Sale Treasure Map",
-        "url": "https://yardsaletreasuremap.com/US/California/Santa-Cruz/21521-E-Cliff-Dr/39010825/userlisting.html"
-      }
-    },
-    {
-      "id": "moving-sale-san-jose-dec5",
-      "title": "San Jose Moving Sale",
-      "type": "yard",
-      "status": "unconfirmed",
-      "days": [
-        "2026-12-05"
-      ],
-      "when": "Saturday, December 5 · 9 AM–2 PM",
-      "where": "San Jose · Address in the listing.",
-      "source": {
-        "label": "Yard Sale Treasure Map",
-        "url": "https://yardsaletreasuremap.com/US/California/San-Jose/1651-Santa-Lucia-Dr/39009855/userlisting.html"
+        "label": "Craigslist",
+        "url": "https://www.craigslist.org/view/d/campbell-sofa-bed-mattressframe-dinning/6tDqx4LoTsPtdr8TTDgcmi"
       }
     },
     {
@@ -89,6 +74,147 @@
       "source": {
         "label": "Pacific Liquidators",
         "url": "https://pacliq.com/upcoming-sales/"
+      }
+    },
+    {
+      "id": "hollister-estate-sale-dec11",
+      "title": "Hollister Estate Sale: '06 Mustang GT, Furniture, Tools",
+      "type": "estate",
+      "status": "confirmed",
+      "days": [
+        "2026-12-11",
+        "2026-12-12",
+        "2026-12-13"
+      ],
+      "when": "Fri–Sun, December 11–13 · 9 AM–3 PM",
+      "where": "Hollister (95023) · Address in the listing (released Thursday, December 10 at 9 AM)",
+      "organizer": "Estate Sales Bay Area",
+      "blurb": "2006 Mustang GT Premium, German porcelain, pewter, stoneware, furniture, clothing, housewares, tools, workout gear.",
+      "source": {
+        "label": "EstateSales.net",
+        "url": "https://www.estatesales.net/CA/Hollister/95023/5180805"
+      }
+    },
+    {
+      "id": "morgan-hill-vintage-in-the-barn",
+      "title": "Vintage in the Barn – Christmas Sip & Shop",
+      "type": "yard",
+      "status": "unconfirmed",
+      "days": [
+        "2026-12-11",
+        "2026-12-12"
+      ],
+      "when": "Fri Dec 11 · 4–7 PM; Sat Dec 12 · 10 AM–2 PM",
+      "where": "Morgan Hill (95037) · 13525 Sycamore Dr (Sycamore Valley Ranch)",
+      "blurb": "Vintage, antique and Christmas décor, collectibles and home furnishings in a barn; proceeds benefit AARF.",
+      "source": {
+        "label": "gsalr",
+        "url": "https://gsalr.com/vintage-in-the-barn-morgan-hill-ca-39010491.html"
+      }
+    },
+    {
+      "id": "san-jose-flea-market-dec",
+      "title": "San Jose Flea Market (Berryessa)",
+      "type": "yard",
+      "status": "confirmed",
+      "days": [
+        "2026-12-11",
+        "2026-12-12",
+        "2026-12-13",
+        "2026-12-18",
+        "2026-12-19",
+        "2026-12-20"
+      ],
+      "when": "Fri–Sun each weekend · Fri gates 6 AM (limited sellers), Sat–Sun gates 5 AM; closes at or before sunset",
+      "where": "San Jose (95133) · 1590 Berryessa Rd",
+      "organizer": "San Jose Flea Market",
+      "blurb": "Open year-round Friday through Sunday except a few holidays.",
+      "source": {
+        "label": "sjfm.com",
+        "url": "https://sjfm.com/generalinfo"
+      }
+    },
+    {
+      "id": "gilroy-japan-great-outdoors-estate",
+      "title": "From Japan to the Great Outdoors Estate Sale",
+      "type": "estate",
+      "status": "unconfirmed",
+      "days": [
+        "2026-12-12",
+        "2026-12-13"
+      ],
+      "when": "Sat–Sun, December 12–13 · 9 AM–4 PM",
+      "where": "Gilroy (95020) · Address in the listing (released December 12)",
+      "blurb": "30+ years of fishing and camping gear, Japanese memorabilia, collectibles, vintage clothing and furniture.",
+      "source": {
+        "label": "gsalr",
+        "url": "https://gsalr.com/from-japan-to-the-gilroy-ca-39013343.html"
+      }
+    },
+    {
+      "id": "morgan-hill-photo-gear-garage-sale",
+      "title": "Photography Gear & Photo Frame Garage Sale",
+      "type": "yard",
+      "status": "confirmed",
+      "days": [
+        "2026-12-12"
+      ],
+      "when": "Saturday, December 12 · 8 AM–noon",
+      "where": "Morgan Hill · 16910 Malaga Drive (at Seville Dr, near East Dunne)",
+      "blurb": "Tripods, light stands, a Nikon SB600 Speedlight and a large selection of picture frames.",
+      "source": {
+        "label": "Craigslist",
+        "url": "https://www.craigslist.org/view/d/morgan-hill-photography-gear-photo/fvZCu4xcnKMidYQBpggn1t"
+      }
+    },
+    {
+      "id": "seabright-garage-sale-dec12",
+      "title": "Seabright Garage Sale: Clothes, Telescope, Tandem Bike",
+      "type": "yard",
+      "status": "confirmed",
+      "days": [
+        "2026-12-12"
+      ],
+      "when": "Saturday, December 12 · starts 9 AM (no early birds)",
+      "where": "Santa Cruz (Seabright) · Clinton near Seabright (cross streets in the listing)",
+      "blurb": "Clothes, books, DVDs, a Meade telescope, a Raleigh tandem bike with trailer, electronics, art cards and prints.",
+      "source": {
+        "label": "Craigslist",
+        "url": "https://www.craigslist.org/view/d/santa-cruz-garage-sale-seabright/9pfqT5RDW7Y73b8Ze4NcHn"
+      }
+    },
+    {
+      "id": "santa-cruz-antique-faire-dec13",
+      "title": "Santa Cruz Antique Faire",
+      "type": "yard",
+      "status": "confirmed",
+      "days": [
+        "2026-12-13"
+      ],
+      "when": "Sunday, December 13 · 9 AM–5 PM (weather permitting)",
+      "where": "Santa Cruz (95060) · Lincoln St between Pacific Ave & Cedar St (1100 Pacific Ave), downtown",
+      "organizer": "City of Santa Cruz Parks & Recreation",
+      "blurb": "Monthly antique and flea faire held the 2nd Sunday of every month downtown.",
+      "source": {
+        "label": "City of Santa Cruz",
+        "url": "https://www.santacruzca.gov/Government/City-Departments/Parks-Recreation/Santa-Cruz-Antique-Faire"
+      }
+    },
+    {
+      "id": "santa-clara-one-colony-dec16",
+      "title": "Huge Sale in One Colony",
+      "type": "estate",
+      "status": "confirmed",
+      "days": [
+        "2026-12-16"
+      ],
+      "when": "Wednesday, December 16 · 8 AM–3 PM",
+      "where": "Santa Clara (95056) · Address in the listing (released 5 AM sale day)",
+      "organizer": "Mike's Estate Sales",
+      "blurb": "Art, furniture, lamps, washer and dryer, refrigerator and collectibles.",
+      "source": {
+        "label": "EstateSales.net",
+        "url": "https://www.estatesales.net/CA/Santa-Clara/95056/5178264"
       }
     }
   ]
