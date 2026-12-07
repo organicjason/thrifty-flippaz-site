@@ -1,0 +1,198 @@
+{
+  "type": "identification",
+  "slug": "what-is-my-vintage-barbie-worth",
+  "title": "What is my vintage Barbie worth?",
+  "category": "Identification",
+  "order": 86,
+  "seoTitle": "What Is My Vintage Barbie Worth? Marks, Feet, Hair, Extras",
+  "seoDescription": "Identify a vintage Barbie from the body mark, feet, legs, face and hair, spot the 1994 #1 reproduction, then price it from sold dolls with the same extras.",
+  "answer": "A vintage Barbie is worth what recent sales of the same doll, in the same condition and with the same extras, bring. Early 1959–1962 dolls with original hair, face paint, swimsuit and box sell best. The date on the body is a patent or copyright date, not the year your doll was made.",
+  "intro": "Most Barbies in a closet box are from the 1970s on, and they carry dates that make them look older. Five checks, starting with the mark on the doll's body, tell you which doll you have and whether it's one collectors pay for.",
+  "itemWord": "doll",
+  "checks": [
+    {
+      "title": "Read the mark on the body",
+      "lead": "Look on the doll's right buttock. Mattel kept the same marks on bodies for years, so the mark narrows the doll down but the date in it is not a production date.",
+      "rows": [
+        {
+          "see": "\"Barbie ™ Pats. Pend. © MCMLVIII by Mattel Inc\"",
+          "means": "A Ponytail #1 to #4, 1959–1960. MCMLVIII is 1958 in Roman numerals, the copyright date, not the year made."
+        },
+        {
+          "see": "\"Barbie ® Pats. Pend. © MCMLVIII by Mattel Inc\"",
+          "means": "A Ponytail #5 or #6, 1961–1962."
+        },
+        {
+          "see": "A later date, such as 1966",
+          "means": "A patent date. Many much later dolls carry a 1966 date, so it doesn't make the doll from 1966."
+        },
+        {
+          "see": "\"© Mattel, Inc. 1958\" on the neck, sometimes with MALAYSIA",
+          "means": "The 1994 reproduction of the #1 Ponytail, made for Barbie's 35th anniversary."
+        }
+      ],
+      "note": "Marks on the back, inside the arms and inside the thighs were for assembly and don't date the doll."
+    },
+    {
+      "title": "Look under the feet",
+      "lead": "Turn the doll over and look at the soles. The first 1959 doll was made to stand on a black pronged stand.",
+      "rows": [
+        {
+          "see": "Holes in both feet and JAPAN under the right foot",
+          "means": "The #1 Ponytail, early 1959. Confirm with check 3."
+        },
+        {
+          "see": "Holes in both feet, no JAPAN mark",
+          "means": "The 1994 reproduction."
+        },
+        {
+          "see": "No holes, JAPAN under the foot",
+          "means": "A Ponytail #2 or later 1959–1962 doll: the #2 doll has no foot holes."
+        }
+      ]
+    },
+    {
+      "title": "Look at the legs",
+      "lead": "The #1 Ponytail and the 1994 reproduction both have foot holes. The legs tell them apart.",
+      "rows": [
+        {
+          "see": "Metal (copper) tubes inside the legs",
+          "means": "The #1 Ponytail. The #2 doll and the reproduction have none."
+        },
+        {
+          "see": "A mould line down the front and back of each leg",
+          "means": "The 1994 reproduction."
+        },
+        {
+          "see": "No tubes and no front-and-back mould lines",
+          "means": "A #2 or later doll; checks 1 and 4 narrow it down."
+        }
+      ]
+    },
+    {
+      "title": "Look at the face and hair",
+      "lead": "The eyes, eyebrows and hairstyle changed almost every year from 1959 to 1962.",
+      "rows": [
+        {
+          "see": "Pointy eyebrows like lightning bolts, side-glancing eyes with white irises",
+          "means": "A 1959 Ponytail, #1 or #2."
+        },
+        {
+          "see": "Blue irises and a softer curve to the eyebrows",
+          "means": "A Ponytail #3 (1960) or later."
+        },
+        {
+          "see": "A red (titian) ponytail",
+          "means": "1961 or later: the #5 doll was the first year of titian hair."
+        },
+        {
+          "see": "A short bubble-cut hairstyle",
+          "means": "1961 or later. Brownette bubble cuts were sold only at Sears and are rarer."
+        },
+        {
+          "see": "Hard curly bangs on a ponytail",
+          "means": "The #6 Ponytail, 1962."
+        },
+        {
+          "see": "Soft, shiny polyester hair on a #1-style doll",
+          "means": "The 1994 reproduction (the original has saran hair)."
+        }
+      ]
+    },
+    {
+      "title": "Check condition and what came with it",
+      "lead": "Two dolls of the same year can sell far apart. Look at the hair, face, ears and vinyl, then gather every small piece.",
+      "rows": [
+        {
+          "see": "Original hair, uncut, unrestyled, not frizzy",
+          "means": "Adds value. Early ponytails with their original set are prized."
+        },
+        {
+          "see": "Lips, brows and eyes all intact",
+          "means": "Original face paint adds value; worn or touched-up paint subtracts."
+        },
+        {
+          "see": "Green staining around the ears",
+          "means": "Green ear, caused by the earrings on early dolls. It lowers the value."
+        },
+        {
+          "see": "Sticky, split, chewed or faded vinyl",
+          "means": "Lowers the value. Firm, clean vinyl is what buyers want."
+        },
+        {
+          "see": "Original swimsuit, shoes, earrings, stand and box",
+          "means": "Each adds value, and a doll in its original box is worth far more than the same doll loose. A swimsuit with clear plastic straps or a clear stand belongs to the 1994 reproduction."
+        },
+        {
+          "see": "Early Mattel outfits with \"Barbie\" tags sewn in",
+          "means": "Sell to collectors on their own when complete with all accessories, sometimes for more than the doll."
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "title": "A #1 Ponytail, 1959",
+      "shows": "the ™ mark, holes in both feet, JAPAN under the right foot, metal tubes in the legs, pointy eyebrows and white irises.",
+      "do": "don't wash, cut or restyle the hair, and keep every small piece. Take the photos below and get it checked before you price it: this is the doll collectors pay most for."
+    },
+    {
+      "title": "A 1959–1962 Ponytail or bubble cut",
+      "shows": "the MCMLVIII mark, no foot holes, and a face and hairstyle from check 4.",
+      "do": "sell it as a vintage Barbie. Search eBay **sold** listings for that exact doll (for example \"vintage bubble cut Barbie brunette\") and compare only dolls in the same condition with the same extras: box, stand, outfit."
+    },
+    {
+      "title": "The 1994 #1 reproduction",
+      "shows": "foot holes but no tubes and no JAPAN mark, a neck mark reading \"© Mattel, Inc. 1958\", mould lines on the legs, shiny hair, clear swimsuit straps.",
+      "do": "sell it as the 35th anniversary reproduction, never as a 1959 doll, and price it from sold reproductions."
+    },
+    {
+      "title": "A later doll, 1970s to 1990s",
+      "shows": "a later mark or date, no early features, or a boxed collector edition.",
+      "do": "these were made in large numbers and most sell for modest amounts unless sealed and in demand. Don't open a sealed box; price from sold listings of the same doll."
+    },
+    {
+      "title": "Can't tell yet",
+      "shows": "marks, feet and face that point to different dolls.",
+      "do": "take the photos below and get a second opinion before you sell."
+    }
+  ],
+  "photosToTake": [
+    "The face, close up and in focus.",
+    "The hair, from the front and back.",
+    "The mark on the body, and the back of the neck.",
+    "The soles of both feet.",
+    "The legs, front and back.",
+    "Every clothing tag, shoe, earring and stand.",
+    "Any damage, including green ears and sticky or split vinyl."
+  ],
+  "faqs": [
+    {
+      "q": "My doll says 1966 on it. Is it from 1966?",
+      "a": "Not necessarily. Mattel kept the same marks on bodies for years, and many much later dolls carry a 1966 date. Use the feet, legs, face and hair to date it."
+    },
+    {
+      "q": "Are the old outfits worth anything without the doll?",
+      "a": "Yes. Complete early Mattel fashions with all their accessories and \"Barbie\" tags sewn in sell to collectors on their own, sometimes for more than the doll. Keep each outfit's pieces together."
+    },
+    {
+      "q": "Should I wash or fix the hair before selling?",
+      "a": "No. Don't wash, cut or restyle it, and don't take a doll out of a sealed box. Original hair and face paint are what collectors pay for, as found."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Doll Reference: 1959–1962 Barbie Ponytail and Bubble-cut dolls identified",
+      "url": "https://www.dollreference.com/barbie-vintage-dolls-identified-1959-62/"
+    },
+    {
+      "title": "Fashion Doll Guide: 35th anniversary vintage Barbie reproduction",
+      "url": "https://fashion-doll-guide.com/35th-Anniversary-Vintage-Barbie-Reproduction.html"
+    }
+  ],
+  "related": [
+    "are-my-old-dolls-worth-anything",
+    "how-to-sell-an-inherited-toy-collection",
+    "what-collectibles-are-worth-money"
+  ]
+}

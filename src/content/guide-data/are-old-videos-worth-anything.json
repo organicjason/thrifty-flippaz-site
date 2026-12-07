@@ -1,0 +1,179 @@
+{
+  "type": "identification",
+  "slug": "are-old-videos-worth-anything",
+  "title": "Are old videos worth anything?",
+  "category": "Identification",
+  "order": 108,
+  "seoTitle": "Are Old VHS Tapes Worth Anything? 5 Checks",
+  "seoDescription": "Most old VHS tapes sell for little. Five checks find the exceptions: sealed, early big-box releases, horror and cult titles, condition. Then what to do.",
+  "answer": "Most old VHS tapes are worth very little because studios sold them in huge numbers. The exceptions are factory-sealed tapes, early releases in big boxes or hard cases, and horror, cult or promo tapes from small labels. Value is what a tape sold for, not what sellers ask.",
+  "intro": "Viral lists of \"rare\" Disney tapes worth thousands were rated mostly false by Snopes: some sellers ask huge prices, but the sold prices were small. Age alone doesn't make a tape valuable.",
+  "itemWord": "tape",
+  "checks": [
+    {
+      "title": "Is it a store-bought tape or a home recording?",
+      "lead": "Look at the label and the cassette size before anything else.",
+      "rows": [
+        {
+          "see": "Printed studio label and box",
+          "means": "A commercial release. Go on to Check 2."
+        },
+        {
+          "see": "Handwritten label, or a VHS-C, Hi8 or MiniDV cassette",
+          "means": "A family or camcorder recording. Almost never has resale value, but can be priceless to you. Footage of local events or places can interest local historical groups."
+        }
+      ]
+    },
+    {
+      "title": "Is it still sealed?",
+      "lead": "Check whether the tape is still in its factory shrink wrap. This changes the price more than anything else.",
+      "rows": [
+        {
+          "see": "Factory shrink wrap, unopened",
+          "means": "What collectors want. Unopened tapes sell for far more than used ones, and the best are sometimes professionally graded."
+        },
+        {
+          "see": "Sealed with a studio watermark in the wrap",
+          "means": "Among the tapes collectors pay the most for."
+        },
+        {
+          "see": "Opened and played",
+          "means": "Most opened tapes sell for little. Only Checks 3 and 4 can lift it."
+        }
+      ]
+    },
+    {
+      "title": "Look at when and how it was released",
+      "lead": "Look at the box style and the release date on the back of the box or the tape label.",
+      "rows": [
+        {
+          "see": "Released between 1977 and 1990",
+          "means": "The early home-video years, the most sellable era."
+        },
+        {
+          "see": "Oversized big box or hard case from the first years of home video",
+          "means": "Early release that collectors want. Big-box editions sell for far more than the same title in a standard sleeve."
+        },
+        {
+          "see": "Promotional or screener tape made for video stores or press",
+          "means": "Not sold to the public, so collectors look for them."
+        },
+        {
+          "see": "Disney animated classic, including \"Black Diamond\" editions",
+          "means": "Released in huge numbers and kept by many families. Sold prices are small whatever the viral lists say."
+        }
+      ]
+    },
+    {
+      "title": "Look at what the title is",
+      "lead": "Read the title and the distributor's name on the spine and back of the box.",
+      "rows": [
+        {
+          "see": "Horror, cult or B-movie from a small distributor",
+          "means": "The main collector market, especially titles that never got a DVD or streaming release."
+        },
+        {
+          "see": "Music, wrestling or sports release",
+          "means": "Sells to a dedicated fan base."
+        },
+        {
+          "see": "Laserdisc or Betamax",
+          "means": "Separate niches with their own collectors; check sold listings for the format."
+        },
+        {
+          "see": "A popular, widely released studio title",
+          "means": "Common. A bulk lot at best unless it's sealed or an early hard-case release."
+        }
+      ]
+    },
+    {
+      "title": "Check the condition",
+      "lead": "Open the box, look at the sleeve, then look through the cassette window at the tape itself.",
+      "rows": [
+        {
+          "see": "White spots on the tape",
+          "means": "Mould. It lowers value and spreads, so keep that tape away from the others."
+        },
+        {
+          "see": "Rental-store stickers or a rental case",
+          "means": "Most buyers don't want them; some horror collectors do."
+        },
+        {
+          "see": "Worn or torn sleeve",
+          "means": "Lower value."
+        },
+        {
+          "see": "Missing original box, or a replacement case",
+          "means": "Lower value."
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "title": "A sealed tape, or a sealed early or niche release",
+      "shows": "factory shrink wrap, maybe a studio watermark, and an early release, big box, or a horror, cult or promo title.",
+      "do": "don't open it. Take the photos below and check **sold** listings for that exact title and release on eBay, then get it checked before you price it."
+    },
+    {
+      "title": "An opened collectible tape",
+      "shows": "an opened big-box, hard-case, horror, cult, promo or fan-niche tape in its original box, no mould.",
+      "do": "sell it on its own. Price it from **sold** listings for the same release in the same condition (opened, original box), not active ones."
+    },
+    {
+      "title": "A common opened tape",
+      "shows": "a widely released studio title, opened, including Disney classics.",
+      "do": "sell it in a bulk lot or donate it. Anything showing little sold value goes the same way."
+    },
+    {
+      "title": "A family or camcorder recording",
+      "shows": "a handwritten label, or a VHS-C, Hi8 or MiniDV cassette.",
+      "do": "don't sell or toss it: set it aside for digitising. Tapes degrade and players are getting harder to find."
+    },
+    {
+      "title": "Can't tell yet",
+      "shows": "an unfamiliar label or title, or a seal you can't judge.",
+      "do": "take the photos below and get a second opinion."
+    }
+  ],
+  "photosToTake": [
+    "All the spines together, readable.",
+    "The front and back of each box you set aside.",
+    "The shrink wrap close up, showing any watermark.",
+    "The tape label and the cassette window.",
+    "Any rental stickers or damage."
+  ],
+  "faqs": [
+    {
+      "q": "Why aren't my Disney tapes worth thousands?",
+      "a": "Because Disney sold them in very large numbers and many families kept them. Snopes rated the viral \"rare Disney VHS\" lists mostly false: sellers listed tapes at enormous prices, but the sold prices were small. Value is set by sales, not asking prices."
+    },
+    {
+      "q": "Is a tape worth more just because it's old?",
+      "a": "No. The tapes that sell for more are early, unusual or sealed, like an early hard-case release, not simply old. An opened copy of a popular title from the 1980s is still common."
+    },
+    {
+      "q": "Should I open a sealed tape to check it plays?",
+      "a": "No. Unopened tapes sell for far more than opened ones, and opening it can't be undone. Photograph it sealed and price it from sealed sold listings."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Snopes: Are these VHS tapes 'rare' and worth big money?",
+      "url": "https://www.snopes.com/fact-check/rare-vhs-tapes/"
+    },
+    {
+      "title": "Mental Floss: 10 VHS tapes that are worth money (2019)",
+      "url": "https://www.mentalfloss.com/technology/valuable-vhs-tapes"
+    },
+    {
+      "title": "Kiplinger: Your old VHS tapes could be worth thousands (2023, updated 2026)",
+      "url": "https://www.kiplinger.com/personal-finance/how-to-save-money/old-vhs-movies"
+    }
+  ],
+  "related": [
+    "how-to-find-out-what-a-vintage-item-is-worth",
+    "how-to-sell-an-inherited-toy-collection",
+    "is-my-item-worth-anything-send-a-photo-and-find-out"
+  ]
+}

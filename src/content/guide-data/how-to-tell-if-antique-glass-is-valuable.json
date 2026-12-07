@@ -1,0 +1,209 @@
+{
+  "type": "identification",
+  "slug": "how-to-tell-if-antique-glass-is-valuable",
+  "title": "How to tell if antique glass is valuable",
+  "category": "Identification",
+  "order": 54,
+  "seoTitle": "How to Tell if Antique Glass Is Valuable: 5 Checks",
+  "seoDescription": "Five checks for old glass: maker's mark, pontil mark, mould seams, colour and pattern with a UV light, and damage. Then what your piece is and what to do.",
+  "answer": "Look for a maker's mark or label, a pontil mark on the base of a hand-blown piece, and mould seams. Then name the colour and pattern and shine a UV light on it: uranium glass glows bright green. Chips, cracks and cloudy staining lower the value. Price from sold results for the same maker and pattern.",
+  "intro": "Old glass is identified from the outside in: the mark, the base, the seams, the colour and pattern, and finally the damage that decides what it's worth.",
+  "itemWord": "piece",
+  "checks": [
+    {
+      "title": "Look for a mark or label",
+      "lead": "Turn the piece over and look at the base first, then low on the sides. Marks are small, so tilt the piece against the light.",
+      "rows": [
+        {
+          "see": "A moulded, etched or acid-stamped maker's mark, or a paper label",
+          "means": "Names the maker. Search the mark together with the pattern: for example, Fenton marked most pieces with a stylized F and the company name, and Hazel-Atlas used an A under an H."
+        },
+        {
+          "see": "An artist's signature",
+          "means": "Search the name: a signed piece can be rare and is priced by that artist's sold results."
+        },
+        {
+          "see": "No mark at all",
+          "means": "Not a verdict on its own. Go on to the base, the seams and the pattern."
+        }
+      ]
+    },
+    {
+      "title": "Look at the base for a pontil mark",
+      "lead": "Hand-blown glass is held on a rod (the pontil) while it's worked, and the rod leaves a scar where it was broken off.",
+      "rows": [
+        {
+          "see": "A rough or polished circle in the middle of the base",
+          "means": "A pontil mark: the piece was blown and finished by hand. A few free-form pieces were held on a pontil only to finish a crimped rim or applied decoration, so read it with the seams in Check 3."
+        },
+        {
+          "see": "A smooth base with no scar",
+          "means": "Mould-blown or pressed, or the scar was ground away. Check 3 tells which."
+        },
+        {
+          "see": "Fine scratches and wear on the base",
+          "means": "Use over time. Supports age when the rest of the piece agrees."
+        }
+      ]
+    },
+    {
+      "title": "Find the seams and feel the pattern",
+      "lead": "Run a finger up the sides and over the pattern. Moulded glass shows where the mould parts met.",
+      "rows": [
+        {
+          "see": "Raised seam lines on the sides",
+          "means": "Pressed or mould-blown glass. Where the seams run and how far up they go helps tell how it was made."
+        },
+        {
+          "see": "A pattern with sharp, distinct edges",
+          "means": "Cut by hand or wheel."
+        },
+        {
+          "see": "A pattern with slightly rounded edges",
+          "means": "Pressed in a mould."
+        },
+        {
+          "see": "Tiny bubbles or small irregularities in the glass",
+          "means": "More common in antique glass. Supports age, doesn't prove it."
+        }
+      ]
+    },
+    {
+      "title": "Name the colour and pattern, then use a UV light",
+      "lead": "Collectors buy by pattern and colour. Identify the pattern first, then shine a UV flashlight on the piece in a dark room.",
+      "rows": [
+        {
+          "see": "A recognisable pattern, such as a Depression glass pattern",
+          "means": "Collectors buy it by pattern. Match it with a crayon rubbing, Replacements, Ltd. or sold listings for the same maker."
+        },
+        {
+          "see": "Cranberry, pink or red glass",
+          "means": "Coloured with gold oxide: the colours that sell highest, followed by cobalt blue."
+        },
+        {
+          "see": "A bright green glow under the UV light",
+          "means": "Uranium glass. It has its own collectors, and the glow is the proof."
+        },
+        {
+          "see": "Yellow-green glass sold as \"Vaseline\", custard or jadite that doesn't glow",
+          "means": "Not uranium glass. Those names are often given by look alone; only the UV glow confirms it."
+        }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/how-to-tell-if-antique-glass-is-valuable/r1-5D.webp",
+          "alt": "Uranium glass bowl glowing green under ultraviolet light",
+          "caption": "Uranium glass under a UV light: this Art Deco bowl glows bright green.",
+          "width": 1200,
+          "height": 675,
+          "credit": {
+            "name": "Raimond Spekking",
+            "url": "https://commons.wikimedia.org/wiki/File:Uranglas-Schale,_Art_Deco,_under_UV_light-1371.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "via": "Wikimedia Commons"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Check for damage",
+      "lead": "Damage sets the price more than anything else on a common piece. Work slowly in good light.",
+      "rows": [
+        {
+          "see": "A chip on the rim or base",
+          "means": "Lowers the value. Run a finger gently around every edge to find them."
+        },
+        {
+          "see": "A line that catches the light",
+          "means": "A crack. Lowers the value more than a chip."
+        },
+        {
+          "see": "Cloudy staining inside that won't wash out",
+          "means": "\"Sick glass\". It stays, and it lowers the value."
+        },
+        {
+          "see": "Clean, bright glass with no chips or cracks",
+          "means": "Full value for that maker and pattern."
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "title": "A collector piece",
+      "shows": "a maker's mark, signature or a known pattern, a sought-after colour, and no chips, cracks or staining.",
+      "do": "sell it individually to collectors. Price it from **sold** results for the same maker, pattern and colour in the same condition."
+    },
+    {
+      "title": "Uranium glass",
+      "shows": "a bright green glow under a UV light.",
+      "do": "list it as uranium glass with a photo of it glowing, priced from sold results for the same pattern and colour."
+    },
+    {
+      "title": "Everyday glass",
+      "shows": "no mark, a common pattern or plain shape, ordinary colour.",
+      "do": "sell it locally or in a lot with other glassware rather than piece by piece."
+    },
+    {
+      "title": "A damaged piece",
+      "shows": "a chip, a crack or cloudy staining that won't wash out.",
+      "do": "price it below sold results for undamaged pieces and state the damage. A damaged common piece belongs in a lot."
+    },
+    {
+      "title": "Can't tell yet",
+      "shows": "a mark you can't read or signs that point different ways.",
+      "do": "take the photos below and get a second opinion before you price it."
+    }
+  ],
+  "photosToTake": [
+    "The base, straight on.",
+    "Any mark, signature or label, close up.",
+    "The piece held up to the light.",
+    "The pattern side, in daylight.",
+    "The piece under a UV light in a dark room.",
+    "Any chip, crack or staining, close up."
+  ],
+  "faqs": [
+    {
+      "q": "My glass has no mark. Can it still be valuable?",
+      "a": "Yes. The pontil mark, the seams, the pattern and the colour identify a piece without a mark, and collectors buy many patterns by pattern and colour alone."
+    },
+    {
+      "q": "Is all Depression glass uranium glass?",
+      "a": "No. Depression glass is a general name for glassware made during the Great Depression, whatever it's made of. Only a piece that glows bright green under a UV light is uranium glass."
+    },
+    {
+      "q": "Can I clean out the cloudy staining?",
+      "a": "Wash it gently once. If the cloudiness stays, it's sick glass, and it won't come out with washing: sell it as it is, with the staining stated."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Wikipedia: Pontil mark",
+      "url": "https://en.wikipedia.org/wiki/Pontil_mark"
+    },
+    {
+      "title": "1stDibs: How can you tell if a vase is hand blown?",
+      "url": "https://www.1stdibs.com/answers/how-can-you-tell-if-a-vase-is-hand-blown"
+    },
+    {
+      "title": "Wikipedia: Uranium glass",
+      "url": "https://en.wikipedia.org/wiki/Uranium_glass"
+    },
+    {
+      "title": "LoveToKnow: How to identify antique glassware",
+      "url": "https://www.lovetoknow.com/home/antiques-collectibles/identify-antique-glassware"
+    },
+    {
+      "title": "Westland London: How to tell if glass is antique",
+      "url": "https://www.westlandlondon.com/articles/view,how-to-tell-if-glass-is-antique-our-guide-to-antique-glass_102.asp"
+    }
+  ],
+  "related": [
+    "how-to-tell-if-an-antique-is-valuable",
+    "how-to-identify-vintage-pyrex",
+    "where-to-sell-antique-lamps",
+    "where-to-sell-figurines-near-me"
+  ]
+}

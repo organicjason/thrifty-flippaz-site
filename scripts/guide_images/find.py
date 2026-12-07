@@ -63,8 +63,27 @@ def figures_in(body):
     return len(re.findall(r'class="tf-idfig"|!\[', body))
 
 
+def json_guides():
+    """Guides written as data (src/content/guide-data/*.json) as (path, meta, body). The body is
+    plain text in heading form ("## Check: title") so point-finding and anchors work as for Markdown."""
+    out = []
+    for p in sorted(glob.glob(os.path.join(ROOT, "src", "content", "guide-data", "*.json"))):
+        g = json.load(open(p, encoding="utf-8"))
+        parts = [g.get("intro", "")]
+        for ch in g.get("checks", []):
+            parts.append(f"## {ch['title']}\n\n{ch['lead']}\n\n" + "\n".join(f"**{r['see']}**: {r['means']}" for r in ch["rows"]))
+            parts += ['<figure class="tf-idfig">'] * len(ch.get("figures") or [])
+        out.append((p, {"title": g["title"], "slug": g["slug"], "category": g["category"]}, "\n\n".join(parts)))
+    return out
+
+
 def pick_guides(count, slug=None, done=()):
     rows = []
+    for p, meta, body in json_guides():
+        s = meta["slug"]
+        if (slug and s != slug) or (not slug and s in done):
+            continue
+        rows.append((figures_in(body), meta.get("category") != "Identification", s, p, meta, body))
     for p in sorted(glob.glob(os.path.join(GUIDES, "*.md"))):
         meta, body = read_guide(p)
         s = meta.get("slug") or os.path.splitext(os.path.basename(p))[0]

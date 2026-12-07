@@ -60,6 +60,9 @@ def apply_one(d):
     picks = json.load(open(os.path.join(d, "picks.json")))
     by_code = {c["code"]: c for p in cand["points"] for c in p["candidates"] if c.get("code")}
     path = os.path.join(ROOT, cand["guide"])
+    jpath = os.path.join(ROOT, "src", "content", "guide-data", slug + ".json")
+    if os.path.exists(jpath):  # guide moved to JSON (2026-12-07): add figure objects, the template draws them
+        return apply_json(d, rnd, slug, jpath, picks, by_code)
     raw = open(path, encoding="utf-8").read()
     fm_end = raw.index("\n---\n", 4) + 5
     fm, body = raw[:fm_end], raw[fm_end:]
@@ -87,6 +90,49 @@ def apply_one(d):
     open(path, "w", encoding="utf-8").write(fm + body)
     json.dump({"figures": n}, open(os.path.join(d, "applied.json"), "w"))
     print(f"{slug}: {n} photos in")
+    return n
+
+
+def apply_json(d, rnd, slug, jpath, picks, by_code):
+    """Put picks into a JSON guide: each photo goes into the check whose text holds its anchor,
+    only where that check has no photo yet (two photos in one check must be a tagged Older/Later
+    pair, which only a reviewer can decide). Photos with no free matching check are reported, not forced."""
+    g = json.load(open(jpath, encoding="utf-8"))
+    out_dir = os.path.join(ROOT, "public", "assets", "guide-photos", slug)
+    os.makedirs(out_dir, exist_ok=True)
+    n, skipped = 0, []
+    for f in picks.get("figures", []):
+        c = by_code.get(f["code"])
+        if not c:
+            print(f"  ! {slug}: no candidate {f['code']}")
+            continue
+        want = norm(f.get("anchor") or "")[:60]
+        text_of = lambda ch: norm(" ".join([ch["title"], ch["lead"], ch.get("note", "")] + [r["see"] + " " + r["means"] for r in ch["rows"]]))
+        hits = [ch for ch in g["checks"] if want and want in text_of(ch)]
+        free = [ch for ch in hits if not ch.get("figures")]
+        if not free:
+            skipped.append(f"{f['code']} (anchor {'matched a check that already has a photo' if hits else 'matched no check'})")
+            continue
+        im = fetch_image(c["image"]).convert("RGB")
+        im.thumbnail((1200, 1200))
+        name = f"{rnd}-{f['code']}"
+        im.save(os.path.join(out_dir, name + ".webp"), "WEBP", quality=82)
+        caption = f.get("caption", "")
+        if f.get("verdict") == "wrong":
+            caption = f"Not this: {f.get('why', '')} {caption}".strip()
+        free[0]["figures"] = [{
+            "src": f"/assets/guide-photos/{slug}/{name}.webp", "alt": f.get("alt", ""), "caption": caption,
+            "width": im.width, "height": im.height,
+            "credit": {"name": (c.get("creator") or c.get("title") or "Photo")[:120], "url": c.get("page") or c["image"],
+                       "license": c["license"], "licenseUrl": c.get("license_url") or c.get("page") or c["image"],
+                       "via": c.get("source", "")[:60] or "the source"},
+        }]
+        n += 1
+    with open(jpath, "w", encoding="utf-8") as fh:
+        json.dump(g, fh, indent=2, ensure_ascii=False)
+        fh.write("\n")
+    json.dump({"figures": n, "skipped": skipped}, open(os.path.join(d, "applied.json"), "w"))
+    print(f"{slug}: {n} photos in" + (f"; not placed: {', '.join(skipped)}" if skipped else ""))
     return n
 
 

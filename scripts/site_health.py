@@ -237,6 +237,14 @@ def main():
             page = os.path.join(a.dist, "guides", fn[:-3], "index.html")
             if os.path.exists(page) and 'aria-label="From the shop"' not in open(page, encoding="utf-8").read():
                 problems["note: guide shop box empty"].append(f"/guides/{fn[:-3]}/ shop words {m.group(1).strip()} match nothing for sale")
+        jdir = os.path.join(root, "src", "content", "guide-data")
+        for fn in sorted(os.listdir(jdir)) if os.path.isdir(jdir) else []:
+            if not fn.endswith(".json"):
+                continue
+            words = json.load(open(os.path.join(jdir, fn), encoding="utf-8")).get("shop")
+            page = os.path.join(a.dist, "guides", fn[:-5], "index.html")
+            if words and os.path.exists(page) and 'aria-label="From the shop"' not in open(page, encoding="utf-8").read():
+                problems["note: guide shop box empty"].append(f"/guides/{fn[:-5]}/ shop words {json.dumps(words)} match nothing for sale")
 
     radio_n = 0
     if a.live:
