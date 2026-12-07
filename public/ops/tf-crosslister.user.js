@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Thrifty Flippaz Local Crosslister
 // @namespace    https://thriftyflippaz.com/
-// @version      2.1.3
+// @version      2.1.4
 // @match        https://craigslist.org/*
 // @match        https://*.craigslist.org/*
 // @include      *://craigslist.org/*
@@ -21,6 +21,8 @@
 // @grant        GM.deleteValue
 // @grant        GM.listValues
 // @connect      i.ebayimg.com
+// @connect      thriftyflippaz.com
+// @connect      www.thriftyflippaz.com
 // @noframes
 // ==/UserScript==
 
@@ -34,7 +36,7 @@
       // Stay off Facebook's listing-type chooser; mount only after a type is selected.
       active: /^\/marketplace(?:\/(?!create\/?$).*)?$/,
       form: /^\/marketplace\/create\/item\/?$/, dailyLimit: 8, gap: 180000,
-      title: 'input[name="title"]', labels: ['title'], condition: true,
+      title: 'input[name="title"], input[aria-label*="title" i]', labels: ['title', 'listing title'], condition: true,
       listing: /^\/marketplace\/item\/(\d+)\/?$/,
     },
     craigslist: {
@@ -50,7 +52,7 @@
   const target = Object.keys(adapters).find((key) => adapters[key].domain.test(location.hostname));
   if (!target) return;
   const adapter = adapters[target];
-  const countKey = 'tf-crosslister-marketplace'; // Preserve the original Safari pacing counter.
+  const countKey = 'tf-crosslister-marketplace-v214'; // Count successful SKUs, not failed test taps.
   const draftKey = 'tf-crosslister-v2-selected';
   const photoKey = 'tf-crosslister-v2-craigslist-photos';
   const dateFormat = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles' });
@@ -66,9 +68,16 @@
       return false;
     }
   };
-  const visible = (node) => node.getClientRects().length > 0;
-  const fields = 'input:not([type=hidden],[type=file]), textarea, select, [contenteditable=true]';
+  const visible = (node) => Boolean(node?.isConnected && node.getClientRects().length > 0);
+  const fields = 'input:not([type=hidden],[type=file]), textarea, select, [contenteditable=true], [role=textbox]';
   const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+  const fieldNameMatches = (label, names) => {
+    const actual = normalize(label || '').replace(/[\s:*]+$/g, '');
+    return names.some((name) => {
+      const wanted = normalize(name);
+      return actual === wanted || actual.startsWith(`${wanted} `) || actual.endsWith(` ${wanted}`);
+    });
+  };
 
   function field(names, selectors = '', scope = document) {
     const direct = selectors && [...scope.querySelectorAll(selectors)].find(visible);
@@ -80,22 +89,29 @@
         ...((node.getAttribute('aria-labelledby') || '').split(/\s+/)
           .map((id) => document.getElementById(id)?.textContent)),
       ];
-      return visible(node) && labels.some((label) => label && names.includes(normalize(label)));
+      return visible(node) && labels.some((label) => fieldNameMatches(label, names));
     });
   }
 
   function setValue(node, value) {
     if (!node || node.disabled || node.readOnly) return false;
+    node.focus?.();
     if (node.isContentEditable) {
       node.textContent = value;
     } else {
       const prototype = node instanceof HTMLTextAreaElement ? HTMLTextAreaElement.prototype
         : node instanceof HTMLSelectElement ? HTMLSelectElement.prototype : HTMLInputElement.prototype;
-      Object.getOwnPropertyDescriptor(prototype, 'value').set.call(node, value);
+      const descriptor = Object.getOwnPropertyDescriptor(prototype, 'value');
+      if (!descriptor?.set) return false;
+      descriptor.set.call(node, value);
     }
-    node.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
-    node.dispatchEvent(new Event('change', { bubbles: true }));
-    return node.isContentEditable ? node.textContent === value : node.value === value;
+    const InputEventClass = globalThis.InputEvent || Event;
+    node.dispatchEvent(new InputEventClass('input', {
+      bubbles: true, composed: true, inputType: 'insertText', data: String(value),
+    }));
+    node.dispatchEvent(new Event('change', { bubbles: true, composed: true }));
+    node.dispatchEvent(new Event('blur', { bubbles: true }));
+    return node.isContentEditable ? node.textContent === String(value) : node.value === String(value);
   }
 
   function conditionChoice(condition) {
@@ -204,9 +220,20 @@
   }
 
   function canFill() {
-    return adapter.form?.test(location.pathname) &&
-      (!adapter.stagedPhotos || craigslistWizard() || location.hostname === 'post.craigslist.org' ||
-        /\/posting(?:\/|$)/.test(location.pathname));
+    if (!adapter.form?.test(location.pathname)) return false;
+    if (!adapter.stagedPhotos) return true;
+    return craigslistWizard() || location.hostname === 'post.craigslist.org' ||
+      /\/posting(?:\/|$)/.test(location.pathname);
+  }
+
+  function fillRouteMessage() {
+    if (target === 'facebook_marketplace') {
+      return 'Open Marketplace → Sell → Item for sale, then tap Fill Listing again.';
+    }
+    if (target === 'craigslist') {
+      return 'Open the Craigslist posting flow, then tap Fill Listing again.';
+    }
+    return 'Open this platform’s item listing form, then tap Fill Listing again.';
   }
 
   const host = document.createElement('div');
@@ -302,7 +329,7 @@
     select.disabled = view.disabled = busy || !ready;
     pick.disabled = busy || !ready || select.options.length <= 1;
     fill.hidden = !adapter.form;
-    fill.disabled = busy || !ready || !item || posted || !canFill();
+    fill.disabled = busy || !ready || !item || posted;
     mark.hidden = !item || posted;
     undo.hidden = !item || !stored.has(recordKey(target, item.sku));
     const hasBaseline = stored.has(baselineKey(target));
@@ -348,7 +375,7 @@
     }));
     pick.textContent = select.value ? select.selectedOptions[0]?.textContent || 'Choose an item'
       : options.length ? 'Choose an item' : 'No items in this view';
-    $('#heading').textContent = `Thrifty Flippaz · ${platformNames[target]} · v2.1.3`;
+    $('#heading').textContent = `Thrifty Flippaz · ${platformNames[target]} · v2.1.4`;
     $('#count').textContent = `${options.length} ${postedView ? 'posted' : 'in queue'}`;
     controls();
     matrix();
@@ -462,22 +489,56 @@
   function readPace() {
     const date = dateFormat.format(new Date());
     const saved = JSON.parse(localStorage.getItem(countKey) || 'null');
-    return saved?.date === date ? saved : { date, count: 0, lastFill: 0 };
+    return saved?.date === date
+      ? { date, count: Number(saved.count) || 0, lastFill: Number(saved.lastFill) || 0,
+        skus: Array.isArray(saved.skus) ? saved.skus : [] }
+      : { date, count: 0, lastFill: 0, skus: [] };
   }
 
-  function reserveFill() {
+  function checkFillPace(sku) {
     if (!adapter.dailyLimit) return '';
     const pace = readPace();
-    if (pace.count >= adapter.dailyLimit) return 'Daily fill limit reached.';
+    if (pace.skus.includes(sku)) return '';
+    if (pace.count >= adapter.dailyLimit) return 'Daily listing limit reached.';
     const delay = pace.lastFill + adapter.gap - Date.now();
-    if (delay > 0) return `Wait ${Math.ceil(delay / 1000)}s before the next fill.`;
-    localStorage.setItem(countKey, JSON.stringify({ date: pace.date, count: pace.count + 1, lastFill: Date.now() }));
-    return '';
+    return delay > 0 ? `Wait ${Math.ceil(delay / 1000)}s before filling a different item.` : '';
+  }
+
+  function commitFillPace(sku) {
+    if (!adapter.dailyLimit) return;
+    const pace = readPace();
+    if (pace.skus.includes(sku)) return;
+    localStorage.setItem(countKey, JSON.stringify({
+      date: pace.date, count: pace.count + 1, lastFill: Date.now(), skus: [...pace.skus, sku],
+    }));
+  }
+
+  async function locateListingFields() {
+    let result = {};
+    for (let attempt = 0; attempt < 40; attempt++) {
+      const title = field(adapter.labels, adapter.title);
+      const scope = title?.closest('form, [role=dialog], main, [role=main]') || document;
+      const price = field(['price', 'listing price'],
+        '#price, input[name="price"], input[aria-label*="price" i]', scope);
+      const description = field(['description', 'listing description'],
+        '#PostingBody, textarea[name="PostingBody"], textarea[name="description"], textarea[aria-label*="description" i], [contenteditable=true][aria-label*="description" i]',
+        scope);
+      const input = photoInput(scope) || photoInput();
+      result = { title, scope, price, description, input };
+      if ((title && price && description) || (adapter.stagedPhotos && input)) return result;
+      status.textContent = 'Waiting for the listing fields to finish loading…';
+      await wait(250);
+    }
+    return result;
   }
 
   async function fillListing(photosOnly = false) {
     const item = inventory.get(select.value);
-    if (!ready || busy || !item || !canFill()) return;
+    if (!ready || busy || !item) return;
+    if (!canFill()) {
+      status.textContent = fillRouteMessage();
+      return;
+    }
     busy = true;
     controls();
     try {
@@ -509,16 +570,15 @@
       }
       if (current === 'unknown' && !photosOnly &&
         !window.confirm(`Have you checked that “${item.title}” has no existing ${platformNames[target]} listing?`)) return;
-      const title = field(adapter.labels, adapter.title);
-      const scope = title?.closest('form, [role=dialog], main, [role=main]') || document;
-      const price = field(['price'], '#price, input[name="price"]', scope);
-      const description = field(['description'], '#PostingBody, textarea[name="PostingBody"], textarea[name="description"]', scope);
-      const input = photoInput(scope) || photoInput();
+      const { title, scope, price, description, input } = await locateListingFields();
       if ((!title || !price || !description) && !(adapter.stagedPhotos && input)) {
-        status.textContent = 'Open the listing form or its photo step first.';
+        const missing = [
+          !title && 'title', !price && 'price', !description && 'description',
+        ].filter(Boolean).join(', ');
+        status.textContent = `Could not find: ${missing}. Reload this form once, then tap Fill Listing.`;
         return;
       }
-      const waitMessage = reserveFill();
+      const waitMessage = checkFillPace(item.sku);
       if (waitMessage) {
         status.textContent = waitMessage;
         return;
@@ -533,6 +593,8 @@
         if (adapter.condition && !await setCondition(item, scope)) missing.push('condition');
         try { sessionStorage.setItem(draftKey, item.sku); } catch { /* Choose the SKU again after navigation. */ }
       }
+      const coreMissing = missing.filter((name) => ['title', 'price', 'description'].includes(name));
+      if (!photosOnly && !coreMissing.length) commitFillPace(item.sku);
       const review = missing.length ? `Fill ${missing.join(', ')} manually. ` : '';
       if (adapter.stagedPhotos && !input) {
         try { sessionStorage.setItem(photoKey, JSON.stringify({ sku: item.sku, until: Date.now() + 30 * 60000 })); }
@@ -550,8 +612,8 @@
       status.textContent = review + (attached
         ? 'Photos sent to the form. Check the previews before publishing.'
         : 'Use Save Photos if the photo picker did not accept the photos.');
-    } catch {
-      status.textContent = 'Fill paused. Check the draft and local ledger before retrying.';
+    } catch (error) {
+      status.textContent = `Fill error: ${error?.message || 'unknown error'}. Reload once and retry.`;
     } finally {
       busy = false;
       render(item.sku);
