@@ -42,7 +42,7 @@ What lowers value: underarm staining, fading from sun or washing, small holes in
 ## Where should I sell one?
 
 * **Online**, to aloha shirt collectors searching by label, print and era. That's where golden-age rayon finds its buyers.
-* **Through a consignment seller** if you don't want to research, photograph and ship it yourself. Thrifty Flippaz consigns vintage clothing online from Santa Cruz: 35% commission on the gross sale, eBay fees from the proceeds, a 90-day window, and nothing to pay if it doesn't sell. We also buy outright.
+* **Through a consignment seller** if you don't want to research, photograph and ship it yourself. Thrifty Flippaz consigns vintage clothing online from Santa Cruz: 35% commission on the gross sale, eBay fees from the proceeds, a 90-day window, and nothing to pay if it doesn't sell.
 * **A local vintage shop** works for later, common shirts you just want to move. Call first and ask whether they're buying.
 
 ## What should I do before I sell it?

@@ -19,7 +19,6 @@ The number you get for a bag of clothes depends less on what's in the bag than o
 | **Designer consignment at a resale chain** (Crossroads) | Paid when it sells | 50–70% depending on selling price; contact the store for amounts | When the piece sells | High-end designer items |
 | **Consignment with Thrifty Flippaz** | Paid from the sale | 35% commission of the gross sale; eBay fees come out of proceeds; nothing owed if it doesn't sell | Up to a 90-day selling window | Vintage and designer pieces with a national buyer |
 | **Selling online yourself** (eBay, Depop) | Platform pays out after the sale | eBay: 13.6% final value fee on most clothing, plus a per-order fee. Depop: no selling fee for US sellers, payment processing still applies | When a buyer finds it | Pieces worth your time to photograph, list and ship |
-| **Selling to a vintage buyer** (Thrifty Flippaz) | Offer on what they buy | Text a photo to 707-560-3071 to find out if they'll buy it | After they see it | Older band tees, vintage denim, older designer pieces |
 
 > **Worth knowing:** Every store percentage above is a share of *the store's* price, not of what you paid. A jacket that cost a lot new is priced as secondhand first, and your cash share comes out of that lower number.
 
@@ -80,7 +79,7 @@ A counter prices everything at its own shop rate, which works for current clothe
 | Brand and the exact item | Collectors search by name |
 | Size and condition | Wearable sizes sell; damage gets disclosed and discounted |
 
-Thrifty Flippaz in Santa Cruz buys vintage clothes and designer fashion: text a photo to 707-560-3071 to find out if they'll buy it. What they don't buy outright can go on consignment instead.
+Thrifty Flippaz in Santa Cruz takes vintage clothes and designer fashion on consignment: text a photo to 707-560-3071 to find out if they'll take it.
 
 > **Worth knowing:** Not sure if a piece is vintage? [How to tell if it's vintage clothing](/guides/how-to-tell-if-its-vintage-clothing/) walks through the labels and construction that date it.
 

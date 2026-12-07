@@ -11,6 +11,8 @@ sold-prices or guide card after every 4th item (`src/data/social-posts.json`); c
 Pace "between one and two" an hour: 30–60 min apart at a random minute, 7 AM–11 PM (~20/day). Restricted sticker
 imagery (drug-related, nude) never goes to Instagram or Facebook (Jay, 2026-12-03). To stop everything: `PAUSED = true`.
 
+**Current situation and priorities: [docs/NOW.md](docs/NOW.md). Read it first; it wins over this file where they differ (it changes week to week, this file holds the standing rules). Current deal: consignment only at 35%, no buying outright (Jay 2026-12-07).**
+
 ## 0. Jay's goals (2026-11-29) — these win over anything older
 
 **Jay, 2026-11-30: automation must out-work one person on a bad day. A nightly run

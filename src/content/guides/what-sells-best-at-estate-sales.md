@@ -48,6 +48,6 @@ Many families pull those pieces out before the sale. [How to sell an inherited c
 
 ## Can Thrifty Flippaz help before an estate sale in Santa Cruz County?
 
-Yes. Thrifty Flippaz buys antiques, collectibles, vintage clothes and designer fashion, or sells them on consignment to national buyers (35% of the gross sale, eBay fees from proceeds, 90-day selling window, monthly itemised statement, no sale no cost). Free local pickup across Santa Cruz County can be arranged. Text photos to 707-560-3071 before the sale to find out what's worth pulling.
+Yes. Thrifty Flippaz sells antiques, collectibles, vintage clothes and designer fashion on consignment to national buyers (35% of the gross sale, eBay fees from proceeds, 90-day selling window, monthly itemised statement, no sale no cost). Free local pickup across Santa Cruz County can be arranged. Text photos to 707-560-3071 before the sale to find out what's worth pulling.
 
 Related: [Estate cleanout in Santa Cruz County](/guides/estate-cleanout-in-santa-cruz-county-what-to-do-with-a-house-full-of-stuff/) · [What vintage clothing sells best](/guides/what-vintage-clothing-sells-best/) · [Where to sell antique furniture](/guides/where-to-sell-antique-furniture/) · [Where to sell antique tools](/guides/where-to-sell-antique-tools/)

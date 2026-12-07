@@ -39,7 +39,7 @@ Look for a dealer who belongs to a professional association with a code of ethic
 
 For rare and graded coins, often yes: auctions and online sales reach collectors who want that exact coin. For common silver, the difference is small and a dealer is simpler. Online selling also means photography, shipping insurance and waiting.
 
-Thrifty Flippaz buys antiques and collectibles and sells collector pieces on consignment to national buyers (35% commission of the gross sale, eBay fees out of the proceeds, a 90-day window, no sale, no cost). If you're in Santa Cruz County, text photos of the coins, both sides, to 707-560-3071 to find out if they'll buy it, or which route will get you more.
+Thrifty Flippaz sells collector pieces on consignment to national buyers (35% commission of the gross sale, eBay fees out of the proceeds, a 90-day window, no sale, no cost). If you're in Santa Cruz County, text photos of the coins, both sides, to 707-560-3071 to find out if they'll take it on consignment, or which route will get you more.
 
 Related: [Are my old coins worth anything?](/guides/are-my-old-coins-worth-anything/) · [Where to sell collectibles near me for cash](/guides/where-to-sell-collectibles-near-me-for-cash/) · [Is my old silverware worth anything?](/guides/is-my-old-silverware-worth-anything/)
 

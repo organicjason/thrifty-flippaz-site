@@ -33,7 +33,7 @@ Donated clothes are priced for a quick sale. Before a bag goes in the bin, pull 
 4. **Designer labels**, plus bags and shoes with serial stamps or date codes.
 5. **Pendleton, old workwear, military surplus and leather jackets.**
 
-Photograph the front, the label and any flaws of anything on that list. If it turns out to be worth selling, Thrifty Flippaz will buy it or consign it. We pick up free across Santa Cruz County by arrangement, so clearing a closet doesn't mean several trips downtown.
+Photograph the front, the label and any flaws of anything on that list. If it turns out to be worth selling, Thrifty Flippaz will take it on consignment. We pick up free across Santa Cruz County by arrangement, so clearing a closet doesn't mean several trips downtown.
 
 ## What do thrift stores do with what they can't sell?
 

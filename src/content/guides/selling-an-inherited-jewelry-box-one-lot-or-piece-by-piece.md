@@ -44,6 +44,6 @@ If you want one Santa Cruz pickup and you're done, that's a fair choice. Tell th
 
 ## Can I start with one picture?
 
-Yes. Send the overview and say whether you're selling the whole box or a few pieces. For a marked ring or brooch, add a close-up of the complete stamp. Text them to 707-560-3071 to find out whether it's something Thrifty Flippaz will buy or consign, or start at [Sell to us](/sell/).
+Yes. Send the overview and say whether you're selling the whole box or a few pieces. For a marked ring or brooch, add a close-up of the complete stamp. Text them to 707-560-3071 to find out whether it's something Thrifty Flippaz will take on consignment, or start at [Sell to us](/sell/).
 
 Related: [How to sell inherited jewelry](/guides/how-to-sell-inherited-jewelry/) · [How to tell if vintage jewelry is valuable](/guides/how-to-tell-if-vintage-jewelry-is-valuable/) · [Where to sell antique jewelry near me for cash](/guides/where-to-sell-antique-jewelry-near-me-for-cash/)
