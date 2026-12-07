@@ -1,7 +1,8 @@
 // ==UserScript==
 // @name         Thrifty Flippaz Local Crosslister
 // @namespace    https://thriftyflippaz.com/
-// @version      2.1.1
+// @version      2.1.2
+// @match        https://craigslist.org/*
 // @match        https://*.craigslist.org/*
 // @match        https://facebook.com/*
 // @match        https://*.facebook.com/*
@@ -50,6 +51,8 @@
   const photoKey = 'tf-crosslister-v2-craigslist-photos';
   const dateFormat = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles' });
   const normalize = (value) => value.trim().toLowerCase().replace(/\s+/g, ' ');
+  const craigslistWizard = () => target === 'craigslist' &&
+    /choose the location that fits best|choose a category|what type of posting/i.test(document.body?.innerText || '');
   const trustedImage = (url) => {
     try {
       const image = new URL(url);
@@ -198,7 +201,8 @@
 
   function canFill() {
     return adapter.form?.test(location.pathname) &&
-      (!adapter.stagedPhotos || location.hostname === 'post.craigslist.org' || /\/posting(?:\/|$)/.test(location.pathname));
+      (!adapter.stagedPhotos || craigslistWizard() || location.hostname === 'post.craigslist.org' ||
+        /\/posting(?:\/|$)/.test(location.pathname));
   }
 
   const host = document.createElement('div');
@@ -473,6 +477,26 @@
     busy = true;
     controls();
     try {
+      if (craigslistWizard()) {
+        const radios = [...document.querySelectorAll('input[type="radio"]')];
+        const santaCruz = radios.find((radio) => normalize(
+          radio.labels?.[0]?.textContent || radio.closest('label')?.textContent ||
+          radio.parentElement?.textContent || '').includes('santa cruz co'));
+        if (santaCruz && !santaCruz.checked) {
+          santaCruz.click();
+          santaCruz.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+        const continueButton = [...document.querySelectorAll('button, input[type="submit"], input[type="button"]')]
+          .find((button) => /continue/i.test(button.textContent || button.value || ''));
+        if (!santaCruz || !continueButton) {
+          status.textContent = 'Choose Santa Cruz County and tap Craigslist continue.';
+          return;
+        }
+        try { sessionStorage.setItem(draftKey, item.sku); } catch { /* The item remains selected when storage is available. */ }
+        status.textContent = 'Continuing with Santa Cruz County…';
+        continueButton.click();
+        return;
+      }
       await refreshLedger();
       const current = effectiveRecord(item, target)?.status;
       if (current === 'posted') {
@@ -563,7 +587,7 @@
   function updateRoute() {
     if (lastPath === location.pathname) return;
     lastPath = location.pathname;
-    const active = adapter.active.test(lastPath) && (!adapter.stagedPhotos ||
+    const active = adapter.active.test(lastPath) && (!adapter.stagedPhotos || craigslistWizard() ||
       location.hostname === 'post.craigslist.org' || /\/posting(?:\/|$)|\/\d+\.html$/.test(lastPath));
     if (!active) {
       host.remove();
