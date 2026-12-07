@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Thrifty Flippaz Local Crosslister
 // @namespace    https://thriftyflippaz.com/
-// @version      2.1.0
+// @version      2.1.1
 // @match        https://*.craigslist.org/*
 // @match        https://facebook.com/*
 // @match        https://*.facebook.com/*
@@ -15,6 +15,7 @@
 // @grant        GM.setValue
 // @grant        GM.deleteValue
 // @grant        GM.listValues
+// @connect      i.ebayimg.com
 // @noframes
 // ==/UserScript==
 
@@ -49,6 +50,15 @@
   const photoKey = 'tf-crosslister-v2-craigslist-photos';
   const dateFormat = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles' });
   const normalize = (value) => value.trim().toLowerCase().replace(/\s+/g, ' ');
+  const trustedImage = (url) => {
+    try {
+      const image = new URL(url);
+      return (image.origin === site && image.pathname.startsWith('/assets/')) ||
+        (image.protocol === 'https:' && image.hostname === 'i.ebayimg.com' && image.pathname.startsWith('/images/g/'));
+    } catch {
+      return false;
+    }
+  };
   const visible = (node) => node.getClientRects().length > 0;
   const fields = 'input:not([type=hidden],[type=file]), textarea, select, [contenteditable=true]';
   const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -122,7 +132,7 @@
 
   async function request(url, responseType) {
     const target = new URL(url);
-    if (target.origin !== site) throw new Error('Unexpected feed or photo host');
+    if (target.origin !== site && !trustedImage(target.href)) throw new Error('Unexpected feed or photo host');
     if (typeof GM !== 'undefined' && GM.xmlHttpRequest) {
       const response = await GM.xmlHttpRequest({
         method: 'GET', url, responseType, timeout: 15000, anonymous: true,
@@ -530,7 +540,7 @@
       for (const item of feed.items) {
         if (item.sku && item.title && item.platforms?.ebay?.status === 'posted'
           && Number.isFinite(item.price) && item.images?.length
-          && item.images.every((url) => url.startsWith(`${site}/assets/`))) inventory.set(item.sku, item);
+          && item.images.every(trustedImage)) inventory.set(item.sku, item);
       }
       await refreshLedger();
       ready = true;
