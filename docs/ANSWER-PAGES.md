@@ -51,6 +51,19 @@ Escape any double quote inside title/snippet as “ ” or use single curly quot
 List: file written | question number(s) covered | any facts you couldn't verify and left out | merged duplicates.
 
 
+## Guides are data, the template is the layout (Jay 2026-12-07) — this replaces writing guide Markdown
+
+**Why:** every writer (AI or person) free-writing Markdown drifted: different headings, sections skipped, endings that wander. Now:
+
+1. **The writer fills one JSON file:** `src/content/guide-data/<slug>.json`, fields only (answer, intro, checks with "what you see / what it means" rows, optional photo pair, callout, results with "shows / do", photos to take, 2–4 FAQs, sources, related slugs). Never a heading, table, list, box or HTML. Model: `how-to-identify-vintage-denim-beyond-levis-lee-wrangler-and-other-brands.json`.
+2. **The template renders it:** `src/lib/guideTemplate.ts` owns every heading, table, the verdict ("What your <item> is, and what to do" → Result 1…N), photos list, FAQ, Sources, Related. `src/lib/guides.ts` merges JSON and Markdown guides so URLs, feeds and links don't change.
+3. **The build refuses a bad guide:** the schema is strict (unknown or missing fields, 3–7 checks, 3–6 results, 2–4 FAQs, answer 150–320 chars, seoTitle ≤60, seoDescription ≤155). Site check fails, so it can't merge.
+4. **The linter refuses bad wording:** `scripts/guide_lint.mjs` (in Site check) fails on layout inside fields, filler/vague phrases ("it is believed", "might be", "perhaps", "reportedly", "not confirmed"…), missing related guides, missing photos, non-https sources, and a guide existing as both .md and .json. Soft words ("usually", "probably") only warn: keep them where the source itself hedges; never overstate certainty to dodge the warning.
+5. **Converting a guide:** write the JSON from the existing guide's facts and sources (no new facts unless opened that night), delete the .md in the same PR.
+6. **Search Console near-misses:** for a JSON guide at average position 8–20, take the real queries Google shows it for and answer the ones the page doesn't (as FAQs, within the 4-FAQ limit, replacing the weakest). Change nothing else in the file.
+
+Selling and situation guides (no "checks") get their own schema next; until then they stay Markdown under the rules below.
+
 ## Guide depth standard (Jay 2026-12-05: "my guides should be this helpful")
 
 Model: https://luxedetect.com/blog/authenticate-oakley-sunglasses-guide. Ours: `/guides/how-to-identify-vintage-levis-the-tag-guide/` (rebuilt 2026-12-05). An identification guide has:

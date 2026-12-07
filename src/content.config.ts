@@ -1,5 +1,6 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { guideJson } from './lib/guideTemplate';
 
 const guideCategory = z.enum([
   'Selling',
@@ -123,4 +124,10 @@ const pages = defineCollection({
     .passthrough(),
 });
 
-export const collections = { guides, products, pages, vault };
+// Guides written as data (src/content/guide-data/<slug>.json), rendered by src/lib/guideTemplate.ts.
+const guideData = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/guide-data' }),
+  schema: guideJson,
+});
+
+export const collections = { guides, guideData, products, pages, vault };
