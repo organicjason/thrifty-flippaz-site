@@ -1,13 +1,20 @@
 // ==UserScript==
 // @name         Thrifty Flippaz Local Crosslister
 // @namespace    https://thriftyflippaz.com/
-// @version      1.0.0
+// @version      2.1.0
 // @match        https://*.craigslist.org/*
 // @match        https://facebook.com/*
 // @match        https://*.facebook.com/*
+// @match        https://*.offerup.com/*
+// @match        https://*.nextdoor.com/*
+// @require      https://thriftyflippaz.com/ops/tf-platform-ledger-v2.js
 // @run-at       document-end
 // @inject-into  content
 // @grant        GM.xmlHttpRequest
+// @grant        GM.getValue
+// @grant        GM.setValue
+// @grant        GM.deleteValue
+// @grant        GM.listValues
 // @noframes
 // ==/UserScript==
 
@@ -15,11 +22,31 @@
   'use strict';
 
   const site = 'https://thriftyflippaz.com';
-  const facebook = /(^|\.)facebook\.com$/.test(location.hostname);
-  const limit = 8;
-  const minimumGap = 3 * 60 * 1000;
-  const countKey = 'tf-crosslister-marketplace';
-  const draftKey = 'tf-crosslister-craigslist-photos';
+  const adapters = {
+    facebook_marketplace: {
+      domain: /(^|\.)facebook\.com$/,
+      // Stay off Facebook's listing-type chooser; mount only after a type is selected.
+      active: /^\/marketplace(?:\/(?!create\/?$).*)?$/,
+      form: /^\/marketplace\/create\/item\/?$/, dailyLimit: 8, gap: 180000,
+      title: 'input[name="title"]', labels: ['title'], condition: true,
+      listing: /^\/marketplace\/item\/(\d+)\/?$/,
+    },
+    craigslist: {
+      domain: /(^|\.)craigslist\.org$/, active: /./,
+      form: /./, stagedPhotos: true,
+      title: '#PostingTitle, input[name="PostingTitle"]', labels: ['posting title', 'title'],
+      location: '#GeographicArea, input[name="GeographicArea"]',
+      listing: /\/(\d+)\.html$/,
+    },
+    offerup: { domain: /(^|\.)offerup\.com$/, active: /./, listing: /^\/item\/detail\/([\w-]+)\/?$/ },
+    nextdoor: { domain: /(^|\.)nextdoor\.com$/, active: /./ },
+  };
+  const target = Object.keys(adapters).find((key) => adapters[key].domain.test(location.hostname));
+  if (!target) return;
+  const adapter = adapters[target];
+  const countKey = 'tf-crosslister-marketplace'; // Preserve the original Safari pacing counter.
+  const draftKey = 'tf-crosslister-v2-selected';
+  const photoKey = 'tf-crosslister-v2-craigslist-photos';
   const dateFormat = new Intl.DateTimeFormat('en-US', { timeZone: 'America/Los_Angeles' });
   const normalize = (value) => value.trim().toLowerCase().replace(/\s+/g, ' ');
   const visible = (node) => node.getClientRects().length > 0;
@@ -111,7 +138,7 @@
 
   function photoInput(scope = document) {
     return [...scope.querySelectorAll('input[type=file]')].find((node) =>
-      !node.disabled && (/image|\.(?:jpe?g|png|webp)/i.test(node.accept) || (!node.accept && !facebook)));
+      !node.disabled && (/image|\.(?:jpe?g|png|webp)/i.test(node.accept) || (!node.accept && adapter.stagedPhotos)));
   }
 
   async function filesFor(item) {
@@ -138,10 +165,30 @@
     }
   }
 
-  function readPace() {
-    const date = dateFormat.format(new Date());
-    const saved = JSON.parse(localStorage.getItem(countKey) || 'null');
-    return saved?.date === date ? saved : { date, count: 0, lastFill: 0 };
+  const ledger = globalThis.TFPlatformLedger;
+  const labels = { unknown: 'Unknown', not_posted: 'Not posted', draft: 'Draft', posted: 'Posted', ended: 'Ended', error: 'Error' };
+  const stored = new Map();
+  const inventory = new Map();
+  let platformNames = {};
+  let ready = false;
+  let busy = false;
+  let lastPath = '';
+  let savedFiles = [];
+  const recordKey = (platform, sku) => ledger.recordKey(platform, sku);
+  const baselineKey = (platform) => ledger.baselineKey(platform);
+  const effectiveRecord = (item, platform) => ledger.effectiveRecord(item, platform, stored);
+
+  async function refreshLedger() {
+    // Userscripts grants are shared by this installed script across its matched hosts.
+    const keys = (await GM.listValues()).filter((key) => key.startsWith(ledger.prefix));
+    const values = await Promise.all(keys.map(async (key) => [key, await GM.getValue(key)]));
+    stored.clear();
+    values.forEach(([key, value]) => stored.set(key, value));
+  }
+
+  function canFill() {
+    return adapter.form?.test(location.pathname) &&
+      (!adapter.stagedPhotos || location.hostname === 'post.craigslist.org' || /\/posting(?:\/|$)/.test(location.pathname));
   }
 
   const host = document.createElement('div');
@@ -149,60 +196,224 @@
   const shadow = host.attachShadow({ mode: 'open' });
   shadow.innerHTML = `
     <style>
-      :host { position: fixed; z-index: 2147483647; bottom: max(8px, env(safe-area-inset-bottom));
-        left: 50%; transform: translateX(-50%); width: min(480px, calc(100% - 16px)); color-scheme: light; }
-      [hidden] { display: none !important; }
-      section { background: #0B3D24; color: #FFF6E0; border: 1px solid #FFC72C; border-radius: 13px;
-        box-shadow: 0 4px 18px #0005; padding: 8px 13px; font: 14px/1.4 system-ui, sans-serif; }
-      header, .controls { display: flex; align-items: center; gap: 8px; }
-      header { justify-content: space-between; margin-bottom: 5px; }
-      header strong { color: #FFC72C; }
-      select, button { min-height: 44px; border: 0; border-radius: 8px; padding: 5px 8px;
-        font: 600 16px system-ui, sans-serif; color: #0B3D24; }
-      select { flex: 1; width: 0; background: #FFF6E0; }
-      button { flex: none; background: #FFC72C; cursor: pointer; }
-      button:disabled { opacity: .65; cursor: default; }
-      footer { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 5px; }
-      p { margin: 0; flex: 1 1 150px; }
-      .photos { display: flex; gap: 8px; overflow: auto; margin-top: 8px; }
-      img { display: block; width: 76px; height: 76px; object-fit: contain; background: #FFF6E0; }
+      :host { position:fixed; z-index:2147483647; bottom:max(8px,env(safe-area-inset-bottom)); left:50%;
+        transform:translateX(-50%); width:min(500px,calc(100% - 16px)); color-scheme:light }
+      [hidden] { display:none !important }
+      section { background:#0B3D24; color:#FFF6E0; border:1px solid #FFC72C; border-radius:13px;
+        box-shadow:0 4px 18px #0005; padding:8px 13px; font:14px/1.4 system-ui,sans-serif;
+        max-height:65vh; overflow:auto }
+      header,.row,footer { display:flex; gap:8px; align-items:center; margin-bottom:5px }
+      header { justify-content:space-between }
+      strong,summary { color:#FFC72C }
+      select,button { min-height:44px; border:0; border-radius:8px; padding:5px 8px;
+        font:600 16px system-ui,sans-serif; color:#0B3D24 }
+      select { flex:1; min-width:0; background:#FFF6E0 }
+      #items { display:none }
+      #pick { flex:1; min-width:0; text-align:left; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+      #picker { display:grid; gap:6px; max-height:42vh; overflow:auto; margin:6px 0; padding:6px;
+        border:1px solid #FFC72C; border-radius:8px; background:#FFF6E0 }
+      #picker button { width:100%; min-height:48px; text-align:left; background:#FFF6E0;
+        border:1px solid #0B3D24; white-space:normal }
+      button { background:#FFC72C; cursor:pointer; touch-action:manipulation }
+      button:disabled { opacity:.65; cursor:default }
+      footer { flex-wrap:wrap; margin:5px 0 }
+      p { margin:0 0 5px; overflow-wrap:anywhere }
+      details { margin-top:5px }
+      summary { cursor:pointer; min-height:32px; padding-top:8px }
+      table { border-collapse:collapse; font-size:12px }
+      td,th { text-align:left; padding:4px; border-bottom:1px solid #fff4; vertical-align:top }
+      [data-scroll] { overflow:auto; max-height:200px }
+      .photos { display:flex; gap:8px; overflow:auto }
+      img { display:block; width:76px; height:76px; object-fit:contain; background:#FFF6E0 }
     </style>
     <section aria-label="Thrifty Flippaz crosslister">
-      <header><strong>Thrifty Flippaz</strong><span id="count" hidden></span></header>
-      <div class="controls">
-        <select aria-label="Inventory item"><option value="">Loading inventory…</option></select>
-        <button id="fill" type="button" disabled>Fill Listing</button>
-      </div>
-      <footer><p role="status" aria-live="polite"></p><button id="save" type="button" hidden>Save Photos</button></footer>
+      <header><strong id="heading">Thrifty Flippaz</strong><span id="count"></span></header>
+      <div class="row"><label for="view">View</label><select id="view">
+        <option value="queue">Posting queue</option><option value="posted">Show already posted</option>
+      </select></div>
+      <div class="row"><select id="items" aria-label="Inventory SKU"><option>Loading inventory…</option></select>
+        <button id="pick" type="button" aria-haspopup="listbox" aria-expanded="false" disabled>Loading inventory…</button>
+        <button id="fill" type="button" disabled>Fill Listing</button></div>
+      <div id="picker" role="listbox" aria-label="Choose inventory item" hidden></div>
+      <p id="context"></p><p id="pace" hidden></p><p id="status" role="status" aria-live="polite"></p>
+      <footer>
+        <button id="mark" type="button" hidden>Mark as posted</button>
+        <button id="undo" type="button" hidden>Undo local post</button>
+        <button id="save" type="button" hidden>Save Photos</button>
+      </footer>
       <div class="photos" hidden></div>
+      <details><summary>Inventory status</summary>
+        <div data-scroll><table><thead></thead><tbody></tbody></table></div>
+        <footer><button id="baseline" type="button" disabled>Confirm empty baseline</button></footer>
+      </details>
     </section>`;
-  const select = shadow.querySelector('select');
-  const fill = shadow.querySelector('#fill');
-  const save = shadow.querySelector('#save');
-  const status = shadow.querySelector('p');
-  const count = shadow.querySelector('#count');
-  const gallery = shadow.querySelector('.photos');
-  const inventory = new Map();
-  let savedFiles = [];
-  let loading = false;
-  let busy = false;
+  const $ = (selector) => shadow.querySelector(selector);
+  const view = $('#view');
+  const select = $('#items');
+  const pick = $('#pick');
+  const picker = $('#picker');
+  const fill = $('#fill');
+  const mark = $('#mark');
+  const undo = $('#undo');
+  const save = $('#save');
+  const baseline = $('#baseline');
+  const status = $('#status');
+  const gallery = $('.photos');
 
-  function refreshCount() {
-    if (!facebook) return;
-    count.hidden = false;
-    try {
-      count.textContent = `FB Today: ${readPace().count} / ${limit}`;
-    } catch {
-      count.textContent = 'FB count unavailable';
+  function matrix() {
+    if (!$('details').open) return;
+    const columns = Object.keys(platformNames);
+    const row = (values, tag) => {
+      const tr = document.createElement('tr');
+      for (const value of values) {
+        const cell = document.createElement(tag);
+        cell.textContent = value;
+        tr.append(cell);
+      }
+      return tr;
+    };
+    $('thead').replaceChildren(row(['SKU', ...Object.values(platformNames)], 'th'));
+    $('tbody').replaceChildren(...[...inventory.values()].map((item) =>
+      row([item.sku, ...columns.map((key) => labels[effectiveRecord(item, key)?.status] || 'Unknown')], 'td')));
+  }
+
+  function controls() {
+    const item = inventory.get(select.value);
+    const record = item && effectiveRecord(item, target);
+    const posted = record?.status === 'posted';
+    select.disabled = view.disabled = busy || !ready;
+    pick.disabled = busy || !ready || select.options.length <= 1;
+    fill.hidden = !adapter.form;
+    fill.disabled = busy || !ready || !item || posted || !canFill();
+    mark.hidden = !item || posted;
+    undo.hidden = !item || !stored.has(recordKey(target, item.sku));
+    const hasBaseline = stored.has(baselineKey(target));
+    baseline.textContent = hasBaseline ? 'Undo empty baseline' : 'Confirm empty baseline';
+    baseline.disabled = busy || !ready || (!hasBaseline && [...inventory.values()].some((entry) =>
+      effectiveRecord(entry, target)?.status === 'posted'));
+    mark.disabled = undo.disabled = busy || !ready;
+    if (adapter.dailyLimit) {
+      $('#pace').hidden = false;
+      try {
+        const pace = readPace();
+        $('#pace').textContent = `FB Today: ${pace.count} / ${adapter.dailyLimit}`;
+      } catch {
+        $('#pace').textContent = 'Marketplace pacing storage unavailable.';
+      }
     }
+    $('#context').textContent = item ? ['ebay', 'facebook_marketplace', target]
+      .filter((key, i, keys) => keys.indexOf(key) === i)
+      .map((key) => `${platformNames[key]}: ${labels[effectiveRecord(item, key)?.status] || 'Unknown'}`).join(' · ') : '';
+  }
+
+  function render(preferred = select.value) {
+    const postedView = view.value === 'posted';
+    const options = ledger.targetQueue(inventory.values(), target, stored, postedView);
+    select.replaceChildren(new Option(options.length ? 'Choose an item' : 'No items in this view', ''),
+      ...options.map((item) => new Option(`${item.price} · ${item.title}`, item.sku)));
+    if (options.some((item) => item.sku === preferred)) select.value = preferred;
+    picker.hidden = true;
+    pick.setAttribute('aria-expanded', 'false');
+    picker.replaceChildren(...options.map((item) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.sku = item.sku;
+      button.setAttribute('role', 'option');
+      button.textContent = `${item.price} · ${item.title}`;
+      button.addEventListener('click', () => {
+        select.value = item.sku;
+        picker.hidden = true;
+        pick.setAttribute('aria-expanded', 'false');
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+      return button;
+    }));
+    pick.textContent = select.value ? select.selectedOptions[0]?.textContent || 'Choose an item'
+      : options.length ? 'Choose an item' : 'No items in this view';
+    $('#heading').textContent = `Thrifty Flippaz · ${platformNames[target]}`;
+    $('#count').textContent = `${options.length} ${postedView ? 'posted' : 'in queue'}`;
+    controls();
+    matrix();
   }
 
   function resetPhotos() {
     savedFiles = [];
-    save.hidden = true;
-    gallery.hidden = true;
+    save.hidden = gallery.hidden = true;
     gallery.replaceChildren();
   }
+
+  pick.addEventListener('click', () => {
+    if (pick.disabled) return;
+    picker.hidden = !picker.hidden;
+    pick.setAttribute('aria-expanded', String(!picker.hidden));
+  });
+  select.addEventListener('change', () => {
+    resetPhotos();
+    picker.hidden = true;
+    pick.setAttribute('aria-expanded', 'false');
+    pick.textContent = select.value ? select.selectedOptions[0]?.textContent || 'Choose an item' : 'Choose an item';
+    status.textContent = '';
+    controls();
+  });
+  view.addEventListener('change', () => {
+    resetPhotos();
+    status.textContent = '';
+    render();
+  });
+  $('details').addEventListener('toggle', matrix);
+
+  async function recordAction(action) {
+    if (busy || !ready) return;
+    const sku = select.value;
+    const item = inventory.get(sku);
+    if (action !== 'baseline' && !item) return;
+    busy = true;
+    controls();
+    try {
+      await refreshLedger();
+      const key = action === 'baseline' ? baselineKey(target) : recordKey(target, sku);
+      const label = platformNames[target];
+      if (action === 'baseline') {
+        if (stored.has(key)) {
+          if (!window.confirm(`Remove your empty baseline for ${label}?`)) return;
+          await GM.deleteValue(key);
+        } else {
+          if ([...inventory.values()].some((entry) => effectiveRecord(entry, target)?.status === 'posted')) return;
+          if (!window.confirm(`Confirm you have never posted inventory on ${label}. This applies only to ${label}.`)) return;
+          await GM.setValue(key, new Date().toISOString());
+        }
+      } else if (action === 'undo') {
+        if (!stored.has(key) || !window.confirm(`Remove the local ${label} post record for “${item.title}”?`)) return;
+        await GM.deleteValue(key);
+      } else {
+        if (effectiveRecord(item, target)?.status === 'posted') return;
+        const match = location.pathname.match(adapter.listing || /$^/);
+        const url = match ? location.origin + location.pathname : null;
+        const message = url
+          ? `Confirm the current page is your published ${label} listing for “${item.title}”. Save this link? ${url}`
+          : `Confirm you already published “${item.title}” on ${label}. Record it on this device?`;
+        if (!window.confirm(message)) return;
+        const now = new Date().toISOString();
+        await GM.setValue(key, {
+          status: 'posted', url, listingId: match?.[1] || null, postedAt: now,
+          verifiedAt: now, evidence: ['Seller confirmed manual publication in Safari'],
+          ...(!url ? { note: 'Listing URL unavailable at confirmation' } : {}),
+        });
+      }
+      await refreshLedger();
+      resetPhotos();
+      status.textContent = action === 'mark' ? `Recorded for ${label} on this device.` : 'Local ledger updated.';
+    } catch {
+      status.textContent = 'Could not update the local ledger.';
+    } finally {
+      busy = false;
+      render(sku);
+    }
+  }
+
+  mark.addEventListener('click', () => recordAction('mark'));
+  undo.addEventListener('click', () => recordAction('undo'));
+  baseline.addEventListener('click', () => recordAction('baseline'));
 
   save.addEventListener('click', async () => {
     if (savedFiles.length && navigator.canShare?.({ files: savedFiles })) {
@@ -227,140 +438,138 @@
       return link;
     }));
     gallery.hidden = false;
-    status.textContent = 'Touch and hold a photo to save it. Then add it in the listing photo picker.';
+    status.textContent = 'Touch and hold a photo to save it, then add it in the photo picker.';
   });
 
-  function craigslistPhotoStep() {
-    try {
-      const pending = JSON.parse(sessionStorage.getItem(draftKey) || 'null');
-      if (pending && Date.now() - pending.time < 30 * 60 * 1000) return pending.slug;
-    } catch { /* A separate photo step is still fillable by selecting the item again. */ }
+  function readPace() {
+    const date = dateFormat.format(new Date());
+    const saved = JSON.parse(localStorage.getItem(countKey) || 'null');
+    return saved?.date === date ? saved : { date, count: 0, lastFill: 0 };
+  }
+
+  function reserveFill() {
+    if (!adapter.dailyLimit) return '';
+    const pace = readPace();
+    if (pace.count >= adapter.dailyLimit) return 'Daily fill limit reached.';
+    const delay = pace.lastFill + adapter.gap - Date.now();
+    if (delay > 0) return `Wait ${Math.ceil(delay / 1000)}s before the next fill.`;
+    localStorage.setItem(countKey, JSON.stringify({ date: pace.date, count: pace.count + 1, lastFill: Date.now() }));
     return '';
   }
 
-  async function fillListing({ photosOnly = false } = {}) {
+  async function fillListing(photosOnly = false) {
     const item = inventory.get(select.value);
-    if (!item || busy) return;
-    busy = fill.disabled = select.disabled = true;
-    resetPhotos();
+    if (!ready || busy || !item || !canFill()) return;
+    busy = true;
+    controls();
     try {
-      const title = facebook ? field(['title'], 'input[name="title"]')
-        : field(['posting title', 'title'], '#PostingTitle, input[name="PostingTitle"]');
+      await refreshLedger();
+      const current = effectiveRecord(item, target)?.status;
+      if (current === 'posted') {
+        status.textContent = 'This SKU is already posted on this platform.';
+        return;
+      }
+      if (current === 'unknown' && !photosOnly &&
+        !window.confirm(`Have you checked that “${item.title}” has no existing ${platformNames[target]} listing?`)) return;
+      const title = field(adapter.labels, adapter.title);
       const scope = title?.closest('form, [role=dialog], main, [role=main]') || document;
       const price = field(['price'], '#price, input[name="price"]', scope);
       const description = field(['description'], '#PostingBody, textarea[name="PostingBody"], textarea[name="description"]', scope);
-      const locationField = facebook ? null : field(['city or neighborhood', 'specific location', 'location'], '#GeographicArea, input[name="GeographicArea"]', scope);
       const input = photoInput(scope) || photoInput();
-      if (!photosOnly && facebook) {
-        if (!title || !price || !description) {
-          status.textContent = 'Open the Marketplace item listing form first.';
-          return;
-        }
-        const pace = readPace();
-        if (pace.count >= limit) {
-          status.textContent = 'Daily Marketplace fill limit reached.';
-          return;
-        }
-        if (Date.now() - pace.lastFill < minimumGap) {
-          const seconds = Math.ceil((minimumGap - Date.now() + pace.lastFill) / 1000);
-          status.textContent = `Wait ${seconds}s before the next Marketplace fill.`;
-          return;
-        }
-        // Record synchronously before touching the form, including partial fills.
-        localStorage.setItem(countKey, JSON.stringify({ date: pace.date, count: pace.count + 1, lastFill: Date.now() }));
-        refreshCount();
-      } else if (!facebook && (!title || !price || !description) && !input) {
-        status.textContent = 'Open a Craigslist listing or photo step first.';
+      if ((!title || !price || !description) && !(adapter.stagedPhotos && input)) {
+        status.textContent = 'Open the listing form or its photo step first.';
         return;
       }
-
+      const waitMessage = reserveFill();
+      if (waitMessage) {
+        status.textContent = waitMessage;
+        return;
+      }
+      resetPhotos();
       const missing = [];
       if (!photosOnly && title) {
         if (!setValue(title, item.title)) missing.push('title');
         if (!setValue(price, String(item.price))) missing.push('price');
         if (!setValue(description, item.description)) missing.push('description');
-        if (!facebook && !setValue(locationField, 'Santa Cruz')) missing.push('location');
-        if (facebook && !await setCondition(item, scope)) missing.push('condition');
+        if (adapter.location && !setValue(field(['city or neighborhood', 'location'], adapter.location, scope), 'Santa Cruz')) missing.push('location');
+        if (adapter.condition && !await setCondition(item, scope)) missing.push('condition');
+        try { sessionStorage.setItem(draftKey, item.sku); } catch { /* Choose the SKU again after navigation. */ }
       }
       const review = missing.length ? `Fill ${missing.join(', ')} manually. ` : '';
-      if (!facebook && !input) {
-        try {
-          sessionStorage.setItem(draftKey, JSON.stringify({ slug: item.slug, time: Date.now() }));
-          status.textContent = review + 'Continue to the photo step to attach photos.';
-        } catch {
-          status.textContent = review + 'Select the same item on the photo step, then tap Fill Listing.';
-        }
+      if (adapter.stagedPhotos && !input) {
+        try { sessionStorage.setItem(photoKey, JSON.stringify({ sku: item.sku, until: Date.now() + 30 * 60000 })); }
+        catch { /* The photo step also accepts an explicit fill tap. */ }
+        status.textContent = review + 'Continue to the Craigslist photo step.';
         return;
       }
-
       status.textContent = review + 'Preparing photos…';
-      try { savedFiles = await filesFor(item); } catch { /* Safari can still open the original photos. */ }
+      try { savedFiles = await filesFor(item); } catch { /* The original photos can still be opened. */ }
       const attached = await attach(input, savedFiles);
-      if (!facebook && attached) {
-        try { sessionStorage.removeItem(draftKey); } catch { /* Storage may be disabled. */ }
+      if (adapter.stagedPhotos && attached) {
+        try { sessionStorage.removeItem(photoKey); } catch { /* Storage is optional for manual fills. */ }
       }
-      save.hidden = attached && !facebook;
+      save.hidden = attached && !adapter.condition;
       status.textContent = review + (attached
         ? 'Photos sent to the form. Check the previews before publishing.'
-        : 'Check the photo picker, or use Save Photos to add them manually.');
+        : 'Use Save Photos if the photo picker did not accept the photos.');
     } catch {
-      status.textContent = 'Could not finish the fill. Check the form before retrying.';
+      status.textContent = 'Fill paused. Check the draft and local ledger before retrying.';
     } finally {
       busy = false;
-      select.disabled = false;
-      fill.disabled = !inventory.has(select.value);
+      render(item.sku);
     }
   }
 
   fill.addEventListener('click', () => fillListing());
-  select.addEventListener('change', () => {
-    resetPhotos();
-    fill.disabled = !inventory.has(select.value);
-    status.textContent = '';
-  });
-  window.addEventListener('storage', (event) => {
-    if (event.key === countKey) refreshCount();
-  });
-
-  async function loadInventory() {
-    if (loading || inventory.size) return;
-    loading = true;
+  async function mount() {
     try {
-      const items = JSON.parse(await request(`${site}/ops/local-feed.json`, 'text'));
-      select.replaceChildren(new Option('Choose an item', ''));
-      for (const item of items) {
-        if (!item.slug || !item.title || !Number.isFinite(item.price) ||
-          !item.images?.length || !item.images.every((url) => url.startsWith(`${site}/assets/`))) continue;
-        inventory.set(item.slug, item);
-        select.add(new Option(`$${item.price} · ${item.title}`, item.slug));
+      if (!ledger) throw new Error('Shared queue engine missing');
+      const feed = JSON.parse(await request(`${site}/ops/local-feed.json`, 'text'));
+      if (feed.version !== 2 || !feed.platforms?.[target] || !Array.isArray(feed.items)) throw new Error('Invalid feed version');
+      platformNames = feed.platforms;
+      for (const item of feed.items) {
+        if (item.sku && item.title && item.platforms?.ebay?.status === 'posted'
+          && Number.isFinite(item.price) && item.images?.length
+          && item.images.every((url) => url.startsWith(`${site}/assets/`))) inventory.set(item.sku, item);
       }
-      if (!inventory.size) status.textContent = 'No available inventory.';
-      const pending = !facebook && photoInput() && craigslistPhotoStep();
-      if (pending && inventory.has(pending)) {
-        select.value = pending;
-        await fillListing({ photosOnly: true });
+      await refreshLedger();
+      ready = true;
+      let previous = '';
+      try { previous = sessionStorage.getItem(draftKey) || ''; } catch { /* Optional navigation context. */ }
+      render(previous);
+      if (adapter.stagedPhotos && select.value && photoInput()) {
+        let pending;
+        try { pending = JSON.parse(sessionStorage.getItem(photoKey) || 'null'); } catch { /* Manual fill remains available. */ }
+        if (pending?.sku === select.value && pending.until > Date.now()) await fillListing(true);
       }
+      if (!adapter.form) status.textContent = 'Use this queue to review SKUs and record manual posts.';
     } catch {
-      select.replaceChildren(new Option('Inventory unavailable', ''));
-      status.textContent = 'Reload this page to retry the inventory feed.';
-    } finally {
-      loading = false;
+      select.replaceChildren(new Option('Queue unavailable', ''));
+      status.textContent = 'Update the script or reload to reconnect to the feed and Userscripts storage.';
     }
   }
 
-  // Marketplace navigates inside the same document. Only show the tool on creation routes.
+  let mounted = false;
   function updateRoute() {
-    const active = facebook ? /^\/marketplace\/create(?:\/|$)/.test(location.pathname)
-      : location.hostname === 'post.craigslist.org' || /\/posting(?:\/|$)/.test(location.pathname);
-    if (!active || host.isConnected) {
-      if (!active) host.remove();
+    if (lastPath === location.pathname) return;
+    lastPath = location.pathname;
+    const active = adapter.active.test(lastPath) && (!adapter.stagedPhotos ||
+      location.hostname === 'post.craigslist.org' || /\/posting(?:\/|$)|\/\d+\.html$/.test(lastPath));
+    if (!active) {
+      host.remove();
       return;
     }
     document.body.append(host);
-    refreshCount();
-    loadInventory();
+    if (!mounted) {
+      mounted = true;
+      mount();
+    } else controls();
   }
 
+  window.addEventListener('focus', async () => {
+    if (!ready || busy || !host.isConnected) return;
+    try { await refreshLedger(); render(); } catch { /* Mutation still requires a fresh ledger read. */ }
+  });
   updateRoute();
-  if (facebook) setInterval(updateRoute, 750);
+  setInterval(updateRoute, 750);
 })();

@@ -26,7 +26,13 @@ jobs:
           cache: npm
       - run: npm ci
       - name: Pull eBay listing photos for the post feed
-        run: git fetch -q origin ebay-data && git show FETCH_HEAD:data/ebay/items.json > src/data/ebay-items.json || echo '{}' > src/data/ebay-items.json
+        run: |
+          if git fetch -q --depth 1 origin ebay-data && git show FETCH_HEAD:data/ebay/items.json > src/data/ebay-items.json; then
+            git show -s --format=%cI FETCH_HEAD > src/data/ebay-audit-time.txt
+          else
+            echo '{}' > src/data/ebay-items.json
+            echo '::warning::eBay audit unavailable; the crosslisting queue is empty for this build.'
+          fi
       - name: Pull what the poster already published (one feed post per item)
         run: curl -fsS --max-time 20 -A "Mozilla/5.0 (compatible; tf-deploy)" https://tf-ig-poster.thriftyflippaz.workers.dev/posted.json -o src/data/posted.json || echo '{}' > src/data/posted.json
       - run: npm run build

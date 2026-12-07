@@ -10,7 +10,7 @@ permissions:
 
 jobs:
   check:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -21,7 +21,19 @@ jobs:
       - run: npm ci
       - name: Guides written as data pass the guide linter (wording, links, no layout in fields)
         run: node scripts/guide_lint.mjs
+      - name: Load eBay audit for crosslisting
+        run: |
+          git fetch -q --depth 1 origin ebay-data
+          git show FETCH_HEAD:data/ebay/items.json > src/data/ebay-items.json
+          git show -s --format=%cI FETCH_HEAD > src/data/ebay-audit-time.txt
       - run: npm run build
+      - name: Install the crosslisting browser driver
+        run: npm install --no-save --package-lock=false --ignore-scripts playwright@1.65.2
+      - name: Independent crosslisting queues stay isolated
+        run: |
+          # GitHub-hosted runners already include Chrome; avoid a second browser download.\n          browser="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || true)"
+          test -n "$browser" || { echo "::error::No hosted Chrome/Chromium executable found"; exit 1; }
+          CHROMIUM_PATH="$browser" node --experimental-strip-types scripts/platform-ledger-check.mjs
       - name: Key pages exist
         run: |
           for page in index.html shop/index.html sell/index.html sales-calendar/index.html archive/index.html guides/index.html studio/index.html 404.html; do
