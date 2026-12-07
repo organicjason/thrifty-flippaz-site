@@ -1,0 +1,194 @@
+{
+  "type": "identification",
+  "slug": "how-much-are-vintage-levis-worth",
+  "title": "How much are vintage Levi's worth? Are my old Levi's worth anything?",
+  "category": "Identification",
+  "order": 67,
+  "seoTitle": "How Much Are Vintage Levi's Worth? 4 Checks",
+  "seoDescription": "Four checks for old Levi's: the red tab, the inside tags, the seams and hem, then size and condition. Then which group your pair is in and what to do.",
+  "answer": "Most Levi's from the 1990s on sell as good used jeans. Collectors pay real money for older pairs: a Big E red tab (before 1971) with no care tag, plus early details like a single felled inseam and selvedge. Size, fade and condition then decide the price.",
+  "intro": "Age gets a pair into the conversation; size, fade and condition decide the price, so two pairs from the same decade can sell far apart. For dating a pair in detail, use [the Levi's tag guide](/guides/how-to-identify-vintage-levis-the-tag-guide/).",
+  "itemWord": "pair",
+  "checks": [
+    {
+      "title": "Find the red tab",
+      "lead": "Look at the small red tab on the right back pocket and read how LEVI'S is spelled.",
+      "figures": [
+        {
+          "src": "/assets/guide-photos/how-much-are-vintage-levis-worth/r1-1B.webp",
+          "alt": "Red Levi's tab reading LEVI'S in capitals on a back pocket",
+          "caption": "A \"big E\" red tab on Levi's 501s: LEVI'S in all capital letters.",
+          "width": 1200,
+          "height": 900,
+          "credit": {
+            "name": "Olgierd Rudak",
+            "url": "https://commons.wikimedia.org/wiki/File:Levi%27s_501_%27big_E%27_Red_Tab_(2025-12-30).jpg",
+            "license": "CC0",
+            "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+            "via": "Wikimedia Commons"
+          },
+          "tag": "Older"
+        },
+        {
+          "src": "/assets/guide-photos/how-much-are-vintage-levis-worth/r1-1C.webp",
+          "alt": "Red Levi's tab with a lower-case e on a back pocket",
+          "caption": "A \"small e\" red tab on Levi's 501s: Levi's with a lower-case e.",
+          "width": 1200,
+          "height": 900,
+          "credit": {
+            "name": "Olgierd Rudak",
+            "url": "https://commons.wikimedia.org/wiki/File:Levi%27s_501_%27small_e%27_Red_Tab_(2025-12-29).jpg",
+            "license": "CC0",
+            "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+            "via": "Wikimedia Commons"
+          },
+          "tag": "Later"
+        }
+      ],
+      "rows": [
+        {
+          "see": "LEVI'S in all capitals (Big E)",
+          "means": "Before 1971. This is what serious collectors hunt, if Check 2 agrees."
+        },
+        {
+          "see": "Levi's with a lower-case e (small e)",
+          "means": "1971 or later. 1970s–80s small-e pairs with older tags interest denim buyers; later ones sell as used denim."
+        },
+        {
+          "see": "No red tab",
+          "means": "Very early (Levi's had no red tab before 1936) or a later pair with the tab cut off. The other details decide which."
+        }
+      ]
+    },
+    {
+      "title": "Read the tags inside",
+      "lead": "Turn the pair inside out and look for a care tag with washing instructions.",
+      "rows": [
+        {
+          "see": "No care tag",
+          "means": "Older: Levi's added care tags in the 1970s. With a Big E tab, this is the pre-1971 pair collectors want."
+        },
+        {
+          "see": "Care tag present",
+          "means": "1970s or later. Go by the tab and Check 3 for how old."
+        },
+        {
+          "see": "Tags cut out or unreadable",
+          "means": "Lowers the value and removes evidence. The tab and seams have to carry the dating."
+        }
+      ]
+    },
+    {
+      "title": "Look at the seams and the hem",
+      "lead": "Look at the inside leg seam, turn a cuff up to see the outseam, and check whether the hem is the original.",
+      "rows": [
+        {
+          "see": "Single felled inseam (one row of stitching folded over)",
+          "means": "An early detail denim buyers look for on 1970s–80s and older pairs."
+        },
+        {
+          "see": "Selvedge outseam (finished woven edge)",
+          "means": "An early detail that supports an older date when the tab and tags agree."
+        },
+        {
+          "see": "Original hem intact",
+          "means": "Good: buyers check the hem stitching."
+        },
+        {
+          "see": "Hemmed shorter or cut into shorts",
+          "means": "Lower value: the original hem is part of what buyers check."
+        }
+      ],
+      "callout": {
+        "kind": "worth",
+        "text": "Era signs only count together. A pair whose tab, patch, care tag, inseam, hem and selvedge all point the same way sells for more than one with mixed signals."
+      }
+    },
+    {
+      "title": "Measure it and check the condition",
+      "lead": "Lay the pair flat. Measure the waist across, the inseam, the rise and the leg opening, then look it over.",
+      "rows": [
+        {
+          "see": "A size people wear",
+          "means": "More bidders: most buyers want to wear what they buy, so waist and inseam decide how many can bid."
+        },
+        {
+          "see": "Natural, even fading and honeycomb creases from real wear",
+          "means": "Appeals to denim buyers."
+        },
+        {
+          "see": "Crotch blowout, torn belt loops, large holes or repairs",
+          "means": "Lower value. Some buyers want worn-in pairs, but heavy damage limits the market."
+        },
+        {
+          "see": "Readable patch, intact tab, legible tags",
+          "means": "Complete: adds to the price."
+        },
+        {
+          "see": "Mildew or strong storage odour",
+          "means": "Lower value."
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "title": "A pre-1971 Big E pair",
+      "shows": "a Big E tab and no care tag, with seams and hem that agree.",
+      "do": "don't wash, bleach, hem or cut it. Take the photos below and get it checked by someone who deals in vintage denim before you price it."
+    },
+    {
+      "title": "1970s–80s vintage",
+      "shows": "a small-e tab, older tags, maybe a single felled inseam or selvedge.",
+      "do": "sell it as vintage. Price it from **sold** pairs with the same tab, tags and measured size, not asking prices."
+    },
+    {
+      "title": "1990s or later",
+      "shows": "a small-e tab, a modern care tag, no early details.",
+      "do": "sell it as good used denim. Fit, size and a natural fade make the difference, so list the flat measurements."
+    },
+    {
+      "title": "No tab, or signs that disagree",
+      "shows": "a missing tab, cut-out tags, or details pointing to different eras.",
+      "do": "take the photos below and get a second opinion: it can be very early or a later pair with parts removed."
+    }
+  ],
+  "photosToTake": [
+    "The front and the back, laid flat.",
+    "The red tab, close up.",
+    "The back patch.",
+    "Every inside tag, front and back.",
+    "The back of the top button.",
+    "The hem, and the outseam turned out.",
+    "The waist, inseam, rise and leg opening measured flat with a tape."
+  ],
+  "faqs": [
+    {
+      "q": "Why don't you give a price range?",
+      "a": "Prices for vintage denim change with size and condition, and an average would mislead you about your pair. The only reliable number is what the same model, era and size sold for recently."
+    },
+    {
+      "q": "Should I wash them before selling?",
+      "a": "No. Washing hard or bleaching an unwashed or lightly worn pair lowers its value. Sell it as found."
+    },
+    {
+      "q": "Are old Levi's jackets worth anything too?",
+      "a": "Yes. Older Levi's trucker jackets have their own collector market, judged on the same markers: tab, tags and condition."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Levi Strauss & Co.: 3 ways to identify vintage Levi's jeans",
+      "url": "https://levistrauss.com/2015/08/17/3-ways-to-identify-vintage-levis-jeans"
+    },
+    {
+      "title": "Levi Strauss & Co.: 85 years of the Levi's Red Tab",
+      "url": "https://www.levistrauss.com/2021/09/01/85-years-of-the-levis-red-tab/"
+    }
+  ],
+  "related": [
+    "how-to-identify-vintage-levis-the-tag-guide",
+    "how-to-tell-if-you-have-vintage-levis",
+    "what-vintage-clothing-sells-best"
+  ]
+}

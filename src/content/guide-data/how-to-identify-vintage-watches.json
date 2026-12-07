@@ -1,0 +1,213 @@
+{
+  "type": "identification",
+  "slug": "how-to-identify-vintage-watches",
+  "title": "How to identify vintage watches",
+  "category": "Identification",
+  "order": 16,
+  "seoTitle": "How to Identify a Vintage Watch: Dial, Numbers, Parts",
+  "seoDescription": "Five checks for a vintage watch: brand and model, reference and serial numbers, original or refinished dial, matching parts, metal marks. Then what to do.",
+  "answer": "Read the brand and model on the dial, find the reference and serial numbers (between the lugs, on the case back or inside), check the dial is original, then check every part agrees with the same model and era. Don't open the case back yourself: that's a watchmaker's job.",
+  "intro": "A watch drawer can hold a cheap fashion watch and a collector piece side by side, and from the front they look alike. The dial starts the identification; the numbers, the dial's originality and the parts finish it.",
+  "itemWord": "watch",
+  "checks": [
+    {
+      "title": "Read the dial and case for brand and model",
+      "lead": "Start with what's printed on the dial and the shape and size of the case. This is the starting point, not the answer: everything after this confirms or contradicts it.",
+      "rows": [
+        {
+          "see": "A famous maker's name on the dial",
+          "means": "A starting point only. Every famous maker also made ordinary models, and famous models are faked at every quality level."
+        },
+        {
+          "see": "An ordinary or unknown brand",
+          "means": "Not a reason to stop: ordinary brands have rare models too. The reference number in Check 2 decides."
+        },
+        {
+          "see": "A model name on the dial, case shape and size",
+          "means": "Narrows the model. Write it down and compare it with the reference number."
+        }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/how-to-identify-vintage-watches/r1-1D.webp",
+          "alt": "Vintage gold-tone Huguenin wristwatch on a leather strap",
+          "caption": "Dial branding: the maker's name is printed on the dial of this vintage Huguenin wristwatch.",
+          "width": 1024,
+          "height": 683,
+          "credit": {
+            "name": "GuySie",
+            "url": "https://www.flickr.com/photos/76491533@N00/7597487858",
+            "license": "CC BY-SA 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+            "via": "flickr"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Find the reference and serial numbers",
+      "lead": "The reference number identifies the model; the serial number identifies this one watch and dates it within the maker's numbering. Search each with the brand name to tell them apart.",
+      "rows": [
+        {
+          "see": "Numbers between the lugs (move the strap aside)",
+          "means": "On a Rolex, both the reference and the serial sit there. Getting the bracelet or strap off is best left to a jeweller so the case doesn't get scratched."
+        },
+        {
+          "see": "A serial engraved on the outside of the case back",
+          "means": "Common on newer watches, depending on brand and era."
+        },
+        {
+          "see": "Paperwork with a \"style\" or \"reference\" number",
+          "means": "Warranty cards and receipts list both numbers. Keep them with the watch."
+        },
+        {
+          "see": "No numbers outside",
+          "means": "On many vintage watches the numbers are inside the case, and the movement can carry its own serial. A watchmaker opens it; don't do it yourself."
+        },
+        {
+          "see": "A serial you can search in the maker's database",
+          "means": "Free company databases can narrow the watch to roughly its year of manufacture."
+        }
+      ],
+      "callout": {
+        "kind": "flag",
+        "text": "Don't open the case back or force the crown of a long-dead watch. One slipped tool scars the case or damages the movement, and an unopened watch loses nothing."
+      }
+    },
+    {
+      "title": "Look closely at the dial",
+      "lead": "Use a loupe or a phone zoom. An original dial is a major value factor: refinished dials sell for less, and all-original watches fetch more at auction.",
+      "rows": [
+        {
+          "see": "Crisp, even printing, consistent fonts and spacing",
+          "means": "Consistent with a factory-printed original dial."
+        },
+        {
+          "see": "Uneven fonts or spacing, indices or tracks that aren't crisp",
+          "means": "Signs of a refinished, hand-done dial."
+        },
+        {
+          "see": "No \"Swiss\" or \"Swiss Made\" at 6 o'clock on a Swiss watch",
+          "means": "A refinish sign: most refinishers don't put that text back."
+        },
+        {
+          "see": "A high-gloss, perfect dial in a worn case",
+          "means": "Warning sign. Original dials oxidise over time, so a perfect dial in a scuffed case points to a redo."
+        },
+        {
+          "see": "Neon or bright white lume on an old watch, or dial lume that doesn't match the hands",
+          "means": "Relumed or replaced parts. Old tritium lume glows weakly and has turned yellowish or brownish."
+        }
+      ],
+      "note": "Don't wipe or clean the dial and don't polish the case: touching a dial can ruin it, and polishing rounds off the case lines collectors pay for."
+    },
+    {
+      "title": "Check that every part agrees",
+      "lead": "A watch can be built from genuine parts of different watches (a \"frankenwatch\"). Each part can be real while the watch is not correct, so every part has to fit the same reference and era.",
+      "rows": [
+        {
+          "see": "Bright white lume on the hands beside cream dial markers",
+          "means": "Replaced hands: they show a patina mismatch."
+        },
+        {
+          "see": "Case serial and movement serial from different eras",
+          "means": "The movement was swapped. A watchmaker reads the movement's maker, calibre and serial against the case."
+        },
+        {
+          "see": "Details that differ from the reference's documented specification",
+          "means": "Possible frankenwatch. Compare with auction catalogues or the brand's archive for that reference."
+        },
+        {
+          "see": "The wrong movement for the claimed model",
+          "means": "Counterfeit or assembled. A wrong movement ends the discussion."
+        },
+        {
+          "see": "A pocket-watch movement in a wristwatch case",
+          "means": "A conversion. Legitimate when it's described as one, misrepresented when it isn't."
+        }
+      ]
+    },
+    {
+      "title": "Look for metal marks on the case",
+      "lead": "Check inside the case back (if a watchmaker opens it) and on the lugs for small stamped marks.",
+      "rows": [
+        {
+          "see": "Hallmarks or purity stamps",
+          "means": "They certify the metal. A gold case carries metal value as a floor under the price. Read them with [the gold marks guide](/guides/how-to-identify-gold-jewelry-marks-and-karat-stamps/)."
+        },
+        {
+          "see": "No hallmark you can read",
+          "means": "No gold claim. Plated and gold-filled cases exist at every level, and the marks are the evidence."
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "title": "A correct, original collector watch",
+      "shows": "a reference and serial you can read, an original dial, and parts that all agree with the same model and era.",
+      "do": "leave it as found: don't polish, open or force the crown. Take the photos below and get it checked, then price it from **sold** listings for the same reference, dial originality and condition. Box and papers add to the price, so keep them with it."
+    },
+    {
+      "title": "A genuine watch with a refinished dial or replaced parts",
+      "shows": "signs of a redone dial, relumed or replaced hands, or a replaced crown, on an otherwise correct watch.",
+      "do": "sell it described as exactly that (refinished dial, replaced hands), priced from sold listings for the same reference in the same state, not from all-original examples."
+    },
+    {
+      "title": "An assembled watch, conversion or fake",
+      "shows": "a movement from another era or model, details off the reference's specification, or a movement that's wrong for the brand.",
+      "do": "never sell it as correct. Describe it as an assembled watch or conversion, or don't sell it at all if it's a counterfeit."
+    },
+    {
+      "title": "An ordinary model",
+      "shows": "a reference that searches to a common or fashion model.",
+      "do": "sell it as found, saying whether it runs, priced from sold listings for that model. Not running isn't worthless: it's priced as not running."
+    },
+    {
+      "title": "Can't tell yet",
+      "shows": "numbers you can't find without opening the case, or signs that point different ways.",
+      "do": "take the photos below and get a second opinion; a watchmaker opens the case if the movement needs checking."
+    }
+  ],
+  "photosToTake": [
+    "The dial straight-on, in focus, without glare.",
+    "The case back.",
+    "Both lug areas with the strap moved aside, if numbers show.",
+    "The hands and crown close up.",
+    "Any hallmarks or metal stamps.",
+    "Any box, papers or service receipts."
+  ],
+  "faqs": [
+    {
+      "q": "The watch doesn't run. Is it worth anything?",
+      "a": "It can be: collector models sell not running, priced for the repair they'll need. What matters is that the parts are correct and the description is honest. A common fashion watch that doesn't run is a different answer, and sold listings for that model show it."
+    },
+    {
+      "q": "Can I wind it to see if it runs?",
+      "a": "Not if it hasn't run in decades. Don't force the crown: old lubricants and parts break under pressure. Have a watchmaker assess it first, and sell it as found if you'd rather not pay for that."
+    },
+    {
+      "q": "Is my gold-coloured watch solid gold?",
+      "a": "Only if the hallmarks say so. Look for stamped marks inside the case back or on the lugs; plated and filled cases look the same from outside."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Gear Patrol: How to find your watch's serial number",
+      "url": "https://www.gearpatrol.com/watches/a34428307/how-to-find-your-watch-serial-number/"
+    },
+    {
+      "title": "SwissWatchExpo: How to spot a refinished dial",
+      "url": "https://swisswatchexpo.com/thewatchclub/how-to-spot-a-restored-dial"
+    },
+    {
+      "title": "WatchScanning: Frankenwatch, how to spot mismatched parts in vintage watches",
+      "url": "https://www.watchscanning.com/guides/frankenwatch-explained/"
+    }
+  ],
+  "related": [
+    "what-is-my-vintage-watch-worth",
+    "where-to-sell-antique-pocket-watches",
+    "how-to-identify-gold-jewelry-marks-and-karat-stamps"
+  ]
+}
