@@ -34,6 +34,12 @@ jobs:
           # GitHub-hosted runners already include Chrome; avoid a second browser download.\n          browser="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || true)"
           test -n "$browser" || { echo "::error::No hosted Chrome/Chromium executable found"; exit 1; }
           CHROMIUM_PATH="$browser" node --experimental-strip-types scripts/platform-ledger-check.mjs
+      - name: Every queued social card renders without losing inventory
+        run: |
+          browser="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || true)"
+          test -n "$browser" || { echo "::error::No hosted Chrome/Chromium executable found"; exit 1; }
+          CHROMIUM_PATH="$browser" node scripts/social_cards.mjs dist
+          test -s dist/feeds/ig-ids.json
       - name: Key pages exist
         run: |
           for page in index.html shop/index.html sell/index.html sales-calendar/index.html archive/index.html guides/index.html studio/index.html 404.html; do
