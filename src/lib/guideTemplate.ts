@@ -46,6 +46,7 @@ export const guideJson = z.object({
   seoTitle: text(10, 60),
   seoDescription: text(50, 155),
   shop: z.array(z.string()).optional(),
+  image: z.string().startsWith('/assets/').optional(), // cover image under the title
   // The "In short" box and the search snippet: the whole answer, 150–320 characters.
   answer: text(150, 320),
   intro: text(50, 500),

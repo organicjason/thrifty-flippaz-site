@@ -35,7 +35,7 @@ export function allGuides(): Promise<Guide[]> {
       if (e.id !== g.slug) throw new Error(`guide-data/${e.id}.json: file name must equal its slug "${g.slug}"`);
       return {
         data: { title: g.title, slug: g.slug, category: g.category, snippet: g.answer, order: g.order,
-          seoTitle: g.seoTitle, seoDescription: g.seoDescription, shop: g.shop },
+          seoTitle: g.seoTitle, seoDescription: g.seoDescription, shop: g.shop, image: g.image },
         body: renderGuideMarkdown(g, titleOf),
         source: 'json',
       };
