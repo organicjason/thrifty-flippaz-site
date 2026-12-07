@@ -38,24 +38,6 @@
       "qty": 1,
       "order": "LOCAL-2026-12-04-polo-ralph-lauren-rugby-shirt-90s",
       "note": "Sold Marketplace 2026-12-04 for $60 cash; reported by Jay"
-    },
-    "257827639483": {
-      "soldAt": "2026-12-04",
-      "source": "manual",
-      "qty": 1,
-      "note": "Fisher-Price Little People castle 993: eBay Browse API reports OUT_OF_STOCK (nightly audit 2026-12-04); marked sold on the site per AGENTS.md §7"
-    },
-    "257870238488": {
-      "soldAt": "2026-12-06",
-      "source": "ebay-audit",
-      "qty": 1,
-      "note": "redskins-sweater-cliff-engle: eBay Browse API reports OUT_OF_STOCK (nightly audit 2026-12-06); marked sold automatically"
-    },
-    "257817553182": {
-      "soldAt": "2026-12-06",
-      "source": "ebay-audit",
-      "qty": 1,
-      "note": "walthour-art-deco-bust: eBay Browse API reports OUT_OF_STOCK (nightly audit 2026-12-06); marked sold automatically"
     }
   },
   "version": 1
