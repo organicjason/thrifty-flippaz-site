@@ -29,7 +29,7 @@ jobs:
       - run: npm run build
       - name: Install browser for the crosslisting regression check
         run: |
-          npm install --no-save --package-lock=false playwright@1.57.0
+          npm install --no-save --package-lock=false playwright@1.65.2
           npx playwright install --with-deps chromium
       - name: Independent crosslisting queues stay isolated
         run: node --experimental-strip-types scripts/platform-ledger-check.mjs
