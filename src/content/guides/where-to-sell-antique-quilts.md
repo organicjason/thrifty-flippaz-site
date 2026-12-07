@@ -115,7 +115,6 @@ Each route's terms below are only what that business's own page states.
 | **Quilt dealers and collectors** | Terms set by each dealer; ask before you send it | Quilts in a style, region or era a collector specialises in |
 | **Consignment** (Thrifty Flippaz) | 35% commission of the gross sale; eBay fees come out of proceeds; 90-day window; monthly itemised statement; no sale, no cost | Quilts that need a national buyer searching by pattern and era |
 | **Online yourself** (eBay) | Most categories: 13.6% final value fee up to $7,500 per item, 2.35% above that; per-order fee $0.30 on orders of $10 or less, $0.40 over $10; first 250 listings a month free | Sellers who'll photograph, describe every flaw, fold and ship carefully |
-| **Local vintage buyer** (Thrifty Flippaz) | Buys antiques, collectibles and vintage: text a photo to 707-560-3071 to find out if they'll buy it; free local pickup across Santa Cruz County by arrangement | A chest of quilts, or a household of antiques with quilts in it |
 
 > **Worth knowing:** Not every antique shop handles textiles. Ask before you load the car. Estate sale companies sell quilts as part of a household, and crafters buy cutter quilts.
 

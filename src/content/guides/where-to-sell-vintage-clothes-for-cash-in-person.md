@@ -2,11 +2,11 @@
 title: "Where to sell vintage clothes for cash in person"
 slug: "where-to-sell-vintage-clothes-for-cash-in-person"
 category: "Selling"
-snippet: "In Santa Cruz you can sell vintage clothes in person at Crossroads Trading (811 Pacific Ave) or Freestyle Clothing Exchange (100-B Pacific Ave), both cash or trade. Or meet Thrifty Flippaz at 17th & Brommer (People's Coffee, Live Oak) with photos sent ahead. A counter pays a shop price on the spot. We buy or consign the pieces collectors pay more for."
+snippet: "In Santa Cruz you can sell vintage clothes in person at Crossroads Trading (811 Pacific Ave) or Freestyle Clothing Exchange (100-B Pacific Ave), both cash or trade. Or meet Thrifty Flippaz at 17th & Brommer (People's Coffee, Live Oak) with photos sent ahead. A counter pays a shop price on the spot. We take the pieces collectors pay more for on consignment."
 jumpPills: false
 order: 38
 ---
-> **The short answer:** In Santa Cruz you can sell vintage clothes in person at Crossroads Trading (811 Pacific Ave) or Freestyle Clothing Exchange (100-B Pacific Ave), both cash or trade. Or meet Thrifty Flippaz at 17th & Brommer (People's Coffee, Live Oak) with photos sent ahead. A counter pays a shop price on the spot. We buy or consign the pieces collectors pay more for.
+> **The short answer:** In Santa Cruz you can sell vintage clothes in person at Crossroads Trading (811 Pacific Ave) or Freestyle Clothing Exchange (100-B Pacific Ave), both cash or trade. Or meet Thrifty Flippaz at 17th & Brommer (People's Coffee, Live Oak) with photos sent ahead. A counter pays a shop price on the spot. We take the pieces collectors pay more for on consignment.
 
 ## Where to sell vintage clothes near me for cash
 

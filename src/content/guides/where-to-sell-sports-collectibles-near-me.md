@@ -110,7 +110,6 @@ PSA's own advice is to check eBay sold listings for the card at the grade you ex
 | **Grade, then sell** | PSA, BAS and other graders charge per item; the graded card or certified autograph then goes to any route below | Key cards and major signatures in strong condition |
 | **Selling online yourself** (eBay) | Sports Trading Cards: 13.25% final value fee on the sale up to $7,500, 2.35% on the portion over $7,500, plus $0.30 per order of $10 or less or $0.40 above. | Cards and smaller items you can photograph and ship |
 | **Consignment with Thrifty Flippaz** | 35% commission of the gross sale; eBay fees come out of proceeds; 90-day selling window; monthly itemised statement; no sale, no cost. Free local pickup across Santa Cruz County by arrangement. | Mixed boxes with national buyers, and collections you don't want to list yourself |
-| **A local buyer** (Thrifty Flippaz) | Buys collectibles and answers sports memorabilia questions by photo: text a photo to 707-560-3071. | Fan items and mixed lots you'd rather sell once |
 
 > **Worth knowing:** Pennants, framed jerseys and bulky equipment are awkward to ship. Local Giants, A's, 49ers and Warriors fans buy these, so a local sale or pickup often beats a listing that needs careful packing.
 

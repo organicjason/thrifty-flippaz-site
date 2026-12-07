@@ -50,6 +50,6 @@ Keep a piece signed by several people intact. For a box of separate photos, rese
 
 ## Send us a photo
 
-Send the front, the back, the size and a close-up of the writing. If you have several pieces, add one photo of the whole group and say whether you want to sell them together. Text them to 707-560-3071 to find out whether it's something Thrifty Flippaz will buy or consign.
+Send the front, the back, the size and a close-up of the writing. If you have several pieces, add one photo of the whole group and say whether you want to sell them together. Text them to 707-560-3071 to find out whether it's something Thrifty Flippaz will take on consignment.
 
 Related: [Where to sell memorabilia near me](/guides/where-to-sell-memorabilia-near-me/) · [Is my item worth anything? Send a photo and find out](/guides/is-my-item-worth-anything-send-a-photo-and-find-out/)

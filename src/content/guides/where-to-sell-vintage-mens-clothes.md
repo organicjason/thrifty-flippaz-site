@@ -25,7 +25,7 @@ Plain old suits and dress slacks are the hardest sell. They're worth pulling out
 * **Moon Zooom**, 813 Pacific Ave, Santa Cruz. Its Downtown Santa Cruz listing describes vintage for men and women from the '80s and earlier and says to call ahead to see if a buyer is in.
 * **Freestyle Clothing Exchange**, 100-B Pacific Ave. A buy-sell-trade shop that takes vintage for cash or trade.
 * **Crossroads Trading**, 811 Pacific Ave. Buys current, in-style clothing for cash or trade. Good for newer menswear, less so for older pieces.
-* **Thrifty Flippaz.** We buy vintage men's clothing, or consign it online to buyers across the country. We pick up free across Santa Cruz County by arrangement, or meet at 17th & Brommer (People's Coffee, Live Oak).
+* **Thrifty Flippaz.** We consign vintage men's clothing online to buyers across the country. We pick up free across Santa Cruz County by arrangement, or meet at 17th & Brommer (People's Coffee, Live Oak).
 
 ## Why do online buyers often pay more for men's vintage?
 

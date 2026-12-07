@@ -2,17 +2,17 @@
 title: "Where to sell collectibles near me for cash"
 slug: "where-to-sell-collectibles-near-me-for-cash"
 category: "Selling"
-snippet: "For collectibles around Santa Cruz, a local shop or dealer pays cash today at a price that leaves room to resell. Collectors searching online pay the most for exact pieces: records, cards, comics, toys, coins and anything with a model number. Thrifty Flippaz buys or consigns collectibles locally and sells them to those buyers. Text a photo for a straight answer on each piece."
+snippet: "For collectibles around Santa Cruz, a local shop or dealer pays cash today at a price that leaves room to resell. Collectors searching online pay the most for exact pieces: records, cards, comics, toys, coins and anything with a model number. Thrifty Flippaz takes collectibles on consignment locally and sells them to those buyers. Text a photo for a straight answer on each piece."
 jumpPills: false
 order: 43
 ---
-> **The short answer:** For collectibles around Santa Cruz, a local shop or dealer pays cash today at a price that leaves room to resell. Collectors searching online pay the most for exact pieces: records, cards, comics, toys, coins and anything with a model number. Thrifty Flippaz buys or consigns collectibles locally and sells them to those buyers. Text a photo for a straight answer on each piece.
+> **The short answer:** For collectibles around Santa Cruz, a local shop or dealer pays cash today at a price that leaves room to resell. Collectors searching online pay the most for exact pieces: records, cards, comics, toys, coins and anything with a model number. Thrifty Flippaz takes collectibles on consignment locally and sells them to those buyers. Text a photo for a straight answer on each piece.
 
 ## Who buys collectibles near me?
 
 * **Local shops and dealers:** fast cash, at their buying price.
 * **Estate sale companies:** when the collectibles are part of a whole household.
-* **Thrifty Flippaz:** we buy or consign collections and sell each piece to the buyers searching for it by name. Free local pickup in Santa Cruz County for larger lots.
+* **Thrifty Flippaz:** we take collections on consignment and sell each piece to the buyers searching for it by name. Free local pickup in Santa Cruz County for larger lots.
 
 ## Category guides
 

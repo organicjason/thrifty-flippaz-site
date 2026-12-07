@@ -50,6 +50,6 @@ Rewiring for safety is common and usually expected by buyers. Keep the original 
 
 ## Can I sell lamps in Santa Cruz County?
 
-Glass shades are fragile and expensive to ship, so many lamps sell best locally. For signed or designer pieces, the national market usually pays more. Thrifty Flippaz buys antiques and sells them online to national buyers, and can tell you from photos which way your lamp should go. Text the photos to 707-560-3071. Pickup across Santa Cruz County is free by arrangement, which matters for a lamp you don't want to carry around.
+Glass shades are fragile and expensive to ship, so many lamps sell best locally. For signed or designer pieces, the national market usually pays more. Thrifty Flippaz takes antiques on consignment and sells them online to national buyers, and can tell you from photos which way your lamp should go. Text the photos to 707-560-3071. Pickup across Santa Cruz County is free by arrangement, which matters for a lamp you don't want to carry around.
 
 Related: [How to tell if antique glass is valuable](/guides/how-to-tell-if-antique-glass-is-valuable/) · [How to tell if an antique is valuable](/guides/how-to-tell-if-an-antique-is-valuable/) · [Where to sell antique furniture](/guides/where-to-sell-antique-furniture/)

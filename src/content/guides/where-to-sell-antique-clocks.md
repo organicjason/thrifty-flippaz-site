@@ -101,7 +101,6 @@ In clock collecting, a marriage is a clock assembled from parts of different clo
 | **NAWCC marts and chapters** | The NAWCC says members buy, sell and trade clocks at member events through the year. Chapter mini marts can be open to the public: Denver Chapter 21's lists free admission and tables for rent. | Reaching collectors directly |
 | **Consignment with Thrifty Flippaz** | 35% commission of the gross sale; eBay fees come out of proceeds; 90-day selling window; monthly itemised statement; no sale, no cost. Free local pickup across Santa Cruz County by arrangement. | Clocks with a national buyer, and big ones you can't move yourself |
 | **Selling online yourself** (eBay) | 13.6% final value fee in most categories, plus a small per-order fee. The fee table lists no separate rate for clocks or antiques. | Smaller clocks you can photograph, pack and ship |
-| **A local vintage buyer** (Thrifty Flippaz) | Buys antiques, collectibles and vintage. Text a photo to 707-560-3071 to find out if they'll buy it. | Clocks you'd rather sell once than list |
 
 > **Worth knowing:** Tall case clocks are the hard part. Howard Miller's moving instructions alone mean securing cables or chains and taking off the weights, pendulum and any chime tubes, so local buyers and pickup usually make more sense than a sale that needs freight.
 

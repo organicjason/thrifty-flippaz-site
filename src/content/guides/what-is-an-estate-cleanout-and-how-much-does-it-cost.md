@@ -29,7 +29,7 @@ The difference from the services people confuse it with: **an estate sale** sell
 | --- | --- | --- | --- | --- |
 | **Estate sale company** | Prices and sells the contents, usually on site | A commission on what sells; Checkbook says some charge a flat fee or sliding scale, some set a minimum, and some charge extra for the post-sale cleanout | Empty the house, unless the contract says so | Furniture, kitchen, tools, everyday household goods |
 | **Cleanout / junk-removal company** | Loads and hauls away | By volume: 1-800-GOT-JUNK charges by how much of the truck your items fill, priced on site; single items by size and removal time | Sort for value; take hazardous materials | What's left after selling and donating |
-| **Buyer or consigner for the valuables** (Thrifty Flippaz) | Buys or sells antiques, collectibles, vintage clothes and designer fashion online | Consignment: 35% commission of the gross sale, eBay fees out of proceeds, no sale no cost. Buying: text a photo to 707-560-3071 to find out if they'll buy it | Clear the rest of the house | The pieces collectors search for by name |
+| **Consignment for the valuables** (Thrifty Flippaz) | Sells antiques, collectibles, vintage clothes and designer fashion online on consignment | Consignment: 35% commission of the gross sale, eBay fees out of proceeds, 90-day selling window, monthly itemised statement, no sale no cost, free local pickup across Santa Cruz County by arrangement; text a photo to 707-560-3071 | Clear the rest of the house | The pieces collectors search for by name |
 | **Donation** | Takes usable goods | No payment to you; Angi notes donation pickups typically charge a transport fee | Take broken, soiled or unsafe items | Usable goods with no resale market |
 | **Doing it yourself** | Everything, on your own time | Your labour, plus whatever you rent or pay to dispose of | Price the valuables for you | Small homes, flexible deadlines |
 
@@ -68,16 +68,16 @@ A hauler charges for the space and labour your things take, not for what they're
 
 ## Valuables: a buyer or consignment
 
-Estate-sale foot traffic is a local crowd. Antiques, collectibles, vintage clothing and designer pieces often have national buyers who search for the exact item by name. Thrifty Flippaz buys or consigns those and sells them online:
+Estate-sale foot traffic is a local crowd. Antiques, collectibles, vintage clothing and designer pieces often have national buyers who search for the exact item by name. Thrifty Flippaz takes those on consignment and sells them online:
 
-| | Selling to Thrifty Flippaz | Consigning with Thrifty Flippaz |
-| --- | --- | --- |
-| **How it starts** | Text a photo to 707-560-3071 to find out if they’ll buy it | Photos of the pieces first |
-| **What you get** | An offer on what they buy | Sale price minus a 35% commission of the gross sale and eBay fees |
-| **Window** | — | 90 days |
-| **Reporting** | — | Monthly itemised statement |
-| **If it doesn't sell** | — | No sale, no cost |
-| **Pickup** | Free local pickup across Santa Cruz County by arrangement | Free local pickup across Santa Cruz County by arrangement |
+| | Consigning with Thrifty Flippaz |
+| --- | --- |
+| **How it starts** | Text a photo to 707-560-3071 |
+| **What you get** | Sale price minus a 35% commission of the gross sale and eBay fees |
+| **Window** | 90 days |
+| **Reporting** | Monthly itemised statement |
+| **If it doesn't sell** | No sale, no cost |
+| **Pickup** | Free local pickup across Santa Cruz County by arrangement |
 
 Angi also suggests asking any cleanout company whether it will buy jewellery or collectibles, which can offset part of the bill.
 
@@ -190,7 +190,7 @@ Santa Cruz County residents of unincorporated areas, Scotts Valley, Capitola and
 
 ### Does Thrifty Flippaz do full cleanouts?
 
-For clothes, yes: free pickup across Santa Cruz County, pulling what sells and donating the rest to Goodwill. They also buy or consign antiques, collectibles and designer fashion found during a cleanout. The rest of the house goes to an estate sale, donation or a hauler.
+For clothes, yes: free pickup across Santa Cruz County, pulling what sells and donating the rest to Goodwill. They also take antiques, collectibles and designer fashion found during a cleanout on consignment. The rest of the house goes to an estate sale, donation or a hauler.
 
 ## Sources
 

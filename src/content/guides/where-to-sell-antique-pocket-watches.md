@@ -119,7 +119,6 @@ The Pocket Watch Database says the movement's configuration is set by where the 
 | **Gold buyers and jewelers** | Price by metal weight. | Solid gold cases around plain, low-grade movements, and only after the movement has been checked |
 | **Consignment with Thrifty Flippaz** | 35% commission of the gross sale; eBay fees come out of proceeds; 90-day selling window; monthly itemised statement; no sale, no cost. Free local pickup across Santa Cruz County by arrangement. | Watches with a national collector market, when you don't want to photograph, list and ship |
 | **Selling online yourself** (eBay) | In Jewelry & Watches > Watches, Parts & Accessories: 15% of the sale up to $1,000, 6.5% of the portion from $1,000 to $7,500, 3% above $7,500, plus a per-order fee ($0.30 on orders of $10 or less, $0.40 above). | Watches you can photograph well and describe by maker, grade and serial |
-| **A local vintage buyer** (Thrifty Flippaz) | Buys antiques and collectibles. Text a photo to 707-560-3071 to find out if they'll buy it. | Selling once instead of listing |
 
 > **Red flag:** The scrap trap. Under the FTC's jewelry guides, "gold filled" means a gold layer of at least 1/20th of the metal's weight, so a gold-filled case has little scrap value, while a solid gold case melted for weight loses whatever a collector would have paid for the movement. Identify the movement before anyone weighs the case.
 

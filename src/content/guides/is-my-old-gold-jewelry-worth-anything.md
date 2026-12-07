@@ -51,7 +51,7 @@ Don't send these to melt without checking first.
 
 ## Where can I sell old gold jewelry in Santa Cruz?
 
-Jewelers, coin and bullion dealers and pawn shops buy scrap gold. For signed, antique or collectible pieces, selling to a jewelry buyer, or online to collectors, usually beats melt. Thrifty Flippaz buys antiques and collectibles, including jewelry worth more than its gold weight. Text a photo of the pieces and their marks to 707-560-3071 to find out if they'll buy it. Meetups in Live Oak at 17th & Brommer (People's Coffee) or free local pickup by arrangement.
+Jewelers, coin and bullion dealers and pawn shops buy scrap gold. For signed, antique or collectible pieces, selling to a jewelry buyer, or online to collectors, usually beats melt. Thrifty Flippaz takes antiques and collectibles on consignment, including jewelry worth more than its gold weight. Text a photo of the pieces and their marks to 707-560-3071 to find out if they'll take it on consignment. Meetups in Live Oak at 17th & Brommer (People's Coffee) or free local pickup by arrangement.
 
 Related: [How to identify gold jewelry marks and karat stamps](/guides/how-to-identify-gold-jewelry-marks-and-karat-stamps/) · [How to tell if antique gold is real](/guides/how-to-tell-if-antique-gold-is-real/) · [Where to sell antique jewelry near me for cash](/guides/where-to-sell-antique-jewelry-near-me-for-cash/)
 

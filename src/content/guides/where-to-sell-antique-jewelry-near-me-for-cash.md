@@ -10,7 +10,7 @@ order: 49
 
 * **Gold and silver buyers:** pay by metal weight and purity. Fast, but they don't pay for design or age.
 * **Jewelers:** may buy outright, often valuing the metal and stones.
-* **Thrifty Flippaz:** we buy or consign signed, antique and collectible pieces, and sell them to the buyers searching for them.
+* **Thrifty Flippaz:** we take signed, antique and collectible pieces on consignment, and sell them to the buyers searching for them.
 
 ## Sort before you sell
 
