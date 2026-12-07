@@ -55,7 +55,7 @@ That fits small antiques and collectibles best. Large furniture usually does bet
 * Photograph every mark, signature and label, plus any damage.
 * Group sets together so they're sold as sets.
 
-Related: [Where to sell antiques and collectibles in Santa Cruz](/guides/where-to-sell-antiques-and-collectibles-in-santa-cruz/) · [Do antique shops buy from individuals?](/guides/do-antique-shops-buy-from-individuals/) · [Where to sell antique furniture](/guides/where-to-sell-antique-furniture/)
+Related: [Where to sell antiques and collectibles in Santa Cruz](/guides/where-to-sell-antiques-and-collectibles-in-santa-cruz/) · [Do antique shops buy from individuals?](/guides/do-antique-shops-buy-from-individuals/) · [Where to sell antique furniture](/guides/where-to-sell-antique-furniture/) · [Best antique stores in Santa Cruz](/guides/best-antique-stores-in-santa-cruz/)
 
 ## Sources
 

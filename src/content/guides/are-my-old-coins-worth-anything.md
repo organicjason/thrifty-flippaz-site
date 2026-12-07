@@ -57,7 +57,7 @@ For values, look up the specific date and mint mark in a current price guide, or
 
 Local coin dealers will look at a collection and make an offer. The Professional Numismatists Guild has a "Find a PNG Dealer" search for member dealers near you. Thrifty Flippaz buys antiques and collectibles and can tell you whether a collection is better sold to a dealer, as silver, or online to collectors. Text photos to 707-560-3071 to find out if they'll buy it.
 
-Related: [Best place to sell coins for cash](/guides/best-place-to-sell-coins-for-cash/) · [How to tell if antique is silver](/guides/how-to-tell-if-antique-is-silver/) · [How to sell an inherited collection in Santa Cruz County](/guides/how-to-sell-an-inherited-collection-in-santa-cruz-county/)
+Related: [Best place to sell coins for cash](/guides/best-place-to-sell-coins-for-cash/) · [How to tell if antique is silver](/guides/how-to-tell-if-antique-is-silver/) · [How to sell an inherited collection in Santa Cruz County](/guides/how-to-sell-an-inherited-collection-in-santa-cruz-county/) · [Best way to sell an inherited coin collection](/guides/best-way-to-sell-an-inherited-coin-collection/)
 
 ## Sources
 

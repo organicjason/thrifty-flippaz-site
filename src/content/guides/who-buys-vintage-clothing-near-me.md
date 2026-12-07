@@ -22,4 +22,4 @@ Yes, and for good money when it's the right piece. Collectors search by exact it
 
 The pieces people search for by name: band and tour tees, old Levi's and workwear, Pendleton, letterman and leather jackets, vintage sportswear and anything with an old, distinctive tag. See [What vintage clothing sells best](/guides/what-vintage-clothing-sells-best/).
 
-Related: [How to tell if it's vintage clothing](/guides/how-to-tell-if-its-vintage-clothing/) · [Where to sell vintage clothes for cash in person](/guides/where-to-sell-vintage-clothes-for-cash-in-person/)
+Related: [How to tell if it's vintage clothing](/guides/how-to-tell-if-its-vintage-clothing/) · [Where to sell vintage clothes for cash in person](/guides/where-to-sell-vintage-clothes-for-cash-in-person/) · [Where to sell vintage dresses near me](/guides/where-to-sell-vintage-dresses-near-me/) · [Where to sell vintage shirts](/guides/where-to-sell-vintage-shirts/)

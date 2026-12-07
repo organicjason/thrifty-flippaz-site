@@ -50,4 +50,4 @@ Before listing, photograph:
 
 Yes. Thrifty Flippaz buys collectibles, including vintage kitchenware, and sells collector Pyrex on consignment to national buyers. Free local pickup across Santa Cruz County by arrangement means you don't have to pack it. Text a photo of your Pyrex, including the bases, to 707-560-3071 to find out if they'll buy it.
 
-Related: [How to identify vintage Pyrex](/guides/how-to-identify-vintage-pyrex/) · [How to tell if vintage CorningWare is valuable](/guides/how-to-tell-if-vintage-corningware-is-valuable/) · [How to tell if antique glass is valuable](/guides/how-to-tell-if-antique-glass-is-valuable/)
+Related: [How to identify vintage Pyrex](/guides/how-to-identify-vintage-pyrex/) · [How to tell if vintage CorningWare is valuable](/guides/how-to-tell-if-vintage-corningware-is-valuable/) · [How to tell if antique glass is valuable](/guides/how-to-tell-if-antique-glass-is-valuable/) · [What is this old ice crusher? A 1950s Rival Ice-O-Mat — and this one is for sale in Santa Cruz](/guides/what-is-this-old-ice-crusher-a-1950s-rival-ice-o-mat-and-this-one-is-for-sale-in-santa-cruz/)

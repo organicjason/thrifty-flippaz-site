@@ -2,116 +2,173 @@
 title: "How to sell a vintage fur coat in California"
 slug: "how-to-sell-a-vintage-fur-coat-in-california"
 category: "Selling"
-snippet: "What can be sold: a genuinely used or vintage fur coat — pre-owned, secondhand — sold honestly as used. What cannot be sold: new fur products in California (banned statewide since January 1, 2023), and fur from protected or endangered species, which can't be sold regardless of age. What it's worth: far less than it cost new — a vintage mink coat typically sells for $100–$400 depending on condition. This page is plain information, not legal advice; species and condition get checked before anything is listed, and if a coat can't be verified as sellable, it doesn't get listed."
+snippet: "You can sell a vintage fur coat in California if it's used: Fish and Game Code section 2023 bans selling new fur products in the state from January 1, 2023, but exempts a “used fur product,” meaning fur worn or used by a consumer. Penal Code section 653o separately bans selling products of listed animals, such as leopard, ocelot, tiger and sea otter."
+seoTitle: "How to Sell a Vintage Fur Coat in California (Used Is Legal)"
+seoDescription: "California's 2023 fur sale ban exempts used fur. Which animals are still banned, how to tell what you have, and selling, consigning or donating it."
 order: 6
 ---
-California banned the sale of new fur — and that headline left thousands of people unsure whether Grandma's mink in the closet can be sold at all. It can, as what it is: a used, vintage garment. This page says plainly what can and cannot be sold, what a vintage fur is actually worth, and how to handle it so it keeps that value.
+California's fur law stopped the sale of new fur. It did not stop the sale of a coat someone has already worn. The questions that matter for a coat out of a family closet are narrower: is it really used, is it really fur, and what animal is it. This guide sets out what the statute allows, route by route, how to tell what you have, and what to photograph before you sell. This isn't legal advice.
 
-> **The short answer:** What can be sold: a genuinely used or vintage fur coat — pre-owned, secondhand — sold honestly as used. What cannot be sold: new fur products in California (banned statewide since January 1, 2023), and fur from protected or endangered species, which can't be sold regardless of age. What it's worth: far less than it cost new — a vintage mink coat typically sells for $100–$400 depending on condition. This page is plain information, not legal advice; species and condition get checked before anything is listed, and if a coat can't be verified as sellable, it doesn't get listed.
+## What the law lets you do with an old fur in California
 
-Full answer, plainly
+Fish and Game Code section 2023 makes it unlawful to "sell, offer for sale, display for sale, trade, or otherwise distribute for monetary or nonmonetary consideration a fur product in the state" (subdivision (b)(1)), and to manufacture a fur product in the state for sale ((b)(2)). It became operative January 1, 2023 (AB 44, Chapter 764, Statutes of 2019). Subdivision (c) lists what those prohibitions don't apply to.
 
-## What can and cannot be sold — the plain version
+| What you want to do | Used coat (worn or used by a consumer) | New fur (never worn or used by a consumer) | Where the statute says it |
+| --- | --- | --- | --- |
+| **Sell it** | Allowed: a used fur product is exempt | Prohibited | §2023(b)(1), (c)(1) |
+| **Consign it** (someone sells it for you) | Allowed: the exemption covers the product | Prohibited | §2023(b)(1), (c)(1) |
+| **Trade or swap it** | Allowed | Prohibited | §2023(b)(1), (c)(1) |
+| **Donate or give it away** | Allowed | Prohibited: (b)(1) covers distribution for "nonmonetary consideration" | §2023(b)(1), (c)(1) |
+| **Religious use** | Exempt | Exempt | §2023(c)(2) |
+| **Traditional tribal, cultural or spiritual use** by a member of a federally recognized Native American tribe or a California tribe on the California Tribal Consultation List | Exempt | Exempt | §2023(c)(3) |
+| **Sell a coat of a listed animal** (leopard, ocelot, tiger, cheetah, jaguar, polar bear, wolf, sea otter, vicuna and others) | Prohibited, whatever its age | Prohibited | Penal Code §653o(a) |
 
-### Can be sold
+> **Worth knowing:** "Used fur product" has a precise meaning: "fur in any form that has been worn or used by an ultimate consumer" (§2023(a)(5)), and an ultimate consumer is someone who bought it for their own use or another's, "not for resale or trade" ((a)(4)). A coat your grandmother wore fits. A never-worn coat from a closed store's old stock doesn't fit that definition as written, however old it is.
 
-**Used and vintage fur garments** — a pre-owned coat, stole, or jacket, sold secondhand and described honestly as used. This is the only category this page deals with. The coat should be identifiable (maker/furrier label, species) and in sellable condition.
+## Selling a used fur coat yourself
 
-### Cannot be sold
+| | What applies |
+| --- | --- |
+| **The sale** | Exempt from the ban as a used fur product, §2023(c)(1) |
+| **Record keeping** | Anyone who sells or trades a used fur product must keep a record of each sale or trade for at least one year, §2023(d). A violation of that subdivision carries no criminal or civil penalty |
+| **Description** | Describe it as used. "New" or "unworn" puts it in the category the law bans |
+| **Species** | Name the animal only once you've identified it (see below) |
+| **Price** | From **sold** listings for the same fur, length and condition, not from what it cost new |
 
-**New fur products** — California has banned their sale statewide since January 1, 2023. **Fur from protected or endangered species** — illegal to sell regardless of the garment's age. **Anything whose species can't be identified** — it gets checked first, not listed on a guess.
+> **Red flag:** On eBay, items made from endangered or threatened species, CITES Appendix I species, bears, marine mammals, and cats or dogs are not allowed. eBay also tells sellers who live in California to follow California Penal Code sections 639–653.2. Its animal products policy doesn't mention fur garments by name, so check the platform's current rules before you list.
 
-Two honest cautions. First, sales platforms and shipping carriers have their *own* fur policies on top of the law, and both law and policy can change — so before any coat is listed, the species, the garment's age and condition, and the current rules for the channel get verified. Second, this page is general information from a reseller, not legal advice; for a high-value or unusual piece, a quick check with a furrier or attorney is worth it.
+## Consigning it
 
-What this means practically: if the coat came out of a family closet, has a furrier's label, and is a common fur (mink, fox, rabbit, raccoon), it is almost certainly in the “can be sold, as used” column — and the real question becomes condition and price, which is the next section.
+Consignment means a seller lists the coat for you and takes a commission when it sells. The used-fur exemption attaches to the coat, so a used coat can be consigned the same way it can be sold. Whoever does the selling keeps the one-year sale record under §2023(d).
 
-Real numbers
+| | Thrifty Flippaz consignment |
+| --- | --- |
+| **Before listing** | Species and condition checked first. A coat that can't be verified as sellable isn't listed |
+| **Your share** | Sale price minus a 35% commission of the gross sale; eBay fees come out of proceeds |
+| **Window** | 90 days |
+| **If it doesn't sell** | No sale, no cost |
+| **Statement** | Monthly itemised statement |
+| **Getting it there** | Free local pickup across Santa Cruz County by arrangement, or text photos to 707-560-3071 first |
 
-## What a vintage fur actually sells for — and why condition is everything
+> **Worth knowing:** Thrifty Flippaz sells online to national buyers, so a consigned coat is priced against what buyers everywhere have paid for the same fur, not against a local counter's rack.
 
-This is the expectation-setting section, because fur surprises people more than any other category: a coat that cost $3,000 in 1985 is not a $3,000 asset today. Fashion moved, the buyer pool is small and national, and condition decides almost everything. Typical **sold** ranges for pre-owned pieces in good condition:
+## Donating, gifting or trading it
 
-| Piece | Typical sold range | What moves it |
+| Route | What the statute says |
+| --- | --- |
+| **Donation** | (b)(1) reaches distribution "for monetary or nonmonetary consideration," and (c)(1) exempts used fur from all of (b) |
+| **Gift to family or a friend** | Same exemption for a used coat |
+| **Trade or swap** | "Trade" is in (b)(1); exempt for a used fur product, and the one-year record in (d) applies to trades too |
+
+> **Red flag:** The used-fur exemption is in §2023 only. It does nothing for a coat of an animal listed in Penal Code §653o, which no one can sell within the state, whoever ends up holding it.
+
+## Coats the law takes out of the picture entirely
+
+Some coats aren't "fur products" under §2023 at all, and some can't be sold whether used or not.
+
+| Item | Status | Section |
 | --- | --- | --- |
-| **Vintage mink coat (full length)** | $100–$400 | Pelt suppleness, no shedding or tears, desirable colour and size. |
-| **Mink stole / cape** | $30–$100 | Mostly a costume, craft, and vintage-fashion market now. |
-| **Fox fur coat or jacket** | $100–$300 | Fullness of pelts, condition at the collar and cuffs. |
-| **Rabbit / raccoon / other vintage fur** | $40–$150 | Rabbit fur wears fast — condition swings this range hardest. |
+| **Sheepskin, deerskin or goatskin with hair attached** (e.g. shearling) | Not a "fur product," so the ban doesn't apply | §2023(a)(2) |
+| **Cowhide with hair attached** | Not a "fur product" | §2023(a)(2) |
+| **Skin that is to be converted into leather** | Not a "fur product" | §2023(a)(2) |
+| **Dog or cat fur product** | Excluded from "fur product" (dog or cat fur products are defined in 19 U.S.C. §1308); eBay doesn't allow cat or dog items | §2023(a)(2) |
+| **Polar bear, leopard, ocelot, tiger, cheetah, jaguar, sable antelope, wolf (Canis lupus), zebra, whale, cobra, python, sea turtle, colobus monkey, kangaroo, vicuna, sea otter, free-roaming feral horse, dolphin or porpoise, Spanish lynx, elephant** | Unlawful to import for commercial purposes, possess with intent to sell, or sell within the state; the text has no exemption for old or antique items | Penal Code §653o(a) |
 
-**The condition checks, in order:** gently pull at the seams — shedding or tearing means the pelts have dried out; check the underarms, collar, and cuffs for wear; look for moth damage and bald spots; note any odour (mildew from garage storage is common and hard to reverse). A coat stored in a cool, dark closet for decades can be genuinely sellable. The same coat stored in a hot attic often isn't — and being told that plainly, with the reason, is part of the quick check.
+> **Red flag:** Penal Code §653o violations are misdemeanors, punishable by a fine of $1,000 to $5,000, up to six months in county jail, or both, for each violation (subdivision (d)). A spotted coat labelled only "cat" or with no label at all needs identifying before it goes anywhere near a listing.
 
-The local angle
+For comparison, a violation of §2023 itself is a civil matter: up to $500 for a first violation, $750 within a year of a previous one, and $1,000 within a year of a second or later one, with each fur product a separate violation (§2023(e)).
 
-## Your options in Santa Cruz & California
+## How to tell what you have
 
-* **Local resale counters:** most buy-sell-trade clothing counters won't take fur at all, or take it at a token price. Worth one call, not a special trip.
-* **Furriers:** a furrier can appraise, and some buy or consign — but an appraisal for insurance is a replacement value, not a resale value. Don't plan around the bigger number.
-* **DIY online:** the buyer pool for vintage fur is national (and cold-climate), so online sold listings are where the real prices are — with the seller responsible for accurate species, condition, and rule-checking.
-* **Consignment with me:** species and condition checked first, sold-comp pricing, listed only where the rules allow, at 35% of gross — and a plain “this one can't be sold, here's why” if that's the answer.
+Three questions: is it real fur, what animal, and has it been worn.
 
-Meetups across Santa Cruz County; the regular spot is **17th & Brommer at People's Coffee** in Live Oak. Bring the coat on its hanger, in a breathable garment bag if you have one — never a sealed plastic bag.
+### Real or faux
 
-What not to do
+| Test | Real fur | Faux fur |
+| --- | --- | --- |
+| **Look at the base** (blow on the hairs so they part) | Layers of thin hairs forming a dense underwool, attached to skin | Simpler structure; hairs often the same length and even in colour |
+| **What's underneath** (part the hairs) | Leather | Woven fabric |
+| **Pin test** (push a pin through where the fur attaches) | Leather resists; hard to push through | Pin goes through easily |
+| **Feel** (roll hairs between finger and thumb) | Smooth and soft | Coarse |
+| **Burn test** (a few pulled hairs to a flame) | Singes, smells like burnt hair, turns to ash | Melts into small hard plastic balls, smells like burnt plastic |
 
-## Mistakes that cost fur sellers money — or worse
+> **Worth knowing:** Faux fur isn't covered by §2023 at all. If the backing is woven fabric, you're selling a vintage coat, not a fur.
 
-* × **Listing a used coat as “new” or “like new.”** Beyond being untrue, “new” is precisely the category California bans. A vintage coat is sold as vintage — that's both the honest and the legal description.
-* × **Guessing the species.** “Looks like mink” is not an identification. The label, pelt structure, and guard hairs decide — and a wrong guess can put a protected species, or a misdescribed item, into a listing. Check first.
-* × **Storing it in heat or sealed plastic while you decide.** Pelts dry, crack, and shed. Cool, dark, breathable storage — and every month in a hot garage lowers what the coat can sell for.
-* × **Pricing from the original receipt or an insurance appraisal.** Both numbers describe replacement, not resale. The sold listings are the market; the gap between them and the appraisal is normal, and it's better heard before listing than after.
+### The label
 
-The offer, plainly
+Under the federal Fur Products Labeling Act, a fur label must name the animal (per the FTC's Fur Products Name Guide), the country of origin for imported fur, the manufacturer or seller's name or Registered Identification Number (RN), and whether the fur is dyed, bleached or artificially coloured. It also discloses if the product is mostly pieces or if the fur is used or damaged. A furrier's or store label inside a vintage coat is the best single clue to the animal. If the label names a species from the §653o list, stop there.
 
-## Have a coat in a closet? Start with the free quick check
+### Worn, and in what condition
 
-Free · No obligation · Used & vintage only
+| Sign | What it means |
+| --- | --- |
+| Patches of hair loss | In furs, a sign of insect infestation |
+| Holes, grazed surfaces, insect casings | Insect damage |
+| Stiff skin | Skins stiffen when left unused for long periods |
+| Splits and tears in the skin | Dryness causes splitting and tearing |
+| Web-like white deposits, black spots, musty smell | Mould, which favours humidity above 65% |
 
-### Send photos of the coat and its label
+Wear at the cuffs, collar and lining, alterations and a monogram are also evidence it was worn: note them, because they support the "used" description.
 
-Photograph the coat front and back, the furrier/maker label inside, and any worn spots. I’ll check recent **sold** listings for the same fur and style, give you a plain read on condition and value, and confirm whether it's a coat that can be sold — before you carry it anywhere.
+## The checklist
 
-[Message on Facebook](https://m.me/thewaytogetaholdofme)
+1. **Part the hairs:** leather or woven fabric underneath? Fabric means faux; §2023 doesn't apply.
+2. **Read the label:** what animal does it name? Any country of origin, "dyed," or "pieces"?
+3. **Check the animal against Penal Code §653o.** On the list: don't sell it.
+4. **Shearling, sheepskin or cowhide with hair?** Not a fur product under §2023.
+5. **Confirm it's been worn:** wear, alterations, monogram, a family history of wearing it.
+6. **Check condition:** hair loss, stiff or splitting skin, mould smell.
+7. **Pick the route** from the tables above, and keep a record of the sale for a year.
 
-[Email thriftyflippaz@gmail.com](mailto:thriftyflippaz@gmail.com)
+**How to decide:** a real fur, a label or identification that puts the animal outside §653o, and clear signs it was worn, and the coat can be sold, consigned, traded or given away as used. If the animal can't be identified, or the coat looks never worn, get it identified first and don't list it on a guess.
 
-[Call (707) 560-3071](tel:+17075603071)
+## What to photograph
 
-[Text (707) 560-3071](sms:+17075603071)
+* The whole coat on a hanger, front and back
+* Every label inside: furrier or store, animal name, country, RN number
+* The base of the fur with the hairs parted, showing skin and underwool
+* Cuffs, collar, underarms, pockets and lining
+* Any hair loss, splits, stains or repairs, close up
+* A monogram or alteration tag if there is one
 
-## Or consign it and skip the whole process
+For storage while you decide, keep it in the dark on a padded hanger, under a cotton cover, with room around it so it isn't crushed. The Canadian Conservation Institute flags heat from lighting and low humidity for drying skins out, and humidity above 65% for mould.
 
-If the coat checks out as sellable, consignment covers identification, condition grading, sold-comp pricing, listing, and shipping — you keep the split from [the inherited-collection guide](/guides/how-to-sell-an-inherited-collection-in-santa-cruz-county), at a competitive consignment percentage, one-page agreement first, monthly itemised statement.
-
-[Message on Facebook](https://m.me/thewaytogetaholdofme)
-
-[Email thriftyflippaz@gmail.com](mailto:thriftyflippaz@gmail.com)
-
-[Call (707) 560-3071](tel:+17075603071)
-
-[Text (707) 560-3071](sms:+17075603071)
-
-[↑ Thrifty Flippaz home — shop, sell & guides](/)
-
-FAQ
-
-## Questions fur sellers ask next
+## Questions people ask next
 
 ### Is it legal to sell my grandmother's mink coat in California?
 
-California's ban covers the sale of *new* fur products. A genuinely pre-owned, vintage coat sold secondhand as used is a different category — that's the lane this page covers. Protected or endangered species are a separate matter and can't be sold regardless of age. This is general information, not legal advice; the coat's species gets verified before any listing.
+If she wore it, it fits §2023's definition of a used fur product, which is exempt from the sales ban under subdivision (c)(1). Mink isn't on the Penal Code §653o list. This isn't legal advice.
 
-### How do I tell what fur it is?
+### My coat was bought new but never worn. Is that "used"?
 
-Start with the furrier's or maker's label inside — many vintage coats are labelled with the fur type. Beyond that, pelt size, guard-hair length, and leather backing distinguish common furs. If there's no label, send clear close-up photos in the quick check rather than guessing.
+Not as §2023(a)(5) defines it: used means worn or used by an ultimate consumer. A coat bought and kept but never worn sits in a grey area the statute doesn't spell out. Ask a lawyer before selling one.
 
-### The coat is shedding a little. Is it worthless?
+### Can I sell a leopard or ocelot coat if it's from the 1960s?
 
-Light wear at cuffs and collar is normal and priceable. Active shedding or seams that tear under a gentle pull means the pelts have dried out — those coats sell for little or as craft material, and you'll hear that plainly rather than discover it after shipping a return.
+Not within California. Penal Code §653o(a) bans selling products of leopard, ocelot and the other listed animals, and its text has no age exemption.
 
-### Can it be donated instead?
+### Is shearling covered by the fur ban?
 
-Yes — theatres, costume departments, and some charities accept vintage fur, and donation is a respectable end for a coat below selling condition. Ask for the receipt if you itemise.
+No. §2023(a)(2) excludes sheepskin, deerskin and goatskin with hair attached from "fur product."
 
-### Is there a case study for vintage fur?
+### Do I have to keep paperwork when I sell?
 
-Not yet, and it won't be invented. When a consignment fur closes, its real sold numbers will be published here with the owner's permission — the same rule as every guide on this page.
+§2023(d) says anyone who sells or trades a used fur product must keep a record of each sale or trade for at least one year. There's no penalty for breaking that subdivision, but the record is your evidence the coat was sold as used.
+
+### What will it sell for?
+
+Look at **sold** listings for the same fur, length, colour and condition. What it cost new isn't the guide; condition and species decide the price.
+
+## Sources
+
+* California Department of Fish and Wildlife, Fur Dealer / Fur Agent License (AB 44 and AB 273): https://wildlife.ca.gov/Licensing/Fur
+* California State Assembly, AB 44 author's press release, "California becomes first state in the nation to ban fur" (AB 44 exempts used fur, religious use, taxidermy and lawfully hunted fur): https://a44.asmdc.org/press-releases/20191012-california-becomes-first-state-nation-ban-fur
+* Fish and Game Code section 2023, statute text: https://california.public.law/codes/fish_and_game_code_section_2023 and https://law.justia.com/codes/california/code-fgc/division-3/chapter-1/section-2023
+* Penal Code section 653o, statute text: https://california.public.law/codes/penal_code_section_653o
+* Federal Trade Commission, How to Comply with the Fur Products Labeling Act: https://www.ftc.gov/business-guidance/resources/how-comply-fur-products-labeling-act
+* eBay, Animal products policy: https://www.ebay.com/help/policies/prohibited-restricted-items/animal-products-policy?id=5046
+* Born Free USA, Is That Fur Real or Fake?: https://www.bornfreeusa.org/2005/10/21/is_that_fur_real_or_fake/
+* FOUR PAWS USA, Real Fur or Fake?: https://www.fourpawsusa.org/campaigns-topics/topics/fur/fur-fake
+* Canadian Conservation Institute, Caring for leather, skin and fur: https://www.canada.ca/en/conservation-institute/services/preventive-conservation/guidelines-collections/caring-leather-skin-fur.html
+
+Related: [How to sell vintage jackets in Santa Cruz](/guides/how-to-sell-vintage-jackets-in-santa-cruz/) · [How to tell if it's vintage clothing](/guides/how-to-tell-if-its-vintage-clothing/) · [How to sell an inherited collection in Santa Cruz County](/guides/how-to-sell-an-inherited-collection-in-santa-cruz-county/)

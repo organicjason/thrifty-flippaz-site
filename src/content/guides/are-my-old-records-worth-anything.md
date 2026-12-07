@@ -62,4 +62,4 @@ For a big collection, sort first: pull out anything that stands out, then look u
 
 Store them upright, away from heat and sun, and don't clean them with household products. Thrifty Flippaz buys collectibles, including records, and sells collector pressings on consignment to national buyers. Free local pickup across Santa Cruz County by arrangement, because crates of vinyl are heavy. Text a photo of the records spread out so the spines or covers show to 707-560-3071 to find out if they'll buy it.
 
-Related: [How to identify vintage vinyl records](/guides/how-to-identify-vintage-vinyl-records/) · [Where to sell vintage records near me](/guides/where-to-sell-vintage-records-near-me/) · [How to sell an inherited vinyl record collection](/guides/how-to-sell-an-inherited-vinyl-record-collection/)
+Related: [How to identify vintage vinyl records](/guides/how-to-identify-vintage-vinyl-records/) · [Where to sell vintage records near me](/guides/where-to-sell-vintage-records-near-me/) · [How to sell an inherited vinyl record collection](/guides/how-to-sell-an-inherited-vinyl-record-collection/) · [Are old videos worth anything?](/guides/are-old-videos-worth-anything/)

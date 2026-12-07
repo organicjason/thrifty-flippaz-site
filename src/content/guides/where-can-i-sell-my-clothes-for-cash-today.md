@@ -26,4 +26,4 @@ Crossroads publishes its rates, as a share of its own selling price, on its [Buy
 
 When something in the bag is vintage or designer. A counter has to price it for its own rack. A collector searching online for that exact jacket, tee or bag pays for what it is. Take two minutes to photograph the labels of anything old or high-end and send them before you sell.
 
-Related: [Where to sell clothes in Santa Cruz](/guides/where-to-sell-clothes-in-santa-cruz/) · [What kind of clothes do consignment shops take?](/guides/what-kind-of-clothes-do-consignment-shops-take/)
+Related: [Where to sell clothes in Santa Cruz](/guides/where-to-sell-clothes-in-santa-cruz/) · [What kind of clothes do consignment shops take?](/guides/what-kind-of-clothes-do-consignment-shops-take/) · [Where to sell used clothes in San Jose](/guides/where-to-sell-used-clothes-in-san-jose/) · [How much do you get in cash for clothes?](/guides/how-much-do-you-get-in-cash-for-clothes/)

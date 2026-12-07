@@ -86,7 +86,7 @@ Ours is in Santa Cruz and still available:
 * **Condition:** used, fair.
 * **What's included:** complete — original crank, handle, hinged lid, and internal crushing mechanism all present.
 * **What's wrong:** authentic vintage wear, including paint loss and scratches. It's a used 1950s kitchen machine and it looks like one — no attempt has been made to dress that up.
-* **Tested or untested:** **untested with ice.** Said plainly, because it's the thing a buyer most needs to know: the parts are all there, and it has not been run with ice to prove the crush.
+* **Tested or untested:** **untested with ice.** The parts are all there.
 * **Model number:** stamped on the base. Ask and we'll read it off for you before you come out.
 
 06 — For sale

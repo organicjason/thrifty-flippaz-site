@@ -5,6 +5,8 @@ category: "Selling"
 snippet: "Antiques sell fast when buyers can search for them by name and use or display them today: marked sterling silver and gold, signed or maker-marked pottery and glass, mid-century furniture by known makers, cast iron cookware, advertising signs, and small, shippable decorative pieces. Large formal furniture, china sets and crystal stemware sell slowly because many families are selling the same things."
 jumpPills: false
 order: 75
+seoTitle: "What Antiques Sell Fast? What Moves Quickly and What Sits"
+seoDescription: "Marked silver and gold, signed pottery and glass, mid-century furniture, cast iron and advertising signs sell fast. Brown furniture and china sets sit."
 ---
 ## What do fast-selling antiques have in common?
 
@@ -50,4 +52,4 @@ Slow doesn't mean worthless. It means pricing to the market and choosing the rig
 
 If you need things gone quickly, the fastest routes are an estate sale for a full house, a local listing for furniture, or a dealer who buys outright. Thrifty Flippaz buys antiques and collectibles and sells marked, shippable pieces on consignment to national buyers, with free local pickup across Santa Cruz County by arrangement. Text a photo to 707-560-3071 to find out if they'll buy it.
 
-Related: [How to tell if an antique is valuable](/guides/how-to-tell-if-an-antique-is-valuable/) · [Where to sell antiques near me for cash](/guides/where-to-sell-antiques-near-me-for-cash/) · [Is my old china worth anything?](/guides/is-my-old-china-worth-anything/)
+Related: [How to tell if an antique is valuable](/guides/how-to-tell-if-an-antique-is-valuable/) · [Where to sell antiques near me for cash](/guides/where-to-sell-antiques-near-me-for-cash/) · [Is my old china worth anything?](/guides/is-my-old-china-worth-anything/) · [What are old porcelain signs worth? Texaco Fire-Chief pump plates as the test case](/guides/what-are-old-porcelain-signs-worth/)

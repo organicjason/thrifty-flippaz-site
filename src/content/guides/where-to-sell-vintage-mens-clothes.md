@@ -5,6 +5,7 @@ category: "Selling"
 snippet: "Vintage men's clothing sells best online, where collectors search by brand and era: old workwear, military surplus, denim, leather and wool jackets, band tees and western shirts. In Santa Cruz, Moon Zooom on Pacific Ave carries men's vintage from the '80s and earlier and buys if you call ahead. For pieces collectors chase, consigning online usually pays more."
 jumpPills: false
 order: 61
+shop: ["coveralls", "wool hunting", "mountaineering"]
 ---
 ## What vintage men's clothing actually sells?
 
@@ -47,7 +48,7 @@ Take clear photos of the front, back, every label and the zipper pull. Those pho
 * Mildew smell from storage. Air it out, but don't wash fragile pieces before asking.
 * Replaced zippers or buttons on pieces where the original hardware is what buyers check.
 
-Related: [How to sell vintage jackets in Santa Cruz](/guides/how-to-sell-vintage-jackets-in-santa-cruz/) · [How to sell vintage Pendleton in Santa Cruz](/guides/how-to-sell-vintage-pendleton-in-santa-cruz/) · [Where to sell vintage shirts](/guides/where-to-sell-vintage-shirts/)
+Related: [How to sell vintage jackets in Santa Cruz](/guides/how-to-sell-vintage-jackets-in-santa-cruz/) · [How to sell vintage Pendleton in Santa Cruz](/guides/how-to-sell-vintage-pendleton-in-santa-cruz/) · [Where to sell vintage shirts](/guides/where-to-sell-vintage-shirts/) · [Are vintage ties worth anything?](/guides/are-vintage-ties-worth-anything/)
 
 ## Sources
 

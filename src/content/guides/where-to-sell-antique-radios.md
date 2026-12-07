@@ -2,57 +2,171 @@
 title: "Where to sell antique radios"
 slug: "where-to-sell-antique-radios"
 category: "Selling"
-snippet: "Sell antique radios to radio collectors: through a radio club auction, a dealer, or online listings that reach collectors searching by maker and model. Small tabletop sets in colourful early plastics and good cabinets ship and sell best; big floor consoles are usually a local sale. In the Bay Area, the California Historical Radio Society auctions radios from estates for a percentage."
+snippet: "Sell an antique radio to radio collectors: through a radio club auction or swap meet, a radio restorer or dealer, or online listed by maker and model. Tabletop tube sets with uncracked cabinets and original knobs ship and sell best; heavy floor consoles usually sell locally. Don't plug in an untested tube set: sell it as untested."
 jumpPills: false
 order: 111
+seoTitle: "Where to Sell Antique Radios: Clubs, Dealers or Online"
+seoDescription: "Sell to radio collectors through a club auction, a dealer, or online by maker and model. Tabletop sets ship and sell best; big floor consoles sell locally."
 ---
-## What kind of antique radio do I have?
+Radio collectors buy by maker and model, then judge the cabinet. A Philco cathedral and a plain brown table set from the same decade go to different buyers at very different prices, and the difference is mostly on a paper label and in the condition of the case. This guide goes through the checks in the order that tells you the most, then sets the selling routes side by side using only the terms each one publishes.
 
-Find the maker and model before anything else. Look on the back panel, a paper label inside the cabinet, or a stamp on the metal chassis. Write down the maker, model number and any patent dates.
+## What to check, ranked by how much it tells you
 
-Then note the type, because each sells to a different buyer:
+Turn the radio around and work down this list before you plug anything in (don't plug it in at all: see below).
 
-* **Tabletop tube radios** in wood, Bakelite or other early plastics. The most widely collected group.
-* **Catalin and other brightly coloured plastic cases.** A collector favourite; colour and the absence of cracks are everything.
-* **Cathedral and tombstone radios**, the arched and upright wooden sets of the early tube era.
-* **Floor consoles.** Big wooden cabinets, often handsome, but heavy and with a smaller market.
-* **Battery sets and early pre-cabinet radios** with exposed parts or separate horn speakers.
-* **Transistor radios**, a separate and later collecting field.
+| Rank | Check | Points to a collector's radio | Points to a lesser or harder sale | Alone, it tells you |
+| --- | --- | --- | --- | --- |
+| 1 | **Maker and model number** | A paper label or printed number on the back, inside or underneath | No label, no number anywhere | What the radio is. Everything else is priced against this. |
+| 2 | **Cabinet material** | Catalin (bright, translucent or marbled cast resin), Bakelite, original lacquered wood | Cracked plastic, warped or brittle plastics, stripped wood | Which collecting field it belongs to, and how hard condition will be judged. |
+| 3 | **Cabinet style** | Cathedral, tombstone, Art Deco table set | A floor console (big market for looks, small one for shipping) | Era and who can realistically collect it. |
+| 4 | **Cabinet condition** | No cracks, chips, burns or veneer damage; original finish | Cracks, missing pieces, refinished or painted over | Condition, which collectors weigh most heavily. |
+| 5 | **Completeness and originality** | Original knobs, dial glass, back panel, grille cloth | Missing or wrong knobs, modern grille cloth, amateur modifications | Whether it sells as complete or as a project. |
+| 6 | **Tubes or transistors** | Tubes visible through the back | Transistors and a circuit board | Whether it's an antique tube set or a later transistor radio. Different buyers. |
+| 7 | **Restored or original electronics** | Professionally restored, capacitors replaced, documented | Unrestored, untested | Price level. Many collectors happily buy unrestored sets. |
 
-## What makes an antique radio worth more or less?
+> **Worth knowing:** The antique radio reference site antiqueradio.org names five things behind an old radio's value: scarcity, age, design, electronics and condition. Checks 1 to 5 above cover most of them before anyone opens the chassis.
 
-* **Cabinet condition matters most.** Cracks, chips, burns and warped or peeling veneer cut value sharply. Colourful plastic cases are judged hardest.
-* **Original parts.** Original knobs, dial glass, back panel and grille cloth all count. Replacements lower value.
-* **Maker and model.** Some models are far more sought after than others in the same style.
-* **Working or restored.** A properly restored set can sell for more, but many collectors prefer to restore it themselves and are happy to buy non-working sets in good cabinets.
+## Finding the maker and model number
 
-Refinishing a cabinet yourself, gluing knobs or replacing the grille cloth with something modern usually lowers value.
+antiqueradio.org says model numbers "are often printed on a paper label attached to the back, inside, or bottom of the radio cabinet," and the number may also be printed on the cabinet itself. The label can carry a tube diagram too. A serial number, it says, is generally not useful for identification without the company's factory records.
 
-## Should I plug in an old radio to see if it works?
+| You find | What it gives you |
+| --- | --- |
+| Paper label with maker and model | The full identity. Photograph it before anything else. |
+| Tube diagram on a label | Confirms the tube line-up; helps match an unlabeled set to its model. |
+| Serial number only | Little on its own. |
+| Nothing outside | Look inside: component markings, dial markings, tube types and cabinet design are all clues, per antiqueradio.org. |
 
-No. Old tube radios use parts, especially capacitors, that dry out with age, and powering an untested set can damage it further or create a fire or shock risk. Sell it as untested and let the buyer decide. Collectors expect that and know how to bring a set back up safely.
+> **Red flag:** Don't peel, wash or glue a paper label. A torn original still identifies the radio; a missing one can't be replaced.
 
-## Where can I sell antique radios near Santa Cruz?
+## Cabinet material: Bakelite, Catalin or wood?
 
-* **Radio collector clubs.** The California Historical Radio Society, a non-profit based in Alameda, says many of the radios sold at its annual auction come from estates. It handles estate radios with a single check and an accounting and keeps a modest percentage of the realized revenue. Contact them through their website for current details.
-* **Antique and collectible dealers**, who buy at a price that leaves room to resell.
-* **Local listings** for floor consoles and heavy sets, which are expensive and risky to ship.
-* **Online to collectors** for tabletop sets in good condition, which ship well when packed properly.
-* **Thrifty Flippaz** buys antiques and collectibles outright or takes them on consignment and sells them to national buyers. Consignment is 35% of the gross sale, eBay fees come out of proceeds, 90-day selling window, monthly itemised statement, no sale no cost. Free pickup across Santa Cruz County by arrangement.
+Collectors use "Bakelite" and "Catalin" with specific meanings. Classic Radio Gallery's guide to radio plastics describes them like this:
 
-## Checklist before you sell
+| | Catalin | Bakelite | Plaskon (urea) | Wood |
+| --- | --- | --- | --- | --- |
+| **Look** | Translucent, lustrous, often marbled; poured resin | Mostly browns and black; no translucency | White and light pastels | Lacquered veneer |
+| **How it ages** | Colours shift: alabaster turns butterscotch or golden | Long UV exposure dulls the surface | Doesn't change colour | Veneer lifts, finish wears |
+| **Typical damage** | Shrinkage cracks around a tight chassis or dial glass | The most durable of the plastics | Stress-line cracks | Stripped or non-original finish |
+
+Wikipedia's Catalin article adds that Catalin has no fillers, is "transparent, near colorless" before colouring, darkens with oxidation (white goes yellow), and that Catalin radios in Art Deco designs "are sought after by collectors."
+
+> **Red flag:** Don't sand or polish a Catalin cabinet to "clean" it. Classic Radio Gallery says reworking the surface is something "that should be left to a catalin radio restoration professional."
+
+## Cabinet style: cathedral, tombstone or console
+
+The Philco Radio library defines the styles collectors use:
+
+| Style | What it is |
+| --- | --- |
+| **Cathedral** | Arched-top table set; Philco sold them as "Baby Grand" models from about 1930 (some call them "beehives") |
+| **Tombstone** | "A large table model radio that is taller than it is wide," with a flat or mostly flat top |
+| **Console** | A floor model, built to stand on the floor |
+| **Highboy / lowboy** | 1920s floor cabinets on longer or shorter legs |
+
+antiqueradio.org says cathedral and tombstone wooden cabinets were most popular in the 1930s.
+
+> **Worth knowing:** A console's size decides how it sells more than its style does. It's expensive and risky to ship, so local buyers and pickup usually beat a national listing.
+
+## Condition, originality and restoration
+
+antiqueradio.org says "the set should be in complete and original condition," and tells buyers to "subtract points for cabinet damage, missing or incorrect knobs, and any amateurish modifications." It notes virtually all wooden radio cabinets were finished in lacquer, so a stripped or non-authentic finish counts against it.
+
+| | Helps | Hurts |
+| --- | --- | --- |
+| **Cabinet** | Original finish, light wear | Cracks, burns, stripped or painted finish |
+| **Knobs, dial glass, back** | Original and present | Missing, mismatched, reproduction |
+| **Electronics** | Complete and restorable, or professionally restored | Parts missing, amateur rewiring |
+| **Working** | Not required: "many collectors don't care whether a radio works at the time of purchase" | — |
+
+"A restored radio is worth considerably more than an unrestored one," antiqueradio.org says, because the price includes the restoration work. That doesn't mean you should restore it to sell it: a collector who restores radios will buy an unrestored set with a good cabinet.
+
+> **Worth knowing:** If a set has been "recapped" (capacitors replaced) or restored, say so and include any paperwork. If you don't know, say unrestored.
+
+## Should I plug it in to see if it works?
+
+No. antiqueradio.org says capacitors "will deteriorate with age" even when a radio sits unused, and "if the radio has a short circuit or defective component, turning it on could further damage the set or even start a fire." Restorers bring a set up slowly on a variac or dim-bulb tester after checking it. The Philco Radio library says never to plug in an old, unrestored radio until it's been checked, warning that shorted electrolytic capacitors can make the power transformer fail.
+
+> **Red flag:** Selling "untested" is normal and honest for an old tube radio. Powering it up to prove it works is how cabinets and transformers get ruined.
+
+## Where to sell an antique radio, compared
+
+| Route | Terms (as the route publishes them) | Best for |
+| --- | --- | --- |
+| **California Historical Radio Society** (Alameda) | Says many radios at its annual auction come from estates; handles estate radios with a single check and an accounting, keeping a modest percentage of realized revenue. Contact the society for current details. | Estates and collections, Bay Area sellers |
+| **Radio club swap meets** | CHRS lists swap meets at its Radio Central building in Alameda (antique tube radios and ham equipment). Seller terms aren't stated on the listing. | Meeting collectors face to face |
+| **Antique Wireless Association** | Holds an annual conference; ARRL lists the 2025 one at the RIT Inn and Conference Center, Henrietta, New York. Selling terms aren't on that listing. | Important early wireless and radio equipment |
+| **Radio restorers and dealers** | No standard terms; each sets its own. Ask for an offer or consignment terms in writing. | Sets that need work |
+| **Consignment with Thrifty Flippaz** | 35% commission of the gross sale; eBay fees come out of proceeds; 90-day selling window; monthly itemised statement; no sale, no cost. Free local pickup across Santa Cruz County by arrangement. | Tabletop sets with a national buyer, and consoles you can't move yourself |
+| **Selling online yourself** (eBay) | 13.6% final value fee on most categories up to $7,500 per item, plus a per-order fee ($0.30 on orders of $10 or less, $0.40 above). No separate rate for antiques or radios is listed. | Tabletop sets you can photograph, pack and ship |
+| **A local buyer** (Thrifty Flippaz) | Buys antiques and collectibles. Text a photo to 707-560-3071 to find out if they'll buy it. | Radios you'd rather sell once than list |
+
+## What doesn't prove it on its own
+
+* **"It's Bakelite."** The word gets used loosely; manufacturers did too. Colour, translucency and how it was made are what collectors go by.
+* **It works.** Working is condition, and many collectors don't need it.
+* **An old-looking cabinet.** Cabinets get refinished and sets get swapped into other cases.
+* **Asking prices.** antiqueradio.org points out that ads show asking prices, not what radios sold for. Check eBay's sold or completed listings for the same model.
+* **A price guide value.** antiqueradio.org calls book values a "guesstimate."
+
+## The checklist before you sell
 
 1. Don't plug it in.
-2. Photograph the front, the back, the dial and the label or chassis stamp.
-3. Photograph any cracks, chips or missing parts.
-4. Check whether the knobs and back panel are present.
-5. Note the measurements, especially for consoles.
+2. Find the label on the back, inside or underneath. Note maker, model and any tube diagram.
+3. Name the cabinet: Catalin, Bakelite, other plastic, or wood; cathedral, tombstone, table or console.
+4. Go over the cabinet in good light for cracks, chips, burns and finish damage.
+5. Check the knobs, dial glass, back panel and grille cloth. Original? Present?
+6. Look through the back: tubes or transistors?
+7. Note anything you know about restoration or recapping.
+8. Measure it, especially a console.
 
-Text those photos to 707-560-3071 to find out whether Thrifty Flippaz will buy or consign it.
+**How to read it:** a labeled maker and model, a cabinet without cracks and its original knobs and back is a collector's radio: get it to a radio club, a radio auction or a national online buyer. A cracked or incomplete cabinet, or no label, is a parts or project set: describe it honestly and sell it to restorers or locally.
 
-Related: [Is my old stereo equipment worth anything?](/guides/is-my-old-stereo-equipment-worth-anything/) · [How to tell if an antique is valuable](/guides/how-to-tell-if-an-antique-is-valuable/) · [Where to sell antiques near me for cash](/guides/where-to-sell-antiques-near-me-for-cash/)
+## What to photograph
+
+* The front, straight on, in daylight
+* The back, including the label, sharp enough to read
+* The chassis and tubes through the back opening
+* The dial and the knobs close up
+* Every crack, chip or missing piece
+* A tape measure against a console
+
+## Questions people ask next
+
+### Is a radio that doesn't work worth selling?
+
+Often, yes. antiqueradio.org says many collectors don't care whether a radio works when they buy it; they want a good cabinet and electronics that are complete and restorable.
+
+### How do I find what my radio sold for elsewhere?
+
+Search the maker and model on eBay with sold or completed listings turned on. Asking prices and price-guide figures aren't sales.
+
+### Is my transistor radio an antique radio?
+
+It's a different collecting field from tube sets, with different buyers. Look through the back: tubes mean an older tube set; a circuit board with transistors means a later one.
+
+### Should I fix the cracks or refinish the cabinet first?
+
+No. Amateur repairs and non-original finishes count against a radio. Sell it as it is and let a restorer decide.
+
+### Can I ship a console radio?
+
+It's heavy and fragile, so most sell locally with pickup. Tabletop sets ship well when packed properly.
 
 ## Sources
 
 * [California Historical Radio Society: Have an estate with radios to sell?](https://californiahistoricalradio.com/support/have-an-estate-with-radios-to-sell)
 * [California Historical Radio Society (Wikipedia)](https://en.wikipedia.org/wiki/California_Historical_Radio_Society)
+* [California Historical Radio Society: Radio Central swap meet](https://californiahistoricalradio.com/event/chrs-radio-central-swap-meet-4)
+* [KQED: Radio relics aplenty at antique radio swap meet (2018)](https://www.kqed.org/news/11647916/photos-radio-relics-aplenty-at-antique-radio-swap-meet)
+* [ARRL: AWA Conference listing](https://www.arrl.org/hamfests/awa-conference)
+* [antiqueradio.org: How to identify old radios](https://antiqueradio.org/identify.htm)
+* [antiqueradio.org: What is my old radio's value?](https://antiqueradio.org/howmuch.htm)
+* [antiqueradio.org: When can I turn on my old radio?](https://antiqueradio.org/powerup.htm)
+* [Philco Radio library: Should I plug it in and turn it on?](https://philcoradio.com/library/?p=1292)
+* [Philco Radio library: Identifying a Philco by its cabinet style](https://philcoradio.com/library/?p=951)
+* [Classic Radio Gallery: Radio plastics](https://classicradiogallery.com/plastic.html)
+* [Wikipedia: Catalin](https://en.wikipedia.org/wiki/Catalin)
+* [eBay: Selling fees](https://www.ebay.com/help/selling/fees-credits-invoices/selling-fees?id=4822)
+
+Related: [Is my old stereo equipment worth anything?](/guides/is-my-old-stereo-equipment-worth-anything/) · [How to tell if an antique is valuable](/guides/how-to-tell-if-an-antique-is-valuable/) · [Where to sell antiques on consignment](/guides/where-to-sell-antiques-on-consignment/)

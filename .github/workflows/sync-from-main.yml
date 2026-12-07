@@ -9,6 +9,7 @@ on:
     branches: [main]
     paths:
       - src/data/sold-overrides.json
+      - src/data/availability-holds.json
       - src/content/products/**
   workflow_dispatch:
 
@@ -33,6 +34,7 @@ jobs:
         run: |
           git fetch origin main
           git checkout origin/main -- src/data/sold-overrides.json src/content/products
+          git checkout origin/main -- src/data/availability-holds.json 2>/dev/null || true
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"; echo "Nothing new."
           else

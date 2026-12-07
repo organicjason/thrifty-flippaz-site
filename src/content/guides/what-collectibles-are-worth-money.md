@@ -5,6 +5,7 @@ category: "Identification"
 snippet: "Collectibles are worth money when a lot of people want them and few good examples survive: early or short-run items, things that were used and thrown away, and pieces kept complete and in original condition. Things sold as collectible and stored carefully by millions, like limited-edition plates and figurines, usually aren't."
 jumpPills: false
 order: 74
+shop: ["pokémon", "kenner", "ninja turtles", "vinyl"]
 ---
 ## Which kinds of collectibles tend to sell well?
 
@@ -53,4 +54,4 @@ If you have a whole room of it, start with the boxes nobody opened for decades. 
 
 Specialist shops buy in their own category, usually at a price that leaves them room to resell. Thrifty Flippaz buys collectibles and also sells them on consignment to national buyers, which suits pieces with a small but keen collector audience. Text a photo to 707-560-3071 to find out if they'll buy it.
 
-Related: [How to price collectibles to sell](/guides/how-to-price-collectibles-to-sell/) · [Where to sell collectibles near me for cash](/guides/where-to-sell-collectibles-near-me-for-cash/) · [Is my item worth anything? Send a photo and find out](/guides/is-my-item-worth-anything-send-a-photo-and-find-out/)
+Related: [How to price collectibles to sell](/guides/how-to-price-collectibles-to-sell/) · [Where to sell collectibles near me for cash](/guides/where-to-sell-collectibles-near-me-for-cash/) · [Is my item worth anything? Send a photo and find out](/guides/is-my-item-worth-anything-send-a-photo-and-find-out/) · [Are old videos worth anything?](/guides/are-old-videos-worth-anything/)

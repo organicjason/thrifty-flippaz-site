@@ -26,4 +26,4 @@ Yes. Shops buy from the public, usually by appointment or at the counter. Bring 
 * Don't clean, polish or repair. Collectors pay for original surfaces.
 * Know what the same piece actually **sold** for. Asking prices online aren't sales.
 
-Related: [Where to sell collectibles near me for cash](/guides/where-to-sell-collectibles-near-me-for-cash/)
+Related: [Where to sell collectibles near me for cash](/guides/where-to-sell-collectibles-near-me-for-cash/) · [Buying and selling antiques and collectibles in Santa Cruz](/guides/buying-and-selling-antiques-collectibles-in-santa-cruz/) · [What antiques sell fast?](/guides/what-antiques-sell-fast/) · [Where to sell antique tools](/guides/where-to-sell-antique-tools/)

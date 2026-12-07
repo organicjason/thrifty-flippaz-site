@@ -5,6 +5,7 @@ category: "Identification"
 snippet: "Clothing is usually called vintage at about 20 years old; Etsy uses 20 years as its vintage rule. To tell the age, read the tag: older tags often have union labels, a US-made line, no care symbols, and fabric content in a different style. Single-stitch hems on tees and old zippers like Talon also point older. Photograph the tag and send it for a free check."
 jumpPills: false
 order: 40
+shop: ["single stitch", "made in usa"]
 ---
 > **The short answer:** Clothing is usually called vintage at about 20 years old; Etsy uses 20 years as its vintage rule. To tell the age, read the tag: older tags often have union labels, a US-made line, no care symbols, and fabric content in a different style. Single-stitch hems on tees and old zippers like Talon also point older. Photograph the tag and send it for a free check.
 
@@ -26,4 +27,4 @@ About 20 years is the common line, and it's the rule Etsy uses for its vintage c
 * [Vintage Nike](/guides/how-to-identify-vintage-nike/)
 * [Vintage Polo Ralph Lauren](/guides/how-to-identify-vintage-polo-ralph-lauren/)
 
-Related: [Who buys vintage clothing near me?](/guides/who-buys-vintage-clothing-near-me/)
+Related: [Who buys vintage clothing near me?](/guides/who-buys-vintage-clothing-near-me/) · [How to sell a vintage fur coat in California](/guides/how-to-sell-a-vintage-fur-coat-in-california/) · [How to identify vintage sneakers](/guides/how-to-identify-vintage-sneakers/) · [Where to sell vintage Hawaiian shirts](/guides/where-to-sell-vintage-hawaiian-shirts/)

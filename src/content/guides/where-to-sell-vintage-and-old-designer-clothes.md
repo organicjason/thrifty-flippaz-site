@@ -40,7 +40,7 @@ Collectors and vintage shoppers work differently. They search by designer, label
 
 Yes, if it's a strong label in good shape, or a piece from a well-known era. If you have a closet of mixed designer and everyday clothes, sort it first. Our guide on [how to sell designer clothes in Santa Cruz](/guides/how-to-sell-designer-clothes-in-santa-cruz/) explains the tiers. For a whole wardrobe from a downsizing or estate, Thrifty Flippaz picks up free across Santa Cruz County and sorts it for you.
 
-Related: [How to sell designer clothes in Santa Cruz](/guides/how-to-sell-designer-clothes-in-santa-cruz/) · [How to identify vintage designer handbags](/guides/how-to-identify-vintage-designer-handbags/) · [What vintage clothing sells best](/guides/what-vintage-clothing-sells-best/)
+Related: [How to sell designer clothes in Santa Cruz](/guides/how-to-sell-designer-clothes-in-santa-cruz/) · [How to identify vintage designer handbags](/guides/how-to-identify-vintage-designer-handbags/) · [What vintage clothing sells best](/guides/what-vintage-clothing-sells-best/) · [How much is my vintage Louis Vuitton worth?](/guides/how-much-is-my-vintage-louis-vuitton-worth/)
 
 ## Sources
 

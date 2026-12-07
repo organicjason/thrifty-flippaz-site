@@ -27,4 +27,4 @@ order: 46
 
 Category guides: [antique furniture](/guides/how-to-tell-if-antique-furniture-is-valuable/) · [vintage jewelry](/guides/how-to-tell-if-vintage-jewelry-is-valuable/) · [silver](/guides/how-to-tell-if-antique-is-silver/) · [glass](/guides/how-to-tell-if-antique-glass-is-valuable/) · [china](/guides/is-my-old-china-worth-anything/)
 
-Related: [Where to sell antiques and collectibles in Santa Cruz](/guides/where-to-sell-antiques-and-collectibles-in-santa-cruz/)
+Related: [Where to sell antiques and collectibles in Santa Cruz](/guides/where-to-sell-antiques-and-collectibles-in-santa-cruz/) · [What antiques sell fast?](/guides/what-antiques-sell-fast/) · [Where to sell antique quilts](/guides/where-to-sell-antique-quilts/) · [Where to sell antique paintings](/guides/where-to-sell-antique-paintings/)

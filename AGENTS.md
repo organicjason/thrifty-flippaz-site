@@ -216,7 +216,9 @@ hand each time.
   The shop and promotion feeds honor that hold. Use `sold-overrides.json` only
   for a confirmed completed transaction or a verified manual sale. Keep holds
   when the audit lacks an item, and verify an explicit in-stock result before
-  removing a hold. Confirmed sales take precedence.
+  removing a hold. Confirmed sales take precedence. The nightly eBay job adds new
+  conflicts to the hold list itself (`scripts/ebay_hold_sync.py`, since 2026-12-07); it
+  never writes sold overrides.
 
 ## 8. Instagram nightly publisher
 
