@@ -26,7 +26,9 @@ const base = `http://127.0.0.1:${server.address().port}`;
 const ids = JSON.parse(readFileSync(join(dist, 'feeds/ig-ids.json'), 'utf8'));
 const content = ids.filter((id) => existsSync(join(dist, 'post-card', id, 'index.html')));
 mkdirSync(join(dist, 'assets/tf/posts'), { recursive: true });
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.CHROMIUM_PATH
+  ? { executablePath: process.env.CHROMIUM_PATH }
+  : {});
 const page = await browser.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 1 });
 const failed = [];
 for (const id of content) {
