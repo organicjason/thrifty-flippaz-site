@@ -35,7 +35,7 @@ One check is never proof. Reprints copy old graphics, so look at all of them tog
 ## Where can I sell vintage shirts?
 
 * **Online**, to buyers searching for the exact band, team, brand or print. That's where the strongest prices are.
-* **A consignment seller.** Thrifty Flippaz in Santa Cruz lists vintage shirts for national buyers: 35% commission on the gross sale, eBay fees from the proceeds, a 90-day window, a monthly itemised statement, and no cost if it doesn't sell. We also buy shirts outright.
+* **A consignment seller.** Thrifty Flippaz in Santa Cruz lists vintage shirts for national buyers: 35% commission on the gross sale, eBay fees from the proceeds, a 90-day window, a monthly itemised statement, and no cost if it doesn't sell.
 * **A local buy-sell-trade counter** like Crossroads Trading or Freestyle Clothing Exchange on Pacific Ave in Santa Cruz pays cash or trade on the spot. That suits current or common shirts.
 
 ## What lowers a vintage shirt's value?

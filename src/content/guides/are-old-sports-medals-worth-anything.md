@@ -61,6 +61,6 @@ Sort first. Pull out anything stamped with a metal mark, anything engraved with 
 
 ## Can I send a photo first?
 
-Yes. Lay the medals out in one photo, then add close-ups of the back and edge of any medal with a stamp, a name or an engraved date. Text them to 707-560-3071 to find out whether Thrifty Flippaz will buy or consign them, or start at [Sell to us](/sell/). Consignment is 35% of the gross sale, with eBay fees taken from proceeds, a 90-day selling window, a monthly itemised statement and no cost if nothing sells. Pickup across Santa Cruz County can be arranged, or meet at 17th & Brommer (People's Coffee, Live Oak).
+Yes. Lay the medals out in one photo, then add close-ups of the back and edge of any medal with a stamp, a name or an engraved date. Text them to 707-560-3071 to find out whether Thrifty Flippaz will take them on consignment, or start at [Sell to us](/sell/). Consignment is 35% of the gross sale, with eBay fees taken from proceeds, a 90-day selling window, a monthly itemised statement and no cost if nothing sells. Pickup across Santa Cruz County can be arranged, or meet at 17th & Brommer (People's Coffee, Live Oak).
 
 Related: [Where to sell sports collectibles near me](/guides/where-to-sell-sports-collectibles-near-me/) · [Where to sell memorabilia near me](/guides/where-to-sell-memorabilia-near-me/) · [How to identify gold jewelry marks and karat stamps](/guides/how-to-identify-gold-jewelry-marks-and-karat-stamps/)

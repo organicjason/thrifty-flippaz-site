@@ -50,6 +50,6 @@ Slow doesn't mean worthless. It means pricing to the market and choosing the rig
 
 ## Where do I sell antiques fast in Santa Cruz?
 
-If you need things gone quickly, the fastest routes are an estate sale for a full house, a local listing for furniture, or a dealer who buys outright. Thrifty Flippaz buys antiques and collectibles and sells marked, shippable pieces on consignment to national buyers, with free local pickup across Santa Cruz County by arrangement. Text a photo to 707-560-3071 to find out if they'll buy it.
+If you need things gone quickly, the fastest routes are an estate sale for a full house, a local listing for furniture, or a dealer who buys outright. Thrifty Flippaz sells marked, shippable antiques and collectibles on consignment to national buyers, with free local pickup across Santa Cruz County by arrangement. Text a photo to 707-560-3071 to find out if they'll take it on consignment.
 
 Related: [How to tell if an antique is valuable](/guides/how-to-tell-if-an-antique-is-valuable/) · [Where to sell antiques near me for cash](/guides/where-to-sell-antiques-near-me-for-cash/) · [Is my old china worth anything?](/guides/is-my-old-china-worth-anything/) · [What are old porcelain signs worth? Texaco Fire-Chief pump plates as the test case](/guides/what-are-old-porcelain-signs-worth/)

@@ -61,7 +61,7 @@ The quick test: if it's old, branded, signed, boxed, or has a model number someo
 
 ## Selling routes, in short
 
-Bulky household goods suit an estate sale or a local sale. Antiques, collectibles, vintage clothes and designer fashion often have national buyers who search for the exact item, so they suit a buyer or consignment. Thrifty Flippaz buys those (text a photo to 707-560-3071 to find out if they'll buy it) and consigns them for a 35% commission of the gross sale, with eBay fees out of proceeds, a 90-day window, a monthly itemised statement, no sale no cost, and free local pickup across Santa Cruz County by arrangement. [What is an estate cleanout, and how much does it cost?](/guides/what-is-an-estate-cleanout-and-how-much-does-it-cost/) compares every route side by side.
+Bulky household goods suit an estate sale or a local sale. Antiques, collectibles, vintage clothes and designer fashion often have national buyers who search for the exact item, so they suit a buyer or consignment. Thrifty Flippaz takes those on consignment (text a photo to 707-560-3071 to find out if they'll take it) for a 35% commission of the gross sale, with eBay fees out of proceeds, a 90-day window, a monthly itemised statement, no sale no cost, and free local pickup across Santa Cruz County by arrangement. [What is an estate cleanout, and how much does it cost?](/guides/what-is-an-estate-cleanout-and-how-much-does-it-cost/) compares every route side by side.
 
 ## Donation
 
@@ -138,7 +138,7 @@ The County's HHW sites don't take medicines or sharps. The County page directs r
 
 ### Does Thrifty Flippaz clear houses?
 
-No. They buy and consign antiques, collectibles, vintage clothes and designer fashion found in the house, with free local pickup across Santa Cruz County by arrangement. The rest goes to an estate sale, donation or a hauler.
+No. They take antiques, collectibles, vintage clothes and designer fashion found in the house on consignment, with free local pickup across Santa Cruz County by arrangement. The rest goes to an estate sale, donation or a hauler.
 
 ## Sources
 

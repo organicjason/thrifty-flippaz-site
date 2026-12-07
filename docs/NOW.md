@@ -1,0 +1,53 @@
+# Where we are now
+
+**Read this first, every session.** It's where Jay is today and what comes first because of it. Where it disagrees with an older file, this one wins. Update it the same day anything changes: edit the sections, and add one line to the log at the bottom.
+
+Last updated: **December 7, 2026** (Jay, in chat).
+
+## Situation
+- **Night job ended.** About $1,000 of final pay is coming in. Cash on hand is a little over $200.
+- **Orders are waiting to ship.** That money is already earned.
+- **Jay's time is split.** Paid work with Phil (website, landing page, sales) takes part of every day, so Thrifty Flippaz work has to be quick and well prepared.
+- **Storage unit, tomorrow:** a 5x10 becomes the base for processing, organizing and storing inventory. Already in hand: a desk, lights, a photo box, a few Tupperware bins, organizers, and a Goal Zero Yeti. Work happens there on the phone, or on the computer powered by the Yeti.
+- **Big backlog.** Nothing significant has been listed in a while, and Jay kept buying whenever he could. Clothes, antiques and collectibles all need measuring, photographing and listing.
+
+## The current deal (until Jay says otherwise)
+- **Consignment only, at 35%.** No buying outright. The terms: 35% of the gross sale, eBay fees come out of proceeds, 90-day window, monthly itemized statement, no sale no cost, free pickup across Santa Cruz County by arrangement.
+- The site says this as of Dec 7: the Sell page, the home page description, and every guide. `src/data/offer.json` keeps `cashOnSpot` false.
+
+## Priorities, in order
+1. **Ship the waiting orders.** It's earned money, and late shipping hurts the accounts.
+2. **Set up the unit:** stage bins INTAKE → TO SHOOT → LISTED (with bin codes) → SOLD/TO SHIP, the photo box on a fixed shelf, the Yeti under it, and the shipping station by the door.
+3. **Process the backlog:** measure, photograph, list. Volume of finished listings is the measure.
+4. **Pick the channel per item:**
+   - **Facebook Marketplace first.** It's local cash. Max 8 new listings a day, 3–10 minutes apart; never faster.
+   - **eBay** for anything a national market pays more for.
+   - **Depop** for clothes. Depop's own pages also name homeware, art, records, cameras, books and jewelry as sellable; they don't mention antiques or collectibles, so check before listing those.
+   - **Free local channels not used yet:** Craigslist, OfferUp, Nextdoor. Rule: **no paying to list, anywhere.** Craigslist is free for posts "by owner" but charges $5 for for-sale posts "by dealer", so decide which applies before posting (open question below).
+
+## Depop push
+- **Goal:** break $1,000 in Depop sales in a month, to get faster payouts, then keep that pace.
+- **Checked Dec 7:** Depop's US help page says money reaches the Depop Balance "2 business days after the item shows as delivered or 10 business days after the sale — whichever comes first", and a withdrawal can take up to 5 days to reach the bank. That page names **no 48-hour payout and no $1,000 threshold**. Before planning around one, find where it's stated, in the Depop app or an official Depop page.
+
+## What the AI side should do now
+- **Make processing and listing faster:**
+  - listing text from Jay's photos and measurements;
+  - one listing reused across Marketplace, eBay and Depop;
+  - the Marketplace bulk file;
+  - shoot lists, highest price first.
+- **Cost nothing new.** Scripts first. The nightly site run keeps going on its own and shouldn't need Jay's time.
+- **Don't add new projects** while the backlog is moving. Guide and site work continue only through the nightly run.
+
+## Open questions for Jay
+- **Craigslist:** post as owner (free) or as dealer ($5 each)? The business sells its own inventory.
+- **Depop:** where did the 48-hour payout after $1,000 come from? It's not on Depop's payout help page.
+- **OfferUp and Nextdoor:** start using them, and for which items?
+- **Bin codes:** once the unit is set up, add a bin-location field to each item, so a sale shows which bin to pull?
+
+## Sources checked
+- Depop, How do I get paid? (US): https://depophelp.zendesk.com/hc/en-gb/articles/9057092334865
+- Depop, What to sell on Depop: https://blog.depop.com/articles/what-to-sell-on-depop
+- Craigslist, Posting fees: https://www.craigslist.org/about/help/posting_fees
+
+## Log (newest first; one line per change)
+- 2026-12-07: File started. Night job ended (final pay about $1,000; about $200 on hand). Storage unit tomorrow. Consignment-only at 35% (site updated). Channel order: Marketplace, then eBay, then Depop; free local channels to set up.
