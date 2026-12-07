@@ -37,10 +37,19 @@ export async function GET() {
     if (!Number.isFinite(d.price) || d.price < 0 ||
       /\b(?:out of stock|sold out|0\s+(?:available|in stock))\b/i.test(d.stockNote ?? '')) return [];
 
-    // The shop's primary photo is the canonical local asset.
+    // Prefer the exact eBay listing's audited photo set. Keep the local shop image as a safe fallback.
     if (!d.image?.startsWith('/assets/') || !existsSync(`public${d.image}`)) return [];
-    const image = new URL(d.image, SITE);
-    if (image.origin !== SITE || !image.pathname.startsWith('/assets/')) return [];
+    const localImage = new URL(d.image, SITE);
+    if (localImage.origin !== SITE || !localImage.pathname.startsWith('/assets/')) return [];
+    const auditedImages = [...new Set(id ? audit[id]?.images ?? [] : [])].filter((url) => {
+      try {
+        const image = new URL(url);
+        return image.protocol === 'https:' && image.hostname === 'i.ebayimg.com' && image.pathname.startsWith('/images/g/');
+      } catch {
+        return false;
+      }
+    }).slice(0, 10);
+    const images = auditedImages.length ? auditedImages : [localImage.href];
 
     const title = plain(d.title).replace(/^[\s—–:,-]+|[\s—–:,-]+$/g, '');
     if (!title) return [];
@@ -67,7 +76,7 @@ export async function GET() {
       category: d.category,
       condition: plain(d.condition),
       description: [...new Set(description), pickup].join('\n\n'),
-      images: [image.href],
+      images,
       platforms: records,
     }];
   }).sort((a, b) => b.price - a.price || a.slug.localeCompare(b.slug));
