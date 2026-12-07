@@ -27,6 +27,12 @@ jobs:
           git show FETCH_HEAD:data/ebay/items.json > src/data/ebay-items.json
           git show -s --format=%cI FETCH_HEAD > src/data/ebay-audit-time.txt
       - run: npm run build
+      - name: Install browser for the crosslisting regression check
+        run: |
+          npm install --no-save --package-lock=false playwright@1.57.0
+          npx playwright install --with-deps chromium
+      - name: Independent crosslisting queues stay isolated
+        run: node --experimental-strip-types scripts/platform-ledger-check.mjs
       - name: Key pages exist
         run: |
           for page in index.html shop/index.html sell/index.html sales-calendar/index.html archive/index.html guides/index.html studio/index.html 404.html; do
