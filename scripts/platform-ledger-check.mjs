@@ -91,9 +91,14 @@ try {
     await page.addScriptTag({ path: 'public/ops/tf-crosslister.user.js' });
     await page.locator('#tf-crosslister >> #items').locator('option[value=""]').waitFor({ state: 'attached' });
   };
-  const list = page.getByRole('combobox', { name: 'Inventory SKU' });
+  const list = page.locator('#tf-crosslister >> #items');
   const view = page.getByRole('combobox', { name: 'View', exact: true });
   const queue = () => list.locator('option').evaluateAll((options) => options.map((option) => option.value).filter(Boolean));
+  const choose = async (sku) => {
+    await page.locator('#tf-crosslister >> #pick').click();
+    await page.locator(`#tf-crosslister >> #picker [data-sku="${sku}"]`).click();
+    assert.equal(await list.inputValue(), sku);
+  };
   const photo = (name) => screenshots && page.screenshot({ path: join(screenshots, name) });
   const accept = (expected) => page.once('dialog', async (dialog) => {
     assert.match(dialog.message(), expected);
@@ -108,7 +113,7 @@ try {
   }
 
   await open('facebook_marketplace');
-  await list.selectOption('a');
+  await choose('a');
   await photo('marketplace-390.png');
   accept(/checked.*no existing Marketplace/);
   await page.getByRole('button', { name: 'Fill Listing' }).click();
@@ -119,7 +124,7 @@ try {
   assert.equal(await page.evaluate(() => Boolean(window.didSubmit)), false);
 
   await open('craigslist');
-  await list.selectOption('b');
+  await choose('b');
   await page.getByText('eBay: Posted · Marketplace: Posted · Craigslist: Unknown', { exact: true }).waitFor();
   await photo('craigslist-390.png');
   accept(/checked.*no existing Craigslist/);
@@ -130,7 +135,7 @@ try {
   assert.equal(shared.size, 0);
 
   await open('https://sfbay.craigslist.org/scz/for/d/test/123.html');
-  await list.selectOption('a');
+  await choose('a');
   accept(/current page.*123\.html/);
   await page.getByRole('button', { name: 'Mark as posted' }).click();
   await page.getByRole('status').getByText(/Recorded for Craigslist/).waitFor();
@@ -141,7 +146,7 @@ try {
   assert.deepEqual(await queue(), ['b']);
   await open('facebook_marketplace');
   assert.deepEqual(await queue(), ['a']);
-  await list.selectOption('a');
+  await choose('a');
   await page.getByText('Inventory status', { exact: true }).click();
   await page.getByRole('row').filter({ hasText: /aPostedUnknownPostedUnknownUnknown/ }).waitFor();
   await photo('inventory-matrix-390.png');
@@ -151,7 +156,7 @@ try {
   assert.deepEqual(await queue(), ['a', 'b', 'c']);
   await open('craigslist');
   await view.selectOption('posted');
-  await list.selectOption('a');
+  await choose('a');
   accept(/Remove the local Craigslist/);
   await page.getByRole('button', { name: 'Undo local post' }).click();
   await page.getByRole('status').getByText('Local ledger updated.').waitFor();
@@ -166,7 +171,7 @@ try {
   await page.getByRole('button', { name: 'Confirm empty baseline' }).click();
   await page.getByRole('button', { name: 'Undo empty baseline' }).waitFor();
   assert.deepEqual(await queue(), ['a', 'b', 'c']);
-  await list.selectOption('a');
+  await choose('a');
   await page.getByText('eBay: Posted · Marketplace: Unknown · Craigslist: Not posted', { exact: true }).waitFor();
   assert.ok(shared.has('tf-ledger:v2:baseline:craigslist'));
   assert.ok(!shared.has('tf-ledger:v2:baseline:facebook_marketplace'));
