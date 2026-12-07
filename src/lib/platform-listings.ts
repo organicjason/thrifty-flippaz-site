@@ -38,6 +38,7 @@ export function marketplaceRecord(slug: string, url: string | undefined, listed:
 }
 
 export type EbayAuditItem = {
+  images?: string[] | null;
   itemEndDate?: string | null;
   estimatedAvailabilities?: { estimatedAvailabilityStatus?: string }[] | null;
 };
