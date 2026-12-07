@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Thrifty Flippaz Local Crosslister
 // @namespace    https://thriftyflippaz.com/
-// @version      3.0.0
+// @version      3.1.0
 // @description  Marketplace only: fills the Item for sale form from the shop and keeps a list of what is already on Marketplace.
 // @match        https://facebook.com/*
 // @match        https://*.facebook.com/*
@@ -20,6 +20,8 @@
 // @noframes
 // ==/UserScript==
 
+// 3.1.0 (Dec 7): also picks the Marketplace category when the shop category makes it clear.
+// Unclear ones (stickers, clothes with no men's/women's in the title) are left for Jay.
 // 3.0.0 (Dec 7): back to the 1.0.0 Marketplace fill that worked on Jay's iPhone, plus one thing:
 // a "posted on Marketplace" list so the picker only shows what still needs listing.
 // Craigslist, OfferUp and Nextdoor are switched off until Marketplace is solid.
@@ -111,6 +113,60 @@
       }
       await wait(50);
     }
+    return false;
+  }
+
+  // Shop category -> Marketplace category. Only clear matches; anything else is left for Jay.
+  function categoryChoice(item) {
+    if (item.category === 'antiques' || item.category === 'coins') return 'Antiques & Collectibles';
+    if (item.category === 'clothes') {
+      const title = normalize(item.title || '');
+      const women = /\bwom[ae]n'?s?\b|\bladies\b/.test(title);
+      const men = /\bmen'?s?\b/.test(title.replace(/\bwom[ae]n'?s?\b/g, ''));
+      if (women && !men) return "Women's Clothing & Shoes";
+      if (men && !women) return "Men's Clothing & Shoes";
+    }
+    return '';
+  }
+
+  const categoryText = (value) => normalize(value || '').replace(/\s*&\s*|\s+and\s+/g, ' and ').replace(/[’]/g, "'");
+
+  async function setCategory(item, scope) {
+    const choice = categoryChoice(item);
+    if (!choice) return false;
+    const control = field(['category'], 'select[name="category"], input[name="category"]', scope);
+    if (control instanceof HTMLSelectElement) {
+      const option = [...control.options].find((node) => categoryText(node.text) === categoryText(choice));
+      return Boolean(option && setValue(control, option.value));
+    }
+    const trigger = control || [...scope.querySelectorAll('[role=combobox], [aria-haspopup], [role=button], button, label')]
+      .find((node) => visible(node) && [node.getAttribute('aria-label'), node.textContent]
+        .some((label) => label && /^category(?:\s|$)/i.test(label.trim())));
+    if (!trigger) return false;
+    trigger.click();
+    trigger.focus?.();
+    let typed = false;
+    for (let attempt = 0; attempt < 40; attempt++) {
+      await wait(75);
+      const option = [...document.querySelectorAll('[role=option], [role=menuitem], [role=menuitemradio], [role=radio], [role=listbox] [role=button], [role=dialog] [role=button], [role=dialog] [tabindex]')]
+        .find((node) => visible(node) && categoryText(node.textContent) === categoryText(choice));
+      if (option) {
+        option.click();
+        await wait(300);
+        return true;
+      }
+      // Some versions show a search box first: type the category to narrow the list.
+      if (!typed && attempt > 2) {
+        const search = document.activeElement?.matches?.('input:not([type=hidden],[type=file])') ? document.activeElement
+          : [...document.querySelectorAll('[role=dialog] input[type=search], [role=dialog] input[type=text], [role=combobox]')].find(visible);
+        if (search) {
+          typed = true;
+          setValue(search, choice);
+        }
+      }
+    }
+    // Nothing matched: close whatever opened so Jay can pick by hand.
+    document.activeElement?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
     return false;
   }
 
@@ -348,6 +404,7 @@
       if (!setValue(price, String(item.price))) missing.push('price');
       if (!setValue(description, item.description)) missing.push('description');
       if (!await setCondition(item, scope)) missing.push('condition');
+      if (!await setCategory(item, scope)) missing.push('category');
       filledThisPage.add(item.slug);
       const review = missing.length ? `Fill by hand: ${missing.join(', ')}. ` : 'Text filled. ';
 
@@ -356,7 +413,7 @@
       const attached = await attach(photoInput(scope) || photoInput(), savedFiles);
       save.hidden = attached;
       status.textContent = review + (attached
-        ? 'Photos added. Check category and photos, publish, then tap On Marketplace ✓.'
+        ? 'Photos added. Check category and photos, then publish. Tap On Marketplace ✓ after.'
         : 'Add photos: tap Save Photos, then pick them in the form. Publish, then tap On Marketplace ✓.');
     } catch (error) {
       status.textContent = `Fill stopped: ${error?.message || 'unknown error'}. Check the form before retrying.`;
