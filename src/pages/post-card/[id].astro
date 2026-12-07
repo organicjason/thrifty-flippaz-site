@@ -5,12 +5,17 @@
  * /assets/tf/posts/<id>.jpg on every deploy; the poster posts that JPEG.
  */
 import '../../styles/tf.css';
-import { contentPosts, type QueueItem } from '../../lib/postQueue';
+import { postQueue, type QueueItem } from '../../lib/postQueue';
 export async function getStaticPaths() {
-  return (await contentPosts()).map((q) => ({ params: { id: q.id }, props: { q } }));
+  return (await postQueue()).map((q) => ({ params: { id: q.id }, props: { q } }));
 }
 const { q } = Astro.props as { q: QueueItem };
 const c = (q.card || {}) as any;
+const variant = [...q.id].reduce((n, ch) => n + ch.charCodeAt(0), 0) % 4;
+const itemKickers = ['Fresh find', 'Worth a closer look', 'From the racks', 'One for the collection'];
+const itemPrice = q.price == null ? '' : new Intl.NumberFormat('en-US', {
+  style: 'currency', currency: 'USD', maximumFractionDigits: 0,
+}).format(q.price);
 const M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const dd = (iso: string) => { const d = new Date(iso + 'T12:00:00Z'); return `${M[d.getUTCMonth()]} ${d.getUTCDate()}`; };
 const clip = (s: string, n: number) => {
@@ -32,6 +37,29 @@ const clip = (s: string, n: number) => {
     .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 29px; letter-spacing: .16em; text-transform: uppercase; color: var(--tf-gold); font-weight: 700; margin: 0; }
     .h { font-size: 76px; line-height: 1.05; font-weight: 800; letter-spacing: -0.03em; margin: 21px 0 0; }
     .p { font-size: 37px; line-height: 1.38; margin: 34px 0 0; color: var(--tf-cream); opacity: .92; }
+    .item { padding: 0 !important; background: var(--tf-green) !important; }
+    .item-photo { position: absolute; inset: 0 0 144px; overflow: hidden; background: var(--tf-paper); }
+    .item-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .item-shade { position: absolute; inset: 0 0 144px; background: linear-gradient(0deg, rgba(5,28,16,.9) 0%, rgba(5,28,16,.42) 30%, transparent 62%); }
+    .item-copy { position: absolute; left: 64px; right: 64px; bottom: 190px; color: var(--tf-cream); }
+    .item-kicker { font-family: 'JetBrains Mono', monospace; font-size: 23px; letter-spacing: .14em; text-transform: uppercase; color: var(--tf-gold); font-weight: 700; }
+    .item-title { max-width: 850px; margin: 14px 0 0; font-size: 59px; line-height: 1.04; letter-spacing: -.025em; text-shadow: 0 3px 16px rgba(0,0,0,.38); }
+    .item-detail { margin: 13px 0 0; font-size: 28px; opacity: .9; }
+    .item-price { display: inline-block; margin-top: 22px; padding: 8px 20px; border-radius: 999px; background: var(--tf-gold); color: var(--tf-green); font-size: 43px; line-height: 1; font-weight: 800; }
+    .item-accent { position: absolute; background: var(--tf-rust); }
+    .item.v0 .item-accent { left: 0; top: 0; bottom: 144px; width: 15px; }
+    .item.v1 .item-photo { inset: 44px 44px 360px; border-radius: 30px; }
+    .item.v1 .item-shade { display: none; }
+    .item.v1 .item-copy { bottom: 175px; }
+    .item.v1 .item-title { font-size: 52px; }
+    .item.v2 .item-shade { background: linear-gradient(90deg, rgba(5,28,16,.92) 0%, rgba(5,28,16,.52) 48%, transparent 76%); }
+    .item.v2 .item-copy { top: 75px; bottom: auto; right: 390px; }
+    .item.v2 .item-title { font-size: 54px; }
+    .item.v2 .item-accent { right: 42px; top: 42px; width: 13px; height: 210px; }
+    .item.v3 .item-photo { bottom: 420px; }
+    .item.v3 .item-shade { display: none; }
+    .item.v3 .item-copy { bottom: 170px; }
+    .item.v3 .item-title { font-size: 50px; }
     .foot { position: absolute; left: 0; right: 0; bottom: 0; height: 144px; background: var(--tf-cream); color: var(--tf-green); display: flex; align-items: center; justify-content: space-between; padding: 0 89px; font-weight: 800; font-size: 34px; }
     .foot small { font-family: 'JetBrains Mono', monospace; font-size: 24px; letter-spacing: .12em; text-transform: uppercase; color: var(--tf-brown); }
     .sale { border-top: 3px solid rgba(255,246,224,.22); padding: 21px 0; }
@@ -51,7 +79,19 @@ const clip = (s: string, n: number) => {
   </style>
 </head>
 <body>
-  <div id="card" class={q.kind}>
+  <div id="card" class:list={[q.kind, q.kind === 'item' && `v${variant}`]}>
+    {q.kind === 'item' && (
+      <>
+        <div class="item-photo"><img src={c.image} alt="" /></div>
+        <div class="item-shade"></div><div class="item-accent"></div>
+        <div class="item-copy">
+          <div class="item-kicker">{itemKickers[variant]} · {q.category}</div>
+          <h1 class="item-title">{c.title}</h1>
+          {c.detail && <p class="item-detail">{c.detail}</p>}
+          <div class="item-price">{itemPrice}</div>
+        </div>
+      </>
+    )}
     {q.kind === 'sales' && (
       <>
         <p class="eyebrow">Local sales · {dd(c.from)}–{dd(c.to)}</p>
