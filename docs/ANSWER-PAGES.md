@@ -64,5 +64,13 @@ Model: https://luxedetect.com/blog/authenticate-oakley-sunglasses-guide. Ours: `
 7. **FAQ** under `## Questions … next` (renders as accordions), **Sources** with the URLs actually opened, Related links.
 8. No filler: no in-body contact blocks (the template adds the offer), no "awaiting filing", no empty Vault blocks, no unverified facts.
 
+**Clarity rules (Jay 2026-12-07: "in the end they still are confusing… it jumps to some situation and it's unclear what we are suggesting"). These override anything above when they conflict:**
+
+- **One path, reader holding the item.** Numbered checks in the order you'd do them ("Check 1: …"), each a "What you see → What it means" table. No source-name chatter in the body ("Heddels notes…"): facts in the tables, sources in the list.
+- **Settle contradictions in the row.** An exception goes in the same row ("not on a Wrangler: skip this row"), never as a later callout that undoes the table.
+- **The guide ends with a verdict:** "What you have, and what to do", written as stacked results (`### Result 1: <what you have>`, then **Your item shows:** and **What to do:**), not a 3-column table, which is unreadable on a phone. Every reader lands on one row with one clear action (sell as vintage and how to price it / don't touch it, photograph, get it checked / sell as reproduction / get a second opinion). The intro links to it.
+- **Then only:** the photos to take, 2–3 FAQs that are direct follow-ups to this exact item, Sources, Related. No tangent FAQs (boxes of mixed items, other item types), no separate "what not to do" section (fold it into the verdict's actions or one FAQ).
+- **Short beats complete:** cut any fact that doesn't change a reader's verdict. Model: the vintage denim guide (rebuilt 2026-12-07).
+
 The template adds the "In this guide" contents (4+ sections), the read time, the section labels and phone-scrolling tables.
 **Nightly:** rebuild 2 guides a night to this standard, the ones with the most Search Console impressions first (Windsor.ai `searchconsole`, page field), facts only from the guide's existing sources or ones opened that night.
