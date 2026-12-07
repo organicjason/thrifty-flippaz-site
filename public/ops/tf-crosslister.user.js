@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Thrifty Flippaz Local Crosslister
 // @namespace    https://thriftyflippaz.com/
-// @version      2.0.1
+// @version      2.1.0
 // @match        https://*.craigslist.org/*
 // @match        https://facebook.com/*
 // @match        https://*.facebook.com/*
@@ -207,8 +207,14 @@
       strong,summary { color:#FFC72C }
       select,button { min-height:44px; border:0; border-radius:8px; padding:5px 8px;
         font:600 16px system-ui,sans-serif; color:#0B3D24 }
-      select { flex:1; width:0; background:#FFF6E0 }
-      button { background:#FFC72C; cursor:pointer }
+      select { flex:1; min-width:0; background:#FFF6E0 }
+      #items { display:none }
+      #pick { flex:1; min-width:0; text-align:left; overflow:hidden; text-overflow:ellipsis; white-space:nowrap }
+      #picker { display:grid; gap:6px; max-height:42vh; overflow:auto; margin:6px 0; padding:6px;
+        border:1px solid #FFC72C; border-radius:8px; background:#FFF6E0 }
+      #picker button { width:100%; min-height:48px; text-align:left; background:#FFF6E0;
+        border:1px solid #0B3D24; white-space:normal }
+      button { background:#FFC72C; cursor:pointer; touch-action:manipulation }
       button:disabled { opacity:.65; cursor:default }
       footer { flex-wrap:wrap; margin:5px 0 }
       p { margin:0 0 5px; overflow-wrap:anywhere }
@@ -226,7 +232,9 @@
         <option value="queue">Posting queue</option><option value="posted">Show already posted</option>
       </select></div>
       <div class="row"><select id="items" aria-label="Inventory SKU"><option>Loading inventory…</option></select>
+        <button id="pick" type="button" aria-haspopup="listbox" aria-expanded="false" disabled>Loading inventory…</button>
         <button id="fill" type="button" disabled>Fill Listing</button></div>
+      <div id="picker" role="listbox" aria-label="Choose inventory item" hidden></div>
       <p id="context"></p><p id="pace" hidden></p><p id="status" role="status" aria-live="polite"></p>
       <footer>
         <button id="mark" type="button" hidden>Mark as posted</button>
@@ -242,6 +250,8 @@
   const $ = (selector) => shadow.querySelector(selector);
   const view = $('#view');
   const select = $('#items');
+  const pick = $('#pick');
+  const picker = $('#picker');
   const fill = $('#fill');
   const mark = $('#mark');
   const undo = $('#undo');
@@ -272,6 +282,7 @@
     const record = item && effectiveRecord(item, target);
     const posted = record?.status === 'posted';
     select.disabled = view.disabled = busy || !ready;
+    pick.disabled = busy || !ready || select.options.length <= 1;
     fill.hidden = !adapter.form;
     fill.disabled = busy || !ready || !item || posted || !canFill();
     mark.hidden = !item || posted;
@@ -299,8 +310,26 @@
     const postedView = view.value === 'posted';
     const options = ledger.targetQueue(inventory.values(), target, stored, postedView);
     select.replaceChildren(new Option(options.length ? 'Choose an item' : 'No items in this view', ''),
-      ...options.map((item) => new Option(`$${item.price} · ${item.title}`, item.sku)));
+      ...options.map((item) => new Option(`${item.price} · ${item.title}`, item.sku)));
     if (options.some((item) => item.sku === preferred)) select.value = preferred;
+    picker.hidden = true;
+    pick.setAttribute('aria-expanded', 'false');
+    picker.replaceChildren(...options.map((item) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.dataset.sku = item.sku;
+      button.setAttribute('role', 'option');
+      button.textContent = `${item.price} · ${item.title}`;
+      button.addEventListener('click', () => {
+        select.value = item.sku;
+        picker.hidden = true;
+        pick.setAttribute('aria-expanded', 'false');
+        select.dispatchEvent(new Event('change', { bubbles: true }));
+      });
+      return button;
+    }));
+    pick.textContent = select.value ? select.selectedOptions[0]?.textContent || 'Choose an item'
+      : options.length ? 'Choose an item' : 'No items in this view';
     $('#heading').textContent = `Thrifty Flippaz · ${platformNames[target]}`;
     $('#count').textContent = `${options.length} ${postedView ? 'posted' : 'in queue'}`;
     controls();
@@ -313,8 +342,16 @@
     gallery.replaceChildren();
   }
 
+  pick.addEventListener('click', () => {
+    if (pick.disabled) return;
+    picker.hidden = !picker.hidden;
+    pick.setAttribute('aria-expanded', String(!picker.hidden));
+  });
   select.addEventListener('change', () => {
     resetPhotos();
+    picker.hidden = true;
+    pick.setAttribute('aria-expanded', 'false');
+    pick.textContent = select.value ? select.selectedOptions[0]?.textContent || 'Choose an item' : 'Choose an item';
     status.textContent = '';
     controls();
   });
