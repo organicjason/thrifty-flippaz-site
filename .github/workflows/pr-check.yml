@@ -27,18 +27,15 @@ jobs:
           git show FETCH_HEAD:data/ebay/items.json > src/data/ebay-items.json
           git show -s --format=%cI FETCH_HEAD > src/data/ebay-audit-time.txt
       - run: npm run build
-      - name: Install the crosslisting browser driver
-        run: npm install --no-save --package-lock=false --ignore-scripts playwright@1.65.2
-      - name: Independent crosslisting queues stay isolated
+      - name: Install the browser used by crosslisting and social-card checks
         run: |
-          # GitHub-hosted runners already include Chrome; avoid a second browser download.\n          browser="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || true)"
-          test -n "$browser" || { echo "::error::No hosted Chrome/Chromium executable found"; exit 1; }
-          CHROMIUM_PATH="$browser" node --experimental-strip-types scripts/platform-ledger-check.mjs
+          npm install --no-save --package-lock=false playwright@1.65.2
+          npx playwright install --with-deps chromium
+      - name: Independent crosslisting queues stay isolated
+        run: node --experimental-strip-types scripts/platform-ledger-check.mjs
       - name: Every queued social card renders without losing inventory
         run: |
-          browser="$(command -v google-chrome || command -v google-chrome-stable || command -v chromium || true)"
-          test -n "$browser" || { echo "::error::No hosted Chrome/Chromium executable found"; exit 1; }
-          CHROMIUM_PATH="$browser" node scripts/social_cards.mjs dist
+          node scripts/social_cards.mjs dist
           test -s dist/feeds/ig-ids.json
       - name: Key pages exist
         run: |
