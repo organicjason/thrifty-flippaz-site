@@ -1,9 +1,13 @@
 // ==UserScript==
 // @name         Thrifty Flippaz Local Crosslister
 // @namespace    https://thriftyflippaz.com/
-// @version      2.1.2
+// @version      2.1.3
 // @match        https://craigslist.org/*
 // @match        https://*.craigslist.org/*
+// @include      *://craigslist.org/*
+// @include      *://*.craigslist.org/*
+// @downloadURL  https://thriftyflippaz.com/ops/tf-crosslister.user.js
+// @updateURL    https://thriftyflippaz.com/ops/tf-crosslister.user.js
 // @match        https://facebook.com/*
 // @match        https://*.facebook.com/*
 // @match        https://*.offerup.com/*
@@ -344,7 +348,7 @@
     }));
     pick.textContent = select.value ? select.selectedOptions[0]?.textContent || 'Choose an item'
       : options.length ? 'Choose an item' : 'No items in this view';
-    $('#heading').textContent = `Thrifty Flippaz · ${platformNames[target]}`;
+    $('#heading').textContent = `Thrifty Flippaz · ${platformNames[target]} · v2.1.3`;
     $('#count').textContent = `${options.length} ${postedView ? 'posted' : 'in queue'}`;
     controls();
     matrix();
@@ -587,8 +591,8 @@
   function updateRoute() {
     if (lastPath === location.pathname) return;
     lastPath = location.pathname;
-    const active = adapter.active.test(lastPath) && (!adapter.stagedPhotos || craigslistWizard() ||
-      location.hostname === 'post.craigslist.org' || /\/posting(?:\/|$)|\/\d+\.html$/.test(lastPath));
+    const active = target === 'craigslist' || (adapter.active.test(lastPath) && (!adapter.stagedPhotos ||
+      location.hostname === 'post.craigslist.org' || /\/posting(?:\/|$)|\/\d+\.html$/.test(lastPath)));
     if (!active) {
       host.remove();
       return;
