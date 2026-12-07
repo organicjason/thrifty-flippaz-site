@@ -5,7 +5,7 @@
  * content post (sold prices, then a guide, alternating) after every `everyNth` items.
  * Restricted imagery (drug-related, nude) never enters the queue: Jay 2026-12-03, same filter
  * as scripts/marketplace_export.py. Content cards are rendered to JPEG on every deploy by
- * scripts/social_cards.mjs from /post-card/<id>/; posts whose card failed are dropped there.
+ * scripts/social_cards.mjs from /post-card/<id>/; a failed card stops the deployment so inventory never disappears silently.
  */
 import { getCollection } from 'astro:content';
 import { availableProducts, compStats, money, shortTitle, type Product } from './shop';
@@ -169,6 +169,15 @@ export function itemPost(p: Product): QueueItem {
     ebay_id,
     // A subtle branded cover gives the grid continuity; the real item photos remain the carousel.
     images: [cover, ...photos].slice(0, 8),
+    card: {
+      image: photos[0],
+      title: d.title.split(' — ')[0],
+      detail: [
+        d.maker && !/unknown|unbranded|unmarked|not stated|assorted/i.test(d.maker) ? d.maker.split(/[,;(]/)[0].trim() : null,
+        d.era && !/unknown|not stated/i.test(d.era) ? d.era : null,
+        d.condition ? d.condition.split(/\s[—-]\s/)[0].trim() : null,
+      ].filter(Boolean).slice(0, 2).join(' · ') || null,
+    },
     reel: {
       title: d.title.split(' — ')[0],
       detail: d.title.split(' — ').slice(1).join(' — ') || null,
