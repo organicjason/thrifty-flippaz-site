@@ -1,11 +1,6 @@
 # Listing completeness audit
 
 193 active listings · average score 71/100 · 32 complete
-## Sold on eBay, still for sale on the site
-
-- redskins-sweater-cliff-engle (eBay 257870238488) sold on eBay but still available on the site
-- walthour-art-deco-bust (eBay 257817553182) sold on eBay but still available on the site
-
 
 | Gap | Listings |
 |---|---|
