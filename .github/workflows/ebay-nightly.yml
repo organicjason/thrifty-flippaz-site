@@ -21,15 +21,15 @@ jobs:
         run: python3 scripts/ebay_pull.py
       - name: Score completeness
         run: python3 scripts/listing_audit.py
-      - name: Sold on eBay -> sold on the site (main, then sync-from-main publishes)
+      - name: eBay out of stock -> hold on the site (main, then sync-from-main publishes; never marks sold)
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          python3 scripts/ebay_sold_sync.py
-          if ! git diff --quiet -- src/data/sold-overrides.json; then
+          python3 scripts/ebay_hold_sync.py
+          if ! git diff --quiet -- src/data/availability-holds.json; then
             git config user.name "tf-bot"; git config user.email "tf-bot@users.noreply.github.com"
-            git add src/data/sold-overrides.json
-            git commit -qm "Sold on eBay: mark sold on the site (nightly audit $(date -u +%F))"
+            git add src/data/availability-holds.json
+            git commit -qm "eBay out of stock: hold on the site (nightly audit $(date -u +%F))"
             git push origin HEAD:main || { git pull -q --rebase origin main && git push origin HEAD:main; }
             # pushes made with GITHUB_TOKEN don't start other workflows, so start the sync by hand
             gh workflow run sync-from-main.yml --ref main

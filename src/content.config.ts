@@ -32,7 +32,7 @@ const productFields = {
   title: z.string(),
   slug: z.string(),
   price: z.number(),
-  status: z.enum(['available', 'sold']),
+  status: z.enum(['available', 'hold', 'sold']),
   category: z.enum(['clothes', 'coins', 'stickers', 'antiques']),
   maker: z.string(),
   era: z.string(),
