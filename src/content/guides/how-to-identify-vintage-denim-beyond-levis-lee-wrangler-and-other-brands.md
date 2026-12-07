@@ -2,198 +2,131 @@
 title: "How to identify vintage denim — beyond Levi's: Lee, Wrangler, and other brands"
 slug: "how-to-identify-vintage-denim-beyond-levis-lee-wrangler-and-other-brands"
 category: "Identification"
-snippet: "Read the tags first: no care label points to before the FTC's 1971 care-labeling rule, a VF logo on a Lee tag means 1969 or later, and Blue Bell owned Wrangler until 1986. Then the brand details: Lee's hair-on-hide patch was made only from 1936 to 1943, its S-curve pocket stitch dates from the mid-1940s, and Wrangler's 13MWZ dates from 1947."
+snippet: "Read the labels inside first: no care label points to before 1971 (except on Wrangler), a VF logo on a Lee tag means 1969 or later, and a Blue Bell label on a Wrangler means before 1986. Then check the brand details and the zipper. If the old signs agree and nothing modern contradicts them, you have an early pair: don't wash or alter it, and get it checked before you price it."
 order: 30
 seoTitle: "How to Date Vintage Lee and Wrangler Jeans (Beyond Levi's)"
+seoDescription: "Five checks, in order, to date Lee and Wrangler jeans: labels, Lee patch and pockets, Wrangler label, zipper, selvedge. Then what your pair is and what to do."
 shop: ["wrangler"]
 ---
-Levi's markers don't transfer to other brands. A Big E tab means nothing on a pair of Lees, and a Wrangler was never meant to have a red tab at all. Lee and Wrangler each have their own dating ladder (patches, pocket stitching, model numbers, owner names on the labels), and some clues work across every brand: care labels, union labels, RN numbers and zippers. This guide ranks those checks by how much each tells you, goes through each with an older-versus-later table, and ends with a checklist. For Levi's, use [the Levi's tag guide](/guides/how-to-identify-vintage-levis-the-tag-guide/).
+Levi's rules don't work on other brands: a Big E tab means nothing on a Lee, and a Wrangler never had a red tab. Go through the five checks below with the pair in your hands, note what you see, then go to **[What your pair is, and what to do](#what-your-pair-is-and-what-to-do)** at the end: it gives you one result and one next step. For Levi's, use [the Levi's tag guide](/guides/how-to-identify-vintage-levis-the-tag-guide/).
 
-## What to check, ranked by how much it tells you
+## Check 1: Read every label inside
 
-No single marker dates a pair. Work down the list; when three or more point the same way, you have your answer.
+Turn the pair inside out. The labels date it better than anything else on the pair.
 
-| Rank | Check | Older pair | Later pair | Alone, it tells you |
-| --- | --- | --- | --- | --- |
-| 1 | **Care label** | None | Printed care instructions | The FTC's care-labeling rule dates from 1971. Labels get cut out, and Wrangler's 1947 jeans are credited with care instructions, so it needs backup. |
-| 2 | **Owner name on the label** | Lee tag without a VF mark; Wrangler label naming Blue Bell | VF logo on a Lee tag; no Blue Bell | VF bought Lee in 1969. Blue Bell owned Wrangler until it merged with VF in 1986. |
-| 3 | **Lee back patch** | Hair-on-hide (1936–1943); branded leather patch (from 1945 on Lee Riders) | Printed or later patch | Hair-on-hide alone puts a pair in a seven-year window, but reproductions use it too. |
-| 4 | **Lee construction details** | X-tacks instead of back-pocket rivets (by 1938); S-curve pocket stitch (mid-1940s) | | These set the earliest date a feature can appear. Lee still uses them, so they don't prove age. |
-| 5 | **Wrangler model number and stitching** | 11MWZ / 13MWZ, W stitch on back pockets | | Wrangler launched its jeans in 1947. The model is still made, so it identifies, it doesn't date. |
-| 6 | **Union label and "Made in"** | "Union Made" tag; "Made in U.S.A." | Made elsewhere | Union Made labels ran for decades. By 1995 Lee had moved much of its production to China. |
-| 7 | **Zipper** | Branded metal zipper (Talon, Crown) | Nylon coil zipper | Talon took that name in 1937 and launched a nylon coil zipper in 1960. Zippers get replaced. |
-| 8 | **RN number** | Low or five-digit number | Six or more digits | Shows when the company registered, not when the pair was made. A cross-check. |
-| 9 | **Selvedge** | Finished woven edge inside the outseam | No selvedge | Supports an older date, but modern reissues are selvedge too. |
+| What you see | What it means |
+| --- | --- |
+| **No care label at all** | Before 1971, when the FTC care-labeling rule began. **Not on a Wrangler:** Wrangler's 1947 jeans already had care instructions, so skip this row for Wrangler. |
+| **Care instructions in words only** | 1971 or later. |
+| **Care symbols with words** | 1996 or later. |
+| **Care symbols only, no words** | After 1998. |
+| **VF logo on a Lee label** | 1969 or later (VF bought Lee in 1969). |
+| **"Blue Bell" on a Wrangler label** | Before 1986 (Blue Bell owned Wrangler from 1943 until it merged with VF in 1986). |
+| **"Union Made" label** | Points to 1934–1976. |
+| **"Made in U.S.A."** | Older than most current pairs: by 1995 Lee had moved much of its production to China. Narrows the date, doesn't pin it. |
 
-> **Worth knowing:** Most of these markers set the *earliest* date a pair can be. A feature Lee introduced in 1946 and still uses today tells you "1946 or later", nothing more. The markers that set a *latest* date (no care label, hair-on-hide, Blue Bell, a metal Talon zip) are the ones that make a pair old.
+> **Red flag:** A label can be cut out. A missing care label counts only when the rest of the pair agrees.
 
-## The tags inside: care, owner, union, RN and origin
+The RN number on the label tells you which company made it (look it up in the [FTC's RN database](https://ftc.gov/business-guidance/industry/registered-identification-number-database)), not when the pair was made, because Lee and Wrangler kept the same RN for decades.
 
-Turn the pair inside out and read every label before anything else.
+## Check 2: If it's a Lee, look at the back patch and pockets
 
-| Label | Older | Later |
-| --- | --- | --- |
-| **Care instructions** | None (before the 1971 FTC rule) | Care instructions printed on a label |
-| **Care symbols** | Words only | Symbols with words (from 1996 in the US); symbols alone (after 1998) |
-| **Owner on a Lee label** | No VF mark | VF logo (Lee was bought by VF Corporation in 1969) |
-| **Owner on a Wrangler label** | Blue Bell named as maker (1943–1986) | No Blue Bell |
-| **Union label** | "Union Made" tag | No union label |
-| **Origin** | "Made in U.S.A." | Made outside the US |
-| **RN number** | Low number, or five digits | Six or more digits (generally 1980s or later) |
+| What you see | What it means |
+| --- | --- |
+| **Hair-on-hide patch** (cowhide with the hair still on) | Lee made it only from 1936 to 1943, **or** it's a modern reproduction. Check 1 decides which: a care label or VF logo means reproduction. |
+| **Leather patch with the "twitch" logo** | 1945 or later (Lee Riders). |
+| **Copper rivets on the back pockets** | Early: Lee replaced them with stitched X-tacks by 1938 because they scratched saddles. |
+| **X-shaped stitched tacks, S-curve pocket stitching** | 1938 / mid-1940s or later. Lee still uses both, so they **don't** make a pair old. |
+| **Button fly** | Early 101s and Riders. A "Z" in the model (101Z) means a zip fly. |
 
-**RN numbers.** An RN is a number the FTC issues so a company can put it on labels instead of its name; anyone can look one up in the FTC's RN database to find the business. Sustainable Jungle's dating guide notes the system began in 1952, numbered from 00101 to 04086 until 1959, when it restarted at 13670. The catch: the number shows when the *company* registered. Lee and Wrangler registered long ago, so their RN stays the same on a pair from any decade.
+> **Red flag:** A hair-on-hide patch with a care label, a VF logo or a nylon zipper is a reproduction, whatever the patch looks like.
 
-**Union labels.** Sustainable Jungle dates "Union Made" / Amalgamated labels to 1934–1976. On Lee Storm Rider jackets, Heddels reads "Union Made in U.S.A." as about 1971–1975 and plain "Made in U.S.A." as after 1975.
+**Lee Storm Rider jacket?** The label and lining date it: "Union Made in U.S.A." is about 1971–1975 and plain "Made in U.S.A." is after 1975. Red stripes in the blanket lining are about 1960–1965, and vertical-stripe acrylic linings are probably after 1975. Hand-warmer pockets mean after 1986, and those jackets are less valuable.
 
-> **Red flag:** A missing care label on a Wrangler. The no-care-label rule of thumb comes from the FTC rule, but *Cowboys & Indians*' history of the brand credits Wrangler's 1947 jeans as the first with permanent size and care instructions. On a Wrangler, a care label doesn't make a pair post-1971 by itself.
+## Check 3: If it's a Wrangler, find "Blue Bell"
 
-## Lee: patches, stitching and labels
-
-Lee's own history and the Museum at FIT give the dates.
-
-| Detail | Older | Later |
-| --- | --- | --- |
-| **Back patch** | Hair-on-hide, cowhide with the hair on (1936–1943) | Branded leather patch with the "twitch" logo (from 1945 on Lee Riders), then later patches |
-| **Back-pocket rivets** | Copper rivets (dropped because they scratched saddles) | X-shaped stitched tacks (by 1938) |
-| **Back-pocket stitch** | Plain pocket | S-curve ("lazy S"), first added in the mid-1940s (Lee says 1946; Heddels and FIT say 1944) |
-| **Branded rivets** | | Lee name on copper rivets (1930s on) |
-| **Hip pocket label** | | Small logo woven in goldenrod thread (from 1948) |
-| **Waistband button** | Cowboy button | Lee Riders insignia button (by 1949) |
-| **Fly** | Button fly | Zip fly: the "Z" in 101Z means a zip fly |
-
-The 101 was Lee's first jean, developed for cowboys; Lee lists the 101 and 101Z under 1924. The Museum at FIT holds a pair of Lee Riders from about 1946 with a four-button fly and lazy-S pockets, and notes the style was introduced as the "101 Cowboy Pant" and renamed in 1944.
-
-> **Red flag:** A hair-on-hide patch on a pair with a care label, a VF mark or a nylon zip. Heddels notes the hair-on-hide patch now turns up mostly on very old Lees and high-end reproductions, so the rest of the pair has to agree with 1936–1943.
-
-### Lee Storm Rider jackets
-
-The blanket-lined Storm Rider has its own dating ladder, from Heddels:
-
-| | Older | Later |
-| --- | --- | --- |
-| **Name** | 101LJ with no Storm Rider label (about 1949–1953) | "Storm Rider" on the jacket: after its first commercial use in November 1953 |
-| **Pocket label** | Embroidered, with an ® or TM symbol (no symbol suggests a reproduction) | Printed labels (1970s–80s) |
-| **Lining** | Blanket lining separate from the shell at the bottom (1950s); red stripes in the liner (about 1960–1965); horizontal stripes, wool | Vertical stripes, acrylic/polyester blend (probably after 1975); nylon-lined sleeves (1990s–2000s) |
-| **Label wording** | "Union Made in U.S.A." (about 1971–1975) | "Made in U.S.A." (after 1975) |
-| **Pockets** | No hand-warmer pockets | Hand-warmer pockets: after 1986, and less valuable |
-
-## Wrangler: Blue Bell, 13MWZ and the W stitch
-
-Wrangler's own history sets the frame: Blue Bell acquired the Casey Jones company and its rarely used Wrangler name in 1943, introduced Wrangler western jeans in 1947, designed by tailor Rodeo Ben and wear-tested by rodeo cowboys, and merged with VF Corporation in 1986.
-
-| Detail | Older | Later |
-| --- | --- | --- |
-| **Maker on the label** | Blue Bell (1943–1986) | VF era, no Blue Bell |
-| **Model number** | 11MWZ (1947, per Heddels) | 13MWZ (renamed in 1952 for its 13 oz denim, per Heddels) |
-| **Back pockets** | W stitching (for "Wrangler Westernwear", per *Cowboys & Indians*) | Same: still used |
-| **Rivets** | Designed not to scratch a saddle (*Cowboys & Indians* describes flat copper rivets; Heddels says no rivets) | Same idea on the current cowboy cut |
-| **Watch pocket** | Moved up to the waistband by Rodeo Ben so a watch chain could reach a belt loop | Same |
+The model number and stitching tell you it's Wrangler's classic western jean. They **don't** date it, because they're still made today:
 
 <figure class="tf-idfig"><img src="/assets/guide-photos/how-to-identify-vintage-denim-beyond-levis-lee-wrangler-and-other-brands/r1-2A.webp" alt="Back pocket of Wrangler 13MWZ jeans with W-shaped stitching and a Wrangler patch" width="900" height="1200" loading="lazy" /><figcaption>Wrangler 13MWZ back pocket: the W stitch and the leather Wrangler patch.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Wrangler_13MWZ_jeans_back_detail_(2026-01-27)_2.jpg" rel="noopener" target="_blank">Olgierd Rudak</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
 
-> **Worth knowing:** Sources disagree on the model number. Wrangler's own history calls the 1947 jean the 13MWZ and celebrated its 50th birthday in 1997; Heddels says it launched as the 11MWZ and became the 13MWZ in 1952. Either way, the 13MWZ is still in production, so the number names the model; the labels date the pair.
+| What you see | What it means |
+| --- | --- |
+| **11MWZ or 13MWZ on the label, W stitching on the back pockets** | Wrangler's classic jean, made since 1947. Identifies the model, doesn't date it. |
+| **"Blue Bell" named as the maker** | Before 1986. **This is the one that dates a Wrangler.** |
+| **No Blue Bell** | 1986 or later. |
 
-## Zippers and hardware
+## Check 4: Look at the zipper
 
-| | Older | Later |
-| --- | --- | --- |
-| **Zipper teeth** | Metal | Nylon coil (Talon's Zephyr coil zipper launched in 1960) |
-| **Zipper brand** | Talon (the company took that name in 1937); Crown (from 1934 through the 1960s, per the Vintage Fashion Guild forum) | Later or unbranded pulls |
-| **Fly** | Button fly on early Lee 101s and Riders | Zip fly (101Z, 11MWZ / 13MWZ) |
+| What you see | What it means |
+| --- | --- |
+| **Metal teeth, Talon or Crown on the pull** | Older. Talon launched its nylon coil zipper in 1960. |
+| **Nylon coil teeth** | 1960 or later. |
 
-> **Red flag:** Zippers break and get replaced. A newer zipper on an otherwise old pair is a repair, not proof of age; an old metal zipper sewn into a modern pair happens too. Check that the stitching around the zipper matches the rest of the garment.
+> **Red flag:** Zippers break and get replaced. If the stitching around the zipper doesn't match the rest of the pair, ignore the zipper.
 
-There's no published zipper dating guide collectors agree on: asked on the Vintage Fashion Guild forum whether one exists, a member answered "In a word - NO." Use zippers as a cross-check.
+## Check 5: Turn up a cuff
 
-## Selvedge
+A **selvedge** edge (the finished woven edge of the fabric, often with a coloured line, showing along the outseam) supports an older date, but modern reissues use selvedge too: Lee's 101 reissues are made in Japan from selvedge denim. A cut, overlocked edge is what most later mass-market pairs have.
 
-Turn up a cuff. A selvedge edge is the finished, woven edge of the fabric, often with a coloured line, showing along the outseam.
+## What your pair is, and what to do
 
-| | Older | Later |
-| --- | --- | --- |
-| **Outseam** | Selvedge edge | Cut, overlocked edge |
-| **What it proves** | Supports an older date when the labels agree | Most later mass-market pairs |
+Pick the result that matches what you noted.
 
-> **Red flag:** Selvedge on a reissue. Heddels notes Lee's 101 reissues are made in Japan with selvedge denim from Kaihara Mills. Selvedge with a modern care label or a recent RN means a reissue.
+### Result 1: An early pair, likely before the 1970s
 
-## What doesn't prove age on its own
+**Your pair shows:** old signs that agree and nothing modern. No care label (not on a Wrangler), or "Blue Bell" on a Wrangler, or no VF logo on a Lee; plus a union label, a metal Talon or Crown zip, or a hair-on-hide patch.
 
-* **The model name or number.** 101, Lee Riders and 13MWZ are all names in use today.
-* **The S-curve or W stitching.** Both are still on the current product.
-* **Selvedge.** Reissues have it.
-* **"Made in U.S.A." alone.** It narrows the date; it doesn't pin it.
-* **The RN number.** It dates the company's registration, not the pair.
-* **Heavy fading or distressing.** Modern pairs are sold pre-faded.
+**What to do:** don't wash, hem or cut anything. Take the photos listed below and get it checked before you price it. This is what collectors look for.
 
-## The two-minute checklist
+### Result 2: 1970s–80s vintage
 
-1. Read every label inside: is there a care label at all? Symbols, or words only?
-2. Look for the owner: a VF logo on a Lee tag, or Blue Bell on a Wrangler?
-3. Look for a union label and a "Made in" label.
-4. Write down the RN number and look it up in the FTC database.
-5. On a Lee: what's the back patch made of? X-tacks or rivets on the back pockets?
-6. On a Wrangler: model number on the label? W stitch on the back pockets?
-7. Check the zipper: metal or nylon coil? Whose name is on the pull?
-8. Turn up a cuff: selvedge edge or not?
+**Your pair shows:** a care label in words only, "Made in U.S.A.", maybe a VF logo or a union label.
 
-**How to read it:** three or more older answers that agree (no care label, no VF mark or a Blue Bell label, a union label, a branded metal zipper) and no modern tag point to a genuinely old pair. Any modern care label, VF mark or nylon zip on a pair with "early" features (hair-on-hide patch, selvedge) means a reissue or a later pair, whatever the patch says.
+**What to do:** sell it as vintage. Price it from **sold** listings for the same brand and model, at the waist and inseam you measure flat. Vintage denim shrinks, so don't go by the tag size.
 
-## What makes it valuable, and what just makes it old
+### Result 3: 1996 or later
 
-* **Markers that agree:** patch, labels, stitching and hardware telling the same decade's story.
-* **Named models:** Lee Riders, Storm Riders and the 101; Wrangler 11MWZ and 13MWZ from the Blue Bell years. Each has its own sold listings.
-* **Originality:** original hems, original zipper, labels intact. On Storm Riders, Heddels marks hand-warmer pockets (after 1986) as less valuable.
-* **Wearable measured size:** vintage denim shrinks, so buyers go by measured waist and inseam, not the tag.
-* **Condition:** honest wear is part of the market; blowouts, holes at stress points and heavy staining subtract and get disclosed.
+**Your pair shows:** care symbols, made outside the U.S., no Blue Bell.
 
-Value comes from **sold** listings for the same brand, model, era markers and measured size, never from asking prices.
+**What to do:** price it as a used pair of that model, from sold listings.
 
-## What not to do
+### Result 4: A reissue or reproduction
 
-* × **Cutting tags or patches off.** The labels and patch are the identification.
-* × **Hot-washing and machine-drying a vintage pair before selling.** Shrinkage, fade loss and patch damage in one cycle. Sell as found.
-* × **Hemming or altering it.** Original hems are part of the evidence, and altered pairs sell for less.
-* × **Dating it with the Levi's checklist.** Big E rules don't apply to Lee or Wrangler.
+**Your pair shows:** "early" features (hair-on-hide patch, selvedge, button fly) together with a modern care label, a VF logo or a nylon zip.
 
-## When to get a second opinion
+**What to do:** sell it as a reproduction, never as vintage. Good reproductions have their own buyers.
 
-When the markers disagree (a hair-on-hide patch but a care label, say), when a Lee or Wrangler looks like it could predate the 1970s, or when a Storm Rider has its early label and lining, get another set of eyes before you sell. Photograph:
+### Result 5: Can't tell yet
 
-* the back patch, close up and in focus;
-* every label inside, front and back, including the RN number;
-* both back pockets, showing the stitching and any rivets or X-tacks;
-* the zipper pull, front and back, and the top button;
-* a cuff turned up, showing the outseam and the hem;
-* on jackets: the pocket labels, the lining and the collar label;
-* the waist and inseam measured flat with a tape.
+**Your pair shows:** signs that point different ways and don't fit a result above.
 
-Those photos are enough to date a pair. You can send them through [the free photo check](/guides/is-my-item-worth-anything-send-a-photo-and-find-out/).
+**What to do:** take the photos below and get a second opinion.
 
-## Questions readers ask next
+**Photos to take** (for a second opinion or a listing):
 
-### Is Lee or Wrangler worth as much as Levi's?
+1. The back patch, close up and in focus.
+2. Every label inside, front and back, including the RN number.
+3. Both back pockets, showing the stitching and any rivets or tacks.
+4. The zipper pull, front and back, and the top button.
+5. A cuff turned up, showing the outseam and hem.
+6. On a jacket: the pocket labels, the lining and the collar label.
+7. The waist and inseam measured flat with a tape.
 
-There's no brand-level answer. The top of each brand's market is real (early Lee Riders, early Storm Riders, Blue Bell-era Wranglers), but price comes from this pair: its era markers, measured size and condition, checked against sold listings for the same model.
+Send them through [the free photo check](/guides/is-my-item-worth-anything-send-a-photo-and-find-out/).
 
-### How can I tell if a Lee patch is really hair-on-hide?
+## Questions people ask next
 
-It's a piece of cowhide with short hair still on the surface, thicker and less even than printed or plain leather patches. Lee made it only from 1936 to 1943, so the rest of the pair has to agree: no care label, no VF mark, period hardware. Reproductions use hair-on-hide too.
+### Is a vintage Lee or Wrangler worth as much as Levi's?
 
-### My pair has a care label. Can it still be vintage?
+Not by brand. The pair decides: its era (the table above), its model, its measured size and its condition, checked against sold listings for the same model. Early Lee Riders, early Storm Riders and Blue Bell-era Wranglers are the ones collectors chase.
 
-Yes. A care label means after the 1971 FTC rule (and on a Wrangler, it can be earlier still), and a 1970s or 1980s pair is still vintage. It just isn't one of the early pairs collectors chase hardest.
+### My pair has a care label. Is it still vintage?
 
-### My pair is a modern reproduction. Is it worthless?
+Yes. A care label means 1971 or later (and on a Wrangler it can be earlier), and a 1970s or 1980s pair is vintage. It just isn't one of the early pairs.
 
-No. Quality reproductions have their own resale market, priced as reproductions. It just can't be sold as vintage.
+### Should I wash it before selling?
 
-### What about denim jackets from these brands?
-
-The same label checks apply, and the Lee Storm Rider has its own ladder (see the table above). [How to sell vintage jackets in Santa Cruz](/guides/how-to-sell-vintage-jackets-in-santa-cruz/) covers selling jackets generally.
-
-### I have a whole box of old jeans from different brands.
-
-Sort by brand first, then go pair by pair with the checklist. Pull out anything with no care label, a union label or a Blue Bell or early Lee tag for a closer look.
+No. Hot washing and machine drying can shrink it, fade it and damage the patch in one cycle. Sell it as found, and don't cut out labels or hem it: those are the evidence.
 
 ## Sources
 
@@ -216,4 +149,4 @@ Sort by brand first, then go pair by pair with the checklist. Pull out anything 
 * [Wikipedia: Talon Zipper](https://en.wikipedia.org/wiki/Talon_Zipper)
 * [Vintage Fashion Guild forum: Zipper dating](https://forums.vintagefashionguild.org/threads/zipper-dating.75586/)
 
-Related: [How to identify vintage Levi's: the tag guide](/guides/how-to-identify-vintage-levis-the-tag-guide/) · [How to tell if you have vintage Levi's](/guides/how-to-tell-if-you-have-vintage-levis/) · [How much are vintage Levi's worth?](/guides/how-much-are-vintage-levis-worth/) · [How to sell vintage jackets in Santa Cruz](/guides/how-to-sell-vintage-jackets-in-santa-cruz/)
+Related: [How to identify vintage Levi's: the tag guide](/guides/how-to-identify-vintage-levis-the-tag-guide/) · [How to tell if it's vintage clothing](/guides/how-to-tell-if-its-vintage-clothing/) · [How to sell vintage jackets in Santa Cruz](/guides/how-to-sell-vintage-jackets-in-santa-cruz/)
