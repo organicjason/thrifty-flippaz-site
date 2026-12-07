@@ -1,6 +1,6 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
-import { readdirSync, readFileSync, writeFileSync, existsSync, statSync } from 'node:fs';
+import { readdirSync, readFileSync, writeFileSync, existsSync, statSync, copyFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -34,7 +34,17 @@ const trailingSlashLinks = {
   },
 };
 
+// Astro renders fresh inventory into dist on each build. Mirror it to the requested local path.
+const localFeedCopy = {
+  name: 'local-feed-copy',
+  hooks: {
+    'astro:build:done': ({ dir }) => {
+      copyFileSync(new URL('ops/local-feed.json', dir), 'public/ops/local-feed.json');
+    },
+  },
+};
+
 export default defineConfig({
   site: 'https://thriftyflippaz.com',
-  integrations: [sitemap({ filter: (page) => !page.includes('/card/') && !page.includes('/post-card/') && !page.includes('/post-pack') && !page.includes('/insert') }), trailingSlashLinks],
+  integrations: [sitemap({ filter: (page) => !new URL(page).pathname.startsWith('/ops/') && !page.includes('/card/') && !page.includes('/post-card/') && !page.includes('/post-pack') && !page.includes('/insert') }), trailingSlashLinks, localFeedCopy],
 });
