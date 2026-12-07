@@ -33,17 +33,32 @@ export function renderMarkdown(md: string): string {
  * - Also returns the page's H2 sections (id + text) so the jump-to pills
  *   can link to headings that actually exist on the page.
  */
-export function renderGuideBody(md: string): {
+export function renderGuideBody(md: string, topic = ''): {
   main: string;
   faq: string;
+  tail: string;
+  related: { href: string; text: string }[];
   sections: { id: string; text: string }[];
 } {
+  // The trailing "Related: [a](/guides/x/) · [b](/guides/y/)" line becomes cards in the template.
+  const related: { href: string; text: string }[] = [];
+  md = md.replace(/^Related:\s*(.+)$/m, (_m, line: string) => {
+    for (const r of line.matchAll(/\[([^\]]+)\]\((\/guides\/[^)\s]+)\)/g)) related.push({ text: r[1], href: r[2] });
+    return '';
+  });
   const faqMatch = md.match(/^##\s+Questions\b.*$/im);
   let mainMd = md;
   let faqMd = '';
+  let tailMd = '';
   if (faqMatch && faqMatch.index !== undefined) {
     mainMd = md.slice(0, faqMatch.index).trim();
     faqMd = md.slice(faqMatch.index).trim();
+    // The FAQ ends at the next "## " heading (Sources etc.), which renders after it, not inside the last answer.
+    const next = faqMd.slice(3).search(/^##\s/m);
+    if (next !== -1) {
+      tailMd = faqMd.slice(next + 3).trim();
+      faqMd = faqMd.slice(0, next + 3).trim();
+    }
   }
 
   let main = renderMarkdown(mainMd);
@@ -64,6 +79,14 @@ export function renderGuideBody(md: string): {
   main = main
     .replace(/<p>([^<.?!:]{1,40})<\/p>\s*(<h2 )/g, '<p class="tf-eyebrow guide-kicker">$1</p>\n$2')
     .replace(/<p>([^<.?!:]{1,40})<\/p>\s*$/, '');
+  // "Still not sure?" box (copied from the best ID guides' mid-article check box): right before the
+  // section that turns the checks into a verdict or checklist, or before the last section if none matches.
+  const sms = `sms:+17075603071?&body=${encodeURIComponent(topic ? `Hi! I checked your guide "${topic}" and I'm still not sure. Here are photos of mine:` : '')}`;
+  const midcta = `<aside class="tf-midcta" aria-label="Still not sure?"><p class="tf-midcta__h">Checked every point and still not sure?</p><p>Text clear photos of the labels and marks to 707-560-3071. We'll tell you what you have, free.</p><a class="btn" href="${sms}">Text your photos →</a></aside>\n`;
+  const h2s = [...main.matchAll(/<h2 id="[^"]+">([\s\S]*?)<\/h2>/g)];
+  const target = h2s.find((h) => /what (your|you have|it is)|result|doesn.t prove|checklist|decide/i.test(h[1])) ?? (h2s.length > 3 ? h2s[h2s.length - 1] : undefined);
+  if (target && target.index !== undefined) main = main.slice(0, target.index) + midcta + main.slice(target.index);
+
   // Callout boxes: a blockquote that opens with **Worth knowing:** / **Tip:** or **Red flag:**.
   main = main
     .replace(/<blockquote>(\s*<p><strong>(?:Worth knowing|Tip)\b)/g, '<blockquote class="tf-callout">$1')
@@ -95,5 +118,6 @@ export function renderGuideBody(md: string): {
     (m) => ({ id: m[1], text: m[2].replace(/<[^>]+>/g, '').replace(/&#39;/g, "'").replace(/&quot;/g, '"').replace(/&amp;/g, '&').trim() }),
   );
 
-  return { main, faq, sections };
+  const tail = tailMd ? renderMarkdown(tailMd) : '';
+  return { main, faq, tail, related, sections };
 }
