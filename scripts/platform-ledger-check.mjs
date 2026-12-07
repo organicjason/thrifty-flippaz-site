@@ -27,36 +27,33 @@ for (const excluded of ['california-coin-club-medals-lot-5', 'polo-ralph-lauren-
   assert.equal(actualSkus.has(excluded), false, `Excluded: ${excluded}`);
 }
 
-const targets = {
-  facebook_marketplace: 'https://www.facebook.com/marketplace/create/item',
-  craigslist: 'https://post.craigslist.org/k/fixture',
-  offerup: 'https://offerup.com/',
-  nextdoor: 'https://nextdoor.com/',
-};
-const statuses = (posted = []) => Object.fromEntries(Object.keys(targets).map((name) =>
-  [name, listingRecord(posted.includes(name) ? 'posted' : 'unknown', ['Fixture record'])]));
-const fixtureItem = (sku, title, posted, ebay = audited) => ({
+// ---- Userscript 3.x (Marketplace only), run against a Marketplace-like form ----
+const fixtureItem = (sku, title, marketplace = 'unknown', extra = {}) => ({
   sku, slug: sku, title, price: 45, condition: 'Good', description: 'Local pickup in Santa Cruz.',
-  images: ['https://thriftyflippaz.com/assets/test.jpg'], platforms: { ebay, ...statuses(posted) },
+  images: ['https://thriftyflippaz.com/assets/test.jpg', 'https://i.ebayimg.com/images/g/x/s-l1600.jpg'],
+  platforms: { ebay: audited, facebook_marketplace: listingRecord(marketplace, ['Fixture']) }, ...extra,
 });
 const demo = {
   version: 2, platforms, items: [
-    fixtureItem('a', 'A · unreviewed jacket', []),
-    fixtureItem('b', 'B · Marketplace boots', ['facebook_marketplace']),
-    fixtureItem('c', 'C · Marketplace and Craigslist sweater', ['facebook_marketplace', 'craigslist']),
-    fixtureItem('ended', 'Ended', [], listingRecord('ended', ['Fixture ended'])),
+    fixtureItem('a', 'A · jacket not listed yet'),
+    fixtureItem('b', 'B · boots on record as posted', 'posted'),
+    fixtureItem('c', 'C · sweater unknown'),
+    fixtureItem('bad-photo', 'Bad photo host', 'unknown', { images: ['https://evil.example/x.jpg'] }),
   ],
 };
-const fixture = `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<style>body{font:16px system-ui;color:#20252b;background:#f4f6f8;max-width:600px;margin:24px auto;padding:0 18px}
-h1{font-size:24px}label{display:grid;gap:4px;margin-bottom:12px}input,textarea,select{font:inherit;padding:7px}</style>
-<h1>Listing form fixture</h1>
-<form><label>Title<input name="title" id="PostingTitle"></label><label>Price<input name="price"></label>
-<label>Location<input id="GeographicArea"></label>
-<label>Condition<select name="condition"><option>Choose</option><option>Used - Good</option></select></label>
-<label>Description<textarea name="description"></textarea></label><button type="submit">Publish</button></form>`;
-const craigslistWizardUrl = 'https://craigslist.org/k/location';
-const craigslistWizardFixture = `<!doctype html><form><h1>choose the location that fits best:</h1><label><input type="radio" name="area">city of san francisco</label><label><input type="radio" name="area">santa cruz co</label><button type="submit">continue</button></form>`;
+const createUrl = 'https://www.facebook.com/marketplace/create/item';
+const listingUrl = 'https://www.facebook.com/marketplace/item/987654/';
+// Marketplace renders the form after load; the fixture adds it 600 ms late, with an aria-label condition picker.
+const form = `<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<style>body{font:16px system-ui;max-width:600px;margin:24px auto;padding:0 18px}label{display:grid;gap:4px;margin-bottom:12px}</style>
+<div id="root"></div><script>setTimeout(() => { document.getElementById('root').innerHTML = \`<div role="main"><form>
+<label>Title<input aria-label="Title"></label><label>Price<input aria-label="Price"></label>
+<button type="button" aria-label="Condition" role="combobox" onclick="document.getElementById('opts').hidden=false">Condition</button>
+<div id="opts" role="listbox" hidden><div role="option" onclick="window.cond=this.textContent">New</div><div role="option" onclick="window.cond=this.textContent">Used – Good</div></div>
+<label>Description<textarea aria-label="Description"></textarea></label>
+<input type="file" accept="image/*,image/heic" multiple>
+<button type="submit">Publish</button></form></div>\`;
+document.querySelector('form').addEventListener('submit', (e) => { e.preventDefault(); window.didSubmit = true; }); }, 600);</script>`;
 const feed = 'https://thriftyflippaz.com/ops/local-feed.json';
 const shared = new Map();
 const require = createRequire(import.meta.url);
@@ -64,133 +61,121 @@ const { chromium } = require('playwright');
 const browser = await chromium.launch({ executablePath: process.env.CHROMIUM_PATH || undefined });
 const screenshots = process.env.CROSSLISTER_SCREENSHOTS;
 if (screenshots) mkdirSync(screenshots, { recursive: true });
+const png = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==', 'base64');
 
 try {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
-  await page.exposeFunction('ledgerGet', (key) => shared.get(key));
-  await page.exposeFunction('ledgerSet', (key, value) => shared.set(key, value).get(key));
-  await page.exposeFunction('ledgerDelete', (key) => shared.delete(key));
-  await page.exposeFunction('ledgerKeys', () => [...shared.keys()]);
+  await page.exposeFunction('gmGet', (key, fallback) => (shared.has(key) ? shared.get(key) : fallback));
+  await page.exposeFunction('gmSet', (key, value) => { shared.set(key, value); });
+  await page.exposeFunction('gmDelete', (key) => { shared.delete(key); });
+  await page.exposeFunction('gmKeys', () => [...shared.keys()]);
   await page.addInitScript(() => {
-    window.GM = { getValue: ledgerGet, setValue: ledgerSet, deleteValue: ledgerDelete, listValues: ledgerKeys };
+    window.GM = { getValue: gmGet, setValue: gmSet, deleteValue: gmDelete, listValues: gmKeys };
   });
   let source = demo;
   await page.route('**/*', (route) => {
     const url = route.request().url();
     if (url === feed) return route.fulfill({ json: source, headers: { 'Access-Control-Allow-Origin': '*' } });
-    if (url === craigslistWizardUrl) return route.fulfill({ contentType: 'text/html', body: craigslistWizardFixture });
-    if (Object.values(targets).includes(url) || url === 'https://sfbay.craigslist.org/scz/for/d/test/123.html') {
-      return route.fulfill({ contentType: 'text/html', body: fixture });
+    if (url === createUrl || url === listingUrl) return route.fulfill({ contentType: 'text/html', body: form });
+    if (/\/assets\/test\.jpg$|i\.ebayimg\.com/.test(url)) {
+      return route.fulfill({ contentType: 'image/png', body: png, headers: { 'Access-Control-Allow-Origin': '*' } });
     }
     return route.abort();
   });
-  const open = async (target) => {
-    await page.goto(targets[target] || target);
-    await page.evaluate(() => document.querySelector('form').addEventListener('submit', (event) => {
-      event.preventDefault();
-      window.didSubmit = true;
-    }));
-    await page.addScriptTag({ path: 'public/ops/tf-platform-ledger-v2.js' });
+  const bar = page.locator('#tf-crosslister');
+  const list = bar.locator('#items');
+  const status = bar.getByRole('status');
+  const open = async (url = createUrl) => {
+    await page.goto(url);
     await page.addScriptTag({ path: 'public/ops/tf-crosslister.user.js' });
-    await page.locator('#tf-crosslister >> #items').locator('option[value=""]').waitFor({ state: 'attached' });
+    await bar.getByText(/To list \d+ · Posted \d+/).waitFor();
   };
-  const list = page.locator('#tf-crosslister >> #items');
-  const view = page.getByRole('combobox', { name: 'View', exact: true });
-  const queue = () => list.locator('option').evaluateAll((options) => options.map((option) => option.value).filter(Boolean));
-  const choose = async (sku) => {
-    await page.locator('#tf-crosslister >> #pick').click();
-    await page.locator(`#tf-crosslister >> #picker [data-sku="${sku}"]`).click();
-    assert.equal(await list.inputValue(), sku);
-  };
-  const photo = (name) => screenshots && page.screenshot({ path: join(screenshots, name) });
-  const accept = (expected) => page.once('dialog', async (dialog) => {
-    assert.match(dialog.message(), expected);
-    await dialog.accept();
-  });
+  const queue = () => list.locator('option').evaluateAll((options) => options.map((o) => o.value).filter(Boolean));
+  const photo = async (name) => screenshots && page.screenshot({ path: join(screenshots, name) });
 
-  for (const [key, expected] of Object.entries({
-    facebook_marketplace: ['a'], craigslist: ['a', 'b'], offerup: ['a', 'b', 'c'], nextdoor: ['a', 'b', 'c'],
-  })) {
-    await open(key);
-    assert.deepEqual(await queue(), expected, key);
-  }
+  // 1. Filter: items on record as posted, and items with photos from other hosts, never show.
+  await open();
+  assert.deepEqual(await queue(), ['a', 'c']);
+  await bar.getByText('To list 2 · Posted 1 · Today 0/8').waitFor();
 
-  await open('facebook_marketplace');
-  await choose('a');
-  await photo('marketplace-390.png');
-  accept(/checked.*no existing Marketplace/);
-  await page.getByRole('button', { name: 'Fill Listing' }).click();
-  await page.getByRole('status').getByText(/Use Save Photos/).waitFor();
-  assert.equal(await page.getByLabel('Title', { exact: true }).inputValue(), 'A · unreviewed jacket');
-  assert.deepEqual(await queue(), ['a']);
-  assert.equal(shared.size, 0);
+  // 2. Fill: waits for the late form, fills every field, adds both photos, never submits.
+  await list.selectOption('a');
+  await bar.getByRole('button', { name: 'Fill Listing' }).click();
+  await status.getByText(/Text filled\. Photos added/).waitFor({ timeout: 10000 });
+  assert.equal(await page.getByLabel('Title').inputValue(), 'A · jacket not listed yet');
+  assert.equal(await page.getByLabel('Price').inputValue(), '45');
+  assert.equal(await page.getByLabel('Description').inputValue(), 'Local pickup in Santa Cruz.');
+  assert.equal(await page.evaluate(() => window.cond), 'Used – Good');
+  assert.equal(await page.evaluate(() => document.querySelector('input[type=file]').files.length), 2);
   assert.equal(await page.evaluate(() => Boolean(window.didSubmit)), false);
+  await photo('marketplace-filled-390.png');
 
-  await open('craigslist');
-  await choose('b');
-  await page.getByText('eBay: Posted · Marketplace: Posted · Craigslist: Unknown', { exact: true }).waitFor();
-  await photo('craigslist-390.png');
-  accept(/checked.*no existing Craigslist/);
-  await page.getByRole('button', { name: 'Fill Listing' }).click();
-  await page.getByRole('status').getByText(/Continue to the Craigslist photo step/).waitFor();
-  assert.equal(await page.getByLabel('Location', { exact: true }).inputValue(), 'Santa Cruz');
-  assert.deepEqual(await queue(), ['a', 'b']);
-  assert.equal(shared.size, 0);
-
-  await open(craigslistWizardUrl);
-  await choose('b');
-  await page.getByRole('button', { name: 'Fill Listing' }).click();
-  assert.equal(await page.getByRole('radio', { name: 'santa cruz co' }).isChecked(), true);
-  assert.equal(await page.evaluate(() => Boolean(window.didSubmit)), true);
-
-  await open('https://sfbay.craigslist.org/scz/for/d/test/123.html');
-  await choose('a');
-  accept(/current page.*123\.html/);
-  await page.getByRole('button', { name: 'Mark as posted' }).click();
-  await page.getByRole('status').getByText(/Recorded for Craigslist/).waitFor();
-  const record = shared.get('tf-ledger:v2:listing:craigslist:a');
+  // 3. Mark posted after publishing: saves the link, counts toward 8/day, leaves the list, survives reload.
+  await page.evaluate(() => history.pushState({}, '', '/marketplace/item/987654/'));
+  await bar.getByRole('button', { name: 'On Marketplace ✓' }).click();
+  await status.getByText(/Marked posted: A/).waitFor();
+  const record = shared.get('tf-ledger:v2:listing:facebook_marketplace:a');
   assert.equal(record.status, 'posted');
-  assert.equal(record.listingId, '123');
-  assert.ok(record.postedAt && record.verifiedAt);
-  assert.deepEqual(await queue(), ['b']);
-  await open('facebook_marketplace');
-  assert.deepEqual(await queue(), ['a']);
-  await choose('a');
-  await page.getByText('Inventory status', { exact: true }).click();
-  await page.getByRole('row').filter({ hasText: /aPostedUnknownPostedUnknownUnknown/ }).waitFor();
-  await photo('inventory-matrix-390.png');
-  await open('offerup');
-  assert.deepEqual(await queue(), ['a', 'b', 'c']);
-  await open('nextdoor');
-  assert.deepEqual(await queue(), ['a', 'b', 'c']);
-  await open('craigslist');
-  await view.selectOption('posted');
-  await choose('a');
-  accept(/Remove the local Craigslist/);
-  await page.getByRole('button', { name: 'Undo local post' }).click();
-  await page.getByRole('status').getByText('Local ledger updated.').waitFor();
+  assert.equal(record.listingId, '987654');
+  assert.equal(record.url, listingUrl);
+  await bar.getByText('To list 1 · Posted 2 · Today 1/8').waitFor();
+  assert.deepEqual(await queue(), ['c']);
+  await open();
   assert.deepEqual(await queue(), ['c']);
 
-  source = { ...demo, items: demo.items.map((item) => ({
-    ...item, platforms: { ...item.platforms, craigslist: listingRecord('unknown', ['No tracked match']) },
-  })) };
-  await open('craigslist');
-  await page.getByText('Inventory status', { exact: true }).click();
-  accept(/never posted inventory on Craigslist/);
-  await page.getByRole('button', { name: 'Confirm empty baseline' }).click();
-  await page.getByRole('button', { name: 'Undo empty baseline' }).waitFor();
-  assert.deepEqual(await queue(), ['a', 'b', 'c']);
-  await choose('a');
-  await page.getByText('eBay: Posted · Marketplace: Unknown · Craigslist: Not posted', { exact: true }).waitFor();
-  assert.ok(shared.has('tf-ledger:v2:baseline:craigslist'));
-  assert.ok(!shared.has('tf-ledger:v2:baseline:facebook_marketplace'));
-  await photo('craigslist-baseline-390.png');
-  await page.setViewportSize({ width: 1280, height: 844 });
-  await photo('craigslist-baseline-1280.png');
-  await open('facebook_marketplace');
-  await photo('marketplace-1280.png');
+  // 4. Pacing: a second fill within 3 minutes is refused before touching the form.
+  await list.selectOption('c');
+  await bar.getByRole('button', { name: 'Fill Listing' }).click();
+  await status.getByText(/Wait about \d+ min/).waitFor();
+  assert.equal(await page.getByLabel('Title').inputValue(), '');
 
-  console.log('Passed eBay eligibility, independent queues, Craigslist wizard, manual recording, shared ledger, undo, and empty baseline checks.');
+  // 5. Triage: marking an item already on Marketplace removes it without counting toward today's limit.
+  await bar.getByRole('button', { name: 'On Marketplace ✓' }).click();
+  await status.getByText(/Marked posted: C/).waitFor();
+  await bar.getByText('To list 0 · Posted 3 · Today 1/8').waitFor();
+  assert.deepEqual(await queue(), []);
+  assert.match(shared.get('tf-ledger:v2:listing:facebook_marketplace:c').evidence[0], /already on Marketplace/);
+
+  // 6. Undo from the posted view; repo-recorded items can't be undone here.
+  await bar.getByRole('button', { name: 'Show posted' }).click();
+  assert.deepEqual(await queue(), ['a', 'b', 'c']);
+  await list.selectOption('b');
+  assert.equal(await bar.getByRole('button', { name: 'Undo posted' }).isDisabled(), true);
+  await list.selectOption('c');
+  await bar.getByRole('button', { name: 'Undo posted' }).click();
+  await status.getByText(/Moved back to the list: C/).waitFor();
+  await bar.getByText('To list 1 · Posted 2 · Today 1/8').waitFor();
+  await bar.getByRole('button', { name: 'Show to list' }).click();
+  assert.deepEqual(await queue(), ['c']);
+  await photo('marketplace-queue-390.png');
+  await page.setViewportSize({ width: 1280, height: 844 });
+  await photo('marketplace-queue-1280.png');
+
+  // 7. Marks made by 2.x (same keys) still count; empty and failed feeds don't crash.
+  shared.set('tf-ledger:v2:listing:facebook_marketplace:c', { status: 'posted', url: null });
+  await open();
+  assert.deepEqual(await queue(), []);
+  source = { version: 2, platforms, items: [] };
+  await open();
+  await status.getByText('No available inventory in the feed.').waitFor();
+  await page.route(feed, (route) => route.fulfill({ status: 500, body: 'down' }));
+  await page.goto(createUrl);
+  await page.addScriptTag({ path: 'public/ops/tf-crosslister.user.js' });
+  await status.getByText(/Could not load the shop list/).waitFor();
+
+  // 8. The bar stays off other pages, and the script no longer runs on other sites.
+  await page.unroute(feed);
+  await page.route(feed, (route) => route.fulfill({ json: demo }));
+  await page.goto(createUrl);
+  await page.evaluate(() => history.pushState({}, '', '/marketplace/you/selling'));
+  await page.addScriptTag({ path: 'public/ops/tf-crosslister.user.js' });
+  await page.waitForTimeout(900);
+  assert.equal(await bar.count(), 0);
+  const header = readFileSync('public/ops/tf-crosslister.user.js', 'utf8').split('==/UserScript==')[0];
+  assert.match(header, /@version\s+3\.0\.0/);
+  assert.doesNotMatch(header, /craigslist|offerup|nextdoor|@require/i);
+
+  console.log('Passed: feed eligibility, Marketplace filter, late-form fill (text, condition, 2 photos, no submit), mark posted with link, 8/day + 3-min pacing, triage without counting, undo, 2.x marks, empty/failed feed, page scope.');
 } finally {
   await browser.close();
 }
