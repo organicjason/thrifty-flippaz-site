@@ -309,7 +309,7 @@ async function run(env, force = false) {
       }
     }
     if (rec.media_id && !rec.story_id) {
-      const c = await call(`${FB}/${igId}/media`, { image_url: q.image_url, media_type: "STORIES", access_token: tok });
+      const c = await call(`${FB}/${igId}/media`, { image_url: q.story_url || q.image_url, media_type: "STORIES", access_token: tok });
       rec.story_id = c.id ? (await publish(c.id, igId, tok, log)) || "failed" : "failed";
       log.push(`instagram story: ${rec.story_id === "failed" ? "skipped" : "posted"}`);
     }

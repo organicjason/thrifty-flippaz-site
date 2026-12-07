@@ -76,6 +76,22 @@ const clip = (s: string, n: number) => {
     .stamp { position: absolute; top: 34px; right: 34px; transform: rotate(8deg); font-weight: 800; font-size: 55px; letter-spacing: .08em; text-transform: uppercase; color: var(--tf-cream); background: var(--tf-rust); padding: 8px 34px; border-radius: 8px; }
     .paid { font-size: 34px; letter-spacing: 0; color: var(--tf-cream); opacity: .85; margin-left: 21px; font-weight: 700; }
     .rule { width: 144px; height: 8px; background: var(--tf-rust); border-radius: 4px; margin: 34px 0 0; }
+
+    /* A Story is composed at 9:16. It is not the 4:5 feed card cropped taller. */
+    #card.story { height: 1920px; padding-top: 144px; }
+    #card.story .foot { height: 180px; }
+    #card.story.item .item-photo,
+    #card.story.item .item-shade { bottom: 180px; }
+    #card.story.item .item-copy { bottom: 260px; }
+    #card.story.item.v1 .item-photo { inset: 89px 55px 560px; }
+    #card.story.item.v1 .item-copy { bottom: 245px; }
+    #card.story.item.v2 .item-copy { top: 144px; bottom: auto; }
+    #card.story.item.v3 .item-photo { bottom: 610px; }
+    #card.story.item.v3 .item-copy { bottom: 245px; }
+    #card.story .photo { height: 820px; }
+    #card.story .below { top: 980px; }
+    #card.story.guide .h { font-size: 92px; max-width: 900px; }
+    #card.story.guide .p { font-size: 46px !important; max-width: 880px; }
   </style>
 </head>
 <body>

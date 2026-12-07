@@ -28,7 +28,7 @@ const card = (id: string) => `${SITE}/assets/tf/posts/${id}.jpg`;
 
 export type QueueItem = {
   id: string; kind: 'item' | 'sales' | 'comps' | 'guide' | 'sold';
-  image_url: string; images: string[]; caption: string; alt_text: string;
+  image_url: string; story_url?: string; images: string[]; caption: string; alt_text: string;
   price: number | null; category: string; ebay_id?: string | null; card_url?: string;
   reel?: unknown; card?: Record<string, unknown>;
 };
@@ -265,5 +265,7 @@ export async function postQueue(): Promise<QueueItem[]> {
   // "first" (src/data/social-posts.json): new finds post next, right after the sales post
   const first = ((cfg as { first?: string[] }).first ?? []).map((id) => all.find((q) => q.id === id && !wasPosted(q.id))).filter((q): q is QueueItem => !!q);
   const rest = all.filter((q) => !first.includes(q));
-  return [...sales, ...justSold.filter((q) => !wasPosted(q.id)), ...first, ...rest.filter((q) => wasPosted(q.id)), ...byQuality(rest.filter((q) => !wasPosted(q.id)))];
+  const queue = [...sales, ...justSold.filter((q) => !wasPosted(q.id)), ...first,
+    ...rest.filter((q) => wasPosted(q.id)), ...byQuality(rest.filter((q) => !wasPosted(q.id)))];
+  return queue.map((q) => ({ ...q, story_url: `${SITE}/assets/tf/stories/${q.id}.jpg` }));
 }
