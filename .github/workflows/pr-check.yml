@@ -19,6 +19,8 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Guides written as data pass the guide linter (wording, links, no layout in fields)
+        run: node scripts/guide_lint.mjs
       - run: npm run build
       - name: Key pages exist
         run: |

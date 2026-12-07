@@ -1,0 +1,286 @@
+{
+  "type": "identification",
+  "slug": "how-to-identify-vintage-denim-beyond-levis-lee-wrangler-and-other-brands",
+  "title": "How to identify vintage denim — beyond Levi's: Lee, Wrangler, and other brands",
+  "category": "Identification",
+  "order": 30,
+  "seoTitle": "How to Date Vintage Lee and Wrangler Jeans (Beyond Levi's)",
+  "seoDescription": "Five checks to date Lee and Wrangler jeans: labels, Lee patch and pockets, Wrangler label, zipper, selvedge. Then what your pair is and what to do.",
+  "shop": [
+    "wrangler"
+  ],
+  "answer": "Read the labels inside first: no care label points to before 1971 (except on Wrangler), a VF logo on a Lee means 1969 or later, and Blue Bell on a Wrangler means before 1986. If the old signs agree, don't wash it and get it checked.",
+  "intro": "Levi's rules don't work on other brands: a Big E tab means nothing on a Lee, and a Wrangler never had a red tab. For Levi's, use [the Levi's tag guide](/guides/how-to-identify-vintage-levis-the-tag-guide/).",
+  "itemWord": "pair",
+  "checks": [
+    {
+      "title": "Read every label inside",
+      "lead": "Turn the pair inside out. The labels date it better than anything else on the pair.",
+      "rows": [
+        {
+          "see": "No care label at all",
+          "means": "Before 1971, when the FTC care-labeling rule began. **Not on a Wrangler:** Wrangler's 1947 jeans already had care instructions, so skip this row for Wrangler."
+        },
+        {
+          "see": "Care instructions in words only",
+          "means": "1971 or later."
+        },
+        {
+          "see": "Care symbols with words",
+          "means": "1996 or later."
+        },
+        {
+          "see": "Care symbols only, no words",
+          "means": "After 1998."
+        },
+        {
+          "see": "VF logo on a Lee label",
+          "means": "1969 or later (VF bought Lee in 1969)."
+        },
+        {
+          "see": "\"Blue Bell\" on a Wrangler label",
+          "means": "Before 1986 (Blue Bell owned Wrangler from 1943 until it merged with VF in 1986)."
+        },
+        {
+          "see": "\"Union Made\" label",
+          "means": "Points to 1934–1976."
+        },
+        {
+          "see": "\"Made in U.S.A.\"",
+          "means": "Older than most current pairs: by 1995 Lee had moved much of its production to China. Narrows the date, doesn't pin it."
+        }
+      ],
+      "note": "The RN number on the label tells you which company made it (look it up in the [FTC's RN database](https://ftc.gov/business-guidance/industry/registered-identification-number-database)), not when the pair was made: Lee and Wrangler kept the same RN for decades.",
+      "callout": {
+        "kind": "flag",
+        "text": "A label can be cut out. A missing care label counts only when the rest of the pair agrees."
+      }
+    },
+    {
+      "title": "If it's a Lee, look at the back patch and pockets",
+      "lead": "Lee's patch and pocket details narrow the date, but two of them are still used today, so read the table to the end.",
+      "rows": [
+        {
+          "see": "Hair-on-hide patch (cowhide with the hair still on)",
+          "means": "Lee made it only from 1936 to 1943, **or** it's a modern reproduction. Check 1 decides which: a care label or VF logo means reproduction."
+        },
+        {
+          "see": "Leather patch with the \"twitch\" logo",
+          "means": "1945 or later (Lee Riders)."
+        },
+        {
+          "see": "Copper rivets on the back pockets",
+          "means": "Early: Lee replaced them with stitched X-tacks by 1938 because they scratched saddles."
+        },
+        {
+          "see": "X-shaped stitched tacks, S-curve pocket stitching",
+          "means": "1938 / mid-1940s or later. Lee still uses both, so they **don't** make a pair old."
+        },
+        {
+          "see": "Button fly",
+          "means": "Early 101s and Riders. A \"Z\" in the model (101Z) means a zip fly."
+        }
+      ],
+      "note": "**Lee Storm Rider jacket?** The label and lining date it: \"Union Made in U.S.A.\" is about 1971–1975 and plain \"Made in U.S.A.\" is after 1975. Red stripes in the blanket lining are about 1960–1965; vertical-stripe acrylic linings are probably after 1975. Hand-warmer pockets mean after 1986, and those jackets are less valuable.",
+      "callout": {
+        "kind": "flag",
+        "text": "A hair-on-hide patch with a care label, a VF logo or a nylon zipper is a reproduction, whatever the patch looks like."
+      }
+    },
+    {
+      "title": "If it's a Wrangler, find \"Blue Bell\"",
+      "lead": "The model number and the W stitching tell you it's Wrangler's classic western jean. They don't date it, because they're still made today. The maker's name on the label does.",
+      "figures": [
+        {
+          "src": "/assets/guide-photos/how-to-identify-vintage-denim-beyond-levis-lee-wrangler-and-other-brands/r1-2A.webp",
+          "alt": "Back pocket of Wrangler 13MWZ jeans with W-shaped stitching and a Wrangler patch",
+          "caption": "Wrangler 13MWZ back pocket: the W stitch and the leather Wrangler patch.",
+          "width": 900,
+          "height": 1200,
+          "credit": {
+            "name": "Olgierd Rudak",
+            "url": "https://commons.wikimedia.org/wiki/File:Wrangler_13MWZ_jeans_back_detail_(2026-01-27)_2.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "via": "Wikimedia Commons"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "see": "11MWZ or 13MWZ on the label, W stitching on the back pockets",
+          "means": "Wrangler's classic jean, made since 1947. Identifies the model, doesn't date it."
+        },
+        {
+          "see": "\"Blue Bell\" named as the maker",
+          "means": "Before 1986. **This is the one that dates a Wrangler.**"
+        },
+        {
+          "see": "No Blue Bell",
+          "means": "1986 or later."
+        }
+      ]
+    },
+    {
+      "title": "Look at the zipper",
+      "lead": "Look at the teeth and the name on the pull.",
+      "rows": [
+        {
+          "see": "Metal teeth, Talon or Crown on the pull",
+          "means": "Older. Talon launched its nylon coil zipper in 1960."
+        },
+        {
+          "see": "Nylon coil teeth",
+          "means": "1960 or later."
+        }
+      ],
+      "callout": {
+        "kind": "flag",
+        "text": "Zippers break and get replaced. If the stitching around the zipper doesn't match the rest of the pair, ignore the zipper."
+      }
+    },
+    {
+      "title": "Turn up a cuff",
+      "lead": "Look along the outseam for a selvedge edge: the finished woven edge of the fabric, often with a coloured line.",
+      "rows": [
+        {
+          "see": "Selvedge edge",
+          "means": "Supports an older date when the labels agree. Modern reissues use selvedge too: Lee's 101 reissues are made in Japan from selvedge denim."
+        },
+        {
+          "see": "Cut, overlocked edge",
+          "means": "What most later mass-market pairs have."
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "title": "An early pair, likely before the 1970s",
+      "shows": "old signs that agree and nothing modern. No care label (not on a Wrangler), or \"Blue Bell\" on a Wrangler, or no VF logo on a Lee; plus a union label, a metal Talon or Crown zip, or a hair-on-hide patch.",
+      "do": "don't wash, hem or cut anything. Take the photos listed below and get it checked before you price it. This is what collectors look for."
+    },
+    {
+      "title": "1970s–80s vintage",
+      "shows": "a care label in words only, \"Made in U.S.A.\", maybe a VF logo or a union label.",
+      "do": "sell it as vintage. Price it from **sold** listings for the same brand and model, at the waist and inseam you measure flat. Vintage denim shrinks, so don't go by the tag size."
+    },
+    {
+      "title": "1996 or later",
+      "shows": "care symbols, made outside the U.S., no Blue Bell.",
+      "do": "price it as a used pair of that model, from sold listings."
+    },
+    {
+      "title": "A reissue or reproduction",
+      "shows": "\"early\" features (hair-on-hide patch, selvedge, button fly) together with a modern care label, a VF logo or a nylon zip.",
+      "do": "sell it as a reproduction, never as vintage. Good reproductions have their own buyers."
+    },
+    {
+      "title": "Can't tell yet",
+      "shows": "signs that point different ways and don't fit a result above.",
+      "do": "take the photos below and get a second opinion."
+    }
+  ],
+  "photosToTake": [
+    "The back patch, close up and in focus.",
+    "Every label inside, front and back, including the RN number.",
+    "Both back pockets, showing the stitching and any rivets or tacks.",
+    "The zipper pull, front and back, and the top button.",
+    "A cuff turned up, showing the outseam and hem.",
+    "On a jacket: the pocket labels, the lining and the collar label.",
+    "The waist and inseam measured flat with a tape."
+  ],
+  "faqs": [
+    {
+      "q": "Is a vintage Lee or Wrangler worth as much as Levi's?",
+      "a": "Not by brand. The pair decides: its era (the results above), its model, its measured size and its condition, checked against sold listings for the same model. Early Lee Riders, early Storm Riders and Blue Bell-era Wranglers are the ones collectors chase."
+    },
+    {
+      "q": "My pair has a care label. Is it still vintage?",
+      "a": "Yes. A care label means 1971 or later (and on a Wrangler it can be earlier), and a 1970s or 1980s pair is vintage. It just isn't one of the early pairs."
+    },
+    {
+      "q": "Should I wash it before selling?",
+      "a": "No. Hot washing and machine drying can shrink it, fade it and damage the patch in one cycle. Sell it as found, and don't cut out labels or hem it: those are the evidence."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Lee: Legendary fashion firsts",
+      "url": "https://www.lee.com/legendary-firsts.html"
+    },
+    {
+      "title": "Lee: The Originals",
+      "url": "https://www.lee.com/originals.html"
+    },
+    {
+      "title": "Lee: Seven icons, signature details that are distinctly Lee",
+      "url": "https://www.lee.com/en-ca/editorial-post-pages/denim-glossary/seven-icons.html"
+    },
+    {
+      "title": "Heddels: Lee brand history",
+      "url": "https://www.heddels.com/?p=93472"
+    },
+    {
+      "title": "Heddels: Dating vintage Lee Storm Rider jackets",
+      "url": "https://www.heddels.com/?p=147187"
+    },
+    {
+      "title": "The Museum at FIT: Man's jeans, Lee, c. 1946",
+      "url": "https://fashionmuseum.fitnyc.edu/objects/21830/mans-jeans"
+    },
+    {
+      "title": "Google Arts & Culture / The Museum at FIT: \"Lee Riders\" jeans",
+      "url": "https://artsandculture.google.com/asset/“lee-riders”-jeans/NwHmrU69YlU0Kw?hl=en"
+    },
+    {
+      "title": "Vintage Fashion Guild forum: Dating vintage Lee jeans",
+      "url": "https://forums.vintagefashionguild.org/goto/post?id=730697"
+    },
+    {
+      "title": "Wrangler: Our history",
+      "url": "https://www.wrangler.com/about/history.html"
+    },
+    {
+      "title": "Heddels: A brief history of Wrangler jeans",
+      "url": "https://www.heddels.com/?p=9261"
+    },
+    {
+      "title": "Heddels: 13MWZ (denim dictionary)",
+      "url": "https://www.heddels.com/?p=1102"
+    },
+    {
+      "title": "Cowboys & Indians: From the archives, the story of Wrangler",
+      "url": "https://www.cowboysindians.com/2022/09/from-the-archives-the-story-of-wrangler/"
+    },
+    {
+      "title": "Federal Register, July 23, 2020: Care Labeling Rule (promulgated 1971)",
+      "url": "https://downloads.regulations.gov/FTC-2020-0058-0001/content.htm"
+    },
+    {
+      "title": "FTC: Registered Identification Number database",
+      "url": "https://ftc.gov/business-guidance/industry/registered-identification-number-database"
+    },
+    {
+      "title": "FTC: Clothes look, RN database Q&A",
+      "url": "https://www.ftc.gov/business-guidance/blog/2017/10/clothes-look-rn-database-qa-ftc-staff"
+    },
+    {
+      "title": "Sustainable Jungle: How to date vintage clothing by its tags",
+      "url": "https://www.sustainablejungle.com/vintage-tags/"
+    },
+    {
+      "title": "Wikipedia: Talon Zipper",
+      "url": "https://en.wikipedia.org/wiki/Talon_Zipper"
+    },
+    {
+      "title": "Vintage Fashion Guild forum: Zipper dating",
+      "url": "https://forums.vintagefashionguild.org/threads/zipper-dating.75586/"
+    }
+  ],
+  "related": [
+    "how-to-identify-vintage-levis-the-tag-guide",
+    "how-to-tell-if-its-vintage-clothing",
+    "how-to-sell-vintage-jackets-in-santa-cruz"
+  ]
+}

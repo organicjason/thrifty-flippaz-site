@@ -182,8 +182,10 @@ A scheduled agent runs this every night. Anyone can run it by hand too.
    The 2:33 AM job inserts them on a `guide-photos/<date>` branch; open/merge that PR under §2/§4.
    Licenses are filtered to CC0 / public domain / CC BY / CC BY-SA; never add any other image.
 
-11. **Guide depth (Jay 2026-12-05).** Rebuild 2 guides a night to the standard in `docs/ANSWER-PAGES.md`
-   ("Guide depth standard"), most Search Console impressions first. Ships in the night's PR.
+11. **Guide depth → guides as data (Jay 2026-12-05, 2026-12-07).** Each night convert 2 identification guides to
+   JSON (`src/content/guide-data/`, rules in `docs/ANSWER-PAGES.md` "Guides are data"), most Search Console
+   impressions first, and patch Search Console near-misses (position 8–20) in JSON guides via their FAQs.
+   Never hand-write guide layout again. Ships in the night's PR.
 
 12. **Daily BOLO hits list (Jay 2026-12-05: "use sources like that to make daily bolo hits lists as guides").**
    `python3 scripts/new_bolo.py` makes `src/content/guides/bolo-hits-<date>.md` (category BOLO; the guides
