@@ -800,10 +800,6 @@ details.accordion .accordion-body p:last-child {
 .guide-body th {
   background: #efece4;
 }
-.guide-body td:nth-child(2),
-.guide-body th:nth-child(2) {
-  font-family: var(--font-mono);
-}
 .sold-comp-table {
   margin: 16px 0;
 }
