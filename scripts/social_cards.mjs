@@ -4,7 +4,7 @@
 // dist/assets/tf/posts/<id>.jpg, then removes any post whose card failed from the queue
 // (dist/feeds/ig-ids.json), so the poster never posts a missing image. Needs playwright + chromium.
 import { createServer } from 'node:http';
-import { readFileSync, writeFileSync, existsSync, mkdirSync, statSync } from 'node:fs';
+import { readFileSync, existsSync, mkdirSync, statSync } from 'node:fs';
 import { join, extname, resolve } from 'node:path';
 import { createRequire } from 'node:module';
 
@@ -26,7 +26,9 @@ const base = `http://127.0.0.1:${server.address().port}`;
 const ids = JSON.parse(readFileSync(join(dist, 'feeds/ig-ids.json'), 'utf8'));
 const content = ids.filter((id) => existsSync(join(dist, 'post-card', id, 'index.html')));
 mkdirSync(join(dist, 'assets/tf/posts'), { recursive: true });
-const browser = await chromium.launch();
+const browser = await chromium.launch(process.env.CHROMIUM_PATH
+  ? { executablePath: process.env.CHROMIUM_PATH }
+  : {});
 const page = await browser.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 1 });
 const failed = [];
 for (const id of content) {
@@ -40,5 +42,7 @@ for (const id of content) {
 }
 await browser.close();
 server.close();
-if (failed.length) writeFileSync(join(dist, 'feeds/ig-ids.json'), JSON.stringify(ids.filter((id) => !failed.includes(id))));
-console.log(`cards: ${content.length - failed.length} rendered, ${failed.length} dropped from the queue`);
+if (failed.length) {
+  throw new Error(`Post-card rendering failed for ${failed.length}/${content.length}: ${failed.slice(0, 12).join(', ')}`);
+}
+console.log(`cards: ${content.length} rendered, 0 failed`);

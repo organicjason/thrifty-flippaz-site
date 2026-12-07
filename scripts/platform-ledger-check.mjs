@@ -55,6 +55,8 @@ h1{font-size:24px}label{display:grid;gap:4px;margin-bottom:12px}input,textarea,s
 <label>Location<input id="GeographicArea"></label>
 <label>Condition<select name="condition"><option>Choose</option><option>Used - Good</option></select></label>
 <label>Description<textarea name="description"></textarea></label><button type="submit">Publish</button></form>`;
+const craigslistWizardUrl = 'https://craigslist.org/k/location';
+const craigslistWizardFixture = `<!doctype html><form><h1>choose the location that fits best:</h1><label><input type="radio" name="area">city of san francisco</label><label><input type="radio" name="area">santa cruz co</label><button type="submit">continue</button></form>`;
 const feed = 'https://thriftyflippaz.com/ops/local-feed.json';
 const shared = new Map();
 const require = createRequire(import.meta.url);
@@ -76,6 +78,7 @@ try {
   await page.route('**/*', (route) => {
     const url = route.request().url();
     if (url === feed) return route.fulfill({ json: source, headers: { 'Access-Control-Allow-Origin': '*' } });
+    if (url === craigslistWizardUrl) return route.fulfill({ contentType: 'text/html', body: craigslistWizardFixture });
     if (Object.values(targets).includes(url) || url === 'https://sfbay.craigslist.org/scz/for/d/test/123.html') {
       return route.fulfill({ contentType: 'text/html', body: fixture });
     }
@@ -134,6 +137,12 @@ try {
   assert.deepEqual(await queue(), ['a', 'b']);
   assert.equal(shared.size, 0);
 
+  await open(craigslistWizardUrl);
+  await choose('b');
+  await page.getByRole('button', { name: 'Fill Listing' }).click();
+  assert.equal(await page.getByRole('radio', { name: 'santa cruz co' }).isChecked(), true);
+  assert.equal(await page.evaluate(() => Boolean(window.didSubmit)), true);
+
   await open('https://sfbay.craigslist.org/scz/for/d/test/123.html');
   await choose('a');
   accept(/current page.*123\.html/);
@@ -181,7 +190,7 @@ try {
   await open('facebook_marketplace');
   await photo('marketplace-1280.png');
 
-  console.log('Passed eBay eligibility, independent queues, manual recording, shared ledger, undo, and empty baseline checks.');
+  console.log('Passed eBay eligibility, independent queues, Craigslist wizard, manual recording, shared ledger, undo, and empty baseline checks.');
 } finally {
   await browser.close();
 }
