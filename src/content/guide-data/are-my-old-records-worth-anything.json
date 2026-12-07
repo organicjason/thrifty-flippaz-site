@@ -1,0 +1,222 @@
+{
+  "type": "identification",
+  "slug": "are-my-old-records-worth-anything",
+  "title": "Are my old records worth anything?",
+  "category": "Identification",
+  "order": 80,
+  "seoTitle": "Are My Old Records Worth Anything? How to Check",
+  "seoDescription": "Check the album, the label and cover, the run-out matrix, the extras and the grade of vinyl and cover. Then what your record is and what to do.",
+  "shop": [
+    "vinyl"
+  ],
+  "answer": "Some old records are worth real money, most aren't. Value depends on the album, the pressing and the condition. Original pressings of in-demand jazz, soul, blues, punk and rock albums in clean shape sell well; worn copies of million-selling easy listening, classical and soundtrack albums sell in bulk lots.",
+  "intro": "Three things set a record's price: which album it is, which pressing you have, and the grade of the vinyl and the cover. Work through them with the record out of its sleeve, under a bright light.",
+  "itemWord": "record",
+  "checks": [
+    {
+      "title": "Look at what the album is",
+      "lead": "Start with the cover. The kind of album tells you fast whether it's worth looking up on its own.",
+      "rows": [
+        {
+          "see": "Jazz, blues, soul, funk, punk, psych or classic rock from its original era",
+          "means": "The genres collectors want, especially on the labels tied to those scenes. Keep going: the pressing decides."
+        },
+        {
+          "see": "A small-label, local or private pressing",
+          "means": "Made in small numbers, so worth looking up."
+        },
+        {
+          "see": "Easy listening, big band, orchestral mood music, classical box sets",
+          "means": "Sold in the millions and still everywhere. These sell as bulk lots, not one at a time."
+        },
+        {
+          "see": "Broadway cast, film soundtrack, Christmas or children's albums",
+          "means": "Also million-sellers: bulk-lot records."
+        },
+        {
+          "see": "A best-selling pop album",
+          "means": "Common. A worn copy sells in a lot; a clean original pressing is worth looking up."
+        }
+      ]
+    },
+    {
+      "title": "Read the label and the cover",
+      "lead": "Label designs and logos changed over the years, and collectors use them to date a pressing. The cover adds the catalogue number, the printer credits and any reissue wording.",
+      "figures": [
+        {
+          "src": "/assets/guide-photos/are-my-old-records-worth-anything/r1-1B.webp",
+          "alt": "Orange CBS record label for Everlasting Love by The Love Affair",
+          "caption": "A CBS single label with the CBS logo at the top. Label designs and logos like this one are what collectors use to date a pressing.",
+          "width": 591,
+          "height": 589,
+          "credit": {
+            "name": "CBS Records",
+            "url": "https://commons.wikimedia.org/wiki/File:Everlasting_Love_by_The_Love_Affair_(UK_single_side_A).png",
+            "license": "Public domain",
+            "licenseUrl": "https://commons.wikimedia.org/wiki/File:Everlasting_Love_by_The_Love_Affair_(UK_single_side_A).png",
+            "via": "Wikimedia Commons"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "see": "The label design and logo",
+          "means": "Dates the pressing: match it against the pressings listed for that album on Discogs."
+        },
+        {
+          "see": "The catalogue number on the front cover and the spine",
+          "means": "Finds the right release on Discogs. If the cover and the label disagree, note it and match both."
+        },
+        {
+          "see": "\"Reissue\" anywhere on the cover",
+          "means": "A later pressing, not the original."
+        },
+        {
+          "see": "Printer credits on the cover",
+          "means": "Help tell pressings apart when the label looks the same."
+        }
+      ]
+    },
+    {
+      "title": "Read the run-out area",
+      "lead": "Tilt the record under the light and read the matrix number scratched or stamped into the smooth run-out area between the last track and the label. This is the most useful place to tell one pressing from another.",
+      "rows": [
+        {
+          "see": "Matrix numbers that match the original pressing on Discogs",
+          "means": "An original pressing: the copy collectors pay most for."
+        },
+        {
+          "see": "Matrix numbers that match a later pressing",
+          "means": "A reissue or repress, priced as that pressing."
+        },
+        {
+          "see": "Matrix numbers that match no listed pressing",
+          "means": "Can't place it yet: see Result 5."
+        }
+      ]
+    },
+    {
+      "title": "Look for extras and variants",
+      "lead": "Go through the sleeve and the cover for anything that came with the record, and look for signs it isn't the standard copy.",
+      "rows": [
+        {
+          "see": "Inserts, posters, lyric sheets, stickers, or an obi strip on a Japanese pressing",
+          "means": "Adds value: collectors want the record complete."
+        },
+        {
+          "see": "Promo markings, a misprint, an alternate cover, or coloured vinyl from the first run",
+          "means": "Variants collectors look for. Match the variant on Discogs before pricing."
+        }
+      ]
+    },
+    {
+      "title": "Grade the vinyl",
+      "lead": "Collectors grade on the Goldmine scale: Mint, Near Mint, Very Good Plus, Very Good, Good, Fair, Poor. Look across the surface under a bright light, then play it: surface noise and skips decide the grade.",
+      "rows": [
+        {
+          "see": "No obvious wear",
+          "means": "Near Mint. Mint means never played, and is used sparingly."
+        },
+        {
+          "see": "Light scuffs or scratches that don't affect the sound",
+          "means": "Very Good Plus: played but well cared for."
+        },
+        {
+          "see": "Scratches you can feel with a fingernail, surface noise in quiet passages",
+          "means": "Very Good."
+        },
+        {
+          "see": "Plays without skipping, but heavy surface noise and visible groove wear",
+          "means": "Good."
+        },
+        {
+          "see": "Cracked, badly warped, skips or repeats",
+          "means": "Fair or Poor. A desirable album in this shape sells for a small fraction of a clean copy."
+        }
+      ],
+      "note": "To check for warping, lay the record flat and look across it at eye level."
+    },
+    {
+      "title": "Grade the cover",
+      "lead": "The cover is graded too, and buyers weigh it with the vinyl.",
+      "rows": [
+        {
+          "see": "No creases, folds, seam splits or cutouts",
+          "means": "A Near Mint cover."
+        },
+        {
+          "see": "Ring wear, split seams, writing, tape or water damage",
+          "means": "Lowers the grade and the price."
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "title": "An original pressing of a wanted album, in clean shape",
+      "shows": "an in-demand genre or small pressing, label and matrix that match the original on Discogs, Very Good Plus or better.",
+      "do": "sell it on its own. Price it from the Discogs sales history for that exact pressing, then check eBay **sold** listings at the same grade."
+    },
+    {
+      "title": "An original pressing in worn condition",
+      "shows": "the right pressing, but Very Good or lower, or a damaged cover.",
+      "do": "sell it on its own at its real grade. Price it from sold copies at that grade, not from clean copies."
+    },
+    {
+      "title": "A reissue or later pressing",
+      "shows": "\"reissue\" on the cover, or label and matrix that match a later pressing.",
+      "do": "price it as that pressing from its own Discogs sales history, never from the original's."
+    },
+    {
+      "title": "A common million-seller",
+      "shows": "easy listening, classical box sets, soundtracks, Christmas, children's records, or worn best-selling pop.",
+      "do": "sell these together as a bulk lot. Don't spend time looking each one up."
+    },
+    {
+      "title": "Can't place the pressing",
+      "shows": "a label or matrix number that doesn't match any pressing you can find.",
+      "do": "take the photos below and get a second opinion before you price it."
+    }
+  ],
+  "photosToTake": [
+    "Both labels, straight on and in focus.",
+    "The run-out area on each side, angled so the matrix number reads.",
+    "The front and back cover, and the spine.",
+    "Any inserts, posters, stickers or obi strip.",
+    "Any scratches, warping or cover damage.",
+    "For a box of records: all of them spread out so the spines or covers show."
+  ],
+  "faqs": [
+    {
+      "q": "I have a whole box of records. Do I look up every one?",
+      "a": "No. Sort first: pull out the albums that stand out in Check 1 and look up only those. The rest sell as a lot."
+    },
+    {
+      "q": "Should I clean my records before selling?",
+      "a": "Don't clean them with household products. Store them upright, away from heat and sun, and sell them as found."
+    },
+    {
+      "q": "Where do I find what my record sold for?",
+      "a": "On the Discogs page for the exact pressing, open the sales history: it shows the last 30 sales and their lowest, median and highest prices. eBay sold listings are a second check. Match the pressing and the grade before you compare."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Discogs Support: How to find information on a vinyl record",
+      "url": "https://support.discogs.com/hc/en-us/articles/360008602254"
+    },
+    {
+      "title": "Discogs Support: Where can I access sales history?",
+      "url": "https://support.discogs.com/hc/articles/360007425553"
+    },
+    {
+      "title": "JazzCollector.com: Grading records (Goldmine grading guide excerpt)",
+      "url": "https://jazzcollector.com/features/grading-records/"
+    }
+  ],
+  "related": [
+    "how-to-identify-vintage-vinyl-records",
+    "where-to-sell-vintage-records-near-me",
+    "how-to-sell-an-inherited-vinyl-record-collection"
+  ]
+}

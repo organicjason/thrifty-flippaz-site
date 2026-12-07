@@ -53,7 +53,7 @@ jobs:
           (cd site && python3 scripts/guide_images/apply.py --data ../gi ${ONE:+--slug "$ONE"} | tee ../apply.log)
           N=$(grep -oP 'total photos added: \K\d+' apply.log || echo 0)
           if [ "$N" -gt 0 ]; then
-            cd site && git add -A src/content/guides public/assets/guide-photos && git commit -qm "Guides: $N identification photos (licensed, credited)" && git push -q origin "$BR" && cd ..
+            cd site && git add -A src/content/guides src/content/guide-data public/assets/guide-photos && git commit -qm "Guides: $N identification photos (licensed, credited)" && git push -q origin "$BR" && cd ..
             gh pr create --base production/cloudflare --head "$BR" --title "Guides: $N identification photos" \
               --body "Licensed identification photos (CC0 / public domain / CC BY / CC BY-SA), each with a credit line, from reviewed sheets on guide-images-data. Check 390px + 1280px, then merge (AGENTS.md §2)." \
               || echo "::notice::branch $BR pushed; the nightly agent opens the PR"

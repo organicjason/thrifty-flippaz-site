@@ -1,0 +1,195 @@
+{
+  "type": "identification",
+  "slug": "how-to-identify-vintage-vinyl-records",
+  "title": "How to identify vintage vinyl records",
+  "category": "Identification",
+  "order": 15,
+  "seoTitle": "How to Identify Vintage Vinyl Records and First Pressings",
+  "seoDescription": "Read the catalog number, the label, the deadwax matrix codes and the cover, then grade it. Then what pressing your record is and what to do.",
+  "shop": [
+    "vinyl"
+  ],
+  "image": "/assets/vinyl-record-fair.jpg",
+  "answer": "Read three places: the label (its design changed across pressing eras and countries), the deadwax matrix codes in the runout area, and the cover's construction and credits. A first pressing is the earliest label and matrix combination for that title: match all three to a discography entry before you call it one.",
+  "intro": "The same album can exist as a dozen pressings, and the market prices them like different records, because they are. No stamp says \"first pressing\": it's established by matching the earliest known label and matrix combination, title by title.",
+  "itemWord": "record",
+  "checks": [
+    {
+      "title": "Read the catalog number and country",
+      "lead": "Look on the spine, the back cover and the label. The catalog number and country pin the release before you look at anything else.",
+      "rows": [
+        {
+          "see": "A catalog number on the spine and on the label",
+          "means": "Note both: they can differ. Together they name the release to look up in a discography database."
+        },
+        {
+          "see": "The country of manufacture on the label or cover",
+          "means": "Labels differ by the country where the record was marketed, so it narrows which version you have."
+        },
+        {
+          "see": "A barcode",
+          "means": "Made in the barcode era for that label: not an early pressing of an older title."
+        },
+        {
+          "see": "No barcode",
+          "means": "Older than the barcode era for that label. A clue, not a first pressing: pre-barcode titles still ran through several label and matrix variants."
+        }
+      ]
+    },
+    {
+      "title": "Look at the label design",
+      "lead": "Labels were redesigned across pressing eras: the logo style, colour, address lines and text layout changed.",
+      "rows": [
+        {
+          "see": "The label design used when the title first came out",
+          "means": "Points to an early pressing. Check 3 confirms it."
+        },
+        {
+          "see": "A later label design for that record company",
+          "means": "A later pressing of the title, priced as that."
+        },
+        {
+          "see": "Typography or layout that matches no known variant",
+          "means": "A sign of a bootleg or counterfeit pressing."
+        }
+      ]
+    },
+    {
+      "title": "Read the deadwax on both sides",
+      "lead": "Tilt the record under a lamp and look at the smooth runout area between the last groove and the label. The codes are stamped or hand-etched there, one set per side, and they are the most precise identification on the record.",
+      "rows": [
+        {
+          "see": "A matrix number (a long catalog or part number)",
+          "means": "Identifies the stamper and mastering. Match the full string against the discography entry for the title."
+        },
+        {
+          "see": "A suffix like -1A after the number",
+          "means": "Often marks a first pressing of side A. Confirm it against the discography."
+        },
+        {
+          "see": "\"RE\" in the runout",
+          "means": "A repressing, which can still date from the album's release year."
+        },
+        {
+          "see": "Initials such as RL or KG",
+          "means": "The mastering engineer's signature (Robert Ludwig, Kevin Gray)."
+        },
+        {
+          "see": "A plant symbol, such as IAM in a triangle",
+          "means": "Where it was pressed: IAM in a triangle is a Capitol pressing from Scranton. The same album can come from several plants."
+        },
+        {
+          "see": "Codes that match no known variant",
+          "means": "A sign of a bootleg or counterfeit."
+        }
+      ]
+    },
+    {
+      "title": "Check the cover and inner sleeve",
+      "lead": "Original covers differ from later printings in construction and credits, and the cover and record must come from the same era.",
+      "rows": [
+        {
+          "see": "Construction (laminated, flipback, textured) and printer credits that fit the first issue",
+          "means": "An original cover."
+        },
+        {
+          "see": "Heavy vinyl, a modern barcode or a hype sticker",
+          "means": "A modern reissue: a fine record, priced as a reissue."
+        },
+        {
+          "see": "A record from a different pressing than its cover",
+          "means": "A mismatched pair, priced as mismatched."
+        },
+        {
+          "see": "A colour of vinyl the original never came in",
+          "means": "A sign of a bootleg or unofficial pressing."
+        }
+      ]
+    },
+    {
+      "title": "Grade the record and the cover",
+      "lead": "Condition isn't identification, but it multiplies the price of every pressing. Grade the vinyl and the cover separately.",
+      "rows": [
+        {
+          "see": "Vinyl with no scratches, scuffs or play wear",
+          "means": "The top price bracket for that pressing. Media grade moves price more than almost anything."
+        },
+        {
+          "see": "Scratches, scuffs or warping",
+          "means": "A lower bracket, even for the right pressing. Warping is permanent."
+        },
+        {
+          "see": "Seam splits or ring wear on the cover",
+          "means": "Lowers the cover grade."
+        },
+        {
+          "see": "Correct inner sleeve, inserts or poster",
+          "means": "Adds value when they belong to that pressing."
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "title": "A first or early pressing",
+      "shows": "the earliest label design and matrix combination for the title, a matching original cover, and no barcode or RE.",
+      "do": "don't clean it with household products or swap its cover. Take the photos below and price it from sold listings (eBay sold and Discogs sales history) for that exact pressing in the same grade."
+    },
+    {
+      "title": "A later pressing or repressing",
+      "shows": "a later label design, RE in the runout, or a barcode on an older title.",
+      "do": "sell it as that pressing, priced from sold listings for the same variant and grade, not from first-pressing prices."
+    },
+    {
+      "title": "A modern reissue",
+      "shows": "heavy vinyl, a modern barcode or hype sticker, and a later matrix.",
+      "do": "sell it as a reissue, priced from sold listings for that reissue."
+    },
+    {
+      "title": "A bootleg or counterfeit",
+      "shows": "label typography or deadwax that matches no known variant, or a vinyl colour the original never came in.",
+      "do": "never sell it as an original. Describe it as an unofficial pressing, or get a second opinion first."
+    },
+    {
+      "title": "Can't match it yet",
+      "shows": "codes you can't read, or a combination you can't find in the discography.",
+      "do": "take the photos below and get a second opinion before anyone calls it a first pressing."
+    }
+  ],
+  "photosToTake": [
+    "Both labels, straight on.",
+    "Both deadwax areas, at an angle under a lamp so the codes read.",
+    "The front and back cover.",
+    "The spine with the catalog number.",
+    "The inner sleeve and any inserts."
+  ],
+  "faqs": [
+    {
+      "q": "My record is old. Is it a first pressing?",
+      "a": "Not because it's old. A first pressing is the earliest label and matrix combination for that title; check both against the discography entry before the words \"first pressing\" appear anywhere."
+    },
+    {
+      "q": "Is a sealed record always worth more?",
+      "a": "Sealed copies lead their pressing's market, but you can't check the deadwax or the vinyl inside a seal, and buyers know it. Price it from sold listings of sealed copies of the identified release."
+    },
+    {
+      "q": "How should I store records before selling?",
+      "a": "Upright, cool and in their sleeves, each record in its own cover. Heat and flat stacks warp records and split seams, and that damage is permanent."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Discogs Support: How to find information on a vinyl record",
+      "url": "https://support.discogs.com/hc/en-us/articles/360008602254"
+    },
+    {
+      "title": "Vinyl Me, Please: A guide to deciphering dead wax",
+      "url": "https://vinylmeplease.com/magazine/guide-deciphering-dead-wax"
+    }
+  ],
+  "related": [
+    "are-my-old-records-worth-anything",
+    "how-to-sell-an-inherited-vinyl-record-collection",
+    "where-to-sell-vintage-records-near-me"
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "type": "identification",
+  "slug": "how-to-identify-vintage-pokemon-cards",
+  "title": "How to identify vintage Pokémon cards",
+  "category": "Identification",
+  "order": 26,
+  "seoTitle": "How to Identify Vintage Pokémon Cards: 5 Things to Check",
+  "seoDescription": "Five checks for old Pokémon cards: copyright line, set and number, 1st Edition stamp, shadowless art box, rarity and condition. Then what to do with yours.",
+  "shop": [
+    "pokémon"
+  ],
+  "answer": "Read the copyright line, the set and number, then look for the 1st Edition stamp left of the art box. On Base Set, no drop shadow on the art box means shadowless. Stamped or shadowless holos in clean shape are the valuable ones: sleeve them and get them checked.",
+  "intro": "The same card can exist in three printings at three prices, and the valuable one looks ordinary to anyone who doesn't know where to look. For selling a whole collection, see [the Pokémon-cards guide](/guides/how-to-sell-pokemon-cards-in-santa-cruz/).",
+  "itemWord": "card",
+  "checks": [
+    {
+      "title": "Read the copyright line",
+      "lead": "Sleeve the card first if it's a holo. Then read the small print along the bottom: it tells you the era before anything else.",
+      "rows": [
+        {
+          "see": "Wizards of the Coast named in the copyright line",
+          "means": "The Wizards of the Coast era, about 1999 to 2003: Base Set through the Neo sets. This is the vintage core of the market."
+        },
+        {
+          "see": "Base Set card whose line ends ©1999-2000",
+          "means": "A later UK print from 2000. It's neither 1st Edition nor shadowless, so skip Checks 3 and 4."
+        },
+        {
+          "see": "No Wizards of the Coast, a later Nintendo or Pokémon line",
+          "means": "After the Wizards era, outside the vintage core this guide covers."
+        },
+        {
+          "see": "Japanese text and a different card back",
+          "means": "A Japanese card. Japanese vintage has its own market and is priced from Japanese sold listings, never by converting an English price."
+        }
+      ]
+    },
+    {
+      "title": "Find the set and the number",
+      "lead": "Look to the right of the artwork for a set symbol and at the bottom for the card's number out of the set total.",
+      "rows": [
+        {
+          "see": "No set symbol, number written as x/102",
+          "means": "Base Set. Go on to Checks 3 and 4: Base Set comes in 1st Edition, shadowless and unlimited printings."
+        },
+        {
+          "see": "A small set symbol beside the artwork",
+          "means": "A later set. The symbol and number pin the card to its set and its place in it, which is what you search sold listings by."
+        },
+        {
+          "see": "A number higher than the set total",
+          "means": "A secret rare, a chase category of its own."
+        }
+      ]
+    },
+    {
+      "title": "Look for the 1st Edition stamp",
+      "lead": "On English Pokémon cards the stamp sits on the left side, just below the art box. On Energy cards it's in the top right corner, on Trainer cards the bottom left.",
+      "rows": [
+        {
+          "see": "A black circle with a 1, the word EDITION arching over it",
+          "means": "The set's first print run. English cards carried it for about three years, across 10 sets ending with Neo Destiny. Scarcer than unlimited and priced from its own sold listings."
+        },
+        {
+          "see": "No stamp",
+          "means": "A later print. On Base Set, go to Check 4 to tell shadowless from unlimited."
+        },
+        {
+          "see": "Stamp smudged, bleeding, in the wrong place, or sitting on top of the card with a different sheen",
+          "means": "A stamp added to an unlimited card. Treat it as unlimited and get it checked before anyone prices it as 1st Edition."
+        },
+        {
+          "see": "A stamp on a Base Set 2 card",
+          "means": "Added later: Base Set 2 never had a 1st Edition print."
+        },
+        {
+          "see": "Japanese card: a large 1 over EDITION between two lines, lower right",
+          "means": "A Japanese 1st Edition. Japanese first editions are often more common than their unlimited versions, so the stamp alone doesn't make it the scarce one."
+        }
+      ]
+    },
+    {
+      "title": "On Base Set, look at the art box edge",
+      "lead": "Only for Base Set cards with no stamp. Look at the right edge of the frame around the artwork, and at the HP numbers at the top.",
+      "rows": [
+        {
+          "see": "No drop shadow on the right of the art box, thinner HP text",
+          "means": "Shadowless: the second print run, between 1st Edition and unlimited. Scarcer than unlimited and priced separately. Both signs together confirm it."
+        },
+        {
+          "see": "A dark drop shadow along the right edge of the art box",
+          "means": "Unlimited: the third and largest print run."
+        },
+        {
+          "see": "Copyright ending ©1999-2000, lighter colours",
+          "means": "The 2000 UK print, not shadowless even if the shadow looks faint."
+        }
+      ]
+    },
+    {
+      "title": "Check rarity, holo and condition",
+      "lead": "Look at the symbol at the bottom, then tilt the card under a light and look at the surface, edges and corners.",
+      "rows": [
+        {
+          "see": "Circle, diamond or star at the bottom",
+          "means": "Common, uncommon or rare: the card's rarity tier."
+        },
+        {
+          "see": "Holo foil on the artwork",
+          "means": "A holo rare. Holo scratches are the first condition damage to show."
+        },
+        {
+          "see": "Foil everywhere except the artwork",
+          "means": "Reverse holo: a later, separate variant, priced separately."
+        },
+        {
+          "see": "Edge whitening, worn corners, scratches, off-centre print",
+          "means": "Lower grade. Condition multiplies the price of every variant, and clean vintage copies are scarce because children played with these."
+        },
+        {
+          "see": "Wrong fonts, flat or wrong holo, off colours, too glossy or thin stock",
+          "means": "Signs of a counterfeit. A phone light behind the card is a first screen only: many fakes glow through, a real card's core mutes the light."
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "title": "A 1st Edition or shadowless card",
+      "shows": "a stamp that passes Check 3, or shadowless signs on a Base Set card, with all its other markers agreeing.",
+      "do": "put it in a penny sleeve and top loader, don't clean or press it, take the photos below and get it checked. Grade it only when graded sold prices beat raw by more than the grading cost."
+    },
+    {
+      "title": "An unlimited Wizards-era rare or holo",
+      "shows": "a Wizards of the Coast copyright line, a star, no stamp, and a drop shadow if it's Base Set.",
+      "do": "sell it as vintage. Price it from **sold** listings for that exact card, variant and condition, not from a price app's headline number, which blends variants and asking prices."
+    },
+    {
+      "title": "Commons, uncommons and later cards",
+      "shows": "circle or diamond symbols, or a copyright line after the Wizards era, with no chase cards found.",
+      "do": "sell them as a bulk lot. Full sets and near-sets have their own buyers, so keep a complete set together."
+    },
+    {
+      "title": "A Japanese vintage card",
+      "shows": "Japanese text and the Japanese card back.",
+      "do": "price it from Japanese-card sold listings only. Check the stamp against the Japanese style in Check 3."
+    },
+    {
+      "title": "Markers that disagree",
+      "shows": "a stamp on a card whose copyright line says later print, a stamp that looks added, or stock and holo that look wrong.",
+      "do": "don't sell it as the valuable variant. Describe it as exactly what it is, or get a second opinion first."
+    }
+  ],
+  "photosToTake": [
+    "The front, straight on, in a sleeve.",
+    "The back, straight on.",
+    "The copyright line and card number, close up.",
+    "The 1st Edition stamp area, close up.",
+    "The art box edge on Base Set cards, showing whether there's a shadow.",
+    "The holo surface tilted under a light, to show scratches.",
+    "All four corners and edges."
+  ],
+  "faqs": [
+    {
+      "q": "How do I spot shadowless quickly?",
+      "a": "Look at the right edge of the art box: unlimited Base Set cards have a dark drop shadow there, shadowless cards have a clean, flat frame. The HP text is also thinner on shadowless. Both signs together confirm it."
+    },
+    {
+      "q": "Are error cards valuable?",
+      "a": "Some are: documented printing errors from the Wizards era (miscuts, missing symbols, known misprints) sell to collectors, priced case by case from sold listings. Most \"errors\" people find are minor print variations worth little. Photos settle which kind yours is."
+    },
+    {
+      "q": "Should I grade my card?",
+      "a": "Only when it's clean and the graded sold price beats the raw sold price by more than the grading cost. Identify the variant first: you can't make the grading decision about a card you haven't checked. [The Pokémon-cards guide](/guides/how-to-sell-pokemon-cards-in-santa-cruz/) covers when grading pays."
+    }
+  ],
+  "sources": [
+    {
+      "title": "CGC Cards: How to tell if a Pokémon card is a First Edition",
+      "url": "https://cgccards.com/news/article/10262/pokemon-first-editions"
+    },
+    {
+      "title": "Misprint: How to tell if a Pokémon card is first edition",
+      "url": "https://www.misprint.com/posts/how-to-tell-if-pokemon-card-is-first-edition"
+    },
+    {
+      "title": "Big Orbit Cards: Pokémon Base Set, how to tell what edition you have",
+      "url": "https://bigorbitcards.co.uk/pokemon-base-set-how-to-tell-what-edition-you-have.html"
+    }
+  ],
+  "related": [
+    "how-to-sell-pokemon-cards-in-santa-cruz",
+    "how-to-sell-a-sports-card-collection",
+    "how-to-sell-an-inherited-toy-collection"
+  ]
+}

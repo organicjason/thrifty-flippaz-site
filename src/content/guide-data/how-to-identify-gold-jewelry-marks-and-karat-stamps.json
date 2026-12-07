@@ -1,0 +1,200 @@
+{
+  "type": "identification",
+  "slug": "how-to-identify-gold-jewelry-marks-and-karat-stamps",
+  "title": "How to identify gold jewelry: marks and karat stamps",
+  "category": "Identification",
+  "order": 28,
+  "seoTitle": "Gold Jewelry Marks: How to Read Karat Stamps (10K to 24K)",
+  "seoDescription": "Find the stamp, read the karat or fineness number, then the letters (GF, GP, HGE, 925) and the maker's mark. Then what your piece is and what to do.",
+  "answer": "Find the stamp on the clasp, inner band, post or bail. 10K, 14K and 18K (or 417, 585, 750) give the gold content: 14K is 58.5% gold. Letters change it: GF is gold filled, GP and HGE are plated, 925 is silver. No stamp needs an acid or XRF test.",
+  "intro": "The marks on a piece of gold jewelry tell you the karat, whether it's solid, filled or plated, and often who made it. They're small enough to need a phone camera or a loupe, and once you can read them you can check any offer against the metal.",
+  "itemWord": "piece",
+  "checks": [
+    {
+      "title": "Find the stamp",
+      "lead": "Zoom in with a phone camera (macro mode if you have it) or a loupe. Each kind of piece hides its stamp in a usual place.",
+      "rows": [
+        {
+          "see": "A ring",
+          "means": "Inside the band."
+        },
+        {
+          "see": "A chain or bracelet",
+          "means": "On the clasp or the tab at the end."
+        },
+        {
+          "see": "Earrings",
+          "means": "On the post or the clip."
+        },
+        {
+          "see": "A pendant",
+          "means": "On the bail, the loop the chain runs through."
+        },
+        {
+          "see": "No stamp anywhere",
+          "means": "Not proof of a fake: older, handmade and some foreign pieces were never stamped, and stamps wear off. Nobody should price it as gold until a jeweler's acid or XRF test settles it."
+        }
+      ]
+    },
+    {
+      "title": "Read the number",
+      "lead": "The number is the gold content. Karat divided by 24 is the purity; a fineness number is the same thing in parts per thousand.",
+      "rows": [
+        {
+          "see": "10K or 417",
+          "means": "41.7% pure gold."
+        },
+        {
+          "see": "14K or 585",
+          "means": "58.5% pure gold, the usual karat for everyday US jewelry."
+        },
+        {
+          "see": "18K or 750",
+          "means": "75% pure gold: about 28% more gold per gram than 14K, and softer."
+        },
+        {
+          "see": "22K or 916",
+          "means": "91.6% pure gold."
+        },
+        {
+          "see": "24K or 999",
+          "means": "Pure (fine) gold."
+        }
+      ]
+    },
+    {
+      "title": "Read the letters next to the number",
+      "lead": "Read the whole stamp, every time. The letters after the number decide whether the piece is solid gold at all.",
+      "rows": [
+        {
+          "see": "Only the karat or fineness, no letters",
+          "means": "Stated as solid gold. Check 5 tests that claim."
+        },
+        {
+          "see": "GF, with or without a fraction: \"1/20 12K GF\"",
+          "means": "Gold filled: a layer of at least 10K gold bonded to base metal, making up at least 1/20 of the metal's weight. Durable and saleable as jewelry, but its gold content is a small fraction of a solid piece."
+        },
+        {
+          "see": "RGP with a fraction such as 1/40",
+          "means": "Rolled gold plate: the fraction is the gold's share of the weight, smaller than gold filled."
+        },
+        {
+          "see": "GP, HGE or \"electroplate\"",
+          "means": "Gold plated: a thin gold layer over base metal (HGE = heavy gold electroplate). Worth its design and brand, not its metal."
+        },
+        {
+          "see": "925, on a gold-coloured piece",
+          "means": "Sterling silver with a gold coating (called vermeil when the gold layer is heavy). Valuable as silver and design, not as gold."
+        }
+      ]
+    },
+    {
+      "title": "Look for a maker's mark or hallmarks",
+      "lead": "Look beside the karat stamp. British and European pieces can carry a full row of hallmarks.",
+      "rows": [
+        {
+          "see": "A maker's mark or designer name",
+          "means": "Who made it. A recognised maker moves a piece from melt pricing to jewelry pricing; sold listings for that maker decide how far."
+        },
+        {
+          "see": "A full set of hallmarks",
+          "means": "Where and when it was assayed, as well as the maker. Evidence for antique and period pieces, which have collectors beyond the metal."
+        },
+        {
+          "see": "\"DIA\" or a carat weight stamped in the band",
+          "means": "A claim about the stones, not a certificate. Stones are identified and graded separately."
+        }
+      ]
+    },
+    {
+      "title": "Test the stamp's claim",
+      "lead": "Counterfeit pieces carry convincing karat stamps over base metal. These home screens expose many of them; a jeweler's acid or XRF test is the verdict.",
+      "rows": [
+        {
+          "see": "A strong pull from a magnet",
+          "means": "Base metal somewhere: gold isn't magnetic. Test the body, not a clasp spring."
+        },
+        {
+          "see": "A different-coloured metal showing at worn spots",
+          "means": "Plated or filled, whatever the stamp says."
+        },
+        {
+          "see": "Light for its size (a big chain or hoop that weighs little)",
+          "means": "Hollow. Price goes by weight, not size, so a hollow piece is worth much less than it looks."
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "title": "Solid gold, no maker or stones of note",
+      "shows": "a karat or fineness stamp with no plating letters, no magnet pull, no other metal at worn spots, and no recognised maker.",
+      "do": "price it by melt: weight in grams × purity × that day's price for a gram of pure gold. A scrap buyer pays a percentage of melt, so compare every offer as a percentage of that number. Weigh and test before you accept a lump offer."
+    },
+    {
+      "title": "Solid gold with a maker's mark, period hallmarks or a good stone",
+      "shows": "a karat stamp plus a recognised maker, a full set of hallmarks, or a significant centre stone.",
+      "do": "don't sell it for melt. Price it as jewelry from sold listings for that maker or period, and have a significant stone identified and graded. Don't polish or clean an antique piece hard: the patina is part of its evidence."
+    },
+    {
+      "title": "Gold filled or rolled gold plate",
+      "shows": "GF or RGP, with or without a fraction such as 1/20 or 1/40.",
+      "do": "sell it as jewelry, priced from sold listings for similar pieces. Its melt value is roughly the fraction on the stamp of a solid piece, so it isn't scrap money."
+    },
+    {
+      "title": "Plated, vermeil or silver",
+      "shows": "GP, HGE or electroplate, or 925 on a gold-coloured piece.",
+      "do": "sell plated pieces for their design and brand, never as solid gold; sell a 925 piece as silver jewelry."
+    },
+    {
+      "title": "No stamp, or a stamp you doubt",
+      "shows": "no mark at all, or a mark with a magnet pull, worn-through colour or weight that feels wrong.",
+      "do": "get a jeweler's acid or XRF test before anyone calls it gold. Until then, describe it as unknown metal."
+    }
+  ],
+  "photosToTake": [
+    "Every stamp, zoomed in, in focus.",
+    "The maker's mark or hallmarks, close up.",
+    "The whole piece, front and back.",
+    "The piece on a kitchen scale showing grams.",
+    "Any stones, close up."
+  ],
+  "faqs": [
+    {
+      "q": "What does \"1/20 14K GF\" mean in gold?",
+      "a": "One-twentieth of the piece's weight is 14K gold bonded over base metal. A 10-gram piece holds 0.5 g of 14K gold, about 0.29 g of pure gold, so its melt value is roughly 1/20 of the same piece in solid 14K."
+    },
+    {
+      "q": "Is 18K worth more per gram than 14K?",
+      "a": "Yes. 18K is 75% gold and 14K is 58.5%, so 18K has about 28% more gold in every gram. In the melt formula, purity is the multiplier."
+    },
+    {
+      "q": "Should I take the stones out and sell them separately?",
+      "a": "Not small stones: removal costs money and small loose stones are a weak market. A significant centre stone is the exception: it gets identified and graded, and the stone and the setting can be two sales."
+    }
+  ],
+  "sources": [
+    {
+      "title": "16 CFR § 23.3, Misrepresentation as to gold content (FTC Jewelry Guides, via Cornell LII)",
+      "url": "https://www.law.cornell.edu/cfr/text/16/23.3"
+    },
+    {
+      "title": "16 CFR Part 23, FTC Jewelry Guides (eCFR): § 23.4 vermeil, § 23.5 silver",
+      "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-23"
+    },
+    {
+      "title": "GIA: Bench tip, use the touchstone method for testing purity of karat gold",
+      "url": "https://www.gia.edu/articles/bench-tip-use-the-touchstone-method-for-testing-purity-karat-gold"
+    },
+    {
+      "title": "Thermo Fisher Scientific: 5 precious metals analysis methods",
+      "url": "https://www.thermofisher.com/blog/metals/5-precious-metals-analysis-methods"
+    }
+  ],
+  "related": [
+    "how-to-tell-if-antique-gold-is-real",
+    "is-my-old-gold-jewelry-worth-anything",
+    "how-to-sell-inherited-jewelry",
+    "how-to-tell-if-antique-is-silver"
+  ]
+}

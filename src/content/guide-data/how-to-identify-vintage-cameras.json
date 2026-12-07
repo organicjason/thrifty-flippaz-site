@@ -1,0 +1,254 @@
+{
+  "type": "identification",
+  "slug": "how-to-identify-vintage-cameras",
+  "title": "How to identify vintage cameras",
+  "category": "Identification",
+  "order": 29,
+  "seoTitle": "How to Identify a Vintage Camera and Its Lens",
+  "seoDescription": "Five checks for a vintage film camera: body serial, the lens ring, the format, a light through the glass, the shutter. Then what it is and what to do.",
+  "answer": "Read the maker, model and serial number on the body, then the lens's own name, focal length, aperture and serial on the ring around the front glass. Then shine a light through the lens and fire the shutter at every speed: clean glass and a working shutter decide the price bracket.",
+  "intro": "A vintage camera is two items: the body and the lens, each with its own maker, model, serial number and buyers. A plain body can carry a valuable lens, and a famous body can carry a lens full of fungus.",
+  "itemWord": "camera",
+  "checks": [
+    {
+      "title": "Read the body's name and serial number",
+      "lead": "Look at the top plate, the prism housing and the front of the body. The engravings and badges name the maker and model; the serial number sits on the top plate, the rear or the accessory shoe.",
+      "rows": [
+        {
+          "see": "Maker and model engraved or badged (Leica, Nikon, Canon, Pentax, Olympus, Hasselblad, Rolleiflex and others)",
+          "means": "The starting point. Within one famous model line, variants run from common to collectible: the exact variant sets the price."
+        },
+        {
+          "see": "A serial number on the top plate, rear or accessory shoe",
+          "means": "Dates production within that maker's numbering and tells early runs and special editions apart from the common run. Sold listings and collectors key off it."
+        },
+        {
+          "see": "A \"Leica\" with a viewfinder window that runs to the very top of the body, or crude dial numbers with no paint in them",
+          "means": "A converted copy, not a Leica: most fake Leicas started as a Soviet FED or Zorki. Real Leicas have sharp, paint-filled engravings and a window that stops short of the top plate."
+        }
+      ],
+      "callout": {
+        "kind": "flag",
+        "text": "A too-cheap Leica is a research project, not a bargain. Compare the engravings, viewfinder window and top-plate edges with a known real one before you call it a Leica."
+      }
+    },
+    {
+      "title": "Read the ring around the front of the lens",
+      "lead": "The lens is its own product with its own buyers. The ring around the front glass identifies it completely.",
+      "figures": [
+        {
+          "src": "/assets/guide-photos/how-to-identify-vintage-cameras/r1-2A.webp",
+          "alt": "Canon Canonet QL17 front, with the lens ring circled",
+          "caption": "Canon Canonet QL17: the ring around the front element reads CANON LENS 40mm 1:1.7, the lens's focal length and maximum aperture.",
+          "width": 721,
+          "height": 1024,
+          "credit": {
+            "name": "zaphad1",
+            "url": "https://www.flickr.com/photos/25797459@N06/29373979653",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "via": "flickr"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "see": "Maker, lens name, focal length (for example 50mm) and maximum aperture (for example 1:1.4)",
+          "means": "The lens's full identity. Search sold listings for the lens by these words, separately from the body."
+        },
+        {
+          "see": "A fast lens (a wide maximum aperture) or a famous lens line",
+          "means": "Carries a premium the body alone never explains. The lens is half the kit and sometimes nine-tenths of its value."
+        },
+        {
+          "see": "The lens's own serial number",
+          "means": "Places the lens within its maker's production, the same way the body serial does. Note it with the body serial."
+        },
+        {
+          "see": "A second lens, a finder or extra backs in the case or drawer",
+          "means": "Saleable items in their own right, and part of a complete system kit. Keep them with the camera."
+        }
+      ]
+    },
+    {
+      "title": "Name the format and type",
+      "lead": "Look at what film it takes and how you look through it. The format and type decide who buys it and how high the price can go.",
+      "figures": [
+        {
+          "src": "/assets/guide-photos/how-to-identify-vintage-cameras/r1-3D.webp",
+          "alt": "Front of a Rolleicord twin-lens reflex camera",
+          "caption": "A Rolleicord: a twin-lens camera for 120 medium-format film, with the viewing lens above the taking lens.",
+          "width": 871,
+          "height": 1200,
+          "credit": {
+            "name": "Plismo",
+            "url": "https://commons.wikimedia.org/wiki/File:Rolleicord_1955.jpg",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+            "via": "Wikimedia Commons"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "see": "120 film: a twin-lens camera or a system camera with removable backs",
+          "means": "Medium format, with larger negatives. Medium-format systems are collected seriously."
+        },
+        {
+          "see": "A quality 35mm rangefinder",
+          "means": "Collected seriously, by shooters and collectors alike."
+        },
+        {
+          "see": "A 35mm SLR",
+          "means": "Priced by the exact body variant and the lens on it, from sold listings."
+        },
+        {
+          "see": "A consumer compact",
+          "means": "Most are not collected seriously. Sell it as a user camera or in a lot."
+        },
+        {
+          "see": "Fully mechanical (the shutter fires with no battery)",
+          "means": "Can usually be serviced back to life. Dead electronics in later models often can't, and buyers price that risk in."
+        }
+      ]
+    },
+    {
+      "title": "Shine a light through the lens",
+      "lead": "Take the lens off, or on a fixed-lens camera with no film in it, open the back and hold the shutter open on B. Shine a phone light through the glass and look from the other side. Glass is the biggest condition factor in this category.",
+      "rows": [
+        {
+          "see": "Clear glass with at most a few dust specks",
+          "means": "The premium condition. Dust blows off with a blower."
+        },
+        {
+          "see": "White, web-like or branching patches",
+          "means": "Fungus. It etches the glass and coatings permanently: price the lens as flawed and call it fungus in the listing, never \"a little dust\"."
+        },
+        {
+          "see": "A milky film that makes the view foggy",
+          "means": "Haze. Effectively permanent; it moves the lens down a price bracket."
+        },
+        {
+          "see": "Rainbow-coloured patches at the edges inside",
+          "means": "Separation of the glued lens elements: a flaw to name in the listing."
+        },
+        {
+          "see": "Fine swirls of scratches on the front glass",
+          "means": "Cleaning marks: a permanent discount, smaller than fungus or haze. Deep scratches cost more."
+        }
+      ],
+      "callout": {
+        "kind": "flag",
+        "text": "Don't wipe the glass with a shirt, tissue or household cleaner: coatings scratch, and cleaning marks are a permanent discount. A blower for loose dust, nothing more."
+      }
+    },
+    {
+      "title": "Fire the shutter and work the controls",
+      "lead": "Don't force anything that won't move: old lubricant seizes, and force breaks a part that was only stuck. Fire the shutter at every speed, including the slowest, then work the film advance, the aperture and the meter.",
+      "rows": [
+        {
+          "see": "The shutter fires and the advance winds smoothly at every speed, with the slow speeds audibly longer",
+          "means": "Working. Slow speeds are where faults show first, so this is the result buyers pay for."
+        },
+        {
+          "see": "Fast speeds fire, slow speeds hang or stick",
+          "means": "Working but slow speeds off: a lower price bracket. Say exactly that in the listing."
+        },
+        {
+          "see": "Oil on the aperture blades, or blades that don't snap cleanly",
+          "means": "Needs a service. Describe it as found."
+        },
+        {
+          "see": "A shutter, dial or advance that won't move",
+          "means": "For parts or repair, as found. Desirable bodies and lenses still sell this way."
+        },
+        {
+          "see": "A meter needle or display that doesn't change between light and dark",
+          "means": "Dead meter. Meter repair is costly, so disclose it and price it in."
+        },
+        {
+          "see": "Crust or corrosion in the battery compartment",
+          "means": "Batteries were left in. Disclose it and price accordingly."
+        },
+        {
+          "see": "Crumbling or sticky foam light seals around the back",
+          "means": "Cheap and easy to replace. A small point to mention, not a reason to discount heavily."
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "title": "A collectible camera or lens in working order",
+      "shows": "a sought-after body variant or a fast or famous lens, clean glass, and a shutter that works at every speed.",
+      "do": "don't clean or adjust anything. Take the photos below and price it from **sold** listings for the same body variant and lens in working condition. Sell it with its case, caps, hood and accessories: the kit sells better than the parts."
+    },
+    {
+      "title": "A good camera or lens with a flaw",
+      "shows": "a desirable body or lens with slow speeds off, a dead meter, haze or light fungus.",
+      "do": "sell it as found with the flaw named exactly, priced from sold listings in the same condition. Pay for a service (CLA) only when serviced, working examples sell for more than the service costs."
+    },
+    {
+      "title": "For parts or repair",
+      "shows": "a seized shutter or advance, heavy fungus, or battery corrosion.",
+      "do": "list it \"for parts or repair\" with each fault stated. Desirable bodies and lenses trade this way every day; a common camera in this state brings little."
+    },
+    {
+      "title": "A common consumer camera",
+      "shows": "a compact or mass-market model with an ordinary lens.",
+      "do": "sell it as a user camera from sold listings, or in a lot with other cameras and accessories."
+    },
+    {
+      "title": "A copy with fake badges",
+      "shows": "a \"Leica\" with the warning signs from Check 1.",
+      "do": "sell it as a copy with replica badges, never as a Leica."
+    },
+    {
+      "title": "Can't tell yet",
+      "shows": "markings you can't read or results that don't fit a row above.",
+      "do": "take the photos below and get a second opinion before you price it."
+    }
+  ],
+  "photosToTake": [
+    "The top plate, showing the maker and model engravings.",
+    "The body serial number, close up and sharp.",
+    "The ring around the front of the lens, sharp enough to read.",
+    "The lens with a light shining through it.",
+    "The camera with the back open, and the battery compartment.",
+    "The case, caps, hood and any extra lenses or accessories together."
+  ],
+  "faqs": [
+    {
+      "q": "The camera doesn't work. Is it worth anything?",
+      "a": "Often, yes. Desirable bodies and lenses trade \"for parts or repair\" every day, because mechanical cameras can be serviced and scarce parts have value. A common consumer camera that doesn't work brings little. Sold listings in the same condition give the answer either way."
+    },
+    {
+      "q": "Should I get it serviced before selling?",
+      "a": "Only when it pays: a service (CLA: clean, lubricate, adjust) costs real money, and it pays on valuable mechanical cameras where serviced, working examples sell for more than the service costs. On mid-tier cameras it usually doesn't. Compare sold listings for both conditions first."
+    },
+    {
+      "q": "There's film still inside. What do I do?",
+      "a": "Don't open the back in daylight: the film may hold family photos worth more than the camera. A photo lab can take it out and develop it safely. Skip the open-back light test until it's out."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Popular Photography: How to inspect vintage cameras and lenses before buying",
+      "url": "https://www.popphoto.com/how-to-inspect-vintage-cameras-and-lenses-before-buying"
+    },
+    {
+      "title": "Lomography: How to tell if a film camera works",
+      "url": "https://www.lomography.com/school/fa-ame1kpeg"
+    },
+    {
+      "title": "Mike Eckman: How to spot a fake Leica (short version)",
+      "url": "https://mikeeckman.com/how-to-spot-a-fake-leica-tldr"
+    }
+  ],
+  "related": [
+    "where-to-sell-vintage-cameras-near-me",
+    "how-to-find-out-what-a-vintage-item-is-worth",
+    "is-my-old-stereo-equipment-worth-anything",
+    "how-to-identify-vintage-watches"
+  ]
+}

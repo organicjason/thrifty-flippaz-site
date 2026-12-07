@@ -1,0 +1,233 @@
+{
+  "type": "identification",
+  "slug": "how-to-identify-vintage-levis-the-tag-guide",
+  "title": "How to identify vintage Levi's: the tag guide",
+  "category": "Identification",
+  "order": 10,
+  "seoTitle": "How to Read a Vintage Levi's Tag: Red Tab, Patch, Care Label",
+  "seoDescription": "Date Levi's in five checks: red tab (Big E or small e), tags inside, seams and selvedge, hem, back patch. Then what your pair is and what to do.",
+  "answer": "Read the red tab first: LEVI'S in capitals (Big E) means before 1971, Levi's with a small e means 1971 or later. Then look inside: no care tag, a single felled inseam, a selvedge outseam and a single-stitch hem all point older. Three older signs that agree and no modern tag mean an old pair.",
+  "intro": "Two pairs of old Levi's can look the same on a hanger and be fifty years apart. The difference is on the pair itself: the red tab, the tags inside, the seams, the hem and the patch. For Lee, Wrangler and other brands, use [the vintage denim guide](/guides/how-to-identify-vintage-denim-beyond-levis-lee-wrangler-and-other-brands/).",
+  "itemWord": "pair",
+  "checks": [
+    {
+      "title": "Read the red tab on the back pocket",
+      "lead": "The small red tab on the right back pocket is the first thing to read, every time. Look at the lettering on both sides of it.",
+      "figures": [
+        {
+          "src": "/assets/guide-photos/how-to-identify-vintage-levis-the-tag-guide/r1-1B.webp",
+          "alt": "Levi's 501 back pocket with a red tab reading LEVI'S in capitals",
+          "caption": "A Big E red tab: LEVI'S in all capitals, the pre-1971 lettering.",
+          "width": 1200,
+          "height": 900,
+          "credit": {
+            "name": "Olgierd Rudak",
+            "url": "https://commons.wikimedia.org/wiki/File:Levi%27s_501_%27big_E%27_Red_Tab_(2025-12-30).jpg",
+            "license": "CC0",
+            "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+            "via": "Wikimedia Commons"
+          },
+          "tag": "Older"
+        },
+        {
+          "src": "/assets/guide-photos/how-to-identify-vintage-levis-the-tag-guide/r1-1C.webp",
+          "alt": "Levi's 501 back pocket with a red tab reading Levi's with a small e",
+          "caption": "A small e red tab: Levi's with a lowercase e, used from 1971 onward.",
+          "width": 1200,
+          "height": 900,
+          "credit": {
+            "name": "Olgierd Rudak",
+            "url": "https://commons.wikimedia.org/wiki/File:Levi%27s_501_%27small_e%27_Red_Tab_(2025-12-29).jpg",
+            "license": "CC0",
+            "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+            "via": "Wikimedia Commons"
+          },
+          "tag": "Later"
+        }
+      ],
+      "rows": [
+        {
+          "see": "LEVI'S in white capitals on one side of the tab only",
+          "means": "1936 to 1952 (Big E, single-sided)."
+        },
+        {
+          "see": "LEVI'S in white capitals on both sides",
+          "means": "1953 to 1970 (Big E). **Not on a pair with a modern care or size tag:** Levi's brought the Big E back on premium products in 2018, and its Levi's Vintage Clothing reissues always carry it, so check 2 decides."
+        },
+        {
+          "see": "Levi's with a lowercase e",
+          "means": "1971 or later."
+        },
+        {
+          "see": "Orange tab",
+          "means": "The fashion line Levi's launched in 1969 (bell bottoms, fresher cuts), collected in its own right."
+        },
+        {
+          "see": "Silver tab",
+          "means": "The 1980s–90s baggy fits, which have a younger market of their own."
+        },
+        {
+          "see": "No tab at all",
+          "means": "Proves nothing alone. Levi's made jeans without a tab from 1873 until September 1, 1936, but tabs also get cut off later."
+        }
+      ]
+    },
+    {
+      "title": "Turn the pair inside out and read the tags",
+      "lead": "The tags inside confirm or overrule the tab. A Big E is only an old pair when the tags agree.",
+      "rows": [
+        {
+          "see": "No care tag at all",
+          "means": "Points to before the early 1970s, when care tags arrived. A tag can be cut out, so it counts only when the other checks agree."
+        },
+        {
+          "see": "A printed care-instruction tag",
+          "means": "Early 1970s or later. With a Big E tab, it's a reissue."
+        },
+        {
+          "see": "A production tag sewn inside the waistband, some with a red batwing logo",
+          "means": "1970s or later."
+        },
+        {
+          "see": "Made in USA",
+          "means": "Points to before 2004, when Levi's closed its US factories. Narrows the date, doesn't pin it."
+        },
+        {
+          "see": "Lot number 501",
+          "means": "The button-fly straight leg, the most collected model. It's still made today, so it doesn't date the pair. 505 is the zip-fly straight leg, 517 the bootcut."
+        }
+      ],
+      "callout": {
+        "kind": "flag",
+        "text": "A Big E tab on a pair with a modern care tag, a modern size label or a recent production tag is a reissue, whatever the tab looks like."
+      }
+    },
+    {
+      "title": "Look at the inseam and turn up a cuff",
+      "lead": "How the legs were sewn is hard to fake by accident. Look down the inside of the leg, then fold up a cuff and look at the outside seam.",
+      "rows": [
+        {
+          "see": "One flat, folded (felled) seam down the inner leg",
+          "means": "Older: Levi's says almost all its jeans made before the mid-1980s have a single felled inseam."
+        },
+        {
+          "see": "A different inseam construction",
+          "means": "Mid-1980s or later."
+        },
+        {
+          "see": "Selvedge outseam: a finished woven edge with a red line",
+          "means": "A vintage 501. Levi's phased selvedge out in the 1980s."
+        },
+        {
+          "see": "No selvedge edge on the outseam",
+          "means": "1980s or later on a 501."
+        }
+      ]
+    },
+    {
+      "title": "Check the hem",
+      "lead": "Look at the stitching along the bottom of each leg, and check that the hem is the one the pair left the factory with.",
+      "rows": [
+        {
+          "see": "A single row of stitching",
+          "means": "Points to before 1983 on a 501."
+        },
+        {
+          "see": "Double or chain-stitched hem",
+          "means": "Later."
+        },
+        {
+          "see": "Leg hemmed shorter or tapered",
+          "means": "The original hem is gone, so skip this check. Collectors pay for original hems and unaltered legs."
+        }
+      ]
+    },
+    {
+      "title": "Look at the back patch and the top button",
+      "lead": "The patch above the right back pocket and the stamp on the back of the top button are cross-checks for what the tab and tags told you.",
+      "rows": [
+        {
+          "see": "Leather two-horse patch",
+          "means": "Older: Levi's used leather until 1954."
+        },
+        {
+          "see": "Paper or cardboard patch",
+          "means": "1954 or later."
+        },
+        {
+          "see": "Numbers or letters on the back of the top button",
+          "means": "The factory code. Collectors use it to confirm era and origin; it doesn't date the pair alone."
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "title": "A Big E pair, before 1971",
+      "shows": "a Big E tab, no care tag, a single felled inseam, a selvedge outseam, a single-stitch hem, maybe a leather patch. Three or more of these agree and nothing modern is inside.",
+      "do": "don't wash, hem or cut anything. Take the photos below and get it checked before you price it: Big E and 1960s selvedge 501s sit at the top of the market, and pre-1954 leather-patch pairs are rarer still."
+    },
+    {
+      "title": "1970s–80s vintage",
+      "shows": "a small e tab, a care tag, Made in USA, and maybe a single felled inseam, selvedge or a single-stitch hem.",
+      "do": "sell it as vintage. Price it from **sold** listings for the same model, era markers, size and wash, at the waist and inseam you measure flat. Disclose holes, blowouts and stains."
+    },
+    {
+      "title": "A later pair",
+      "shows": "a small e tab, care symbols, a different inseam, no selvedge, made outside the USA.",
+      "do": "price it as a used pair of that model from sold listings. Orange-tab and silver-tab pairs have their own buyers, so search those by tab colour."
+    },
+    {
+      "title": "A reissue",
+      "shows": "a Big E tab together with a modern care tag, size label or production tag.",
+      "do": "sell it as a Levi's reissue, never as vintage."
+    },
+    {
+      "title": "Can't tell yet",
+      "shows": "signs that point different ways, such as a Big E with a single-stitch hem but a care tag.",
+      "do": "take the photos below and get a second opinion before you sell."
+    }
+  ],
+  "photosToTake": [
+    "The red tab, both sides, close up and in focus.",
+    "The back patch.",
+    "Every tag inside, front and back.",
+    "The back of the top button.",
+    "The inseam and outseam with the pair inside out.",
+    "The hem, and a cuff turned up to show the outseam.",
+    "The waist and inseam measured flat with a tape."
+  ],
+  "faqs": [
+    {
+      "q": "My pair has a Big E tab but it's worn and faded. Is it still valuable?",
+      "a": "Yes, if the rest of the pair agrees it's old. Honest wear is part of the vintage market, and Big E pairs in wearable sizes sell in a wide range of conditions. Blowouts and heavy damage discount it; they don't erase it. Sold listings for Big E pairs in similar condition give the real answer."
+    },
+    {
+      "q": "The tag size and the actual size don't match. Which is right?",
+      "a": "The tape measure. Decades of washing shrink vintage denim, so listings go by the actual waist and inseam. Measure the waist flat and double it."
+    },
+    {
+      "q": "Do the same checks work on a Levi's jacket?",
+      "a": "Largely, yes: the red tab lettering, stitching, patch and label styles date trucker jackets the same way. [How to sell vintage jackets in Santa Cruz](/guides/how-to-sell-vintage-jackets-in-santa-cruz/) covers selling jackets of every brand."
+    },
+    {
+      "q": "Should I wash it before selling?",
+      "a": "No. Washing harshly or bleaching destroys the wash character buyers pay for and weakens old denim. Sell it as found, and don't cut off tags or hem it: the tab, patch and labels are the identification."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Levi Strauss & Co.: 3 ways to identify vintage Levi's jeans",
+      "url": "https://levistrauss.com/2015/08/17/3-ways-to-identify-vintage-levis-jeans"
+    },
+    {
+      "title": "Levi Strauss & Co.: 85 years of the Levi's Red Tab",
+      "url": "https://www.levistrauss.com/2021/09/01/85-years-of-the-levis-red-tab/"
+    }
+  ],
+  "related": [
+    "how-to-tell-if-you-have-vintage-levis",
+    "how-much-are-vintage-levis-worth",
+    "how-to-identify-vintage-denim-beyond-levis-lee-wrangler-and-other-brands"
+  ]
+}
