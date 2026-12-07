@@ -1,4 +1,7 @@
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
+import { getEbayItemId } from '../../lib/inventory';
+import { ebayRecord, listingRecord, marketplaceRecord, platforms, readMarketplaceRegistry, type EbayAuditItem, type ListingRecord } from '../../lib/platform-listings';
+import ledger from '../../data/platform-listings.json';
 import { availableProducts } from '../../lib/shop';
 import { isRestricted, RESTRICTED } from '../../lib/postQueue';
 import { SITE, conditionLine, lede, measurements } from '../../lib/social';
@@ -19,8 +22,17 @@ function plain(text: string) {
 }
 
 export async function GET() {
-  const feed = (await availableProducts()).flatMap((product) => {
+  const listed = readMarketplaceRegistry(readFileSync('data/marketplace/already-listed.txt', 'utf8'));
+  const auditPath = 'src/data/ebay-items.json';
+  const timePath = 'src/data/ebay-audit-time.txt';
+  const audit: Record<string, EbayAuditItem> = existsSync(auditPath) ? JSON.parse(readFileSync(auditPath, 'utf8')) : {};
+  const verifiedAt = existsSync(timePath) ? readFileSync(timePath, 'utf8').trim() || null : null;
+  const tracked = ledger.items as Record<string, Record<string, ListingRecord>>;
+  const items = (await availableProducts()).flatMap((product) => {
     const d = product.data;
+    const id = getEbayItemId(d);
+    const ebay = ebayRecord(id, id ? audit[id] : undefined, verifiedAt);
+    if (ebay.status !== 'posted') return [];
     if (isRestricted(product) || RESTRICTED.test([d.slug, d.keyMarks, d.image, product.body].join(' '))) return [];
     if (!Number.isFinite(d.price) || d.price < 0 ||
       /\b(?:out of stock|sold out|0\s+(?:available|in stock))\b/i.test(d.stockNote ?? '')) return [];
@@ -40,6 +52,13 @@ export async function GET() {
       conditionDetails.trim().toLowerCase().startsWith(condition.toLowerCase()) ? '' : condition,
       conditionDetails.trim(),
     ].map(plain).filter(Boolean);
+    const records: Record<string, ListingRecord> = Object.fromEntries(Object.keys(platforms).map((platform) =>
+      [platform, listingRecord('unknown', ['No confirmed repository record'])]));
+    Object.assign(records, tracked[d.slug], { ebay });
+    const marketplace = marketplaceRecord(d.slug, d.marketplaceUrl, listed);
+    if (marketplace && (!tracked[d.slug]?.facebook_marketplace || records.facebook_marketplace.status === 'unknown')) {
+      records.facebook_marketplace = marketplace;
+    }
     return [{
       slug: d.slug,
       sku: d.slug, // Same SKU as the shop's Product structured data.
@@ -49,10 +68,11 @@ export async function GET() {
       condition: plain(d.condition),
       description: [...new Set(description), pickup].join('\n\n'),
       images: [image.href],
+      platforms: records,
     }];
   }).sort((a, b) => b.price - a.price || a.slug.localeCompare(b.slug));
 
-  return new Response(JSON.stringify(feed, null, 2), {
+  return new Response(JSON.stringify({ version: 2, platforms, items }, null, 2), {
     headers: { 'Content-Type': 'application/json; charset=utf-8' },
   });
 }
