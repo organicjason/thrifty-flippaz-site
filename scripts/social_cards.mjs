@@ -1,7 +1,7 @@
 // Render content-post cards (weekend sales, sold prices, guides) to JPEG for the one post queue.
 // Run after `npm run build`: node scripts/social_cards.mjs [distDir]
-// Serves dist/ locally, screenshots each /post-card/<id>/ #card (1080x1350) to
-// dist/assets/tf/posts/<id>.jpg, then removes any post whose card failed from the queue
+// Serves dist/ locally and renders each card twice: a 1080x1350 feed card and a
+// separately composed 1080x1920 Story card. A failed render stops the deployment
 // (dist/feeds/ig-ids.json), so the poster never posts a missing image. Needs playwright + chromium.
 import { createServer } from 'node:http';
 import { readFileSync, existsSync, mkdirSync, statSync } from 'node:fs';
@@ -26,6 +26,7 @@ const base = `http://127.0.0.1:${server.address().port}`;
 const ids = JSON.parse(readFileSync(join(dist, 'feeds/ig-ids.json'), 'utf8'));
 const content = ids.filter((id) => existsSync(join(dist, 'post-card', id, 'index.html')));
 mkdirSync(join(dist, 'assets/tf/posts'), { recursive: true });
+mkdirSync(join(dist, 'assets/tf/stories'), { recursive: true });
 const browser = await chromium.launch(process.env.CHROMIUM_PATH
   ? { executablePath: process.env.CHROMIUM_PATH }
   : {});
@@ -37,7 +38,12 @@ for (const id of content) {
     await page.evaluate(() => document.fonts.ready);
     const ok = await page.evaluate(() => [...document.images].every((i) => i.complete && i.naturalWidth > 0));
     if (!ok) throw new Error('image did not load');
-    await page.locator('#card').screenshot({ path: join(dist, 'assets/tf/posts', `${id}.jpg`), type: 'jpeg', quality: 90 });
+    const card = page.locator('#card');
+    await card.screenshot({ path: join(dist, 'assets/tf/posts', `${id}.jpg`), type: 'jpeg', quality: 90 });
+    await card.evaluate((node) => node.classList.add('story'));
+    const size = await card.evaluate((node) => ({ width: node.offsetWidth, height: node.offsetHeight }));
+    if (size.width !== 1080 || size.height !== 1920) throw new Error(`bad story canvas ${size.width}x${size.height}`);
+    await card.screenshot({ path: join(dist, 'assets/tf/stories', `${id}.jpg`), type: 'jpeg', quality: 90 });
   } catch (e) { failed.push(id); console.log(`card failed: ${id}: ${e.message}`); }
 }
 await browser.close();
@@ -45,4 +51,4 @@ server.close();
 if (failed.length) {
   throw new Error(`Post-card rendering failed for ${failed.length}/${content.length}: ${failed.slice(0, 12).join(', ')}`);
 }
-console.log(`cards: ${content.length} rendered, 0 failed`);
+console.log(`cards: ${content.length} feed + story pairs rendered, 0 failed`);
