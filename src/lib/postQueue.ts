@@ -74,7 +74,9 @@ function salesPost(): QueueItem | null {
 function compsPost(p: Product): QueueItem | null {
   const d = p.data;
   const cs = compStats(d);
-  if (!cs || !d.image) return null;
+  // Comparison posts must strengthen the offer: at least two sales and our ask at or below their median.
+  // Otherwise the ordinary product spotlight stays in the queue without advertising an unfavorable gap.
+  if (!cs || !d.image || cs.n < 2 || d.price > cs.median) return null;
   const id = `sold-prices-${d.slug}`;
   const comps = [...(d.comps ?? [])].sort((a, b) => (a.date < b.date ? 1 : -1));
   const lines = comps.slice(0, 6).map((c) => {
@@ -153,17 +155,20 @@ try { EBAY = JSON.parse(readFileSync('src/data/ebay-items.json', 'utf8')); } cat
 export function itemPost(p: Product): QueueItem {
   const d = p.data;
   const ebay_id = (d.ebayUrl || '').match(/itm\/(\d+)/)?.[1] ?? null;
-  const imgs = ((ebay_id && EBAY[ebay_id]?.images) || []).filter(Boolean).slice(0, 10);
+  const imgs = ((ebay_id && EBAY[ebay_id]?.images) || []).filter(Boolean).slice(0, 7);
+  const cover = card(d.slug);
+  const photos = imgs.length ? imgs : [SITE + d.image];
   return {
     id: d.slug, kind: 'item',
-    image_url: SITE + d.image,
+    image_url: cover,
     card_url: `${SITE}/card/${d.slug}/`,
     caption: caption(p),
     alt_text: altText(p),
     price: d.price,
     category: d.category,
     ebay_id,
-    images: imgs.length >= 2 ? imgs : [SITE + d.image],
+    // A subtle branded cover gives the grid continuity; the real item photos remain the carousel.
+    images: [cover, ...photos].slice(0, 8),
     reel: {
       title: d.title.split(' — ')[0],
       detail: d.title.split(' — ').slice(1).join(' — ') || null,
