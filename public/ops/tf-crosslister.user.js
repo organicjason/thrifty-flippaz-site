@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Thrifty Flippaz Local Crosslister
 // @namespace    https://thriftyflippaz.com/
-// @version      2.0.0
+// @version      2.0.1
 // @match        https://*.craigslist.org/*
 // @match        https://facebook.com/*
 // @match        https://*.facebook.com/*
@@ -24,8 +24,10 @@
   const site = 'https://thriftyflippaz.com';
   const adapters = {
     facebook_marketplace: {
-      domain: /(^|\.)facebook\.com$/, active: /^\/marketplace(?:\/|$)/,
-      form: /^\/marketplace\/create(?:\/|$)/, dailyLimit: 8, gap: 180000,
+      domain: /(^|\.)facebook\.com$/,
+      // Stay off Facebook's listing-type chooser; mount only after a type is selected.
+      active: /^\/marketplace(?:\/(?!create\/?$).*)?$/,
+      form: /^\/marketplace\/create\/item\/?$/, dailyLimit: 8, gap: 180000,
       title: 'input[name="title"]', labels: ['title'], condition: true,
       listing: /^\/marketplace\/item\/(\d+)\/?$/,
     },
