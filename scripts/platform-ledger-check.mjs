@@ -56,6 +56,8 @@ h1{font-size:24px}label{display:grid;gap:4px;margin-bottom:12px}input,textarea,s
 <label>Condition<select name="condition"><option>Choose</option><option>Used - Good</option></select></label>
 <label>Description<textarea name="description"></textarea></label><button type="submit">Publish</button></form>`;
 const feed = 'https://thriftyflippaz.com/ops/local-feed.json';
+const craigslistHome = 'https://www.craigslist.org/area/sfbay';
+const craigslistChooser = 'https://post.craigslist.org/c/sfo';
 const shared = new Map();
 const require = createRequire(import.meta.url);
 const { chromium } = require('playwright');
@@ -76,6 +78,8 @@ try {
   await page.route('**/*', (route) => {
     const url = route.request().url();
     if (url === feed) return route.fulfill({ json: source, headers: { 'Access-Control-Allow-Origin': '*' } });
+    if (url === craigslistHome) return route.fulfill({ contentType: 'text/html', body: `<a href="${craigslistChooser}">post an ad</a>` });
+    if (url === craigslistChooser) return route.fulfill({ contentType: 'text/html', body: '<h1>Choose nearest area</h1>' });
     if (Object.values(targets).includes(url) || url === 'https://sfbay.craigslist.org/scz/for/d/test/123.html') {
       return route.fulfill({ contentType: 'text/html', body: fixture });
     }
@@ -83,7 +87,7 @@ try {
   });
   const open = async (target) => {
     await page.goto(targets[target] || target);
-    await page.evaluate(() => document.querySelector('form').addEventListener('submit', (event) => {
+    await page.evaluate(() => document.querySelector('form')?.addEventListener('submit', (event) => {
       event.preventDefault();
       window.didSubmit = true;
     }));
@@ -104,6 +108,17 @@ try {
     assert.match(dialog.message(), expected);
     await dialog.accept();
   });
+
+  await open(craigslistHome);
+  const start = page.getByRole('link', { name: 'Start a Craigslist post' });
+  await start.waitFor();
+  assert.equal(await start.getAttribute('href'), craigslistChooser);
+  assert.equal(await page.getByRole('button', { name: 'Fill Listing' }).isDisabled(), true);
+  await start.click();
+  await page.waitForURL(craigslistChooser);
+  await open(craigslistChooser);
+  await page.getByText(/Choose the area and category in Craigslist/).waitFor();
+  assert.equal(await page.getByRole('button', { name: 'Fill Listing' }).isDisabled(), true);
 
   for (const [key, expected] of Object.entries({
     facebook_marketplace: ['a'], craigslist: ['a', 'b'], offerup: ['a', 'b', 'c'], nextdoor: ['a', 'b', 'c'],

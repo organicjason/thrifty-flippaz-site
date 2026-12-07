@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Thrifty Flippaz Local Crosslister
 // @namespace    https://thriftyflippaz.com/
-// @version      2.1.1
+// @version      2.1.2
 // @match        https://*.craigslist.org/*
 // @match        https://facebook.com/*
 // @match        https://*.facebook.com/*
@@ -196,9 +196,22 @@
     values.forEach(([key, value]) => stored.set(key, value));
   }
 
+  function craigslistPostingRoute() {
+    return location.hostname === 'post.craigslist.org' || /^\/posting(?:\/|$)/.test(location.pathname);
+  }
+
+  function craigslistStartLink() {
+    if (!adapter.stagedPhotos || craigslistPostingRoute()) return null;
+    return [...document.querySelectorAll('a[href]')].find((link) => {
+      const url = new URL(link.href);
+      return url.origin === 'https://post.craigslist.org' && /^\/c\/[a-z0-9]+\/?$/i.test(url.pathname);
+    })?.href || null;
+  }
+
   function canFill() {
-    return adapter.form?.test(location.pathname) &&
-      (!adapter.stagedPhotos || location.hostname === 'post.craigslist.org' || /\/posting(?:\/|$)/.test(location.pathname));
+    if (!adapter.form?.test(location.pathname)) return false;
+    if (!adapter.stagedPhotos) return true;
+    return craigslistPostingRoute() && Boolean(field(adapter.labels, adapter.title) || photoInput());
   }
 
   const host = document.createElement('div');
@@ -214,6 +227,7 @@
         max-height:65vh; overflow:auto }
       header,.row,footer { display:flex; gap:8px; align-items:center; margin-bottom:5px }
       header { justify-content:space-between }
+      #craigslist-start { color:#FFC72C; font-weight:700; display:inline-flex; align-items:center; min-height:44px }
       strong,summary { color:#FFC72C }
       select,button { min-height:44px; border:0; border-radius:8px; padding:5px 8px;
         font:600 16px system-ui,sans-serif; color:#0B3D24 }
@@ -245,6 +259,7 @@
         <button id="pick" type="button" aria-haspopup="listbox" aria-expanded="false" disabled>Loading inventory…</button>
         <button id="fill" type="button" disabled>Fill Listing</button></div>
       <div id="picker" role="listbox" aria-label="Choose inventory item" hidden></div>
+      <p id="craigslist-step" hidden><a id="craigslist-start" hidden>Start a Craigslist post</a><span id="craigslist-guide"></span></p>
       <p id="context"></p><p id="pace" hidden></p><p id="status" role="status" aria-live="polite"></p>
       <footer>
         <button id="mark" type="button" hidden>Mark as posted</button>
@@ -293,6 +308,15 @@
     const posted = record?.status === 'posted';
     select.disabled = view.disabled = busy || !ready;
     pick.disabled = busy || !ready || select.options.length <= 1;
+    if (adapter.stagedPhotos) {
+      const start = craigslistStartLink();
+      const step = craigslistPostingRoute() && !canFill();
+      const link = $('#craigslist-start');
+      link.hidden = !start;
+      if (start) link.href = start;
+      $('#craigslist-step').hidden = !start && !step;
+      $('#craigslist-guide').textContent = step ? 'Choose the area and category in Craigslist. Fill Listing becomes available on the details page.' : '';
+    }
     fill.hidden = !adapter.form;
     fill.disabled = busy || !ready || !item || posted || !canFill();
     mark.hidden = !item || posted;
@@ -561,15 +585,16 @@
 
   let mounted = false;
   function updateRoute() {
-    if (lastPath === location.pathname) return;
+    if (lastPath === location.pathname && !adapter.stagedPhotos) return;
     lastPath = location.pathname;
     const active = adapter.active.test(lastPath) && (!adapter.stagedPhotos ||
-      location.hostname === 'post.craigslist.org' || /\/posting(?:\/|$)|\/\d+\.html$/.test(lastPath));
+      craigslistPostingRoute() || /^\/(?:area\/[^/]+\/?)?$/.test(lastPath) ||
+      adapter.listing.test(lastPath));
     if (!active) {
       host.remove();
       return;
     }
-    document.body.append(host);
+    if (!host.isConnected) document.body.append(host);
     if (!mounted) {
       mounted = true;
       mount();
