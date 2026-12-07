@@ -20,8 +20,17 @@ interface Props {
 }
 
 const { guide } = Astro.props;
-const rendered = renderGuideBody(guide.body);
-const { faq, sections } = rendered;
+const rendered = renderGuideBody(guide.body ?? '', guide.data.title);
+const { faq, sections, tail } = rendered;
+// Related guides as cards (title + read time), like the best guide sites' "Related guides" grid.
+const allGuides = await getCollection('guides');
+const minsOf = (g: CollectionEntry<'guides'>) => Math.max(1, Math.round((g.body ?? '').split(/\s+/).filter(Boolean).length / 220));
+const relatedCards = rendered.related
+  .map((r) => {
+    const g = allGuides.find((x) => r.href.replace(/\/$/, '').endsWith('/' + x.data.slug));
+    return g ? { href: `/guides/${g.data.slug}/`, title: g.data.title, category: g.data.category, mins: minsOf(g) } : null;
+  })
+  .filter(Boolean) as { href: string; title: string; category: string; mins: number }[];
 // The "In short" box already shows the snippet; drop the body's repeat of it.
 const main = rendered.main.replace(/<blockquote>\s*<p>\s*<strong>The short answer:?<\/strong>[\s\S]*?<\/blockquote>/i, '');
 // Search-result description: the snippet, cut at a sentence end near 160 characters.
@@ -86,7 +95,10 @@ const ld = {
   <div class="wrap-narrow">
     <p><a href="/guides">← All Guides</a> · {guide.data.category}</p>
     <h1>{guide.data.title}</h1>
-    <p class="meta">By Thrifty Flippaz, vintage and antique buyers in Santa Cruz, CA · {readMin} min read</p>
+    <div class="tf-byline">
+      <span class="tf-byline__badge" aria-hidden="true">TF</span>
+      <span class="tf-byline__text"><strong>Thrifty Flippaz</strong><span>Vintage and antique buyers, Santa Cruz, CA · {readMin} min read</span></span>
+    </div>
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
 
     <div class="snippet-box">
@@ -117,6 +129,23 @@ const ld = {
       <section id="faq">
         <h2>FAQ</h2>
         <div set:html={faq} />
+      </section>
+    ) : null}
+
+    {tail ? <div class="guide-body guide-tail" set:html={tail} /> : null}
+
+    {relatedCards.length > 0 ? (
+      <section class="tf-related" aria-label="Related guides">
+        <h2>Related guides</h2>
+        <div class="tf-related__grid">
+          {relatedCards.map((c) => (
+            <a class="tf-related__card" href={c.href}>
+              <span class="tf-eyebrow">{c.category}</span>
+              <strong>{c.title}</strong>
+              <span class="tf-related__meta">{c.mins} min read →</span>
+            </a>
+          ))}
+        </div>
       </section>
     ) : null}
 

@@ -64,6 +64,10 @@ Model: https://luxedetect.com/blog/authenticate-oakley-sunglasses-guide. Ours: `
 7. **FAQ** under `## Questions … next` (renders as accordions), **Sources** with the URLs actually opened, Related links.
 8. No filler: no in-body contact blocks (the template adds the offer), no "awaiting filing", no empty Vault blocks, no unverified facts.
 
+**Page layout copied from the model guide (Jay 2026-12-07: "emulate the best guides… copy them then design the same way").** The template now renders, automatically: a byline block, "In this guide" contents, a "Checked every point and still not sure?" box right before the verdict/checklist section, the FAQ as accordions, then Sources, then Related cards (built from the `Related:` line), then the offer. What the writer adds:
+- **Photo pairs** in every check that has them, side by side like the model's genuine/counterfeit pairs: `<div class="tf-pair">` with two `tf-idfig` figures (no blank line between), each caption starting `<span class="tf-pair__tag">Older</span><br>` / `<span class="tf-pair__tag tf-pair__tag--later">Later</span><br>` (or Real / Fake). Example: the red-tab pair in the Levi's tag guide.
+- **Short prose before each table** (what to look at and why), then the table.
+
 **Clarity rules (Jay 2026-12-07: "in the end they still are confusing… it jumps to some situation and it's unclear what we are suggesting"). These override anything above when they conflict:**
 
 - **One path, reader holding the item.** Numbered checks in the order you'd do them ("Check 1: …"), each a "What you see → What it means" table. No source-name chatter in the body ("Heddels notes…"): facts in the tables, sources in the list.

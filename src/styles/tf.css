@@ -560,3 +560,26 @@ main > .wrap a:not([class]), main > .wrap-narrow a:not([class]) { color: var(--t
 .guide-body .tf-idfig__credit a { color: inherit; }
 .guide-body .tf-idfig--wrong { border-bottom-color: var(--tf-rust, #C85A32); }
 .guide-body .tf-idfig--wrong b { color: var(--tf-rust, #C85A32); }
+
+/* Guide page pieces copied from the best ID guides (Jay 2026-12-07: "emulate the best guides"). */
+.tf-byline { display: flex; align-items: center; gap: 13px; margin: 13px 0 21px; }
+.tf-byline__badge { flex: none; width: 44px; height: 44px; border-radius: 50%; background: var(--tf-green); color: var(--tf-gold); display: grid; place-items: center; font-weight: 800; font-size: 15px; letter-spacing: .04em; }
+.tf-byline__text { display: flex; flex-direction: column; line-height: 1.35; color: var(--tf-green); }
+.tf-byline__text span { font-size: 14px; color: #5b5b5b; }
+.guide-body .tf-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; margin: 21px 0 34px; max-width: 610px; }
+.guide-body .tf-pair .tf-idfig { margin: 0; }
+.guide-body .tf-pair .tf-idfig img { aspect-ratio: 1 / 1; object-fit: cover; max-height: none; }
+.guide-body .tf-pair figcaption { font-size: 14px; padding: 8px 13px 13px; }
+.tf-pair__tag { display: inline-block; margin-bottom: 5px; padding: 2px 8px; border-radius: 5px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; background: var(--tf-green); color: var(--tf-cream); }
+.tf-pair__tag--later { background: var(--tf-rust); }
+.guide-body .tf-midcta { margin: 34px 0; padding: 21px 26px; border: 2px solid var(--tf-green); border-radius: 13px; background: var(--tf-cream); }
+.guide-body .tf-midcta p { margin: 0 0 13px; color: var(--tf-green); }
+.guide-body .tf-midcta .tf-midcta__h { font-weight: 800; font-size: 19px; margin-bottom: 5px; }
+.guide-tail { margin-top: 34px; font-size: 15px; }
+.guide-tail ul { padding-left: 21px; }
+.tf-related { margin: 55px 0 0; }
+.tf-related__grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(233px, 1fr)); gap: 13px; }
+.tf-related__card { display: flex; flex-direction: column; gap: 5px; padding: 16px 21px; background: var(--tf-paper); border-radius: 13px; border-bottom: 5px solid var(--tf-gold); color: var(--tf-green); text-decoration: none; }
+.tf-related__card strong { line-height: 1.3; }
+.tf-related__card:hover strong { text-decoration: underline; }
+.tf-related__meta { font-size: 13px; color: #5b5b5b; }
