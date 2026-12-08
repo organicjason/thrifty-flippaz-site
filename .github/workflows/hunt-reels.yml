@@ -34,11 +34,25 @@ jobs:
       GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/pip
+            ~/.cache/tf-wheels
+            ~/.cache/huggingface
+            ~/.u2net
+          key: video-tools-${{ hashFiles('scripts/video_tools/setup.sh') }}
       - name: Tools
         run: |
-          sudo apt-get update -qq >/dev/null && sudo apt-get install -y -qq --no-install-recommends ffmpeg >/dev/null
-          pip install -q pillow pillow-heif fonttools brotli gdown numpy
           echo "$SLUG" | grep -Eq '^[a-z0-9][a-z0-9-]{2,40}$' || { echo "::error::slug must be lowercase letters, digits and dashes"; exit 1; }
+          HEAVY=""
+          if [ "${{ inputs.stage }}" = render ]; then
+            git fetch -q --depth=1 origin hunt-data 2>/dev/null && git show "FETCH_HEAD:hunts/$SLUG/plan.json" 2>/dev/null | grep -qE '"(cutout|spotlight)"' && HEAVY="--heavy"
+          fi
+          bash scripts/video_tools/setup.sh $HEAVY
       - name: Data branch (hunt-data)
         run: |
           git config user.name "tf-hunt-bot"; git config user.email "tf-hunt-bot@users.noreply.github.com"
@@ -51,9 +65,13 @@ jobs:
         if: inputs.stage == 'prepare'
         run: |
           [ -n "$FOLDER" ] || { echo "::error::prepare needs the Drive folder link"; exit 1; }
-          python3 scripts/hunt_reels/prepare.py --folder "$FOLDER" --slug "$SLUG" --out work
+          python3 -c "import gdown,sys; sys.exit(0 if gdown.download_folder(url='$FOLDER', output='work/raw', quiet=True) else 1)"
+          python3 scripts/video_tools/clean.py --src work/raw --out work/clean
+          python3 scripts/hunt_reels/prepare.py --local work/clean --slug "$SLUG" --out work
+          python3 scripts/video_tools/analyze.py --src work/clean --out work/analysis.json
+          python3 -c "import json;m=json.load(open('work/manifest.json'));m['folder']='$FOLDER';json.dump(m,open('work/manifest.json','w'),indent=1)"
           mkdir -p "data/hunts/$SLUG" && rm -rf "data/hunts/$SLUG/sheets"
-          cp -r work/sheets work/manifest.json "data/hunts/$SLUG/"
+          cp -r work/sheets work/manifest.json work/analysis.json "data/hunts/$SLUG/"
           cd data && git add -A && git commit -qm "hunt $SLUG: sheets + manifest" && git push -q origin hunt-data
           {
             echo "### Hunt $SLUG prepared"
@@ -65,9 +83,24 @@ jobs:
         run: |
           P="data/hunts/$SLUG"
           [ -f "$P/plan.json" ] || { echo "::error::no plan yet: $P/plan.json"; exit 1; }
-          F="${FOLDER:-$(python3 -c "import json;print(json.load(open('$P/manifest.json'))['folder'] or '')")}"
-          python3 -c "import gdown,sys; sys.exit(0 if gdown.download_folder(url='$F', output='raw', quiet=True, remaining_ok=True) else 1)"
-          python3 scripts/hunt_reels/render.py --plan "$P/plan.json" --src raw --out out
+          if python3 -c "import json,sys;sys.exit(0 if json.load(open('$P/manifest.json')).get('drive_files') else 1)"; then
+            python3 scripts/hunt_reels/fetch.py --manifest "$P/manifest.json" --out raw
+          else
+            F="${FOLDER:-$(python3 -c "import json;print(json.load(open('$P/manifest.json'))['folder'] or '')")}"
+            python3 -c "import gdown,sys; sys.exit(0 if gdown.download_folder(url='$F', output='raw', quiet=True) else 1)"
+          fi
+          python3 scripts/video_tools/clean.py --src raw --out clean
+          A=""; [ -f "$P/analysis.json" ] && A="--analysis $P/analysis.json"
+          M=""; if grep -qE '"(cutout|spotlight)"' "$P/plan.json"; then python3 scripts/video_tools/masks.py --plan "$P/plan.json" --src clean --out masks $A && M="--masks masks"; fi
+          python3 scripts/hunt_reels/render.py --plan "$P/plan.json" --src clean --out out $A $M
+      - name: QA (a failed check stops publishing)
+        if: inputs.stage == 'render'
+        run: |
+          set -o pipefail
+          python3 scripts/video_tools/qa.py out/*.mp4 --plan "data/hunts/$SLUG/plan.json" --json qa.json | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: List
+        if: inputs.stage == 'render'
+        run: |
           ls -la out
       - name: Publish (tf-media preview + release)
         if: inputs.stage == 'render'
