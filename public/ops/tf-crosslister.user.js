@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Thrifty Flippaz Local Crosslister
 // @namespace    https://thriftyflippaz.com/
-// @version      3.0.0
+// @version      3.1.1
 // @description  Marketplace only: fills the Item for sale form from the shop and keeps a list of what is already on Marketplace.
 // @match        https://facebook.com/*
 // @match        https://*.facebook.com/*
@@ -20,6 +20,9 @@
 // @noframes
 // ==/UserScript==
 
+// 3.1.1 (Dec 7): follows Marketplace parent → subcategory pickers and verifies each level.
+// 3.1.0 (Dec 7): also picks the Marketplace category when the shop category makes it clear.
+// Unclear ones (stickers, clothes with no men's/women's in the title) are left for Jay.
 // 3.0.0 (Dec 7): back to the 1.0.0 Marketplace fill that worked on Jay's iPhone, plus one thing:
 // a "posted on Marketplace" list so the picker only shows what still needs listing.
 // Craigslist, OfferUp and Nextdoor are switched off until Marketplace is solid.
@@ -112,6 +115,100 @@
       await wait(50);
     }
     return false;
+  }
+
+  // Shop category -> ordered Marketplace path. Each level may have UI-label aliases.
+  function categoryPath(item) {
+    if (item.category === 'antiques') return [
+      ['Antiques & Collectibles'],
+      ['Antiques'],
+    ];
+    if (item.category === 'coins') return [
+      ['Antiques & Collectibles'],
+      ['Coins & Paper Money', 'Coins'],
+    ];
+    if (item.category === 'clothes') {
+      const title = normalize(item.title || '');
+      const women = /\bwom[ae]n'?s?\b|\bladies\b/.test(title);
+      const men = /\bmen'?s?\b/.test(title.replace(/\bwom[ae]n'?s?\b/g, ''));
+      if (women && !men) return [
+        ['Clothing, Shoes & Accessories', 'Apparel'],
+        ["Women's Clothing & Shoes", "Women's Clothing"],
+      ];
+      if (men && !women) return [
+        ['Clothing, Shoes & Accessories', 'Apparel'],
+        ["Men's Clothing & Shoes", "Men's Clothing"],
+      ];
+    }
+    return [];
+  }
+
+  const categoryText = (value) => normalize(value || '').replace(/\s*&\s*|\s+and\s+/g, ' and ').replace(/[’]/g, "'");
+
+  const categoryOptions = () => [...document.querySelectorAll(
+    '[role=option], [role=menuitem], [role=menuitemradio], [role=radio], [role=listbox] [role=button], [role=dialog] [role=button], [role=dialog] [tabindex]'
+  )].filter(visible);
+
+  const matchingCategory = (aliases) => {
+    const wanted = aliases.map(categoryText);
+    return categoryOptions().find((node) => wanted.includes(categoryText(node.textContent)));
+  };
+
+  async function waitForCategory(aliases, attempts = 40) {
+    for (let attempt = 0; attempt < attempts; attempt++) {
+      const option = matchingCategory(aliases);
+      if (option) return option;
+      await wait(75);
+    }
+    return null;
+  }
+
+  async function setCategory(item, scope) {
+    const path = categoryPath(item);
+    if (!path.length) return false;
+    const control = field(['category'], 'select[name="category"], input[name="category"]', scope);
+    if (control instanceof HTMLSelectElement) {
+      const aliases = path.flat().map(categoryText);
+      const option = [...control.options].find((node) => aliases.includes(categoryText(node.text)));
+      return Boolean(option && setValue(control, option.value));
+    }
+    const trigger = control || [...scope.querySelectorAll('[role=combobox], [aria-haspopup], [role=button], button, label')]
+      .find((node) => visible(node) && [node.getAttribute('aria-label'), node.textContent]
+        .some((label) => label && /^category(?:\s|$)/i.test(label.trim())));
+    if (!trigger) return false;
+    trigger.click();
+    trigger.focus?.();
+
+    // Some Facebook versions expose the final label immediately. Prefer that safe shortcut.
+    const direct = await waitForCategory(path.at(-1), 6);
+    if (direct) {
+      direct.click();
+      await wait(300);
+      return true;
+    }
+
+    for (let level = 0; level < path.length; level++) {
+      let option = await waitForCategory(path[level], level === 0 ? 18 : 40);
+      if (!option && level === 0) {
+        const search = document.activeElement?.matches?.('input:not([type=hidden],[type=file])') ? document.activeElement
+          : [...document.querySelectorAll('[role=dialog] input[type=search], [role=dialog] input[type=text], input[role=combobox]')].find(visible);
+        if (search) {
+          setValue(search, path[level][0]);
+          option = await waitForCategory(path[level], 20);
+        }
+      }
+      if (!option) {
+        document.activeElement?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+        return false;
+      }
+      option.click();
+      await wait(300);
+      if (level < path.length - 1 && !await waitForCategory(path[level + 1], 40)) {
+        document.activeElement?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+        return false;
+      }
+    }
+    return true;
   }
 
   const allowedHost = (url) => {
@@ -348,6 +445,7 @@
       if (!setValue(price, String(item.price))) missing.push('price');
       if (!setValue(description, item.description)) missing.push('description');
       if (!await setCondition(item, scope)) missing.push('condition');
+      if (!await setCategory(item, scope)) missing.push('category');
       filledThisPage.add(item.slug);
       const review = missing.length ? `Fill by hand: ${missing.join(', ')}. ` : 'Text filled. ';
 
@@ -356,7 +454,7 @@
       const attached = await attach(photoInput(scope) || photoInput(), savedFiles);
       save.hidden = attached;
       status.textContent = review + (attached
-        ? 'Photos added. Check category and photos, publish, then tap On Marketplace ✓.'
+        ? 'Photos added. Check category and photos, then publish. Tap On Marketplace ✓ after.'
         : 'Add photos: tap Save Photos, then pick them in the form. Publish, then tap On Marketplace ✓.');
     } catch (error) {
       status.textContent = `Fill stopped: ${error?.message || 'unknown error'}. Check the form before retrying.`;
