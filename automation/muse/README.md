@@ -48,7 +48,7 @@ for f in automation/muse/mp_fb.sh automation/muse/mp_live.sh automation/muse/mp_
 done
 chmod +x *.sh
 ```
-Hooks: `hooks.add` both `~/tf/mp_poster_hook.sh` and `~/tf/mp_questions_hook.sh` at 300 s. Then `hooks.dry_run` each, and `hooks.enable` only after Jay's green-light. Hook settings (environment): `MP_POSTER_WATCH=1` for the first days, then 0. `MP_REPLY_SEND=0` until the first watched reply, then 1. `SELF_NAMES="Jay Sunshine"` (the sender name Jay's messages show in the CLI).
+Hooks: `hooks.add` both `~/tf/mp_poster_hook.sh` and `~/tf/mp_questions_hook.sh` at 300 s, with the poster hook's timeout at 600 s (a create with several photos can take minutes; at 120 s the run was killed mid-post, Dec 8). Then `hooks.dry_run` each, and `hooks.enable` only after Jay's green-light. Hook settings (environment): `MP_POSTER_WATCH=1` for the first days, then 0. `MP_REPLY_SEND=0` until the first watched reply, then 1. `SELF_NAMES="Jay Sunshine"` (the sender name Jay's messages show in the CLI).
 
 ## Check before enabling: `mp_fb.sh`
 
