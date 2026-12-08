@@ -667,8 +667,6 @@ details.accordion .accordion-body p:last-child {
 .home-opening .photo-panel .btn-light { background: var(--tf-gold); color: var(--tf-green); }
 .home-opening .photo-panel .btn-light:hover { background: var(--tf-cream); }
 .home-opening .photo-panel { min-height: clamp(340px, 42vw, 520px); }
-.local-sales .photo-panel { min-height: 135px; }
-.local-sales .photo-panel-copy { padding-block: 22px; }
 @media (max-width: 560px) {
   .photo-panel {
     background-image: linear-gradient(0deg, var(--tf-green), rgb(7 54 32 / 90%) 27%, rgb(7 54 32 / 16%) 70%, transparent), var(--photo);
@@ -1101,6 +1099,48 @@ main > .wrap a:not([class]), main > .wrap-narrow a:not([class]) { color: var(--t
 .cal-dot { background: var(--tf-rust) !important; }
 .cal-fresh, .cal-note { font-family: var(--font-mono); font-size: 12px !important; letter-spacing: .04em; color: var(--tf-brown) !important; }
 .local-sales, .cal-blank { color: var(--tf-ink); }
+.route-builder { background: var(--tf-paper); border-radius: 13px; border-bottom: 5px solid var(--tf-gold); padding: 21px; margin: 34px 0; }
+.route-builder h2 { margin: 0 0 8px; }
+.route-summary { color: var(--tf-green); font-family: var(--font-mono); }
+.route-stops { display: grid; gap: 8px; padding-left: 21px; margin: 13px 0 21px; }
+.route-stops:empty { display: none; }
+.route-stops li { padding: 8px 0; border-bottom: 1px solid rgba(11,61,36,.14); display: flex; align-items: center; justify-content: space-between; gap: 13px; }
+.route-order { display: inline-flex; gap: 5px; flex: 0 0 auto; }
+.route-order button { width: 34px; height: 34px; border: 2px solid var(--tf-green); border-radius: 999px; background: transparent; color: var(--tf-green); font-weight: 800; cursor: pointer; }
+.route-order button:disabled { opacity: .3; cursor: default; }
+.route-help { margin: 13px 0 0; color: var(--tf-brown); font-size: 13px; }
+.route-sendoff { margin: 21px 0 0; padding: 21px; background: var(--tf-green); color: var(--tf-cream); border-radius: 13px; border-bottom: 5px solid var(--tf-gold); }
+.route-sendoff p, main > .wrap .route-sendoff p { margin: 0 0 8px; color: rgba(255,246,224,.86); }
+.route-sendoff p:last-child { margin-bottom: 0; }
+.route-sendoff a, main > .wrap .route-sendoff a:not([class]) { color: var(--tf-gold); font-weight: 700; text-decoration-color: currentColor; }
+.route-sendoff .route-sendoff__h, main > .wrap .route-sendoff .route-sendoff__h { font-size: 24px; line-height: 1.2; font-weight: 800; letter-spacing: -0.02em; color: var(--tf-gold); }
+main > .wrap .route-sendoff .route-sendoff__small { font-size: 14px; }
+.cal-filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 13px; margin: 21px 0; }
+.cal-filter-row .cal-filters { flex: 1 1 460px; }
+.cal-zone-label { font-family: var(--font-mono); font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
+.cal-zone { min-height: 42px; padding: 8px 34px 8px 13px; border: 2px solid var(--tf-green); border-radius: 999px; background: var(--tf-cream); color: var(--tf-green); font: 700 14px var(--font-ui); }
+.cal-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 21px; }
+.cal-card { margin: 0 !important; display: flex; flex-direction: column; }
+.cal-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 13px; }
+.cal-card-head h3 { margin-top: 0; }
+.cal-tag { flex: 0 0 auto; }
+.cal-tag-source { background: rgba(255,199,44,.28); color: var(--tf-brown) !important; padding: 3px 8px; border-radius: 3px; }
+.eyebrow { margin: 0 0 5px; font-family: var(--font-mono); font-size: 11px !important; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--tf-rust) !important; }
+.cal-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+.cal-tags span { padding: 3px 8px; border-radius: 999px; background: rgba(11,61,36,.08); color: var(--tf-green); font: 700 11px var(--font-mono); }
+.cal-sources { margin-top: auto; }
+.cal-card-actions { border-top: 1px solid rgba(11,61,36,.14); padding-top: 13px; display: flex; align-items: center; justify-content: space-between; gap: 13px; }
+.route-check { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; color: var(--tf-green); cursor: pointer; }
+.route-check input { width: 21px; height: 21px; accent-color: var(--tf-green); }
+.route-check.is-disabled { color: var(--tf-brown); cursor: default; opacity: .75; }
+.cal-directions { font-weight: 800; white-space: nowrap; }
+.sale-submit { display: grid; gap: 21px; margin: 34px 0 55px; }
+.sale-submit label { display: grid; gap: 8px; color: var(--tf-green); font-weight: 800; }
+.sale-submit :is(input, textarea, select) { box-sizing: border-box; width: 100%; padding: 13px; border: 2px solid var(--tf-green); border-radius: 8px; background: #fff; color: var(--tf-green); font: inherit; }
+.sale-submit textarea { min-height: 100px; resize: vertical; }
+.sale-submit .sale-consent { display: flex; grid-template-columns: none; align-items: flex-start; gap: 10px; }
+.sale-submit .sale-consent input { width: 21px; height: 21px; flex: 0 0 auto; accent-color: var(--tf-green); }
+.sale-submit .btn { justify-self: start; }
 
 /* green call-out blocks */
 .offer-box, .snippet-box, .sell-close { background: var(--tf-green) !important; color: var(--tf-cream) !important; border: 0 !important; border-radius: 13px !important; border-bottom: 5px solid var(--tf-gold) !important; padding: 34px !important; text-align: left !important; margin: 55px 0 !important; }
@@ -1131,6 +1171,11 @@ main > .wrap a:not([class]), main > .wrap-narrow a:not([class]) { color: var(--t
   .photo-panel p { font-size: 15px !important; }
   .offer-actions .btn { flex: 1 1 100%; }
   .offer-box, .snippet-box, .sell-close { padding: 26px 21px !important; margin: 44px 0 !important; }
+  .cal-list { grid-template-columns: 1fr; gap: 13px; }
+  .route-builder { padding: 21px 13px; }
+  .cal-card-head, .cal-card-actions { align-items: flex-start; flex-direction: column; }
+  .cal-tag { align-self: flex-start; }
+  .cal-zone { width: 100%; }
 }
 
 /* item page: ask + share row */
