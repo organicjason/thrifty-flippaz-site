@@ -1,4 +1,65 @@
 {
   "version": 1,
-  "items": {}
+  "items": {
+    "aau-junior-olympics-swimming-medals-10": {
+      "facebook_marketplace": {
+        "status": "posted",
+        "url": "https://www.facebook.com/marketplace/item/1510592860993442/",
+        "listingId": "1510592860993442",
+        "postedAt": "2026-12-08",
+        "verifiedAt": "2026-12-08T16:38:30Z",
+        "evidence": [
+          "data/marketplace/marketplace-posted.json (Dash)"
+        ]
+      }
+    },
+    "aau-spaau-swimming-medals-70": {
+      "facebook_marketplace": {
+        "status": "posted",
+        "url": "https://www.facebook.com/marketplace/item/3659180404249263/",
+        "listingId": "3659180404249263",
+        "postedAt": "2026-12-08",
+        "verifiedAt": "2026-12-08T16:56:25Z",
+        "evidence": [
+          "data/marketplace/marketplace-posted.json (Dash)"
+        ]
+      }
+    },
+    "dennis-the-menace-signed-sketches": {
+      "facebook_marketplace": {
+        "status": "posted",
+        "url": "https://www.facebook.com/marketplace/item/1730417761844840/",
+        "listingId": "1730417761844840",
+        "postedAt": "2026-12-08",
+        "verifiedAt": "2026-12-08T17:52:58Z",
+        "evidence": [
+          "data/marketplace/marketplace-posted.json (Dash)"
+        ]
+      }
+    },
+    "estate-lot-pog-slammers-tokens": {
+      "facebook_marketplace": {
+        "status": "posted",
+        "url": "https://www.facebook.com/marketplace/item/1833785844596262/",
+        "listingId": "1833785844596262",
+        "postedAt": "2026-12-08",
+        "verifiedAt": "2026-12-08T18:19:05Z",
+        "evidence": [
+          "data/marketplace/marketplace-posted.json (Dash)"
+        ]
+      }
+    },
+    "hazel-atlas-butter-churn": {
+      "facebook_marketplace": {
+        "status": "posted",
+        "url": "https://www.facebook.com/marketplace/item/2123549171664810/",
+        "listingId": "2123549171664810",
+        "postedAt": "2026-12-08",
+        "verifiedAt": "2026-12-08T18:19:30Z",
+        "evidence": [
+          "data/marketplace/marketplace-posted.json (Dash)"
+        ]
+      }
+    }
+  }
 }
