@@ -1,0 +1,77 @@
+{
+ "slug": "is-my-old-gold-jewelry-worth-anything",
+ "guide": "src/content/guide-data/is-my-old-gold-jewelry-worth-anything.json",
+ "round": 1,
+ "points": [
+  {
+   "point": "Karat stamp",
+   "query": "gold ring karat stamp",
+   "anchor": "Look inside a ring band, on the clasp, or on the tag near the clasp",
+   "candidates": []
+  },
+  {
+   "point": "Parts-per-thousand number",
+   "query": "gold jewelry 585 stamp",
+   "anchor": "A number such as 417, 585 or 750",
+   "candidates": []
+  },
+  {
+   "point": "Gold filled mark",
+   "query": "gold filled jewelry mark",
+   "anchor": "GF or \"gold filled\", often with a fraction such as 1/20",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Etruscan_Jewelry_(2).png",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Etruscan_Jewelry_%282%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Unknown artistUnknown artist",
+     "title": "Etruscan Jewelry (2).png",
+     "code": "1A"
+    }
+   ]
+  },
+  {
+   "point": "Rolled gold plate mark",
+   "query": "rolled gold plate jewelry mark",
+   "anchor": "RGP or \"rolled gold plate\"",
+   "candidates": []
+  },
+  {
+   "point": "Plated marks",
+   "query": "gold plated jewelry stamp",
+   "anchor": "GP, GEP, HGE, \"gold plate\" or \"electroplate\"",
+   "candidates": []
+  },
+  {
+   "point": "Designer name on clasp",
+   "query": "vintage jewelry maker hallmark clasp",
+   "anchor": "A name on the clasp or the back",
+   "candidates": []
+  },
+  {
+   "point": "Gemstones",
+   "query": "diamond sapphire ruby emerald jewelry",
+   "anchor": "Real gemstones, especially diamonds, sapphires, rubies or emeralds",
+   "candidates": [
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/47445767@N05/17839798109",
+     "image": "https://live.staticflickr.com/8894/17839798109_708ef2fef4.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "James St. John",
+     "title": "Faceted diamond 6",
+     "code": "2A"
+    }
+   ]
+  },
+  {
+   "point": "Weight in grams",
+   "query": "kitchen scale weighing gold jewelry",
+   "anchor": "A weight in grams",
+   "candidates": []
+  }
+ ]
+}

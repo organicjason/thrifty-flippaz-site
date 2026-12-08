@@ -1,0 +1,83 @@
+{
+ "slug": "bolo-hits-2026-12-05",
+ "guide": "src/content/guides/bolo-hits-2026-12-05.md",
+ "title": "BOLO hits for Saturday, December 5: thrift finds with real sold prices",
+ "round": 1,
+ "points": [
+  {
+   "point": "Pyrex printed pattern",
+   "query": "Pyrex Gooseberry pattern bowl",
+   "anchor": "the printed pattern, which has a collector name",
+   "tried": [
+    "Pyrex Gooseberry pattern bowl"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Pyrex moulded backstamp",
+   "query": "Pyrex backstamp bowl bottom",
+   "anchor": "and the moulded backstamp underneath",
+   "tried": [
+    "Pyrex backstamp bowl bottom"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Pyrex piece number",
+   "query": "Pyrex 444 Butterprint bowl",
+   "anchor": "the piece number from the listing you compare against",
+   "tried": [
+    "Pyrex 444 Butterprint bowl"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Texas Ware raised logo",
+   "query": "Texas Ware bowl mark",
+   "anchor": "Look underneath for a raised \"Texas Ware\" logo",
+   "tried": [
+    "Texas Ware bowl mark"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Bowl%2C_qingbai_ware%2C_China%2C_Southern_Song_dynasty%2C_1127-1279_AD%2C_porcelain%2C_incised_decoration%2C_transparent_bluish_glaze_-_Dallas_Museum_of_Art_-_DSC05119.jpg/1280px-Bowl%2C_qingbai_ware%2C_China%2C_Southern_Song_dynasty%2C_1127-1279_AD%2C_porcelain%2C_incised_decoration%2C_transparent_bluish_glaze_-_Dallas_Museum_of_Art_-_DSC05119.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Texas Ware size number",
+   "query": "Texas Ware melamine bowl",
+   "anchor": "around it and a size number",
+   "tried": [
+    "Texas Ware melamine bowl"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Patagonia neck label",
+   "query": "Patagonia fleece label",
+   "anchor": "the Patagonia label at the neck, then the style name",
+   "tried": [
+    "Patagonia fleece label"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Patagonia style name",
+   "query": "Patagonia Synchilla fleece",
+   "anchor": "the Patagonia label at the neck, then the style name",
+   "tried": [
+    "Patagonia Synchilla fleece"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/2066/2277812731_00a585b6be_b.jpg"
+   ],
+   "dry": 0
+  }
+ ],
+ "complete": false
+}

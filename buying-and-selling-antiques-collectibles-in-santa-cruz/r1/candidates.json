@@ -1,0 +1,107 @@
+{
+ "slug": "buying-and-selling-antiques-collectibles-in-santa-cruz",
+ "guide": "src/content/guides/buying-and-selling-antiques-collectibles-in-santa-cruz.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "Maker's mark",
+   "query": "Pyrex backstamp",
+   "anchor": "Pyrex and Fire-King, vintage clothing, ephemera",
+   "candidates": []
+  },
+  {
+   "point": "Brand glass marks",
+   "query": "Blenko glass label",
+   "anchor": "Furniture, glass (Blenko, uranium, Depression)",
+   "candidates": []
+  },
+  {
+   "point": "Published payout percentage",
+   "query": "Crossroads Trading store sign",
+   "anchor": "Published payout: cash 25% of their selling price",
+   "candidates": []
+  },
+  {
+   "point": "Buyer's premium terms",
+   "query": "Michaan's Auctions",
+   "anchor": "buyer's premium 26% (30% online)",
+   "candidates": [
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/62021300@N00/3767140910",
+     "image": "https://live.staticflickr.com/3456/3767140910_ec91f7bc62_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Incase.",
+     "title": "Scraper Bikes line the stage at the Beautiful Michaans Auctions Theater",
+     "code": "1A"
+    }
+   ]
+  },
+  {
+   "point": "Coin dealer spot pricing",
+   "query": "Santa Cruz Coin Exchange",
+   "anchor": "pays at or near spot and explains the offer honestly",
+   "candidates": []
+  },
+  {
+   "point": "Comic and toy inventory",
+   "query": "Atlantis Fantasyworld",
+   "anchor": "Comics, toys, and collectibles since 1976",
+   "candidates": []
+  },
+  {
+   "point": "Record buying hours",
+   "query": "Streetlight Records Santa Cruz",
+   "anchor": "buying hours are opening to 9pm",
+   "candidates": [
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/65822993@N05/15587803656",
+     "image": "https://live.staticflickr.com/3934/15587803656_90d7b8c704_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Mikes Camera",
+     "title": "SANTA CRUZ, CALIFORNIA 8",
+     "code": "2A"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/65822993@N05/15587803306",
+     "image": "https://live.staticflickr.com/3952/15587803306_d65104bed0_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Mikes Camera",
+     "title": "SANTA CRUZ, CALIFORNIA 6",
+     "code": "2B"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/65822993@N05/15425888130",
+     "image": "https://live.staticflickr.com/3952/15425888130_32209501a2_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Mikes Camera",
+     "title": "SANTA CRUZ, CALIFORNIA 9",
+     "code": "2C"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/65822993@N05/15587803476",
+     "image": "https://live.staticflickr.com/5609/15587803476_32cc95ae32_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Mikes Camera",
+     "title": "SANTA CRUZ, CALIFORNIA 7",
+     "code": "2D"
+    }
+   ]
+  },
+  {
+   "point": "Antique postcards and jewelry",
+   "query": "Miss Jessie May's Antiques",
+   "anchor": "Jewelry (fine and costume), ephemera, vinyl, antique postcards",
+   "candidates": []
+  }
+ ]
+}

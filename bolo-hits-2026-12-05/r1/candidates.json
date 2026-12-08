@@ -1,0 +1,71 @@
+{
+ "slug": "bolo-hits-2026-12-05",
+ "guide": "src/content/guides/bolo-hits-2026-12-05.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "Pyrex printed pattern",
+   "query": "Pyrex Gooseberry pattern bowl",
+   "anchor": "the printed pattern, which has a collector name",
+   "candidates": []
+  },
+  {
+   "point": "Pyrex moulded backstamp",
+   "query": "Pyrex backstamp bowl bottom",
+   "anchor": "and the moulded backstamp underneath",
+   "candidates": []
+  },
+  {
+   "point": "Pyrex piece number",
+   "query": "Pyrex 444 Butterprint bowl",
+   "anchor": "the piece number from the listing you compare against",
+   "candidates": []
+  },
+  {
+   "point": "Texas Ware raised logo",
+   "query": "Texas Ware bowl mark",
+   "anchor": "Look underneath for a raised \"Texas Ware\" logo",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Bowl,_qingbai_ware,_China,_Southern_Song_dynasty,_1127-1279_AD,_porcelain,_incised_decoration,_transparent_bluish_glaze_-_Dallas_Museum_of_Art_-_DSC05119.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Bowl%2C_qingbai_ware%2C_China%2C_Southern_Song_dynasty%2C_1127-1279_AD%2C_porcelain%2C_incised_decoration%2C_transparent_bluish_glaze_-_Dallas_Museum_of_Art_-_DSC05119.jpg/1280px-Bowl%2C_qingbai_ware%2C_China%2C_Southern_Song_dynasty%2C_1127-1279_AD%2C_porcelain%2C_incised_decoration%2C_transparent_bluish_glaze_-_Dallas_Museum_of_Art_-_DSC05119.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Daderot",
+     "title": "Bowl, qingbai ware, China, Southern Song dynasty, 1127-1279 AD, porcelain, incised decoration, transparent bluish glaze - Dallas Museum of Art - DSC05119.jpg",
+     "code": "1A"
+    }
+   ]
+  },
+  {
+   "point": "Texas Ware size number",
+   "query": "Texas Ware melamine bowl",
+   "anchor": "around it and a size number",
+   "candidates": []
+  },
+  {
+   "point": "Patagonia neck label",
+   "query": "Patagonia fleece label",
+   "anchor": "the Patagonia label at the neck, then the style name",
+   "candidates": []
+  },
+  {
+   "point": "Patagonia style name",
+   "query": "Patagonia Synchilla fleece",
+   "anchor": "the Patagonia label at the neck, then the style name",
+   "candidates": [
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/92203585@N00/2277812731",
+     "image": "https://live.staticflickr.com/2066/2277812731_00a585b6be_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "jetalone",
+     "title": "Patagonia Synchilla Snap-T (Vintage)",
+     "code": "2A"
+    }
+   ]
+  }
+ ]
+}

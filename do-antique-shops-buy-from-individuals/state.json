@@ -1,0 +1,105 @@
+{
+ "slug": "do-antique-shops-buy-from-individuals",
+ "guide": "src/content/guides/do-antique-shops-buy-from-individuals.md",
+ "title": "Do antique shops buy from individuals?",
+ "round": 1,
+ "points": [
+  {
+   "point": "The short answer",
+   "query": "The short answer",
+   "anchor": "The short answer",
+   "tried": [
+    "The short answer"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/8008/29140652115_998ddb1cee_b.jpg"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "How to sell to antique shops",
+   "query": "How to sell to antique shops",
+   "anchor": "How to sell to antique shops",
+   "tried": [
+    "How to sell to antique shops"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Call or send photos first",
+   "query": "Call or send photos first",
+   "anchor": "Call or send photos first",
+   "tried": [
+    "Call or send photos first"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/1132/4592977889_79dd9e8a0a.jpg",
+    "https://live.staticflickr.com/134/317782969_2a7a8b21fd.jpg"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Bring it as found",
+   "query": "Bring it as found",
+   "anchor": "Bring it as found",
+   "tried": [
+    "Bring it as found"
+   ],
+   "seen": [
+    "https://upload.wikimedia.org/wikipedia/commons/1/10/Giga_P_Bring_it_on.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/d/dd/Bring_it_back_%2824153141411%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Know the sold price",
+   "query": "Know the sold price",
+   "anchor": "Know the sold price",
+   "tried": [
+    "Know the sold price"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Ask how they pay",
+   "query": "Ask how they pay",
+   "anchor": "Ask how they pay",
+   "tried": [
+    "Ask how they pay"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/2059/2184928901_a1bb0a2e44_b.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/0/0f/2008_DNC_button_%22Ask_Me_How_Many_Houses_I_Own%22_%282827170486%29_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Why the offer is lower than the sold price",
+   "query": "Why the offer is lower than the sold price",
+   "anchor": "Why the offer is lower than the sold price",
+   "tried": [
+    "Why the offer is lower than the sold price"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Around Santa Cruz",
+   "query": "Around Santa Cruz",
+   "anchor": "Around Santa Cruz",
+   "tried": [
+    "Around Santa Cruz"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/0452Angat_San_Roque_Santo_Cristo_Santa_Cruz_Poblacion_28.jpg/1280px-0452Angat_San_Roque_Santo_Cristo_Santa_Cruz_Poblacion_28.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Around_Santa_Cruz%2C_California_-_panoramio.jpg/1280px-Around_Santa_Cruz%2C_California_-_panoramio.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Around_Santa_Cruz%2C_California_-_panoramio_%281%29.jpg/1280px-Around_Santa_Cruz%2C_California_-_panoramio_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Another_Bike_Shop%2C_Santa_Cruz_%2810221488245%29.jpg/1280px-Another_Bike_Shop%2C_Santa_Cruz_%2810221488245%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  }
+ ],
+ "complete": false
+}

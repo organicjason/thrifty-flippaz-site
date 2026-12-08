@@ -1,0 +1,117 @@
+{
+ "slug": "bolo-hits-2026-12-07",
+ "guide": "src/content/guides/bolo-hits-2026-12-07.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "Griswold incised logo",
+   "query": "Griswold cast iron skillet logo",
+   "anchor": "look underneath for the incised logo: a cross inside a double circle",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Griswold-Erie-Cast-Iron-Skillet.png",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Griswold-Erie-Cast-Iron-Skillet.png/1280px-Griswold-Erie-Cast-Iron-Skillet.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "creator": "E.W. Modemac",
+     "title": "Griswold-Erie-Cast-Iron-Skillet.png",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Griswold-Slant-Logo.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Griswold-Slant-Logo.jpg/1280px-Griswold-Slant-Logo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Modemac",
+     "title": "Griswold-Slant-Logo.jpg",
+     "code": "1B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Griswold-Small-Logo.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Griswold-Small-Logo.jpg/1280px-Griswold-Small-Logo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Modemac",
+     "title": "Griswold-Small-Logo.jpg",
+     "code": "1C"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/45932317@N04/5679571063",
+     "image": "https://live.staticflickr.com/5064/5679571063_93156e14a7_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Stockton350",
+     "title": "Griswold Cast Iron Skillet Resto Project",
+     "code": "1D"
+    }
+   ]
+  },
+  {
+   "point": "Griswold size number",
+   "query": "Griswold cast iron skillet size number",
+   "anchor": "The size number sits on top of the handle or underneath",
+   "candidates": []
+  },
+  {
+   "point": "Griswold heat ring",
+   "query": "Griswold cast iron skillet heat ring",
+   "anchor": "Collectors like a heat ring on the bottom",
+   "candidates": []
+  },
+  {
+   "point": "Roseville base mark and shape number",
+   "query": "Roseville pottery backstamp base",
+   "anchor": "the Roseville mark on the base, then the line name",
+   "candidates": []
+  },
+  {
+   "point": "Jadeite milk glass color",
+   "query": "Fire-King Jadeite Jane Ray dish",
+   "anchor": "Jadeite is opaque jade-green milk glass; write down the maker",
+   "candidates": []
+  },
+  {
+   "point": "Uranium glass black light glow",
+   "query": "uranium green Depression glass black light",
+   "anchor": "Uranium green Depression glass is transparent and glows green under a black light",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:U_glass_with_black_light.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/U_glass_with_black_light.jpg/1280px-U_glass_with_black_light.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 2.5",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.5",
+     "creator": "",
+     "title": "U glass with black light.jpg",
+     "code": "2A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Uranium_glass.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Uranium_glass.jpg/1280px-Uranium_glass.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 4.0",
+     "license_url": "https://creativecommons.org/licenses/by/4.0",
+     "creator": "Beeblaine",
+     "title": "Uranium glass.jpg",
+     "code": "2B"
+    }
+   ]
+  },
+  {
+   "point": "Boxed Jadeite starter set",
+   "query": "Fire-King Jadeite Jane Ray starter set box",
+   "anchor": "Fire-King Jadeite Jane Ray starter set in box",
+   "candidates": []
+  },
+  {
+   "point": "Michael Kors bag style",
+   "query": "Michael Kors Jet Set tote handbag",
+   "anchor": "Check the exact style before you pay more than a few dollars",
+   "candidates": []
+  }
+ ]
+}

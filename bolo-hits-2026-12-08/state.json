@@ -1,0 +1,94 @@
+{
+ "slug": "bolo-hits-2026-12-08",
+ "guide": "src/content/guides/bolo-hits-2026-12-08.md",
+ "title": "BOLO hits for Tuesday, December 8: thrift finds with real sold prices",
+ "round": 1,
+ "points": [
+  {
+   "point": "Heller underside embossing",
+   "query": "Heller dinnerware backstamp",
+   "anchor": "the underside is embossed \"Heller Design by Massimo Vignelli\" or just \"Heller\"",
+   "tried": [
+    "Heller dinnerware backstamp"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Heller Maxmug mark",
+   "query": "Heller Maxmug Massimo Vignelli",
+   "anchor": "mugs read \"Heller Maxmug Designed by Massimo Vignelli\"",
+   "tried": [
+    "Heller Maxmug Massimo Vignelli"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Heller mold seams",
+   "query": "Heller melamine dinnerware plate",
+   "anchor": "Real pieces have no obvious mold seams.",
+   "tried": [
+    "Heller melamine dinnerware plate"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Pok\u00e9mon card number",
+   "query": "Pokemon card set number",
+   "anchor": "the set and card number (such as 165/181)",
+   "tried": [
+    "Pokemon card set number"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Pok\u00e9mon card variant",
+   "query": "Pokemon holographic card",
+   "anchor": "the variant (holo, full art, reverse holo, promo)",
+   "tried": [
+    "Pokemon holographic card"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Pok\u00e9mon card language",
+   "query": "Japanese Pokemon card",
+   "anchor": "the language (Japanese or English) and condition: corners and surface",
+   "tried": [
+    "Japanese Pokemon card"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/POKEMON_card_battle.jpg/1280px-POKEMON_card_battle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Nintendo_Switch_game_card_-_1.jpg/1280px-Nintendo_Switch_game_card_-_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Pok%C3%A9mon_Trading_Card_Vending_machine.jpg/1280px-Pok%C3%A9mon_Trading_Card_Vending_machine.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/c/c2/Pokemon_TCG_Pocket_logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Cathrineholm Lotus pattern",
+   "query": "Cathrineholm Lotus enamel bowl",
+   "anchor": "the Lotus pattern of pointed leaf shapes is the most popular",
+   "tried": [
+    "Cathrineholm Lotus enamel bowl"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Cathrineholm spelling",
+   "query": "Catherineholm enamel bowl",
+   "anchor": "Search both spellings: both sales below listed it as \"Catherineholm\".",
+   "tried": [
+    "Catherineholm enamel bowl"
+   ],
+   "seen": [],
+   "dry": 1
+  }
+ ],
+ "complete": false
+}

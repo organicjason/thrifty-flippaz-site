@@ -1,0 +1,96 @@
+{
+ "slug": "bolo-hits-2026-12-08",
+ "guide": "src/content/guides/bolo-hits-2026-12-08.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "Heller underside embossing",
+   "query": "Heller dinnerware backstamp",
+   "anchor": "the underside is embossed \"Heller Design by Massimo Vignelli\" or just \"Heller\"",
+   "candidates": []
+  },
+  {
+   "point": "Heller Maxmug mark",
+   "query": "Heller Maxmug Massimo Vignelli",
+   "anchor": "mugs read \"Heller Maxmug Designed by Massimo Vignelli\"",
+   "candidates": []
+  },
+  {
+   "point": "Heller mold seams",
+   "query": "Heller melamine dinnerware plate",
+   "anchor": "Real pieces have no obvious mold seams.",
+   "candidates": []
+  },
+  {
+   "point": "Pok\u00e9mon card number",
+   "query": "Pokemon card set number",
+   "anchor": "the set and card number (such as 165/181)",
+   "candidates": []
+  },
+  {
+   "point": "Pok\u00e9mon card variant",
+   "query": "Pokemon holographic card",
+   "anchor": "the variant (holo, full art, reverse holo, promo)",
+   "candidates": []
+  },
+  {
+   "point": "Pok\u00e9mon card language",
+   "query": "Japanese Pokemon card",
+   "anchor": "the language (Japanese or English) and condition: corners and surface",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Nintendo_Switch_game_card_-_1.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Nintendo_Switch_game_card_-_1.jpg/1280px-Nintendo_Switch_game_card_-_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Kyu3a",
+     "title": "Nintendo Switch game card - 1.jpg",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:POKEMON_card_battle.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/POKEMON_card_battle.jpg/1280px-POKEMON_card_battle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "creator": "MIKI Yoshihito",
+     "title": "POKEMON card battle.jpg",
+     "code": "1B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Pokemon_TCG_Pocket_logo.png",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Pokemon_TCG_Pocket_logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "\u682a\u5f0f\u4f1a\u793e\u30dd\u30b1\u30e2\u30f3",
+     "title": "Pokemon TCG Pocket logo.png",
+     "code": "1C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Pok%C3%A9mon_Trading_Card_Vending_machine.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Pok%C3%A9mon_Trading_Card_Vending_machine.jpg/1280px-Pok%C3%A9mon_Trading_Card_Vending_machine.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "KKPCW\uff08Kyu3\uff09",
+     "title": "Pok\u00e9mon Trading Card Vending machine.jpg",
+     "code": "1D"
+    }
+   ]
+  },
+  {
+   "point": "Cathrineholm Lotus pattern",
+   "query": "Cathrineholm Lotus enamel bowl",
+   "anchor": "the Lotus pattern of pointed leaf shapes is the most popular",
+   "candidates": []
+  },
+  {
+   "point": "Cathrineholm spelling",
+   "query": "Catherineholm enamel bowl",
+   "anchor": "Search both spellings: both sales below listed it as \"Catherineholm\".",
+   "candidates": []
+  }
+ ]
+}

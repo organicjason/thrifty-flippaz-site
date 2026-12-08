@@ -1,0 +1,96 @@
+{
+ "slug": "buying-and-selling-antiques-collectibles-in-santa-cruz",
+ "guide": "src/content/guides/buying-and-selling-antiques-collectibles-in-santa-cruz.md",
+ "title": "Buying and selling antiques and collectibles in Santa Cruz",
+ "round": 1,
+ "points": [
+  {
+   "point": "Maker's mark",
+   "query": "Pyrex backstamp",
+   "anchor": "Pyrex and Fire-King, vintage clothing, ephemera",
+   "tried": [
+    "Pyrex backstamp"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Brand glass marks",
+   "query": "Blenko glass label",
+   "anchor": "Furniture, glass (Blenko, uranium, Depression)",
+   "tried": [
+    "Blenko glass label"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Published payout percentage",
+   "query": "Crossroads Trading store sign",
+   "anchor": "Published payout: cash 25% of their selling price",
+   "tried": [
+    "Crossroads Trading store sign"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Buyer's premium terms",
+   "query": "Michaan's Auctions",
+   "anchor": "buyer's premium 26% (30% online)",
+   "tried": [
+    "Michaan's Auctions"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/3456/3767140910_ec91f7bc62_b.jpg"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Coin dealer spot pricing",
+   "query": "Santa Cruz Coin Exchange",
+   "anchor": "pays at or near spot and explains the offer honestly",
+   "tried": [
+    "Santa Cruz Coin Exchange"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Comic and toy inventory",
+   "query": "Atlantis Fantasyworld",
+   "anchor": "Comics, toys, and collectibles since 1976",
+   "tried": [
+    "Atlantis Fantasyworld"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Record buying hours",
+   "query": "Streetlight Records Santa Cruz",
+   "anchor": "buying hours are opening to 9pm",
+   "tried": [
+    "Streetlight Records Santa Cruz"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/3934/15587803656_90d7b8c704_b.jpg",
+    "https://live.staticflickr.com/3952/15425888130_32209501a2_b.jpg",
+    "https://live.staticflickr.com/3952/15587803306_d65104bed0_b.jpg",
+    "https://live.staticflickr.com/5609/15587803476_32cc95ae32_b.jpg"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Antique postcards and jewelry",
+   "query": "Miss Jessie May's Antiques",
+   "anchor": "Jewelry (fine and costume), ephemera, vinyl, antique postcards",
+   "tried": [
+    "Miss Jessie May's Antiques"
+   ],
+   "seen": [],
+   "dry": 1
+  }
+ ],
+ "complete": false
+}

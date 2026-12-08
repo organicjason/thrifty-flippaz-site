@@ -1,0 +1,57 @@
+{
+ "slug": "best-vintage-stores-in-santa-cruz",
+ "guide": "src/content/guides/best-vintage-stores-in-santa-cruz.md",
+ "title": "Best vintage stores in Santa Cruz",
+ "round": 1,
+ "points": [
+  {
+   "point": "Label",
+   "query": "vintage clothing label",
+   "anchor": "Look at the label, the union tag, the zipper brand",
+   "tried": [
+    "vintage clothing label"
+   ],
+   "seen": [
+    "https://upload.wikimedia.org/wikipedia/commons/a/af/Matchbox_label_-_Folk_Musicians_-_Czechoslovakia_%28circa_1940s%29_-_MBP1406876892.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/b/b7/Matchbox_label_-_Mask_%28circa_1920s%29_-_MBP1524910583.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/c/c2/Matchbox_label_-_Prone_Shooter_-_Czechoslovakia_%28circa_1940s%29_-_MBP1613983622.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/f/fb/Matchbox_label_-_Girl_-_Slovenija_%28circa_1940s%29_-_MBP1614156432.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Union tag",
+   "query": "vintage clothing union tag",
+   "anchor": "Look at the label, the union tag, the zipper brand",
+   "tried": [
+    "vintage clothing union tag"
+   ],
+   "seen": [
+    "https://upload.wikimedia.org/wikipedia/commons/0/03/A-propaganda-poster-from-the-Soviet-Union-in-the-1920s-391853265017.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/e/e6/Delegates-of-the-trade-delegation-to-the-Soviet-Union-352106960529.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Zipper brand",
+   "query": "vintage zipper brand",
+   "anchor": "the union tag, the zipper brand and the fabric content",
+   "tried": [
+    "vintage zipper brand"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Fabric content",
+   "query": "vintage clothing fabric content tag",
+   "anchor": "the zipper brand and the fabric content",
+   "tried": [
+    "vintage clothing fabric content tag"
+   ],
+   "seen": [],
+   "dry": 1
+  }
+ ],
+ "complete": false
+}

@@ -1,0 +1,97 @@
+{
+ "slug": "bolo-hits-2026-12-07",
+ "guide": "src/content/guides/bolo-hits-2026-12-07.md",
+ "title": "BOLO hits for Monday, December 7: thrift finds with real sold prices",
+ "round": 1,
+ "points": [
+  {
+   "point": "Griswold incised logo",
+   "query": "Griswold cast iron skillet logo",
+   "anchor": "look underneath for the incised logo: a cross inside a double circle",
+   "tried": [
+    "Griswold cast iron skillet logo"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/5064/5679571063_93156e14a7_b.jpg",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Griswold-Small-Logo.jpg/1280px-Griswold-Small-Logo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Griswold-Erie-Cast-Iron-Skillet.png/1280px-Griswold-Erie-Cast-Iron-Skillet.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Griswold-Slant-Logo.jpg/1280px-Griswold-Slant-Logo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Griswold size number",
+   "query": "Griswold cast iron skillet size number",
+   "anchor": "The size number sits on top of the handle or underneath",
+   "tried": [
+    "Griswold cast iron skillet size number"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Griswold heat ring",
+   "query": "Griswold cast iron skillet heat ring",
+   "anchor": "Collectors like a heat ring on the bottom",
+   "tried": [
+    "Griswold cast iron skillet heat ring"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Roseville base mark and shape number",
+   "query": "Roseville pottery backstamp base",
+   "anchor": "the Roseville mark on the base, then the line name",
+   "tried": [
+    "Roseville pottery backstamp base"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Jadeite milk glass color",
+   "query": "Fire-King Jadeite Jane Ray dish",
+   "anchor": "Jadeite is opaque jade-green milk glass; write down the maker",
+   "tried": [
+    "Fire-King Jadeite Jane Ray dish"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Uranium glass black light glow",
+   "query": "uranium green Depression glass black light",
+   "anchor": "Uranium green Depression glass is transparent and glows green under a black light",
+   "tried": [
+    "uranium green Depression glass black light"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/U_glass_with_black_light.jpg/1280px-U_glass_with_black_light.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Uranium_glass.jpg/1280px-Uranium_glass.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Boxed Jadeite starter set",
+   "query": "Fire-King Jadeite Jane Ray starter set box",
+   "anchor": "Fire-King Jadeite Jane Ray starter set in box",
+   "tried": [
+    "Fire-King Jadeite Jane Ray starter set box"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Michael Kors bag style",
+   "query": "Michael Kors Jet Set tote handbag",
+   "anchor": "Check the exact style before you pay more than a few dollars",
+   "tried": [
+    "Michael Kors Jet Set tote handbag"
+   ],
+   "seen": [],
+   "dry": 1
+  }
+ ],
+ "complete": false
+}

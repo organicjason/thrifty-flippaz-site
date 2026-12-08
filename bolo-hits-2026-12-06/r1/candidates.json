@@ -1,0 +1,107 @@
+{
+ "slug": "bolo-hits-2026-12-06",
+ "guide": "src/content/guides/bolo-hits-2026-12-06.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "Big E red tab",
+   "query": "Levi's Big E red tab",
+   "anchor": "a Big E red tab, the model number",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Levi%27s_501_%27big_E%27_Red_Tab_(2025-12-30).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Levi%27s_501_%27big_E%27_Red_Tab_%282025-12-30%29.jpg/1280px-Levi%27s_501_%27big_E%27_Red_Tab_%282025-12-30%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "Olgierd Rudak",
+     "title": "Levi's 501 'big E' Red Tab (2025-12-30).jpg",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Levi%27s_501_Red_Tab_variants_(2026-01-24).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Levi%27s_501_Red_Tab_variants_%282026-01-24%29.jpg/1280px-Levi%27s_501_Red_Tab_variants_%282026-01-24%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Olgierd Rudak",
+     "title": "Levi's 501 Red Tab variants (2026-01-24).jpg",
+     "code": "1B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Levi%27s_501_Red_Tabs_variants_(2026-01-16).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Levi%27s_501_Red_Tabs_variants_%282026-01-16%29.jpg/1280px-Levi%27s_501_Red_Tabs_variants_%282026-01-16%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Olgierd Rudak",
+     "title": "Levi's 501 Red Tabs variants (2026-01-16).jpg",
+     "code": "1C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Levi%27s_501_Red_Tabs_variants_(2026-01-21).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Levi%27s_501_Red_Tabs_variants_%282026-01-21%29.jpg/1280px-Levi%27s_501_Red_Tabs_variants_%282026-01-21%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Olgierd Rudak",
+     "title": "Levi's 501 Red Tabs variants (2026-01-21).jpg",
+     "code": "1D"
+    }
+   ]
+  },
+  {
+   "point": "Model number",
+   "query": "Levi's 501XX jeans label",
+   "anchor": "the model number (501, 501XX, 501ZXX, 505, 507XX, 517)",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:%D7%92%27%D7%99%D7%A0%D7%A1_%D7%9C%D7%99%D7%95%D7%95%D7%99%D7%99%D7%A1_501XX_%D7%98%D7%A7%D7%A1%D7%98.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/%D7%92%27%D7%99%D7%A0%D7%A1_%D7%9C%D7%99%D7%95%D7%95%D7%99%D7%99%D7%A1_501XX_%D7%98%D7%A7%D7%A1%D7%98.jpg/1280px-%D7%92%27%D7%99%D7%A0%D7%A1_%D7%9C%D7%99%D7%95%D7%95%D7%99%D7%99%D7%A1_501XX_%D7%98%D7%A7%D7%A1%D7%98.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Yoram Shoval",
+     "title": "\u05d2'\u05d9\u05e0\u05e1 \u05dc\u05d9\u05d5\u05d5\u05d9\u05d9\u05e1 501XX \u05d8\u05e7\u05e1\u05d8.jpg",
+     "code": "2A"
+    }
+   ]
+  },
+  {
+   "point": "Redline selvedge",
+   "query": "Levi's redline selvedge jeans",
+   "anchor": "redline selvedge on the inside seam",
+   "candidates": []
+  },
+  {
+   "point": "Hidden rivets",
+   "query": "Levi's hidden rivets jeans",
+   "anchor": "hidden rivets, a leather patch, and the number stamped",
+   "candidates": []
+  },
+  {
+   "point": "Back-of-button stamp",
+   "query": "Levi's back of top button stamp",
+   "anchor": "the number stamped on the back of the top button",
+   "candidates": []
+  },
+  {
+   "point": "Reverse Weave mark",
+   "query": "Champion Reverse Weave sweatshirt tag",
+   "anchor": "\"Reverse Weave\" on the piece, then the graphic",
+   "candidates": []
+  },
+  {
+   "point": "Pendleton label",
+   "query": "Pendleton Woolen Mills label",
+   "anchor": "a bright blue label with gold stitching",
+   "candidates": []
+  },
+  {
+   "point": "Redline tires",
+   "query": "Hot Wheels Redline tires",
+   "anchor": "red-striped tires, used on Hot Wheels from 1968 to 1977",
+   "candidates": []
+  }
+ ]
+}

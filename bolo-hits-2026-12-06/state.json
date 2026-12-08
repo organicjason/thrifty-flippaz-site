@@ -1,0 +1,96 @@
+{
+ "slug": "bolo-hits-2026-12-06",
+ "guide": "src/content/guides/bolo-hits-2026-12-06.md",
+ "title": "BOLO hits for Sunday, December 6: thrift finds with real sold prices",
+ "round": 1,
+ "points": [
+  {
+   "point": "Big E red tab",
+   "query": "Levi's Big E red tab",
+   "anchor": "a Big E red tab, the model number",
+   "tried": [
+    "Levi's Big E red tab"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Levi%27s_501_Red_Tabs_variants_%282026-01-21%29.jpg/1280px-Levi%27s_501_Red_Tabs_variants_%282026-01-21%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Levi%27s_501_Red_Tab_variants_%282026-01-24%29.jpg/1280px-Levi%27s_501_Red_Tab_variants_%282026-01-24%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Levi%27s_501_%27big_E%27_Red_Tab_%282025-12-30%29.jpg/1280px-Levi%27s_501_%27big_E%27_Red_Tab_%282025-12-30%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Levi%27s_501_Red_Tabs_variants_%282026-01-16%29.jpg/1280px-Levi%27s_501_Red_Tabs_variants_%282026-01-16%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Model number",
+   "query": "Levi's 501XX jeans label",
+   "anchor": "the model number (501, 501XX, 501ZXX, 505, 507XX, 517)",
+   "tried": [
+    "Levi's 501XX jeans label"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/df/%D7%92%27%D7%99%D7%A0%D7%A1_%D7%9C%D7%99%D7%95%D7%95%D7%99%D7%99%D7%A1_501XX_%D7%98%D7%A7%D7%A1%D7%98.jpg/1280px-%D7%92%27%D7%99%D7%A0%D7%A1_%D7%9C%D7%99%D7%95%D7%95%D7%99%D7%99%D7%A1_501XX_%D7%98%D7%A7%D7%A1%D7%98.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Redline selvedge",
+   "query": "Levi's redline selvedge jeans",
+   "anchor": "redline selvedge on the inside seam",
+   "tried": [
+    "Levi's redline selvedge jeans"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Hidden rivets",
+   "query": "Levi's hidden rivets jeans",
+   "anchor": "hidden rivets, a leather patch, and the number stamped",
+   "tried": [
+    "Levi's hidden rivets jeans"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Back-of-button stamp",
+   "query": "Levi's back of top button stamp",
+   "anchor": "the number stamped on the back of the top button",
+   "tried": [
+    "Levi's back of top button stamp"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Reverse Weave mark",
+   "query": "Champion Reverse Weave sweatshirt tag",
+   "anchor": "\"Reverse Weave\" on the piece, then the graphic",
+   "tried": [
+    "Champion Reverse Weave sweatshirt tag"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Pendleton label",
+   "query": "Pendleton Woolen Mills label",
+   "anchor": "a bright blue label with gold stitching",
+   "tried": [
+    "Pendleton Woolen Mills label"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Redline tires",
+   "query": "Hot Wheels Redline tires",
+   "anchor": "red-striped tires, used on Hot Wheels from 1968 to 1977",
+   "tried": [
+    "Hot Wheels Redline tires"
+   ],
+   "seen": [],
+   "dry": 1
+  }
+ ],
+ "complete": false
+}

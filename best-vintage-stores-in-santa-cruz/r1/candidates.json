@@ -1,0 +1,93 @@
+{
+ "slug": "best-vintage-stores-in-santa-cruz",
+ "guide": "src/content/guides/best-vintage-stores-in-santa-cruz.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "Label",
+   "query": "vintage clothing label",
+   "anchor": "Look at the label, the union tag, the zipper brand",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Matchbox_label_-_Folk_Musicians_-_Czechoslovakia_(circa_1940s)_-_MBP1406876892.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/a/af/Matchbox_label_-_Folk_Musicians_-_Czechoslovakia_%28circa_1940s%29_-_MBP1406876892.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Unknown (commercial matchbox manufacturer)",
+     "title": "Matchbox label - Folk Musicians - Czechoslovakia (circa 1940s) - MBP1406876892.jpg",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Matchbox_label_-_Girl_-_Slovenija_(circa_1940s)_-_MBP1614156432.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Matchbox_label_-_Girl_-_Slovenija_%28circa_1940s%29_-_MBP1614156432.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Unknown (commercial matchbox manufacturer)",
+     "title": "Matchbox label - Girl - Slovenija (circa 1940s) - MBP1614156432.jpg",
+     "code": "1B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Matchbox_label_-_Mask_(circa_1920s)_-_MBP1524910583.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Matchbox_label_-_Mask_%28circa_1920s%29_-_MBP1524910583.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Unknown (commercial matchbox manufacturer)",
+     "title": "Matchbox label - Mask (circa 1920s) - MBP1524910583.jpg",
+     "code": "1C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Matchbox_label_-_Prone_Shooter_-_Czechoslovakia_(circa_1940s)_-_MBP1613983622.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Matchbox_label_-_Prone_Shooter_-_Czechoslovakia_%28circa_1940s%29_-_MBP1613983622.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Unknown (commercial matchbox manufacturer)",
+     "title": "Matchbox label - Prone Shooter - Czechoslovakia (circa 1940s) - MBP1613983622.jpg",
+     "code": "1D"
+    }
+   ]
+  },
+  {
+   "point": "Union tag",
+   "query": "vintage clothing union tag",
+   "anchor": "Look at the label, the union tag, the zipper brand",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:A-propaganda-poster-from-the-Soviet-Union-in-the-1920s-391853265017.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/0/03/A-propaganda-poster-from-the-Soviet-Union-in-the-1920s-391853265017.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "M. Lukyanov [2]",
+     "title": "A-propaganda-poster-from-the-Soviet-Union-in-the-1920s-391853265017.jpg",
+     "code": "2A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Delegates-of-the-trade-delegation-to-the-Soviet-Union-352106960529.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/e/e6/Delegates-of-the-trade-delegation-to-the-Soviet-Union-352106960529.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "H. Svensson",
+     "title": "Delegates-of-the-trade-delegation-to-the-Soviet-Union-352106960529.jpg",
+     "code": "2B"
+    }
+   ]
+  },
+  {
+   "point": "Zipper brand",
+   "query": "vintage zipper brand",
+   "anchor": "the union tag, the zipper brand and the fabric content",
+   "candidates": []
+  },
+  {
+   "point": "Fabric content",
+   "query": "vintage clothing fabric content tag",
+   "anchor": "the zipper brand and the fabric content",
+   "candidates": []
+  }
+ ]
+}
