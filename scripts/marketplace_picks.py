@@ -14,7 +14,9 @@ posted/draft), it doesn't match a live listing by title, it isn't restricted ima
 Facebook bans it; those are eBay-only), and it has a photo. Highest price first, then most photos.
 
 Prints JSON:
-  picks        the day's list (max --limit; Jay caps new Marketplace listings at 8 a day)
+  picks        the day's list (max --limit; Jay caps new Marketplace listings at 8 a day), each with the
+               facebook-cli fields ready: fb_category, fb_condition, latitude/longitude (Santa Cruz)
+  needs_hand_category  stickers and clothes with no men's/women's: not auto-posted, Jay lists them
   already_up   feed items matching a live listing the repo doesn't have on record ->
                record them with mp_record.sh so they stop coming back
   mismatches   matched items whose live price differs from the site price (for the evening summary)
@@ -31,6 +33,39 @@ RESTRICTED = re.compile(r"cannabis|marijuana|weed|\b420\b|mushroom|shroom|psyche
 CLOTHES = re.compile(r"shirt|tee\b|t-shirt|jacket|coat|jeans|denim|pants|shorts|dress|skirt|sweater|hoodie|sweatshirt|blouse|vest|boots|shoes|sneakers|hat|cap\b", re.I)
 GENDER = re.compile(r"\b(men'?s|mens|women'?s|womens|ladies|unisex)\b", re.I)
 ON_MARKETPLACE = {"posted", "draft"}
+OLD = re.compile(r"vintage|antique|collect|signed|autograph|estate|retro|\b1[89]\d\d|\b(?:19)?[2-9]0s\b|medal|token|coin|stamp|lot of|depression|victorian|mid.century", re.I)
+SANTA_CRUZ = (36.97424, -122.03098)
+# facebook-cli `listing create --condition` values (Dash's --help, Dec 8).
+def fb_condition(text):
+    t = (text or "").lower()
+    if t.startswith("new"):
+        return "new"
+    if "like new" in t or t.startswith("excellent") or t.startswith("mint"):
+        return "used_like_new"
+    if t.startswith("very good") or t.startswith("good"):
+        return "used_good"
+    if t.startswith("fair"):
+        return "used_fair"
+    return "used"
+# Category names the CLI takes. Only "Antiques & Collectibles" is verified (Dash, Nov 18); the clothing
+# names are the ones on Facebook's form (Crosslister 3.1). A failed create is skipped and reported.
+def fb_category(item):
+    cat, title = (item.get("category") or "").lower(), item.get("title") or ""
+    if cat in ("antiques", "coins"):
+        # The site's "antiques" group also holds modern gear; only titles that say old/collectible go here.
+        if cat == "coins" or OLD.search(title):
+            return "Antiques & Collectibles", None
+        return None, "nothing in the title says antique or collectible: Jay picks the category"
+    if cat == "clothes" or CLOTHES.search(title):
+        g = GENDER.search(title)
+        if g and g.group(1).lower().startswith(("women", "ladies")):
+            return "Women's Clothing & Shoes", None
+        if g and g.group(1).lower().startswith("men"):
+            return "Men's Clothing & Shoes", None
+        return None, "clothing with no men's/women's in the title: Jay picks the category"
+    if cat == "stickers" or "sticker" in title.lower():
+        return None, "sticker: Jay picks the category"
+    return None, f"no category rule for '{cat}'"
 
 
 def load(src):
@@ -44,8 +79,12 @@ def norm(title):
     return re.sub(r"[^a-z0-9]+", " ", (title or "").lower()).strip()
 
 
-def match_live(title, live):
-    """A live listing with the same title, or one title containing the other (40+ characters)."""
+def match_live(title, live, listing_id=None):
+    """The live listing with the feed's listing id, else the same title, or one title containing the other (40+ characters)."""
+    if listing_id:
+        for row in live:
+            if str(row.get("listing_id") or "") == str(listing_id):
+                return row
     t = norm(title)
     for row in live:
         l = norm(row.get("title"))
@@ -56,23 +95,15 @@ def match_live(title, live):
     return None
 
 
-def hand_pick(item):
-    title = item.get("title", "")
-    if "sticker" in title.lower():
-        return "sticker: pick the category by hand"
-    if CLOTHES.search(title) and not GENDER.search(title):
-        return "clothing with no men's/women's in the title: pick the category by hand"
-    return None
-
-
 def picks(feed, live, limit):
     out = {"date": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "feed_items": len(feed.get("items", [])),
-           "picks": [], "already_up": [], "mismatches": [], "restricted": []}
+           "picks": [], "needs_hand_category": [], "already_up": [], "mismatches": [], "restricted": []}
     pool = []
     for item in feed.get("items", []):
         status = (item.get("platforms", {}).get("facebook_marketplace") or {}).get("status")
         title = item.get("title", "")
-        hit = match_live(title, live)
+        fbm = item.get("platforms", {}).get("facebook_marketplace") or {}
+        hit = match_live(title, live, fbm.get("listingId"))
         if hit and hit.get("price") is not None and item.get("price") is not None and float(hit["price"]) != float(item["price"]):
             out["mismatches"].append({"slug": item["slug"], "title": title, "site_price": item["price"],
                                       "live_price": hit["price"], "url": hit.get("url")})
@@ -89,14 +120,19 @@ def picks(feed, live, limit):
             continue
         pool.append(item)
     pool.sort(key=lambda i: (-(i.get("price") or 0), -len(i.get("images") or [])))
-    for item in pool[:limit]:
-        pick = {k: item.get(k) for k in ("slug", "title", "price", "category", "condition", "description", "images")}
-        pick["shop_url"] = f"https://www.thriftyflippaz.com/shop/{item['slug']}/"
-        note = hand_pick(item)
-        if note:
-            pick["category_note"] = note
-        out["picks"].append(pick)
-    out["left_after_today"] = max(0, len(pool) - limit)
+    ready = []
+    for item in pool:
+        category, why = fb_category(item)
+        if not category:
+            out["needs_hand_category"].append({"slug": item["slug"], "title": item["title"], "price": item.get("price"), "why": why})
+            continue
+        pick = {k: item.get(k) for k in ("slug", "title", "price", "description", "images")}
+        pick.update(fb_category=category, fb_condition=fb_condition(item.get("condition")), condition_text=item.get("condition"),
+                    latitude=SANTA_CRUZ[0], longitude=SANTA_CRUZ[1],
+                    shop_url=f"https://www.thriftyflippaz.com/shop/{item['slug']}/")
+        ready.append(pick)
+    out["picks"] = ready[:limit]
+    out["left_after_today"] = max(0, len(ready) - limit)
     return out
 
 

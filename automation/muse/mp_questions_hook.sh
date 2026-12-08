@@ -4,13 +4,33 @@
 # normalising, same 6:30 AM-9:30 PM Pacific window). Separate state file, so the two watchers don't
 # move each other's watermarks.
 # Set SELF_NAMES to the sender name(s) Jay's own messages show in the CLI ("Jay Sunshine" by default).
+# Credit-free replies: when MP_REPLY_SEND=1, a bare "Is this available?" on an item that's still for sale
+# (in the site feed) and not promised to another buyer (~/hooks/state/mp-pending.json, kept by Dash) gets
+# Jay's answer, "Yes", straight from the script. Everything else wakes Dash. MP_REPLY_SEND=0 (default):
+# nothing is sent; every question wakes Dash.
 set -euo pipefail
 source "$HATCH_HOOK_RUNTIME"
 CLI="/opt/hatch/bin/hatch_messenger_cli"
 STATE_FILE="$HOME/hooks/state/mp-questions-seen.json"
 SELF_NAMES="${SELF_NAMES:-Jay Sunshine}"
 DRY_RUN="${HATCH_HOOK_DRY_RUN:-0}"
+SEND="${MP_REPLY_SEND:-0}"
+FEED_CACHE="$HOME/hooks/state/feed.json"; PENDING="$HOME/hooks/state/mp-pending.json"
 mkdir -p "$(dirname "$STATE_FILE")"
+# Site feed, refreshed at most hourly (available items only).
+if [ ! -s "$FEED_CACHE" ] || [ $(( $(date +%s) - $(stat -c %Y "$FEED_CACHE") )) -gt 3600 ]; then
+  curl --fail --silent --show-error --max-time 10 -o "$FEED_CACHE.tmp" https://www.thriftyflippaz.com/ops/local-feed.json \
+    && jq -e '.items | length > 0' "$FEED_CACHE.tmp" >/dev/null && mv "$FEED_CACHE.tmp" "$FEED_CACHE" || log "feed refresh failed; using the last copy"
+fi
+pending="$( [ -s "$PENDING" ] && cat "$PENDING" || echo '{}')"
+AVAILABLE_ONLY='^[[:space:]]*((hi|hello|hey)[[:space:],!.]*)?(is (this|it) )?(still )?(available|for sale)[[:space:]?!.]*$'
+# Thread name is "Buyer · <listing title>": the item = a feed title equal to, or starting with, the part after " · ".
+item_for() {
+  local t; t="$(echo "$1" | sed 's/^[^·]*·[[:space:]]*//' | tr '[:upper:]' '[:lower:]' | sed 's/[^a-z0-9]\+/ /g; s/^ //; s/ $//')"
+  [ -n "$t" ] && [ -s "$FEED_CACHE" ] || return 0
+  jq -r --arg t "$t" '.items[] | (.title | ascii_downcase | gsub("[^a-z0-9]+"; " ") | ltrimstr(" ") | rtrimstr(" ")) as $f
+    | select($f == $t or ($t | length >= 20 and ($f | startswith($t)))) | .slug' "$FEED_CACHE" | head -1
+}
 
 hm="$(TZ=America/Los_Angeles date +%H%M)"
 if [ "$hm" -lt 0630 ] || [ "$hm" -gt 2130 ]; then silent "outside reply hours"; exit 0; fi
@@ -36,8 +56,18 @@ for cid in $(echo "$threads" | jq -r --argjson s "$state" '.[] | select((.update
   sender="$(echo "$last" | jq -r '.sender_name // ""')"
   if echo "$SELF_NAMES" | tr ',' '\n' | grep -qixF -- "$sender"; then continue; fi
   if echo "$last" | jq -e --arg p "$ASK" '(.body // "") | test($p; "i")' >/dev/null; then
+    body="$(echo "$last" | jq -r '.body // ""')"
+    slug="$(item_for "$name")"
+    if [ "$SEND" = "1" ] && [ "$DRY_RUN" != "1" ] && [ -n "$slug" ] \
+       && echo "$body" | grep -qiE "$AVAILABLE_ONLY" \
+       && [ "$(echo "$pending" | jq -r --arg s "$slug" '.[$s] // empty')" = "" ]; then
+      if printf 'Yes' | "$CLI" send --cid "$cid" --text-stdin >/dev/null 2>&1; then
+        log "answered availability: $slug ($cid)"; continue
+      fi
+      log "send failed for $cid; waking Dash"
+    fi
     recent="$(echo "$msgs" | jq -c '[.[-8:][] | {at: .timestamp, sender: (.sender_name // ""), body: ((.body // "") | .[0:300])}]')"
-    items="$(echo "$items" | jq -c --arg c "$cid" --arg n "$name" --argjson m "$recent" '. + [{conversation_id: $c, name: $n, recent: $m}]')"
+    items="$(echo "$items" | jq -c --arg c "$cid" --arg n "$name" --arg s "$slug" --argjson m "$recent" '. + [{conversation_id: $c, name: $n, slug: (if $s == "" then null else $s end), recent: $m}]')"
   fi
 done
 [ "$DRY_RUN" = "1" ] || { echo "$new_state" > "$STATE_FILE.tmp" && mv "$STATE_FILE.tmp" "$STATE_FILE"; }
