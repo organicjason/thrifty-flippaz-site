@@ -1,0 +1,93 @@
+name: Video tools test (no publishing)
+# Push to video-test/** to run every video tool end to end on test footage made in the job
+# (shaky pan over a shop photo + a spoken line), and render one item Reel with the Remotion add-ons.
+# Results come back as a workflow artifact. Nothing is published or posted.
+on:
+  push:
+    branches: ['video-test/**']
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install tools
+        run: |
+          bash scripts/video_tools/setup.sh --heavy
+          sudo apt-get install -y -qq --no-install-recommends espeak-ng >/dev/null
+      - name: Make test footage
+        run: |
+          mkdir -p t/raw
+          P="$(ls public/assets/*.jpg | grep -i -E 'churn|bowl|vase|lamp|jacket' | head -1)"; P="${P:-$(ls public/assets/*.jpg | head -1)}"
+          echo "photo: $P"
+          espeak-ng -s 150 -w t/speech.wav "Look at this. A vintage find for three dollars. These sell for forty on eBay. I'm grabbing it."
+          # landscape-ish source so the reframe has room; shake + grain like a handheld phone in a store
+          ffmpeg -v error -y -loop 1 -i "$P" -i t/speech.wav -filter_complex \
+            "[0:v]scale=2400:-2,crop=1920:1080:240+300*t/12+30*sin(t*9):120+25*cos(t*7),noise=alls=18:allf=t,format=yuv420p[v];[1:a]apad=whole_dur=12[a]" \
+            -map "[v]" -map "[a]" -r 30 -t 12 -c:v libx264 -preset veryfast -crf 22 -c:a aac t/raw/IMG_1001.MOV
+          cp "$P" t/raw/IMG_1002.JPG
+      - name: Clean
+        run: time python3 scripts/video_tools/clean.py --src t/raw --out t/clean
+      - name: Analyze
+        run: |
+          time python3 scripts/video_tools/analyze.py --src t/clean --out t/analysis.json
+          python3 - <<'EOF'
+          import json
+          a = json.load(open("t/analysis.json"))
+          for n, e in a["files"].items():
+              print(n, "errors:", e.get("errors"))
+              print(" scenes", e.get("scenes"), "talk", e.get("talk"), "dead", e.get("dead"))
+              print(" transcript", [s["text"] for s in e.get("transcript") or []])
+              print(" subjects", [(s["at"], s["label"], s["x_smooth"]) for s in (e.get("subjects") or [])][:8])
+              print(" text", (e.get("text") or [])[:3])
+          EOF
+      - name: Plan, masks, render, QA
+        run: |
+          cat > t/plan.json <<'EOF'
+          {"slug": "test", "videos": [{"name": "hunt", "transition": "whip", "segments": [
+            {"type": "hook", "src": "IMG_1001.MOV", "at": 2, "dur": 1.6, "label": "GOODWILL HUNT", "title": "A vintage find for three dollars at Goodwill Santa Cruz", "price": "$3"},
+            {"type": "clip", "src": "IMG_1001.MOV", "start": 0.3, "dur": 3.2, "chip": "TEST CHIP"},
+            {"type": "clip", "src": "IMG_1001.MOV", "start": 3.5, "dur": 1.5, "spotlight": true},
+            {"type": "clip", "src": "IMG_1001.MOV", "start": 5.0, "dur": 1.5, "cutout": "item"},
+            {"type": "photo", "src": "IMG_1002.JPG", "dur": 1.5},
+            {"type": "reveal", "src": "IMG_1001.MOV", "at": 9, "dur": 1.8, "top": "SOLD ON EBAY FOR", "big": "$40"},
+            {"type": "end", "dur": 1.5}]}]}
+          EOF
+          time python3 scripts/video_tools/masks.py --plan t/plan.json --src t/clean --out t/masks --analysis t/analysis.json
+          time python3 scripts/hunt_reels/render.py --plan t/plan.json --src t/clean --out t/out --analysis t/analysis.json --masks t/masks
+          python3 scripts/video_tools/qa.py t/out/*.mp4 --plan t/plan.json --json t/qa.json || echo "::warning::QA failed (see t/qa.json)"
+          for s in 0.5 2.5 4.2 5.7 7.2 9.5; do ffmpeg -v error -y -ss $s -i t/out/hunt.mp4 -frames:v 1 -vf scale=360:-2 "t/out/frame_$s.png"; done
+      - name: Item Reel (Remotion add-ons)
+        run: |
+          mkdir -p reels/public/_t && ls public/assets/*.jpg | head -3 | xargs -I{} cp {} reels/public/_t/
+          python3 -c "import json,os;ph=['_t/'+f for f in sorted(os.listdir('reels/public/_t'))];json.dump({'title':'A Very Long Vintage Item Title That Needs To Shrink To Fit Within Three Lines On The Hook Card','detail':'Test detail','price':45,'chips':['Chip one','Chip two'],'photos':ph,'music':None},open('t/props.json','w'))"
+          cd reels && npm install --no-audit --no-fund --silent && npx remotion render src/index.jsx Reel ../t/out/reel.mp4 --props=../t/props.json
+          cd .. && python3 scripts/video_tools/qa.py t/out/reel.mp4 --no-ocr || echo "::warning::reel QA failed"
+      - name: List TF Hunts (Drive, public link)
+        run: |
+          python3 - <<'EOF'
+          import gdown
+          try:
+              files = gdown.download_folder(id="1f5AJ2sYbKdPvVdhD4t15OICbdKVBX7yK", skip_download=True, quiet=True, remaining_ok=True) or []
+              print(len(files), "files:", [f.path for f in files][:20])
+          except Exception as e:
+              print("listing:", type(e).__name__, e)
+          EOF
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: video-tools-test
+          path: |
+            t/out/*.png
+            t/out/*.mp4
+            t/analysis.json
+            t/qa.json
+          retention-days: 3
