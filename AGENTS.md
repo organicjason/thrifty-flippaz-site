@@ -11,7 +11,7 @@ sold-prices or guide card after every 4th item (`src/data/social-posts.json`); c
 Pace "between one and two" an hour: 30–60 min apart at a random minute, 7 AM–11 PM (~20/day). Restricted sticker
 imagery (drug-related, nude) never goes to Instagram or Facebook (Jay, 2026-12-03). To stop everything: `PAUSED = true`.
 
-**Current situation and priorities: [docs/NOW.md](docs/NOW.md). Read it first; it wins over this file where they differ (it changes week to week, this file holds the standing rules). Current deal: consignment only at 35%, no buying outright (Jay 2026-12-07).**
+**Current situation and priorities: [docs/NOW.md](docs/NOW.md). Read it first; it wins over this file where they differ (it changes week to week, this file holds the standing rules). Current deal (Jay 2026-12-08): consignment at 35% is the default; Jay sometimes buys outright when the item, price and his cash fit. Never promise a purchase.**
 
 ## 0. Jay's goals (2026-11-29) — these win over anything older
 
@@ -62,8 +62,8 @@ Newer words from Jay win over this list; record them here the same day.
   Marketplace job exist, the alert-and-confirm flow stays as the fallback.
 - `automation/README.md` and README mentions of Netlify / zip uploads → Cloudflare Pages only.
 - README "clean empty photo slot" for Vault entries → §4: no empty photo blocks.
-- Issue #5 "Other agents don't edit site code" → any Claude session may open PRs under §2
-  (one editor at a time); ChatGPT and others still don't edit or deploy.
+- Issue #5 "Other agents don't edit site code" → any agent (Claude, Codex/ChatGPT, others) may edit
+  and open site PRs under §2 and §4 (Jay 2026-12-08). One editor at a time still applies.
 - Issue #37 Instagram-login setup → done through Facebook Login (`METATOKEN2`), live.
 
 ### Open conflicts that need Jay (not guessed)
@@ -85,10 +85,12 @@ Newer words from Jay win over this list; record them here the same day.
 
 ## 2. One agent edits the site at a time
 
+- **Any agent may edit the site** (Jay 2026-12-08: Claude, Codex/ChatGPT, others), under these same rules.
 - Before changing anything under `src/`, `public/`, `astro.config.*`,
   `package*.json` or `.github/workflows/`, list the open PRs into
-  `production/cloudflare`. If another agent has one open, **build on top of
-  it or wait**. Do not open a competing PR.
+  `production/cloudflare` **and recent branches** (`claude/*`, `codex/*`, `nightly/*`). If another agent
+  has one open or is working on the same files, **build on top of it or wait**. Do not open a competing PR.
+  Say on the issue which files you're claiming when you start (as Codex did on #167).
 - All site changes go through a PR into `production/cloudflare`.
 - **Publishing is automatic (Jay's choice, 2026-11-27).** When the PR's
   "Site check" passes and your 1280px/390px screenshots look right, merge it

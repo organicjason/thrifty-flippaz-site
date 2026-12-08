@@ -2,7 +2,7 @@
 
 **Read this first, every session.** It's where Jay is today and what comes first because of it. Where it disagrees with an older file, this one wins. Update it the same day anything changes: edit the sections, and add one line to the log at the bottom.
 
-Last updated: **December 8, 2026** (Jay, in chat).
+Last updated: **December 8, 2026** (Jay, in chat; house rules settled in the afternoon).
 
 ## Situation
 - **Night job ended.** About $1,000 of final pay is coming in. Cash on hand is a little over $200.
@@ -12,13 +12,14 @@ Last updated: **December 8, 2026** (Jay, in chat).
 - **Big backlog.** Nothing significant has been listed in a while, and Jay kept buying whenever he could. Clothes, antiques and collectibles all need measuring, photographing and listing.
 
 ## The current deal (until Jay says otherwise)
-- **Consignment only, at 35%.** No buying outright. The terms: 35% of the gross sale, eBay fees come out of proceeds, 90-day window, monthly itemized statement, no sale no cost, free pickup across Santa Cruz County by arrangement.
-- The site says this as of Dec 7: the Sell page, the home page description, and every guide. `src/data/offer.json` keeps `cashOnSpot` false.
+- **Consignment at 35% is the default; sometimes Jay buys outright** when the item, the price and his cash fit (Jay, Dec 8). Never promise a purchase. Consignment terms: 35% of the gross sale, eBay fees come out of proceeds, 90-day window, monthly itemized statement, no sale no cost, free pickup across Santa Cruz County by arrangement.
+- The site says this as of Dec 8: `src/data/offer.json` (`cashOnSpot` true, `cashLine` = consignment default, some items bought outright, ask when you text) shows on the Sell page and every guide's contact box.
 
 ## Priorities, in order
 1. **Ship the waiting orders.** It's earned money, and late shipping hurts the accounts.
 2. **Set up the unit:** stage bins INTAKE → TO SHOOT → LISTED (with bin codes) → SOLD/TO SHIP, the photo box on a fixed shelf, the Yeti under it, and the shipping station by the door.
 3. **Process the backlog:** measure, photograph, list. Volume of finished listings is the measure.
+- **Top agent priority (Jay, Dec 8): the regional sales hub [#167](https://github.com/organicjason/thrifty-flippaz-site/issues/167) and organizer network [#168](https://github.com/organicjason/thrifty-flippaz-site/issues/168)** — ahead of other queue work, in agent time only (it never takes Jay's time from orders). Codex is building the first slice on `codex/sales-hub-v1`.
 4. **Pick the channel per item:**
    - **Facebook Marketplace first.** It's local cash. Max 8 new listings a day, 3–10 minutes apart; never faster.
    - **eBay** for anything a national market pays more for.
@@ -36,7 +37,8 @@ Last updated: **December 8, 2026** (Jay, in chat).
   - the Marketplace bulk file;
   - shoot lists, highest price first.
 - **Cost nothing new.** Scripts first. The nightly site run keeps going on its own and shouldn't need Jay's time.
-- **Don't add new projects** while the backlog is moving. Guide and site work continue only through the nightly run.
+- **No new projects beyond the sales hub (#167/#168)** while the backlog is moving. Other guide and site work continue through the nightly run.
+- **Any agent may edit the site** (Jay, Dec 8), one editor at a time on the same files (AGENTS.md §2).
 
 ## Open questions for Jay
 - **Craigslist:** post as owner (free) or as dealer ($5 each)? The business sells its own inventory.
@@ -50,6 +52,7 @@ Last updated: **December 8, 2026** (Jay, in chat).
 - Craigslist, Posting fees: https://www.craigslist.org/about/help/posting_fees
 
 ## Log (newest first; one line per change)
+- 2026-12-08: House rules settled: consignment at 35% default + sometimes buy outright (site line on); any agent may edit the site (Codex included); sales hub #167/#168 is top agent priority.
 - 2026-12-08: Footage upload solved: Drive folder TF Hunts (thriftyflippaz@gmail.com, view-only link); a shoot subfolder is picked up every 2 h and cleaned/analyzed automatically. Record 1080p 30 fps. Video editing tools (captions, reframe, transitions, QA gate, cutouts) added; Instagram stats still blocked on the token's instagram_manage_insights permission.
 - 2026-12-08: Jay sent Dash the Marketplace green-light: daily picks approved with one yes (max 8, 3–10 min apart), buyer questions answered without asking, offers at 90%+ accepted, live listing price wins, sales only on message proof, background runs back on for Marketplace posting + evening summary only.
 - 2026-12-08: Marketplace autopilot for Dash (Muse) built from Dash's capability brief: `automation/muse/` picks → Jay's one yes → credit-free poster hook (8/day, 3–10 min) → posted file → site ledger; availability "Yes" replies credit-free, everything else wakes Dash. Not live until Jay sends Dash the green-light (90% offer floor, live price wins).
