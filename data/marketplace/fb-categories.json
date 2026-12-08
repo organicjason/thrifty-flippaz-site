@@ -1,7 +1,8 @@
 {
   "_note": "Facebook Marketplace category per shop item (slug), for Dash's picks (scripts/marketplace_picks.py). Overrides the title rules. A category is used only once its name is in `verified` (accepted by facebook-cli listing create); until then the item is listed for Jay with the reason. Dash adds a name to `verified` after it works once. Unisex clothing with no men's/women's on its page is placed under Men's Clothing & Shoes (Claude, 2026-12-08); change any line here.",
   "verified": [
-    "Antiques & Collectibles"
+    "Antiques & Collectibles",
+    "Women's Clothing & Shoes"
   ],
   "items": {
     "49ers-shirt-1984-montana-young": "Antiques & Collectibles",
