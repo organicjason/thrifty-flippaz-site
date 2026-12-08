@@ -1,0 +1,519 @@
+{
+ "files": {
+  "IMG_1001.MOV": {
+   "seconds": 12.0,
+   "scenes": [],
+   "talk": [
+    [
+     0.0,
+     7.13
+    ]
+   ],
+   "dead": [],
+   "sharp": {
+    "per_scene": [
+     {
+      "scene": [
+       0,
+       11.73
+      ],
+      "at": 2.13,
+      "score": 2218.4
+     }
+    ],
+    "top": [
+     {
+      "at": 2.13,
+      "score": 2218.4
+     },
+     {
+      "at": 6.93,
+      "score": 2202.3
+     },
+     {
+      "at": 0.27,
+      "score": 2192.2
+     },
+     {
+      "at": 0.53,
+      "score": 2126.4
+     },
+     {
+      "at": 1.33,
+      "score": 2115.0
+     }
+    ]
+   },
+   "text": [
+    {
+     "at": 0.0,
+     "words": [
+      "Side",
+      "and",
+      "Side",
+      "show",
+      "the",
+      "same",
+      "pieces.",
+      "SIDE",
+      "pieces)"
+     ]
+    },
+    {
+     "at": 1.0,
+     "words": [
+      "Side",
+      "and",
+      "Side",
+      "show",
+      "the",
+      "same",
+      "pieces.",
+      "SIDE",
+      "(same",
+      "piec"
+     ]
+    },
+    {
+     "at": 2.0,
+     "words": [
+      "Side",
+      "and",
+      "Side",
+      "show",
+      "the",
+      "same",
+      "pieces.",
+      "SIDE",
+      "ame",
+      "pieces)",
+      "aff"
+     ]
+    },
+    {
+     "at": 3.0,
+     "words": [
+      "ide",
+      "and",
+      "Side",
+      "show",
+      "the",
+      "same",
+      "pieces.",
+      "SIDE",
+      "(same",
+      "pieces)"
+     ]
+    },
+    {
+     "at": 4.0,
+     "words": [
+      "and",
+      "Side",
+      "show",
+      "the",
+      "same",
+      "pieces.",
+      "SIDE",
+      "pieces)"
+     ]
+    },
+    {
+     "at": 5.0,
+     "words": [
+      "Aand",
+      "Side",
+      "show",
+      "the",
+      "same",
+      "SIDE",
+      "pieces)"
+     ]
+    },
+    {
+     "at": 6.0,
+     "words": [
+      "and",
+      "Side",
+      "show",
+      "the",
+      "same",
+      "pieces.",
+      "SIDE",
+      "pieces)"
+     ]
+    },
+    {
+     "at": 7.0,
+     "words": [
+      "and",
+      "Side",
+      "show",
+      "the",
+      "same",
+      "pieces.",
+      "SIDE",
+      "(same",
+      "pieces)",
+      "att"
+     ]
+    },
+    {
+     "at": 8.0,
+     "words": [
+      "Side",
+      "show",
+      "the",
+      "same",
+      "pieces.",
+      "SIDE",
+      "(same",
+      "pieces)"
+     ]
+    },
+    {
+     "at": 9.0,
+     "words": [
+      "Side",
+      "show",
+      "the",
+      "same",
+      "pieces.",
+      "SIDE",
+      "(sam"
+     ]
+    },
+    {
+     "at": 10.0,
+     "words": [
+      "Side",
+      "show",
+      "the",
+      "same",
+      "pieces.",
+      "SIDE",
+      "(same",
+      "pieces)"
+     ]
+    },
+    {
+     "at": 11.0,
+     "words": [
+      "Side",
+      "show",
+      "the",
+      "same",
+      "pieces.",
+      "SIDE",
+      "(same",
+      "pieces)"
+     ]
+    }
+   ],
+   "transcript": [
+    {
+     "start": 0.0,
+     "end": 6.76,
+     "text": "look at this, a vintage find for $3, new sell for $40 on ebay, I'm grabbing it.",
+     "words": [
+      {
+       "w": "look",
+       "start": 0.0,
+       "end": 0.24
+      },
+      {
+       "w": "at",
+       "start": 0.24,
+       "end": 0.36
+      },
+      {
+       "w": "this,",
+       "start": 0.36,
+       "end": 0.68
+      },
+      {
+       "w": "a",
+       "start": 1.1,
+       "end": 1.3
+      },
+      {
+       "w": "vintage",
+       "start": 1.3,
+       "end": 1.64
+      },
+      {
+       "w": "find",
+       "start": 1.64,
+       "end": 2.08
+      },
+      {
+       "w": "for",
+       "start": 2.08,
+       "end": 2.44
+      },
+      {
+       "w": "$3,",
+       "start": 2.44,
+       "end": 2.8
+      },
+      {
+       "w": "new",
+       "start": 3.44,
+       "end": 3.78
+      },
+      {
+       "w": "sell",
+       "start": 3.78,
+       "end": 4.06
+      },
+      {
+       "w": "for",
+       "start": 4.06,
+       "end": 4.38
+      },
+      {
+       "w": "$40",
+       "start": 4.38,
+       "end": 4.82
+      },
+      {
+       "w": "on",
+       "start": 4.82,
+       "end": 5.0
+      },
+      {
+       "w": "ebay,",
+       "start": 5.0,
+       "end": 5.32
+      },
+      {
+       "w": "I'm",
+       "start": 5.94,
+       "end": 6.14
+      },
+      {
+       "w": "grabbing",
+       "start": 6.14,
+       "end": 6.38
+      },
+      {
+       "w": "it.",
+       "start": 6.38,
+       "end": 6.76
+      }
+     ]
+    }
+   ],
+   "subjects": [
+    {
+     "at": 0.0,
+     "x": 0.84,
+     "y": 0.52,
+     "w": 0.31,
+     "h": 0.56,
+     "label": "clock",
+     "x_smooth": 0.63
+    },
+    {
+     "at": 0.53,
+     "x": 0.22,
+     "y": 0.95,
+     "w": 0.19,
+     "h": 0.1,
+     "label": "bowl",
+     "x_smooth": 0.52
+    },
+    {
+     "at": 1.07,
+     "x": 0.84,
+     "y": 0.95,
+     "w": 0.2,
+     "h": 0.09,
+     "label": "bowl",
+     "x_smooth": 0.58
+    },
+    {
+     "at": 1.6,
+     "x": 0.19,
+     "y": 0.61,
+     "w": 0.27,
+     "h": 0.47,
+     "label": "clock",
+     "x_smooth": 0.58
+    },
+    {
+     "at": 2.13,
+     "x": 0.82,
+     "y": 0.54,
+     "w": 0.32,
+     "h": 0.56,
+     "label": "clock",
+     "x_smooth": 0.57
+    },
+    {
+     "at": 2.67,
+     "x": 0.82,
+     "y": 0.95,
+     "w": 0.2,
+     "h": 0.09,
+     "label": "bowl",
+     "x_smooth": 0.56
+    },
+    {
+     "at": 3.2,
+     "x": 0.18,
+     "y": 0.95,
+     "w": 0.19,
+     "h": 0.1,
+     "label": "bowl",
+     "x_smooth": 0.68
+    },
+    {
+     "at": 3.73,
+     "x": 0.8,
+     "y": 0.53,
+     "w": 0.32,
+     "h": 0.56,
+     "label": "clock",
+     "x_smooth": 0.55
+    },
+    {
+     "at": 4.27,
+     "x": 0.79,
+     "y": 0.53,
+     "w": 0.32,
+     "h": 0.56,
+     "label": "clock",
+     "x_smooth": 0.54
+    },
+    {
+     "at": 4.8,
+     "x": 0.16,
+     "y": 0.95,
+     "w": 0.19,
+     "h": 0.1,
+     "label": "bowl",
+     "x_smooth": 0.53
+    },
+    {
+     "at": 5.33,
+     "x": 0.78,
+     "y": 0.95,
+     "w": 0.2,
+     "h": 0.09,
+     "label": "bowl",
+     "x_smooth": 0.52
+    },
+    {
+     "at": 5.87,
+     "x": 0.13,
+     "y": 0.61,
+     "w": 0.27,
+     "h": 0.47,
+     "label": "clock",
+     "x_smooth": 0.39
+    },
+    {
+     "at": 6.4,
+     "x": 0.76,
+     "y": 0.53,
+     "w": 0.32,
+     "h": 0.56,
+     "label": "clock",
+     "x_smooth": 0.51
+    },
+    {
+     "at": 6.93,
+     "x": 0.13,
+     "y": 0.61,
+     "w": 0.25,
+     "h": 0.47,
+     "label": "bowl",
+     "x_smooth": 0.5
+    },
+    {
+     "at": 7.47,
+     "x": 0.75,
+     "y": 0.53,
+     "w": 0.32,
+     "h": 0.56,
+     "label": "frisbee",
+     "x_smooth": 0.62
+    },
+    {
+     "at": 8.0,
+     "x": 0.74,
+     "y": 0.52,
+     "w": 0.32,
+     "h": 0.56,
+     "label": "clock",
+     "x_smooth": 0.62
+    },
+    {
+     "at": 8.53,
+     "x": 0.73,
+     "y": 0.54,
+     "w": 0.32,
+     "h": 0.56,
+     "label": "clock",
+     "x_smooth": 0.74
+    },
+    {
+     "at": 9.07,
+     "x": 0.73,
+     "y": 0.52,
+     "w": 0.32,
+     "h": 0.56,
+     "label": "clock",
+     "x_smooth": 0.73
+    },
+    {
+     "at": 9.6,
+     "x": 0.73,
+     "y": 0.53,
+     "w": 0.32,
+     "h": 0.56,
+     "label": "clock",
+     "x_smooth": 0.73
+    },
+    {
+     "at": 10.13,
+     "x": 0.72,
+     "y": 0.53,
+     "w": 0.32,
+     "h": 0.56,
+     "label": "clock",
+     "x_smooth": 0.73
+    },
+    {
+     "at": 10.67,
+     "x": 0.72,
+     "y": 0.53,
+     "w": 0.32,
+     "h": 0.56,
+     "label": "clock",
+     "x_smooth": 0.72
+    },
+    {
+     "at": 11.2,
+     "x": 0.73,
+     "y": 0.96,
+     "w": 0.19,
+     "h": 0.08,
+     "label": "bowl",
+     "x_smooth": 0.72
+    },
+    {
+     "at": 11.73,
+     "x": 0.72,
+     "y": 0.52,
+     "w": 0.32,
+     "h": 0.56,
+     "label": "clock",
+     "x_smooth": 0.72
+    }
+   ]
+  }
+ },
+ "music": null
+}

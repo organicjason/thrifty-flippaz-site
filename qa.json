@@ -1,0 +1,25 @@
+[
+ {
+  "file": "t/out/hunt.mp4",
+  "seconds": 12.6,
+  "mb": 23.2,
+  "errors": [],
+  "warnings": [
+   "ig_zones: 'pieces)' at 2.0 s, y=212",
+   "ig_zones: 'CHIP' at 3.0 s, y=218",
+   "ig_zones: 'SIDE' at 5.5 s, y=219",
+   "ig_zones: '(same' at 5.5 s, y=217",
+   "ig_zones: 'pieces)' at 5.5 s, y=218",
+   "ig_zones: 'ancisco' at 8.0 s, y=70",
+   "ig_zones: '49ers' at 8.0 s, y=70",
+   "ig_zones: 'Medallions' at 8.0 s, y=70",
+   "edges: 'pieces' at 1.0 s, x=899",
+   "edges: 'ID' at 4.5 s, x=10",
+   "edges: 'ancisco' at 8.0 s, x=0",
+   "edges: 'the' at 8.0 s, x=13",
+   "edges: 'the' at 8.5 s, x=2",
+   "edges: 'ncisco' at 9.0 s, x=8",
+   "edges: 'he' at 9.0 s, x=10"
+  ]
+ }
+]
