@@ -29,7 +29,7 @@ for (const excluded of ['california-coin-club-medals-lot-5', 'polo-ralph-lauren-
 
 // ---- Userscript 3.x (Marketplace only), run against a Marketplace-like form ----
 const fixtureItem = (sku, title, marketplace = 'unknown', extra = {}) => ({
-  sku, slug: sku, title, price: 45, condition: 'Good', description: 'Local pickup in Santa Cruz.',
+  sku, slug: sku, title, price: 45, category: 'antiques', condition: 'Good', description: 'Local pickup in Santa Cruz.',
   images: ['https://thriftyflippaz.com/assets/test.jpg', 'https://i.ebayimg.com/images/g/x/s-l1600.jpg'],
   platforms: { ebay: audited, facebook_marketplace: listingRecord(marketplace, ['Fixture']) }, ...extra,
 });
@@ -50,6 +50,9 @@ const form = `<!doctype html><meta charset="utf-8"><meta name="viewport" content
 <label>Title<input aria-label="Title"></label><label>Price<input aria-label="Price"></label>
 <button type="button" aria-label="Condition" role="combobox" onclick="document.getElementById('opts').hidden=false">Condition</button>
 <div id="opts" role="listbox" hidden><div role="option" onclick="window.cond=this.textContent">New</div><div role="option" onclick="window.cond=this.textContent">Used – Good</div></div>
+<div role="button" tabindex="0" aria-label="Category" onclick="document.getElementById('cats').hidden=false">Category</div>
+<div id="cats" role="dialog" hidden><div role="button" tabindex="0">Tools</div><div role="button" tabindex="0" onclick="window.catParent=this.textContent;this.parentElement.hidden=true;document.getElementById('subcats').hidden=false">Antiques &amp; Collectibles</div></div>
+<div id="subcats" role="dialog" hidden><div role="button" tabindex="0">Collectibles</div><div role="button" tabindex="0" onclick="window.cat=this.textContent;this.parentElement.hidden=true">Antiques</div></div>
 <label>Description<textarea aria-label="Description"></textarea></label>
 <input type="file" accept="image/*,image/heic" multiple>
 <button type="submit">Publish</button></form></div>\`;
@@ -106,6 +109,8 @@ try {
   assert.equal(await page.getByLabel('Price').inputValue(), '45');
   assert.equal(await page.getByLabel('Description').inputValue(), 'Local pickup in Santa Cruz.');
   assert.equal(await page.evaluate(() => window.cond), 'Used – Good');
+  assert.equal(await page.evaluate(() => window.catParent), 'Antiques & Collectibles');
+  assert.equal(await page.evaluate(() => window.cat), 'Antiques');
   assert.equal(await page.evaluate(() => document.querySelector('input[type=file]').files.length), 2);
   assert.equal(await page.evaluate(() => Boolean(window.didSubmit)), false);
   await photo('marketplace-filled-390.png');
@@ -172,10 +177,10 @@ try {
   await page.waitForTimeout(900);
   assert.equal(await bar.count(), 0);
   const header = readFileSync('public/ops/tf-crosslister.user.js', 'utf8').split('==/UserScript==')[0];
-  assert.match(header, /@version\s+3\.0\.0/);
+  assert.match(header, /@version\s+3\.1\.1/);
   assert.doesNotMatch(header, /craigslist|offerup|nextdoor|@require/i);
 
-  console.log('Passed: feed eligibility, Marketplace filter, late-form fill (text, condition, 2 photos, no submit), mark posted with link, 8/day + 3-min pacing, triage without counting, undo, 2.x marks, empty/failed feed, page scope.');
+  console.log('Passed: feed eligibility, Marketplace filter, late-form fill (text, condition, category, 2 photos, no submit), mark posted with link, 8/day + 3-min pacing, triage without counting, undo, 2.x marks, empty/failed feed, page scope.');
 } finally {
   await browser.close();
 }
