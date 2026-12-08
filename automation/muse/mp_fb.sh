@@ -48,7 +48,11 @@ fb_create() {
 }
 
 # The new listing's id from fb_create's output (empty if none).
-fb_created_id() { fb_norm | jq -r '(.listing_id // .id // .listing.id // (.url // "" | capture("item/(?<i>[0-9]+)").i) // empty) | tostring' 2>/dev/null; }
+# Fixed Dec 8 (Dash): create returns listing_id flat at top level, no .data wrapper —
+# fb_norm dropped it, so the id came back empty and stalled the queue. Look at .data if
+# present, else the doc itself. The create output also mixes in plain-text "Uploading..."
+# lines, which break jq -s — keep only lines starting with "{" first.
+fb_created_id() { grep '^{' | jq -sr '[.[] | select(type == "object") | (.data // .) | (.listing_id // .id // .listing.id // ((.url // "") | capture("item/(?<i>[0-9]+)").i) // empty)] | map(select(. != null and . != "")) | (.[0] // empty | tostring)' 2>/dev/null; }
 
 # Read a listing back: prints the listing object, or fails (non-zero) if it doesn't exist.
 # VERIFIED Dec 8 (Dash): the flag is --listing-id (NOT --id), and details come back under
