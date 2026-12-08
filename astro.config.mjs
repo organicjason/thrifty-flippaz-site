@@ -44,7 +44,32 @@ const localFeedCopy = {
   },
 };
 
+// Google Images: one image sitemap listing every item photo (scripts/fetch_item_photos.py) with the page it
+// belongs to. Referenced from robots.txt. Only pages that were built and photos that exist are listed.
+const imageSitemap = {
+  name: 'image-sitemap',
+  hooks: {
+    'astro:build:done': ({ dir, logger }) => {
+      const root = fileURLToPath(dir);
+      let photos = {};
+      try { photos = JSON.parse(readFileSync('src/data/item-photos.json', 'utf8')); } catch { photos = {}; }
+      const esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      let urls = 0, imgs = 0;
+      const body = Object.entries(photos).flatMap(([slug, list]) => {
+        if (!list.length || !existsSync(join(root, 'shop', slug, 'index.html'))) return [];
+        const shown = list.filter((p) => existsSync(join(root, p.src.replace(/^\//, ''))));
+        if (!shown.length) return [];
+        urls++; imgs += shown.length;
+        return [`<url><loc>https://thriftyflippaz.com/shop/${esc(slug)}/</loc>${shown.map((p) => `<image:image><image:loc>https://thriftyflippaz.com${esc(p.src)}</image:loc></image:image>`).join('')}</url>`];
+      });
+      writeFileSync(join(root, 'sitemap-images.xml'),
+        `<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">${body.join('')}</urlset>\n`);
+      logger.info(`image sitemap: ${imgs} photos on ${urls} item pages`);
+    },
+  },
+};
+
 export default defineConfig({
   site: 'https://thriftyflippaz.com',
-  integrations: [sitemap({ filter: (page) => !new URL(page).pathname.startsWith('/ops/') && !page.includes('/card/') && !page.includes('/post-card/') && !page.includes('/post-pack') && !page.includes('/insert') }), trailingSlashLinks, localFeedCopy],
+  integrations: [sitemap({ filter: (page) => !new URL(page).pathname.startsWith('/ops/') && !page.includes('/card/') && !page.includes('/post-card/') && !page.includes('/post-pack') && !page.includes('/insert') }), trailingSlashLinks, localFeedCopy, imageSitemap],
 });
