@@ -56,7 +56,7 @@ def main():
     for s in detected["sales"]:
         lid = str(s.get("listing_id") or "")
         if s.get("confidence") != "confirmed":
-            if mapping.get(lid) not in recorded_slugs:  # already recorded from Jay's own word
+            if mapping.get(lid) not in recorded_slugs and not (lid and f"listing {lid}" in ledger):  # already recorded
                 ask.append(s)
             continue
         if lid and f"listing {lid}" in ledger:
