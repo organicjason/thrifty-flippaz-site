@@ -113,6 +113,10 @@ What those jobs do:
 
 - The whole look lives in **`src/styles/tf.css`**. Use its classes; do not add
   colours, fonts or one-off styles in pages.
+  The pre-redesign `global.css` was folded in and deleted (Dec 8). `scripts/style_guard.mjs` (Site check)
+  fails a PR that adds another stylesheet, a page `<style>` block or a color outside the palette.
+- **Every inner page opens with `PageHero`** (`src/components/PageHero.astro`): photo or solid green band,
+  gold eyebrow, headline with the accent words in gold, gold rule. Same language as the home page.
 - Palette: green `#0B3D24`, cream `#FFF6E0`, paper `#F6EBCD`, gold `#FFC72C`,
   rust `#C85A32`, brown `#8A5A12`. Type: Plus Jakarta Sans, JetBrains Mono.
   Spacing in Fibonacci steps (3 5 8 13 21 34 55 89); splits near 1:1.618.
