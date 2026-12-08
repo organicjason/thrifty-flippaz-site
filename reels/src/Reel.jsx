@@ -6,6 +6,12 @@ import {
   AbsoluteFill, Audio, Img, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig, Easing,
 } from 'remotion';
 import { loadFont } from '@remotion/fonts';
+import { TransitionSeries, linearTiming, springTiming } from '@remotion/transitions';
+import { slide } from '@remotion/transitions/slide';
+import { fade } from '@remotion/transitions/fade';
+import { CameraMotionBlur } from '@remotion/motion-blur';
+import { measureText } from '@remotion/layout-utils';
+import { noise2D } from '@remotion/noise';
 
 const GREEN = '#0B3D24', GOLD = '#FFC72C', CREAM = '#FFF6E0', INK = '#111';
 loadFont({ family: 'Jakarta', url: staticFile('fonts/jakarta-800.woff2'), weight: '800' });
@@ -13,28 +19,62 @@ loadFont({ family: 'Mono', url: staticFile('fonts/mono-700.woff2'), weight: '700
 
 const staticSrc = (s) => (s && /^https?:/.test(s) ? s : staticFile(s));
 const HOOK = 48, CUT = 22, PRICE = 36, END = 42;
+// Transitions overlap neighbouring shots by T frames; each shot is lengthened by T so every shot keeps
+// its on-screen time and the Reel's total length is unchanged.
+const T = 6;
 export const reelDuration = (p) => HOOK + Math.max(0, (p.photos || []).length - 1) * CUT + PRICE + END;
 
 // Instagram covers ~220 px at the top and ~420 px at the bottom with its own UI, and the feed and
 // profile grid show only the middle 4:5 / 3:4 (top and bottom ~285 px cut). Keep text inside both.
 const SAFE_TOP = 300, SAFE_BOTTOM = 440, SIDE = 64;
-const titleSize = (t) => (t.length > 60 ? 62 : t.length > 40 ? 74 : 90);
+// Biggest size (90 -> 54) that keeps the title within 3 lines at the real font metrics (@remotion/layout-utils).
+const titleSize = (t) => {
+  const maxW = 1080 - 2 * SIDE;
+  for (const size of [90, 82, 74, 66, 60, 54]) {
+    let lines = 1, cur = 0;
+    const space = measureText({ text: ' ', fontFamily: 'Jakarta', fontWeight: '800', fontSize: size }).width;
+    for (const w of String(t).split(/\s+/)) {
+      const ww = measureText({ text: w, fontFamily: 'Jakarta', fontWeight: '800', fontSize: size }).width;
+      if (cur && cur + space + ww > maxW) { lines += 1; cur = ww; } else { cur += (cur ? space : 0) + ww; }
+    }
+    if (lines <= 3) return size;
+  }
+  return 54;
+};
 
-const Photo = ({ src, dir = 1, len, punch = false }) => {
+// Film grain: SVG turbulence with a new seed every frame, very low opacity (matches the site's warm film look).
+const Grain = () => {
+  const f = useCurrentFrame();
+  return (
+    <AbsoluteFill style={{ pointerEvents: 'none', opacity: 0.07, mixBlendMode: 'overlay' }}>
+      <svg width="1080" height="1920"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed={f % 12} /></filter>
+        <rect width="1080" height="1920" filter="url(#g)" /></svg>
+    </AbsoluteFill>
+  );
+};
+
+const Photo = ({ src, dir = 1, len, punch = false, seed = 0 }) => {
   const f = useCurrentFrame();
   // gentle motion only: the frame already holds the whole photo, so big zooms would crop it again
   const s = punch
     ? interpolate(f, [0, 10, len], [1.1, 1.02, 1.0], { extrapolateRight: 'clamp', easing: Easing.out(Easing.cubic) })
     : interpolate(f, [0, len], [1.0, 1.04]);
-  const x = punch ? 0 : interpolate(f, [0, len], [dir * -10, dir * 10]);
-  const whip = punch ? 0 : interpolate(f, [0, 5], [dir * 120, 0], { extrapolateRight: 'clamp', easing: Easing.out(Easing.quad) });
-  const blur = punch ? 0 : interpolate(f, [0, 5], [18, 0], { extrapolateRight: 'clamp' });
+  // handheld drift from @remotion/noise instead of a straight pan: a few px, organic, different per shot
+  const x = punch ? 0 : interpolate(f, [0, len], [dir * -10, dir * 10]) + 6 * noise2D('x' + seed, f / 40, 0);
+  const y = punch ? 0 : 5 * noise2D('y' + seed, 0, f / 40);
   return (
     <AbsoluteFill style={{ overflow: 'hidden', background: INK }}>
       <Img src={src} style={{ width: '100%', height: '100%', objectFit: 'cover',
-        transform: `translateX(${x + whip}px) scale(${s})`, filter: `blur(${blur}px)` }} />
+        transform: `translate(${x}px, ${y}px) scale(${s})` }} />
     </AbsoluteFill>
   );
+};
+
+// The hook's punch-in, rendered with real motion blur for its fast first frames only (cheap: 10 frames x 5 samples).
+const PunchPhoto = ({ src, len }) => {
+  const f = useCurrentFrame();
+  const inner = <Photo src={src} punch len={len} />;
+  return f < 10 ? <CameraMotionBlur samples={5} shutterAngle={180}>{inner}</CameraMotionBlur> : inner;
 };
 
 const Shade = ({ top = 0.55, bottom = 0.65 }) => (
@@ -104,24 +144,31 @@ const EndCard = () => {
 export const Reel = ({ title, detail, price, chips = [], photos = [], music }) => {
   const { durationInFrames } = useVideoConfig();
   const rest = photos.slice(1);
-  const priceStart = HOOK + rest.length * CUT;
   const priceText = Number(price) % 1 ? Number(price).toFixed(2) : String(price);
+  const whip = (i) => slide({ direction: i % 2 ? 'from-left' : 'from-right' });
+  const timing = springTiming({ config: { damping: 200 }, durationInFrames: T, durationRestThreshold: 0.001 });
   return (
     <AbsoluteFill style={{ background: INK }}>
       {music ? <Audio src={staticSrc(music)} volume={(f) => interpolate(f, [0, 10, durationInFrames - 20, durationInFrames], [0, 1, 1, 0], { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' })} /> : null}
-      <Sequence durationInFrames={HOOK}>
-        <Photo src={staticSrc(photos[0])} punch len={HOOK} /><Shade top={0.7} /><Hook title={title} detail={detail} price={priceText} />
-      </Sequence>
-      {rest.map((src, i) => (
-        <Sequence key={i} from={HOOK + i * CUT} durationInFrames={CUT}>
-          <Photo src={staticSrc(src)} dir={i % 2 ? 1 : -1} len={CUT} /><Shade top={0.2} bottom={0.55} />
-          {chips[i] ? <Chip text={chips[i]} /> : null}
-        </Sequence>
-      ))}
-      <Sequence from={priceStart} durationInFrames={PRICE}>
-        <Photo src={staticSrc(photos[photos.length - 1])} len={PRICE} /><PriceReveal price={priceText} />
-      </Sequence>
-      <Sequence from={priceStart + PRICE} durationInFrames={END}><EndCard /></Sequence>
+      <TransitionSeries>
+        <TransitionSeries.Sequence durationInFrames={HOOK + T}>
+          <PunchPhoto src={staticSrc(photos[0])} len={HOOK} /><Shade top={0.7} /><Hook title={title} detail={detail} price={priceText} />
+        </TransitionSeries.Sequence>
+        {rest.flatMap((src, i) => [
+          <TransitionSeries.Transition key={`t${i}`} presentation={whip(i)} timing={timing} />,
+          <TransitionSeries.Sequence key={`s${i}`} durationInFrames={CUT + T}>
+            <Photo src={staticSrc(src)} dir={i % 2 ? 1 : -1} len={CUT + T} seed={i} /><Shade top={0.2} bottom={0.55} />
+            {chips[i] ? <Chip text={chips[i]} /> : null}
+          </TransitionSeries.Sequence>,
+        ])}
+        <TransitionSeries.Transition presentation={fade()} timing={linearTiming({ durationInFrames: T })} />
+        <TransitionSeries.Sequence durationInFrames={PRICE + T}>
+          <Photo src={staticSrc(photos[photos.length - 1])} len={PRICE + T} seed={99} /><PriceReveal price={priceText} />
+        </TransitionSeries.Sequence>
+        <TransitionSeries.Transition presentation={fade()} timing={linearTiming({ durationInFrames: T })} />
+        <TransitionSeries.Sequence durationInFrames={END}><EndCard /></TransitionSeries.Sequence>
+      </TransitionSeries>
+      <Grain />
     </AbsoluteFill>
   );
 };
