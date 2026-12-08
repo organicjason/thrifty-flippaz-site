@@ -1,5 +1,5 @@
 ---
-import PhotoPanel from "../../components/PhotoPanel.astro";
+import PageHero from "../../components/PageHero.astro";
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { allGuides } from '../../lib/guides';
 
@@ -10,11 +10,10 @@ const guides = [...bolo, ...all.filter((g) => g.data.category !== 'BOLO').sort((
 ---
 
 <BaseLayout title="Guides — What to Look For" current="guides">
+  <PageHero eyebrow={`Guides · ${guides.length} and counting`} title="What to look" accent="for." image="6100-tower-lens-and-bellows-wide.webp" position="65% center">
+    <p>Practical guides to reading labels, spotting useful details, and figuring out what you have. Type to filter.</p>
+  </PageHero>
   <div class="wrap">
-    <PhotoPanel heading="h1" title="What to Look For" image="6100-tower-lens-and-bellows-wide.webp" position="65% center"><p>
-      Practical guides to reading labels, spotting useful details, and figuring
-      out what you have. Type to filter.
-    </p></PhotoPanel>
 
     {bolo[0] && (
       <p class="guide-bolo-latest"><span class="tf-eyebrow">Today's BOLO hits</span><br /><a href={`/guides/${bolo[0].data.slug}/`}>{bolo[0].data.title} →</a></p>

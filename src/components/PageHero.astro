@@ -1,0 +1,26 @@
+---
+// Kit page hero for every inner page (Dec 8): the same full-width band language as the home page —
+// photo or solid green, gold eyebrow, big headline with the accent words in gold, gold rule underneath.
+// `title` + `accent` render as "Title <em>accent</em>". Put the intro in the default slot, buttons in "actions",
+// and anything above the headline (breadcrumb) in "top".
+interface Props {
+  title: string;
+  accent?: string;
+  eyebrow?: string;
+  image?: string;      // file in /images/past-finds/ (or an absolute /path); omit for the solid green band
+  position?: string;
+  compact?: boolean;   // shorter band (articles, small pages)
+}
+const { title, accent, eyebrow, image, position = 'center', compact = false } = Astro.props;
+const src = image ? (image.startsWith('/') ? image : `/images/past-finds/${image}`) : null;
+---
+<section class:list={['tf-hero', { 'tf-hero--photo': src, 'tf-hero--compact': compact }]} style={src ? `--hero: url("${src}"); --hero-pos: ${position};` : undefined}>
+  {src && <div class="tf-hero__shade" aria-hidden="true"></div>}
+  <div class="tf-wrap tf-hero__inner">
+    <slot name="top" />
+    {eyebrow && <span class="tf-eyebrow tf-eyebrow--gold">{eyebrow}</span>}
+    <h1 class="tf-h tf-h--light tf-hero__h">{title}{accent && <> <em>{accent}</em></>}</h1>
+    {Astro.slots.has('default') && <div class="tf-hero__sub"><slot /></div>}
+    {Astro.slots.has('actions') && <div class="tf-hero__actions"><slot name="actions" /></div>}
+  </div>
+</section>

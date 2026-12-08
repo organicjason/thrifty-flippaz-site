@@ -1,12 +1,13 @@
 ---
+import PageHero from '../components/PageHero.astro';
 import BaseLayout from '../layouts/BaseLayout.astro';
 // Policy as set by Jay, 2026-11-29. Google Merchant Center checks this page against its settings:
 // keep the two in sync (Merchant Center → Shipping and returns).
 ---
 
 <BaseLayout title="Shipping & Returns" description="How Thrifty Flippaz ships orders and handles returns: USPS shipping priced per item, free local pickup in Santa Cruz, and 30-day returns.">
+  <PageHero compact eyebrow="Orders" title="Shipping &" accent="returns." />
   <div class="wrap-narrow">
-    <h1>Shipping &amp; Returns</h1>
 
     <h2 id="shipping">Shipping</h2>
     <ul>
