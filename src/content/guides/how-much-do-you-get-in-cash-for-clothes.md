@@ -36,6 +36,8 @@ The buyer at the counter prices each piece at what it will sell for on their rac
 
 Crossroads keeps payouts in a digital account you can use at any store and withdraw from on any visit. It says there's no limit on how many items you bring, but suggests a smaller selection the first time, folded in bags rather than on hangers.
 
+**What that looks like on one piece:** a jacket Crossroads would put on its rack at $20 pays you $5 to $8 in cash (25–40%) or $9 in store trade (45%). The same $20 piece at Buffalo Exchange pays $5 in cash (25%) or $10 in trade (50%). The store sets that $20, not you.
+
 > **Red flag:** On Crossroads drop-off, what they don't buy may not come back. Crossroads says some stores require you to collect unpurchased items within 3 days or they're donated, and other stores don't let you collect them at all. Ask your store before you leave anything you want back.
 
 ### Cash or trade?
