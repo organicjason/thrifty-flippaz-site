@@ -2,7 +2,7 @@
 
 **Read this first, every session.** It's where Jay is today and what comes first because of it. Where it disagrees with an older file, this one wins. Update it the same day anything changes: edit the sections, and add one line to the log at the bottom.
 
-Last updated: **December 7, 2026** (Jay, in chat).
+Last updated: **December 8, 2026** (Jay, in chat).
 
 ## Situation
 - **Night job ended.** About $1,000 of final pay is coming in. Cash on hand is a little over $200.
@@ -50,6 +50,7 @@ Last updated: **December 7, 2026** (Jay, in chat).
 - Craigslist, Posting fees: https://www.craigslist.org/about/help/posting_fees
 
 ## Log (newest first; one line per change)
+- 2026-12-08: Jay sent Dash the Marketplace green-light: daily picks approved with one yes (max 8, 3–10 min apart), buyer questions answered without asking, offers at 90%+ accepted, live listing price wins, sales only on message proof, background runs back on for Marketplace posting + evening summary only.
 - 2026-12-08: Marketplace autopilot for Dash (Muse) built from Dash's capability brief: `automation/muse/` picks → Jay's one yes → credit-free poster hook (8/day, 3–10 min) → posted file → site ledger; availability "Yes" replies credit-free, everything else wakes Dash. Not live until Jay sends Dash the green-light (90% offer floor, live price wins).
 - 2026-12-08: Dash's daily Marketplace sales file now feeds the sales chain (confirmed → recorded; likely/unconfirmed → data/sales/needs-confirming.md). Fats Domino pair, pendant lights and grow tent recorded.
 - 2026-12-07: Crosslister 3.1 picks the Marketplace category (Post stayed grayed out without it). Stickers and clothes with no men's/women's in the title still need a hand pick.
