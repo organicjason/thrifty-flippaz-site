@@ -158,7 +158,7 @@
       // Some versions show a search box first: type the category to narrow the list.
       if (!typed && attempt > 2) {
         const search = document.activeElement?.matches?.('input:not([type=hidden],[type=file])') ? document.activeElement
-          : [...document.querySelectorAll('[role=dialog] input[type=search], [role=dialog] input[type=text], [role=combobox]')].find(visible);
+          : [...document.querySelectorAll('[role=dialog] input[type=search], [role=dialog] input[type=text], input[role=combobox]')].find(visible);
         if (search) {
           typed = true;
           setValue(search, choice);
