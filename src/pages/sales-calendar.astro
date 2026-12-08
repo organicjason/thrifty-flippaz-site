@@ -58,19 +58,21 @@ const routeReady = (sale: Sale) => {
 ---
 <BaseLayout title="Regional Sales Map" current="sales-calendar" description="A source-backed master list of yard sales, estate sales, auctions, and community sales around Santa Cruz County and selected South Bay events.">
 <PageHero title="Regional Sales" accent="Map" eyebrow={`Yard · estate · auction · ${range}`} image="6049-weathered-wood-crate.webp">
-  <p>
-    A source-backed master list for Santa Cruz County, with selected South Bay and nearby events worth the drive.
-    Choose the stops you want and build one route instead of entering every address separately.
-  </p>
+  <p><strong>Your treasure hunt starts here.</strong> Every yard sale, estate sale and auction worth the drive around Santa Cruz County, plus selected South Bay events.</p>
+  <p><strong>1.</strong> Tick the sales you want. <strong>2.</strong> Hit Map my route. <strong>3.</strong> Go. One tap opens the whole run in Google Maps. Easy peasy.</p>
+  <Fragment slot="actions">
+    <a class="tf-btn tf-btn--gold" href="#route-builder">Map my route →</a>
+    <a class="tf-btn tf-btn--line-light" href="#cal-list">Browse the sales</a>
+  </Fragment>
 </PageHero>
 <div class="wrap">
   <p class="cal-fresh">Calendar for {range}, {year}. Updated {cal.updated}. Reopen the original source before leaving.</p>
   {cal.note && <p class="cal-note" set:html={cal.note} />}
 
-  <section class="route-builder" aria-labelledby="route-title">
+  <section class="route-builder" id="route-builder" aria-labelledby="route-title">
     <div>
       <p class="eyebrow">Weekend route</p>
-      <h2 id="route-title">Build your sale route</h2>
+      <h2 id="route-title">Map your route</h2>
       <p>Select route-ready sales below. Reorder the stops, then open the complete route in Google Maps.</p>
     </div>
     <p class="route-summary"><strong id="route-count">0</strong> stops selected</p>
