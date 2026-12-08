@@ -1,0 +1,49 @@
+name: Reel sample (one item, no publishing)
+# Push to reel-sample/<product-slug> to render that item's Reel exactly as the nightly media job would
+# (real eBay photos, real listing fields, current template), saved to branch reel-sample-results.
+# Nothing is published or posted.
+on:
+  push:
+    branches: ['reel-sample/**']
+permissions:
+  contents: write
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Render
+        run: |
+          SLUG="${GITHUB_REF_NAME#reel-sample/}"
+          sudo apt-get update -qq >/dev/null && sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-dejavu-core >/dev/null
+          pip install -q pillow smartcrop pyyaml
+          git fetch -q --depth 1 origin ebay-data && git show FETCH_HEAD:data/ebay/items.json > /tmp/items.json
+          (cd reels && npm install --no-audit --no-fund --silent)
+          python3 - "$SLUG" <<'PY'
+          import json, re, sys, yaml
+          sys.path.insert(0, "scripts")
+          import make_media as M
+          slug = sys.argv[1]
+          raw = open(f"src/content/products/{slug}.md").read()
+          d = yaml.safe_load(raw.split("---")[1])
+          eid = re.search(r"/itm/(\d+)", d.get("ebayUrl") or "").group(1)
+          imgs = json.load(open("/tmp/items.json")).get(eid, {}).get("images") or []
+          bad = re.compile(r"unknown|unbranded|unmarked|not stated|assorted", re.I)
+          item = {"id": slug, "price": d["price"], "images": imgs, "caption": d["title"],
+                  "reel": {"title": d["title"].split(" — ")[0],
+                           "detail": " — ".join(d["title"].split(" — ")[1:]) or None,
+                           "maker": None if not d.get("maker") or bad.search(d["maker"]) else re.split(r"[,;(]", d["maker"])[0].strip(),
+                           "era": None if not d.get("era") or re.search(r"unknown|not stated", d["era"], re.I) else d["era"],
+                           "condition": re.split(r"\s[—-]\s", d["condition"])[0].strip() if d.get("condition") else None}}
+          print(len(imgs), "photos;", item["reel"])
+          r = M.remotion_reel(item, f"/tmp/{slug}.mp4")
+          print("render:", r)
+          PY
+          mkdir -p res && cp "/tmp/$SLUG.mp4" res/ && ffmpeg -v error -i "res/$SLUG.mp4" -vf "fps=2,scale=180:-2,tile=6x2" -frames:v 1 "res/$SLUG-frames.png"
+          cd res && git init -q && git checkout -q -b reel-sample-results && git add -A
+          git -c user.name=tf-test -c user.email=tf-test@users.noreply.github.com commit -qm "reel sample $SLUG" && \
+            git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" reel-sample-results
