@@ -9,3 +9,7 @@ reels/public/tmp/
 src/data/posted.json
 public/ops/local-feed.json
 src/data/ebay-audit-time.txt
+
+# built from the eBay audit in CI (scripts/fetch_item_photos.py)
+public/assets/items/
+src/data/item-photos.json
