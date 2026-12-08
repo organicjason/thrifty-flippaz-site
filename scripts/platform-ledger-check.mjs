@@ -175,7 +175,7 @@ try {
   await page.waitForTimeout(900);
   assert.equal(await bar.count(), 0);
   const header = readFileSync('public/ops/tf-crosslister.user.js', 'utf8').split('==/UserScript==')[0];
-  assert.match(header, /@version\s+3\.0\.0/);
+  assert.match(header, /@version\s+3\.1\.0/);
   assert.doesNotMatch(header, /craigslist|offerup|nextdoor|@require/i);
 
   console.log('Passed: feed eligibility, Marketplace filter, late-form fill (text, condition, category, 2 photos, no submit), mark posted with link, 8/day + 3-min pacing, triage without counting, undo, 2.x marks, empty/failed feed, page scope.');
