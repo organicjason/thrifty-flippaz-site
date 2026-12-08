@@ -46,7 +46,23 @@
       "callout": {
         "kind": "flag",
         "text": "Don't clean the dial. Original dials are fragile, and water or cleaner can ruin one in seconds."
-      }
+      },
+      "figures": [
+        {
+          "src": "/assets/guide-photos/what-is-my-vintage-watch-worth/r1-1A.webp",
+          "alt": "Elgin pocket watch with white dial and black numerals",
+          "caption": "The maker's name, Elgin, printed on the dial of a pocket watch, with a small seconds subdial at 6.",
+          "width": 858,
+          "height": 1024,
+          "credit": {
+            "name": "France1978",
+            "url": "https://www.flickr.com/photos/51764518@N02/13928707372",
+            "license": "CC BY-SA 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+            "via": "flickr"
+          }
+        }
+      ]
     },
     {
       "title": "Find the reference number",

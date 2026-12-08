@@ -70,6 +70,22 @@
           "see": "No jacket on a 20th-century book",
           "means": "A first edition without its jacket is a much lesser thing."
         }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/is-my-old-book-worth-anything/r1-3A.webp",
+          "alt": "Cookbook dust jacket showing a woman with frozen food",
+          "caption": "An original dust jacket: Cooking for the Freezer by Myra Waldo.",
+          "width": 612,
+          "height": 891,
+          "credit": {
+            "name": "Photo by Bill Hughes",
+            "url": "https://commons.wikimedia.org/wiki/File:Cooking_For_the_Freezer_by_Myra_Waldo.jpg",
+            "license": "Public domain",
+            "licenseUrl": "https://commons.wikimedia.org/wiki/File:Cooking_For_the_Freezer_by_Myra_Waldo.jpg",
+            "via": "Wikimedia Commons"
+          }
+        }
       ]
     },
     {
@@ -91,6 +107,22 @@
         {
           "see": "Fine leather binding or a decorative cloth cover",
           "means": "Has buyers of its own."
+        }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/is-my-old-book-worth-anything/r1-4A.webp",
+          "alt": "Title page of Galileo's Daughter with the author's signature and inscription",
+          "caption": "Galileo's Daughter signed and dated by the author, Dava Sobel, under a handwritten inscription on the title page.",
+          "width": 1200,
+          "height": 991,
+          "credit": {
+            "name": "Jay Dobkin",
+            "url": "https://commons.wikimedia.org/wiki/File:Dava_Sobel_book_inscription.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "via": "Wikimedia Commons"
+          }
         }
       ]
     },
@@ -117,6 +149,22 @@
         {
           "see": "Underlining, highlighting, a loose binding or tape repairs",
           "means": "Lowers the value."
+        }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/is-my-old-book-worth-anything/r1-5B.webp",
+          "alt": "Library card pocket with borrowing rules printed on it",
+          "caption": "A Los Angeles County Library card pocket pasted inside a book: the sign of an ex-library copy.",
+          "width": 974,
+          "height": 1024,
+          "credit": {
+            "name": "Calsidyrose",
+            "url": "https://www.flickr.com/photos/17557997@N02/6033051189",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "via": "flickr"
+          }
         }
       ]
     }
