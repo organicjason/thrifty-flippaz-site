@@ -15,7 +15,7 @@ if [ "${1:-}" = "--heavy" ]; then
   # SAM 2 builds from source (slow); build the wheel once into the cached folder and reuse it
   W="$HOME/.cache/tf-wheels"; mkdir -p "$W"
   python3 -m pip install -q setuptools wheel
-  ls "$W"/sam2-*.whl >/dev/null 2>&1 || SAM2_BUILD_CUDA=0 python3 -m pip wheel -q --no-deps --no-build-isolation -w "$W" "git+https://github.com/facebookresearch/sam2.git"
-  python3 -m pip install -q "$W"/sam2-*.whl hydra-core iopath
+  ls "$W"/*.whl >/dev/null 2>&1 || SAM2_BUILD_CUDA=0 python3 -m pip wheel -q --no-deps --no-build-isolation -w "$W" "git+https://github.com/facebookresearch/sam2.git"
+  python3 -m pip install -q "$W"/*.whl hydra-core iopath  # the wheel is named sam_2-*.whl
 fi
 ffmpeg -hide_banner -filters 2>/dev/null | grep -q vidstabdetect || echo "::warning::this ffmpeg has no vidstab; clean.py will fail on stabilize"
