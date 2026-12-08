@@ -50,6 +50,7 @@ Last updated: **December 7, 2026** (Jay, in chat).
 - Craigslist, Posting fees: https://www.craigslist.org/about/help/posting_fees
 
 ## Log (newest first; one line per change)
+- 2026-12-08: Marketplace autopilot for Dash (Muse) built: `automation/muse/` picks → one yes → paced poster → posted file → site ledger; buyer-question hook. Jay still to set the offer floor and which price wins.
 - 2026-12-08: Dash's daily Marketplace sales file now feeds the sales chain (confirmed → recorded; likely/unconfirmed → data/sales/needs-confirming.md). Fats Domino pair, pendant lights and grow tent recorded.
 - 2026-12-07: Crosslister 3.1 picks the Marketplace category (Post stayed grayed out without it). Stickers and clothes with no men's/women's in the title still need a hand pick.
 - 2026-12-07: File started. Night job ended (final pay about $1,000; about $200 on hand). Storage unit tomorrow. Consignment-only at 35% (site updated). Channel order: Marketplace, then eBay, then Depop; free local channels to set up.
