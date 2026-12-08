@@ -12,7 +12,8 @@ Segment types (times in seconds; "src" is a file name from the hunt folder):
   tagline src, start, dur, lines                                   - footage with centered lines
   end     dur, line, sub, extra                                    - green end card with logo
 Video-level options (all optional; scripts/video_tools/ and fx.py):
-  transition  "whip" (default) | "fade" | "cut"      between segments; a segment's own "transition" wins
+  transition  "whip" (default) | "fade" | "cut"      between segments (reveal/proof/end cards always fade in unless the
+              segment says otherwise); a segment's own "transition" wins
   grain       film grain strength, default 5 (0 = off)
   bpm         snap every segment length to this beat grid; "beats": true uses the music file's tempo
               from the analysis. A segment with "keep_dur": true is left as written.
@@ -107,7 +108,8 @@ def render_video(v, src_dir, out_path, analysis=None, masks_dir=None):
         total += dur
         path = find(src_dir, seg["src"]) if seg.get("src") else None
         info = files.get(os.path.basename(path)) if path else None
-        out.cut("cut" if i == 0 else seg.get("transition", "fade" if t == "end" else v.get("transition", "whip")))
+        # text cards (reveal, proof, end) fade in: a whip drags their big text sideways and smears it
+        out.cut("cut" if i == 0 else seg.get("transition", "fade" if t in ("end", "reveal", "proof") else v.get("transition", "whip")))
 
         def footage(start, d):
             """Video frames for a clip/tagline: reframed to follow the subject when the analysis has one."""
