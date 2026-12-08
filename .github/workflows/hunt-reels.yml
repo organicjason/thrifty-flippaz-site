@@ -37,6 +37,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/pip
+            ~/.cache/tf-wheels
+            ~/.cache/huggingface
+            ~/.u2net
+          key: video-tools-${{ hashFiles('scripts/video_tools/setup.sh') }}
       - name: Tools
         run: |
           echo "$SLUG" | grep -Eq '^[a-z0-9][a-z0-9-]{2,40}$' || { echo "::error::slug must be lowercase letters, digits and dashes"; exit 1; }
@@ -57,7 +65,7 @@ jobs:
         if: inputs.stage == 'prepare'
         run: |
           [ -n "$FOLDER" ] || { echo "::error::prepare needs the Drive folder link"; exit 1; }
-          python3 -c "import gdown,sys; sys.exit(0 if gdown.download_folder(url='$FOLDER', output='work/raw', quiet=True, remaining_ok=True) else 1)"
+          python3 -c "import gdown,sys; sys.exit(0 if gdown.download_folder(url='$FOLDER', output='work/raw', quiet=True) else 1)"
           python3 scripts/video_tools/clean.py --src work/raw --out work/clean
           python3 scripts/hunt_reels/prepare.py --local work/clean --slug "$SLUG" --out work
           python3 scripts/video_tools/analyze.py --src work/clean --out work/analysis.json
@@ -79,7 +87,7 @@ jobs:
             python3 scripts/hunt_reels/fetch.py --manifest "$P/manifest.json" --out raw
           else
             F="${FOLDER:-$(python3 -c "import json;print(json.load(open('$P/manifest.json'))['folder'] or '')")}"
-            python3 -c "import gdown,sys; sys.exit(0 if gdown.download_folder(url='$F', output='raw', quiet=True, remaining_ok=True) else 1)"
+            python3 -c "import gdown,sys; sys.exit(0 if gdown.download_folder(url='$F', output='raw', quiet=True) else 1)"
           fi
           python3 scripts/video_tools/clean.py --src raw --out clean
           A=""; [ -f "$P/analysis.json" ] && A="--analysis $P/analysis.json"

@@ -6,7 +6,7 @@ on:
   push:
     branches: ['video-test/**']
 permissions:
-  contents: read
+  contents: write
 jobs:
   test:
     runs-on: ubuntu-latest
@@ -16,6 +16,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/pip
+            ~/.cache/tf-wheels
+            ~/.cache/huggingface
+            ~/.u2net
+          key: video-tools-${{ hashFiles('scripts/video_tools/setup.sh') }}
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -71,16 +79,18 @@ jobs:
           python3 -c "import json,os;ph=['_t/'+f for f in sorted(os.listdir('reels/public/_t'))];json.dump({'title':'A Very Long Vintage Item Title That Needs To Shrink To Fit Within Three Lines On The Hook Card','detail':'Test detail','price':45,'chips':['Chip one','Chip two'],'photos':ph,'music':None},open('t/props.json','w'))"
           cd reels && npm install --no-audit --no-fund --silent && npx remotion render src/index.jsx Reel ../t/out/reel.mp4 --props=../t/props.json
           cd .. && python3 scripts/video_tools/qa.py t/out/reel.mp4 --no-ocr || echo "::warning::reel QA failed"
-      - name: List TF Hunts (Drive, public link)
+      - name: Watch TF Hunts (dry run, state not saved)
         run: |
-          python3 - <<'EOF'
-          import gdown
-          try:
-              files = gdown.download_folder(id="1f5AJ2sYbKdPvVdhD4t15OICbdKVBX7yK", skip_download=True, quiet=True, remaining_ok=True) or []
-              print(len(files), "files:", [f.path for f in files][:20])
-          except Exception as e:
-              print("listing:", type(e).__name__, e)
-          EOF
+          python3 scripts/hunt_reels/watch.py --root 1f5AJ2sYbKdPvVdhD4t15OICbdKVBX7yK --state /tmp/w.json --ready /tmp/r.json
+          python3 scripts/hunt_reels/watch.py --root 1f5AJ2sYbKdPvVdhD4t15OICbdKVBX7yK --state /tmp/w.json --ready /tmp/r.json
+          cat /tmp/r.json
+      - name: Save results to branch video-test-results (readable without artifact downloads)
+        if: always()
+        run: |
+          mkdir -p res && cp t/out/*.png t/analysis.json t/qa.json res/ 2>/dev/null || true
+          cd res && git init -q && git checkout -q -b video-test-results && git add -A
+          git -c user.name=tf-test -c user.email=tf-test@users.noreply.github.com commit -qm "test results $GITHUB_SHA" && \
+            git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}" video-test-results
       - uses: actions/upload-artifact@v4
         if: always()
         with:

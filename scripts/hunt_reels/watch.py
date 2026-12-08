@@ -22,7 +22,7 @@ def slugify(name):
 
 def listing(root):
     import gdown
-    files = gdown.download_folder(id=root, skip_download=True, quiet=True, remaining_ok=True) or []
+    files = gdown.download_folder(id=root, skip_download=True, quiet=True) or []
     groups = {}
     for f in files:
         parts = [p for p in re.split(r"[\\/]", f.path) if p]

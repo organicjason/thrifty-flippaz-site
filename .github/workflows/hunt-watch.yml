@@ -22,6 +22,14 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/pip
+            ~/.cache/tf-wheels
+            ~/.cache/huggingface
+            ~/.u2net
+          key: video-tools-${{ hashFiles('scripts/video_tools/setup.sh') }}
       - name: Data branch (hunt-data)
         run: |
           git config user.name "tf-hunt-bot"; git config user.email "tf-hunt-bot@users.noreply.github.com"

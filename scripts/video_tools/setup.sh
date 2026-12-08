@@ -12,6 +12,9 @@ python3 -m pip install -q pillow pillow-heif fonttools brotli gdown numpy opencv
   scenedetect auto-editor faster-whisper librosa ultralytics
 if [ "${1:-}" = "--heavy" ]; then
   python3 -m pip install -q "rembg[cpu]"
-  SAM2_BUILD_CUDA=0 python3 -m pip install -q "git+https://github.com/facebookresearch/sam2.git"
+  # SAM 2 builds from source (slow); build the wheel once into the cached folder and reuse it
+  W="$HOME/.cache/tf-wheels"; mkdir -p "$W"
+  ls "$W"/sam2-*.whl >/dev/null 2>&1 || SAM2_BUILD_CUDA=0 python3 -m pip wheel -q --no-deps -w "$W" "git+https://github.com/facebookresearch/sam2.git"
+  python3 -m pip install -q "$W"/sam2-*.whl hydra-core iopath
 fi
 ffmpeg -hide_banner -filters 2>/dev/null | grep -q vidstabdetect || echo "::warning::this ffmpeg has no vidstab; clean.py will fail on stabilize"
