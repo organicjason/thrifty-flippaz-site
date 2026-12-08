@@ -1,0 +1,10 @@
+{
+  "_note": "Marketplace listing id -> shop product slug, for sales Dash detects (data/sales/marketplace-detected.json). Only add a pair when it is certain. Listings with no shop product are still recorded in the private ledger.",
+  "map": {
+    "2640570869727530": "polo-ralph-lauren-rugby-shirt-90s",
+    "1681359283566150": "collectible-sewing-thimbles-lot",
+    "1898397507806646": "fats-domino-blue-monday-sketch",
+    "2665396943895844": "fats-domino-piano-self-portrait-sketch",
+    "1069277955724959": "movie-lobby-cards-lot"
+  }
+}
