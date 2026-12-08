@@ -1,0 +1,89 @@
+{
+ "slug": "what-is-my-vintage-coach-bag-worth",
+ "guide": "src/content/guide-data/what-is-my-vintage-coach-bag-worth.json",
+ "title": "What is my vintage Coach bag worth?",
+ "round": 1,
+ "points": [
+  {
+   "point": "Creed patch",
+   "query": "Coach creed patch",
+   "anchor": "The creed is the square leather patch inside with text about the bag's quality",
+   "tried": [
+    "Coach creed patch"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Style number format",
+   "query": "Coach style number creed",
+   "anchor": "the four digits after the dash the style number",
+   "tried": [
+    "Coach style number creed"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Digits-only number",
+   "query": "Coach vintage creed number",
+   "anchor": "Digits only, sometimes stamped into the leather",
+   "tried": [
+    "Coach vintage creed number"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Blank creed with white fabric tag",
+   "query": "Coach white fabric tag",
+   "anchor": "Blank creed, style number on a small white fabric tag in a seam or pocket",
+   "tried": [
+    "Coach white fabric tag"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "F before style number",
+   "query": "Coach factory outlet tag",
+   "anchor": "An F before the style number",
+   "tried": [
+    "Coach factory outlet tag"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Turnlock closure",
+   "query": "Coach turnlock bag",
+   "anchor": "A crossbody with a turnlock shaped like a presidential seal",
+   "tried": [
+    "Coach turnlock bag"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Brass hardware",
+   "query": "Coach brass hardware",
+   "anchor": "heavy solid brass hardware with a natural patina",
+   "tried": [
+    "Coach brass hardware"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Raw suede interior",
+   "query": "Coach suede interior",
+   "anchor": "Raw suede interior with no lining",
+   "tried": [
+    "Coach suede interior"
+   ],
+   "seen": [],
+   "dry": 1
+  }
+ ],
+ "complete": false
+}

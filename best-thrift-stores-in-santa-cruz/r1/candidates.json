@@ -1,0 +1,158 @@
+{
+ "slug": "best-thrift-stores-in-santa-cruz",
+ "guide": "src/content/guides/best-thrift-stores-in-santa-cruz.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "Levi's red tab",
+   "query": "Levi's red tab jeans",
+   "anchor": "Look for a red tab with \"LEVI'S\" in all capitals",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Levi%27s_501_%27150th_Birhday%27_Red_Tab_(2025-12-28).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Levi%27s_501_%27150th_Birhday%27_Red_Tab_%282025-12-28%29.jpg/1280px-Levi%27s_501_%27150th_Birhday%27_Red_Tab_%282025-12-28%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "Olgierd Rudak",
+     "title": "Levi's 501 '150th Birhday' Red Tab (2025-12-28).jpg",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Levi%27s_501_%27big_E%27_Red_Tab_(2025-12-30).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Levi%27s_501_%27big_E%27_Red_Tab_%282025-12-30%29.jpg/1280px-Levi%27s_501_%27big_E%27_Red_Tab_%282025-12-30%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "Olgierd Rudak",
+     "title": "Levi's 501 'big E' Red Tab (2025-12-30).jpg",
+     "code": "1B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Levi%27s_501_%27small_e%27_Red_Tab_(2025-12-29).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Levi%27s_501_%27small_e%27_Red_Tab_%282025-12-29%29.jpg/1280px-Levi%27s_501_%27small_e%27_Red_Tab_%282025-12-29%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "Olgierd Rudak",
+     "title": "Levi's 501 'small e' Red Tab (2025-12-29).jpg",
+     "code": "1C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Levi%27s_501_Red_Tab_variants_(2026-01-24).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Levi%27s_501_Red_Tab_variants_%282026-01-24%29.jpg/1280px-Levi%27s_501_Red_Tab_variants_%282026-01-24%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Olgierd Rudak",
+     "title": "Levi's 501 Red Tab variants (2026-01-24).jpg",
+     "code": "1D"
+    }
+   ]
+  },
+  {
+   "point": "Selvedge edge",
+   "query": "selvedge denim outseam",
+   "anchor": "or a selvedge edge inside the outseam",
+   "candidates": []
+  },
+  {
+   "point": "Single-stitch hems",
+   "query": "single stitch hem t-shirt",
+   "anchor": "Band and event tees with single-stitch hems and thin, soft cotton",
+   "candidates": []
+  },
+  {
+   "point": "Union labels",
+   "query": "union label clothing tag",
+   "anchor": "Union labels, metal zippers and labels from makers",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:The_Soviet_Union_1990_CPA_6205_stamp_(Koroghlu,_Turkmen_epic_poem._Sleeping_woman._man_with_lute._I._KIychev).jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/0/01/The_Soviet_Union_1990_CPA_6205_stamp_%28Koroghlu%2C_Turkmen_epic_poem._Sleeping_woman._man_with_lute._I._KIychev%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "USSR Post",
+     "title": "The Soviet Union 1990 CPA 6205 stamp (Koroghlu, Turkmen epic poem. Sleeping woman. man with lute. I. KIychev).jpg",
+     "code": "2A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:The_Soviet_Union_1990_CPA_6205_stamp_(Koroghlu,_Turkmen_epic_poem._Sleeping_woman._man_with_lute._I._KIychev).png",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/1/1e/The_Soviet_Union_1990_CPA_6205_stamp_%28Koroghlu%2C_Turkmen_epic_poem._Sleeping_woman._man_with_lute._I._KIychev%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "USSR Post",
+     "title": "The Soviet Union 1990 CPA 6205 stamp (Koroghlu, Turkmen epic poem. Sleeping woman. man with lute. I. KIychev).png",
+     "code": "2B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:The_Soviet_Union_1990_CPA_6205_stamp_with_label_(Koroghlu,_Turkmen_epic_poem._Sleeping_woman._man_with_lute._I._KIychev).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/The_Soviet_Union_1990_CPA_6205_stamp_with_label_%28Koroghlu%2C_Turkmen_epic_poem._Sleeping_woman._man_with_lute._I._KIychev%29.jpg/1280px-The_Soviet_Union_1990_CPA_6205_stamp_with_label_%28Koroghlu%2C_Turkmen_epic_poem._Sleeping_woman._man_with_lute._I._KIychev%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "USSR Post",
+     "title": "The Soviet Union 1990 CPA 6205 stamp with label (Koroghlu, Turkmen epic poem. Sleeping woman. man with lute. I. KIychev).jpg",
+     "code": "2C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:The_Soviet_Union_1990_CPA_6205_stamp_with_label_(Koroghlu,_Turkmen_epic_poem._Sleeping_woman._man_with_lute._I._KIychev).png",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4a/The_Soviet_Union_1990_CPA_6205_stamp_with_label_%28Koroghlu%2C_Turkmen_epic_poem._Sleeping_woman._man_with_lute._I._KIychev%29.png/1280px-The_Soviet_Union_1990_CPA_6205_stamp_with_label_%28Koroghlu%2C_Turkmen_epic_poem._Sleeping_woman._man_with_lute._I._KIychev%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "USSR Post",
+     "title": "The Soviet Union 1990 CPA 6205 stamp with label (Koroghlu, Turkmen epic poem. Sleeping woman. man with lute. I. KIychev).png",
+     "code": "2D"
+    }
+   ]
+  },
+  {
+   "point": "Metal zippers",
+   "query": "metal zipper vintage clothing",
+   "anchor": "Union labels, metal zippers and labels from makers",
+   "candidates": []
+  },
+  {
+   "point": "Designer serial stamps",
+   "query": "designer handbag serial stamp",
+   "anchor": "bags and shoes with serial stamps or date codes",
+   "candidates": []
+  },
+  {
+   "point": "Date codes",
+   "query": "designer date code label",
+   "anchor": "bags and shoes with serial stamps or date codes",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Comparative_survey_of_the_folk_songs_and_instruments_of_western_Georgia_%E2%80%94_Russian_title_label_on_the_green_binding_(NPLG_57643).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Comparative_survey_of_the_folk_songs_and_instruments_of_western_Georgia_%E2%80%94_Russian_title_label_on_the_green_binding_%28NPLG_57643%29.jpg/1280px-Comparative_survey_of_the_folk_songs_and_instruments_of_western_Georgia_%E2%80%94_Russian_title_label_on_the_green_binding_%28NPLG_57643%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Dimitri Arakishvili is the author named on the printed label. The label and bind",
+     "title": "Comparative survey of the folk songs and instruments of western Georgia \u2014 Russian title label on the green binding (NPLG 57643).jpg",
+     "code": "3A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Stamp_of_Finland_-_1949_-_Colnect_370955_-_2_-_Green_label_-_back.jpeg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/0/09/Stamp_of_Finland_-_1949_-_Colnect_370955_-_2_-_Green_label_-_back.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Post of Finland",
+     "title": "Stamp of Finland - 1949 - Colnect 370955 - 2 - Green label - back.jpeg",
+     "code": "3B"
+    }
+   ]
+  },
+  {
+   "point": "Pendleton label",
+   "query": "Pendleton wool label",
+   "anchor": "Pendleton, old workwear, military surplus and leather jackets",
+   "candidates": []
+  }
+ ]
+}

@@ -1,0 +1,158 @@
+{
+ "slug": "best-consignment-stores-in-santa-cruz",
+ "guide": "src/content/guides/best-consignment-stores-in-santa-cruz.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "Which Santa Cruz shops take things on consignment",
+   "query": "Which Santa Cruz shops take things on consignment",
+   "anchor": "Which Santa Cruz shops take things on consignment",
+   "candidates": []
+  },
+  {
+   "point": "Jet Set Bohemian \u2013 Aptos",
+   "query": "Jet Set Bohemian \u2013 Aptos",
+   "anchor": "Jet Set Bohemian \u2013 Aptos",
+   "candidates": []
+  },
+  {
+   "point": "Tumbleweed Found",
+   "query": "Tumbleweed Found",
+   "anchor": "Tumbleweed Found",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:OpenSUSE_Tumbleweed_in_KDE_6.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/OpenSUSE_Tumbleweed_in_KDE_6.jpg/1280px-OpenSUSE_Tumbleweed_in_KDE_6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 4.0",
+     "license_url": "https://creativecommons.org/licenses/by/4.0",
+     "creator": "GatoVerde95",
+     "title": "OpenSUSE Tumbleweed in KDE 6.jpg",
+     "code": "1A"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/25869955@N05/14736722018",
+     "image": "https://live.staticflickr.com/3915/14736722018_49a30d717f_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Forest & Kim",
+     "title": "Surveying for Tumbleweed - Maui",
+     "code": "1B"
+    }
+   ]
+  },
+  {
+   "point": "Crossroads Trading",
+   "query": "Crossroads Trading",
+   "anchor": "Crossroads Trading",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Crossroads_Bar,_Malin_Head_-_geograph.org.uk_-_1382746.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Crossroads_Bar%2C_Malin_Head_-_geograph.org.uk_-_1382746.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "creator": "Dr Neil Clifton",
+     "title": "Crossroads Bar, Malin Head - geograph.org.uk - 1382746.jpg",
+     "code": "2A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Crossroads_at_Green_Ore_-_geograph.org.uk_-_1266939.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Crossroads_at_Green_Ore_-_geograph.org.uk_-_1266939.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "creator": "Maurice Pullin",
+     "title": "Crossroads at Green Ore - geograph.org.uk - 1266939.jpg",
+     "code": "2B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Global_Survivor_2012-_%27Struggle_for_Survival%27_urban_poverty_simulation,_with_Joseph_Hernandez,_Trade_without_Borders,_and_Malcolm_Begbie,_Crossroads_Foundation_director_(6960883793).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Global_Survivor_2012-_%27Struggle_for_Survival%27_urban_poverty_simulation%2C_with_Joseph_Hernandez%2C_Trade_without_Borders%2C_and_Malcolm_Begbie%2C_Crossroads_Foundation_director_%286960883793%29.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "creator": "Crossroads Foundation Photos",
+     "title": "Global Survivor 2012- 'Struggle for Survival' urban poverty simulation, with Joseph Hernandez, Trade without Borders, and Malcolm Begbie, Crossroads Foundation director (6960883793).jpg",
+     "code": "2C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Global_Survivor_2012-_Taking_orders_in_the_Refugee_Run_-_with_Joseph_Hernandez,_Trade_without_Borders_and_Malcolm_Begbie,_Crossroads_Foundation_director_(6960743833).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Global_Survivor_2012-_Taking_orders_in_the_Refugee_Run_-_with_Joseph_Hernandez%2C_Trade_without_Borders_and_Malcolm_Begbie%2C_Crossroads_Foundation_director_%286960743833%29.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "creator": "Crossroads Foundation Photos",
+     "title": "Global Survivor 2012- Taking orders in the Refugee Run - with Joseph Hernandez, Trade without Borders and Malcolm Begbie, Crossroads Foundation director (6960743833).jpg",
+     "code": "2D"
+    }
+   ]
+  },
+  {
+   "point": "Thrifty Flippaz",
+   "query": "Thrifty Flippaz",
+   "anchor": "Thrifty Flippaz",
+   "candidates": []
+  },
+  {
+   "point": "How is consignment different from selling to a store",
+   "query": "How is consignment different from selling to a store",
+   "anchor": "How is consignment different from selling to a store",
+   "candidates": []
+  },
+  {
+   "point": "What's the split",
+   "query": "What's the split",
+   "anchor": "What's the split",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:From_the_Archives_Split_Rock_Lighthouse_-_September_2010_(6123503205).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/From_the_Archives_Split_Rock_Lighthouse_-_September_2010_%286123503205%29.jpg/1280px-From_the_Archives_Split_Rock_Lighthouse_-_September_2010_%286123503205%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "creator": "Pete Markham from Loretto, USA",
+     "title": "From the Archives Split Rock Lighthouse - September 2010 (6123503205).jpg",
+     "code": "3A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:From_the_Archives_Split_Rock_Lighthouse_-_September_2010_(6123506727).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/From_the_Archives_Split_Rock_Lighthouse_-_September_2010_%286123506727%29.jpg/1280px-From_the_Archives_Split_Rock_Lighthouse_-_September_2010_%286123506727%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "creator": "Pete Markham from Loretto, USA",
+     "title": "From the Archives Split Rock Lighthouse - September 2010 (6123506727).jpg",
+     "code": "3B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:From_the_Archives_Split_Rock_Lighthouse_-_September_2010_(6123509021).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/From_the_Archives_Split_Rock_Lighthouse_-_September_2010_%286123509021%29.jpg/1280px-From_the_Archives_Split_Rock_Lighthouse_-_September_2010_%286123509021%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "creator": "Pete Markham from Loretto, USA",
+     "title": "From the Archives Split Rock Lighthouse - September 2010 (6123509021).jpg",
+     "code": "3C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:From_the_Archives_Split_Rock_Lighthouse_-_September_2010_(6124041924).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/From_the_Archives_Split_Rock_Lighthouse_-_September_2010_%286124041924%29.jpg/1280px-From_the_Archives_Split_Rock_Lighthouse_-_September_2010_%286124041924%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "creator": "Pete Markham from Loretto, USA",
+     "title": "From the Archives Split Rock Lighthouse - September 2010 (6124041924).jpg",
+     "code": "3D"
+    }
+   ]
+  },
+  {
+   "point": "How long is the selling window",
+   "query": "How long is the selling window",
+   "anchor": "How long is the selling window",
+   "candidates": []
+  }
+ ]
+}

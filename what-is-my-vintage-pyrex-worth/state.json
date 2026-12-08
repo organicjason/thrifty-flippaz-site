@@ -1,0 +1,89 @@
+{
+ "slug": "what-is-my-vintage-pyrex-worth",
+ "guide": "src/content/guide-data/what-is-my-vintage-pyrex-worth.json",
+ "title": "What is my vintage Pyrex worth?",
+ "round": 1,
+ "points": [
+  {
+   "point": "Backstamp with model number",
+   "query": "Pyrex backstamp model number",
+   "anchor": "The model number on the base names the exact shape and size",
+   "tried": [
+    "Pyrex backstamp model number"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Pattern name",
+   "query": "Pyrex pattern identification",
+   "anchor": "Collectors buy by pattern name",
+   "tried": [
+    "Pyrex pattern identification"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Glossy shine on pattern",
+   "query": "Pyrex glossy pattern shine",
+   "anchor": "An even, glossy shine on the pattern",
+   "tried": [
+    "Pyrex glossy pattern shine"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Dishwasher dullness",
+   "query": "Pyrex dishwasher damage dull finish",
+   "anchor": "Patchy dullness, a rough, chalky or hazy finish",
+   "tried": [
+    "Pyrex dishwasher damage dull finish"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Rim chips or cracks",
+   "query": "Pyrex rim chip crack",
+   "anchor": "Chips or cracks, especially at the rim",
+   "tried": [
+    "Pyrex rim chip crack"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Correct original lid",
+   "query": "Pyrex original lid casserole",
+   "anchor": "The correct original lid",
+   "tried": [
+    "Pyrex original lid casserole"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Complete nesting set",
+   "query": "Pyrex nesting mixing bowl set",
+   "anchor": "A complete nesting set of mixing bowls",
+   "tried": [
+    "Pyrex nesting mixing bowl set"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Original box or labels",
+   "query": "Pyrex original box label",
+   "anchor": "Original box or labels",
+   "tried": [
+    "Pyrex original box label"
+   ],
+   "seen": [],
+   "dry": 1
+  }
+ ],
+ "complete": false
+}

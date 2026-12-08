@@ -1,0 +1,94 @@
+{
+ "slug": "what-is-my-vintage-watch-worth",
+ "guide": "src/content/guide-data/what-is-my-vintage-watch-worth.json",
+ "title": "What is my vintage watch worth?",
+ "round": 1,
+ "points": [
+  {
+   "point": "Maker's name on dial",
+   "query": "vintage watch dial maker name",
+   "anchor": "A maker's name on the dial from a long-established Swiss",
+   "tried": [
+    "vintage watch dial maker name"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Crisp dial printing",
+   "query": "vintage watch dial printing",
+   "anchor": "Crisp printing in even fonts and spacing, all applied",
+   "tried": [
+    "vintage watch dial printing"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Refinished dial signs",
+   "query": "refinished watch dial SWISS MADE",
+   "anchor": "Uneven fonts or spacing, fuzzy minute track, or SWISS",
+   "tried": [
+    "refinished watch dial SWISS MADE"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Reference number",
+   "query": "vintage watch reference number case back",
+   "anchor": "A reference number on the case back or between the lugs",
+   "tried": [
+    "vintage watch reference number case back"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Gold hallmark",
+   "query": "vintage watch gold hallmark case",
+   "anchor": "9K, 14K or 18K hallmark",
+   "tried": [
+    "vintage watch gold hallmark case"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Gold filled or plated",
+   "query": "gold filled watch case marking",
+   "anchor": "Gold filled or gold plated",
+   "tried": [
+    "gold filled watch case marking"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/3815/13952213524_f9fde66eca_b.jpg",
+    "https://live.staticflickr.com/7221/13928707372_9043189535_b.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/1/1b/Vintage_Elgin_National_Watch_Company_Pocket_Watch%2C_Size_16s%2C_17_Jewels%2C_Lever_Set%2C_10_K_Gold_Filled_Open_Face_Case_Marked_%22Hamilton_Keystone_Watchcase%2C_J._Boss%2C_Railroad_Model%22%2C_Circa_1918_%2813928707372%29.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/6/60/Vintage_Elgin_National_Watch_Company_Pocket_Watch%2C_Size_16s%2C_17_Jewels%2C_Lever_Set%2C_10_K_Gold_Filled_Open_Face_Case_Marked_%22Hamilton_Keystone_Watchcase%2C_J._Boss%2C_Railroad_Model%22%2C_Screw-On_Front_And_Back%2C_Circa_1918_%2813952213524%29.jpg"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Lug edges and bevels",
+   "query": "vintage watch lugs bevels case",
+   "anchor": "Sharp lug edges and crisp bevels, original brushing",
+   "tried": [
+    "vintage watch lugs bevels case"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Original box and papers",
+   "query": "vintage watch original box papers",
+   "anchor": "Original box, receipt, warranty papers or service records",
+   "tried": [
+    "vintage watch original box papers"
+   ],
+   "seen": [],
+   "dry": 1
+  }
+ ],
+ "complete": false
+}

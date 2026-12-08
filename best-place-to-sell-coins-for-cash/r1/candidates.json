@@ -1,0 +1,178 @@
+{
+ "slug": "best-place-to-sell-coins-for-cash",
+ "guide": "src/content/guides/best-place-to-sell-coins-for-cash.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "Where should I sell each kind of coin",
+   "query": "Where should I sell each kind of coin",
+   "anchor": "Where should I sell each kind of coin",
+   "candidates": []
+  },
+  {
+   "point": "Worn silver coins",
+   "query": "Worn silver coins",
+   "anchor": "Worn silver coins",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Traditional_Chaoui_silver_jewelry_(Jbine_forehead_diadem_and_bib_necklace)_worn_in_front_of_an_Aur%C3%A8s_woven_tapestry_in_Khenchela,_Algeria.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/5/5a/Traditional_Chaoui_silver_jewelry_%28Jbine_forehead_diadem_and_bib_necklace%29_worn_in_front_of_an_Aur%C3%A8s_woven_tapestry_in_Khenchela%2C_Algeria.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Dalila Bouredoucen",
+     "title": "Traditional Chaoui silver jewelry (Jbine forehead diadem and bib necklace) worn in front of an Aur\u00e8s woven tapestry in Khenchela, Algeria.jpg",
+     "code": "1A"
+    },
+    {
+     "source": "rawpixel",
+     "page": "https://www.rawpixel.com/image/14270273/drachm",
+     "image": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDI0LTAyL2xyL2dldHR5MTAzejRzLWltYWdlLmpwZw.jpg",
+     "license": "CC0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "creator": "thegetty",
+     "title": "Ancient worn silver coin artifact",
+     "code": "1B"
+    },
+    {
+     "source": "wikimedia",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=97252440",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/4/4f/Fragment_of_a_very_worn_silver_coin_possibly_a_groat_of_the_Tudor_period_%28c._1590-1603%29_%28FindID_932916%29.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "National Museum Wales , Susie White, 2019-01-04 16:12:49",
+     "title": "<div class='fn'> Fragment of a very worn silver coin possibly a groat of the Tud",
+     "code": "1C"
+    },
+    {
+     "source": "wikimedia",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=55396608",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Very_worn_silver_coin_of_Elizabeth_I_from_Denbigh._%28FindID_103455%29.jpg",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+     "creator": "Clywd-Powys Archaeological Trust, Jeff Spencer, 2006-11-28 18:26:08",
+     "title": "<div class='fn'> Very worn silver coin of Elizabeth I from Denbigh.</div>",
+     "code": "1D"
+    }
+   ]
+  },
+  {
+   "point": "Gold coins and bullion",
+   "query": "Gold coins and bullion",
+   "anchor": "Gold coins and bullion",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:American-Gold-Eagle_fut.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/c/c5/American-Gold-Eagle_fut.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "creator": "\u041a\u0430\u043b\u044c \u041d\u0438\u043a\u043e\u043b\u0430\u0439",
+     "title": "American-Gold-Eagle fut.jpg",
+     "code": "2A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:American-Gold-Eagle_rv.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/c/cf/American-Gold-Eagle_rv.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "creator": "\u041a\u0430\u043b\u044c \u041d\u0438\u043a\u043e\u043b\u0430\u0439",
+     "title": "American-Gold-Eagle rv.jpg",
+     "code": "2B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Gold_Bullion.JPG",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/9/9c/Gold_Bullion.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "(Designers)Augustus Saint-Gaudens(Obv.)Miley Busiek(Rev.)",
+     "title": "Gold Bullion.JPG",
+     "code": "2C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:One_Tenth_Ounce_American_Gold_Eagle_reverse.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/b/bd/One_Tenth_Ounce_American_Gold_Eagle_reverse.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "US Mint",
+     "title": "One Tenth Ounce American Gold Eagle reverse.jpg",
+     "code": "2D"
+    }
+   ]
+  },
+  {
+   "point": "Better-date or high-grade collector coins",
+   "query": "Better-date or high-grade collector coins",
+   "anchor": "Better-date or high-grade collector coins",
+   "candidates": []
+  },
+  {
+   "point": "Graded coins in PCGS or NGC holders",
+   "query": "Graded coins in PCGS or NGC holders",
+   "anchor": "Graded coins in PCGS or NGC holders",
+   "candidates": []
+  },
+  {
+   "point": "Modern mint and proof sets",
+   "query": "Modern mint and proof sets",
+   "anchor": "Modern mint and proof sets",
+   "candidates": []
+  },
+  {
+   "point": "Ordinary modern pocket change",
+   "query": "Ordinary modern pocket change",
+   "anchor": "Ordinary modern pocket change",
+   "candidates": []
+  },
+  {
+   "point": "Coin dealers",
+   "query": "Coin dealers",
+   "anchor": "Coin dealers",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Market_coin_dealership,_Rotterdam-Centrum,_Rotterdam_(2022)_04.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Market_coin_dealership%2C_Rotterdam-Centrum%2C_Rotterdam_%282022%29_04.jpg/1280px-Market_coin_dealership%2C_Rotterdam-Centrum%2C_Rotterdam_%282022%29_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Donald Trung Quoc Don (Ch\u1eef H\u00e1n: \u5fb5\u570b\u55ae) - Wikimedia Commons - \u00a9 CC BY-SA 4.0 Intern",
+     "title": "Market coin dealership, Rotterdam-Centrum, Rotterdam (2022) 04.jpg",
+     "code": "3A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Oswego,_New_York_-_Merchant_Token_Marshall_Coin_Dealer_Fishing_NGC_MS64_DPL_(1860)_Stevehayden_01.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Oswego%2C_New_York_-_Merchant_Token_Marshall_Coin_Dealer_Fishing_NGC_MS64_DPL_%281860%29_Stevehayden_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Marshall Coin Dealer Fishing.",
+     "title": "Oswego, New York - Merchant Token Marshall Coin Dealer Fishing NGC MS64 DPL (1860) Stevehayden 01.jpg",
+     "code": "3B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Oswego_New_York_Marshall_Rare_Coin_Fishing_Tackle_Dealer_Civil_War_Token_(1863)_Stevehayden_01.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/6/6c/Oswego_New_York_Marshall_Rare_Coin_Fishing_Tackle_Dealer_Civil_War_Token_%281863%29_Stevehayden_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Oswego New York Marshall.",
+     "title": "Oswego New York Marshall Rare Coin Fishing Tackle Dealer Civil War Token (1863) Stevehayden 01.jpg",
+     "code": "3C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Various_antique_and_rare_coins_in_a_coin_album.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Various_antique_and_rare_coins_in_a_coin_album.jpg/1280px-Various_antique_and_rare_coins_in_a_coin_album.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Billjones94",
+     "title": "Various antique and rare coins in a coin album.jpg",
+     "code": "3D"
+    }
+   ]
+  }
+ ]
+}

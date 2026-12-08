@@ -1,0 +1,102 @@
+{
+ "slug": "best-consignment-stores-in-santa-cruz",
+ "guide": "src/content/guides/best-consignment-stores-in-santa-cruz.md",
+ "title": "Best consignment stores in Santa Cruz",
+ "round": 1,
+ "points": [
+  {
+   "point": "Which Santa Cruz shops take things on consignment",
+   "query": "Which Santa Cruz shops take things on consignment",
+   "anchor": "Which Santa Cruz shops take things on consignment",
+   "tried": [
+    "Which Santa Cruz shops take things on consignment"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Jet Set Bohemian \u2013 Aptos",
+   "query": "Jet Set Bohemian \u2013 Aptos",
+   "anchor": "Jet Set Bohemian \u2013 Aptos",
+   "tried": [
+    "Jet Set Bohemian \u2013 Aptos"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Tumbleweed Found",
+   "query": "Tumbleweed Found",
+   "anchor": "Tumbleweed Found",
+   "tried": [
+    "Tumbleweed Found"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/3915/14736722018_49a30d717f_b.jpg",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/OpenSUSE_Tumbleweed_in_KDE_6.jpg/1280px-OpenSUSE_Tumbleweed_in_KDE_6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Crossroads Trading",
+   "query": "Crossroads Trading",
+   "anchor": "Crossroads Trading",
+   "tried": [
+    "Crossroads Trading"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Global_Survivor_2012-_Taking_orders_in_the_Refugee_Run_-_with_Joseph_Hernandez%2C_Trade_without_Borders_and_Malcolm_Begbie%2C_Crossroads_Foundation_director_%286960743833%29.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Global_Survivor_2012-_%27Struggle_for_Survival%27_urban_poverty_simulation%2C_with_Joseph_Hernandez%2C_Trade_without_Borders%2C_and_Malcolm_Begbie%2C_Crossroads_Foundation_director_%286960883793%29.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/2/2f/Crossroads_at_Green_Ore_-_geograph.org.uk_-_1266939.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/3/3e/Crossroads_Bar%2C_Malin_Head_-_geograph.org.uk_-_1382746.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Thrifty Flippaz",
+   "query": "Thrifty Flippaz",
+   "anchor": "Thrifty Flippaz",
+   "tried": [
+    "Thrifty Flippaz"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "How is consignment different from selling to a store",
+   "query": "How is consignment different from selling to a store",
+   "anchor": "How is consignment different from selling to a store",
+   "tried": [
+    "How is consignment different from selling to a store"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "What's the split",
+   "query": "What's the split",
+   "anchor": "What's the split",
+   "tried": [
+    "What's the split"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/From_the_Archives_Split_Rock_Lighthouse_-_September_2010_%286123506727%29.jpg/1280px-From_the_Archives_Split_Rock_Lighthouse_-_September_2010_%286123506727%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a0/From_the_Archives_Split_Rock_Lighthouse_-_September_2010_%286123509021%29.jpg/1280px-From_the_Archives_Split_Rock_Lighthouse_-_September_2010_%286123509021%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/From_the_Archives_Split_Rock_Lighthouse_-_September_2010_%286123503205%29.jpg/1280px-From_the_Archives_Split_Rock_Lighthouse_-_September_2010_%286123503205%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/From_the_Archives_Split_Rock_Lighthouse_-_September_2010_%286124041924%29.jpg/1280px-From_the_Archives_Split_Rock_Lighthouse_-_September_2010_%286124041924%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "How long is the selling window",
+   "query": "How long is the selling window",
+   "anchor": "How long is the selling window",
+   "tried": [
+    "How long is the selling window"
+   ],
+   "seen": [],
+   "dry": 1
+  }
+ ],
+ "complete": false
+}

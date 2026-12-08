@@ -1,0 +1,66 @@
+{
+ "slug": "what-is-my-vintage-barbie-worth",
+ "guide": "src/content/guide-data/what-is-my-vintage-barbie-worth.json",
+ "round": 1,
+ "points": [
+  {
+   "point": "Body mark",
+   "query": "Barbie doll body markings",
+   "anchor": "Look on the doll's right buttock",
+   "candidates": []
+  },
+  {
+   "point": "Foot holes and JAPAN",
+   "query": "Barbie doll feet JAPAN mark",
+   "anchor": "Holes in both feet and JAPAN under the right foot",
+   "candidates": []
+  },
+  {
+   "point": "Leg tubes",
+   "query": "Barbie doll metal leg tubes",
+   "anchor": "Metal (copper) tubes inside the legs",
+   "candidates": []
+  },
+  {
+   "point": "Leg mould line",
+   "query": "Barbie doll leg mould line",
+   "anchor": "A mould line down the front and back of each leg",
+   "candidates": []
+  },
+  {
+   "point": "Face and eyebrows",
+   "query": "Barbie ponytail doll face eyebrows",
+   "anchor": "Pointy eyebrows like lightning bolts, side-glancing eyes with white irises",
+   "candidates": []
+  },
+  {
+   "point": "Hair type",
+   "query": "Barbie ponytail doll hair",
+   "anchor": "Soft, shiny polyester hair on a #1-style doll",
+   "candidates": [
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/68923389@N02/14848819153",
+     "image": "https://live.staticflickr.com/5572/14848819153_3fa35f3443_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "RomitaGirl67",
+     "title": "Vintage Barbie Bathing Beauties",
+     "code": "1A"
+    }
+   ]
+  },
+  {
+   "point": "Green ear",
+   "query": "Barbie doll green ear staining",
+   "anchor": "Green staining around the ears",
+   "candidates": []
+  },
+  {
+   "point": "Barbie outfit tags",
+   "query": "Barbie outfit tag label",
+   "anchor": "Early Mattel outfits with \"Barbie\" tags sewn in",
+   "candidates": []
+  }
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "slug": "how-to-identify-vintage-vinyl-records",
+ "guide": "src/content/guide-data/how-to-identify-vintage-vinyl-records.json",
+ "round": 1,
+ "points": [
+  {
+   "point": "Catalog number",
+   "query": "vinyl record catalog number label",
+   "anchor": "The catalog number and country pin the release before you look at anything else",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Cry_Me_a_River_by_Marie_Knight_US_single_side-A_catalog_number_on_left.png",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/7/70/Cry_Me_a_River_by_Marie_Knight_US_single_side-A_catalog_number_on_left.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Musicor Records",
+     "title": "Cry Me a River by Marie Knight US single side-A catalog number on left.png",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Cry_me_a_river_by_marie_knight_side-A_catalog_number_on_right.png",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/a/ae/Cry_me_a_river_by_marie_knight_side-A_catalog_number_on_right.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Musicor Records",
+     "title": "Cry me a river by marie knight side-A catalog number on right.png",
+     "code": "1B"
+    }
+   ]
+  },
+  {
+   "point": "Country of manufacture",
+   "query": "vinyl record label country of manufacture",
+   "anchor": "Labels differ by the country where the record was marketed, so it narrows which version you have",
+   "candidates": []
+  },
+  {
+   "point": "Barcode",
+   "query": "vinyl record barcode back cover",
+   "anchor": "Made in the barcode era for that label: not an early pressing of an older title",
+   "candidates": []
+  },
+  {
+   "point": "Label design",
+   "query": "vintage vinyl record label design",
+   "anchor": "Labels were redesigned across pressing eras: the logo style, colour, address lines and text layout changed",
+   "candidates": []
+  },
+  {
+   "point": "Matrix number",
+   "query": "vinyl record deadwax matrix number",
+   "anchor": "Identifies the stamper and mastering. Match the full string against the discography entry for the title",
+   "candidates": []
+  },
+  {
+   "point": "Plant symbol",
+   "query": "vinyl record deadwax plant symbol",
+   "anchor": "Where it was pressed: IAM in a triangle is a Capitol pressing from Scranton",
+   "candidates": []
+  },
+  {
+   "point": "Cover construction",
+   "query": "vintage vinyl record cover construction",
+   "anchor": "Construction (laminated, flipback, textured) and printer credits that fit the first issue",
+   "candidates": []
+  },
+  {
+   "point": "Inner sleeve",
+   "query": "vintage vinyl record inner sleeve",
+   "anchor": "Adds value when they belong to that pressing",
+   "candidates": []
+  }
+ ]
+}

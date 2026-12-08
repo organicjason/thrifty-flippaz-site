@@ -1,0 +1,96 @@
+{
+ "slug": "what-is-my-vintage-watch-worth",
+ "guide": "src/content/guide-data/what-is-my-vintage-watch-worth.json",
+ "round": 1,
+ "points": [
+  {
+   "point": "Maker's name on dial",
+   "query": "vintage watch dial maker name",
+   "anchor": "A maker's name on the dial from a long-established Swiss",
+   "candidates": []
+  },
+  {
+   "point": "Crisp dial printing",
+   "query": "vintage watch dial printing",
+   "anchor": "Crisp printing in even fonts and spacing, all applied",
+   "candidates": []
+  },
+  {
+   "point": "Refinished dial signs",
+   "query": "refinished watch dial SWISS MADE",
+   "anchor": "Uneven fonts or spacing, fuzzy minute track, or SWISS",
+   "candidates": []
+  },
+  {
+   "point": "Reference number",
+   "query": "vintage watch reference number case back",
+   "anchor": "A reference number on the case back or between the lugs",
+   "candidates": []
+  },
+  {
+   "point": "Gold hallmark",
+   "query": "vintage watch gold hallmark case",
+   "anchor": "9K, 14K or 18K hallmark",
+   "candidates": []
+  },
+  {
+   "point": "Gold filled or plated",
+   "query": "gold filled watch case marking",
+   "anchor": "Gold filled or gold plated",
+   "candidates": [
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/51764518@N02/13928707372",
+     "image": "https://live.staticflickr.com/7221/13928707372_9043189535_b.jpg",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+     "creator": "France1978",
+     "title": "Vintage Elgin National Watch Company Pocket Watch, Size 16s, 17 Jewels, Lever Se",
+     "code": "1A"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/51764518@N02/13952213524",
+     "image": "https://live.staticflickr.com/3815/13952213524_f9fde66eca_b.jpg",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+     "creator": "France1978",
+     "title": "Vintage Elgin National Watch Company Pocket Watch, Size 16s, 17 Jewels, Lever Se",
+     "code": "1B"
+    },
+    {
+     "source": "wikimedia",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=35190477",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/1/1b/Vintage_Elgin_National_Watch_Company_Pocket_Watch%2C_Size_16s%2C_17_Jewels%2C_Lever_Set%2C_10_K_Gold_Filled_Open_Face_Case_Marked_%22Hamilton_Keystone_Watchcase%2C_J._Boss%2C_Railroad_Model%22%2C_Circa_1918_%2813928707372%29.jpg",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+     "creator": "Joe Haupt from USA",
+     "title": "Vintage Elgin National Watch Company Pocket Watch, Size 16s, 17 Jewels, Lever Se",
+     "code": "1C"
+    },
+    {
+     "source": "wikimedia",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=35190476",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/6/60/Vintage_Elgin_National_Watch_Company_Pocket_Watch%2C_Size_16s%2C_17_Jewels%2C_Lever_Set%2C_10_K_Gold_Filled_Open_Face_Case_Marked_%22Hamilton_Keystone_Watchcase%2C_J._Boss%2C_Railroad_Model%22%2C_Screw-On_Front_And_Back%2C_Circa_1918_%2813952213524%29.jpg",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+     "creator": "Joe Haupt from USA",
+     "title": "Vintage Elgin National Watch Company Pocket Watch, Size 16s, 17 Jewels, Lever Se",
+     "code": "1D"
+    }
+   ]
+  },
+  {
+   "point": "Lug edges and bevels",
+   "query": "vintage watch lugs bevels case",
+   "anchor": "Sharp lug edges and crisp bevels, original brushing",
+   "candidates": []
+  },
+  {
+   "point": "Original box and papers",
+   "query": "vintage watch original box papers",
+   "anchor": "Original box, receipt, warranty papers or service records",
+   "candidates": []
+  }
+ ]
+}

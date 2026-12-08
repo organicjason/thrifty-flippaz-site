@@ -1,0 +1,79 @@
+{
+ "slug": "are-pogs-worth-anything",
+ "guide": "src/content/guides/are-pogs-worth-anything.md",
+ "title": "Are pogs worth anything?",
+ "round": 1,
+ "points": [
+  {
+   "point": "Metal slammers",
+   "query": "pog slammer milk cap",
+   "anchor": "Metal slammers, and any slammer with a sports figure",
+   "tried": [
+    "pog slammer milk cap"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Named slammer subject",
+   "query": "O.J. Simpson brass slammer pog",
+   "anchor": "one brass slammer with O.J. Simpson on it",
+   "tried": [
+    "O.J. Simpson brass slammer pog"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Sealed packs and tubes",
+   "query": "unopened pogs packs tube",
+   "anchor": "Unopened packs, tubes and game kits are what the lot buyers hunt for",
+   "tried": [
+    "unopened pogs packs tube"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Printed series grouping",
+   "query": "pogs printed series caps",
+   "anchor": "Caps from one set (a cartoon, a sports team, a brand promotion)",
+   "tried": [
+    "pogs printed series caps"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Glossy modern printing",
+   "query": "modern commercial pogs glossy",
+   "anchor": "Modern commercial pogs are stiff, thick and glossy",
+   "tried": [
+    "modern commercial pogs glossy"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Rough cardboard with staple",
+   "query": "traditional milk caps cardboard staple",
+   "anchor": "Older traditional caps are rougher cardboard with simple printing, often with a staple",
+   "tried": [
+    "traditional milk caps cardboard staple"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "POG brand caps",
+   "query": "World POG Federation caps",
+   "anchor": "sold printed caps under the POG brand",
+   "tried": [
+    "World POG Federation caps"
+   ],
+   "seen": [],
+   "dry": 1
+  }
+ ],
+ "complete": false
+}
