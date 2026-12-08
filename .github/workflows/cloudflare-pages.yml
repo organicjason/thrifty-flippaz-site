@@ -3,6 +3,8 @@ name: Deploy Cloudflare Pages production
 on:
   push:
     branches: [production/cloudflare]
+  schedule:
+    - cron: '7 12 * * *' # 4:07 AM PT daily: puts the day's shop and home-page rotation live (src/lib/rotation.ts)
   workflow_dispatch:
 
 permissions:
@@ -20,6 +22,10 @@ jobs:
       CLOUDFLARE_ACCOUNT_ID: a55044847801a4b899ac92ef999a9364
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: production/cloudflare # the daily schedule starts from main; always build the live branch
+      - name: Revision being deployed
+        run: echo "REV=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -59,7 +65,7 @@ jobs:
           done
           test -s dist/sitemap-index.xml
           test -s dist/404.html
-          printf '%s\n' "$GITHUB_SHA" > dist/hosting-revision.txt
+          printf '%s\n' "$REV" > dist/hosting-revision.txt
       - name: Install the pinned deploy CLI
         run: npm install --prefix "$RUNNER_TEMP/pages-deploy" --no-save --no-package-lock wrangler@4.169.0
       - name: Deploy hosting verification preview
@@ -77,7 +83,7 @@ jobs:
           SITE_URL: https://hosting-verification.thrifty-flippaz.pages.dev
         run: |
           for attempt in {1..12}; do
-            if [ "$(curl -fsS --max-time 8 "$SITE_URL/hosting-revision.txt?sha=$GITHUB_SHA" || true)" = "$GITHUB_SHA" ]; then
+            if [ "$(curl -fsS --max-time 8 "$SITE_URL/hosting-revision.txt?sha=$REV" || true)" = "$REV" ]; then
               break
             fi
             if [ "$attempt" = 12 ]; then exit 1; fi
@@ -97,7 +103,7 @@ jobs:
         run: |
           for host in https://thriftyflippaz.com https://www.thriftyflippaz.com; do
             for attempt in {1..12}; do
-              if [ "$(curl -fsSL --max-time 8 "$host/hosting-revision.txt?sha=$GITHUB_SHA" || true)" = "$GITHUB_SHA" ]; then
+              if [ "$(curl -fsSL --max-time 8 "$host/hosting-revision.txt?sha=$REV" || true)" = "$REV" ]; then
                 break
               fi
               if [ "$attempt" = 12 ]; then exit 1; fi
