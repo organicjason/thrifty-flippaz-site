@@ -9,6 +9,12 @@ async function run() {
   await page.goto(`${base}/sales-calendar/`, { waitUntil: 'networkidle' });
   assert.equal(await page.locator('h1').textContent(), 'Regional Sales Map');
   assert.ok(await page.locator('.cal-card').count() >= 10, 'expected the current source-backed sales');
+  const strayZeroCards = await page.locator('.cal-card').evaluateAll((cards) =>
+    cards.filter((card) => Array.from(card.childNodes).some((node) =>
+      node.nodeType === Node.TEXT_NODE && node.textContent.trim() === '0'
+    )).length
+  );
+  assert.equal(strayZeroCards, 0, 'cards without tags must not render a stray zero');
   assert.equal(await page.locator('.cal-list').evaluate((element) => getComputedStyle(element).gridTemplateColumns.split(' ').length), 1, 'mobile calendar must be one column');
 
   const routePicks = page.locator('.route-pick:not([disabled])');
