@@ -5,6 +5,8 @@
   python3 marketplace_picks.py [--feed URL_OR_FILE] [--live live.json] [--limit 8] [--out picks.json]
 
 --feed  default https://www.thriftyflippaz.com/ops/local-feed.json (available items only; rebuilt every deploy)
+--categories  data/marketplace/fb-categories.json: category per slug (overrides the title rules) and the
+        category names facebook-cli has accepted ("verified"). Only verified names are posted.
 --live  Jay's live Marketplace listings as Dash sees them: [{"title": "...", "price": 50, "listing_id": "...",
         "url": "https://www.facebook.com/marketplace/item/<id>/"}]. Optional, but without it items Jay
         already has up but the repo doesn't know about come back as picks.
@@ -95,7 +97,10 @@ def match_live(title, live, listing_id=None):
     return None
 
 
-def picks(feed, live, limit):
+def picks(feed, live, limit, cats=None):
+    cats = cats or {}
+    chosen = cats.get("items", {})
+    verified = set(cats.get("verified") or ["Antiques & Collectibles"])
     out = {"date": datetime.now(timezone.utc).strftime("%Y-%m-%d"), "feed_items": len(feed.get("items", [])),
            "picks": [], "needs_hand_category": [], "already_up": [], "mismatches": [], "restricted": []}
     pool = []
@@ -122,7 +127,9 @@ def picks(feed, live, limit):
     pool.sort(key=lambda i: (-(i.get("price") or 0), -len(i.get("images") or [])))
     ready = []
     for item in pool:
-        category, why = fb_category(item)
+        category, why = (chosen[item["slug"]], None) if item["slug"] in chosen else fb_category(item)
+        if category and category not in verified:
+            category, why = None, f"category '{category}' not yet confirmed with facebook-cli (Dash adds it to verified in data/marketplace/fb-categories.json)"
         if not category:
             out["needs_hand_category"].append({"slug": item["slug"], "title": item["title"], "price": item.get("price"), "why": why})
             continue
@@ -142,12 +149,18 @@ def main():
     ap.add_argument("--live")
     ap.add_argument("--limit", type=int, default=8)
     ap.add_argument("--out")
+    ap.add_argument("--categories", help="data/marketplace/fb-categories.json (default: next to this script, if there)")
     a = ap.parse_args()
+    import os
+    cpath = a.categories or os.path.join(os.path.dirname(os.path.abspath(__file__)), "fb-categories.json")
+    if not os.path.exists(cpath):
+        cpath = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "marketplace", "fb-categories.json")
+    cats = load(cpath) if os.path.exists(cpath) else {}
     feed = load(a.feed)
     if not feed.get("items"):
         sys.exit("feed has no items: the site build had no eBay data; don't treat this as 'nothing to list'")
     live = load(a.live) if a.live else []
-    result = picks(feed, live, min(a.limit, 8))
+    result = picks(feed, live, min(a.limit, 8), cats)
     text = json.dumps(result, indent=2, ensure_ascii=False)
     if a.out:
         open(a.out, "w", encoding="utf-8").write(text + "\n")
