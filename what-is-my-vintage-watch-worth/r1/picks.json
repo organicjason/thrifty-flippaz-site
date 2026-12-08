@@ -1,0 +1,11 @@
+{
+  "figures": [
+    {
+      "code": "1A",
+      "verdict": "correct",
+      "caption": "The maker's name, Elgin, printed on the dial of a pocket watch, with a small seconds subdial at 6.",
+      "alt": "Elgin pocket watch with white dial and black numerals",
+      "anchor": "Hold the watch in daylight"
+    }
+  ]
+}

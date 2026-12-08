@@ -1,0 +1,18 @@
+{
+  "figures": [
+    {
+      "code": "1A",
+      "verdict": "correct",
+      "caption": "A maker's mark stamped into silver holloware: the Harrison Bros & Howson Sheffield name, with small marks underneath.",
+      "alt": "Stamped maker's mark on a metal surface",
+      "anchor": "Look on the bottom, the back and inside drawers for a maker's name"
+    },
+    {
+      "code": "5C",
+      "verdict": "correct",
+      "caption": "A Phillips screw: the cross-shaped slot. In an original spot on a piece claimed as 19th century, it points to later work.",
+      "alt": "Phillips head screw in weathered wood",
+      "anchor": "Look at any nail heads and screws you can see"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "figures": [
+    {
+      "code": "3A",
+      "verdict": "correct",
+      "caption": "Laid paper from a 1746 Paris printing, held up to the light the way the check describes.",
+      "alt": "Printed page of old paper held up against the light",
+      "anchor": "Before the 1870s, newspapers were printed on paper made from cotton"
+    },
+    {
+      "code": "6D",
+      "verdict": "correct",
+      "caption": "The front page of the Roswell Daily Record, July 8, 1947: an early report from the town where the story happened.",
+      "alt": "Roswell Daily Record front page, July 8, 1947",
+      "anchor": "This doesn't change whether it's genuine"
+    }
+  ]
+}

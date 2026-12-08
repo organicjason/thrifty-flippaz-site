@@ -1,0 +1,18 @@
+{
+  "figures": [
+    {
+      "code": "5A",
+      "verdict": "correct",
+      "caption": "A catalogue number on a record label: \"Record No. LR-3464\" on Dion's Abraham, Martin and John (Laurie Records).",
+      "alt": "Laurie Records 45 label with record number LR-3464",
+      "anchor": "Collectors search by name and number"
+    },
+    {
+      "code": "6C",
+      "verdict": "correct",
+      "caption": "The box lid of a 1927 Little Orphan Annie Game: boxes like this are part of what collectors pay for.",
+      "alt": "Illustrated lid of a Little Orphan Annie board game box",
+      "anchor": "Two examples of the same thing can sell far apart"
+    }
+  ]
+}

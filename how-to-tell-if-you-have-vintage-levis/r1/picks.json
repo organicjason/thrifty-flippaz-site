@@ -1,0 +1,11 @@
+{
+  "figures": [
+    {
+      "code": "1B",
+      "verdict": "correct",
+      "caption": "A big E red tab: \"LEVI'S\" in capitals, the older lettering.",
+      "alt": "Red Levi's tab with capital LEVI'S lettering on a jeans back pocket",
+      "anchor": "The red tab sits on the right back pocket"
+    }
+  ]
+}

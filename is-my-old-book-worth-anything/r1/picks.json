@@ -1,0 +1,25 @@
+{
+  "figures": [
+    {
+      "code": "3A",
+      "verdict": "correct",
+      "caption": "An original dust jacket: Cooking for the Freezer by Myra Waldo.",
+      "alt": "Cookbook dust jacket showing a woman with frozen food",
+      "anchor": "On a 20th-century book, the original jacket"
+    },
+    {
+      "code": "4A",
+      "verdict": "correct",
+      "caption": "Galileo's Daughter signed and dated by the author, Dava Sobel, under a handwritten inscription on the title page.",
+      "alt": "Title page of Galileo's Daughter with the author's signature and inscription",
+      "anchor": "Look at the front free pages for writing"
+    },
+    {
+      "code": "5B",
+      "verdict": "correct",
+      "caption": "A Los Angeles County Library card pocket pasted inside a book: the sign of an ex-library copy.",
+      "alt": "Library card pocket with borrowing rules printed on it",
+      "anchor": "Condition matters more than collectors' wish lists"
+    }
+  ]
+}

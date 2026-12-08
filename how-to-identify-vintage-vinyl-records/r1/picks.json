@@ -1,0 +1,18 @@
+{
+  "figures": [
+    {
+      "code": "1A",
+      "verdict": "correct",
+      "caption": "Catalog number MU 1076 on the left of the label: Marie Knight, Cry Me a River, Musicor, with \"Distributed by United Artists Records\" round the rim.",
+      "alt": "Black Musicor 45 label, Cry Me a River by Marie Knight, MU 1076",
+      "anchor": "Look on the spine, the back cover and the label"
+    },
+    {
+      "code": "1B",
+      "verdict": "correct",
+      "caption": "The same record, MU-1076, on a different Musicor label: the number sits on the right and the rim reads \"Musicor Records, Inc., New York, N.Y. 10019\".",
+      "alt": "Second Musicor 45 label for Cry Me a River with a different layout",
+      "anchor": "Labels were redesigned across pressing eras"
+    }
+  ]
+}
