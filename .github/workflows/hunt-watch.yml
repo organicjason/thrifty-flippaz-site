@@ -1,0 +1,81 @@
+name: Hunt watch (TF Hunts Drive folder -> prepared hunt)
+# Every 2 hours: list Jay's Drive folder "TF Hunts" (shared view-only by link). Each subfolder is one
+# shoot. When a subfolder's files are unchanged since the last check (upload finished), download them,
+# clean (stabilize, denoise, grade), analyze (scenes, talk, dead air, sharp frames, words, tags, subjects)
+# and make contact sheets -> branch hunt-data, hunts/<slug>/. A Claude session then writes plan.json
+# (Jay approves) and hunt-reels.yml stage=render makes the videos. Never posts anything.
+on:
+  schedule:
+    - cron: '23 */2 * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: hunt-watch
+env:
+  TF_HUNTS: 1f5AJ2sYbKdPvVdhD4t15OICbdKVBX7yK
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cache/pip
+            ~/.cache/tf-wheels
+            ~/.cache/huggingface
+            ~/.u2net
+          key: video-tools-${{ hashFiles('scripts/video_tools/setup.sh') }}
+      - name: Data branch (hunt-data)
+        run: |
+          git config user.name "tf-hunt-bot"; git config user.email "tf-hunt-bot@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin hunt-data >/dev/null; then
+            git fetch -q --depth=1 origin hunt-data:refs/remotes/origin/hunt-data && git worktree add -q -B hunt-data data origin/hunt-data
+          else
+            git worktree add -q --orphan -b hunt-data data && echo "Hunt videos data. See .github/workflows/hunt-reels.yml" > data/README.md
+          fi
+      - name: Check TF Hunts
+        id: check
+        run: |
+          pip install -q gdown
+          python3 scripts/hunt_reels/watch.py --root "$TF_HUNTS" --state data/watch.json --ready ready.json
+          echo "count=$(python3 -c "import json;print(len(json.load(open('ready.json'))))")" >> "$GITHUB_OUTPUT"
+      - name: Tools
+        if: steps.check.outputs.count != '0'
+        run: bash scripts/video_tools/setup.sh
+      - name: Prepare each ready hunt
+        if: steps.check.outputs.count != '0'
+        run: |
+          python3 -c "import json;[print(json.dumps(h)) for h in json.load(open('ready.json'))]" > ready.lines
+          while IFS= read -r h; do
+            SLUG="$(echo "$h" | python3 -c "import json,sys;print(json.load(sys.stdin)['slug'])")"
+            NAME="$(echo "$h" | python3 -c "import json,sys;print(json.load(sys.stdin)['name'])")"
+            echo "::group::$SLUG"
+            W="work/$SLUG"; rm -rf "$W"; mkdir -p "$W"
+            if python3 scripts/hunt_reels/fetch.py --ready-item "$h" --out "$W/raw" \
+               && python3 scripts/video_tools/clean.py --src "$W/raw" --out "$W/clean" \
+               && python3 scripts/hunt_reels/prepare.py --local "$W/clean" --slug "$SLUG" --out "$W" \
+               && python3 scripts/video_tools/analyze.py --src "$W/clean" --out "$W/analysis.json"; then
+              D="data/hunts/$SLUG"; mkdir -p "$D"; rm -rf "$D/sheets"
+              cp -r "$W/sheets" "$W/analysis.json" "$D/"
+              python3 - "$W/manifest.json" "$D/manifest.json" "$h" <<'PY'
+          import json, sys
+          m = json.load(open(sys.argv[1])); h = json.loads(sys.argv[3])
+          m["drive_files"], m["drive_folder"], m["folder"] = h["files"], h["name"], None
+          json.dump(m, open(sys.argv[2], "w"), indent=1)
+          PY
+              python3 -c "import json,sys;s=json.load(open('data/watch.json'));s['hunts'][sys.argv[1]]['done']=True;json.dump(s,open('data/watch.json','w'),indent=1)" "$NAME"
+              echo "- **$SLUG** prepared: $(python3 -c "import json;m=json.load(open('$D/manifest.json'));print(len(m['files']),'files')")" >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "::warning::$SLUG failed; it will be tried again next check"
+            fi
+            echo "::endgroup::"
+          done < ready.lines
+      - name: Save state
+        if: always()
+        run: |
+          cd data && git add -A && (git diff --cached --quiet || (git commit -qm "hunt watch: $(date -u +%F' '%H:%M)" && git push -q origin hunt-data))

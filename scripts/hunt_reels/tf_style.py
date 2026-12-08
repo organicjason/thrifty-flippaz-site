@@ -112,9 +112,10 @@ def hook_layer(f, label, title, detail="", price=None):
     y = SAFE_TOP + int((1 - (0.55 + 0.45 * spring(f, 14, 180))) * 120)
     ImageDraw.Draw(L).text((64, y), label, font=M(34), fill=GOLD)
     y += 48
-    for r in wrap(title, J(92), W - 128):
-        shadow_text(L, (64, y), r, J(92), WHITE)
-        y += 94
+    size = next((z for z in (92, 80, 70, 62) if len(wrap(title, J(z), W - 128)) <= 3), 62)  # long names shrink, never spill
+    for r in wrap(title, J(size), W - 128):
+        shadow_text(L, (64, y), r, J(size), WHITE)
+        y += int(size * 1.02)
     y += 18
     for r in wrap(detail, J(44), W - 128) if detail else []:
         shadow_text(L, (64, y), r, J(44), CREAM, blur=10)
