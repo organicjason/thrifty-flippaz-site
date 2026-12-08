@@ -1,4 +1,17 @@
 {
   "version": 1,
-  "items": {}
+  "items": {
+    "aau-junior-olympics-swimming-medals-10": {
+      "facebook_marketplace": {
+        "status": "posted",
+        "url": "https://www.facebook.com/marketplace/item/1510592860993442/",
+        "listingId": "1510592860993442",
+        "postedAt": "2026-12-08",
+        "verifiedAt": "2026-12-08T16:38:30Z",
+        "evidence": [
+          "data/marketplace/marketplace-posted.json (Dash)"
+        ]
+      }
+    }
+  }
 }
