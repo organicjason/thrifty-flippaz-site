@@ -53,7 +53,7 @@ Hooks: `hooks.add` both `~/tf/mp_poster_hook.sh` and `~/tf/mp_questions_hook.sh`
 ## Check before enabling: `mp_fb.sh`
 
 Claude wrote the `facebook-cli` calls from Dash's brief without seeing their JSON output. Check each one once against `--help` and a real read, and fix it in `mp_fb.sh`. Every script picks up the fix.
-- `fb_live_listings`: the field names for title, price, listing id and the next page. Run `~/tf/mp_live.sh` and check `live.json` against the app (active listings only, all pages).
+- `fb_live_listings` and `fb_details`: checked against the real CLI by Dash on Dec 8 and fixed (paging is `--after`, the id flag is `--listing-id`, a bogus id now fails).
 - `fb_create` / `fb_created_id`: the argument spellings, and where the new id appears in the create output.
 - `fb_details`: whether the id goes as `--id <id>` or positionally.
 - `hatch_messenger_cli send --cid <id> --text-stdin`: first live send should be one low-stakes "Yes", and watched.
