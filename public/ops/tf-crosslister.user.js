@@ -1,7 +1,7 @@
 // ==UserScript==
 // @name         Thrifty Flippaz Local Crosslister
 // @namespace    https://thriftyflippaz.com/
-// @version      3.1.0
+// @version      3.1.1
 // @description  Marketplace only: fills the Item for sale form from the shop and keeps a list of what is already on Marketplace.
 // @match        https://facebook.com/*
 // @match        https://*.facebook.com/*
@@ -20,6 +20,7 @@
 // @noframes
 // ==/UserScript==
 
+// 3.1.1 (Dec 7): follows Marketplace parent → subcategory pickers and verifies each level.
 // 3.1.0 (Dec 7): also picks the Marketplace category when the shop category makes it clear.
 // Unclear ones (stickers, clothes with no men's/women's in the title) are left for Jay.
 // 3.0.0 (Dec 7): back to the 1.0.0 Marketplace fill that worked on Jay's iPhone, plus one thing:
@@ -116,27 +117,59 @@
     return false;
   }
 
-  // Shop category -> Marketplace category. Only clear matches; anything else is left for Jay.
-  function categoryChoice(item) {
-    if (item.category === 'antiques' || item.category === 'coins') return 'Antiques & Collectibles';
+  // Shop category -> ordered Marketplace path. Each level may have UI-label aliases.
+  function categoryPath(item) {
+    if (item.category === 'antiques') return [
+      ['Antiques & Collectibles'],
+      ['Antiques'],
+    ];
+    if (item.category === 'coins') return [
+      ['Antiques & Collectibles'],
+      ['Coins & Paper Money', 'Coins'],
+    ];
     if (item.category === 'clothes') {
       const title = normalize(item.title || '');
       const women = /\bwom[ae]n'?s?\b|\bladies\b/.test(title);
       const men = /\bmen'?s?\b/.test(title.replace(/\bwom[ae]n'?s?\b/g, ''));
-      if (women && !men) return "Women's Clothing & Shoes";
-      if (men && !women) return "Men's Clothing & Shoes";
+      if (women && !men) return [
+        ['Clothing, Shoes & Accessories', 'Apparel'],
+        ["Women's Clothing & Shoes", "Women's Clothing"],
+      ];
+      if (men && !women) return [
+        ['Clothing, Shoes & Accessories', 'Apparel'],
+        ["Men's Clothing & Shoes", "Men's Clothing"],
+      ];
     }
-    return '';
+    return [];
   }
 
   const categoryText = (value) => normalize(value || '').replace(/\s*&\s*|\s+and\s+/g, ' and ').replace(/[’]/g, "'");
 
+  const categoryOptions = () => [...document.querySelectorAll(
+    '[role=option], [role=menuitem], [role=menuitemradio], [role=radio], [role=listbox] [role=button], [role=dialog] [role=button], [role=dialog] [tabindex]'
+  )].filter(visible);
+
+  const matchingCategory = (aliases) => {
+    const wanted = aliases.map(categoryText);
+    return categoryOptions().find((node) => wanted.includes(categoryText(node.textContent)));
+  };
+
+  async function waitForCategory(aliases, attempts = 40) {
+    for (let attempt = 0; attempt < attempts; attempt++) {
+      const option = matchingCategory(aliases);
+      if (option) return option;
+      await wait(75);
+    }
+    return null;
+  }
+
   async function setCategory(item, scope) {
-    const choice = categoryChoice(item);
-    if (!choice) return false;
+    const path = categoryPath(item);
+    if (!path.length) return false;
     const control = field(['category'], 'select[name="category"], input[name="category"]', scope);
     if (control instanceof HTMLSelectElement) {
-      const option = [...control.options].find((node) => categoryText(node.text) === categoryText(choice));
+      const aliases = path.flat().map(categoryText);
+      const option = [...control.options].find((node) => aliases.includes(categoryText(node.text)));
       return Boolean(option && setValue(control, option.value));
     }
     const trigger = control || [...scope.querySelectorAll('[role=combobox], [aria-haspopup], [role=button], button, label')]
@@ -145,29 +178,37 @@
     if (!trigger) return false;
     trigger.click();
     trigger.focus?.();
-    let typed = false;
-    for (let attempt = 0; attempt < 40; attempt++) {
-      await wait(75);
-      const option = [...document.querySelectorAll('[role=option], [role=menuitem], [role=menuitemradio], [role=radio], [role=listbox] [role=button], [role=dialog] [role=button], [role=dialog] [tabindex]')]
-        .find((node) => visible(node) && categoryText(node.textContent) === categoryText(choice));
-      if (option) {
-        option.click();
-        await wait(300);
-        return true;
-      }
-      // Some versions show a search box first: type the category to narrow the list.
-      if (!typed && attempt > 2) {
+
+    // Some Facebook versions expose the final label immediately. Prefer that safe shortcut.
+    const direct = await waitForCategory(path.at(-1), 6);
+    if (direct) {
+      direct.click();
+      await wait(300);
+      return true;
+    }
+
+    for (let level = 0; level < path.length; level++) {
+      let option = await waitForCategory(path[level], level === 0 ? 18 : 40);
+      if (!option && level === 0) {
         const search = document.activeElement?.matches?.('input:not([type=hidden],[type=file])') ? document.activeElement
           : [...document.querySelectorAll('[role=dialog] input[type=search], [role=dialog] input[type=text], input[role=combobox]')].find(visible);
         if (search) {
-          typed = true;
-          setValue(search, choice);
+          setValue(search, path[level][0]);
+          option = await waitForCategory(path[level], 20);
         }
       }
+      if (!option) {
+        document.activeElement?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+        return false;
+      }
+      option.click();
+      await wait(300);
+      if (level < path.length - 1 && !await waitForCategory(path[level + 1], 40)) {
+        document.activeElement?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
+        return false;
+      }
     }
-    // Nothing matched: close whatever opened so Jay can pick by hand.
-    document.activeElement?.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape', bubbles: true }));
-    return false;
+    return true;
   }
 
   const allowedHost = (url) => {
