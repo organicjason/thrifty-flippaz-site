@@ -1116,6 +1116,12 @@ main > .wrap a:not([class]), main > .wrap-narrow a:not([class]) { color: var(--t
 .route-order button { width: 34px; height: 34px; border: 2px solid var(--tf-green); border-radius: 999px; background: transparent; color: var(--tf-green); font-weight: 800; cursor: pointer; }
 .route-order button:disabled { opacity: .3; cursor: default; }
 .route-help { margin: 13px 0 0; color: var(--tf-brown); font-size: 13px; }
+.route-sendoff { margin: 21px 0 0; padding: 21px; background: var(--tf-green); color: var(--tf-cream); border-radius: 13px; border-bottom: 5px solid var(--tf-gold); }
+.route-sendoff p, main > .wrap .route-sendoff p { margin: 0 0 8px; color: rgba(255,246,224,.86); }
+.route-sendoff p:last-child { margin-bottom: 0; }
+.route-sendoff a, main > .wrap .route-sendoff a:not([class]) { color: var(--tf-gold); font-weight: 700; text-decoration-color: currentColor; }
+.route-sendoff .route-sendoff__h, main > .wrap .route-sendoff .route-sendoff__h { font-size: 24px; line-height: 1.2; font-weight: 800; letter-spacing: -0.02em; color: var(--tf-gold); }
+main > .wrap .route-sendoff .route-sendoff__small { font-size: 14px; }
 .cal-filter-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 13px; margin: 21px 0; }
 .cal-filter-row .cal-filters { flex: 1 1 460px; }
 .cal-zone-label { font-family: var(--font-mono); font-size: 12px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }

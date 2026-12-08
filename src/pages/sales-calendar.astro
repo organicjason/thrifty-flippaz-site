@@ -81,6 +81,11 @@ const routeReady = (sale: Sale) => {
       <button type="button" class="btn" id="route-open" disabled>Open route in Google Maps</button>
       <button type="button" class="btn btn-secondary" id="route-clear" disabled>Clear route</button>
     </div>
+    <div class="route-sendoff" id="route-sendoff" role="status" hidden>
+      <p class="route-sendoff__h">Good luck on your treasure hunt! 🗺️</p>
+      <p>May the boxes be full, the prices be low, and the coffee hot. Your route opened in Google Maps. If it didn't, <a id="route-link" href="#" target="_blank" rel="noopener">tap here to open it</a>.</p>
+      <p class="route-sendoff__small">Find something you can't figure out? <a href="sms:+17075603071">Text us a photo</a>.</p>
+    </div>
     <p class="route-help">Addresses marked pending cannot be routed until the organizer releases a usable location.</p>
   </section>
 
@@ -250,6 +255,7 @@ const routeReady = (sale: Sale) => {
     renderRoute();
   });
   routeClear.addEventListener('click', () => {
+    document.getElementById('route-sendoff').hidden = true;
     selected.splice(0);
     for (const pick of picks) pick.checked = false;
     renderRoute();
@@ -259,7 +265,12 @@ const routeReady = (sale: Sale) => {
     if (!stops.length) return;
     const params = new URLSearchParams({ api: '1', travelmode: 'driving', destination: stops.at(-1) });
     if (stops.length > 1) params.set('waypoints', stops.slice(0, -1).join('|'));
-    window.open(`https://www.google.com/maps/dir/?${params.toString()}`, '_blank', 'noopener');
+    const url = `https://www.google.com/maps/dir/?${params.toString()}`;
+    const sendoff = document.getElementById('route-sendoff');
+    document.getElementById('route-link').href = url;
+    sendoff.hidden = false;
+    sendoff.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    window.open(url, '_blank', 'noopener');
   });
   renderRoute();
 </script>
