@@ -36,6 +36,18 @@
           "data/marketplace/marketplace-posted.json (Dash)"
         ]
       }
+    },
+    "estate-lot-pog-slammers-tokens": {
+      "facebook_marketplace": {
+        "status": "posted",
+        "url": "https://www.facebook.com/marketplace/item/1833785844596262/",
+        "listingId": "1833785844596262",
+        "postedAt": "2026-12-08",
+        "verifiedAt": "2026-12-08T18:19:05Z",
+        "evidence": [
+          "data/marketplace/marketplace-posted.json (Dash)"
+        ]
+      }
     }
   }
 }
