@@ -1,5 +1,5 @@
 ---
-import PhotoPanel from "../components/PhotoPanel.astro";
+import PageHero from "../components/PageHero.astro";
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Accordion from '../components/Accordion.astro';
 import OfferBox from '../components/OfferBox.astro';
@@ -12,16 +12,15 @@ const payout = { collection: 1000, fees: 136, commission: 350, owner: 514 };
 ---
 
 <BaseLayout title="Sell to Us" current="sell">
+  <PageHero eyebrow="Sell to us · Santa Cruz" title="If your grandparents had it," accent="we probably want it." image="6125-street-signs-and-trunks-wide.webp" position="65% center">
+    <p>We take everything from antiques and collectibles to vintage clothes and modern designer fashion on consignment: 35% of the sale, and no sale, no cost.{offer.cashOnSpot && <> <strong>{offer.cashLine}</strong></>} Send a photo of a single find or a whole collection.</p>
+    <Fragment slot="actions">
+      <a class="tf-btn tf-btn--gold" href="sms:+17075603071">Text a Photo</a>
+      <a class="tf-btn tf-btn--line-light" href="#consignment">Ask About Consignment</a>
+      <a class="tf-btn tf-btn--line-light" href="#free-pickup">Just Want Them Gone?</a>
+    </Fragment>
+  </PageHero>
   <div class="wrap-narrow">
-    <PhotoPanel heading="h1" title="If your grandparents had it, we probably want it." image="6125-street-signs-and-trunks-wide.webp" position="65% center"><p>
-      We take everything from antiques and collectibles to vintage clothes and modern designer fashion on consignment: 35% of the sale, and no sale, no cost.{offer.cashOnSpot && <> <strong>{offer.cashLine}</strong></>}
-      Send a photo of a single find or a whole collection.
-    </p></PhotoPanel>
-    <div class="offer-actions">
-      <a class="btn" href="sms:+17075603071">Text a Photo</a>
-      <a class="btn btn-secondary" href="#consignment">Ask About Consignment</a>
-      <a class="btn btn-secondary" href="#free-pickup">Just Want Them Gone?</a>
-    </div>
 
     <h2 id="get-an-offer">What to send</h2>
     <p>
