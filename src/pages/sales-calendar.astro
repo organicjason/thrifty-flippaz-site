@@ -128,7 +128,7 @@ const routeReady = (sale: Sale) => {
           <p class="meta">{sale.where}</p>
           {sale.organizer && <p class="meta">Organizer: {sale.organizer}</p>}
           {sale.blurb && <p>{sale.blurb}</p>}
-          {sale.tags?.length && <p class="cal-tags">{sale.tags.map((tag) => <span>{tag}</span>)}</p>}
+          {(sale.tags?.length ?? 0) > 0 && <p class="cal-tags">{sale.tags!.map((tag) => <span>{tag}</span>)}</p>}
           <p class="meta cal-sources">Sources: {sourcesFor(sale).map((source, index) => <><a href={source.url} target="_blank" rel="noopener">{source.label} ↗</a>{index < sourcesFor(sale).length - 1 ? ' · ' : ''}</>)}</p>
           <div class="cal-card-actions">
             <label class:list={['route-check', { 'is-disabled': !canRoute }]}>
