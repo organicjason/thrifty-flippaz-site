@@ -12,6 +12,18 @@
           "data/marketplace/marketplace-posted.json (Dash)"
         ]
       }
+    },
+    "aau-spaau-swimming-medals-70": {
+      "facebook_marketplace": {
+        "status": "posted",
+        "url": "https://www.facebook.com/marketplace/item/3659180404249263/",
+        "listingId": "3659180404249263",
+        "postedAt": "2026-12-08",
+        "verifiedAt": "2026-12-08T16:56:25Z",
+        "evidence": [
+          "data/marketplace/marketplace-posted.json (Dash)"
+        ]
+      }
     }
   }
 }
