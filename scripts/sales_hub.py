@@ -432,7 +432,7 @@ def build(args: argparse.Namespace) -> int:
         "from": today.isoformat(),
         "to": end.isoformat(),
         "updated": today.isoformat(),
-        "note": "Source-listed events may change. Reopen the original listing before leaving.",
+        "note": "",
         "sales": active,
     }
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)

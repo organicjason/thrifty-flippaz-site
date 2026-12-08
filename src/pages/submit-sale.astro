@@ -2,9 +2,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 ---
-<BaseLayout title="Submit a Sale or Auction" description="Submit a Santa Cruz County or selected South Bay yard sale, estate sale, auction, or community sale for free.">
+<BaseLayout title="Submit a Sale or Auction" description="Having a yard sale, estate sale or auction around Santa Cruz County? Put it on our map for free.">
   <PageHero title="Submit a sale" accent="or auction." eyebrow="Free regional listing" compact>
-    <p>Send the facts once. Your reply email stays private unless you explicitly ask us to publish it. There is no charge and no guaranteed featured placement.</p>
+    <p>It's free. Fill this out once and we'll put your sale on the map. Your email stays private unless you ask us to share it.</p>
   </PageHero>
   <div class="wrap-narrow">
     <form id="sale-submit" class="sale-submit">
@@ -22,15 +22,15 @@ import PageHero from '../components/PageHero.astro';
       </label>
       <label>First day<input name="startDate" type="date" required /></label>
       <label>Last day<input name="endDate" type="date" /></label>
-      <label>Hours by day<textarea name="hours" required placeholder="Friday 9 AM–3 PM; Saturday 9 AM–2 PM"></textarea></label>
-      <label>Public address, cross streets, or address-release time<textarea name="location" required></textarea></label>
+      <label>Hours each day<textarea name="hours" required placeholder="Friday 9 AM–3 PM; Saturday 9 AM–2 PM"></textarea></label>
+      <label>Address or cross streets (or when you'll share the address)<textarea name="location" required></textarea></label>
       <label>Town or neighborhood<input name="town" required /></label>
-      <label>Original event or organizer link<input name="url" type="url" required /></label>
-      <label>Inventory highlights<textarea name="inventory" placeholder="Use only items actually advertised for the event"></textarea></label>
-      <label>Correction or cancellation instructions<textarea name="corrections"></textarea></label>
-      <label class="sale-consent"><input name="consent" type="checkbox" required /> I have permission to submit these event details and any photos I attach.</label>
-      <button class="btn" type="submit">Create submission email</button>
-      <p class="route-help">Your mail app will open with the structured submission. Attach any public event photos there before sending.</p>
+      <label>Link to your listing or website<input name="url" type="url" required /></label>
+      <label>What’s for sale? The good stuff<textarea name="inventory" placeholder="Furniture, tools, records, vintage clothes…"></textarea></label>
+      <label>Anything we should know about changes or cancellations?<textarea name="corrections"></textarea></label>
+      <label class="sale-consent"><input name="consent" type="checkbox" required /> It’s my sale (or I have permission to share it), including any photos.</label>
+      <button class="btn" type="submit">Send it to us</button>
+      <p class="route-help">Your email app will open with everything filled in. Add photos there if you have them, then hit send.</p>
     </form>
   </div>
 </BaseLayout>

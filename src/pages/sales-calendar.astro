@@ -44,11 +44,11 @@ const zones = [...new Set(sales.map((sale) => sale.zone).filter(Boolean))].sort(
 const zoneLabel = (zone: string) => zone.split('-').map((word) => word === 'slv' ? 'SLV' : `${word[0].toUpperCase()}${word.slice(1)}`).join(' ');
 const sourcesFor = (sale: Sale) => sale.sources?.length ? sale.sources : [sale.source];
 const statusFor = (sale: Sale) => {
-  if (sale.stale || sale.status === 'stale') return ['Stale — recheck source', 'cal-tag-unconfirmed'];
-  if (sale.changed) return ['Changed — recheck source', 'cal-tag-unconfirmed'];
-  if (sale.rechecked || sale.status === 'confirmed' || sale.status === 'rechecked') return ['Rechecked', 'cal-tag-confirmed'];
-  if (sale.detailsComplete === false || sale.status === 'details-pending') return ['Details pending', 'cal-tag-unconfirmed'];
-  return ['Source listed', 'cal-tag-source'];
+  if (sale.stale || sale.status === 'stale') return ['Might be outdated: check the listing', 'cal-tag-unconfirmed'];
+  if (sale.changed) return ['Details changed: check the listing', 'cal-tag-unconfirmed'];
+  if (sale.rechecked || sale.status === 'confirmed' || sale.status === 'rechecked') return ['Double-checked', 'cal-tag-confirmed'];
+  if (sale.detailsComplete === false || sale.status === 'details-pending') return ['More details coming', 'cal-tag-unconfirmed'];
+  return ['Listed online', 'cal-tag-source'];
 };
 const mapQueryFor = (sale: Sale) => sale.mapQuery || sale.where;
 const routeReady = (sale: Sale) => {
@@ -56,7 +56,7 @@ const routeReady = (sale: Sale) => {
   return Boolean(query && /\d/.test(query) && !/pending|released|in the listing|cross streets/i.test(query));
 };
 ---
-<BaseLayout title="Regional Sales Map" current="sales-calendar" description="A source-backed master list of yard sales, estate sales, auctions, and community sales around Santa Cruz County and selected South Bay events.">
+<BaseLayout title="Regional Sales Map" current="sales-calendar" description="Every yard sale, estate sale, auction and community sale worth the drive around Santa Cruz County and selected South Bay events.">
 <PageHero title="Regional Sales" accent="Map" eyebrow={`Yard · estate · auction · ${range}`} image="6049-weathered-wood-crate.webp">
   <p><strong>Your treasure hunt starts here.</strong> Every yard sale, estate sale and auction worth the drive around Santa Cruz County, plus selected South Bay events.</p>
   <p><strong>1.</strong> Tick the sales you want. <strong>2.</strong> Hit Map my route. <strong>3.</strong> Go. One tap opens the whole run in Google Maps. Easy peasy.</p>
@@ -66,14 +66,14 @@ const routeReady = (sale: Sale) => {
   </Fragment>
 </PageHero>
 <div class="wrap">
-  <p class="cal-fresh">Calendar for {range}, {year}. Updated {cal.updated}. Reopen the original source before leaving.</p>
+  <p class="cal-fresh">Calendar for {range}, {year}. Last checked {cal.updated}. Plans change, so peek at the original listing before you head out.</p>
   {cal.note && <p class="cal-note" set:html={cal.note} />}
 
   <section class="route-builder" id="route-builder" aria-labelledby="route-title">
     <div>
       <p class="eyebrow">Weekend route</p>
       <h2 id="route-title">Map your route</h2>
-      <p>Select route-ready sales below. Reorder the stops, then open the complete route in Google Maps.</p>
+      <p>Tick the sales you want below, put them in order, then open the whole route in Google Maps.</p>
     </div>
     <p class="route-summary"><strong id="route-count">0</strong> stops selected</p>
     <ol id="route-stops" class="route-stops" aria-live="polite"></ol>
@@ -86,7 +86,7 @@ const routeReady = (sale: Sale) => {
       <p>May the boxes be full, the prices be low, and the coffee hot. Your route opened in Google Maps. If it didn't, <a id="route-link" href="#" target="_blank" rel="noopener">tap here to open it</a>.</p>
       <p class="route-sendoff__small">Find something you can't figure out? <a href="sms:+17075603071">Text us a photo</a>.</p>
     </div>
-    <p class="route-help">Addresses marked pending cannot be routed until the organizer releases a usable location.</p>
+    <p class="route-help">Some sales hold back the address until the day before. Those can join your route once it’s out.</p>
   </section>
 
   <div class="cal-grid" role="group" aria-label="Pick a day to filter the sales">
@@ -110,7 +110,7 @@ const routeReady = (sale: Sale) => {
       <button type="button" data-filter="estate" aria-pressed="false">Estate</button>
       <button type="button" data-filter="yard" aria-pressed="false">Yard &amp; garage</button>
       <button type="button" data-filter="auction" aria-pressed="false">Auctions</button>
-      <button type="button" data-filter="pending" aria-pressed="false">Details pending</button>
+      <button type="button" data-filter="pending" aria-pressed="false">Details coming</button>
     </nav>
     <label class="cal-zone-label" for="cal-zone">Area</label>
     <select id="cal-zone" class="cal-zone">
@@ -138,11 +138,11 @@ const routeReady = (sale: Sale) => {
           {sale.organizer && <p class="meta">Organizer: {sale.organizer}</p>}
           {sale.blurb && <p>{sale.blurb}</p>}
           {(sale.tags?.length ?? 0) > 0 && <p class="cal-tags">{sale.tags!.map((tag) => <span>{tag}</span>)}</p>}
-          <p class="meta cal-sources">Sources: {sourcesFor(sale).map((source, index) => <><a href={source.url} target="_blank" rel="noopener">{source.label} ↗</a>{index < sourcesFor(sale).length - 1 ? ' · ' : ''}</>)}</p>
+          <p class="meta cal-sources">Where we found it: {sourcesFor(sale).map((source, index) => <><a href={source.url} target="_blank" rel="noopener">{source.label} ↗</a>{index < sourcesFor(sale).length - 1 ? ' · ' : ''}</>)}</p>
           <div class="cal-card-actions">
             <label class:list={['route-check', { 'is-disabled': !canRoute }]}>
               <input class="route-pick" type="checkbox" value={sale.id} disabled={!canRoute} />
-              {canRoute ? 'Add to route' : 'Route address pending'}
+              {canRoute ? 'Add to route' : 'Address not out yet'}
             </label>
             {canRoute && <a class="cal-directions" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`} target="_blank" rel="noopener">Directions ↗</a>}
           </div>
@@ -154,7 +154,7 @@ const routeReady = (sale: Sale) => {
 
   <section class="offer-box" aria-label="Submit a sale">
     <h2>Submit a sale or auction — free</h2>
-    <p>Send the public event link, dates, times, location or address-release details, and inventory highlights. Corrections and cancellations are welcome.</p>
+    <p>Send us the link, the dates and times, where it is (or when the address comes out), and the good stuff people should know about. Changes and cancellations are welcome too.</p>
     <div class="offer-actions">
       <a class="btn" href="/submit-sale/">Submit a Sale</a>
       <a class="btn btn-secondary" href="https://m.me/thewaytogetaholdofme">Messenger</a>
