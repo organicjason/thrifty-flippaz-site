@@ -13,7 +13,10 @@ from openpyxl import Workbook
 
 OUT = "data/marketplace"
 # Facebook Marketplace prohibits drug-related and nude imagery (Jay: these designs are eBay-only).
-RESTRICTED = re.compile(r"cannabis|marijuana|weed|\b420\b|mushroom|shroom|psychedel|third.eye|nude|naked|topless|bong|pot leaf|hemp", re.I)
+# One list, shared with Dash's daily picks.
+import sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from marketplace_picks import RESTRICTED
 
 COND = [("like new", "Used - Like New"), ("excellent", "Used - Like New"), ("new", "New"),
         ("very good", "Used - Good"), ("good", "Used - Good"), ("fair", "Used - Fair")]

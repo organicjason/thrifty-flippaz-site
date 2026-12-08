@@ -12,6 +12,7 @@ on:
       - src/data/availability-holds.json
       - src/content/products/**
       - data/sales/marketplace-detected.json
+      - data/marketplace/marketplace-posted.json
   workflow_dispatch:
 
 permissions:
@@ -42,12 +43,18 @@ jobs:
             python3 scripts/apply_detected_sales.py
             git add -A data/sales src/data/sold-overrides.json src/data/recent-sales.json
           fi
+          # Dash's Marketplace postings: posted items leave the to-list (/ops/local-feed.json).
+          if git cat-file -e origin/main:data/marketplace/marketplace-posted.json 2>/dev/null; then
+            git checkout origin/main -- data/marketplace/marketplace-posted.json
+            python3 scripts/apply_marketplace_posted.py
+            git add -A data/marketplace/marketplace-posted.json src/data/platform-listings.json data/sales/marketplace-map.json
+          fi
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"; echo "Nothing new."
           else
             git config user.name "tf-sync"
             git config user.email "tf-sync@users.noreply.github.com"
-            git commit -m "Sync sold status, products and detected Marketplace sales from main"
+            git commit -m "Sync sold status, products and Dash's Marketplace sales and postings from main"
             git push origin HEAD:production/cloudflare
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
