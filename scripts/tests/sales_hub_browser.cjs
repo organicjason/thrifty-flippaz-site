@@ -23,6 +23,11 @@ async function run() {
   await routePicks.nth(1).check();
   assert.equal(await page.locator('#route-count').textContent(), '2');
   assert.equal(await page.locator('#route-open').isEnabled(), true);
+  assert.equal(await page.locator('#route-sendoff').isHidden(), true, 'send-off stays hidden until a route opens');
+  await page.evaluate(() => {
+    const open = window.open.bind(window);
+    window.open = (url, ...rest) => { window.__routeUrl = String(url); return open(url, ...rest); };
+  });
   const popupPromise = page.waitForEvent('popup');
   await page.locator('#route-open').click();
   const popup = await popupPromise;
@@ -31,6 +36,13 @@ async function run() {
   assert.match(popup.url(), /destination=/);
   assert.match(popup.url(), /waypoints=/);
   await popup.close();
+  const openedUrl = await page.evaluate(() => window.__routeUrl);
+  assert.match(openedUrl, /^https:\/\/www\.google\.com\/maps\/dir\//);
+  assert.equal(await page.locator('#route-sendoff').isVisible(), true, 'send-off appears after Open route');
+  assert.equal(await page.locator('#route-link').getAttribute('href'), openedUrl, 'fallback link is the exact route that opened');
+  await page.locator('#route-clear').click();
+  assert.equal(await page.locator('#route-sendoff').isHidden(), true, 'Clear route hides the send-off');
+  assert.equal(await page.locator('#route-count').textContent(), '0');
 
   const pending = page.locator('.route-pick[disabled]');
   assert.ok(await pending.count() >= 1, 'pending locations must not enter the route');
@@ -42,7 +54,7 @@ async function run() {
   await page.locator('[data-filter="all"]').click();
   await page.screenshot({ path: 'build/sales-hub-desktop.png', fullPage: true });
   await browser.close();
-  console.log('sales hub browser check passed: mobile layout, route, pending gate, filters');
+  console.log('sales hub browser check passed: mobile layout, route, send-off + fallback link, clear, pending gate, filters');
 }
 
 run().catch((error) => { console.error(error); process.exit(1); });
