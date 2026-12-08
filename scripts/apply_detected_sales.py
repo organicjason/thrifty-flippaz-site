@@ -105,7 +105,7 @@ def main():
         done += [f"ledger only (no shop item): {r[2]} ${r[4]}" for r in private]
 
     lines = ["# Marketplace sales to confirm", "",
-             f"From Dash's check on {date}. Tell Claude which sold (and the price) and which were just taken down.", ""]
+             f"From Dash's check on {date}. A Marketplace ad that vanished often means it sold on eBay. For each: sold where, for how much, cash or Venmo, or just taken down.", ""]
     for s in ask:
         who = s.get("buyer") or "no buyer found"
         lines.append(f"- **{s.get('title')}** (${s.get('price')} asking): {s.get('confidence')}, {who}. {s.get('note', '')}")
