@@ -26,6 +26,15 @@ jobs:
           git fetch -q --depth 1 origin ebay-data
           git show FETCH_HEAD:data/ebay/items.json > src/data/ebay-items.json
           git show -s --format=%cI FETCH_HEAD > src/data/ebay-audit-time.txt
+      - uses: actions/cache@v4
+        with:
+          path: public/assets/items
+          key: item-photos-${{ github.run_id }}
+          restore-keys: item-photos-
+      - name: Every item photo on our own domain (gallery + Google Images)
+        run: |
+          python3 -m pip install -q pillow
+          python3 scripts/fetch_item_photos.py || echo '::warning::item photos unavailable; pages show the main photo only'
       - run: npm run build
       - name: Install the browser used by crosslisting and social-card checks
         run: |

@@ -33,6 +33,15 @@ jobs:
             echo '{}' > src/data/ebay-items.json
             echo '::warning::eBay audit unavailable; the crosslisting queue is empty for this build.'
           fi
+      - uses: actions/cache@v4
+        with:
+          path: public/assets/items
+          key: item-photos-${{ github.run_id }}
+          restore-keys: item-photos-
+      - name: Every item photo on our own domain (gallery + Google Images)
+        run: |
+          python3 -m pip install -q pillow
+          python3 scripts/fetch_item_photos.py || echo '::warning::item photos unavailable; pages show the main photo only'
       - name: Pull what the poster already published (one feed post per item)
         run: curl -fsS --max-time 20 -A "Mozilla/5.0 (compatible; tf-deploy)" https://tf-ig-poster.thriftyflippaz.workers.dev/posted.json -o src/data/posted.json || echo '{}' > src/data/posted.json
       - run: npm run build
