@@ -29,13 +29,13 @@ You wait longer, but your share is usually bigger, because it's a cut of the rea
 2. **How long is the selling window?** Ask what happens when it ends: do you pick the item up, or does it get donated?
 3. **Who sets the price, and do markdowns happen automatically?**
 4. **How and when are you paid?** By check, cash or store credit, and on what schedule?
-5. **Do you get a list of what you left?** Get an itemised receipt with descriptions before you walk away.
+5. **Do you get a list of what you left?** Get a receipt listing each item before you walk away.
 
 ## What are Thrifty Flippaz's consignment terms?
 
-* 35% commission on the gross sale. eBay fees come out of the proceeds.
+* Thrifty Flippaz keeps 35% when something sells. eBay's fee comes out of the sale too.
 * A 90-day selling window.
-* A monthly itemised statement showing what sold and for how much.
+* A statement every month showing what sold and for how much.
 * No sale, no cost.
 * Free local pickup across Santa Cruz County by arrangement, which helps if you have a closet or a garage full.
 

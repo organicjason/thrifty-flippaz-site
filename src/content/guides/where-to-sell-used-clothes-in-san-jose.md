@@ -40,7 +40,7 @@ Crossroads only takes "clean, unstained, odor-free items in excellent condition"
 
 A resale counter buys for its rack, at a rack price. A 1970s jacket, a single-stitch band tee or an old pair of Levi's usually brings more from a collector searching online for that exact item.
 
-Thrifty Flippaz is a Santa Cruz vintage seller. We sell vintage and designer clothing for you on consignment to buyers across the country: 35% commission on the gross sale, eBay fees from the proceeds, a 90-day window, and no cost if it doesn't sell. Free pickup is for Santa Cruz County addresses. From San Jose, the easiest first step is a photo of the piece and its label.
+Thrifty Flippaz is a Santa Cruz vintage seller. We sell vintage and designer clothing for you, to buyers across the country, and keep 35% when it sells. Doesn't sell? You owe nothing. Free pickup is for Santa Cruz County addresses. From San Jose, the easiest first step is a photo of the piece and its label.
 
 Related: [Who buys vintage clothing near me?](/guides/who-buys-vintage-clothing-near-me/) · [Where to sell vintage clothes for cash in person](/guides/where-to-sell-vintage-clothes-for-cash-in-person/) · [Where to sell clothes in Santa Cruz](/guides/where-to-sell-clothes-in-santa-cruz/)
 

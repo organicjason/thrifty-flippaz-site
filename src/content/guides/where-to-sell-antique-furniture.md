@@ -7,7 +7,7 @@ jumpPills: false
 order: 48
 seoTitle: "Where to Sell Antique Furniture: Options, Fees and What Sells"
 ---
-Where a piece of furniture should go depends on what it is. A common old dresser belongs with a local buyer who can pick it up. A labelled piece from a known maker, or a period piece with its original surface, can be worth the commission an auction house or a national marketplace charges. So this guide starts with the checks that tell you which kind you have, then compares the places to sell it.
+Where a piece of furniture should go depends on what it is. A common old dresser belongs with a local buyer who can pick it up. A labelled piece from a known maker, or a period piece with its original surface, can be worth the commission an auction house or a nationwide marketplace charges. So this guide starts with the checks that tell you which kind you have, then compares the places to sell it.
 
 ## What to check first, ranked by how much it tells you
 

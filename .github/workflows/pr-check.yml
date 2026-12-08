@@ -61,5 +61,7 @@ jobs:
           if grep -rliE "one only|one-off|one of each" dist --include=*.html --include=*.xml --include=*.json; then
             echo "::error::'one only' / 'one-off' / 'one of each' phrasing found in the files above"; exit 1
           fi
+      - name: Copy guard (plain human voice, no contract or process talk)
+        run: node scripts/copy_guard.mjs
       - name: No broken internal links, images or missing titles/descriptions
         run: python3 scripts/site_health.py --dist dist --all --out site-health.md || { cat site-health.md >> "$GITHUB_STEP_SUMMARY"; exit 1; }

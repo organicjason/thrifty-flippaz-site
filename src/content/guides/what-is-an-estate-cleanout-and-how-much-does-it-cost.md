@@ -29,7 +29,7 @@ The difference from the services people confuse it with: **an estate sale** sell
 | --- | --- | --- | --- | --- |
 | **Estate sale company** | Prices and sells the contents, usually on site | A commission on what sells; Checkbook says some charge a flat fee or sliding scale, some set a minimum, and some charge extra for the post-sale cleanout | Empty the house, unless the contract says so | Furniture, kitchen, tools, everyday household goods |
 | **Cleanout / junk-removal company** | Loads and hauls away | By volume: 1-800-GOT-JUNK charges by how much of the truck your items fill, priced on site; single items by size and removal time | Sort for value; take hazardous materials | What's left after selling and donating |
-| **Consignment for the valuables** (Thrifty Flippaz) | Sells antiques, collectibles, vintage clothes and designer fashion online on consignment | Consignment: 35% commission of the gross sale, eBay fees out of proceeds, 90-day selling window, monthly itemised statement, no sale no cost, free local pickup across Santa Cruz County by arrangement; text a photo to 707-560-3071 | Clear the rest of the house | The pieces collectors search for by name |
+| **Consignment for the valuables** (Thrifty Flippaz) | Sells antiques, collectibles, vintage clothes and designer fashion online on consignment | Sells it for you and keeps 35% when it sells; if it doesn't sell, you owe nothing. Free local pickup across Santa Cruz County by arrangement; text a photo to 707-560-3071 | Clear the rest of the house | The pieces collectors search for by name |
 | **Donation** | Takes usable goods | No payment to you; Angi notes donation pickups typically charge a transport fee | Take broken, soiled or unsafe items | Usable goods with no resale market |
 | **Doing it yourself** | Everything, on your own time | Your labour, plus whatever you rent or pay to dispose of | Price the valuables for you | Small homes, flexible deadlines |
 
@@ -37,7 +37,7 @@ The difference from the services people confuse it with: **an estate sale** sell
 
 ## Estate sale companies: paid from what sells
 
-The company prices the contents and runs the sale, then keeps its share of the gross. Checkbook says the fee structure varies (percentage, sliding scale or flat fee), some set a minimum sale, and what happens to unsold items varies too: donated, trashed or carried to another sale. Ask before signing:
+The company prices the contents and runs the sale, then keeps its share of what sells. Checkbook says the fee structure varies (percentage, sliding scale or flat fee), some set a minimum sale, and what happens to unsold items varies too: donated, trashed or carried to another sale. Ask before signing:
 
 | Ask about | Why it matters |
 | --- | --- |
@@ -46,7 +46,7 @@ The company prices the contents and runs the sale, then keeps its share of the g
 | **Unsold items** | Donated, thrown out or moved to another sale, and whether disposal costs extra |
 | **Valuables and collectibles** | How they're priced, and whether any go to auction |
 | **Card payments** | Card companies take a cut; ask whether that's passed to you |
-| **Itemised list** | Of what sold and what was donated, for the estate's records |
+| **A list of every item** | What sold and what was donated, for the estate's records |
 | **Payment deadline** | When you're paid after the sale |
 
 > **Red flag:** Checkbook warns that many contracts treat everything in the house as for sale. Remove what the family is keeping before the walk-through, not after you've signed.
@@ -68,20 +68,20 @@ A hauler charges for the space and labour your things take, not for what they're
 
 ## Valuables: a buyer or consignment
 
-Estate-sale foot traffic is a local crowd. Antiques, collectibles, vintage clothing and designer pieces often have national buyers who search for the exact item by name. Thrifty Flippaz takes those on consignment and sells them online:
+Estate-sale foot traffic is a local crowd. Antiques, collectibles, vintage clothing and designer pieces often have buyers all over the country who search for the exact item by name. Thrifty Flippaz takes those on consignment and sells them online:
 
 | | Consigning with Thrifty Flippaz |
 | --- | --- |
 | **How it starts** | Text a photo to 707-560-3071 |
-| **What you get** | Sale price minus a 35% commission of the gross sale and eBay fees |
+| **What you get** | The sale price, minus Thrifty Flippaz's 35% and eBay's fee |
 | **Window** | 90 days |
-| **Reporting** | Monthly itemised statement |
+| **Statement** | Every month, showing what sold and for how much |
 | **If it doesn't sell** | No sale, no cost |
 | **Pickup** | Free local pickup across Santa Cruz County by arrangement |
 
 Angi also suggests asking any cleanout company whether it will buy jewellery or collectibles, which can offset part of the bill.
 
-> **Worth knowing:** An itemised statement does more than tally the money. For an executor, a list of what sold and for how much is easy to show the rest of the family.
+> **Worth knowing:** A monthly statement does more than add up the money. For an executor, a list of what sold and for how much is easy to show the rest of the family.
 
 ## Donation: what's usable, with receipts
 
@@ -91,7 +91,7 @@ Angi also suggests asking any cleanout company whether it will buy jewellery or 
 | **Usable household goods** | A donation drop-off, or a pickup (Angi notes pickups typically charge a transport fee) |
 | **Unsold estate-sale items** | Some estate sale companies donate them; ask whether that's included |
 
-> **Worth knowing:** Keep every receipt and an itemised list of what was donated. Checkbook recommends asking an estate sale company for one for your taxes.
+> **Worth knowing:** Keep every receipt and a list of each item you donated. Checkbook recommends asking an estate sale company for one for your taxes.
 
 ## Doing it yourself
 

@@ -61,7 +61,7 @@ The quick test: if it's old, branded, signed, boxed, or has a model number someo
 
 ## Selling routes, in short
 
-Bulky household goods suit an estate sale or a local sale. Antiques, collectibles, vintage clothes and designer fashion often have national buyers who search for the exact item, so they suit a buyer or consignment. Thrifty Flippaz takes those on consignment (text a photo to 707-560-3071 to find out if they'll take it) for a 35% commission of the gross sale, with eBay fees out of proceeds, a 90-day window, a monthly itemised statement, no sale no cost, and free local pickup across Santa Cruz County by arrangement. [What is an estate cleanout, and how much does it cost?](/guides/what-is-an-estate-cleanout-and-how-much-does-it-cost/) compares every route side by side.
+Bulky household goods suit an estate sale or a local sale. Antiques, collectibles, vintage clothes and designer fashion often have buyers all over the country who search for the exact item, so they suit a buyer or consignment. Thrifty Flippaz takes those on consignment (text a photo to 707-560-3071 to find out if they'll take it). They sell it for you and keep 35% when it sells. If it doesn't sell, you owe nothing. Pickup across Santa Cruz County is free by arrangement. [What is an estate cleanout, and how much does it cost?](/guides/what-is-an-estate-cleanout-and-how-much-does-it-cost/) compares every route side by side.
 
 ## Donation
 

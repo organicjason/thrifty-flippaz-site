@@ -38,7 +38,7 @@ What doesn't sell well: large shelves of small common figurines, chipped pieces,
 * **Antique and collectible shops** for good pieces, at a price that leaves them room to resell.
 * **Estate sales and local listings** for large, common or unmarked collections. Figurines are fragile to ship, so local buyers are often the right market for the bulk of a shelf.
 * **Online to collectors** for marked, undamaged pieces from makers with an active following. Collectors search by maker and model number.
-* **Thrifty Flippaz** takes collectibles on consignment and sells them online to national buyers. Consignment is 35% of the gross sale, eBay fees come out of proceeds, 90-day selling window, monthly itemised statement, no sale no cost. Free pickup across Santa Cruz County can be arranged.
+* **Thrifty Flippaz** takes collectibles on consignment and sells them online to buyers all over the country. They keep 35% when something sells. If it doesn't sell, you owe nothing. Free pickup across Santa Cruz County can be arranged.
 
 ## What should I send for a quick answer?
 

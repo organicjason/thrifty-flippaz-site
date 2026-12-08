@@ -16,7 +16,7 @@ Full answer, step by step
 
 1. **Protect everything first.** Penny sleeves and top loaders for anything holographic or older. Fingerprints, edge wear, and surface scratches from binder handling are the difference between grades — handle by the edges, on a clean surface.
 1. **Split by era.** Wizards of the Coast era (1999–2003 — Base Set, Jungle, Fossil, Team Rocket, the Gym and Neo sets) is where inherited binders hide their value. Modern cards (roughly 2019 onward) have their own keys — alternate arts and chase cards — but far more bulk.
-1. **Pull the holos, rares, and keys.** Holographic finish, first-edition stamps (on early sets), and the known chase cards come out of the binder for individual sold-comp checks.
+1. **Pull the holos, rares, and keys.** Holographic finish, first-edition stamps (on early sets), and the known chase cards come out of the binder so each one gets checked against recent sold prices.
 1. **Grade condition honestly.** Centering, edges, corners, surface — the same four checks the grading companies use. A played childhood card and a pack-fresh card of the same name are different items at different prices.
 1. **Decide: raw, graded, or lot.** Clean high-value cards may justify grading fees; solid mid-value cards sell raw; everything else is bulk and gets priced as bulk.
 
@@ -42,7 +42,7 @@ The local angle
 
 * **Local card & game shops:** the fast option — walk in with a binder, walk out with cash at roughly 50–70% of market on the cards they want. Best for a handful of known keys when speed matters. They will not sort your bulk, and they shouldn't be expected to.
 * **DIY on eBay:** full market price on keys and mid-tier — and the photographing, grading decisions, shipping (cards need real protection in the mail), and buyer questions are yours.
-* **Consignment with me:** the binder gets sorted, the keys and mid-tier get priced from current sold listings and sold properly, the bulk gets priced as bulk — 35% of gross, monthly itemised statement, terms in [the inherited-collection guide](/guides/how-to-sell-an-inherited-collection-in-santa-cruz-county).
+* **Consignment with me:** the binder gets sorted, the keys and mid-tier get priced from current sold listings and sold properly, the bulk gets priced as bulk. I keep 35% when it sells. If it doesn't sell, you owe nothing.
 
 Drop-offs and meetups across Santa Cruz County; the regular spot is **17th & Brommer at People's Coffee** in Live Oak. Bring binders flat, in a box — never loose in a bag.
 
@@ -75,7 +75,7 @@ Photograph the holographic and rare pages (fronts are enough to start). I’ll c
 
 ## Or hand over the whole collection
 
-Consignment covers the sort, the sold-comp pricing, grading decisions where they pay, listing, protected shipping, and the bulk handled honestly as bulk — you keep the [the inherited-collection guide](/guides/how-to-sell-an-inherited-collection-in-santa-cruz-county) split on what sells, with a one-page agreement before pickup and a monthly itemised statement.
+Consignment covers the sort, pricing from recent sold prices, grading decisions where they pay, listing, protected shipping, and the bulk handled honestly as bulk. I sell it for you and keep 35% when it sells. If it doesn't sell, you owe nothing.
 
 [Message on Facebook](https://m.me/thewaytogetaholdofme)
 
