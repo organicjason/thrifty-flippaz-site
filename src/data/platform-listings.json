@@ -48,6 +48,18 @@
           "data/marketplace/marketplace-posted.json (Dash)"
         ]
       }
+    },
+    "hazel-atlas-butter-churn": {
+      "facebook_marketplace": {
+        "status": "posted",
+        "url": "https://www.facebook.com/marketplace/item/2123549171664810/",
+        "listingId": "2123549171664810",
+        "postedAt": "2026-12-08",
+        "verifiedAt": "2026-12-08T18:19:30Z",
+        "evidence": [
+          "data/marketplace/marketplace-posted.json (Dash)"
+        ]
+      }
     }
   }
 }
