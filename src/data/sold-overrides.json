@@ -37,7 +37,28 @@
       "source": "local",
       "qty": 1,
       "order": "LOCAL-2026-12-04-polo-ralph-lauren-rugby-shirt-90s",
-      "note": "Sold Marketplace 2026-12-04 for $60 cash; reported by Jay"
+      "note": "Sold Marketplace 2026-12-04 for $60 Venmo ($45 + $15 shipping); reported by Jay"
+    },
+    "257801530001": {
+      "soldAt": "2026-12-04",
+      "source": "local",
+      "qty": 1,
+      "order": "LOCAL-2026-12-04-fats-domino-piano-self-portrait-sketch",
+      "note": "Sold Marketplace 2026-12-04 for $62.5 venmo; reported by Jay"
+    },
+    "257801522202": {
+      "soldAt": "2026-12-04",
+      "source": "local",
+      "qty": 1,
+      "order": "LOCAL-2026-12-04-fats-domino-blue-monday-sketch",
+      "note": "Sold Marketplace 2026-12-04 for $62.5 venmo; reported by Jay"
+    },
+    "257807202546": {
+      "soldAt": "2026-11-26",
+      "source": "local",
+      "qty": 1,
+      "order": "LOCAL-2026-11-26-movie-lobby-cards-lot",
+      "note": "Sold Marketplace 2026-11-26 for $50 cash; reported by Jay"
     }
   },
   "version": 1
