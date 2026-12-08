@@ -9,7 +9,7 @@ import offer from '../data/offer.json';
 
 <BaseLayout title="Sell to Us" current="sell">
   <PageHero eyebrow="Sell to us · Santa Cruz" title="If your grandparents had it," accent="we probably want it." image="6125-street-signs-and-trunks-wide.webp" position="65% center">
-    <p>Antiques, collectibles, vintage clothes, designer pieces: we take all of it. <strong>{offer.consignLine}</strong>{offer.cashOnSpot && <> {offer.cashLine}</>}</p>
+    <p>Antiques, collectibles, vintage clothes, designer pieces: we take all of it. <strong>{offer.consignLine}</strong>{offer.cashOnSpot && <>{' '}{offer.cashLine}</>}</p>
     <p>Send a photo of one find or a whole collection.</p>
     <Fragment slot="actions">
       <a class="tf-btn tf-btn--gold" href="sms:+17075603071">Text a Photo</a>

@@ -12,7 +12,7 @@ const sms = body ? `sms:+17075603071?&body=${encodeURIComponent(body)}` : 'sms:+
 <section class="offer-box" aria-label="Free value check">
   <h2>Found one like this?</h2>
   <p>Text a photo to 707-560-3071 and we'll tell you what it's worth. Free, no strings.</p>
-  <p><strong>{offer.consignLine}</strong>{offer.cashOnSpot && <> {offer.cashLine}</>}</p>
+  <p><strong>{offer.consignLine}</strong>{offer.cashOnSpot && <>{' '}{offer.cashLine}</>}</p>
   <div class="offer-actions">
     <a class="btn" href={sms}>Text a Photo</a>
     <a class="btn btn-secondary" href="https://m.me/thewaytogetaholdofme">Messenger</a>
