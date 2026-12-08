@@ -1,0 +1,53 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Submit a Sale or Auction" description="Submit a Santa Cruz County or selected South Bay yard sale, estate sale, auction, or community sale for free.">
+  <div class="wrap-narrow">
+    <p class="eyebrow">Free regional listing</p>
+    <h1>Submit a sale or auction</h1>
+    <p>Send the facts once. Your reply email stays private unless you explicitly ask us to publish it. There is no charge and no guaranteed featured placement.</p>
+    <form id="sale-submit" class="sale-submit">
+      <label>Organizer or business name<input name="organizer" required /></label>
+      <label>Your name<input name="contact" required /></label>
+      <label>Reply email<input name="email" type="email" required /></label>
+      <label>Event title<input name="title" required /></label>
+      <label>Event type
+        <select name="type" required>
+          <option value="">Choose one</option>
+          <option>Yard or garage sale</option><option>Moving sale</option><option>Estate sale</option>
+          <option>Community or neighborhood sale</option><option>Rummage or benefit sale</option>
+          <option>Flea or antique market</option><option>Auction</option>
+        </select>
+      </label>
+      <label>First day<input name="startDate" type="date" required /></label>
+      <label>Last day<input name="endDate" type="date" /></label>
+      <label>Hours by day<textarea name="hours" required placeholder="Friday 9 AM–3 PM; Saturday 9 AM–2 PM"></textarea></label>
+      <label>Public address, cross streets, or address-release time<textarea name="location" required></textarea></label>
+      <label>Town or neighborhood<input name="town" required /></label>
+      <label>Original event or organizer link<input name="url" type="url" required /></label>
+      <label>Inventory highlights<textarea name="inventory" placeholder="Use only items actually advertised for the event"></textarea></label>
+      <label>Correction or cancellation instructions<textarea name="corrections"></textarea></label>
+      <label class="sale-consent"><input name="consent" type="checkbox" required /> I have permission to submit these event details and any photos I attach.</label>
+      <button class="btn" type="submit">Create submission email</button>
+      <p class="route-help">Your mail app will open with the structured submission. Attach any public event photos there before sending.</p>
+    </form>
+  </div>
+</BaseLayout>
+<script is:inline>
+  const form = document.getElementById('sale-submit');
+  form.addEventListener('submit', (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    const fields = [
+      ['Organizer', 'organizer'], ['Contact name', 'contact'], ['Reply email (private)', 'email'],
+      ['Event title', 'title'], ['Event type', 'type'], ['Start date', 'startDate'],
+      ['End date', 'endDate'], ['Hours by day', 'hours'],
+      ['Location / address release', 'location'], ['Town / neighborhood', 'town'],
+      ['Original source URL', 'url'], ['Inventory highlights', 'inventory'],
+      ['Corrections / cancellation', 'corrections'],
+    ];
+    const body = fields.map(([label, key]) => `${label}: ${data.get(key) || ''}`).join('\n\n') + '\n\nConsent to publish submitted event details/photos: yes';
+    const subject = `[TF SALE SUBMISSION] ${data.get('title')} — ${data.get('town')}`;
+    window.location.href = `mailto:thriftyflippaz@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  });
+</script>
