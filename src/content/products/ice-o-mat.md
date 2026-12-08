@@ -28,7 +28,7 @@ $25
 - **Era / Year:** 1950s — the “Vogue” line
 - **Key ID Marks:** Name embossed on the chrome dome; base mark “RIVAL MFG. CO. KANSAS CITY, MO. U.S.A.”
 - **Condition & Testing:** Used – Fair, honest wear · Untested with ice
-- **Sold-Comp Range:** ~$15–$40 sold — not asking prices
+- **What they actually sell for:** ~$15–$40 sold — not asking prices
 - **Included Items:** Crank, handle, hinged lid, crushing mechanism
 - **Model Number:** Stamped on the base — ask us
 - **Price:** $25 — this one, in Santa Cruz
@@ -67,7 +67,7 @@ Comparable Vogue countertop crushers — the 455 and its siblings — cluster at
 * **Asking prices are not sales.** Aggregated listings for Vogue 455s average about $22 *asking* , across roughly $10–$40 — a useful temperature check, but an ask is a wish.
 * **Etsy asks run $30–$79** for these — again, asking prices, not sold prices. Pricing this page off Etsy asks would be pricing off hope.
 * **Auctions swing low:** one MaxSold auction for a comparable crusher closed at $6. Auction results depend on who showed up that day; they're real sales, but single ones don't set the range.
-* **No price-guide numbers.** As [the inherited-collection guide](/guides/how-to-sell-an-inherited-collection-in-santa-cruz-county) puts it: if a site can't show you the actual completed sale behind its number, don't plan around it.
+* **No price-guide numbers.** As [our guide to selling an inherited collection](/guides/how-to-sell-an-inherited-collection-in-santa-cruz-county) puts it: if a site can't show you the actual completed sale behind its number, don't plan around it.
 
 ### What moves the price inside the range
 
@@ -124,7 +124,7 @@ Free · No obligation · Three photos are enough
 
 ### Send photos of the dome, the base mark, and the model stamp
 
-I’ll identify yours from its marks, check recent **sold** listings for the same model, and tell you plainly what it typically sells for and how strong its sell-through looks. If you'd rather not sell it yourself, I’ll sell it for you on consignment — researched, photographed, listed, and shipped, for the [the inherited-collection guide](/guides/how-to-sell-an-inherited-collection-in-santa-cruz-county) split, at a competitive consignment percentage, one-page agreement first. If it's a common model in rough shape, I’ll say that too, and where it would do better.
+I’ll identify yours from its marks, check recent **sold** listings for the same model, and tell you plainly what it typically sells for and how fast it sells. If you'd rather not sell it yourself, I’ll sell it for you on consignment — researched, photographed, listed, and shipped. I keep 35% when it sells. If it doesn't sell, you owe nothing. If it's a common model in rough shape, I’ll say that too, and where it would do better.
 
 [Message on Facebook](https://m.me/thewaytogetaholdofme)
 

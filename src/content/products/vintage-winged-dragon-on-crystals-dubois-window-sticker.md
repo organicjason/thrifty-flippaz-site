@@ -27,4 +27,4 @@ New — new old stock, unused, on its original backing. What you see in the phot
 
 ## What it's worth
 
-$8.99 is the asking price, stated plainly. I don't have a verified sold comp for this exact sticker, so I'm not inventing one — it's priced as a clean NOS DuBois at a sticker price.
+$8.99 is the asking price, stated plainly. I haven't found a real sale of this exact sticker, so I'm not inventing one — it's priced as a clean NOS DuBois at a sticker price.

@@ -104,7 +104,7 @@ An expert certificate is an opinion on whether a stamp is genuine and in the con
 | **Stamp dealer** (APS, ASDA or NSDA member) | Offer for the collection or part of it | The APS says dealers typically buy mid-priced material; you can sell whole or in parts, such as one country to a specialist; higher-value items to a dealer usually mean faster payment | Fast once you accept | Mid-range material and whole collections |
 | **Selling online yourself** | Platform pays out after a sale | Platform fees apply | When a buyer finds it | Stamps you can identify exactly by catalogue number and condition |
 | **Modern mint as postage** | Full face value, as you mail | USPS: valid since 1860 with listed exceptions; any combination allowed | As you use it | Unused US stamps from 1940 on |
-| **Consignment with Thrifty Flippaz** | From the proceeds after a sale | 35% commission of the gross sale; eBay fees come out of proceeds; 90-day window; monthly itemised statement; no sale, no cost | Within the 90-day window | Collections you'd rather not sort and list yourself |
+| **Consignment with Thrifty Flippaz** | After it sells | Keeps 35% when it sells; eBay's fee comes out of the sale too; if it doesn't sell, you owe nothing | Within the 90-day window | Collections you'd rather not sort and list yourself |
 
 > **Red flag:** Pressure to accept on the spot. The APS says to take your time, compare offers from more than one dealer, and that it's not unreasonable to expect an offer to stay valid for 30 days.
 
@@ -120,7 +120,7 @@ This pays only if you can identify each stamp exactly. Buyers search by catalogu
 
 ### Thrifty Flippaz in Santa Cruz County
 
-Thrifty Flippaz sells antiques and collectibles on consignment to national buyers online. Text a photo of the album pages to 707-560-3071 to find out whether Thrifty Flippaz will take it on consignment. Free local pickup across Santa Cruz County is available by arrangement, which helps with heavy albums. The wider picture for a whole estate is in [How to sell an inherited collection in Santa Cruz County](/guides/how-to-sell-an-inherited-collection-in-santa-cruz-county/).
+Thrifty Flippaz sells antiques and collectibles on consignment, online, to buyers all over the country. Text a photo of the album pages to 707-560-3071 to find out whether Thrifty Flippaz will take it on consignment. Free local pickup across Santa Cruz County is available by arrangement, which helps with heavy albums. The wider picture for a whole estate is in [How to sell an inherited collection in Santa Cruz County](/guides/how-to-sell-an-inherited-collection-in-santa-cruz-county/).
 
 ## What doesn't prove value on its own
 

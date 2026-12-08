@@ -12,7 +12,7 @@ Last updated: **December 8, 2026** (Jay, in chat; house rules settled in the aft
 - **Big backlog.** Nothing significant has been listed in a while, and Jay kept buying whenever he could. Clothes, antiques and collectibles all need measuring, photographing and listing.
 
 ## The current deal (until Jay says otherwise)
-- **Consignment at 35% is the default; sometimes Jay buys outright** when the item, the price and his cash fit (Jay, Dec 8). Never promise a purchase. Consignment terms: 35% of the gross sale, eBay fees come out of proceeds, 90-day window, monthly itemized statement, no sale no cost, free pickup across Santa Cruz County by arrangement.
+- **Consignment at 35% is the default; sometimes Jay buys outright** when the item, the price and his cash fit (Jay, Dec 8). Never promise a purchase. Consignment terms: 35% when it sells, eBay's fee comes out of the sale, 90 days, a statement every month, no sale no cost, free pickup across Santa Cruz County by arrangement. **Site voice (Jay, Dec 8): short and plain.** Public copy says "We sell it for you and keep 35% when it sells. Doesn't sell? You owe nothing." Fine print only on the Sell page. No contract words, no payout math, no talk about our process, tools or sources. `scripts/copy_guard.mjs` enforces it.
 - The site says this as of Dec 8: `src/data/offer.json` (`cashOnSpot` true, `cashLine` = consignment default, some items bought outright, ask when you text) shows on the Sell page and every guide's contact box.
 
 ## Priorities, in order

@@ -17,7 +17,7 @@ The number you get for a bag of clothes depends less on what's in the bag than o
 | **Buy-sell-trade store** (Crossroads Trading) | Cash or store trade | 25–40% of the store's price in cash, 45% in trade | Same visit, or 48–72 hours on drop-off | Current, in-season clothes in excellent condition |
 | **Buy-sell-trade store** (Buffalo Exchange) | Cash, trade, or a mix | 25% of the selling price in cash, 50% in trade | Same visit | Current styles, vintage, one-of-a-kind pieces |
 | **Designer consignment at a resale chain** (Crossroads) | Paid when it sells | 50–70% depending on selling price; contact the store for amounts | When the piece sells | High-end designer items |
-| **Consignment with Thrifty Flippaz** | Paid from the sale | 35% commission of the gross sale; eBay fees come out of proceeds; nothing owed if it doesn't sell | Up to a 90-day selling window | Vintage and designer pieces with a national buyer |
+| **Consignment with Thrifty Flippaz** | Paid from the sale | Thrifty Flippaz keeps 35% when it sells; eBay's fee comes out of the sale too; nothing owed if it doesn't sell | Up to a 90-day selling window | Vintage and designer pieces with a national buyer |
 | **Selling online yourself** (eBay, Depop) | Platform pays out after the sale | eBay: 13.6% final value fee on most clothing, plus a per-order fee. Depop: no selling fee for US sellers, payment processing still applies | When a buyer finds it | Pieces worth your time to photograph, list and ship |
 
 > **Worth knowing:** Every store percentage above is a share of *the store's* price, not of what you paid. A jacket that cost a lot new is priced as secondhand first, and your cash share comes out of that lower number.
@@ -50,8 +50,8 @@ Consignment means the shop sells the piece for you and takes a cut when it sells
 
 | | Crossroads designer consignment | Thrifty Flippaz consignment |
 | --- | --- | --- |
-| **Your share** | 50–70% depending on the selling price (contact the store for amounts) | Sale price minus a 35% commission of the gross sale and eBay fees |
-| **When you're paid** | Only when the item sells | From the proceeds after it sells, with a monthly itemised statement |
+| **Your share** | 50–70% depending on the selling price (contact the store for amounts) | The sale price, minus Thrifty Flippaz's 35% and eBay's fee |
+| **When you're paid** | Only when the item sells | After it sells, with a statement every month |
 | **Window** | Not stated | 90 days |
 | **If it doesn't sell** | Not stated | No sale, no cost |
 | **Pickup** | In store | Free local pickup across Santa Cruz County by arrangement |
@@ -140,7 +140,7 @@ At a counter, a designer piece is still priced at that shop's rate. Crossroads r
 
 ### How long does consignment take to pay?
 
-You're paid after the piece sells. With Thrifty Flippaz, the selling window is 90 days, you get a monthly itemised statement, and if it doesn't sell you pay nothing.
+You're paid after the piece sells. With Thrifty Flippaz, the selling window is 90 days, you get a statement every month showing what sold and for how much, and if it doesn't sell you pay nothing.
 
 ## Sources
 

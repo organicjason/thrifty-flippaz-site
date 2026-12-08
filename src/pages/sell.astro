@@ -4,19 +4,16 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import Accordion from '../components/Accordion.astro';
 import OfferBox from '../components/OfferBox.astro';
 import offer from '../data/offer.json';
-
-// Payout example, kept exact but demoted to a quiet footnote near the
-// bottom of the page — never the lead. $1,000 of eBay-value items:
-// eBay fees ~$136, commission 35% ($350), owner keeps ~$514.
-const payout = { collection: 1000, fees: 136, commission: 350, owner: 514 };
+// Voice (Jay, Dec 8): short and plain. No contract words, no dollar math, no talk about how we run things.
 ---
 
 <BaseLayout title="Sell to Us" current="sell">
   <PageHero eyebrow="Sell to us · Santa Cruz" title="If your grandparents had it," accent="we probably want it." image="6125-street-signs-and-trunks-wide.webp" position="65% center">
-    <p>We take everything from antiques and collectibles to vintage clothes and modern designer fashion on consignment: 35% of the sale, and no sale, no cost.{offer.cashOnSpot && <> <strong>{offer.cashLine}</strong></>} Send a photo of a single find or a whole collection.</p>
+    <p>Antiques, collectibles, vintage clothes, designer pieces: we take all of it. <strong>{offer.consignLine}</strong>{offer.cashOnSpot && <> {offer.cashLine}</>}</p>
+    <p>Send a photo of one find or a whole collection.</p>
     <Fragment slot="actions">
       <a class="tf-btn tf-btn--gold" href="sms:+17075603071">Text a Photo</a>
-      <a class="tf-btn tf-btn--line-light" href="#consignment">Ask About Consignment</a>
+      <a class="tf-btn tf-btn--line-light" href="#consignment">How Consignment Works</a>
       <a class="tf-btn tf-btn--line-light" href="#free-pickup">Just Want Them Gone?</a>
     </Fragment>
   </PageHero>
@@ -24,25 +21,26 @@ const payout = { collection: 1000, fees: 136, commission: 350, owner: 514 };
 
     <h2 id="get-an-offer">What to send</h2>
     <p>
-      Start with a photo of the whole item or collection. Include a close-up of any
-      label, signature or maker’s mark, and tell us your town. If you're clearing
-      a house or working around a pickup deadline, include that too.
+      A photo of the whole thing, plus a close-up of any label, signature or
+      maker’s mark. Tell us what town you're in. If you're clearing out a house
+      or have a deadline, tell us that too.
     </p>
 
-    <h2 id="consignment">Ask About Consignment</h2>
+    <h2 id="consignment">How consignment works</h2>
     <p>
-      For collections we take on consignment, we handle everything: sort,
-      identify, research, photograph, list, and ship. The commission is 35% of
-      the gross sale price, and eBay fees come out of the proceeds. The selling
-      window is 90 days. Unsold items go back to you, get donated with a
-      receipt, or get lotted — your choice, decided when we sign. You get a
-      monthly itemised statement: sold price, eBay fees, commission, your
-      share. No sale, no cost — commission and fees only exist when a sale does.
+      <strong>{offer.consignLine}</strong>
     </p>
     <p>
-      Some items need a national audience to find their buyer. We sell those
-      two ways: on eBay, the national seller platform, and through personal
-      connections with private buyers — which often yields more than eBay.
+      You hand it over and we do the rest: figure out what it is, take the
+      photos, list it, and ship it when it sells. eBay's fee comes out of the
+      sale too. You get a statement every month showing what sold and for how
+      much. Anything still unsold after 90 days comes back to you, or we donate
+      it. Your call.
+    </p>
+    <p>
+      Some things sell best on eBay, where buyers from all over the country can
+      find them. Others go to collectors we know personally, which often pays
+      more.
     </p>
 
     <h2 id="free-pickup">Just Want Them Gone?</h2>
@@ -71,29 +69,25 @@ const payout = { collection: 1000, fees: 136, commission: 350, owner: 514 };
       <a class="btn" href="sms:+17075603071">Arrange a Free Pickup</a>
     </p>
 
-    <h2>How It Works</h2>
+    <h2>Good to know</h2>
 
-    <Accordion title="The hybrid estate-sale model">
+    <Accordion title="Having an estate sale anyway?">
       <p>
-        The estate sale still happens — we don&rsquo;t buy everything. We
-        cherry-pick the pieces that sell on eBay (collectibles, media, anything
-        with a model number and national demand) and leave the rest for the
-        estate sale, where local foot traffic is the right market. Anything
-        that can&rsquo;t clear about $20 after fees stays with the estate sale
-        or gets lotted. Estate-sale companies are referral partners, not
-        competitors — they don&rsquo;t want to research 400 records, and this
-        is the piece they hand off.
+        Keep it on the calendar. We only take the pieces that sell better
+        online, like collectibles, records and anything with a model number.
+        Everything else stays for the sale, where local shoppers will snap it
+        up. Estate-sale companies are usually glad to hand those pieces off.
       </p>
     </Accordion>
 
-    <Accordion title="1-page agreement & 90-day terms">
+    <Accordion title="The paperwork">
       <p>
-        One page, signed before pickup: the commission % of gross (35% typical),
-        eBay fees coming out of the proceeds in the same sentence, a 90-day selling
-        window, buyer-paid shipping wherever possible, what happens to unsold items
-        (return, donate with receipt, or lot them — chosen at signing), and a monthly
-        itemised statement: sold price, eBay fees, commission, your share. No sale,
-        no cost — commission and fees only exist when a sale does.
+        One page, signed before we pick anything up. It says what's on this
+        page: we keep 35% when something sells, eBay's fee comes out of the
+        sale, buyers pay shipping wherever they can, and you get a statement
+        every month. It also says what happens to anything unsold after 90
+        days: back to you, donated (with a receipt), or sold together as one
+        bundle. You pick when you sign. If nothing sells, you owe nothing.
       </p>
     </Accordion>
 
@@ -101,8 +95,8 @@ const payout = { collection: 1000, fees: 136, commission: 350, owner: 514 };
       <h2>Curious What You&rsquo;ve Got?</h2>
       <p>
         Send a photo of the item and a close-up of any label or maker&rsquo;s
-        mark. A clear photo can save a lot of guessing. This is an initial
-        opinion — free, no obligation.
+        mark. A clear photo saves a lot of guessing. It's free and there's no
+        catch.
       </p>
       <OfferBox />
     </div>
@@ -112,15 +106,6 @@ const payout = { collection: 1000, fees: 136, commission: 350, owner: 514 };
       <a href="tel:+17075603071">707-560-3071</a>, message us on
       <a href="https://m.me/thewaytogetaholdofme">Messenger</a>, or email
       <a href="mailto:thriftyflippaz@gmail.com">thriftyflippaz@gmail.com</a>.
-    </p>
-
-    <p class="payout-note">
-      For reference: on ${payout.collection} of items sold on eBay, fees run about
-      ${payout.fees}, and our 35% commission is ${payout.commission} — so about
-      ${payout.owner} goes to the owner.{" "}
-      <a href="/guides/how-to-sell-an-inherited-collection-in-santa-cruz-county">
-        Run your own numbers in the inherited-collection guide →
-      </a>
     </p>
   </div>
 </BaseLayout>

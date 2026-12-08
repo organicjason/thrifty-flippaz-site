@@ -36,11 +36,11 @@ An appraisal for insurance is not the same as what a buyer will pay. Insurance v
 
 ## Where should I sell inherited jewelry?
 
-* **Fine jewellery and big designer names**: specialist jewellery buyers, auction houses, or consigners who reach national buyers.
+* **Fine jewellery and big designer names**: specialist jewellery buyers, auction houses, or consigners who reach buyers all over the country.
 * **Gold scrap**: get quotes from more than one buyer, and know the weight and karat before you go.
 * **Vintage costume and signed pieces**: online, where collectors search by maker.
 * **Mixed lots of unmarked costume pieces**: local listings, estate sales, or a vintage seller who buys in lots.
-* **Thrifty Flippaz** takes antiques, vintage pieces and designer fashion on consignment and sells them online to national buyers. Consignment is 35% of the gross sale, eBay fees come out of proceeds, 90-day selling window, monthly itemised statement, no sale no cost.
+* **Thrifty Flippaz** takes antiques, vintage pieces and designer fashion on consignment and sells them online to buyers all over the country. They keep 35% when something sells. If it doesn't sell, you owe nothing.
 
 See also [Where to sell antique jewelry near me for cash](/guides/where-to-sell-antique-jewelry-near-me-for-cash/).
 

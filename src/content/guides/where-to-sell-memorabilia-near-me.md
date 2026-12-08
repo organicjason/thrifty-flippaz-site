@@ -41,7 +41,7 @@ Reproductions are the biggest value killer in this category, especially for post
 * **Specialist dealers and auction houses** for high-end, authenticated pieces. They reach serious collectors but are selective.
 * **Local antique and collectible shops** buy at a price that leaves them room to resell. Quick, but you give up the margin.
 * **Marketplace and local listings** suit bulky or local-interest pieces, where a Santa Cruz buyer cares more than a national one.
-* **Thrifty Flippaz** takes collectibles on consignment and sells them online to national buyers. Consignment is 35% of the gross sale, eBay fees come out of proceeds, there's a 90-day selling window and a monthly itemised statement, and if it doesn't sell, it costs you nothing. Free pickup across Santa Cruz County can be arranged, or meet at 17th & Brommer (People's Coffee, Live Oak).
+* **Thrifty Flippaz** takes collectibles on consignment and sells them online to buyers all over the country. They keep 35% when something sells. If it doesn't sell, you owe nothing. Free pickup across Santa Cruz County can be arranged, or meet at 17th & Brommer (People's Coffee, Live Oak).
 
 ## What should I photograph before asking anyone?
 

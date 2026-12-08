@@ -2,12 +2,12 @@
 title: "Is my item worth anything? Send a photo and find out"
 slug: "is-my-item-worth-anything-send-a-photo-and-find-out"
 category: "Quick Check"
-snippet: "Send a clear photo of the item — plus its label, model number, or maker's mark if it has one — and I’ll check recent sold listings and tell you three things: whether items like it typically sell on eBay, what they typically sell for, and what the sell-through rate looks like (how often listed copies actually sell versus sit). Free, no obligation, and no pitch attached if the answer is “it usually sits.” One item is enough — vintage or brand-new, it doesn't matter."
+snippet: "Send a clear photo of the item — plus its label, model number, or maker's mark if it has one — and I’ll check recent sold listings and tell you three things: whether items like it typically sell on eBay, what they typically sell for, and how fast it sells (how often listed ones actually sell versus sit). Free, no obligation, and no pitch attached if the answer is “it usually sits.” One item is enough — vintage or brand-new, it doesn't matter."
 order: 24
 ---
 Every guide on this site ends at the same small offer, and this page is that offer, explained properly. You have one item — or a few — and one question: does this actually sell, and for what? The quick check answers it from real sold listings, for free, whether the answer turns out to be “yes, and here's the evidence” or “honestly, no.”
 
-> **The short answer:** Send a clear photo of the item — plus its label, model number, or maker's mark if it has one — and I’ll check recent sold listings and tell you three things: whether items like it typically sell on eBay, what they typically sell for, and what the sell-through rate looks like (how often listed copies actually sell versus sit). Free, no obligation, and no pitch attached if the answer is “it usually sits.” One item is enough — vintage or brand-new, it doesn't matter.
+> **The short answer:** Send a clear photo of the item — plus its label, model number, or maker's mark if it has one — and I’ll check recent sold listings and tell you three things: whether items like it typically sell on eBay, what they typically sell for, and how fast it sells (how often listed ones actually sell versus sit). Free, no obligation, and no pitch attached if the answer is “it usually sits.” One item is enough — vintage or brand-new, it doesn't matter.
 
 Full answer, step by step
 
@@ -16,22 +16,22 @@ Full answer, step by step
 1. 1 You send photosThe item, front and back — and a close-up of any label, tag, model number, serial, or maker's mark. Blurry is fine to start; if a sharper shot of the mark is needed, you'll be asked for exactly that one.
 1. 2 The item gets identifiedBrand, model, era, variant — from the marks on the item itself, not from a lookalike listing. Identification is what makes the price check mean anything; the wrong variant is the wrong price.
 1. 3 Sold listings get checkedRecent completed sales of the same item in comparable condition — what they sold for, how many sold, and how many listed copies are sitting unsold. Asking prices are ignored on purpose.
-1. 4 You get the plain answerDoes it typically sell? What does it typically sell for? What's the sell-through look like? Plus a recommendation: sell it yourself (and how), consign it, take it to a local shop, or don't bother — whichever the evidence supports.
+1. 4 You get the plain answerDoes it typically sell? What does it typically sell for? How fast does it sell? Plus a recommendation: sell it yourself (and how), consign it, take it to a local shop, or don't bother — whichever the evidence supports.
 
 Things people send: a vintage jacket with a label they can't date, a boxed toy from a parent's attic, a camera, a watch, a first pressing, a designer bag, a single Pokémon card, something brand-new still sealed. The categories across this site's guides are the usual suspects, but the check isn't limited to them — if it might have collectible value, it qualifies.
 
 Real numbers
 
-## Sell-through rate: the number that decides
+## How fast it sells: the number that decides
 
-Two items can both be “worth $100” and be completely different propositions. One sells within a week, every time. The other has forty copies listed, two sold in ninety days, and a realistic wait of months. The difference is the **sell-through rate** — sold listings compared with active listings over the same period — and it's the number asking-price research never shows you.
+Two items can both be “worth $100” and be completely different propositions. One sells within a week, every time. The other has forty copies listed, two sold in ninety days, and a realistic wait of months. The difference is **how fast it sells**: how many sold compared with how many are listed over the same stretch. Asking-price research never shows you that number.
 
 | What the sold data shows | What it means for you | The honest recommendation |
 | --- | --- | --- |
-| **Strong price + strong sell-through** | Buyers are actively hunting this item | Worth selling properly — DIY if you enjoy it, consignment if you don't. Don't take the first local offer. |
-| **Strong price + weak sell-through** | Valuable, but a waiting game — the right buyer is rare | List it and be patient, price from the sold range, or consign it and let the wait be someone else's job. |
-| **Modest price + strong sell-through** | A quick, small sale | Sell it yourself locally or lot it with similar items — fees and effort argue against ceremony. |
-| **Weak price + weak sell-through** | The market has spoken: it mostly sits | Donate it, gift it, or lot it for a few dollars — and spend zero evenings photographing it. You'll be told this plainly. |
+| **Strong price + sells fast** | Buyers are actively hunting this item | Worth selling properly — DIY if you enjoy it, consignment if you don't. Don't take the first local offer. |
+| **Strong price + sells slowly** | Valuable, but a waiting game — the right buyer is rare | List it and be patient, price from the sold range, or consign it and let the wait be someone else's job. |
+| **Modest price + sells fast** | A quick, small sale | Sell it yourself locally or lot it with similar items — fees and effort argue against ceremony. |
+| **Weak price + sells slowly** | The market has spoken: it mostly sits | Donate it, gift it, or lot it for a few dollars — and spend zero evenings photographing it. You'll be told this plainly. |
 
 Every number in a quick-check answer traces to a sold listing you can look at yourself. If a figure can't be shown, it isn't quoted — that's the rule on every page of this site, and it's why the answer is worth having before you list, consign, or accept an offer.
 
@@ -49,7 +49,7 @@ What not to do
 
 * × **Accepting the first offer on an unidentified item.** Every flat offer is priced on the assumption that you don't know. One photo and one sold-listing check is all it takes to stop being the uninformed side of the deal.
 * × **Pricing from the highest asking price you can find.** The most expensive listing for your item is, almost by definition, the one that hasn't sold. Sold listings are the market; asking prices are wishes — including, especially, your own.
-* × **Spending an evening listing something that usually sits.** The research-photograph-list grind ([the DIY time guide](/guides/how-long-does-it-really-take-to-sell-an-inherited-collection-yourself): 25–30 minutes minimum, plus weeks of messages) spent on a weak-sell-through item is gone forever. Check first; list only what the evidence backs.
+* × **Spending an evening listing something that usually sits.** The research-photograph-list grind ([the DIY time guide](/guides/how-long-does-it-really-take-to-sell-an-inherited-collection-yourself): 25–30 minutes minimum, plus weeks of messages) spent on something that sells slowly is gone forever. Check first; list only what the evidence backs.
 * × **Throwing it away because a shop passed.** Shops pass on things outside their model every day — mid-tier collectibles are the classic case. A pass is one channel's answer, not the market's.
 
 The offer, plainly
@@ -60,7 +60,7 @@ Free · No obligation · One item is enough
 
 ### The free quick check
 
-Send a clear photo (plus the label, model number, or maker's mark if there is one). I’ll check recent **sold** listings and tell you plainly: does this item typically sell on eBay, what does it usually sell for, and what does its **sell-through rate** look like. If it's a strong seller, I’ll say so and what I’d do with it. If it usually sits, I’ll say that too, and where it would do better. No pitch attached either way.
+Send a clear photo (plus the label, model number, or maker's mark if there is one). I’ll check recent **sold** listings and tell you plainly: does this item typically sell on eBay, what does it usually sell for, and **how fast does it sell**. If it's a strong seller, I’ll say so and what I’d do with it. If it usually sits, I’ll say that too, and where it would do better. No pitch attached either way.
 
 [Message on Facebook](https://m.me/thewaytogetaholdofme)
 
@@ -74,7 +74,7 @@ Vintage or new, one item or a handful — if it has collectible value, the quick
 
 ## And if the answer is “it sells”?
 
-Then you choose: sell it yourself with the numbers in hand, or consign it — I photograph, list, sell, and ship it, and you keep the [the inherited-collection guide](/guides/how-to-sell-an-inherited-collection-in-santa-cruz-county) split, at a competitive consignment percentage, one-page agreement first, monthly itemised statement. The check creates no obligation to do either.
+Then you choose: sell it yourself with the numbers in hand, or consign it. I photograph, list, sell and ship it, and keep 35% when it sells. If it doesn't sell, you owe nothing. The check creates no obligation to do either.
 
 [Message on Facebook](https://m.me/thewaytogetaholdofme)
 
@@ -100,11 +100,11 @@ Front and back in decent light, plus a close-up of any label, tag, model number,
 
 ### Can I send more than one item?
 
-Yes — a handful is fine in one message, and a whole collection graduates to the free walkthrough ([the inherited-collection guide](/guides/how-to-sell-an-inherited-collection-in-santa-cruz-county)). The check is sized for “I have this thing and one question”; the walkthrough is sized for shelves and boxes.
+Yes — a handful is fine in one message, and a whole collection graduates to the free walkthrough ([our guide to selling an inherited collection](/guides/how-to-sell-an-inherited-collection-in-santa-cruz-county)). The check is sized for “I have this thing and one question”; the walkthrough is sized for shelves and boxes.
 
 ### How is this different from looking it up myself?
 
-It isn't magic — it's the filter most people skip. “Sold listings only, same variant, same condition, plus the sell-through comparison” is a method, and it's the same method used to price consignment work. You're welcome to use it yourself ([the DIY time guide](/guides/how-long-does-it-really-take-to-sell-an-inherited-collection-yourself) shows the time it takes); the check exists for people who'd rather send a photo.
+It isn't magic — it's the filter most people skip. “Sold listings only, same variant, same condition, plus how fast it sells” is a method, and it's the same method used to price consignment work. You're welcome to use it yourself ([the DIY time guide](/guides/how-long-does-it-really-take-to-sell-an-inherited-collection-yourself) shows the time it takes); the check exists for people who'd rather send a photo.
 
 ### Is there a case study for the quick check?
 

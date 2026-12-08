@@ -111,9 +111,9 @@ Each route's terms below are only what that business's own page states.
 | Route | How it works (as published) | Best for |
 | --- | --- | --- |
 | **Auction house** (Bonhams Skinner) | Free auction estimates, no obligation to consign; commission negotiable; insurance fee while held; most lots offered without reserve; paid 35 days after the auction | Signed, dated, documented or exceptional quilts |
-| **Auction house** (Brunk Auctions) | Preliminary estimates from photos; commission is a percentage of the hammer price, covering insurance, marketing and photography, no up-front fees; itemised settlement statement, paid after you sign it | Same, and whole estates |
+| **Auction house** (Brunk Auctions) | Preliminary estimates from photos; commission is a percentage of the hammer price, covering insurance, marketing and photography, no up-front fees; a settlement statement listing each item, paid after you sign it | Same, and whole estates |
 | **Quilt dealers and collectors** | Terms set by each dealer; ask before you send it | Quilts in a style, region or era a collector specialises in |
-| **Consignment** (Thrifty Flippaz) | 35% commission of the gross sale; eBay fees come out of proceeds; 90-day window; monthly itemised statement; no sale, no cost | Quilts that need a national buyer searching by pattern and era |
+| **Consignment** (Thrifty Flippaz) | Sells it for you and keeps 35% when it sells; eBay's fee comes out of the sale too. If it doesn't sell, you owe nothing | Quilts that need a buyer anywhere in the country searching by pattern and era |
 | **Online yourself** (eBay) | Most categories: 13.6% final value fee up to $7,500 per item, 2.35% above that; per-order fee $0.30 on orders of $10 or less, $0.40 over $10; first 250 listings a month free | Sellers who'll photograph, describe every flaw, fold and ship carefully |
 
 > **Worth knowing:** Not every antique shop handles textiles. Ask before you load the car. Estate sale companies sell quilts as part of a household, and crafters buy cutter quilts.

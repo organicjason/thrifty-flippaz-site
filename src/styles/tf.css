@@ -156,13 +156,6 @@ main {
   color: var(--tf-green);
   padding: 10px 16px;
 }
-.payout-note {
-  font-size: 0.85rem;
-  color: var(--tf-ink);
-  border-top: 1px solid rgba(11,61,36,.15);
-  padding-top: 12px;
-  margin-top: 28px;
-}
 details.accordion {
   background: var(--tf-paper);
   border: 1px solid rgba(11,61,36,.15);
