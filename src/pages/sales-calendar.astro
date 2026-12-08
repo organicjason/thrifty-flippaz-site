@@ -1,5 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
 import cal from '../data/sales-calendar.json';
 
 type Source = { id?: string; label: string; url: string };
@@ -56,12 +57,13 @@ const routeReady = (sale: Sale) => {
 };
 ---
 <BaseLayout title="Regional Sales Map" current="sales-calendar" description="A source-backed master list of yard sales, estate sales, auctions, and community sales around Santa Cruz County and selected South Bay events.">
-<div class="wrap">
-  <h1>Regional Sales Map</h1>
+<PageHero title="Regional Sales" accent="Map" eyebrow={`Yard · estate · auction · ${range}`} image="6049-weathered-wood-crate.webp">
   <p>
     A source-backed master list for Santa Cruz County, with selected South Bay and nearby events worth the drive.
     Choose the stops you want and build one route instead of entering every address separately.
   </p>
+</PageHero>
+<div class="wrap">
   <p class="cal-fresh">Calendar for {range}, {year}. Updated {cal.updated}. Reopen the original source before leaving.</p>
   {cal.note && <p class="cal-note" set:html={cal.note} />}
 

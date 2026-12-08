@@ -21,6 +21,8 @@ jobs:
       - run: npm ci
       - name: Guides written as data pass the guide linter (wording, links, no layout in fields)
         run: node scripts/guide_lint.mjs
+      - name: Design guard (one stylesheet, palette colors only)
+        run: node scripts/style_guard.mjs
       - name: Load eBay audit for crosslisting
         run: |
           git fetch -q --depth 1 origin ebay-data

@@ -1,11 +1,12 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
 ---
 <BaseLayout title="Submit a Sale or Auction" description="Submit a Santa Cruz County or selected South Bay yard sale, estate sale, auction, or community sale for free.">
-  <div class="wrap-narrow">
-    <p class="eyebrow">Free regional listing</p>
-    <h1>Submit a sale or auction</h1>
+  <PageHero title="Submit a sale" accent="or auction." eyebrow="Free regional listing" compact>
     <p>Send the facts once. Your reply email stays private unless you explicitly ask us to publish it. There is no charge and no guaranteed featured placement.</p>
+  </PageHero>
+  <div class="wrap-narrow">
     <form id="sale-submit" class="sale-submit">
       <label>Organizer or business name<input name="organizer" required /></label>
       <label>Your name<input name="contact" required /></label>
