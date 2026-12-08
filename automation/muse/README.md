@@ -57,7 +57,10 @@ Claude wrote the `facebook-cli` calls from Dash's brief without seeing their JSO
 - `fb_create` / `fb_created_id`: the argument spellings, and where the new id appears in the create output.
 - `fb_details`: whether the id goes as `--id <id>` or positionally.
 - `hatch_messenger_cli send --cid <id> --text-stdin`: first live send should be one low-stakes "Yes", and watched.
-- **Category names** in `data/marketplace/fb-categories.json`. Only names in `verified` get posted; today that's just "Antiques & Collectibles". Confirm each of the others the CLI accepts, from `--help`, a category list, or the first real create: "Men's Clothing & Shoes", "Women's Clothing & Shoes", "Toys & Games", "Cameras & Photo", "Home Decor", "Jewelry & Watches", "Auto Parts & Accessories", "Health & Beauty". If the CLI spells one differently, change the name in `items` too. Then write the file back on `main` with the same `gh api` PUT pattern as `mp_record.sh`. `sync-from-main.yml` carries it to the site.
+- **Category names** in `data/marketplace/fb-categories.json`. Only names in `verified` get posted. Today that's just "Antiques & Collectibles". The CLI has no category list and no dry run, so a name is confirmed only by a real post. To get there, the picks include **one** item a day with an unconfirmed name, marked `category_test`, and Jay approves it with the rest.
+  - When it posts: add its `fb_category` to `verified` and write the file back on `main` (same `gh api` PUT pattern as `mp_record.sh`). `sync-from-main.yml` carries it to the site.
+  - When the create fails on the category: the poster holds it like any other unclear create. Fix the name in `items` (the CLI may spell it differently), then `mp_queue.sh clear <slug>`.
+  - Names still to confirm: "Men's Clothing & Shoes", "Women's Clothing & Shoes", "Toys & Games", "Cameras & Photo", "Home Decor", "Jewelry & Watches", "Auto Parts & Accessories", "Health & Beauty".
 
 ## Task 1: Morning picks (cron, daily 8:30 AM Pacific, timeout 10 min)
 
@@ -65,7 +68,7 @@ Claude wrote the `facebook-cli` calls from Dash's brief without seeing their JSO
 2. `python3 ~/tf/marketplace_picks.py --live ~/tf/live.json --out ~/tf/picks.json`
 3. For each `already_up` row, run `~/tf/mp_record.sh posted <slug> <url>`. Those items are up but the repo didn't know.
 4. Send Jay one message:
-   - the numbered picks (title, price, category)
+   - the numbered picks (title, price, category); mark the `category_test` one "(new category test)"
    - how many are in `needs_hand_category`
    - closing line: "Reply yes to post all, or name the ones to leave out."
 5. When Jay answers yes: `~/tf/mp_queue.sh skip <slug> "Jay"` for each one he left out, then `~/tf/mp_queue.sh approve ~/tf/picks.json`. The hook posts from there.
