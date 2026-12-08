@@ -24,6 +24,18 @@
           "data/marketplace/marketplace-posted.json (Dash)"
         ]
       }
+    },
+    "dennis-the-menace-signed-sketches": {
+      "facebook_marketplace": {
+        "status": "posted",
+        "url": "https://www.facebook.com/marketplace/item/1730417761844840/",
+        "listingId": "1730417761844840",
+        "postedAt": "2026-12-08",
+        "verifiedAt": "2026-12-08T17:52:58Z",
+        "evidence": [
+          "data/marketplace/marketplace-posted.json (Dash)"
+        ]
+      }
     }
   }
 }
