@@ -112,6 +112,7 @@ jobs:
             build/sales-calendar.preview.json
             build/sales-coverage.json
             build/sales-hub-mobile.png
+            build/sales-hub-route-open-mobile.png
             build/sales-hub-desktop.png
           retention-days: 14
 

@@ -40,6 +40,8 @@ async function run() {
   assert.match(openedUrl, /^https:\/\/www\.google\.com\/maps\/dir\//);
   assert.equal(await page.locator('#route-sendoff').isVisible(), true, 'send-off appears after Open route');
   assert.equal(await page.locator('#route-link').getAttribute('href'), openedUrl, 'fallback link is the exact route that opened');
+  await page.locator('.route-builder').scrollIntoViewIfNeeded();
+  await page.screenshot({ path: 'build/sales-hub-route-open-mobile.png', fullPage: true });
   await page.locator('#route-clear').click();
   assert.equal(await page.locator('#route-sendoff').isHidden(), true, 'Clear route hides the send-off');
   assert.equal(await page.locator('#route-count').textContent(), '0');
