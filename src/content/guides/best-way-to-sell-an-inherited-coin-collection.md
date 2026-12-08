@@ -38,7 +38,7 @@ Cleaning, polishing or dipping coins leaves scratches and an unnatural shine tha
 
 Third-party grading costs money and takes time. It's worth it for coins where the grade makes a large difference to price, not for common coins.
 
-Thrifty Flippaz handles collectibles and antiques, and can tell you whether a collection fits their consignment, where items sell online to national buyers (35% of the gross sale, eBay fees from proceeds, 90-day window, monthly itemised statement, no sale no cost). Free pickup across Santa Cruz County can be arranged.
+Thrifty Flippaz handles collectibles and antiques, and can tell you whether a collection fits their consignment, where items sell online to buyers all over the country. They keep 35% when something sells. If it doesn't sell, you owe nothing. Free pickup across Santa Cruz County can be arranged.
 
 ## What mistakes should I avoid?
 

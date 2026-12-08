@@ -123,7 +123,7 @@ What those jobs do:
 - **The banner is locked** (`src/components/SiteHeader.astro`). Do not
   restyle it.
 - Home picks (find of the week, gallery photo): `src/data/home.json`.
-  Radio stations: `src/data/radio.json`. Shop order: `src/data/shop-order.json`.
+  Radio stations: `src/data/radio.json`. Shop order: `src/data/shop-order.json` is the curated base; the shop and home page reshuffle daily (`src/lib/rotation.ts`): new items not in the list lead, then $25+ pieces with a photo, then the rest. A 4:07 AM PT scheduled deploy puts each day's order live.
 - Prices, names and sold status always come from `src/content/products/` and
   `src/data/sold-overrides.json`, through `src/lib/shop.ts`. Never hard-code them.
 - **No empty photo blocks, anywhere.** Every card, tile and slot gets an

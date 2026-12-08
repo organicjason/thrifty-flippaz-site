@@ -44,13 +44,13 @@ Consignment means a seller lists the coat for you and takes a commission when it
 | | Thrifty Flippaz consignment |
 | --- | --- |
 | **Before listing** | Species and condition checked first. A coat that can't be verified as sellable isn't listed |
-| **Your share** | Sale price minus a 35% commission of the gross sale; eBay fees come out of proceeds |
+| **Your share** | The sale price, minus Thrifty Flippaz's 35% and eBay's fee |
 | **Window** | 90 days |
 | **If it doesn't sell** | No sale, no cost |
-| **Statement** | Monthly itemised statement |
+| **Statement** | Every month, showing what sold and for how much |
 | **Getting it there** | Free local pickup across Santa Cruz County by arrangement, or text photos to 707-560-3071 first |
 
-> **Worth knowing:** Thrifty Flippaz sells online to national buyers, so a consigned coat is priced against what buyers everywhere have paid for the same fur, not against a local counter's rack.
+> **Worth knowing:** Thrifty Flippaz sells online to buyers all over the country, so a consigned coat is priced against what buyers everywhere have paid for the same fur, not against a local counter's rack.
 
 ## Donating, gifting or trading it
 

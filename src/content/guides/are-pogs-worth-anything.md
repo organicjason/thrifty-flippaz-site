@@ -51,7 +51,7 @@ The shop has a [175+ piece estate lot of 1990s pog slammers, casino chips and no
 
 ## Can I send a photo first?
 
-Yes. Spread the collection out for one photo, then add close-ups of the slammers and any sealed packs. Text them to 707-560-3071 to find out whether Thrifty Flippaz will take them on consignment, or start at [Sell to us](/sell/). Consignment is 35% of the gross sale, with eBay fees taken from proceeds, a 90-day selling window, a monthly itemised statement and no cost if nothing sells. Pickup across Santa Cruz County can be arranged.
+Yes. Spread the collection out for one photo, then add close-ups of the slammers and any sealed packs. Text them to 707-560-3071 to find out whether Thrifty Flippaz will take them on consignment, or start at [Sell to us](/sell/). Thrifty Flippaz sells it for you and keeps 35% when it sells. If it doesn't sell, you owe nothing. Pickup across Santa Cruz County can be arranged.
 
 ## Sources
 

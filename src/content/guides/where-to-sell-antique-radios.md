@@ -97,7 +97,7 @@ No. antiqueradio.org says capacitors "will deteriorate with age" even when a rad
 | **Radio club swap meets** | CHRS lists swap meets at its Radio Central building in Alameda (antique tube radios and ham equipment). Seller terms aren't stated on the listing. | Meeting collectors face to face |
 | **Antique Wireless Association** | Holds an annual conference; ARRL lists the 2025 one at the RIT Inn and Conference Center, Henrietta, New York. Selling terms aren't on that listing. | Important early wireless and radio equipment |
 | **Radio restorers and dealers** | No standard terms; each sets its own. Ask for an offer or consignment terms in writing. | Sets that need work |
-| **Consignment with Thrifty Flippaz** | 35% commission of the gross sale; eBay fees come out of proceeds; 90-day selling window; monthly itemised statement; no sale, no cost. Free local pickup across Santa Cruz County by arrangement. | Tabletop sets with a national buyer, and consoles you can't move yourself |
+| **Consignment with Thrifty Flippaz** | Sells it for you and keeps 35% when it sells; eBay's fee comes out of the sale too. If it doesn't sell, you owe nothing. Free local pickup across Santa Cruz County by arrangement. | Tabletop sets that buyers all over the country want, and consoles you can't move yourself |
 | **Selling online yourself** (eBay) | 13.6% final value fee on most categories up to $7,500 per item, plus a per-order fee ($0.30 on orders of $10 or less, $0.40 above). No separate rate for antiques or radios is listed. | Tabletop sets you can photograph, pack and ship |
 
 ## What doesn't prove it on its own

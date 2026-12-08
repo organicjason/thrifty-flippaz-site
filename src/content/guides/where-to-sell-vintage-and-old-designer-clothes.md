@@ -22,7 +22,7 @@ Collectors and vintage shoppers work differently. They search by designer, label
 
 ## Where can I sell vintage designer clothes?
 
-* **Online through a consignment seller.** Someone experienced lists, photographs and ships the piece to buyers searching for it nationally. Thrifty Flippaz does this from Santa Cruz: 35% commission on the gross sale, eBay fees from the proceeds, a 90-day selling window, a monthly itemised statement, and no cost if it doesn't sell.
+* **Online through a consignment seller.** Someone experienced lists, photographs and ships the piece to buyers searching for it nationally. Thrifty Flippaz does this from Santa Cruz and keeps 35% when it sells. If it doesn't sell, you owe nothing.
 * **Luxury consignment services.** They suit recent high-end pieces from the biggest houses. Each has its own list of brands it accepts.
 * **Auction houses.** Rare couture, archive runway pieces and items with documented provenance can go to fashion and textile auctions.
 * **Designer consignment at a resale chain.** Crossroads says high-end designer items can be consigned at some stores for up to 70% in cash, depending on the store. Ask your local one whether it takes older pieces.

@@ -2,13 +2,17 @@
 // Home: Banner → Two doors → Drop board → One object → Gallery wall → Reviews.
 // Picks live in src/data/home.json; everything else comes from product files.
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { availableProducts, money, shortTitle, recentlySold, saleDate } from '../lib/shop';
+import { availableProducts, mixCategories, money, shortTitle, recentlySold, saleDate } from '../lib/shop';
 import home from '../data/home.json';
 import reviews from '../data/reviews.json';
 
 const available = await availableProducts();
 const bySlug = new Map(available.map((p) => [p.data.slug, p]));
-const drop = available.filter((p) => p.data.image).slice(0, home.dropCount);
+// This week's dig: today's first picks with a photo, skipping the two items featured further down.
+const drop = mixCategories(
+  available.filter((p) => p.data.image && p.data.price >= 25 && p.data.slug !== home.findOfWeek.slug && p.data.slug !== home.gallery.slug),
+  home.dropCount,
+);
 const tickerText = drop.map((p) => `${shortTitle(p.data.title, 40).toUpperCase()} ${money(p.data.price)}`).join('  ★  ');
 const fow = bySlug.get(home.findOfWeek.slug);
 const gal = bySlug.get(home.gallery.slug);

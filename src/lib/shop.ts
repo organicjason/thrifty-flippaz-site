@@ -5,6 +5,7 @@ import { withEffectiveStatus } from './inventory';
 import shopOrder from '../data/shop-order.json';
 import recentSales from '../data/recent-sales.json';
 import overrides from '../data/sold-overrides.json';
+import { dailyShuffle } from './rotation';
 
 export type Product = CollectionEntry<'products'>;
 
@@ -28,9 +29,30 @@ export async function allProducts(): Promise<Product[]> {
   );
 }
 
-/** Available products only, newest first. */
+/** Available products in today's order: anything newer than the shop-order list first (new finds
+ *  always lead), then the rest reshuffled once a day, so the shop and home page never sit still. */
+const FEATURE_PRICE = 25; // $25+ pieces with a photo lead the shop every day; small stuff follows
 export async function availableProducts(): Promise<Product[]> {
-  return (await allProducts()).filter((p) => p.data.status === 'available');
+  const available = (await allProducts()).filter((p) => p.data.status === 'available');
+  const isNew = (p: Product) => rank(p.data.slug) === Number.MAX_SAFE_INTEGER;
+  const old = available.filter((p) => !isNew(p));
+  const lead = (p: Product) => p.data.price >= FEATURE_PRICE && Boolean(p.data.image);
+  return [
+    ...available.filter(isNew),
+    ...dailyShuffle(old.filter(lead), 'shop-top'),
+    ...dailyShuffle(old.filter((p) => !lead(p)), 'shop-rest'),
+  ];
+}
+
+/** Today's picks for the home page: one per category in turn, so it's never five stickers. */
+export function mixCategories(items: Product[], n: number): Product[] {
+  const byCat = new Map<string, Product[]>();
+  for (const p of items) byCat.set(p.data.category, [...(byCat.get(p.data.category) ?? []), p]);
+  const out: Product[] = [];
+  while (out.length < n && [...byCat.values()].some((l) => l.length)) {
+    for (const list of byCat.values()) if (list.length && out.length < n) out.push(list.shift()!);
+  }
+  return out;
 }
 
 export function categoryCounts(items: Product[]) {

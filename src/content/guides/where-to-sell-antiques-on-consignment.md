@@ -2,7 +2,7 @@
 title: "Where to sell antiques on consignment"
 slug: "where-to-sell-antiques-on-consignment"
 category: "Selling"
-snippet: "You can consign antiques with an antique or consignment shop, an auction house, an estate sale company, or an online consignment seller who lists them for national buyers. Pick by the piece: big furniture sells best locally, small collectible pieces sell best online where searchers find them. Before signing, get the commission, fees, time limit and what happens to unsold items in writing."
+snippet: "You can consign antiques with an antique or consignment shop, an auction house, an estate sale company, or an online consignment seller who lists them for buyers all over the country. Pick by the piece: big furniture sells best locally, small collectible pieces sell best online where searchers find them. Before signing, get the commission, fees, time limit and what happens to unsold items in writing."
 jumpPills: false
 order: 71
 ---
@@ -37,12 +37,12 @@ A consigner who won't answer these clearly has told you something.
 
 ## How does Thrifty Flippaz consignment work?
 
-Thrifty Flippaz sells antiques and collectibles online to national buyers. The terms:
+Thrifty Flippaz sells antiques and collectibles online to buyers all over the country. The terms:
 
-* 35% commission of the gross sale price.
-* eBay fees come out of the proceeds.
+* Thrifty Flippaz keeps 35% when something sells.
+* eBay's fee comes out of the sale too.
 * A 90-day selling window.
-* A monthly itemised statement.
+* You get a statement every month showing what sold and for how much.
 * No sale, no cost.
 * Free local pickup across Santa Cruz County, by arrangement.
 

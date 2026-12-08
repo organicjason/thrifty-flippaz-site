@@ -2,12 +2,12 @@
 title: "How to sell vintage Pendleton in Santa Cruz"
 slug: "how-to-sell-vintage-pendleton-in-santa-cruz"
 category: "Selling"
-snippet: "Date the piece from its label first: the colours, the city (“Pendleton, Oregon” on older labels, “Portland, Oregon” from about the 1950s), the wording (“100% virgin wool”, later “100% pure virgin wool”) and where it was made (US-made until Pendleton moved men's shirts and jackets to Mexico in 1996). Then price it from recent sold listings for the same garment type, label era, size and condition. Board shirts, 49er jackets and blankets each have their own national buyers; a thrift rack prices them all as “old wool.”"
+snippet: "Date the piece from its label first: the colours, the city (“Pendleton, Oregon” on older labels, “Portland, Oregon” from about the 1950s), the wording (“100% virgin wool”, later “100% pure virgin wool”) and where it was made (US-made until Pendleton moved men's shirts and jackets to Mexico in 1996). Then price it from recent sold listings for the same garment type, label era, size and condition. Board shirts, 49er jackets and blankets each have their own buyers all over the country; a thrift rack prices them all as “old wool.”"
 order: 33
 ---
 Pendleton is the plaid everyone recognises and almost nobody dates. A US-made wool shirt from the 1950s and an imported one from the 2000s hang side by side on the same thrift rack at the same price. To a collector they are different objects, and the label tells them apart in under a minute. This guide shows you how to read it and where the money is.
 
-> **The short answer:** Date the piece from its label first: the colours, the city (“Pendleton, Oregon” on older labels, “Portland, Oregon” from about the 1950s), the wording (“100% virgin wool”, later “100% pure virgin wool”) and where it was made (US-made until Pendleton moved men's shirts and jackets to Mexico in 1996). Then price it from recent sold listings for the same garment type, label era, size and condition. Board shirts, 49er jackets and blankets each have their own national buyers; a thrift rack prices them all as “old wool.”
+> **The short answer:** Date the piece from its label first: the colours, the city (“Pendleton, Oregon” on older labels, “Portland, Oregon” from about the 1950s), the wording (“100% virgin wool”, later “100% pure virgin wool”) and where it was made (US-made until Pendleton moved men's shirts and jackets to Mexico in 1996). Then price it from recent sold listings for the same garment type, label era, size and condition. Board shirts, 49er jackets and blankets each have their own buyers all over the country; a thrift rack prices them all as “old wool.”
 
 Full answer, step by step
 
@@ -65,10 +65,10 @@ The local angle
 
 Santa Cruz is cold-beach country, and Pendleton turns up everywhere here: in estate closets, surf-shack cedar chests, inherited cabin blankets and downsizing sales across the county. That is also why it gets underpriced locally, folded into a $5 pile of “old flannels.”
 
-* **Buy-sell-trade counters downtown:** fast and easy, at their buying price, not the national market.
+* **Buy-sell-trade counters downtown:** fast and easy, at their buying price, not what buyers across the country pay.
 * **Local Marketplace and vintage groups:** good for everyday wool shirts. The buyer pool is still local.
 * **DIY on eBay:** full margin, plus the measuring, label photos, mothball airing and shipping. [The DIY time guide](/guides/how-long-does-it-really-take-to-sell-an-inherited-collection-yourself) does the time math.
-* **Consignment with me:** identified from the label, measured, priced from sold comps, listed and shipped. Terms are in [the inherited-collection guide](/guides/how-to-sell-an-inherited-collection-in-santa-cruz-county).
+* **Consignment with me:** identified from the label, measured, priced from recent sold prices, listed and shipped. I keep 35% when it sells. If it doesn't sell, you owe nothing.
 
 Meetups and pickups across Santa Cruz County; the regular spot is **17th & Brommer at People's Coffee** in Live Oak.
 
@@ -90,7 +90,7 @@ Free · No obligation · Label photos help most
 
 ### Send photos. Find out what era it is and what it sells for.
 
-Photograph the whole piece front and back, the main label up close, any care or content tag, and any holes or stains. I’ll date it from the label, check recent **sold** listings for the same type and era, and tell you plainly what it typically sells for and how its sell-through looks.
+Photograph the whole piece front and back, the main label up close, any care or content tag, and any holes or stains. I’ll date it from the label, check recent **sold** listings for the same type and era, and tell you plainly what it typically sells for and how fast it sells.
 
 [Message on Facebook](https://m.me/thewaytogetaholdofme)
 
@@ -102,7 +102,7 @@ Photograph the whole piece front and back, the main label up close, any care or 
 
 ## A closet of wool, or a cedar chest of blankets?
 
-On consignment, the whole lot gets sorted by label era and garment type, the pieces with national demand go to the buyers searching for them, and the everyday wool is routed locally. You keep the split from [the inherited-collection guide](/guides/how-to-sell-an-inherited-collection-in-santa-cruz-county), at a competitive consignment percentage, one-page agreement first, monthly itemised statement.
+On consignment, the whole lot gets sorted by label era and garment type, the pieces in demand go to the buyers across the country searching for them, and the everyday wool goes to local buyers. I sell it for you and keep 35% when it sells. If it doesn't sell, you owe nothing.
 
 [Message on Facebook](https://m.me/thewaytogetaholdofme)
 

@@ -32,7 +32,7 @@ What to grab at thrift stores, yard sales and estate sales around Santa Cruz thi
 
 ## ITEM NAME
 
-**Flagged by:** [SOURCE](URL)
+**Who says so:** [SOURCE](URL)
 
 **How to spot it:** marks, labels, model numbers.
 
