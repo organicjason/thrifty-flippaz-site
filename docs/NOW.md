@@ -2,7 +2,7 @@
 
 **Read this first, every session.** It's where Jay is today and what comes first because of it. Where it disagrees with an older file, this one wins. Update it the same day anything changes: edit the sections, and add one line to the log at the bottom.
 
-Last updated: **December 8, 2026** (Jay, in chat; house rules settled in the afternoon).
+Last updated: **December 9, 2026** (nightly run; situation unchanged since Jay's Dec 8 words).
 
 ## Situation
 - **Night job ended.** About $1,000 of final pay is coming in. Cash on hand is a little over $200.
@@ -52,6 +52,7 @@ Last updated: **December 8, 2026** (Jay, in chat; house rules settled in the aft
 - Craigslist, Posting fees: https://www.craigslist.org/about/help/posting_fees
 
 ## Log (newest first; one line per change)
+- 2026-12-09: Nightly: sales hub dedupe fixed (same listing link, same street number, or same organizer + area + dates now merge) and 2 new Santa Cruz County leads added (Aptos, Scotts Valley); 8 core zones still empty. 13 guide ID photos live.
 - 2026-12-08: Design drift fixed: pre-redesign global.css folded into tf.css (palette-mapped) and deleted; every inner page (Sell, Guides, guides, Past Finds, Shipping, 404…) opens with the kit PageHero like the home page; buttons no longer fall back to Arial; Site check now fails off-palette colors or extra stylesheets.
 - 2026-12-08: House rules settled: consignment at 35% default + sometimes buy outright (site line on); any agent may edit the site (Codex included); sales hub #167/#168 is top agent priority.
 - 2026-12-08: Footage upload solved: Drive folder TF Hunts (thriftyflippaz@gmail.com, view-only link); a shoot subfolder is picked up every 2 h and cleaned/analyzed automatically. Record 1080p 30 fps. Video editing tools (captions, reframe, transitions, QA gate, cutouts) added; Instagram stats still blocked on the token's instagram_manage_insights permission.
