@@ -44,6 +44,28 @@ class SalesHubTests(unittest.TestCase):
         self.assertEqual(2, collapsed)
         self.assertEqual(3, len(result[0]["sources"]))
 
+    def test_same_listing_url_from_two_sources_merges(self):
+        a = record("Hollister Estate Sale", town="Hollister", source="one", type="estate")
+        b = record("Hollister Estate Sale: Mustang GT, Furniture", town="Hollister (95023)", source="two", type="estate")
+        b["sources"] = [{"id": "two", "label": "Two", "url": "https://example.test/one/"}]
+        self.assertTrue(hub.same_sale(a, b))
+
+    def test_same_street_number_with_different_town_labels_merges(self):
+        a = record("San Jose Flea Market", town="San Jose", where="San Jose · 1590 Berryessa Rd", source="one", type="flea")
+        b = record("Flea market (weekend)", town="San Jose (95133)", where="San Jose (95133) · 1590 Berryessa Road", source="two", type="flea")
+        self.assertTrue(hub.same_sale(a, b))
+
+    def test_same_organizer_zone_and_dates_merges_when_town_missing(self):
+        a = record("Aptos Estate Sale", town="", where="Aptos · address emailed the evening before", source="one", organizer="Pacific Liquidators", zone="aptos")
+        b = record("Christmas Treasure Hunt", town="Aptos", source="two", organizer="Pacific Liquidators", zone="aptos")
+        self.assertTrue(hub.same_sale(a, b))
+        c = record("Other Pacific sale", town="Aptos", day="2026-12-13", source="three", organizer="Pacific Liquidators", zone="aptos")
+        self.assertFalse(hub.same_sale(b, c))
+
+    def test_also_url_becomes_second_source(self):
+        item = hub.normalize({"title": "Flea", "days": ["2026-12-12"], "town": "San Jose", "url": "https://a.test/x", "alsoUrl": "https://b.test/y"}, {"id": "s", "name": "S", "url": "https://a.test"})
+        self.assertEqual([src["url"] for src in item["sources"]], ["https://a.test/x", "https://b.test/y"])
+
     def test_two_sales_on_same_street_do_not_merge(self):
         left = record("Tools sale", where="100 Ocean Street, Santa Cruz", source="one")
         right = record("Record sale", where="500 Ocean Street, Santa Cruz", source="two")

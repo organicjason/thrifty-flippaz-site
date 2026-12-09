@@ -123,7 +123,7 @@ def apply_json(d, rnd, slug, jpath, picks, by_code):
         free[0]["figures"] = [{
             "src": f"/assets/guide-photos/{slug}/{name}.webp", "alt": f.get("alt", ""), "caption": caption,
             "width": im.width, "height": im.height,
-            "credit": {"name": (c.get("creator") or c.get("title") or "Photo")[:120], "url": c.get("page") or c["image"],
+            "credit": {"name": (re.split(r"\s*\n", (c.get("creator") or c.get("title") or "Photo").strip())[0].strip() or "Photo")[:120], "url": c.get("page") or c["image"],
                        "license": c["license"], "licenseUrl": c.get("license_url") or c.get("page") or c["image"],
                        "via": c.get("source", "")[:60] or "the source"},
         }]
