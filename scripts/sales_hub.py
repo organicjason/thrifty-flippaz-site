@@ -229,6 +229,9 @@ def normalize(record: dict[str, Any], source: dict[str, Any] | None = None) -> d
         src = {"id": source["id"], "label": source["name"], "url": clean(record.get("url") or source.get("url"))}
         item["source"] = src
         item["sources"] = [src]
+        also = clean(record.get("alsoUrl"))
+        if also and also != src["url"]:
+            item["sources"].append({"id": source["id"], "label": source["name"], "url": also})
     first = item["days"][0] if item["days"] else "undated"
     item["id"] = clean(item.get("id")) or slug(f"{item['title']}-{item['town'] or item['where']}-{first}")
     item["sourceHash"] = source_hash(item)
@@ -240,15 +243,35 @@ def title_similarity(left: dict[str, Any], right: dict[str, Any]) -> float:
     return SequenceMatcher(None, normalized_words(left.get("title", "")), normalized_words(right.get("title", ""))).ratio()
 
 
+def street_part(value: str) -> str:
+    """The street address after "Town ·", only when it has a house number."""
+    part = clean(value).split("·")[-1]
+    return normalized_words(part) if re.search(r"\b\d{2,6}\s+\w", part) else ""
+
+
+def source_urls(record: dict[str, Any]) -> set[str]:
+    urls = {clean(src.get("url")).rstrip("/").lower() for src in record.get("sources", []) if clean(src.get("url"))}
+    return {url for url in urls if url}
+
+
 def same_sale(left: dict[str, Any], right: dict[str, Any]) -> bool:
     if not set(left.get("days", [])) & set(right.get("days", [])):
         return False
+    if source_urls(left) & source_urls(right):
+        return True
+    ls, rs = street_part(left.get("where", "")), street_part(right.get("where", ""))
+    if ls and ls == rs:
+        return True
     la = normalized_words(clean(left.get("address") or left.get("mapQuery") or left.get("where")))
     ra = normalized_words(clean(right.get("address") or right.get("mapQuery") or right.get("where")))
     if la and ra and la == ra:
         return True
     lo, ro = normalized_words(left.get("organizer", "")), normalized_words(right.get("organizer", ""))
     ltown, rtown = normalized_words(left.get("town", "")), normalized_words(right.get("town", ""))
+    lplace = ltown or normalized_words(left.get("zone", ""))
+    rplace = rtown or normalized_words(right.get("zone", ""))
+    if lo and lo == ro and lplace and (lplace == rplace or normalized_words(left.get("zone", "")) == normalized_words(right.get("zone", "")) != "") and set(left.get("days", [])) == set(right.get("days", [])):
+        return True
     return bool(lo and lo == ro and ltown == rtown and title_similarity(left, right) >= 0.62)
 
 

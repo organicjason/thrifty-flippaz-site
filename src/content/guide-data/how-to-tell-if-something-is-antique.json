@@ -34,6 +34,22 @@
           "see": "A mark that's misspelled, too big, or crisp on a worn piece",
           "means": "A reproduction sign."
         }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/how-to-tell-if-something-is-antique/r1-1A.webp",
+          "alt": "Stamped maker's mark on a metal surface",
+          "caption": "A maker's mark stamped into silver holloware: the Harrison Bros & Howson Sheffield name, with small marks underneath.",
+          "width": 360,
+          "height": 240,
+          "credit": {
+            "name": "Lar",
+            "url": "https://commons.wikimedia.org/wiki/File:ATSF_Holloware_MakersMark_Dscn0982_mark_crop.jpg",
+            "license": "CC BY 2.5",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+            "via": "Wikimedia Commons"
+          }
+        }
       ]
     },
     {
@@ -77,6 +93,22 @@
         {
           "see": "Phillips screws in original spots",
           "means": "1930s or later: not antique."
+        }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/how-to-tell-if-something-is-antique/r1-5C.webp",
+          "alt": "Phillips head screw in weathered wood",
+          "caption": "A Phillips screw: the cross-shaped slot. In an original spot on a piece claimed as 19th century, it points to later work.",
+          "width": 1200,
+          "height": 900,
+          "credit": {
+            "name": "Loadmaster (David R. Tribble)",
+            "url": "https://commons.wikimedia.org/wiki/File:WoodDeck-2797.jpg",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+            "via": "Wikimedia Commons"
+          }
         }
       ]
     },

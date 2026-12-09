@@ -32,6 +32,22 @@
           "see": "No mark or number at all",
           "means": "Harder to price. Photograph it from every side and get a second opinion."
         }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/what-collectibles-are-worth-money/r1-5A.webp",
+          "alt": "Laurie Records 45 label with record number LR-3464",
+          "caption": "A catalogue number on a record label: \"Record No. LR-3464\" on Dion's Abraham, Martin and John (Laurie Records).",
+          "width": 865,
+          "height": 866,
+          "credit": {
+            "name": "Laurie Records",
+            "url": "https://commons.wikimedia.org/wiki/File:Abraham,_Martin_and_John_by_Dion_US_vinyl_side-A.png",
+            "license": "Public domain",
+            "licenseUrl": "https://commons.wikimedia.org/wiki/File:Abraham,_Martin_and_John_by_Dion_US_vinyl_side-A.png",
+            "via": "Wikimedia Commons"
+          }
+        }
       ]
     },
     {
@@ -121,6 +137,22 @@
         {
           "see": "A grading slab, a signature with provenance, a maker's mark",
           "means": "Proof of authenticity that adds to the price."
+        }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/what-collectibles-are-worth-money/r1-6C.webp",
+          "alt": "Illustrated lid of a Little Orphan Annie board game box",
+          "caption": "The box lid of a 1927 Little Orphan Annie Game: boxes like this are part of what collectors pay for.",
+          "width": 1024,
+          "height": 544,
+          "credit": {
+            "name": "crackdog",
+            "url": "https://www.flickr.com/photos/88645472@N00/4434733036",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "via": "flickr"
+          }
         }
       ]
     }

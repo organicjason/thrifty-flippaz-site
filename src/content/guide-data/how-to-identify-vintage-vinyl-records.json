@@ -34,6 +34,22 @@
           "see": "No barcode",
           "means": "Older than the barcode era for that label. A clue, not a first pressing: pre-barcode titles still ran through several label and matrix variants."
         }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/how-to-identify-vintage-vinyl-records/r1-1A.webp",
+          "alt": "Black Musicor 45 label, Cry Me a River by Marie Knight, MU 1076",
+          "caption": "Catalog number MU 1076 on the left of the label: Marie Knight, Cry Me a River, Musicor, with \"Distributed by United Artists Records\" round the rim.",
+          "width": 585,
+          "height": 586,
+          "credit": {
+            "name": "Musicor Records",
+            "url": "https://commons.wikimedia.org/wiki/File:Cry_Me_a_River_by_Marie_Knight_US_single_side-A_catalog_number_on_left.png",
+            "license": "Public domain",
+            "licenseUrl": "https://commons.wikimedia.org/wiki/File:Cry_Me_a_River_by_Marie_Knight_US_single_side-A_catalog_number_on_left.png",
+            "via": "Wikimedia Commons"
+          }
+        }
       ]
     },
     {
@@ -51,6 +67,22 @@
         {
           "see": "Typography or layout that matches no known variant",
           "means": "A sign of a bootleg or counterfeit pressing."
+        }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/how-to-identify-vintage-vinyl-records/r1-1B.webp",
+          "alt": "Second Musicor 45 label for Cry Me a River with a different layout",
+          "caption": "The same record, MU-1076, on a different Musicor label: the number sits on the right and the rim reads \"Musicor Records, Inc., New York, N.Y. 10019\".",
+          "width": 908,
+          "height": 908,
+          "credit": {
+            "name": "Musicor Records",
+            "url": "https://commons.wikimedia.org/wiki/File:Cry_me_a_river_by_marie_knight_side-A_catalog_number_on_right.png",
+            "license": "Public domain",
+            "licenseUrl": "https://commons.wikimedia.org/wiki/File:Cry_me_a_river_by_marie_knight_side-A_catalog_number_on_right.png",
+            "via": "Wikimedia Commons"
+          }
         }
       ]
     },

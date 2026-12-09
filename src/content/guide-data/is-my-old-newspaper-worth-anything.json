@@ -128,6 +128,22 @@
           "see": "Yellowed, brittle paper on a 20th-century date",
           "means": "Normal: originals from 1912 or 1941 are wood pulp too. Skip this check for 20th-century papers."
         }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/is-my-old-newspaper-worth-anything/r1-3A.webp",
+          "alt": "Printed page of old paper held up against the light",
+          "caption": "Laid paper from a 1746 Paris printing, held up to the light the way the check describes.",
+          "width": 1200,
+          "height": 783,
+          "credit": {
+            "name": "MeeshKapiche",
+            "url": "https://commons.wikimedia.org/wiki/File:Antique_Laid_Paper,_Paris_1746.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "via": "Wikimedia Commons"
+          }
+        }
       ]
     },
     {
@@ -183,6 +199,22 @@
         {
           "see": "Printed in the last 25 years",
           "means": "Current newspapers rarely have value yet, though they're worth keeping."
+        }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/is-my-old-newspaper-worth-anything/r1-6D.webp",
+          "alt": "Roswell Daily Record front page, July 8, 1947",
+          "caption": "The front page of the Roswell Daily Record, July 8, 1947: an early report from the town where the story happened.",
+          "width": 996,
+          "height": 1200,
+          "credit": {
+            "name": "Roswell Daily Record.",
+            "url": "https://commons.wikimedia.org/wiki/File:Roswell_Daily_Record._July_8,_1947._RAAF_Captures_Flying_Saucer_On_Ranch_in_Roswell_Region._Full_front_page.jpg",
+            "license": "Public domain",
+            "licenseUrl": "https://commons.wikimedia.org/wiki/File:Roswell_Daily_Record._July_8,_1947._RAAF_Captures_Flying_Saucer_On_Ranch_in_Roswell_Region._Full_front_page.jpg",
+            "via": "Wikimedia Commons"
+          }
         }
       ]
     }
