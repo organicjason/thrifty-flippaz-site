@@ -1,0 +1,18 @@
+{
+  "figures": [
+    {
+      "code": "1B",
+      "verdict": "correct",
+      "caption": "The underside of a cast iron skillet with the incised logo: a cross inside a double circle with \"Griswold\" across the bar, and \"Erie\" below it.",
+      "alt": "Underside of a Griswold cast iron skillet showing the cross-in-circle logo",
+      "anchor": "look underneath for the incised logo: a cross inside a double circle"
+    },
+    {
+      "code": "2B",
+      "verdict": "correct",
+      "caption": "A green glass lid and knob glowing bright green under a black light, as the guide describes for uranium glass.",
+      "alt": "Green glass dish and lid knob glowing under ultraviolet light",
+      "anchor": "Uranium green Depression glass is transparent and glows green under a black light"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "figures": [
+    {
+      "code": "2A",
+      "verdict": "correct",
+      "caption": "A 1969 United States Mint proof set, still in its original blue box and plastic case.",
+      "alt": "1969 US Mint proof set in its box and plastic case",
+      "anchor": "Mint and proof sets in original government packaging"
+    },
+    {
+      "code": "3D",
+      "verdict": "correct",
+      "caption": "A Washington quarter with the date 1944 visible below the portrait, the kind of pre-1965 date the guide says to check for silver.",
+      "alt": "Obverse of a 1944 Washington quarter",
+      "anchor": "dated 1964 and earlier are 90% silver"
+    },
+    {
+      "code": "4B",
+      "verdict": "correct",
+      "caption": "Close-up of a coin showing the date 2017 with a small letter D beneath it: the mint mark, where the coin was struck.",
+      "alt": "Close-up of the date 2017 and a small D mint mark on a coin",
+      "anchor": "The small letter showing where it was struck"
+    },
+    {
+      "code": "5A",
+      "verdict": "correct",
+      "caption": "A 1955 doubled die Lincoln cent: the date and lettering appear twice, slightly offset.",
+      "alt": "1955 Lincoln cent with doubled date and lettering",
+      "anchor": "Doubled dies, off-centre strikes and other mistakes"
+    }
+  ]
+}

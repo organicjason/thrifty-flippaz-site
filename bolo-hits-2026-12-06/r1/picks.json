@@ -1,0 +1,11 @@
+{
+  "figures": [
+    {
+      "code": "1A",
+      "verdict": "correct",
+      "caption": "The red tab stitched into the back pocket seam of a pair of Levi's jeans, the place to look for a Big E red tab.",
+      "alt": "Red tab on the back pocket of blue Levi's jeans",
+      "anchor": "a Big E red tab, the model number"
+    }
+  ]
+}
