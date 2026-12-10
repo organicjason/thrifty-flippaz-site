@@ -25,6 +25,18 @@
         ]
       }
     },
+    "cycling-caps-lot-2003": {
+      "facebook_marketplace": {
+        "status": "posted",
+        "url": "https://www.facebook.com/marketplace/item/2063896034103418/",
+        "listingId": "2063896034103418",
+        "postedAt": "2026-12-09",
+        "verifiedAt": "2026-12-10T04:47:42Z",
+        "evidence": [
+          "data/marketplace/marketplace-posted.json (Dash)"
+        ]
+      }
+    },
     "dennis-the-menace-signed-sketches": {
       "facebook_marketplace": {
         "status": "posted",
