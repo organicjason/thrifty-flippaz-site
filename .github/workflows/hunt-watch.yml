@@ -34,15 +34,15 @@ jobs:
         run: |
           git config user.name "tf-hunt-bot"; git config user.email "tf-hunt-bot@users.noreply.github.com"
           if git ls-remote --exit-code --heads origin hunt-data >/dev/null; then
-            git fetch -q --depth=1 origin hunt-data:refs/remotes/origin/hunt-data && git worktree add -q -B hunt-data data origin/hunt-data
+            git fetch -q --depth=1 origin hunt-data:refs/remotes/origin/hunt-data && git worktree add -q -B hunt-data hunt-store origin/hunt-data
           else
-            git worktree add -q --orphan -b hunt-data data && echo "Hunt videos data. See .github/workflows/hunt-reels.yml" > data/README.md
+            git worktree add -q --orphan -b hunt-data hunt-store && echo "Hunt videos data. See .github/workflows/hunt-reels.yml" > hunt-store/README.md
           fi
       - name: Check TF Hunts
         id: check
         run: |
           pip install -q gdown
-          python3 scripts/hunt_reels/watch.py --root "$TF_HUNTS" --state data/watch.json --ready ready.json
+          python3 scripts/hunt_reels/watch.py --root "$TF_HUNTS" --state hunt-store/watch.json --ready ready.json
           echo "count=$(python3 -c "import json;print(len(json.load(open('ready.json'))))")" >> "$GITHUB_OUTPUT"
       - name: Tools
         if: steps.check.outputs.count != '0'
@@ -60,7 +60,7 @@ jobs:
                && python3 scripts/video_tools/clean.py --src "$W/raw" --out "$W/clean" \
                && python3 scripts/hunt_reels/prepare.py --local "$W/clean" --slug "$SLUG" --out "$W" \
                && python3 scripts/video_tools/analyze.py --src "$W/clean" --out "$W/analysis.json"; then
-              D="data/hunts/$SLUG"; mkdir -p "$D"; rm -rf "$D/sheets"
+              D="hunt-store/hunts/$SLUG"; mkdir -p "$D"; rm -rf "$D/sheets"
               cp -r "$W/sheets" "$W/analysis.json" "$D/"
               python3 - "$W/manifest.json" "$D/manifest.json" "$h" <<'PY'
           import json, sys
@@ -68,7 +68,7 @@ jobs:
           m["drive_files"], m["drive_folder"], m["folder"] = h["files"], h["name"], None
           json.dump(m, open(sys.argv[2], "w"), indent=1)
           PY
-              python3 -c "import json,sys;s=json.load(open('data/watch.json'));s['hunts'][sys.argv[1]]['done']=True;json.dump(s,open('data/watch.json','w'),indent=1)" "$NAME"
+              python3 -c "import json,sys;s=json.load(open('hunt-store/watch.json'));s['hunts'][sys.argv[1]]['done']=True;json.dump(s,open('hunt-store/watch.json','w'),indent=1)" "$NAME"
               echo "- **$SLUG** prepared: $(python3 -c "import json;m=json.load(open('$D/manifest.json'));print(len(m['files']),'files')")" >> "$GITHUB_STEP_SUMMARY"
             else
               echo "::warning::$SLUG failed; it will be tried again next check"
@@ -78,4 +78,4 @@ jobs:
       - name: Save state
         if: always()
         run: |
-          cd data && git add -A && (git diff --cached --quiet || (git commit -qm "hunt watch: $(date -u +%F' '%H:%M)" && git push -q origin hunt-data))
+          cd hunt-store && git add -A && (git diff --cached --quiet || (git commit -qm "hunt watch: $(date -u +%F' '%H:%M)" && git push -q origin hunt-data))
