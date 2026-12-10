@@ -1,0 +1,101 @@
+{
+ "slug": "how-much-do-you-get-in-cash-for-clothes",
+ "guide": "src/content/guides/how-much-do-you-get-in-cash-for-clothes.md",
+ "title": "How much do you get in cash for clothes?",
+ "round": 1,
+ "points": [
+  {
+   "point": "Era markers",
+   "query": "vintage clothing tags labels",
+   "anchor": "Era markers (tags, labels, stitching)",
+   "tried": [
+    "vintage clothing tags labels"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Brand label",
+   "query": "vintage clothing brand label",
+   "anchor": "Every label: brand, size, care and country-of-origin tags",
+   "tried": [
+    "vintage clothing brand label"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/65535/53928500921_ff841e0ff4_b.jpg",
+    "https://live.staticflickr.com/8589/16621190155_0e8736785a_b.jpg",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Vintage_Cache_D%27Or_two-piece_outfit_label.jpg/1280px-Vintage_Cache_D%27Or_two-piece_outfit_label.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Vintage_Betty_Barclay_dress_label.jpg/1280px-Vintage_Betty_Barclay_dress_label.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Care tag",
+   "query": "vintage clothing care label",
+   "anchor": "Every label: brand, size, care and country-of-origin tags",
+   "tried": [
+    "vintage clothing care label"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Country-of-origin tag",
+   "query": "vintage clothing country of origin tag",
+   "anchor": "Every label: brand, size, care and country-of-origin tags",
+   "tried": [
+    "vintage clothing country of origin tag"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Tee hem stitching",
+   "query": "vintage t-shirt hem stitching",
+   "anchor": "For tees: the print and the hem stitching",
+   "tried": [
+    "vintage t-shirt hem stitching"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Jeans red tab",
+   "query": "Levi's red tab jeans",
+   "anchor": "For jeans: the red tab, back patch and hem",
+   "tried": [
+    "Levi's red tab jeans"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Levi%27s_501_%27150th_Birhday%27_Red_Tab_%282025-12-28%29.jpg/1280px-Levi%27s_501_%27150th_Birhday%27_Red_Tab_%282025-12-28%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Levi%27s_501_%27big_E%27_Red_Tab_%282025-12-30%29.jpg/1280px-Levi%27s_501_%27big_E%27_Red_Tab_%282025-12-30%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Levi%27s_501_%27small_e%27_Red_Tab_%282025-12-29%29.jpg/1280px-Levi%27s_501_%27small_e%27_Red_Tab_%282025-12-29%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/6/6b/Kurt_Cobain_Levi%27s_501_jeans_back_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Jeans back patch",
+   "query": "Levi's jeans back patch",
+   "anchor": "For jeans: the red tab, back patch and hem",
+   "tried": [
+    "Levi's jeans back patch"
+   ],
+   "seen": [
+    "https://upload.wikimedia.org/wikipedia/commons/6/6b/Kurt_Cobain_Levi%27s_501_jeans_back_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Damage close-up",
+   "query": "vintage clothing damage close up",
+   "anchor": "Any damage, close up",
+   "tried": [
+    "vintage clothing damage close up"
+   ],
+   "seen": [],
+   "dry": 1
+  }
+ ],
+ "complete": false
+}

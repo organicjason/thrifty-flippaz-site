@@ -1,0 +1,89 @@
+{
+ "slug": "how-to-sell-an-inherited-vinyl-record-collection",
+ "guide": "src/content/guides/how-to-sell-an-inherited-vinyl-record-collection.md",
+ "title": "How to sell an inherited vinyl record collection",
+ "round": 1,
+ "points": [
+  {
+   "point": "Label variant",
+   "query": "vinyl record label variant",
+   "anchor": "read the label variant and the deadwax/matrix codes",
+   "tried": [
+    "vinyl record label variant"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Heaven_must_be_missing_an_angel_part_1_by_tavares_US_vinyl_%28variant_3%29.png/1280px-Heaven_must_be_missing_an_angel_part_1_by_tavares_US_vinyl_%28variant_3%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Heaven_must_be_missing_an_angel_part_1_by_tavares_US_vinyl_%28variant_3%29.webp/1280px-Heaven_must_be_missing_an_angel_part_1_by_tavares_US_vinyl_%28variant_3%29.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/1/13/Heaven_must_be_missing_an_angel_part_1_by_tavares_US_vinyl_%28variant_2%29.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/3/32/Heaven_must_be_missing_an_angel_part_1_by_tavares_US_vinyl_%28variant_2%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Deadwax/matrix codes",
+   "query": "vinyl record deadwax matrix codes",
+   "anchor": "read the label variant and the deadwax/matrix codes",
+   "tried": [
+    "vinyl record deadwax matrix codes"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Correct inner sleeves and inserts",
+   "query": "vinyl record inner sleeve insert",
+   "anchor": "correct inner sleeves and inserts count",
+   "tried": [
+    "vinyl record inner sleeve insert"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Cover condition flaws",
+   "query": "vinyl record cover seam split",
+   "anchor": "Scratches, warps, seam splits, and records in the wrong covers",
+   "tried": [
+    "vinyl record cover seam split"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Spines",
+   "query": "vinyl record spines shelf",
+   "anchor": "The quick check starts from photos of the spines",
+   "tried": [
+    "vinyl record spines shelf"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Picture sleeves",
+   "query": "vinyl 45 picture sleeve",
+   "anchor": "45s are mostly commons with picture-sleeve and genre exceptions",
+   "tried": [
+    "vinyl 45 picture sleeve"
+   ],
+   "seen": [
+    "https://upload.wikimedia.org/wikipedia/commons/2/2a/Lucky_star_by_madonna_US_7-inch_vinyl.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/3/3a/Boogie_Nights_by_Heatwave_US_vinyl_single.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/5/59/Dolly_parton_i_will_always_love_you_rca_victor_us_vinyl_a-side.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/a/a9/Rebel_Rebel_by_David_Bowie_UK_vinyl_pressing.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Box set completeness",
+   "query": "vinyl box set booklet",
+   "anchor": "every disc, the booklet, the box itself",
+   "tried": [
+    "vinyl box set booklet"
+   ],
+   "seen": [],
+   "dry": 1
+  }
+ ],
+ "complete": false
+}

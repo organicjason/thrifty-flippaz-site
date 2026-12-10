@@ -1,0 +1,76 @@
+{
+ "slug": "how-to-sell-a-comic-book-collection",
+ "guide": "src/content/guides/how-to-sell-a-comic-book-collection.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "Spine stress and detached covers",
+   "query": "comic book spine stress",
+   "anchor": "spine stress, detached covers, and brittle pages all come from casual handling",
+   "candidates": []
+  },
+  {
+   "point": "Box labels",
+   "query": "comic book long box label",
+   "anchor": "Photograph spines and box labels for the first read",
+   "candidates": []
+  },
+  {
+   "point": "Missing pages and cut coupons",
+   "query": "comic book missing coupon",
+   "anchor": "completeness (no missing pages, no cut coupons, no marker)",
+   "candidates": []
+  },
+  {
+   "point": "Colour touch restoration",
+   "query": "comic book color touch restoration",
+   "anchor": "Restoration \u2014 colour touch, trimmed edges \u2014 must be detected and disclosed",
+   "candidates": []
+  },
+  {
+   "point": "Trimmed edges",
+   "query": "comic book trimmed edge",
+   "anchor": "Restoration \u2014 colour touch, trimmed edges \u2014 must be detected and disclosed",
+   "candidates": []
+  },
+  {
+   "point": "Graded sold prices",
+   "query": "CGC graded comic book label",
+   "anchor": "priced book by book from recent sold prices at the honest grade",
+   "candidates": []
+  },
+  {
+   "point": "Signed book documentation",
+   "query": "certified witnessed comic signature",
+   "anchor": "witnessed/certified signatures carry documentation",
+   "candidates": []
+  },
+  {
+   "point": "Undocumented signature",
+   "query": "comic book signed signature",
+   "anchor": "an undocumented signature is priced as a claim",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Robert_L._Short_signature.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Robert_L._Short_signature.jpg/1280px-Robert_L._Short_signature.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Jay Dobkin",
+     "title": "Robert L. Short signature.jpg",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Signature_of_Bob_Kane.png",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Signature_of_Bob_Kane.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Robert Kane (born Robert Kahn)",
+     "title": "Signature of Bob Kane.png",
+     "code": "1B"
+    }
+   ]
+  }
+ ]
+}

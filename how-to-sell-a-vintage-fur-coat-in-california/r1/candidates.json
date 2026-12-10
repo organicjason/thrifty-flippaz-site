@@ -1,0 +1,127 @@
+{
+ "slug": "how-to-sell-a-vintage-fur-coat-in-california",
+ "guide": "src/content/guides/how-to-sell-a-vintage-fur-coat-in-california.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "Fur label",
+   "query": "vintage fur coat label",
+   "anchor": "a fur label must name the animal (per the FTC's Fur Products Name Guide)",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Annis_Furs,_Detroit_(fur_coat_label).jpeg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/4/4b/Annis_Furs%2C_Detroit_%28fur_coat_label%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Annis Furs",
+     "title": "Annis Furs, Detroit (fur coat label).jpeg",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Calman_Links,_London_(fur_coat_label).jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Calman_Links%2C_London_%28fur_coat_label%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Calman Links",
+     "title": "Calman Links, London (fur coat label).jpg",
+     "code": "1B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Siberian_Fur_Store_Hongkong,_Label.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Siberian_Fur_Store_Hongkong%2C_Label.jpg/1280px-Siberian_Fur_Store_Hongkong%2C_Label.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Libricool (talk) 10:48, 12 October 2010 (UTC)",
+     "title": "Siberian Fur Store Hongkong, Label.jpg",
+     "code": "1C"
+    }
+   ]
+  },
+  {
+   "point": "Furrier or store label",
+   "query": "vintage furrier label coat",
+   "anchor": "A furrier's or store label inside a vintage coat is the best single clue",
+   "candidates": []
+  },
+  {
+   "point": "Leather backing",
+   "query": "real fur leather backing",
+   "anchor": "Layers of thin hairs forming a dense underwool, attached to skin",
+   "candidates": []
+  },
+  {
+   "point": "Woven fabric backing",
+   "query": "faux fur woven fabric backing",
+   "anchor": "If the backing is woven fabric, you're selling a vintage coat, not a fur",
+   "candidates": [
+    {
+     "source": "smithsonian_african_american_history_museum",
+     "page": "https://nmaahc.si.edu/object/nmaahc_2007.3.694ab",
+     "image": "https://ids.si.edu/ids/deliveryService?id=NMAAHC-2007_3_694a_001",
+     "license": "CC0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "creator": "Beene Bazaar, American",
+     "title": "Brown faux leather and fur coat with belt",
+     "code": "2A"
+    },
+    {
+     "source": "smithsonian_african_american_history_museum",
+     "page": "https://nmaahc.si.edu/object/nmaahc_2007.3.694ab",
+     "image": "https://ids.si.edu/ids/deliveryService?id=NMAAHC-2007_3_694b_003",
+     "license": "CC0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "creator": "Beene Bazaar, American",
+     "title": "Brown faux leather and fur coat with belt",
+     "code": "2B"
+    },
+    {
+     "source": "smithsonian_african_american_history_museum",
+     "page": "https://nmaahc.si.edu/object/nmaahc_2007.3.694ab",
+     "image": "https://ids.si.edu/ids/deliveryService?id=NMAAHC-2007_3_694a_003",
+     "license": "CC0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "creator": "Beene Bazaar, American",
+     "title": "Brown faux leather and fur coat with belt",
+     "code": "2C"
+    },
+    {
+     "source": "smithsonian_african_american_history_museum",
+     "page": "https://nmaahc.si.edu/object/nmaahc_2007.3.469",
+     "image": "https://ids.si.edu/ids/deliveryService?id=NMAAHC-2007_3_469_005",
+     "license": "CC0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "creator": "Unidentified",
+     "title": "Blue faux fur cap",
+     "code": "2D"
+    }
+   ]
+  },
+  {
+   "point": "Hair loss patches",
+   "query": "vintage fur coat hair loss",
+   "anchor": "Patches of hair loss",
+   "candidates": []
+  },
+  {
+   "point": "Insect damage",
+   "query": "fur coat insect damage holes",
+   "anchor": "Holes, grazed surfaces, insect casings",
+   "candidates": []
+  },
+  {
+   "point": "Stiff skin",
+   "query": "vintage fur coat stiff skin",
+   "anchor": "Skins stiffen when left unused for long periods",
+   "candidates": []
+  },
+  {
+   "point": "Mould deposits",
+   "query": "fur coat mould white deposits",
+   "anchor": "Web-like white deposits, black spots, musty smell",
+   "candidates": []
+  }
+ ]
+}

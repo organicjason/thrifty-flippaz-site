@@ -1,0 +1,131 @@
+{
+ "slug": "how-to-sell-an-inherited-vinyl-record-collection",
+ "guide": "src/content/guides/how-to-sell-an-inherited-vinyl-record-collection.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "Label variant",
+   "query": "vinyl record label variant",
+   "anchor": "read the label variant and the deadwax/matrix codes",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Heaven_must_be_missing_an_angel_part_1_by_tavares_US_vinyl_(variant_2).png",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/3/32/Heaven_must_be_missing_an_angel_part_1_by_tavares_US_vinyl_%28variant_2%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Capitol Records",
+     "title": "Heaven must be missing an angel part 1 by tavares US vinyl (variant 2).png",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Heaven_must_be_missing_an_angel_part_1_by_tavares_US_vinyl_(variant_2).webp",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/1/13/Heaven_must_be_missing_an_angel_part_1_by_tavares_US_vinyl_%28variant_2%29.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Capitol Records",
+     "title": "Heaven must be missing an angel part 1 by tavares US vinyl (variant 2).webp",
+     "code": "1B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Heaven_must_be_missing_an_angel_part_1_by_tavares_US_vinyl_(variant_3).png",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Heaven_must_be_missing_an_angel_part_1_by_tavares_US_vinyl_%28variant_3%29.png/1280px-Heaven_must_be_missing_an_angel_part_1_by_tavares_US_vinyl_%28variant_3%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Capitol Records",
+     "title": "Heaven must be missing an angel part 1 by tavares US vinyl (variant 3).png",
+     "code": "1C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Heaven_must_be_missing_an_angel_part_1_by_tavares_US_vinyl_(variant_3).webp",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/Heaven_must_be_missing_an_angel_part_1_by_tavares_US_vinyl_%28variant_3%29.webp/1280px-Heaven_must_be_missing_an_angel_part_1_by_tavares_US_vinyl_%28variant_3%29.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Capitol Records",
+     "title": "Heaven must be missing an angel part 1 by tavares US vinyl (variant 3).webp",
+     "code": "1D"
+    }
+   ]
+  },
+  {
+   "point": "Deadwax/matrix codes",
+   "query": "vinyl record deadwax matrix codes",
+   "anchor": "read the label variant and the deadwax/matrix codes",
+   "candidates": []
+  },
+  {
+   "point": "Correct inner sleeves and inserts",
+   "query": "vinyl record inner sleeve insert",
+   "anchor": "correct inner sleeves and inserts count",
+   "candidates": []
+  },
+  {
+   "point": "Cover condition flaws",
+   "query": "vinyl record cover seam split",
+   "anchor": "Scratches, warps, seam splits, and records in the wrong covers",
+   "candidates": []
+  },
+  {
+   "point": "Spines",
+   "query": "vinyl record spines shelf",
+   "anchor": "The quick check starts from photos of the spines",
+   "candidates": []
+  },
+  {
+   "point": "Picture sleeves",
+   "query": "vinyl 45 picture sleeve",
+   "anchor": "45s are mostly commons with picture-sleeve and genre exceptions",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Boogie_Nights_by_Heatwave_US_vinyl_single.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Boogie_Nights_by_Heatwave_US_vinyl_single.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Epic Records",
+     "title": "Boogie Nights by Heatwave US vinyl single.jpg",
+     "code": "2A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Dolly_parton_i_will_always_love_you_rca_victor_us_vinyl_a-side.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/5/59/Dolly_parton_i_will_always_love_you_rca_victor_us_vinyl_a-side.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "RCA Records",
+     "title": "Dolly parton i will always love you rca victor us vinyl a-side.jpg",
+     "code": "2B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Lucky_star_by_madonna_US_7-inch_vinyl.png",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Lucky_star_by_madonna_US_7-inch_vinyl.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Sire Records / Warner Bros. Records",
+     "title": "Lucky star by madonna US 7-inch vinyl.png",
+     "code": "2C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Rebel_Rebel_by_David_Bowie_UK_vinyl_pressing.png",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/a/a9/Rebel_Rebel_by_David_Bowie_UK_vinyl_pressing.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "RCA Victor Records",
+     "title": "Rebel Rebel by David Bowie UK vinyl pressing.png",
+     "code": "2D"
+    }
+   ]
+  },
+  {
+   "point": "Box set completeness",
+   "query": "vinyl box set booklet",
+   "anchor": "every disc, the booklet, the box itself",
+   "candidates": []
+  }
+ ]
+}

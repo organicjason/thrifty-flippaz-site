@@ -1,0 +1,69 @@
+{
+ "slug": "how-to-sell-a-sports-card-collection",
+ "guide": "src/content/guides/how-to-sell-a-sports-card-collection.md",
+ "title": "How to sell a sports card collection",
+ "round": 1,
+ "points": [
+  {
+   "point": "Graded card slab",
+   "query": "PSA graded sports card slab",
+   "anchor": "anything already graded gets a penny sleeve and top loader",
+   "tried": [
+    "PSA graded sports card slab"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Serial number print run",
+   "query": "sports card serial number parallel",
+   "anchor": "Print run (the serial number on the card), player form",
+   "tried": [
+    "sports card serial number parallel"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Sealed wax box",
+   "query": "sealed wax box sports cards",
+   "anchor": "Sealed wax boxes from the era sell as nostalgia",
+   "tried": [
+    "sealed wax box sports cards"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Autograph certification",
+   "query": "autographed sports card certificate authentication",
+   "anchor": "Authenticated autographs (with certification from a recognised authenticator) carry real value",
+   "tried": [
+    "autographed sports card certificate authentication"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Patch card",
+   "query": "jersey patch sports card memorabilia",
+   "anchor": "Jersey/patch cards price on player, print run, and patch quality",
+   "tried": [
+    "jersey patch sports card memorabilia"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Grading company condition checks",
+   "query": "PSA card grading centering corners edges",
+   "anchor": "Centering, corners, edges, surface \u2014 the grading companies' four checks",
+   "tried": [
+    "PSA card grading centering corners edges"
+   ],
+   "seen": [],
+   "dry": 1
+  }
+ ],
+ "complete": false
+}

@@ -1,0 +1,219 @@
+{
+ "slug": "how-to-sell-a-stamp-collection",
+ "guide": "src/content/guides/how-to-sell-a-stamp-collection.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "Perforations",
+   "query": "stamp perforations close up",
+   "anchor": "Full, even teeth on every side",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Basutoland_1961_12%C2%BD_Cent_Surcharged_Stamp_Aeroplane_Over_Lancers_Gap_GB-BA_65a.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/0/00/Basutoland_1961_12%C2%BD_Cent_Surcharged_Stamp_Aeroplane_Over_Lancers_Gap_GB-BA_65a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "De La Rue & Co. Ltd. | Government Printer, Pretoria (O)",
+     "title": "Basutoland 1961 12\u00bd Cent Surcharged Stamp Aeroplane Over Lancers Gap GB-BA 65a.jpg",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Basutoland_1961_3%C2%BD_Cent_Surcharged_Stamp_Maletsunyane_Falls_GB-BA_62a.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/5/5c/Basutoland_1961_3%C2%BD_Cent_Surcharged_Stamp_Maletsunyane_Falls_GB-BA_62a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "De La Rue & Co. Ltd. | Government Printer, Pretoria (O)",
+     "title": "Basutoland 1961 3\u00bd Cent Surcharged Stamp Maletsunyane Falls GB-BA 62a.jpg",
+     "code": "1B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Basutoland_1961_5_Cent_Surcharged_Stamp_Herd_Boy_With_Lesiba_GB-BA_63a.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Basutoland_1961_5_Cent_Surcharged_Stamp_Herd_Boy_With_Lesiba_GB-BA_63a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "De La Rue & Co. Ltd. | Government Printer, Pretoria (O)",
+     "title": "Basutoland 1961 5 Cent Surcharged Stamp Herd Boy With Lesiba GB-BA 63a.jpg",
+     "code": "1C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Stamp_of_Albania_-_1998_-_Colnect_186204_-_Close_up_view_of_the_Epitaph_of_Gllavenica.jpeg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/8/82/Stamp_of_Albania_-_1998_-_Colnect_186204_-_Close_up_view_of_the_Epitaph_of_Gllavenica.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Post of Albania",
+     "title": "Stamp of Albania - 1998 - Colnect 186204 - Close up view of the Epitaph of Gllavenica.jpeg",
+     "code": "1D"
+    }
+   ]
+  },
+  {
+   "point": "Centering",
+   "query": "stamp centering perforations",
+   "anchor": "Design evenly placed inside the perforations",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Stamp_1939_Spain_MiNr0844A_pm_B002.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/d/d1/Stamp_1939_Spain_MiNr0844A_pm_B002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "\"Correos Espa\u00f1a\" (since 1506)",
+     "title": "Stamp 1939 Spain MiNr0844A pm B002.jpg",
+     "code": "2A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Stamp_of_Abkhazia_-_2000_-_Colnect_1004714_-_Cultural_Center_Abaza.jpeg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/7/74/Stamp_of_Abkhazia_-_2000_-_Colnect_1004714_-_Cultural_Center_Abaza.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Post of Abkhazia",
+     "title": "Stamp of Abkhazia - 2000 - Colnect 1004714 - Cultural Center Abaza.jpeg",
+     "code": "2B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Stamp_of_Ajman_-_1969_-_Colnect_492614_-_Uwe_Seeler_1936_Center_forward.jpeg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/3/33/Stamp_of_Ajman_-_1969_-_Colnect_492614_-_Uwe_Seeler_1936_Center_forward.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Post of Ajman",
+     "title": "Stamp of Ajman - 1969 - Colnect 492614 - Uwe Seeler 1936 Center forward.jpeg",
+     "code": "2C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Stamp_of_Albania_-_2002_-_Colnect_373231_-_World_Trade_Center_on_fire.jpeg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/7/76/Stamp_of_Albania_-_2002_-_Colnect_373231_-_World_Trade_Center_on_fire.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Post of Albania",
+     "title": "Stamp of Albania - 2002 - Colnect 373231 - World Trade Center on fire.jpeg",
+     "code": "2D"
+    }
+   ]
+  },
+  {
+   "point": "Gum",
+   "query": "stamp original gum hinge",
+   "anchor": "Original gum, never hinged",
+   "candidates": []
+  },
+  {
+   "point": "Condition faults",
+   "query": "damaged stamp tear thin",
+   "anchor": "No tears, thins, pinholes, scuffs or stains",
+   "candidates": []
+  },
+  {
+   "point": "Covers and postmarks",
+   "query": "postal cover postmark envelope",
+   "anchor": "Early, unusual postmarks, routes or rates",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Bohdan_Stupka._1941-2012_-_First_day_cover_(Postmark_Kyiv-01001).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Bohdan_Stupka._1941-2012_-_First_day_cover_%28Postmark_Kyiv-01001%29.jpg/1280px-Bohdan_Stupka._1941-2012_-_First_day_cover_%28Postmark_Kyiv-01001%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Roysma",
+     "title": "Bohdan Stupka. 1941-2012 - First day cover (Postmark Kyiv-01001).jpg",
+     "code": "3A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Denis_Diderot_Postal_stationery_envelope_Russia_2013_No_246.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/Denis_Diderot_Postal_stationery_envelope_Russia_2013_No_246.jpg/1280px-Denis_Diderot_Postal_stationery_envelope_Russia_2013_No_246.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Russian Post, Publishing and Trade Centre \"Marka\" (\u0418\u0422\u0426 \u00ab\u041c\u0430\u0440\u043a\u0430\u00bb). The design of t",
+     "title": "Denis Diderot Postal stationery envelope Russia 2013 No 246.jpg",
+     "code": "3B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Karel_%C4%8Capek_Postal_stationery_envelope_Russia_2015_No_267.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/Karel_%C4%8Capek_Postal_stationery_envelope_Russia_2015_No_267.jpg/1280px-Karel_%C4%8Capek_Postal_stationery_envelope_Russia_2015_No_267.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Russian Post, Publishing and Trade Centre \"Marka\" (\u0418\u0422\u0426 \u00ab\u041c\u0430\u0440\u043a\u0430\u00bb). The design of t",
+     "title": "Karel \u010capek Postal stationery envelope Russia 2015 No 267.jpg",
+     "code": "3C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Richard_Wagner_Postal_stationery_envelope_Russia_2013_No_244.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Richard_Wagner_Postal_stationery_envelope_Russia_2013_No_244.jpg/1280px-Richard_Wagner_Postal_stationery_envelope_Russia_2013_No_244.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Russian Post, Publishing and Trade Centre \"Marka\" (\u0418\u0422\u0426 \u00ab\u041c\u0430\u0440\u043a\u0430\u00bb). The design of t",
+     "title": "Richard Wagner Postal stationery envelope Russia 2013 No 244.jpg",
+     "code": "3D"
+    }
+   ]
+  },
+  {
+   "point": "Expert certificate",
+   "query": "stamp expert certificate",
+   "anchor": "An expert certificate for the stamp",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Professional_Stamp_Experts_certificate_for_Scott_215,_1888_4%C2%A2_Carmine.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Professional_Stamp_Experts_certificate_for_Scott_215%2C_1888_4%C2%A2_Carmine.jpg/1280px-Professional_Stamp_Experts_certificate_for_Scott_215%2C_1888_4%C2%A2_Carmine.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "Mikepascoe",
+     "title": "Professional Stamp Experts certificate for Scott 215, 1888 4\u00a2 Carmine.jpg",
+     "code": "4A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Stamp_Certificate.JPG",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Stamp_Certificate.JPG/1280px-Stamp_Certificate.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 3.0",
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "creator": "Leonid Dzhepko",
+     "title": "Stamp Certificate.JPG",
+     "code": "4B"
+    },
+    {
+     "source": "wikimedia",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=178138724",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/f/f0/Professional_Stamp_Experts_certificate_for_Scott_215%2C_1888_4%C2%A2_Carmine.jpg",
+     "license": "CC0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en/",
+     "creator": "Mikepascoe",
+     "title": "Professional Stamp Experts certificate for Scott 215, 1888 4\u00a2 Carmine",
+     "code": "4C"
+    },
+    {
+     "source": "wikimedia",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=3683431",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/e/e2/Stamp_Certificate.JPG",
+     "license": "CC BY 3.0",
+     "license_url": "https://creativecommons.org/licenses/by/3.0/",
+     "creator": "Leonid Dzhepko",
+     "title": "Stamp Certificate",
+     "code": "4D"
+    }
+   ]
+  },
+  {
+   "point": "Colour and surface",
+   "query": "stamp toning stains",
+   "anchor": "Toning, tropical stains, soiling, sulfurization",
+   "candidates": []
+  },
+  {
+   "point": "Cancel",
+   "query": "stamp heavy cancel postmark",
+   "anchor": "Heavy cancel obscuring the design",
+   "candidates": []
+  }
+ ]
+}

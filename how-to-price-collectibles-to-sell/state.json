@@ -1,0 +1,86 @@
+{
+ "slug": "how-to-price-collectibles-to-sell",
+ "guide": "src/content/guides/how-to-price-collectibles-to-sell.md",
+ "title": "How to price collectibles to sell",
+ "round": 1,
+ "points": [
+  {
+   "point": "Maker mark",
+   "query": "collectible maker mark backstamp",
+   "anchor": "Search the number or mark, not a description",
+   "tried": [
+    "collectible maker mark backstamp"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Model number",
+   "query": "collectible model number stamp",
+   "anchor": "Exact identity. Maker, model, pattern, edition, size, colour, year",
+   "tried": [
+    "collectible model number stamp"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/7032/6734141033_c507f4d884_b.jpg",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Babylonian_-_Model_of_Chariot_-_Walters_481965.jpg/1280px-Babylonian_-_Model_of_Chariot_-_Walters_481965.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Pattern",
+   "query": "vintage pattern name label",
+   "anchor": "Maker, model, pattern, edition, size, colour, year",
+   "tried": [
+    "vintage pattern name label"
+   ],
+   "seen": [
+    "https://upload.wikimedia.org/wikipedia/commons/d/d8/Carl_Hirschberg_-_NAME_The_Veteran_YEAR_1893_MEDIUM_oil_on_canvas_CONDITION_Relined.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Condition flaws",
+   "query": "collectible chip crack flaw closeup",
+   "anchor": "Chips, fading, missing parts, wear, odour",
+   "tried": [
+    "collectible chip crack flaw closeup"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Box and packaging",
+   "query": "vintage collectible original box packaging",
+   "anchor": "Completeness. Box, lid, instructions, accessories, paperwork",
+   "tried": [
+    "vintage collectible original box packaging"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Labels",
+   "query": "vintage collectible paper label tag",
+   "anchor": "Clear photos of every mark, label and flaw",
+   "tried": [
+    "vintage collectible paper label tag"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/3651/3638011059_517a91eba2.jpg"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Title name and number",
+   "query": "collectible title name number listing",
+   "anchor": "The exact name and number in the title, spelled the way collectors search",
+   "tried": [
+    "collectible title name number listing"
+   ],
+   "seen": [],
+   "dry": 1
+  }
+ ],
+ "complete": false
+}

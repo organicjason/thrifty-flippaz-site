@@ -1,0 +1,98 @@
+{
+ "slug": "how-to-sell-a-vintage-fur-coat-in-california",
+ "guide": "src/content/guides/how-to-sell-a-vintage-fur-coat-in-california.md",
+ "title": "How to sell a vintage fur coat in California",
+ "round": 1,
+ "points": [
+  {
+   "point": "Fur label",
+   "query": "vintage fur coat label",
+   "anchor": "a fur label must name the animal (per the FTC's Fur Products Name Guide)",
+   "tried": [
+    "vintage fur coat label"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8d/Siberian_Fur_Store_Hongkong%2C_Label.jpg/1280px-Siberian_Fur_Store_Hongkong%2C_Label.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/4/4b/Annis_Furs%2C_Detroit_%28fur_coat_label%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/f/f1/Calman_Links%2C_London_%28fur_coat_label%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Furrier or store label",
+   "query": "vintage furrier label coat",
+   "anchor": "A furrier's or store label inside a vintage coat is the best single clue",
+   "tried": [
+    "vintage furrier label coat"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Leather backing",
+   "query": "real fur leather backing",
+   "anchor": "Layers of thin hairs forming a dense underwool, attached to skin",
+   "tried": [
+    "real fur leather backing"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Woven fabric backing",
+   "query": "faux fur woven fabric backing",
+   "anchor": "If the backing is woven fabric, you're selling a vintage coat, not a fur",
+   "tried": [
+    "faux fur woven fabric backing"
+   ],
+   "seen": [
+    "https://ids.si.edu/ids/deliveryService?id=NMAAHC-2007_3_469_005",
+    "https://ids.si.edu/ids/deliveryService?id=NMAAHC-2007_3_694a_001",
+    "https://ids.si.edu/ids/deliveryService?id=NMAAHC-2007_3_694a_003",
+    "https://ids.si.edu/ids/deliveryService?id=NMAAHC-2007_3_694b_003"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Hair loss patches",
+   "query": "vintage fur coat hair loss",
+   "anchor": "Patches of hair loss",
+   "tried": [
+    "vintage fur coat hair loss"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Insect damage",
+   "query": "fur coat insect damage holes",
+   "anchor": "Holes, grazed surfaces, insect casings",
+   "tried": [
+    "fur coat insect damage holes"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Stiff skin",
+   "query": "vintage fur coat stiff skin",
+   "anchor": "Skins stiffen when left unused for long periods",
+   "tried": [
+    "vintage fur coat stiff skin"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Mould deposits",
+   "query": "fur coat mould white deposits",
+   "anchor": "Web-like white deposits, black spots, musty smell",
+   "tried": [
+    "fur coat mould white deposits"
+   ],
+   "seen": [],
+   "dry": 1
+  }
+ ],
+ "complete": false
+}

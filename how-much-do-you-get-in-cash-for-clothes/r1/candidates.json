@@ -1,0 +1,148 @@
+{
+ "slug": "how-much-do-you-get-in-cash-for-clothes",
+ "guide": "src/content/guides/how-much-do-you-get-in-cash-for-clothes.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "Era markers",
+   "query": "vintage clothing tags labels",
+   "anchor": "Era markers (tags, labels, stitching)",
+   "candidates": []
+  },
+  {
+   "point": "Brand label",
+   "query": "vintage clothing brand label",
+   "anchor": "Every label: brand, size, care and country-of-origin tags",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Vintage_Betty_Barclay_dress_label.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Vintage_Betty_Barclay_dress_label.jpg/1280px-Vintage_Betty_Barclay_dress_label.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Smirkybec",
+     "title": "Vintage Betty Barclay dress label.jpg",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Vintage_Cache_D%27Or_two-piece_outfit_label.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Vintage_Cache_D%27Or_two-piece_outfit_label.jpg/1280px-Vintage_Cache_D%27Or_two-piece_outfit_label.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Smirkybec",
+     "title": "Vintage Cache D'Or two-piece outfit label.jpg",
+     "code": "1B"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/39160147@N03/16621190155",
+     "image": "https://live.staticflickr.com/8589/16621190155_0e8736785a_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "JeepersMedia",
+     "title": "Fieldmaster Clothing Brand Label, 2/2015, by Mike Mozart of TheToyChannel and Je",
+     "code": "1C"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/48889115061@N01/53928500921",
+     "image": "https://live.staticflickr.com/65535/53928500921_ff841e0ff4_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Howdy, I'm HMK",
+     "title": "Tiki Wednesday : Cotton Label Mockup : Adam",
+     "code": "1D"
+    }
+   ]
+  },
+  {
+   "point": "Care tag",
+   "query": "vintage clothing care label",
+   "anchor": "Every label: brand, size, care and country-of-origin tags",
+   "candidates": []
+  },
+  {
+   "point": "Country-of-origin tag",
+   "query": "vintage clothing country of origin tag",
+   "anchor": "Every label: brand, size, care and country-of-origin tags",
+   "candidates": []
+  },
+  {
+   "point": "Tee hem stitching",
+   "query": "vintage t-shirt hem stitching",
+   "anchor": "For tees: the print and the hem stitching",
+   "candidates": []
+  },
+  {
+   "point": "Jeans red tab",
+   "query": "Levi's red tab jeans",
+   "anchor": "For jeans: the red tab, back patch and hem",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Kurt_Cobain_Levi%27s_501_jeans_back_view.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Kurt_Cobain_Levi%27s_501_jeans_back_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Tom Coyne",
+     "title": "Kurt Cobain Levi's 501 jeans back view.jpg",
+     "code": "2A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Levi%27s_501_%27150th_Birhday%27_Red_Tab_(2025-12-28).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Levi%27s_501_%27150th_Birhday%27_Red_Tab_%282025-12-28%29.jpg/1280px-Levi%27s_501_%27150th_Birhday%27_Red_Tab_%282025-12-28%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "Olgierd Rudak",
+     "title": "Levi's 501 '150th Birhday' Red Tab (2025-12-28).jpg",
+     "code": "2B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Levi%27s_501_%27big_E%27_Red_Tab_(2025-12-30).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Levi%27s_501_%27big_E%27_Red_Tab_%282025-12-30%29.jpg/1280px-Levi%27s_501_%27big_E%27_Red_Tab_%282025-12-30%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "Olgierd Rudak",
+     "title": "Levi's 501 'big E' Red Tab (2025-12-30).jpg",
+     "code": "2C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Levi%27s_501_%27small_e%27_Red_Tab_(2025-12-29).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Levi%27s_501_%27small_e%27_Red_Tab_%282025-12-29%29.jpg/1280px-Levi%27s_501_%27small_e%27_Red_Tab_%282025-12-29%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "Olgierd Rudak",
+     "title": "Levi's 501 'small e' Red Tab (2025-12-29).jpg",
+     "code": "2D"
+    }
+   ]
+  },
+  {
+   "point": "Jeans back patch",
+   "query": "Levi's jeans back patch",
+   "anchor": "For jeans: the red tab, back patch and hem",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Kurt_Cobain_Levi%27s_501_jeans_back_view.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Kurt_Cobain_Levi%27s_501_jeans_back_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Tom Coyne",
+     "title": "Kurt Cobain Levi's 501 jeans back view.jpg",
+     "code": "3A"
+    }
+   ]
+  },
+  {
+   "point": "Damage close-up",
+   "query": "vintage clothing damage close up",
+   "anchor": "Any damage, close up",
+   "candidates": []
+  }
+ ]
+}

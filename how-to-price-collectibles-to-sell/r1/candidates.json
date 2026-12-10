@@ -1,0 +1,92 @@
+{
+ "slug": "how-to-price-collectibles-to-sell",
+ "guide": "src/content/guides/how-to-price-collectibles-to-sell.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "Maker mark",
+   "query": "collectible maker mark backstamp",
+   "anchor": "Search the number or mark, not a description",
+   "candidates": []
+  },
+  {
+   "point": "Model number",
+   "query": "collectible model number stamp",
+   "anchor": "Exact identity. Maker, model, pattern, edition, size, colour, year",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Babylonian_-_Model_of_Chariot_-_Walters_481965.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Babylonian_-_Model_of_Chariot_-_Walters_481965.jpg/1280px-Babylonian_-_Model_of_Chariot_-_Walters_481965.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Anonymous (Babylon)Unknown author",
+     "title": "Babylonian - Model of Chariot - Walters 481965.jpg",
+     "code": "1A"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/58558794@N07/6734141033",
+     "image": "https://live.staticflickr.com/7032/6734141033_c507f4d884_b.jpg",
+     "license": "CC0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "creator": "Provenance Online Project",
+     "title": "Autograph of Samuel W. Fernberger in red pencil and stamp the S.W. Fernberger Co",
+     "code": "1B"
+    }
+   ]
+  },
+  {
+   "point": "Pattern",
+   "query": "vintage pattern name label",
+   "anchor": "Maker, model, pattern, edition, size, colour, year",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Carl_Hirschberg_-_NAME_The_Veteran_YEAR_1893_MEDIUM_oil_on_canvas_CONDITION_Relined.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/d/d8/Carl_Hirschberg_-_NAME_The_Veteran_YEAR_1893_MEDIUM_oil_on_canvas_CONDITION_Relined.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Carl Hirschberg",
+     "title": "Carl Hirschberg - NAME The Veteran YEAR 1893 MEDIUM oil on canvas CONDITION Relined.jpg",
+     "code": "2A"
+    }
+   ]
+  },
+  {
+   "point": "Condition flaws",
+   "query": "collectible chip crack flaw closeup",
+   "anchor": "Chips, fading, missing parts, wear, odour",
+   "candidates": []
+  },
+  {
+   "point": "Box and packaging",
+   "query": "vintage collectible original box packaging",
+   "anchor": "Completeness. Box, lid, instructions, accessories, paperwork",
+   "candidates": []
+  },
+  {
+   "point": "Labels",
+   "query": "vintage collectible paper label tag",
+   "anchor": "Clear photos of every mark, label and flaw",
+   "candidates": [
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/17557997@N02/3638011059",
+     "image": "https://live.staticflickr.com/3651/3638011059_517a91eba2.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Calsidyrose",
+     "title": "Reyn Spooner Label",
+     "code": "3A"
+    }
+   ]
+  },
+  {
+   "point": "Title name and number",
+   "query": "collectible title name number listing",
+   "anchor": "The exact name and number in the title, spelled the way collectors search",
+   "candidates": []
+  }
+ ]
+}
