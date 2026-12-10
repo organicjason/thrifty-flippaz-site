@@ -70,6 +70,22 @@
           "see": "A charm bracelet with many solid gold charms",
           "means": "Can sell to collectors by the charm."
         }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/is-my-old-gold-jewelry-worth-anything/r1-2A.webp",
+          "alt": "Close-up of a faceted diamond in a prong setting",
+          "caption": "A faceted diamond held in a four-prong setting, close up.",
+          "width": 493,
+          "height": 500,
+          "credit": {
+            "name": "James St. John",
+            "url": "https://www.flickr.com/photos/47445767@N05/17839798109",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "via": "flickr"
+          }
+        }
       ]
     },
     {
