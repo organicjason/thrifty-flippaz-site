@@ -57,9 +57,9 @@ jobs:
         run: |
           git config user.name "tf-hunt-bot"; git config user.email "tf-hunt-bot@users.noreply.github.com"
           if git ls-remote --exit-code --heads origin hunt-data >/dev/null; then
-            git fetch -q --depth=1 origin hunt-data:refs/remotes/origin/hunt-data && git worktree add -q -B hunt-data data origin/hunt-data
+            git fetch -q --depth=1 origin hunt-data:refs/remotes/origin/hunt-data && git worktree add -q -B hunt-data hunt-store origin/hunt-data
           else
-            git worktree add -q --orphan -b hunt-data data && echo "Hunt videos data. See .github/workflows/hunt-reels.yml" > data/README.md
+            git worktree add -q --orphan -b hunt-data hunt-store && echo "Hunt videos data. See .github/workflows/hunt-reels.yml" > hunt-store/README.md
           fi
       - name: Prepare (sheets + manifest)
         if: inputs.stage == 'prepare'
@@ -70,9 +70,9 @@ jobs:
           python3 scripts/hunt_reels/prepare.py --local work/clean --slug "$SLUG" --out work
           python3 scripts/video_tools/analyze.py --src work/clean --out work/analysis.json
           python3 -c "import json;m=json.load(open('work/manifest.json'));m['folder']='$FOLDER';json.dump(m,open('work/manifest.json','w'),indent=1)"
-          mkdir -p "data/hunts/$SLUG" && rm -rf "data/hunts/$SLUG/sheets"
-          cp -r work/sheets work/manifest.json work/analysis.json "data/hunts/$SLUG/"
-          cd data && git add -A && git commit -qm "hunt $SLUG: sheets + manifest" && git push -q origin hunt-data
+          mkdir -p "hunt-store/hunts/$SLUG" && rm -rf "hunt-store/hunts/$SLUG/sheets"
+          cp -r work/sheets work/manifest.json work/analysis.json "hunt-store/hunts/$SLUG/"
+          cd hunt-store && git add -A && git commit -qm "hunt $SLUG: sheets + manifest" && git push -q origin hunt-data
           {
             echo "### Hunt $SLUG prepared"
             python3 -c "import json;m=json.load(open('hunts/$SLUG/manifest.json'));[print(f\"- {f['name']}: {f['kind']}\" + (f\", {f['seconds']}s\" if f.get('seconds') else '')) for f in m['files']]"
@@ -81,7 +81,7 @@ jobs:
       - name: Render
         if: inputs.stage == 'render'
         run: |
-          P="data/hunts/$SLUG"
+          P="hunt-store/hunts/$SLUG"
           [ -f "$P/plan.json" ] || { echo "::error::no plan yet: $P/plan.json"; exit 1; }
           if python3 -c "import json,sys;sys.exit(0 if json.load(open('$P/manifest.json')).get('drive_files') else 1)"; then
             python3 scripts/hunt_reels/fetch.py --manifest "$P/manifest.json" --out raw
@@ -97,7 +97,7 @@ jobs:
         if: inputs.stage == 'render'
         run: |
           set -o pipefail
-          python3 scripts/video_tools/qa.py out/*.mp4 --plan "data/hunts/$SLUG/plan.json" --json qa.json | tee -a "$GITHUB_STEP_SUMMARY"
+          python3 scripts/video_tools/qa.py out/*.mp4 --plan "hunt-store/hunts/$SLUG/plan.json" --json qa.json | tee -a "$GITHUB_STEP_SUMMARY"
       - name: List
         if: inputs.stage == 'render'
         run: |
@@ -114,6 +114,6 @@ jobs:
           gh release delete "hunt-$SLUG" -y --cleanup-tag 2>/dev/null || true
           gh release create "hunt-$SLUG" out/*.mp4 --title "Hunt $SLUG" --notes "Silent hunt videos (add music in Instagram). Page: https://$BR.tf-media.pages.dev" --target "${GITHUB_SHA}"
           URLS="$(grep -o 'https://[a-z0-9.-]*pages.dev' deploy.log | sort -u | paste -sd, -)"
-          echo "{\"page\": \"https://$BR.tf-media.pages.dev\", \"deploy_urls\": \"$URLS\", \"release\": \"hunt-$SLUG\", \"sha\": \"$GITHUB_SHA\"}" > "data/hunts/$SLUG/published.json"
-          cd data && git add -A && git commit -qm "hunt $SLUG: published" && git push -q origin hunt-data
+          echo "{\"page\": \"https://$BR.tf-media.pages.dev\", \"deploy_urls\": \"$URLS\", \"release\": \"hunt-$SLUG\", \"sha\": \"$GITHUB_SHA\"}" > "hunt-store/hunts/$SLUG/published.json"
+          cd hunt-store && git add -A && git commit -qm "hunt $SLUG: published" && git push -q origin hunt-data
           echo "### Hunt $SLUG rendered: https://$BR.tf-media.pages.dev" >> "$GITHUB_STEP_SUMMARY"
