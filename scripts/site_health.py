@@ -22,6 +22,27 @@ UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chr
 SITE_HOSTS = {"thriftyflippaz.com", "www.thriftyflippaz.com"}
 
 
+def parse_srcset(value):
+    """Candidate URLs in a srcset, split the way browsers do (HTML spec): a URL runs to the
+    next whitespace, so commas inside a data: URL stay part of it; descriptors run to a comma."""
+    urls, i, n = [], 0, len(value)
+    while i < n:
+        while i < n and (value[i].isspace() or value[i] == ","):
+            i += 1
+        start = i
+        while i < n and not value[i].isspace():
+            i += 1
+        url = value[start:i]
+        if url.endswith(","):
+            url = url.rstrip(",")
+        else:
+            while i < n and value[i] != ",":
+                i += 1
+        if url:
+            urls.append(url)
+    return urls
+
+
 class Page(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -46,7 +67,7 @@ class Page(HTMLParser):
             if src:
                 self.images.append(src)
             # Responsive images: every srcset candidate ("url 2x, url 800w") is a reference too.
-            srcset = [c.strip().split()[0] for c in (a.get("srcset") or "").split(",") if c.strip()]
+            srcset = parse_srcset(a.get("srcset") or "")
             self.images += srcset
             if tag == "img" and not src and not srcset:
                 self.empty_imgs += 1
