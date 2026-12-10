@@ -1,0 +1,12 @@
+{
+  "figures": [
+    {"code": "1A", "verdict": "correct",
+     "caption": "Two US pressings of the same Tavares single on Capitol, 4270. This label prints the matrix as S45-94018A with the LP credit at the left.",
+     "alt": "Capitol 45 label, Tavares Heaven Must Be Missing an Angel, matrix S45-94018A",
+     "anchor": "read the label variant and the deadwax/matrix codes"},
+    {"code": "1C", "verdict": "correct",
+     "caption": "Same record, different label layout: the matrix reads S94018A and the credits sit in different places. Match details like these against the discography.",
+     "alt": "Capitol 45 label, Tavares Heaven Must Be Missing an Angel, matrix S94018A",
+     "anchor": "read the label variant and the deadwax/matrix codes"}
+  ]
+}

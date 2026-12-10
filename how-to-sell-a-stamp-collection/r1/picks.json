@@ -1,0 +1,25 @@
+{
+  "figures": [
+    {
+      "code": "1A",
+      "verdict": "correct",
+      "caption": "Full perforations: every tooth is there on all four sides, none short or pulled.",
+      "alt": "1961 Basutoland 12½ cent stamp with complete perforations on all sides",
+      "anchor": "These are what a buyer checks once a stamp looks interesting"
+    },
+    {
+      "code": "3A",
+      "verdict": "correct",
+      "caption": "A cover: the whole envelope, with the stamp and its postmark still on it.",
+      "alt": "Ukrainian first-day cover envelope with stamp and postmark",
+      "anchor": "A cover is a whole envelope or card that went through the mail."
+    },
+    {
+      "code": "4A",
+      "verdict": "correct",
+      "caption": "An expert certificate from Professional Stamp Experts: the stamp's photo, its catalogue number, and the committee's opinion on genuineness and condition.",
+      "alt": "Professional Stamp Experts certificate for an 1888 4-cent carmine US stamp",
+      "anchor": "An expert certificate is an opinion on whether a stamp is genuine"
+    }
+  ]
+}

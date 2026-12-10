@@ -1,0 +1,18 @@
+{
+  "figures": [
+    {
+      "code": "1A",
+      "verdict": "correct",
+      "caption": "A furrier's label: Annis Furs, Detroit.",
+      "alt": "Woven Annis Furs Detroit label inside a fur coat",
+      "anchor": "A furrier's or store label inside a vintage coat is the best single clue to the animal."
+    },
+    {
+      "code": "1B",
+      "verdict": "correct",
+      "caption": "A store label: Calman Links, London, with royal warrant crests.",
+      "alt": "Calman Links London fur coat label with two royal warrant crests",
+      "anchor": "A furrier's or store label inside a vintage coat is the best single clue to the animal."
+    }
+  ]
+}
