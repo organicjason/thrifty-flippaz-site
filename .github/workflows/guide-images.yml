@@ -18,6 +18,8 @@ on:
       slug:
         description: only this guide (optional)
         required: false
+env:
+  DEEPSEEK_DAILY_BUDGET_USD: ${{ vars.DEEPSEEK_DAILY_BUDGET_USD || '1.50' }}
 permissions:
   contents: write
   pull-requests: write
@@ -70,4 +72,3 @@ jobs:
           python3 scripts/guide_images/auto_pick.py --data gi ${ONE:+--slug "$ONE"} || true
           cd gi && git add -A && (git commit -qm "review sheets $(date -u +%F)" && git push -q origin guide-images-data || echo "nothing new")
           { echo "### Search round"; sed 's/^/- /' ../find.log; } >> "$GITHUB_STEP_SUMMARY"
-
