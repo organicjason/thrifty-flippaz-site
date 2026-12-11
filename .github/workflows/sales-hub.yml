@@ -68,6 +68,14 @@ jobs:
             echo 'Gmail alert intake not configured; continuing with checked-in authorized inputs.'
           fi
 
+      - name: Record build permission-aware preview
+        if: github.event_name != 'pull_request'
+        continue-on-error: true
+        uses: ./.github/actions/ops-pulse
+        with:
+          token: ${{ secrets.CLOUDFLARE }}
+          github-token: ${{ github.token }}
+          stage: Build permission-aware preview
       - name: Build permission-aware preview
         env:
           FETCH_REQUESTED: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.fetch_permitted_sources) }}
@@ -96,6 +104,14 @@ jobs:
       - name: Install browser check dependency
         run: npm install --no-save playwright-core
 
+      - name: Record start preview and test mobile route builder
+        if: github.event_name != 'pull_request'
+        continue-on-error: true
+        uses: ./.github/actions/ops-pulse
+        with:
+          token: ${{ secrets.CLOUDFLARE }}
+          github-token: ${{ github.token }}
+          stage: Start preview and test mobile route builder
       - name: Start preview and test mobile route builder
         run: |
           npx astro preview --host 127.0.0.1 > /tmp/sales-hub-preview.log 2>&1 &
@@ -173,3 +189,12 @@ jobs:
           else
             gh issue create --title 'Regional sales-hub coverage alert' --body-file /tmp/sales-alert.md
           fi
+      - name: Record outcome
+        if: always() && github.event_name != 'pull_request'
+        continue-on-error: true
+        uses: ./.github/actions/ops-pulse
+        with:
+          token: ${{ secrets.CLOUDFLARE }}
+          github-token: ${{ github.token }}
+          stage: run
+          status: ${{ job.status }}

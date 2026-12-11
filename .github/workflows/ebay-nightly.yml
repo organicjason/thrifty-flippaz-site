@@ -16,11 +16,27 @@ jobs:
       - name: Refresh item ids from the site
         run: |
           { cat data/ebay/item-ids.txt; grep -ho 'ebay.com/itm/[0-9]*' src/content/products/*.md | cut -d/ -f3; } | sort -u > /tmp/ids && mv /tmp/ids data/ebay/item-ids.txt
+      - name: Record pull live listings from ebay
+        if: github.event_name != 'pull_request'
+        continue-on-error: true
+        uses: ./.github/actions/ops-pulse
+        with:
+          token: ${{ secrets.CLOUDFLARE }}
+          github-token: ${{ github.token }}
+          stage: Pull live listings from eBay
       - name: Pull live listings from eBay
         env:
           EBAY_CLIENT_ID: ${{ secrets.EBAYCLIENTID }}
           EBAY_CLIENT_SECRET: ${{ secrets.CLIENTSECRET }}
         run: python3 scripts/ebay_pull.py
+      - name: Record score completeness
+        if: github.event_name != 'pull_request'
+        continue-on-error: true
+        uses: ./.github/actions/ops-pulse
+        with:
+          token: ${{ secrets.CLOUDFLARE }}
+          github-token: ${{ github.token }}
+          stage: Score completeness
       - name: Score completeness
         run: python3 scripts/listing_audit.py
       - name: eBay out of stock -> hold on the site (main, then sync-from-main publishes; never marks sold)
@@ -52,3 +68,12 @@ jobs:
           if git fetch origin ebay-data; then git checkout -B ebay-data FETCH_HEAD; else git checkout --orphan ebay-data && git rm -rfq .; fi
           mkdir -p data/ebay && cp /tmp/rewrites.json data/ebay/ 2>/dev/null || true; cp /tmp/items.json /tmp/missing.json /tmp/audit.csv /tmp/audit.md /tmp/item-ids.txt data/ebay/
           git add data/ebay && (git diff --cached --quiet || git commit -qm "eBay audit $(date -u +%F)") && git push origin ebay-data
+      - name: Record outcome
+        if: always() && github.event_name != 'pull_request'
+        continue-on-error: true
+        uses: ./.github/actions/ops-pulse
+        with:
+          token: ${{ secrets.CLOUDFLARE }}
+          github-token: ${{ github.token }}
+          stage: run
+          status: ${{ job.status }}

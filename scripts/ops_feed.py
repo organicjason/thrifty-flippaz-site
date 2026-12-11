@@ -54,7 +54,8 @@ def safe_url(s):
         return urllib.parse.urlunsplit((u.scheme,u.netloc,u.path,"",""))[:350]
 def pulse(stage, status):
     run = os.environ["GITHUB_RUN_ID"]; slug = os.getenv("SLUG","")
-    event = dict(job="guide-improve",stage=stage,status=status,run=run,slug=slug,time=stamp())
+    job = os.getenv("OPS_JOB", "guide-improve")
+    event = dict(job=job,stage=stage,status=status,run=run,slug=slug,time=stamp())
     if slug and re.fullmatch(r"[a-z0-9-]+",slug):
         packet = Path("/tmp",slug+".research.json")
         if packet.exists() and stage in ("research","revision"):
