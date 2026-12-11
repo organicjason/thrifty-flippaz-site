@@ -13,9 +13,10 @@ test("retry survives a restarted controller and dispatches only the failed run",
   const api = async (path, method = "GET") => {
     calls.push([path, method]);
     if (path.includes("/runs?")) return { workflow_runs: [run] };
+    if (path.includes("/jobs")) return {jobs:[{name:"build-guide",conclusion:"failure"}]};
     return { state: "active" };
   };
-  assert.deepEqual(await reconcile("guide-improve.yml", { api, now }), { action: "retry", runId: 71 });
+  assert.deepEqual(await reconcile("guide-improve.yml", { api, now, env:{GUIDE_AUTOMATION_ENABLED:"true",GUIDE_PAID_RETRIES_AUTHORIZED:"true"} }), { action: "retry", runId: 71 });
   assert.deepEqual(calls.at(-1), ["/actions/runs/71/rerun-failed-jobs", "POST"]);
 });
 
@@ -25,4 +26,33 @@ test("a newer success, active run, recent retry or explicit cancellation suppres
     { run_attempt: 3 }, { conclusion: "cancelled" }
   ]) assert.equal(recoveryDecision([run, { ...run, run_number: 3, ...newer }], now).action, "wait");
   assert.equal(recoveryDecision([{ ...run, event: "workflow_dispatch" }], now).action, "wait");
+});
+
+import {resume} from "./workbench_recover.mjs";
+test("automatic continuation handles absent, partial, stale and overlapping runs", async ()=>{
+ const calls=[];
+ let runs=[], artifacts=[];
+ const api=async (p,m,b)=>{
+   if(m==="POST") return calls.push([p,b]);
+   if(p.includes("runs?"))return {workflow_runs:runs};
+   if(p.endsWith("artifacts"))return {artifacts};
+   if(p.includes("jobs"))return {jobs:[{name:"build-guide",conclusion:"failure",steps:[{name:"collect",conclusion:"failure"}]}]};
+   return {state:"active"};
+ };
+ const env={GUIDE_AUTOMATION_ENABLED:"true"};
+ const check=(w="guide-verify-live.yml")=>resume(w,{api,env,now});
+ assert.equal((await check()).action,"verify");
+ assert.equal(calls[0][1].ref,"production/cloudflare");
+ runs=[{...run,event:"workflow_dispatch",status:"queued",created_at:new Date(now).toISOString()}];
+ assert.equal((await check()).action,"wait");
+ runs=[{...run,event:"workflow_dispatch",conclusion:"success"}];
+ assert.equal((await check()).action,"repair");
+ artifacts=[{id:4,name:"guide-live-verification-71",size_in_bytes:500}];
+ assert.equal((await check()).action,"inspect");
+ runs=[run];
+ assert.equal((await check("guide-improve.yml")).reason,"collect");
+ assert.equal(calls.length,1);
+ env.GUIDE_PAID_RETRIES_AUTHORIZED="true";
+ assert.equal((await check("guide-improve.yml")).action,"retry");
+ assert.equal(calls.length,2);
 });
