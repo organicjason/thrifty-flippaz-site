@@ -4,11 +4,11 @@ import tempfile
 import subprocess
 import unittest
 from contextlib import chdir
-from unittest.mock import Mock
+from unittest.mock import Mock, patch
 import guide_openai as worker
 
 ENV = dict(GUIDE_AUTOMATION_ENABLED='true', GUIDE_OPENAI_PAID_AUTHORIZED='true',
-           OPENAI_API_KEY='fake-test-key', GUIDE_OPENAI_MODEL='fixture', SLUG='denim', GITHUB_RUN_ID='124')
+           OPENAI_API_KEY='fake-test-key', GUIDE_OPENAI_MODEL='gpt-4.1-mini', DAILY_BUDGET_USD='2.50', SLUG='denim', GITHUB_RUN_ID='124')
 
 
 def response(chunk, stop=False):
@@ -18,6 +18,35 @@ def response(chunk, stop=False):
 
 
 class GuideWorker(unittest.TestCase):
+    def test_rate_limit_and_daily_budget(self):
+        with tempfile.TemporaryDirectory() as folder, chdir(folder):
+            subprocess.run(['git','init','-q'],check=True)
+            subprocess.run(['git','init','--bare','-q','remote.git'],check=True)
+            subprocess.run(['git','remote','add','origin','remote.git'],check=True)
+            payload = dict(model='gpt-4.1-mini',max_output_tokens=8192)
+            success = dict(usage=dict(input_tokens=500,output_tokens=100))
+            send = Mock(side_effect=[worker.RateLimited(),worker.RateLimited(),success])
+            with patch.object(worker.time,'sleep') as sleep:
+                worker.budgeted_send(send,ENV,'fixture',payload)
+                self.assertEqual([c.args[0] for c in sleep.call_args_list],[20,40])
+            send.reset_mock()
+            with self.assertRaises(worker.BudgetPaused):
+                worker.budgeted_send(send,dict(ENV,DAILY_BUDGET_USD='0.40'),'fixture',payload)
+            send.assert_not_called()
+            exhausted = Mock(side_effect=worker.RateLimited())
+            with patch.object(worker.time,'sleep'), self.assertRaises(worker.RateLimited):
+                worker.budgeted_send(exhausted,ENV,'fixture',payload)
+            self.assertEqual(exhausted.call_count,3)
+            from guide_worker_ledger import reserve, retryable_stage
+            self.assertIsNone(reserve('stage','context','input',1))
+            retryable_stage('stage')
+            self.assertIsNone(reserve('stage','context','input',1))
+            with self.assertRaises(ValueError):
+                reserve('stage','context','input',1)
+            spend = json.loads(subprocess.check_output(['git','--git-dir=remote.git','show',
+                              'guide-worker-state:metrics.json']))['openai_daily']
+            self.assertEqual(sum(spend.values()),3600)
+
     def test_probe_never_generates(self):
         send = Mock(return_value={'data':[{'id':'model'}]})
         worker.main('probe', {'OPENAI_API_KEY':'fixture'},send=send)
