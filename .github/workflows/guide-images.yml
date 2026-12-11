@@ -26,6 +26,7 @@ permissions:
 concurrency:
   group: automatic-guide-pipeline-writer
   cancel-in-progress: false
+  queue: max
 jobs:
   run:
     runs-on: ubuntu-latest
