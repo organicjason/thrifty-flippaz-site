@@ -33,10 +33,12 @@ def file(path, ref):
     except urllib.error.HTTPError as exc:
         if exc.code == 404: return None
         raise
-def kv(key, data, metadata=None):
+def namespace_url():
     info = file("data/ig/worker.json","ig-data")
     if not info or not re.fullmatch(r"[0-9a-f]{32}",info.get("kv","")): raise ValueError("Social KV unavailable")
-    url = "https://api.cloudflare.com/client/v4/accounts/"+os.environ["CF_ACCOUNT_ID"]+"/storage/kv/namespaces/"+info["kv"]
+    return "https://api.cloudflare.com/client/v4/accounts/"+os.environ["CF_ACCOUNT_ID"]+"/storage/kv/namespaces/"+info["kv"]
+def kv(key, data, metadata=None):
+    url = namespace_url()
     if metadata is None:
         url += "/values/"+urllib.parse.quote(key,safe="")
         body = data
@@ -244,3 +246,13 @@ if __name__=="__main__":
         data=snapshot()
         Path("ops-snapshot.json").write_text(json.dumps(data))
         kv("tfops:snapshot",data)
+        # Periodic compaction only touches heartbeat keys, never publisher or accounting keys.
+        base=namespace_url()
+        headers={"Authorization":"Bearer "+os.environ["OPS_CF_TOKEN"].strip(),"Content-Type":"application/json"}
+        req=urllib.request.Request(base+"/keys?prefix=tfops%3Aevent%3A&limit=1000",headers=headers)
+        with urllib.request.urlopen(req,timeout=12) as response:
+            keys=sorted(k["name"] for k in json.load(response)["result"] if k["name"].startswith("tfops:event:"))
+        if len(keys)>25:
+            req=urllib.request.Request(base+"/bulk",data=json.dumps(keys[25:]).encode(),headers=headers,method="DELETE")
+            with urllib.request.urlopen(req,timeout=12) as response:
+                if not json.load(response).get("success"): raise RuntimeError("Event compaction failed")

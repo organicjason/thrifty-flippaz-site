@@ -8,7 +8,7 @@ const line=(e,t)=>e.append(elem("p",t));
 const badge=v=>v==null?na:v?"ON":"OFF";
 function budget(name,b,current){
   const e=clear(name);line(e,current?money(b?.combined)+" / $1.50 today":"No current UTC-day ledger");
-  const bar=elem("progress");bar.max=1.5;if(current&&b?.combined!=null)bar.value=b.combined;e.append(bar);
+  const bar=elem("progress");bar.max=1.5;if(current&&b?.combined!=null){bar.value=b.combined;e.append(bar)}
   row(e,"Reserved",current?money(b?.held):na);row(e,"Reconciled",current?money(b?.actual):na);
   row(e,"Days at daily cap",b?.balance!=null?Math.floor(b.balance/1.5):null);
 }
