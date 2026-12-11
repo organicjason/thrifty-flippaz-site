@@ -86,7 +86,7 @@ def budgeted_send(send, env, key, payload):
     # Full context is a conservative bound covering both text and screenshot input.
     if payload['model'] not in ('gpt-4.1-mini', 'gpt-4.1-mini-2025-04-14'):
         raise BudgetPaused('Model needs a verified price and context bound')
-    cap = int(min(Decimal('2.50'), Decimal(env.get('DAILY_BUDGET_USD') or '0')) * 10_000_000)
+    cap = int(min(Decimal('1.50'), Decimal(env.get('DAILY_BUDGET_USD') or '0')) * 10_000_000)
     hold = 1_047_576 * 4 + payload['max_output_tokens'] * 16
     for attempt in range(3):
         day = dt.datetime.now(dt.timezone.utc).date().isoformat()

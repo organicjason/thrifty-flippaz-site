@@ -8,7 +8,7 @@ from unittest.mock import Mock, patch
 import guide_openai as worker
 
 ENV = dict(GUIDE_AUTOMATION_ENABLED='true', GUIDE_OPENAI_PAID_AUTHORIZED='true',
-           OPENAI_API_KEY='fake-test-key', GUIDE_OPENAI_MODEL='gpt-4.1-mini', DAILY_BUDGET_USD='2.50', SLUG='denim', GITHUB_RUN_ID='124')
+           OPENAI_API_KEY='fake-test-key', GUIDE_OPENAI_MODEL='gpt-4.1-mini', DAILY_BUDGET_USD='1.50', SLUG='denim', GITHUB_RUN_ID='124')
 
 
 def response(chunk, stop=False):

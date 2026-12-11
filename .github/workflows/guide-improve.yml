@@ -11,6 +11,10 @@ on:
     - cron: '17 11 * * *'
   workflow_dispatch:
     inputs:
+      pilot:
+        description: Run one authorized OpenAI pilot with scheduled generation disabled
+        type: boolean
+        default: false
       slug:
         description: Optional exact guide slug for a diagnostic run
         required: false
@@ -43,7 +47,9 @@ jobs:
 
   build-guide:
     if: >-
-      github.event_name != 'push' && vars.GUIDE_AUTOMATION_ENABLED == 'true' &&
+      github.ref == 'refs/heads/production/cloudflare' && github.event_name != 'push' &&
+      (vars.GUIDE_AUTOMATION_ENABLED == 'true' ||
+       (github.event_name == 'workflow_dispatch' && inputs.pilot && vars.GUIDE_OPENAI_PAID_AUTHORIZED == 'true')) &&
       (vars.GUIDE_OPENAI_PAID_AUTHORIZED == 'true' || vars.GUIDE_DEEPSEEK_PAID_AUTHORIZED == 'true')
     runs-on: ubuntu-latest
     timeout-minutes: 90
@@ -51,9 +57,9 @@ jobs:
       slug: ${{ steps.target.outputs.slug }}
       head: ${{ steps.saved.outputs.head }}
     env:
-      GUIDE_AUTOMATION_ENABLED: ${{ vars.GUIDE_AUTOMATION_ENABLED }}
+      GUIDE_AUTOMATION_ENABLED: 'true'
       GUIDE_OPENAI_PAID_AUTHORIZED: ${{ vars.GUIDE_OPENAI_PAID_AUTHORIZED }}
-      DAILY_BUDGET_USD: '2.50'
+      DAILY_BUDGET_USD: '1.50'
       MAX_DAILY_RUNS: ${{ vars.MAX_DAILY_RUNS }}
       GUIDE_OPENAI_MODEL: ${{ vars.GUIDE_OPENAI_MODEL }}
     steps:
