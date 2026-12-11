@@ -75,6 +75,33 @@ async function main() {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();
 
+async function inspectGuideDelivery(run, api, env) {
+  const decision = (action, reason, evidence = {}) => ({action, reason, runId: run.id, ...evidence});
+  const {jobs} = await api("/actions/runs/" + run.id + "/jobs?per_page=100");
+  const outcome = name => jobs.find(job => job.name === name)?.conclusion;
+  if (outcome("build-guide") === "skipped" && env.GUIDE_AUTOMATION_ENABLED !== "true")
+    return decision("wait", "generation disabled; writer skipped");
+  if (["build-guide", "open-candidate", "promote-candidate"].some(name => outcome(name) !== "success"))
+    return decision("repair", "guide writer or candidate handoff incomplete");
+
+  const {artifacts} = await api("/actions/runs/" + run.id + "/artifacts?per_page=100");
+  const heads = artifacts.filter(a => !a.expired && a.size_in_bytes > 0 &&
+    a.name.startsWith("guide-head-") && a.name.endsWith("-" + run.id));
+  const match = heads.length === 1 && /^guide-head-([a-f0-9]{40})-[0-9]+$/.exec(heads[0].name);
+  if (!match) return decision("repair", "missing or ambiguous candidate head receipt");
+  const sha = match[1];
+  const pulls = await api("/commits/" + sha + "/pulls?per_page=100");
+  const candidates = pulls.filter(pr => pr.merged_at && pr.merge_commit_sha &&
+    pr.base.ref === "production/cloudflare" && pr.base.repo?.full_name === env.GITHUB_REPOSITORY &&
+    pr.head.repo?.full_name === env.GITHUB_REPOSITORY && pr.head.sha === sha &&
+    /^deepseek\/guide-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(pr.head.ref) && pr.head.ref.endsWith("-" + run.id));
+  if (candidates.length !== 1) return decision("repair", "no unique merged guide PR for saved head", {sha});
+  const pr = candidates[0];
+  return decision("inspect", "verify live revision and next Search Console cycle", {
+    sha, prNumber: pr.number, mergeSha: pr.merge_commit_sha, artifactId: heads[0].id
+  });
+}
+
 export async function resume(workflow, {api, env = {}, now = Date.now()}) {
   const verify = "guide-verify-live.yml";
   const path = "/actions/workflows/" + encodeURIComponent(workflow);
@@ -119,6 +146,8 @@ export async function resume(workflow, {api, env = {}, now = Date.now()}) {
   const maxAge = workflow==="hunt-watch.yml" ? 3 : 26;
   if (workflow !== "sales-hub.yml" && now-Date.parse(latest.created_at)>maxAge*HOUR && !(workflow==="guide-improve.yml" && latest.conclusion==="failure"))
     return {action:"repair",runId:latest.id,reason:"overdue scheduled delivery"};
+  if (latest.conclusion === "success" && workflow === "guide-improve.yml")
+    return inspectGuideDelivery(latest, api, env);
   if (latest.conclusion==="success")
     return {action:"inspect",runId:latest.id,reason:"verify destination before closing"};
   const decision = recoveryDecision(scheduled,now);

@@ -111,3 +111,41 @@ test("Sales Hub checks the last Pacific slot across quiet days, DST and missed d
   assert.equal((await check("2026-07-11T02:00Z", "2026-07-11T01:37Z")).action, "inspect");
   assert.equal((await check("2026-07-11T14:00Z", "2026-07-11T01:37Z")).due, "2026-07-11T12:07:00.000Z");
 });
+
+test("green guide only advances on an exact merged destination; repeated inspection never dispatches", async () => {
+  const repo = "org/site", sha = "d".repeat(40);
+  const completed = {...run, conclusion:"success"};
+  const env = {GITHUB_REPOSITORY:repo};
+  const jobs = [{name:"build-guide", conclusion:"skipped"}];
+  const artifacts = [], pulls = [], writes = [];
+  const api = async (path, method = "GET") => {
+    if (method !== "GET") writes.push(path);
+    if (path.includes("/runs?")) return {workflow_runs:[completed]};
+    if (path.includes("/jobs?")) return {jobs};
+    if (path.includes("/artifacts?")) return {artifacts};
+    if (path.includes("/pulls?")) return pulls;
+    return {state:"active"};
+  };
+  const inspect = () => resume("guide-improve.yml", {api, env, now});
+  assert.equal((await inspect()).action, "wait");
+  env.GUIDE_AUTOMATION_ENABLED = "true";
+  assert.equal((await inspect()).action, "repair");
+  jobs[0].conclusion = "success";
+  jobs.push({name:"open-candidate",conclusion:"success"}, {name:"promote-candidate",conclusion:"success"});
+  assert.equal((await inspect()).action, "repair");
+  artifacts.push({id:3,name:"guide-head-"+sha+"-71",size_in_bytes:41});
+  const pr = {number:9,merged_at:"2026-12-11T14:00Z",merge_commit_sha:"e".repeat(40),
+    base:{ref:"production/cloudflare",repo:{full_name:repo}},
+    head:{ref:"deepseek/guide-denim-71",sha,repo:{full_name:"other/fork"}}};
+  pulls.push(pr);
+  assert.equal((await inspect()).action, "repair");
+  pr.head.repo.full_name = repo;
+  pr.merged_at = null;
+  assert.equal((await inspect()).action, "repair");
+  pr.merged_at = "2026-12-11T14:00Z";
+  const result = await inspect();
+  assert.equal(result.prNumber, 9);
+  assert.equal(result.action, "inspect");
+  assert.deepEqual(await inspect(), result);
+  assert.deepEqual(writes, []);
+});
