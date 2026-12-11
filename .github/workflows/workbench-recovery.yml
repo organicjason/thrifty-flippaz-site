@@ -1,0 +1,31 @@
+name: Workbench recovery
+
+on:
+  schedule:
+    - cron: '37 * * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: workbench-recovery
+  cancel-in-progress: false
+
+jobs:
+  resume:
+    if: ${{ vars.GUIDE_AUTOMATION_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: production/cloudflare
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Resume failed scheduled guide runs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/workbench_recover.mjs guide-improve.yml

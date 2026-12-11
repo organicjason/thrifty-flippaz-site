@@ -28,6 +28,8 @@ jobs:
           git fetch --no-tags --depth=1 origin "$GUIDE_BASE_SHA"
           npm run guide:completion:test
           npm run guide:completion -- --base "$GUIDE_BASE_SHA"
+      - name: Workbench recovery checks
+        run: node --test scripts/workbench_recover.test.mjs
       - name: Design guard (one stylesheet, palette colors only)
         run: node scripts/style_guard.mjs
       - name: Load eBay audit for crosslisting
