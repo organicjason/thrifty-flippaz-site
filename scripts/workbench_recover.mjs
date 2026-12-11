@@ -75,7 +75,7 @@ async function main() {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();
 
-async function inspectGuideDelivery(run, api, env) {
+export async function inspectGuideDelivery(run, api, env) {
   const decision = (action, reason, evidence = {}) => ({action, reason, runId: run.id, ...evidence});
   const {jobs} = await api("/actions/runs/" + run.id + "/jobs?per_page=100");
   const outcome = name => jobs.find(job => job.name === name)?.conclusion;
@@ -98,7 +98,8 @@ async function inspectGuideDelivery(run, api, env) {
   if (candidates.length !== 1) return decision("repair", "no unique merged guide PR for saved head", {sha});
   const pr = candidates[0];
   return decision("inspect", "verify live revision and next Search Console cycle", {
-    sha, prNumber: pr.number, mergeSha: pr.merge_commit_sha, artifactId: heads[0].id
+    sha, prNumber: pr.number, mergeSha: pr.merge_commit_sha, artifactId: heads[0].id,
+    branch: pr.head.ref, mergedAt: pr.merged_at
   });
 }
 
