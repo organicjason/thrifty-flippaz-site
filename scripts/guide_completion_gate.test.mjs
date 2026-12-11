@@ -11,17 +11,43 @@ const guide = {
   sources: [{ title: "A" }, { title: "B" }, { title: "C" }]
 };
 
+const organicResult = (rank) => ({
+  rank,
+  title: `Result ${rank}`,
+  url: `https://example.com/${rank}`,
+  observedDate: "2026-12-11",
+  searchIntentMatch: "Exact",
+  firstScreenAnswer: "Direct answer",
+  requiredSections: ["Label", "Stitching"],
+  decisionMethod: "Comparison table",
+  evidence: ["Dated specimen"],
+  visualInstruction: ["Readable detail photo"],
+  failureModes: ["Reissue"],
+  freshness: "Reviewed 2026",
+  usability: "Mobile-scannable",
+  commercialPressure: "One end CTA",
+  strengths: ["Clear examples"],
+  requirements: ["Show visible evidence"],
+  weaknesses: ["No worked example"]
+});
+
 const record = {
   schemaVersion: 1,
   guideSlug: "example-guide",
   status: "review_ready",
   exactQuery: "how to identify example",
   searchIntent: "Identify an item",
+  searcherQuestion: "How do I identify this example?",
+  readerCan: "Reach the narrowest supported result and know what to photograph next.",
   productionUrl: "https://thriftyflippaz.com/guides/example-guide/",
   productionRevision: "abc123",
-  searchConsoleBaseline: { startDate: "2026-12-01", endDate: "2026-12-07", clicks: 1, impressions: 10, averagePosition: 12.4 },
-  topOrganicResults: [1, 2, 3].map((rank) => ({ rank, url: `https://example.com/${rank}`, observedDate: "2026-12-11", strengths: ["Clear example"], requirements: ["Show the evidence"] })),
-  competitorRequirements: [{ id: "R1", requirement: "Show evidence", status: "met", evidence: "Label section" }],
+  searchConsoleBaseline: { startDate: "2026-12-01", endDate: "2026-12-07", searchType: "Web", clicks: 1, impressions: 10, ctr: 10, averagePosition: 12.4 },
+  topOrganicResults: [1, 2, 3].map(organicResult),
+  competitorRequirements: [{ id: "R1", requirement: "Show evidence", sourceRanks: [1, 2], acceptance: "Readable example beside the explanation", status: "met", evidence: "Label section" }],
+  sectionRequirements: [
+    { title: "Label", requiredPhotos: 1, comparisonRequired: false, acceptance: "Label is readable at 390 px" },
+    { title: "Stitching", requiredPhotos: 1, comparisonRequired: false, acceptance: "Stitching is readable at 390 px" }
+  ],
   measurableAdvantage: "Two original comparison photos per identification point.",
   copyReview: { reviewer: "independent-review", reviewedAt: "2026-12-11", result: "pass" },
   screenshots: { mobile390: "https://github.com/example/mobile.png", desktop1280: "https://github.com/example/desktop.png" }
