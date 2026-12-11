@@ -1,11 +1,11 @@
 name: Guide ID photos (nightly)
 # Every guide should be rich with identification photos (Jay, 2026-12-02). Loop:
-#  1. apply: reviewed picks (picks.json) go into the guides as licensed photos with credit lines
+#  1. automatically score licensed candidates and apply only confident picks with credit lines
 #     -> branch guide-photos/<date> off production/cloudflare (the nightly agent opens/merges the PR).
 #  2. find: next guides (never searched first, then unfinished ones) get one more search round on
 #     Wikimedia Commons + Openverse, commercial-reuse licenses only (CC0, public domain, CC BY, CC BY-SA)
 #     -> review sheets on branch guide-images-data, <slug>/r<N>/sheet.jpg + candidates.json.
-#  Review (nightly Claude agent, AGENTS.md §6): look at each sheet, write r<N>/picks.json.
+#  Ambiguous candidates stay blocked and the next run searches another query variation.
 #  A point is complete after 2 searches in a row find nothing new; a guide when all its points are.
 on:
   schedule:
@@ -35,7 +35,7 @@ jobs:
       - uses: actions/checkout@v4
       - name: Setup
         run: |
-          pip install -q pillow
+          pip install -q pillow torch transformers
           git config user.name "tf-guide-photos"; git config user.email "tf-guide-photos@users.noreply.github.com"
           if git ls-remote --exit-code --heads origin guide-images-data >/dev/null; then
             git fetch -q --depth=1 origin guide-images-data:refs/remotes/origin/guide-images-data
@@ -45,7 +45,11 @@ jobs:
             echo "Guide ID photo review sheets. See .github/workflows/guide-images.yml" > gi/README.md
           fi
           git fetch -q --depth=1 origin production/cloudflare:refs/remotes/origin/production/cloudflare
-      - name: Apply reviewed picks -> guide-photos branch
+      - name: Score existing candidates automatically
+        run: |
+          python3 scripts/guide_images/auto_pick.py --data gi ${ONE:+--slug "$ONE"} || true
+          cd gi && git add -A && (git commit -qm "automatic photo selections $(date -u +%F)" && git push -q origin guide-images-data || echo "no new selections")
+      - name: Apply automatic picks -> guide-photos branch
         run: |
           ls gi/*/r*/picks.json >/dev/null 2>&1 || { echo "no picks yet"; exit 0; }
           BR="guide-photos/$(date -u +%Y-%m-%d)-${GITHUB_RUN_ID}"
@@ -55,7 +59,7 @@ jobs:
           if [ "$N" -gt 0 ]; then
             cd site && git add -A src/content/guides src/content/guide-data public/assets/guide-photos && git commit -qm "Guides: $N identification photos (licensed, credited)" && git push -q origin "$BR" && cd ..
             gh pr create --base production/cloudflare --head "$BR" --title "Guides: $N identification photos" \
-              --body "Licensed identification photos (CC0 / public domain / CC BY / CC BY-SA), each with a credit line, from reviewed sheets on guide-images-data. Check 390px + 1280px, then merge (AGENTS.md §2)." \
+              --body "Automatically selected licensed identification photos (CC0 / public domain / CC BY / CC BY-SA), each with a credit line. Ambiguous candidates remain blocked. The automatic guide gate must verify section counts, comparison tags, licenses, and 390/1280 screenshots before merge." \
               || echo "::notice::branch $BR pushed; the nightly agent opens the PR"
             echo "### $N photos -> branch $BR" >> "$GITHUB_STEP_SUMMARY"
           fi
@@ -63,5 +67,7 @@ jobs:
       - name: Find the next round of candidates
         run: |
           python3 scripts/guide_images/find.py --out gi --count "$COUNT" ${ONE:+--slug "$ONE"} | tee find.log
+          python3 scripts/guide_images/auto_pick.py --data gi ${ONE:+--slug "$ONE"} || true
           cd gi && git add -A && (git commit -qm "review sheets $(date -u +%F)" && git push -q origin guide-images-data || echo "nothing new")
           { echo "### Search round"; sed 's/^/- /' ../find.log; } >> "$GITHUB_STEP_SUMMARY"
+
