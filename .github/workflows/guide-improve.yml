@@ -6,7 +6,7 @@ name: Automatic guide pipeline
 on:
   push:
     branches: [production/cloudflare]
-    paths: ['scripts/guide_openai.py', '.github/workflows/guide-improve.yml']
+    paths: ['scripts/guide_openai.py', 'scripts/guide_readiness*.mjs', '.github/workflows/guide-improve.yml']
   schedule:
     - cron: '17 11 * * *'
   workflow_dispatch:
@@ -49,6 +49,42 @@ jobs:
         env:
           OPENAI_API_KEY: ${{ secrets.CHATGBTAPI }}
         run: python3 scripts/guide_openai.py probe
+
+  research-readiness:
+    if: github.event_name == 'push' || github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: production/cloudflare
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test readiness outcomes offline
+        run: node --test scripts/guide_readiness.test.mjs
+      - name: Select the next unclaimed guide and check its research inputs
+        env:
+          GSC_CLIENT_ID: ${{ secrets.GSC_CLIENT_ID }}
+          GSC_CLIENT_SECRET: ${{ secrets.GSC_CLIENT_SECRET }}
+          GSC_REFRESH_TOKEN: ${{ secrets.GSC_REFRESH_TOKEN }}
+          GSC_SITE_URL: ${{ vars.GSC_SITE_URL }}
+          HAS_SERPER: ${{ secrets.SERPER_API_KEY != '' }}
+          HAS_CSE: ${{ secrets.GOOGLE_CSE_API_KEY != '' && secrets.GOOGLE_CSE_CX != '' }}
+          GUIDE_AUTOMATION_ENABLED: ${{ vars.GUIDE_AUTOMATION_ENABLED }}
+          GUIDE_OPENAI_PAID_AUTHORIZED: ${{ vars.GUIDE_OPENAI_PAID_AUTHORIZED }}
+          GUIDE_DEEPSEEK_PAID_AUTHORIZED: ${{ vars.GUIDE_DEEPSEEK_PAID_AUTHORIZED }}
+        run: |
+          ACTIVE="$(python3 scripts/guide_claims.py)"
+          node scripts/guide_readiness.mjs "$ACTIVE" "$RUNNER_TEMP/guide-readiness.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: guide-readiness-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/guide-readiness.json
+          if-no-files-found: error
 
   build-guide:
     if: >-

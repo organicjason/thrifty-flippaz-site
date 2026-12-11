@@ -1,0 +1,51 @@
+import fs from "node:fs";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
+import { pathToFileURL } from "node:url";
+import { selectGuide } from "./guide_select.mjs";
+import { collectGsc } from "./guide_research.mjs";
+
+export async function inspectInputs(record, env, fetchFn = fetch) {
+  const missing = ["GSC_CLIENT_ID", "GSC_CLIENT_SECRET", "GSC_REFRESH_TOKEN"]
+    .filter(name => !env[name]?.trim());
+  const search = env.HAS_SERPER === "true" ? "Serper" : env.HAS_CSE === "true" ? "Google CSE" : null;
+  const result = {
+    slug: record?.guideSlug ?? null,
+    page: record?.productionUrl ?? null,
+    scheduledGenerationEnabled: env.GUIDE_AUTOMATION_ENABLED === "true",
+    openaiAuthorized: env.GUIDE_OPENAI_PAID_AUTHORIZED === "true",
+    deepseekAuthorized: env.GUIDE_DEEPSEEK_PAID_AUTHORIZED === "true",
+    configuredSearchProvider: search,
+    searchRequestMade: false, missingGscSecrets: missing,
+    baseline: null, gscStatus: "no eligible guide"
+  };
+  if (!record) return result;
+  if (missing.length) return { ...result, gscStatus: "missing configuration" };
+  try {
+    const baseline = await collectGsc(record, env, fetchFn);
+    if (!baseline.exactQuery || baseline.keys?.[1] !== record.productionUrl ||
+        ![baseline.clicks, baseline.impressions, baseline.ctr, baseline.averagePosition].every(Number.isFinite)) {
+      return { ...result, gscStatus: "incomplete page/query row" };
+    }
+    result.baseline = baseline;
+    result.gscStatus = "exact page and query returned";
+  } catch (error) {
+    // Diagnostics are published as artifacts. Never serialize arbitrary provider errors.
+    const status = /^Research provider returned HTTP (\d{3})$/.exec(error.message);
+    result.gscStatus = status ? `provider HTTP ${status[1]}`
+      : error.message === "Search Console returned no query for the production page"
+        ? "no matching page/query row" : "request failed";
+  }
+  return result;
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const root = process.cwd();
+  const selected = selectGuide(root, { skip: (process.argv[2] || "").split(",").filter(Boolean) });
+  const record = selected && JSON.parse(fs.readFileSync(path.join(root, "data", "guide-quality", selected.slug + ".json"), "utf8"));
+  const report = await inspectInputs(record, process.env);
+  const revision = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
+  const receipt = { revision, runId: process.env.GITHUB_RUN_ID, attempt: process.env.GITHUB_RUN_ATTEMPT, ...report };
+  fs.writeFileSync(process.argv[3], JSON.stringify(receipt, null, 2) + "\n");
+  console.log(JSON.stringify(receipt));
+}
