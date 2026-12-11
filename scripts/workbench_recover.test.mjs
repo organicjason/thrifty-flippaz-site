@@ -57,15 +57,44 @@ test("automatic continuation handles absent, partial, stale and overlapping runs
  assert.equal(calls.length,2);
 });
 
-test("retries the guide PR handoff without authorizing a new model run", async () => {
-  const calls = [];
+
+test("handoff waits for the saved head, then resumes without repeating the writer", async () => {
+  const repo = "org/project", sha = "c".repeat(40);
+  const saved = {...run, head_branch:"main", repository:{full_name:repo}};
+  const jobs = [{name:"build-guide",conclusion:"success"}, {name:"open-candidate",conclusion:"failure"}];
+  const artifacts = [{name:"guide-head-"+sha+"-71", size_in_bytes:108}];
+  const pulls = [], posts = [];
   const api = async (path, method = "GET") => {
-    calls.push([path, method]);
-    if (path.includes("/runs?")) return { workflow_runs: [run] };
-    if (path.includes("/jobs")) return { jobs: [{ name: "open-candidate", conclusion: "failure" }] };
-    return { state: "active" };
+    if (method==="POST") return posts.push(path);
+    if (path.includes("/runs?")) return {workflow_runs:[{event:"push",id:72},saved]};
+    if (path.includes("/jobs")) return {jobs};
+    if (path.includes("/artifacts")) return {artifacts};
+    if (path.includes("/commits/")) return pulls;
+    return {state:"active"};
   };
-  const env = { GUIDE_AUTOMATION_ENABLED: "true" };
-  assert.deepEqual(await resume("guide-improve.yml", { api, env, now }), { action: "retry", runId: 71 });
-  assert.equal(calls.at(-1)[1], "POST");
+  const env = {GUIDE_AUTOMATION_ENABLED:"true",GITHUB_REPOSITORY:repo};
+  const check = () => resume("guide-improve.yml", {api,env,now});
+  assert.equal((await check()).sha,sha);
+  const head={repo:{full_name:repo},ref:"deepseek/guide-denim-71",sha:"b".repeat(40)};
+  pulls.push({state:"open",base:{ref:"production/cloudflare"},head});
+  assert.equal((await check()).action,"repair");
+  head.sha=sha;
+  artifacts[0].expired=true;
+  assert.equal((await check()).action,"repair");
+  artifacts[0].expired=false;
+  saved.run_attempt=4;
+  saved.updated_at="2026-12-11T01:00:00Z";
+  assert.equal((await check()).action,"repair");
+  saved.run_attempt=1;
+  assert.deepEqual(posts,[]);
+  assert.equal((await check()).action,"retry");
+  saved.status="in_progress";
+  saved.run_started_at = new Date(now).toISOString();
+  assert.equal((await check()).action,"wait");
+  assert.deepEqual(posts,["/actions/runs/71/rerun-failed-jobs"]);
+});
+
+test("offline OpenAI path", async () => {
+  const {execFileSync} = await import("node:child_process");
+  execFileSync("python3", ["scripts/guide_openai_test.py"], {stdio:"inherit"});
 });
