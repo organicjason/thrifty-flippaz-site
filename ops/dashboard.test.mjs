@@ -26,3 +26,19 @@ test("requires an unexpired signed Access assertion for the configured applicati
  for(const patch of [{exp:0},{aud:["another"]},{iss:"https://other.cloudflareaccess.com"}])
    assert.equal(await admitted(await token({...claims,...patch}),env,keys),false);
 });
+
+test("anonymous guide telemetry records view and match but never counts a CTA as an inquiry",async()=>{
+ const {onRequest}=await import("../functions/api/guide-event.js");
+ const records=[];
+ const env={GUIDE_EVENTS:{writeDataPoint:r=>records.push(r)}};
+ const origin="https://thriftyflippaz.com";
+ const send=async(type,originHeader=origin)=>{
+   const body=new URLSearchParams({slug:"denim",type,matched:"no"}).toString();
+   return onRequest({env,request:new Request(origin+"/api/guide-event",{method:"POST",headers:{Origin:originHeader,Referer:origin+"/guides/denim/","Content-Type":"application/x-www-form-urlencoded","Content-Length":String(body.length)},body})});
+ };
+ assert.equal((await send("view")).status,204);
+ assert.equal((await send("seller_cta")).status,204);
+ assert.equal((await send("inquiry")).status,400);
+ assert.equal((await send("view","https://unrelated.example")).status,403);
+ assert.deepEqual(records.map(r=>r.blobs),[["denim","view","no"],["denim","seller_cta","no"]]);
+});

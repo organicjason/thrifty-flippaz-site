@@ -13,3 +13,7 @@ The UTC-day budget limit is $1.50 per provider. DeepSeek reconciles at the repos
 The conversion table reads exact query/page windows. Per-view shop matches, product clicks, confirmed seller inquiries, duplicate prevention and dollar savings require attributable observations. Unknown values are shown explicitly. A seller CTA click cannot establish that the message was sent. Delivery and performance windows are separate; the 14–21 day performance indicator is advisory. It does not change guide selection.
 
 The operations collector performs no model, Google Search, Meta publishing or paid provider call. Worker traffic, KV volume and GitHub runner minutes consume the account's existing quotas. The dashboard leaves the Actions workflow's core jobs independent of optional heartbeat failures.
+
+## Optional conversion observations
+
+For measured guide views, shop matches, product clicks and seller CTA clicks, bind GUIDE_EVENTS to the tf_guide_events Analytics Engine dataset, enable OPS_ANALYTICS_ENABLED in Actions and grant the snapshot credential Analytics read access. Without that binding the endpoint discards the observation. There are no user IDs, message contents, IPs or cookies in data points. Browser observations are best effort and can be sampled. Confirm plan headroom before enabling. Completed inquiries require a separate intake receipt; changing counts of clicks cannot supply one.

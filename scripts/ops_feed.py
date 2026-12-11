@@ -62,6 +62,12 @@ def pulse(stage, status):
         bench=Path("data/guide-quality",slug+".json")
         if bench.exists() and stage in ("research","revision"):
             event["gaps"]=[str(r.get("requirement") or r.get("id",""))[:160] for r in json.loads(bench.read_text()).get("competitorRequirements",[])[:6]]
+    if stage=="build" and status=="failure":
+        diagnostic=Path(os.getenv("RUNNER_TEMP", "/tmp"),"guide-fetch-status.json")
+        if diagnostic.exists():
+            report=json.loads(diagnostic.read_text())
+            if report.get("slug")==slug:
+                event.update(query=report["query"],competitors=[{"url":safe_url(r["url"]),"opened":r["opened"]} for r in report["competitors"][:3]])
     evidence=Path("/tmp/guide-openai-"+stage+".json")
     if evidence.exists():
         calls=json.loads(evidence.read_text()).get("calls",[])
@@ -154,6 +160,19 @@ def snapshot():
         if slug and metrics: guides[slug]={"slug":slug,"metrics":metrics}
     add(readiness.get("slug"),readiness.get("baseline"))
     for o in live.get("outcomes",[]): add(o.get("slug"),o.get("metrics"))
+    if os.getenv("OPS_ANALYTICS_ENABLED")=="true":
+        query="""SELECT blob1 AS slug, sumIf(_sample_interval,blob2='view') AS views,
+          sumIf(_sample_interval,blob2='view' AND blob3='yes') AS matches,
+          sumIf(_sample_interval,blob2='product') AS products, sumIf(_sample_interval,blob2='seller_cta') AS seller
+          FROM tf_guide_events WHERE timestamp >= NOW() - INTERVAL '28' DAY GROUP BY blob1 ORDER BY views DESC LIMIT 150 FORMAT JSON"""
+        def conversions():
+            addr="https://api.cloudflare.com/client/v4/accounts/"+os.environ["CF_ACCOUNT_ID"]+"/analytics_engine/sql"
+            req=urllib.request.Request(addr,data=query.encode(),headers={"Authorization":"Bearer "+os.environ["OPS_CF_TOKEN"].strip()})
+            with urllib.request.urlopen(req,timeout=10) as r: return json.load(r)["data"]
+        for item in sample("Guide attribution",conversions) or []:
+            slug=item["slug"]; views=int(item["views"])
+            guides.setdefault(slug,{"slug":slug}).update(views=views,shopMatchRate=(str(round(100*int(item["matches"])/views,1))+"%") if views else None,
+                productClicks=int(item["products"]),sellerClicks=int(item["seller"]))
     pending=readiness.get("missingGscSecrets",[])[:3]
     if readiness and not readiness.get("configuredSearchProvider"): pending=pending+["Organic search provider"]
     if isinstance(rewrites,dict):

@@ -35,9 +35,9 @@ function render({snapshot:s,events=[],social},now=Date.now()){
  for(const x of s.sourceErrors??[])line(e,x);
  e=clear("times");for(const [name,period,offset] of [["Recovery",60,37],["Hunt watcher",120,23],["Guide",1440,677]]){
  const minute=Math.floor(now/60000),next=minute+((offset-minute%period+period)%period||period);row(e,name,pt(next*60000)+" PT · "+(next-minute)+"m")}
- e=clear("funnel");if(s.guides?.length){const tbl=elem("table");const h=elem("tr");for(const k of ["Guide / query","Impressions","Clicks","Match rate","Product clicks","Seller inquiries"])h.append(elem("th",k));tbl.append(h);
- for(const g of s.guides){const tr=elem("tr");for(const v of [g.slug+" · "+g.metrics.exactQuery+" · "+g.metrics.startDate+" – "+g.metrics.endDate,g.metrics.impressions,g.metrics.clicks,g.shopMatchRate,g.productClicks,g.inquiries])tr.append(elem("td",val(v)));tbl.append(tr)}e.append(tbl)}else line(e,"No exact page/query metrics received.");
- line(e,"View-level inventory matches, product clicks and completed seller inquiries require attribution receipts.");
+ e=clear("funnel");if(s.guides?.length){const tbl=elem("table");const h=elem("tr");for(const k of ["Guide / query","Impressions","Clicks","Views · 28d","Match rate","Product clicks","Seller CTA","Inquiries"])h.append(elem("th",k));tbl.append(h);
+ for(const g of s.guides){const tr=elem("tr");for(const v of [g.slug+(g.metrics?" · "+g.metrics.exactQuery+" · "+g.metrics.startDate+" – "+g.metrics.endDate:""),g.metrics?.impressions,g.metrics?.clicks,g.views,g.shopMatchRate,g.productClicks,g.sellerClicks,g.inquiries])tr.append(elem("td",val(v)));tbl.append(tr)}e.append(tbl)}else line(e,"No exact page/query metrics received.");
+ line(e,"Shop matches and CTA clicks use 28-day browser observations. Completed inquiries need a seller intake receipt.");
  e=clear("channels");row(e,"In-stock eBay records",channel.active);row(e,"Availability holds",channel.held);
  row(e,"IG feed posts today",social?.instagram==null?na:social.instagram+" / ~20");
  row(e,"FB feed posts today",social?.facebook==null?na:social.facebook+" / ~20");

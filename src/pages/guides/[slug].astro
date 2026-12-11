@@ -103,7 +103,7 @@ const heroAccent = tRest.length ? tRest.join(': ') : guide.data.title.split(' ')
       <span class="tf-byline__text"><strong>Thrifty Flippaz</strong><span>Vintage and antique buyers, Santa Cruz, CA · {readMin} min read</span></span>
     </div>
   </PageHero>
-  <div class="wrap-narrow">
+  <div class="wrap-narrow" data-guide-slug={guide.data.slug} data-shop-match={shopItems.length > 0 ? "yes" : "no"}>
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
 
     <div class="snippet-box">
@@ -165,4 +165,5 @@ const heroAccent = tRest.length ? tRest.join(': ') : guide.data.title.split(' ')
       </div>
     </section>
   )}
+  <script is:inline type="module" src="/guide-events.js"></script>
 </BaseLayout>
