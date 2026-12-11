@@ -70,7 +70,7 @@ jobs:
 
       - name: Build permission-aware preview
         env:
-          FETCH_REQUESTED: ${{ github.event_name == 'workflow_dispatch' && inputs.fetch_permitted_sources || 'false' }}
+          FETCH_REQUESTED: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.fetch_permitted_sources) }}
         run: |
           fetch=''
           if [ "$FETCH_REQUESTED" = 'true' ]; then fetch='--fetch'; fi

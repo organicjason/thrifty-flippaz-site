@@ -22,6 +22,27 @@ export function recoveryDecision(runs, now = Date.now()) {
   return { action: "retry", runId: run.id };
 }
 
+// The Sales Hub schedules use America/Los_Angeles, including daylight saving time.
+const pacificClock = new Intl.DateTimeFormat("en-US", {
+  timeZone: "America/Los_Angeles", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23"
+});
+const salesSlots = new Set(["Mon 05:17", "Thu 05:17", "Fri 18:37", "Sat 05:07"]);
+
+function latestSalesSlot(now) {
+  // A slot falls within the previous four days. Only the three configured minute
+  // values can match, since Pacific hours differ from UTC by whole hours.
+  const hour = Math.floor(now / HOUR) * HOUR;
+  for (let ago = 0; ago <= 96; ago++) {
+    for (const minute of [37, 17, 7]) {
+      const time = hour - ago * HOUR + minute * 60_000;
+      if (time > now) continue;
+      const parts = Object.fromEntries(pacificClock.formatToParts(time).map(p => [p.type, p.value]));
+      if (salesSlots.has(parts.weekday + " " + parts.hour + ":" + parts.minute)) return time;
+    }
+  }
+  throw new Error("Missing Sales Hub schedule slot");
+}
+
 export const reconcile = resume;
 
 async function main() {
@@ -86,9 +107,17 @@ export async function resume(workflow, {api, env = {}, now = Date.now()}) {
     await api(path+"/dispatches","POST",{ref:"production/cloudflare"});
     return {action:"verify",due:new Date(due).toISOString()};
   }
+  if (workflow === "sales-hub.yml") {
+    const due = latestSalesSlot(now);
+    if (!latest || Date.parse(latest.created_at) < due) {
+      if (now - due < HOUR) return {action: "wait", reason: "schedule grace"};
+      return {action: "repair", runId: latest?.id, due: new Date(due).toISOString(),
+        reason: "missing Sales Hub scheduled delivery"};
+    }
+  }
   if (!latest) return {action:"repair",reason:"no schedule receipt"};
   const maxAge = workflow==="hunt-watch.yml" ? 3 : 26;
-  if (now-Date.parse(latest.created_at)>maxAge*HOUR && !(workflow==="guide-improve.yml" && latest.conclusion==="failure"))
+  if (workflow !== "sales-hub.yml" && now-Date.parse(latest.created_at)>maxAge*HOUR && !(workflow==="guide-improve.yml" && latest.conclusion==="failure"))
     return {action:"repair",runId:latest.id,reason:"overdue scheduled delivery"};
   if (latest.conclusion==="success")
     return {action:"inspect",runId:latest.id,reason:"verify destination before closing"};

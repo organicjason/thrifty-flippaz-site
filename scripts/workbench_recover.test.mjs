@@ -98,3 +98,16 @@ test("offline OpenAI path", async () => {
   const {execFileSync} = await import("node:child_process");
   execFileSync("python3", ["scripts/guide_openai_test.py"], {stdio:"inherit"});
 });
+
+test("Sales Hub checks the last Pacific slot across quiet days, DST and missed delivery", async () => {
+  async function check(clock, receipt) {
+    const run = {id: 22, created_at: receipt, event: "schedule", status: "completed", conclusion: "success"};
+    const api = async path => path.includes("/runs?") ? {workflow_runs: [run]} : {state: "active"};
+    return resume("sales-hub.yml", {api, now: Date.parse(clock)});
+  }
+  assert.equal((await check("2026-12-09T18:00Z", "2026-12-07T13:17Z")).action, "inspect");
+  assert.equal((await check("2026-12-10T13:35Z", "2026-12-07T13:17Z")).action, "wait");
+  assert.equal((await check("2026-12-10T15:00Z", "2026-12-07T13:17Z")).due, "2026-12-10T13:17:00.000Z");
+  assert.equal((await check("2026-07-11T02:00Z", "2026-07-11T01:37Z")).action, "inspect");
+  assert.equal((await check("2026-07-11T14:00Z", "2026-07-11T01:37Z")).due, "2026-07-11T12:07:00.000Z");
+});
