@@ -62,6 +62,7 @@ jobs:
           git config user.name "tf-deepseek"
           git config user.email "tf-deepseek@users.noreply.github.com"
           git checkout -B "deepseek/issue-$N"
+          set -o pipefail
           python3 scripts/budgeted_aider.py --yes-always --no-pretty --no-stream \
                 --no-check-update --no-show-model-warnings --no-gitignore \
                 --read CLAUDE.md --read AGENTS.md --read docs/AUTOMATIONS.md \

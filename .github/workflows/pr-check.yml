@@ -47,6 +47,16 @@ jobs:
           git fetch --no-tags --depth=1 origin "$GUIDE_BASE_SHA"
           npm run guide:completion:test
           npm run guide:completion -- --base "$GUIDE_BASE_SHA"
+      - name: Shared DeepSeek budget and real Aider transport smoke test
+        if: github.event_name == 'pull_request'
+        run: |
+          python3 scripts/deepseek_budget_test.py
+          if git diff --name-only "${{ github.event.pull_request.base.sha }}" HEAD | grep -Eq 'deepseek|budgeted_aider|guide-improve.yml|guide-images.yml|ebay-nightly.yml'; then
+            python3 -m venv "$RUNNER_TEMP/aider-smoke"
+            source "$RUNNER_TEMP/aider-smoke/bin/activate"
+            pip install -q aider-chat
+            python scripts/budgeted_aider_smoke.py
+          fi
       - name: Workbench recovery checks
         run: node --test scripts/workbench_recover.test.mjs
       - name: Design guard (one stylesheet, palette colors only)

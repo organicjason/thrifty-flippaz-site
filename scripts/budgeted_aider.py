@@ -46,7 +46,8 @@ def main(args):
         env.pop('DEEPSEEK_API_KEY')
         env.update(OPENAI_API_KEY=local_key, OPENAI_API_BASE=f'http://127.0.0.1:{server.server_port}/v1')
         try:
-            result = subprocess.run(['aider', '--model', 'openai/' + model, *args], env=env)
+            result = subprocess.run(['aider', '--model', 'openai/' + model, '--openai-api-base',
+                                     env['OPENAI_API_BASE'], *args], env=env)
         finally:
             server.shutdown()
             thread.join()
