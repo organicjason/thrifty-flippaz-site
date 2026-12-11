@@ -10,11 +10,12 @@ Draft records preserve real evidence without pretending unfinished work is ready
 
 ## Improvement flow
 
-1. Record the exact page-query Search Console baseline: date range, search type, clicks, impressions, CTR, and average position.
-2. Open the current organic results at ranks 1–3. Record the direct answer, sections, decision method, evidence, visual instruction, failure modes, freshness, usability, commercial pressure, strengths, requirements, and weaknesses.
-3. Translate those observations into measurable `competitorRequirements` and one `sectionRequirements` entry for every guide check. Each section declares one or two required photos, whether a side-by-side comparison is required, and what must remain readable at 390 px.
-4. Run `npm run guide:improve -- --slug <slug> --out task.md --require-revision-ready`. Exit code 2 means research is incomplete and no model job should run.
-5. When the packet reports `Phase: revision`, the manual **Improve one guide** workflow may run. It allows DeepSeek to edit only that guide's data JSON, rejects scope drift, validates the guide, and opens a draft PR.
-6. Independent review records the met requirements, copy review, 390 px and 1280 px screenshots, and later real production repeat check. The worker never marks its own output ready.
+1. The scheduled workflow selects the next unfinished guide, creating its draft evidence record when needed.
+2. It collects the exact page-query Search Console baseline and opens current organic ranks 1–3. A fresh guide automatically adopts its highest-impression Search Console query.
+3. A bounded research worker translates that evidence into measurable competitor requirements and explicit one- or two-photo targets for every section.
+4. A separate bounded worker revises only the guide JSON. Licensed candidates are then searched, visually scored by an open-source model, tagged for comparisons, and applied automatically.
+5. Deterministic schema, wording, link, source, image, license, build, and 390/1280 screenshot checks run before a separate adversarial evidence review.
+6. Every stage writes a run receipt. `guide_finalize.mjs` alone promotes a complete record to `review_ready`; missing evidence leaves it draft. Production and the next Search Console cycle remain later receipts.
+7. `guide_system_gate.mjs` refuses to certify the creation system until two distinct guides complete the whole automatic path with distinct research runs and zero manual steps.
 
-Required planning fields are `searcherQuestion`, `readerCan`, `searchConsoleBaseline.searchType`, rich `topOrganicResults` ranks 1–3, `competitorRequirements`, and `sectionRequirements`. Missing evidence remains explicit and blocks paid work.
+Required planning fields are `searcherQuestion`, `readerCan`, `searchConsoleBaseline.searchType`, rich `topOrganicResults` ranks 1–3, `competitorRequirements`, and `sectionRequirements.photoTargets`. Missing evidence remains explicit and blocks later stages.

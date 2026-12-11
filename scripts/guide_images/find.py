@@ -21,6 +21,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 GUIDES = os.path.join(ROOT, "src", "content", "guides")
+QUALITY = os.path.join(ROOT, "data", "guide-quality")
 UA = "ThriftyFlippazGuidePhotos/1.0 (https://thriftyflippaz.com; thriftyflippaz@gmail.com)"
 OK_LICENSE = re.compile(r"^(cc0|public domain|pd|pdm|cc by(-sa)?( \d(\.\d)?)?.*)$", re.I)
 BAD_LICENSE = re.compile(r"\b(nc|nd|non-?commercial|no ?deriv|fair use|gfdl)\b", re.I)
@@ -133,6 +134,29 @@ def points_fallback(meta, body):
     return pts[:8]
 
 
+def points_from_benchmark(slug):
+    """Use the research worker's explicit section targets; no human pick list is needed."""
+    path = os.path.join(QUALITY, slug + ".json")
+    if not os.path.exists(path):
+        return None
+    record = json.load(open(path, encoding="utf-8"))
+    points = []
+    for section in record.get("sectionRequirements", []):
+        for target in section.get("photoTargets", []):
+            if not all(target.get(key) for key in ("query", "description")):
+                continue
+            points.append({
+                "point": f"{section['title']} — {target.get('tag') or 'example'}",
+                "section": section["title"],
+                "query": target["query"],
+                "description": target["description"],
+                "alt": target.get("alt") or target["description"],
+                "tag": target.get("tag"),
+                "anchor": target.get("anchor") or section["title"]
+            })
+    return points or None
+
+
 def commons(query):
     q = urllib.parse.urlencode({"action": "query", "format": "json", "generator": "search", "gsrsearch": query,
                                 "gsrnamespace": 6, "gsrlimit": 10, "prop": "imageinfo", "iiprop": "url|extmetadata|mime",
@@ -214,7 +238,9 @@ def load_state(d):
 
 
 def pending_review(d):
-    return any(not os.path.exists(os.path.join(r, "picks.json")) for r in glob.glob(os.path.join(d, "r*")))
+    return any(not os.path.exists(os.path.join(r, "selection.json"))
+               for r in glob.glob(os.path.join(d, "r*") )
+               if os.path.exists(os.path.join(r, "candidates.json")))
 
 
 def queue(out, count, slug=None):
@@ -258,7 +284,9 @@ def search_round(st):
         p["dry"] = 0 if new else p.get("dry", 0) + 1
         if p["dry"] >= DRY_LIMIT:
             p["done"] = True
-        found.append({"point": p["point"], "query": q, "anchor": p.get("anchor", ""), "candidates": new})
+        found.append({key: p.get(key) for key in
+                      ("point", "section", "description", "alt", "tag", "anchor")} |
+                     {"query": q, "candidates": new})
     return found
 
 
@@ -272,9 +300,11 @@ def main():
         d = os.path.join(a.out, slug)
         os.makedirs(d, exist_ok=True)
         if not st:
-            pts = points_deepseek(meta, body) or points_fallback(meta, body)
+            pts = points_from_benchmark(slug) or points_deepseek(meta, body) or points_fallback(meta, body)
             st = {"slug": slug, "guide": os.path.relpath(path, ROOT), "title": meta.get("title"), "round": 0,
-                  "points": [{"point": p["point"], "query": p["query"], "anchor": p.get("anchor", "")} for p in pts]}
+                  "points": [{key: p.get(key) for key in
+                              ("point", "section", "query", "description", "alt", "tag", "anchor")}
+                             for p in pts]}
         st["round"] += 1
         found = search_round(st)
         st["complete"] = all(p.get("done") for p in st["points"])
@@ -295,3 +325,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

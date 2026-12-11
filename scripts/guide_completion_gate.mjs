@@ -9,6 +9,7 @@ import { benchmarkBlockers } from "./guide_improve.mjs";
 const ROOT = process.cwd();
 const GUIDE_PREFIXES = ["src/content/guides/", "src/content/guide-data/"];
 const READY_STATES = new Set(["review_ready", "live_verified"]);
+const AUTOMATIC_STAGES = ["research", "revision", "photos", "screenshots", "independentReview"];
 
 function hasText(value) {
   return typeof value === "string" && value.trim().length > 0;
@@ -56,6 +57,16 @@ export function auditGuideRecord(record, guide, options = {}) {
   if (READY_STATES.has(record.status)) {
     for (const error of benchmarkBlockers(record, guide)) fail(error);
 
+    if (record.pipeline?.mode !== "automatic" || record.pipeline?.manualSteps !== 0) {
+      fail("review-ready guides require pipeline mode automatic with manualSteps 0");
+    }
+    for (const stage of AUTOMATIC_STAGES) {
+      const receipt = record.pipeline?.stages?.[stage];
+      if (!receipt || receipt.result !== "pass" || !hasText(receipt.runId) || !hasText(receipt.checkedAt)) {
+        fail(`automatic pipeline stage ${stage} needs pass, runId, and checkedAt`);
+      }
+    }
+
     const top = Array.isArray(record.topOrganicResults) ? record.topOrganicResults : [];
     if (top.length !== 3 || top.map((item) => item.rank).sort().join(",") !== "1,2,3") {
       fail("topOrganicResults must contain ranks 1, 2, and 3");
@@ -81,8 +92,17 @@ export function auditGuideRecord(record, guide, options = {}) {
       fail("guide must expose checks for section-level photo validation");
     } else {
       for (const check of checks) {
-        if (!Array.isArray(check.figures) || check.figures.length === 0) {
-          fail(`section has no example photo: ${check.title ?? "untitled"}`);
+        const requirement = record.sectionRequirements?.find((item) => item.title === check.title);
+        const figures = Array.isArray(check.figures) ? check.figures : [];
+        const required = requirement?.requiredPhotos ?? 1;
+        if (figures.length < required) {
+          fail(`section has ${figures.length}/${required} required photos: ${check.title ?? "untitled"}`);
+        }
+        if (requirement?.comparisonRequired && required === 2 && figures.length >= 2) {
+          const tags = figures.slice(0, 2).map((figure) => figure.tag).sort().join(",");
+          if (tags !== "Later,Older" && tags !== "Fake,Real") {
+            fail(`section comparison must be tagged Older/Later or Real/Fake: ${check.title ?? "untitled"}`);
+          }
         }
       }
     }

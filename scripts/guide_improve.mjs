@@ -95,6 +95,16 @@ export function benchmarkBlockers(record, guide) {
     need(Number.isInteger(section.requiredPhotos) && section.requiredPhotos >= 1 && section.requiredPhotos <= 2, `section ${check.title} requiredPhotos must be 1 or 2`);
     need(typeof section.comparisonRequired === "boolean", `section ${check.title} comparisonRequired must be true or false`);
     need(hasText(section.acceptance), `section ${check.title} is missing photo acceptance`);
+    const targets = Array.isArray(section.photoTargets) ? section.photoTargets : [];
+    need(targets.length === section.requiredPhotos, `section ${check.title} needs one automatic photo target per required photo`);
+    for (const target of targets) {
+      need(hasText(target.query), `section ${check.title} has a photo target without a search query`);
+      need(hasText(target.description), `section ${check.title} has a photo target without a visual description`);
+    }
+    if (section.comparisonRequired && targets.length === 2) {
+      const tags = targets.map((target) => target.tag).sort().join(",");
+      need(tags === "Later,Older" || tags === "Fake,Real", `section ${check.title} comparison targets must be Older/Later or Real/Fake`);
+    }
   }
 
   return [...new Set(blockers)];

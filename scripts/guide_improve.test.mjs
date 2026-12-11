@@ -55,8 +55,13 @@ const record = {
     { id: "R1", requirement: "Show the label", sourceRanks: [1, 2], acceptance: "Readable label photo beside the decoder", status: "open", evidence: "" }
   ],
   sectionRequirements: [
-    { title: "Read the label", requiredPhotos: 1, comparisonRequired: false, acceptance: "Label remains readable at 390 px" },
-    { title: "Compare the stitching", requiredPhotos: 2, comparisonRequired: true, acceptance: "Older and later stitching appear side by side" }
+    { title: "Read the label", requiredPhotos: 1, comparisonRequired: false, acceptance: "Label remains readable at 390 px",
+      photoTargets: [{ query: "example label close up", description: "Readable example label" }] },
+    { title: "Compare the stitching", requiredPhotos: 2, comparisonRequired: true, acceptance: "Older and later stitching appear side by side",
+      photoTargets: [
+        { tag: "Older", query: "vintage example stitching", description: "Older stitching construction" },
+        { tag: "Later", query: "modern example stitching", description: "Later stitching construction" }
+      ] }
   ]
 };
 
@@ -84,6 +89,13 @@ test("every guide check needs a section-level photo requirement", () => {
   const incomplete = structuredClone(record);
   incomplete.sectionRequirements.pop();
   assert.ok(benchmarkBlockers(incomplete, guide).includes("section requirement is missing for: Compare the stitching"));
+});
+
+test("automatic photo targets must be complete and paired", () => {
+  const incomplete = structuredClone(record);
+  incomplete.sectionRequirements[1].photoTargets[1].tag = "Older";
+  const errors = benchmarkBlockers(incomplete, guide);
+  assert.ok(errors.some((error) => error.includes("Older/Later or Real/Fake")));
 });
 
 test("CLI refuses a paid-worker-ready packet when research is incomplete", () => {

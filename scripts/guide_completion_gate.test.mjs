@@ -45,9 +45,16 @@ const record = {
   topOrganicResults: [1, 2, 3].map(organicResult),
   competitorRequirements: [{ id: "R1", requirement: "Show evidence", sourceRanks: [1, 2], acceptance: "Readable example beside the explanation", status: "met", evidence: "Label section" }],
   sectionRequirements: [
-    { title: "Label", requiredPhotos: 1, comparisonRequired: false, acceptance: "Label is readable at 390 px" },
-    { title: "Stitching", requiredPhotos: 1, comparisonRequired: false, acceptance: "Stitching is readable at 390 px" }
+    { title: "Label", requiredPhotos: 1, comparisonRequired: false, acceptance: "Label is readable at 390 px",
+      photoTargets: [{ query: "example label", description: "Readable example label" }] },
+    { title: "Stitching", requiredPhotos: 1, comparisonRequired: false, acceptance: "Stitching is readable at 390 px",
+      photoTargets: [{ query: "example stitching", description: "Readable example stitching" }] }
   ],
+  pipeline: {
+    mode: "automatic",
+    manualSteps: 0,
+    stages: Object.fromEntries(["research", "revision", "photos", "screenshots", "independentReview"].map((stage) => [stage, { result: "pass", runId: `${stage}-123`, checkedAt: "2026-12-11" }]))
+  },
   measurableAdvantage: "Two original comparison photos per identification point.",
   copyReview: { reviewer: "independent-review", reviewedAt: "2026-12-11", result: "pass" },
   screenshots: { mobile390: "https://github.com/example/mobile.png", desktop1280: "https://github.com/example/desktop.png" }
@@ -64,7 +71,7 @@ test("missing section image and rank evidence fail", () => {
   badRecord.topOrganicResults = badRecord.topOrganicResults.slice(0, 2);
   const errors = auditGuideRecord(badRecord, badGuide);
   assert.ok(errors.some((error) => error.includes("ranks 1, 2, and 3")));
-  assert.ok(errors.some((error) => error.includes("section has no example photo: Stitching")));
+  assert.ok(errors.some((error) => error.includes("section has 0/1 required photos: Stitching")));
 });
 
 test("live verified requires a real repeat delivery", () => {
@@ -81,4 +88,13 @@ test("draft preserves incomplete real evidence without inventing it", () => {
   draft.competitorRequirements = [];
   draft.screenshots = { mobile390: "", desktop1280: "" };
   assert.deepEqual(auditGuideRecord(draft, guide), []);
+});
+
+test("review-ready rejects any manual or missing pipeline stage", () => {
+  const manual = structuredClone(record);
+  manual.pipeline.manualSteps = 1;
+  assert.ok(auditGuideRecord(manual, guide).some((error) => error.includes("manualSteps 0")));
+  const missing = structuredClone(record);
+  delete missing.pipeline.stages.photos;
+  assert.ok(auditGuideRecord(missing, guide).some((error) => error.includes("stage photos")));
 });
