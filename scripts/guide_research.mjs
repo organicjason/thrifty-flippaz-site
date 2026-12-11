@@ -168,6 +168,8 @@ export async function collectGuideResearch(record, options = {}) {
   if (serp.results.length !== 3) throw new Error(`search provider returned ${serp.results.length} organic results; exactly 3 are required`);
   const organicResults = [];
   for (const result of serp.results) organicResults.push(await fetchResult(result, fetchFn));
+  if (options.progress) options.progress({slug:record.guideSlug, query:exactQuery,
+    competitors:organicResults.map(r => ({url:r.url,opened:r.fetched && hasText(r.text)}))});
   if (organicResults.some((result) => !result.fetched || !hasText(result.text))) {
     const failed = organicResults.filter((result) => !result.fetched || !hasText(result.text)).map((result) => `rank ${result.rank} (${result.status ?? result.error ?? "empty"})`);
     throw new Error(`could not open every organic result: ${failed.join(", ")}`);
@@ -215,7 +217,9 @@ export async function run(argv = process.argv.slice(2), root = ROOT) {
   const recordPath = path.join(root, "data", "guide-quality", `${args.slug}.json`);
   if (!fs.existsSync(recordPath)) throw new Error(`Missing benchmark record: ${path.relative(root, recordPath)}`);
   const record = JSON.parse(fs.readFileSync(recordPath, "utf8"));
-  const research = await collectGuideResearch(record);
+  const research = await collectGuideResearch(record, { progress: process.env.RUNNER_TEMP ? data => {
+    try { fs.writeFileSync(path.join(process.env.RUNNER_TEMP, "guide-fetch-status.json"), JSON.stringify(data)); } catch { /* telemetry is optional */ }
+  } : undefined });
   const output = args.output || path.join("data", "guide-quality", `${args.slug}.research.json`);
   fs.writeFileSync(path.resolve(root, output), JSON.stringify(research, null, 2) + "\n");
   if (args.promptOutput) fs.writeFileSync(path.resolve(root, args.promptOutput), buildResearchAnalysisPrompt(record, research));

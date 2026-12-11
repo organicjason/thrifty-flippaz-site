@@ -112,7 +112,7 @@ def budgeted_send(send, env, key, payload):
         if type(inputs) is int and type(outputs) is int and inputs >= 0 and outputs >= 0:
             actual = inputs * 4 + outputs * 16
             if actual <= hold:
-                adjust_spend(day, actual - hold, cap)
+                adjust_spend(day, actual - hold, cap, settled=actual)
         return answer
 
 
