@@ -123,9 +123,12 @@ def main():
     parser.add_argument("--margin", type=float, default=0.02)
     args = parser.parse_args()
     pattern = os.path.join(args.data, args.slug or "*", "r*", "candidates.json")
-    scorer = ClipScorer(args.model)
+    excluded = set(os.environ.get('GUIDE_PHOTO_EXCLUDE', '').split(','))
+    paths = [p for p in sorted(glob.glob(pattern))
+             if os.path.basename(os.path.dirname(os.path.dirname(p))) not in excluded]
+    scorer = ClipScorer(args.model) if paths else None
     receipts = [select_round(os.path.dirname(path), scorer, args.threshold, args.margin)
-                for path in sorted(glob.glob(pattern))]
+                for path in paths]
     print(json.dumps(receipts, indent=2))
     if any(item["result"] == "blocked" for item in receipts):
         raise SystemExit(2)

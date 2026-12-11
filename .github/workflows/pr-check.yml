@@ -74,6 +74,7 @@ jobs:
       - name: Every item photo on our own domain (gallery + Google Images)
         run: |
           python3 -m pip install -q pillow
+          python3 scripts/guide_claims_test.py
           python3 scripts/fetch_item_photos.py || echo '::warning::item photos unavailable; pages show the main photo only'
       - run: npm run build
       - name: Install the browser used by crosslisting and social-card checks

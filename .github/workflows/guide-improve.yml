@@ -89,10 +89,11 @@ jobs:
         run: |
           git config user.name "tf-guide-pipeline"
           git config user.email "tf-guide-pipeline@users.noreply.github.com"
+          ACTIVE="$(python3 scripts/guide_claims.py)"
           if [ -n "$REQUESTED_SLUG" ]; then
+            case ",$ACTIVE," in *,"$REQUESTED_SLUG",*) echo "Guide already claimed"; exit 1;; esac
             SLUG="$REQUESTED_SLUG"
           else
-            ACTIVE="$(gh pr list --state open --limit 100 --json headRefName --jq               '[.[].headRefName | select(startswith("deepseek/guide-")) | sub("^deepseek/guide-";"") | sub("-[0-9]+$";"")] | join(",")')"
             RESULT="$(npm run --silent guide:select -- --skip "$ACTIVE")"
             SLUG="$(node -e 'console.log(JSON.parse(process.argv[1]).slug)' "$RESULT")"
           fi

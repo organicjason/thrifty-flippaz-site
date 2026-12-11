@@ -23,7 +23,9 @@ env:
 permissions:
   contents: write
   pull-requests: write
-concurrency: guide-images
+concurrency:
+  group: automatic-guide-pipeline-writer
+  cancel-in-progress: false
 jobs:
   run:
     runs-on: ubuntu-latest
@@ -35,6 +37,9 @@ jobs:
       ONE: ${{ inputs.slug }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: production/cloudflare
+          fetch-depth: 0
       - name: Setup
         run: |
           pip install -q pillow torch transformers
@@ -47,6 +52,18 @@ jobs:
             echo "Guide ID photo review sheets. See .github/workflows/guide-images.yml" > gi/README.md
           fi
           git fetch -q --depth=1 origin production/cloudflare:refs/remotes/origin/production/cloudflare
+      - name: Exclude claimed guides and the next queued guide
+        run: |
+          ACTIVE="$(python3 scripts/guide_claims.py)"
+          result=0
+          packet="$(node scripts/guide_select.mjs --peek --skip "$ACTIVE")" || result=$?
+          if [ "$result" = 0 ]; then
+            next="$(node -e 'console.log(JSON.parse(process.argv[1]).slug)' "$packet")"
+            ACTIVE="${ACTIVE:+$ACTIVE,}$next"
+          elif [ "$result" != 3 ]; then
+            exit "$result"
+          fi
+          echo "GUIDE_PHOTO_EXCLUDE=$ACTIVE" >> "$GITHUB_ENV"
       - name: Score existing candidates automatically
         run: |
           python3 scripts/guide_images/auto_pick.py --data gi ${ONE:+--slug "$ONE"} || true
@@ -68,7 +85,8 @@ jobs:
           cd gi && git add -A && git commit -qm "applied picks ($N photos)" && git push -q origin guide-images-data || true
       - name: Find the next round of candidates
         run: |
-          python3 scripts/guide_images/find.py --out gi --count "$COUNT" ${ONE:+--slug "$ONE"} | tee find.log
+          set -o pipefail
+          python3 scripts/guide_images/find_unclaimed.py --out gi --count "$COUNT" ${ONE:+--slug "$ONE"} | tee find.log
           python3 scripts/guide_images/auto_pick.py --data gi ${ONE:+--slug "$ONE"} || true
           cd gi && git add -A && (git commit -qm "review sheets $(date -u +%F)" && git push -q origin guide-images-data || echo "nothing new")
           { echo "### Search round"; sed 's/^/- /' ../find.log; } >> "$GITHUB_STEP_SUMMARY"
