@@ -191,10 +191,10 @@ def main():
     ap.add_argument("--slug")
     a = ap.parse_args()
     rounds = sorted(os.path.dirname(p) for p in glob.glob(os.path.join(a.data, a.slug or "*", "r*", "picks.json")))
-    total = sum(apply_one(r) for r in rounds)
+    excluded = set(os.environ.get('GUIDE_PHOTO_EXCLUDE', '').split(','))
+    total = sum(apply_one(r) for r in rounds if os.path.basename(os.path.dirname(r)) not in excluded)
     print(f"total photos added: {total}")
 
 
 if __name__ == "__main__":
     main()
-
