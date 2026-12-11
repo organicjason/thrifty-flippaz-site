@@ -1,0 +1,28 @@
+name: Record live operations stage
+description: Send a best-effort stage heartbeat to the operations KV namespace.
+inputs:
+  token:
+    required: true
+    description: KV writer credential
+  github-token:
+    required: true
+    description: Read the namespace pointer
+  stage:
+    required: true
+    description: Current stage
+  status:
+    default: started
+    description: Stage outcome
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        OPS_CF_TOKEN: ${{ inputs.token }}
+        GH_TOKEN: ${{ inputs.github-token }}
+        CF_ACCOUNT_ID: a55044847801a4b899ac92ef999a9364
+        STAGE: ${{ inputs.stage }}
+        PHASE: ${{ inputs.status }}
+      run: |
+        name="${GITHUB_WORKFLOW_REF#*/.github/workflows/}"
+        OPS_JOB="${name%%@*}" python3 scripts/ops_feed.py pulse "$STAGE" "$PHASE"

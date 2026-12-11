@@ -25,6 +25,14 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Record reconcile delivery and resume eligible jobs
+        if: github.event_name != 'pull_request'
+        continue-on-error: true
+        uses: ./.github/actions/ops-pulse
+        with:
+          token: ${{ secrets.CLOUDFLARE }}
+          github-token: ${{ github.token }}
+          stage: Reconcile delivery and resume eligible jobs
       - name: Reconcile delivery and resume eligible jobs
         env:
           GUIDE_AUTOMATION_ENABLED: ${{ vars.GUIDE_AUTOMATION_ENABLED }}
@@ -37,3 +45,12 @@ jobs:
           name: workbench-next-${{ github.run_id }}-${{ github.run_attempt }}
           path: workbench-next.json
           if-no-files-found: error
+      - name: Record outcome
+        if: always() && github.event_name != 'pull_request'
+        continue-on-error: true
+        uses: ./.github/actions/ops-pulse
+        with:
+          token: ${{ secrets.CLOUDFLARE }}
+          github-token: ${{ github.token }}
+          stage: run
+          status: ${{ job.status }}

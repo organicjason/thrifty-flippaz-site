@@ -452,6 +452,17 @@ export default {
   },
   async fetch(req, env) {
     const url = new URL(req.url);
+    // Only the owner-private dashboard holds the read capability. Store its SHA-256 verifier here.
+    if (url.pathname === "/api/ops-live") {
+      const headers = {"Cache-Control":"private, no-store", "X-Robots-Tag":"noindex"};
+      const authorization = req.headers.get("Authorization") || "";
+      if (req.method !== "GET" || !/^Bearer [A-Za-z0-9_-]{64}$/.test(authorization)) return new Response("Forbidden", {status:403,headers});
+      const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(authorization.slice(7)));
+      if (Array.from(new Uint8Array(digest), n=>n.toString(16).padStart(2,"0")).join("") !== "a527f22cea21c68d95624276afef920fe23f02221e2d7c9f1e7ede65a5f15ffe") return new Response("Forbidden", {status:403,headers});
+      const [snapshot, list] = await Promise.all([env.STATE.get("tfops:snapshot","json"),env.STATE.list({prefix:"tfops:event:",limit:25})]);
+      const events = await Promise.all(list.keys.map(k=>env.STATE.get(k.name,"json")));
+      return Response.json({asOf:new Date().toISOString(),snapshot,events:events.filter(Boolean)}, {headers});
+    }
     if (url.pathname === "/ops-publisher-switch") return Response.json({enabled: !PAUSED});
     if (url.pathname === "/posted.json") {
       return new Response((await env.STATE.get("posted")) || "{}", { headers: { "Content-Type": "application/json" } });

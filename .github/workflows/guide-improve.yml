@@ -262,6 +262,7 @@ jobs:
           OPS_CF_TOKEN: ${{ secrets.CLOUDFLARE }}
           CF_ACCOUNT_ID: a55044847801a4b899ac92ef999a9364
         run: |
+          python3 scripts/ops_feed.py pulse photos completed
           python3 scripts/ops_feed.py pulse checks 'started'
 
       - name: Deterministic guide, source, link, and build checks
@@ -279,6 +280,7 @@ jobs:
           OPS_CF_TOKEN: ${{ secrets.CLOUDFLARE }}
           CF_ACCOUNT_ID: a55044847801a4b899ac92ef999a9364
         run: |
+          python3 scripts/ops_feed.py pulse checks completed
           python3 scripts/ops_feed.py pulse screenshots 'started'
 
       - name: Capture 390px and 1280px proof automatically
@@ -300,6 +302,7 @@ jobs:
           OPS_CF_TOKEN: ${{ secrets.CLOUDFLARE }}
           CF_ACCOUNT_ID: a55044847801a4b899ac92ef999a9364
         run: |
+          python3 scripts/ops_feed.py pulse screenshots completed
           python3 scripts/ops_feed.py pulse review 'started'
 
       - name: Run a separate adversarial evidence review

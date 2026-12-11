@@ -38,6 +38,14 @@ jobs:
           else
             git worktree add -q --orphan -b hunt-data hunt-store && echo "Hunt videos data. See .github/workflows/hunt-reels.yml" > hunt-store/README.md
           fi
+      - name: Record check tf hunts
+        if: github.event_name != 'pull_request'
+        continue-on-error: true
+        uses: ./.github/actions/ops-pulse
+        with:
+          token: ${{ secrets.CLOUDFLARE }}
+          github-token: ${{ github.token }}
+          stage: Check TF Hunts
       - name: Check TF Hunts
         id: check
         run: |
@@ -75,7 +83,24 @@ jobs:
             fi
             echo "::endgroup::"
           done < ready.lines
+      - name: Record save state
+        if: github.event_name != 'pull_request'
+        continue-on-error: true
+        uses: ./.github/actions/ops-pulse
+        with:
+          token: ${{ secrets.CLOUDFLARE }}
+          github-token: ${{ github.token }}
+          stage: Save state
       - name: Save state
         if: always()
         run: |
           cd hunt-store && git add -A && (git diff --cached --quiet || (git commit -qm "hunt watch: $(date -u +%F' '%H:%M)" && git push -q origin hunt-data))
+      - name: Record outcome
+        if: always() && github.event_name != 'pull_request'
+        continue-on-error: true
+        uses: ./.github/actions/ops-pulse
+        with:
+          token: ${{ secrets.CLOUDFLARE }}
+          github-token: ${{ github.token }}
+          stage: run
+          status: ${{ job.status }}
