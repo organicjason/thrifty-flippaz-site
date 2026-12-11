@@ -317,7 +317,7 @@ async function run(env, force = false) {
       const r = rec.format === "reel"
         ? await call(`${FB}/${page.id}/videos`, { file_url: reelUrl, description: fbText(caption), access_token: page.access_token })
         : await postFacebook({ ...q, caption }, page);
-      if (r.post_id || r.id) { rec.fb_id = r.post_id || r.id; log.push(`facebook: https://www.facebook.com/${rec.fb_id}`); posted[q.id] = rec; await env.STATE.put("posted", JSON.stringify(posted)); }
+      if (r.post_id || r.id) { rec.fb_id = r.post_id || r.id; rec.fb_published_at = Math.floor(Date.now() / 1000); log.push(`facebook: https://www.facebook.com/${rec.fb_id}`); posted[q.id] = rec; await env.STATE.put("posted", JSON.stringify(posted)); }
       else log.push(`facebook failed: ${JSON.stringify(r.error).slice(0, 200)}`);
     }
     if (rec.fb_id && !rec.fb_story_id) rec.fb_story_id = "off";   // Jay 2026-12-03: no Facebook Stories
@@ -452,6 +452,7 @@ export default {
   },
   async fetch(req, env) {
     const url = new URL(req.url);
+    if (url.pathname === "/ops-publisher-switch") return Response.json({enabled: !PAUSED});
     if (url.pathname === "/posted.json") {
       return new Response((await env.STATE.get("posted")) || "{}", { headers: { "Content-Type": "application/json" } });
     }

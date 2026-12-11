@@ -75,7 +75,7 @@ def finish(key, output, evidence):
     transaction(change)
 
 
-def adjust_spend(day, delta, ceiling):
+def adjust_spend(day, delta, ceiling, settled=0):
     """Integer tenths of a microdollar. Outstanding holds count against the cap."""
     def change(state):
         totals = state.setdefault('openai_daily', {})
@@ -83,6 +83,9 @@ def adjust_spend(day, delta, ceiling):
         if total < 0 or (delta > 0 and total > ceiling):
             raise ValueError('Daily OpenAI dollar budget exhausted')
         totals[day] = total
+        reconciled = state.setdefault('openai_settled', {})
+        if day in reconciled or total == delta:
+            reconciled[day] = reconciled.get(day, 0) + settled
         return None, True
     transaction(change)
 

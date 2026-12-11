@@ -45,6 +45,8 @@ jobs:
           GUIDE_BASE_SHA: ${{ inputs.base || github.event.pull_request.base.sha }}
         run: |
           git fetch --no-tags --depth=1 origin "$GUIDE_BASE_SHA"
+          python3 -m unittest discover -s ops -p 'test_*.py'
+          node --test ops/dashboard.test.mjs
           npm run guide:system:test
           node --test scripts/guide_verify_live.integration.test.mjs
           npm run guide:completion:test
@@ -84,6 +86,13 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/guide-playwright" --no-save --no-package-lock playwright@1.65.2
           ln -s "$RUNNER_TEMP/guide-playwright/node_modules/playwright" node_modules/playwright
           "$RUNNER_TEMP/guide-playwright/node_modules/.bin/playwright" install --with-deps chromium
+          node ops/preview.mjs
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'pull_request'
+        with:
+          name: ops-dashboard-preview-${{ github.run_id }}
+          path: ops-preview-*.png
+          if-no-files-found: warn
       - name: Independent crosslisting queues stay isolated
         run: node --experimental-strip-types scripts/platform-ledger-check.mjs
       - name: Every queued social card renders without losing inventory
