@@ -11,8 +11,10 @@
     "dev": "astro dev",
     "preview": "astro preview",
     "guide:check": "node --experimental-strip-types --no-warnings --import ./scripts/guide_validate/register.mjs scripts/guide_validate.mjs && node scripts/guide_lint.mjs",
-    "guide:completion:test": "node --test scripts/guide_completion_gate.test.mjs",
-    "guide:completion": "node scripts/guide_completion_gate.mjs"
+    "guide:completion:test": "node --test scripts/guide_completion_gate.test.mjs scripts/guide_improve.test.mjs",
+    "guide:completion": "node scripts/guide_completion_gate.mjs",
+    "guide:improve:test": "node --test scripts/guide_improve.test.mjs",
+    "guide:improve": "node scripts/guide_improve.mjs"
   },
   "type": "module",
   "version": "1.0.0"
