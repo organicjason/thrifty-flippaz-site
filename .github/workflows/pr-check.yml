@@ -21,6 +21,13 @@ jobs:
       - run: npm ci
       - name: Guides written as data pass the guide linter (wording, links, no layout in fields)
         run: node scripts/guide_lint.mjs
+      - name: Changed guides meet the search benchmark, photo, copy, and screenshot gate
+        env:
+          GUIDE_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          git fetch --no-tags --depth=1 origin "$GUIDE_BASE_SHA"
+          npm run guide:completion:test
+          npm run guide:completion -- --base "$GUIDE_BASE_SHA"
       - name: Design guard (one stylesheet, palette colors only)
         run: node scripts/style_guard.mjs
       - name: Load eBay audit for crosslisting
