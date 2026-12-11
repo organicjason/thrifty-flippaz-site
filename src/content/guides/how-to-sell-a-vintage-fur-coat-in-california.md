@@ -98,6 +98,10 @@ Three questions: is it real fur, what animal, and has it been worn.
 
 Under the federal Fur Products Labeling Act, a fur label must name the animal (per the FTC's Fur Products Name Guide), the country of origin for imported fur, the manufacturer or seller's name or Registered Identification Number (RN), and whether the fur is dyed, bleached or artificially coloured. It also discloses if the product is mostly pieces or if the fur is used or damaged. A furrier's or store label inside a vintage coat is the best single clue to the animal. If the label names a species from the §653o list, stop there.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/how-to-sell-a-vintage-fur-coat-in-california/r1-1B.webp" alt="Calman Links London fur coat label with two royal warrant crests" width="418" height="268" loading="lazy" /><figcaption>A store label: Calman Links, London, with royal warrant crests.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Calman_Links,_London_(fur_coat_label).jpg" rel="noopener" target="_blank">Calman Links</a>, Public domain, via Wikimedia Commons</span></figcaption></figure>
+
+<figure class="tf-idfig"><img src="/assets/guide-photos/how-to-sell-a-vintage-fur-coat-in-california/r1-1A.webp" alt="Woven Annis Furs Detroit label inside a fur coat" width="497" height="239" loading="lazy" /><figcaption>A furrier&#x27;s label: Annis Furs, Detroit.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Annis_Furs,_Detroit_(fur_coat_label).jpeg" rel="noopener" target="_blank">Annis Furs</a>, Public domain, via Wikimedia Commons</span></figcaption></figure>
+
 ### Worn, and in what condition
 
 | Sign | What it means |
