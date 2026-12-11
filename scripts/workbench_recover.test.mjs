@@ -56,3 +56,16 @@ test("automatic continuation handles absent, partial, stale and overlapping runs
  assert.equal((await check("guide-improve.yml")).action,"retry");
  assert.equal(calls.length,2);
 });
+
+test("retries the guide PR handoff without authorizing a new model run", async () => {
+  const calls = [];
+  const api = async (path, method = "GET") => {
+    calls.push([path, method]);
+    if (path.includes("/runs?")) return { workflow_runs: [run] };
+    if (path.includes("/jobs")) return { jobs: [{ name: "open-candidate", conclusion: "failure" }] };
+    return { state: "active" };
+  };
+  const env = { GUIDE_AUTOMATION_ENABLED: "true" };
+  assert.deepEqual(await resume("guide-improve.yml", { api, env, now }), { action: "retry", runId: 71 });
+  assert.equal(calls.at(-1)[1], "POST");
+});

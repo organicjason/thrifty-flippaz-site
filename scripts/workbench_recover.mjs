@@ -30,7 +30,7 @@ async function main() {
   const api = async (path, method = "GET", payload) => {
     const response = await fetch(`${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}${path}`, {
       method, body: JSON.stringify(payload),
-      headers: { authorization: `Bearer ${GH_TOKEN}`, accept: "application/vnd.github+json" },
+      headers: { authorization: `Bearer ${GH_TOKEN}`, accept: "application/vnd.github+json", "content-type": "application/json" },
       signal: AbortSignal.timeout(30_000)
     });
     if (!response.ok) throw new Error(`${method} ${path}: GitHub returned ${response.status}`);
@@ -95,6 +95,13 @@ export async function resume(workflow, {api, env = {}, now = Date.now()}) {
   const jobs = (await api("/actions/runs/"+latest.id+"/jobs?per_page=100")).jobs;
   const failed = jobs.filter(j=>RECOVERABLE.has(j.conclusion));
   const step = failed.flatMap(j=>j.steps??[]).find(s=>RECOVERABLE.has(s.conclusion));
+  const continuation = failed.length > 0 && failed.every(job =>
+    ["open-candidate", "promote-candidate"].includes(job.name));
+  if (workflow === "guide-improve.yml" && env.GUIDE_AUTOMATION_ENABLED === "true" &&
+      continuation && runs[0].id === latest.id) {
+    await api("/actions/runs/" + latest.id + "/rerun-failed-jobs", "POST");
+    return decision;
+  }
   if (workflow!=="guide-improve.yml" || env.GUIDE_AUTOMATION_ENABLED!=="true" ||
       env.GUIDE_PAID_RETRIES_AUTHORIZED!=="true" || latest.run_attempt>=3 ||
       !failed.length || !failed.every(j=>j.name==="build-guide") ||

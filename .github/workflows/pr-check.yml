@@ -68,8 +68,9 @@ jobs:
       - run: npm run build
       - name: Install the browser used by crosslisting and social-card checks
         run: |
-          npm install --no-save --package-lock=false playwright@1.65.2
-          npx playwright install --with-deps chromium
+          npm install --prefix "$RUNNER_TEMP/guide-playwright" --no-save --no-package-lock playwright@1.65.2
+          ln -s "$RUNNER_TEMP/guide-playwright/node_modules/playwright" node_modules/playwright
+          "$RUNNER_TEMP/guide-playwright/node_modules/.bin/playwright" install --with-deps chromium
       - name: Independent crosslisting queues stay isolated
         run: node --experimental-strip-types scripts/platform-ledger-check.mjs
       - name: Every queued social card renders without losing inventory
