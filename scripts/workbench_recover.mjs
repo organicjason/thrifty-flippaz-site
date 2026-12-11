@@ -1,0 +1,113 @@
+import { pathToFileURL } from "node:url";
+
+const HOUR = 60 * 60 * 1000;
+const RECOVERABLE = new Set(["failure", "timed_out", "startup_failure"]);
+
+export function recoveryDecision(runs, now = Date.now()) {
+  const scheduled = runs.filter((run) => run.event === "schedule");
+  if (scheduled.some((run) => run.status !== "completed")) return { action: "wait", reason: "scheduled run in progress" };
+  const run = scheduled.sort((a, b) => b.run_number - a.run_number)[0];
+  if (!run) return { action: "wait", reason: "no scheduled run yet" };
+  if (!RECOVERABLE.has(run.conclusion)) return { action: "wait", reason: run.conclusion };
+  const attempt = run.run_attempt;
+  const updated = Date.parse(run.updated_at);
+  if (!Number.isInteger(attempt) || attempt < 1 || !Number.isFinite(updated)) {
+    throw new Error("Missing or invalid GitHub run attempt metadata");
+  }
+  // GitHub expires reruns after 30 days. The next scheduled occurrence starts
+  // on the current revision and independently resumes the unfinished work.
+  if (now - Date.parse(run.created_at) >= 29 * 24 * HOUR) return { action: "wait", reason: "run expired" };
+  const cooldown = Math.min(24, 2 ** Math.min(attempt - 1, 5)) * HOUR;
+  if (now - updated < cooldown) return { action: "wait", reason: "retry cooldown" };
+  return { action: "retry", runId: run.id };
+}
+
+export const reconcile = resume;
+
+async function main() {
+  const { GH_TOKEN, GITHUB_API_URL, GITHUB_REPOSITORY } = process.env;
+  if (!GH_TOKEN || !GITHUB_API_URL || !GITHUB_REPOSITORY) throw new Error("Missing GitHub Actions environment");
+  const api = async (path, method = "GET", payload) => {
+    const response = await fetch(`${GITHUB_API_URL}/repos/${GITHUB_REPOSITORY}${path}`, {
+      method, body: JSON.stringify(payload),
+      headers: { authorization: `Bearer ${GH_TOKEN}`, accept: "application/vnd.github+json", "content-type": "application/json" },
+      signal: AbortSignal.timeout(30_000)
+    });
+    if (!response.ok) throw new Error(`${method} ${path}: GitHub returned ${response.status}`);
+    return response.status === 204 || method === "POST" ? null : response.json();
+  };
+  const decisions = [];
+  const results = await Promise.allSettled(process.argv.slice(2).map(async (workflow) => {
+    const decision = await resume(workflow, { api, env: process.env });
+    if (decision.action === "repair") process.exitCode = 1;
+    decisions.push({workflow,...decision});
+    console.log(JSON.stringify({ workflow, ...decision }));
+  }));
+  const {writeFile} = await import("node:fs/promises");
+  await writeFile("workbench-next.json", JSON.stringify({checkedAt:new Date(),decisions,errors:results.filter(r=>r.status==="rejected").map(r=>r.reason.message)},null,2));
+  for (const result of results) {
+    if (result.status !== "rejected") continue;
+    console.error(result.reason.message);
+    process.exitCode = 1;
+  }
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();
+
+export async function resume(workflow, {api, env = {}, now = Date.now()}) {
+  const verify = "guide-verify-live.yml";
+  const path = "/actions/workflows/" + encodeURIComponent(workflow);
+  const definition = await api(path);
+  if (definition.state !== "active") return {action:"wait",reason:definition.state};
+  const {workflow_runs:runs} = await api(path + "/runs?per_page=30");
+  const active = runs.find(r => r.status !== "completed");
+  if (active) return {action:now-Date.parse(active.created_at)>2*HOUR?"repair":"wait",
+    runId:active.id,reason:"in flight, suppress duplicate"};
+  const scheduled = runs.filter(r=>r.event==="schedule");
+  const latest = workflow===verify ? runs[0] : scheduled[0];
+  if (latest?.conclusion==="cancelled") return {action:"wait",reason:"cancelled"};
+  if (workflow===verify) {
+    const day = new Date(now);
+    day.setUTCHours(16,53,0,0);
+    const due = +day > now ? +day-24*HOUR : +day;
+    if (latest && Date.parse(latest.created_at)>=due) {
+      const artifacts = (await api("/actions/runs/"+latest.id+"/artifacts")).artifacts;
+      const receipt = artifacts.find(a=>!a.expired && a.size_in_bytes>0 &&
+        a.name==="guide-live-verification-"+latest.id);
+      if (receipt) return {action:latest.conclusion==="success"?"inspect":"repair",
+        runId:latest.id,artifactId:receipt.id,reason:"inspect individual guide outcomes"};
+      if (now-Date.parse(latest.updated_at)<HOUR) return {action:"wait",reason:"receipt grace"};
+      if (latest.event!=="schedule") return {action:"repair",runId:latest.id,reason:"recheck missing receipt"};
+    }
+    if (now-due<HOUR) return {action:"wait",reason:"schedule grace"};
+    if (env.GUIDE_AUTOMATION_ENABLED!=="true") return {action:"wait",reason:"disabled"};
+    await api(path+"/dispatches","POST",{ref:"production/cloudflare"});
+    return {action:"verify",due:new Date(due).toISOString()};
+  }
+  if (!latest) return {action:"repair",reason:"no schedule receipt"};
+  const maxAge = workflow==="hunt-watch.yml" ? 3 : 26;
+  if (now-Date.parse(latest.created_at)>maxAge*HOUR)
+    return {action:"repair",runId:latest.id,reason:"overdue scheduled delivery"};
+  if (latest.conclusion==="success")
+    return {action:"inspect",runId:latest.id,reason:"verify destination before closing"};
+  const decision = recoveryDecision(scheduled,now);
+  if (decision.action!=="retry") return {...decision,runId:latest.id};
+  const jobs = (await api("/actions/runs/"+latest.id+"/jobs?per_page=100")).jobs;
+  const failed = jobs.filter(j=>RECOVERABLE.has(j.conclusion));
+  const step = failed.flatMap(j=>j.steps??[]).find(s=>RECOVERABLE.has(s.conclusion));
+  const continuation = failed.length > 0 && failed.every(job =>
+    ["open-candidate", "promote-candidate"].includes(job.name));
+  if (workflow === "guide-improve.yml" && env.GUIDE_AUTOMATION_ENABLED === "true" &&
+      continuation && runs[0].id === latest.id) {
+    await api("/actions/runs/" + latest.id + "/rerun-failed-jobs", "POST");
+    return decision;
+  }
+  if (workflow!=="guide-improve.yml" || env.GUIDE_AUTOMATION_ENABLED!=="true" ||
+      env.GUIDE_PAID_RETRIES_AUTHORIZED!=="true" || latest.run_attempt>=3 ||
+      !failed.length || !failed.every(j=>j.name==="build-guide") ||
+      runs[0].id!==latest.id) {
+    return {action:"repair",runId:latest.id,reason:step?.name??"inspect failed job"};
+  }
+  await api("/actions/runs/"+latest.id+"/rerun-failed-jobs","POST");
+  return decision;
+}

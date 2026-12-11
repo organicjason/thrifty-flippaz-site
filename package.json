@@ -1,1 +1,35 @@
-{"dependencies":{"@astrojs/sitemap":"^3.2.1","astro":"^5.12.0","marked":"^15.0.0"},"name":"thrifty-flippaz-site","private":true,"scripts":{"build":"astro build","dev":"astro dev","preview":"astro preview","guide:check":"node --experimental-strip-types --no-warnings --import ./scripts/guide_validate/register.mjs scripts/guide_validate.mjs && node scripts/guide_lint.mjs"},"type":"module","version":"1.0.0"}
+{
+  "dependencies": {
+    "@astrojs/sitemap": "^3.2.1",
+    "astro": "^5.12.0",
+    "marked": "^15.0.0"
+  },
+  "name": "thrifty-flippaz-site",
+  "private": true,
+  "scripts": {
+    "build": "astro build",
+    "dev": "astro dev",
+    "preview": "astro preview",
+    "guide:check": "node --experimental-strip-types --no-warnings --import ./scripts/guide_validate/register.mjs scripts/guide_validate.mjs && node scripts/guide_lint.mjs",
+    "guide:completion:test": "node --test scripts/guide_completion_gate.test.mjs scripts/guide_improve.test.mjs scripts/guide_research.test.mjs scripts/guide_capture.test.mjs scripts/guide_receipt.test.mjs scripts/guide_photo_gate.test.mjs scripts/guide_select.test.mjs scripts/guide_finalize.test.mjs scripts/guide_system_gate.test.mjs",
+    "guide:completion": "node scripts/guide_completion_gate.mjs",
+    "guide:improve:test": "node --test scripts/guide_improve.test.mjs",
+    "guide:improve": "node scripts/guide_improve.mjs",
+    "guide:research:test": "node --test scripts/guide_research.test.mjs",
+    "guide:research": "node scripts/guide_research.mjs",
+    "guide:capture:test": "node --test scripts/guide_capture.test.mjs",
+    "guide:capture": "node scripts/guide_capture.mjs",
+    "guide:system:test": "node --test scripts/guide_system_gate.test.mjs",
+    "guide:system": "node scripts/guide_system_gate.mjs",
+    "guide:receipt:test": "node --test scripts/guide_receipt.test.mjs",
+    "guide:receipt": "node scripts/guide_receipt.mjs",
+    "guide:photos:test": "node --test scripts/guide_photo_gate.test.mjs",
+    "guide:photos": "node scripts/guide_photo_gate.mjs",
+    "guide:select:test": "node --test scripts/guide_select.test.mjs",
+    "guide:select": "node scripts/guide_select.mjs",
+    "guide:finalize:test": "node --test scripts/guide_finalize.test.mjs",
+    "guide:finalize": "node scripts/guide_finalize.mjs"
+  },
+  "type": "module",
+  "version": "1.0.0"
+}
