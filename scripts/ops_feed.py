@@ -157,7 +157,9 @@ def snapshot():
         if ledger is None: continue
         outstanding=[r["maximum"] for key,r in ledger.get("deepseek",{}).items()
             if key.startswith(str(entry["run"])+"/") and "actual" not in r]
-        if outstanding: entry["reserved"]=sum(outstanding)/10_000_000
+        openai_held=ledger.get("openai_run_holds",{}).get(str(entry["run"]))
+        if outstanding or openai_held is not None:
+            entry["reserved"]=(sum(outstanding)+(openai_held or 0))/10_000_000
     guides={}
     def add(slug,metrics):
         if slug and metrics: guides[slug]={"slug":slug,"metrics":metrics}
