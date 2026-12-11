@@ -54,7 +54,8 @@ def safe_url(s):
         return urllib.parse.urlunsplit((u.scheme,u.netloc,u.path,"",""))[:350]
 def pulse(stage, status):
     run = os.environ["GITHUB_RUN_ID"]; slug = os.getenv("SLUG","")
-    event = dict(job="guide-improve",stage=stage,status=status,run=run,slug=slug,time=stamp())
+    job = os.getenv("OPS_JOB", "guide-improve")
+    event = dict(job=job,stage=stage,status=status,run=run,slug=slug,time=stamp())
     if slug and re.fullmatch(r"[a-z0-9-]+",slug):
         packet = Path("/tmp",slug+".research.json")
         if packet.exists() and stage in ("research","revision"):
@@ -156,7 +157,9 @@ def snapshot():
         if ledger is None: continue
         outstanding=[r["maximum"] for key,r in ledger.get("deepseek",{}).items()
             if key.startswith(str(entry["run"])+"/") and "actual" not in r]
-        if outstanding: entry["reserved"]=sum(outstanding)/10_000_000
+        openai_held=ledger.get("openai_run_holds",{}).get(str(entry["run"]))
+        if outstanding or openai_held is not None:
+            entry["reserved"]=(sum(outstanding)+(openai_held or 0))/10_000_000
     guides={}
     def add(slug,metrics):
         if slug and metrics: guides[slug]={"slug":slug,"metrics":metrics}

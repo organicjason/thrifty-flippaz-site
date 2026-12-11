@@ -83,6 +83,12 @@ def adjust_spend(day, delta, ceiling, settled=0):
         if total < 0 or (delta > 0 and total > ceiling):
             raise ValueError('Daily OpenAI dollar budget exhausted')
         totals[day] = total
+        run = os.getenv('GITHUB_RUN_ID')
+        if run:
+            holds = state.setdefault('openai_run_holds', {})
+            holds[run] = max(0, holds.get(run, 0) + delta - settled)
+            if not holds[run]:
+                del holds[run]
         reconciled = state.setdefault('openai_settled', {})
         if day in reconciled or total == delta:
             reconciled[day] = reconciled.get(day, 0) + settled
