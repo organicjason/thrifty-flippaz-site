@@ -102,7 +102,7 @@ async function googleAccessToken(env, fetchFn) {
   return data.access_token;
 }
 
-async function collectGsc(record, env, fetchFn) {
+export async function collectGsc(record, env, fetchFn) {
   const token = await googleAccessToken(env, fetchFn);
   const filters = [{ dimension: "page", operator: "equals", expression: record.productionUrl }];
   if (hasText(record.exactQuery)) filters.unshift({ dimension: "query", operator: "equals", expression: record.exactQuery });
