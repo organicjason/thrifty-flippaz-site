@@ -4,6 +4,14 @@ name: Site check
 on:
   pull_request:
     branches: [production/cloudflare]
+  workflow_call:
+    inputs:
+      candidate:
+        type: string
+        required: true
+      base:
+        type: string
+        required: true
 
 permissions:
   contents: read
@@ -14,6 +22,17 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.candidate || github.sha }}
+          fetch-depth: 0
+      - name: Test the candidate with the current production base
+        if: ${{ inputs.candidate != '' }}
+        env:
+          GUIDE_BASE_SHA: ${{ inputs.base }}
+        run: |
+          git fetch --no-tags origin production/cloudflare
+          test "$(git rev-parse FETCH_HEAD)" = "$GUIDE_BASE_SHA"
+          git -c user.name=site-check -c user.email=site-check@users.noreply.github.com merge --no-commit --no-ff "$GUIDE_BASE_SHA"
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -23,7 +42,7 @@ jobs:
         run: node scripts/guide_lint.mjs
       - name: Changed guides meet the search benchmark, photo, copy, and screenshot gate
         env:
-          GUIDE_BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          GUIDE_BASE_SHA: ${{ inputs.base || github.event.pull_request.base.sha }}
         run: |
           git fetch --no-tags --depth=1 origin "$GUIDE_BASE_SHA"
           npm run guide:completion:test
