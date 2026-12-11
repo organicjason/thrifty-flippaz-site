@@ -51,6 +51,7 @@ export function selectGuide(root, options = {}) {
   if (unfinished) return { slug: unfinished.slug, created: false };
   const fresh = guides.find((guide) => !skip.has(guide.slug) && !existing.has(guide.slug));
   if (!fresh) return null;
+  if (options.peek) return { slug: fresh.slug, created: false };
   const revision = options.revision ?? execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim();
   fs.writeFileSync(path.join(qualityDir, `${fresh.slug}.json`), JSON.stringify(seedRecord(fresh, revision, options.now ?? new Date()), null, 2) + "\n");
   return { slug: fresh.slug, created: true };
@@ -58,7 +59,7 @@ export function selectGuide(root, options = {}) {
 
 function parse(argv) {
   const value = (name) => { const i = argv.indexOf(name); return i >= 0 ? argv[i + 1] : undefined; };
-  return { skip: (value("--skip") ?? "").split(",").map((item) => item.trim()).filter(Boolean) };
+  return { peek: argv.includes("--peek"), skip: (value("--skip") ?? "").split(",").map((item) => item.trim()).filter(Boolean) };
 }
 
 const invokedDirectly = process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1]);

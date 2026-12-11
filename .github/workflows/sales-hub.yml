@@ -70,7 +70,7 @@ jobs:
 
       - name: Build permission-aware preview
         env:
-          FETCH_REQUESTED: ${{ github.event_name == 'workflow_dispatch' && inputs.fetch_permitted_sources || 'false' }}
+          FETCH_REQUESTED: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.fetch_permitted_sources) }}
         run: |
           fetch=''
           if [ "$FETCH_REQUESTED" = 'true' ]; then fetch='--fetch'; fi
@@ -88,7 +88,10 @@ jobs:
           cache: npm
 
       - run: npm ci
-      - run: npm run build
+      - name: Build with the generated calendar in the preview checkout
+        run: |
+          cp build/sales-calendar.preview.json src/data/sales-calendar.json
+          npm run build
 
       - name: Install browser check dependency
         run: npm install --no-save playwright-core
@@ -102,7 +105,7 @@ jobs:
             curl -fsS http://127.0.0.1:4321/sales-calendar/ >/dev/null && break
             sleep 1
           done
-          CHROMIUM=/usr/bin/google-chrome node scripts/tests/sales_hub_browser.cjs http://127.0.0.1:4321
+          CHROMIUM=/usr/bin/google-chrome node scripts/tests/sales_hub_browser.cjs http://127.0.0.1:4321 build/sales-calendar.preview.json
 
       - name: Upload preview evidence
         uses: actions/upload-artifact@v4
