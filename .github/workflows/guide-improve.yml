@@ -85,12 +85,14 @@ jobs:
 
       - name: Compile the machine research into the benchmark
         run: |
-          aider --model "${{ vars.DEEPSEEK_MODEL || 'deepseek/deepseek-chat' }}"             --yes-always --no-pretty --no-stream --no-auto-commits             --no-check-update --no-show-model-warnings --no-gitignore             --read CLAUDE.md --read AGENTS.md --read docs/AUTOMATIONS.md             --message-file /tmp/guide-research-task.md             "data/guide-quality/$SLUG.json" 2>&1 | tail -200 | tee /tmp/research-aider.log
+          set -o pipefail
+          aider --model "${{ vars.DEEPSEEK_MODEL || 'deepseek/deepseek-chat' }}"             --yes-always --no-pretty --no-stream --no-auto-commits             --no-check-update --no-show-model-warnings --no-gitignore             --read CLAUDE.md --read AGENTS.md --read docs/AUTOMATIONS.md             --read "src/content/guide-data/$SLUG.json" --message "Use /tmp/guide-research-task.md as instructions. Fill searchIntent, searcherQuestion and readerCan for fresh records. Keep check titles unchanged." --read /tmp/guide-research-task.md             "data/guide-quality/$SLUG.json" 2>&1 | tail -200 | tee /tmp/research-aider.log
           npm run guide:receipt -- --slug "$SLUG" --stage research --run-id "$GITHUB_RUN_ID"             --checked-at "$(date -u +%FT%TZ)" --artifact "$SLUG.research.json"
           npm run guide:improve -- --slug "$SLUG" --out /tmp/guide-task.md --require-revision-ready
 
       - name: Create the bounded revision
         run: |
+          set -o pipefail
           aider --model "${{ vars.DEEPSEEK_MODEL || 'deepseek/deepseek-chat' }}"             --yes-always --no-pretty --no-stream --no-auto-commits             --no-check-update --no-show-model-warnings --no-gitignore             --read CLAUDE.md --read AGENTS.md --read docs/AUTOMATIONS.md             --message-file /tmp/guide-task.md             "src/content/guide-data/$SLUG.json" 2>&1 | tail -200 | tee /tmp/revision-aider.log
           git diff --quiet -- "src/content/guide-data/$SLUG.json" && { echo "::error::worker made no guide revision"; exit 1; }
           OUTSIDE="$(git diff --name-only | grep -v -E "^(src/content/guide-data/$SLUG.json|data/guide-quality/$SLUG.json)$" || true)"
@@ -105,7 +107,7 @@ jobs:
           mkdir -p /tmp/guide-images
           for round in 1 2 3 4 5 6; do
             python3 scripts/guide_images/find.py --out /tmp/guide-images --count 1 --slug "$SLUG"
-            python3 scripts/guide_images/auto_pick.py --data /tmp/guide-images --slug "$SLUG" || true
+            python3 scripts/guide_images/auto_pick.py --data /tmp/guide-images --slug "$SLUG" || test "$?" -eq 2
           done
           python3 scripts/guide_images/apply.py --data /tmp/guide-images --slug "$SLUG"
           npm run guide:photos -- --slug "$SLUG"
@@ -137,6 +139,7 @@ jobs:
           Set copyReview.reviewer to "automatic-adversarial-review-$GITHUB_RUN_ID", reviewedAt to "$(date -u +%FT%TZ)", and result to pass only if every check passes.
           Keep status draft. Never invent evidence.
           EOF
+          set -o pipefail
           aider --model "${{ vars.DEEPSEEK_REVIEW_MODEL || vars.DEEPSEEK_MODEL || 'deepseek/deepseek-reasoner' }}"             --yes-always --no-pretty --no-stream --no-auto-commits             --no-check-update --no-show-model-warnings --no-gitignore             --read "src/content/guide-data/$SLUG.json" --read CLAUDE.md --read AGENTS.md             --message-file /tmp/guide-review-task.md             "data/guide-quality/$SLUG.json" 2>&1 | tail -200 | tee /tmp/review-aider.log
           npm run guide:receipt -- --slug "$SLUG" --stage independentReview --run-id "$GITHUB_RUN_ID"             --checked-at "$(date -u +%FT%TZ)" --artifact "/tmp/review-aider.log"
           npm run guide:finalize -- --slug "$SLUG"
@@ -149,14 +152,14 @@ jobs:
           git push origin "$BRANCH"
 
 
-      - name: Preserve blocked evidence for the next automatic run
-        if: failure()
+      - name: Retain research and selection evidence on every run
+        if: always()
         uses: actions/upload-artifact@v4
         with:
           name: guide-pipeline-${{ steps.target.outputs.slug }}-${{ github.run_id }}
           path: |
-            /tmp/*.log
-            /tmp/*.md
+            /tmp/review-aider.log
+            /tmp/guide-task.md
             /tmp/*.research.json
             /tmp/guide-images
           if-no-files-found: ignore

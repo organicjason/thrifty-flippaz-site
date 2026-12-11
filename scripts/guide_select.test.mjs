@@ -21,6 +21,8 @@ test("selects an unfinished record before creating the next one", () => {
   const root = fixture();
   fs.writeFileSync(path.join(root, "data/guide-quality/a-guide.json"), JSON.stringify({ guideSlug: "a-guide", status: "draft" }));
   assert.deepEqual(selectGuide(root, { revision: "abc" }), { slug: "a-guide", created: false });
+  fs.writeFileSync(path.join(root, "data/guide-quality/a-guide.json"), JSON.stringify({ guideSlug: "a-guide", status: "review_ready" }));
+  assert.equal(selectGuide(root, {revision:"abc"}).slug, "b-guide");
 });
 
 test("creates the next benchmark record automatically and respects active skips", () => {

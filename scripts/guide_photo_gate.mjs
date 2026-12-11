@@ -6,11 +6,18 @@ import { fileURLToPath } from "node:url";
 
 export function photoBlockers(record, guide) {
   const blockers = [];
+  const used = new Set();
+  if (!record.sectionRequirements?.length || !guide.checks?.length) blockers.push("empty photo plan or guide");
+  for (const check of guide.checks ?? []) {
+    if (record.sectionRequirements?.filter(s => s.title === check.title).length !== 1)
+      blockers.push("missing or duplicate plan for " + check.title);
+  }
   for (const section of record.sectionRequirements ?? []) {
     const check = guide.checks?.find((item) => item.title === section.title);
     if (!check) { blockers.push(`missing guide section: ${section.title}`); continue; }
     const figures = Array.isArray(check.figures) ? check.figures : [];
-    if (figures.length < section.requiredPhotos) {
+    if (![1,2].includes(section.requiredPhotos) || figures.length !== section.requiredPhotos ||
+        section.comparisonRequired !== (section.requiredPhotos === 2)) {
       blockers.push(`${section.title}: ${figures.length}/${section.requiredPhotos} photos`);
       continue;
     }
@@ -21,6 +28,10 @@ export function photoBlockers(record, guide) {
       }
     }
     for (const figure of figures.slice(0, section.requiredPhotos)) {
+      if (used.has(figure.src)) blockers.push(section.title + ": repeated photo");
+      used.add(figure.src);
+      if (!/^(?:cc0|public domain|pd|pdm|cc by(?:-sa)?)(?: \d(?:\.\d)?)?$/i.test(figure.credit?.license ?? ""))
+        blockers.push(section.title + ": unsupported license");
       if (!figure.src || !figure.alt || !figure.caption || !figure.credit?.license || !figure.credit?.url) {
         blockers.push(`${section.title}: photo lacks src, alt, caption, or license receipt`);
       }

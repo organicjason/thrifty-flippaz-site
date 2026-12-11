@@ -47,7 +47,7 @@ export function selectGuide(root, options = {}) {
       const record = JSON.parse(fs.readFileSync(path.join(qualityDir, name), "utf8"));
       return [record.guideSlug, record];
     }));
-  const unfinished = guides.find((guide) => !skip.has(guide.slug) && existing.has(guide.slug) && existing.get(guide.slug).status !== "live_verified");
+  const unfinished = guides.find((guide) => !skip.has(guide.slug) && existing.get(guide.slug)?.status === "draft");
   if (unfinished) return { slug: unfinished.slug, created: false };
   const fresh = guides.find((guide) => !skip.has(guide.slug) && !existing.has(guide.slug));
   if (!fresh) return null;

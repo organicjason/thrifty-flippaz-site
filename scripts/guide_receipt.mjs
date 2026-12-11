@@ -16,6 +16,8 @@ export function recordReceipt(record, { stage, runId, checkedAt, artifact, resul
   if (!text(runId) || !text(checkedAt)) throw new Error("runId and checkedAt are required");
   if (!['pass', 'blocked'].includes(result)) throw new Error("result must be pass or blocked");
   const next = structuredClone(record);
+  if (next.pipeline && (next.pipeline.mode !== "automatic" || next.pipeline.manualSteps !== 0))
+    throw new Error("Cannot relabel manual evidence as automatic");
   next.pipeline ??= {};
   next.pipeline.mode = "automatic";
   next.pipeline.manualSteps = 0;
