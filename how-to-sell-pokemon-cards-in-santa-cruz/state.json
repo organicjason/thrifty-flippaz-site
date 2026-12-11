@@ -1,0 +1,89 @@
+{
+ "slug": "how-to-sell-pokemon-cards-in-santa-cruz",
+ "guide": "src/content/guides/how-to-sell-pokemon-cards-in-santa-cruz.md",
+ "title": "How to sell Pok\u00e9mon cards in Santa Cruz",
+ "round": 1,
+ "points": [
+  {
+   "point": "First-edition stamp",
+   "query": "Pok\u00e9mon first edition stamp card",
+   "anchor": "small circular \u201cEdition 1\u201d stamp on the left side of the card",
+   "tried": [
+    "Pok\u00e9mon first edition stamp card"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Shadowless printing",
+   "query": "Pok\u00e9mon shadowless Base Set card",
+   "anchor": "no drop shadow behind the artwork box",
+   "tried": [
+    "Pok\u00e9mon shadowless Base Set card"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Holographic finish",
+   "query": "Pok\u00e9mon holographic card holo",
+   "anchor": "Holographic finish, first-edition stamps (on early sets)",
+   "tried": [
+    "Pok\u00e9mon holographic card holo"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "WOTC-era set symbols",
+   "query": "Pok\u00e9mon Jungle Fossil set symbol",
+   "anchor": "Base Set, Jungle, Fossil, Team Rocket, the Gym and Neo sets",
+   "tried": [
+    "Pok\u00e9mon Jungle Fossil set symbol"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Condition: centering",
+   "query": "Pok\u00e9mon card centering grading",
+   "anchor": "Centering, edges, corners, surface \u2014 the same four checks",
+   "tried": [
+    "Pok\u00e9mon card centering grading"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Condition: edges and corners",
+   "query": "Pok\u00e9mon card edge wear corners",
+   "anchor": "edges, corners, surface \u2014 the same four checks the grading companies use",
+   "tried": [
+    "Pok\u00e9mon card edge wear corners"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Alternate-art chase cards",
+   "query": "Pok\u00e9mon alternate art secret rare card",
+   "anchor": "alternate arts and chase cards \u2014 but far more bulk",
+   "tried": [
+    "Pok\u00e9mon alternate art secret rare card"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Fake cards",
+   "query": "Pok\u00e9mon counterfeit fake card",
+   "anchor": "modern chase cards are counterfeited, and a fake's value is zero",
+   "tried": [
+    "Pok\u00e9mon counterfeit fake card"
+   ],
+   "seen": [],
+   "dry": 1
+  }
+ ],
+ "complete": false
+}

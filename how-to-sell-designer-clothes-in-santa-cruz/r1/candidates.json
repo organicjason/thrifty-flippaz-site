@@ -1,0 +1,70 @@
+{
+ "slug": "how-to-sell-designer-clothes-in-santa-cruz",
+ "guide": "src/content/guides/how-to-sell-designer-clothes-in-santa-cruz.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "Designer label",
+   "query": "Chanel label tag",
+   "anchor": "Photograph the label of anything Tier 1 or 3 before you decide anything",
+   "candidates": []
+  },
+  {
+   "point": "Size/materials tag",
+   "query": "clothing size materials tag",
+   "anchor": "Photograph the piece and its label (plus any size/materials tag)",
+   "candidates": []
+  },
+  {
+   "point": "Label and materials tag",
+   "query": "designer clothing label tag",
+   "anchor": "Start with the label, the materials tag, and the construction",
+   "candidates": [
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/17557997@N02/3638011059",
+     "image": "https://live.staticflickr.com/3651/3638011059_517a91eba2.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Calsidyrose",
+     "title": "Reyn Spooner Label",
+     "code": "1A"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/157635012@N07/48087867208",
+     "image": "https://live.staticflickr.com/65535/48087867208_2c0e96222b_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Artem Beliaikin",
+     "title": "Sale sign in the shopping mall. Discount tag. Bangkok.",
+     "code": "1B"
+    }
+   ]
+  },
+  {
+   "point": "Construction details",
+   "query": "Chanel jacket lining seams",
+   "anchor": "lined, finished seams, quality hardware",
+   "candidates": []
+  },
+  {
+   "point": "Single-stitch detail",
+   "query": "single stitch vintage band tee",
+   "anchor": "single-stitch band tees, 90s streetwear, leather, branded denim",
+   "candidates": []
+  },
+  {
+   "point": "Inseam measurements",
+   "query": "denim jeans inseam measurement",
+   "anchor": "Brand, cut, and inseam measurements in the listing",
+   "candidates": []
+  },
+  {
+   "point": "Sold listings",
+   "query": "eBay sold listings search",
+   "anchor": "check sold listings for that label and style",
+   "candidates": []
+  }
+ ]
+}

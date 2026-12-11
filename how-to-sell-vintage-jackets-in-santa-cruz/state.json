@@ -1,0 +1,94 @@
+{
+ "slug": "how-to-sell-vintage-jackets-in-santa-cruz",
+ "guide": "src/content/guides/how-to-sell-vintage-jackets-in-santa-cruz.md",
+ "title": "How to sell vintage jackets in Santa Cruz",
+ "round": 1,
+ "points": [
+  {
+   "point": "Brand label",
+   "query": "Schott Perfecto jacket label",
+   "anchor": "brand label, size tag style, union labels",
+   "tried": [
+    "Schott Perfecto jacket label"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Union label",
+   "query": "union made clothing label",
+   "anchor": "union labels (a union bug dates many US-made jackets)",
+   "tried": [
+    "union made clothing label"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/5204/5279747794_37ba3ec16c_b.jpg",
+    "https://live.staticflickr.com/5206/5279747228_f03a6b255b_b.jpg",
+    "https://live.staticflickr.com/5209/5279529404_e7ca0f6182_b.jpg",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/State_of_the_Union_%2840006015401%29.jpg/1280px-State_of_the_Union_%2840006015401%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Care label",
+   "query": "vintage clothing care label",
+   "anchor": "care labels \u2014 their presence, wording, and design",
+   "tried": [
+    "vintage clothing care label"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Zipper brand and pull",
+   "query": "Talon zipper pull",
+   "anchor": "zipper brand and pull style are dating evidence",
+   "tried": [
+    "Talon zipper pull"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Seam stitching",
+   "query": "denim jacket single stitch seam",
+   "anchor": "single-stitch vs double-stitch seams, selvedge on denim",
+   "tried": [
+    "denim jacket single stitch seam"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Leather condition",
+   "query": "vintage leather jacket cracking",
+   "anchor": "cracking at folds, lining tears, and odour",
+   "tried": [
+    "vintage leather jacket cracking"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Levi's red tab",
+   "query": "Levi's red tab jacket",
+   "anchor": "red tab lettering, stitch type, patch material",
+   "tried": [
+    "Levi's red tab jacket"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Measurements",
+   "query": "jacket pit to pit measurement",
+   "anchor": "pit to pit, shoulder, sleeve, and length \u2014 measured flat",
+   "tried": [
+    "jacket pit to pit measurement"
+   ],
+   "seen": [],
+   "dry": 1
+  }
+ ],
+ "complete": false
+}

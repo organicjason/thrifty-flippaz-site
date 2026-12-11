@@ -1,0 +1,71 @@
+{
+ "slug": "how-to-sell-inherited-jewelry",
+ "guide": "src/content/guides/how-to-sell-inherited-jewelry.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "Gold karat stamps",
+   "query": "gold jewelry karat stamp",
+   "anchor": "Stamped 10K, 14K, 18K, 22K (or 417, 585, 750) for gold",
+   "candidates": []
+  },
+  {
+   "point": "Silver marks",
+   "query": "sterling silver jewelry hallmark",
+   "anchor": "925 or \"Sterling\" for silver",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Hallmarks_for_Sophies_Silver_in_Visby,_Sweden.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Hallmarks_for_Sophies_Silver_in_Visby%2C_Sweden.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY 4.0",
+     "license_url": "https://creativecommons.org/licenses/by/4.0",
+     "creator": "W.carter",
+     "title": "Hallmarks for Sophies Silver in Visby, Sweden.jpg",
+     "code": "1A"
+    }
+   ]
+  },
+  {
+   "point": "Platinum marks",
+   "query": "platinum jewelry stamp hallmark",
+   "anchor": "PLAT or PT for platinum",
+   "candidates": []
+  },
+  {
+   "point": "Maker's name or logo",
+   "query": "Trifari jewelry signature mark",
+   "anchor": "A maker's name or logo stamped on the piece",
+   "candidates": []
+  },
+  {
+   "point": "Old-style clasps",
+   "query": "antique jewelry clasp",
+   "anchor": "Handmade work, old-style clasps, mourning jewellery, cameos",
+   "candidates": [
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/26354629@N02/3315764272",
+     "image": "https://live.staticflickr.com/3615/3315764272_48491d830a_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "alexkerhead",
+     "title": "Men like Jewelry too!",
+     "code": "2A"
+    }
+   ]
+  },
+  {
+   "point": "Grading reports and receipts",
+   "query": "diamond grading report certificate",
+   "anchor": "Keep any grading reports, receipts or appraisals that came with the jewellery",
+   "candidates": []
+  },
+  {
+   "point": "Photograph every stamp",
+   "query": "jewelry hallmark stamp photograph",
+   "anchor": "Photograph every piece and every stamp before it leaves the house",
+   "candidates": []
+  }
+ ]
+}

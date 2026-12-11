@@ -1,0 +1,132 @@
+{
+ "slug": "are-old-sports-medals-worth-anything",
+ "guide": "src/content/guide-data/are-old-sports-medals-worth-anything.json",
+ "round": 1,
+ "points": [
+  {
+   "point": "Karat stamp",
+   "query": "10K gold medal stamp",
+   "anchor": "marked 10K on the edge near the bail",
+   "candidates": []
+  },
+  {
+   "point": "STERLING stamp",
+   "query": "sterling silver medal stamp",
+   "anchor": "STERLING: Silver content. Pull it out of the mixed box",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:American_Revolution_%26_War_of_Independence_1765_Medal.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/American_Revolution_%26_War_of_Independence_1765_Medal.jpg/1280px-American_Revolution_%26_War_of_Independence_1765_Medal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "creator": "Berlin-George",
+     "title": "American Revolution & War of Independence 1765 Medal.jpg",
+     "code": "1A"
+    },
+    {
+     "source": "wikimedia",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=29305644",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/7/72/American_Revolution_%26_War_of_Independence_1765_Medal.jpg",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+     "creator": "Berlin-George",
+     "title": "American Revolution & War of Independence 1765 Medal",
+     "code": "1B"
+    }
+   ]
+  },
+  {
+   "point": "Engraved event, place and year",
+   "query": "engraved swimming medal 1924",
+   "anchor": "220 YDS. SWIM / 1ST 1924",
+   "candidates": []
+  },
+  {
+   "point": "Organization on front",
+   "query": "AAU medal front",
+   "anchor": "AAU or a regional association, such as SPA AAU",
+   "candidates": []
+  },
+  {
+   "point": "Winner's name",
+   "query": "Richard Dick Howell Olympic medal",
+   "anchor": "won by 1924 Olympic champion Richard \"Dick\" Howell",
+   "candidates": []
+  },
+  {
+   "point": "Original ribbon, pin, box or frame",
+   "query": "medal original ribbon presentation box",
+   "anchor": "Original ribbon, pin, box or frame: Keep it with the medal",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Bulgarian_Order_of_Civil_Merit_Medal_Set.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Bulgarian_Order_of_Civil_Merit_Medal_Set.jpg/1280px-Bulgarian_Order_of_Civil_Merit_Medal_Set.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Schwerdtner, Johann, 1834-1920",
+     "title": "Bulgarian Order of Civil Merit Medal Set.jpg",
+     "code": "2A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Medal,_decoration_(AM_1968.181-1).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Medal%2C_decoration_%28AM_1968.181-1%29.jpg/1280px-Medal%2C_decoration_%28AM_1968.181-1%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 4.0",
+     "license_url": "https://creativecommons.org/licenses/by/4.0",
+     "creator": "",
+     "title": "Medal, decoration (AM 1968.181-1).jpg",
+     "code": "2B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Medal,_decoration_(AM_1968.181-2).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Medal%2C_decoration_%28AM_1968.181-2%29.jpg/1280px-Medal%2C_decoration_%28AM_1968.181-2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 4.0",
+     "license_url": "https://creativecommons.org/licenses/by/4.0",
+     "creator": "",
+     "title": "Medal, decoration (AM 1968.181-2).jpg",
+     "code": "2C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Medal,_decoration_(AM_1968.181-3).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Medal%2C_decoration_%28AM_1968.181-3%29.jpg/1280px-Medal%2C_decoration_%28AM_1968.181-3%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 4.0",
+     "license_url": "https://creativecommons.org/licenses/by/4.0",
+     "creator": "",
+     "title": "Medal, decoration (AM 1968.181-3).jpg",
+     "code": "2D"
+    }
+   ]
+  },
+  {
+   "point": "Provenance letter and career lot",
+   "query": "medal collection provenance letter",
+   "anchor": "a name plate and a provenance letter sold as one documented lot",
+   "candidates": [
+    {
+     "source": "smithsonian_african_american_history_museum",
+     "page": "https://nmaahc.si.edu/object/nmaahc_2012.154.15",
+     "image": "https://ids.si.edu/ids/deliveryService?id=NMAAHC-2012_154_15_001",
+     "license": "CC0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "creator": "Representative Tom DeLay, American, born 1947",
+     "title": "Letter from US Representative Tom DeLay to Carl Lewis",
+     "code": "3A"
+    },
+    {
+     "source": "smithsonian_african_american_history_museum",
+     "page": "https://nmaahc.si.edu/object/nmaahc_2012.154.15",
+     "image": "https://ids.si.edu/ids/deliveryService?id=NMAAHC-2012_154_15_002",
+     "license": "CC0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+     "creator": "Representative Tom DeLay, American, born 1947",
+     "title": "Letter from US Representative Tom DeLay to Carl Lewis",
+     "code": "3B"
+    }
+   ]
+  }
+ ]
+}

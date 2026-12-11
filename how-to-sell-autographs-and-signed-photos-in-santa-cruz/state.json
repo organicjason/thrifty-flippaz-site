@@ -1,0 +1,89 @@
+{
+ "slug": "how-to-sell-autographs-and-signed-photos-in-santa-cruz",
+ "guide": "src/content/guides/how-to-sell-autographs-and-signed-photos-in-santa-cruz.md",
+ "title": "How to sell autographs and signed photos in Santa Cruz",
+ "round": 1,
+ "points": [
+  {
+   "point": "Back of signed photo",
+   "query": "Eli Wallach signed photo verso",
+   "anchor": "Turn each one over before you look up the signature",
+   "tried": [
+    "Eli Wallach signed photo verso"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Studio credit on back",
+   "query": "Eli Wallach studio credit photo",
+   "anchor": "A studio credit, a dated inscription or a numbered authentication sticker",
+   "tried": [
+    "Eli Wallach studio credit photo"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Dated inscription",
+   "query": "Eli Wallach Tuco inscription photo",
+   "anchor": "a dated inscription or a numbered authentication sticker on the back",
+   "tried": [
+    "Eli Wallach Tuco inscription photo"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Authentication sticker",
+   "query": "PSA/DNA authentication sticker autograph",
+   "anchor": "numbered authentication sticker on the back can point you to the right buyer",
+   "tried": [
+    "PSA/DNA authentication sticker autograph"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Inscription wording",
+   "query": "Eli Wallach Tuco signed inscription",
+   "anchor": "Best wishes, Eli Wallach Tuco",
+   "tried": [
+    "Eli Wallach Tuco signed inscription"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Certificate issuer and number",
+   "query": "PSA/DNA certificate autograph",
+   "anchor": "Photograph the issuer, the number and any sticker on the photo itself",
+   "tried": [
+    "PSA/DNA certificate autograph"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Size and image",
+   "query": "Eli Wallach Tuco 8x10 photo",
+   "anchor": "An 8 \u00d7 10 close-up and an 11 \u00d7 14 still are separate comparisons",
+   "tried": [
+    "Eli Wallach Tuco 8x10 photo"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Damage",
+   "query": "vintage signed photo creases fading",
+   "anchor": "Creases, fading, smudged ink, pin holes or tape",
+   "tried": [
+    "vintage signed photo creases fading"
+   ],
+   "seen": [],
+   "dry": 1
+  }
+ ],
+ "complete": false
+}

@@ -1,0 +1,81 @@
+{
+ "slug": "how-to-sell-designer-handbags-in-santa-cruz",
+ "guide": "src/content/guides/how-to-sell-designer-handbags-in-santa-cruz.md",
+ "title": "How to sell designer handbags in Santa Cruz",
+ "round": 1,
+ "points": [
+  {
+   "point": "Date code / serial tag",
+   "query": "Louis Vuitton date code tag",
+   "anchor": "hide a code inside \u2014 on a leather tab, behind a pocket",
+   "tried": [
+    "Louis Vuitton date code tag"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Mark_Rothko%2C_Seagram_Murals%2C_shown_at_the_Fondation_Louis_Vuitton%2C_Paris_in_2024.jpg/1280px-Mark_Rothko%2C_Seagram_Murals%2C_shown_at_the_Fondation_Louis_Vuitton%2C_Paris_in_2024.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Even stitching",
+   "query": "Louis Vuitton stitching detail",
+   "anchor": "even stitching, correct hardware weight and markings, quality lining",
+   "tried": [
+    "Louis Vuitton stitching detail"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Hardware markings",
+   "query": "Gucci hardware logo markings",
+   "anchor": "correct hardware weight and markings, quality lining, consistent logos",
+   "tried": [
+    "Gucci hardware logo markings"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Consistent logos",
+   "query": "Prada logo lining tag",
+   "anchor": "quality lining, consistent logos. One wrong detail matters more",
+   "tried": [
+    "Prada logo lining tag"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Dust bag, box, strap, receipt",
+   "query": "Louis Vuitton dust bag box",
+   "anchor": "Tossing the dust bag, box, strap, or receipt",
+   "tried": [
+    "Louis Vuitton dust bag box"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Interior leather or fabric tags",
+   "query": "Gucci interior leather tag",
+   "anchor": "Gucci and Prada use interior leather or fabric tags",
+   "tried": [
+    "Gucci interior leather tag"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Strap/shoulder-tab seam stamp",
+   "query": "Louis Vuitton strap stamp",
+   "anchor": "stamped on a strap/shoulder-tab seam \u2014 it varies by era",
+   "tried": [
+    "Louis Vuitton strap stamp"
+   ],
+   "seen": [],
+   "dry": 1
+  }
+ ],
+ "complete": false
+}

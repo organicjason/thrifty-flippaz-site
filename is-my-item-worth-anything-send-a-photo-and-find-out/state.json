@@ -1,0 +1,97 @@
+{
+ "slug": "is-my-item-worth-anything-send-a-photo-and-find-out",
+ "guide": "src/content/guides/is-my-item-worth-anything-send-a-photo-and-find-out.md",
+ "title": "Is my item worth anything? Send a photo and find out",
+ "round": 1,
+ "points": [
+  {
+   "point": "Label close-up",
+   "query": "vintage clothing label tag",
+   "anchor": "a close-up of any label, tag, model number, serial, or maker's mark",
+   "tried": [
+    "vintage clothing label tag"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/3651/3638011059_517a91eba2.jpg",
+    "https://live.staticflickr.com/65535/53928500921_ff841e0ff4_b.jpg"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Maker's mark",
+   "query": "maker's mark stamp pottery",
+   "anchor": "from the marks on the item itself, not from a lookalike listing",
+   "tried": [
+    "maker's mark stamp pottery"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Nampeyo%2C_Hopi_pottery_maker%2C_seated%2C_with_examples_of_her_work%2C_1900_-_NARA_-_520084.jpg/1280px-Nampeyo%2C_Hopi_pottery_maker%2C_seated%2C_with_examples_of_her_work%2C_1900_-_NARA_-_520084.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Stangl_Pottery_ball_vase_stamp.jpg/1280px-Stangl_Pottery_ball_vase_stamp.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Roman_pottery_mortarium.jpg/1280px-Roman_pottery_mortarium.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/0/0f/Roman_imported_Samian_Ware-Terre_Sigillata_pottery_ware_base_fragment_no_makers_mark_70_%E2%80%93_240AD._-_%28FindID_289419%29.jpg"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Record label and deadwax",
+   "query": "vinyl record label deadwax",
+   "anchor": "For records: the label and the deadwax",
+   "tried": [
+    "vinyl record label deadwax"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Card front and back",
+   "query": "Pokemon card front back",
+   "anchor": "For cards: front and back, out of the sleeve if it's safe",
+   "tried": [
+    "Pokemon card front back"
+   ],
+   "seen": [
+    "https://upload.wikimedia.org/wikipedia/commons/7/7a/Nintendo_Card_eReader.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Garment and every tag",
+   "query": "vintage garment clothing tags",
+   "anchor": "For clothing: the garment and every tag",
+   "tried": [
+    "vintage garment clothing tags"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Model or serial number",
+   "query": "camera serial number plate",
+   "anchor": "a close-up of any label, tag, model number, serial number, or maker's mark",
+   "tried": [
+    "camera serial number plate"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Camera%2C_plate_%28AM_1966.222-5%29.jpg/1280px-Camera%2C_plate_%28AM_1966.222-5%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Camera%2C_plate_%28AM_1966.222-4%29.jpg/1280px-Camera%2C_plate_%28AM_1966.222-4%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Camera%2C_plate_%28AM_1966.222-6%29.jpg/1280px-Camera%2C_plate_%28AM_1966.222-6%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Brush_Tractor_16304_Serial_Number_Plate.jpg/1280px-Brush_Tractor_16304_Serial_Number_Plate.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Front and back photos",
+   "query": "vintage jacket front back",
+   "anchor": "Front and back in decent light, plus a close-up",
+   "tried": [
+    "vintage jacket front back"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/A._J._Blue%2C_cavalry_soldier_in_Union_shell_jacket_and_bummer_cap_with_three_Remington_revolvers_in_his_belt%2C_holding_a_sword_LCCN2011645425.jpg/1280px-A._J._Blue%2C_cavalry_soldier_in_Union_shell_jacket_and_bummer_cap_with_three_Remington_revolvers_in_his_belt%2C_holding_a_sword_LCCN2011645425.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/f/f1/Starter_dolphins-jacket.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  }
+ ],
+ "complete": false
+}

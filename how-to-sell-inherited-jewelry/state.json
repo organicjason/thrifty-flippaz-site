@@ -1,0 +1,83 @@
+{
+ "slug": "how-to-sell-inherited-jewelry",
+ "guide": "src/content/guides/how-to-sell-inherited-jewelry.md",
+ "title": "How to sell inherited jewelry",
+ "round": 1,
+ "points": [
+  {
+   "point": "Gold karat stamps",
+   "query": "gold jewelry karat stamp",
+   "anchor": "Stamped 10K, 14K, 18K, 22K (or 417, 585, 750) for gold",
+   "tried": [
+    "gold jewelry karat stamp"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Silver marks",
+   "query": "sterling silver jewelry hallmark",
+   "anchor": "925 or \"Sterling\" for silver",
+   "tried": [
+    "sterling silver jewelry hallmark"
+   ],
+   "seen": [
+    "https://upload.wikimedia.org/wikipedia/commons/a/a4/Hallmarks_for_Sophies_Silver_in_Visby%2C_Sweden.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Platinum marks",
+   "query": "platinum jewelry stamp hallmark",
+   "anchor": "PLAT or PT for platinum",
+   "tried": [
+    "platinum jewelry stamp hallmark"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Maker's name or logo",
+   "query": "Trifari jewelry signature mark",
+   "anchor": "A maker's name or logo stamped on the piece",
+   "tried": [
+    "Trifari jewelry signature mark"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Old-style clasps",
+   "query": "antique jewelry clasp",
+   "anchor": "Handmade work, old-style clasps, mourning jewellery, cameos",
+   "tried": [
+    "antique jewelry clasp"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/3615/3315764272_48491d830a_b.jpg"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Grading reports and receipts",
+   "query": "diamond grading report certificate",
+   "anchor": "Keep any grading reports, receipts or appraisals that came with the jewellery",
+   "tried": [
+    "diamond grading report certificate"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Photograph every stamp",
+   "query": "jewelry hallmark stamp photograph",
+   "anchor": "Photograph every piece and every stamp before it leaves the house",
+   "tried": [
+    "jewelry hallmark stamp photograph"
+   ],
+   "seen": [],
+   "dry": 1
+  }
+ ],
+ "complete": false
+}

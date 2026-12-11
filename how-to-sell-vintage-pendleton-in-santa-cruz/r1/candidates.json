@@ -1,0 +1,70 @@
+{
+ "slug": "how-to-sell-vintage-pendleton-in-santa-cruz",
+ "guide": "src/content/guides/how-to-sell-vintage-pendleton-in-santa-cruz.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "City on the label",
+   "query": "Pendleton Oregon vintage clothing label",
+   "anchor": "Older labels name Pendleton. Portland appears from about the 1950s",
+   "candidates": []
+  },
+  {
+   "point": "Wool wording",
+   "query": "Pendleton virgin wool shirt label",
+   "anchor": "\"Pure virgin wool\" arrives around 1991",
+   "candidates": []
+  },
+  {
+   "point": "Made in country",
+   "query": "Pendleton made in USA label",
+   "anchor": "Pendleton test-ran women's blouses in Mexico in 1992",
+   "candidates": []
+  },
+  {
+   "point": "Woolmark symbol",
+   "query": "Woolmark symbol clothing label",
+   "anchor": "The mark was created in 1964, so a Woolmark label",
+   "candidates": []
+  },
+  {
+   "point": "Since 1863 phrase",
+   "query": "Pendleton since 1863 label",
+   "anchor": "First appears around 1995. A late label",
+   "candidates": []
+  },
+  {
+   "point": "RN 29685 number",
+   "query": "Pendleton RN 29685 tag",
+   "anchor": "Confirms Pendleton made it. It does not date it",
+   "candidates": []
+  },
+  {
+   "point": "Care tag",
+   "query": "Pendleton care content tag",
+   "anchor": "A dating hint only; resellers commonly read care tags",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Naval_Hospital_Camp_Pendleton_activity_160119-N-LK819-006.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Naval_Hospital_Camp_Pendleton_activity_160119-N-LK819-006.jpg/1280px-Naval_Hospital_Camp_Pendleton_activity_160119-N-LK819-006.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Markian R Carreon",
+     "title": "Naval Hospital Camp Pendleton activity 160119-N-LK819-006.jpg",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Naval_Hospital_at_Marine_Corps_Base_Camp_Pendleton_121018-N-PB383-337.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Naval_Hospital_at_Marine_Corps_Base_Camp_Pendleton_121018-N-PB383-337.jpg/1280px-Naval_Hospital_at_Marine_Corps_Base_Camp_Pendleton_121018-N-PB383-337.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Seaman Dominique Pineiro",
+     "title": "Naval Hospital at Marine Corps Base Camp Pendleton 121018-N-PB383-337.jpg",
+     "code": "1B"
+    }
+   ]
+  }
+ ]
+}

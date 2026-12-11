@@ -1,0 +1,90 @@
+{
+ "slug": "are-old-sports-medals-worth-anything",
+ "guide": "src/content/guide-data/are-old-sports-medals-worth-anything.json",
+ "title": "Are old sports medals worth anything?",
+ "round": 1,
+ "points": [
+  {
+   "point": "Karat stamp",
+   "query": "10K gold medal stamp",
+   "anchor": "marked 10K on the edge near the bail",
+   "tried": [
+    "10K gold medal stamp"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "STERLING stamp",
+   "query": "sterling silver medal stamp",
+   "anchor": "STERLING: Silver content. Pull it out of the mixed box",
+   "tried": [
+    "sterling silver medal stamp"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/American_Revolution_%26_War_of_Independence_1765_Medal.jpg/1280px-American_Revolution_%26_War_of_Independence_1765_Medal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/7/72/American_Revolution_%26_War_of_Independence_1765_Medal.jpg"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Engraved event, place and year",
+   "query": "engraved swimming medal 1924",
+   "anchor": "220 YDS. SWIM / 1ST 1924",
+   "tried": [
+    "engraved swimming medal 1924"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Organization on front",
+   "query": "AAU medal front",
+   "anchor": "AAU or a regional association, such as SPA AAU",
+   "tried": [
+    "AAU medal front"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Winner's name",
+   "query": "Richard Dick Howell Olympic medal",
+   "anchor": "won by 1924 Olympic champion Richard \"Dick\" Howell",
+   "tried": [
+    "Richard Dick Howell Olympic medal"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Original ribbon, pin, box or frame",
+   "query": "medal original ribbon presentation box",
+   "anchor": "Original ribbon, pin, box or frame: Keep it with the medal",
+   "tried": [
+    "medal original ribbon presentation box"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Medal%2C_decoration_%28AM_1968.181-2%29.jpg/1280px-Medal%2C_decoration_%28AM_1968.181-2%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/39/Bulgarian_Order_of_Civil_Merit_Medal_Set.jpg/1280px-Bulgarian_Order_of_Civil_Merit_Medal_Set.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Medal%2C_decoration_%28AM_1968.181-3%29.jpg/1280px-Medal%2C_decoration_%28AM_1968.181-3%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Medal%2C_decoration_%28AM_1968.181-1%29.jpg/1280px-Medal%2C_decoration_%28AM_1968.181-1%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Provenance letter and career lot",
+   "query": "medal collection provenance letter",
+   "anchor": "a name plate and a provenance letter sold as one documented lot",
+   "tried": [
+    "medal collection provenance letter"
+   ],
+   "seen": [
+    "https://ids.si.edu/ids/deliveryService?id=NMAAHC-2012_154_15_001",
+    "https://ids.si.edu/ids/deliveryService?id=NMAAHC-2012_154_15_002"
+   ],
+   "dry": 0
+  }
+ ],
+ "complete": false
+}

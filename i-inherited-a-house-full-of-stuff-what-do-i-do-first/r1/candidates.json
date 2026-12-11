@@ -1,0 +1,140 @@
+{
+ "slug": "i-inherited-a-house-full-of-stuff-what-do-i-do-first",
+ "guide": "src/content/guides/i-inherited-a-house-full-of-stuff-what-do-i-do-first.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "The short answer",
+   "query": "The short answer",
+   "anchor": "The short answer",
+   "candidates": [
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/142187213@N05/29140652115",
+     "image": "https://live.staticflickr.com/8008/29140652115_998ddb1cee_b.jpg",
+     "license": "Public domain",
+     "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "creator": "ipressthis",
+     "title": "Short Answer, They Don't",
+     "code": "1A"
+    }
+   ]
+  },
+  {
+   "point": "The first steps, in order",
+   "query": "The first steps, in order",
+   "anchor": "The first steps, in order",
+   "candidates": []
+  },
+  {
+   "point": "The early decisions, and what each one costs",
+   "query": "The early decisions, and what each one costs",
+   "anchor": "The early decisions, and what each one costs",
+   "candidates": []
+  },
+  {
+   "point": "Pause and document first",
+   "query": "Pause and document first",
+   "anchor": "Pause and document first",
+   "candidates": [
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/36766427@N05/5244459241",
+     "image": "https://live.staticflickr.com/5090/5244459241_f105c94f3d_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "philhearing",
+     "title": "6/52 - life on pause.",
+     "code": "2A"
+    }
+   ]
+  },
+  {
+   "point": "One flat offer for the contents",
+   "query": "One flat offer for the contents",
+   "anchor": "One flat offer for the contents",
+   "candidates": [
+    {
+     "source": "wikimedia",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=97412415",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Tiny_silver_coin_cleaned_for_ID%2C_June_2018._Coin_flat%2C_not_dished_like_others_of_similar_design_in_hoard._One_side_very_worn_and_undistinguishable%2C_other_elaborate_stepped_design._%28FindID_889614-1023017%29.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "The British Museum, Pippa Pearce, 2018-08-06 17:11:25",
+     "title": "<div class='fn'> Tiny silver coin cleaned for ID, June 2018. Coin flat, not dish",
+     "code": "3A"
+    }
+   ]
+  },
+  {
+   "point": "Hauler takes \u201cthe lot\u201d",
+   "query": "Hauler takes \u201cthe lot\u201d",
+   "anchor": "Hauler takes \u201cthe lot\u201d",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Its_beginning_to_feel_a_lot_like_christmas_(2107947369).jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/2/2e/Its_beginning_to_feel_a_lot_like_christmas_%282107947369%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "creator": "aussiegall from sydney, Australia",
+     "title": "Its beginning to feel a lot like christmas (2107947369).jpg",
+     "code": "4A"
+    }
+   ]
+  },
+  {
+   "point": "DIY selling everything",
+   "query": "DIY selling everything",
+   "anchor": "DIY selling everything",
+   "candidates": []
+  },
+  {
+   "point": "The Santa Cruz angle",
+   "query": "The Santa Cruz angle",
+   "anchor": "The Santa Cruz angle",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Altar_of_Saint_Michael_the_Archangel_Church,_Santa_Cruz,_Zambales.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Altar_of_Saint_Michael_the_Archangel_Church%2C_Santa_Cruz%2C_Zambales.jpg/1280px-Altar_of_Saint_Michael_the_Archangel_Church%2C_Santa_Cruz%2C_Zambales.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "creator": "Ramon FVelasquez",
+     "title": "Altar of Saint Michael the Archangel Church, Santa Cruz, Zambales.jpg",
+     "code": "5A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Balcones_de_la_Avenida_Maritima_-_Santa_Cruz_de_La_Palma_14.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Balcones_de_la_Avenida_Maritima_-_Santa_Cruz_de_La_Palma_14.jpg/1280px-Balcones_de_la_Avenida_Maritima_-_Santa_Cruz_de_La_Palma_14.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "creator": "H. Zell",
+     "title": "Balcones de la Avenida Maritima - Santa Cruz de La Palma 14.jpg",
+     "code": "5B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Big_wave_breaking_in_Santa_Cruz.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2a/Big_wave_breaking_in_Santa_Cruz.jpg/1280px-Big_wave_breaking_in_Santa_Cruz.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "creator": "Brocken Inaglory",
+     "title": "Big wave breaking in Santa Cruz.jpg",
+     "code": "5C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Iguana_marina_(Amblyrhynchus_cristatus),_Las_Bachas,_isla_Santa_Cruz,_islas_Gal%C3%A1pagos,_Ecuador,_2015-07-23,_DD_23.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Iguana_marina_%28Amblyrhynchus_cristatus%29%2C_Las_Bachas%2C_isla_Santa_Cruz%2C_islas_Gal%C3%A1pagos%2C_Ecuador%2C_2015-07-23%2C_DD_23.jpg/1280px-Iguana_marina_%28Amblyrhynchus_cristatus%29%2C_Las_Bachas%2C_isla_Santa_Cruz%2C_islas_Gal%C3%A1pagos%2C_Ecuador%2C_2015-07-23%2C_DD_23.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Diego Delso",
+     "title": "Iguana marina (Amblyrhynchus cristatus), Las Bachas, isla Santa Cruz, islas Gal\u00e1pagos, Ecuador, 2015-07-23, DD 23.jpg",
+     "code": "5D"
+    }
+   ]
+  }
+ ]
+}

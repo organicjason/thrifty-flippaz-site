@@ -1,0 +1,184 @@
+{
+ "slug": "is-my-item-worth-anything-send-a-photo-and-find-out",
+ "guide": "src/content/guides/is-my-item-worth-anything-send-a-photo-and-find-out.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "Label close-up",
+   "query": "vintage clothing label tag",
+   "anchor": "a close-up of any label, tag, model number, serial, or maker's mark",
+   "candidates": [
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/17557997@N02/3638011059",
+     "image": "https://live.staticflickr.com/3651/3638011059_517a91eba2.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Calsidyrose",
+     "title": "Reyn Spooner Label",
+     "code": "1A"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/48889115061@N01/53928500921",
+     "image": "https://live.staticflickr.com/65535/53928500921_ff841e0ff4_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Howdy, I'm HMK",
+     "title": "Tiki Wednesday : Cotton Label Mockup : Adam",
+     "code": "1B"
+    }
+   ]
+  },
+  {
+   "point": "Maker's mark",
+   "query": "maker's mark stamp pottery",
+   "anchor": "from the marks on the item itself, not from a lookalike listing",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Nampeyo,_Hopi_pottery_maker,_seated,_with_examples_of_her_work,_1900_-_NARA_-_520084.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Nampeyo%2C_Hopi_pottery_maker%2C_seated%2C_with_examples_of_her_work%2C_1900_-_NARA_-_520084.jpg/1280px-Nampeyo%2C_Hopi_pottery_maker%2C_seated%2C_with_examples_of_her_work%2C_1900_-_NARA_-_520084.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Henry Peabody",
+     "title": "Nampeyo, Hopi pottery maker, seated, with examples of her work, 1900 - NARA - 520084.jpg",
+     "code": "2A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Roman_pottery_mortarium.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Roman_pottery_mortarium.jpg/1280px-Roman_pottery_mortarium.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "creator": "AgTigress",
+     "title": "Roman pottery mortarium.jpg",
+     "code": "2B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Stangl_Pottery_ball_vase_stamp.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Stangl_Pottery_ball_vase_stamp.jpg/1280px-Stangl_Pottery_ball_vase_stamp.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Dreamyshade",
+     "title": "Stangl Pottery ball vase stamp.jpg",
+     "code": "2C"
+    },
+    {
+     "source": "wikimedia",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=55504290",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/0/0f/Roman_imported_Samian_Ware-Terre_Sigillata_pottery_ware_base_fragment_no_makers_mark_70_%E2%80%93_240AD._-_%28FindID_289419%29.jpg",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "creator": "The Portable Antiquities Scheme, Stuart Noon, 2010-02-24 16:00:09",
+     "title": "<div class='fn'> Roman imported Samian Ware/Terre Sigillata pottery ware base fr",
+     "code": "2D"
+    }
+   ]
+  },
+  {
+   "point": "Record label and deadwax",
+   "query": "vinyl record label deadwax",
+   "anchor": "For records: the label and the deadwax",
+   "candidates": []
+  },
+  {
+   "point": "Card front and back",
+   "query": "Pokemon card front back",
+   "anchor": "For cards: front and back, out of the sleeve if it's safe",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Nintendo_Card_eReader.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/7/7a/Nintendo_Card_eReader.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 3.0",
+     "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+     "creator": "Flipperwald Gespud at German Wikipedia",
+     "title": "Nintendo Card eReader.jpg",
+     "code": "3A"
+    }
+   ]
+  },
+  {
+   "point": "Garment and every tag",
+   "query": "vintage garment clothing tags",
+   "anchor": "For clothing: the garment and every tag",
+   "candidates": []
+  },
+  {
+   "point": "Model or serial number",
+   "query": "camera serial number plate",
+   "anchor": "a close-up of any label, tag, model number, serial number, or maker's mark",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Brush_Tractor_16304_Serial_Number_Plate.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Brush_Tractor_16304_Serial_Number_Plate.jpg/1280px-Brush_Tractor_16304_Serial_Number_Plate.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "JohnPaulGreenwood",
+     "title": "Brush Tractor 16304 Serial Number Plate.jpg",
+     "code": "4A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Camera,_plate_(AM_1966.222-4).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Camera%2C_plate_%28AM_1966.222-4%29.jpg/1280px-Camera%2C_plate_%28AM_1966.222-4%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 4.0",
+     "license_url": "https://creativecommons.org/licenses/by/4.0",
+     "creator": "Rochester Optical & Camera Co",
+     "title": "Camera, plate (AM 1966.222-4).jpg",
+     "code": "4B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Camera,_plate_(AM_1966.222-5).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Camera%2C_plate_%28AM_1966.222-5%29.jpg/1280px-Camera%2C_plate_%28AM_1966.222-5%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 4.0",
+     "license_url": "https://creativecommons.org/licenses/by/4.0",
+     "creator": "Rochester Optical & Camera Co",
+     "title": "Camera, plate (AM 1966.222-5).jpg",
+     "code": "4C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Camera,_plate_(AM_1966.222-6).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Camera%2C_plate_%28AM_1966.222-6%29.jpg/1280px-Camera%2C_plate_%28AM_1966.222-6%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 4.0",
+     "license_url": "https://creativecommons.org/licenses/by/4.0",
+     "creator": "Rochester Optical & Camera Co",
+     "title": "Camera, plate (AM 1966.222-6).jpg",
+     "code": "4D"
+    }
+   ]
+  },
+  {
+   "point": "Front and back photos",
+   "query": "vintage jacket front back",
+   "anchor": "Front and back in decent light, plus a close-up",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:A._J._Blue,_cavalry_soldier_in_Union_shell_jacket_and_bummer_cap_with_three_Remington_revolvers_in_his_belt,_holding_a_sword_LCCN2011645425.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/A._J._Blue%2C_cavalry_soldier_in_Union_shell_jacket_and_bummer_cap_with_three_Remington_revolvers_in_his_belt%2C_holding_a_sword_LCCN2011645425.jpg/1280px-A._J._Blue%2C_cavalry_soldier_in_Union_shell_jacket_and_bummer_cap_with_three_Remington_revolvers_in_his_belt%2C_holding_a_sword_LCCN2011645425.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Liljenquist Family Collection of Civil War Photographs",
+     "title": "A. J. Blue, cavalry soldier in Union shell jacket and bummer cap with three Remington revolvers in his belt, holding a sword LCCN2011645425.jpg",
+     "code": "5A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Starter_dolphins-jacket.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/f/f1/Starter_dolphins-jacket.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "creator": "Fma12",
+     "title": "Starter dolphins-jacket.jpg",
+     "code": "5B"
+    }
+   ]
+  }
+ ]
+}
