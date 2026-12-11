@@ -1,4 +1,5 @@
 """Bounded Responses API worker. Only the selected data record can change."""
+from guide_worker_ledger import reserve, finish, digest
 import base64
 import datetime as dt
 import hashlib
@@ -177,13 +178,25 @@ def main(stage, env, tmp=Path('/tmp'), send=request):
     else:
         packet['brief'] = (tmp / ('guide-research-task.md' if stage == 'research' else 'guide-task.md')).read_text()
     content = [{'type':'input_text','text':json.dumps(packet)}] + images
-    result, calls = generate(stage, content, env, send)
-    evidence = tmp / f'guide-openai-{stage}.json'
-    evidence.write_text(json.dumps({'version':VERSION,'run':run,'slug':slug,'stage':stage,
-        'inputHash':hashlib.sha256(json.dumps(content).encode()).hexdigest(),'calls':calls,
-        'verdict':result if stage == 'review' else None}, indent=2))
-    output = apply(stage, result, record, guide, raw, run)
+    require(env.get('GUIDE_OPENAI_PAID_AUTHORIZED') == 'true' and
+            env.get('GUIDE_AUTOMATION_ENABLED') == 'true', 'OpenAI generation is disabled')
+    limit = int(env.get('MAX_DAILY_RUNS') or '0')
     target = page if stage == 'revision' else bench
+    context = dict(packet)
+    del context['guide' if stage == 'revision' else 'benchmark']
+    identity = digest([VERSION, stage, env.get('GUIDE_OPENAI_MODEL'), context, images])
+    key = '/'.join([run, slug, stage])
+    cached = reserve(key, identity, digest(json.loads(target.read_text())), limit)
+    if cached:
+        output, metadata = cached['output'], cached['evidence']
+    else:
+        result, calls = generate(stage, content, env, send)
+        output = apply(stage, result, record, guide, raw, run)
+        metadata = {'version':VERSION,'run':run,'slug':slug,'stage':stage,
+                    'inputHash':digest(content),'calls':calls,
+                    'verdict':result if stage == 'review' else None}
+        finish(key, output, metadata)
+    (tmp / f'guide-openai-{stage}.json').write_text(json.dumps(metadata, indent=2))
     pending = target.with_suffix('.pending')
     pending.write_text(json.dumps(output, indent=2, ensure_ascii=False) + '\n')
     pending.replace(target)

@@ -1,6 +1,7 @@
 import json
 from pathlib import Path
 import tempfile
+import subprocess
 import unittest
 from contextlib import chdir
 from unittest.mock import Mock
@@ -60,8 +61,34 @@ class GuideWorker(unittest.TestCase):
                          {},dict(guideSlug='denim',productionUrl='page',searchConsole={'keys':['wrong','page']},
                                  exactQuery='label'),'124')
 
+    def test_two_runners_share_one_slot(self):
+        from concurrent.futures import ThreadPoolExecutor
+        from threading import Barrier
+        import sys
+        scripts = str(Path(__file__).resolve().parent)
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            subprocess.run(['git','init','--bare','-q',str(root/'origin')],check=True)
+            start = Barrier(2)
+            def runner(name):
+                path = root/name
+                subprocess.run(['git','clone','-q',str(root/'origin'),str(path)],check=True)
+                start.wait()
+                code = ("import sys; sys.path.insert(0,sys.argv[1]); "
+                        "from guide_worker_ledger import reserve; reserve(sys.argv[2],'ctx','original',1)")
+                return subprocess.run([sys.executable,'-c',code,scripts,name],
+                                      cwd=path,capture_output=True,text=True)
+            with ThreadPoolExecutor(2) as pool:
+                results = list(pool.map(runner, ['one','two']))
+            self.assertEqual(sorted(r.returncode for r in results),[0,1])
+            self.assertIn('Daily OpenAI stage limit reached',''.join(r.stderr for r in results))
+
     def test_cli_path_preserves_draft_until_valid(self):
         with tempfile.TemporaryDirectory() as folder, chdir(folder):
+            subprocess.run(['git','init','-q'],check=True)
+            subprocess.run(['git','init','--bare','-q','remote.git'],check=True)
+            subprocess.run(['git','remote','add','origin','remote.git'],check=True)
+            ENV['MAX_DAILY_RUNS']='2'
             record = Path('data/guide-quality/denim.json')
             page = Path('src/content/guide-data/denim.json')
             for path in (record,page):
@@ -75,9 +102,13 @@ class GuideWorker(unittest.TestCase):
             with self.assertRaises(ValueError):
                 worker.main('revision',ENV,Path('.'),send)
             self.assertEqual(json.loads(page.read_text()),guide)
+            ENV['GITHUB_RUN_ID']='125'
             send.return_value=response(json.dumps({**guide,'intro':'new'}))
             worker.main('revision',ENV,Path('.'),send)
             self.assertEqual(json.loads(page.read_text())['intro'],'new')
+            send.reset_mock()
+            worker.main('revision',ENV,Path('.'),send)
+            send.assert_not_called()
             self.assertNotIn(ENV['OPENAI_API_KEY'],Path('guide-openai-revision.json').read_text())
             self.assertEqual(json.loads(record.read_text())['status'],'draft')
 
