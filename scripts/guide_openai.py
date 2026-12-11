@@ -1,5 +1,8 @@
 """Bounded Responses API worker. Only the selected data record can change."""
 from guide_worker_ledger import reserve, finish, digest
+from guide_worker_ledger import adjust_spend, retryable_stage
+from decimal import Decimal
+import time
 import base64
 import datetime as dt
 import hashlib
@@ -58,7 +61,59 @@ def request(key, payload=None):
         with urllib.request.urlopen(req, timeout=150) as response:
             return json.load(response)
     except urllib.error.HTTPError as exc:
+        if exc.code == 429:
+            try:
+                code = json.load(exc).get('error', {}).get('code')
+            except (ValueError, AttributeError):
+                code = None
+            raise RateLimited(code == 'insufficient_quota', exc.headers.get('Retry-After')) from None
         raise RuntimeError(f'OpenAI HTTP {exc.code}') from None
+
+
+class RateLimited(RuntimeError):
+    def __init__(self, quota=False, retry_after=None):
+        super().__init__('OpenAI quota exhausted' if quota else 'OpenAI rate limit reached')
+        self.quota = quota
+        self.retry_after = retry_after
+
+
+class BudgetPaused(ValueError):
+    pass
+
+
+def budgeted_send(send, env, key, payload):
+    # Published standard GPT-4.1 mini rates per token, in tenths of a microdollar.
+    # Full context is a conservative bound covering both text and screenshot input.
+    if payload['model'] not in ('gpt-4.1-mini', 'gpt-4.1-mini-2025-04-14'):
+        raise BudgetPaused('Model needs a verified price and context bound')
+    cap = int(min(Decimal('1.50'), Decimal(env.get('DAILY_BUDGET_USD') or '0')) * 10_000_000)
+    hold = 1_047_576 * 4 + payload['max_output_tokens'] * 16
+    for attempt in range(3):
+        day = dt.datetime.now(dt.timezone.utc).date().isoformat()
+        try:
+            adjust_spend(day, hold, cap)
+        except ValueError as exc:
+            raise BudgetPaused(str(exc)) from exc
+        try:
+            answer = send(key, dict(payload, service_tier='default'))
+        except RateLimited as exc:
+            adjust_spend(day, -hold, cap)
+            if exc.quota or attempt == 2:
+                raise
+            delay = 20 * 2**attempt
+            if exc.retry_after and str(exc.retry_after).isdigit():
+                delay = max(delay, int(exc.retry_after))
+            if delay > 120:
+                raise
+            time.sleep(delay)
+            continue
+        usage = answer.get('usage') or {}
+        inputs, outputs = usage.get('input_tokens'), usage.get('output_tokens')
+        if type(inputs) is int and type(outputs) is int and inputs >= 0 and outputs >= 0:
+            actual = inputs * 4 + outputs * 16
+            if actual <= hold:
+                adjust_spend(day, actual - hold, cap)
+        return answer
 
 
 def generate(stage, content, env, send=request):
@@ -190,7 +245,12 @@ def main(stage, env, tmp=Path('/tmp'), send=request):
     if cached:
         output, metadata = cached['output'], cached['evidence']
     else:
-        result, calls = generate(stage, content, env, send)
+        try:
+            result, calls = generate(stage, content, env,
+                lambda token, payload: budgeted_send(send, env, token, payload))
+        except (RateLimited, BudgetPaused):
+            retryable_stage(key)
+            raise
         output = apply(stage, result, record, guide, raw, run)
         metadata = {'version':VERSION,'run':run,'slug':slug,'stage':stage,
                     'inputHash':digest(content),'calls':calls,
