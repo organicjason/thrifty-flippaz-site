@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { benchmarkBlockers } from "./guide_improve.mjs";
 
 const ROOT = process.cwd();
 const GUIDE_PREFIXES = ["src/content/guides/", "src/content/guide-data/"];
@@ -53,6 +54,8 @@ export function auditGuideRecord(record, guide, options = {}) {
   }
 
   if (READY_STATES.has(record.status)) {
+    for (const error of benchmarkBlockers(record, guide)) fail(error);
+
     const top = Array.isArray(record.topOrganicResults) ? record.topOrganicResults : [];
     if (top.length !== 3 || top.map((item) => item.rank).sort().join(",") !== "1,2,3") {
       fail("topOrganicResults must contain ranks 1, 2, and 3");
@@ -100,7 +103,7 @@ export function auditGuideRecord(record, guide, options = {}) {
     }
   }
 
-  return errors;
+  return [...new Set(errors)];
 }
 
 function changedFiles(base) {
