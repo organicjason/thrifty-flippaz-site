@@ -1,0 +1,52 @@
+name: Private operations snapshot
+on:
+  push:
+    branches: [production/cloudflare]
+    paths: ['ops/**', 'functions/ops/**', 'functions/api/ops-live.js', 'scripts/ops_feed.py', '.github/workflows/ops-snapshot.yml']
+  workflow_run:
+    workflows: ["Automatic guide pipeline", "Verify live automatic guides", "Workbench recovery", "Regional sales hub preview", "Hunt watch (TF Hunts Drive folder -> prepared hunt)", "Guide ID photos (nightly)", "Deploy Cloudflare Pages production", "eBay nightly audit", "Instagram stats (what hits)"]
+    types: [in_progress, completed]
+  workflow_dispatch:
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+concurrency:
+  group: private-ops-snapshot
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.event_name != 'workflow_run' || (github.event.workflow_run.event != 'pull_request' && github.event.workflow_run.head_repository.full_name == github.repository)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: production/cloudflare
+          persist-credentials: false
+      - name: Record workflow transition
+        if: github.event_name == 'workflow_run'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPS_CF_TOKEN: ${{ secrets.CLOUDFLARE }}
+          CF_ACCOUNT_ID: a55044847801a4b899ac92ef999a9364
+          OPS_PATH: ${{ github.event.workflow_run.path }}
+          OPS_RUN: ${{ github.event.workflow_run.id }}
+          OPS_PHASE: ${{ github.event.workflow_run.conclusion || github.event.workflow_run.status }}
+        run: OPS_JOB="${OPS_PATH##*/}" python3 scripts/ops_feed.py event
+      - name: Refresh private operational totals
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPS_CF_TOKEN: ${{ secrets.CLOUDFLARE }}
+          CF_ACCOUNT_ID: a55044847801a4b899ac92ef999a9364
+          OPENAI_AVAILABLE_BALANCE_USD: ${{ vars.OPENAI_AVAILABLE_BALANCE_USD }}
+          DEEPSEEK_AVAILABLE_BALANCE_USD: ${{ vars.DEEPSEEK_AVAILABLE_BALANCE_USD }}
+        run: python3 scripts/ops_feed.py snapshot
+      - uses: actions/upload-artifact@v4
+        if: always() && github.event.repository.private
+        with:
+          name: ops-snapshot-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ops-snapshot.json
+          retention-days: 7
+          if-no-files-found: warn

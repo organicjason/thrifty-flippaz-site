@@ -144,6 +144,17 @@ jobs:
           git checkout -b "$BRANCH"
           cp "src/content/guide-data/$SLUG.json" /tmp/guide-original.json
 
+      - name: Report research progress
+        if: success()
+        continue-on-error: true
+        timeout-minutes: 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPS_CF_TOKEN: ${{ secrets.CLOUDFLARE }}
+          CF_ACCOUNT_ID: a55044847801a4b899ac92ef999a9364
+        run: |
+          python3 scripts/ops_feed.py pulse research 'started'
+
       - name: Collect exact Search Console and opened top-three evidence
         env:
           GSC_CLIENT_ID: ${{ secrets.GSC_CLIENT_ID }}
@@ -161,6 +172,17 @@ jobs:
         if: env.GUIDE_OPENAI_PAID_AUTHORIZED != 'true'
         run: pip install -q aider-chat
 
+      - name: Report research progress
+        if: success()
+        continue-on-error: true
+        timeout-minutes: 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPS_CF_TOKEN: ${{ secrets.CLOUDFLARE }}
+          CF_ACCOUNT_ID: a55044847801a4b899ac92ef999a9364
+        run: |
+          python3 scripts/ops_feed.py pulse research 'inputs collected'
+
       - name: Compile the machine research into the benchmark
         env:
           OPENAI_API_KEY: ${{ vars.GUIDE_OPENAI_PAID_AUTHORIZED == 'true' && secrets.CHATGBTAPI || '' }}
@@ -175,6 +197,18 @@ jobs:
           fi
           npm run guide:receipt -- --slug "$SLUG" --stage research --run-id "$GITHUB_RUN_ID"             --checked-at "$(date -u +%FT%TZ)" --artifact "$SLUG.research.json"
           npm run guide:improve -- --slug "$SLUG" --out /tmp/guide-task.md --require-revision-ready
+
+      - name: Report revision progress
+        if: success()
+        continue-on-error: true
+        timeout-minutes: 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPS_CF_TOKEN: ${{ secrets.CLOUDFLARE }}
+          CF_ACCOUNT_ID: a55044847801a4b899ac92ef999a9364
+        run: |
+          python3 scripts/ops_feed.py pulse research completed
+          python3 scripts/ops_feed.py pulse revision 'started'
 
       - name: Create the bounded revision
         env:
@@ -193,6 +227,18 @@ jobs:
           test -z "$OUTSIDE" || { echo "::error::scope drift: $OUTSIDE"; exit 1; }
           npm run guide:receipt -- --slug "$SLUG" --stage revision --run-id "$GITHUB_RUN_ID"             --checked-at "$(date -u +%FT%TZ)" --artifact "src/content/guide-data/$SLUG.json"
 
+      - name: Report photos progress
+        if: success()
+        continue-on-error: true
+        timeout-minutes: 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPS_CF_TOKEN: ${{ secrets.CLOUDFLARE }}
+          CF_ACCOUNT_ID: a55044847801a4b899ac92ef999a9364
+        run: |
+          python3 scripts/ops_feed.py pulse revision completed
+          python3 scripts/ops_feed.py pulse photos 'started'
+
       - name: Find, score, and apply licensed section photos automatically
         env:
           DEEPSEEK_API_KEY: ""
@@ -207,11 +253,33 @@ jobs:
           npm run guide:photos -- --slug "$SLUG"
           npm run guide:receipt -- --slug "$SLUG" --stage photos --run-id "$GITHUB_RUN_ID"             --checked-at "$(date -u +%FT%TZ)" --artifact "/tmp/guide-images"
 
+      - name: Report checks progress
+        if: success()
+        continue-on-error: true
+        timeout-minutes: 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPS_CF_TOKEN: ${{ secrets.CLOUDFLARE }}
+          CF_ACCOUNT_ID: a55044847801a4b899ac92ef999a9364
+        run: |
+          python3 scripts/ops_feed.py pulse checks 'started'
+
       - name: Deterministic guide, source, link, and build checks
         run: |
           npm run guide:completion:test
           npm run guide:check
           npm run build
+
+      - name: Report screenshots progress
+        if: success()
+        continue-on-error: true
+        timeout-minutes: 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPS_CF_TOKEN: ${{ secrets.CLOUDFLARE }}
+          CF_ACCOUNT_ID: a55044847801a4b899ac92ef999a9364
+        run: |
+          python3 scripts/ops_feed.py pulse screenshots 'started'
 
       - name: Capture 390px and 1280px proof automatically
         run: |
@@ -222,6 +290,17 @@ jobs:
           for i in {1..30}; do curl -fsS http://127.0.0.1:4321/ >/dev/null && break; sleep 1; done
           npm run guide:capture -- --slug "$SLUG" --base-url http://127.0.0.1:4321
           npm run guide:receipt -- --slug "$SLUG" --stage screenshots --run-id "$GITHUB_RUN_ID"             --checked-at "$(date -u +%FT%TZ)" --artifact "data/guide-quality/screenshots"
+
+      - name: Report review progress
+        if: success()
+        continue-on-error: true
+        timeout-minutes: 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPS_CF_TOKEN: ${{ secrets.CLOUDFLARE }}
+          CF_ACCOUNT_ID: a55044847801a4b899ac92ef999a9364
+        run: |
+          python3 scripts/ops_feed.py pulse review 'started'
 
       - name: Run a separate adversarial evidence review
         env:
@@ -251,6 +330,18 @@ jobs:
           npm run guide:finalize -- --slug "$SLUG"
           npm run guide:completion -- "src/content/guide-data/$SLUG.json"
 
+      - name: Report candidate progress
+        if: success()
+        continue-on-error: true
+        timeout-minutes: 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPS_CF_TOKEN: ${{ secrets.CLOUDFLARE }}
+          CF_ACCOUNT_ID: a55044847801a4b899ac92ef999a9364
+        run: |
+          python3 scripts/ops_feed.py pulse review completed
+          python3 scripts/ops_feed.py pulse candidate 'started'
+
       - name: Persist one review candidate
         id: saved
         run: |
@@ -266,6 +357,17 @@ jobs:
           name: guide-head-${{ steps.saved.outputs.head }}-${{ github.run_id }}
           path: /tmp/guide-candidate-head.txt
           if-no-files-found: error
+
+      - name: Report build progress
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPS_CF_TOKEN: ${{ secrets.CLOUDFLARE }}
+          CF_ACCOUNT_ID: a55044847801a4b899ac92ef999a9364
+        run: |
+          python3 scripts/ops_feed.py pulse build "${{ job.status }}"
 
       - name: Retain research and selection evidence on every run
         if: always()
