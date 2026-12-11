@@ -1,0 +1,89 @@
+name: Improve one guide
+
+# Manual, bounded guide worker. It spends DeepSeek credits only after the exact
+# Search Console + opened top-three benchmark compiles into a revision packet.
+on:
+  workflow_dispatch:
+    inputs:
+      slug:
+        description: Guide slug from src/content/guide-data
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: guide-improve-${{ inputs.slug }}
+  cancel-in-progress: false
+
+jobs:
+  revise:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEKAPI2 }}
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      SLUG: ${{ inputs.slug }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: production/cloudflare
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Validate target
+        run: |
+          [[ "$SLUG" =~ ^[a-z0-9]+([a-z0-9-]*[a-z0-9])?$ ]] || { echo "::error::invalid guide slug"; exit 1; }
+          test -f "src/content/guide-data/$SLUG.json" || { echo "::error::guide not found"; exit 1; }
+          test -f "data/guide-quality/$SLUG.json" || { echo "::error::benchmark record not found"; exit 1; }
+      - run: npm ci --no-audit --no-fund
+      - name: Compile evidence-first worker packet
+        run: |
+          npm run guide:improve:test
+          npm run guide:improve -- --slug "$SLUG" --out /tmp/guide-task.md --require-revision-ready
+          cat /tmp/guide-task.md >> "$GITHUB_STEP_SUMMARY"
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install worker only after evidence passes
+        run: pip install -q aider-chat
+      - name: Revise only the selected guide
+        run: |
+          git config user.name "tf-deepseek"
+          git config user.email "tf-deepseek@users.noreply.github.com"
+          BRANCH="deepseek/guide-$SLUG-$GITHUB_RUN_ID"
+          echo "BRANCH=$BRANCH" >> "$GITHUB_ENV"
+          git checkout -b "$BRANCH"
+          aider --model "${{ vars.DEEPSEEK_MODEL || 'deepseek/deepseek-chat' }}" \
+            --yes-always --no-pretty --no-stream --no-auto-commits \
+            --no-check-update --no-show-model-warnings --no-gitignore \
+            --read CLAUDE.md --read AGENTS.md --read docs/AUTOMATIONS.md \
+            --message-file /tmp/guide-task.md \
+            "src/content/guide-data/$SLUG.json" \
+            2>&1 | tail -200 | tee /tmp/aider.log
+      - name: Reject scope drift or an empty revision
+        run: |
+          mapfile -t CHANGED < <(git status --short | sed -E 's/^.. //' | sort -u)
+          if [ "${#CHANGED[@]}" -eq 0 ]; then
+            echo "::error::worker made no guide change"; exit 1
+          fi
+          if [ "${#CHANGED[@]}" -ne 1 ] || [ "${CHANGED[0]}" != "src/content/guide-data/$SLUG.json" ]; then
+            printf '::error::worker changed files outside the selected guide\n%s\n' "${CHANGED[*]}"
+            exit 1
+          fi
+      - name: Validate generated guide
+        run: |
+          npm run guide:check
+          npm run build
+      - name: Push a draft review candidate
+        run: |
+          git add "src/content/guide-data/$SLUG.json"
+          git commit -m "Improve guide: $SLUG"
+          git push origin "$BRANCH"
+          gh pr create --draft --base production/cloudflare --head "$BRANCH" \
+            --title "Guide revision: $SLUG" \
+            --body "Evidence-gated DeepSeek revision of **$SLUG**. The worker edited only the guide-data JSON and passed the guide linter and build. Keep this draft open until independent copy, photo, responsive, competitor-requirement, and later production checks are recorded in the benchmark file."
