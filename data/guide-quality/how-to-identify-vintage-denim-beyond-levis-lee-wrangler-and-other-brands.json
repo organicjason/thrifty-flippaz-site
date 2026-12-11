@@ -4,25 +4,61 @@
   "status": "draft",
   "exactQuery": "how to date Wrangler jeans",
   "searchIntent": "Identify and date Wrangler jeans from labels and construction details.",
+  "searcherQuestion": "How can I date a pair of Wrangler jeans from details I can see and photograph?",
+  "readerCan": "Separate pre-1986 Blue Bell-era Wrangler jeans from later pairs, recognize what does not prove age, and know the exact confirming photos to take.",
   "productionUrl": "https://thriftyflippaz.com/guides/how-to-identify-vintage-denim-beyond-levis-lee-wrangler-and-other-brands/",
   "productionRevision": "fb2a8702a02331c8a927bd0cde9306e6fbbdcb16",
   "searchConsoleBaseline": {
     "startDate": "2026-11-25",
     "endDate": "2026-12-04",
+    "searchType": "Web",
     "clicks": 1,
     "impressions": 4,
+    "ctr": 25,
     "averagePosition": null,
     "evidence": "Issue #136 records the exact-query clicks and impressions. Average position was not recorded, so this remains draft."
   },
   "topOrganicResults": [],
   "competitorRequirements": [],
+  "sectionRequirements": [
+    {
+      "title": "Read every label inside",
+      "requiredPhotos": 2,
+      "comparisonRequired": true,
+      "acceptance": "Readable close-ups compare an older word-only or Blue Bell-era label with a later care-symbol or VF-era label at 390 px."
+    },
+    {
+      "title": "If it's a Lee, look at the back patch and pockets",
+      "requiredPhotos": 2,
+      "comparisonRequired": true,
+      "acceptance": "Side-by-side details show an early patch or rivet clue and the modern or reproduction feature that prevents a false date."
+    },
+    {
+      "title": "If it's a Wrangler, find \"Blue Bell\"",
+      "requiredPhotos": 2,
+      "comparisonRequired": true,
+      "acceptance": "A readable pre-1986 Blue Bell maker label is compared directly with a later Wrangler/VF label; pocket stitching alone is explicitly shown as non-dating evidence."
+    },
+    {
+      "title": "Look at the zipper",
+      "requiredPhotos": 2,
+      "comparisonRequired": true,
+      "acceptance": "Close-ups compare a named metal zipper and nylon coil teeth, including enough surrounding stitching to spot a replacement."
+    },
+    {
+      "title": "Turn up a cuff",
+      "requiredPhotos": 2,
+      "comparisonRequired": true,
+      "acceptance": "A selvedge outseam and a cut overlocked edge appear side by side and remain distinguishable at 390 px."
+    }
+  ],
   "measurableAdvantage": "",
   "copyReview": { "reviewer": "", "reviewedAt": "", "result": "open" },
   "screenshots": { "mobile390": "", "desktop1280": "" },
   "openItems": [
     "Record the Search Console average position for the same query and date range.",
     "Open and document the current organic results at ranks 1, 2, and 3.",
-    "Add a relevant example photo to all five identification checks; only the Wrangler check has one now.",
+    "Add the two-photo comparisons defined for all five identification checks; only the Wrangler check has one non-comparison photo now.",
     "Run independent copy review against the locked guide standard.",
     "Capture 390px mobile and 1280px desktop screenshots."
   ]
