@@ -3,6 +3,8 @@ without adding facts. A script check rejects any rewrite that adds a number or
 capitalized name that wasn't in the source. Output: data/ebay/rewrites.json
 (review queue; nothing is published from here)."""
 import csv, html, json, os, re, sys, urllib.error, urllib.request
+from deepseek_budget import complete
+
 keys = [k for k in ((os.environ.get("DEEPSEEK_API_KEY") or "").strip(), (os.environ.get("DEEPSEEK_API_KEY_2") or "").strip()) if k]
 key = keys[0] if keys else ""
 # pick the first key that authenticates
@@ -40,13 +42,10 @@ for row in audit:
     iid = row["item_id"]
     if "hedging" not in row["gaps"] or iid in done: continue
     v = items[iid]; src = T(v.get("description"))
-    body = json.dumps({"model": "deepseek-chat", "temperature": 0.2, "response_format": {"type": "json_object"},
-        "messages": [{"role": "system", "content": RULES},
-                     {"role": "user", "content": json.dumps({"title": v.get("title"), "condition": v.get("condition"), "description": src})}]}).encode()
-    req = urllib.request.Request("https://api.deepseek.com/chat/completions", data=body,
-        headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"})
+    messages = [{"role": "system", "content": RULES},
+                {"role": "user", "content": json.dumps({"title": v.get("title"), "condition": v.get("condition"), "description": src})}]
     try:
-        out = json.loads(json.load(urllib.request.urlopen(req, timeout=120))["choices"][0]["message"]["content"])["description"].strip()
+        out = json.loads(complete(key, messages))["description"].strip()
     except urllib.error.HTTPError as e:
         print("fail", iid, e.code, e.read()[:200].decode(errors="replace")); fails += 1
         if fails >= 3: break

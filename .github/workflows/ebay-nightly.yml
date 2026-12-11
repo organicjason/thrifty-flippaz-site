@@ -3,6 +3,8 @@ on:
   schedule:
     - cron: '17 9 * * *'   # 1:17 AM Pacific
   workflow_dispatch:
+env:
+  DEEPSEEK_DAILY_BUDGET_USD: ${{ vars.DEEPSEEK_DAILY_BUDGET_USD || '1.50' }}
 permissions:
   contents: write
   actions: write

@@ -20,6 +20,9 @@ import argparse, glob, html, io, json, os, re, sys, time, urllib.parse, urllib.r
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+from deepseek_budget import complete
+
 GUIDES = os.path.join(ROOT, "src", "content", "guides")
 QUALITY = os.path.join(ROOT, "data", "guide-quality")
 UA = "ThriftyFlippazGuidePhotos/1.0 (https://thriftyflippaz.com; thriftyflippaz@gmail.com)"
@@ -109,12 +112,8 @@ def points_deepseek(meta, body):
         "'Pyrex backstamp' not 'glass bowl bottom'; no brand-new products), anchor (an exact phrase of "
         "6-12 words copied from the guide paragraph that discusses it). Reply as JSON {\"points\": [...]}.\n\n"
         f"TITLE: {meta.get('title')}\n\n{body[:9000]}")
-    data = json.dumps({"model": "deepseek-chat", "temperature": 0.2, "response_format": {"type": "json_object"},
-                       "messages": [{"role": "user", "content": prompt}]}).encode()
-    req = urllib.request.Request("https://api.deepseek.com/chat/completions", data=data,
-                                 headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"})
     try:
-        out = json.loads(json.load(urllib.request.urlopen(req, timeout=120))["choices"][0]["message"]["content"])
+        out = json.loads(complete(key, [{"role": "user", "content": prompt}]))
         pts = [p for p in out.get("points", []) if p.get("query") and p.get("point")]
         return pts[:8] or None
     except Exception as e:
@@ -325,4 +324,3 @@ def main():
 
 if __name__ == "__main__":
     main()
-

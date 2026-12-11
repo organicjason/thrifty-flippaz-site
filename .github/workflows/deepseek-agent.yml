@@ -7,6 +7,9 @@ on:
     types: [labeled]
   issue_comment:
     types: [created]
+env:
+  AIDER_BUDGET_MODEL: ${{ vars.DEEPSEEK_MODEL || 'deepseek-flash' }}
+  DEEPSEEK_DAILY_BUDGET_USD: ${{ vars.DEEPSEEK_DAILY_BUDGET_USD || '1.50' }}
 permissions:
   contents: write
   pull-requests: write
@@ -59,7 +62,7 @@ jobs:
           git config user.name "tf-deepseek"
           git config user.email "tf-deepseek@users.noreply.github.com"
           git checkout -B "deepseek/issue-$N"
-          aider --model "${{ vars.DEEPSEEK_MODEL || 'deepseek/deepseek-chat' }}" --yes-always --no-pretty --no-stream \
+          python3 scripts/budgeted_aider.py --yes-always --no-pretty --no-stream \
                 --no-check-update --no-show-model-warnings --no-gitignore \
                 --read CLAUDE.md --read AGENTS.md --read docs/AUTOMATIONS.md \
                 --message-file /tmp/task.md 2>&1 | tail -150 | tee /tmp/aider.log
