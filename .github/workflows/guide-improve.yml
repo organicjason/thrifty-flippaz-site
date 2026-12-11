@@ -53,6 +53,7 @@ jobs:
     env:
       GUIDE_AUTOMATION_ENABLED: ${{ vars.GUIDE_AUTOMATION_ENABLED }}
       GUIDE_OPENAI_PAID_AUTHORIZED: ${{ vars.GUIDE_OPENAI_PAID_AUTHORIZED }}
+      MAX_DAILY_RUNS: ${{ vars.MAX_DAILY_RUNS }}
       GUIDE_OPENAI_MODEL: ${{ vars.GUIDE_OPENAI_MODEL }}
     steps:
       - uses: actions/checkout@v4
