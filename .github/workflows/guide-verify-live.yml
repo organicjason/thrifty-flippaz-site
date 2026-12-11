@@ -7,6 +7,8 @@ on:
 
 permissions:
   contents: read
+  actions: read
+  pull-requests: read
 
 concurrency:
   group: verify-live-automatic-guides
@@ -27,6 +29,7 @@ jobs:
           node-version: 22
       - name: Verify deployed revision and collect fresh Search Console evidence
         env:
+          GH_TOKEN: ${{ github.token }}
           GSC_CLIENT_ID: ${{ secrets.GSC_CLIENT_ID }}
           GSC_CLIENT_SECRET: ${{ secrets.GSC_CLIENT_SECRET }}
           GSC_REFRESH_TOKEN: ${{ secrets.GSC_REFRESH_TOKEN }}

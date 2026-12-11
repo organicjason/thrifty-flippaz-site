@@ -45,6 +45,8 @@ jobs:
           GUIDE_BASE_SHA: ${{ inputs.base || github.event.pull_request.base.sha }}
         run: |
           git fetch --no-tags --depth=1 origin "$GUIDE_BASE_SHA"
+          npm run guide:system:test
+          node --test scripts/guide_verify_live.integration.test.mjs
           npm run guide:completion:test
           npm run guide:completion -- --base "$GUIDE_BASE_SHA"
       - name: Shared DeepSeek budget and real Aider transport smoke test
