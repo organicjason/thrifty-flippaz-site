@@ -59,9 +59,11 @@ export async function resume(workflow, {api, env = {}, now = Date.now()}) {
   const path = "/actions/workflows/" + encodeURIComponent(workflow);
   const definition = await api(path);
   if (definition.state !== "active") return {action:"wait",reason:definition.state};
-  const {workflow_runs:runs} = await api(path + "/runs?per_page=30");
+  const {workflow_runs:history} = await api(path + "/runs?per_page=30");
+  // A successful connection probe never supersedes a delivery attempt.
+  const runs = history.filter(r => workflow !== "guide-improve.yml" || r.event !== "push");
   const active = runs.find(r => r.status !== "completed");
-  if (active) return {action:now-Date.parse(active.created_at)>2*HOUR?"repair":"wait",
+  if (active) return {action:now-Date.parse(active.run_started_at ?? active.created_at)>2*HOUR?"repair":"wait",
     runId:active.id,reason:"in flight, suppress duplicate"};
   const scheduled = runs.filter(r=>r.event==="schedule");
   const latest = workflow===verify ? runs[0] : scheduled[0];
@@ -86,7 +88,7 @@ export async function resume(workflow, {api, env = {}, now = Date.now()}) {
   }
   if (!latest) return {action:"repair",reason:"no schedule receipt"};
   const maxAge = workflow==="hunt-watch.yml" ? 3 : 26;
-  if (now-Date.parse(latest.created_at)>maxAge*HOUR)
+  if (now-Date.parse(latest.created_at)>maxAge*HOUR && !(workflow==="guide-improve.yml" && latest.conclusion==="failure"))
     return {action:"repair",runId:latest.id,reason:"overdue scheduled delivery"};
   if (latest.conclusion==="success")
     return {action:"inspect",runId:latest.id,reason:"verify destination before closing"};
@@ -99,11 +101,32 @@ export async function resume(workflow, {api, env = {}, now = Date.now()}) {
     ["open-candidate", "promote-candidate"].includes(job.name));
   if (workflow === "guide-improve.yml" && env.GUIDE_AUTOMATION_ENABLED === "true" &&
       continuation && runs[0].id === latest.id) {
+    if (failed.length !== 1 || latest.run_attempt >= 4)
+      return {action:"repair",runId:latest.id,reason:"inspect repeated handoff failure"};
+    if (failed[0].name === "open-candidate") {
+      const blocked = reason => ({action:"repair",runId:latest.id,reason});
+      if (latest.head_branch !== "main" || !env.GITHUB_REPOSITORY ||
+          latest.repository?.full_name !== env.GITHUB_REPOSITORY ||
+          !jobs.some(j => j.name==="build-guide" && j.conclusion==="success"))
+        return blocked("unverified build");
+      const {artifacts} = await api("/actions/runs/"+latest.id+"/artifacts?per_page=100");
+      const receipts = artifacts.filter(a => !a.expired && a.size_in_bytes>0 &&
+        a.name.startsWith("guide-head-") && a.name.endsWith("-"+latest.id));
+      if (receipts.length !== 1) return blocked("missing or ambiguous head receipt");
+      const sha = receipts[0].name.split("-")[2];
+      if (!/^[0-9a-f]{40}$/.test(sha)) return blocked("invalid head receipt");
+      const pulls = await api("/commits/"+sha+"/pulls?per_page=100");
+      const matching = pulls.filter(p => p.state==="open" && !p.draft &&
+        p.base.ref==="production/cloudflare" && p.head.repo?.full_name===env.GITHUB_REPOSITORY &&
+        p.head.sha===sha && /^deepseek\/guide-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p.head.ref) &&
+        p.head.ref.endsWith("-"+latest.id));
+      if (matching.length !== 1) return {...blocked("connector handoff required"),sha};
+    }
     await api("/actions/runs/" + latest.id + "/rerun-failed-jobs", "POST");
     return decision;
   }
   if (workflow!=="guide-improve.yml" || env.GUIDE_AUTOMATION_ENABLED!=="true" ||
-      env.GUIDE_PAID_RETRIES_AUTHORIZED!=="true" || latest.run_attempt>=3 ||
+      env.GUIDE_PAID_RETRIES_AUTHORIZED!=="true" || latest.run_attempt>=3 || now-Date.parse(latest.created_at)>maxAge*HOUR ||
       !failed.length || !failed.every(j=>j.name==="build-guide") ||
       runs[0].id!==latest.id) {
     return {action:"repair",runId:latest.id,reason:step?.name??"inspect failed job"};

@@ -60,3 +60,12 @@ test("research prompt restricts the analysis worker to the benchmark record", ()
   assert.match(prompt, /Edit only `data\/guide-quality\/example-guide\.json`/);
   assert.match(prompt, /Do not change status, copyReview, screenshots, or live verification/);
 });
+
+test("provider errors never echo query credentials or response bodies", async () => {
+  const fetchFn = async url => String(url).includes("searchAnalytics")
+    ? Response.json({ rows: [{ keys: [record.exactQuery, record.productionUrl], clicks: 1, impressions: 4, ctr: 0.25, position: 12.3 }] })
+    : new Response("sensitive error content", {status:403});
+  await assert.rejects(collectGuideResearch(record, {fetchFn, env:{
+    GSC_ACCESS_TOKEN:"fixture", GOOGLE_CSE_API_KEY:"fake-example", GOOGLE_CSE_CX:"engine"
+  }}), {message:"Research provider returned HTTP 403"});
+});

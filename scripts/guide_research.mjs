@@ -78,7 +78,7 @@ export function normalizeCse(data) {
 
 async function jsonRequest(url, options, fetchFn) {
   const response = await fetchFn(url, options);
-  if (!response.ok) throw new Error(`${url} returned HTTP ${response.status}: ${(await response.text()).slice(0, 300)}`);
+  if (!response.ok) throw new Error(`Research provider returned HTTP ${response.status}`);
   return response.json();
 }
 
