@@ -521,3 +521,65 @@ test("nightly photos recover one missed UTC slot, then reconcile without repeati
     {ref:"production/cloudflare", inputs:{recovery_slot: due}}]]);
   assert.equal((await check(1440 + 60)).action, "dispatch");
 });
+
+function verificationFixture(event = "schedule") {
+  const env = { GITHUB_REPOSITORY: "org/site", GUIDE_AUTOMATION_ENABLED: "true" };
+  const receipt = {...run, event, repository: {full_name: env.GITHUB_REPOSITORY},
+    head_branch: event === "schedule" ? "main" : "production/cloudflare",
+    path: ".github/workflows/guide-verify-live.yml"};
+  const job = {id: 94, run_id: receipt.id, run_attempt: 1, status:"completed", name:"verify",
+    conclusion:"failure", steps:[{name:"Preserve live verification and open gaps", conclusion:"failure"}]};
+  const jobs = [job], artifacts = [], writes = [];
+  const api = async (path, method) => {
+    if (method === "POST") return writes.push(path);
+    if (path.includes("/runs?")) return {workflow_runs:[receipt]};
+    if (path.endsWith("/artifacts")) return {artifacts};
+    if (path.includes("/jobs?")) return {jobs};
+    return {state:"active"};
+  };
+  return {check: () => resume("guide-verify-live.yml",{api,env,now}), receipt, job, jobs, artifacts, writes, env};
+}
+
+test("live verification resumes the original job, then inspects its receipt without another dispatch", async () => {
+  for (const event of ["schedule","workflow_dispatch"]) {
+    const {check, receipt, job, artifacts, writes} = verificationFixture(event);
+    assert.equal((await check()).action,"retry");
+    receipt.status = "queued";
+    receipt.run_started_at = new Date(now).toISOString();
+    assert.equal((await check()).action,"wait");
+    receipt.status = "completed";
+    receipt.run_attempt = job.run_attempt = 2;
+    receipt.updated_at = new Date(now - 90*60000).toISOString();
+    assert.equal((await check()).action,"wait");
+    receipt.updated_at = run.updated_at;
+    job.id = 95;
+    job.conclusion = receipt.conclusion = "timed_out";
+    assert.equal((await check()).action,"retry");
+    receipt.run_attempt = job.run_attempt = 3;
+    assert.equal((await check()).action,"repair");
+    artifacts.push({id:31,name:"guide-live-verification-71",size_in_bytes:205});
+    assert.equal((await check()).artifactId,31);
+    receipt.conclusion = "success";
+    assert.equal((await check()).action,"inspect");
+    assert.deepEqual(writes,["/actions/jobs/94/rerun","/actions/jobs/95/rerun"]);
+  }
+});
+
+test("missing verification evidence cannot trigger untrusted, disabled or deterministic retries", async () => {
+  for (const mutate of [
+    f => f.receipt.repository.full_name = "other/site", f => f.receipt.head_branch = "feature",
+    f => f.receipt.event = "push", f => f.receipt.path = "different",
+    f => f.receipt.conclusion = "success", f => f.receipt.conclusion = "cancelled",
+    f => f.receipt.updated_at = "invalid", f => f.receipt.run_attempt = 0,
+    f => f.env.GUIDE_AUTOMATION_ENABLED = "false", f => f.job.run_id++, f => f.job.run_id = f.receipt.id = 0,
+    f => f.job.run_attempt++, f => f.job.id = 0, f => f.job.name = "build-guide",
+    f => f.job.conclusion = "cancelled", f => f.jobs.push({...f.job}),
+    f => f.job.steps.unshift({name:"Verify deployed revision and collect fresh Search Console evidence",conclusion:"failure"}),
+    f => f.artifacts.push({id:32,name:"guide-live-verification-71",size_in_bytes:120})
+  ]) {
+    const f = verificationFixture();
+    mutate(f);
+    assert.ok(["repair","wait"].includes((await f.check()).action), String(mutate));
+    assert.deepEqual(f.writes,[]);
+  }
+});
