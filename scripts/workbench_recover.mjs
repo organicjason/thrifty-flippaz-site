@@ -79,8 +79,15 @@ export async function inspectGuideDelivery(run, api, env) {
   const decision = (action, reason, evidence = {}) => ({action, reason, runId: run.id, ...evidence});
   const {jobs} = await api("/actions/runs/" + run.id + "/jobs?per_page=100");
   const outcome = name => jobs.find(job => job.name === name)?.conclusion;
-  if (outcome("build-guide") === "skipped" && env.GUIDE_AUTOMATION_ENABLED !== "true")
-    return decision("wait", "generation disabled; writer skipped");
+  if (outcome("build-guide") === "skipped" && env.GUIDE_AUTOMATION_ENABLED !== "true") {
+    if (outcome("research-readiness") !== "success")
+      return decision("repair", "scheduled research readiness incomplete");
+    const {artifacts} = await api("/actions/runs/" + run.id + "/artifacts?per_page=100");
+    const name = "guide-readiness-" + run.id + "-" + run.run_attempt;
+    const receipts = artifacts.filter(a => a.name === name && !a.expired && a.size_in_bytes > 0);
+    if (receipts.length !== 1) return decision("repair", "missing or ambiguous readiness receipt");
+    return decision("inspect", "inspect research inputs; generation disabled", {artifactId: receipts[0].id});
+  }
   if (["build-guide", "open-candidate", "promote-candidate"].some(name => outcome(name) !== "success"))
     return decision("repair", "guide writer or candidate handoff incomplete");
 
