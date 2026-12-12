@@ -38,11 +38,18 @@ export function htmlToText(html, limit = 12000) {
 }
 
 export function normalizeGsc(data, record) {
-  const rows = Array.isArray(data?.rows) ? data.rows : [];
+  const rows = (Array.isArray(data?.rows) ? data.rows : []).filter(candidate =>
+    Array.isArray(candidate?.keys) && candidate.keys.length === 2 &&
+    hasText(candidate.keys[0]) && hasText(record.productionUrl) && candidate.keys[1] === record.productionUrl);
   const row = hasText(record.exactQuery)
     ? rows.find((candidate) => candidate.keys?.[0] === record.exactQuery && candidate.keys?.[1] === record.productionUrl)
     : [...rows].sort((a, b) => (b.impressions ?? 0) - (a.impressions ?? 0))[0];
   if (!row) throw new Error("Search Console returned no query for the production page");
+  if (!Number.isSafeInteger(row.clicks) || !Number.isSafeInteger(row.impressions) ||
+      row.clicks < 0 || row.impressions < row.clicks ||
+      !Number.isFinite(row.ctr) || row.ctr < 0 || row.ctr > 1 ||
+      !Number.isFinite(row.position) || row.position <= 0)
+    throw new Error("Invalid Search Console page/query metrics");
   return {
     startDate: record.searchConsoleBaseline.startDate,
     endDate: record.searchConsoleBaseline.endDate,
@@ -58,7 +65,7 @@ export function normalizeGsc(data, record) {
 
 export function normalizeSerper(data) {
   return (data?.organic ?? []).slice(0, 3).map((item, index) => ({
-    rank: index + 1,
+    rank: item.position ?? index + 1,
     title: item.title,
     url: item.link,
     snippet: item.snippet || "",
@@ -144,17 +151,36 @@ async function collectSerp(query, env, fetchFn) {
   throw new Error("missing SERPER_API_KEY or GOOGLE_CSE_API_KEY + GOOGLE_CSE_CX; top-three collection must be automatic");
 }
 
-async function fetchResult(result, fetchFn) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), 30000);
-  try {
-    const response = await fetchFn(result.url, { headers: { "user-agent": "ThriftyFlippazGuideResearch/1.0" }, signal: controller.signal });
-    const html = await response.text();
-    return { ...result, fetched: response.ok, status: response.status, text: htmlToText(html) };
-  } catch (error) {
-    return { ...result, fetched: false, status: null, error: error.message, text: "" };
-  } finally {
-    clearTimeout(timer);
+function pageKey(value) {
+  if (!hasText(value) || !URL.canParse(value)) return null;
+  const url = new URL(value);
+  if (!["http:", "https:"].includes(url.protocol) || url.username || url.password) return null;
+  url.hash = "";
+  return url.href;
+}
+
+// Retries apply to individual public pages only, never to the search provider.
+async function fetchResult(result, fetchFn, sleep = ms => new Promise(resolve => setTimeout(resolve, ms))) {
+  for (let attempt = 0; attempt < 3; attempt++) {
+    if (attempt) await sleep(1000 * 2 ** (attempt - 1));
+    try {
+      const response = await fetchFn(result.url, {
+        headers: { "user-agent": "ThriftyFlippazGuideResearch/1.0" }, signal: AbortSignal.timeout(30000)
+      });
+      const status = response.status;
+      if (!response.ok) {
+        await response.body?.cancel().catch(() => {});
+        if (attempt < 2 && (status === 429 || status >= 500)) continue;
+        return { ...result, fetched:false, status, text:"" };
+      }
+      const text = htmlToText(await response.text());
+      const challenge = /^(?:just a moment\b|access denied\b|verify (?:that )?you are (?:a )?human\b|attention required! \| cloudflare)/i.test(text);
+      return { ...result, fetched:hasText(text) && !challenge, status, text:challenge ? "" : text,
+        openedUrl:response.url || result.url };
+    } catch (error) {
+      if (attempt < 2 && ["TimeoutError","AbortError","TypeError"].includes(error?.name)) continue;
+      return { ...result, fetched:false, status:null, error:"page request failed", text:"" };
+    }
   }
 }
 
@@ -166,12 +192,25 @@ export async function collectGuideResearch(record, options = {}) {
   if (!hasText(exactQuery)) throw new Error("Search Console did not provide a usable query for this guide");
   const serp = await collectSerp(exactQuery, env, fetchFn);
   if (serp.results.length !== 3) throw new Error(`search provider returned ${serp.results.length} organic results; exactly 3 are required`);
+  const pages = serp.results.map(item => pageKey(item.url));
+  if (pages.includes(null) || new Set(pages).size !== 3 ||
+      serp.results.some((item, i) => item.rank !== i + 1 || !hasText(item.title)))
+    throw new Error("Expected distinct organic results at ranks 1–3 with titles and URLs");
   const organicResults = [];
-  for (const result of serp.results) organicResults.push(await fetchResult(result, fetchFn));
+  const opened = new Set();
+  for (const result of serp.results) {
+    const page = await fetchResult(result, fetchFn, options.sleep);
+    const key = pageKey(page.openedUrl);
+    delete page.openedUrl; // Do not retain redirect parameters in the research artifact.
+    if (!key || opened.has(key)) page.fetched = false;
+    if (page.fetched) opened.add(key);
+    organicResults.push(page);
+  }
   if (options.progress) options.progress({slug:record.guideSlug, query:exactQuery,
     competitors:organicResults.map(r => ({url:r.url,opened:r.fetched && hasText(r.text)}))});
   if (organicResults.some((result) => !result.fetched || !hasText(result.text))) {
-    const failed = organicResults.filter((result) => !result.fetched || !hasText(result.text)).map((result) => `rank ${result.rank} (${result.status ?? result.error ?? "empty"})`);
+    const failed = organicResults.filter(result => !result.fetched).map(result =>
+      `rank ${result.rank} (${result.status === 200 ? "empty, blocked or duplicate page" : result.status ?? result.error})`);
     throw new Error(`could not open every organic result: ${failed.join(", ")}`);
   }
   return {
