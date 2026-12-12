@@ -237,6 +237,34 @@ async function retryReadinessUpload(run, api, env, now) {
   return {action: "retry", runId: run.id, jobId: job.id, reason: "retry readiness upload"};
 }
 
+async function retryVerification(run, api, env, now) {
+  const repair = reason => ({action:"repair", runId:run.id, reason});
+  if (env.GUIDE_AUTOMATION_ENABLED !== "true") return {action:"wait", reason:"disabled"};
+  const trusted = (run.event === "schedule" && run.head_branch === "main") ||
+    (run.event === "workflow_dispatch" && run.head_branch === "production/cloudflare");
+  if (!trusted || !Number.isSafeInteger(run.id) || run.id <= 0 || !env.GITHUB_REPOSITORY || run.repository?.full_name !== env.GITHUB_REPOSITORY ||
+      run.path !== ".github/workflows/guide-verify-live.yml" || !RECOVERABLE.has(run.conclusion) ||
+      !Number.isSafeInteger(run.run_attempt) || run.run_attempt < 1 || run.run_attempt >= 3 ||
+      !Number.isFinite(Date.parse(run.updated_at))) return repair("inspect missing verification receipt");
+  if (now - Date.parse(run.updated_at) < retryDelay(run.run_attempt))
+    return {action:"wait",runId:run.id,reason:"retry cooldown"};
+
+  const {jobs} = await api("/actions/runs/"+run.id+"/jobs?per_page=100");
+  const job = jobs[0];
+  if (jobs.length !== 1 || job.name !== "verify" || job.status !== "completed" ||
+      !Number.isSafeInteger(job.id) || job.id <= 0 || job.run_id !== run.id ||
+      job.run_attempt !== run.run_attempt || !RECOVERABLE.has(job.conclusion))
+    return repair("inspect verification job");
+  // A pending guide can deliberately fail the verifier. Retry only a timeout
+  // or isolated infrastructure failure, never reset the count by dispatching.
+  const failed = job.steps?.filter(s => RECOVERABLE.has(s.conclusion)) ?? [];
+  const infrastructure = ["Run actions/checkout@v4","Run actions/setup-node@v4","Preserve live verification and open gaps"];
+  if (job.conclusion !== "timed_out" && (failed.length !== 1 || !infrastructure.includes(failed[0].name)))
+    return repair("inspect verification failure before retry");
+  await api("/actions/jobs/"+job.id+"/rerun", "POST");
+  return {action:"retry",runId:run.id,jobId:job.id,reason:"retry missing live verification"};
+}
+
 async function resumeCurrent(workflow,{api,env,now,verify,path,runs,visibleRuns,scheduled,latest,readinessCatchup}) {
   if (workflow === "guide-improve.yml" && env.GUIDE_AUTOMATION_ENABLED !== "true") {
     const slot = new Date(now);
@@ -268,7 +296,7 @@ async function resumeCurrent(workflow,{api,env,now,verify,path,runs,visibleRuns,
       if (receipt) return {action:latest.conclusion==="success"?"inspect":"repair",
         runId:latest.id,artifactId:receipt.id,reason:"inspect individual guide outcomes"};
       if (now-Date.parse(latest.updated_at)<HOUR) return {action:"wait",reason:"receipt grace"};
-      if (latest.event!=="schedule") return {action:"repair",runId:latest.id,reason:"recheck missing receipt"};
+      return retryVerification(latest, api, env, now);
     }
     if (now-due<HOUR) return {action:"wait",reason:"schedule grace"};
     if (env.GUIDE_AUTOMATION_ENABLED!=="true") return {action:"wait",reason:"disabled"};
