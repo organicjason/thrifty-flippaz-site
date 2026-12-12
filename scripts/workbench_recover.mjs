@@ -210,7 +210,8 @@ export async function resume(workflow, {api, env = {}, now = Date.now()}) {
       const sha = receipts[0].name.split("-")[2];
       if (!/^[0-9a-f]{40}$/.test(sha)) return blocked("invalid head receipt");
       const pulls = await api("/commits/"+sha+"/pulls?per_page=100");
-      const matching = pulls.filter(p => p.state==="open" && !p.draft &&
+      const matching = pulls.filter(p => p.base.repo?.full_name === env.GITHUB_REPOSITORY &&
+        ((p.state === "open" && !p.draft) || (p.state === "closed" && p.merged_at && p.merge_commit_sha)) &&
         p.base.ref==="production/cloudflare" && p.head.repo?.full_name===env.GITHUB_REPOSITORY &&
         p.head.sha===sha && /^deepseek\/guide-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p.head.ref) &&
         p.head.ref.endsWith("-"+latest.id));
