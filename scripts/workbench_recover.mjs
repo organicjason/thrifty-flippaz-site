@@ -116,12 +116,12 @@ export async function resume(workflow, {api, env = {}, now = Date.now()}) {
     runId:active.id,reason:"in flight, suppress duplicate"};
   const scheduled = runs.filter(r=>r.event==="schedule");
   const latest = workflow===verify ? runs[0] : scheduled[0];
-  if (latest?.conclusion==="cancelled") return {action:"wait",reason:"cancelled"};
   if (workflow===verify) {
     const day = new Date(now);
     day.setUTCHours(16,53,0,0);
     const due = +day > now ? +day-24*HOUR : +day;
     if (latest && Date.parse(latest.created_at)>=due) {
+      if (latest.conclusion === "cancelled") return {action: "wait", reason: "cancelled"};
       const artifacts = (await api("/actions/runs/"+latest.id+"/artifacts")).artifacts;
       const receipt = artifacts.find(a=>!a.expired && a.size_in_bytes>0 &&
         a.name==="guide-live-verification-"+latest.id);
@@ -135,6 +135,7 @@ export async function resume(workflow, {api, env = {}, now = Date.now()}) {
     await api(path+"/dispatches","POST",{ref:"production/cloudflare"});
     return {action:"verify",due:new Date(due).toISOString()};
   }
+  if (latest?.conclusion==="cancelled") return {action:"wait",reason:"cancelled"};
   if (workflow === "sales-hub.yml") {
     const due = latestSalesSlot(now);
     if (!latest || Date.parse(latest.created_at) < due) {
