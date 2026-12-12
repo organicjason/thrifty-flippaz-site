@@ -258,7 +258,8 @@ test("Sales Hub checks the last Pacific slot across quiet days, DST and missed d
 
 test("green guide only advances on an exact merged destination; repeated inspection never dispatches", async () => {
   const repo = "org/site", sha = "d".repeat(40);
-  const completed = {...run, created_at:"2026-12-11T11:17:00Z", conclusion:"success"};
+  const completed = {...run, head_branch:"main", repository:{full_name:repo},
+    path:".github/workflows/guide-improve.yml", created_at:"2026-12-11T11:17:00Z", conclusion:"success"};
   const env = {GITHUB_REPOSITORY:repo};
   const jobs = [{name:"build-guide", conclusion:"skipped"}];
   const artifacts = [], pulls = [], writes = [];
@@ -298,7 +299,19 @@ test("green guide only advances on an exact merged destination; repeated inspect
   pr.merged_at = null;
   assert.equal((await inspect()).action, "repair");
   pr.merged_at = "2026-12-11T14:00Z";
+  assert.match((await inspect()).reason,/Site check/);
+  const check = {name:"check-candidate / check",run_id:71,id:808,run_attempt:1,status:"completed",
+    conclusion:"success",completed_at:"2026-12-11T13:59Z"};
+  jobs.push(check);
+  for (const [key,value] of [["run_id",72],["status","queued"],["conclusion","failure"],
+      ["completed_at","2026-12-11T14:01Z"],["run_attempt",2],["conclusion","skipped"]]) {
+    const old = check[key];
+    check[key]=value;
+    assert.match((await inspect()).reason,/Site check/);
+    check[key]=old;
+  }
   const result = await inspect();
+  assert.equal(result.checkJobId,808);
   assert.equal(result.prNumber, 9);
   assert.equal(result.action, "inspect");
   assert.deepEqual(await inspect(), result);
@@ -609,7 +622,7 @@ test("Site check resumes only its failed job and follows promotion to the saved 
     f.saved.status = "queued"; f.saved.run_started_at = new Date(now-2000).toISOString();
     assert.equal((await f.check()).action,"wait");
     Object.assign(f.saved,{status:"completed",conclusion:"success",run_attempt:2});
-    Object.assign(f.job,{id:922,run_attempt:2,conclusion:"success"});
+    Object.assign(f.job,{id:922,run_attempt:2,conclusion:"success",completed_at:"2026-12-11T14:54Z"});
     f.jobs[3].conclusion = "success";
     Object.assign(f.pr,{state:"closed",merged_at:"2026-12-11T14:55Z",merge_commit_sha:"c".repeat(40)});
     const delivered = await f.check();

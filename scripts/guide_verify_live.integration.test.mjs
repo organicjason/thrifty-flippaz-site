@@ -54,8 +54,19 @@ test("live verifier checks scheduled provenance, skips a diagnostic run, and res
       for(const [id,slug] of items){
         const run="/actions/runs/"+id;
         if(route===run) return Response.json({id:Number(id),event:id==="12" && process.env.DIAGNOSTIC==="1"?"workflow_dispatch":"schedule",
-          status:"completed",conclusion:"success",repository:{full_name:repo},path:".github/workflows/guide-improve.yml"});
-        if(route===run+"/jobs") return Response.json({jobs:["build-guide","open-candidate","promote-candidate"].map(name=>({name,conclusion:"success"}))});
+          run_attempt:2,head_branch:"main",status:"completed",conclusion:"success",repository:{full_name:repo},path:".github/workflows/guide-improve.yml"});
+        if(route===run+"/jobs") {
+          const jobs=["build-guide","open-candidate","promote-candidate"].map(name=>({name,conclusion:"success"}));
+          const fault = id==="12" ? process.env.FAULT : "";
+          if(url.searchParams.get("filter")==="all" && fault!=="missing-check"){
+            const check={name:"check-candidate / check",id:777,run_id:Number(id),run_attempt:1,
+              status:"completed",conclusion:"success",completed_at:"2020-01-02"};
+            jobs.push(check);
+            if(fault==="failed-retry") jobs.push({...check,id:778,run_attempt:2,conclusion:"failure"});
+            if(fault==="duplicate-check") jobs.push(check);
+          }
+          return Response.json({jobs,total_count:jobs.length+(fault==="truncated"?1:0)});
+        }
         if(route===run+"/artifacts") return Response.json({artifacts:[{id:Number(id),name:"guide-head-"+sha+"-"+id,size_in_bytes:41}]});
       }
       if(route==="/commits/"+sha+"/pulls") return Response.json(items.map(([id,slug])=>({number:Number(id),merged_at:"2020-01-03",
@@ -80,7 +91,14 @@ test("live verifier checks scheduled provenance, skips a diagnostic run, and res
     assert.deepEqual(receipt.status.passingGuides,["one"],fault);
     assert.match(receipt.outcomes.find(r=>r.slug==="two").reason,/Live guide/,fault);
   }
+  for (const fault of ["missing-check","failed-retry","duplicate-check","truncated"]) {
+    const [code, receipt]=run(false,fault);
+    assert.equal(code,1,fault);
+    assert.deepEqual(receipt.status.passingGuides,["one"],fault);
+  }
   const [ok,verified]=run(false);
+  assert.equal(verified.outcomes[1].build.checkJobId,777);
+  assert.equal(verified.outcomes[1].build.checkAttempt,1);
   assert.equal(ok,0,JSON.stringify(verified.outcomes));
   assert.equal(verified.status.certified,true);
   assert.equal(verified.outcomes[1].build.prNumber,12);

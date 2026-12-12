@@ -95,6 +95,12 @@ export async function inspectGuideDelivery(run, api, env) {
   if (["build-guide", "open-candidate", "promote-candidate"].some(name => outcome(name) !== "success"))
     return decision("repair", "guide writer or candidate handoff incomplete");
 
+  if (!env.GITHUB_REPOSITORY || run.repository?.full_name !== env.GITHUB_REPOSITORY ||
+      run.path !== ".github/workflows/guide-improve.yml" || run.head_branch !== "main" ||
+      run.event !== "schedule" || run.status !== "completed" || run.conclusion !== "success" ||
+      !Number.isSafeInteger(run.run_attempt) || run.run_attempt < 1)
+    return decision("repair", "untrusted scheduled guide delivery");
+
   const {artifacts} = await api("/actions/runs/" + run.id + "/artifacts?per_page=100");
   const heads = artifacts.filter(a => !a.expired && a.size_in_bytes > 0 &&
     a.name.startsWith("guide-head-") && a.name.endsWith("-" + run.id));
@@ -108,8 +114,25 @@ export async function inspectGuideDelivery(run, api, env) {
     /^deepseek\/guide-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(pr.head.ref) && pr.head.ref.endsWith("-" + run.id));
   if (candidates.length !== 1) return decision("repair", "no unique merged guide PR for saved head", {sha});
   const pr = candidates[0];
+  // A rerun can skip the reusable check after a merge. Only accept the
+  // most recent actual check of this immutable candidate before the merge.
+  const merged = Date.parse(pr.merged_at);
+  const history = run.run_attempt === 1 ? {jobs} :
+    await api("/actions/runs/" + run.id + "/jobs?filter=all&per_page=100");
+  if ((history.total_count ?? history.jobs.length) > history.jobs.length)
+    return decision("repair", "incomplete Site check history");
+  const checks = history.jobs.filter(j => j.name === "check-candidate / check" && j.conclusion !== "skipped")
+    .sort((a,b) => b.run_attempt - a.run_attempt);
+  const check = checks[0];
+  if (!check || checks[1]?.run_attempt === check.run_attempt || check.run_id !== run.id ||
+      !Number.isSafeInteger(check.id) || check.id < 1 || !Number.isSafeInteger(check.run_attempt) ||
+      check.run_attempt < 1 || check.run_attempt > run.run_attempt ||
+      check.status !== "completed" || check.conclusion !== "success" ||
+      !(Date.parse(check.completed_at) <= merged))
+    return decision("repair", "missing successful pre-merge candidate Site check", {sha});
   return decision("inspect", "verify live revision and next Search Console cycle", {
     sha, prNumber: pr.number, mergeSha: pr.merge_commit_sha, artifactId: heads[0].id,
+    checkJobId: check.id, checkAttempt: check.run_attempt,
     branch: pr.head.ref, mergedAt: pr.merged_at
   });
 }
