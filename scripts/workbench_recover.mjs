@@ -111,6 +111,52 @@ export async function inspectGuideDelivery(run, api, env) {
   });
 }
 
+// Failed-jobs reruns can include other jobs. Only resume a single failed
+// handoff after the writer succeeded, never a mixed failure or a cancelled run.
+async function resumeHandoff(run, jobs, api, env, decision) {
+  const failed = jobs.filter(j => RECOVERABLE.has(j.conclusion));
+  if (!failed.some(j => ["open-candidate", "promote-candidate"].includes(j.name))) return null;
+  const blocked = reason => ({action:"repair", runId:run.id, reason});
+  if (failed.length !== 1 || jobs.some(j => j.conclusion === "cancelled") || run.run_attempt >= 4)
+    return blocked("inspect repeated or mixed handoff failure");
+  const repo = env.GITHUB_REPOSITORY;
+  if (!repo || run.head_branch !== "main" || run.repository?.full_name !== repo ||
+      !jobs.some(j => j.name === "build-guide" && j.conclusion === "success"))
+    return blocked("unverified build");
+
+  const {artifacts} = await api("/actions/runs/"+run.id+"/artifacts?per_page=100");
+  const receipts = artifacts.filter(a => !a.expired && a.size_in_bytes > 0 &&
+    a.name.startsWith("guide-head-") && a.name.endsWith("-"+run.id));
+  const sha = receipts.length === 1 && /^guide-head-([a-f0-9]{40})-[0-9]+$/.exec(receipts[0].name)?.[1];
+  if (!sha) return blocked("missing or ambiguous head receipt");
+  const pulls = await api("/commits/"+sha+"/pulls?per_page=100");
+  const matching = pulls.filter(pr => pr.base.repo?.full_name === repo &&
+    pr.base.ref === "production/cloudflare" && pr.head.repo?.full_name === repo &&
+    pr.head.sha === sha && /^deepseek\/guide-[a-z0-9]+(?:-[a-z0-9]+)*-[0-9]+$/.test(pr.head.ref) &&
+    pr.head.ref.endsWith("-"+run.id));
+  if (!matching.length) return {...blocked("connector handoff required"),sha};
+  if (matching.length !== 1) return {...blocked("ambiguous candidate PR"),sha};
+  const pr = matching[0];
+  const merged = pr.state === "closed" && pr.merged_at && pr.merge_commit_sha;
+  if (!merged && (pr.state !== "open" || pr.draft)) return blocked("candidate closed or draft");
+  if (failed[0].name === "promote-candidate") {
+    const passed = name => jobs.some(j => j.name === name && j.conclusion === "success");
+    if (!passed("open-candidate") || (!merged && !passed("check-candidate / check")))
+      return blocked("missing successful candidate check");
+  }
+  if (decision.action !== "retry") return {...decision,runId:run.id};
+  if (!merged) {
+    // Never replay a superseded guide over a newer production revision.
+    const slug = pr.head.ref.slice("deepseek/guide-".length, -String(run.id).length-1);
+    const query = new URLSearchParams({sha:"production/cloudflare", path:"src/content/guide-data/"+slug+".json",
+      since:run.created_at, per_page:"1"});
+    const changes = await api("/commits?"+query);
+    if (!Array.isArray(changes) || changes.length) return blocked("guide changed in production");
+  }
+  await api("/actions/runs/"+run.id+"/rerun-failed-jobs","POST");
+  return decision;
+}
+
 export async function resume(workflow, {api, env = {}, now = Date.now()}) {
   const verify = "guide-verify-live.yml";
   const path = "/actions/workflows/" + encodeURIComponent(workflow);
@@ -124,8 +170,33 @@ export async function resume(workflow, {api, env = {}, now = Date.now()}) {
   const active = runs.find(r => r.status !== "completed");
   if (active) return {action:now-Date.parse(active.run_started_at ?? active.created_at)>2*HOUR?"repair":"wait",
     runId:active.id,reason:"in flight, suppress duplicate"};
-  const scheduled = runs.filter(r=>r.event==="schedule");
+  // Push probes can fill a whole history page before the next daily run.
+  const scheduled = workflow === "guide-improve.yml" && history.length >= 30
+    ? (await api(path + "/runs?event=schedule&per_page=30")).workflow_runs
+    : runs.filter(r=>r.event==="schedule");
+  const running = scheduled.find(run => run.status !== "completed");
+  if (running) return {action:"wait",runId:running.id,reason:"scheduled run in progress"};
   const latest = workflow===verify ? runs[0] : scheduled[0];
+  // A later run may belong to another slug. Preserve earlier scheduled
+  // handoffs in the receipt, but never replay an old writer. One POST per sweep.
+  const pendingHandoffs = [];
+  if (workflow === "guide-improve.yml" && env.GUIDE_AUTOMATION_ENABLED === "true" &&
+      latest?.conclusion !== "cancelled") {
+    for (const prior of scheduled.slice(1).reverse()) {
+      if (prior.event !== "schedule" || !RECOVERABLE.has(prior.conclusion) ||
+          !Number.isFinite(Date.parse(prior.created_at)) || now-Date.parse(prior.created_at) >= 29*24*HOUR) continue;
+      const {jobs} = await api("/actions/runs/"+prior.id+"/jobs?per_page=100");
+      const result = await resumeHandoff(prior, jobs, api, env, recoveryDecision([prior],now));
+      if (!result) continue;
+      if (result.action === "retry") return {...result,pendingHandoffs};
+      pendingHandoffs.push(result);
+    }
+  }
+  const current = await resumeCurrent(workflow,{api,env,now,verify,path,runs,scheduled,latest,readinessCatchup});
+  return pendingHandoffs.length ? {...current,pendingHandoffs} : current;
+}
+
+async function resumeCurrent(workflow,{api,env,now,verify,path,runs,scheduled,latest,readinessCatchup}) {
   if (workflow === "guide-improve.yml" && env.GUIDE_AUTOMATION_ENABLED !== "true") {
     const slot = new Date(now);
     slot.setUTCHours(11, 17, 0, 0);
@@ -252,34 +323,9 @@ export async function resume(workflow, {api, env = {}, now = Date.now()}) {
   const jobs = (await api("/actions/runs/"+latest.id+"/jobs?per_page=100")).jobs;
   const failed = jobs.filter(j=>RECOVERABLE.has(j.conclusion));
   const step = failed.flatMap(j=>j.steps??[]).find(s=>RECOVERABLE.has(s.conclusion));
-  const continuation = failed.length > 0 && failed.every(job =>
-    ["open-candidate", "promote-candidate"].includes(job.name));
-  if (workflow === "guide-improve.yml" && env.GUIDE_AUTOMATION_ENABLED === "true" &&
-      continuation && runs.find(run => !readinessCatchup(run))?.id === latest.id) {
-    if (failed.length !== 1 || latest.run_attempt >= 4)
-      return {action:"repair",runId:latest.id,reason:"inspect repeated handoff failure"};
-    if (failed[0].name === "open-candidate") {
-      const blocked = reason => ({action:"repair",runId:latest.id,reason});
-      if (latest.head_branch !== "main" || !env.GITHUB_REPOSITORY ||
-          latest.repository?.full_name !== env.GITHUB_REPOSITORY ||
-          !jobs.some(j => j.name==="build-guide" && j.conclusion==="success"))
-        return blocked("unverified build");
-      const {artifacts} = await api("/actions/runs/"+latest.id+"/artifacts?per_page=100");
-      const receipts = artifacts.filter(a => !a.expired && a.size_in_bytes>0 &&
-        a.name.startsWith("guide-head-") && a.name.endsWith("-"+latest.id));
-      if (receipts.length !== 1) return blocked("missing or ambiguous head receipt");
-      const sha = receipts[0].name.split("-")[2];
-      if (!/^[0-9a-f]{40}$/.test(sha)) return blocked("invalid head receipt");
-      const pulls = await api("/commits/"+sha+"/pulls?per_page=100");
-      const matching = pulls.filter(p => p.base.repo?.full_name === env.GITHUB_REPOSITORY &&
-        ((p.state === "open" && !p.draft) || (p.state === "closed" && p.merged_at && p.merge_commit_sha)) &&
-        p.base.ref==="production/cloudflare" && p.head.repo?.full_name===env.GITHUB_REPOSITORY &&
-        p.head.sha===sha && /^deepseek\/guide-[a-z0-9]+(?:-[a-z0-9]+)*$/.test(p.head.ref) &&
-        p.head.ref.endsWith("-"+latest.id));
-      if (matching.length !== 1) return {...blocked("connector handoff required"),sha};
-    }
-    await api("/actions/runs/" + latest.id + "/rerun-failed-jobs", "POST");
-    return decision;
+  if (workflow === "guide-improve.yml" && env.GUIDE_AUTOMATION_ENABLED === "true") {
+    const handoff = await resumeHandoff(latest, jobs, api, env, decision);
+    if (handoff) return handoff;
   }
   if (workflow!=="guide-improve.yml" || env.GUIDE_AUTOMATION_ENABLED!=="true" ||
       env.GUIDE_PAID_RETRIES_AUTHORIZED!=="true" || latest.run_attempt>=3 || now-Date.parse(latest.created_at)>maxAge*HOUR ||

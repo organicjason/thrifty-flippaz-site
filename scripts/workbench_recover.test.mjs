@@ -93,6 +93,7 @@ test("handoff waits for the saved head, then resumes without repeating the write
     if (path.includes("/jobs")) return {jobs};
     if (path.includes("/artifacts")) return {artifacts};
     if (path.includes("/commits/")) return pulls;
+    if (path.startsWith("/commits?")) return [];
     return {state:"active"};
   };
   const env = {GUIDE_AUTOMATION_ENABLED:"true",GITHUB_REPOSITORY:repo};
@@ -125,6 +126,115 @@ test("handoff waits for the saved head, then resumes without repeating the write
   saved.run_started_at = new Date(now).toISOString();
   assert.equal((await check()).action,"wait");
   assert.deepEqual(posts,Array(2).fill("/actions/runs/71/rerun-failed-jobs"));
+});
+
+function handoffFixture() {
+  const repo = {full_name:"org/site"}, sha = "b".repeat(40);
+  const env = {GITHUB_REPOSITORY:repo.full_name, GUIDE_AUTOMATION_ENABLED:"true"};
+  const saved = {...run, head_branch:"main", repository:repo};
+  const history = [saved], writes = [], changes = [];
+  const jobs = [{name:"build-guide",conclusion:"success"}, {name:"open-candidate",conclusion:"failure"}];
+  const artifacts = [{name:"guide-head-"+sha+"-71",size_in_bytes:41}];
+  const pr = {number:123,state:"open",draft:false,base:{ref:"production/cloudflare",repo},
+    head:{repo,ref:"deepseek/guide-old-denim-71",sha}};
+  const pulls = [pr];
+  const api = async (path, method = "GET") => {
+    if (method === "POST") return writes.push(path);
+    if (path.includes("/runs?event=schedule")) return {workflow_runs:history.filter(r=>r.event==="schedule")};
+    if (path.includes("/runs?")) return {workflow_runs:history.slice(0,30)};
+    if (path.includes("/71/jobs?")) return {jobs};
+    if (path.includes("/71/artifacts?")) return {artifacts};
+    if (path === "/commits/"+sha+"/pulls?per_page=100") return pulls;
+    if (path.startsWith("/commits?")) {
+      const query = new URLSearchParams(path.split("?")[1]);
+      assert.equal(query.get("path"), "src/content/guide-data/old-denim.json");
+      assert.equal(query.get("sha"), "production/cloudflare");
+      assert.equal(query.get("since"), saved.created_at);
+      return changes;
+    }
+    if (path.includes("/jobs?")) return {jobs:[{name:"build-guide",conclusion:"skipped"}]};
+    assert.equal(path,"/actions/workflows/guide-improve.yml");
+    return {state:"active"};
+  };
+  return {check:()=>resume("guide-improve.yml",{api,env,now}), history, saved, jobs, artifacts,
+    env, pulls, pr, writes, changes};
+}
+
+test("a later schedule and diagnostic cannot bury a saved handoff or repeat its writer", async () => {
+  const f = handoffFixture();
+  f.history.unshift({...run,id:73,event:"workflow_dispatch",conclusion:"success"},
+    {...run,id:72,run_number:3,created_at:"2026-12-11T11:30:00Z",conclusion:"success"});
+  f.pulls.pop();
+  const pending = await f.check();
+  assert.equal(pending.pendingHandoffs[0].runId,71);
+  assert.equal(pending.pendingHandoffs[0].sha,f.pr.head.sha);
+  f.pulls.push(f.pr);
+  f.changes.push({sha:"newer"});
+  assert.equal((await f.check()).pendingHandoffs[0].reason,"guide changed in production");
+  f.changes.pop();
+  f.saved.updated_at = new Date(now-1000).toISOString();
+  await f.check();
+  f.saved.updated_at = run.updated_at;
+  f.saved.run_attempt = 4;
+  await f.check();
+  f.saved.run_attempt = 1;
+  f.env.GUIDE_AUTOMATION_ENABLED = "false";
+  await f.check();
+  f.env.GUIDE_AUTOMATION_ENABLED = "true";
+  assert.deepEqual(f.writes,[]);
+  assert.equal((await f.check()).runId,71);
+  f.saved.status = "queued";
+  await f.check();
+  f.saved.status = "completed";
+  f.saved.conclusion = "success";
+  await f.check();
+  assert.deepEqual(f.writes,["/actions/runs/71/rerun-failed-jobs"]);
+});
+
+test("probe traffic cannot displace schedules or replay an older failed writer", async () => {
+  const f = handoffFixture();
+  f.history.unshift({...run,id:72,run_number:3,conclusion:"success"});
+  for (let i=0; i<30; i++) f.history.unshift({...run,id:100+i,event:"push"});
+  f.saved.status = "in_progress";
+  assert.equal((await f.check()).action,"wait");
+  f.saved.status = "completed";
+  f.jobs[0].conclusion = "failure";
+  f.jobs[1].conclusion = "skipped";
+  f.env.GUIDE_PAID_RETRIES_AUTHORIZED = "true";
+  await f.check();
+  assert.deepEqual(f.writes,[]);
+  f.jobs[0].conclusion = "success";
+  f.jobs[1].conclusion = "failure";
+  assert.equal((await f.check()).action,"retry");
+  assert.deepEqual(f.writes,["/actions/runs/71/rerun-failed-jobs"]);
+});
+
+test("promotion retry requires the original trusted build, saved head, PR and Site check", async () => {
+  const f = handoffFixture();
+  f.jobs[1].conclusion = "success";
+  const check = {name:"check-candidate / check",conclusion:"skipped"};
+  f.jobs.push(check,{name:"promote-candidate",conclusion:"failure"});
+  const reject = async () => assert.equal((await f.check()).action,"repair");
+  await reject();
+  check.conclusion = "success";
+  for (const [obj,key,bad] of [[f.saved,"head_branch","other"],[f.jobs[0],"conclusion","failure"],
+    [f.artifacts[0],"expired",true],[f.artifacts[0],"name","guide-head-"+f.pr.head.sha+"-fake-71"],
+    [f.pr,"draft",true],[f.pr.head,"sha","a".repeat(40)],[f.pr.head,"ref","deepseek/guide-old-denim-72"],
+    [f.pr.head,"repo",{full_name:"other/fork"}],[f.pr,"state","closed"]]) {
+    const previous = obj[key];
+    obj[key] = bad;
+    await reject();
+    obj[key] = previous;
+  }
+  f.pulls.push(f.pr);
+  await reject();
+  f.pulls.pop();
+  assert.deepEqual(f.writes,[]);
+  assert.equal((await f.check()).action,"retry");
+  Object.assign(f.pr,{state:"closed",merged_at:"2026-12-11T12:15Z",merge_commit_sha:"f".repeat(40)});
+  check.conclusion = "skipped";
+  assert.equal((await f.check()).action,"retry");
+  assert.deepEqual(f.writes,Array(2).fill("/actions/runs/71/rerun-failed-jobs"));
 });
 
 test("offline OpenAI path", async () => {
