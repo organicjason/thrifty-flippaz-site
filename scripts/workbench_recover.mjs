@@ -155,15 +155,29 @@ export async function resume(workflow, {api, env = {}, now = Date.now()}) {
     await api(path + "/dispatches", "POST", {ref: "production/cloudflare"});
     return {action: "dispatch", due: new Date(due).toISOString(), reason: "resume missed hunt watch"};
   }
-  if (latest?.conclusion==="cancelled") return {action:"wait",reason:"cancelled"};
   if (workflow === "sales-hub.yml") {
     const due = latestSalesSlot(now);
-    if (!latest || Date.parse(latest.created_at) < due) {
-      if (now - due < HOUR) return {action: "wait", reason: "schedule grace"};
-      return {action: "repair", runId: latest?.id, due: new Date(due).toISOString(),
-        reason: "missing Sales Hub scheduled delivery"};
+    const slot = new Date(due).toISOString();
+    const receipt = runs.find(run => Date.parse(run.created_at) >= due && (
+      (run.event === "schedule" && run.head_branch === "main") ||
+      (run.event === "workflow_dispatch" && run.head_branch === "production/cloudflare" &&
+        run.display_title === "Sales Hub catch-up " + slot)
+    ));
+    if (receipt) {
+      if (receipt.conclusion === "cancelled") return {action: "wait", runId: receipt.id, reason: "cancelled"};
+      if (receipt.conclusion !== "success") return {action: "repair", runId: receipt.id, reason: "inspect failed preview"};
+      const {artifacts} = await api("/actions/runs/" + receipt.id + "/artifacts");
+      const preview = artifacts.find(a => !a.expired && a.size_in_bytes > 0 &&
+        a.name === "sales-hub-preview-" + receipt.id);
+      if (preview) return {action: "inspect", runId: receipt.id, artifactId: preview.id, reason: "verify coverage report"};
+      return {action: "repair", runId: receipt.id, reason: "missing Sales Hub preview artifact"};
     }
+    if (now - due < HOUR) return {action: "wait", reason: "schedule grace"};
+    await api(path + "/dispatches", "POST", {ref: "production/cloudflare",
+      inputs: {fetch_permitted_sources: true, recovery_slot: slot}});
+    return {action: "dispatch", due: slot, reason: "resume missed Sales Hub preview"};
   }
+  if (latest?.conclusion==="cancelled") return {action:"wait",reason:"cancelled"};
   if (!latest) return {action:"repair",reason:"no schedule receipt"};
   const maxAge = 26;
   if (workflow !== "sales-hub.yml" && now-Date.parse(latest.created_at)>maxAge*HOUR && !(workflow==="guide-improve.yml" && latest.conclusion==="failure"))
