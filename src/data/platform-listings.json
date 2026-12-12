@@ -84,6 +84,18 @@
           "data/marketplace/marketplace-posted.json (Dash)"
         ]
       }
+    },
+    "signed-ceramic-portrait-mask-sculpture": {
+      "facebook_marketplace": {
+        "status": "posted",
+        "url": "https://www.facebook.com/marketplace/item/1483971096750766/",
+        "listingId": "1483971096750766",
+        "postedAt": "2026-12-12",
+        "verifiedAt": "2026-12-12T14:09:36Z",
+        "evidence": [
+          "data/marketplace/marketplace-posted.json (Dash)"
+        ]
+      }
     }
   }
 }
