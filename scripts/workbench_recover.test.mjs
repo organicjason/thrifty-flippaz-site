@@ -99,7 +99,7 @@ test("handoff waits for the saved head, then resumes without repeating the write
   const check = () => resume("guide-improve.yml", {api,env,now});
   assert.equal((await check()).sha,sha);
   const head={repo:{full_name:repo},ref:"deepseek/guide-denim-71",sha:"b".repeat(40)};
-  pulls.push({state:"open",base:{ref:"production/cloudflare"},head});
+  pulls.push({state:"open",base:{ref:"production/cloudflare",repo:{full_name:repo}},head});
   assert.equal((await check()).action,"repair");
   head.sha=sha;
   artifacts[0].expired=true;
@@ -111,10 +111,20 @@ test("handoff waits for the saved head, then resumes without repeating the write
   saved.run_attempt=1;
   assert.deepEqual(posts,[]);
   assert.equal((await check()).action,"retry");
+  const candidate = pulls[0];
+  candidate.state = "closed";
+  assert.equal((await check()).action, "repair");
+  candidate.merged_at = "2026-12-11T13:00:00Z";
+  assert.equal((await check()).action, "repair");
+  candidate.merge_commit_sha = "e".repeat(40);
+  candidate.base.repo.full_name = "other/project";
+  assert.equal((await check()).action, "repair");
+  candidate.base.repo.full_name = repo;
+  assert.equal((await check()).action, "retry");
   saved.status="in_progress";
   saved.run_started_at = new Date(now).toISOString();
   assert.equal((await check()).action,"wait");
-  assert.deepEqual(posts,["/actions/runs/71/rerun-failed-jobs"]);
+  assert.deepEqual(posts,Array(2).fill("/actions/runs/71/rerun-failed-jobs"));
 });
 
 test("offline OpenAI path", async () => {
