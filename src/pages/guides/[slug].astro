@@ -1,4 +1,6 @@
 ---
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import OfferBox from '../../components/OfferBox.astro';
 import PageHero from '../../components/PageHero.astro';
@@ -20,6 +22,9 @@ interface Props {
 }
 
 const { guide } = Astro.props;
+const guideSha256 = guide.source === 'json'
+  ? createHash('sha256').update(readFileSync('src/content/guide-data/' + guide.data.slug + '.json')).digest('hex')
+  : undefined;
 const rendered = renderGuideBody(guide.body ?? '', guide.data.title);
 const { faq, sections, tail } = rendered;
 // Related guides as cards (title + read time), like the best guide sites' "Related guides" grid.
@@ -103,7 +108,7 @@ const heroAccent = tRest.length ? tRest.join(': ') : guide.data.title.split(' ')
       <span class="tf-byline__text"><strong>Thrifty Flippaz</strong><span>Vintage and antique buyers, Santa Cruz, CA · {readMin} min read</span></span>
     </div>
   </PageHero>
-  <div class="wrap-narrow" data-guide-slug={guide.data.slug} data-shop-match={shopItems.length > 0 ? "yes" : "no"}>
+  <div class="wrap-narrow" data-guide-slug={guide.data.slug} data-guide-sha256={guideSha256} data-shop-match={shopItems.length > 0 ? "yes" : "no"}>
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
 
     <div class="snippet-box">

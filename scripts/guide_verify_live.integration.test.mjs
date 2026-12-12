@@ -20,19 +20,31 @@ test("live verifier checks scheduled provenance, skips a diagnostic run, and res
     const record = {guideSlug:slug, productionUrl:`https://thriftyflippaz.com/guides/${slug}/`,exactQuery:slug,
       status:"review_ready",pipeline:{mode:"automatic",manualSteps:0,stages},searchConsoleBaseline:{searchType:"Web"}};
     writeFileSync(path.join(cwd,"data/guide-quality",slug+".json"),JSON.stringify(record));
-    writeFileSync(path.join(cwd,"src/content/guide-data",slug+".json"),JSON.stringify({slug}));
+    writeFileSync(path.join(cwd,"src/content/guide-data",slug+".json"),JSON.stringify({slug,title:"Reader's guide: "+slug,answer:"A & B"}));
   }
   git("add",".");
   git("-c","user.name=Fixture","-c","user.email=fixture@example.invalid","commit","--quiet","-m","offline verified content");
   const sha = git("rev-parse","HEAD");
   const mock = path.join(cwd,"fixture.mjs");
   writeFileSync(mock,`
+    import {createHash} from "node:crypto";
+    import {readFileSync} from "node:fs";
     const sha=process.env.FIXTURE_SHA, repo="org/site", origin="https://thriftyflippaz.com";
     const items=[["11","one"],["12","two"]];
     globalThis.fetch=async (input,options={})=>{
       const url=new URL(input);
       if(url.origin===origin && url.pathname==="/hosting-revision.txt") return new Response(sha);
-      if(url.origin===origin && url.pathname.startsWith("/guides/")) return new Response("<h1>Guide</h1>"+url.href);
+      if(url.origin===origin && url.pathname.startsWith("/guides/")) {
+        const slug=url.pathname.split("/")[2];
+        const fault=slug==="two"?process.env.FAULT:"";
+        const hash=createHash("sha256").update(readFileSync("src/content/guide-data/"+slug+".json")).digest("hex");
+        const canonical='<link rel="canonical" href="'+(fault==="canonical"?origin:url.href)+'">';
+        return new Response('<head>'+canonical+(fault==="duplicate"?canonical:"")+'</head><body><a href="'+url.href+'">link</a>'+
+          '<h1>Reader&#39;s guide: <em>'+(fault==="heading"?"wrong":slug)+'</em></h1>'+
+          '<div data-guide-slug="'+(fault==="slug"?"wrong":slug)+'" data-guide-sha256="'+(fault==="stale"?"0".repeat(64):hash)+'">'+
+          '<div class="snippet-box"><span>In short</span> '+(fault==="answer"?"Unrelated":"A &amp; B")+'</div>'+
+          (fault==="body"?"":'<div class="guide-body"><h2>Check one</h2><p>Detail</p></div>')+'</div></body>');
+      }
       if(url.hostname==="searchconsole.googleapis.com"){
         const [query,page]=JSON.parse(options.body).dimensionFilterGroups[0].filters;
         return Response.json({rows:[{keys:[query.expression,page.expression],clicks:0,impressions:5,ctr:0,position:22}]});
@@ -51,10 +63,10 @@ test("live verifier checks scheduled provenance, skips a diagnostic run, and res
       throw new Error("unexpected route "+route);
     };
   `);
-  function run(diagnostic) {
+  function run(diagnostic, fault="") {
     const child=spawnSync(process.execPath,["--import",mock,verifier],{cwd,encoding:"utf8",env:{
       PATH:process.env.PATH,GITHUB_REPOSITORY:"org/site",GITHUB_RUN_ID:"99",GSC_ACCESS_TOKEN:"fixture",
-      GH_TOKEN:"fixture",FIXTURE_SHA:sha,DIAGNOSTIC:diagnostic?"1":"0"}});
+      GH_TOKEN:"fixture",FIXTURE_SHA:sha,DIAGNOSTIC:diagnostic?"1":"0",FAULT:fault}});
     const receipt=JSON.parse(readFileSync(path.join(cwd,"guide-live-verification.json"),"utf8"));
     return [child.status,receipt];
   }
@@ -62,8 +74,15 @@ test("live verifier checks scheduled provenance, skips a diagnostic run, and res
   assert.equal(blocked,1);
   assert.deepEqual(mixed.status.passingGuides,["one"]);
   assert.match(mixed.outcomes.find(r=>r.slug==="two").reason,/scheduled guide build/);
+  for (const fault of ["canonical","duplicate","heading","slug","stale","answer","body"]) {
+    const [code, receipt]=run(false,fault);
+    assert.equal(code,1,fault);
+    assert.deepEqual(receipt.status.passingGuides,["one"],fault);
+    assert.match(receipt.outcomes.find(r=>r.slug==="two").reason,/Live guide/,fault);
+  }
   const [ok,verified]=run(false);
   assert.equal(ok,0,JSON.stringify(verified.outcomes));
   assert.equal(verified.status.certified,true);
   assert.equal(verified.outcomes[1].build.prNumber,12);
+  assert.match(verified.outcomes[1].guideSha256,/^[a-f0-9]{64}$/);
 });
