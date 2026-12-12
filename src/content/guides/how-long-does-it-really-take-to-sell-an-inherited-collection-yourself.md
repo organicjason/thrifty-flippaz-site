@@ -33,17 +33,17 @@ Now multiply honestly. **20 items ≈ 8–10 hours. 50 items ≈ 21–25 hours. 
 
 Real numbers
 
-## Try it with your item count
+## What 100 items really takes
 
-Move the slider to roughly how many sellable items you're looking at. The listing hours use the 25–30 minute range from the table above; the “with selling” line adds a conservative 30 minutes per sale for messages plus meetup or packing, assuming about 6 in 10 listed items sell.
+Here's the math for 100 sellable items. The listing hours use the 25–30 minute range from the table above; the “with selling” line adds a conservative 30 minutes per sale for messages plus meetup or packing, assuming about 6 in 10 listed items sell.
 
 ### How many weekends is that?
 
 Estimate only — unusual items run long, familiar ones run short. The point is the order of magnitude, and it's bigger than anyone expects.
 
-Defaults:
+The example:
 
-- **Items to sell:** 100 (range 5–300)
+- **Items to sell:** 100
 
 “Weekends” assumes 4 focused hours of listing/selling work each weekend — an honest pace alongside a job, a family, and an estate to settle.
 
@@ -54,8 +54,6 @@ Defaults:
 | All-in total | **72–80 hrs** |
 
 At 4 hours a weekend, that's roughly **18–20 weekends** — four to five months of Saturdays — for one person, on top of sorting the house itself.
-
-*Interactive calculator in the prototype; figures shown at the default settings above.*
 
 **10 items**
 
@@ -85,7 +83,7 @@ Marketplace, specifically
 
 Marketplace is where most people start, because there's no fee and no shipping. Here's the full shift, per item, with nothing skipped:
 
-1. **Research (10–20 min):** identify the item and find sold comps. Marketplace itself barely shows sold prices, so you're cross-checking eBay sold listings anyway — the research follows you whichever platform you post on.
+1. **Research (10–20 min):** identify the item and find what it actually sold for. Marketplace itself barely shows sold prices, so you're cross-checking eBay sold listings anyway — the research follows you whichever platform you post on.
 1. **Photos & listing (~10 min):** shoot it, write it, price it, post it — then repeat in the local buy/sell groups if you want more eyes, each with its own rules.
 1. **The inbox (ongoing):** “Is this available?” is the default button, and most taps lead nowhere. Real buyers ask real questions; time-wasters ask for your address and vanish. Telling them apart, politely, at 9pm, is the job.
 1. **Haggling:** expect offers at 50–70% of asking as an opening move, even on fairly priced items. Every negotiation is another thread to carry.
@@ -99,7 +97,7 @@ What not to do
 ## Where DIY projects stall
 
 * × **Starting with the hardest items.** The unknown, research-heavy pieces first will eat a whole weekend for three listings. Start with items you can identify in two minutes — or don't start with the collectibles at all.
-* × **Pricing from asking prices to “save time.”** Skipping the sold-comp research doesn't save the time — it moves it into months of no-sale, price cuts, and relists later.
+* × **Pricing from asking prices to “save time.”** Skipping the sold-price research doesn't save the time — it moves it into months of no-sale, price cuts, and relists later.
 * × **Listing everything locally because shipping feels hard.** For niche collectibles, the local audience may simply not contain the buyer. The item sits, gets cut, and finally sells cheap to a reseller who lists it nationally.
 * × **No system for the inbox.** Without set times to answer messages and a standard public meetup spot, selling colonises every evening — and burning out mid-collection is how estates end in a flat-fee haul-away.
 
@@ -107,7 +105,7 @@ The local angle
 
 ## The Santa Cruz angle: your weekends are the scarcest thing in this county
 
-The alternative to the DIY clock isn't a warehouse somewhere — it's local. Walkthroughs and pickups happen in person across Santa Cruz, Live Oak, Capitola, Soquel, Aptos, Scotts Valley, Felton, Watsonville, and Corralitos, and smaller meetups happen at **17th & Brommer at People's Coffee** in Live Oak. The eBay-worthy pieces get researched, photographed, listed, sold, and shipped for you; the bulky household goods stay with the estate sale, where local buyers are the right audience. You keep the split from [the inherited-collection guide](/guides/how-to-sell-an-inherited-collection-in-santa-cruz-county), at a competitive consignment percentage, and you keep your weekends.
+The alternative to the DIY clock isn't a warehouse somewhere — it's local. Walkthroughs and pickups happen in person across Santa Cruz, Live Oak, Capitola, Soquel, Aptos, Scotts Valley, Felton, Watsonville, and Corralitos, and smaller meetups happen at **17th & Brommer at People's Coffee** in Live Oak. The eBay-worthy pieces get researched, photographed, listed, sold, and shipped for you; the bulky household goods stay with the estate sale, where local buyers are the right audience. I sell it for you and keep 35% when it sells. If it doesn't sell, you owe nothing. And you keep your weekends.
 
 Put the two side by side for a 100-item collection: **DIY ≈ 72–80 hours of your time and the full commission saved. Handed off ≈ a five-minute call, a photo of the pile, and a monthly statement.** Neither answer is wrong for everyone. But it should be a choice made with the real numbers in front of you — which is all this page is for.
 
@@ -121,7 +119,7 @@ Free · No obligation
 
 ### Send a photo — find out if it typically sells on eBay
 
-I’ll check the sold data and tell you whether the item typically sells on eBay, what it usually goes for, and what its sell-through rate looks like — how often it sells versus how often it sits. Strong seller? You'll know its best move. Slow seller? You'll know that before spending your 25–30 minutes listing it into silence.
+I’ll check the sold data and tell you whether the item typically sells on eBay, what it usually goes for, and how fast it sells: how often it sells versus how often it sits. Strong seller? You'll know its best move. Slow seller? You'll know that before spending your 25–30 minutes listing it into silence.
 
 [Message on Facebook](https://m.me/thewaytogetaholdofme)
 
@@ -133,7 +131,7 @@ I’ll check the sold data and tell you whether the item typically sells on eBay
 
 ## Or hand over the whole clock
 
-For a full collection, start the same way: a few phone photos of the pile and a five-minute call. Free walkthrough, sold-comp range, one-page agreement before anything is picked up — the full terms are in [the inherited-collection guide](/guides/how-to-sell-an-inherited-collection-in-santa-cruz-county).
+For a full collection, start the same way: a few phone photos of the pile and a five-minute call. Free walkthrough, a price range from recent sold prices, and a one-page agreement before anything is picked up. Here's [how consignment works](/sell#consignment).
 
 [Message on Facebook](https://m.me/thewaytogetaholdofme)
 
@@ -151,7 +149,7 @@ FAQ
 
 ### Can't I just list things faster — like 5 minutes each?
 
-You can post that fast, but posting isn't listing well. Without identification and sold-comp pricing, fast listings are mispriced listings: the good items go too cheap to the first watcher, and the rest sit until you redo them. The 25–30 minutes is what “priced right the first time” costs.
+You can post that fast, but posting isn't listing well. Without identifying the item and pricing it from real sold prices, fast listings are mispriced listings: the good items go too cheap to the first watcher, and the rest sit until you redo them. The 25–30 minutes is what “priced right the first time” costs.
 
 ### What if I only sell the best 20 items myself?
 
@@ -159,7 +157,7 @@ That's a genuinely good hybrid — 20 items is 8–10 hours, a manageable projec
 
 ### Is Marketplace or eBay faster?
 
-Marketplace is faster to post and slower to sell niche items (local audience, meetups, no-shows). eBay takes longer per listing — shipping terms, packing — but reaches national buyers, so priced-right collectibles often sell sooner. Bulky household goods reverse the answer: local wins.
+Marketplace is faster to post and slower to sell niche items (local audience, meetups, no-shows). eBay takes longer per listing — shipping terms, packing — but reaches buyers all over the country, so priced-right collectibles often sell sooner. Bulky household goods reverse the answer: local wins.
 
 ### We have a deadline — the house has to be empty. What then?
 
@@ -167,4 +165,4 @@ Deadlines change the ranking, not the math. With a hard date, the realistic opti
 
 ### Is there a case study for this page?
 
-Not yet, and it won't be invented. When a consignment collection closes, its real item count, hours saved, and sold numbers will be published here with the family's permission — the same rule as [the inherited-collection guide](/guides/how-to-sell-an-inherited-collection-in-santa-cruz-county).
+Not yet, and it won't be invented. When a consignment collection closes, its real item count, hours saved, and sold numbers will be published here with the family's permission — the same rule as in [our guide to selling an inherited collection](/guides/how-to-sell-an-inherited-collection-in-santa-cruz-county).

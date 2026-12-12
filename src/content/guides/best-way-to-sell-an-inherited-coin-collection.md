@@ -18,6 +18,10 @@ Handle coins by the edges, over a soft towel, and leave them in their holders, a
 6. **Albums and folders** of everyday coins, like Lincoln cents or state quarters.
 7. **Loose change and rolls.** Search later; usually face value or close to it.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/best-way-to-sell-an-inherited-coin-collection/r1-3D.webp" alt="Obverse of a 1944 Washington quarter" width="750" height="755" loading="lazy" /><figcaption>A Washington quarter with the date 1944 visible below the portrait, the kind of pre-1965 date the guide says to check for silver.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Washington_Quarter_Silver_1944S_Obverse.png" rel="noopener" target="_blank">Brandon Grossardt for the image; John Flanagan for the coin design.</a>, Public domain, via Wikimedia Commons</span></figcaption></figure>
+
+<figure class="tf-idfig"><img src="/assets/guide-photos/best-way-to-sell-an-inherited-coin-collection/r1-2A.webp" alt="1969 US Mint proof set in its box and plastic case" width="1200" height="1179" loading="lazy" /><figcaption>A 1969 United States Mint proof set, still in its original blue box and plastic case.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:A_1969_United_States_Mint_Proof_Set.jpg" rel="noopener" target="_blank">Billjones94</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 ## Why shouldn't I clean old coins?
 
 Cleaning, polishing or dipping coins leaves scratches and an unnatural shine that collectors and grading services spot immediately. A cleaned coin is worth noticeably less than the same coin untouched. Leave dirt and toning alone.
@@ -29,6 +33,10 @@ Cleaning, polishing or dipping coins leaves scratches and an unnatural shine tha
 * **Errors and varieties.** Doubled dies, off-centre strikes and other mistakes have their own collectors.
 * **Metal content.** For common silver and gold, metal value sets a floor.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/best-way-to-sell-an-inherited-coin-collection/r1-5A.webp" alt="1955 Lincoln cent with doubled date and lettering" width="1190" height="1200" loading="lazy" /><figcaption>A 1955 doubled die Lincoln cent: the date and lettering appear twice, slightly offset.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:1955_doubled_die_Lincoln_cent.jpg" rel="noopener" target="_blank">Lost Dutchman Rare Coins for image, Victor David Brenner for coin</a>, Public domain, via Wikimedia Commons</span></figcaption></figure>
+
+<figure class="tf-idfig"><img src="/assets/guide-photos/best-way-to-sell-an-inherited-coin-collection/r1-4B.webp" alt="Close-up of the date 2017 and a small D mint mark on a coin" width="1200" height="675" loading="lazy" /><figcaption>Close-up of a coin showing the date 2017 with a small letter D beneath it: the mint mark, where the coin was struck.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Cent_year_and_mint_mark_closeup.png" rel="noopener" target="_blank">Roll 3d6</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 ## Where is the best place to sell inherited coins?
 
 * **Coin dealers.** Get quotes from more than one. A good dealer will tell you which coins are bullion and which are collector pieces.
@@ -38,7 +46,7 @@ Cleaning, polishing or dipping coins leaves scratches and an unnatural shine tha
 
 Third-party grading costs money and takes time. It's worth it for coins where the grade makes a large difference to price, not for common coins.
 
-Thrifty Flippaz handles collectibles and antiques, and can tell you whether a collection fits their consignment, where items sell online to national buyers (35% of the gross sale, eBay fees from proceeds, 90-day window, monthly itemised statement, no sale no cost). Free pickup across Santa Cruz County can be arranged.
+Thrifty Flippaz handles collectibles and antiques, and can tell you whether a collection fits their consignment, where items sell online to buyers all over the country. They keep 35% when something sells. If it doesn't sell, you owe nothing. Free pickup across Santa Cruz County can be arranged.
 
 ## What mistakes should I avoid?
 
@@ -50,4 +58,4 @@ Thrifty Flippaz handles collectibles and antiques, and can tell you whether a co
 
 Photos of the albums, sets and any standout coins (both sides) can be texted to 707-560-3071.
 
-Related: [How to sell an inherited collection in Santa Cruz County](/guides/how-to-sell-an-inherited-collection-in-santa-cruz-county/) · [How to sell a stamp collection](/guides/how-to-sell-a-stamp-collection/) · [How long does it really take to sell an inherited collection yourself?](/guides/how-long-does-it-really-take-to-sell-an-inherited-collection-yourself/)
+Related: [How to sell an inherited collection in Santa Cruz County](/guides/how-to-sell-an-inherited-collection-in-santa-cruz-county/) · [How to sell a stamp collection](/guides/how-to-sell-a-stamp-collection/) · [How long does it really take to sell an inherited collection yourself?](/guides/how-long-does-it-really-take-to-sell-an-inherited-collection-yourself/) · [Are my old stamps worth money?](/guides/are-my-old-stamps-worth-money/)

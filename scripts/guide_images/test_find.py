@@ -1,47 +1,94 @@
-"""Offline check of the stopping rule: failed searches must never complete a guide.
-Run: python3 -I scripts/guide_images/test_find.py   (no network used; exits 1 on failure)"""
-import sys, os, io, json, glob, shutil, importlib.util, urllib.request, socket
-ROOT=os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-spec=importlib.util.spec_from_file_location("find", ROOT+"/scripts/guide_images/find.py")
-F=importlib.util.module_from_spec(spec); spec.loader.exec_module(F)
-F.time.sleep=lambda *_:None
-os.environ.pop("DEEPSEEK_API_KEY",None)
+"""Offline finder regression. Run python3 -I scripts/guide_images/test_find.py."""
+import io
+import json
+import os
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
 from PIL import Image
-buf=io.BytesIO(); Image.new("RGB",(400,300),(200,30,30)).save(buf,"JPEG"); JPG=buf.getvalue()
-MODE={"c":"empty","o":"empty"}
-class R(io.BytesIO): pass
-def fake(req, timeout=None):
-    url=req.full_url if hasattr(req,"full_url") else req
-    if url.startswith("https://img.test/"): return R(JPG)
-    k="c" if "wikimedia" in url else "o" if "openverse" in url else None
-    if k is None: raise socket.timeout("other")
-    m=MODE[k]
-    if m=="timeout": raise socket.timeout("injected")
-    if m=="empty": return R(json.dumps({"query":{"pages":{}}} if k=="c" else {"results":[]}).encode())
-    if m=="one":  # one CC0 candidate from openverse
-        return R(json.dumps({"results":[{"url":"https://img.test/a.jpg","license":"cc0","license_version":"1.0",
-          "foreign_landing_url":"https://x.test/a","creator":"Tester","title":"A"}]}).encode())
-urllib.request.urlopen=fake; F.urllib.request.urlopen=fake
-slug=sys.argv[1] if len(sys.argv)>1 else "are-my-old-coins-worth-anything"
-import tempfile; TMP=tempfile.mkdtemp()
-RES={}
-def run(out):
-    sys.argv=["find.py","--out",out,"--slug",slug,"--count","1"]; F.main()
-    st=json.load(open(f"{out}/{slug}/state.json"))
-    return st, glob.glob(f"{out}/{slug}/r*/candidates.json")
-def case(name, modes):
-    out=f"{TMP}/{name}"; shutil.rmtree(out,ignore_errors=True)
-    for c,o in modes:
-        MODE.update(c=c,o=o); st,cands=run(out)
-    pts=st["points"]; print(f"== {name}: complete={st['complete']} done={[p.get('done',False) for p in pts]} dry={[p.get('dry',0) for p in pts]} cand_files={len(cands)}")
-    RES[name]=(st["complete"],len(cands))
-    return st,cands
-case("both_timeout_x3",[("timeout","timeout")]*3)
-case("one_timeout_x3",[("timeout","empty")]*3)
-st,c=case("timeout_then_recover",[("timeout","timeout")]*2+[("empty","one")])
-if c: print("   candidate:",json.load(open(c[0]))["points"][0]["candidates"][0]["code"], json.load(open(c[0]))["points"][0]["candidates"][0].get("creator"), json.load(open(c[0]))["points"][0]["candidates"][0].get("license"))
-case("two_empty_rounds",[("empty","empty")]*2)
 
-ok = (RES["both_timeout_x3"]==(False,0) and RES["one_timeout_x3"]==(False,0)
-      and RES["timeout_then_recover"]==(False,1) and RES["two_empty_rounds"]==(True,0))
-print("PASS" if ok else "FAIL", RES); sys.exit(0 if ok else 1)
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import find
+
+
+class SearchRounds(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        data = self.root / 'src/content/guide-data'
+        data.mkdir(parents=True)
+        (data / 'denim.json').write_text(json.dumps(dict(
+            title='Vintage denim', category='Identification', slug='denim')))
+        (self.root / 'denim.json').write_text(json.dumps({'sectionRequirements': [
+            {'title': 'Stitching', 'photoTargets': [
+                dict(query='denim stitching', description='Close view of seam', tag='Older')]}]}))
+        self.out = self.root / 'out'
+        self.mode = {}
+        for mock in (patch.object(find, 'ROOT', str(self.root)), patch.object(find, 'GUIDES', str(data)),
+                     patch.object(find, 'QUALITY', str(self.root)), patch.object(find.time, 'sleep'),
+                     patch.object(find.urllib.request, 'urlopen', self.fetch),
+                     patch.dict(os.environ, DEEPSEEK_API_KEY='')):
+            mock.start()
+            self.addCleanup(mock.stop)
+
+    def fetch(self, req, timeout=None):
+        if req.full_url == 'https://img.test/a.jpg':
+            if self.mode['images'] == 'broken':
+                raise TimeoutError()
+            buf = io.BytesIO()
+            Image.new('RGB', (400, 300), 'red').save(buf, 'JPEG')
+            buf.seek(0)
+            return buf
+        commons = 'wikimedia.org' in req.full_url
+        mode = self.mode['commons' if commons else 'images']
+        if mode == 'timeout':
+            raise TimeoutError()
+        result = {'query': {'pages': {}}} if commons else {'results': []}
+        if mode == 'error':
+            result = {'error': {'code': 'ratelimited'}}
+        if mode in ('one', 'broken'):
+            result = {'results': [dict(url='https://img.test/a.jpg', license='cc0',
+                foreign_landing_url='https://source.test/a', creator='Tester', title='Denim seam')]}
+        return io.BytesIO(json.dumps(result).encode())
+
+    def search(self, commons='empty', images='empty'):
+        self.mode = dict(commons=commons, images=images)
+        with patch.object(sys, 'argv', ['find.py', '--out', str(self.out), '--slug', 'denim']):
+            find.main()
+        return json.loads((self.out / 'denim/state.json').read_text())
+
+    def test_failures_then_resume(self):
+        for modes in [('timeout', 'timeout')] * 3 + [('timeout', 'empty')] * 3 + [
+                ('empty', 'timeout'), ('error', 'empty'), ('empty', 'error'), ('empty', 'broken')]:
+            state = self.search(*modes)
+            self.assertFalse(state['complete'])
+            self.assertEqual(state['points'][0]['tried'], [])
+            self.assertEqual(state['points'][0].get('dry', 0), 0)
+        state = self.search('empty', 'one')
+        self.assertFalse(state['complete'])
+        self.assertEqual(state['points'][0]['tried'], ['denim stitching'])
+        files = list(self.out.glob('denim/r*/candidates.json'))
+        self.assertEqual(len(files), 1)
+        point = json.loads(files[0].read_text())['points'][0]
+        self.assertEqual((point['section'], point['tag']), ('Stitching', 'Older'))
+        self.assertEqual(point['candidates'][0]['license'], 'CC0')
+        self.assertEqual(point['candidates'][0]['creator'], 'Tester')
+        self.assertTrue(files[0].with_name('sheet.jpg').is_file())
+
+    def test_two_valid_empty_rounds(self):
+        self.assertFalse(self.search()['complete'])
+        self.assertFalse(self.search('timeout')['complete'])
+        self.assertTrue(self.search()['complete'])
+
+    def test_dead_thumbnail_is_bounded(self):
+        for _ in range(3):
+            state = self.search('empty', 'broken')
+        self.assertEqual(state['points'][0]['seen'], ['https://img.test/a.jpg'])
+        self.assertFalse(state['complete'])
+
+
+if __name__ == '__main__':
+    unittest.main()

@@ -1,0 +1,65 @@
+# Where we are now
+
+**Read this first, every session.** It's where Jay is today and what comes first because of it. Where it disagrees with an older file, this one wins. Update it the same day anything changes: edit the sections, and add one line to the log at the bottom.
+
+Last updated: **December 10, 2026** (nightly run; situation unchanged since Jay's Dec 8 words).
+
+## Situation
+- **Night job ended.** About $1,000 of final pay is coming in. Cash on hand is a little over $200.
+- **Orders are waiting to ship.** That money is already earned.
+- **Jay's time is split.** Paid work with Phil (website, landing page, sales) takes part of every day, so Thrifty Flippaz work has to be quick and well prepared.
+- **Storage unit, tomorrow:** a 5x10 becomes the base for processing, organizing and storing inventory. Already in hand: a desk, lights, a photo box, a few Tupperware bins, organizers, and a Goal Zero Yeti. Work happens there on the phone, or on the computer powered by the Yeti.
+- **Big backlog.** Nothing significant has been listed in a while, and Jay kept buying whenever he could. Clothes, antiques and collectibles all need measuring, photographing and listing.
+
+## The current deal (until Jay says otherwise)
+- **Consignment at 35% is the default; sometimes Jay buys outright** when the item, the price and his cash fit (Jay, Dec 8). Never promise a purchase. Consignment terms: 35% when it sells, eBay's fee comes out of the sale, 90 days, a statement every month, no sale no cost, free pickup across Santa Cruz County by arrangement. **Site voice (Jay, Dec 8): short and plain.** Public copy says "We sell it for you and keep 35% when it sells. Doesn't sell? You owe nothing." Fine print only on the Sell page. No contract words, no payout math, no talk about our process, tools or sources. `scripts/copy_guard.mjs` enforces it.
+- The site says this as of Dec 8: `src/data/offer.json` (`cashOnSpot` true, `cashLine` = consignment default, some items bought outright, ask when you text) shows on the Sell page and every guide's contact box.
+
+## Priorities, in order
+1. **Ship the waiting orders.** It's earned money, and late shipping hurts the accounts.
+2. **Set up the unit:** stage bins INTAKE → TO SHOOT → LISTED (with bin codes) → SOLD/TO SHIP, the photo box on a fixed shelf, the Yeti under it, and the shipping station by the door.
+3. **Process the backlog:** measure, photograph, list. Volume of finished listings is the measure.
+- **Top agent priority (Jay, Dec 8): the regional sales hub [#167](https://github.com/organicjason/thrifty-flippaz-site/issues/167) and organizer network [#168](https://github.com/organicjason/thrifty-flippaz-site/issues/168)** — ahead of other queue work, in agent time only (it never takes Jay's time from orders). Codex is building the first slice on `codex/sales-hub-v1`.
+4. **Pick the channel per item:**
+   - **Facebook Marketplace first.** It's local cash. Max 8 new listings a day, 3–10 minutes apart; never faster.
+   - **eBay** for anything a national market pays more for.
+   - **Depop** for clothes. Depop's own pages also name homeware, art, records, cameras, books and jewelry as sellable; they don't mention antiques or collectibles, so check before listing those.
+   - **Free local channels not used yet:** Craigslist, OfferUp, Nextdoor. Rule: **no paying to list, anywhere.** Craigslist is free for posts "by owner" but charges $5 for for-sale posts "by dealer", so decide which applies before posting (open question below).
+
+## Depop push
+- **Goal:** break $1,000 in Depop sales in a month, to get faster payouts, then keep that pace.
+- **Checked Dec 7:** Depop's US help page says money reaches the Depop Balance "2 business days after the item shows as delivered or 10 business days after the sale — whichever comes first", and a withdrawal can take up to 5 days to reach the bank. That page names **no 48-hour payout and no $1,000 threshold**. Before planning around one, find where it's stated, in the Depop app or an official Depop page.
+
+## What the AI side should do now
+- **Make processing and listing faster:**
+  - listing text from Jay's photos and measurements;
+  - one listing reused across Marketplace, eBay and Depop;
+  - the Marketplace bulk file;
+  - shoot lists, highest price first.
+- **Cost nothing new.** Scripts first. The nightly site run keeps going on its own and shouldn't need Jay's time.
+- **No new projects beyond the sales hub (#167/#168)** while the backlog is moving. Other guide and site work continue through the nightly run.
+- **Any agent may edit the site** (Jay, Dec 8), one editor at a time on the same files (AGENTS.md §2).
+
+## Open questions for Jay
+- **Craigslist:** post as owner (free) or as dealer ($5 each)? The business sells its own inventory.
+- **Depop:** where did the 48-hour payout after $1,000 come from? It's not on Depop's payout help page.
+- **OfferUp and Nextdoor:** start using them, and for which items?
+- **Bin codes:** once the unit is set up, add a bin-location field to each item, so a sale shows which bin to pull?
+
+## Sources checked
+- Depop, How do I get paid? (US): https://depophelp.zendesk.com/hc/en-gb/articles/9057092334865
+- Depop, What to sell on Depop: https://blog.depop.com/articles/what-to-sell-on-depop
+- Craigslist, Posting fees: https://www.craigslist.org/about/help/posting_fees
+
+## Log (newest first; one line per change)
+- 2026-12-10: Nightly: Thursday calendar refresh (12 sales Dec 10–24; new San Jose Blue Moon estate sale Dec 12–13; removed Seabright Craigslist listing taken down); site health no longer misreads data: images in srcset (#17); pogs + sports medals guides moved to data; 8 guide ID photos live, 4 more sheets reviewed.
+- 2026-12-09: Nightly: sales hub dedupe fixed (same listing link, same street number, or same organizer + area + dates now merge) and 2 new Santa Cruz County leads added (Aptos, Scotts Valley); 8 core zones still empty. 13 guide ID photos live.
+- 2026-12-08: Design drift fixed: pre-redesign global.css folded into tf.css (palette-mapped) and deleted; every inner page (Sell, Guides, guides, Past Finds, Shipping, 404…) opens with the kit PageHero like the home page; buttons no longer fall back to Arial; Site check now fails off-palette colors or extra stylesheets.
+- 2026-12-08: House rules settled: consignment at 35% default + sometimes buy outright (site line on); any agent may edit the site (Codex included); sales hub #167/#168 is top agent priority.
+- 2026-12-08: Footage upload solved: Drive folder TF Hunts (thriftyflippaz@gmail.com, view-only link); a shoot subfolder is picked up every 2 h and cleaned/analyzed automatically. Record 1080p 30 fps. Video editing tools (captions, reframe, transitions, QA gate, cutouts) added; Instagram stats still blocked on the token's instagram_manage_insights permission.
+- 2026-12-08: Shop + home page rotate daily (Jay: same photos every day looked stale): new finds first, then $25+ pieces reshuffled each morning by a 4:07 AM scheduled deploy.
+- 2026-12-08: Jay sent Dash the Marketplace green-light: daily picks approved with one yes (max 8, 3–10 min apart), buyer questions answered without asking, offers at 90%+ accepted, live listing price wins, sales only on message proof, background runs back on for Marketplace posting + evening summary only.
+- 2026-12-08: Marketplace autopilot for Dash (Muse) built from Dash's capability brief: `automation/muse/` picks → Jay's one yes → credit-free poster hook (8/day, 3–10 min) → posted file → site ledger; availability "Yes" replies credit-free, everything else wakes Dash. Not live until Jay sends Dash the green-light (90% offer floor, live price wins).
+- 2026-12-08: Dash's daily Marketplace sales file now feeds the sales chain (confirmed → recorded; likely/unconfirmed → data/sales/needs-confirming.md). Fats Domino pair, pendant lights and grow tent recorded.
+- 2026-12-07: Crosslister 3.1 picks the Marketplace category (Post stayed grayed out without it). Stickers and clothes with no men's/women's in the title still need a hand pick.
+- 2026-12-07: File started. Night job ended (final pay about $1,000; about $200 on hand). Storage unit tomorrow. Consignment-only at 35% (site updated). Channel order: Marketplace, then eBay, then Depop; free local channels to set up.

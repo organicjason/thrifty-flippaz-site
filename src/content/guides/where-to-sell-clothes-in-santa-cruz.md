@@ -5,6 +5,8 @@ category: "Selling"
 snippet: "Downtown Santa Cruz has two buy-sell-trade shops on Pacific Ave that pay cash or store trade for clothes: Crossroads Trading at 811 Pacific Ave (open 11 AM–7 PM daily) and Freestyle Clothing Exchange at 100-B Pacific Ave. They buy what they can resell in the shop. Vintage pieces, labelled designer items and anything a collector searches for by name usually bring more sold online, which is what Thrifty Flippaz does for you."
 jumpPills: false
 order: 35
+seoTitle: "Where to Sell Clothes in Santa Cruz: 2 Cash-or-Trade Shops"
+seoDescription: "Crossroads Trading (811 Pacific Ave) and Freestyle Clothing Exchange (100-B Pacific Ave) buy clothes for cash or trade. Vintage often sells better online."
 ---
 > **The short answer:** Downtown Santa Cruz has two buy-sell-trade shops on Pacific Ave that pay cash or store trade for clothes: Crossroads Trading at 811 Pacific Ave (open 11 AM–7 PM daily) and Freestyle Clothing Exchange at 100-B Pacific Ave. They buy what they can resell in the shop. Vintage pieces, labelled designer items and anything a collector searches for by name usually bring more sold online, which is what Thrifty Flippaz does for you.
 
@@ -30,4 +32,4 @@ It depends on what's in the bag.
 * Bring what's in season. Shops buy for the rack they're filling now.
 * Pull out anything old with a distinctive tag before you go, and photograph the tag. That's the stuff worth a second opinion.
 
-Related: [Where to sell vintage clothes for cash in person](/guides/where-to-sell-vintage-clothes-for-cash-in-person/) · [Who buys vintage clothing near me?](/guides/who-buys-vintage-clothing-near-me/)
+Related: [Where to sell vintage clothes for cash in person](/guides/where-to-sell-vintage-clothes-for-cash-in-person/) · [Who buys vintage clothing near me?](/guides/who-buys-vintage-clothing-near-me/) · [Where to sell used clothes in San Jose](/guides/where-to-sell-used-clothes-in-san-jose/) · [Best thrift stores in Santa Cruz](/guides/best-thrift-stores-in-santa-cruz/)

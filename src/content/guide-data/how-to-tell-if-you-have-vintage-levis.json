@@ -1,0 +1,170 @@
+{
+  "type": "identification",
+  "slug": "how-to-tell-if-you-have-vintage-levis",
+  "title": "How to tell if you have vintage Levi's",
+  "category": "Identification",
+  "order": 66,
+  "seoTitle": "How to Tell if You Have Vintage Levi's: The 60-Second Check",
+  "seoDescription": "Four checks Levi's itself points to: the red tab, the care tag, the inseam, and ruling out a Big E reissue. Then what your pair is and what to do.",
+  "answer": "Look at the red tab first: \"LEVI'S\" in all capitals (the Big E) means before 1971. No care tag points to before the 1970s, and a single felled inseam to before the mid-1980s. A Big E with a modern care or size tag is a reissue: the Big E came back in 2018.",
+  "intro": "These are the three signs Levi Strauss & Co. itself points to, plus the check that rules out a modern reissue. Turn the jeans inside out on a table. For the patch, hem, selvedge and button stamp, use [the Levi's tag guide](/guides/how-to-identify-vintage-levis-the-tag-guide/).",
+  "itemWord": "pair",
+  "checks": [
+    {
+      "title": "Read the red tab on the back pocket",
+      "lead": "The red tab sits on the right back pocket. Read the lettering on both sides of it.",
+      "rows": [
+        {
+          "see": "\"LEVI'S\" in white capitals on one side of the tab only",
+          "means": "1936–1952."
+        },
+        {
+          "see": "\"LEVI'S\" in white capitals on both sides",
+          "means": "1953–1970."
+        },
+        {
+          "see": "\"Levi's\" with a lowercase e",
+          "means": "1971 or later."
+        },
+        {
+          "see": "No tab at all",
+          "means": "Pairs from 1873 to 1935 had none (the tab debuted on September 1, 1936), but tabs were also cut off. A missing tab proves nothing alone: the other checks decide."
+        }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/how-to-tell-if-you-have-vintage-levis/r1-1B.webp",
+          "alt": "Red Levi's tab with capital LEVI'S lettering on a jeans back pocket",
+          "caption": "A big E red tab: \"LEVI'S\" in capitals, the older lettering.",
+          "width": 1200,
+          "height": 900,
+          "credit": {
+            "name": "Olgierd Rudak",
+            "url": "https://commons.wikimedia.org/wiki/File:Levi%27s_501_%27big_E%27_Red_Tab_(2025-12-30).jpg",
+            "license": "CC0",
+            "licenseUrl": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+            "via": "Wikimedia Commons"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Look for the care tag inside",
+      "lead": "Look inside the waistband and side seams for a care tag and any production tag.",
+      "rows": [
+        {
+          "see": "No care tag, with other old signs",
+          "means": "Points to before the 1970s, when Levi's began adding care tags."
+        },
+        {
+          "see": "A care tag",
+          "means": "1970s or later."
+        },
+        {
+          "see": "A production tag sewn inside the waistband, some with a red batwing logo",
+          "means": "1970s or later."
+        }
+      ]
+    },
+    {
+      "title": "Look at the inseam",
+      "lead": "With the jeans inside out, look at the seam running down the inner leg.",
+      "rows": [
+        {
+          "see": "A single felled inseam: one flat, folded seam",
+          "means": "Almost all Levi's made before the mid-1980s have one."
+        },
+        {
+          "see": "Any other inseam",
+          "means": "Points to the mid-1980s or later."
+        }
+      ]
+    },
+    {
+      "title": "Rule out a reissue",
+      "lead": "Old-looking details are made on purpose today. Check these before you call a pair vintage.",
+      "rows": [
+        {
+          "see": "Big E tab with a modern care tag, modern size label or recent production tag",
+          "means": "A reissue, not a pre-1971 pair. The Big E returned on premium products in 2018, and Levi's Vintage Clothing reissues always show it."
+        },
+        {
+          "see": "\"Made in USA\"",
+          "means": "Narrows the dates, doesn't pin them down."
+        },
+        {
+          "see": "Heavy fading or distressing",
+          "means": "Proves nothing: modern pairs are sold pre-faded."
+        },
+        {
+          "see": "501 lot number",
+          "means": "Identifies the classic model, not the age: the 501 is still made today."
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "title": "A Big E pair, before 1971",
+      "shows": "\"LEVI'S\" in capitals on the tab, no care tag, a single felled inseam, and no modern tags anywhere.",
+      "do": "don't wash, hem or cut anything. Take the photos listed below, date it further with [the Levi's tag guide](/guides/how-to-identify-vintage-levis-the-tag-guide/), and get it checked before you price it."
+    },
+    {
+      "title": "1970s to mid-1980s vintage",
+      "shows": "a lowercase-e tab, a care tag or a 1970s production tag, and a single felled inseam.",
+      "do": "sell it as vintage. Price it from **sold** listings for the same model in the same condition."
+    },
+    {
+      "title": "Mid-1980s or later",
+      "shows": "a lowercase-e tab, a care tag and an inseam that isn't single felled.",
+      "do": "price it as a used pair of that model, from sold listings."
+    },
+    {
+      "title": "A reissue",
+      "shows": "a Big E tab together with a modern care tag, size label or production tag.",
+      "do": "sell it as a reissue (Levi's Vintage Clothing or a premium line), never as a pre-1971 pair."
+    },
+    {
+      "title": "Can't tell yet",
+      "shows": "a missing tab, or signs that point different ways.",
+      "do": "take the photos below and get a second opinion."
+    }
+  ],
+  "photosToTake": [
+    "The red tab, close up, both sides if you can.",
+    "The back patch.",
+    "Every tag inside: care, size, production and waistband.",
+    "The back of the top button.",
+    "The inseam and the outseam, turned inside out.",
+    "The hem."
+  ],
+  "faqs": [
+    {
+      "q": "My Levi's have no red tab. Are they from before 1936?",
+      "a": "Not on that alone. Tabs were sometimes cut off, so a missing tab only counts when the care tag and the inseam point to an old pair too."
+    },
+    {
+      "q": "Does \"Made in USA\" mean my Levi's are vintage?",
+      "a": "No. It narrows the dates but doesn't pin them down. The tab, the care tag and the inseam date the pair."
+    },
+    {
+      "q": "Can a 501 with a Big E tab be new?",
+      "a": "Yes. The Big E returned on premium products in 2018 and is on every Levi's Vintage Clothing reissue. A modern care tag or size label on a Big E pair means a reissue."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Levi Strauss & Co.: 3 ways to identify vintage Levi's jeans",
+      "url": "https://levistrauss.com/2015/08/17/3-ways-to-identify-vintage-levis-jeans"
+    },
+    {
+      "title": "Levi Strauss & Co.: 85 years of the Levi's Red Tab",
+      "url": "https://www.levistrauss.com/2021/09/01/85-years-of-the-levis-red-tab/"
+    }
+  ],
+  "related": [
+    "how-to-identify-vintage-levis-the-tag-guide",
+    "how-much-are-vintage-levis-worth",
+    "how-to-identify-vintage-denim-beyond-levis-lee-wrangler-and-other-brands"
+  ]
+}

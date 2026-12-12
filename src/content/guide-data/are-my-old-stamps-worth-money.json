@@ -1,0 +1,216 @@
+{
+  "type": "identification",
+  "slug": "are-my-old-stamps-worth-money",
+  "title": "Are my old stamps worth money?",
+  "category": "Identification",
+  "order": 84,
+  "seoTitle": "Are My Old Stamps Worth Money? 5 Checks",
+  "seoDescription": "Most old stamps are common, but a small part of a collection holds most of its value. Five checks to find that part, then what to do with your stamps.",
+  "answer": "Most old stamps are worth little, because so many were printed and saved, but a small part of a collection often holds most of its value. Older, scarcer and higher-denomination stamps in fine condition, with good centring, fresh colour, intact gum and full perforations, are what collectors pay for.",
+  "intro": "Stamp collecting was hugely popular for much of the 20th century, so families saved albums, sheets and envelopes full of common stamps, and there are fewer collectors now. The job is finding the small part of the collection that holds the value.",
+  "itemWord": "collection",
+  "checks": [
+    {
+      "title": "Look through the albums without removing anything",
+      "lead": "Leave every stamp where it is: removing stamps from envelopes or album pages the wrong way damages them, and some envelopes are worth more whole. Page through and note the countries, the oldest dates and anything that stands out.",
+      "rows": [
+        {
+          "see": "19th-century and early 20th-century issues",
+          "means": "The stamps most likely to be worth money. Mark the pages they're on."
+        },
+        {
+          "see": "Pages of common, low-value modern stamps",
+          "means": "Printed and used in enormous numbers: little each. Together they sell as a lot."
+        },
+        {
+          "see": "A collection of one country or one topic, built carefully over years",
+          "means": "A specialised collection, which buyers pay more for than a general mix."
+        },
+        {
+          "see": "Notes, an inventory or an insurance policy from the collector",
+          "means": "Keep them with the albums: they help a buyer or dealer value the collection."
+        }
+      ]
+    },
+    {
+      "title": "Look for high values and errors",
+      "lead": "Read the denomination printed on each older stamp, and look at the design for anything printed wrong.",
+      "figures": [
+        {
+          "src": "/assets/guide-photos/are-my-old-stamps-worth-money/r1-3B.webp",
+          "alt": "Pair of orange Jamaica stamps with upside-down frames",
+          "caption": "An inverted-frame error on a 1922 Jamaica corner pair: the frame and lettering are upside down around the upright centre picture.",
+          "width": 524,
+          "height": 376,
+          "credit": {
+            "name": "British Government.",
+            "url": "https://commons.wikimedia.org/wiki/File:Jamaica_1922_inverted-frame_error_corner_pair.jpg",
+            "license": "Public domain",
+            "licenseUrl": "https://commons.wikimedia.org/wiki/File:Jamaica_1922_inverted-frame_error_corner_pair.jpg",
+            "via": "Wikimedia Commons"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "see": "A high face value",
+          "means": "Higher denominations were printed and used in smaller numbers, so they're scarcer."
+        },
+        {
+          "see": "A missing colour, an upside-down design or missing perforations",
+          "means": "A possible error or variety, which collectors pay for. Most claimed errors turn out to be ordinary, so get it checked before you count on it."
+        }
+      ]
+    },
+    {
+      "title": "Check the condition of the best stamps",
+      "lead": "Look at the stamps you marked in Checks 1 and 2 under good light, front and back. Condition sharply changes value.",
+      "figures": [
+        {
+          "src": "/assets/guide-photos/are-my-old-stamps-worth-money/r1-1C.webp",
+          "alt": "Green and brown Basutoland stamp with perforated edges",
+          "caption": "A stamp with its design sitting evenly inside the perforated edges.",
+          "width": 477,
+          "height": 394,
+          "credit": {
+            "name": "De La Rue & Co. Ltd. | Government Printer, Pretoria (O)",
+            "url": "https://commons.wikimedia.org/wiki/File:Basutoland_1961_5_Cent_Surcharged_Stamp_Herd_Boy_With_Lesiba_GB-BA_63a.jpg",
+            "license": "Public domain",
+            "licenseUrl": "https://commons.wikimedia.org/wiki/File:Basutoland_1961_5_Cent_Surcharged_Stamp_Herd_Boy_With_Lesiba_GB-BA_63a.jpg",
+            "via": "Wikimedia Commons"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "see": "The design centred evenly inside the perforations, bright colour, full perforations",
+          "means": "Fine condition: what collectors pay for."
+        },
+        {
+          "see": "On an unused stamp: original, undisturbed gum on the back",
+          "means": "Adds value. Hinge marks or disturbed gum lower it."
+        },
+        {
+          "see": "Thin spots, tears, creases, or short or missing perforations",
+          "means": "Sharply lower the value."
+        },
+        {
+          "see": "Stamps stuck to the album page or to each other",
+          "means": "Damaged by pressure and damp. Leave them stuck for a specialist."
+        },
+        {
+          "see": "Fading, toning or stains",
+          "means": "Damp storage. Lowers the value; move the albums somewhere cool and dry, stored upright."
+        }
+      ],
+      "callout": {
+        "kind": "flag",
+        "text": "Humidity can destroy the value of a collection. Keep albums out of attics and basements, in a cool, dry place, stored upright so the pages don't press the stamps together."
+      }
+    },
+    {
+      "title": "Look at the envelopes",
+      "lead": "An envelope with its stamps and postmarks (a cover) can be worth more than the stamps on it, so check each one before anything comes off.",
+      "figures": [
+        {
+          "src": "/assets/guide-photos/are-my-old-stamps-worth-money/r1-2B.webp",
+          "alt": "Old envelope with stamps, postmarks and handwritten address",
+          "caption": "A 1912 Aurora expedition cover addressed to New Zealand, with several stamps and postmarks.",
+          "width": 1100,
+          "height": 872,
+          "credit": {
+            "name": "British Government",
+            "url": "https://commons.wikimedia.org/wiki/File:Aurora_cover_Tasmania_and_Victoria_Land_1912.jpg",
+            "license": "Public domain",
+            "licenseUrl": "https://commons.wikimedia.org/wiki/File:Aurora_cover_Tasmania_and_Victoria_Land_1912.jpg",
+            "via": "Wikimedia Commons"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "see": "Interesting postmarks, an unusual route or early airmail",
+          "means": "A cover collectors look for. Keep it whole."
+        },
+        {
+          "see": "An ordinary envelope with a common stamp",
+          "means": "Sells with the rest of the common material."
+        }
+      ]
+    },
+    {
+      "title": "Find the catalogue numbers, then sold results",
+      "lead": "Standard catalogues number every stamp (Scott in the US). Look up the stamps you marked, then search sold results for the same number.",
+      "rows": [
+        {
+          "see": "A catalogue value",
+          "means": "Not the selling price: real sales are usually lower. Use it to tell common stamps from scarce ones."
+        },
+        {
+          "see": "Sold results for the same catalogue number and condition",
+          "means": "The price to work from."
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "title": "Valuable stamps or covers",
+      "shows": "older, scarce or high-value stamps in fine condition, a possible error, or covers with interesting postmarks or routes.",
+      "do": "leave everything in place and get it checked by a dealer who belongs to the APS, ASDA or NSDA. Higher-value single items suit a public auction. Get more than one offer; an offer should stay open for 30 days."
+    },
+    {
+      "title": "A focused, mid-range collection",
+      "shows": "a careful collection of one country or topic, mostly sound, with few standout stamps.",
+      "do": "get offers from more than one stamp dealer: dealers buy mid-range material, whole or in parts. Don't let anyone rush you."
+    },
+    {
+      "title": "Mostly common stamps",
+      "shows": "boxes or albums of common, low-value modern stamps.",
+      "do": "sell them as a single lot rather than one by one."
+    },
+    {
+      "title": "Damaged stamps",
+      "shows": "thins, tears, creases, missing perforations, stuck or stained stamps.",
+      "do": "state the damage and sell them in a lot with the common material. If a damaged stamp is one of the old or high-value ones from Checks 1 and 2, show it to a dealer first."
+    },
+    {
+      "title": "Can't tell yet",
+      "shows": "stamps you can't find in a catalogue, or a possible error.",
+      "do": "take the photos below and get a second opinion before anything is removed or sold."
+    }
+  ],
+  "photosToTake": [
+    "Each album page straight on, in good light.",
+    "The oldest and highest-value stamps, front and back.",
+    "Any possible error, close up.",
+    "Each interesting cover, front and back.",
+    "The album covers and any notes or inventory from the collector."
+  ],
+  "faqs": [
+    {
+      "q": "Should I soak stamps off the envelopes?",
+      "a": "No. Removing stamps the wrong way damages them, and some covers are worth more whole. Leave them as they are for the buyer to judge."
+    },
+    {
+      "q": "Do I need a formal appraisal?",
+      "a": "Not unless it's needed for legal purposes. Offers from more than one dealer who belongs to the APS, ASDA or NSDA tell you what the collection sells for."
+    }
+  ],
+  "sources": [
+    {
+      "title": "American Philatelic Society: Inherited a collection?",
+      "url": "https://stamps.org/Inherited-a-Collection"
+    },
+    {
+      "title": "National Auctioneers Association: Are my postage stamps worth anything?",
+      "url": "https://www.auctioneers.org/auctionswork/are-my-postage-stamps-worth-anything"
+    }
+  ],
+  "related": [
+    "how-to-sell-a-stamp-collection",
+    "how-to-sell-an-inherited-collection-in-santa-cruz-county",
+    "what-collectibles-are-worth-money",
+    "is-my-old-newspaper-worth-anything"
+  ]
+}

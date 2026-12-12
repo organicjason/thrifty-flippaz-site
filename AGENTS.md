@@ -4,7 +4,14 @@ The one rulebook for every agent (Claude, ChatGPT, Codex, anything else).
 These rules bind agents only. **Jay is never blocked by them**: he can change
 anything, anywhere, any time, and agents adapt to what he did.
 
-**PAUSED (Jay, 2026-11-30: "Stop all posts"):** Instagram and Facebook posting is off: `PAUSED = true` in `workers/ig-poster/index.js` and `IG_PUBLISH: '0'` in `ig-nightly.yml`. Do not resume any posting until Jay says so.
+**Posting is back on (Jay, 2026-12-03: "populate Instagram and Facebook today… no double jobs, one flow"; was paused 2026-11-30).**
+One publisher only: the Cloudflare poster `workers/ig-poster` (`PAUSED = false`); GitHub `ig-nightly.yml` stays off (`IG_PUBLISH: '0'`).
+One queue: `src/lib/postQueue.ts` → `/feeds/ig-ids.json`: this week's local-sales post first, then shop items with a
+sold-prices or guide card after every 4th item (`src/data/social-posts.json`); cards rendered by `scripts/social_cards.mjs` on deploy.
+Pace "between one and two" an hour: 30–60 min apart at a random minute, 7 AM–11 PM (~20/day). Restricted sticker
+imagery (drug-related, nude) never goes to Instagram or Facebook (Jay, 2026-12-03). To stop everything: `PAUSED = true`.
+
+**Current situation and priorities: [docs/NOW.md](docs/NOW.md). Read it first; it wins over this file where they differ (it changes week to week, this file holds the standing rules). Current deal (Jay 2026-12-08): consignment at 35% is the default; Jay sometimes buys outright when the item, price and his cash fit. Never promise a purchase.**
 
 ## 0. Jay's goals (2026-11-29) — these win over anything older
 
@@ -20,7 +27,7 @@ Newer words from Jay win over this list; record them here the same day.
 2. **Everything automated, end to end:** inventory → site → eBay → Instagram → Facebook Page
    → Marketplace → sold everywhere. Jay finds, photographs, measures, ships.
 3. **Slow, human pacing on every account** (Jay can't afford a bot/bulk flag): Instagram +
-   Facebook Page 1 post/hour at a random minute (~14/day); Marketplace max 8/day, 3–10 min
+   Facebook Page 1–2 posts/hour, 30–60 min apart at a random minute (~20/day, Jay 2026-12-03); Marketplace max 8/day, 3–10 min
    apart; never raise a pace without Jay's OK.
 4. **Posting is approved and live** (Instagram + Facebook Page, 2026-11-29). All inventory
    goes to Marketplace too, except restricted imagery (drug-related/nude designs are eBay-only).
@@ -55,8 +62,8 @@ Newer words from Jay win over this list; record them here the same day.
   Marketplace job exist, the alert-and-confirm flow stays as the fallback.
 - `automation/README.md` and README mentions of Netlify / zip uploads → Cloudflare Pages only.
 - README "clean empty photo slot" for Vault entries → §4: no empty photo blocks.
-- Issue #5 "Other agents don't edit site code" → any Claude session may open PRs under §2
-  (one editor at a time); ChatGPT and others still don't edit or deploy.
+- Issue #5 "Other agents don't edit site code" → any agent (Claude, Codex/ChatGPT, others) may edit
+  and open site PRs under §2 and §4 (Jay 2026-12-08). One editor at a time still applies.
 - Issue #37 Instagram-login setup → done through Facebook Login (`METATOKEN2`), live.
 
 ### Open conflicts that need Jay (not guessed)
@@ -78,17 +85,23 @@ Newer words from Jay win over this list; record them here the same day.
 
 ## 2. One agent edits the site at a time
 
+- **Any agent may edit the site** (Jay 2026-12-08: Claude, Codex/ChatGPT, others), under these same rules.
 - Before changing anything under `src/`, `public/`, `astro.config.*`,
   `package*.json` or `.github/workflows/`, list the open PRs into
-  `production/cloudflare`. If another agent has one open, **build on top of
-  it or wait**. Do not open a competing PR.
+  `production/cloudflare` **and recent branches** (`claude/*`, `codex/*`, `nightly/*`). If another agent
+  has one open or is working on the same files, **build on top of it or wait**. Do not open a competing PR.
+  Say on the issue which files you're claiming when you start (as Codex did on #167).
 - All site changes go through a PR into `production/cloudflare`.
 - **Publishing is automatic (Jay's choice, 2026-11-27).** When the PR's
   "Site check" passes and your 1280px/390px screenshots look right, merge it
   yourself. Then tell Jay what went live, with the link. If he says "undo",
   revert the merge commit with a new PR and merge that.
 
-## 3. After every merge (do this yourself, every time)
+## 3. After every merge (automatic since 2026-12-03; don't wait on it)
+
+The deploy verifies `hosting-revision.txt` on www and apex itself, and `sync-main.yml` brings `main`
+in line after every successful deploy. Agents merge and move on; check the run only if it fails.
+What those jobs do:
 
 1. Wait for the "Deploy Cloudflare Pages production" run to pass.
 2. Check that `https://www.thriftyflippaz.com/hosting-revision.txt` shows the
@@ -100,13 +113,17 @@ Newer words from Jay win over this list; record them here the same day.
 
 - The whole look lives in **`src/styles/tf.css`**. Use its classes; do not add
   colours, fonts or one-off styles in pages.
+  The pre-redesign `global.css` was folded in and deleted (Dec 8). `scripts/style_guard.mjs` (Site check)
+  fails a PR that adds another stylesheet, a page `<style>` block or a color outside the palette.
+- **Every inner page opens with `PageHero`** (`src/components/PageHero.astro`): photo or solid green band,
+  gold eyebrow, headline with the accent words in gold, gold rule. Same language as the home page.
 - Palette: green `#0B3D24`, cream `#FFF6E0`, paper `#F6EBCD`, gold `#FFC72C`,
   rust `#C85A32`, brown `#8A5A12`. Type: Plus Jakarta Sans, JetBrains Mono.
   Spacing in Fibonacci steps (3 5 8 13 21 34 55 89); splits near 1:1.618.
 - **The banner is locked** (`src/components/SiteHeader.astro`). Do not
   restyle it.
 - Home picks (find of the week, gallery photo): `src/data/home.json`.
-  Radio stations: `src/data/radio.json`. Shop order: `src/data/shop-order.json`.
+  Radio stations: `src/data/radio.json`. Shop order: `src/data/shop-order.json` is the curated base; the shop and home page reshuffle daily (`src/lib/rotation.ts`): new items not in the list lead, then $25+ pieces with a photo, then the rest. A 4:07 AM PT scheduled deploy puts each day's order live.
 - Prices, names and sold status always come from `src/content/products/` and
   `src/data/sold-overrides.json`, through `src/lib/shop.ts`. Never hard-code them.
 - **No empty photo blocks, anywhere.** Every card, tile and slot gets an
@@ -136,31 +153,35 @@ m.me/thewaytogetaholdofme, thriftyflippaz@gmail.com.
 
 A scheduled agent runs this every night. Anyone can run it by hand too.
 
-1. **Read the queue.** Open issues labelled `recurring` and `queue`
+1. **Read the queue.** Open issues labelled `update`, `recurring` and `queue`
    (repo organicjason/thrifty-flippaz-site).
-2. **Recurring duties first**, if due today (Pacific time) and not already
+2. **Sales updates before anything else:** open issues labelled `update` (and anything Jay said
+   in chat about sales, offers or costs). Write `data/sales/updates/<date>.json` from his words
+   only, run `scripts/record_update.py`, ship it in a PR, reply on the issue with what went live and
+   the "Only Jay can do" list, close it. Offers are never sold until Jay says sold.
+3. **Recurring duties next**, if due today (Pacific time) and not already
    done this cycle. The issue title says the day. Do each fully.
-3. **Then work the queue for the whole session** (Jay, 2026-11-30: one change a
+4. **Then work the queue for the whole session** (Jay, 2026-11-30: one change a
    night is not acceptable). Oldest first, skip `needs-jay`, and keep taking the next
    item until the session runs out. Several small site changes can share one PR.
    Finish each item end to end, or ship a real slice and move to the next.
    **Blocked is not done:** when a page won't open, search for it and open the search
    result; when a source is down, use another; when one item truly stalls, go to the
    next. Never end a run with work left in the queue and an hour unspent.
-4. **Every site change:** PR into `production/cloudflare` → wait for
+5. **Every site change:** PR into `production/cloudflare` → wait for
    "Site check" → screenshots at 1280px and 390px look right → merge →
    deploy passes → `hosting-revision.txt` on www shows the merge → sync `main`
    (merge commit, no force).
-5. **Report on the issue** you worked: what changed, the live link, and what's
+6. **Report on the issue** you worked: what changed, the live link, and what's
    next. Close it when done (recurring issues stay open).
-6. **Blocked on something only Jay can do** (a login, a key, a payment, a
+7. **Blocked on something only Jay can do** (a login, a key, a payment, a
    judgement call)? Open or update one issue labelled `needs-jay` with: what it
    unlocks, the shortest phone path, the exact button, and how to tell it
    worked. Then move on to the next item. Never wait.
-7. **Docs and notes ride in the run's last PR**, not in PRs of their own.
-8. **End with a short summary comment on issue #5**: date, what went live,
+8. **Docs and notes ride in the run's last PR**, not in PRs of their own.
+9. **End with a short summary comment on issue #5**: date, what went live,
    what's blocked.
-9. **Guide ID photos (every night, Jay 2026-12-02: every guide rich with identification
+10. **Guide ID photos (every night, Jay 2026-12-02: every guide rich with identification
    photos).** On branch `guide-images-data`, open each `<slug>/r<N>/sheet.jpg` that has no
    `picks.json` yet. For every numbered candidate decide: **correct** (it clearly shows the
    point the guide describes), **wrong** (worth showing because image search returns it and it
@@ -168,6 +189,20 @@ A scheduled agent runs this every night. Anyone can run it by hand too.
    caption states only what the photo shows, tied to the guide's words; alt text plain. Push.
    The 2:33 AM job inserts them on a `guide-photos/<date>` branch; open/merge that PR under §2/§4.
    Licenses are filtered to CC0 / public domain / CC BY / CC BY-SA; never add any other image.
+
+11. **Guide depth → guides as data (Jay 2026-12-05, 2026-12-07).** Each night convert 2 identification guides to
+   JSON (`src/content/guide-data/`, rules in `docs/ANSWER-PAGES.md` "Guides are data"), most Search Console
+   impressions first, and patch Search Console near-misses (position 8–20) in JSON guides via their FAQs.
+   Never hand-write guide layout again. Ships in the night's PR.
+
+12. **Daily BOLO hits list (Jay 2026-12-05: "use sources like that to make daily bolo hits lists as guides").**
+   `python3 scripts/new_bolo.py` makes `src/content/guides/bolo-hits-<date>.md` (category BOLO; the guides
+   index features the newest). Ideas come from public reseller BOLO lists and roundups (Vendoo, Money Talks
+   News "If You Find This Thrift Shopping, Buy It", sold-data roundups); credit the list that flagged each item.
+   **An item goes on only with a dated sold result that was opened and linked** (HiBid `hibid.com/lot/<n>`,
+   MaxSold, auction houses; eBay /itm/ pages and reddit don't open from the cloud). Include a "didn't make the
+   cut" item when the data says a flagged brand sells low. No item repeats within 30 days. Aim for 5; ship
+   what's verified. Rides in the night's PR.
 
 Scripts before AI: if a duty can be done by a script in `.github/workflows/`
 or `scripts/`, write the script once and let it run, instead of redoing it by
@@ -178,7 +213,7 @@ hand each time.
 - `.github/workflows/ebay-nightly.yml` pulls every listing through the eBay
   Browse API (secrets `EBAYCLIENTID`, `CLIENTSECRET`) at 1:17 AM Pacific and
   writes `data/ebay/items.json` and `audit.md` to the `ebay-data` branch. Read that
-  branch for live price, stock (sold = OUT_OF_STOCK), photos and the ad's own text.
+  branch for live price, reported stock, photos and the ad's own text.
 - The audit scores completeness: condition specifics, measurements, 4+ photos,
   5+ item specifics, no filler. Fix gaps from the photos and facts you can see.
   Gaps that need hands (photos, measurements) go on Jay's shoot list, highest
@@ -186,8 +221,14 @@ hand each time.
 - Never bulk-rewrite listing text into hedges ("please inspect photographs",
   "not confirmed", "no X is claimed"). State what is known plainly; leave out what
   isn't known. Hedging is not honesty; it is missing information.
-- An item the audit reports as sold on eBay but available on the site gets added
-  to `src/data/sold-overrides.json` the same night.
+- Process availability conflicts from the latest audit the same night. Put eBay
+  item IDs with unconfirmed stock conflicts in `src/data/availability-holds.json`.
+  The shop and promotion feeds honor that hold. Use `sold-overrides.json` only
+  for a confirmed completed transaction or a verified manual sale. Keep holds
+  when the audit lacks an item, and verify an explicit in-stock result before
+  removing a hold. Confirmed sales take precedence. The nightly eBay job adds new
+  conflicts to the hold list itself (`scripts/ebay_hold_sync.py`, since 2026-12-07); it
+  never writes sold overrides.
 
 ## 8. Instagram nightly publisher
 

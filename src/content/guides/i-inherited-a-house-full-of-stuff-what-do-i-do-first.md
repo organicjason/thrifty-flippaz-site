@@ -17,7 +17,7 @@ Full answer, step by step
 1. 2 Gather the paperworkWill or trust, deeds, insurance, account statements, tax records — one box, kept with the executor. If you're the executor, your authority comes from these documents, not from being the oldest child; probate questions go to an attorney, and this guide doesn't pretend otherwise.
 1. 3 Photograph every room as it standsWide shots, then shelves, closets, garage, barn. Twenty minutes with a phone. These photos are the estate's memory: what existed, in what condition, before anyone touched anything.
 1. 4 Set the family-claims dateEveryone who gets to claim keepsakes gets the same list, the same deadline, and the same rule for conflicts (the will decides; where it's silent, the executor decides, in writing). Sentimental items are claimed on sentiment — pricing has no vote in this step.
-1. 5 Have the remainder looked at before it movesOnce claims are marked, the rest gets the three-pile read ([the inherited-collection guide](/guides/how-to-sell-an-inherited-collection-in-santa-cruz-county)): collectibles worth selling properly, household goods for an estate sale, and the honest remainder. Only after this step does anything get sold, donated, or hauled ([the estate-cleanout guide](/guides/estate-cleanout-in-santa-cruz-county-what-to-do-with-a-house-full-of-stuff) is the full sequence).
+1. 5 Have the remainder looked at before it movesOnce claims are marked, the rest gets sorted into three piles ([our guide to selling an inherited collection](/guides/how-to-sell-an-inherited-collection-in-santa-cruz-county)): collectibles worth selling properly, household goods for an estate sale, and the honest remainder. Only after this step does anything get sold, donated, or hauled ([the estate-cleanout guide](/guides/estate-cleanout-in-santa-cruz-county-what-to-do-with-a-house-full-of-stuff) is the full sequence).
 
 Real numbers
 
@@ -25,12 +25,12 @@ Real numbers
 
 | Early decision | What it feels like | What it actually does |
 | --- | --- | --- |
-| **Pause and document first** | Doing nothing | Preserves every option. The collectibles tier keeps its full value (at a competitive consignment percentage) and the executor gets a defensible record. |
-| **One flat offer for the contents** | Relief — it's over | Pays one buyer's margin on every item at once, with no statement and no sold-comp pricing. The convenience is real; so is the discount, and it's the largest one available. |
+| **Pause and document first** | Doing nothing | Preserves every option. The collectibles keep their full value and the executor gets a defensible record. |
+| **One flat offer for the contents** | Relief — it's over | Pays one buyer's margin on every item at once, with no statement and no pricing from real sold prices. The convenience is real; so is the discount, and it's the largest one available. |
 | **Hauler takes “the lot”** | Progress you can see | Prices collectibles by the truckload and charges you for the privilege. Once it's on the truck, the split can never be recovered. |
 | **DIY selling everything** | Saving the commission | Costs roughly 25–30 minutes per item to research, photograph, and list — 100 items is 40–50 hours before the first buyer message ([the DIY time guide](/guides/how-long-does-it-really-take-to-sell-an-inherited-collection-yourself)). Fine for a few things; a second job for a house. |
 
-And the number nobody puts in the table: time. This lands in the same weeks as the service, the paperwork, and the grief. [the inherited-collection guide](/guides/how-to-sell-an-inherited-collection-in-santa-cruz-county)'s section on the emotional cost of sorting is the honest companion to this one — the plan above is designed so the family does the parts only family can do (claims, keepsakes, decisions) and hands off the parts anyone would find grinding (research, pricing, listing, shipping).
+And the number nobody puts in the table: time. This lands in the same weeks as the service, the paperwork, and the grief. The section in [our guide to selling an inherited collection](/guides/how-to-sell-an-inherited-collection-in-santa-cruz-county) on the emotional cost of sorting is the honest companion to this one — the plan above is designed so the family does the parts only family can do (claims, keepsakes, decisions) and hands off the parts anyone would find grinding (research, pricing, listing, shipping).
 
 The local angle
 
@@ -38,7 +38,7 @@ The local angle
 
 This is a county service, in person: walkthroughs and pickups across Santa Cruz, Live Oak, Capitola, Soquel, Aptos, Scotts Valley, Felton & the Valley, Watsonville, and Corralitos. For a first conversation nobody has to drive anywhere — room photos by Messenger, email, or text are enough to start, and the regular meetup spot, when a meeting is wanted, is **17th & Brommer at People's Coffee** in Live Oak.
 
-Local estate-sale companies (Pacific Liquidators, Estate Sales Del Mar, and others) and cleanout crews all have their place in the sequence — [the estate-cleanout guide](/guides/estate-cleanout-in-santa-cruz-county-what-to-do-with-a-house-full-of-stuff) lays out who does what. The piece that has no local storefront is this one: someone whose whole job is the collectibles tier, priced from sold listings, with an itemised statement the whole family can read.
+Local estate-sale companies (Pacific Liquidators, Estate Sales Del Mar, and others) and cleanout crews all have their place in the sequence — [the estate-cleanout guide](/guides/estate-cleanout-in-santa-cruz-county-what-to-do-with-a-house-full-of-stuff) lays out who does what. The piece that has no local storefront is this one: someone whose whole job is the collectibles tier, priced from sold listings, with a monthly statement the whole family can read.
 
 What not to do
 
@@ -69,7 +69,7 @@ Step 3's photos do double duty: send them and you'll get a plain read on what th
 
 ## The free walkthrough, when the claims are done
 
-On site, the collectibles are looked at properly and you get a sold-comp range for the tier — then, only if it makes sense, the one-page agreement ([the inherited-collection guide](/guides/how-to-sell-an-inherited-collection-in-santa-cruz-county)): commission and fees stated together, 90 days to sell, unsold items decided in advance, monthly itemised statements. The estate sale and cleanout proceed around it on your schedule.
+On site, the collectibles are looked at properly and you get a price range based on recent sold prices. Then, only if it makes sense, a one-page agreement. Thrifty Flippaz sells it for you and keeps 35% when it sells. If it doesn't sell, you owe nothing. Here's [how consignment works](/sell#consignment). The estate sale and cleanout proceed around it on your schedule.
 
 [Message on Facebook](https://m.me/thewaytogetaholdofme)
 
@@ -91,7 +91,7 @@ The house's clock and the contents' clock are different. Contents can be pulled,
 
 ### I'm not the executor — a sibling is. Can I still ask?
 
-Yes — questions and photo checks are free for anyone in the family. Decisions and agreements happen with whoever holds legal authority for the estate, and the itemised statement keeps every sibling equally informed either way.
+Yes — questions and photo checks are free for anyone in the family. Decisions and agreements happen with whoever holds legal authority for the estate, and the monthly statement keeps every sibling equally informed either way.
 
 ### What if most of it is honestly junk?
 

@@ -5,6 +5,7 @@ category: "Selling"
 snippet: "Vintage men's clothing sells best online, where collectors search by brand and era: old workwear, military surplus, denim, leather and wool jackets, band tees and western shirts. In Santa Cruz, Moon Zooom on Pacific Ave carries men's vintage from the '80s and earlier and buys if you call ahead. For pieces collectors chase, consigning online usually pays more."
 jumpPills: false
 order: 61
+shop: ["coveralls", "wool hunting", "mountaineering"]
 ---
 ## What vintage men's clothing actually sells?
 
@@ -24,7 +25,7 @@ Plain old suits and dress slacks are the hardest sell. They're worth pulling out
 * **Moon Zooom**, 813 Pacific Ave, Santa Cruz. Its Downtown Santa Cruz listing describes vintage for men and women from the '80s and earlier and says to call ahead to see if a buyer is in.
 * **Freestyle Clothing Exchange**, 100-B Pacific Ave. A buy-sell-trade shop that takes vintage for cash or trade.
 * **Crossroads Trading**, 811 Pacific Ave. Buys current, in-style clothing for cash or trade. Good for newer menswear, less so for older pieces.
-* **Thrifty Flippaz.** We buy vintage men's clothing, or consign it online to buyers across the country. We pick up free across Santa Cruz County by arrangement, or meet at 17th & Brommer (People's Coffee, Live Oak).
+* **Thrifty Flippaz.** We consign vintage men's clothing online to buyers across the country. We pick up free across Santa Cruz County by arrangement, or meet at 17th & Brommer (People's Coffee, Live Oak).
 
 ## Why do online buyers often pay more for men's vintage?
 
@@ -47,7 +48,7 @@ Take clear photos of the front, back, every label and the zipper pull. Those pho
 * Mildew smell from storage. Air it out, but don't wash fragile pieces before asking.
 * Replaced zippers or buttons on pieces where the original hardware is what buyers check.
 
-Related: [How to sell vintage jackets in Santa Cruz](/guides/how-to-sell-vintage-jackets-in-santa-cruz/) · [How to sell vintage Pendleton in Santa Cruz](/guides/how-to-sell-vintage-pendleton-in-santa-cruz/) · [Where to sell vintage shirts](/guides/where-to-sell-vintage-shirts/)
+Related: [How to sell vintage jackets in Santa Cruz](/guides/how-to-sell-vintage-jackets-in-santa-cruz/) · [How to sell vintage Pendleton in Santa Cruz](/guides/how-to-sell-vintage-pendleton-in-santa-cruz/) · [Where to sell vintage shirts](/guides/where-to-sell-vintage-shirts/) · [Are vintage ties worth anything?](/guides/are-vintage-ties-worth-anything/)
 
 ## Sources
 

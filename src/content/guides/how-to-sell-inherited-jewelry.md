@@ -5,6 +5,7 @@ category: "Selling"
 snippet: "To sell inherited jewelry, sort it first: solid gold and silver, signed designer or antique pieces, real gemstones, and costume jewelry. Each sells differently. Signed and antique pieces are worth more as jewelry than as metal, so don't sell them by weight. Check every piece for karat and maker stamps before taking anything to a gold buyer."
 jumpPills: false
 order: 114
+shop: ["necklace"]
 ---
 ## How do I sort an inherited jewelry box?
 
@@ -35,11 +36,11 @@ An appraisal for insurance is not the same as what a buyer will pay. Insurance v
 
 ## Where should I sell inherited jewelry?
 
-* **Fine jewellery and big designer names**: specialist jewellery buyers, auction houses, or consigners who reach national buyers.
+* **Fine jewellery and big designer names**: specialist jewellery buyers, auction houses, or consigners who reach buyers all over the country.
 * **Gold scrap**: get quotes from more than one buyer, and know the weight and karat before you go.
 * **Vintage costume and signed pieces**: online, where collectors search by maker.
 * **Mixed lots of unmarked costume pieces**: local listings, estate sales, or a vintage seller who buys in lots.
-* **Thrifty Flippaz** buys antiques, vintage pieces and designer fashion outright, or consigns them and sells them online to national buyers. Consignment is 35% of the gross sale, eBay fees come out of proceeds, 90-day selling window, monthly itemised statement, no sale no cost.
+* **Thrifty Flippaz** takes antiques, vintage pieces and designer fashion on consignment and sells them online to buyers all over the country. They keep 35% when something sells. If it doesn't sell, you owe nothing.
 
 See also [Where to sell antique jewelry near me for cash](/guides/where-to-sell-antique-jewelry-near-me-for-cash/).
 
@@ -50,6 +51,6 @@ See also [Where to sell antique jewelry near me for cash](/guides/where-to-sell-
 * **Don't clean, polish or repair** antique pieces. It can remove patina and damage stones.
 * **Note the value around the date of death** for tax records. See [Is selling inherited items taxable?](/guides/is-selling-inherited-items-taxable/)
 
-Photos of the pieces and their stamps can be texted to 707-560-3071 to find out whether Thrifty Flippaz will buy or consign them. Meetups at 17th & Brommer (People's Coffee, Live Oak) are an option for looking at pieces in person.
+Photos of the pieces and their stamps can be texted to 707-560-3071 to find out whether Thrifty Flippaz will take them on consignment. Meetups at 17th & Brommer (People's Coffee, Live Oak) are an option for looking at pieces in person.
 
 Related: [How to tell if vintage jewelry is valuable](/guides/how-to-tell-if-vintage-jewelry-is-valuable/) · [How to identify gold jewelry marks and karat stamps](/guides/how-to-identify-gold-jewelry-marks-and-karat-stamps/) · [What to do with inherited stuff, and how to sell inherited items](/guides/what-to-do-with-inherited-stuff-and-how-to-sell-it/)

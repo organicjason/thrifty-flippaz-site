@@ -11,6 +11,17 @@ Segment types (times in seconds; "src" is a file name from the hunt folder):
   proof   src, at, crop [x0,y0,x1,y1], dur, label                  - screenshot card (crop to safe area)
   tagline src, start, dur, lines                                   - footage with centered lines
   end     dur, line, sub, extra                                    - green end card with logo
+Video-level options (all optional; scripts/video_tools/ and fx.py):
+  transition  "whip" (default) | "fade" | "cut"      between segments (reveal/proof/end cards always fade in unless the
+              segment says otherwise); a segment's own "transition" wins
+  grain       film grain strength, default 5 (0 = off)
+  bpm         snap every segment length to this beat grid; "beats": true uses the music file's tempo
+              from the analysis. A segment with "keep_dur": true is left as written.
+Segment options when render.py gets --analysis (analysis.json from scripts/video_tools/analyze.py):
+  captions    clip/tagline: word-by-word captions of what was said (default on when words exist; false = off)
+  reframe     clip/tagline: the 9:16 crop follows the item (default on when subjects exist; false = off)
+  push        how much extra room portrait footage gets for following (default 1.15)
+  spotlight / cutout   clip/tagline: composite the masks made by scripts/video_tools/masks.py (--masks)
 Silent on purpose: Jay adds music in the Instagram app. Nothing in a plan may be guessed:
 prices, brands and names come from Jay or from what the footage shows.
 """
@@ -19,6 +30,7 @@ from PIL import Image, ImageOps
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import tf_style as S
+import fx
 
 try:
     import pillow_heif
@@ -76,36 +88,77 @@ def still(path, at=0.0):
     return S.cover(ImageOps.exif_transpose(Image.open(path)).convert("RGB"))
 
 
-def render_video(v, src_dir, out_path):
+def render_video(v, src_dir, out_path, analysis=None, masks_dir=None):
     tmp = out_path + ".tmp.mp4"
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{S.W}x{S.H}",
                             "-r", str(S.FPS), "-i", "-", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-shortest",
                             "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
                             "-c:a", "aac", "-movflags", "+faststart", tmp], stdin=subprocess.PIPE)
-    put = lambda im: enc.stdin.write(im.convert("RGB").tobytes())
+    grain = float(v.get("grain", 5))
+    out = fx.Writer(enc.stdin, fx.Grain(grain) if grain > 0 else None)
+    put = out.put
+    files = (analysis or {}).get("files", {})
+    bpm = v.get("bpm") or ((analysis or {}).get("music") or {}).get("bpm") if (v.get("bpm") or v.get("beats")) else None
     total = 0.0
-    for seg in v["segments"]:
+    for i, seg in enumerate(v["segments"]):
         t, dur = seg["type"], float(seg.get("dur", 1.5))
+        if bpm and not seg.get("keep_dur"):
+            dur = fx.snap(dur, bpm)
         n = round(dur * S.FPS)
         total += dur
         path = find(src_dir, seg["src"]) if seg.get("src") else None
+        info = files.get(os.path.basename(path)) if path else None
+        # text cards (reveal, proof, end) fade in: a whip drags their big text sideways and smears it
+        out.cut("cut" if i == 0 else seg.get("transition", "fade" if t in ("end", "reveal", "proof") else v.get("transition", "whip")))
+
+        def footage(start, d):
+            """Video frames for a clip/tagline: reframed to follow the subject when the analysis has one."""
+            subj = (info or {}).get("subjects")
+            if seg.get("reframe", True) and subj and any(s.get("x") is not None for s in subj):
+                return fx.reframed_frames(path, start, d, subj, S.FPS, float(seg.get("push", 1.15)))
+            return video_frames(path, start, d)
+
+        mdir = os.path.join(masks_dir, v["name"], str(i)) if masks_dir else None
+        effect = (fx.spotlight if seg.get("spotlight") else fx.cutout if seg.get("cutout") else None) \
+            if mdir and os.path.isdir(mdir) else None
+
+        def fxed(fr, f):
+            if not effect:
+                return fr
+            m = fx.load_mask(mdir, f)
+            return effect(fr, m, f) if m is not None else fr
+
+        def captions_for(start, d):
+            if seg.get("captions") is False or not info or not info.get("transcript"):
+                return None
+            words = fx.words_between(info["transcript"], start, start + d)
+            return fx.caption_groups(words) if words else None
+
         if t == "hook":
             base = still(path, seg.get("at", 0))
+            zp = None
             for f in range(n):
                 z = 1.35 - 0.29 * (1 - (1 - min(f / 10, 1)) ** 3) if f < 10 else 1.06 - 0.06 * (f - 10) / max(1, n - 10)
-                fr = S.shade(S.zoom(base, z), 0.7, 0.65).convert("RGBA")
+                fr = fx.zoom_blur(base, z, zp if zp is not None else z) if f < 10 else S.zoom(base, z)
+                zp = z
+                fr = S.shade(fr, 0.7, 0.65).convert("RGBA")
                 fr.alpha_composite(S.hook_layer(f, seg.get("label", "GOODWILL HUNT"), seg["title"], seg.get("detail", ""), seg.get("price")))
                 put(fr)
         elif t in ("clip", "photo"):
+            caps = None
             if t == "clip" and is_video(path):
-                frames = video_frames(path, seg.get("start", 0), dur)
+                start = seg.get("start", 0)
+                frames = footage(start, dur)
+                caps = captions_for(start, dur)
             else:
                 base = still(path)
                 frames = (S.zoom(base, 1.04 + 0.06 * f / n) for f in range(n))
             for f, fr in enumerate(frames):
-                fr = S.shade(fr).convert("RGBA")
+                fr = S.shade(fxed(fr, f)).convert("RGBA")
+                if caps:
+                    fr.alpha_composite(fx.caption_layer(caps, seg.get("start", 0) + f / S.FPS))
                 if seg.get("chip"):
-                    fr.alpha_composite(S.chip_layer(f, seg["chip"], top=seg.get("chip_top", False)))
+                    fr.alpha_composite(S.chip_layer(f, seg["chip"], top=seg.get("chip_top", False) or bool(caps)))
                 put(fr)
         elif t == "reveal":
             base = still(path, seg.get("at", 0))
@@ -120,9 +173,12 @@ def render_video(v, src_dir, out_path):
             for f in range(n):
                 put(S.proof_frame(f, shot, seg.get("label", "SOLD ON EBAY")))
         elif t == "tagline":
-            for f, fr in enumerate(video_frames(path, seg.get("start", 0), dur)):
-                fr = S.shade(fr, 0.5, 0.5).convert("RGBA")
+            caps = captions_for(seg.get("start", 0), dur) if seg.get("captions") else None  # off unless asked: lines already cover it
+            for f, fr in enumerate(footage(seg.get("start", 0), dur)):
+                fr = S.shade(fxed(fr, f), 0.5, 0.5).convert("RGBA")
                 fr.alpha_composite(S.tagline_layer(f, seg["lines"]))
+                if caps:
+                    fr.alpha_composite(fx.caption_layer(caps, seg.get("start", 0) + f / S.FPS, y=1420))
                 put(fr)
         elif t == "end":
             for f in range(n):
@@ -167,13 +223,16 @@ def main():
     ap.add_argument("--src", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--only", help="render just this video name")
+    ap.add_argument("--analysis", help="analysis.json from scripts/video_tools/analyze.py (captions, reframe, beats)")
+    ap.add_argument("--masks", help="masks/ from scripts/video_tools/masks.py (spotlight, cutout)")
     a = ap.parse_args()
     plan = json.load(open(a.plan))
+    analysis = json.load(open(a.analysis)) if a.analysis and os.path.exists(a.analysis) else None
     os.makedirs(a.out, exist_ok=True)
     vids = [v for v in plan["videos"] if not a.only or v["name"] == a.only]
     for v in vids:
         path = os.path.join(a.out, v["name"] + ".mp4")
-        secs = render_video(v, a.src, path)
+        secs = render_video(v, a.src, path, analysis, a.masks)
         print(f"{v['name']}: {secs:.1f}s, {os.path.getsize(path) / 1e6:.1f} MB")
     page(plan.get("slug", "hunt"), plan["videos"], a.out)
 

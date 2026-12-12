@@ -1,0 +1,206 @@
+{
+  "type": "identification",
+  "slug": "how-to-tell-if-something-is-antique",
+  "title": "How to tell if something is antique",
+  "category": "Identification",
+  "order": 45,
+  "seoTitle": "How to Tell if Something Is Antique: 4 Checks",
+  "seoDescription": "Antique means 100 years or older. Check the marks, the joints, the nails and screws, and the wear. Then what your piece is and what to do.",
+  "answer": "An antique is 100 years old or more, the age US customs uses; vintage is about 20 years or older. To tell, read the marks, then look for hand work: uneven dovetails, cut nails, screws with off-centre slots, and wear only where hands and feet touched. Too even and too clean points to a reproduction.",
+  "intro": "Age shows in how a piece was made and how it was used. Turn it over and open any drawers: the marks underneath, the joints and the hardware date it better than its style, because a style can be copied.",
+  "itemWord": "piece",
+  "checks": [
+    {
+      "title": "Read every mark",
+      "lead": "Look on the bottom, the back and inside drawers for a maker's name, a patent date or a country name.",
+      "rows": [
+        {
+          "see": "A maker's name",
+          "means": "Look the maker up: the years they worked bracket the date."
+        },
+        {
+          "see": "A patent date",
+          "means": "The earliest the piece can be, not when it was made: Mason jars dated 1858 carried that date for over 30 years."
+        },
+        {
+          "see": "A country name alone",
+          "means": "Probably made after 1890, when a US import law required the country of origin on imports."
+        },
+        {
+          "see": "\"Made in\" with the country name",
+          "means": "Made after 1914."
+        },
+        {
+          "see": "A mark that's misspelled, too big, or crisp on a worn piece",
+          "means": "A reproduction sign."
+        }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/how-to-tell-if-something-is-antique/r1-1A.webp",
+          "alt": "Stamped maker's mark on a metal surface",
+          "caption": "A maker's mark stamped into silver holloware: the Harrison Bros & Howson Sheffield name, with small marks underneath.",
+          "width": 360,
+          "height": 240,
+          "credit": {
+            "name": "Lar",
+            "url": "https://commons.wikimedia.org/wiki/File:ATSF_Holloware_MakersMark_Dscn0982_mark_crop.jpg",
+            "license": "CC BY 2.5",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.5",
+            "via": "Wikimedia Commons"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Look at the joints",
+      "lead": "Pull out a drawer and look at the corners where the sides meet the front.",
+      "rows": [
+        {
+          "see": "Dovetails that vary slightly, with small chisel marks or layout lines",
+          "means": "Hand-cut: common on mass-market pieces before about 1860, and still done later."
+        },
+        {
+          "see": "Dovetails with perfectly uniform spacing and shape",
+          "means": "Machine-cut: mid-to-late 1800s onward."
+        },
+        {
+          "see": "Staples in a joint",
+          "means": "Modern: not an original antique joint."
+        }
+      ]
+    },
+    {
+      "title": "Look at the nails and screws",
+      "lead": "Look at any nail heads and screws you can see, especially on the back and under drawers.",
+      "rows": [
+        {
+          "see": "Nails with rectangular shanks (cut nails)",
+          "means": "Earlier than round wire nails."
+        },
+        {
+          "see": "Round wire nails",
+          "means": "Later than cut nails."
+        },
+        {
+          "see": "Screws with off-centre slots, uneven threads and blunt tips",
+          "means": "Hand-made: before machine production began in 1848."
+        },
+        {
+          "see": "Screws with uniform threads and pointed tips",
+          "means": "Machine-made: 1848 or later."
+        },
+        {
+          "see": "Phillips screws in original spots",
+          "means": "1930s or later: not antique."
+        }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/how-to-tell-if-something-is-antique/r1-5C.webp",
+          "alt": "Phillips head screw in weathered wood",
+          "caption": "A Phillips screw: the cross-shaped slot. In an original spot on a piece claimed as 19th century, it points to later work.",
+          "width": 1200,
+          "height": 900,
+          "credit": {
+            "name": "Loadmaster (David R. Tribble)",
+            "url": "https://commons.wikimedia.org/wiki/File:WoodDeck-2797.jpg",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0",
+            "via": "Wikimedia Commons"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Look at where it's worn",
+      "lead": "Real wear follows use. Look at arms, edges, feet, handles and drawer runners.",
+      "rows": [
+        {
+          "see": "Wear where hands, feet and use touched it",
+          "means": "Honest age."
+        },
+        {
+          "see": "Distressing that's even all over",
+          "means": "Faked wear: a reproduction sign."
+        },
+        {
+          "see": "Wear in places nothing would have touched",
+          "means": "Faked wear: a reproduction sign."
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "title": "An antique, 100 years or older",
+      "shows": "marks that agree with a date over 100 years ago, hand-cut joints, cut nails or hand-made screws, and honest wear.",
+      "do": "don't clean, refinish or repair it. Take the photos below and get it checked, then see [how to tell if an antique is valuable](/guides/how-to-tell-if-an-antique-is-valuable/)."
+    },
+    {
+      "title": "Vintage, under 100 years",
+      "shows": "machine-cut joints, wire nails or machine screws, a \"Made in\" mark, and honest wear.",
+      "do": "sell it as vintage. Price it from **sold** listings for the same maker and type of piece."
+    },
+    {
+      "title": "Retro or a reproduction",
+      "shows": "an old style with Phillips screws, staples, a suspect mark, or wear that's even all over.",
+      "do": "sell it as retro or a reproduction, never as antique."
+    },
+    {
+      "title": "Can't tell yet",
+      "shows": "no mark, or signs that point different ways.",
+      "do": "take the photos below and get a second opinion."
+    }
+  ],
+  "photosToTake": [
+    "Every mark, close up and in focus.",
+    "The underside.",
+    "The back.",
+    "A drawer corner, showing the joint.",
+    "A few nail heads and screws, close up.",
+    "The worn spots."
+  ],
+  "faqs": [
+    {
+      "q": "What's the difference between antique, vintage and retro?",
+      "a": "Antique is 100 years or older. Vintage is about 20 years or older but under 100. Retro is newer, made to look like an older style."
+    },
+    {
+      "q": "Does a patent date tell me when my piece was made?",
+      "a": "No. It's the date of the original patent, and makers kept printing it for decades. It tells you the earliest the piece can be."
+    },
+    {
+      "q": "Does \"Made in\" on the bottom mean it isn't antique?",
+      "a": "Not by itself. \"Made in\" with a country name means after 1914, so a piece from 1914 to 1926 is still 100 years old. The joints, hardware and wear narrow it down."
+    }
+  ],
+  "sources": [
+    {
+      "title": "USITC: Harmonized Tariff Schedule, Chapter 97 (heading 9706, antiques over 100 years)",
+      "url": "https://learning.usitc.gov/hts-docs/documents/Chapter%2097.pdf"
+    },
+    {
+      "title": "Bob Vila: Antique vs. vintage",
+      "url": "https://www.bobvila.com/articles/antique-vs-vintage/"
+    },
+    {
+      "title": "The Spokesman-Review: Clues to help date your antiques",
+      "url": "https://www.spokesman.com/stories/2007/oct/24/clues-to-help-date-your-antiques"
+    },
+    {
+      "title": "Appraisily: How to date antique furniture by dovetails and hardware",
+      "url": "https://appraisily.com/articles/how-to-date-antique-furniture-by-dovetails-and-hardware/"
+    },
+    {
+      "title": "Appraisily: Antique screw identification guide",
+      "url": "https://appraisily.com/how-to-identify-antique-screws/"
+    }
+  ],
+  "related": [
+    "how-to-tell-if-an-antique-is-valuable",
+    "how-to-tell-if-its-vintage-clothing",
+    "where-to-sell-antique-clocks",
+    "how-much-is-my-vintage-singer-sewing-machine-worth"
+  ]
+}

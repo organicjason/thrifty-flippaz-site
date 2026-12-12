@@ -27,7 +27,7 @@ order: 83
 1. **Sort before you go.** Separate silver by date, pull out gold, and set aside anything graded or in mint packaging. The [old coins guide](/guides/are-my-old-coins-worth-anything/) shows how.
 2. **Know the metal value.** Check the day's silver and gold prices before you go.
 3. **Don't clean anything.** Cleaned coins lose collector value.
-4. **Ask for an itemised offer**, not one number for the whole box.
+4. **Ask for a list showing each coin and its price**, not one number for the whole box.
 5. **Get two or three offers** for anything substantial.
 6. **Don't sell your best coins in a bulk lot.** Ask what each is worth on its own.
 
@@ -39,7 +39,7 @@ Look for a dealer who belongs to a professional association with a code of ethic
 
 For rare and graded coins, often yes: auctions and online sales reach collectors who want that exact coin. For common silver, the difference is small and a dealer is simpler. Online selling also means photography, shipping insurance and waiting.
 
-Thrifty Flippaz buys antiques and collectibles and sells collector pieces on consignment to national buyers (35% commission of the gross sale, eBay fees out of the proceeds, a 90-day window, no sale, no cost). If you're in Santa Cruz County, text photos of the coins, both sides, to 707-560-3071 to find out if they'll buy it, or which route will get you more.
+Thrifty Flippaz sells collector pieces for you online, to buyers all over the country, and keeps 35% when they sell. If they don't sell, you owe nothing. If you're in Santa Cruz County, text photos of the coins, both sides, to 707-560-3071 to find out if they'll take it on consignment, or which route will get you more.
 
 Related: [Are my old coins worth anything?](/guides/are-my-old-coins-worth-anything/) · [Where to sell collectibles near me for cash](/guides/where-to-sell-collectibles-near-me-for-cash/) · [Is my old silverware worth anything?](/guides/is-my-old-silverware-worth-anything/)
 

@@ -31,7 +31,7 @@ If only a few have sold, look at a slightly wider net (the same piece in a diffe
 That depends on what matters more to you.
 
 * **Price to sell** near the middle or lower end of recent sold results if you want it gone within weeks.
-* **Price at the top** only if yours is better than the comps: cleaner, complete, boxed, or a rarer variant. Then say why in the listing.
+* **Price at the top** only if yours is better than the ones that sold: cleaner, complete, boxed, or a rarer variant. Then say why in the listing.
 * **Add room for offers** on platforms where buyers expect to negotiate.
 * **Re-check after a few weeks.** No views means a search problem (title, photos). Views with no sale means a price problem.
 
@@ -53,6 +53,6 @@ For a pile of lower-value pieces, the time cost can be bigger than the profit. B
 * Honest condition notes. Surprises lead to returns.
 * Selling sets together, and the parts of a set that people are missing.
 
-If you'd rather not do the research, Thrifty Flippaz sells collectibles on consignment to national buyers: 35% commission of the gross sale, eBay fees out of the proceeds, a 90-day selling window, and no sale, no cost. Free local pickup across Santa Cruz County by arrangement.
+If you'd rather not do the research, Thrifty Flippaz sells collectibles for you online, to buyers all over the country, and keeps 35% when they sell. If they don't sell, you owe nothing. Free local pickup across Santa Cruz County by arrangement.
 
 Related: [What collectibles are worth money?](/guides/what-collectibles-are-worth-money/) · [Where to sell collectibles near me for cash](/guides/where-to-sell-collectibles-near-me-for-cash/) · [How long does it really take to sell an inherited collection yourself?](/guides/how-long-does-it-really-take-to-sell-an-inherited-collection-yourself/)

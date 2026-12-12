@@ -91,7 +91,7 @@ def photo_sheets(photos, sheets_dir):
 def fetch(folder, raw):
     import gdown
     os.makedirs(raw, exist_ok=True)
-    got = gdown.download_folder(url=folder, output=raw, quiet=False, remaining_ok=True)
+    got = gdown.download_folder(url=folder, output=raw, quiet=False)
     if not got:
         sys.exit("Could not read the Drive folder. Share it as 'Anyone with the link' (Viewer) and try again.")
 

@@ -5,6 +5,7 @@ category: "Selling"
 snippet: "Sell memorabilia to the buyer who collects that exact subject: music and movie pieces to pop-culture collectors, political and advertising pieces to specialist dealers and auctions, and local history to regional collectors. Most of those buyers are online, so the best local move is a dealer or consigner who lists it nationally. Identification and authenticity decide the price more than age."
 jumpPills: false
 order: 105
+shop: ["lobby cards", "press kit", "poster"]
 ---
 ## What counts as memorabilia, and who buys each kind?
 
@@ -40,7 +41,7 @@ Reproductions are the biggest value killer in this category, especially for post
 * **Specialist dealers and auction houses** for high-end, authenticated pieces. They reach serious collectors but are selective.
 * **Local antique and collectible shops** buy at a price that leaves them room to resell. Quick, but you give up the margin.
 * **Marketplace and local listings** suit bulky or local-interest pieces, where a Santa Cruz buyer cares more than a national one.
-* **Thrifty Flippaz** buys collectibles outright or takes them on consignment and sells them online to national buyers. Consignment is 35% of the gross sale, eBay fees come out of proceeds, there's a 90-day selling window and a monthly itemised statement, and if it doesn't sell, it costs you nothing. Free pickup across Santa Cruz County can be arranged, or meet at 17th & Brommer (People's Coffee, Live Oak).
+* **Thrifty Flippaz** takes collectibles on consignment and sells them online to buyers all over the country. They keep 35% when something sells. If it doesn't sell, you owe nothing. Free pickup across Santa Cruz County can be arranged, or meet at 17th & Brommer (People's Coffee, Live Oak).
 
 ## What should I photograph before asking anyone?
 
@@ -50,6 +51,6 @@ Reproductions are the biggest value killer in this category, especially for post
 * Damage, honestly.
 * Any paperwork or provenance.
 
-Text those photos to 707-560-3071 to find out whether it's something Thrifty Flippaz will buy or consign.
+Text those photos to 707-560-3071 to find out whether it's something Thrifty Flippaz will take on consignment.
 
-Related: [Where to sell collectibles near me for cash](/guides/where-to-sell-collectibles-near-me-for-cash/) · [Is my item worth anything? Send a photo and find out](/guides/is-my-item-worth-anything-send-a-photo-and-find-out/) · [What are old porcelain signs worth?](/guides/what-are-old-porcelain-signs-worth/)
+Related: [Where to sell collectibles near me for cash](/guides/where-to-sell-collectibles-near-me-for-cash/) · [Is my item worth anything? Send a photo and find out](/guides/is-my-item-worth-anything-send-a-photo-and-find-out/) · [What are old porcelain signs worth?](/guides/what-are-old-porcelain-signs-worth/) · [How to sell autographs and signed photos in Santa Cruz](/guides/how-to-sell-autographs-and-signed-photos-in-santa-cruz/)

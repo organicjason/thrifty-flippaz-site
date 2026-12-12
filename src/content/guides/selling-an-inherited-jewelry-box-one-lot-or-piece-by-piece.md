@@ -4,6 +4,7 @@ slug: "selling-an-inherited-jewelry-box-one-lot-or-piece-by-piece"
 category: "Selling"
 snippet: "Turn the pieces over before you price the whole box. A signed sterling Trifari poodle brooch drew a $175 winning bid in June 2024, while two mixed groups of unsigned costume jewelry brought $5 and $1 in November 2026. A maker's mark on one brooch can be worth more than the rest of the tray, so photograph marked pieces on their own before taking a single offer."
 order: 120
+shop: ["necklace"]
 ---
 Before you ask anyone for a price on the whole box, lay the pieces on a light towel and take one photo. Keep earring pairs together, leave a pendant on its chain if that's how you found it, and put any receipt, tag or stone report next to its piece. Then turn everything over. A small name on the back of a brooch or a stamp inside a ring decides which sales are worth comparing.
 
@@ -43,6 +44,6 @@ If you want one Santa Cruz pickup and you're done, that's a fair choice. Tell th
 
 ## Can I start with one picture?
 
-Yes. Send the overview and say whether you're selling the whole box or a few pieces. For a marked ring or brooch, add a close-up of the complete stamp. Text them to 707-560-3071 to find out whether it's something Thrifty Flippaz will buy or consign, or start at [Sell to us](/sell/).
+Yes. Send the overview and say whether you're selling the whole box or a few pieces. For a marked ring or brooch, add a close-up of the complete stamp. Text them to 707-560-3071 to find out whether it's something Thrifty Flippaz will take on consignment, or start at [Sell to us](/sell/).
 
 Related: [How to sell inherited jewelry](/guides/how-to-sell-inherited-jewelry/) · [How to tell if vintage jewelry is valuable](/guides/how-to-tell-if-vintage-jewelry-is-valuable/) · [Where to sell antique jewelry near me for cash](/guides/where-to-sell-antique-jewelry-near-me-for-cash/)

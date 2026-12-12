@@ -4,6 +4,7 @@ slug: "what-is-this-old-ice-crusher-a-1950s-rival-ice-o-mat-and-this-one-is-for-
 category: "Product Story"
 snippet: "It's a hand-crank countertop ice crusher made by the Rival Manufacturing Company of Kansas City, Missouri — the red-base, polished-chrome-top form is Rival's “Vogue” line from the 1950s, part of the Ice-O-Mat family Rival had been making since it debuted the home ice crusher in 1938. The one pictured in the listing below is for sale in Santa Cruz for $25."
 order: 31
+shop: ["ice-o-mat"]
 ---
 This is the first product story on Thrifty Flippaz: a page that answers the “what is this?” question about one specific item — what it is, who made it, what era it's from, how that was figured out from the marks on it — and then says the plain part out loud: this exact one is mine, and it's for sale.
 
@@ -21,7 +22,7 @@ Price matches the live Facebook Marketplace listing
 - **Era / Year:** 1950s — the “Vogue” line
 - **Key ID Marks:** Name embossed on the chrome dome; base mark “RIVAL MFG. CO. KANSAS CITY, MO. U.S.A.”
 - **Condition & Testing:** Used – Fair, honest wear · Untested with ice
-- **Sold-Comp Range:** ~$15–$40 sold — not asking prices
+- **Recent Sold Prices:** ~$15–$40 sold, not asking prices
 - **Included Items:** Crank, handle, hinged lid, crushing mechanism
 - **Model Number:** Not stated in the listing — stamped on the base
 - **Price:** $25 — this one, in Santa Cruz
@@ -60,7 +61,7 @@ Comparable Vogue countertop crushers — the 455 and its siblings — cluster at
 * **Asking prices are not sales.** Aggregated listings for Vogue 455s average about $22 *asking* , across roughly $10–$40 — a useful temperature check, but an ask is a wish.
 * **Etsy asks run $30–$79** for these — again, asking prices, not sold prices. Pricing this page off Etsy asks would be pricing off hope.
 * **Auctions swing low:** one MaxSold auction for a comparable crusher closed at $6. Auction results depend on who showed up that day; they're real sales, but single ones don't set the range.
-* **No price-guide numbers.** As [the inherited-collection guide](/guides/how-to-sell-an-inherited-collection-in-santa-cruz-county) puts it: if a site can't show you the actual completed sale behind its number, don't plan around it.
+* **No price-guide numbers.** As [our guide to selling an inherited collection](/guides/how-to-sell-an-inherited-collection-in-santa-cruz-county) puts it: if a site can't show you the actual completed sale behind its number, don't plan around it.
 
 ### What moves the price inside the range
 
@@ -82,9 +83,9 @@ Everything in this section comes straight from the live listing — “Vintage I
 * **Tested or untested:** **untested with ice.** Said plainly, because it's the thing a buyer most needs to know: the parts are all there, and it has not been run with ice to prove the crush.
 * **Model number:** not stated in the listing. It's stamped on the base — ask, and it can be read off and confirmed before you come out.
 
-**One pricing note, in the open**
+**A note on the price**
 
-The listing's *title* still shows $45 — that's stale text. The listing's price field and its description both say **$25**, and $25 is the price. This page shows $25 because $25 is what's being asked.
+If you spot $45 anywhere, that's an old price. It's **$25** now.
 
 For sale
 
@@ -119,7 +120,7 @@ Free · No obligation · Three photos are enough
 
 ### Send photos of the dome, the base mark, and the model stamp
 
-I’ll identify yours from its marks, check recent **sold** listings for the same model, and tell you plainly what it typically sells for and how strong its sell-through looks. If you'd rather not sell it yourself, I’ll sell it for you on consignment — researched, photographed, listed, and shipped, for the [the inherited-collection guide](/guides/how-to-sell-an-inherited-collection-in-santa-cruz-county) split, at a competitive consignment percentage, one-page agreement first. If it's a common model in rough shape, I’ll say that too, and where it would do better.
+I’ll identify yours from its marks, check recent **sold** listings for the same model, and tell you plainly what it typically sells for and how fast it sells. If you'd rather not sell it yourself, I’ll sell it for you on consignment. I research, photograph, list and ship it, and keep 35% when it sells. If it doesn't sell, you owe nothing. If it's a common model in rough shape, I’ll say that too, and where it would do better.
 
 [Message on Facebook](https://m.me/thewaytogetaholdofme)
 

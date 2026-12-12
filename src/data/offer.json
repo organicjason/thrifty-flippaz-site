@@ -1,5 +1,6 @@
 {
-  "_how": "Jay, 2026-11-30: we pay cash on the spot, but the cash float is about two weeks out. Set cashOnSpot to true only when Jay says the float is ready. It adds the cash line to the Sell page and every guide's contact box.",
-  "cashOnSpot": false,
-  "cashLine": "We pay cash on the spot."
+  "_how": "Jay, 2026-12-08: consignment at 35% is the default, and he sometimes buys outright when the item, price and his cash fit; never promise a purchase. Voice (Jay, Dec 8): short and plain, no contract words, no dollar math. consignLine shows everywhere the offer shows; cashLine shows when cashOnSpot=true. (2026-12-07: consignment only. 2026-11-30: cash on the spot.)",
+  "cashOnSpot": true,
+  "cashLine": "Sometimes we'll just buy it outright, too. Ask when you text.",
+  "consignLine": "We sell it for you and keep 35% when it sells. Doesn't sell? You owe nothing."
 }

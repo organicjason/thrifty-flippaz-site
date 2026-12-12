@@ -22,6 +22,27 @@ UA = "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chr
 SITE_HOSTS = {"thriftyflippaz.com", "www.thriftyflippaz.com"}
 
 
+def parse_srcset(value):
+    """Candidate URLs in a srcset, split the way browsers do (HTML spec): a URL runs to the
+    next whitespace, so commas inside a data: URL stay part of it; descriptors run to a comma."""
+    urls, i, n = [], 0, len(value)
+    while i < n:
+        while i < n and (value[i].isspace() or value[i] == ","):
+            i += 1
+        start = i
+        while i < n and not value[i].isspace():
+            i += 1
+        url = value[start:i]
+        if url.endswith(","):
+            url = url.rstrip(",")
+        else:
+            while i < n and value[i] != ",":
+                i += 1
+        if url:
+            urls.append(url)
+    return urls
+
+
 class Page(HTMLParser):
     def __init__(self):
         super().__init__(convert_charrefs=True)
@@ -41,11 +62,14 @@ class Page(HTMLParser):
             self.noindex = True
         elif tag == "a" and a.get("href"):
             self.links.append(a["href"])
-        elif tag == "img":
+        elif tag in ("img", "source"):
             src = (a.get("src") or "").strip()
             if src:
                 self.images.append(src)
-            elif not a.get("srcset"):
+            # Responsive images: every srcset candidate ("url 2x, url 800w") is a reference too.
+            srcset = parse_srcset(a.get("srcset") or "")
+            self.images += srcset
+            if tag == "img" and not src and not srcset:
                 self.empty_imgs += 1
         elif tag == "link" and (a.get("rel") or "") in ("icon", "stylesheet", "apple-touch-icon") and a.get("href"):
             self.images.append(a["href"])
@@ -141,7 +165,8 @@ def main():
     base = (a.live or "https://www.thriftyflippaz.com").rstrip("/")
 
     problems = {"sitemap": [], "missing title": [], "missing description": [], "empty img": [],
-                "broken internal": [], "radio": [], "external: check by hand": []}
+                "broken internal": [], "radio": [], "external: check by hand": [],
+                "note: guide shop box empty": []}
 
     urls = sitemap_urls_live(base) if a.live else sitemap_urls_dist(a.dist)
     if not urls:
@@ -219,13 +244,36 @@ def main():
                     on = sorted(external[u])
                     problems["external: check by hand"].append(f"{u} → {st} (e.g. {on[0]})")
 
+    # Guides with `shop:` words whose built page shows no "From the shop" box: every word matches
+    # nothing for sale right now. Listed so the words get refreshed; never fails the run (a sale can cause it).
+    if a.dist:
+        gdir = os.path.join(root, "src", "content", "guides")
+        for fn in sorted(os.listdir(gdir)):
+            if not fn.endswith(".md"):
+                continue
+            fm = open(os.path.join(gdir, fn), encoding="utf-8").read().split("\n---", 1)[0]
+            m = re.search(r"^shop:\s*(.+)$", fm, re.M)
+            if not m:
+                continue
+            page = os.path.join(a.dist, "guides", fn[:-3], "index.html")
+            if os.path.exists(page) and 'aria-label="From the shop"' not in open(page, encoding="utf-8").read():
+                problems["note: guide shop box empty"].append(f"/guides/{fn[:-3]}/ shop words {m.group(1).strip()} match nothing for sale")
+        jdir = os.path.join(root, "src", "content", "guide-data")
+        for fn in sorted(os.listdir(jdir)) if os.path.isdir(jdir) else []:
+            if not fn.endswith(".json"):
+                continue
+            words = json.load(open(os.path.join(jdir, fn), encoding="utf-8")).get("shop")
+            page = os.path.join(a.dist, "guides", fn[:-5], "index.html")
+            if words and os.path.exists(page) and 'aria-label="From the shop"' not in open(page, encoding="utf-8").read():
+                problems["note: guide shop box empty"].append(f"/guides/{fn[:-5]}/ shop words {json.dumps(words)} match nothing for sale")
+
     radio_n = 0
     if a.live:
         problems["radio"], radio_n = check_radio(root)
 
     # External sites often answer bots with 403/404/resets while working in a browser,
     # so they are listed for a manual look but never fail the run.
-    total = sum(len(v) for k, v in problems.items() if not k.startswith("external"))
+    total = sum(len(v) for k, v in problems.items() if not k.startswith(("external", "note")))
     lines = [f"## Site health — {'live ' + base if a.live else 'build ' + a.dist}",
              "",
              f"Pages checked: {len(urls)} · internal refs checked: {len(internal)}"

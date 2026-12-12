@@ -2,9 +2,10 @@
 title: "Where to sell vintage toys near me"
 slug: "where-to-sell-vintage-toys-near-me"
 category: "Selling"
-snippet: "Sell vintage toys where collectors of that exact line are looking: valuable single pieces online to national buyers, common toys locally in lots, and a big mixed collection through a consigner who sorts it for you. Toy shops and collectible stores near you buy outright, but they pay a resale margin below what the piece brings from a collector."
+snippet: "Sell vintage toys where collectors of that exact line are looking: valuable single pieces online to buyers all over the country, common toys locally in lots, and a big mixed collection through a consigner who sorts it for you. Toy shops and collectible stores near you buy outright, but they pay a resale margin below what the piece brings from a collector."
 jumpPills: false
 order: 88
+shop: ["kenner", "fisher price", "ninja turtles", "rainbow brite"]
 ---
 ## Who actually buys vintage toys locally?
 
@@ -43,6 +44,6 @@ The full sorting process, with how to split singles from lots, is in [How to sel
 
 ## Can someone sell them for me?
 
-Yes. Thrifty Flippaz takes collectibles on consignment and sells them online to national buyers: a 35% commission of the gross sale, eBay fees come out of proceeds, a 90-day selling window, a monthly itemised statement, and no cost if nothing sells. Pickup is free across Santa Cruz County by arrangement, or meet at 17th & Brommer (People's Coffee, Live Oak) with a box. If you'd rather know first whether it's worth it, text a photo of the toys and their markings to 707-560-3071.
+Yes. Thrifty Flippaz sells collectibles for you online, to buyers all over the country, and keeps 35% when they sell. If they don't sell, you owe nothing. Pickup is free across Santa Cruz County by arrangement, or meet at 17th & Brommer (People's Coffee, Live Oak) with a box. If you'd rather know first whether it's worth it, text a photo of the toys and their markings to 707-560-3071.
 
-Related: [How to sell an inherited toy collection](/guides/how-to-sell-an-inherited-toy-collection/) · [Are my old Legos worth anything?](/guides/are-my-old-legos-worth-anything/) · [Where to sell collectibles near me for cash](/guides/where-to-sell-collectibles-near-me-for-cash/)
+Related: [How to sell an inherited toy collection](/guides/how-to-sell-an-inherited-toy-collection/) · [Are my old Legos worth anything?](/guides/are-my-old-legos-worth-anything/) · [Where to sell collectibles near me for cash](/guides/where-to-sell-collectibles-near-me-for-cash/) · [How to identify vintage Pokémon cards](/guides/how-to-identify-vintage-pokemon-cards/)

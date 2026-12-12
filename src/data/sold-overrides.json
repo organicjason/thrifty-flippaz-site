@@ -12,6 +12,53 @@
       "source": "manual",
       "qty": 1,
       "note": "Kantex Leathers suede trucker jacket sold on eBay Nov 27, 2026; reported by Jay (sold sync missed it)"
+    },
+    "257830520103": {
+      "soldAt": "2026-12-01",
+      "source": "manual",
+      "qty": 1,
+      "note": "IBEW NECA Ohms Law token: eBay Browse API shows OUT_OF_STOCK, sold qty 1, listing ended 2026-12-01 (nightly audit Dec 3)"
+    },
+    "257800505972": {
+      "soldAt": "2026-11-30",
+      "source": "manual",
+      "qty": 1,
+      "note": "Pickard Great Seal plate: eBay Browse API shows OUT_OF_STOCK, sold qty 1, listing ended 2026-11-30 PT (nightly audit Dec 3)"
+    },
+    "257857612650": {
+      "soldAt": "2026-12-04",
+      "source": "local",
+      "qty": 1,
+      "order": "LOCAL-2026-12-04-collectible-sewing-thimbles-lot",
+      "note": "Sold Marketplace 2026-12-04 for $30 cash; reported by Jay"
+    },
+    "257846429070": {
+      "soldAt": "2026-12-04",
+      "source": "local",
+      "qty": 1,
+      "order": "LOCAL-2026-12-04-polo-ralph-lauren-rugby-shirt-90s",
+      "note": "Sold Marketplace 2026-12-04 for $60 Venmo ($45 + $15 shipping); reported by Jay"
+    },
+    "257801530001": {
+      "soldAt": "2026-12-04",
+      "source": "local",
+      "qty": 1,
+      "order": "LOCAL-2026-12-04-fats-domino-piano-self-portrait-sketch",
+      "note": "Sold Marketplace 2026-12-04 for $62.5 venmo; reported by Jay"
+    },
+    "257801522202": {
+      "soldAt": "2026-12-04",
+      "source": "local",
+      "qty": 1,
+      "order": "LOCAL-2026-12-04-fats-domino-blue-monday-sketch",
+      "note": "Sold Marketplace 2026-12-04 for $62.5 venmo; reported by Jay"
+    },
+    "257807202546": {
+      "soldAt": "2026-11-26",
+      "source": "local",
+      "qty": 1,
+      "order": "LOCAL-2026-11-26-movie-lobby-cards-lot",
+      "note": "Sold Marketplace 2026-11-26 for $50 cash; reported by Jay"
     }
   },
   "version": 1

@@ -1,0 +1,163 @@
+---
+/**
+ * Feed cards for content posts (weekend sales, sold prices, guides): 1080x1350, site kit.
+ * Not linked anywhere and noindex. scripts/social_cards.mjs screenshots #card to
+ * /assets/tf/posts/<id>.jpg on every deploy; the poster posts that JPEG.
+ */
+import '../../styles/tf.css';
+import { postQueue, type QueueItem } from '../../lib/postQueue';
+export async function getStaticPaths() {
+  return (await postQueue()).map((q) => ({ params: { id: q.id }, props: { q } }));
+}
+const { q } = Astro.props as { q: QueueItem };
+const c = (q.card || {}) as any;
+const variant = [...q.id].reduce((n, ch) => n + ch.charCodeAt(0), 0) % 4;
+const itemKickers = ['Fresh find', 'Worth a closer look', 'From the racks', 'One for the collection'];
+const itemPrice = q.price == null ? '' : new Intl.NumberFormat('en-US', {
+  style: 'currency', currency: 'USD', maximumFractionDigits: 0,
+}).format(q.price);
+const M = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+const dd = (iso: string) => { const d = new Date(iso + 'T12:00:00Z'); return `${M[d.getUTCMonth()]} ${d.getUTCDate()}`; };
+const clip = (s: string, n: number) => {
+  if (!s || s.length <= n) return s;
+  const cut = s.slice(0, n);
+  const end = cut.lastIndexOf('. ');
+  return end > n * 0.5 ? cut.slice(0, end + 1) : cut.slice(0, cut.lastIndexOf(' ')).replace(/[;,:—–-]+$/, '') + '…';
+};
+---
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="robots" content="noindex" />
+  <title>{q.id}</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=JetBrains+Mono:wght@400;700&display=swap" />
+  <style>
+    body { margin: 0; background: #111; }
+    #card { width: 1080px; height: 1350px; position: relative; overflow: hidden; background: var(--tf-green); color: var(--tf-cream); font-family: 'Plus Jakarta Sans', system-ui, sans-serif; box-sizing: border-box; padding: 89px 89px 0; }
+    .eyebrow { font-family: 'JetBrains Mono', monospace; font-size: 29px; letter-spacing: .16em; text-transform: uppercase; color: var(--tf-gold); font-weight: 700; margin: 0; }
+    .h { font-size: 76px; line-height: 1.05; font-weight: 800; letter-spacing: -0.03em; margin: 21px 0 0; }
+    .p { font-size: 37px; line-height: 1.38; margin: 34px 0 0; color: var(--tf-cream); opacity: .92; }
+    .item { padding: 0 !important; background: var(--tf-green) !important; }
+    .item-photo { position: absolute; inset: 0 0 144px; overflow: hidden; background: var(--tf-paper); }
+    .item-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .item-shade { position: absolute; inset: 0 0 144px; background: linear-gradient(0deg, rgba(5,28,16,.9) 0%, rgba(5,28,16,.42) 30%, transparent 62%); }
+    .item-copy { position: absolute; left: 64px; right: 64px; bottom: 190px; color: var(--tf-cream); }
+    .item-kicker { font-family: 'JetBrains Mono', monospace; font-size: 23px; letter-spacing: .14em; text-transform: uppercase; color: var(--tf-gold); font-weight: 700; }
+    .item-title { max-width: 850px; margin: 14px 0 0; font-size: 59px; line-height: 1.04; letter-spacing: -.025em; text-shadow: 0 3px 16px rgba(0,0,0,.38); }
+    .item-detail { margin: 13px 0 0; font-size: 28px; opacity: .9; }
+    .item-price { display: inline-block; margin-top: 22px; padding: 8px 20px; border-radius: 999px; background: var(--tf-gold); color: var(--tf-green); font-size: 43px; line-height: 1; font-weight: 800; }
+    .item-accent { position: absolute; background: var(--tf-rust); }
+    .item.v0 .item-accent { left: 0; top: 0; bottom: 144px; width: 15px; }
+    .item.v1 .item-photo { inset: 44px 44px 360px; border-radius: 30px; }
+    .item.v1 .item-shade { display: none; }
+    .item.v1 .item-copy { bottom: 175px; }
+    .item.v1 .item-title { font-size: 52px; }
+    .item.v2 .item-shade { background: linear-gradient(90deg, rgba(5,28,16,.92) 0%, rgba(5,28,16,.52) 48%, transparent 76%); }
+    .item.v2 .item-copy { top: 75px; bottom: auto; right: 390px; }
+    .item.v2 .item-title { font-size: 54px; }
+    .item.v2 .item-accent { right: 42px; top: 42px; width: 13px; height: 210px; }
+    .item.v3 .item-photo { bottom: 420px; }
+    .item.v3 .item-shade { display: none; }
+    .item.v3 .item-copy { bottom: 170px; }
+    .item.v3 .item-title { font-size: 50px; }
+    .foot { position: absolute; left: 0; right: 0; bottom: 0; height: 144px; background: var(--tf-cream); color: var(--tf-green); display: flex; align-items: center; justify-content: space-between; padding: 0 89px; font-weight: 800; font-size: 34px; }
+    .foot small { font-family: 'JetBrains Mono', monospace; font-size: 24px; letter-spacing: .12em; text-transform: uppercase; color: var(--tf-brown); }
+    .sale { border-top: 3px solid rgba(255,246,224,.22); padding: 21px 0; }
+    .sale b { display: block; font-size: 38px; font-weight: 800; }
+    .sale span { display: block; font-size: 29px; margin-top: 5px; opacity: .9; }
+    .tag { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 20px; letter-spacing: .1em; text-transform: uppercase; padding: 3px 10px; border-radius: 3px; margin-left: 13px; vertical-align: middle; background: var(--tf-gold); color: var(--tf-green); }
+    .tag--no { background: transparent; border: 2px solid var(--tf-gold); color: var(--tf-gold); }
+    .photo { position: absolute; left: 89px; right: 89px; top: 89px; height: 555px; border-radius: 34px; overflow: hidden; background: var(--tf-paper); }
+    .photo img { width: 100%; height: 100%; object-fit: cover; }
+    .below { position: absolute; left: 89px; right: 89px; top: 678px; }
+    .big { font-size: 96px; font-weight: 800; letter-spacing: -0.04em; color: var(--tf-gold); line-height: 1; margin: 13px 0 0; }
+    .ours { font-size: 40px; font-weight: 800; margin: 21px 0 0; }
+    .guide .h { font-size: 84px; }
+    .stamp { position: absolute; top: 34px; right: 34px; transform: rotate(8deg); font-weight: 800; font-size: 55px; letter-spacing: .08em; text-transform: uppercase; color: var(--tf-cream); background: var(--tf-rust); padding: 8px 34px; border-radius: 8px; }
+    .paid { font-size: 34px; letter-spacing: 0; color: var(--tf-cream); opacity: .85; margin-left: 21px; font-weight: 700; }
+    .rule { width: 144px; height: 8px; background: var(--tf-rust); border-radius: 4px; margin: 34px 0 0; }
+
+    /* A Story is composed at 9:16. It is not the 4:5 feed card cropped taller. */
+    #card.story { height: 1920px; padding-top: 144px; }
+    #card.story .foot { height: 180px; }
+    #card.story.item .item-photo,
+    #card.story.item .item-shade { bottom: 180px; }
+    #card.story.item .item-copy { bottom: 260px; }
+    #card.story.item.v1 .item-photo { inset: 89px 55px 560px; }
+    #card.story.item.v1 .item-copy { bottom: 245px; }
+    #card.story.item.v2 .item-copy { top: 144px; bottom: auto; }
+    #card.story.item.v3 .item-photo { bottom: 610px; }
+    #card.story.item.v3 .item-copy { bottom: 245px; }
+    #card.story .photo { height: 820px; }
+    #card.story .below { top: 980px; }
+    #card.story.guide .h { font-size: 92px; max-width: 900px; }
+    #card.story.guide .p { font-size: 46px !important; max-width: 880px; }
+  </style>
+</head>
+<body>
+  <div id="card" class:list={[q.kind, q.kind === 'item' && `v${variant}`]}>
+    {q.kind === 'item' && (
+      <>
+        <div class="item-photo"><img src={c.image} alt="" /></div>
+        <div class="item-shade"></div><div class="item-accent"></div>
+        <div class="item-copy">
+          <div class="item-kicker">{itemKickers[variant]} · {q.category}</div>
+          <h1 class="item-title">{c.title}</h1>
+          {c.detail && <p class="item-detail">{c.detail}</p>}
+          <div class="item-price">{itemPrice}</div>
+        </div>
+      </>
+    )}
+    {q.kind === 'sales' && (
+      <>
+        <p class="eyebrow">Local sales · {dd(c.from)}–{dd(c.to)}</p>
+        <h1 class="h">Estate &amp; yard sales near Santa Cruz</h1>
+        <div style="margin-top:34px">
+          {c.sales.slice(0, 5).map((s: any) => (
+            <div class="sale">
+              <b>{s.title}<span class:list={['tag', { 'tag--no': s.status !== 'confirmed' }]} style="display:inline-block">{s.status === 'confirmed' ? 'Confirmed' : 'Not confirmed'}</span></b>
+              <span>{s.when}</span>
+              <span>{s.where}</span>
+            </div>
+          ))}
+        </div>
+      </>
+    )}
+    {q.kind === 'comps' && (
+      <>
+        <div class="photo"><img src={c.image} alt="" /></div>
+        <div class="below">
+          <p class="eyebrow">What it sells for</p>
+          <h1 class="h" style="font-size:52px">{c.title}</h1>
+          <p class="big">{c.range}</p>
+          <p class="p" style="margin-top:13px;font-size:31px">Similar ones sold · {c.n} {c.n === 1 ? 'sale' : 'sales'} · {c.period}</p>
+          <p class="ours">Ours: {c.ours}</p>
+        </div>
+      </>
+    )}
+    {q.kind === 'sold' && (
+      <>
+        <div class="photo"><img src={c.image} alt="" /><span class="stamp">Sold</span></div>
+        <div class="below">
+          <p class="eyebrow">Just sold · {dd(c.date)}{c.where ? ` · ${c.where}` : ''}</p>
+          <h1 class="h" style="font-size:52px">{c.title}</h1>
+          {c.price && <p class="big">{c.price}{c.paid && <span class="paid">{/^\$/.test(c.paid) ? `paid ${c.paid}` : c.paid}</span>}</p>}
+          <p class="p" style="margin-top:21px;font-size:30px">{clip(c.story, 190)}</p>
+        </div>
+      </>
+    )}
+    {q.kind === 'guide' && (
+      <>
+        <p class="eyebrow">Thrifty Flippaz guide</p>
+        <h1 class="h">{c.title}</h1>
+        <div class="rule"></div>
+        <p class="p" style="font-size:40px">{clip(c.snippet, 420)}</p>
+      </>
+    )}
+    <div class="foot">
+      <span>Thrifty Flippaz</span>
+      <small>{q.kind === 'sales' ? 'thriftyflippaz.com/sales-calendar' : q.kind === 'guide' ? 'Full guide · link in bio' : q.kind === 'sold' ? 'Got one? Text a photo' : 'thriftyflippaz.com/shop'}</small>
+    </div>
+  </div>
+</body>
+</html>

@@ -1,0 +1,197 @@
+{
+  "type": "identification",
+  "slug": "how-to-identify-vintage-sneakers",
+  "title": "How to identify vintage sneakers",
+  "category": "Identification",
+  "order": 27,
+  "seoTitle": "How to Identify Vintage Sneakers: Size Tags, Codes, Soles",
+  "seoDescription": "The size tag dates a pair: its layout, date and factory codes, and country of origin. Match the style code to the box label, then check the soles.",
+  "shop": [
+    "sneakers",
+    "nike air",
+    "heelys"
+  ],
+  "answer": "Read the size tag first: its layout, production date and country of origin date the pair. The style code on the tag, matched to the box label, names the exact model and colourway. Then check the soles: polyurethane midsoles break down with age, worn or not, and a crumbling pair sells as a display piece.",
+  "intro": "A vintage sneaker's identity is printed inside it. The size tag dates a pair better than its shape, because brands reissue the same shapes again and again, and the soles decide whether it's wearable or for display.",
+  "itemWord": "pair",
+  "checks": [
+    {
+      "title": "Read the size tag",
+      "lead": "The size tag is stitched inside the tongue or on the inner wall. It carries the style code, the production date, the factory codes and the country of origin, and its layout changed by era.",
+      "rows": [
+        {
+          "see": "The tag's layout, fonts and order of information",
+          "means": "The fastest era bracket: compare it with the brand's known tag formats for that era."
+        },
+        {
+          "see": "A production date and factory codes",
+          "means": "When and where the pair was made, read against the brand's code formats for that era."
+        },
+        {
+          "see": "A code that doesn't fit the claimed era, or decodes to nothing",
+          "means": "A red flag: a later retro or a counterfeit."
+        },
+        {
+          "see": "An early production country: USA, England, Japan, Korea or Taiwan",
+          "means": "Supports an earlier era for the big brands but never proves it alone. Plenty of early Nike runners from the 1970s were made in Japan."
+        },
+        {
+          "see": "A later production country",
+          "means": "Points to a later pair or a retro."
+        }
+      ]
+    },
+    {
+      "title": "Match the style code to the box",
+      "lead": "The model name stays the same from one re-release to the next, so the style code is what identifies the exact shoe. Find it on the tag, then on the box label.",
+      "rows": [
+        {
+          "see": "Style code on the tag matches the box label's code, name and colourway",
+          "means": "Identifies the exact model and colourway, and the original box adds real value."
+        },
+        {
+          "see": "Box label doesn't match the tag",
+          "means": "A mismatched box: say so in the listing. The box premium is only for a label that matches."
+        },
+        {
+          "see": "No box",
+          "means": "Search by the style code and year from the tag instead."
+        }
+      ]
+    },
+    {
+      "title": "Compare the branding details",
+      "lead": "Look at the heel logo, the tongue label and the insole print. Their designs and placements changed between original pairs and retro reissues of the same shoe.",
+      "rows": [
+        {
+          "see": "Heel, tongue and insole details that match the original era",
+          "means": "Supports an original-era pair, when the tag agrees."
+        },
+        {
+          "see": "Details that match a later reissue",
+          "means": "A retro, whatever the shape and colourway look like."
+        }
+      ]
+    },
+    {
+      "title": "Look at the materials and construction",
+      "lead": "Look at the leather or suede, the stitching, the glue lines and the sole tooling. Era-correct materials back up the tag, and this is where fakes most often fail.",
+      "rows": [
+        {
+          "see": "Even stitching, uniform leather grain, aligned logos",
+          "means": "Consistent with a genuine pair."
+        },
+        {
+          "see": "Sloppy seams, misaligned logos, uneven material textures",
+          "means": "Counterfeit signs."
+        },
+        {
+          "see": "Sole tooling or glue work that doesn't match the upper",
+          "means": "A sole swap: a customised shoe. Fine when disclosed, never all-original."
+        }
+      ]
+    },
+    {
+      "title": "Check the soles without wearing them",
+      "lead": "Flex the midsole gently with your hands. Polyurethane breaks down with moisture and air, worn or unworn, so check before the pair ever touches pavement.",
+      "rows": [
+        {
+          "see": "Midsole firm, no cracks or separation",
+          "means": "Wearable condition, which is where the premium is."
+        },
+        {
+          "see": "Foam cracked, sticky or crumbling, with a white crystalline bloom",
+          "means": "The polyurethane has broken down: a display piece, priced as one."
+        },
+        {
+          "see": "Sole separating from the upper",
+          "means": "Not wearable: a display or project pair."
+        },
+        {
+          "see": "Yellowed white midsole or upper",
+          "means": "Age. Note it in the photos; it doesn't change the identification."
+        }
+      ],
+      "callout": {
+        "kind": "flag",
+        "text": "Don't wear an unworn vintage pair \"once, carefully\". Aged polyurethane midsoles have collapsed after one step, turning a collectible into a project."
+      }
+    }
+  ],
+  "results": [
+    {
+      "title": "An original-era pair with wearable soles",
+      "shows": "an early tag format and codes that fit, matching branding details, genuine construction, firm soles.",
+      "do": "don't wear it or clean it with harsh products. Keep the box with it, take the photos below, and price it from **sold** listings for the same model, colourway, era, size and sole condition."
+    },
+    {
+      "title": "An original-era pair with crumbling soles",
+      "shows": "original-era tag and branding, but cracked, sticky or crumbling midsoles.",
+      "do": "sell it as a display piece, described plainly. Price it from sold display-condition pairs of the same model; display collectors and customisers buy these."
+    },
+    {
+      "title": "A retro reissue",
+      "shows": "an old shape and colourway with a later tag format, a later production date or reissue branding.",
+      "do": "sell it as a retro with its year, never as an original. Price it from sold listings for that retro's style code."
+    },
+    {
+      "title": "Possible counterfeit",
+      "shows": "a code that decodes to nothing, sloppy stitching, misaligned logos or wrong materials.",
+      "do": "don't sell it as genuine. Take the photos below and get it checked first."
+    },
+    {
+      "title": "Can't tell yet",
+      "shows": "a missing or worn-off tag, or signs that point different ways.",
+      "do": "take the photos below and get a second opinion."
+    }
+  ],
+  "photosToTake": [
+    "Both size tags, close up and readable.",
+    "The box label, if there is a box.",
+    "Both heels and both tongues.",
+    "The insoles.",
+    "The soles: the midsole from the side and the outsole from underneath.",
+    "Any cracks, yellowing or separation."
+  ],
+  "faqs": [
+    {
+      "q": "My unworn pair's soles crumbled. Is it worthless?",
+      "a": "No, it's reclassified. Display collectors and customisers buy crumbled pairs of desirable models at display prices, honestly described. It can't be sold as wearable."
+    },
+    {
+      "q": "Are worn vintage sneakers worth anything?",
+      "a": "Yes. Worn originals of desirable models sell, especially when the soles survive. Grade the wear plainly in the photos and price from sold listings of worn pairs."
+    },
+    {
+      "q": "Should I clean the pair before selling?",
+      "a": "No. Vintage leathers, suedes and glues don't survive harsh products or a washing machine. Sell it as found, honestly photographed."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Sneaker Pulse: How to tell what year your Jordans are from",
+      "url": "https://buttondown.com/sneaker-pulse/archive/how-to-tell-what-year-your-jordans-are-from-and/"
+    },
+    {
+      "title": "POIZON: How to legit check old Nike",
+      "url": "https://www.poizon.com/article/authentication/old-nike-legit-check"
+    },
+    {
+      "title": "Complex: Nike made in Japan, the Wimbledon",
+      "url": "https://www.complex.com/sneakers/a/brendan-dunne/nike-made-in-japan-wimbledon"
+    },
+    {
+      "title": "Bata Shoe Museum: When good sneakers go bad",
+      "url": "https://blog.batashoemuseum.ca/2020/08/02/when-good-sneakers-go-bad/"
+    },
+    {
+      "title": "Grist: Sneakerheads' souls crumble as their soles crumble",
+      "url": "https://grist.org/science/sneakerheads-souls-crumble-as-their-soles-crumble"
+    }
+  ],
+  "related": [
+    "how-to-identify-vintage-nike",
+    "how-to-tell-if-its-vintage-clothing",
+    "who-buys-vintage-clothing-near-me"
+  ]
+}

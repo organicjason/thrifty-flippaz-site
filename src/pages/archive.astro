@@ -1,5 +1,5 @@
 ---
-import PhotoPanel from "../components/PhotoPanel.astro";
+import PageHero from "../components/PageHero.astro";
 import BaseLayout from '../layouts/BaseLayout.astro';
 import archiveIntro from '../content-fragments/archive-intro.html?raw';
 import { getCollection } from 'astro:content';
@@ -18,8 +18,10 @@ const catLabel: Record<string, string> = {
 ---
 
 <BaseLayout title="Past Finds" current="archive">
+  <PageHero eyebrow="Past finds · the archive" title="Past" accent="finds." image="6070-toy-and-train-spread-wide.webp" position="center">
+    <p>Vintage cameras, toys, advertising, and salvage from the archive.</p>
+  </PageHero>
   <div class="wrap">
-    <PhotoPanel heading="h1" title="Past Finds" image="6070-toy-and-train-spread-wide.webp" position="center"><p>Vintage cameras, toys, advertising, and salvage from the archive.</p></PhotoPanel>
     <Fragment set:html={archiveIntro} />
     {/* Vault finds use the same photo cards as the gallery above: one Past Finds grid. */}
     <div class="pf-grid" id="vault-grid">

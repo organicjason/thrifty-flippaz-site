@@ -5,6 +5,9 @@ category: "Selling"
 snippet: "Sell vintage Hawaiian shirts online, where aloha shirt collectors search by maker and era, either yourself or through a consignment seller. The ones collectors chase most are from the 'golden age,' the early 1930s to early 1950s: rayon or silk, coconut buttons, long collars, and labels like Kamehameha, Kahala or Watumull's. Background color, number of colors and size all move the price."
 jumpPills: false
 order: 62
+seoTitle: "Where to Sell Vintage Hawaiian Shirts: Labels Collectors Buy"
+seoDescription: "Sell online, where aloha shirt collectors search by maker and era. Most wanted: 1930s–50s rayon or silk, coconut buttons, labels like Kamehameha."
+shop: ["aloha"]
 ---
 ## How do I tell if my Hawaiian shirt is actually vintage?
 
@@ -39,7 +42,7 @@ What lowers value: underarm staining, fading from sun or washing, small holes in
 ## Where should I sell one?
 
 * **Online**, to aloha shirt collectors searching by label, print and era. That's where golden-age rayon finds its buyers.
-* **Through a consignment seller** if you don't want to research, photograph and ship it yourself. Thrifty Flippaz consigns vintage clothing online from Santa Cruz: 35% commission on the gross sale, eBay fees from the proceeds, a 90-day window, and nothing to pay if it doesn't sell. We also buy outright.
+* **Through a consignment seller** if you don't want to research, photograph and ship it yourself. Thrifty Flippaz, in Santa Cruz, sells vintage clothing online for you and keeps 35% when it sells. If it doesn't sell, you owe nothing.
 * **A local vintage shop** works for later, common shirts you just want to move. Call first and ask whether they're buying.
 
 ## What should I do before I sell it?

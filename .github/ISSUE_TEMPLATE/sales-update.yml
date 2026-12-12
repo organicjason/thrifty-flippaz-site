@@ -1,0 +1,12 @@
+name: Sales update
+description: Tell the system what sold, what's on offer, what you paid. Talk like a text; the next Claude run sorts it out.
+title: "Update: "
+labels: ["update"]
+body:
+  - type: textarea
+    id: said
+    attributes:
+      label: What happened
+      description: "Sales (item, price, where, cash/paid), offers and counters, what you paid. Example: sold the Polo rugby for 60 on Marketplace, paid 7.99."
+    validations:
+      required: true

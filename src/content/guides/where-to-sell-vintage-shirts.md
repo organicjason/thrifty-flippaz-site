@@ -5,6 +5,7 @@ category: "Selling"
 snippet: "Sell vintage shirts online, where buyers search by print, brand and era, or through a consignment seller who lists them for you. Graphic tees, band and tour shirts, Hawaiian rayons, western pearl-snaps and wool flannels are what collectors look for. A local buy-sell-trade counter suits newer shirts. Vintage pieces sell better to collectors."
 jumpPills: false
 order: 63
+shop: ["single stitch", "ringer", "rugby"]
 ---
 ## Which kinds of vintage shirts sell?
 
@@ -34,7 +35,7 @@ One check is never proof. Reprints copy old graphics, so look at all of them tog
 ## Where can I sell vintage shirts?
 
 * **Online**, to buyers searching for the exact band, team, brand or print. That's where the strongest prices are.
-* **A consignment seller.** Thrifty Flippaz in Santa Cruz lists vintage shirts for national buyers: 35% commission on the gross sale, eBay fees from the proceeds, a 90-day window, a monthly itemised statement, and no cost if it doesn't sell. We also buy shirts outright.
+* **A consignment seller.** Thrifty Flippaz in Santa Cruz sells vintage shirts online for you and keeps 35% when one sells. If it doesn't sell, you owe nothing.
 * **A local buy-sell-trade counter** like Crossroads Trading or Freestyle Clothing Exchange on Pacific Ave in Santa Cruz pays cash or trade on the spot. That suits current or common shirts.
 
 ## What lowers a vintage shirt's value?

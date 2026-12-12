@@ -47,6 +47,6 @@ Vintage clothes, designer pieces and older labels can be worth more than estate 
 * Hauler quotes compared and booked last.
 * House walked one final time: closets, attic, crawlspace, garage rafters.
 
-Thrifty Flippaz also buys or consigns antiques, collectibles and designer fashion, selling them online to national buyers, with free local pickup across Santa Cruz County by arrangement.
+Thrifty Flippaz also takes antiques, collectibles and designer fashion on consignment, selling them online to buyers all over the country, with free local pickup across Santa Cruz County by arrangement.
 
 Related: [What sells best at estate sales?](/guides/what-sells-best-at-estate-sales/) · [What is an estate cleanout, and how much does it cost?](/guides/what-is-an-estate-cleanout-and-how-much-does-it-cost/) · [Estate cleanout in Santa Cruz County](/guides/estate-cleanout-in-santa-cruz-county-what-to-do-with-a-house-full-of-stuff/)

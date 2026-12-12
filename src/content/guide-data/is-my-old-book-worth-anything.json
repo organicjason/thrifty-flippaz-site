@@ -1,0 +1,241 @@
+{
+  "type": "identification",
+  "slug": "is-my-old-book-worth-anything",
+  "title": "Is my old book worth anything?",
+  "category": "Identification",
+  "order": 94,
+  "seoTitle": "Is My Old Book Worth Anything? 5 Checks Before You Sell",
+  "seoDescription": "Age alone doesn't make a book valuable. Check the title page, copyright page, dust jacket, signatures and condition, then compare sold copies.",
+  "answer": "Most old books are worth little: age alone doesn't make a book valuable. The ones worth something are first printings of sought-after titles, fine copies with their original dust jacket, signed copies and scarce early printed books. Check the edition and condition, then compare sold copies.",
+  "intro": "Popular books were printed in huge numbers, and many survive. A hundred-year-old novel that sold well, a family Bible, a set of encyclopedias or a shelf of reprints has more sentimental value than market value: there are more copies than buyers.",
+  "itemWord": "book",
+  "checks": [
+    {
+      "title": "Read the title page",
+      "lead": "Open to the title page and note the full title, author, publisher and date. Demand follows what collectors want, not age.",
+      "rows": [
+        {
+          "see": "Landmark literature, an author's first book that became famous, important science or a children's classic",
+          "means": "Titles collectors look for. The edition (Check 2) decides whether your copy is one they want."
+        },
+        {
+          "see": "Travel or local history",
+          "means": "Has its own collectors. Go on to Check 2."
+        },
+        {
+          "see": "A private press, or an early printed book",
+          "means": "Small print runs make these scarce. Worth checking individually."
+        },
+        {
+          "see": "A popular novel, family Bible, encyclopedia set or reprint",
+          "means": "Printed in huge numbers. Sentimental value, little market value."
+        }
+      ]
+    },
+    {
+      "title": "Turn to the copyright page",
+      "lead": "The back of the title page carries edition and printing statements and, on many books, a line of numbers. Collectors want the first printing of the first edition; later printings of the same title sell for a small part of that.",
+      "rows": [
+        {
+          "see": "A first edition statement, or a number line that marks a first printing",
+          "means": "A first printing for that publisher. How each publisher marks it is in [How to tell if an antique book is a first edition](/guides/how-to-tell-if-an-antique-book-is-a-first-edition/)."
+        },
+        {
+          "see": "\"Second printing\", a later date, or a number line that doesn't mark a first printing",
+          "means": "A later printing. It belongs in the lower price group, whatever the title."
+        },
+        {
+          "see": "No ISBN or no year of publication on a book that should have one",
+          "means": "A sign of a book club edition. Check the jacket in Check 3."
+        },
+        {
+          "see": "A small mark in the gutter on one of the last pages",
+          "means": "A book club gutter mark showing the year and month of printing."
+        }
+      ]
+    },
+    {
+      "title": "Look at the dust jacket",
+      "lead": "On a 20th-century book, the original jacket can make the biggest single difference. If there is one, save it: even torn, it adds to the value.",
+      "rows": [
+        {
+          "see": "Original jacket, price still on the front flap",
+          "means": "The best case for a 20th-century first printing."
+        },
+        {
+          "see": "\"Book Club Edition\" on the jacket, or no price or barcode on it",
+          "means": "A book club edition: a reprint for club members that can look like the original but sells for far less. It's sold as a book club edition whatever its condition."
+        },
+        {
+          "see": "No jacket on a 20th-century book",
+          "means": "A first edition without its jacket is a much lesser thing."
+        }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/is-my-old-book-worth-anything/r1-3A.webp",
+          "alt": "Cookbook dust jacket showing a woman with frozen food",
+          "caption": "An original dust jacket: Cooking for the Freezer by Myra Waldo.",
+          "width": 612,
+          "height": 891,
+          "credit": {
+            "name": "Photo by Bill Hughes",
+            "url": "https://commons.wikimedia.org/wiki/File:Cooking_For_the_Freezer_by_Myra_Waldo.jpg",
+            "license": "Public domain",
+            "licenseUrl": "https://commons.wikimedia.org/wiki/File:Cooking_For_the_Freezer_by_Myra_Waldo.jpg",
+            "via": "Wikimedia Commons"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Look for signatures, plates and the binding",
+      "lead": "Look at the front free pages for writing, through the book for plates, and at the cover.",
+      "rows": [
+        {
+          "see": "Signed by the author, or a notable inscription or provenance",
+          "means": "Adds value. Note it when you describe the book."
+        },
+        {
+          "see": "A previous owner's name",
+          "means": "Doesn't help."
+        },
+        {
+          "see": "Original color plates",
+          "means": "Have buyers of their own. Check they are all there: plates are sometimes cut out and sold separately."
+        },
+        {
+          "see": "Fine leather binding or a decorative cloth cover",
+          "means": "Has buyers of its own."
+        }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/is-my-old-book-worth-anything/r1-4A.webp",
+          "alt": "Title page of Galileo's Daughter with the author's signature and inscription",
+          "caption": "Galileo's Daughter signed and dated by the author, Dava Sobel, under a handwritten inscription on the title page.",
+          "width": 1200,
+          "height": 991,
+          "credit": {
+            "name": "Jay Dobkin",
+            "url": "https://commons.wikimedia.org/wiki/File:Dava_Sobel_book_inscription.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "via": "Wikimedia Commons"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Check the condition, page by page",
+      "lead": "Condition matters more than collectors' wish lists. Flip through every page and look at the binding.",
+      "rows": [
+        {
+          "see": "Clean pages, tight binding, nothing missing",
+          "means": "Good. Keeps the value the edition and title give it."
+        },
+        {
+          "see": "Library stamps, pockets and labels",
+          "means": "Ex-library: lowers the value, and it must always be described as ex-library, whatever its condition."
+        },
+        {
+          "see": "Missing pages, maps or plates",
+          "means": "Lowers the value."
+        },
+        {
+          "see": "Mold, foxing (brown spots), water stains or a smell",
+          "means": "Lowers the value."
+        },
+        {
+          "see": "Underlining, highlighting, a loose binding or tape repairs",
+          "means": "Lowers the value."
+        }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/is-my-old-book-worth-anything/r1-5B.webp",
+          "alt": "Library card pocket with borrowing rules printed on it",
+          "caption": "A Los Angeles County Library card pocket pasted inside a book: the sign of an ex-library copy.",
+          "width": 974,
+          "height": 1024,
+          "credit": {
+            "name": "Calsidyrose",
+            "url": "https://www.flickr.com/photos/17557997@N02/6033051189",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "via": "flickr"
+          }
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "title": "A common old book",
+      "shows": "a popular title, Bible, encyclopedia or reprint, no first printing statement, no signature, nothing special about the binding.",
+      "do": "keep it, or sell it with others as a lot through a used bookstore, a library sale donation or an estate sale."
+    },
+    {
+      "title": "A first printing of a sought-after title",
+      "shows": "a first printing on the copyright page, a title collectors want, the original jacket with its price, or an author's signature.",
+      "do": "don't tape or repair it. Search **sold** listings for the same edition, printing, jacket or no jacket, and condition, then get it checked before you price it."
+    },
+    {
+      "title": "A book club edition, later printing or ex-library copy",
+      "shows": "a later printing, a book club jacket or gutter mark, or library stamps and pockets.",
+      "do": "price it from sold listings for that exact kind of copy, not from first editions. If the high prices you find are all for \"first edition, first printing\" copies, yours belongs in the lower group."
+    },
+    {
+      "title": "An illustrated or finely bound book",
+      "shows": "original color plates all present, or a fine leather or decorative cloth binding.",
+      "do": "sell it on its own. Price it from sold copies with the same plates or binding, in similar condition."
+    },
+    {
+      "title": "Can't tell yet",
+      "shows": "an early date or an edition statement you can't read, or signs that point different ways.",
+      "do": "take the photos below and get a second opinion."
+    }
+  ],
+  "photosToTake": [
+    "The title page.",
+    "The copyright page, showing any edition statement and number line.",
+    "The spine and front cover.",
+    "The dust jacket, front flap included, showing the price or lack of one.",
+    "Any signature or inscription.",
+    "Any damage: stains, foxing, loose binding, missing pages, library stamps."
+  ],
+  "faqs": [
+    {
+      "q": "My book is over 100 years old. Why isn't it worth much?",
+      "a": "Because age alone doesn't make a book valuable. Popular books were printed in huge numbers and many survive, so there are more copies than buyers. Edition, title, condition and demand decide the value."
+    },
+    {
+      "q": "Can I price my book from AbeBooks listings?",
+      "a": "Not directly. AbeBooks and similar marketplaces show asking prices, not sales. Search **sold** listings on eBay for the same edition and printing, and compare only like with like: jacket or no jacket, similar condition."
+    },
+    {
+      "q": "What should I do with a whole shelf of old books?",
+      "a": "Pull out the ones that look promising (early dates, first-edition statements, signed copies, original jackets, illustrated or finely bound books) and run the checks on those. Sell the rest as a lot through a used bookstore, a library sale donation or an estate sale."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Antiquarian Booksellers' Association of America: Identifying first editions",
+      "url": "https://www.abaa.org/articles/identifying-first-editions"
+    },
+    {
+      "title": "Antiquarian Booksellers' Association of America: Glossary, book club edition",
+      "url": "https://abaa.org/glossary/entry/book-club-edition"
+    },
+    {
+      "title": "State Library of Pennsylvania: Book collecting",
+      "url": "https://www.pa.gov/agencies/statelibrary/programs-and-services/research-guides/book-collecting"
+    }
+  ],
+  "related": [
+    "how-to-tell-if-an-antique-book-is-a-first-edition",
+    "how-to-tell-if-an-antique-is-valuable",
+    "how-to-sell-a-comic-book-collection",
+    "is-my-old-newspaper-worth-anything"
+  ]
+}

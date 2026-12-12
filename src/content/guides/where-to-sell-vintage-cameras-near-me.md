@@ -17,7 +17,7 @@ Call or check a shop's site before you go and ask whether they buy film cameras 
 
 ## Should I sell online instead?
 
-Usually, for anything a photographer would actually shoot with. Lenses and bodies from well-known makers have national markets, and buyers search for the exact model. Online you also reach buyers who want a camera "for parts or repair", which local buyers rarely do.
+Usually, for anything a photographer would actually shoot with. Lenses and bodies from well-known makers have buyers all over the country, and buyers search for the exact model. Online you also reach buyers who want a camera "for parts or repair", which local buyers rarely do.
 
 Sell locally when it's a common camera, a heavy outfit not worth shipping, or you want it gone this week.
 
@@ -45,6 +45,6 @@ Don't open the back on a roll of film you might want developed, and don't try to
 
 ## Can someone near Santa Cruz sell it for me?
 
-Thrifty Flippaz takes vintage cameras on consignment and sells them online to national buyers. You get a monthly itemised statement, the 35% commission comes out of the gross sale with eBay fees out of proceeds, there's a 90-day selling window, and if it doesn't sell it costs you nothing. Pickup is free across Santa Cruz County by arrangement. Text photos of the camera and lens to 707-560-3071 first to find out if it's worth listing.
+Thrifty Flippaz takes vintage cameras on consignment and sells them online to buyers all over the country. They keep 35% when it sells. If it doesn't sell, you owe nothing. Pickup is free across Santa Cruz County by arrangement. Text photos of the camera and lens to 707-560-3071 first to find out if it's worth listing.
 
 Related: [How to identify vintage cameras](/guides/how-to-identify-vintage-cameras/) · [Where to sell collectibles near me for cash](/guides/where-to-sell-collectibles-near-me-for-cash/) · [Where to sell antiques and collectibles in Santa Cruz](/guides/where-to-sell-antiques-and-collectibles-in-santa-cruz/)

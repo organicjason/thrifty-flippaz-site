@@ -1,0 +1,461 @@
+name: Automatic guide pipeline
+run-name: ${{ github.event_name == 'workflow_dispatch' && inputs.readiness_slot && format('Guide readiness catch-up {0}', inputs.readiness_slot) || 'Automatic guide pipeline' }}
+
+# One recurring machine pipeline. GUIDE_AUTOMATION_ENABLED is the one-time kill
+# switch; no recurring evidence entry, photo review, screenshot, or approval step
+# belongs to Jason.
+on:
+  push:
+    branches: [production/cloudflare]
+    paths: ['scripts/guide_openai.py', 'scripts/guide_readiness*.mjs', '.github/workflows/guide-improve.yml']
+  schedule:
+    - cron: '17 11 * * *'
+  workflow_dispatch:
+    inputs:
+      readiness_slot:
+        description: UTC schedule slot for a research-input check only
+        type: string
+        default: ''
+      pilot:
+        description: Run one authorized OpenAI pilot with scheduled generation disabled
+        type: boolean
+        default: false
+      slug:
+        description: Optional exact guide slug for a diagnostic run
+        required: false
+        type: string
+
+env:
+  AIDER_BUDGET_REVIEW_MODEL: ${{ vars.DEEPSEEK_REVIEW_MODEL || vars.DEEPSEEK_MODEL || 'deepseek-v4-pro' }}
+  AIDER_BUDGET_MODEL: ${{ vars.DEEPSEEK_MODEL || 'deepseek-flash' }}
+  DEEPSEEK_DAILY_BUDGET_USD: ${{ vars.DEEPSEEK_DAILY_BUDGET_USD || '1.50' }}
+permissions:
+  contents: write
+  pull-requests: write
+  actions: write
+
+concurrency:
+  group: automatic-guide-pipeline-${{ github.event_name == 'push' && 'probe' || 'writer' }}
+  cancel-in-progress: false
+  queue: max
+
+jobs:
+  connection:
+    if: github.event_name == 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Read OpenAI model catalog without generation
+        env:
+          OPENAI_API_KEY: ${{ secrets.CHATGBTAPI }}
+        run: python3 scripts/guide_openai.py probe
+
+  research-readiness:
+    if: github.event_name == 'push' || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.readiness_slot != '')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: production/cloudflare
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Test readiness outcomes offline
+        run: node --test scripts/guide_readiness.test.mjs
+      - name: Select the next unclaimed guide and check its research inputs
+        env:
+          GSC_CLIENT_ID: ${{ secrets.GSC_CLIENT_ID }}
+          GSC_CLIENT_SECRET: ${{ secrets.GSC_CLIENT_SECRET }}
+          GSC_REFRESH_TOKEN: ${{ secrets.GSC_REFRESH_TOKEN }}
+          GSC_SITE_URL: ${{ vars.GSC_SITE_URL }}
+          HAS_SERPER: ${{ secrets.SERPER_API_KEY != '' }}
+          HAS_CSE: ${{ secrets.GOOGLE_CSE_API_KEY != '' && secrets.GOOGLE_CSE_CX != '' }}
+          GUIDE_AUTOMATION_ENABLED: ${{ vars.GUIDE_AUTOMATION_ENABLED }}
+          GUIDE_OPENAI_PAID_AUTHORIZED: ${{ vars.GUIDE_OPENAI_PAID_AUTHORIZED }}
+          GUIDE_DEEPSEEK_PAID_AUTHORIZED: ${{ vars.GUIDE_DEEPSEEK_PAID_AUTHORIZED }}
+        run: |
+          ACTIVE="$(python3 scripts/guide_claims.py)"
+          node scripts/guide_readiness.mjs "$ACTIVE" "$RUNNER_TEMP/guide-readiness.json"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: guide-readiness-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/guide-readiness.json
+          if-no-files-found: error
+
+  build-guide:
+    if: >-
+      ((github.event_name == 'schedule' && github.ref_name == github.event.repository.default_branch &&
+        vars.GUIDE_AUTOMATION_ENABLED == 'true') ||
+       (github.event_name == 'workflow_dispatch' && inputs.readiness_slot == '' && github.ref == 'refs/heads/production/cloudflare' &&
+        (vars.GUIDE_AUTOMATION_ENABLED == 'true' || (inputs.pilot && vars.GUIDE_OPENAI_PAID_AUTHORIZED == 'true')))) &&
+      (vars.GUIDE_OPENAI_PAID_AUTHORIZED == 'true' || vars.GUIDE_DEEPSEEK_PAID_AUTHORIZED == 'true')
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    outputs:
+      slug: ${{ steps.target.outputs.slug }}
+      head: ${{ steps.saved.outputs.head }}
+    env:
+      GUIDE_AUTOMATION_ENABLED: 'true'
+      GUIDE_OPENAI_PAID_AUTHORIZED: ${{ vars.GUIDE_OPENAI_PAID_AUTHORIZED }}
+      DAILY_BUDGET_USD: '1.50'
+      MAX_DAILY_RUNS: ${{ vars.MAX_DAILY_RUNS }}
+      GUIDE_OPENAI_MODEL: ${{ vars.GUIDE_OPENAI_MODEL }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: production/cloudflare
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci --no-audit --no-fund
+
+      - name: Select the next guide automatically
+        id: target
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          REQUESTED_SLUG: ${{ inputs.slug || '' }}
+        run: |
+          git config user.name "tf-guide-pipeline"
+          git config user.email "tf-guide-pipeline@users.noreply.github.com"
+          ACTIVE="$(python3 scripts/guide_claims.py)"
+          if [ -n "$REQUESTED_SLUG" ]; then
+            case ",$ACTIVE," in *,"$REQUESTED_SLUG",*) echo "Guide already claimed"; exit 1;; esac
+            SLUG="$REQUESTED_SLUG"
+          else
+            RESULT="$(npm run --silent guide:select -- --skip "$ACTIVE")"
+            SLUG="$(node -e 'console.log(JSON.parse(process.argv[1]).slug)' "$RESULT")"
+          fi
+          [[ "$SLUG" =~ ^[a-z0-9]+([a-z0-9-]*[a-z0-9])?$ ]] || { echo "::error::invalid guide slug"; exit 1; }
+          test -f "src/content/guide-data/$SLUG.json" || { echo "::error::guide not found"; exit 1; }
+          test -f "data/guide-quality/$SLUG.json" || { echo "::error::benchmark record not created"; exit 1; }
+          echo "slug=$SLUG" >> "$GITHUB_OUTPUT"
+          echo "SLUG=$SLUG" >> "$GITHUB_ENV"
+          BRANCH="deepseek/guide-$SLUG-$GITHUB_RUN_ID"
+          echo "BRANCH=$BRANCH" >> "$GITHUB_ENV"
+          git checkout -b "$BRANCH"
+          cp "src/content/guide-data/$SLUG.json" /tmp/guide-original.json
+
+      - name: Report research progress
+        if: success()
+        continue-on-error: true
+        timeout-minutes: 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPS_CF_TOKEN: ${{ secrets.CLOUDFLARE }}
+          CF_ACCOUNT_ID: a55044847801a4b899ac92ef999a9364
+        run: |
+          python3 scripts/ops_feed.py pulse research 'started'
+
+      - name: Collect exact Search Console and opened top-three evidence
+        env:
+          GSC_CLIENT_ID: ${{ secrets.GSC_CLIENT_ID }}
+          GSC_CLIENT_SECRET: ${{ secrets.GSC_CLIENT_SECRET }}
+          GSC_REFRESH_TOKEN: ${{ secrets.GSC_REFRESH_TOKEN }}
+          SERPER_API_KEY: ${{ secrets.SERPER_API_KEY }}
+          GOOGLE_CSE_API_KEY: ${{ secrets.GOOGLE_CSE_API_KEY }}
+          GOOGLE_CSE_CX: ${{ secrets.GOOGLE_CSE_CX }}
+          GSC_SITE_URL: ${{ vars.GSC_SITE_URL }}
+        run: |
+          npm run guide:research:test
+          npm run guide:research -- --slug "$SLUG" --out "/tmp/$SLUG.research.json" --prompt-out /tmp/guide-research-task.md
+
+      - name: Install bounded DeepSeek worker after research succeeds
+        if: env.GUIDE_OPENAI_PAID_AUTHORIZED != 'true'
+        run: pip install -q aider-chat
+
+      - name: Report research progress
+        if: success()
+        continue-on-error: true
+        timeout-minutes: 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPS_CF_TOKEN: ${{ secrets.CLOUDFLARE }}
+          CF_ACCOUNT_ID: a55044847801a4b899ac92ef999a9364
+        run: |
+          python3 scripts/ops_feed.py pulse research 'inputs collected'
+
+      - name: Compile the machine research into the benchmark
+        env:
+          OPENAI_API_KEY: ${{ vars.GUIDE_OPENAI_PAID_AUTHORIZED == 'true' && secrets.CHATGBTAPI || '' }}
+          DEEPSEEK_API_KEY: ${{ vars.GUIDE_OPENAI_PAID_AUTHORIZED != 'true' && vars.GUIDE_DEEPSEEK_PAID_AUTHORIZED == 'true' && secrets.DEEPSEEKAPI2 || '' }}
+        run: |
+          set -o pipefail
+          if [ "$GUIDE_OPENAI_PAID_AUTHORIZED" = true ]; then
+            python3 scripts/guide_openai.py research
+          else
+            set -o pipefail
+            python3 scripts/budgeted_aider.py             --yes-always --no-pretty --no-stream --no-auto-commits             --no-check-update --no-show-model-warnings --no-gitignore             --read CLAUDE.md --read AGENTS.md --read docs/AUTOMATIONS.md             --read "src/content/guide-data/$SLUG.json" --message "Use /tmp/guide-research-task.md as instructions. Fill searchIntent, searcherQuestion and readerCan for fresh records. Keep check titles unchanged." --read /tmp/guide-research-task.md             "data/guide-quality/$SLUG.json" 2>&1 | tail -200 | tee /tmp/research-aider.log
+          fi
+          npm run guide:receipt -- --slug "$SLUG" --stage research --run-id "$GITHUB_RUN_ID"             --checked-at "$(date -u +%FT%TZ)" --artifact "$SLUG.research.json"
+          npm run guide:improve -- --slug "$SLUG" --out /tmp/guide-task.md --require-revision-ready
+
+      - name: Report revision progress
+        if: success()
+        continue-on-error: true
+        timeout-minutes: 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPS_CF_TOKEN: ${{ secrets.CLOUDFLARE }}
+          CF_ACCOUNT_ID: a55044847801a4b899ac92ef999a9364
+        run: |
+          python3 scripts/ops_feed.py pulse research completed
+          python3 scripts/ops_feed.py pulse revision 'started'
+
+      - name: Create the bounded revision
+        env:
+          OPENAI_API_KEY: ${{ vars.GUIDE_OPENAI_PAID_AUTHORIZED == 'true' && secrets.CHATGBTAPI || '' }}
+          DEEPSEEK_API_KEY: ${{ vars.GUIDE_OPENAI_PAID_AUTHORIZED != 'true' && vars.GUIDE_DEEPSEEK_PAID_AUTHORIZED == 'true' && secrets.DEEPSEEKAPI2 || '' }}
+        run: |
+          set -o pipefail
+          if [ "$GUIDE_OPENAI_PAID_AUTHORIZED" = true ]; then
+            python3 scripts/guide_openai.py revision
+          else
+            set -o pipefail
+            python3 scripts/budgeted_aider.py             --yes-always --no-pretty --no-stream --no-auto-commits             --no-check-update --no-show-model-warnings --no-gitignore             --read CLAUDE.md --read AGENTS.md --read docs/AUTOMATIONS.md             --message-file /tmp/guide-task.md             "src/content/guide-data/$SLUG.json" 2>&1 | tail -200 | tee /tmp/revision-aider.log
+          fi
+          git diff --quiet -- "src/content/guide-data/$SLUG.json" && { echo "::error::worker made no guide revision"; exit 1; }
+          OUTSIDE="$(git diff --name-only | grep -v -E "^(src/content/guide-data/$SLUG.json|data/guide-quality/$SLUG.json)$" || true)"
+          test -z "$OUTSIDE" || { echo "::error::scope drift: $OUTSIDE"; exit 1; }
+          npm run guide:receipt -- --slug "$SLUG" --stage revision --run-id "$GITHUB_RUN_ID"             --checked-at "$(date -u +%FT%TZ)" --artifact "src/content/guide-data/$SLUG.json"
+
+      - name: Report photos progress
+        if: success()
+        continue-on-error: true
+        timeout-minutes: 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPS_CF_TOKEN: ${{ secrets.CLOUDFLARE }}
+          CF_ACCOUNT_ID: a55044847801a4b899ac92ef999a9364
+        run: |
+          python3 scripts/ops_feed.py pulse revision completed
+          python3 scripts/ops_feed.py pulse photos 'started'
+
+      - name: Find, score, and apply licensed section photos automatically
+        env:
+          DEEPSEEK_API_KEY: ""
+        run: |
+          pip install -q pillow torch transformers
+          mkdir -p /tmp/guide-images
+          for round in 1 2 3 4 5 6; do
+            python3 scripts/guide_images/find.py --out /tmp/guide-images --count 1 --slug "$SLUG"
+            python3 scripts/guide_images/auto_pick.py --data /tmp/guide-images --slug "$SLUG" || test "$?" -eq 2
+          done
+          python3 scripts/guide_images/apply.py --data /tmp/guide-images --slug "$SLUG"
+          npm run guide:photos -- --slug "$SLUG"
+          npm run guide:receipt -- --slug "$SLUG" --stage photos --run-id "$GITHUB_RUN_ID"             --checked-at "$(date -u +%FT%TZ)" --artifact "/tmp/guide-images"
+
+      - name: Report checks progress
+        if: success()
+        continue-on-error: true
+        timeout-minutes: 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPS_CF_TOKEN: ${{ secrets.CLOUDFLARE }}
+          CF_ACCOUNT_ID: a55044847801a4b899ac92ef999a9364
+        run: |
+          python3 scripts/ops_feed.py pulse photos completed
+          python3 scripts/ops_feed.py pulse checks 'started'
+
+      - name: Deterministic guide, source, link, and build checks
+        run: |
+          npm run guide:completion:test
+          npm run guide:check
+          npm run build
+
+      - name: Report screenshots progress
+        if: success()
+        continue-on-error: true
+        timeout-minutes: 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPS_CF_TOKEN: ${{ secrets.CLOUDFLARE }}
+          CF_ACCOUNT_ID: a55044847801a4b899ac92ef999a9364
+        run: |
+          python3 scripts/ops_feed.py pulse checks completed
+          python3 scripts/ops_feed.py pulse screenshots 'started'
+
+      - name: Capture 390px and 1280px proof automatically
+        run: |
+          npm install --prefix "$RUNNER_TEMP/guide-playwright" --no-save --no-package-lock playwright@1.65.2
+          ln -s "$RUNNER_TEMP/guide-playwright/node_modules/playwright" node_modules/playwright
+          "$RUNNER_TEMP/guide-playwright/node_modules/.bin/playwright" install --with-deps chromium
+          npm run preview -- --host 127.0.0.1 > /tmp/guide-preview.log 2>&1 &
+          for i in {1..30}; do curl -fsS http://127.0.0.1:4321/ >/dev/null && break; sleep 1; done
+          npm run guide:capture -- --slug "$SLUG" --base-url http://127.0.0.1:4321
+          npm run guide:receipt -- --slug "$SLUG" --stage screenshots --run-id "$GITHUB_RUN_ID"             --checked-at "$(date -u +%FT%TZ)" --artifact "data/guide-quality/screenshots"
+
+      - name: Report review progress
+        if: success()
+        continue-on-error: true
+        timeout-minutes: 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPS_CF_TOKEN: ${{ secrets.CLOUDFLARE }}
+          CF_ACCOUNT_ID: a55044847801a4b899ac92ef999a9364
+        run: |
+          python3 scripts/ops_feed.py pulse screenshots completed
+          python3 scripts/ops_feed.py pulse review 'started'
+
+      - name: Run a separate adversarial evidence review
+        env:
+          OPENAI_API_KEY: ${{ vars.GUIDE_OPENAI_PAID_AUTHORIZED == 'true' && secrets.CHATGBTAPI || '' }}
+          DEEPSEEK_API_KEY: ${{ vars.GUIDE_OPENAI_PAID_AUTHORIZED != 'true' && vars.GUIDE_DEEPSEEK_PAID_AUTHORIZED == 'true' && secrets.DEEPSEEKAPI2 || '' }}
+        run: |
+          cat > /tmp/guide-review-task.md <<EOF
+          Independently audit src/content/guide-data/$SLUG.json against data/guide-quality/$SLUG.json.
+          Edit only data/guide-quality/$SLUG.json. Do not rewrite the guide.
+          Set each competitor requirement to met only when the guide contains specific evidence; record the section and proof. Otherwise keep it open.
+          Set measurableAdvantage only when it is countable and visible.
+          Check generic AI filler, repetition, unsupported certainty, broken sentences, unclear selling copy, missing sources, and photo-caption mismatch.
+          Set copyReview.reviewer to "automatic-adversarial-review-$GITHUB_RUN_ID", reviewedAt to "$(date -u +%FT%TZ)", and result to pass only if every check passes.
+          Keep status draft. Never invent evidence.
+          EOF
+          set -o pipefail
+          if [ "$GUIDE_OPENAI_PAID_AUTHORIZED" = true ]; then
+            python3 scripts/guide_openai.py review
+          else
+            set -o pipefail
+            AIDER_BUDGET_MODEL="$AIDER_BUDGET_REVIEW_MODEL" python3 scripts/budgeted_aider.py             --yes-always --no-pretty --no-stream --no-auto-commits             --no-check-update --no-show-model-warnings --no-gitignore             --read "src/content/guide-data/$SLUG.json" --read CLAUDE.md --read AGENTS.md             --message-file /tmp/guide-review-task.md             "data/guide-quality/$SLUG.json" 2>&1 | tail -200 | tee /tmp/review-aider.log
+          fi
+          REVIEW=/tmp/review-aider.log
+          if [ "$GUIDE_OPENAI_PAID_AUTHORIZED" = true ]; then REVIEW=/tmp/guide-openai-review.json; fi
+          test -s "$REVIEW"
+          npm run guide:receipt -- --slug "$SLUG" --stage independentReview --run-id "$GITHUB_RUN_ID"             --checked-at "$(date -u +%FT%TZ)" --artifact "$REVIEW"
+          npm run guide:finalize -- --slug "$SLUG"
+          npm run guide:completion -- "src/content/guide-data/$SLUG.json"
+
+      - name: Report candidate progress
+        if: success()
+        continue-on-error: true
+        timeout-minutes: 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPS_CF_TOKEN: ${{ secrets.CLOUDFLARE }}
+          CF_ACCOUNT_ID: a55044847801a4b899ac92ef999a9364
+        run: |
+          python3 scripts/ops_feed.py pulse review completed
+          python3 scripts/ops_feed.py pulse candidate 'started'
+
+      - name: Persist one review candidate
+        id: saved
+        run: |
+          git add "src/content/guide-data/$SLUG.json" "data/guide-quality/$SLUG.json"             data/guide-quality/screenshots/ public/assets/guide-photos/
+          git commit -m "Automatic guide candidate: $SLUG"
+          git push origin "$BRANCH"
+          git rev-parse HEAD > /tmp/guide-candidate-head.txt
+          echo "head=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: guide-head-${{ steps.saved.outputs.head }}-${{ github.run_id }}
+          path: /tmp/guide-candidate-head.txt
+          if-no-files-found: error
+
+      - name: Report build progress
+        if: always()
+        continue-on-error: true
+        timeout-minutes: 1
+        env:
+          GH_TOKEN: ${{ github.token }}
+          OPS_CF_TOKEN: ${{ secrets.CLOUDFLARE }}
+          CF_ACCOUNT_ID: a55044847801a4b899ac92ef999a9364
+        run: |
+          python3 scripts/ops_feed.py pulse build "${{ job.status }}"
+
+      - name: Retain research and selection evidence on every run
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: guide-pipeline-${{ steps.target.outputs.slug }}-${{ github.run_id }}
+          path: |
+            /tmp/guide-openai-*.json
+            /tmp/review-aider.log
+            /tmp/guide-candidate-head.txt
+            /tmp/guide-task.md
+            /tmp/*.research.json
+            /tmp/guide-images
+          if-no-files-found: ignore
+
+
+  open-candidate:
+    needs: build-guide
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      number: ${{ steps.candidate.outputs.number }}
+      head: ${{ steps.candidate.outputs.head }}
+      base: ${{ steps.candidate.outputs.base }}
+      merged: ${{ steps.candidate.outputs.merged }}
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      SLUG: ${{ needs.build-guide.outputs.slug }}
+      SAVED_HEAD: ${{ needs.build-guide.outputs.head }}
+    steps:
+      - name: Deliver the saved candidate to the existing PR workflow
+        id: candidate
+        run: |
+          [[ "$SLUG" =~ ^[a-z0-9]+([a-z0-9-]*[a-z0-9])?$ ]] || exit 1
+          BRANCH="deepseek/guide-$SLUG-$GITHUB_RUN_ID"
+          [[ "$SAVED_HEAD" =~ ^[a-f0-9]{40}$ ]]
+          test "$(gh api "repos/$GH_REPO/git/ref/heads/$BRANCH" --jq .object.sha)" = "$SAVED_HEAD"
+          EXISTING="$(gh pr list --state all --base production/cloudflare --head "$BRANCH" --json number --jq '.[0].number // empty')"
+          if [ -z "$EXISTING" ]; then
+            gh pr create --base production/cloudflare --head "$BRANCH" \
+              --title "Automatic guide: $SLUG" \
+              --body "Candidate from guide pipeline run $GITHUB_RUN_ID. Completion requires live and Search Console verification."
+            EXISTING="$(gh pr list --state all --base production/cloudflare --head "$BRANCH" --json number --jq '.[0].number')"
+          fi
+          [[ "$EXISTING" =~ ^[0-9]+$ ]]
+          test "$(gh api "repos/$GH_REPO/pulls/$EXISTING" --jq '[.head.repo.full_name,.head.ref,.head.sha] | join(" ")')" = "$GH_REPO $BRANCH $SAVED_HEAD"
+          echo "head=$SAVED_HEAD" >> "$GITHUB_OUTPUT"
+          gh pr view "$EXISTING" --json state --jq '"merged=" + (if .state == "MERGED" then "true" elif .state == "OPEN" then "false" else error("candidate closed") end)' >> "$GITHUB_OUTPUT"
+          echo "number=$EXISTING" >> "$GITHUB_OUTPUT"
+          echo "base=$(gh api "repos/$GH_REPO/git/ref/heads/production/cloudflare" --jq .object.sha)" >> "$GITHUB_OUTPUT"
+
+  check-candidate:
+    needs: open-candidate
+    if: ${{ needs.open-candidate.outputs.merged == 'false' }}
+    permissions:
+      contents: read
+    uses: ./.github/workflows/pr-check.yml
+    with:
+      candidate: ${{ needs.open-candidate.outputs.head }}
+      base: ${{ needs.open-candidate.outputs.base }}
+
+  promote-candidate:
+    needs: [open-candidate, check-candidate]
+    if: ${{ !cancelled() && needs.open-candidate.result == 'success' && (needs.check-candidate.result == 'success' || needs.open-candidate.outputs.merged == 'true') }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      NUMBER: ${{ needs.open-candidate.outputs.number }}
+      HEAD_SHA: ${{ needs.open-candidate.outputs.head }}
+      BASE_SHA: ${{ needs.open-candidate.outputs.base }}
+    steps:
+      - name: Merge the checked candidate and invoke the existing production deploy
+        run: |
+          STATE="$(gh pr view "$NUMBER" --json state --jq .state)"
+          if [ "$STATE" != MERGED ]; then
+            test "$(gh api "repos/$GH_REPO/git/ref/heads/production/cloudflare" --jq .object.sha)" = "$BASE_SHA"
+            gh pr merge "$NUMBER" --merge --match-head-commit "$HEAD_SHA"
+            test "$(gh pr view "$NUMBER" --json state --jq .state)" = MERGED
+          fi
+          gh workflow run cloudflare-pages.yml --ref main

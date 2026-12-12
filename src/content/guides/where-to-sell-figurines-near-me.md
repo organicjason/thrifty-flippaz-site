@@ -5,6 +5,7 @@ category: "Selling"
 snippet: "Sell figurines by maker: named porcelain makers and collectible lines sell best online to collectors searching for that exact piece, while unmarked or souvenir figurines usually sell locally or in a mixed lot. Turn each one over first. The mark on the base, the model number and perfect condition decide the price, and a chip or repair cuts it sharply."
 jumpPills: false
 order: 107
+shop: ["figurines"]
 ---
 ## How do I find out who made my figurine?
 
@@ -37,10 +38,10 @@ What doesn't sell well: large shelves of small common figurines, chipped pieces,
 * **Antique and collectible shops** for good pieces, at a price that leaves them room to resell.
 * **Estate sales and local listings** for large, common or unmarked collections. Figurines are fragile to ship, so local buyers are often the right market for the bulk of a shelf.
 * **Online to collectors** for marked, undamaged pieces from makers with an active following. Collectors search by maker and model number.
-* **Thrifty Flippaz** buys collectibles or takes them on consignment and sells them online to national buyers. Consignment is 35% of the gross sale, eBay fees come out of proceeds, 90-day selling window, monthly itemised statement, no sale no cost. Free pickup across Santa Cruz County can be arranged.
+* **Thrifty Flippaz** takes collectibles on consignment and sells them online to buyers all over the country. They keep 35% when something sells. If it doesn't sell, you owe nothing. Free pickup across Santa Cruz County can be arranged.
 
 ## What should I send for a quick answer?
 
-For each figurine worth asking about: one photo of the front, one of the base mark, and close-ups of any damage. For a large shelf, one photo of the whole group first, so the likely good pieces can be picked out. Text them to 707-560-3071 to find out whether Thrifty Flippaz will buy or consign it.
+For each figurine worth asking about: one photo of the front, one of the base mark, and close-ups of any damage. For a large shelf, one photo of the whole group first, so the likely good pieces can be picked out. Text them to 707-560-3071 to find out whether Thrifty Flippaz will take it on consignment.
 
 Related: [Is my old china worth anything?](/guides/is-my-old-china-worth-anything/) · [How to tell if an antique is valuable](/guides/how-to-tell-if-an-antique-is-valuable/) · [Where to sell collectibles near me for cash](/guides/where-to-sell-collectibles-near-me-for-cash/)

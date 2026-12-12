@@ -1,0 +1,9 @@
+/ops/*
+  Access-Control-Allow-Origin: *
+  X-Robots-Tag: noindex, nofollow
+
+/ops/local-feed.json
+  Cache-Control: no-cache
+
+/assets/*
+  Access-Control-Allow-Origin: *

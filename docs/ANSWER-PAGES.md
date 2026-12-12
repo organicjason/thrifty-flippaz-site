@@ -43,9 +43,51 @@ Escape any double quote inside title/snippet as “ ” or use single curly quot
 - Local businesses: name one ONLY if you opened its own website or an official listing that states it buys/consigns that item, and give only what that page says. If you can't verify, describe the type of buyer instead ("coin dealers", "estate sale companies").
 - Facts must be ones you're sure of or verified. Uncertain → leave it out.
 - Tax/legal pages: cite IRS/official pages you opened, keep it general, add one line "This isn't tax advice; check with a tax professional."
-- Thrifty Flippaz facts you MAY use (all true): buys antiques, collectibles, vintage clothes and designer fashion (text a photo to 707-560-3071 to find out if they'll buy it); consignment: 35% commission of gross sale, eBay fees come out of proceeds, 90-day selling window, monthly itemised statement, no sale no cost; free local pickup across Santa Cruz County by arrangement; sells online to national buyers. Do NOT say they pay cash on the spot.
+- Thrifty Flippaz facts you MAY use (all true): buys antiques, collectibles, vintage clothes and designer fashion (text a photo to 707-560-3071 to find out if they'll buy it); consignment, said exactly this plainly (Jay, Dec 8): "Thrifty Flippaz sells it for you and keeps 35% when it sells. If it doesn't sell, you owe nothing." Leave the fine print (eBay fee, monthly statement, 90 days) to the Sell page (/sell#consignment); never write gross, proceeds, itemised, commission %, split, comps, sell-through, lotted, or payout math. Sometimes Jay buys outright; never promise a purchase. Free local pickup across Santa Cruz County by arrangement; sells online to buyers all over the country.
 - Web research: you can only open a URL after it appears in a WebSearch result. So: WebSearch first, then fetch a result URL. If a fetch is refused, use another result.
 - Near-duplicate questions (same answer, different words): write ONE page covering both and say so in your report. Google penalizes mass-produced near-duplicate pages ("scaled content abuse"), so every page must answer something the others don't.
 
 ## Your report back (short)
 List: file written | question number(s) covered | any facts you couldn't verify and left out | merged duplicates.
+
+
+## Guides are data, the template is the layout (Jay 2026-12-07) — this replaces writing guide Markdown
+
+**Why:** every writer (AI or person) free-writing Markdown drifted: different headings, sections skipped, endings that wander. Now:
+
+1. **The writer fills one JSON file:** `src/content/guide-data/<slug>.json`, fields only (answer, intro, checks with "what you see / what it means" rows, optional photo pair, callout, results with "shows / do", photos to take, 2–4 FAQs, sources, related slugs). Never a heading, table, list, box or HTML. Model: `how-to-identify-vintage-denim-beyond-levis-lee-wrangler-and-other-brands.json`.
+2. **The template renders it:** `src/lib/guideTemplate.ts` owns every heading, table, the verdict ("What your <item> is, and what to do" → Result 1…N), photos list, FAQ, Sources, Related. `src/lib/guides.ts` merges JSON and Markdown guides so URLs, feeds and links don't change.
+3. **The build refuses a bad guide:** the schema is strict (unknown or missing fields, 3–7 checks, 3–6 results, 2–4 FAQs, answer 150–320 chars, seoTitle ≤60, seoDescription ≤155). Site check fails, so it can't merge.
+4. **The linter refuses bad wording:** `scripts/guide_lint.mjs` (in Site check) fails on layout inside fields, filler/vague phrases ("it is believed", "might be", "perhaps", "reportedly", "not confirmed"…), missing related guides, missing photos, non-https sources, and a guide existing as both .md and .json. Soft words ("usually", "probably") only warn: keep them where the source itself hedges; never overstate certainty to dodge the warning.
+5. **Converting a guide:** write the JSON from the existing guide's facts and sources (no new facts unless opened that night), delete the .md in the same PR.
+6. **Search Console near-misses:** for a JSON guide at average position 8–20, take the real queries Google shows it for and answer the ones the page doesn't (as FAQs, within the 4-FAQ limit, replacing the weakest). Change nothing else in the file.
+
+Selling and situation guides (no "checks") get their own schema next; until then they stay Markdown under the rules below.
+
+## Guide depth standard (Jay 2026-12-05: "my guides should be this helpful")
+
+Model: https://luxedetect.com/blog/authenticate-oakley-sunglasses-guide. Ours: `/guides/how-to-identify-vintage-levis-the-tag-guide/` (rebuilt 2026-12-05). An identification guide has:
+
+1. **Checks ranked by how much each tells you**, in one table: rank · check · older/real · later/fake · what it proves alone.
+2. **One section per main check** with its own "older vs later" (or "real vs fake") table, and photos from the guide-photo pipeline (`picks.json`; "wrong" picks show what misleads).
+3. **Callouts**: a blockquote starting `**Worth knowing:**` (gold box) or `**Red flag:**` (rust box). Use for the one trap per check.
+4. **What doesn't prove it on its own** (packaging, tags, "Made in USA", wear).
+5. **A numbered checklist with a decision rule** ("three or more older answers that agree, and no modern tag…").
+6. **When to get a second opinion**, with the exact photos to take.
+7. **FAQ** under `## Questions … next` (renders as accordions), **Sources** with the URLs actually opened, Related links.
+8. No filler: no in-body contact blocks (the template adds the offer), no "awaiting filing", no empty Vault blocks, no unverified facts.
+
+**Page layout copied from the model guide (Jay 2026-12-07: "emulate the best guides… copy them then design the same way").** The template now renders, automatically: a byline block, "In this guide" contents, a "Checked every point and still not sure?" box right before the verdict/checklist section, the FAQ as accordions, then Sources, then Related cards (built from the `Related:` line), then the offer. What the writer adds:
+- **Photo pairs** in every check that has them, side by side like the model's genuine/counterfeit pairs: `<div class="tf-pair">` with two `tf-idfig` figures (no blank line between), each caption starting `<span class="tf-pair__tag">Older</span><br>` / `<span class="tf-pair__tag tf-pair__tag--later">Later</span><br>` (or Real / Fake). Example: the red-tab pair in the Levi's tag guide.
+- **Short prose before each table** (what to look at and why), then the table.
+
+**Clarity rules (Jay 2026-12-07: "in the end they still are confusing… it jumps to some situation and it's unclear what we are suggesting"). These override anything above when they conflict:**
+
+- **One path, reader holding the item.** Numbered checks in the order you'd do them ("Check 1: …"), each a "What you see → What it means" table. No source-name chatter in the body ("Heddels notes…"): facts in the tables, sources in the list.
+- **Settle contradictions in the row.** An exception goes in the same row ("not on a Wrangler: skip this row"), never as a later callout that undoes the table.
+- **The guide ends with a verdict:** "What you have, and what to do", written as stacked results (`### Result 1: <what you have>`, then **Your item shows:** and **What to do:**), not a 3-column table, which is unreadable on a phone. Every reader lands on one row with one clear action (sell as vintage and how to price it / don't touch it, photograph, get it checked / sell as reproduction / get a second opinion). The intro links to it.
+- **Then only:** the photos to take, 2–3 FAQs that are direct follow-ups to this exact item, Sources, Related. No tangent FAQs (boxes of mixed items, other item types), no separate "what not to do" section (fold it into the verdict's actions or one FAQ).
+- **Short beats complete:** cut any fact that doesn't change a reader's verdict. Model: the vintage denim guide (rebuilt 2026-12-07).
+
+The template adds the "In this guide" contents (4+ sections), the read time, the section labels and phone-scrolling tables.
+**Nightly:** rebuild 2 guides a night to this standard, the ones with the most Search Console impressions first (Windsor.ai `searchconsole`, page field), facts only from the guide's existing sources or ones opened that night.

@@ -5,6 +5,7 @@ category: "Selling"
 snippet: "Sort the collection into singles and lots before you sell anything. Pieces that clear about $20 after fees — boxed or carded figures, complete sets, redline-era Hot Wheels, G1 Transformers, tin toys with maker's marks — get sold one by one on eBay, where collectors search for the exact piece. The commons get bundled into lots by line and era. Original Star Wars figures sell for $15–$80 loose and $100–$600+ still carded; redline Hot Wheels (1968–77) for $20–$250+ by model and colour. One lot price for everything is the most expensive shortcut in this category."
 image: "/assets/vintage-tin-toy-shelves.jpg"
 order: 8
+shop: ["kenner", "fisher price", "ninja turtles", "rainbow brite"]
 ---
 A toy collection is the most uneven pile there is: most of it is common, and a small share — boxed, complete, or the right line from the right years — carries most of the money. Sold as one lot to the first buyer, you get paid for the common 80% and give away the valuable 20%. This guide shows the sort that separates them.
 
@@ -19,8 +20,8 @@ Full answer, step by step
 1. **Group by line and era first.** Star Wars with Star Wars, Hot Wheels by decade, LEGO by set. Value lives inside lines — a buyer pays for the specific figure, car, or set, not for “vintage toys” in general.
 1. **Pull the boxed, carded, and complete pieces.** Packaging and accessories are the strongest single value signal. A loose figure with its original weapon and card is a different item from the same figure alone.
 1. **Check each candidate against sold listings.** Same piece, same completeness, same condition. That check — not age, not nostalgia — decides single vs lot.
-1. **Singles go on eBay; commons get lotted by line.** A lot of 30 common Hot Wheels sells to a different buyer than a single redline — both sell, at honest prices, when they're separated.
-1. **Keep the family's pieces out of the sale pile entirely.** Anything with personal meaning gets set aside before pricing starts. Deciding under no time pressure is the whole point — see [the inherited-collection guide](/guides/how-to-sell-an-inherited-collection-in-santa-cruz-county) on the emotional cost of sorting.
+1. **Singles go on eBay; commons get sold together in bundles by line.** A lot of 30 common Hot Wheels sells to a different buyer than a single redline — both sell, at honest prices, when they're separated.
+1. **Keep the family's pieces out of the sale pile entirely.** Anything with personal meaning gets set aside before pricing starts. Deciding under no time pressure is the whole point — see [our guide to selling an inherited collection](/guides/how-to-sell-an-inherited-collection-in-santa-cruz-county) on the emotional cost of sorting.
 
 None of this requires the family to know toys. It requires time and sold data — which is exactly the part that can be handed off.
 
@@ -38,8 +39,9 @@ Typical **sold** ranges on eBay. Guidance, not a quote — model, colour, comple
 | **LEGO sets (retired)** | $30–$300 | Verified completeness, instructions, box, minifigures. Sold by set number, never by the tub. |
 | **Tin & wind-up toys** | $40–$400 | Maker's mark, working mechanism, original paint. Reproductions exist — marks decide. |
 | **Common modern toys (1990s–today, loose)** | Lot pricing | Sold by line/era lots; a few licensed lines (early Pokémon, some Beanie-era pieces) break out as singles. |
+| **Pogs and slammers (1990s)** | Lot pricing | Ordinary caps sell by the lot for a few dollars; named slammers and sealed packs are the exceptions. See [Are pogs worth anything?](/guides/are-pogs-worth-anything/) |
 
-The comparison that matters: a dealer buying the whole collection in one visit prices the valuable fifth at his resale margin and the commons at nearly nothing. Separated and sold from sold comps, the same collection's eBay pile follows the [the inherited-collection guide](/guides/how-to-sell-an-inherited-collection-in-santa-cruz-county) split, at a competitive consignment percentage on consignment, with the commons still sold as lots rather than given away inside someone else's deal.
+The comparison that matters: a dealer buying the whole collection in one visit prices the valuable fifth at his resale margin and the commons at nearly nothing. Separated and priced from recent sold prices, the valuable pieces sell one by one and the commons still sell as bundles, instead of being given away inside someone else's deal. Thrifty Flippaz sells it for you and keeps 35% when it sells. If it doesn't sell, you owe nothing.
 
 The local angle
 
@@ -56,7 +58,7 @@ What not to do
 * × **Selling the whole collection to the first lot offer.** A single buyer prices in their margin on every piece. The valuable fifth subsidises their purchase of the commons — you get one cheque and no statement.
 * × **Cleaning, repainting, or “fixing” old toys.** Original paint and honest wear are what collectors pay for. A repainted tin toy or a re-glued figure can lose most of its value in an afternoon.
 * × **Throwing away boxes, cards, and loose accessories.** The empty box, the backing card, the tiny plastic weapon in the carpet — each one completes a piece, and completeness is where the money is. Bag small parts with their figure.
-* × **Splitting sets and lines across different buyers.** A LEGO set missing its minifigures, or a figure line sold piecemeal to whoever asked first, totals less than the same pieces routed properly. Sort first, sell second.
+* × **Splitting sets and lines across different buyers.** A LEGO set missing its minifigures, or a figure line sold piecemeal to whoever asked first, totals less than the same pieces sent to the right buyers. Sort first, sell second.
 
 The offer, plainly
 
@@ -78,7 +80,7 @@ One wide photo of the collection — plus close-ups of anything boxed or carded 
 
 ## Hand over the whole sort
 
-Consignment covers identification, the singles-vs-lots sort, sold-comp pricing, photography, listing, selling, and shipping — you keep a competitive consignment percentage of the sale, one-page agreement before pickup, monthly itemised statement. Family keepsakes are set aside first and never listed.
+Consignment covers identification, the singles-vs-lots sort, pricing from recent sold prices, photography, listing, selling, and shipping. Thrifty Flippaz sells it for you and keeps 35% when it sells. If it doesn't sell, you owe nothing. Family keepsakes are set aside first and never listed.
 
 [Message on Facebook](https://m.me/thewaytogetaholdofme)
 

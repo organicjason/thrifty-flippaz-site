@@ -5,6 +5,8 @@ category: "Selling"
 snippet: "Consignment and buy-sell-trade shops take clean, current, in-season, name-brand clothes with no stains, holes or pilling, plus designer pieces. They pass on fast fashion, worn basics and anything out of season. In Santa Cruz, Crossroads Trading looks for name-brand and designer clothing. Vintage is its own market: shops take some, but the best pieces sell to collectors."
 jumpPills: false
 order: 39
+seoTitle: "What Clothes Do Consignment Shops Take and Turn Down?"
+seoDescription: "Consignment shops take clean, current, in-season name-brand and designer clothes. They pass on fast fashion, worn basics, stains and off-season pieces."
 ---
 > **The short answer:** Consignment and buy-sell-trade shops take clean, current, in-season, name-brand clothes with no stains, holes or pilling, plus designer pieces. They pass on fast fashion, worn basics and anything out of season. In Santa Cruz, Crossroads Trading looks for name-brand and designer clothing. Vintage is its own market: shops take some, but the best pieces sell to collectors.
 
@@ -32,4 +34,4 @@ order: 39
 * **Crossroads Trading**, 811 Pacific Ave, Santa Cruz. Buys gently used clothing for cash or trade. Open 11 AM–7 PM every day, with a drop-off selling option ([store page](https://crossroadstrading.com/location/santa-cruz-pacific-ave/)). They look for name-brand and designer clothing.
 * **Freestyle Clothing Exchange**, 100-B Pacific Ave, Santa Cruz. Women-owned buy-sell-trade shop that takes clothes "for cash or trade", including vintage ([downtown listing](https://downtownsantacruz.com/go/freestyle-clothing-exchange)).
 
-Related: [Where to sell clothes in Santa Cruz](/guides/where-to-sell-clothes-in-santa-cruz/)
+Related: [Where to sell clothes in Santa Cruz](/guides/where-to-sell-clothes-in-santa-cruz/) · [How to sell a vintage fur coat in California](/guides/how-to-sell-a-vintage-fur-coat-in-california/) · [Best consignment stores in Santa Cruz](/guides/best-consignment-stores-in-santa-cruz/) · [Where to sell vintage designer clothes and old designer clothes](/guides/where-to-sell-vintage-and-old-designer-clothes/)

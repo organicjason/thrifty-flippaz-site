@@ -53,6 +53,6 @@ An old frame can have value of its own, so keep it with the painting.
 * Any damage.
 * Measurements of the image and the frame.
 
-Thrifty Flippaz buys antiques and sells to national buyers online. For a painting by a recognised artist, the better route may be an auction house. Text the photos to 707-560-3071. Larger framed pieces can be picked up free across Santa Cruz County by arrangement.
+Thrifty Flippaz takes antiques on consignment and sells online to buyers all over the country. For a painting by a recognised artist, the better route may be an auction house. Text the photos to 707-560-3071. Larger framed pieces can be picked up free across Santa Cruz County by arrangement.
 
 Related: [How to tell if an antique is valuable](/guides/how-to-tell-if-an-antique-is-valuable/) · [Where to sell antiques and collectibles in Santa Cruz](/guides/where-to-sell-antiques-and-collectibles-in-santa-cruz/) · [Is my item worth anything? Send a photo and find out](/guides/is-my-item-worth-anything-send-a-photo-and-find-out/)

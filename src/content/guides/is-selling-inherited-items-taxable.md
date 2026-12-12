@@ -5,6 +5,8 @@ category: "Selling"
 snippet: "Selling inherited items is taxable only on the gain: what you sell for above your basis. Per the IRS, the basis of inherited property is generally its fair market value on the date the person died (or an alternate valuation date if the estate chose one). Sell for more and the difference is a taxable gain; a loss on personal-use items isn't deductible."
 jumpPills: false
 order: 113
+seoTitle: "Is Selling Inherited Items Taxable? Only the Gain Over Basis"
+seoDescription: "Only the gain is taxed: the sale price above your basis, generally fair market value on the date of death. Losses on personal items aren't deductible."
 ---
 This isn't tax advice; check with a tax professional.
 
@@ -43,7 +45,7 @@ The whole calculation depends on proving value at the date of death. Start this 
 4. **Ask the executor** whether an estate tax return was filed and whether you received a Schedule A (Form 8971). Per IRS Publication 551, certain beneficiaries are required to use the value reported there as their starting basis.
 5. **Keep every sale record**: what sold, when, for how much, and any fees or commissions.
 
-If you consign items, a monthly itemised statement makes the last step easier. Thrifty Flippaz provides one on consignment sales, listing each item that sold.
+If you consign items, a monthly statement makes the last step easier. Thrifty Flippaz sends one on consignment sales, showing what sold and for how much.
 
 Related: [How to sell an inherited collection in Santa Cruz County](/guides/how-to-sell-an-inherited-collection-in-santa-cruz-county/) · [What to do with inherited stuff, and how to sell inherited items](/guides/what-to-do-with-inherited-stuff-and-how-to-sell-it/) · [I inherited a house full of stuff: what do I do first?](/guides/i-inherited-a-house-full-of-stuff-what-do-i-do-first/)
 

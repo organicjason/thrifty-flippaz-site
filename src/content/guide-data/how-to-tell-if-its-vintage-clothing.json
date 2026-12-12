@@ -1,0 +1,205 @@
+{
+  "type": "identification",
+  "slug": "how-to-tell-if-its-vintage-clothing",
+  "title": "How to tell if it’s vintage clothing",
+  "category": "Identification",
+  "order": 40,
+  "seoTitle": "How to Tell if Clothing Is Vintage: Tags, Stitching, Zips",
+  "seoDescription": "Clothing is vintage at 20 years old. Five checks to date it: care label, brand and union labels, size label, stitching, zipper. Then what to do with it.",
+  "shop": [
+    "single stitch",
+    "made in usa"
+  ],
+  "answer": "Clothing counts as vintage at 20 years old, Etsy's rule. To date it, read the labels: no care label points to before 1971, a union label or Made in USA on a brand that later moved overseas points older, and care symbols alone mean after 1998. Single-stitch tee hems and metal zips support an older date.",
+  "intro": "These checks work on any garment. For brand-specific marks, use [the Levi's tag guide](/guides/how-to-identify-vintage-levis-the-tag-guide/), [the band T-shirt guide](/guides/how-to-identify-vintage-band-t-shirts/), [vintage Nike](/guides/how-to-identify-vintage-nike/) or [vintage Polo Ralph Lauren](/guides/how-to-identify-vintage-polo-ralph-lauren/).",
+  "itemWord": "garment",
+  "checks": [
+    {
+      "title": "Find the care label",
+      "lead": "Turn the garment inside out and look along the side seam and at the neck. Whether it has care instructions, and in what form, brackets the date fastest.",
+      "rows": [
+        {
+          "see": "No care label at all",
+          "means": "Before 1971, when the FTC's care-labeling rule began. A label can be cut out, so this counts only when the rest of the garment agrees."
+        },
+        {
+          "see": "Care instructions in words only",
+          "means": "1971 or later."
+        },
+        {
+          "see": "Care symbols with words",
+          "means": "1996 or later."
+        },
+        {
+          "see": "Care symbols only, no words",
+          "means": "After 1998."
+        },
+        {
+          "see": "A copyright year or season code (for example SP78) on a tag",
+          "means": "The year it dates from. Check it is at least 20 years ago."
+        }
+      ]
+    },
+    {
+      "title": "Read the brand and union labels",
+      "lead": "Next, the brand label and anything sewn near it. Each of these narrows the date; several that agree make the case.",
+      "rows": [
+        {
+          "see": "A union label (ILGWU, or \"Union Made\" / Amalgamated)",
+          "means": "Older: ILGWU labels run from about 1920 to the 1980s, \"Union Made\" and Amalgamated labels from 1934 to 1976."
+        },
+        {
+          "see": "\"Made in USA\" on a brand that now makes overseas",
+          "means": "Points to before about 1990: U.S. clothing production fell after the mid-1970s and was nearly gone by 1990."
+        },
+        {
+          "see": "A U.S. address with no zip code",
+          "means": "Before 1963, when zip codes began."
+        },
+        {
+          "see": "An RN number with five digits",
+          "means": "The company got its number in the 1960s or 1970s. Six or more digits: 1980s or later. It dates the company's registration, not the garment."
+        },
+        {
+          "see": "A label with stitched edges, or a printed or heat-sealed label",
+          "means": "Stitched edges point to the 1960s and 1970s; printed and heat-sealed labels are later."
+        },
+        {
+          "see": "Fibre names on the content tag",
+          "means": "Qiana dates to 1968 through the mid-1970s. A Woolmark logo means 1964 or later."
+        }
+      ]
+    },
+    {
+      "title": "Read the size, then measure",
+      "lead": "Older sizing differs from today's. The size label helps date the garment, and a tape measure tells a buyer whether it fits.",
+      "rows": [
+        {
+          "see": "An odd-numbered size on adult women's clothing",
+          "means": "Before the 1980s, when junior sizing arrived."
+        },
+        {
+          "see": "Half sizes (for example 14½)",
+          "means": "About 1940 through the 1970s."
+        },
+        {
+          "see": "Size given as a chest or waist measurement instead of S/M/L",
+          "means": "Points older."
+        },
+        {
+          "see": "A tag size that seems too big for the garment",
+          "means": "Normal for vintage: older sizes run small (a 1960s size 12 can fit like a modern 6). Measure it flat and list the measurements."
+        }
+      ]
+    },
+    {
+      "title": "Look at the stitching and seams",
+      "lead": "On a T-shirt, look at the sleeve and bottom hems. On anything else, look at the raw edges inside the seams.",
+      "rows": [
+        {
+          "see": "One line of stitching on a tee's sleeve and bottom hems (single stitch)",
+          "means": "Points older. Double stitching took over in the 1990s, but single stitch still turns up in the late 1990s and on modern reproductions, so it never dates a shirt alone."
+        },
+        {
+          "see": "Two lines of stitching (double stitch)",
+          "means": "Most later tees. It doesn't rule out vintage: double stitching was used as early as 1973."
+        },
+        {
+          "see": "Zigzag-cut (pinked) seam edges instead of overlocked thread",
+          "means": "Older: pinking was used before modern serging machines."
+        }
+      ]
+    },
+    {
+      "title": "Look at the zipper",
+      "lead": "Check the teeth and the name on the pull, and whether the stitching around the zip matches the rest of the garment.",
+      "rows": [
+        {
+          "see": "Metal teeth, a maker like Talon, Scovill or Conmar on the pull",
+          "means": "Points older: garments from before the 1960s typically have metal zippers."
+        },
+        {
+          "see": "Plastic or nylon teeth",
+          "means": "More common from the 1970s and 1980s on."
+        }
+      ],
+      "callout": {
+        "kind": "flag",
+        "text": "Zippers break and get replaced. If the stitching around the zip doesn't match the rest of the garment, ignore the zipper."
+      }
+    }
+  ],
+  "results": [
+    {
+      "title": "Older vintage, before the 1970s",
+      "shows": "no care label, plus older signs that agree: a union label, no zip code in the address, half sizes, pinked seams or a metal maker-named zip.",
+      "do": "don't wash, alter or cut out any label: those are the evidence. Take the photos below and get it checked before you price it."
+    },
+    {
+      "title": "1970s to 1990s vintage",
+      "shows": "care instructions in words, Made in USA, maybe a union label or single-stitch hems.",
+      "do": "sell it as vintage. Price it from **sold** listings for the same brand and era, and list the flat measurements, not just the tag size."
+    },
+    {
+      "title": "Not vintage yet",
+      "shows": "care symbols with no words, a dated tag less than 20 years ago, and nothing older.",
+      "do": "sell it as used clothing, priced from sold listings for the same brand and item."
+    },
+    {
+      "title": "A reproduction or retro style",
+      "shows": "an old-looking design or single stitching together with a modern care label or a recent dated tag.",
+      "do": "sell it as retro or a reproduction, never as vintage."
+    },
+    {
+      "title": "Can't tell yet",
+      "shows": "signs that point different ways, or labels that are missing or unreadable.",
+      "do": "take the photos below and get a second opinion."
+    }
+  ],
+  "photosToTake": [
+    "The brand label at the neck or waist, straight on and in focus.",
+    "Every other label inside, front and back: care, content, union, RN.",
+    "The size tag.",
+    "On a tee, the sleeve and bottom hems close up.",
+    "The zipper pull, front and back.",
+    "The garment measured flat: chest or waist, and length."
+  ],
+  "faqs": [
+    {
+      "q": "How old does clothing have to be to be vintage?",
+      "a": "About 20 years. It is the rule Etsy uses for its vintage category. Antique usually means 100 years or more, and retro means a newer piece made to look older."
+    },
+    {
+      "q": "Does \"Made in USA\" mean my clothing is vintage?",
+      "a": "On a brand that now makes overseas, it points to before about 1990, but it doesn't settle the date alone. Read it together with the care label and the other labels."
+    },
+    {
+      "q": "My T-shirt is single stitch. Is it vintage?",
+      "a": "Not on that alone. Single stitch points older, but it still appears on some late-1990s tees and on modern reproductions. The tag, the care label and the print decide it; see [the band T-shirt guide](/guides/how-to-identify-vintage-band-t-shirts/)."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Etsy Help: What can I sell on Etsy?",
+      "url": "https://help.etsy.com/hc/articles/360024112614"
+    },
+    {
+      "title": "Sustainable Jungle: How to date vintage clothing by its tags",
+      "url": "https://www.sustainablejungle.com/vintage-tags/"
+    },
+    {
+      "title": "ShopGoodwill blog: How to identify vintage clothes",
+      "url": "https://blog.shopgoodwill.com/home/how-to-identify-vintage-clothes/"
+    },
+    {
+      "title": "Defunkd: Single-stitch, let's tie up some loose ends",
+      "url": "https://www.defunkd.com/single-stitch/amp/"
+    }
+  ],
+  "related": [
+    "how-to-identify-vintage-levis-the-tag-guide",
+    "how-to-identify-vintage-band-t-shirts",
+    "how-to-identify-vintage-polo-ralph-lauren",
+    "who-buys-vintage-clothing-near-me"
+  ]
+}

@@ -1,0 +1,181 @@
+{
+  "type": "identification",
+  "slug": "how-to-tell-if-an-antique-is-valuable",
+  "title": "How to tell if an antique is valuable",
+  "category": "Identification",
+  "order": 46,
+  "seoTitle": "How to Tell if an Antique Is Valuable: 5 Checks",
+  "seoDescription": "Find the mark, check the material, condition and history, then compare sold results for the same piece. What your antique is and what to do with it.",
+  "answer": "Age alone doesn't make an antique valuable. Value comes from the maker, the material, condition and originality, provenance, and what today's buyers want. The only reliable check is what the same piece, by the same maker, in similar condition actually sold for recently. Asking prices aren't sales.",
+  "intro": "This guide works for any antique. For a closer look at one kind, use the guides for [antique furniture](/guides/how-to-tell-if-antique-furniture-is-valuable/), [vintage jewelry](/guides/how-to-tell-if-vintage-jewelry-is-valuable/), [silver](/guides/how-to-tell-if-antique-is-silver/), [glass](/guides/how-to-tell-if-antique-glass-is-valuable/) or [china](/guides/is-my-old-china-worth-anything/).",
+  "itemWord": "piece",
+  "checks": [
+    {
+      "title": "Find the maker's mark or signature",
+      "lead": "Turn the piece over: a maker's mark is often on the bottom. A known maker's mark or signature is the biggest single factor in value, so photograph it close up before anything else.",
+      "rows": [
+        {
+          "see": "A maker's mark, label or brand",
+          "means": "Look up the maker. This is what you'll search sold results by in check 5."
+        },
+        {
+          "see": "A signature on furniture or art",
+          "means": "More likely to be valuable. Look up the artist or maker to see whether they have a market."
+        },
+        {
+          "see": "No mark at all",
+          "means": "Value has to come from the material, the construction and the condition. Go on to check 2."
+        }
+      ]
+    },
+    {
+      "title": "Check what it's made of",
+      "lead": "Material and construction show quality, and some marks tell you the material directly.",
+      "rows": [
+        {
+          "see": "A \"Sterling\" mark on an American piece",
+          "means": "Solid silver, worth more than plate because of its precious metal content. Other countries mark silver differently: see [the silver guide](/guides/how-to-tell-if-antique-is-silver/)."
+        },
+        {
+          "see": "EP, EPNC, \"plate\" or \"plated\", or unmarked American silver made after 1906",
+          "means": "Silver-plated, with decorative value only."
+        },
+        {
+          "see": "A magnet sticks",
+          "means": "It's not silver, gold or platinum. A starting point, not proof."
+        },
+        {
+          "see": "Solid hardwood, dovetails, peg construction, burl or feathered wood decoration",
+          "means": "Signs of quality furniture that tends to hold its value."
+        },
+        {
+          "see": "A numbered limited-edition print, silkscreen, lithograph or etching",
+          "means": "More likely to hold value than an open-edition print or a mass-produced reproduction."
+        }
+      ]
+    },
+    {
+      "title": "Check condition and originality",
+      "lead": "Look at the finish, parts and hardware, and whether every piece of a set is there. If it's mechanical, see whether it still works.",
+      "rows": [
+        {
+          "see": "Original finish, parts and hardware, set complete",
+          "means": "Keeps the value. An aged surface (patina) is a sign of value."
+        },
+        {
+          "see": "Refinishing, repairs or replaced parts",
+          "means": "Cut the value. Restored pieces are typically worth less than original ones; how much less depends on the quality of the work."
+        },
+        {
+          "see": "Chips, rust, damage, or a musty or mouldy smell",
+          "means": "Lower the value."
+        },
+        {
+          "see": "A mechanical piece that doesn't work",
+          "means": "Worth less than one that works. Say so when you sell it."
+        }
+      ],
+      "callout": {
+        "kind": "flag",
+        "text": "Don't clean, polish, refinish or repair before you know what it is. Removing the patina or finish can lower the value."
+      }
+    },
+    {
+      "title": "Gather its history",
+      "lead": "Provenance is the piece's documented history: who owned it and where it came from.",
+      "rows": [
+        {
+          "see": "Receipts, family records, or papers showing famous ownership",
+          "means": "Adds value. Keep them with the piece and photograph them."
+        },
+        {
+          "see": "A family story with no papers",
+          "means": "Write it down and pass it on, but price the piece on checks 1 to 3."
+        }
+      ]
+    },
+    {
+      "title": "Compare sold results",
+      "lead": "Rarity and demand decide the price: how many were made, how many survive in good shape, and whether today's buyers want it. Sold results show all of that at once.",
+      "rows": [
+        {
+          "see": "Sold results for the same maker and piece in similar condition",
+          "means": "Your value. On eBay, tick \"Sold items\" and use the prices those show."
+        },
+        {
+          "see": "Only asking prices",
+          "means": "Not sales: sellers often list far too high. Never price from the highest asking price."
+        },
+        {
+          "see": "A kind of piece people no longer use, such as hand-painted china that can't go in a dishwasher",
+          "means": "Sells slowly now, even when it once was prized."
+        },
+        {
+          "see": "Mid-century modern, 1940s–60s Hollywood Regency or 1970s Brutalist pieces",
+          "means": "Styles that hold their value well."
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "title": "A marked piece with a market",
+      "shows": "a known maker's mark or signature, original condition, and strong sold results for the same piece.",
+      "do": "don't clean, polish or repair it. Price it from **sold** results for the same maker and piece in similar condition, or take the photos below and get it checked first."
+    },
+    {
+      "title": "Good quality, little demand",
+      "shows": "solid materials and construction, but a kind of piece that sells slowly now.",
+      "do": "price it from sold results, not from what it once cost, and sell it as it is."
+    },
+    {
+      "title": "Plated, a reproduction or an open edition",
+      "shows": "EP or plated marks, or a mass-produced print or reproduction.",
+      "do": "sell it as decorative, priced from sold results for the same kind of piece. Don't price it as solid silver or a rare original."
+    },
+    {
+      "title": "Restored or damaged",
+      "shows": "refinishing, repairs, replaced parts, chips or a part that doesn't work.",
+      "do": "disclose every repair and fault, and price only against sold pieces in similar condition."
+    },
+    {
+      "title": "Can't tell yet",
+      "shows": "no mark, or signs that point different ways.",
+      "do": "use the category guide for that kind of piece, or take the photos below and get a second opinion."
+    }
+  ],
+  "photosToTake": [
+    "The whole piece, front and back.",
+    "The mark, label or signature, close up and in focus.",
+    "The bottom or underside.",
+    "Joints, hardware and construction details.",
+    "Every chip, crack, repair or replaced part.",
+    "Any papers, receipts or records that came with it."
+  ],
+  "faqs": [
+    {
+      "q": "Does being old make it valuable?",
+      "a": "No. Age alone doesn't make an antique valuable, and many once-prized pieces sell slowly now. The maker, the material, the condition and today's demand set the price."
+    },
+    {
+      "q": "Should I clean or polish it before I sell?",
+      "a": "No. Don't clean, polish, refinish or repair it before you know what it is. An aged surface is a sign of value, and restoring it can lower the price."
+    }
+  ],
+  "sources": [
+    {
+      "title": "House Digest: How to tell if your antiques are worth anything",
+      "url": "https://www.housedigest.com/1097769/how-to-tell-if-your-antiques-are-worth-anything"
+    },
+    {
+      "title": "Apartment Therapy: Clues thrifted decor is valuable, according to appraisers",
+      "url": "https://www.apartmenttherapy.com/how-to-tell-antique-decor-is-valuable-appraisers-37518977"
+    }
+  ],
+  "related": [
+    "how-to-tell-if-something-is-antique",
+    "how-to-tell-if-antique-furniture-is-valuable",
+    "where-to-sell-antiques-and-collectibles-in-santa-cruz",
+    "what-antiques-sell-fast"
+  ]
+}

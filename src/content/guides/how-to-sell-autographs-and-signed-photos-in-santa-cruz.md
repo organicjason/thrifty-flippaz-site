@@ -4,6 +4,7 @@ slug: "how-to-sell-autographs-and-signed-photos-in-santa-cruz"
 category: "Selling"
 snippet: "A signed photo sells on who signed it, what they wrote, the size and image, and the paperwork that travels with it. Compare it only with sales of the same signer and a similar inscription: three Eli Wallach Tuco photos sold at RR Auction for $135 (8 × 10, 2012), $148 (11 × 14, 2009) and $294 (signed with Clint Eastwood, 2011), each including the buyer's premium. A second signer changes the market."
 order: 116
+shop: ["signed photo", "signed 8x10", "autograph"]
 ---
 Signed photos and autographs are priced one signer at a time. Two photos from the same film can be far apart in value because of who else signed, what was written and what paperwork came with them. This guide uses one well-recorded example, Eli Wallach signing as Tuco from *The Good, the Bad and the Ugly*, to show how a signed photo gets compared, then what to photograph for your own.
 
@@ -49,6 +50,6 @@ Keep a piece signed by several people intact. For a box of separate photos, rese
 
 ## Send us a photo
 
-Send the front, the back, the size and a close-up of the writing. If you have several pieces, add one photo of the whole group and say whether you want to sell them together. Text them to 707-560-3071 to find out whether it's something Thrifty Flippaz will buy or consign.
+Send the front, the back, the size and a close-up of the writing. If you have several pieces, add one photo of the whole group and say whether you want to sell them together. Text them to 707-560-3071 to find out whether it's something Thrifty Flippaz will take on consignment.
 
 Related: [Where to sell memorabilia near me](/guides/where-to-sell-memorabilia-near-me/) · [Is my item worth anything? Send a photo and find out](/guides/is-my-item-worth-anything-send-a-photo-and-find-out/)

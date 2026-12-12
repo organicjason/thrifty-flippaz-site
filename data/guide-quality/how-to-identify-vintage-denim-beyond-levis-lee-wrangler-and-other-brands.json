@@ -1,0 +1,224 @@
+{
+  "schemaVersion": 1,
+  "guideSlug": "how-to-identify-vintage-denim-beyond-levis-lee-wrangler-and-other-brands",
+  "status": "draft",
+  "exactQuery": "how to date Wrangler jeans",
+  "searchIntent": "Identify and date Wrangler jeans from labels and construction details.",
+  "searcherQuestion": "How can I date a pair of Wrangler jeans from details I can see and photograph?",
+  "readerCan": "Separate pre-1986 Blue Bell-era Wrangler jeans from later pairs, recognize what does not prove age, and know the exact confirming photos to take.",
+  "productionUrl": "https://thriftyflippaz.com/guides/how-to-identify-vintage-denim-beyond-levis-lee-wrangler-and-other-brands/",
+  "productionRevision": "fb2a8702a02331c8a927bd0cde9306e6fbbdcb16",
+  "searchConsoleBaseline": {
+    "startDate": "2026-11-25",
+    "endDate": "2026-12-04",
+    "searchType": "Web",
+    "clicks": 1,
+    "impressions": 4,
+    "ctr": 25,
+    "averagePosition": null,
+    "evidence": "Issue #136 records the exact-query clicks and impressions. Average position was not recorded, so this remains draft."
+  },
+  "topOrganicResults": [
+    {
+      "rank": 1,
+      "title": "Vintage Wrangler Tags by Year: Date Your Wranglers",
+      "url": "https://www.underpriced.app/tools/vintage-wrangler-tags",
+      "observedDate": "2026-12-11",
+      "searchIntentMatch": "Exact: dates Wrangler jeans from visible label details.",
+      "firstScreenAnswer": "Gives an era immediately, then asks the reader to combine tag style, country, care tag, and RN rather than trust one clue.",
+      "requiredSections": [
+        "Interactive clue selector",
+        "Wrangler label-era table",
+        "Non-dating and conflicting clues",
+        "General US garment-label dates",
+        "Worked next steps and FAQs",
+        "Dated source list"
+      ],
+      "decisionMethod": "Intersect several visible clues and return the narrowest shared date range; state uncertainty when clues disagree.",
+      "evidence": [
+        "Label era ranges",
+        "Model-number limits",
+        "RN/WPL owner lookup",
+        "Government care-label and textile dates",
+        "Wrangler history and plant-closing sources"
+      ],
+      "visualInstruction": [
+        "Describes each tag's color, material, lettering, and maker line precisely enough to compare with the garment",
+        "Keeps the clue and date range in the same table row"
+      ],
+      "failureModes": [
+        "Reissued or copied labels",
+        "Model number mistaken for a date",
+        "RN mistaken for an issue year",
+        "Conflicting broken-twill claims",
+        "One clue used as proof"
+      ],
+      "freshness": "States that the source set was checked December 5, 2026.",
+      "usability": "Direct answer, interactive selector, compact era table, FAQs, and source links.",
+      "commercialPressure": "Free-trial CTA appears near the answer and sales links appear after the dating result.",
+      "strengths": [
+        "Answers the exact query above the fold",
+        "Covers Wrangler-specific tag eras through current date codes",
+        "Separates identifying clues from proof",
+        "Names conflicts and uncertainty",
+        "Shows current source dates"
+      ],
+      "requirements": [
+        "Give an immediate Wrangler-specific dating path",
+        "Show a readable label-era comparison",
+        "Explain four-digit care-tag date codes",
+        "Resolve model, RN, care-label, country, and reproduction traps",
+        "Attach dated named sources to the claims"
+      ],
+      "weaknesses": [
+        "The extracted page does not provide the side-by-side real label photographs Jason requires",
+        "Commercial prompts interrupt the educational flow",
+        "Some tag-era ranges rely on dealer guides rather than a Wrangler-published chart"
+      ]
+    },
+    {
+      "rank": 3,
+      "title": "How to date vintage Levi's, Wrangler, and Lee",
+      "url": "https://worthapp.app/blog/how-to-date-vintage-jeans",
+      "observedDate": "2026-12-11",
+      "searchIntentMatch": "Partial: strong denim identification method, but Wrangler is one section in a three-brand article.",
+      "firstScreenAnswer": "Explains that pocket, rivet, patch, and ticket evidence dates jeans while wash and fading do not.",
+      "requiredSections": [
+        "Pocket-stitch brand sort",
+        "Rivets and hardware",
+        "Patch, ticket, and lot number",
+        "Brand-specific dating sections",
+        "Measurements and alterations",
+        "Required photo checklist",
+        "Common questions"
+      ],
+      "decisionMethod": "Identify the maker first, then use the ticket and patch for age while treating construction and condition as corroboration or failure checks.",
+      "evidence": [
+        "Visible pocket stitch",
+        "Patch and ticket wording",
+        "Lot/model number",
+        "Care and country labels",
+        "Twill direction",
+        "Replacement and alteration evidence"
+      ],
+      "visualInstruction": [
+        "Names the exact garment areas and camera frames needed to settle each question",
+        "Explains what a photograph cannot prove"
+      ],
+      "failureModes": [
+        "Wash or fading mistaken for age",
+        "Pocket stitch mistaken for a year",
+        "Replaced rivet, zipper, tag, or pocket",
+        "Reproduction features",
+        "Missing or unreadable ticket",
+        "Altered hem"
+      ],
+      "freshness": "Published October 17, 2026 and updated October 20, 2026.",
+      "usability": "Strong sequence and concrete warnings, but long paragraphs and only partial Wrangler coverage slow a phone user.",
+      "commercialPressure": "App and affiliate-sale prompts appear after the educational sections.",
+      "strengths": [
+        "Clear hierarchy of clue, corroboration, and proof",
+        "Explains disagreement instead of averaging clues",
+        "Specifies useful photographs and limitations",
+        "Covers alterations and condition without confusing them with age"
+      ],
+      "requirements": [
+        "Separate brand identification from dating",
+        "Say what each visible clue can and cannot prove",
+        "Include replacements, reproductions, and alterations",
+        "Give a complete photo checklist",
+        "Keep the final conclusion no narrower than the evidence"
+      ],
+      "weaknesses": [
+        "Wrangler receives only a short section",
+        "No Wrangler label-era table",
+        "Dense copy is less scannable than a compact decision guide",
+        "No section-by-section photo comparisons"
+      ]
+    }
+  ],
+  "competitorRequirements": [
+    {
+      "id": "R1",
+      "requirement": "Answer the exact Wrangler dating question before the first scroll with a usable decision path.",
+      "sourceRanks": [1, 3],
+      "acceptance": "The opening tells the reader which label details to inspect, how to combine them, and when the result must remain a range.",
+      "status": "open",
+      "evidence": ""
+    },
+    {
+      "id": "R2",
+      "requirement": "Compare the major Wrangler label eras and modern date-code format visually.",
+      "sourceRanks": [1],
+      "acceptance": "A phone-readable table and real side-by-side label photos cover Blue Bell, black/yellow, No Fault, navy, and four-digit care-tag eras without unsupported precision.",
+      "status": "open",
+      "evidence": ""
+    },
+    {
+      "id": "R3",
+      "requirement": "Distinguish identifying clues, corroboration, and proof while resolving common false positives.",
+      "sourceRanks": [1, 3],
+      "acceptance": "13MWZ/W stitching, RN/WPL, Made in USA, broken twill, care labels, replacements, and reproductions each say exactly what they support and what they do not prove.",
+      "status": "open",
+      "evidence": ""
+    },
+    {
+      "id": "R4",
+      "requirement": "Give the reader the exact photographs needed for a defensible result.",
+      "sourceRanks": [3],
+      "acceptance": "Every section pairs its instruction with readable evidence photos and the final checklist covers label fronts/backs, patch, pockets, hardware, cuff, country, model, and measurements.",
+      "status": "open",
+      "evidence": ""
+    },
+    {
+      "id": "R5",
+      "requirement": "Make sourcing and freshness visible without interrupting the answer.",
+      "sourceRanks": [1],
+      "acceptance": "Date-sensitive claims have named sources and review dates; commercial prompts are limited to one restrained end CTA.",
+      "status": "open",
+      "evidence": ""
+    }
+  ],
+  "sectionRequirements": [
+    {
+      "title": "Read every label inside",
+      "requiredPhotos": 2,
+      "comparisonRequired": true,
+      "acceptance": "Readable close-ups compare an older word-only or Blue Bell-era label with a later care-symbol or VF-era label at 390 px."
+    },
+    {
+      "title": "If it's a Lee, look at the back patch and pockets",
+      "requiredPhotos": 2,
+      "comparisonRequired": true,
+      "acceptance": "Side-by-side details show an early patch or rivet clue and the modern or reproduction feature that prevents a false date."
+    },
+    {
+      "title": "If it's a Wrangler, find \"Blue Bell\"",
+      "requiredPhotos": 2,
+      "comparisonRequired": true,
+      "acceptance": "A readable pre-1986 Blue Bell maker label is compared directly with a later Wrangler/VF label; pocket stitching alone is explicitly shown as non-dating evidence."
+    },
+    {
+      "title": "Look at the zipper",
+      "requiredPhotos": 2,
+      "comparisonRequired": true,
+      "acceptance": "Close-ups compare a named metal zipper and nylon coil teeth, including enough surrounding stitching to spot a replacement."
+    },
+    {
+      "title": "Turn up a cuff",
+      "requiredPhotos": 2,
+      "comparisonRequired": true,
+      "acceptance": "A selvedge outseam and a cut overlocked edge appear side by side and remain distinguishable at 390 px."
+    }
+  ],
+  "measurableAdvantage": "",
+  "copyReview": { "reviewer": "", "reviewedAt": "", "result": "open" },
+  "screenshots": { "mobile390": "", "desktop1280": "" },
+  "openItems": [
+    "Record the Search Console average position for the same query and date range.",
+    "Open and document current organic rank 2; the search result was found on 2026-12-11 but the page was inaccessible, so it is not counted as reviewed evidence.",
+    "Add the two-photo comparisons defined for all five identification checks; only the Wrangler check has one non-comparison photo now.",
+    "Run independent copy review against the locked guide standard.",
+    "Capture 390px mobile and 1280px desktop screenshots."
+  ]
+}

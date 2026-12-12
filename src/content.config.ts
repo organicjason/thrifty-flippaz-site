@@ -1,5 +1,6 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
+import { guideJson } from './lib/guideTemplate';
 
 const guideCategory = z.enum([
   'Selling',
@@ -7,6 +8,7 @@ const guideCategory = z.enum([
   'Situation',
   'Product Story',
   'Quick Check',
+  'BOLO',
 ]);
 
 const guides = defineCollection({
@@ -19,6 +21,11 @@ const guides = defineCollection({
     order: z.number(),
     image: z.string().optional(),
     jumpPills: z.boolean().optional(),
+    // Search-result title and description, when the page title isn't the best words for search.
+    seoTitle: z.string().optional(),
+    seoDescription: z.string().optional(),
+    // Words matched against available shop item titles; matches show as "From the shop".
+    shop: z.array(z.string()).optional(),
   }),
 });
 
@@ -26,7 +33,7 @@ const productFields = {
   title: z.string(),
   slug: z.string(),
   price: z.number(),
-  status: z.enum(['available', 'sold']),
+  status: z.enum(['available', 'hold', 'sold']),
   category: z.enum(['clothes', 'coins', 'stickers', 'antiques']),
   maker: z.string(),
   era: z.string(),
@@ -42,12 +49,15 @@ const productFields = {
   bestOffer: z.boolean().optional(),
   image: z.string().optional(),
   guideSlug: z.string().optional(),
+  // Optional first line for Instagram/Facebook captions, in Jay's voice (src/lib/social.ts).
+  hook: z.string().optional(),
   /** Real sold comparables: same or near-identical items that actually sold. */
   comps: z
     .array(
       z.object({
         title: z.string(),
         price: z.number(),
+        shipping: z.number().optional(), // shipping the buyer paid, as shown on the sale
         date: z.string(), // YYYY-MM-DD the comp sold
         source: z.string(), // eBay, Poshmark, auction house, ...
         url: z.string().optional(),
@@ -114,4 +124,10 @@ const pages = defineCollection({
     .passthrough(),
 });
 
-export const collections = { guides, products, pages, vault };
+// Guides written as data (src/content/guide-data/<slug>.json), rendered by src/lib/guideTemplate.ts.
+const guideData = defineCollection({
+  loader: glob({ pattern: '*.json', base: './src/content/guide-data' }),
+  schema: guideJson,
+});
+
+export const collections = { guides, guideData, products, pages, vault };

@@ -1,0 +1,223 @@
+{
+  "type": "identification",
+  "slug": "are-my-old-coins-worth-anything",
+  "title": "Are my old coins worth anything?",
+  "category": "Identification",
+  "order": 82,
+  "seoTitle": "Are My Old Coins Worth Anything? Silver, Dates, Mint Marks",
+  "seoDescription": "Sort old US coins in minutes: which dates are silver, how to read the edge and mint mark, what errors look like, and why you should never clean a coin.",
+  "answer": "Old coins are worth something if they contain silver or gold, or if collectors want that exact date, mint mark and condition. US dimes, quarters and half dollars dated 1964 and earlier are 90% silver. Most circulated coins from the last fifty years are worth face value. Never clean a coin.",
+  "intro": "A jar or album of old coins sorts quickly once you know what to look at. Hold coins by the edges, don't clean them, and keep rolls, sets and albums together as you found them while you go.",
+  "itemWord": "coin",
+  "checks": [
+    {
+      "title": "Read the date and the denomination",
+      "lead": "The date is the quickest way to sort US coins, because it tells you whether the coin contains silver. Silver coins are always worth at least their silver content.",
+      "rows": [
+        {
+          "see": "Dime, quarter or half dollar dated 1964 or earlier",
+          "means": "90% silver."
+        },
+        {
+          "see": "Kennedy half dollar dated 1965 to 1970",
+          "means": "40% silver."
+        },
+        {
+          "see": "Dime or quarter dated 1965 or later",
+          "means": "Copper-nickel, no silver. Worth face value unless Check 3 or 4 finds something."
+        },
+        {
+          "see": "Silver dollar from before 1936, such as a Morgan or Peace dollar",
+          "means": "Silver. Set it aside."
+        },
+        {
+          "see": "A gold coin",
+          "means": "Set it aside for a closer look."
+        },
+        {
+          "see": "A foreign coin",
+          "means": "Put it in its own pile. This guide's dates are for US coins only."
+        }
+      ]
+    },
+    {
+      "title": "Look at the edge",
+      "lead": "Turn a dime or quarter on its side. It's a fast way to confirm Check 1 across a pile.",
+      "rows": [
+        {
+          "see": "Solid silver-white edge",
+          "means": "Points to a silver coin. The date in Check 1 confirms it."
+        },
+        {
+          "see": "A copper stripe through the edge",
+          "means": "A later clad coin, no silver."
+        }
+      ]
+    },
+    {
+      "title": "Find the mint mark and look at the wear",
+      "lead": "The same coin can be common in one year and scarce in another, and from one mint and not another. The mint mark is a small letter showing where the coin was struck.",
+      "rows": [
+        {
+          "see": "A mint mark letter such as D, S, O or CC",
+          "means": "Note it with the date: collector value depends on the exact date and mint mark together."
+        },
+        {
+          "see": "An early date on a penny or nickel, with a clear mint mark",
+          "means": "Set it aside and look the date and mint mark up in a current price guide."
+        },
+        {
+          "see": "Sharp details, original surface, little wear",
+          "means": "Worth far more than the same coin worn."
+        },
+        {
+          "see": "Smooth, worn details",
+          "means": "Worth less. A worn silver coin is still worth its silver."
+        },
+        {
+          "see": "A shiny, polished or scrubbed surface",
+          "means": "Cleaned. Collectors can tell straight away, and a cleaned coin sells for much less than the same coin left alone."
+        }
+      ]
+    },
+    {
+      "title": "Look for doubling and other mint errors",
+      "lead": "Look closely at the date and lettering. Mint errors and varieties interest specialists.",
+      "figures": [
+        {
+          "src": "/assets/guide-photos/are-my-old-coins-worth-anything/r1-5A.webp",
+          "alt": "1955 Lincoln cent with doubled date and lettering",
+          "caption": "A 1955 doubled die Lincoln cent: the date and lettering appear twice, slightly offset.",
+          "width": 1190,
+          "height": 1200,
+          "credit": {
+            "name": "Lost Dutchman Rare Coins for image, Victor David Brenner for coin",
+            "url": "https://commons.wikimedia.org/wiki/File:1955_doubled_die_Lincoln_cent.jpg",
+            "license": "Public domain",
+            "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+            "via": "Wikimedia Commons"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "see": "Date and lettering doubled, slightly offset",
+          "means": "A doubled die: a mint error. Set it aside for a specialist."
+        },
+        {
+          "see": "The design struck off-centre",
+          "means": "An off-centre strike: a mint error. Set it aside."
+        },
+        {
+          "see": "Clean, single lettering",
+          "means": "No error. Value comes from Checks 1 to 3."
+        }
+      ]
+    },
+    {
+      "title": "Check for holders, slabs and mint packaging",
+      "lead": "Look at how the coins are kept before you take anything out. Packaging is part of what a collector buys.",
+      "figures": [
+        {
+          "src": "/assets/guide-photos/are-my-old-coins-worth-anything/r1-6A.webp",
+          "alt": "1969 US Mint proof set in its plastic case",
+          "caption": "A 1969 United States Mint proof set, still in its original plastic case.",
+          "width": 1200,
+          "height": 1179,
+          "credit": {
+            "name": "Billjones94",
+            "url": "https://commons.wikimedia.org/wiki/File:A_1969_United_States_Mint_Proof_Set.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "via": "Wikimedia Commons"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "see": "A sealed plastic slab labelled PCGS or NGC",
+          "means": "Graded by a service collectors trust. Leave it sealed."
+        },
+        {
+          "see": "Original mint or proof set packaging",
+          "means": "Leave the coins in it: don't take them out."
+        },
+        {
+          "see": "Rolls, sets or albums",
+          "means": "Keep them together as you found them."
+        },
+        {
+          "see": "Loose coins in a jar",
+          "means": "Sort them with Checks 1 to 4."
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "title": "Everyday modern coins",
+      "shows": "dimes and quarters from 1965 on, a copper stripe on the edge, no early dates, errors or packaging.",
+      "do": "spend them or deposit them at the bank. They're worth face value."
+    },
+    {
+      "title": "Common silver coins",
+      "shows": "silver dates from Check 1, a silver-white edge, ordinary dates and normal wear.",
+      "do": "sell them for their silver. Dealers price common, worn silver coins per dollar of face value, based on that day's silver price."
+    },
+    {
+      "title": "A coin collectors may want",
+      "shows": "an early date with a clear mint mark, sharp details with little wear, a doubling or off-centre error, a silver dollar or a gold coin.",
+      "do": "don't clean it. Look up the exact date and mint mark in a current price guide, or check **sold** coins on eBay in the same condition, then have a coin dealer look at it before you sell."
+    },
+    {
+      "title": "Graded or in mint packaging",
+      "shows": "a PCGS or NGC slab, a mint or proof set in its original case.",
+      "do": "leave it sealed. Price it from sold listings for the same coin at the same grade, or the same set and year."
+    },
+    {
+      "title": "Can't tell yet",
+      "shows": "a coin that doesn't fit a result above, or a foreign coin you can't identify.",
+      "do": "photograph both sides and get a second opinion before you sell or spend it."
+    }
+  ],
+  "photosToTake": [
+    "Both sides of each coin you set aside, in good light.",
+    "The date and mint mark close up.",
+    "The edge of any coin you think is silver.",
+    "Any doubling or off-centre strike, close up.",
+    "Slab labels, and mint or proof set packaging, front and back."
+  ],
+  "faqs": [
+    {
+      "q": "Should I clean my old coins before selling them?",
+      "a": "No. Polishing, scrubbing, dipping or even wiping removes the original surface, and collectors can tell straight away. A cleaned coin sells for much less than the same coin left alone."
+    },
+    {
+      "q": "Where can I get my old coins looked at?",
+      "a": "Local coin dealers will look at a collection and make an offer. The Professional Numismatists Guild has a \"Find a PNG Dealer\" search for member dealers near you."
+    },
+    {
+      "q": "How much is a silver coin worth?",
+      "a": "At least its silver content, which moves with the daily silver price. A worn 1964 quarter is worth more than 25 cents because it's 90% silver; a scarce date or mint mark in good condition can be worth more than its silver."
+    }
+  ],
+  "sources": [
+    {
+      "title": "National Park Service: Minting a Legacy, the history of the Kennedy half dollar",
+      "url": "https://www.nps.gov/articles/000/minting-a-legacy-the-history-of-the-kennedy-half-dollar.htm"
+    },
+    {
+      "title": "APMEX: When did the U.S. Mint stop issuing silver coins?",
+      "url": "https://learn.apmex.com/answers/when-did-the-u-s-mint-stop-issuing-silver-coins/"
+    },
+    {
+      "title": "Professional Numismatists Guild",
+      "url": "https://www.pngdealers.org/"
+    }
+  ],
+  "related": [
+    "best-place-to-sell-coins-for-cash",
+    "how-to-tell-if-antique-is-silver",
+    "best-way-to-sell-an-inherited-coin-collection"
+  ]
+}

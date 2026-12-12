@@ -2,11 +2,55 @@
   "_note": "Verified sales only (shown in Recently sold on the home page). Price = what it actually sold for; leave price out if unknown. Products marked sold in sold-overrides.json show up automatically even if not listed here. Every sale needs an image: use the item photo, or a styled illustration (public/assets/sold-*.jpg) when no photo exists; never leave a blank card.",
   "sales": [
     {
+      "title": "Fats Domino Signed Original Blue Monday Turntable Drawing",
+      "price": 62.5,
+      "date": "2026-12-04",
+      "where": "Marketplace",
+      "image": "/assets/fats-domino-blue-monday-sketch-front.jpg",
+      "slug": "fats-domino-blue-monday-sketch"
+    },
+    {
+      "title": "Fats Domino Signed Original Piano Self Portrait Drawing",
+      "price": 62.5,
+      "date": "2026-12-04",
+      "where": "Marketplace",
+      "image": "/assets/fats-domino-piano-self-portrait-sketch-front.jpg",
+      "slug": "fats-domino-piano-self-portrait-sketch"
+    },
+    {
+      "title": "Vintage 90s Polo Ralph Lauren rugby shirt",
+      "price": 60,
+      "date": "2026-12-04",
+      "where": "Marketplace",
+      "image": "/assets/polo-rugby-front.jpg",
+      "slug": "polo-ralph-lauren-rugby-shirt-90s",
+      "story": "90s Polo Ralph Lauren rugby, size XL, 1/4 zip. Picked it up for $7.99, sold it on Marketplace for $60 cash.",
+      "paid": 7.99
+    },
+    {
+      "title": "Vintage thimble collection, 53 porcelain and metal thimbles",
+      "price": 30,
+      "date": "2026-12-04",
+      "where": "Marketplace",
+      "image": "/assets/thimbles-lot-front.jpg",
+      "slug": "collectible-sewing-thimbles-lot",
+      "story": "This thimble collection went to a gentleman who's been collecting thimbles for his wife since the day they got married. Couldn't help it: he got a great deal, $30 cash. It came to us in a mixed lot for pennies, and now it's going home to a real collection.",
+      "paidNote": "came in a mixed lot, for pennies"
+    },
+    {
       "title": "Vintage Kantex Leathers suede trucker jacket",
       "date": "2026-11-27",
       "where": "eBay",
       "image": "/assets/kantex-leathers-suede-trucker-jacket-front.jpg",
       "slug": "kantex-leathers-suede-trucker-jacket"
+    },
+    {
+      "title": "Vintage Movie Lobby Cards Lot",
+      "price": 50,
+      "date": "2026-11-26",
+      "where": "Marketplace",
+      "image": "/assets/movie-lobby-cards-lot-front.jpg",
+      "slug": "movie-lobby-cards-lot"
     },
     {
       "title": "Signed Ute Mountain pottery vase + hand-carved jewelry box",

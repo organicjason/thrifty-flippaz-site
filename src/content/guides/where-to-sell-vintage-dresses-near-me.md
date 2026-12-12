@@ -14,7 +14,7 @@ These shops' own pages or official listings say they buy or consign:
 * **Moon Zooom**, 813 Pacific Ave, Santa Cruz. Vintage for men and women from the '80s and earlier. Its listing says to "call ahead to see if there is a buyer present."
 * **Crossroads Trading**, 811 Pacific Ave. Buys "on-trend, in-style" clothing for cash or trade, open 11 AM–7 PM daily. A better fit for newer dresses than for older vintage.
 * **Jet Set Bohemian**, 8049 Soquel Dr, Aptos. Consigns designer and fine-label clothing, which suits newer designer dresses more than old ones.
-* **Thrifty Flippaz.** We buy vintage clothes and designer fashion, or consign dresses online to buyers nationwide. We pick up free across Santa Cruz County by arrangement, which helps if you have a whole closet.
+* **Thrifty Flippaz.** We consign vintage clothes, designer fashion and dresses online to buyers nationwide. We pick up free across Santa Cruz County by arrangement, which helps if you have a whole closet.
 
 ## How do I know if my dress is vintage?
 

@@ -27,7 +27,7 @@ Generic fast-fashion pieces from the era without a recognizable label sell slowl
 * **Online**, where buyers search for that exact brand and item. This is where Y2K moves fastest.
 * **Vintage shops that stock the era.** In Santa Cruz, Oasis on Pacific (1395 Pacific Ave) is listed for vintage and retro from the 1960s through the early 2000s. Its listing doesn't mention buying, so call first.
 * **Buy-sell-trade counters.** Crossroads Trading (811 Pacific Ave) says it buys "streetwear, boutique and designer" pieces that are "on-trend, in-style," for cash or trade. Freestyle Clothing Exchange (100-B Pacific Ave) buys for cash or trade too.
-* **Thrifty Flippaz** buys designer fashion and vintage clothing, or consigns it online: 35% commission on the gross sale, eBay fees from the proceeds, a 90-day window, and no cost if it doesn't sell.
+* **Thrifty Flippaz** sells designer fashion and vintage clothing online for you and keeps 35% when it sells. If it doesn't sell, you owe nothing.
 
 ## How do I tell real Y2K from new "Y2K-style" clothing?
 

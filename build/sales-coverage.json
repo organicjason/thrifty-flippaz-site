@@ -1,0 +1,224 @@
+{
+  "generatedAt": "2026-12-10T09:24:43.003292+00:00",
+  "window": {
+    "from": "2026-12-10",
+    "to": "2026-12-24"
+  },
+  "activeSales": 12,
+  "detailsComplete": 5,
+  "duplicatesCollapsed": 0,
+  "rejected": {
+    "canceled": 1
+  },
+  "countsByZone": {
+    "aptos": 2,
+    "campbell": 1,
+    "gilroy": 1,
+    "hollister": 1,
+    "morgan-hill": 2,
+    "san-jose": 2,
+    "santa-clara": 1,
+    "santa-cruz-other": 1,
+    "scotts-valley": 1
+  },
+  "countsByType": {
+    "auction": 2,
+    "estate": 5,
+    "yard": 5
+  },
+  "countsBySource": {
+    "City of Santa Cruz": 1,
+    "Craigslist": 3,
+    "EstateSales.net": 2,
+    "Pacific Liquidators": 1,
+    "estatesales-net": 4,
+    "gsalr": 2,
+    "official-community-calendars": 2,
+    "sjfm.com": 1
+  },
+  "zeroResultCoreZones": [
+    "capitola",
+    "la-selva-beach",
+    "live-oak",
+    "north-coast",
+    "san-lorenzo-valley",
+    "santa-cruz-eastside",
+    "santa-cruz-westside",
+    "soquel",
+    "watsonville"
+  ],
+  "sources": [
+    {
+      "id": "direct-submission",
+      "name": "Direct organizer submissions",
+      "adapter": "email",
+      "automationPermitted": true,
+      "status": "no-input",
+      "records": 0,
+      "error": null
+    },
+    {
+      "id": "craigslist-santa-cruz",
+      "name": "Craigslist Santa Cruz search alerts",
+      "adapter": "email",
+      "automationPermitted": true,
+      "status": "no-input",
+      "records": 0,
+      "error": null
+    },
+    {
+      "id": "estatesales-net",
+      "name": "EstateSales.NET alerts",
+      "adapter": "email",
+      "automationPermitted": true,
+      "status": "no-input",
+      "records": 0,
+      "error": null
+    },
+    {
+      "id": "estatesales-org",
+      "name": "EstateSales.org alerts",
+      "adapter": "email",
+      "automationPermitted": true,
+      "status": "no-input",
+      "records": 0,
+      "error": null
+    },
+    {
+      "id": "garage-sale-finder",
+      "name": "GarageSaleFinder",
+      "adapter": "manual",
+      "automationPermitted": false,
+      "status": "no-input",
+      "records": 0,
+      "error": null
+    },
+    {
+      "id": "find-a-sale",
+      "name": "FindA.Sale",
+      "adapter": "manual",
+      "automationPermitted": false,
+      "status": "no-input",
+      "records": 0,
+      "error": null
+    },
+    {
+      "id": "yard-sale-treasure-map",
+      "name": "Yard Sale Treasure Map",
+      "adapter": "manual",
+      "automationPermitted": false,
+      "status": "no-input",
+      "records": 0,
+      "error": null
+    },
+    {
+      "id": "gsalr",
+      "name": "gsalr",
+      "adapter": "manual",
+      "automationPermitted": false,
+      "status": "no-input",
+      "records": 0,
+      "error": null
+    },
+    {
+      "id": "spotted-flips",
+      "name": "SpottedFlips",
+      "adapter": "manual",
+      "automationPermitted": false,
+      "status": "no-input",
+      "records": 0,
+      "error": null
+    },
+    {
+      "id": "official-community-calendars",
+      "name": "Official city and community calendars",
+      "adapter": "manual",
+      "automationPermitted": false,
+      "status": "no-input",
+      "records": 0,
+      "error": null
+    },
+    {
+      "id": "pacific-liquidators",
+      "name": "Pacific Liquidators",
+      "adapter": "email",
+      "automationPermitted": true,
+      "status": "no-input",
+      "records": 0,
+      "error": null
+    },
+    {
+      "id": "aa-auction-gallery",
+      "name": "AA Auction Gallery",
+      "adapter": "email",
+      "automationPermitted": true,
+      "status": "no-input",
+      "records": 0,
+      "error": null
+    },
+    {
+      "id": "slawinski",
+      "name": "Robert Slawinski Auctioneers",
+      "adapter": "email",
+      "automationPermitted": true,
+      "status": "no-input",
+      "records": 0,
+      "error": null
+    },
+    {
+      "id": "modena",
+      "name": "Modena Estate Sales",
+      "adapter": "email",
+      "automationPermitted": true,
+      "status": "no-input",
+      "records": 0,
+      "error": null
+    },
+    {
+      "id": "silverleaf",
+      "name": "SilverLeaf Estate Liquidating",
+      "adapter": "email",
+      "automationPermitted": true,
+      "status": "no-input",
+      "records": 0,
+      "error": null
+    },
+    {
+      "id": "anderson",
+      "name": "Anderson Estate Liquidators",
+      "adapter": "email",
+      "automationPermitted": true,
+      "status": "no-input",
+      "records": 0,
+      "error": null
+    },
+    {
+      "id": "norcal-salvage",
+      "name": "Northern California Antique Salvage",
+      "adapter": "email",
+      "automationPermitted": true,
+      "status": "no-input",
+      "records": 0,
+      "error": null
+    },
+    {
+      "id": "blue-moon",
+      "name": "Blue Moon Estate Sales San Mateo & San Jose",
+      "adapter": "email",
+      "automationPermitted": true,
+      "status": "no-input",
+      "records": 0,
+      "error": null
+    },
+    {
+      "id": "dgw",
+      "name": "DGW Auctioneers",
+      "adapter": "email",
+      "automationPermitted": true,
+      "status": "no-input",
+      "records": 0,
+      "error": null
+    }
+  ],
+  "coverageAlarm": true
+}

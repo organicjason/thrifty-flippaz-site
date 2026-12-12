@@ -1,0 +1,198 @@
+{
+  "type": "identification",
+  "slug": "how-to-find-out-what-a-vintage-item-is-worth",
+  "title": "How to find out what a vintage item is worth",
+  "category": "Identification",
+  "order": 119,
+  "seoTitle": "How to Find Out What a Vintage Item Is Worth",
+  "seoDescription": "Four steps: read every mark, look up what the same item sold for, match condition, and decide if you need an appraisal. Then what to do with your item.",
+  "answer": "Identify exactly what it is from its marks, labels and model numbers, then look up what that exact item has sold for recently in the same condition. Sold listings and auction results give the price. Asking prices, old printed price guides and viral lists don't.",
+  "intro": "Value belongs to the exact item, not the general type: the same maker, model, size and condition.",
+  "itemWord": "item",
+  "checks": [
+    {
+      "title": "Find every mark, label and number",
+      "lead": "Look on the base, back and underside, inside clothing and bags, and on any plate or sticker. Photograph each mark clearly: you'll search with it.",
+      "figures": [
+        {
+          "src": "/assets/guide-photos/how-to-find-out-what-a-vintage-item-is-worth/r1-1A.webp",
+          "alt": "Glidden Pottery name and logo pressed into a clay base",
+          "caption": "An incised Glidden Pottery mark on the base of a piece: the maker's name you search first.",
+          "width": 184,
+          "height": 212,
+          "credit": {
+            "name": "Museumlovers",
+            "url": "https://commons.wikimedia.org/wiki/File:Incised_Glidden_Pottery_Mark.png",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "via": "Wikimedia Commons"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "see": "A maker's mark or stamp on furniture, pottery, glass, silver or a figurine",
+          "means": "Names the maker. Search it first."
+        },
+        {
+          "see": "Labels and tags in clothing, bags and shoes",
+          "means": "The brand, the tag style, union labels and care labels name the maker and help date the piece."
+        },
+        {
+          "see": "A model or serial number on a camera, audio gear, a radio, watch, tool or toy",
+          "means": "Identifies the exact model. Search the maker plus the model number."
+        },
+        {
+          "see": "A signature on art, jewellery or pottery",
+          "means": "Names the artist. Search the name with the type of piece."
+        },
+        {
+          "see": "A patent number or date",
+          "means": "The earliest the piece could have been made, not when it was made."
+        },
+        {
+          "see": "No mark at all",
+          "means": "Try a reverse image search, then the guide for that category, from [vintage Levi's](/guides/how-to-identify-vintage-levis-the-tag-guide/) to [Pyrex](/guides/how-to-identify-vintage-pyrex/) to [watches](/guides/how-to-identify-vintage-watches/)."
+        }
+      ]
+    },
+    {
+      "title": "Look up what the same item sold for",
+      "lead": "Look for what buyers paid, not what sellers hope for. Search the exact maker and model from Check 1.",
+      "rows": [
+        {
+          "see": "eBay sold listings (the sold items filter)",
+          "means": "The most current picture for most vintage items. The completed-listings search covers the last 90 days; eBay's Product research tool goes back 3 years and shows the actual price paid."
+        },
+        {
+          "see": "Auction house archives",
+          "means": "Past results for antiques, art and higher-end pieces."
+        },
+        {
+          "see": "Paid price-history databases",
+          "means": "Years of sold results gathered from many sites."
+        },
+        {
+          "see": "A specialist marketplace for records, Lego, coins and similar categories",
+          "means": "Those categories have their own markets; their sold prices count."
+        },
+        {
+          "see": "Active listings with asking prices",
+          "means": "What sellers want, not what the item is worth. Unsold expensive listings can sit for months."
+        },
+        {
+          "see": "A printed price guide or a viral list of valuable items",
+          "means": "Printed guides go out of date as tastes change, and viral lists often quote asking prices. Don't price from either."
+        }
+      ]
+    },
+    {
+      "title": "Match condition and completeness",
+      "lead": "Compare your item only with sales of the same maker, model, size and colour in the same condition. A boxed, working example and a worn, broken one can be worlds apart.",
+      "rows": [
+        {
+          "see": "Chips, stains, repairs, missing parts or fading",
+          "means": "Each one lowers the price. Compare with sold examples that have the same faults."
+        },
+        {
+          "see": "Original finish, parts, box and paperwork",
+          "means": "Raises the price above loose or refinished examples."
+        },
+        {
+          "see": "Working, for an item with moving parts or electronics",
+          "means": "Compare with working sold examples. A non-working item belongs with the \"for parts\" results."
+        },
+        {
+          "see": "A heavy or bulky item",
+          "means": "Count the shipping: it can be worth more to a local buyer than its online price suggests."
+        }
+      ]
+    },
+    {
+      "title": "Decide whether you need a written appraisal",
+      "lead": "Most vintage items don't need one. Some situations do, and the appraiser's fee terms tell you whether to trust the number.",
+      "rows": [
+        {
+          "see": "You need a value for insurance, estate settlement or a donation, or you suspect it's worth a lot",
+          "means": "Hire a qualified appraiser who specialises in that category. A value for insurance can differ from a value for an estate, so say what it's for."
+        },
+        {
+          "see": "The appraiser charges a flat, hourly or per-item fee",
+          "means": "Acceptable."
+        },
+        {
+          "see": "The appraiser charges a percentage of the value, or offers to buy the item",
+          "means": "A conflict of interest: walk away. The IRS won't accept an appraisal done on a percentage fee."
+        },
+        {
+          "see": "An everyday vintage item",
+          "means": "A quick check from someone who sells that category is enough."
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "title": "Identified, with close sold matches",
+      "shows": "a maker and model from the marks, and recent sold results for the same item in the same condition.",
+      "do": "price it from those **sold** results and sell it where they sold."
+    },
+    {
+      "title": "Heavy or bulky, worth more nearby",
+      "shows": "sold results online, but shipping would eat much of the price.",
+      "do": "sell it locally, priced from the sold results minus what a buyer would pay to ship it."
+    },
+    {
+      "title": "A high-value item, or one that needs a value on paper",
+      "shows": "strong sold results for the same item, or an insurance, estate or donation need.",
+      "do": "get a written appraisal from a specialist on a flat or hourly fee before you sell or file anything."
+    },
+    {
+      "title": "Only asking prices or old guide prices found",
+      "shows": "listings and price-guide numbers, but no sales of the same item.",
+      "do": "don't price from them. Search auction archives and specialist marketplaces for sales, or get a second opinion."
+    },
+    {
+      "title": "Can't identify it yet",
+      "shows": "no mark you can read and no match from a reverse image search.",
+      "do": "take the photos below and get a second opinion."
+    }
+  ],
+  "photosToTake": [
+    "The whole item from the front and back.",
+    "Every mark, label, signature or number, close up.",
+    "The base or underside.",
+    "Any damage, repair or missing part.",
+    "The box, paperwork and accessories, if any."
+  ],
+  "faqs": [
+    {
+      "q": "Why is my old price guide so different from sold prices?",
+      "a": "Printed guides go out of date and markets shift: something popular with collectors twenty years ago can sell for less now, and the reverse. Sold results from the last few months are the current price."
+    },
+    {
+      "q": "How far back should I look at sold results?",
+      "a": "Start with the last 90 days, which eBay's completed-listings search shows. For a rare item with few sales, eBay's Product research tool goes back 3 years, and auction archives go back further."
+    }
+  ],
+  "sources": [
+    {
+      "title": "eBay: Product research (sold-price history)",
+      "url": "https://www.ebay.com/help/selling/selling-tools/terapeak-research?id=4853"
+    },
+    {
+      "title": "International Society of Appraisers: Questions to ask an appraiser",
+      "url": "https://isa-appraisers.org/find-an-appraiser/questions-to-ask-an-appraiser"
+    },
+    {
+      "title": "BBB: Hiring an appraiser",
+      "url": "https://www.bbb.org/all/consumer/tip/hiring-an-appraiser"
+    }
+  ],
+  "related": [
+    "how-to-tell-if-an-antique-is-valuable",
+    "how-to-tell-if-something-is-antique",
+    "how-to-price-collectibles-to-sell",
+    "is-my-item-worth-anything-send-a-photo-and-find-out"
+  ]
+}

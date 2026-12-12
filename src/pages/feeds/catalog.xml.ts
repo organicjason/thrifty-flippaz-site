@@ -18,14 +18,14 @@ export async function GET() {
 <title>Thrifty Flippaz</title><link>${SITE}</link><description>Vintage and collectible finds from Santa Cruz</description>
 ${items.map((p) => {
   const d = p.data;
-  const sold = d.status !== 'available';
+  const available = d.status === 'available';
   return `<item>
 <g:id>${esc(d.slug)}</g:id>
 <g:title>${esc(d.title.slice(0, 150))}</g:title>
 <g:description>${esc((lede(p, 4800) || d.title) + (d.condition ? ' Condition: ' + d.condition + '.' : ''))}</g:description>
 <g:link>${SITE}/shop/${esc(d.slug)}/</g:link>
 <g:image_link>${SITE}${esc(d.image!)}</g:image_link>
-<g:availability>${sold ? 'out of stock' : 'in stock'}</g:availability>
+<g:availability>${available ? 'in stock' : 'out of stock'}</g:availability>
 <g:condition>${googleCondition(p)}</g:condition>
 <g:price>${d.price.toFixed(2)} USD</g:price>
 ${typeof d.shipping === 'number' ? `<g:shipping><g:country>US</g:country><g:service>USPS</g:service><g:price>${d.shipping.toFixed(2)} USD</g:price></g:shipping>` : ''}
