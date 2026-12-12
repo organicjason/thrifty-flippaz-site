@@ -133,6 +133,18 @@
         ]
       }
     },
+    "scout-jamboree-1947-neckerchief": {
+      "facebook_marketplace": {
+        "status": "posted",
+        "url": "https://www.facebook.com/marketplace/item/1067002879757656/",
+        "listingId": "1067002879757656",
+        "postedAt": "2026-12-12",
+        "verifiedAt": "2026-12-12T23:14:23Z",
+        "evidence": [
+          "data/marketplace/marketplace-posted.json (Dash)"
+        ]
+      }
+    },
     "signed-ceramic-portrait-mask-sculpture": {
       "facebook_marketplace": {
         "status": "posted",

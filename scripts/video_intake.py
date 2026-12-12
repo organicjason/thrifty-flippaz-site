@@ -1,0 +1,303 @@
+"""Drive entry point. Use a local rclone backend for the same offline integration path."""
+from collections import Counter, defaultdict
+import datetime as dt
+import hashlib
+import json
+import math
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+
+from compile_scene_graph import BROLL, LIMIT, classify, compile_graph, select_profile, profile_for
+from render_video import deliver
+from video_api import BIBLE, Hold, Providers, file_hash, fingerprint, need
+
+RAW, VAULT, GOLD, READY = '01_RAW_INTAKE','02_INDEXED_VAULT','03_GOLDEN_SNAPSHOTS','04_READY_TO_POST'
+WORK = VAULT+'/_pipeline'
+ROOT_ID = '1swhlbQDTxVyrIR1T5yRi1SF0ACphTkTp'
+
+
+def cmd(*args):
+    return subprocess.run(args, capture_output=True, check=True, timeout=360).stdout
+
+
+class Drive:
+    def __init__(self, temp, local=None):
+        self.temp = temp
+        self.config = temp/'rclone.conf'
+        self.config.touch(mode=0o600, exist_ok=False)
+        if local:
+            self.root = str(local.resolve())+'/'
+        else:
+            cred = json.loads(os.environ.pop('VIDEO_DRIVE_JSON'))
+            need(all(isinstance(cred[k],str) and re.fullmatch(r'[\w./~-]+',cred[k])
+                     for k in ('client_id','client_secret','refresh_token')), 'invalid Drive OAuth configuration')
+            token = json.dumps(dict(refresh_token=cred['refresh_token'],token_type='Bearer',expiry='2000-01-01T00:00:00Z'))
+            self.config.write_text('[tf]\ntype = drive\nscope = drive\nroot_folder_id = '+ROOT_ID+
+                                  '\nclient_id = '+cred['client_id']+'\nclient_secret = '+cred['client_secret']+
+                                  '\ntoken = '+token+'\n')
+            self.root = 'tf:'
+        self.known = {}
+
+    def remote(self, path):
+        need(all(p and p not in ('.','..') and re.fullmatch(r'[a-zA-Z0-9_ .()-]+',p)
+                 for p in path.split('/')), 'unsafe Drive path')
+        return self.root+path
+
+    def rc(self, *args):
+        return cmd('rclone','--config',str(self.config),'--retries','3','--retries-sleep','3s',
+                   '--low-level-retries','2','--timeout','90s','--log-level','ERROR',*args)
+
+    def inventory(self):
+        self.known = {}
+        for directory in [RAW, VAULT, GOLD, READY]:
+            args = ['lsjson',self.remote(directory),'--files-only','--hash-type','md5']
+            if directory==VAULT:
+                args.append('-R')
+            for item in json.loads(self.rc(*args)):
+                key = directory+'/'+item['Path']
+                need(key not in self.known, 'duplicate Drive path')
+                self.known[key] = item
+
+    def stat(self, key):
+        return json.loads(self.rc('lsjson',self.remote(key),'--stat','--hash-type','md5'))
+
+    def fetch(self, key, dest):
+        item = self.known[key]
+        if not dest.exists():
+            self.rc('copyto',self.remote(key),str(dest))
+        need(file_hash(dest,'md5')==item['Hashes']['md5'],'download changed')
+        return dest
+
+    def put(self, key, path):
+        if key not in self.known:
+            self.rc('copyto',str(path),self.remote(key),'--immutable','--checksum')
+        current = self.stat(key)
+        need(current['Hashes']['md5']==file_hash(path,'md5'),'Drive checksum mismatch')
+        self.known[key] = current
+
+    def put_json(self, key, data):
+        path = self.temp/'receipt.json'
+        path.write_text(json.dumps(data,sort_keys=True,allow_nan=False,ensure_ascii=False))
+        self.put(WORK+'/'+key,path)
+
+    def read_json(self, key):
+        path = WORK+'/'+key
+        if path not in self.known:
+            return None
+        need(self.known[path]['Size']<4_000_000,'oversize receipt')
+        return json.loads(self.rc('cat',self.remote(path)))
+
+    def move(self, src, dest, md5):
+        if dest not in self.known:
+            original = self.stat(src)
+            need(original.get('ID')==self.known[src].get('ID') and original['Hashes']['md5']==md5,'source changed')
+            self.rc('moveto',self.remote(src),self.remote(dest),'--immutable')
+            self.known.pop(src,None)
+        result = self.stat(dest)
+        need(result['Hashes']['md5']==md5,'move checksum mismatch')
+        self.known[dest] = result
+
+
+def extract(path, out):
+    info = json.loads(cmd('ffprobe','-v','error','-show_entries',
+                          'format=duration:format_tags=creation_time:stream=codec_type','-of','json',str(path)))
+    n = float(info['format']['duration'])
+    need(0<n<=180 and math.isfinite(n),'clip outside 180 second limit')
+    need(any(x['codec_type']=='video' for x in info['streams']),'missing picture')
+    stamp = info['format'].get('tags',{}).get('creation_time')
+    capture = dt.datetime.fromisoformat(stamp.replace('Z','+00:00')) if stamp else None
+    def ff(*args):
+        cmd('ffmpeg','-nostdin','-v','error','-xerror','-y','-i',str(path),*args)
+    sheet = out/'_contact_sheet.jpg'
+    rows = math.ceil(math.ceil(n)/4)
+    for w,q in [(216,6),(144,13),(96,21),(64,27)]:
+        h = w*16//9
+        vf = (f'setpts=PTS-STARTPTS,fps=1:round=up,scale={w}:{h}:force_original_aspect_ratio=decrease,'
+              f'pad={w}:{h}:(ow-iw)/2:(oh-ih)/2,setsar=1,tile=4x{rows}')
+        ff('-map','0:v:0','-vf',vf,'-frames:v','1','-q:v',str(q),'-map_metadata','-1',str(sheet))
+        if sheet.exists() and 0<sheet.stat().st_size<=300000:
+            break
+    need(sheet.exists() and 0<sheet.stat().st_size<=300000,'contact sheet limit')
+    parts = []
+    if any(x['codec_type']=='audio' for x in info['streams']):
+        for i in range(math.ceil(n/30)):
+            audio = out/f'audio-{i:02d}.m4a'
+            ff('-ss',str(i*30),'-t','30','-map','0:a:0','-vn','-map_metadata','-1',
+               '-ac','1','-ar','16000','-c:a','aac','-b:a','40k',str(audio))
+            need(0<audio.stat().st_size<=250000,'audio limit')
+            parts.append(audio.name)
+    return dict(sha256=file_hash(path),seconds=n,frames=math.floor(n*30),parts=parts,
+                sheet_sha256=file_hash(sheet),captured=capture.timestamp() if capture and capture.tzinfo else None)
+
+
+def ingest(d, key, ai, active):
+    item = d.known[key]
+    md5 = item['Hashes']['md5']
+    need(re.fullmatch('[a-f0-9]{32}',md5),'no source digest')
+    cache = 'clips/'+md5+'/'
+    dest = d.temp/md5
+    dest.mkdir(exist_ok=True)
+    meta = d.read_json(cache+'media.json')
+    if not meta:
+        raw = d.fetch(key,dest/'source.mov')
+        meta = extract(raw,dest)
+        for name in ['_contact_sheet.jpg']+meta['parts']:
+            d.put(WORK+'/'+cache+name,dest/name)
+        d.put_json(cache+'media.json',meta)
+        raw.unlink()
+    if not active:
+        return 'prepared'
+    owner = Path(key).name.startswith('JASON_')
+    # A model-generated description is never a sales identifier.
+    ref = re.match(r'^(?:JASON_)?SALE_([a-z0-9-]+)__',Path(key).name)
+    sale_slug = ref[1] if ref else None
+    route_key = cache+fingerprint([owner,sale_slug])+'.json'
+    index = d.read_json(route_key)
+    sheet = d.fetch(WORK+'/'+cache+'_contact_sheet.jpg',dest/'_contact_sheet.jpg')
+    if not index:
+        segments = []
+        for i,name in enumerate(meta['parts'] if owner else []):
+            audio = d.fetch(WORK+'/'+cache+name,dest/name)
+            for segment in ai.transcribe(audio,min(30,meta['seconds']-30*i)):
+                a,b = [round((i*30+segment[k])*1000) for k in ('start','end')]
+                need(0<=a<b<=meta['seconds']*1000+100 and isinstance(segment['text'],str),'invalid timing')
+                if segment['text'].strip():
+                    segments.append(dict(start_ms=a,end_ms=b,text=segment['text']))
+        route = classify(ai, {'duration':meta['seconds'],'transcript':segments if owner else []}, sheet)
+        base = VAULT+'/'+route['series']+'/'+meta['sha256']
+        index = dict(**meta,sale_slug=sale_slug,routing=route,owner_audio=owner,segments=segments if owner else [],
+                     media=base+'/source.MOV',sheet=base+'/_contact_sheet.jpg',md5=md5)
+        d.put_json(route_key,index)
+    base = index['media'].rsplit('/',1)[0]
+    need(base==VAULT+'/'+index['routing']['series']+'/'+meta['sha256'],'invalid destination')
+    if base+'/_index.json' in d.known:
+        need(d.stat(index['media'])['Hashes']['md5']==md5,'existing media conflict')
+        return 'duplicate_kept'
+    for name in ['_contact_sheet.jpg']+meta['parts']:
+        d.put(base+'/'+name,d.fetch(WORK+'/'+cache+name,dest/name))
+    # Commit the resumable intent before moving a source. No deletion API.
+    d.put_json('pending/'+md5+'.json',index)
+    return finish_move(d,index,key)
+
+
+def finish_move(d,index,src=None):
+    need(re.fullmatch('[a-f0-9]{64}',index['sha256']) and index['routing']['series'] in [*BIBLE['series'],BROLL]
+         and index['media']==VAULT+'/'+index['routing']['series']+'/'+index['sha256']+'/source.MOV','bad intent')
+    if index['media'] not in d.known and src is None:
+        return 'pending'
+    d.move(src,index['media'],index['md5'])
+    key = index['media'].rsplit('/',1)[0]+'/_index.json'
+    path = d.temp/'_index.json'
+    path.write_text(json.dumps(index,sort_keys=True,allow_nan=False))
+    d.put(key,path)
+    return 'indexed'
+
+
+def groups(rows):
+    current = {}
+    for row in sorted(rows,key=lambda x:(x['captured'] or 0,x['sha256'])):
+        k = row['routing']['series'],row['routing']['item_slug'],row.get('sale_slug')
+        last = current.get(k)
+        if last and (not row['captured'] or not last[-1]['captured'] or
+                     row['captured']-last[-1]['captured']>=600 or len(last)>=LIMIT):
+            yield last
+            current.pop(k)
+        current.setdefault(k,[]).append(row)
+    yield from current.values()
+
+
+def sweep(d, mode, ai, now):
+    d.inventory()
+    events = Counter()
+    def attempt(fn):
+        try:
+            events[fn()] += 1
+        except Exception as exc:
+            # Provider errors and filenames can contain private text.
+            events['held: '+(str(exc) if isinstance(exc,Hold) else type(exc).__name__)] += 1
+    if mode=='check':
+        return {'folders_readable':4}
+    active = mode=='process'
+    if active:
+        for path in sorted(d.known):
+            if path.startswith(WORK+'/pending/') and path.endswith('.json'):
+                h = Path(path).stem
+                if WORK+'/indexed/'+h+'.json' in d.known:
+                    continue
+                def recover():
+                    x = d.read_json('pending/'+h+'.json')
+                    outcome = finish_move(d,x)
+                    if outcome=='indexed':
+                        d.put_json('indexed/'+h+'.json',{'sha256':x['sha256']})
+                    return outcome
+                attempt(recover)
+    for key in sorted(d.known):
+        if key.startswith(RAW+'/') and key.lower().endswith(('.mov','.mp4')):
+            def process():
+                item = d.known[key]
+                age = now-dt.datetime.fromisoformat(item['ModTime'].replace('Z','+00:00')).timestamp()
+                if age<120:
+                    return 'settling'
+                outcome = ingest(d,key,ai,active)
+                if outcome=='indexed':
+                    h = item['Hashes']['md5']
+                    d.put_json('indexed/'+h+'.json',{'sha256':d.read_json('pending/'+h+'.json')['sha256']})
+                return outcome
+            attempt(process)
+    if not active:
+        return dict(events)
+    rows = []
+    for path in sorted(d.known):
+        if not re.fullmatch(VAULT+r'/[A-Za-z_]+/[a-f0-9]{64}/_index.json',path):
+            continue
+        def collect():
+            x = json.loads(d.rc('cat',d.remote(path)))
+            route = x['routing']['series']
+            need(path==VAULT+'/'+route+'/'+x['sha256']+'/_index.json' and
+                 x['media']==path.replace('_index.json','source.MOV') and x['sheet']==path.replace('_index.json','_contact_sheet.jpg'),
+                 'index mismatch')
+            need(d.read_json('pending/'+x['md5']+'.json')==x,'changed index')
+            if route==BROLL:
+                return 'b_roll'
+            if WORK+'/delivered/'+x['sha256']+'.json' in d.known:
+                return 'completed'
+            rows.append(x)
+            return 'candidate'
+        attempt(collect)
+    for batch in groups(rows):
+        def produce():
+            route = BIBLE['series'][batch[0]['routing']['series']]
+            style = profile_for(select_profile(route,batch[0].get('sale_slug')))
+            need(GOLD+'/'+style['default_music_bed']+'.m4a' in d.known,'cleared audio missing')
+            sheets = [d.fetch(x['sheet'],d.temp/(x['sha256']+'.jpg')) for x in batch]
+            graph = compile_graph(batch,sheets,ai)
+            key = fingerprint([graph,d.known[GOLD+'/'+style['default_music_bed']+'.m4a']['Hashes']['md5']])
+            d.put_json('graphs/'+key+'.json',graph)
+            deliver(d,graph,ai,key)
+            for x in batch:
+                if any(s['sha256']==x['sha256'] for s in graph['scenes']):
+                    d.put_json('delivered/'+x['sha256']+'.json',{'graph':key})
+            return 'ready'
+        attempt(produce)
+    return dict(events)
+
+
+if __name__=='__main__':
+    import time
+    os.umask(0o077)
+    mode = sys.argv[1]
+    need(mode in ('check','prepare','process'),'bad mode')
+    if mode=='process':
+        need(os.getenv('VIDEO_PAID_AUTHORIZED')=='true','paid mode disabled')
+    with tempfile.TemporaryDirectory() as folder:
+        drive = Drive(Path(folder))
+        report = sweep(drive,mode,Providers(drive),time.time())
+        print(json.dumps(report))
+        if os.getenv('GITHUB_STEP_SUMMARY'):
+            with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as summary:
+                print(json.dumps(report),file=summary)
+        sys.exit(int(any(k.startswith('held:') for k in report)))
