@@ -124,8 +124,9 @@ test("offline OpenAI path", async () => {
 
 test("Sales Hub checks the last Pacific slot across quiet days, DST and missed delivery", async () => {
   async function check(clock, receipt) {
-    const run = {id: 22, created_at: receipt, event: "schedule", status: "completed", conclusion: "success"};
-    const api = async path => path.includes("/runs?") ? {workflow_runs: [run]} : {state: "active"};
+    const run = {id: 22, head_branch: "main", created_at: receipt, event: "schedule", status: "completed", conclusion: "success"};
+    const api = async path => path.includes("/runs?") ? {workflow_runs: [run]} :
+      path.endsWith("/artifacts") ? {artifacts: [{id: 90, name: "sales-hub-preview-22", size_in_bytes: 10}]} : {state: "active"};
     return resume("sales-hub.yml", {api, now: Date.parse(clock)});
   }
   assert.equal((await check("2026-12-09T18:00Z", "2026-12-07T13:17Z")).action, "inspect");
@@ -203,4 +204,29 @@ test("missed hunt slot resumes once and reconciles the actual catch-up run", asy
   history = [{...scheduled, created_at: "2026-12-12T02:29:00Z"}];
   assert.equal((await check("2026-12-12T03:30:00Z")).action, "inspect");
   assert.deepEqual(writes, [["/actions/workflows/hunt-watch.yml/dispatches", {ref: "production/cloudflare"}]]);
+});
+
+test("Sales Hub resumes a missed occurrence once and inspects its own artifact", async () => {
+  const slot = "2026-12-12T02:37:00.000Z";
+  const history = [{id: 1, event: "workflow_dispatch", head_branch: "production/cloudflare",
+    created_at: slot, status: "completed", conclusion: "success", display_title: "Diagnostic preview"}];
+  const writes = [], artifacts = [];
+  const api = async (path, method, payload) => {
+    if (method === "POST") { writes.push(payload); return; }
+    if (path.includes("/runs?")) return {workflow_runs: history};
+    if (path.endsWith("/artifacts")) return {artifacts};
+    return {state: "active"};
+  };
+  const check = () => reconcile("sales-hub.yml", {api, now: Date.parse(slot) + 2 * 3600000});
+  assert.equal((await check()).action, "dispatch");
+  assert.deepEqual(writes[0], {ref: "production/cloudflare", inputs: {fetch_permitted_sources: true, recovery_slot: slot}});
+  history.unshift({...history[0], id: 2, display_title: "Sales Hub catch-up " + slot, status: "queued"});
+  assert.equal((await check()).action, "wait");
+  history[0].status = "completed";
+  assert.equal((await check()).action, "repair");
+  artifacts.push({id: 99, name: "sales-hub-preview-2", size_in_bytes: 1024});
+  assert.equal((await check()).artifactId, 99);
+  history[0].conclusion = "cancelled";
+  assert.equal((await check()).action, "wait");
+  assert.equal(writes.length, 1);
 });
