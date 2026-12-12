@@ -85,6 +85,18 @@
         ]
       }
     },
+    "kristi-smart-black-frock-coat": {
+      "facebook_marketplace": {
+        "status": "posted",
+        "url": "https://www.facebook.com/marketplace/item/2245881569666058/",
+        "listingId": "2245881569666058",
+        "postedAt": "2026-12-12",
+        "verifiedAt": "2026-12-12T14:34:26Z",
+        "evidence": [
+          "data/marketplace/marketplace-posted.json (Dash)"
+        ]
+      }
+    },
     "mother-the-runaway-jeans": {
       "facebook_marketplace": {
         "status": "posted",
