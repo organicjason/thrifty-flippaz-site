@@ -254,6 +254,24 @@ def pending_review(d):
                if os.path.exists(os.path.join(r, "candidates.json")))
 
 
+TARGET_FIELDS = ("point", "section", "query", "description", "alt", "tag", "anchor")
+
+
+def reconcile_targets(st, targets):
+    """Carry progress only across identical requirements. Never reuse a prior round number."""
+    if not targets:
+        return
+    remaining = list(st["points"])
+    points = []
+    for target in targets:
+        match = next((i for i, old in enumerate(remaining)
+                      if all(old.get(k) == target.get(k) for k in TARGET_FIELDS)), None)
+        points.append(remaining.pop(match) if match is not None else target)
+    if points != st["points"]:
+        st["points"] = points
+        st["complete"] = all(p.get("done") for p in points)
+
+
 def queue(out, count, slug=None):
     """Guides needing photos: never-searched first (fewest photos, Identification first), then unfinished ones.
     Skips complete guides and guides still waiting for review."""
@@ -261,8 +279,12 @@ def queue(out, count, slug=None):
     for figs, not_id, s, path, meta, body in pick_guides(10 ** 6, slug):
         d = os.path.join(out, s)
         st = load_state(d)
-        if st and (st.get("complete") or pending_review(d)):
-            continue
+        if st:
+            if pending_review(d):
+                continue
+            reconcile_targets(st, points_from_benchmark(s))
+            if st.get("complete"):
+                continue
         (again if st else fresh).append((s, path, meta, body, st))
     again.sort(key=lambda r: r[4].get("round", 0))
     return (fresh + again)[:count]
@@ -326,9 +348,7 @@ def main():
         if not st:
             pts = points_from_benchmark(slug) or points_deepseek(meta, body) or points_fallback(meta, body)
             st = {"slug": slug, "guide": os.path.relpath(path, ROOT), "title": meta.get("title"), "round": 0,
-                  "points": [{key: p.get(key) for key in
-                              ("point", "section", "query", "description", "alt", "tag", "anchor")}
-                             for p in pts]}
+                  "points": [{key: p.get(key) for key in TARGET_FIELDS} for p in pts]}
         st["round"] += 1
         found = search_round(st)
         st["complete"] = all(p.get("done") for p in st["points"])

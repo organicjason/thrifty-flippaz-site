@@ -89,6 +89,34 @@ class SearchRounds(unittest.TestCase):
         self.assertEqual(state['points'][0]['seen'], ['https://img.test/a.jpg'])
         self.assertFalse(state['complete'])
 
+    def test_new_benchmark_reopens_legacy_state_and_keeps_matching_progress(self):
+        self.search()
+        state = self.search()
+        path = self.out / 'denim/state.json'
+        old = state['points'][0]
+        state['points'].append(dict(point='legacy', query='old', done=True))
+        path.write_text(json.dumps(state))
+        plan = self.root / 'denim.json'
+        record = json.loads(plan.read_text())
+        record['sectionRequirements'][0]['photoTargets'].append(
+            dict(query='modern denim seam', description='Later stitching', tag='Later'))
+        plan.write_text(json.dumps(record))
+        resumed = self.search()
+        self.assertEqual(resumed['round'], 3)
+        self.assertFalse(resumed['complete'])
+        self.assertEqual(resumed['points'][0], old)
+        self.assertEqual(resumed['points'][1]['tried'], ['modern denim seam'])
+        self.assertEqual(resumed['points'][1]['tag'], 'Later')
+        self.assertTrue(self.search()['complete'])
+        self.assertEqual(self.search()['round'], 4)
+
+    def test_no_plan_keeps_existing_state_and_pending_review(self):
+        state = self.search(images='one')
+        plan = self.root / 'denim.json'
+        plan.unlink()
+        self.assertEqual(self.search(), state)
+        self.assertEqual(find.queue(str(self.out), 1), [])
+
 
 if __name__ == '__main__':
     unittest.main()
