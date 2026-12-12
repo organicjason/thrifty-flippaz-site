@@ -1,6 +1,9 @@
 name: Thrifty Flippaz video pipeline
 run-name: Video intake and private delivery
 on:
+  push:
+    branches: [production/cloudflare]
+    paths: [.github/workflows/video-pipeline.yml]
   schedule:
     - cron: '8,38 * * * *'
   workflow_dispatch:
@@ -18,7 +21,8 @@ on:
       - scripts/compile_scene_graph.py
       - scripts/render_video.py
       - config/story_bible.json
-      - templates/*_golden.json
+      - templates/story_cut.json
+      - templates/proof_cut.json
 
 permissions:
   contents: read
@@ -54,16 +58,16 @@ jobs:
           DRIVE: ${{ secrets.VIDEO_DRIVE_JSON != '' }}
           WRITER: ${{ secrets.DEEPSEEKAPI2 != '' }}
           REVIEW: ${{ secrets.CHATGBTAPI != '' }}
-          REQUEST: ${{ inputs.mode || 'process' }}
+          REQUEST: ${{ github.event_name == 'push' && 'check' || inputs.mode || 'process' }}
           ENABLED: ${{ vars.VIDEO_PAID_AUTHORIZED == 'true' }}
         run: |
-          echo "Drive configured=$DRIVE DeepSeek configured=$WRITER OpenAI configured=$REVIEW Paid mode enabled=$ENABLED" >> "$GITHUB_STEP_SUMMARY"
+          echo "Drive configured=$DRIVE DeepSeek configured=$WRITER OpenAI configured=$REVIEW Paid mode enabled=$ENABLED" | tee -a "$GITHUB_STEP_SUMMARY"
           mode=check
           if [ "$DRIVE" = true ] && [ "$REQUEST" != check ]; then mode=prepare; fi
           if [ "$mode" = prepare ] && [ "$REQUEST" = process ] && [ "$WRITER" = true ] && [ "$REVIEW" = true ] && [ "$ENABLED" = true ]; then mode=process; fi
           echo "mode=$mode" >> "$GITHUB_OUTPUT"
           echo "drive=$DRIVE" >> "$GITHUB_OUTPUT"
-          echo "Effective mode=$mode" >> "$GITHUB_STEP_SUMMARY"
+          echo "Effective mode=$mode" | tee -a "$GITHUB_STEP_SUMMARY"
       - if: steps.config.outputs.drive == 'true'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone python3-pil python3-fonttools python3-brotli
       - name: Scan Drive and resume private receipts
