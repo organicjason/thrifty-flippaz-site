@@ -1,4 +1,5 @@
 name: Automatic guide pipeline
+run-name: ${{ github.event_name == 'workflow_dispatch' && inputs.readiness_slot && format('Guide readiness catch-up {0}', inputs.readiness_slot) || 'Automatic guide pipeline' }}
 
 # One recurring machine pipeline. GUIDE_AUTOMATION_ENABLED is the one-time kill
 # switch; no recurring evidence entry, photo review, screenshot, or approval step
@@ -11,6 +12,10 @@ on:
     - cron: '17 11 * * *'
   workflow_dispatch:
     inputs:
+      readiness_slot:
+        description: UTC schedule slot for a research-input check only
+        type: string
+        default: ''
       pilot:
         description: Run one authorized OpenAI pilot with scheduled generation disabled
         type: boolean
@@ -51,7 +56,7 @@ jobs:
         run: python3 scripts/guide_openai.py probe
 
   research-readiness:
-    if: github.event_name == 'push' || github.event_name == 'schedule'
+    if: github.event_name == 'push' || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.readiness_slot != '')
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -90,7 +95,7 @@ jobs:
     if: >-
       ((github.event_name == 'schedule' && github.ref_name == github.event.repository.default_branch &&
         vars.GUIDE_AUTOMATION_ENABLED == 'true') ||
-       (github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/production/cloudflare' &&
+       (github.event_name == 'workflow_dispatch' && inputs.readiness_slot == '' && github.ref == 'refs/heads/production/cloudflare' &&
         (vars.GUIDE_AUTOMATION_ENABLED == 'true' || (inputs.pilot && vars.GUIDE_OPENAI_PAID_AUTHORIZED == 'true')))) &&
       (vars.GUIDE_OPENAI_PAID_AUTHORIZED == 'true' || vars.GUIDE_DEEPSEEK_PAID_AUTHORIZED == 'true')
     runs-on: ubuntu-latest
