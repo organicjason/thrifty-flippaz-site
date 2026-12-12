@@ -392,6 +392,99 @@ test("a missed guide slot recovers readiness only and reuses its exact destinati
   assert.deepEqual(writes, [{ref: "production/cloudflare", inputs: {readiness_slot: due}}]);
 });
 
+function readinessFixture() {
+  const due = "2026-12-12T11:17:00.000Z";
+  const repo = "org/site";
+  const receipt = {...run, id: 77, event: "workflow_dispatch", created_at: due,
+    updated_at: "2026-12-12T11:20:00Z", head_branch: "production/cloudflare",
+    display_title: "Guide readiness catch-up " + due, repository: {full_name: repo},
+    path: ".github/workflows/guide-improve.yml"};
+  const jobs = [{id: 501, run_id: 77, run_attempt: 1, name: "research-readiness",
+    conclusion: "failure", steps: [{name: "Run actions/upload-artifact@v4", conclusion: "failure"}]},
+    {name: "build-guide", conclusion: "skipped"}];
+  const history = [receipt], dispatches = [receipt], writes = [];
+  const api = async (path, method = "GET") => {
+    if (method === "POST") return writes.push(path);
+    if (path.includes("event=workflow_dispatch")) return {workflow_runs: dispatches};
+    if (path.includes("event=schedule")) return {workflow_runs: []};
+    if (path.includes("/runs?")) return {workflow_runs: history};
+    if (path.includes("/jobs?")) return {jobs};
+    if (path.includes("/artifacts?")) return {artifacts: [
+      {id: 998, name: "guide-readiness-77-1", size_in_bytes: 120},
+      {id: 999, name: "guide-readiness-77-2", size_in_bytes: 130}]};
+    return {state: "active"};
+  };
+  const check = (minutes = 180) => resume("guide-improve.yml", {api,
+    env: {GITHUB_REPOSITORY: repo}, now: Date.parse(due) + minutes * 60000});
+  return {history, dispatches, receipt, jobs, writes, check};
+}
+
+test("a page of probes cannot hide a readiness receipt, active pilot or cancellation", async () => {
+  const f = readinessFixture();
+  f.history.length = 0;
+  for (let i = 0; i < 30; i++) f.history.push({...run, id: 100 + i, event: "push"});
+  f.jobs[0].conclusion = f.receipt.conclusion = "success";
+  assert.equal((await f.check()).artifactId, 998);
+  f.receipt.conclusion = "cancelled";
+  assert.equal((await f.check()).reason, "inspect readiness catch-up outcome");
+  f.receipt.status = "queued";
+  f.receipt.display_title = "Automatic guide pipeline";
+  assert.equal((await f.check(80)).action, "wait");
+  assert.deepEqual(f.writes, []);
+});
+
+test("only the failed readiness job retries with backoff, then its new receipt wins", async () => {
+  const f = readinessFixture();
+  assert.equal((await f.check(62)).action, "wait");
+  assert.equal((await f.check(63)).action, "retry");
+  f.receipt.status = "queued";
+  assert.equal((await f.check(64)).action, "wait");
+  f.receipt.status = "completed";
+  f.jobs[0].run_attempt = f.receipt.run_attempt = 2;
+  f.receipt.updated_at = "2026-12-12T12:22:00Z";
+  assert.equal((await f.check(184)).action, "wait");
+  f.jobs[0].conclusion = f.receipt.conclusion = "success";
+  assert.equal((await f.check(185)).artifactId, 999);
+  assert.equal((await f.check(186)).artifactId, 999);
+  assert.deepEqual(f.writes, ["/actions/jobs/501/rerun"]);
+});
+
+test("readiness recovery rejects untrusted, repeated, mixed and deterministic failures", async () => {
+  const f = readinessFixture();
+  for (const [obj, key, bad] of [
+    [f.receipt, "path", "other.yml"], [f.receipt.repository, "full_name", "other/site"],
+    [f.jobs[0], "run_id", 78], [f.jobs[0], "run_attempt", 2], [f.jobs[0], "id", undefined],
+    [f.jobs[0].steps[0], "name", "Test readiness outcomes offline"],
+    [f.jobs[1], "conclusion", "success"], [f.jobs[1], "conclusion", "failure"]
+  ]) {
+    const original = obj[key];
+    obj[key] = bad;
+    assert.equal((await f.check()).action, "repair");
+    obj[key] = original;
+  }
+  f.jobs[0].run_attempt = f.receipt.run_attempt = 3;
+  assert.equal((await f.check(600)).action, "repair");
+  assert.deepEqual(f.writes, []);
+});
+
+test("scheduled readiness retries only the default branch and holds a saturated history", async () => {
+  const f = readinessFixture();
+  f.receipt.event = "schedule";
+  assert.equal((await f.check()).action, "repair");
+  f.receipt.head_branch = "main";
+  assert.equal((await f.check()).jobId, 501);
+  assert.deepEqual(f.writes, ["/actions/jobs/501/rerun"]);
+
+  const full = readinessFixture();
+  full.history.length = 0;
+  for (let i = 0; i < 30; i++) full.history.push({...run, id: 100 + i, event: "push"});
+  full.dispatches.length = 0;
+  for (let i = 0; i < 100; i++)
+    full.dispatches.push({...full.receipt, id: 200 + i, display_title: "Automatic guide pipeline"});
+  assert.equal((await full.check()).action, "repair");
+  assert.deepEqual(full.writes, []);
+});
+
 test("nightly photos recover one missed UTC slot, then reconcile without repeating the writer", async () => {
   const due = "2026-12-12T10:33:00.000Z";
   const history = [{...run, head_branch: "main", created_at: "2026-12-12T03:37:52Z"}];
