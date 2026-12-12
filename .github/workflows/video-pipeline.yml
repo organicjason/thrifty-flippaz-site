@@ -1,0 +1,81 @@
+name: Thrifty Flippaz video pipeline
+run-name: Video intake and private delivery
+on:
+  push:
+    branches: [production/cloudflare]
+    paths: [.github/workflows/video-pipeline.yml]
+  schedule:
+    - cron: '8,38 * * * *'
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Check setup, prepare sidecars, or run the authorized pipeline
+        type: choice
+        options: [check, prepare, process]
+        default: check
+  pull_request:
+    branches: [production/cloudflare]
+    paths:
+      - .github/workflows/video-pipeline.yml
+      - scripts/video_*.py
+      - scripts/compile_scene_graph.py
+      - scripts/render_video.py
+      - config/story_bible.json
+      - templates/story_cut.json
+      - templates/proof_cut.json
+
+permissions:
+  contents: read
+concurrency:
+  group: video-pipeline-${{ github.event.pull_request.number || 'production' }}
+  cancel-in-progress: false
+
+jobs:
+  tests:
+    if: github.event_name == 'pull_request' || inputs.mode == 'check'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone python3-pil python3-fonttools python3-brotli
+      - name: Offline pipeline tests with isolated local media
+        run: /usr/bin/python3 scripts/video_pipeline_test.py
+  intake:
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/production/cloudflare')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: production/cloudflare
+      - name: Check configuration without exposing inputs
+        id: config
+        env:
+          DRIVE: ${{ secrets.VIDEO_DRIVE_JSON != '' }}
+          WRITER: ${{ secrets.DEEPSEEKAPI2 != '' }}
+          REVIEW: ${{ secrets.CHATGBTAPI != '' }}
+          REQUEST: ${{ github.event_name == 'push' && 'check' || inputs.mode || 'process' }}
+          ENABLED: ${{ vars.VIDEO_PAID_AUTHORIZED == 'true' }}
+        run: |
+          echo "Drive configured=$DRIVE DeepSeek configured=$WRITER OpenAI configured=$REVIEW Paid mode enabled=$ENABLED" | tee -a "$GITHUB_STEP_SUMMARY"
+          mode=check
+          if [ "$DRIVE" = true ] && [ "$REQUEST" != check ]; then mode=prepare; fi
+          if [ "$mode" = prepare ] && [ "$REQUEST" = process ] && [ "$WRITER" = true ] && [ "$REVIEW" = true ] && [ "$ENABLED" = true ]; then mode=process; fi
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          echo "drive=$DRIVE" >> "$GITHUB_OUTPUT"
+          echo "Effective mode=$mode" | tee -a "$GITHUB_STEP_SUMMARY"
+      - if: steps.config.outputs.drive == 'true'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone python3-pil python3-fonttools python3-brotli
+      - name: Scan Drive and resume private receipts
+        if: steps.config.outputs.drive == 'true'
+        env:
+          VIDEO_DRIVE_JSON: ${{ secrets.VIDEO_DRIVE_JSON }}
+          VIDEO_PAID_AUTHORIZED: ${{ steps.config.outputs.mode == 'process' }}
+          DEEPSEEK_API_KEY: ${{ steps.config.outputs.mode == 'process' && secrets.DEEPSEEKAPI2 || '' }}
+          OPENAI_API_KEY: ${{ steps.config.outputs.mode == 'process' && secrets.CHATGBTAPI || '' }}
+          DEEPSEEK_DAILY_BUDGET_USD: ${{ vars.DEEPSEEK_DAILY_BUDGET_USD || '1.50' }}
+        run: /usr/bin/python3 scripts/video_intake.py ${{ steps.config.outputs.mode }}

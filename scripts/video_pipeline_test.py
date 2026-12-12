@@ -1,0 +1,201 @@
+"""No model, Google Drive, public upload, repository write or credential needed."""
+import copy
+import json
+import os
+from pathlib import Path
+import shutil
+import tempfile
+import time
+import unittest
+from unittest.mock import patch
+
+import video_api
+import video_intake as ingest
+import render_video
+from compile_scene_graph import BIBLE, ZONES, compile_graph, profile_for, slots, safe_text, select_profile
+from video_api import Hold, file_hash, need
+
+
+class Fixture:
+    def __init__(self):
+        self.calls = []
+        self.series = 'Empty_Handed'
+
+    def transcribe(self,audio,seconds):
+        self.calls.append('speech')
+        assert audio.suffix=='.m4a' and audio.stat().st_size<=250000
+        return [dict(start=16.4,end=19.7,text='Test caption')] if seconds>=20 else []
+
+    def decide(self,purpose,prompt,data,sheets):
+        self.calls.append(purpose)
+        assert all(f.suffix=='.jpg' and f.stat().st_size<=300000 for f in sheets)
+        if purpose=='classify':
+            return dict(series=self.series,item_slug='fixture_only',focus='top_left',clear=['bottom_right'],
+                        clean=True,private=False,roles=[b[2] for b in BIBLE['series'][self.series]['beats']])
+        return dict(payoff='watch',cuts=[dict(source=0,start_frame=s['at'],speech=0 if s['at']==480 else None)
+                                         for s in data['slots']])
+
+    def review(self,frames,expected):
+        self.calls.append('qa')
+        assert len(frames)==len(expected) and expected[0]['text'] is None
+        assert all(f.suffix=='.jpg' for f in frames)
+        return {'fixture_only':True}
+
+
+class Video(unittest.TestCase):
+    def setUp(self):
+        self.scratch = tempfile.TemporaryDirectory()
+        self.addCleanup(self.scratch.cleanup)
+        self.root = Path(self.scratch.name)
+        self.drive = self.root/'drive'
+        for d in [ingest.RAW,ingest.GOLD,ingest.READY,ingest.VAULT]:
+            (self.drive/d).mkdir(parents=True)
+        self.ai = Fixture()
+
+    def scan(self,mode):
+        with tempfile.TemporaryDirectory() as tmp:
+            return ingest.sweep(ingest.Drive(Path(tmp),self.drive),mode,self.ai,time.time()+200)
+
+    def test_full_offline(self):
+        # Synthetic picture and nonmusical test noise. No user footage or API.
+        src = self.drive/ingest.RAW/'JASON_test.MOV'
+        bed = self.drive/ingest.GOLD/'vintage_soul_instrumental.m4a'
+        render_video.ff('-f','lavfi','-i','testsrc2=s=288x512:r=30:d=20.3','-f','lavfi','-i',
+                        'anoisesrc=d=20.3:c=pink:r=48000:a=0.2:s=7','-c:v','libx264','-threads','2','-c:a','aac',str(src))
+        render_video.ff('-f','lavfi','-i','anoisesrc=d=22:c=brown:r=48000:a=0.1:s=5','-c:a','aac',str(bed))
+        self.assertEqual(self.scan('prepare'),{'prepared':1})
+        self.assertTrue(src.exists())
+        self.assertFalse(self.ai.calls)
+        with patch.object(self.ai,'review',side_effect=Hold('vision failed')):
+            result = self.scan('process')
+        self.assertIn('held: vision failed',result)
+        self.assertFalse(list((self.drive/ingest.READY).glob('*.mp4')))
+        self.assertFalse(src.exists())
+        self.assertEqual(len(list(self.drive.rglob('_index.json'))),1)
+        result = self.scan('process')
+        self.assertEqual(result.get('ready'),1,result)
+        self.assertEqual(self.ai.calls.count('speech'),1)
+        self.assertEqual(self.ai.calls.count('classify'),1)
+        record = json.loads(next((self.drive/ingest.WORK/'review').glob('*.json')).read_text())
+        output = next((self.drive/ingest.READY).glob('*.mp4'))
+        self.assertEqual(record['sha256'],file_hash(output))
+        self.assertEqual(record['qa']['frames'],600)
+        self.assertTrue(all(record['graph']['qa_verification'].values()))
+        self.assertEqual(record['graph']['scenes'][-1]['graphic_safe_zone'],'bottom_right')
+        self.assertLessEqual(abs(record['qa']['lufs']+14),.6)
+        prior = list(self.ai.calls)
+        self.assertEqual(self.scan('process'),{'completed':1})
+        self.assertEqual(prior,self.ai.calls)
+        if os.getenv('TF_TEST_OUTPUT'):
+            shutil.copyfile(output,os.environ['TF_TEST_OUTPUT'])
+
+    def test_routes(self):
+        self.assertEqual([len(BIBLE[k]) for k in ('series','plots','content_types')],[7,6,10])
+        for route in BIBLE['series'].values():
+            for name in route['profiles']:
+                timeline=slots(route,profile_for(name))
+                self.assertGreaterEqual(timeline[0]['frames'],45)
+                self.assertEqual(sum(x['frames'] for x in timeline),route['beats'][-1][1]*30)
+        for text in ['123 Main Street','Sold for 75','Contact x@example.com']:
+            with self.assertRaises(Hold):
+                safe_text(text)
+
+    def test_negative(self):
+        sheet=self.root/'test.jpg'
+        sheet.write_bytes(b'fixture')
+        index=dict(sheet_sha256=file_hash(sheet),owner_audio=True,segments=[dict(start_ms=16400,end_ms=19700,text='Test caption')],
+                   sha256='1'*64,media='source.MOV',frames=600,routing=self.ai.decide('classify','',{},[sheet]))
+        for k,v in [('owner_audio',False),('frames',30),('sheet_sha256',''),('segments',[]),
+                    ('clean',False),('private',True),('clear',['top_left']),('roles',[])]:
+            bad=copy.deepcopy(index)
+            (bad if k in bad else bad['routing'])[k]=v
+            with self.assertRaises(Hold,msg=k):
+                compile_graph([bad],[sheet],self.ai)
+        with patch.object(self.ai,'decide',return_value={'payoff':'watch','cuts':[],'text':'invention'}):
+            with self.assertRaises(Hold):
+                compile_graph([index],[sheet],self.ai)
+
+    def test_archetypes(self):
+        self.assertEqual(set(BIBLE['profiles']),{'Story_Cut','Proof_Cut'})
+        self.assertEqual(set(BIBLE['content_defaults']),set(BIBLE['content_types']))
+        for name in ['community','photography_vintage_soul','behind_the_scenes']:
+            self.assertEqual(BIBLE['content_defaults'][name],'Story_Cut')
+        for name in ['the_find','id_and_value']:
+            self.assertEqual(BIBLE['content_defaults'][name],'Proof_Cut')
+        route=BIBLE['series']['From_The_Same_Box']
+        self.assertEqual(select_profile(route),'Story_Cut')
+        self.assertEqual(select_profile(route,'linked-sale'),'Proof_Cut')
+        for name,route_id,new_max in [('Proof_Cut','What_Sold',2),('Story_Cut','Empty_Handed',3)]:
+            style=profile_for(name)
+            route=BIBLE['series'][route_id]
+            old=slots(route,style)
+            style['cut_rhythm_sec']['max']=new_max
+            self.assertNotEqual(old,slots(route,style))
+            self.assertNotEqual(style,profile_for(name))
+
+    def test_receipt_and_pin(self):
+        sheet=self.root/'sample.jpg'
+        sheet.write_bytes(b'sample')
+        self.ai.series='What_Sold'
+        route=self.ai.decide('classify','',{},[sheet])
+        idx=dict(sheet_sha256=file_hash(sheet),owner_audio=False,segments=[],sha256='1'*64,
+                 media='source.MOV',frames=750,routing=route)
+        with self.assertRaisesRegex(Hold,'missing unique verified sale'):
+            compile_graph([idx],[sheet],self.ai)
+        idx['sale_slug']='fixture-only'
+        style=profile_for('Proof_Cut')
+        with patch('compile_scene_graph.verified_sale',return_value='Sold $10 · Shipping unknown'), \
+             patch('compile_scene_graph.profile_for',return_value=style):
+            first=compile_graph([idx],[sheet],self.ai)
+            style['badge_duration_frames']=45
+            graph=compile_graph([idx],[sheet],self.ai)
+        self.assertNotEqual(first['style_digest'],graph['style_digest'])
+        card=next(s for s in graph['scenes'] if s['effect_preset']=='comp_receipt_stack')
+        self.assertEqual(card['badge_frames'],45)
+        self.assertEqual(graph['style_profile'],'Proof_Cut')
+        # Short diagnostic export to verify card entrance, exit and safe area.
+        detail=dict(graph['scenes'][1],effect_preset='provenance_pin_drop',callout_pin=[.2,.2])
+        graph['scenes']=[graph['scenes'][0],detail,card]
+        graph['total_duration_sec']=sum(s['frames'] for s in graph['scenes'])/30
+        src,bed,out=[self.root/n for n in ['test.MOV','test.m4a','result.mp4']]
+        render_video.ff('-f','lavfi','-i','color=c=navy:s=288x512:r=30:d=6','-c:v','libx264',str(src))
+        render_video.ff('-f','lavfi','-i','anoisesrc=d=7:c=brown:r=48000:a=0.1:s=9','-c:a','aac',str(bed))
+        with self.assertRaisesRegex(Hold,'template changed'):
+            render_video.render(graph,{},bed,out)
+        with patch.object(render_video,'profile_for',return_value=style):
+            exp=render_video.render(graph,{idx['sha256']:src},bed,out)
+        render_video.audit(out,graph,exp,self.ai)
+        self.assertGreater(render_video.frame(out,65).getpixel((246,414))[0],110)
+        for f in (0,44,90+45,90+65):
+            self.assertLess(render_video.frame(out,f).getpixel((900,1410))[0],30)
+        self.assertGreater(render_video.frame(out,90+35).getpixel((900,1410))[0],110)
+        with self.assertRaisesRegex(Hold,'missing overlay'):
+            render_video.audit(out,graph,[],self.ai)
+        if os.getenv('TF_TEST_OUTPUT'):
+            shutil.copyfile(out,Path(os.environ['TF_TEST_OUTPUT']).with_name('proof-test.mp4'))
+
+    def test_daily_ledger(self):
+        state={'openai_daily':{}}
+        with patch.object(video_api,'transaction',side_effect=lambda f:f(state)[0]):
+            video_api.reserve('a',14_999_999)
+            with self.assertRaises(Hold):
+                video_api.reserve('b',2)
+            video_api.settle('a',100,{'id':1})
+            video_api.reserve('b',500)
+            with self.assertRaises(Hold):
+                video_api.reserve('b',500)
+            self.assertEqual(sum(state['openai_daily'].values()),600)
+
+    def test_api_off(self):
+        with patch.dict(os.environ,{},clear=True):
+            with self.assertRaises(Hold):
+                video_api.Providers(None).once(['test'],1,lambda: self.fail('network'))
+
+    def test_grouping(self):
+        rows=[dict(captured=t,sha256=str(t),routing=dict(series='Empty_Handed',item_slug=k))
+              for t,k in [(1000,'a'),(1001,'b'),(1599,'a'),(2199,'a')]]
+        self.assertEqual(sorted(len(x) for x in ingest.groups(rows)),[1,1,2])
+
+
+if __name__=='__main__':
+    unittest.main(verbosity=2)
