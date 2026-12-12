@@ -109,6 +109,18 @@
         ]
       }
     },
+    "rockport-ohio-school-warrants-1888": {
+      "facebook_marketplace": {
+        "status": "posted",
+        "url": "https://www.facebook.com/marketplace/item/1495799519164358/",
+        "listingId": "1495799519164358",
+        "postedAt": "2026-12-12",
+        "verifiedAt": "2026-12-12T14:49:21Z",
+        "evidence": [
+          "data/marketplace/marketplace-posted.json (Dash)"
+        ]
+      }
+    },
     "signed-ceramic-portrait-mask-sculpture": {
       "facebook_marketplace": {
         "status": "posted",
