@@ -1,0 +1,251 @@
+{
+ "slug": "what-is-an-estate-cleanout-and-how-much-does-it-cost",
+ "guide": "src/content/guides/what-is-an-estate-cleanout-and-how-much-does-it-cost.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "What does an estate cleanout include",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "What does an estate cleanout include",
+   "query": "What does an estate cleanout include",
+   "candidates": []
+  },
+  {
+   "point": "an estate sale",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "an estate sale",
+   "query": "an estate sale",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Act_of_sale_of_the_W%C4%99gleszyn_estate_to_Feliks_Maj_(1).jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Act_of_sale_of_the_W%C4%99gleszyn_estate_to_Feliks_Maj_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "",
+     "title": "Act of sale of the W\u0119gleszyn estate to Feliks Maj (1).jpg",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Act_of_sale_of_the_W%C4%99gleszyn_estate_to_Feliks_Maj_(2).jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/5/57/Act_of_sale_of_the_W%C4%99gleszyn_estate_to_Feliks_Maj_%282%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "",
+     "title": "Act of sale of the W\u0119gleszyn estate to Feliks Maj (2).jpg",
+     "code": "1B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Act_of_sale_of_the_W%C4%99gleszyn_estate_to_Feliks_Maj_(3).jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/f/fa/Act_of_sale_of_the_W%C4%99gleszyn_estate_to_Feliks_Maj_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "",
+     "title": "Act of sale of the W\u0119gleszyn estate to Feliks Maj (3).jpg",
+     "code": "1C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Act_of_sale_of_the_W%C4%99gleszyn_estate_to_Feliks_Maj_(4).jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/3/3a/Act_of_sale_of_the_W%C4%99gleszyn_estate_to_Feliks_Maj_%284%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "",
+     "title": "Act of sale of the W\u0119gleszyn estate to Feliks Maj (4).jpg",
+     "code": "1D"
+    }
+   ]
+  },
+  {
+   "point": "junk removal",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "junk removal",
+   "query": "junk removal",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Big_Blue_Junk_Removal_Ford_F-550.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Big_Blue_Junk_Removal_Ford_F-550.jpg/1280px-Big_Blue_Junk_Removal_Ford_F-550.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "TaurusEmerald",
+     "title": "Big Blue Junk Removal Ford F-550.jpg",
+     "code": "2A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Big_Ochsner_and_Junk_Removal,_Jefferson_Highway,_Louisiana_01.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Big_Ochsner_and_Junk_Removal%2C_Jefferson_Highway%2C_Louisiana_01.jpg/1280px-Big_Ochsner_and_Junk_Removal%2C_Jefferson_Highway%2C_Louisiana_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Infrogmation of New Orleans",
+     "title": "Big Ochsner and Junk Removal, Jefferson Highway, Louisiana 01.jpg",
+     "code": "2B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Big_Ochsner_and_Junk_Removal,_Jefferson_Highway,_Louisiana_02.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Big_Ochsner_and_Junk_Removal%2C_Jefferson_Highway%2C_Louisiana_02.jpg/1280px-Big_Ochsner_and_Junk_Removal%2C_Jefferson_Highway%2C_Louisiana_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Infrogmation of New Orleans",
+     "title": "Big Ochsner and Junk Removal, Jefferson Highway, Louisiana 02.jpg",
+     "code": "2C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Haul_Away_Junk_Removal_Services_Truck_and_Trailer.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Haul_Away_Junk_Removal_Services_Truck_and_Trailer.jpg/1280px-Haul_Away_Junk_Removal_Services_Truck_and_Trailer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Haulaway1234",
+     "title": "Haul Away Junk Removal Services Truck and Trailer.jpg",
+     "code": "2D"
+    }
+   ]
+  },
+  {
+   "point": "a cleanout",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "a cleanout",
+   "query": "a cleanout",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Cleanout.png",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/6/69/Cleanout.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Rdelamater011",
+     "title": "Cleanout.png",
+     "code": "3A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Cleanout_-_Arlington,_MA_-_01.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Cleanout_-_Arlington%2C_MA_-_01.jpg/1280px-Cleanout_-_Arlington%2C_MA_-_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "Daderot",
+     "title": "Cleanout - Arlington, MA - 01.jpg",
+     "code": "3B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Cleanout_-_Arlington,_MA_-_DSC00937.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Cleanout_-_Arlington%2C_MA_-_DSC00937.jpg/1280px-Cleanout_-_Arlington%2C_MA_-_DSC00937.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "Daderot",
+     "title": "Cleanout - Arlington, MA - DSC00937.jpg",
+     "code": "3C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Cleanout_-_Arlington,_MA_-_DSC03496.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Cleanout_-_Arlington%2C_MA_-_DSC03496.jpg/1280px-Cleanout_-_Arlington%2C_MA_-_DSC03496.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "Daderot",
+     "title": "Cleanout - Arlington, MA - DSC03496.jpg",
+     "code": "3D"
+    }
+   ]
+  },
+  {
+   "point": "The ways to clear a house, compared",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "The ways to clear a house, compared",
+   "query": "The ways to clear a house, compared",
+   "candidates": []
+  },
+  {
+   "point": "Estate sale company",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "Estate sale company",
+   "query": "Estate sale company",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Beautiful_Homes_for_Sale_(1909)_(ADVERT_89).jpeg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Beautiful_Homes_for_Sale_%281909%29_%28ADVERT_89%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Trine Agency",
+     "title": "Beautiful Homes for Sale (1909) (ADVERT 89).jpeg",
+     "code": "4A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox,_Hillegersberg,_Rotterdam_(2023)_01.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox%2C_Hillegersberg%2C_Rotterdam_%282023%29_01.jpg/1280px-De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox%2C_Hillegersberg%2C_Rotterdam_%282023%29_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Donald Trung Quoc Don (Ch\u1eef H\u00e1n: \u5fb5\u570b\u55ae) - Wikimedia Commons - \u00a9 CC BY-SA 4.0 Intern",
+     "title": "De Rotterdamsche Vastgoed Maatschappij \"for sale\" on a mailbox, Hillegersberg, Rotterdam (2023) 01.jpg",
+     "code": "4B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox,_Hillegersberg,_Rotterdam_(2023)_02.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox%2C_Hillegersberg%2C_Rotterdam_%282023%29_02.jpg/1280px-De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox%2C_Hillegersberg%2C_Rotterdam_%282023%29_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Donald Trung Quoc Don (Ch\u1eef H\u00e1n: \u5fb5\u570b\u55ae) - Wikimedia Commons - \u00a9 CC BY-SA 4.0 Intern",
+     "title": "De Rotterdamsche Vastgoed Maatschappij \"for sale\" on a mailbox, Hillegersberg, Rotterdam (2023) 02.jpg",
+     "code": "4C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Home_for_Sale_(1909)_(ADVERT_87).jpeg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Home_for_Sale_%281909%29_%28ADVERT_87%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Kelley Real Estate and Investment",
+     "title": "Home for Sale (1909) (ADVERT 87).jpeg",
+     "code": "4D"
+    }
+   ]
+  },
+  {
+   "point": "Cleanout / junk-removal company",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "Cleanout / junk-removal company",
+   "query": "Cleanout / junk-removal company",
+   "candidates": []
+  },
+  {
+   "point": "Consignment for the valuables",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "Consignment for the valuables",
+   "query": "Consignment for the valuables",
+   "candidates": []
+  }
+ ]
+}

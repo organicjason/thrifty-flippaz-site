@@ -1,0 +1,34 @@
+{
+  "result": "blocked",
+  "selected": 0,
+  "blocked": [
+    {
+      "point": "The short answer",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "What to pull out first",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "14K RGP",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "What did buyers actually pay",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "What these show",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "One local offer or several listings",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Can I start with one picture",
+      "reason": "target lacks automatic section, description, or anchor"
+    }
+  ]
+}

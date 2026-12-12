@@ -1,0 +1,131 @@
+{
+ "slug": "is-selling-inherited-items-taxable",
+ "guide": "src/content/guides/is-selling-inherited-items-taxable.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "What is my basis in something I inherited",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "What is my basis in something I inherited",
+   "query": "What is my basis in something I inherited",
+   "candidates": []
+  },
+  {
+   "point": "fair market value at the date of the person's death",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "fair market value at the date of the person's death",
+   "query": "fair market value at the date of the person's death",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Rosa_Bonheur,_The_Horse_Fair,_1852%E2%80%9355.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Rosa_Bonheur%2C_The_Horse_Fair%2C_1852%E2%80%9355.jpg/1280px-Rosa_Bonheur%2C_The_Horse_Fair%2C_1852%E2%80%9355.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Rosa Bonheur",
+     "title": "Rosa Bonheur, The Horse Fair, 1852\u201355.jpg",
+     "code": "1A"
+    }
+   ]
+  },
+  {
+   "point": "fair market value on the alternate valuation date",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "fair market value on the alternate valuation date",
+   "query": "fair market value on the alternate valuation date",
+   "candidates": []
+  },
+  {
+   "point": "When do I owe tax on selling inherited items",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "When do I owe tax on selling inherited items",
+   "query": "When do I owe tax on selling inherited items",
+   "candidates": []
+  },
+  {
+   "point": "Is there a different rate for collectibles",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "Is there a different rate for collectibles",
+   "query": "Is there a different rate for collectibles",
+   "candidates": [
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/25186605@N04/17149153828",
+     "image": "https://live.staticflickr.com/7796/17149153828_a5ba09529b_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Jeremy Levine Design",
+     "title": "A Roof Deck that Angles to the Different Views",
+     "code": "2A"
+    }
+   ]
+  },
+  {
+   "point": "Do I need to report the sale even if there's no gain",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "Do I need to report the sale even if there's no gain",
+   "query": "Do I need to report the sale even if there's no gain",
+   "candidates": []
+  },
+  {
+   "point": "What records should I keep",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "What records should I keep",
+   "query": "What records should I keep",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:The_Existence_of_What_Should_Be.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/The_Existence_of_What_Should_Be.jpg/1280px-The_Existence_of_What_Should_Be.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Nungruthai Sannok",
+     "title": "The Existence of What Should Be.jpg",
+     "code": "3A"
+    }
+   ]
+  },
+  {
+   "point": "Write down the date of death",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "Write down the date of death",
+   "query": "Write down the date of death",
+   "candidates": [
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/139494057@N07/41229073911",
+     "image": "https://live.staticflickr.com/814/41229073911_3d2d1814ce.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "bhumanidades",
+     "title": "Writing down the myths / edited by Joseph Falaky Nagy",
+     "code": "4A"
+    }
+   ]
+  }
+ ]
+}

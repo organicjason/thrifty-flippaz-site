@@ -1,0 +1,38 @@
+{
+  "result": "blocked",
+  "selected": 0,
+  "blocked": [
+    {
+      "point": "The short answer",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "What do consignment shops take",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Name-brand and designer",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Current styles",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "In-season",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "What do they usually turn down",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "How to sell clothes to consignment stores",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Local places that take clothes",
+      "reason": "target lacks automatic section, description, or anchor"
+    }
+  ]
+}

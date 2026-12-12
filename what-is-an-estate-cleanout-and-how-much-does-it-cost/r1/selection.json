@@ -1,0 +1,38 @@
+{
+  "result": "blocked",
+  "selected": 0,
+  "blocked": [
+    {
+      "point": "What does an estate cleanout include",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "an estate sale",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "junk removal",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "a cleanout",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "The ways to clear a house, compared",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Estate sale company",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Cleanout / junk-removal company",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Consignment for the valuables",
+      "reason": "target lacks automatic section, description, or anchor"
+    }
+  ]
+}

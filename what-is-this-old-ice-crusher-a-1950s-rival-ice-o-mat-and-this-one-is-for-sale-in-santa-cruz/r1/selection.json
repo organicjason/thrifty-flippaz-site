@@ -1,0 +1,38 @@
+{
+  "result": "blocked",
+  "selected": 0,
+  "blocked": [
+    {
+      "point": "The short answer",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Maker / Brand",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Era / Year",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Key ID Marks",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Condition & Testing",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Recent Sold Prices",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Included Items",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Model Number",
+      "reason": "target lacks automatic section, description, or anchor"
+    }
+  ]
+}

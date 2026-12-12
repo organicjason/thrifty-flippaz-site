@@ -1,0 +1,38 @@
+{
+  "result": "blocked",
+  "selected": 0,
+  "blocked": [
+    {
+      "point": "What do estate sale shoppers come for",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Tools",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Furniture with style or quality",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Jewelry",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Vintage clothing and accessories",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Records, cameras and audio gear",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Kitchenware people still use",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Art, lamps and decor",
+      "reason": "target lacks automatic section, description, or anchor"
+    }
+  ]
+}

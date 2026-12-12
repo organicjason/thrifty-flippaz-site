@@ -1,0 +1,38 @@
+{
+  "result": "blocked",
+  "selected": 0,
+  "blocked": [
+    {
+      "point": "How to tell what china you have",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "backstamp",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "What decides the value",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Maker and pattern",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Condition",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Completeness",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Replacement demand",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Where to sell antique dishes",
+      "reason": "target lacks automatic section, description, or anchor"
+    }
+  ]
+}

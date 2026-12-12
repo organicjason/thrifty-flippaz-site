@@ -1,0 +1,133 @@
+{
+ "slug": "is-my-old-china-worth-anything",
+ "guide": "src/content/guides/is-my-old-china-worth-anything.md",
+ "title": "Is my old china worth anything?",
+ "round": 1,
+ "points": [
+  {
+   "point": "How to tell what china you have",
+   "section": null,
+   "query": "How to tell what china you have",
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "How to tell what china you have",
+   "tried": [
+    "How to tell what china you have"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "backstamp",
+   "section": null,
+   "query": "backstamp",
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "backstamp",
+   "tried": [
+    "backstamp"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/2559/3995977972_2510931052_b.jpg",
+    "https://live.staticflickr.com/6100/6365187065_fd597e9de6_m.jpg",
+    "https://live.staticflickr.com/652/32485638780_bbacac9e0b_b.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/9/9c/Cornishware_backstamp_from_2012.jpg"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "What decides the value",
+   "section": null,
+   "query": "What decides the value",
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "What decides the value",
+   "tried": [
+    "What decides the value"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/5605/15822575575_a36cc05d66_b.jpg"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Maker and pattern",
+   "section": null,
+   "query": "Maker and pattern",
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "Maker and pattern",
+   "tried": [
+    "Maker and pattern"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Quilt%2C_Center_Square_and_Bars_pattern_MET_ADA3351.jpg/1280px-Quilt%2C_Center_Square_and_Bars_pattern_MET_ADA3351.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Quilt%2C_Center_Square_and_Bars_pattern_MET_200584.jpg/1280px-Quilt%2C_Center_Square_and_Bars_pattern_MET_200584.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/%22Pattern_Makers%22_Laburnum_Street-Prinny_Hill_Road%2C_Haslingden_-_geograph.org.uk_-_2140198.jpg/1280px-%22Pattern_Makers%22_Laburnum_Street-Prinny_Hill_Road%2C_Haslingden_-_geograph.org.uk_-_2140198.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/6/69/Arthur_Jackson_%5E_Co_Ltd%2C_Pattern_Makers%2C_Rastrick_Common_-_geograph.org.uk_-_6006455.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Condition",
+   "section": null,
+   "query": "Condition",
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "Condition",
+   "tried": [
+    "Condition"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Completeness",
+   "section": null,
+   "query": "Completeness",
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "Completeness",
+   "tried": [
+    "Completeness"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Replacement demand",
+   "section": null,
+   "query": "Replacement demand",
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "Replacement demand",
+   "tried": [
+    "Replacement demand"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Where to sell antique dishes",
+   "section": null,
+   "query": "Where to sell antique dishes",
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "Where to sell antique dishes",
+   "tried": [
+    "Where to sell antique dishes"
+   ],
+   "seen": [],
+   "dry": 1
+  }
+ ],
+ "complete": false
+}

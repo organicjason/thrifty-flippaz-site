@@ -1,0 +1,241 @@
+{
+ "slug": "is-my-old-silverware-worth-anything",
+ "guide": "src/content/guides/is-my-old-silverware-worth-anything.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "Is it sterling or plate",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "Is it sterling or plate",
+   "query": "Is it sterling or plate",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Gemini_12_Flown_Fliteline_Gold-Plated_Sterling_Silver_Medallion.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Gemini_12_Flown_Fliteline_Gold-Plated_Sterling_Silver_Medallion.jpg/1280px-Gemini_12_Flown_Fliteline_Gold-Plated_Sterling_Silver_Medallion.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Commissioned by NASA astronaut office, unknown manufacturer (attributed to \"Flit",
+     "title": "Gemini 12 Flown Fliteline Gold-Plated Sterling Silver Medallion.jpg",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Sanborn_Fire_Insurance_Map_from_Sterling_City,_Sterling_County,_Texas,_1927,_Plate_0001.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Sanborn_Fire_Insurance_Map_from_Sterling_City%2C_Sterling_County%2C_Texas%2C_1927%2C_Plate_0001.jpg/1280px-Sanborn_Fire_Insurance_Map_from_Sterling_City%2C_Sterling_County%2C_Texas%2C_1927%2C_Plate_0001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Unknown authorUnknown author",
+     "title": "Sanborn Fire Insurance Map from Sterling City, Sterling County, Texas, 1927, Plate 0001.jpg",
+     "code": "1B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Sanborn_Fire_Insurance_Map_from_Sterling_City,_Sterling_County,_Texas,_1927,_Plate_0002.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Sanborn_Fire_Insurance_Map_from_Sterling_City%2C_Sterling_County%2C_Texas%2C_1927%2C_Plate_0002.jpg/1280px-Sanborn_Fire_Insurance_Map_from_Sterling_City%2C_Sterling_County%2C_Texas%2C_1927%2C_Plate_0002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Unknown authorUnknown author",
+     "title": "Sanborn Fire Insurance Map from Sterling City, Sterling County, Texas, 1927, Plate 0002.jpg",
+     "code": "1C"
+    },
+    {
+     "source": "wikimedia",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=145409806",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/1/17/PS5_sterling_silver_plates.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "creator": "CristianlllIzzo",
+     "title": "PS5 sterling silver plates",
+     "code": "1D"
+    }
+   ]
+  },
+  {
+   "point": "Sterling",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "Sterling",
+   "query": "Sterling",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Houses_in_Sterling_Park.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Houses_in_Sterling_Park.jpg/1280px-Houses_in_Sterling_Park.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "Ser Amantio di Nicolao",
+     "title": "Houses in Sterling Park.jpg",
+     "code": "2A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Post_Office,_Sterling_CT.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Post_Office%2C_Sterling_CT.jpg/1280px-Post_Office%2C_Sterling_CT.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "creator": "John Phelan",
+     "title": "Post Office, Sterling CT.jpg",
+     "code": "2B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Sterling,_Nebraska_Broadway_from_Main_N_side_1.JPG",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/Sterling%2C_Nebraska_Broadway_from_Main_N_side_1.JPG/1280px-Sterling%2C_Nebraska_Broadway_from_Main_N_side_1.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "Ammodramus",
+     "title": "Sterling, Nebraska Broadway from Main N side 1.JPG",
+     "code": "2C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Sterling_CO_main_street.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/e/ec/Sterling_CO_main_street.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Felipe Galoppini",
+     "title": "Sterling CO main street.jpg",
+     "code": "2D"
+    }
+   ]
+  },
+  {
+   "point": "EP, EPNS, Silverplate or A1",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "EP, EPNS, Silverplate or A1",
+   "query": "EP, EPNS, Silverplate or A1",
+   "candidates": []
+  },
+  {
+   "point": "What sterling silverware is worth",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "What sterling silverware is worth",
+   "query": "What sterling silverware is worth",
+   "candidates": []
+  },
+  {
+   "point": "At least its metal",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "At least its metal",
+   "query": "At least its metal",
+   "candidates": []
+  },
+  {
+   "point": "More for the right pattern",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "More for the right pattern",
+   "query": "More for the right pattern",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Builder_design_pattern_sequence1.png",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Builder_design_pattern_sequence1.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Kostyantyn Yuriyovich Kolesnichenko",
+     "title": "Builder design pattern sequence1.png",
+     "code": "3A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Radiation_Pattern_Dipole_PD.png",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/4/45/Radiation_Pattern_Dipole_PD.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Kgrr at English Wikipedia\n\nLater versions were uploaded by ZeroOne at en.wikiped",
+     "title": "Radiation Pattern Dipole PD.png",
+     "code": "3B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:StateLibQld_2_199287_Wirraway_aircraft_flying_in_the_formation_pattern,_Flights_Echelon_Right_during_the_WWII.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/b/bc/StateLibQld_2_199287_Wirraway_aircraft_flying_in_the_formation_pattern%2C_Flights_Echelon_Right_during_the_WWII.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Contributor(s): R.A.A.F. Directorate of Public Relations",
+     "title": "StateLibQld 2 199287 Wirraway aircraft flying in the formation pattern, Flights Echelon Right during the WWII.jpg",
+     "code": "3C"
+    }
+   ]
+  },
+  {
+   "point": "Knives are different",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "Knives are different",
+   "query": "Knives are different",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Chef_knives_by_Sasuke.JPG",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/Chef_knives_by_Sasuke.JPG/1280px-Chef_knives_by_Sasuke.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "creator": "Sasuke 5\u00e8me g\u00e9n\u00e9ration",
+     "title": "Chef knives by Sasuke.JPG",
+     "code": "4A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Different_Chef_Knives.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Different_Chef_Knives.jpg/1280px-Different_Chef_Knives.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "creator": "Olaf Simons",
+     "title": "Different Chef Knives.jpg",
+     "code": "4B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Pocket_knive_(penknife)_from_German_bicycle_retailer_Polo_in_three_different_states_(photomontage).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Pocket_knive_%28penknife%29_from_German_bicycle_retailer_Polo_in_three_different_states_%28photomontage%29.jpg/1280px-Pocket_knive_%28penknife%29_from_German_bicycle_retailer_Polo_in_three_different_states_%28photomontage%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 4.0",
+     "license_url": "https://creativecommons.org/licenses/by/4.0",
+     "creator": "Pittigrilli",
+     "title": "Pocket knive (penknife) from German bicycle retailer Polo in three different states (photomontage).jpg",
+     "code": "4C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Pocket_knive_(penknife)_from_German_bicycle_retailer_Polo_in_three_different_states_(photomontage_V2,_more_dense).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Pocket_knive_%28penknife%29_from_German_bicycle_retailer_Polo_in_three_different_states_%28photomontage_V2%2C_more_dense%29.jpg/1280px-Pocket_knive_%28penknife%29_from_German_bicycle_retailer_Polo_in_three_different_states_%28photomontage_V2%2C_more_dense%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 4.0",
+     "license_url": "https://creativecommons.org/licenses/by/4.0",
+     "creator": "Pittigrilli",
+     "title": "Pocket knive (penknife) from German bicycle retailer Polo in three different states (photomontage V2, more dense).jpg",
+     "code": "4D"
+    }
+   ]
+  },
+  {
+   "point": "Where to sell antique silverware",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "Where to sell antique silverware",
+   "query": "Where to sell antique silverware",
+   "candidates": []
+  }
+ ]
+}

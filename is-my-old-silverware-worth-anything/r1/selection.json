@@ -1,0 +1,38 @@
+{
+  "result": "blocked",
+  "selected": 0,
+  "blocked": [
+    {
+      "point": "Is it sterling or plate",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Sterling",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "EP, EPNS, Silverplate or A1",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "What sterling silverware is worth",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "At least its metal",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "More for the right pattern",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Knives are different",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Where to sell antique silverware",
+      "reason": "target lacks automatic section, description, or anchor"
+    }
+  ]
+}

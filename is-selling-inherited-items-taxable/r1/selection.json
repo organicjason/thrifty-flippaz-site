@@ -1,0 +1,38 @@
+{
+  "result": "blocked",
+  "selected": 0,
+  "blocked": [
+    {
+      "point": "What is my basis in something I inherited",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "fair market value at the date of the person's death",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "fair market value on the alternate valuation date",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "When do I owe tax on selling inherited items",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Is there a different rate for collectibles",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Do I need to report the sale even if there's no gain",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "What records should I keep",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Write down the date of death",
+      "reason": "target lacks automatic section, description, or anchor"
+    }
+  ]
+}

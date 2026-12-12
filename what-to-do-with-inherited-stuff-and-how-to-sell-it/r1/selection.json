@@ -1,0 +1,38 @@
+{
+  "result": "blocked",
+  "selected": 0,
+  "blocked": [
+    {
+      "point": "Do I have to deal with it all right away",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "How do I sort inherited items",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Keep",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Sell, high value",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Sell, household",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Donate or recycle",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "What's the best way to sell inherited items",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Collectibles and named pieces",
+      "reason": "target lacks automatic section, description, or anchor"
+    }
+  ]
+}

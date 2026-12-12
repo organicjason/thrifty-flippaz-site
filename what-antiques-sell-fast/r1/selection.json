@@ -1,0 +1,38 @@
+{
+  "result": "blocked",
+  "selected": 0,
+  "blocked": [
+    {
+      "point": "What do fast-selling antiques have in common",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "A name buyers search for",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "A clear mark",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Use or display today",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Easy to ship",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "A value floor",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Which antiques usually move quickly",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Sterling silver and gold jewelry",
+      "reason": "target lacks automatic section, description, or anchor"
+    }
+  ]
+}
