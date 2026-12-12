@@ -52,6 +52,41 @@ class GuideClaimsTest(unittest.TestCase):
                 git('push', 'origin', '--delete', 'guide-photos/day-13')
                 self.assertEqual(claimed_slugs(), [])
 
+    def test_shallow_production_tip_recovers_photo_claim_history(self):
+        with tempfile.TemporaryDirectory() as tmp, chdir(tmp):
+            origin = Path('upstream').absolute().as_uri()
+            git('init', '--bare', 'upstream')
+            git('init', '-b', 'production/cloudflare', 'producer')
+            with chdir('producer'):
+                git('config', 'user.email', 'test@example.org')
+                git('config', 'user.name', 'test')
+                git('remote', 'add', 'origin', origin)
+                guides = Path('src/content/guide-data')
+                guides.mkdir(parents=True)
+                for slug in ['boots', 'denim']:
+                    (guides / (slug + '.json')).write_text('{}')
+                git('add', '.')
+                git('commit', '-m', 'base')
+                git('checkout', '-b', 'guide-photos/open')
+                (guides / 'boots.json').write_text('{"photo": true}')
+                git('commit', '-am', 'open boots claim')
+                git('push', 'origin', 'HEAD')
+                git('checkout', 'production/cloudflare')
+                (guides / 'denim.json').write_text('{"photo": true}')
+                git('commit', '-am', 'integrated denim claim')
+                git('push', 'origin', 'HEAD:refs/heads/guide-photos/merged')
+                git('commit', '--allow-empty', '-m', 'advance production')
+                git('push', 'origin', 'HEAD')
+            git('clone', '--branch', 'production/cloudflare', origin, 'runner')
+            with chdir('runner'):
+                git('fetch', '--depth=1', 'origin',
+                    'production/cloudflare:refs/remotes/origin/production/cloudflare')
+                self.assertEqual(git('rev-parse', '--is-shallow-repository'), 'true')
+                self.assertEqual(claimed_slugs(), ['boots'])
+                self.assertEqual(claimed_slugs(), ['boots'])
+                git('push', 'origin', '--delete', 'guide-photos/open')
+                self.assertEqual(claimed_slugs(), [])
+
     def test_photo_entry_points_skip_reserved_slug(self):
         with tempfile.TemporaryDirectory() as tmp, chdir(tmp), patch.dict(os.environ, GUIDE_PHOTO_EXCLUDE='denim'):
             folder = Path('gi/denim/r1')
