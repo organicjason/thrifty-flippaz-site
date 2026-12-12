@@ -1,6 +1,18 @@
 {
   "version": 1,
   "items": {
+    "49ers-super-bowl-xix-reunion-program": {
+      "facebook_marketplace": {
+        "status": "posted",
+        "url": "https://www.facebook.com/marketplace/item/2432345557538277/",
+        "listingId": "2432345557538277",
+        "postedAt": "2026-12-12",
+        "verifiedAt": "2026-12-12T15:08:39Z",
+        "evidence": [
+          "data/marketplace/marketplace-posted.json (Dash)"
+        ]
+      }
+    },
     "aau-junior-olympics-swimming-medals-10": {
       "facebook_marketplace": {
         "status": "posted",
