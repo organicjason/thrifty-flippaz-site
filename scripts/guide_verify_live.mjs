@@ -1,8 +1,8 @@
 import { execFileSync } from "node:child_process";
-import { writeFile } from "node:fs/promises";
+import { readFile, writeFile } from "node:fs/promises";
 import { collectGsc } from "./guide_research.mjs";
 import { inspectGuideDelivery } from "./workbench_recover.mjs";
-import { automaticLiveProof, loadRecords, systemStatus } from "./guide_system_gate.mjs";
+import { automaticLiveProof, loadRecords, systemStatus, verifyGuidePage } from "./guide_system_gate.mjs";
 
 const origin = "https://thriftyflippaz.com";
 const DAY = 86_400_000;
@@ -50,7 +50,7 @@ for (const record of loadRecords().filter(({ status }) => status === "review_rea
     const benchmark = `data/guide-quality/${slug}.json`;
     if (git("diff", "--name-only", revision, "HEAD", "--", guide, benchmark)) throw new Error("Latest guide and benchmark have not deployed");
     const html = await readLive(destination);
-    if (!html.includes(destination) || !/<h1\b/i.test(html)) throw new Error("Live response does not identify the canonical guide");
+    const guideSha256 = verifyGuidePage(html, slug, await readFile(guide));
     const buildId = record.pipeline?.stages?.research?.runId;
     if (!/^[1-9][0-9]*$/.test(buildId)) throw new Error("Missing guide build ID");
     const build = await api("/actions/runs/" + buildId);
@@ -72,7 +72,7 @@ for (const record of loadRecords().filter(({ status }) => status === "review_rea
       ...record,
       searchConsoleBaseline: { ...record.searchConsoleBaseline, startDate, endDate }
     }, process.env, fetch);
-    const repeatRun = { result: "pass", checkedAt, runId, destination, revision, metrics, build: buildProof };
+    const repeatRun = { result: "pass", checkedAt, runId, destination, revision, guideSha256, metrics, build: buildProof };
     const candidate = { ...record, status: "live_verified", repeatRun };
     if (!automaticLiveProof(candidate)) throw new Error("Incomplete guide stages or post-merge metrics");
     verified.push(candidate);
