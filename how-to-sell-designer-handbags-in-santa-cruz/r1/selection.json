@@ -1,0 +1,34 @@
+{
+  "result": "blocked",
+  "selected": 0,
+  "blocked": [
+    {
+      "point": "Date code / serial tag",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Even stitching",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Hardware markings",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Consistent logos",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Dust bag, box, strap, receipt",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Interior leather or fabric tags",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Strap/shoulder-tab seam stamp",
+      "reason": "target lacks automatic section, description, or anchor"
+    }
+  ]
+}

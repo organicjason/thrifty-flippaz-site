@@ -1,0 +1,34 @@
+{
+  "result": "blocked",
+  "selected": 0,
+  "blocked": [
+    {
+      "point": "Karat stamp",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "STERLING stamp",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Engraved event, place and year",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Organization on front",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Winner's name",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Original ribbon, pin, box or frame",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Provenance letter and career lot",
+      "reason": "target lacks automatic section, description, or anchor"
+    }
+  ]
+}

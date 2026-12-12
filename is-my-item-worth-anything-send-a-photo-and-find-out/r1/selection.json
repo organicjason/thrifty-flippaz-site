@@ -1,0 +1,34 @@
+{
+  "result": "blocked",
+  "selected": 0,
+  "blocked": [
+    {
+      "point": "Label close-up",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Maker's mark",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Record label and deadwax",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Card front and back",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Garment and every tag",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Model or serial number",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Front and back photos",
+      "reason": "target lacks automatic section, description, or anchor"
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "result": "blocked",
+  "selected": 0,
+  "blocked": [
+    {
+      "point": "Gold karat stamps",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Silver marks",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Platinum marks",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Maker's name or logo",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Old-style clasps",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Grading reports and receipts",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Photograph every stamp",
+      "reason": "target lacks automatic section, description, or anchor"
+    }
+  ]
+}

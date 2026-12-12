@@ -1,0 +1,34 @@
+{
+  "result": "blocked",
+  "selected": 0,
+  "blocked": [
+    {
+      "point": "Maker mark",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Model number",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Pattern",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Condition flaws",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Box and packaging",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Labels",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Title name and number",
+      "reason": "target lacks automatic section, description, or anchor"
+    }
+  ]
+}

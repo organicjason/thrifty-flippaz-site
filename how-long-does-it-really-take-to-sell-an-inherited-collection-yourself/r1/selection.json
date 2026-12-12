@@ -1,0 +1,38 @@
+{
+  "result": "blocked",
+  "selected": 0,
+  "blocked": [
+    {
+      "point": "The short answer",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "The time math, item by item",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "1. Identify & research",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "10\u201320 min",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "2. Photograph",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "~5 min",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "3. Write & list",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "~5\u20137 min",
+      "reason": "target lacks automatic section, description, or anchor"
+    }
+  ]
+}

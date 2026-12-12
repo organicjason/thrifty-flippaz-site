@@ -1,0 +1,38 @@
+{
+  "result": "blocked",
+  "selected": 0,
+  "blocked": [
+    {
+      "point": "The short answer",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "The first steps, in order",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "The early decisions, and what each one costs",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Pause and document first",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "One flat offer for the contents",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Hauler takes \u201cthe lot\u201d",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "DIY selling everything",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "The Santa Cruz angle",
+      "reason": "target lacks automatic section, description, or anchor"
+    }
+  ]
+}

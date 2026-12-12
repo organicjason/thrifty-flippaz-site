@@ -1,0 +1,38 @@
+{
+  "result": "blocked",
+  "selected": 0,
+  "blocked": [
+    {
+      "point": "Era markers",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Brand label",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Care tag",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Country-of-origin tag",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Tee hem stitching",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Jeans red tab",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Jeans back patch",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Damage close-up",
+      "reason": "target lacks automatic section, description, or anchor"
+    }
+  ]
+}

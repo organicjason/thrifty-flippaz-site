@@ -1,0 +1,38 @@
+{
+  "result": "blocked",
+  "selected": 0,
+  "blocked": [
+    {
+      "point": "The short answer",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "The plan: room by room, least-loved first",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "What each route pays a downsizer",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "eBay consignment",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Local consignment shops",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "DIY Marketplace / eBay",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Storage unit \u201cfor now\u201d",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "The Santa Cruz angle",
+      "reason": "target lacks automatic section, description, or anchor"
+    }
+  ]
+}

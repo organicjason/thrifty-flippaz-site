@@ -1,0 +1,38 @@
+{
+  "result": "blocked",
+  "selected": 0,
+  "blocked": [
+    {
+      "point": "Brand label",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Union label",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Care label",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Zipper brand and pull",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Seam stitching",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Leather condition",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Levi's red tab",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Measurements",
+      "reason": "target lacks automatic section, description, or anchor"
+    }
+  ]
+}

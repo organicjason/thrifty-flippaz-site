@@ -1,0 +1,38 @@
+{
+  "result": "blocked",
+  "selected": 0,
+  "blocked": [
+    {
+      "point": "Maker's mark",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Gold marks and karat stamps",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Clothing labels",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Pyrex name",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Signed items",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Model number",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Boxed items",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Jewellery boxes",
+      "reason": "target lacks automatic section, description, or anchor"
+    }
+  ]
+}

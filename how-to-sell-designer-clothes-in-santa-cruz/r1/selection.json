@@ -1,0 +1,34 @@
+{
+  "result": "blocked",
+  "selected": 0,
+  "blocked": [
+    {
+      "point": "Designer label",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Size/materials tag",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Label and materials tag",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Construction details",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Single-stitch detail",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Inseam measurements",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Sold listings",
+      "reason": "target lacks automatic section, description, or anchor"
+    }
+  ]
+}

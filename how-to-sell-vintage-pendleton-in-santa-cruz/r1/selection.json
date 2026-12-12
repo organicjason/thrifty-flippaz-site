@@ -1,0 +1,34 @@
+{
+  "result": "blocked",
+  "selected": 0,
+  "blocked": [
+    {
+      "point": "City on the label",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Wool wording",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Made in country",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Woolmark symbol",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Since 1863 phrase",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "RN 29685 number",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Care tag",
+      "reason": "target lacks automatic section, description, or anchor"
+    }
+  ]
+}
