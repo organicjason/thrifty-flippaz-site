@@ -172,3 +172,35 @@ test("green guide only advances on an exact merged destination; repeated inspect
   assert.deepEqual(await inspect(), result);
   assert.deepEqual(writes, []);
 });
+
+test("missed hunt slot resumes once and reconciles the actual catch-up run", async () => {
+  const writes = [];
+  const scheduled = {...run, head_branch: "main", created_at: "2026-12-11T23:46:17Z", conclusion: "success"};
+  let history = [scheduled];
+  const api = async (path, method = "GET", payload) => {
+    if (method === "POST") return writes.push([path, payload]);
+    if (path.includes("/runs?")) return {workflow_runs: history};
+    return {state: "active"};
+  };
+  const check = time => resume("hunt-watch.yml", {api, now: Date.parse(time)});
+  assert.equal((await check("2026-12-12T01:22:59Z")).action, "wait");
+  const catchup = {...scheduled, id: 72, created_at: "2026-12-12T01:24:00Z",
+    event: "workflow_dispatch", head_branch: "production/cloudflare"};
+  history.unshift({...catchup, head_branch: "unrelated", created_at: "2026-12-12T00:35:00Z"});
+  const decision = await check("2026-12-12T01:23:00Z");
+  assert.equal(decision.action, "dispatch");
+  assert.equal(decision.due, "2026-12-12T00:23:00.000Z");
+  history.unshift(catchup);
+  catchup.status = "queued";
+  assert.equal((await check("2026-12-12T01:25:00Z")).action, "wait");
+  catchup.status = "completed";
+  for (const [conclusion, action] of [["success","inspect"], ["failure","repair"], ["cancelled","wait"]]) {
+    catchup.conclusion = conclusion;
+    const next = await check("2026-12-12T02:22:00Z");
+    assert.equal(next.runId, 72);
+    assert.equal(next.action, action);
+  }
+  history = [{...scheduled, created_at: "2026-12-12T02:29:00Z"}];
+  assert.equal((await check("2026-12-12T03:30:00Z")).action, "inspect");
+  assert.deepEqual(writes, [["/actions/workflows/hunt-watch.yml/dispatches", {ref: "production/cloudflare"}]]);
+});

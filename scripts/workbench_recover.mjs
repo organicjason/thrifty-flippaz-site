@@ -135,6 +135,26 @@ export async function resume(workflow, {api, env = {}, now = Date.now()}) {
     await api(path+"/dispatches","POST",{ref:"production/cloudflare"});
     return {action:"verify",due:new Date(due).toISOString()};
   }
+  if (workflow === "hunt-watch.yml") {
+    // The watcher runs at minute 23 of every even UTC hour.
+    const offset = 23 * 60_000;
+    const period = 2 * HOUR;
+    const due = Math.floor((now - offset) / period) * period + offset;
+    const receipt = runs.find(run => Date.parse(run.created_at) >= due && (
+      (run.event === "schedule" && run.head_branch === "main") ||
+      (run.event === "workflow_dispatch" && ["production/cloudflare", "main"].includes(run.head_branch))
+    ));
+    if (receipt) {
+      if (receipt.conclusion === "success")
+        return {action: "inspect", runId: receipt.id, reason: "verify hunt-data before closing"};
+      if (receipt.conclusion === "cancelled")
+        return {action: "wait", runId: receipt.id, reason: "cancelled"};
+      return {action: "repair", runId: receipt.id, reason: "inspect failed watcher before next slot"};
+    }
+    if (now - due < HOUR) return {action: "wait", reason: "schedule grace"};
+    await api(path + "/dispatches", "POST", {ref: "production/cloudflare"});
+    return {action: "dispatch", due: new Date(due).toISOString(), reason: "resume missed hunt watch"};
+  }
   if (latest?.conclusion==="cancelled") return {action:"wait",reason:"cancelled"};
   if (workflow === "sales-hub.yml") {
     const due = latestSalesSlot(now);
@@ -145,7 +165,7 @@ export async function resume(workflow, {api, env = {}, now = Date.now()}) {
     }
   }
   if (!latest) return {action:"repair",reason:"no schedule receipt"};
-  const maxAge = workflow==="hunt-watch.yml" ? 3 : 26;
+  const maxAge = 26;
   if (workflow !== "sales-hub.yml" && now-Date.parse(latest.created_at)>maxAge*HOUR && !(workflow==="guide-improve.yml" && latest.conclusion==="failure"))
     return {action:"repair",runId:latest.id,reason:"overdue scheduled delivery"};
   if (latest.conclusion === "success" && workflow === "guide-improve.yml")
