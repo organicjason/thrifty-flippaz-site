@@ -242,7 +242,7 @@ async function retryVerification(run, api, env, now) {
   if (env.GUIDE_AUTOMATION_ENABLED !== "true") return {action:"wait", reason:"disabled"};
   const trusted = (run.event === "schedule" && run.head_branch === "main") ||
     (run.event === "workflow_dispatch" && run.head_branch === "production/cloudflare");
-  if (!trusted || !env.GITHUB_REPOSITORY || run.repository?.full_name !== env.GITHUB_REPOSITORY ||
+  if (!trusted || !Number.isSafeInteger(run.id) || run.id <= 0 || !env.GITHUB_REPOSITORY || run.repository?.full_name !== env.GITHUB_REPOSITORY ||
       run.path !== ".github/workflows/guide-verify-live.yml" || !RECOVERABLE.has(run.conclusion) ||
       !Number.isSafeInteger(run.run_attempt) || run.run_attempt < 1 || run.run_attempt >= 3 ||
       !Number.isFinite(Date.parse(run.updated_at))) return repair("inspect missing verification receipt");
@@ -258,7 +258,7 @@ async function retryVerification(run, api, env, now) {
   // A pending guide can deliberately fail the verifier. Retry only a timeout
   // or isolated infrastructure failure, never reset the count by dispatching.
   const failed = job.steps?.filter(s => RECOVERABLE.has(s.conclusion)) ?? [];
-  const infrastructure = ["Run actions/checkout@v4","Run actions/setup-node@v4","Run actions/upload-artifact@v4"];
+  const infrastructure = ["Run actions/checkout@v4","Run actions/setup-node@v4","Preserve live verification and open gaps"];
   if (job.conclusion !== "timed_out" && (failed.length !== 1 || !infrastructure.includes(failed[0].name)))
     return repair("inspect verification failure before retry");
   await api("/actions/jobs/"+job.id+"/rerun", "POST");

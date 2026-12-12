@@ -528,7 +528,7 @@ function verificationFixture(event = "schedule") {
     head_branch: event === "schedule" ? "main" : "production/cloudflare",
     path: ".github/workflows/guide-verify-live.yml"};
   const job = {id: 94, run_id: receipt.id, run_attempt: 1, status:"completed", name:"verify",
-    conclusion:"failure", steps:[{name:"Run actions/upload-artifact@v4", conclusion:"failure"}]};
+    conclusion:"failure", steps:[{name:"Preserve live verification and open gaps", conclusion:"failure"}]};
   const jobs = [job], artifacts = [], writes = [];
   const api = async (path, method) => {
     if (method === "POST") return writes.push(path);
@@ -571,7 +571,7 @@ test("missing verification evidence cannot trigger untrusted, disabled or determ
     f => f.receipt.event = "push", f => f.receipt.path = "different",
     f => f.receipt.conclusion = "success", f => f.receipt.conclusion = "cancelled",
     f => f.receipt.updated_at = "invalid", f => f.receipt.run_attempt = 0,
-    f => f.env.GUIDE_AUTOMATION_ENABLED = "false", f => f.job.run_id++,
+    f => f.env.GUIDE_AUTOMATION_ENABLED = "false", f => f.job.run_id++, f => f.job.run_id = f.receipt.id = 0,
     f => f.job.run_attempt++, f => f.job.id = 0, f => f.job.name = "build-guide",
     f => f.job.conclusion = "cancelled", f => f.jobs.push({...f.job}),
     f => f.job.steps.unshift({name:"Verify deployed revision and collect fresh Search Console evidence",conclusion:"failure"}),
