@@ -148,7 +148,7 @@ test("Sales Hub checks the last Pacific slot across quiet days, DST and missed d
 
 test("green guide only advances on an exact merged destination; repeated inspection never dispatches", async () => {
   const repo = "org/site", sha = "d".repeat(40);
-  const completed = {...run, conclusion:"success"};
+  const completed = {...run, created_at:"2026-12-11T11:17:00Z", conclusion:"success"};
   const env = {GITHUB_REPOSITORY:repo};
   const jobs = [{name:"build-guide", conclusion:"skipped"}];
   const artifacts = [], pulls = [], writes = [];
@@ -250,4 +250,34 @@ test("Sales Hub resumes a missed occurrence once and inspects its own artifact",
   history[0].conclusion = "cancelled";
   assert.equal((await check()).action, "wait");
   assert.equal(writes.length, 1);
+});
+
+test("a missed guide slot recovers readiness only and reuses its exact destination", async () => {
+  const due = "2026-12-12T11:17:00.000Z";
+  const history = [], writes = [];
+  const api = async (path, method, body) => {
+    if (method === "POST") return writes.push(body);
+    if (path.includes("/runs?")) return {workflow_runs: history};
+    if (path.includes("/jobs?")) return {jobs: [
+      {name: "build-guide", conclusion: "skipped"}, {name: "research-readiness", conclusion: "success"}]};
+    if (path.includes("/artifacts?")) return {artifacts: [{id: 5, name: "guide-readiness-77-1", size_in_bytes: 125}]};
+    return {state: "active"};
+  };
+  const check = (minutes, env = {}) => resume("guide-improve.yml", {api, env, now: Date.parse(due) + minutes * 60000});
+  assert.equal((await check(59)).action, "wait");
+  assert.equal((await check(61, {GUIDE_AUTOMATION_ENABLED: "true"})).action, "repair");
+  const catchup = {...run, id: 77, event: "workflow_dispatch", created_at: due,
+    display_title: "Guide readiness catch-up " + due, head_branch: "production/cloudflare", conclusion: "success"};
+  history.push({...catchup, head_branch: "other"}, {...catchup, display_title: "Unrelated pilot"});
+  assert.equal((await check(60)).action, "dispatch");
+  history.unshift({...catchup, status: "queued"});
+  assert.equal((await check(61)).action, "wait");
+  history[0] = {...catchup, conclusion: "failure"};
+  assert.equal((await check(62)).action, "repair");
+  history[0] = {...catchup, conclusion: "cancelled"};
+  assert.equal((await check(63)).action, "wait");
+  history[0] = catchup;
+  assert.equal((await check(64)).artifactId, 5);
+  assert.equal((await check(65)).runId, 77);
+  assert.deepEqual(writes, [{ref: "production/cloudflare", inputs: {readiness_slot: due}}]);
 });

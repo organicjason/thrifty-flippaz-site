@@ -118,11 +118,29 @@ export async function resume(workflow, {api, env = {}, now = Date.now()}) {
   const {workflow_runs:history} = await api(path + "/runs?per_page=30");
   // A successful connection probe never supersedes a delivery attempt.
   const runs = history.filter(r => workflow !== "guide-improve.yml" || r.event !== "push");
+  const readinessCatchup = run => run.event === "workflow_dispatch" && run.head_branch === "production/cloudflare" &&
+    run.display_title?.startsWith("Guide readiness catch-up ");
   const active = runs.find(r => r.status !== "completed");
   if (active) return {action:now-Date.parse(active.run_started_at ?? active.created_at)>2*HOUR?"repair":"wait",
     runId:active.id,reason:"in flight, suppress duplicate"};
   const scheduled = runs.filter(r=>r.event==="schedule");
   const latest = workflow===verify ? runs[0] : scheduled[0];
+  if (workflow === "guide-improve.yml" && env.GUIDE_AUTOMATION_ENABLED !== "true") {
+    const slot = new Date(now);
+    slot.setUTCHours(11, 17, 0, 0);
+    if (+slot > now) slot.setUTCDate(slot.getUTCDate() - 1);
+    if (!latest || Date.parse(latest.created_at) < +slot) {
+      const due = slot.toISOString();
+      const receipt = runs.find(run => readinessCatchup(run) && Date.parse(run.created_at) >= +slot &&
+        run.display_title === "Guide readiness catch-up " + due);
+      if (receipt?.conclusion === "success") return inspectGuideDelivery(receipt, api, env);
+      if (receipt) return {action: receipt.conclusion === "cancelled" ? "wait" : "repair",
+        due, runId: receipt.id, reason: "inspect readiness catch-up outcome"};
+      if (now - slot < HOUR) return {action: "wait", due, reason: "schedule grace"};
+      await api(path + "/dispatches", "POST", {ref: "production/cloudflare", inputs: {readiness_slot: due}});
+      return {action: "dispatch", due, reason: "research readiness only"};
+    }
+  }
   if (workflow===verify) {
     const day = new Date(now);
     day.setUTCHours(16,53,0,0);
@@ -201,7 +219,7 @@ export async function resume(workflow, {api, env = {}, now = Date.now()}) {
   const continuation = failed.length > 0 && failed.every(job =>
     ["open-candidate", "promote-candidate"].includes(job.name));
   if (workflow === "guide-improve.yml" && env.GUIDE_AUTOMATION_ENABLED === "true" &&
-      continuation && runs[0].id === latest.id) {
+      continuation && runs.find(run => !readinessCatchup(run))?.id === latest.id) {
     if (failed.length !== 1 || latest.run_attempt >= 4)
       return {action:"repair",runId:latest.id,reason:"inspect repeated handoff failure"};
     if (failed[0].name === "open-candidate") {
@@ -230,7 +248,7 @@ export async function resume(workflow, {api, env = {}, now = Date.now()}) {
   if (workflow!=="guide-improve.yml" || env.GUIDE_AUTOMATION_ENABLED!=="true" ||
       env.GUIDE_PAID_RETRIES_AUTHORIZED!=="true" || latest.run_attempt>=3 || now-Date.parse(latest.created_at)>maxAge*HOUR ||
       !failed.length || !failed.every(j=>j.name==="build-guide") ||
-      runs[0].id!==latest.id) {
+      runs.find(run => !readinessCatchup(run))?.id!==latest.id) {
     return {action:"repair",runId:latest.id,reason:step?.name??"inspect failed job"};
   }
   await api("/actions/runs/"+latest.id+"/rerun-failed-jobs","POST");
