@@ -118,7 +118,8 @@ export async function inspectGuideDelivery(run, api, env) {
 // handoff after the writer succeeded, never a mixed failure or a cancelled run.
 async function resumeHandoff(run, jobs, api, env, decision) {
   const failed = jobs.filter(j => RECOVERABLE.has(j.conclusion));
-  if (!failed.some(j => ["open-candidate", "promote-candidate"].includes(j.name))) return null;
+  const siteCheck = "check-candidate / check";
+  if (!failed.some(j => ["open-candidate", siteCheck, "promote-candidate"].includes(j.name))) return null;
   const blocked = reason => ({action:"repair", runId:run.id, reason});
   if (failed.length !== 1 || jobs.some(j => j.conclusion === "cancelled") || run.run_attempt >= 4)
     return blocked("inspect repeated or mixed handoff failure");
@@ -126,6 +127,26 @@ async function resumeHandoff(run, jobs, api, env, decision) {
   if (!repo || run.head_branch !== "main" || run.repository?.full_name !== repo ||
       !jobs.some(j => j.name === "build-guide" && j.conclusion === "success"))
     return blocked("unverified build");
+
+  const job = failed[0];
+  const retryCheck = job.name === siteCheck;
+  if (retryCheck) {
+    // Only retry isolated runner setup/upload failures on the original check.
+    // A failed gate, merge conflict or changed base needs separate inspection.
+    const failures = job.steps?.filter(step => RECOVERABLE.has(step.conclusion)) ?? [];
+    const transient = ["Run actions/checkout@v4", "Run actions/setup-node@v4", "Run actions/upload-artifact@v4"];
+    if (run.event !== "schedule" || run.path !== ".github/workflows/guide-improve.yml" ||
+        !Number.isSafeInteger(run.id) || run.id <= 0 || !Number.isSafeInteger(run.run_attempt) ||
+        run.run_attempt < 1 || run.run_attempt >= 3 || !Number.isFinite(Date.parse(run.created_at)) ||
+        job.status !== "completed" || !Number.isSafeInteger(job.id) || job.id <= 0 ||
+        job.run_id !== run.id || job.run_attempt !== run.run_attempt ||
+        jobs.filter(j => j.name === siteCheck).length !== 1 ||
+        jobs.some(j => j !== job && !["skipped","success"].includes(j.conclusion)) ||
+        !jobs.some(j => j.name === "open-candidate" && j.conclusion === "success") ||
+        !jobs.some(j => j.name === "promote-candidate" && j.conclusion === "skipped") ||
+        failures.length !== 1 || !transient.includes(failures[0].name))
+      return blocked("inspect candidate Site check");
+  }
 
   const {artifacts} = await api("/actions/runs/"+run.id+"/artifacts?per_page=100");
   const receipts = artifacts.filter(a => !a.expired && a.size_in_bytes > 0 &&
@@ -137,10 +158,12 @@ async function resumeHandoff(run, jobs, api, env, decision) {
     pr.base.ref === "production/cloudflare" && pr.head.repo?.full_name === repo &&
     pr.head.sha === sha && /^deepseek\/guide-[a-z0-9]+(?:-[a-z0-9]+)*-[0-9]+$/.test(pr.head.ref) &&
     pr.head.ref.endsWith("-"+run.id));
-  if (!matching.length) return {...blocked("connector handoff required"),sha};
+  if (!matching.length && failed[0].name === "open-candidate")
+    return {...blocked("connector handoff required"),sha};
   if (matching.length !== 1) return {...blocked("ambiguous candidate PR"),sha};
   const pr = matching[0];
   const merged = pr.state === "closed" && pr.merged_at && pr.merge_commit_sha;
+  if (retryCheck && merged) return blocked("check already merged candidate");
   if (!merged && (pr.state !== "open" || pr.draft)) return blocked("candidate closed or draft");
   if (failed[0].name === "promote-candidate") {
     const passed = name => jobs.some(j => j.name === name && j.conclusion === "success");
@@ -155,6 +178,11 @@ async function resumeHandoff(run, jobs, api, env, decision) {
       since:run.created_at, per_page:"1"});
     const changes = await api("/commits?"+query);
     if (!Array.isArray(changes) || changes.length) return blocked("guide changed in production");
+  }
+  if (retryCheck) {
+    // Re-running this job includes its dependent promotion, never its writer.
+    await api("/actions/jobs/"+job.id+"/rerun", "POST");
+    return {...decision, jobId:job.id, sha, prNumber:pr.number, reason:"retry candidate Site check"};
   }
   await api("/actions/runs/"+run.id+"/rerun-failed-jobs","POST");
   return decision;
