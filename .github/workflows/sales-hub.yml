@@ -1,5 +1,7 @@
 name: Regional sales hub preview
 
+run-name: ${{ inputs.recovery_slot && format('Sales Hub catch-up {0}', inputs.recovery_slot) || 'Regional sales hub preview' }}
+
 on:
   pull_request:
     branches: [production/cloudflare]
@@ -16,6 +18,10 @@ on:
       - 'src/styles/tf.css'
   workflow_dispatch:
     inputs:
+      recovery_slot:
+        description: Scheduled UTC occurrence being recovered
+        required: false
+        type: string
       fetch_permitted_sources:
         description: Fetch only sources explicitly marked automationPermitted
         required: false
@@ -158,7 +164,7 @@ jobs:
           fi
 
       - name: Open or update one coverage alert
-        if: always() && github.event_name == 'schedule'
+        if: always() && (github.event_name == 'schedule' || (inputs.recovery_slot != '' && inputs.fetch_permitted_sources))
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
