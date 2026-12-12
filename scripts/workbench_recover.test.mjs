@@ -281,3 +281,40 @@ test("a missed guide slot recovers readiness only and reuses its exact destinati
   assert.equal((await check(65)).runId, 77);
   assert.deepEqual(writes, [{ref: "production/cloudflare", inputs: {readiness_slot: due}}]);
 });
+
+test("nightly photos recover one missed UTC slot, then reconcile without repeating the writer", async () => {
+  const due = "2026-12-12T10:33:00.000Z";
+  const history = [{...run, head_branch: "main", created_at: "2026-12-12T03:37:52Z"}];
+  let body = "run=94\nrevision=" + "a".repeat(40) + "\nstatus=started\n";
+  const writes = [];
+  const api = async (path, method, payload) => {
+    if (path === "/contents/.nightly/2026-12-12?ref=guide-images-data")
+      return {content:Buffer.from(body).toString("base64")};
+    if (method === "POST") { writes.push([path, payload]); return; }
+    if (path.includes("/runs?")) return {workflow_runs: history};
+    if (path.includes("/jobs")) return {jobs:[]};
+    return {state:"active"};
+  };
+  const check = minutes => resume("guide-images.yml", {api, now: Date.parse(due) + minutes * 60000});
+  assert.equal((await check(59)).action, "wait");
+  assert.equal((await check(60)).action, "dispatch");
+  const receipt = {...run, id: 94, event:"workflow_dispatch", head_branch:"production/cloudflare",
+    display_title:"Guide photo catch-up " + due, created_at:"2026-12-12T11:33:00Z"};
+  history.unshift({...receipt, status:"in_progress"});
+  assert.equal((await check(61)).action, "wait");
+  for (const [conclusion, action] of [["failure","repair"],["cancelled","wait"],["success","repair"]]) {
+    history[0] = {...receipt, conclusion};
+    const result = await check(75);
+    assert.equal(result.action, action);
+    assert.equal(result.runId, 94);
+  }
+  body = body.replace("started", "searched");
+  assert.equal((await check(80)).action, "inspect");
+  history.unshift({...receipt, id:95, event:"schedule", head_branch:"main", conclusion:"success"});
+  assert.equal((await check(90)).runId, 94);
+  body = body.replace("94", "97");
+  assert.equal((await check(91)).action, "repair");
+  assert.deepEqual(writes, [["/actions/workflows/guide-images.yml/dispatches",
+    {ref:"production/cloudflare", inputs:{recovery_slot: due}}]]);
+  assert.equal((await check(1440 + 60)).action, "dispatch");
+});

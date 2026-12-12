@@ -54,7 +54,8 @@ async function main() {
       headers: { authorization: `Bearer ${GH_TOKEN}`, accept: "application/vnd.github+json", "content-type": "application/json" },
       signal: AbortSignal.timeout(30_000)
     });
-    if (!response.ok) throw new Error(`${method} ${path}: GitHub returned ${response.status}`);
+    if (!response.ok) throw Object.assign(new Error(`${method} ${path}: GitHub returned ${response.status}`),
+      {status:response.status});
     return response.status === 204 || method === "POST" ? null : response.json();
   };
   const decisions = [];
@@ -159,6 +160,41 @@ export async function resume(workflow, {api, env = {}, now = Date.now()}) {
     if (env.GUIDE_AUTOMATION_ENABLED!=="true") return {action:"wait",reason:"disabled"};
     await api(path+"/dispatches","POST",{ref:"production/cloudflare"});
     return {action:"verify",due:new Date(due).toISOString()};
+  }
+  if (workflow === "guide-images.yml") {
+    const slot = new Date(now);
+    slot.setUTCHours(10, 33, 0, 0);
+    if (+slot > now) slot.setUTCDate(slot.getUTCDate() - 1);
+    const due = slot.toISOString();
+    const receipt = runs.find(run => Date.parse(run.created_at) >= +slot && (
+      (run.event === "schedule" && run.head_branch === "main") ||
+      (run.event === "workflow_dispatch" && ["production/cloudflare", "main"].includes(run.head_branch))
+    ));
+    // A failed run can already have pushed picks or a branch. Never replay it blindly.
+    if (receipt) {
+      if (receipt.conclusion === "cancelled") return {action:"wait", runId:receipt.id, reason:"cancelled"};
+      if (receipt.conclusion !== "success") return {action:"repair", runId:receipt.id, reason:"inspect photo writes"};
+      const destination = ".nightly/" + due.slice(0, 10);
+      let file;
+      try {
+        file = await api("/contents/" + destination + "?ref=guide-images-data");
+      } catch (error) {
+        if (error.status !== 404) throw error;
+        return {action:"repair", due, runId:receipt.id, reason:"missing photo search receipt"};
+      }
+      const body = Buffer.from(file.content ?? "", "base64").toString("utf8");
+      const origin = /^run=(\d+)$/m.exec(body)?.[1];
+      const writer = runs.find(r => String(r.id) === origin && Date.parse(r.created_at) >= +slot &&
+        r.conclusion === "success" && ((r.event === "schedule" && r.head_branch === "main") ||
+        (r.event === "workflow_dispatch" && r.head_branch === "production/cloudflare" &&
+         r.display_title === "Guide photo catch-up " + due)));
+      if (!writer || !/^status=searched$/m.test(body) || !/^revision=[a-f0-9]{40}$/m.test(body))
+        return {action:"repair", due, runId:receipt.id, reason:"unverified photo search receipt"};
+      return {action:"inspect", due, runId:writer.id, destination, reason:"verify photo targets and staged branch"};
+    }
+    if (now - slot < HOUR) return {action:"wait", due, reason:"schedule grace"};
+    await api(path + "/dispatches", "POST", {ref:"production/cloudflare", inputs:{recovery_slot:due}});
+    return {action:"dispatch", due, reason:"resume missing photo round without paid planning"};
   }
   if (workflow === "hunt-watch.yml") {
     // The watcher runs at minute 23 of every even UTC hour.
