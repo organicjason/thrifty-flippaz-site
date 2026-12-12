@@ -17,9 +17,12 @@ export function recoveryDecision(runs, now = Date.now()) {
   // GitHub expires reruns after 30 days. The next scheduled occurrence starts
   // on the current revision and independently resumes the unfinished work.
   if (now - Date.parse(run.created_at) >= 29 * 24 * HOUR) return { action: "wait", reason: "run expired" };
-  const cooldown = Math.min(24, 2 ** Math.min(attempt - 1, 5)) * HOUR;
-  if (now - updated < cooldown) return { action: "wait", reason: "retry cooldown" };
+  if (now - updated < retryDelay(attempt)) return { action: "wait", reason: "retry cooldown" };
   return { action: "retry", runId: run.id };
+}
+
+function retryDelay(attempt) {
+  return Math.min(24, 2 ** Math.min(attempt - 1, 5)) * HOUR;
 }
 
 // The Sales Hub schedules use America/Los_Angeles, including daylight saving time.
@@ -164,16 +167,27 @@ export async function resume(workflow, {api, env = {}, now = Date.now()}) {
   if (definition.state !== "active") return {action:"wait",reason:definition.state};
   const {workflow_runs:history} = await api(path + "/runs?per_page=30");
   // A successful connection probe never supersedes a delivery attempt.
-  const runs = history.filter(r => workflow !== "guide-improve.yml" || r.event !== "push");
+  let runs = history.filter(r => workflow !== "guide-improve.yml" || r.event !== "push");
+  const visibleRuns = runs;
+  // Probe pushes can fill the first page. Recover both kinds of run before
+  // deciding that a scheduled build or its readiness catch-up is missing.
+  if (workflow === "guide-improve.yml" && history.length >= 30) {
+    const [schedules, dispatches] = await Promise.all([
+      api(path + "/runs?event=schedule&per_page=30"),
+      api(path + "/runs?event=workflow_dispatch&per_page=100")
+    ]);
+    const manual = dispatches.workflow_runs.filter(r => r.event === "workflow_dispatch");
+    if (manual.length >= 100 && Date.parse(manual.at(-1).created_at) >= now - 24 * HOUR)
+      return {action: "repair", reason: "incomplete guide dispatch history"};
+    runs = [...schedules.workflow_runs, ...manual].sort((a, b) => b.run_number - a.run_number);
+  }
   const readinessCatchup = run => run.event === "workflow_dispatch" && run.head_branch === "production/cloudflare" &&
     run.display_title?.startsWith("Guide readiness catch-up ");
-  const active = runs.find(r => r.status !== "completed");
+  const active = visibleRuns.find(r => r.status !== "completed") ??
+    runs.find(r => r.event === "workflow_dispatch" && r.status !== "completed");
   if (active) return {action:now-Date.parse(active.run_started_at ?? active.created_at)>2*HOUR?"repair":"wait",
     runId:active.id,reason:"in flight, suppress duplicate"};
-  // Push probes can fill a whole history page before the next daily run.
-  const scheduled = workflow === "guide-improve.yml" && history.length >= 30
-    ? (await api(path + "/runs?event=schedule&per_page=30")).workflow_runs
-    : runs.filter(r=>r.event==="schedule");
+  const scheduled = runs.filter(r=>r.event==="schedule");
   const running = scheduled.find(run => run.status !== "completed");
   if (running) return {action:"wait",runId:running.id,reason:"scheduled run in progress"};
   const latest = workflow===verify ? runs[0] : scheduled[0];
@@ -192,11 +206,38 @@ export async function resume(workflow, {api, env = {}, now = Date.now()}) {
       pendingHandoffs.push(result);
     }
   }
-  const current = await resumeCurrent(workflow,{api,env,now,verify,path,runs,scheduled,latest,readinessCatchup});
+  const current = await resumeCurrent(workflow,{api,env,now,verify,path,runs,visibleRuns,scheduled,latest,readinessCatchup});
   return pendingHandoffs.length ? {...current,pendingHandoffs} : current;
 }
 
-async function resumeCurrent(workflow,{api,env,now,verify,path,runs,scheduled,latest,readinessCatchup}) {
+async function retryReadinessUpload(run, api, env, now) {
+  const repair = reason => ({action: "repair", runId: run.id, reason});
+  if (!env.GITHUB_REPOSITORY || run.repository?.full_name !== env.GITHUB_REPOSITORY ||
+      run.path !== ".github/workflows/guide-improve.yml" ||
+      (run.event === "schedule" && run.head_branch !== "main") ||
+      !Number.isSafeInteger(run.run_attempt) || run.run_attempt < 1 || run.run_attempt >= 3 ||
+      !Number.isFinite(Date.parse(run.updated_at))) return repair("inspect readiness run");
+
+  const {jobs} = await api("/actions/runs/" + run.id + "/jobs?per_page=100");
+  const failed = jobs.filter(job => !["skipped", "success"].includes(job.conclusion));
+  const job = failed[0];
+  if (failed.length !== 1 || job.name !== "research-readiness" ||
+      !Number.isSafeInteger(job.id) || job.id <= 0 || job.run_id !== run.id ||
+      job.run_attempt !== run.run_attempt || !RECOVERABLE.has(job.conclusion) ||
+      !jobs.some(j => j.name === "build-guide" && j.conclusion === "skipped"))
+    return repair("inspect readiness job and writer outcome");
+  const failure = job.steps?.find(step => RECOVERABLE.has(step.conclusion));
+  if (failure?.name !== "Run actions/upload-artifact@v4")
+    return repair("inspect readiness failure before retry");
+  if (now - Date.parse(run.updated_at) < retryDelay(run.run_attempt))
+    return {action: "wait", runId: run.id, reason: "retry cooldown"};
+
+  // The readiness job has no dependents. Never retry the whole guide workflow.
+  await api("/actions/jobs/" + job.id + "/rerun", "POST");
+  return {action: "retry", runId: run.id, jobId: job.id, reason: "retry readiness upload"};
+}
+
+async function resumeCurrent(workflow,{api,env,now,verify,path,runs,visibleRuns,scheduled,latest,readinessCatchup}) {
   if (workflow === "guide-improve.yml" && env.GUIDE_AUTOMATION_ENABLED !== "true") {
     const slot = new Date(now);
     slot.setUTCHours(11, 17, 0, 0);
@@ -206,12 +247,14 @@ async function resumeCurrent(workflow,{api,env,now,verify,path,runs,scheduled,la
       const receipt = runs.find(run => readinessCatchup(run) && Date.parse(run.created_at) >= +slot &&
         run.display_title === "Guide readiness catch-up " + due);
       if (receipt?.conclusion === "success") return inspectGuideDelivery(receipt, api, env);
+      if (RECOVERABLE.has(receipt?.conclusion)) return retryReadinessUpload(receipt, api, env, now);
       if (receipt) return {action: receipt.conclusion === "cancelled" ? "wait" : "repair",
         due, runId: receipt.id, reason: "inspect readiness catch-up outcome"};
       if (now - slot < HOUR) return {action: "wait", due, reason: "schedule grace"};
       await api(path + "/dispatches", "POST", {ref: "production/cloudflare", inputs: {readiness_slot: due}});
       return {action: "dispatch", due, reason: "research readiness only"};
     }
+    if (RECOVERABLE.has(latest.conclusion)) return retryReadinessUpload(latest, api, env, now);
   }
   if (workflow===verify) {
     const day = new Date(now);
@@ -330,6 +373,7 @@ async function resumeCurrent(workflow,{api,env,now,verify,path,runs,scheduled,la
   if (workflow!=="guide-improve.yml" || env.GUIDE_AUTOMATION_ENABLED!=="true" ||
       env.GUIDE_PAID_RETRIES_AUTHORIZED!=="true" || latest.run_attempt>=3 || now-Date.parse(latest.created_at)>maxAge*HOUR ||
       !failed.length || !failed.every(j=>j.name==="build-guide") ||
+      visibleRuns.find(run => !readinessCatchup(run))?.id!==latest.id ||
       runs.find(run => !readinessCatchup(run))?.id!==latest.id) {
     return {action:"repair",runId:latest.id,reason:step?.name??"inspect failed job"};
   }
