@@ -51,7 +51,7 @@ def get_json(url, tries=3):
         except Exception as e:  # rate limits / transient
             if i == tries - 1:
                 print("  ! fetch failed:", url[:90], e)
-                return {}
+                return None
             time.sleep(3 * (i + 1))
 
 
@@ -161,7 +161,16 @@ def commons(query):
                                 "gsrnamespace": 6, "gsrlimit": 10, "prop": "imageinfo", "iiprop": "url|extmetadata|mime",
                                 "iiurlwidth": 1200, "iiextmetadatafilter": "LicenseShortName|LicenseUrl|Artist|ImageDescription"})
     out = []
-    for p in (get_json("https://commons.wikimedia.org/w/api.php?" + q).get("query", {}).get("pages", {}) or {}).values():
+    result = get_json("https://commons.wikimedia.org/w/api.php?" + q)
+    if not isinstance(result, dict) or "error" in result:
+        return None
+    pages = result.get("query", {}).get("pages")
+    # MediaWiki can return just batchcomplete for zero generator matches.
+    if pages is None and "batchcomplete" in result:
+        return []
+    if not isinstance(pages, dict):
+        return None
+    for p in pages.values():
         ii = (p.get("imageinfo") or [{}])[0]
         if ii.get("mime") not in PHOTO_MIME:
             continue
@@ -179,7 +188,11 @@ def commons(query):
 def openverse(query):
     q = urllib.parse.urlencode({"q": query, "license_type": "commercial", "page_size": 8, "mature": "false"})
     out = []
-    for r in get_json("https://api.openverse.org/v1/images/?" + q).get("results", []):
+    result = get_json("https://api.openverse.org/v1/images/?" + q)
+    time.sleep(1.2)
+    if not isinstance(result, dict) or not isinstance(result.get("results"), list):
+        return None
+    for r in result["results"]:
         lic = (r.get("license") or "").lower()
         if lic not in ("cc0", "pdm", "by", "by-sa"):
             continue
@@ -187,7 +200,6 @@ def openverse(query):
         out.append({"source": r.get("source") or r.get("provider") or "Openverse", "page": r.get("foreign_landing_url"),
                     "image": r.get("url"), "license": name, "license_url": r.get("license_url", ""),
                     "creator": (r.get("creator") or "")[:80], "title": (r.get("title") or "")[:80]})
-    time.sleep(1.2)  # anonymous Openverse: about 1 request a second
     return out
 
 
@@ -268,21 +280,34 @@ def search_round(st):
             p["done"] = True
             continue
         q = p["query"] + nxt
-        tried.append(q)
         seen = set(p.setdefault("seen", []))
+        sources = (commons(q), openverse(q))
+        failed = any(rows is None for rows in sources)
         new = []
-        for c in commons(q) + openverse(q):
+        for c in (candidate for rows in sources if rows for candidate in rows):
             if c["image"] and c["image"] not in seen and relevant(c.get("title"), q):
-                seen.add(c["image"])
                 c["_im"] = thumb(c["image"])
                 if c["_im"]:
+                    seen.add(c["image"])
                     new.append(c)
+                else:
+                    bad = p.setdefault("thumb_fail", {})
+                    bad[c["image"]] = bad.get(c["image"], 0) + 1
+                    if bad[c["image"]] >= 3:
+                        seen.add(c["image"])
+                    else:
+                        failed = True
             if len(new) >= PER_POINT:
                 break
         p["seen"] = sorted(seen)
-        p["dry"] = 0 if new else p.get("dry", 0) + 1
-        if p["dry"] >= DRY_LIMIT:
-            p["done"] = True
+        if failed and not new:
+            p["inconclusive"] = p.get("inconclusive", 0) + 1
+            print(f"  ~ {p['point']}: incomplete search, retaining query")
+        else:
+            tried.append(q)
+            p["dry"] = 0 if new else p.get("dry", 0) + 1
+            if p["dry"] >= DRY_LIMIT:
+                p["done"] = True
         found.append({key: p.get(key) for key in
                       ("point", "section", "description", "alt", "tag", "anchor")} |
                      {"query": q, "candidates": new})
