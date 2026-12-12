@@ -10,7 +10,9 @@ def git(*args):
 
 def claimed_slugs():
     namespace = 'refs/workbench/guide-locks/'
-    git('fetch', '--quiet', '--prune', '--no-tags', 'origin',
+    # A depth-limited setup fetch can hide the merge base even after a full checkout.
+    history = ['--unshallow'] if git('rev-parse', '--is-shallow-repository') == ['true'] else []
+    git('fetch', '--quiet', '--prune', '--no-tags', *history, 'origin',
         '+refs/heads/production/cloudflare:' + namespace + 'production',
         '+refs/heads/deepseek/guide-*:' + namespace + 'writer/*',
         '+refs/heads/guide-photos/*:' + namespace + 'photos/*')
