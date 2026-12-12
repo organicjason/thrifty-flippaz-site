@@ -583,3 +583,71 @@ test("missing verification evidence cannot trigger untrusted, disabled or determ
     assert.deepEqual(f.writes,[]);
   }
 });
+
+function siteCheckFixture() {
+  const f = handoffFixture();
+  f.saved.path = ".github/workflows/guide-improve.yml";
+  f.saved.created_at = "2026-12-11T11:17:00Z";
+  f.jobs[1].conclusion = "success";
+  const job = {name:"check-candidate / check", id:921, run_id:71, run_attempt:1,
+    status:"completed", conclusion:"failure", steps:[{name:"Run actions/checkout@v4", conclusion:"failure"}]};
+  f.jobs.push(job, {name:"promote-candidate", conclusion:"skipped"});
+  return {...f, job};
+}
+
+test("Site check resumes only its failed job and follows promotion to the saved destination", async () => {
+  for (const name of ["Run actions/checkout@v4", "Run actions/setup-node@v4", "Run actions/upload-artifact@v4"]) {
+    const f = siteCheckFixture();
+    f.job.steps[0].name = name;
+    f.saved.updated_at = new Date(now-3599000).toISOString();
+    assert.equal((await f.check()).action,"wait");
+    f.saved.updated_at = new Date(now-3600000).toISOString();
+    const result = await f.check();
+    assert.equal(result.sha,f.pr.head.sha);
+    assert.equal(result.jobId,921);
+    assert.equal(result.prNumber,f.pr.number);
+    f.saved.status = "queued"; f.saved.run_started_at = new Date(now-2000).toISOString();
+    assert.equal((await f.check()).action,"wait");
+    Object.assign(f.saved,{status:"completed",conclusion:"success",run_attempt:2});
+    Object.assign(f.job,{id:922,run_attempt:2,conclusion:"success"});
+    f.jobs[3].conclusion = "success";
+    Object.assign(f.pr,{state:"closed",merged_at:"2026-12-11T14:55Z",merge_commit_sha:"c".repeat(40)});
+    const delivered = await f.check();
+    assert.equal(delivered.action,"inspect");
+    assert.equal(delivered.mergeSha,f.pr.merge_commit_sha);
+    assert.deepEqual(f.writes,["/actions/jobs/921/rerun"]);
+  }
+});
+
+test("a later schedule cannot bury an interrupted Site check or reset its retry limit", async () => {
+  const f = siteCheckFixture();
+  f.history.unshift({...run,id:72,run_number:3,conclusion:"success"});
+  f.saved.run_attempt = f.job.run_attempt = 2;
+  f.saved.updated_at = new Date(now-7199000).toISOString();
+  assert.equal((await f.check()).pendingHandoffs[0].action,"wait");
+  f.saved.updated_at = new Date(now-7200000).toISOString();
+  assert.equal((await f.check()).runId,71);
+  f.saved.run_attempt = f.job.run_attempt = 3;
+  assert.equal((await f.check()).pendingHandoffs[0].action,"repair");
+  assert.deepEqual(f.writes,["/actions/jobs/921/rerun"]);
+});
+
+test("a failed Site check cannot bypass gates, changes or untrusted receipts", async () => {
+  for (const change of [
+    f=>f.job.steps[0].name="Run npm run build", f=>f.job.steps[0].name="Test the candidate with the current production base",
+    f=>f.job.steps.push({name:"Run npm ci",conclusion:"failure"}), f=>f.job.steps=[],
+    f=>f.job.run_id=33, f=>f.job.run_attempt=2, f=>f.job.id=0, f=>f.job.status="queued",
+    f=>f.jobs[1].conclusion="skipped", f=>f.jobs[3].conclusion="success", f=>f.jobs.push({...f.job}),
+    f=>f.jobs.push({name:"research-readiness",conclusion:"failure"}), f=>f.jobs[0].conclusion="cancelled",
+    f=>f.saved.path="other", f=>f.saved.head_branch="other", f=>f.saved.repository={full_name:"fork/repo"},
+    f=>f.artifacts.length=0, f=>f.artifacts[0].expired=true, f=>f.pr.head.sha="d".repeat(40),
+    f=>f.pulls.length=0, f=>f.pulls.push(f.pr), f=>f.pr.draft=true, f=>f.pr.head.ref="deepseek/guide-other-72",
+    f=>Object.assign(f.pr,{state:"closed",merged_at:"2026-12-11T13:45Z",merge_commit_sha:"d".repeat(40)}),
+    f=>f.changes.push({sha:"newer"}), f=>f.env.GUIDE_AUTOMATION_ENABLED="false"
+  ]) {
+    const f = siteCheckFixture();
+    change(f);
+    assert.equal((await f.check()).action,"repair",String(change));
+    assert.deepEqual(f.writes,[],String(change));
+  }
+});
