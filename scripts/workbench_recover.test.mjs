@@ -29,6 +29,29 @@ test("a newer success, active run, recent retry or explicit cancellation suppres
 });
 
 import {resume} from "./workbench_recover.mjs";
+test("cancelled verification holds its slot and resumes on the next eligible day", async () => {
+  const writes = [];
+  let history = [{...run, conclusion: "cancelled", created_at: "2026-12-10T17:00:00Z"}];
+  const api = async (path, method = "GET", payload) => {
+    if (method === "POST") {
+      writes.push([path, payload]);
+      return null;
+    }
+    if (path.includes("/runs?")) return {workflow_runs: history};
+    return {state: "active"};
+  };
+  const check = (time, enabled = true) => resume("guide-verify-live.yml", {
+    api, now: Date.parse(time), env: {GUIDE_AUTOMATION_ENABLED: String(enabled)}
+  });
+  assert.equal((await check("2026-12-10T22:00Z")).action, "wait");
+  assert.equal((await check("2026-12-11T17:15Z")).action, "wait");
+  assert.equal((await check("2026-12-11T18:00Z", false)).action, "wait");
+  assert.equal(writes.length, 0);
+  assert.equal((await check("2026-12-11T18:00Z")).action, "verify");
+  history = [{...run, event: "workflow_dispatch", status: "queued", created_at: "2026-12-11T18:00Z"}, ...history];
+  assert.equal((await check("2026-12-11T18:02Z")).action, "wait");
+  assert.deepEqual(writes, [["/actions/workflows/guide-verify-live.yml/dispatches", {ref: "production/cloudflare"}]]);
+});
 test("automatic continuation handles absent, partial, stale and overlapping runs", async ()=>{
  const calls=[];
  let runs=[], artifacts=[];
