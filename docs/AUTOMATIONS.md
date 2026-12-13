@@ -101,6 +101,8 @@ Claude reviews the PR diff and merges (Site check doesn't auto-run on bot PRs; t
 
 ## Needs Jay (smallest possible action)
 
+- Guides need [one-time read-only Google access and a search provider](GUIDE_RESEARCH_SETUP.md). Run the owner helper on a trusted computer. The diagnostic checks access without writing a guide. Keep timed generation off until an authorized pilot passes.
+
 - Phone video requires a private Drive connection. [Setup and check](VIDEO_PIPELINE.md#connect-drive-once) covers the owner OAuth grant, supplied audio and the separate paid gate.
 
 - eBay: [seller consent and read checks](EBAY_SELLER.md). Live edits are separate.
