@@ -73,6 +73,18 @@
         ]
       }
     },
+    "eli-wallach-tuco-photo-best-wishes": {
+      "facebook_marketplace": {
+        "status": "posted",
+        "url": "https://www.facebook.com/marketplace/item/1179751744865398/",
+        "listingId": "1179751744865398",
+        "postedAt": "2026-12-12",
+        "verifiedAt": "2026-12-12T23:32:38Z",
+        "evidence": [
+          "data/marketplace/marketplace-posted.json (Dash)"
+        ]
+      }
+    },
     "estate-lot-pog-slammers-tokens": {
       "facebook_marketplace": {
         "status": "posted",
