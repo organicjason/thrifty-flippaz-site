@@ -1,0 +1,80 @@
+# Studio: AI-directed, script-rendered Reels (Jay 2026-12-13, docs/VIDEO_BENCHMARKS.md).
+# Edit config/studio-request.txt (notes + Drive file IDs) -> one Reel in Drive 04_READY_TO_POST.
+name: Studio
+on:
+  push:
+    branches: [production/cloudflare]
+    paths: [config/studio-request.txt]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: studio
+  cancel-in-progress: false
+jobs:
+  reel:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone python3-pil python3-fonttools python3-brotli python3-numpy && /usr/bin/python3 -m pip install -q --break-system-packages faster-whisper
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-base-en
+      - name: Drive sign-in
+        env:
+          VIDEO_DRIVE_JSON: ${{ secrets.VIDEO_DRIVE_JSON }}
+          G_ID: ${{ secrets.VIDEO_CLIENT_ID }}
+          G_SECRET: ${{ secrets.VIDEO_CLIENT_SECRET }}
+          G_TOKEN: ${{ secrets.VIDEO_REFRESH_TOKEN }}
+        run: |
+          /usr/bin/python3 - <<'PY'
+          import json, os, pathlib
+          raw = os.environ.get('VIDEO_DRIVE_JSON') or ''
+          c = lambda k: os.environ.get(k, '').strip().strip('"').strip()
+          cred = json.loads(raw) if raw.strip() else dict(client_id=c('G_ID'), client_secret=c('G_SECRET'), refresh_token=c('G_TOKEN'))
+          if cred.get('provider') == 'rclone':
+              cred.update(client_id='', client_secret='')
+          tok = json.dumps(dict(access_token='expired', refresh_token=cred['refresh_token'], token_type='Bearer', expiry='2000-01-01T00:00:00Z'))
+          base = 'type = drive\nscope = drive\nclient_id = %s\nclient_secret = %s\ntoken = %s\n' % (cred.get('client_id', ''), cred.get('client_secret', ''), tok)
+          p = pathlib.Path(os.environ['RUNNER_TEMP']) / 'rclone.conf'
+          p.write_text('[g]\n' + base + '\n[tf]\n' + base + 'root_folder_id = 1swhlbQDTxVyrIR1T5yRi1SF0ACphTkTp\n')
+          p.chmod(0o600)
+          PY
+      - name: Download footage
+        run: |
+          mkdir -p media
+          grep -E '^[A-Za-z0-9_-]{20,}$' config/studio-request.txt | while read id; do
+            rclone --config "$RUNNER_TEMP/rclone.conf" backend copyid g: "$id" media/ && echo "got $id" || echo "FAILED $id"
+          done
+          ls -la media
+      - name: Transcripts (faster-whisper, free)
+        run: |
+          for f in media/*; do
+            case "${f,,}" in *.mov|*.mp4|*.m4v) ;; *) continue ;; esac
+            ffmpeg -v error -y -i "$f" -ac 1 -ar 16000 "$RUNNER_TEMP/a.wav" || continue
+            /usr/bin/python3 - "$RUNNER_TEMP/a.wav" "${f%.*}.transcript.json" <<'PY' || echo "transcript failed: $f"
+          import json, sys, wave, numpy as np
+          from faster_whisper import WhisperModel
+          w = wave.open(sys.argv[1]); a = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
+          segs, _ = WhisperModel('base.en', compute_type='int8').transcribe(a)
+          json.dump([dict(start=round(s.start, 2), end=round(s.end, 2), text=s.text.strip()) for s in segs], open(sys.argv[2], 'w'), indent=1)
+          PY
+            cat "${f%.*}.transcript.json" 2>/dev/null | head -40
+          done
+      - name: Direct, render, review
+        env:
+          OPENAI_API_KEY: ${{ secrets.CHATGBTAPI }}
+        run: |
+          notes=$(sed -n 's/^notes: *//p' config/studio-request.txt)
+          /usr/bin/python3 scripts/studio/direct.py media out "$notes"
+          cat out/plan.json out/review.json
+      - name: Save to Drive 04_READY_TO_POST
+        run: |
+          name="studio-$(date -u +%Y%m%d)-${{ github.run_id }}"
+          rclone --config "$RUNNER_TEMP/rclone.conf" copyto out/reel.mp4 "tf:04_READY_TO_POST/$name.mp4"
+          rclone --config "$RUNNER_TEMP/rclone.conf" copyto out/plan.json "tf:04_READY_TO_POST/$name.plan.json"
+          echo "Saved $name.mp4 to 04_READY_TO_POST" | tee -a "$GITHUB_STEP_SUMMARY"
