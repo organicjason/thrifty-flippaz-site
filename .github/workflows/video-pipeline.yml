@@ -55,7 +55,7 @@ jobs:
       - name: Check configuration without exposing inputs
         id: config
         env:
-          DRIVE: ${{ secrets.VIDEO_DRIVE_JSON != '' }}
+          DRIVE: ${{ secrets.VIDEO_DRIVE_JSON != '' || secrets.VIDEO_REFRESH_TOKEN != '' }}
           WRITER: ${{ secrets.DEEPSEEKAPI2 != '' }}
           REVIEW: ${{ secrets.CHATGBTAPI != '' }}
           REQUEST: ${{ github.event_name == 'push' && 'check' || inputs.mode || 'process' }}
@@ -74,8 +74,18 @@ jobs:
         if: steps.config.outputs.drive == 'true'
         env:
           VIDEO_DRIVE_JSON: ${{ secrets.VIDEO_DRIVE_JSON }}
+          # Or three plain secrets (Jay pastes each value on its own, no JSON to type).
+          G_ID: ${{ secrets.VIDEO_CLIENT_ID }}
+          G_SECRET: ${{ secrets.VIDEO_CLIENT_SECRET }}
+          G_TOKEN: ${{ secrets.VIDEO_REFRESH_TOKEN }}
           VIDEO_PAID_AUTHORIZED: ${{ steps.config.outputs.mode == 'process' }}
           DEEPSEEK_API_KEY: ${{ steps.config.outputs.mode == 'process' && secrets.DEEPSEEKAPI2 || '' }}
           OPENAI_API_KEY: ${{ steps.config.outputs.mode == 'process' && secrets.CHATGBTAPI || '' }}
           DEEPSEEK_DAILY_BUDGET_USD: ${{ vars.DEEPSEEK_DAILY_BUDGET_USD || '1.50' }}
-        run: /usr/bin/python3 scripts/video_intake.py ${{ steps.config.outputs.mode }}
+        run: |
+          if [ -z "$VIDEO_DRIVE_JSON" ]; then
+            VIDEO_DRIVE_JSON=$(/usr/bin/python3 -c 'import json,os; c=lambda k: os.environ[k].strip().strip(chr(34)).strip(); print(json.dumps(dict(client_id=c("G_ID"),client_secret=c("G_SECRET"),refresh_token=c("G_TOKEN"))))')
+            export VIDEO_DRIVE_JSON
+          fi
+          unset G_ID G_SECRET G_TOKEN
+          /usr/bin/python3 scripts/video_intake.py ${{ steps.config.outputs.mode }}
