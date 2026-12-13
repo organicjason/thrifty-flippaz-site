@@ -1,7 +1,7 @@
-**First: read [docs/NOW.md](docs/NOW.md)** — where Jay is right now and what comes first because of it. It wins over older files; update it the same day anything changes.
+# Instructions for Claude
 
-Read [docs/AUTOMATIONS.md](docs/AUTOMATIONS.md) first: the rule is work a task out once, then it becomes a script and a registry entry. Use existing automations; add every new one before finishing.
+**Read [AGENTS.md](AGENTS.md) and follow it.** It is the one rulebook for every coder
+(Claude, ChatGPT/Codex, DeepSeek, Dash, Gemini, Copilot, Cursor). Its "Start here" list
+tells you what to read first: docs/NOW.md, docs/AUTOMATIONS.md, docs/HANDOFF.md, docs/PROJECT-MAP.md.
 
-Then [docs/HANDOFF.md](docs/HANDOFF.md) (who Jay is, how he works, accounts, history) and [docs/PROJECT-MAP.md](docs/PROJECT-MAP.md) (every open problem). We are not working on FORGE.
-
-Then read and follow [AGENTS.md](AGENTS.md) before changing anything in this repo.
+Don't add rules to this file; put them in AGENTS.md.

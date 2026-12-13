@@ -1,5 +1,7 @@
 # Marketplace autopilot in Muse (Dash)
 
+> **Dash: the rules in [AGENTS.md](../../AGENTS.md) bind you like every other coder** (start with its "Start here" list and §11). This file only covers the Marketplace hooks.
+
 Scripts and task texts for Dash (Jay's Meta assistant, in Muse) to list Thrifty Flippaz inventory on Facebook
 Marketplace, answer routine buyer questions and report back. Built Dec 8 from Dash's capability brief.
 The repo holds the only copy: Dash installs from here, so a fix lands everywhere.

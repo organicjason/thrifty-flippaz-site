@@ -15,6 +15,7 @@ on:
 
 permissions:
   contents: read
+  pull-requests: read
 
 jobs:
   check:
@@ -63,6 +64,14 @@ jobs:
           fi
       - name: Workbench recovery checks
         run: node --test scripts/workbench_recover.test.mjs
+      - name: Agent guard (one rulebook, protected files kept; AGENTS.md §11)
+        run: node scripts/agent_guard.mjs
+      - name: No two coders editing the same files (AGENTS.md §2, §11)
+        if: ${{ github.event_name == 'pull_request' }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: node scripts/agent_guard.mjs --overlap
       - name: Design guard (one stylesheet, palette colors only)
         run: node scripts/style_guard.mjs
       - name: Load eBay audit for crosslisting
