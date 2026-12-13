@@ -1,5 +1,5 @@
 name: Thrifty Flippaz video pipeline
-# Drive token: rclone needs an expired access_token beside the refresh_token (fixed 2026-12-13). Repo public since 2026-12-13 (free Actions).
+# Drive token: rclone needs an expired access_token beside the refresh_token (fixed 2026-12-13). Repo public since 2026-12-13 (free Actions). Push runs process (2026-12-13).
 run-name: Video intake and private delivery
 on:
   push:
@@ -59,7 +59,7 @@ jobs:
           DRIVE: ${{ secrets.VIDEO_DRIVE_JSON != '' || secrets.VIDEO_REFRESH_TOKEN != '' }}
           WRITER: ${{ secrets.DEEPSEEKAPI2 != '' }}
           REVIEW: ${{ secrets.CHATGBTAPI != '' }}
-          REQUEST: ${{ github.event_name == 'push' && 'check' || inputs.mode || 'process' }}
+          REQUEST: ${{ github.event_name == 'push' && 'process' || inputs.mode || 'process' }}
           ENABLED: ${{ vars.VIDEO_PAID_AUTHORIZED == 'true' }}
           # Jay 2026-12-13: cuts are made by fixed rules (scripts/video_rules.py), no AI, no cost.
           SCRIPTED: ${{ (vars.VIDEO_EDITOR || 'script') == 'script' }}
