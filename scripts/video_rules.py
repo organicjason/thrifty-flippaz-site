@@ -55,6 +55,39 @@ def clear_corners(scores):
     return sorted(z for z, v in detail.items() if v <= middle)
 
 
+
+def ai_label(info, sheet):
+    """AI only names the category from a fixed list (Jay 2026-12-13); the script makes every cut.
+    Runs once per clip (the label is saved with the clip), so the same clip never changes type.
+    No key, an error, or an answer off the list: The_Hunt."""
+    import base64, json, os, urllib.request
+    key = os.environ.get('OPENAI_API_KEY', '').strip()
+    if not key:
+        return HUNT
+    choices = [k for k, v in BIBLE['series'].items() if k != SOLD and v.get('seconds')]
+    words = ' '.join(x.get('text', '') for x in info.get('transcript') or [])[:1500]
+    prompt = ('Thrift-store resale video clip: a contact sheet of frames, plus what the owner said: "' + words +
+              '". Pick the ONE category that fits from this list, or The_Hunt if unsure: ' + ', '.join(choices) +
+              '. Treasure_Acquired = he buys/finds a good item. Empty_Handed = he leaves with nothing. '
+              'Inside_The_Storage_Unit = inside his storage unit. Forty_Dollars_Entered_Chat = a price around $40 is the moment. '
+              'From_The_Same_Box = several items pulled from one box. Record_Breaking_Non_Movement = an item that will not sell. '
+              'The_Hunt = searching shelves/racks. Reply JSON only: {"series": "<name>"}')
+    img = base64.b64encode(open(sheet, 'rb').read()).decode()
+    body = dict(model='gpt-4o-mini', temperature=0, response_format={'type': 'json_object'},
+                messages=[dict(role='user', content=[dict(type='text', text=prompt),
+                          dict(type='image_url', image_url=dict(url='data:image/jpeg;base64,' + img, detail='low'))])])
+    try:
+        req = urllib.request.Request('https://api.openai.com/v1/chat/completions', json.dumps(body).encode(),
+                                     {'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json'})
+        answer = json.loads(json.load(urllib.request.urlopen(req, timeout=60))['choices'][0]['message']['content'])
+        series = answer.get('series')
+        print('AI label:', series)
+        return series if series in choices else HUNT
+    except Exception as e:
+        print('AI label skipped:', type(e).__name__)
+        return HUNT
+
+
 class ScriptProviders:
     scripted = True
 
@@ -81,7 +114,7 @@ class ScriptProviders:
             run = run+1 if s['good'] else 0
             longest = max(longest, run)
         sale = info.get('sale_slug')
-        series = SOLD if sale and verified_sale(sale) else HUNT
+        series = SOLD if sale and verified_sale(sale) else ai_label(info, sheet)
         return dict(series=series, item_slug='sold_item' if series == SOLD else 'hunt_footage', focus='center',
                     clear=clear_corners(scores), clean=longest >= 2, private=False,
                     roles=[b[2] for b in BIBLE['series'][series]['beats']])
