@@ -265,33 +265,33 @@ class Video(unittest.TestCase):
         self.assertEqual(self.scan('process'),{'completed':1})
 
     def test_music_pull(self):
-        # Openverse replies are simulated; licence and MIDI filters, candidates, approval and credit lines.
+        # ccMixter replies simulated: ranked order kept, NC and non-mp3 skipped, approval and credit lines.
         import music_pull
         tone = self.root/'tone.mp3'
         render_video.ff('-f','lavfi','-i','sine=f=220:d=45','-c:a','libmp3lame',str(tone))
         def fake(url):
             if url.startswith(music_pull.API):
-                return json.dumps({'results':[
-                    dict(id='a',title='Warm Soul/One',creator='Ann',license='by',license_version='4.0',filetype='mp3',
-                         duration=45000,url='https://x/a.mp3',foreign_landing_url='https://x/a',category='music'),
-                    dict(id='b',title='Share Alike',creator='Bo',license='by-sa',filetype='mp3',duration=45000,url='https://x/b.mp3'),
-                    dict(id='c',title='Midi Thing',creator='Cy',license='cc0',filetype='mid',duration=45000,url='https://x/c.mid'),
-                    dict(id='d',title='Free Beat',creator='Di',license='cc0',filetype='mp3',duration=45000,url='https://x/d.mp3')]}).encode()
+                return json.dumps([
+                    dict(upload_id=1,upload_name='Warm Soul/One',user_name='ann',license_url='http://creativecommons.org/licenses/by/3.0/',
+                         file_page_url='https://ccmixter.org/files/ann/1',files=[dict(download_url='https://x/a.mp3')]),
+                    dict(upload_id=2,upload_name='No Biz',user_name='bo',license_url='http://creativecommons.org/licenses/by-nc/3.0/',
+                         files=[dict(download_url='https://x/b.mp3')]),
+                    dict(upload_id=3,upload_name='Zip Only',user_name='cy',license_url='http://creativecommons.org/licenses/by/3.0/',
+                         files=[dict(download_url='https://x/c.zip')])]).encode()
             return tone.read_bytes()
         with patch.object(music_pull,'get',fake), patch.object(music_pull,'APPROVED',self.root/'approved.json'):
             (self.root/'approved.json').write_text('{}')
             with tempfile.TemporaryDirectory() as tmp:
                 d = ingest.Drive(Path(tmp),self.drive); d.inventory(); music_pull.auto(d,Path(tmp))
-            cands = json.loads((self.drive/music_pull.CANDIDATES/'candidates.json').read_text())
-            self.assertEqual(sorted({c['title'] for c in cands}),['Free Beat','Warm Soul/One'])
-            self.assertEqual(len(cands),4)
-            (self.root/'approved.json').write_text(json.dumps({'Story_Cut':['01','02']}))
+            data = json.loads((self.drive/music_pull.CANDIDATES/'candidates.json').read_text())
+            self.assertEqual(data['source'],'ccmixter-rank')
+            self.assertEqual({c['title'] for c in data['tracks']},{'Warm Soul/One'})
+            (self.root/'approved.json').write_text(json.dumps({'Story_Cut':['01']}))
             with tempfile.TemporaryDirectory() as tmp:
                 d = ingest.Drive(Path(tmp),self.drive); d.inventory(); music_pull.auto(d,Path(tmp))
         gold = sorted(p.name for p in (self.drive/ingest.GOLD).iterdir() if p.is_file())
-        self.assertEqual(gold,['Story_Cut__01_Warm SoulOne.m4a','Story_Cut__01_Warm SoulOne.txt','Story_Cut__02_Free Beat.m4a'])
-        self.assertIn('CC BY 4.0',(self.drive/ingest.GOLD/'Story_Cut__01_Warm SoulOne.txt').read_text())
-
+        self.assertEqual(gold,['Story_Cut__01_Warm SoulOne.m4a','Story_Cut__01_Warm SoulOne.txt'])
+        self.assertIn('CC BY',(self.drive/ingest.GOLD/'Story_Cut__01_Warm SoulOne.txt').read_text())
 
 if __name__=='__main__':
     unittest.main(verbosity=2)
