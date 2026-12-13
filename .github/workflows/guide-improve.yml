@@ -450,6 +450,7 @@ jobs:
     if: ${{ needs.open-candidate.outputs.merged == 'false' }}
     permissions:
       contents: read
+      pull-requests: read
     uses: ./.github/workflows/pr-check.yml
     with:
       candidate: ${{ needs.open-candidate.outputs.head }}

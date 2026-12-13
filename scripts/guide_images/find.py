@@ -273,7 +273,10 @@ def load_state(d):
 
 
 def pending_review(d):
+    # Already-applied legacy rounds predate selection.json. An uncommitted
+    # pick alone still waits for review. Never erase an unresolved round.
     return any(not os.path.exists(os.path.join(r, "selection.json"))
+               and not os.path.exists(os.path.join(r, "applied.json"))
                for r in glob.glob(os.path.join(d, "r*") )
                if os.path.exists(os.path.join(r, "candidates.json")))
 
