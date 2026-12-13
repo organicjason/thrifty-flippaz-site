@@ -240,6 +240,46 @@ class Video(unittest.TestCase):
               for t,k in [(1000,'a'),(1001,'b'),(1599,'a'),(2199,'a')]]
         self.assertEqual(sorted(len(x) for x in ingest.groups(rows)),[1,1,2])
 
+    def test_adaptive_hunt(self):
+        from video_rules import ScriptProviders
+        self.ai = ScriptProviders()
+        lengths = [82,90,211,166,44,45]
+        for i,n in enumerate(lengths):
+            path = self.drive/ingest.RAW/f'part-{i}.MOV'
+            render_video.ff('-f','lavfi','-i','testsrc2=s=288x512:r=30',
+                            '-frames:v',str(n),'-metadata',f'creation_time=2020-01-01T00:0{i}:00Z',
+                            '-c:v','libx264','-threads','2',str(path))
+        result = self.scan('process')
+        self.assertEqual(result.get('ready'),1,result)
+        info = json.loads(next((self.drive/ingest.WORK/'review').glob('*.json')).read_text())
+        cuts = info['graph']['scenes']
+        self.assertEqual(len(set(c['sha256'] for c in cuts)),6)
+        self.assertEqual(info['qa']['frames'],450)
+        self.assertGreaterEqual(cuts[0]['frames'],45)
+        for n,c in zip(lengths,cuts):
+            self.assertLessEqual(c['source_frame']+c['frames'], n)
+        self.assertEqual(file_hash(next((self.drive/ingest.WORK/'previews').glob('*.jpg'))),
+                         info['preview_sha256'])
+        self.assertEqual(self.scan('process'),{'completed':6})
+        self.assertEqual(len(list((self.drive/ingest.READY).glob('*.mp4'))),1)
+
+    def test_shorter_hunt_and_wait(self):
+        from video_rules import ScriptProviders
+        self.ai = ScriptProviders()
+        for i,n in enumerate([135,150]):
+            path = self.drive/ingest.RAW/f'clip{i}.MOV'
+            render_video.ff('-f','lavfi','-i','testsrc2=s=288x512:r=30',
+                            '-frames:v',str(n),'-metadata',f'creation_time=2020-01-01T00:0{i}:00Z',
+                            '-c:v','libx264','-threads','2',str(path))
+            result = self.scan('process')
+            if not i:
+                self.assertEqual(result.get('waiting: hunt needs footage'),1,result)
+                self.assertFalse(list((self.drive/ingest.READY).glob('*.mp4')))
+        self.assertEqual(result.get('ready'),1,result)
+        info = json.loads(next((self.drive/ingest.WORK/'review').glob('*.json')).read_text())
+        self.assertTrue(240 <= info['qa']['frames'] < 300)
+        self.assertEqual(len(info['graph']['scenes']),2)
+
     def test_script_editor(self):
         # Jay 2026-12-13: cuts are made by fixed rules, no AI. Same footage must give the same cut.
         from video_rules import ScriptProviders
