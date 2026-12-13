@@ -49,14 +49,13 @@ jobs:
           pip install -q pillow torch transformers
           python3 -m unittest discover -s scripts/guide_images -p 'test_*.py'
           git config user.name "tf-guide-photos"; git config user.email "tf-guide-photos@users.noreply.github.com"
-          if git ls-remote --exit-code --heads origin guide-images-data >/dev/null; then
-            git fetch -q --depth=1 origin guide-images-data:refs/remotes/origin/guide-images-data
+          # Full checkout already fetched all heads. Keep history for guide_claims.
+          if git show-ref --verify --quiet refs/remotes/origin/guide-images-data; then
             git worktree add -q -B guide-images-data gi origin/guide-images-data
           else
             git worktree add -q --orphan -b guide-images-data gi
             echo "Guide ID photo review sheets. See .github/workflows/guide-images.yml" > gi/README.md
           fi
-          git fetch -q --depth=1 origin production/cloudflare:refs/remotes/origin/production/cloudflare
       - name: Reconcile nightly slot against guide-images-data under the writer lock
         id: slot
         if: github.event_name == 'schedule' || inputs.recovery_slot != ''
