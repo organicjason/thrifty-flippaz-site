@@ -65,5 +65,26 @@ its own Drive access, or Jay, does this step. Trash, don't delete forever: Drive
 4. **8 loose files at the top of My Drive** (Dec 8 and Dec 13: IMG_6372, 6374, 6379, 6380, 6383, 6399, 6400, 6470). Which folder do they belong in?
 5. **Empty folders:** `03 Past Finds`, `04 Vault & Sold`, `05 Brand`, `02 Products/Stickers` (Nov 29 scheme, never used) and `TF Intake`. Remove them? The empty folders inside `02_INDEXED_VAULT` (Treasure_Acquired, What_Sold, etc.) belong to the video pipeline and stay.
 
+## Cleanup step 3: burn down old files in Jay's other Drive (organicjason@gmail.com)
+
+Jay, 2026-12-13: "duplicates and old files for long gone projects ... anything that looks like a resume, recent, keep,
+and any other important docs; everything else burn it down." The thriftyflippaz Drive has no documents or old
+projects (checked 2026-12-13), so this applies to **organicjason@gmail.com's My Drive**. Whoever runs it (ChatGPT or Jay):
+
+**Keep:**
+- Resumes and cover letters: the newest version of each (trash older drafts of the same one).
+- Important documents: ID, tax, bank, legal, contracts, insurance, medical, car, housing, receipts for the business.
+- Current work: Thrifty Flippaz, The Heart Revolution, Phil / Healing Haven, and every live folder in the map above.
+- Anything Jay starred.
+
+**Trash everything else**, including exact duplicates, old drafts, and files for projects that are over.
+
+**How:**
+1. Make a Google Sheet first called "Trashed 2026-12 (undo list)" with name, folder, date and link of every file about to be trashed.
+   Then trash them. Use Trash, not "delete forever": Drive keeps trash 30 days, so anything can come back.
+2. When unsure whether a file is important, keep it and add it to a short "Ask Jay" list at the top of that sheet. Don't stop the cleanup for it.
+3. Leave "Shared with me" alone: those files belong to other people.
+4. Add a line to the log below when done: how many files trashed, how much space freed, link to the undo list.
+
 ## Log
-- 2026-12-13: Map, rules and duplicate list written (Claude). Nothing moved or trashed yet.
+- 2026-12-13: Map, rules and duplicate list written (Claude). Burn-down rules for organicjason's Drive added (step 3). Nothing moved or trashed yet.
