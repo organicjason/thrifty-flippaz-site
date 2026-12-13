@@ -263,8 +263,9 @@ def groups(rows):
     for row in sorted(rows,key=lambda x:(x['captured'] or 0,x['sha256'])):
         k = row['routing']['series'],row['routing']['item_slug'],row.get('sale_slug')
         last = current.get(k)
-        if last and (not row['captured'] or not last[-1]['captured'] or
-                     row['captured']-last[-1]['captured']>=600 or len(last)>=LIMIT):
+        # One video per outing (Jay 2026-12-13): clips within 3 hours join; unknown times join too.
+        gap = (row['captured'] or 0)-(last[-1]['captured'] or 0) if last and row['captured'] and last[-1]['captured'] else 0
+        if last and (gap>=10800 or len(last)>=LIMIT):
             yield last
             current.pop(k)
         current.setdefault(k,[]).append(row)

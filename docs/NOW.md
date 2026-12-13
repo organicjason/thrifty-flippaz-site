@@ -69,3 +69,4 @@ Last updated: **December 13, 2026** (nightly run; situation unchanged since Jay'
 - 2026-12-07: Crosslister 3.1 picks the Marketplace category (Post stayed grayed out without it). Stickers and clothes with no men's/women's in the title still need a hand pick.
 - 2026-12-07: File started. Night job ended (final pay about $1,000; about $200 on hand). Storage unit tomorrow. Consignment-only at 35% (site updated). Channel order: Marketplace, then eBay, then Depop; free local channels to set up.
 - 2026-12-13: Videos now finish without music when no approved track exists; Jay adds music in Instagram. (claude/no-music)
+- 2026-12-13: Clips from one outing (within 3 hours) now become one video instead of one video per clip; fixes 'short shoot' holds.
