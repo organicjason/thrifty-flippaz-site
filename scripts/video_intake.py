@@ -192,7 +192,10 @@ def ingest(d, key, ai, active, preserve=False):
                 need(0<=a<b<=meta['seconds']*1000+100 and isinstance(segment['text'],str),'invalid timing')
                 if segment['text'].strip():
                     segments.append(dict(start_ms=a,end_ms=b,text=segment['text']))
-        route = classify(ai, {'duration':meta['seconds'],'transcript':segments if owner else []}, sheet)
+        source = {'duration':meta['seconds'],'transcript':segments if owner else []}
+        if sale_slug and getattr(ai,'scripted',False):
+            source['sale_slug'] = sale_slug  # the script editor routes a verified sale by its file name
+        route = classify(ai, source, sheet)
         base = VAULT+'/'+route['series']+'/'+meta['sha256']
         index = dict(**meta,sale_slug=sale_slug,routing=route,owner_audio=owner,segments=segments if owner else [],
                      media=base+'/source.MOV',sheet=base+'/_contact_sheet.jpg',md5=md5)
@@ -226,6 +229,17 @@ def finish_move(d,index,src=None):
     path.write_text(json.dumps(index,sort_keys=True,allow_nan=False))
     d.put(key,path)
     return 'indexed'
+
+
+def music_bed(d, style, batch):
+    """Jay-approved tracks rotate in a fixed order per style (03_GOLDEN_SNAPSHOTS/<style>__NN_name.m4a).
+    Without any, the style's original cleared bed is used. Same footage always gets the same track."""
+    tracks = sorted(k[len(GOLD)+1:-4] for k in d.known
+                    if k.startswith(GOLD+'/'+style['name']+'__') and k.endswith('.m4a') and k.count('/')==1)
+    if tracks:
+        return tracks[int(fingerprint(sorted(x['sha256'] for x in batch)),16) % len(tracks)]
+    need(GOLD+'/'+style['default_music_bed']+'.m4a' in d.known,'cleared audio missing')
+    return style['default_music_bed']
 
 
 def groups(rows):
@@ -320,12 +334,17 @@ def sweep(d, mode, ai, now):
         def produce():
             route = BIBLE['series'][batch[0]['routing']['series']]
             style = profile_for(select_profile(route,batch[0].get('sale_slug')))
-            need(GOLD+'/'+style['default_music_bed']+'.m4a' in d.known,'cleared audio missing')
+            bed = music_bed(d,style,batch)
             sheets = [d.fetch(x['sheet'],d.temp/(x['sha256']+'.jpg')) for x in batch]
             graph = compile_graph(batch,sheets,ai)
-            key = fingerprint([graph,d.known[GOLD+'/'+style['default_music_bed']+'.m4a']['Hashes']['md5']])
+            graph['audio_track']['music_bed'] = bed
+            key = fingerprint([graph,d.known[GOLD+'/'+bed+'.m4a']['Hashes']['md5']])
             d.put_json('graphs/'+key+'.json',graph)
             deliver(d,graph,ai,key)
+            credit = GOLD+'/'+bed+'.txt'
+            if credit in d.known and READY+'/'+key+'.credit.txt' not in d.known:
+                # CC BY music: the credit line Jay pastes into the caption, next to the video.
+                d.rc('copyto',d.remote(credit),d.remote(READY+'/'+key+'.credit.txt'))
             for x in batch:
                 if any(s['sha256']==x['sha256'] for s in graph['scenes']):
                     d.put_json('delivered/'+x['sha256']+'.json',{'graph':key})
@@ -339,11 +358,17 @@ if __name__=='__main__':
     os.umask(0o077)
     mode = sys.argv[1]
     need(mode in ('check','prepare','process'),'bad mode')
-    if mode=='process':
+    scripted = os.getenv('VIDEO_EDITOR','script')=='script'
+    if mode=='process' and not scripted:
         need(os.getenv('VIDEO_PAID_AUTHORIZED')=='true','paid mode disabled')
     with tempfile.TemporaryDirectory() as folder:
         drive = Drive(Path(folder))
-        report = sweep(drive,mode,Providers(drive),time.time())
+        if scripted:
+            from video_rules import ScriptProviders
+            ai = ScriptProviders(drive)
+        else:
+            ai = Providers(drive)
+        report = sweep(drive,mode,ai,time.time())
         print(json.dumps(report))
         if os.getenv('GITHUB_STEP_SUMMARY'):
             with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as summary:

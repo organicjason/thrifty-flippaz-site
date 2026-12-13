@@ -66,6 +66,10 @@ Newer words from Jay win over this list; record them here the same day.
     iPhone opens Facebook links in the Business Suite app). If something can't be verified,
     say plainly that it is unverified; never present a guess as fact.
 
+12. **Video editing is script-only (Jay, 2026-12-13).** No AI picks shots, writes text or judges cuts:
+    `scripts/video_rules.py` decides by fixed rules so the output never drifts. Music comes only from Jay-approved,
+    business-use licensed tracks (`config/music_approved.json`). Don't reintroduce model-driven editing.
+
 ### Older directions this replaces
 - Issue #3 "preview, then one release after Jason signs off" → replaced by automatic
   publishing (Jay, 2026-11-27) and §0.
