@@ -71,7 +71,9 @@ class Drive:
                 if code.lower() in err.lower():
                     print('Drive error code:', code, flush=True)
                     raise Hold('drive '+code) from None
-            print('Drive error code: unrecognised (exit '+str(exc.returncode)+')', flush=True)
+            # Unrecognised: show the shape of the message with quoted text, paths and long values blanked.
+            line = re.sub(r'"[^"]*"|\'[^\']*\'|\S*/\S*|[A-Za-z0-9_\-]{20,}', '…', err.strip().splitlines()[-1] if err.strip() else '')
+            print('Drive error code: unrecognised (exit '+str(exc.returncode)+'): '+line[:300], flush=True)
             raise
 
     def inventory(self):
