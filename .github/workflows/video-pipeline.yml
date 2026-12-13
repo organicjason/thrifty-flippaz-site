@@ -1,5 +1,5 @@
 name: Thrifty Flippaz video pipeline
-# Drive token: rclone needs an expired access_token beside the refresh_token (fixed 2026-12-13). Repo public since 2026-12-13 (free Actions). Push runs process (2026-12-13). Grouping run.
+# Drive token: rclone needs an expired access_token beside the refresh_token (fixed 2026-12-13). Repo public since 2026-12-13 (free Actions). Push runs process (2026-12-13). Grouping run. AI labels run.
 run-name: Video intake and private delivery
 on:
   push:
@@ -86,6 +86,7 @@ jobs:
           G_SECRET: ${{ secrets.VIDEO_CLIENT_SECRET }}
           G_TOKEN: ${{ secrets.VIDEO_REFRESH_TOKEN }}
           VIDEO_EDITOR: script
+          OPENAI_API_KEY: ${{ secrets.CHATGBTAPI }}
         run: |
           if [ -z "$VIDEO_DRIVE_JSON" ]; then
             VIDEO_DRIVE_JSON=$(/usr/bin/python3 -c 'import json,os; c=lambda k: os.environ[k].strip().strip(chr(34)).strip(); print(json.dumps(dict(client_id=c("G_ID"),client_secret=c("G_SECRET"),refresh_token=c("G_TOKEN"))))')
