@@ -76,3 +76,4 @@ Status 2026-12-13 18:48 UTC run: 10 clips indexed, 0 videos. Cause: each clip is
 2. AI labels only (key: secret CHATGBTAPI, cheapest OpenAI vision model): per clip send ~6 contact-sheet frames + transcript; JSON answer from a fixed list: series (8 story_bible names), best_window [start,end], item_on_camera bool. temperature 0, cache answer by clip sha in WORK so same clip = same label. Script (video_rules.py) still does every cut. Fallback with no key: The_Hunt.
 3. Fix schedule: cron '8,38 * * * *' has never fired (all runs today were push/PR). Check Actions tab for a disabled schedule; default branch is main.
 Music: none for now (merged #223); Jay adds music in Instagram.
+- 2026-12-13: AI (secret CHATGBTAPI, gpt-4o-mini, temp 0) now only picks each clip's category from the fixed list; script still makes every cut. No key or error = The_Hunt. From_The_Same_Box excluded (no length set).
