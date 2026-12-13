@@ -253,8 +253,9 @@ def music_bed(d, style, batch):
                     if k.startswith(GOLD+'/'+style['name']+'__') and k.endswith('.m4a') and k.count('/')==1)
     if tracks:
         return tracks[int(fingerprint(sorted(x['sha256'] for x in batch)),16) % len(tracks)]
-    need(GOLD+'/'+style['default_music_bed']+'.m4a' in d.known,'cleared audio missing')
-    return style['default_music_bed']
+    if GOLD+'/'+style['default_music_bed']+'.m4a' in d.known:
+        return style['default_music_bed']
+    return 'none'  # no approved music: silent video, Jay adds music in Instagram (2026-12-13)
 
 
 def groups(rows):
@@ -353,10 +354,10 @@ def sweep(d, mode, ai, now):
             sheets = [d.fetch(x['sheet'],d.temp/(x['sha256']+'.jpg')) for x in batch]
             graph = compile_graph(batch,sheets,ai)
             graph['audio_track']['music_bed'] = bed
-            key = fingerprint([graph,d.known[GOLD+'/'+bed+'.m4a']['Hashes']['md5']])
+            key = fingerprint([graph,d.known[GOLD+'/'+bed+'.m4a']['Hashes']['md5'] if bed!='none' else 'none'])
             d.put_json('graphs/'+key+'.json',graph)
             deliver(d,graph,ai,key)
-            credit = GOLD+'/'+bed+'.txt'
+            credit = GOLD+'/'+bed+'.txt' if bed!='none' else ''
             if credit in d.known and READY+'/'+key+'.credit.txt' not in d.known:
                 # CC BY music: the credit line Jay pastes into the caption, next to the video.
                 d.rc('copyto',d.remote(credit),d.remote(READY+'/'+key+'.credit.txt'))
