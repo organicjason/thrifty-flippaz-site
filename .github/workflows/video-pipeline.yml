@@ -59,7 +59,8 @@ jobs:
           WRITER: ${{ secrets.DEEPSEEKAPI2 != '' }}
           REVIEW: ${{ secrets.CHATGBTAPI != '' }}
           REQUEST: ${{ github.event_name == 'push' && 'check' || inputs.mode || 'process' }}
-          ENABLED: ${{ vars.VIDEO_PAID_AUTHORIZED == 'true' }}
+          # Jay authorized paid editing 2026-12-13 (DeepSeek + OpenAI, $1.50/day each cap). To stop: set repo variable VIDEO_PAID_AUTHORIZED=false.
+          ENABLED: ${{ vars.VIDEO_PAID_AUTHORIZED != 'false' }}
         run: |
           echo "Drive configured=$DRIVE DeepSeek configured=$WRITER OpenAI configured=$REVIEW Paid mode enabled=$ENABLED" | tee -a "$GITHUB_STEP_SUMMARY"
           mode=check
