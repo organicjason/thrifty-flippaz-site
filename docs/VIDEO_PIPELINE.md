@@ -2,7 +2,35 @@
 
 Drop MOV or MP4 files into the private [intake](https://drive.google.com/drive/folders/1V3kQuIBwlO-_Rb2GN8ERyum8d7gHnHRg). The [workflow](https://github.com/organicjason/thrifty-flippaz-site/actions/workflows/video-pipeline.yml) checks at :08 and :38 past each UTC hour. A scheduled start can be delayed. Use Run workflow from the phone for an on-demand check. A green check alone does not establish a delivery.
 
+## Existing footage
+
+In addition to raw intake, the scanner accepts nested MOV and MP4 originals under
+`02_INDEXED_VAULT/Unsorted_B_Roll/<group>/<clip>/`, the photo inbox and the old
+06 B-roll folder. Originals in these archives stay in place. The runner treats
+them as visuals only. Raw intake has priority. Matching MD5s share one preparation.
+A conflicting duplicate name in an archive stops the scan. The runner ignores
+archive stills, previews, cached derivatives and finished exports.
+
+For private edits completed outside Actions, record a reviewed export in
+`02_INDEXED_VAULT/_pipeline/archive-delivered/<source-md5>.json` with md5, sha256,
+output (relative to the production root), output_md5 and output_sha256.
+The scanner checks the output MD5 against Drive before skipping those archive
+inputs. A missing or changed export puts the item on hold. These receipts
+are distinct from automated review. Explicit raw intake still allows a re-edit.
+
 ## Connect Drive once
+
+On a trusted computer with Python 3, rclone and GitHub CLI authenticated to the
+repository, run `python3 scripts/connect_video_drive.py` from the checkout.
+Approve Google in the browser. This uses rclone's built-in OAuth client and
+requires no Google Cloud client setup. The token permits full access to that
+account's Drive. Prefer a dedicated account with access only to the production
+folders. The helper checks all four folders, saves the secret directly to
+Actions and requests check mode. It will not overwrite an existing secret.
+Confirm four readable folders in the GitHub intake job. Scheduled runs can now
+prepare media. Leave paid mode off until separately approved.
+
+### Alternative with an owner-managed OAuth client
 
 1. Give the runner a Google OAuth client with a refresh token for the Drive account that can write to the four folders. The ChatGPT Drive connection is separate. For a browser-only grant, use an owner-controlled web OAuth client with the [OAuth Playground](https://developers.google.com/oauthplayground/) redirect URI, use that client's credentials in Playground, request offline Drive access and exchange the authorization code there. Full Drive scope is broad. Prefer an account limited to this production folder. Never paste credentials into chat, logs or this repository.
 2. In [Actions secrets](https://github.com/organicjason/thrifty-flippaz-site/settings/secrets/actions), save VIDEO_DRIVE_JSON as one JSON object containing three string fields, client_id, client_secret and refresh_token. The runner writes a temporary private rclone config scoped to the existing folder. Run check. Expect four readable folders. This checks read access only.
