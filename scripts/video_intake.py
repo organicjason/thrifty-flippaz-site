@@ -46,7 +46,8 @@ class Drive:
                 fields=('client_id','client_secret','refresh_token')
             need(all(isinstance(cred[k],str) and re.fullmatch(r'[\w./~-]+',cred[k])
                      for k in fields), 'invalid Drive OAuth configuration')
-            token = json.dumps(dict(refresh_token=cred['refresh_token'],token_type='Bearer',expiry='2000-01-01T00:00:00Z'))
+            # rclone ignores a refresh token unless an (expired) access token sits beside it.
+            token = json.dumps(dict(access_token='expired',refresh_token=cred['refresh_token'],token_type='Bearer',expiry='2000-01-01T00:00:00Z'))
             self.config.write_text('[tf]\ntype = drive\nscope = drive\nroot_folder_id = '+ROOT_ID+
                                   '\nclient_id = '+cred['client_id']+'\nclient_secret = '+cred['client_secret']+
                                   '\ntoken = '+token+'\n')
@@ -59,8 +60,22 @@ class Drive:
         return self.root+path
 
     def rc(self, *args):
-        return cmd('rclone','--config',str(self.config),'--retries','3','--retries-sleep','3s',
-                   '--low-level-retries','2','--timeout','90s','--log-level','ERROR',*args)
+        try:
+            return cmd('rclone','--config',str(self.config),'--retries','3','--retries-sleep','3s',
+                       '--low-level-retries','2','--timeout','90s','--log-level','ERROR',*args)
+        except subprocess.CalledProcessError as exc:
+            # Name the cause without echoing rclone's text (it can hold file names or tokens).
+            err = (exc.stderr or b'').decode('utf8','replace')
+            for code in ('invalid_client','invalid_grant','unauthorized_client','access_denied','insufficient',
+                         'accessNotConfigured','SERVICE_DISABLED','notFound','rateLimitExceeded','userRateLimitExceeded',
+                         'directory not found','object not found','couldn\'t fetch token','401','403','404'):
+                if code.lower() in err.lower():
+                    print('Drive error code:', code, flush=True)
+                    raise Hold('drive '+code) from None
+            # Unrecognised: show the shape of the message with quoted text, paths and long values blanked.
+            line = re.sub(r'"[^"]*"|\'[^\']*\'|\S*/\S*|[A-Za-z0-9_\-]{20,}', '…', err.strip().splitlines()[-1] if err.strip() else '')
+            print('Drive error code: unrecognised (exit '+str(exc.returncode)+'): '+line[:300], flush=True)
+            raise
 
     def inventory(self):
         self.known = {}

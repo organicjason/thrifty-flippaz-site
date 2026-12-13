@@ -1,4 +1,5 @@
 name: Thrifty Flippaz video pipeline
+# Drive token: rclone needs an expired access_token beside the refresh_token (fixed 2026-12-13). Repo public since 2026-12-13 (free Actions).
 run-name: Video intake and private delivery
 on:
   push:
