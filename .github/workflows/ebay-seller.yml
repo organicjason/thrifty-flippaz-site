@@ -1,0 +1,41 @@
+name: eBay seller connection
+on:
+  pull_request:
+    branches: [production/cloudflare]
+    paths: ['scripts/ebay_seller*.py', '.github/workflows/ebay-seller.yml']
+  push:
+    branches: [production/cloudflare]
+    paths: ['scripts/ebay_seller*.py', '.github/workflows/ebay-seller.yml']
+  workflow_dispatch:
+  schedule:
+    - cron: '47 9 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: ebay-seller-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -I -m unittest discover -s scripts -p 'ebay_seller_test.py' -v
+  seller:
+    needs: test
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/production/cloudflare')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: production/cloudflare
+          persist-credentials: false
+      - name: Verify seller grant and read account data without listing writes
+        env:
+          EBAY_CLIENT_ID: ${{ secrets.EBAYCLIENTID }}
+          EBAY_CLIENT_SECRET: ${{ secrets.CLIENTSECRET }}
+          EBAY_REFRESH_TOKEN: ${{ secrets.EBAY_REFRESH_TOKEN }}
+        run: python3 -I scripts/ebay_seller.py check
