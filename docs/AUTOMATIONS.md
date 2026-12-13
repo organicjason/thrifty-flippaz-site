@@ -28,6 +28,7 @@ After building with the eBay audit, run `node --experimental-strip-types scripts
 
 | Workflow | Trigger | How it runs | Where | Pacing | State | Left to do |
 |---|---|---|---|---|---|---|
+| Drive library: dedupe + sort by type, moves only (Jay 2026-12-13) | every 2 h + on change | `scripts/drive_library.py` via `drive-library.yml` | GitHub | — | LIVE (first run on merge) | photos by month in Library/; videos to 01_RAW_INTAKE -> vault |
 | Script video editor: phone clips -> Reels, no AI (Jay 2026-12-13) | every 30 min | `scripts/video_rules.py` via `video-pipeline.yml` | GitHub | — | SCRIPT (first live run pending) | Jay picks music; tune shot rules after first cuts |
 | Video music: free business-use tracks from Openverse | on merge / when picks change | `scripts/music_pull.py` via `music.yml` | GitHub | — | SCRIPT (first live pull pending) | Jay picks track numbers |
 | Agent guard: one rulebook for every coder (Jay 2026-12-13) | every PR (Site check) | `node scripts/agent_guard.mjs` (+ `--overlap`) | GitHub | — | LIVE | — |
