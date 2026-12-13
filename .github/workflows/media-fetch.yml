@@ -1,4 +1,5 @@
 # Media fetch: pulls listed Drive files (config/media-fetch.txt) and publishes small working copies
+# (fix 2026-12-13: whisper gets decoded audio, av API change)
 # (h264 1080p video, jpg stills, speech transcript) as a 1-day Actions artifact for the video studio.
 # Jay 2026-12-13: lets a chat session work on raw iPhone footage it cannot download itself.
 name: Media fetch
@@ -57,9 +58,11 @@ jobs:
           import json,sys
           from faster_whisper import WhisperModel
           m=WhisperModel('base.en',compute_type='int8')
-          segs,_=m.transcribe(sys.argv[1],word_timestamps=False)
+          import wave,numpy as np
+          w=wave.open(sys.argv[1]); a=np.frombuffer(w.readframes(w.getnframes()),np.int16).astype(np.float32)/32768
+          segs,_=m.transcribe(a,word_timestamps=False)
           json.dump([dict(start=round(s.start,2),end=round(s.end,2),text=s.text.strip()) for s in segs],open(sys.argv[2],'w'),indent=1)
-          " "/tmp/$b.wav" "out/$b.transcript.json" ;;
+          " "/tmp/$b.wav" "out/$b.transcript.json" || echo "transcript failed for $b" ;;
               *) ffmpeg -v error -i "$f" -vf "scale='min(1600,iw)':-2" -q:v 3 "out/$b.jpg" ;;
             esac
           done
