@@ -15,6 +15,7 @@ anything, anywhere, any time, and agents adapt to what he did.
 3. [docs/HANDOFF.md](docs/HANDOFF.md) (who Jay is, accounts, history) and
    [docs/PROJECT-MAP.md](docs/PROJECT-MAP.md) (every open problem). We are not working on FORGE.
 4. This whole file, before changing anything. §11 covers switching between coders.
+5. Before touching Google Drive: [docs/DRIVE.md](docs/DRIVE.md) (folder map, no copies, cleanup list).
 
 **Posting is back on (Jay, 2026-12-03: "populate Instagram and Facebook today… no double jobs, one flow"; was paused 2026-11-30).**
 One publisher only: the Cloudflare poster `workers/ig-poster` (`PAUSED = false`); GitHub `ig-nightly.yml` stays off (`IG_PUBLISH: '0'`).
@@ -304,4 +305,10 @@ Jay moves between Claude, ChatGPT/Codex, DeepSeek, Dash and others. Work must su
 
 **Stale work:** an open PR with no update in 7 days is abandoned. The next coder either finishes it
 (if it's still wanted) or closes it with a one-line reason, and logs that in `docs/NOW.md`.
+
+## 12. Google Drive
+
+[docs/DRIVE.md](docs/DRIVE.md) is the map. No copies (use shortcuts), no new top-level folders or folder
+schemes, never rename or move a folder a script uses without updating the script in the same PR, and
+nothing Jay shot gets trashed unless it's an exact copy kept elsewhere. Update the map when Drive changes.
 
