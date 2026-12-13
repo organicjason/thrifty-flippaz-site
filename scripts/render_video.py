@@ -189,7 +189,13 @@ def render(graph,sources,bed,out):
     filt += ';'+''.join(f'[a{j}]' for j in range(len(af)))+f'amix=inputs={len(af)}:duration=first:normalize=0[m]'
     mix = work/'mix.wav'
     ff(*args,'-filter_complex',filt,'-map','[m]','-c:a','pcm_f32le','-ar','48000','-ac','2',str(mix))
-    levels = measure(mix)
+    silent_ok = graph['audio_track']['music_bed']=='none' and not graph['audio_track']['voice_clips']
+    levels = measure(mix,silent_ok)
+    if silent_ok and float(levels['input_i']) < -60:
+        # No music and no speech (Jay 2026-12-13: music is added in Instagram). Keep the track silent.
+        ff('-i',str(video),'-i',str(mix),'-map','0:v','-map','1:a','-c:v','copy',
+           '-c:a','aac','-b:a','192k','-ar','48000','-t',str(length),'-movflags','+faststart',str(out))
+        return expected
     gain = -14.0-float(levels['input_i'])
     for attempt in range(3):
         # A common gain after ducking preserves the relative level. Check the AAC,
@@ -204,12 +210,14 @@ def render(graph,sources,bed,out):
     return expected
 
 
-def measure(file):
+def measure(file,silent_ok=False):
     proc = run('ffmpeg','-nostdin','-hide_banner','-i',str(file),'-vn','-af',
                'loudnorm=I=-14:TP=-1.5:LRA=9:print_format=json','-f','null','-')
     log = proc.stderr.decode()
     data, _ = json.JSONDecoder().raw_decode(log[log.rindex('{'):])
-    need(math.isfinite(float(data['input_i'])),'silent mix')
+    if not math.isfinite(float(data['input_i'])):
+        need(silent_ok,'silent mix')
+        data['input_i'] = data['input_tp'] = '-70'
     return data
 
 
@@ -224,8 +232,9 @@ def audit(file,graph,expected,ai):
     count = sum(s['frames'] for s in graph['scenes'])
     need((v['width'],v['height'],v['avg_frame_rate'],int(v['nb_frames']))==(W,H,'30/1',count)
          and abs(float(a['duration'])-count/30)<.08,'export timing mismatch')
-    levels = measure(file)
-    need(abs(float(levels['input_i'])+14)<=.6 and float(levels['input_tp'])<0,'export loudness mismatch')
+    levels = measure(file,graph['audio_track']['music_bed']=='none' and not graph['audio_track']['voice_clips'])
+    silent = graph['audio_track']['music_bed']=='none' and not graph['audio_track']['voice_clips']
+    need(silent or (abs(float(levels['input_i'])+14)<=.6 and float(levels['input_tp'])<0),'export loudness mismatch')
     need(len(expected)==sum(bool(s['overlay_text']) for s in graph['scenes']),'missing overlay')
     for tick,i,scene,img,x,y in expected:
         actual = frame(file,tick)
@@ -267,9 +276,14 @@ def deliver(d,graph,ai,key):
         return
     work = d.temp/key
     work.mkdir(exist_ok=True)
-    bed_key = '03_GOLDEN_SNAPSHOTS/'+graph['audio_track']['music_bed']+'.m4a'
-    need(bed_key in d.known, 'cleared audio missing')
-    bed = d.fetch(bed_key,work/'bed.m4a')
+    if graph['audio_track']['music_bed']=='none':
+        # Silent bed: Jay adds music in Instagram when posting.
+        bed = work/'bed.m4a'
+        ff('-f','lavfi','-i','anullsrc=r=48000:cl=stereo','-t','120','-c:a','aac',str(bed))
+    else:
+        bed_key = '03_GOLDEN_SNAPSHOTS/'+graph['audio_track']['music_bed']+'.m4a'
+        need(bed_key in d.known, 'cleared audio missing')
+        bed = d.fetch(bed_key,work/'bed.m4a')
     sources = {}
     for scene in graph['scenes']:
         h = scene['sha256']

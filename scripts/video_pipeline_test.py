@@ -112,7 +112,7 @@ class Video(unittest.TestCase):
         self.assertFalse(self.ai.calls)
         # Use an ordinary route to verify the render gate still holds.
         self.ai.series='Empty_Handed'
-        self.assertEqual(self.scan('process'),{'indexed':1,'duplicate_kept':2,'candidate':1,'held: cleared audio missing':1})
+        self.assertEqual(self.scan('process'),{'indexed':1,'duplicate_kept':2,'candidate':1,'held: short shoot':1})
         self.assertEqual(self.scan('process')['archive_indexed'],1)
         self.assertEqual(self.ai.calls,['classify'])
         self.assertEqual(len(list(self.drive.rglob('*.MOV'))),4)
@@ -292,6 +292,19 @@ class Video(unittest.TestCase):
         gold = sorted(p.name for p in (self.drive/ingest.GOLD).iterdir() if p.is_file())
         self.assertEqual(gold,['Story_Cut__01_Warm SoulOne.m4a','Story_Cut__01_Warm SoulOne.txt'])
         self.assertIn('CC BY',(self.drive/ingest.GOLD/'Story_Cut__01_Warm SoulOne.txt').read_text())
+    def test_no_music(self):
+        # Jay 2026-12-13: without approved music the video is made silent, for music added in Instagram.
+        from video_rules import ScriptProviders
+        self.ai = ScriptProviders()
+        src = self.drive/ingest.RAW/'hunt.MOV'
+        render_video.ff('-f','lavfi','-i','testsrc2=s=288x512:r=30:d=18.3','-c:v','libx264','-threads','2',str(src))
+        self.assertEqual(self.scan('prepare'),{'prepared':1})
+        result = self.scan('process')
+        self.assertEqual(result.get('ready'),1,result)
+        record = json.loads(next((self.drive/ingest.WORK/'review').glob('*.json')).read_text())
+        self.assertEqual(record['graph']['audio_track']['music_bed'],'none')
+        self.assertEqual(record['qa']['frames'],450)
+
 
 if __name__=='__main__':
     unittest.main(verbosity=2)
