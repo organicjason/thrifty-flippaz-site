@@ -1,0 +1,9 @@
+# Drive file IDs to fetch as working copies (one per line). Editing this file starts .github/workflows/media-fetch.yml.
+# 2026-12-13 Goodwill Young LA sweats hunt
+1nXHYLMIJ7ewXAAtpC3plKtBTuYNjYqpk
+1OIy-aXCkB6HXIAK6o6tLfkrtw2UMz_R4
+1cZpNHnPcnh_lkCSg3uV1pTuEUiPWuGA4
+1t9kdPzPoifRJ9YCIiAp7OmffreE7HQeZ
+1CZJxBvVQfrZwCz4i7EHFnFsNx0hWz8bK
+1zhYi-txjoH2yvl62mKgg-N11YBhmB3ja
+1bftkVwyC5KcvcHacp2pTweTEepIHaWoI

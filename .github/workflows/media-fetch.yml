@@ -1,0 +1,71 @@
+# Media fetch: pulls listed Drive files (config/media-fetch.txt) and publishes small working copies
+# (h264 1080p video, jpg stills, speech transcript) as a 1-day Actions artifact for the video studio.
+# Jay 2026-12-13: lets a chat session work on raw iPhone footage it cannot download itself.
+name: Media fetch
+on:
+  push:
+    branches: [production/cloudflare]
+    paths: [config/media-fetch.txt, .github/workflows/media-fetch.yml]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fetch:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone && /usr/bin/python3 -m pip install -q --break-system-packages faster-whisper
+      - name: Download from Drive
+        env:
+          VIDEO_DRIVE_JSON: ${{ secrets.VIDEO_DRIVE_JSON }}
+          G_ID: ${{ secrets.VIDEO_CLIENT_ID }}
+          G_SECRET: ${{ secrets.VIDEO_CLIENT_SECRET }}
+          G_TOKEN: ${{ secrets.VIDEO_REFRESH_TOKEN }}
+        run: |
+          /usr/bin/python3 - <<'PY'
+          import json, os, re, subprocess, pathlib
+          raw = os.environ.get('VIDEO_DRIVE_JSON') or ''
+          c = lambda k: os.environ.get(k, '').strip().strip('"').strip()
+          cred = json.loads(raw) if raw.strip() else dict(client_id=c('G_ID'), client_secret=c('G_SECRET'), refresh_token=c('G_TOKEN'))
+          if cred.get('provider') == 'rclone':
+              cred.update(client_id='', client_secret='')
+          tok = json.dumps(dict(access_token='expired', refresh_token=cred['refresh_token'], token_type='Bearer', expiry='2000-01-01T00:00:00Z'))
+          conf = pathlib.Path('/tmp/rclone.conf')
+          conf.write_text('[g]\ntype = drive\nscope = drive\nclient_id = %s\nclient_secret = %s\ntoken = %s\n' % (cred.get('client_id', ''), cred.get('client_secret', ''), tok))
+          conf.chmod(0o600)
+          ids = [l.strip() for l in open('config/media-fetch.txt') if re.fullmatch(r'[\w-]{20,}', l.strip())]
+          os.makedirs('/tmp/raw', exist_ok=True)
+          for i in ids:
+              r = subprocess.run(['rclone', '--config', str(conf), 'backend', 'copyid', 'g:', i, '/tmp/raw/'], capture_output=True, text=True)
+              print(i, 'ok' if r.returncode == 0 else 'FAILED ' + r.stderr[-300:])
+          PY
+          ls -la /tmp/raw
+      - name: Make working copies and transcripts
+        run: |
+          mkdir -p out
+          for f in /tmp/raw/*; do
+            b=$(basename "${f%.*}")
+            case "${f,,}" in
+              *.mov|*.mp4)
+                ffprobe -v error -show_entries format=duration:stream_tags=creation_time,rotate:stream=width,height -of json "$f" > "out/$b.probe.json"
+                ffmpeg -v error -i "$f" -vf "scale='if(gt(iw,ih),1920,1080)':-2" -c:v libx264 -crf 23 -preset veryfast -c:a aac -b:a 128k -movflags +faststart "out/$b.mp4"
+                ffmpeg -v error -i "$f" -ac 1 -ar 16000 "/tmp/$b.wav"
+                /usr/bin/python3 -c "
+          import json,sys
+          from faster_whisper import WhisperModel
+          m=WhisperModel('base.en',compute_type='int8')
+          segs,_=m.transcribe(sys.argv[1],word_timestamps=False)
+          json.dump([dict(start=round(s.start,2),end=round(s.end,2),text=s.text.strip()) for s in segs],open(sys.argv[2],'w'),indent=1)
+          " "/tmp/$b.wav" "out/$b.transcript.json" ;;
+              *) ffmpeg -v error -i "$f" -vf "scale='min(1600,iw)':-2" -q:v 3 "out/$b.jpg" ;;
+            esac
+          done
+          ls -la out
+      - uses: actions/upload-artifact@v4
+        with:
+          name: media-fetch
+          path: out/
+          retention-days: 1
