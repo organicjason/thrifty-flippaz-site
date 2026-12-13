@@ -47,9 +47,16 @@ export function selectGuide(root, options = {}) {
       const record = JSON.parse(fs.readFileSync(path.join(qualityDir, name), "utf8"));
       return [record.guideSlug, record];
     }));
-  const unfinished = guides.find((guide) => !skip.has(guide.slug) && existing.get(guide.slug)?.status === "draft");
-  if (unfinished) return { slug: unfinished.slug, created: false };
-  const fresh = guides.find((guide) => !skip.has(guide.slug) && !existing.has(guide.slug));
+  const available = guides.filter(g => !skip.has(g.slug) && g.checks?.length !== 0);
+  const drafts = available.filter(g => existing.get(g.slug)?.status === "draft");
+  const freshGuides = available.filter(g => !existing.has(g.slug));
+  // Alternate a draft retry with a different unclaimed page, deterministically
+  // across workers on the same UTC date. Manual selection still prefers drafts.
+  const day = options.rotate ? Math.floor((options.now ?? new Date()).getTime()/86400000) : 0;
+  const cycle = drafts.length && freshGuides.length ? Math.floor(day/2) : day;
+  if (drafts.length && (!freshGuides.length || day%2 === 0))
+    return { slug: drafts[cycle%drafts.length].slug, created:false };
+  const fresh = freshGuides[cycle%freshGuides.length];
   if (!fresh) return null;
   if (options.peek) return { slug: fresh.slug, created: false };
   const revision = options.revision ?? execFileSync("git", ["rev-parse", "HEAD"], { cwd: root, encoding: "utf8" }).trim();
@@ -59,7 +66,7 @@ export function selectGuide(root, options = {}) {
 
 function parse(argv) {
   const value = (name) => { const i = argv.indexOf(name); return i >= 0 ? argv[i + 1] : undefined; };
-  return { peek: argv.includes("--peek"), skip: (value("--skip") ?? "").split(",").map((item) => item.trim()).filter(Boolean) };
+  return { rotate: argv.includes("--rotate"), peek: argv.includes("--peek"), skip: (value("--skip") ?? "").split(",").map((item) => item.trim()).filter(Boolean) };
 }
 
 const invokedDirectly = process.argv[1] && fileURLToPath(import.meta.url) === path.resolve(process.argv[1]);

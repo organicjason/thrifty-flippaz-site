@@ -41,9 +41,26 @@ export async function inspectInputs(record, env, fetchFn = fetch) {
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
   const root = process.cwd();
-  const selected = selectGuide(root, { skip: (process.argv[2] || "").split(",").filter(Boolean) });
+  const selected = selectGuide(root, { rotate:process.env.GITHUB_EVENT_NAME === "schedule", skip: (process.argv[2] || "").split(",").filter(Boolean) });
   const record = selected && JSON.parse(fs.readFileSync(path.join(root, "data", "guide-quality", selected.slug + ".json"), "utf8"));
   const report = await inspectInputs(record, process.env);
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    const messages = [
+      ...report.missingGscSecrets,
+      !report.configuredSearchProvider && "SERPER_API_KEY or Google CSE configuration",
+      !report.scheduledGenerationEnabled && "GUIDE_AUTOMATION_ENABLED",
+      !report.openaiAuthorized && !report.deepseekAuthorized && "guide generation authorization",
+      report.openaiAuthorized && !["gpt-4.1-mini","gpt-4.1-mini-2025-04-14"].includes(process.env.GUIDE_OPENAI_MODEL) && "supported GUIDE_OPENAI_MODEL",
+      !report.baseline && report.gscStatus
+    ].filter(Boolean);
+    fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, [
+      "### Guide research readiness", "Page: " + (report.slug || "none"),
+      "Search Console: " + report.gscStatus,
+      messages.length ? "Blocked by: " + messages.join(", ") : "Inputs present. Delivery still requires production verification.",
+      "This diagnostic does not write or publish a guide.", ""
+    ].join("\n\n"));
+    if (messages.length) console.log("::warning::Guide inputs blocked: " + messages.join(", "));
+  }
   const revision = execFileSync("git", ["rev-parse", "HEAD"], { encoding: "utf8" }).trim();
   const receipt = { revision, runId: process.env.GITHUB_RUN_ID, attempt: process.env.GITHUB_RUN_ATTEMPT, ...report };
   fs.writeFileSync(process.argv[3], JSON.stringify(receipt, null, 2) + "\n");

@@ -33,3 +33,14 @@ test("creates the next benchmark record automatically and respects active skips"
   assert.equal(record.pipeline.manualSteps, 0);
   assert.equal(record.exactQuery, "");
 });
+
+test("rotation revisits unfinished work without starving other pages or claiming a busy guide", () => {
+  const root=fixture();
+  fs.writeFileSync(path.join(root,"data/guide-quality/a-guide.json"),JSON.stringify({guideSlug:"a-guide",status:"draft"}));
+  const pick=(day,skip=[])=>selectGuide(root,{rotate:true,peek:true,now:new Date(day*86400000),skip})?.slug;
+  assert.equal(pick(0),"a-guide");
+  assert.equal(pick(1),"b-guide");
+  assert.equal(pick(1,["b-guide"]),"a-guide");
+  assert.equal(pick(0,["a-guide","b-guide"]),undefined);
+  assert.equal(fs.readdirSync(path.join(root,"data/guide-quality")).length,1);
+});

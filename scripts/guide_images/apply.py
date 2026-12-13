@@ -185,14 +185,70 @@ def apply_json(d, rnd, slug, jpath, picks, by_code):
     return n
 
 
+def assemble_comparisons(rounds, slug):
+    """Stage complementary winners together. Replace an untagged example only
+    after a complete pair has been downloaded. The original file stays intact."""
+    from reuse import candidate_ok
+    path = os.path.join(ROOT,"src","content","guide-data",slug+".json")
+    guide = json.load(open(path))
+    plan = section_plan(slug)
+    pairs = {}
+    for d in rounds:
+        picks = json.load(open(os.path.join(d,"picks.json")))
+        data = json.load(open(os.path.join(d,"candidates.json")))
+        candidates = {c["code"]: c for point in data["points"] for c in point["candidates"]}
+        for f in picks["figures"]:
+            title = f.get("section")
+            rule = plan.get(title,{})
+            c = candidates.get(f["code"])
+            if not (rule.get("comparisonRequired") and c and candidate_ok(c)):
+                continue
+            pairs.setdefault(title,{}).setdefault(f.get("tag"),(d,c,f))
+    total = 0
+    for ch in guide.get("checks",[]):
+        group = pairs.get(ch["title"],{})
+        if not valid_pair_tags(list(group)):
+            continue
+        if valid_pair_tags([f.get("tag") for f in ch.get("figures",[])]):
+            continue
+        if len({c["page"] for _,c,_ in group.values()}) != 2 or len({c["image"] for _,c,_ in group.values()}) != 2:
+            continue
+        figures = []
+        for tag in (["Older","Later"] if "Older" in group else ["Real","Fake"]):
+            d,c,f = group[tag]
+            im = fetch_image(c["image"]).convert("RGB")
+            im.thumbnail((1200,1200))
+            import hashlib
+            name = hashlib.sha256(c["image"].encode()).hexdigest()[:20]+".webp"
+            target = os.path.join(ROOT,"public","assets","guide-photos",slug)
+            os.makedirs(target,exist_ok=True)
+            im.save(os.path.join(target,name),"WEBP",quality=82)
+            figures.append(dict(src=f"/assets/guide-photos/{slug}/{name}",width=im.width,
+                height=im.height,caption=f["caption"],alt=f["alt"],tag=tag,
+                credit=dict(name=(c.get("creator") or c["title"])[:120],url=c["page"],
+                    license=c["license"],licenseUrl=c.get("license_url") or c["page"],
+                    via=c.get("source") or "the source")))
+        ch["figures"] = figures
+        total += 2
+    if total:
+        with open(path,"w") as out:
+            json.dump(guide,out,indent=2,ensure_ascii=False)
+            out.write("\n")
+    return total
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--data", required=True)
     ap.add_argument("--slug")
+    ap.add_argument("--writer", action="store_true")
     a = ap.parse_args()
     rounds = sorted(os.path.dirname(p) for p in glob.glob(os.path.join(a.data, a.slug or "*", "r*", "picks.json")))
     excluded = set(os.environ.get('GUIDE_PHOTO_EXCLUDE', '').split(','))
-    total = sum(apply_one(r) for r in rounds if os.path.basename(os.path.dirname(r)) not in excluded)
+    total = 0
+    if a.writer and a.slug and a.slug not in excluded:
+        total = assemble_comparisons(rounds, a.slug)
+    total += sum(apply_one(r) for r in rounds if os.path.basename(os.path.dirname(r)) not in excluded)
     print(f"total photos added: {total}")
 
 
