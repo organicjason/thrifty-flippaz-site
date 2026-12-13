@@ -17,6 +17,10 @@ from video_api import BIBLE, Hold, Providers, file_hash, fingerprint, need
 
 RAW, VAULT, GOLD, READY = '01_RAW_INTAKE','02_INDEXED_VAULT','03_GOLDEN_SNAPSHOTS','04_READY_TO_POST'
 WORK = VAULT+'/_pipeline'
+ARCHIVES = ('06 B-roll (thrift clips for reels)', '01 Inbox (drop new item photos here)')
+NESTED = re.compile(re.escape(VAULT+'/'+BROLL+'/') +
+                    r'[^/]+/[^/]+/[^/]+\.(?:mov|mp4)$', re.I)
+
 ROOT_ID = '1swhlbQDTxVyrIR1T5yRi1SF0ACphTkTp'
 
 
@@ -33,8 +37,15 @@ class Drive:
             self.root = str(local.resolve())+'/'
         else:
             cred = json.loads(os.environ.pop('VIDEO_DRIVE_JSON'))
+            # Rclone's built-in OAuth client is supported only for a token
+            # obtained with that same client. Keep existing custom clients.
+            if set(cred)=={'refresh_token','provider'} and cred['provider']=='rclone':
+                cred.update(client_id='',client_secret='')
+                fields=('refresh_token',)
+            else:
+                fields=('client_id','client_secret','refresh_token')
             need(all(isinstance(cred[k],str) and re.fullmatch(r'[\w./~-]+',cred[k])
-                     for k in ('client_id','client_secret','refresh_token')), 'invalid Drive OAuth configuration')
+                     for k in fields), 'invalid Drive OAuth configuration')
             token = json.dumps(dict(refresh_token=cred['refresh_token'],token_type='Bearer',expiry='2000-01-01T00:00:00Z'))
             self.config.write_text('[tf]\ntype = drive\nscope = drive\nroot_folder_id = '+ROOT_ID+
                                   '\nclient_id = '+cred['client_id']+'\nclient_secret = '+cred['client_secret']+
@@ -53,12 +64,26 @@ class Drive:
 
     def inventory(self):
         self.known = {}
-        for directory in [RAW, VAULT, GOLD, READY]:
+        roots = json.loads(self.rc('lsjson',self.root,'--dirs-only','--max-depth','1'))
+        names = Counter(item['Path'] for item in roots)
+        for directory in [RAW, VAULT, GOLD, READY, *ARCHIVES]:
+            if directory in ARCHIVES and not names[directory]:
+                continue
+            need(names[directory]==1,'missing or ambiguous Drive folder')
             args = ['lsjson',self.remote(directory),'--files-only','--hash-type','md5']
-            if directory==VAULT:
+            if directory==VAULT or directory in ARCHIVES:
                 args.append('-R')
             for item in json.loads(self.rc(*args)):
                 key = directory+'/'+item['Path']
+                if directory in ARCHIVES:
+                    if not key.lower().endswith(('.mov','.mp4')):
+                        continue
+                    if key in self.known:
+                        # Drive allows two files with exactly the same visible path.
+                        digest = item.get('Hashes',{}).get('md5')
+                        need(digest and digest==self.known[key].get('Hashes',{}).get('md5')
+                             and item['Size']==self.known[key]['Size'],'ambiguous archive video')
+                        continue
                 need(key not in self.known, 'duplicate Drive path')
                 self.known[key] = item
 
@@ -134,7 +159,7 @@ def extract(path, out):
                 sheet_sha256=file_hash(sheet),captured=capture.timestamp() if capture and capture.tzinfo else None)
 
 
-def ingest(d, key, ai, active):
+def ingest(d, key, ai, active, preserve=False):
     item = d.known[key]
     md5 = item['Hashes']['md5']
     need(re.fullmatch('[a-f0-9]{32}',md5),'no source digest')
@@ -151,10 +176,10 @@ def ingest(d, key, ai, active):
         raw.unlink()
     if not active:
         return 'prepared'
-    owner = Path(key).name.startswith('JASON_')
+    owner = not preserve and Path(key).name.startswith('JASON_')
     # A model-generated description is never a sales identifier.
     ref = re.match(r'^(?:JASON_)?SALE_([a-z0-9-]+)__',Path(key).name)
-    sale_slug = ref[1] if ref else None
+    sale_slug = ref[1] if ref and not preserve else None
     route_key = cache+fingerprint([owner,sale_slug])+'.json'
     index = d.read_json(route_key)
     sheet = d.fetch(WORK+'/'+cache+'_contact_sheet.jpg',dest/'_contact_sheet.jpg')
@@ -181,6 +206,12 @@ def ingest(d, key, ai, active):
         d.put(base+'/'+name,d.fetch(WORK+'/'+cache+name,dest/name))
     # Commit the resumable intent before moving a source. No deletion API.
     d.put_json('pending/'+md5+'.json',index)
+    if preserve:
+        # The inbox and legacy vault are read-only inputs. Keep the user's files.
+        original = d.fetch(key,dest/'source.mov')
+        need(file_hash(original)==index['sha256'],'source digest mismatch')
+        d.put(index['media'],original)
+        return finish_move(d,index)
     return finish_move(d,index,key)
 
 
@@ -235,14 +266,31 @@ def sweep(d, mode, ai, now):
                         d.put_json('indexed/'+h+'.json',{'sha256':x['sha256']})
                     return outcome
                 attempt(recover)
-    for key in sorted(d.known):
-        if key.startswith(RAW+'/') and key.lower().endswith(('.mov','.mp4')):
+    seen = set()
+    # Explicit raw uploads take priority over unlabelled archive duplicates.
+    for key in sorted(d.known, key=lambda k:(not k.startswith(RAW+'/'), not bool(NESTED.fullmatch(k)), k)):
+        archive = bool(NESTED.fullmatch(key)) or key.startswith(tuple(a+'/' for a in ARCHIVES))
+        if (archive or key.startswith(RAW+'/')) and key.lower().endswith(('.mov','.mp4')):
             def process():
                 item = d.known[key]
+                digest = item['Hashes']['md5']
+                need(re.fullmatch('[0-9a-f]{32}',digest),'no source digest')
+                if archive and digest in seen:
+                    return 'duplicate_kept'
+                seen.add(digest)
+                if archive:
+                    if WORK+'/indexed/'+digest+'.json' in d.known:
+                        return 'archive_indexed'
+                    if WORK+'/archive-delivered/'+digest+'.json' in d.known:
+                        record = d.read_json('archive-delivered/'+digest+'.json')
+                        need(record['md5']==digest and record['output'].startswith(READY+'/')
+                             and d.known.get(record['output'],{}).get('Hashes',{}).get('md5')==record['output_md5'],
+                             'archive delivery changed')
+                        return 'archive_delivered'
                 age = now-dt.datetime.fromisoformat(item['ModTime'].replace('Z','+00:00')).timestamp()
                 if age<120:
                     return 'settling'
-                outcome = ingest(d,key,ai,active)
+                outcome = ingest(d,key,ai,active,preserve=archive)
                 if outcome=='indexed':
                     h = item['Hashes']['md5']
                     d.put_json('indexed/'+h+'.json',{'sha256':d.read_json('pending/'+h+'.json')['sha256']})

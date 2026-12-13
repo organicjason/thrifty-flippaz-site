@@ -89,6 +89,50 @@ class Video(unittest.TestCase):
         if os.getenv('TF_TEST_OUTPUT'):
             shutil.copyfile(output,os.environ['TF_TEST_OUTPUT'])
 
+    def test_auth_variants(self):
+        for cred in [dict(refresh_token='fixture',provider='rclone'),
+                     dict(refresh_token='fixture',client_id='id',client_secret='value')]:
+            with patch.dict(os.environ,VIDEO_DRIVE_JSON=json.dumps(cred)), tempfile.TemporaryDirectory() as tmp:
+                remote=ingest.Drive(Path(tmp))
+                self.assertIn('root_folder_id = '+ingest.ROOT_ID,remote.config.read_text())
+                self.assertNotIn('VIDEO_DRIVE_JSON',os.environ)
+        with patch.dict(os.environ,VIDEO_DRIVE_JSON=json.dumps(dict(refresh_token='x\n[bad]',provider='rclone'))):
+            with self.assertRaises(Hold):
+                ingest.Drive(self.root)
+
+    def test_legacy_inputs(self):
+        src = self.drive/ingest.VAULT/ingest.BROLL/'day'/'clip'/'phone.MOV'
+        src.parent.mkdir(parents=True)
+        render_video.ff('-f','lavfi','-i','testsrc2=s=180x320:r=30:d=2','-c:v','libx264',str(src))
+        for arch in ingest.ARCHIVES:
+            (self.drive/arch).mkdir()
+            shutil.copy(src,self.drive/arch/'copy.MOV')
+        (self.drive/ingest.ARCHIVES[0]/'photo.jpg').write_bytes(b'ignore')
+        self.assertEqual(self.scan('prepare'),{'prepared':1,'duplicate_kept':2})
+        self.assertFalse(self.ai.calls)
+        # Use an ordinary route to verify the render gate still holds.
+        self.ai.series='Empty_Handed'
+        self.assertEqual(self.scan('process'),{'indexed':1,'duplicate_kept':2,'candidate':1,'held: cleared audio missing':1})
+        self.assertEqual(self.scan('process')['archive_indexed'],1)
+        self.assertEqual(self.ai.calls,['classify'])
+        self.assertEqual(len(list(self.drive.rglob('*.MOV'))),4)
+        self.assertTrue(src.exists())
+
+    def test_reviewed_archive(self):
+        src = self.drive/ingest.ARCHIVES[0]/'clip.MOV'
+        src.parent.mkdir()
+        src.write_bytes(b'archived')
+        target = self.drive/ingest.READY/'checked.mp4'
+        target.write_bytes(b'reviewed')
+        h=file_hash(src,'md5')
+        receipt=self.drive/ingest.WORK/'archive-delivered'/(h+'.json')
+        receipt.parent.mkdir(parents=True)
+        receipt.write_text(json.dumps(dict(md5=h,output=ingest.READY+'/checked.mp4',output_md5=file_hash(target,'md5'))))
+        self.assertEqual(self.scan('process'),{'archive_delivered':1})
+        target.write_bytes(b'changed')
+        self.assertEqual(self.scan('process'),{'held: archive delivery changed':1})
+        self.assertFalse(self.ai.calls)
+
     def test_routes(self):
         self.assertEqual([len(BIBLE[k]) for k in ('series','plots','content_types')],[7,6,10])
         for route in BIBLE['series'].values():
