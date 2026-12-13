@@ -6,38 +6,37 @@
   },
   "dropCount": 5,
   "findOfWeek": {
-    "slug": "ironwood-bear-carving-fish",
-    "cutout": "/assets/tf/cutouts/ironwood-bear-carving-fish.webp",
-    "watermark": "IRONWOOD",
-    "headline": "Carved slow,",
-    "headlineAccent": "heavy on purpose.",
-    "blurb": "Solid ironwood, carved in the round. Pick it up and the weight tells you what it is.",
+    "slug": "signed-ceramic-portrait-mask-sculpture",
+    "cutout": "/assets/tf/cutouts/signed-ceramic-portrait-mask-sculpture.webp",
+    "watermark": "CERAMIC",
+    "headline": "Eyes closed,",
+    "headlineAccent": "signed on the back.",
+    "blurb": "A hand-textured ceramic face in ochre, red-brown and charcoal. Incised signature and a 2003 date on the reverse, with a hanging wire ready for a wall.",
     "specs": [
       [
-        "WOOD",
-        "Hand-carved ironwood"
+        "MATERIAL",
+        "Ceramic"
       ],
       [
-        "SUBJECT",
-        "Bear with a fish"
+        "SIGNED",
+        "Incised, dated 2003"
       ],
       [
-        "ERA",
-        "Vintage"
+        "ARTIST",
+        "Unidentified"
       ],
       [
-        "MAKER",
-        "Unmarked"
+        "HANGS",
+        "Wire on the back"
       ]
-    ],
-    "wide": true
+    ]
   },
   "gallery": {
-    "slug": "heelys-roller-shoes",
-    "eyebrow": "Unworn · men's 8 / women's 9.5",
-    "headline": "Walk in.",
-    "headlineEnd": "Roll out.",
-    "label": "Heelys roller shoes, purple patent"
+    "slug": "vintage-hartmann-tweed-suitcase",
+    "eyebrow": "Vintage Hartmann · tweed + leather",
+    "headline": "Tweed outside.",
+    "headlineEnd": "Paisley inside.",
+    "label": "Hartmann suitcase, tweed with leather trim"
   },
   "reviews": [
     "011butterfly",
