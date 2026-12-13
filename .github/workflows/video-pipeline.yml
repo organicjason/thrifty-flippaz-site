@@ -1,4 +1,5 @@
 name: Thrifty Flippaz video pipeline
+# Drive errors print a safe code ("Drive error code: ...") so a failed connection can be diagnosed.
 run-name: Video intake and private delivery
 on:
   push:

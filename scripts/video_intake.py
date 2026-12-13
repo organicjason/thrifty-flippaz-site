@@ -59,8 +59,20 @@ class Drive:
         return self.root+path
 
     def rc(self, *args):
-        return cmd('rclone','--config',str(self.config),'--retries','3','--retries-sleep','3s',
-                   '--low-level-retries','2','--timeout','90s','--log-level','ERROR',*args)
+        try:
+            return cmd('rclone','--config',str(self.config),'--retries','3','--retries-sleep','3s',
+                       '--low-level-retries','2','--timeout','90s','--log-level','ERROR',*args)
+        except subprocess.CalledProcessError as exc:
+            # Name the cause without echoing rclone's text (it can hold file names or tokens).
+            err = (exc.stderr or b'').decode('utf8','replace')
+            for code in ('invalid_client','invalid_grant','unauthorized_client','access_denied','insufficient',
+                         'accessNotConfigured','SERVICE_DISABLED','notFound','rateLimitExceeded','userRateLimitExceeded',
+                         'directory not found','object not found','couldn\'t fetch token','401','403','404'):
+                if code.lower() in err.lower():
+                    print('Drive error code:', code, flush=True)
+                    raise Hold('drive '+code) from None
+            print('Drive error code: unrecognised (exit '+str(exc.returncode)+')', flush=True)
+            raise
 
     def inventory(self):
         self.known = {}
