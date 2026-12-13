@@ -56,13 +56,15 @@ class ClipScorer:
         return (image_vectors * text_vectors).sum(dim=-1).tolist()
 
 
-def select_round(round_dir, scorer, threshold, margin):
+def select_round(round_dir, scorer, threshold, margin, used=None):
     candidate_path = os.path.join(round_dir, "candidates.json")
     picks_path = os.path.join(round_dir, "picks.json")
     if os.path.exists(picks_path) or os.path.exists(os.path.join(round_dir, "applied.json")):
         return {"result": "unchanged", "round": round_dir}
     payload = json.load(open(candidate_path, encoding="utf-8"))
-    picks, blocked, used, selected_points = [], [], set(), []
+    picks, blocked, selected_points = [], [], []
+    used = used if used is not None else set()
+    from reuse import candidate_ok
     for point in payload.get("points", []):
         required = [point.get("section"), point.get("description"), point.get("anchor")]
         if not all(isinstance(value, str) and value.strip() for value in required):
@@ -71,6 +73,8 @@ def select_round(round_dir, scorer, threshold, margin):
         candidates = point.get("candidates") or []
         images, usable = [], []
         for candidate in candidates:
+            if not candidate_ok(candidate) or candidate.get("page") in used:
+                continue
             try:
                 images.append(fetch_image(candidate["image"]))
                 usable.append(candidate)
@@ -85,7 +89,7 @@ def select_round(round_dir, scorer, threshold, margin):
         if not winner:
             blocked.append({"point": point.get("point"), "reason": reason})
             continue
-        used.add(winner["image"])
+        used.update([winner["image"],winner["page"]])
         selected_points.append(point.get("point"))
         picks.append({
             "code": winner["code"],
@@ -126,9 +130,30 @@ def main():
     excluded = set(os.environ.get('GUIDE_PHOTO_EXCLUDE', '').split(','))
     paths = [p for p in sorted(glob.glob(pattern))
              if os.path.basename(os.path.dirname(os.path.dirname(p))) not in excluded]
-    scorer = ClipScorer(args.model) if paths else None
-    receipts = [select_round(os.path.dirname(path), scorer, args.threshold, args.margin)
-                for path in paths]
+    scorer, receipts, used = None, [], {}
+    for path in paths:
+        folder = os.path.dirname(path)
+        guide = os.path.dirname(folder)
+        seen = used.setdefault(guide,set())
+        picks = os.path.join(folder,"picks.json")
+        if os.path.exists(picks):
+            codes = {f["code"] for f in json.load(open(picks))["figures"]}
+            seen.update(c.get(key) for p in json.load(open(path))["points"]
+                        for c in p["candidates"] if c.get("code") in codes for key in ("image","page"))
+            continue
+        if os.path.exists(os.path.join(folder,"applied.json")):
+            continue
+        # Nightly runs keep discovery evidence. Only a complete benchmark supplies
+        # publishable captions. Old blocked rounds are reused by the writer below.
+        if os.environ.get("PHOTO_DISCOVERY_ONLY") == "true":
+            receipt = os.path.join(folder, "selection.json")
+            if not os.path.exists(receipt):
+                with open(receipt,"w") as out:
+                    json.dump({"result":"catalogued","selected":0},out)
+            continue
+        if scorer is None:
+            scorer = ClipScorer(args.model)
+        receipts.append(select_round(folder,scorer,args.threshold,args.margin,seen))
     print(json.dumps(receipts, indent=2))
     if any(item["result"] == "blocked" for item in receipts):
         raise SystemExit(2)

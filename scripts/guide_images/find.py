@@ -100,6 +100,30 @@ def pick_guides(count, slug=None, done=()):
     return rows[:count]
 
 
+def complete_targets(points, body):
+    """Repair an old search brief only when its anchor resolves unambiguously."""
+    sections = []
+    for line in body.splitlines():
+        heading = re.match(r"^#{2,3}\s+(.+)", line)
+        if heading:
+            sections.append([heading[1].strip(), []])
+        if sections:
+            sections[-1][1].append(line)
+    def norm(s):
+        return " ".join(re.sub(r"[*_#`]", "", s or "").casefold().split())
+    for p in points:
+        if p.get("tag") or all(p.get(k) for k in ("anchor","description","section")):
+            continue
+        anchor = p.get("anchor") or p.get("point")
+        if not norm(anchor):
+            continue
+        hits = [title for title, lines in sections if norm(anchor) in norm(" ".join(lines))]
+        if len(hits) == 1:
+            p.update(section=hits[0], anchor=anchor,
+                     description=p.get("description") or p.get("point") or p.get("query"))
+    return [p for p in points if all(p.get(k) for k in ("section","anchor","description","query","point"))]
+
+
 def points_deepseek(meta, body):
     key = (os.environ.get("DEEPSEEK_API_KEY") or "").strip()
     if not key:
@@ -115,7 +139,7 @@ def points_deepseek(meta, body):
     try:
         out = json.loads(complete(key, [{"role": "user", "content": prompt}]))
         pts = [p for p in out.get("points", []) if p.get("query") and p.get("point")]
-        return pts[:8] or None
+        return complete_targets(pts, body)[:8] or None
     except Exception as e:
         print("  ! DeepSeek failed, using headings:", e)
         return None
@@ -130,7 +154,7 @@ def points_fallback(meta, body):
             t = re.sub(r"[*_`\[\]]", "", t).strip(" .:?")
             if 3 < len(t) < 60 and t.lower() not in {p["point"].lower() for p in pts}:
                 pts.append({"point": t, "query": t[:80], "anchor": t})
-    return pts[:8]
+    return complete_targets(pts, body)[:8]
 
 
 def points_from_benchmark(slug):
@@ -275,19 +299,26 @@ def reconcile_targets(st, targets):
 def queue(out, count, slug=None):
     """Guides needing photos: never-searched first (fewest photos, Identification first), then unfinished ones.
     Skips complete guides and guides still waiting for review."""
-    fresh, again = [], []
+    fresh, again, planned = [], [], []
     for figs, not_id, s, path, meta, body in pick_guides(10 ** 6, slug):
         d = os.path.join(out, s)
         st = load_state(d)
+        targets = points_from_benchmark(s)
         if st:
             if pending_review(d):
                 continue
-            reconcile_targets(st, points_from_benchmark(s))
+            if targets:
+                reconcile_targets(st, targets)
+                st["guide"] = os.path.relpath(path, ROOT)
+            else:
+                # Never reset completed legacy searches or their history.
+                complete_targets(st["points"], body)
             if st.get("complete"):
                 continue
-        (again if st else fresh).append((s, path, meta, body, st))
+        (planned if targets else again if st else fresh).append((s, path, meta, body, st))
     again.sort(key=lambda r: r[4].get("round", 0))
-    return (fresh + again)[:count]
+    planned.sort(key=lambda r: (r[4] or {}).get("round", 0))
+    return (planned + fresh + again)[:count]
 
 
 def search_round(st):
@@ -295,6 +326,9 @@ def search_round(st):
     found = []
     for p in st["points"]:
         if p.get("done"):
+            continue
+        if not all(p.get(k) for k in ("section","anchor","description","query")):
+            print("  ~ no unique source section, waiting for a benchmark")
             continue
         tried = p.setdefault("tried", [])
         nxt = next((v for v in VARIANTS if (p["query"] + v) not in tried), None)
@@ -349,6 +383,9 @@ def main():
             pts = points_from_benchmark(slug) or points_deepseek(meta, body) or points_fallback(meta, body)
             st = {"slug": slug, "guide": os.path.relpath(path, ROOT), "title": meta.get("title"), "round": 0,
                   "points": [{key: p.get(key) for key in TARGET_FIELDS} for p in pts]}
+        if not st["points"]:
+            print(f"{slug}: no usable photo targets")
+            continue
         st["round"] += 1
         found = search_round(st)
         st["complete"] = all(p.get("done") for p in st["points"])

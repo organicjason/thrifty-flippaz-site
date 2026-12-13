@@ -179,6 +179,9 @@ def apply(stage, result, record, guide, raw, run):
         old = {c['title']: c for c in record['sectionRequirements']}
         for section in sections:
             prev = old.get(section['title'], {})
+            if (prev.get('photoTargets') and prev.get('requiredPhotos') == section['requiredPhotos']
+                    and prev.get('comparisonRequired') == section['comparisonRequired']):
+                section['photoTargets'] = prev['photoTargets']
             require(section['requiredPhotos'] >= prev.get('requiredPhotos', 1)
                     and (not prev.get('comparisonRequired') or section['comparisonRequired'])
                     and (not section['comparisonRequired'] or section['requiredPhotos'] == 2),
