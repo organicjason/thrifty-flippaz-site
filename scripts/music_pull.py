@@ -1,13 +1,13 @@
 """Free music for the video pipeline (Jay 2026-12-13: real royalty-free music, no generic MIDI).
 
-  pull     search Openverse (free, no key) for real recordings licensed for business use (CC0 or CC BY),
+  pull     ccMixter (free, no key): the top listener-ranked CC BY instrumentals per style
            per editing style; save up to 15 candidates each to 03_GOLDEN_SNAPSHOTS/music_candidates/
            as <Style>__NN_<title>.m4a plus candidates.json (title, artist, license, credit line, source).
   approve  copy the numbers Jay picked (config/music_approved.json) into the rotation:
            03_GOLDEN_SNAPSHOTS/<Style>__NN_<title>.m4a (+ .txt credit line when the license asks for one).
            The video job rotates through those in a fixed order.
 
-Never CC BY-SA (it would bind the video's own license), never non-commercial, never MIDI.
+Source: ccMixter, ranked by its listeners. CC BY only: never SA, never non-commercial.
 Run: python3 scripts/music_pull.py pull|approve|auto   (GitHub Actions: music.yml)
 """
 import json
@@ -26,13 +26,14 @@ from video_api import ROOT, need  # noqa: E402
 CANDIDATES = GOLD+'/music_candidates'
 APPROVED = ROOT/'config/music_approved.json'
 SEARCHES = {
-    # Story_Cut: warm documentary, Vintage Soul. Proof_Cut: percussive, quick reveals (templates/*.json).
-    'Story_Cut': ['soul instrumental', 'vintage soul', 'jazz instrumental', 'lofi', 'funk instrumental', 'acoustic guitar'],
-    'Proof_Cut': ['hip hop instrumental', 'drum beat', 'breakbeat', 'funk drums', 'upbeat percussion', 'boom bap'],
+    # Jay 2026-12-13: funk, soul, hip-hop, lo-fi; only what listeners rank highest. Story_Cut warm, Proof_Cut punchy.
+    'Story_Cut': ['soul', 'funk', 'lofi', 'jazz'],
+    'Proof_Cut': ['hip_hop', 'funk', 'boom_bap', 'breakbeat'],
 }
+SOURCE = 'ccmixter-rank'
 LICENSES = {'cc0': None, 'by': 'CC BY'}
 PER_STYLE = 15
-API = 'https://api.openverse.org/v1/audio/'
+API = 'https://ccmixter.org/api/query'
 
 
 def get(url):
@@ -46,27 +47,28 @@ def safe(name):
 
 
 def search(style):
+    """ccMixter's own community ranking (sort=rank, its All Time Hot List order), instrumentals only,
+    CC BY licence only (lic=by: business use allowed, credit required)."""
     seen, out = set(), []
-    for q in SEARCHES[style]:
-        params = dict(q=q, license='cc0,by', category='music', page_size=20)
-        try:
-            data = json.loads(get(API+'?'+urllib.parse.urlencode(params)))
-        except Exception:
-            # Unverified filter syntax: fall back to a plain search and filter the licences here.
-            data = json.loads(get(API+'?'+urllib.parse.urlencode(dict(q=q, page_size=20))))
-        for r in data.get('results', []):
-            lic = (r.get('license') or '').lower()
-            ext = (r.get('filetype') or r.get('url', '').rsplit('.', 1)[-1]).lower()
-            ms = r.get('duration')
-            key = (r.get('title', '').lower(), (r.get('creator') or '').lower())
-            if (lic not in LICENSES or ext in ('mid', 'midi') or not r.get('url') or key in seen
-                    or (r.get('category') not in (None, 'music')) or (ms is not None and not 40000 <= ms <= 600000)):
+    per_tag = max(1, PER_STYLE//len(SEARCHES[style]))
+    for tag in SEARCHES[style]:
+        params = dict(f='json', tags=tag, reqtags='instrumental', lic='by', sort='rank', limit=per_tag*3)
+        data = json.loads(get(API+'?'+urllib.parse.urlencode(params)))
+        taken = 0
+        for u in data if isinstance(data, list) else data.get('results', []):
+            files = [f for f in u.get('files', []) if str(f.get('download_url', '')).lower().endswith('.mp3')]
+            key = (str(u.get('upload_name', '')).lower(), str(u.get('user_name', '')).lower())
+            if not files or key in seen or 'nc' in str(u.get('license_url', '')).lower():
                 continue
             seen.add(key)
-            out.append(r)
-            if len(out) >= PER_STYLE:
-                return out
-    return out
+            out.append(dict(title=u.get('upload_name'), creator=u.get('user_name'), license='by',
+                            license_version='', license_url=u.get('license_url'), url=files[0]['download_url'],
+                            foreign_landing_url=u.get('file_page_url'), source='ccmixter', id=u.get('upload_id'),
+                            tag=tag))
+            taken += 1
+            if taken >= per_tag:
+                break
+    return out[:PER_STYLE]
 
 
 def credit(r):
@@ -93,9 +95,9 @@ def pull(d, work):
             d.put(CANDIDATES+'/'+m4a.name, m4a)
             manifest.append(dict(number=f'{n:02d}', style=style, file=m4a.name, title=r.get('title'), artist=r.get('creator'),
                                  license=r['license'], license_url=r.get('license_url'), source=r.get('source'),
-                                 page=r.get('foreign_landing_url'), credit=credit(r), openverse_id=r.get('id')))
+                                 page=r.get('foreign_landing_url'), credit=credit(r), source_id=r.get("id")))
     path = work/'candidates.json'
-    path.write_text(json.dumps(manifest, indent=1, ensure_ascii=False))
+    path.write_text(json.dumps(dict(source=SOURCE, tracks=manifest), indent=1, ensure_ascii=False))
     d.rc('copyto', str(path), d.remote(CANDIDATES+'/candidates.json'))
     print(json.dumps({s: sum(m['style'] == s for m in manifest) for s in SEARCHES}))
 
@@ -104,7 +106,8 @@ def approve(d, work):
     picks = json.loads(APPROVED.read_text())
     listing = json.loads(d.rc('lsjson', d.remote(CANDIDATES), '--files-only'))
     names = {x['Path'] for x in listing}
-    manifest = {m['file']: m for m in json.loads(d.rc('cat', d.remote(CANDIDATES+'/candidates.json')))}
+    raw = json.loads(d.rc('cat', d.remote(CANDIDATES+'/candidates.json')))
+    manifest = {m['file']: m for m in (raw['tracks'] if isinstance(raw, dict) else raw)}
     done = 0
     for style, numbers in picks.items():
         need(style in SEARCHES, 'unknown style')
@@ -129,7 +132,14 @@ def auto(d, work):
         have = 'candidates.json' in {x['Path'] for x in json.loads(d.rc('lsjson', d.remote(CANDIDATES), '--files-only'))}
     except Exception:
         have = False
+    if have:
+        old = json.loads(d.rc('cat', d.remote(CANDIDATES+'/candidates.json')))
+        have = isinstance(old, dict) and old.get('source') == SOURCE
     if not have:
+        try:
+            d.rc('purge', d.remote(CANDIDATES))  # replaced set goes to Drive trash
+        except Exception:
+            pass
         pull(d, work)
     if json.loads(APPROVED.read_text()):
         approve(d, work)
