@@ -1,0 +1,292 @@
+{
+ "slug": "where-to-sell-antique-furniture",
+ "guide": "src/content/guides/where-to-sell-antique-furniture.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "What to check first, ranked by how much it tells you",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "What to check first, ranked by how much it tells you",
+   "query": "What to check first, ranked by how much it tells you",
+   "candidates": []
+  },
+  {
+   "point": "Maker's mark or label",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "Maker's mark or label",
+   "query": "Maker's mark or label",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:%22Look_for_the_Union_Label_on_the_box%22_compliments_of_Cigarmakers_Union_number_97,_Boston._Massachusetts_-_Matchsafe_patented_1905_(cropped).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/%22Look_for_the_Union_Label_on_the_box%22_compliments_of_Cigarmakers_Union_number_97%2C_Boston._Massachusetts_-_Matchsafe_patented_1905_%28cropped%29.jpg/1280px-%22Look_for_the_Union_Label_on_the_box%22_compliments_of_Cigarmakers_Union_number_97%2C_Boston._Massachusetts_-_Matchsafe_patented_1905_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Made by Whitehead & Hoag Company",
+     "title": "\"Look for the Union Label on the box\" compliments of Cigarmakers Union number 97, Boston. Massachusetts - Matchsafe patented 1905 (cropped).jpg",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Advertisement_for_Cigar_Maker%27s_Union_-97,_Boston_Matchsafe,_patented_1905_(CH_18494839).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Advertisement_for_Cigar_Maker%27s_Union_-97%2C_Boston_Matchsafe%2C_patented_1905_%28CH_18494839%29.jpg/1280px-Advertisement_for_Cigar_Maker%27s_Union_-97%2C_Boston_Matchsafe%2C_patented_1905_%28CH_18494839%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Made by Whitehead & Hoag Company",
+     "title": "Advertisement for Cigar Maker's Union -97, Boston Matchsafe, patented 1905 (CH 18494839).jpg",
+     "code": "1B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Marcin_Groblicz_violin_label_1601.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/9/9e/Marcin_Groblicz_violin_label_1601.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Marcin Groblicz, Polish violin maker",
+     "title": "Marcin Groblicz violin label 1601.jpg",
+     "code": "1C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Mathias_Albani_Violin_Label_and_Violin_Shape.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/5/52/Mathias_Albani_Violin_Label_and_Violin_Shape.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Laurent Grillet",
+     "title": "Mathias Albani Violin Label and Violin Shape.jpg",
+     "code": "1D"
+    }
+   ]
+  },
+  {
+   "point": "Dovetails on the drawers",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "Dovetails on the drawers",
+   "query": "Dovetails on the drawers",
+   "candidates": []
+  },
+  {
+   "point": "Original finish",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "Original finish",
+   "query": "Original finish",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:1957_Chevrolet_Two-Ten_original_finish_Donut_Derelicts_Huntington_Beach_California.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/1957_Chevrolet_Two-Ten_original_finish_Donut_Derelicts_Huntington_Beach_California.jpg/1280px-1957_Chevrolet_Two-Ten_original_finish_Donut_Derelicts_Huntington_Beach_California.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 4.0",
+     "license_url": "https://creativecommons.org/licenses/by/4.0",
+     "creator": "Guywelch2000",
+     "title": "1957 Chevrolet Two-Ten original finish Donut Derelicts Huntington Beach California.jpg",
+     "code": "2A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Boston_Fire_Truck_Boston_Marathon_Finish_Line.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/d/df/Boston_Fire_Truck_Boston_Marathon_Finish_Line.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Whoisjohngalt",
+     "title": "Boston Fire Truck Boston Marathon Finish Line.jpg",
+     "code": "2B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Castelbianco_in_her_original_black_finish_(1948).png",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Castelbianco_in_her_original_black_finish_%281948%29.png/1280px-Castelbianco_in_her_original_black_finish_%281948%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Unknown authorUnknown author",
+     "title": "Castelbianco in her original black finish (1948).png",
+     "code": "2C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Finish_logotyp.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/2/22/Finish_logotyp.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Julia.saniewska",
+     "title": "Finish logotyp.jpg",
+     "code": "2D"
+    }
+   ]
+  },
+  {
+   "point": "Tool marks on backs and drawer bottoms",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "Tool marks on backs and drawer bottoms",
+   "query": "Tool marks on backs and drawer bottoms",
+   "candidates": []
+  },
+  {
+   "point": "Screws and nails",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "Screws and nails",
+   "query": "Screws and nails",
+   "candidates": [
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/101632306@N05/9726998115",
+     "image": "https://live.staticflickr.com/7345/9726998115_db6c7273e8_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Andrew.AIRNM",
+     "title": "Screws and nails",
+     "code": "3A"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/55693489@N00/1244174183",
+     "image": "https://live.staticflickr.com/1235/1244174183_cc482784d5_b.jpg",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+     "creator": "ricrossi",
+     "title": "Screws and nails",
+     "code": "3B"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/52775988@N00/14859226204",
+     "image": "https://live.staticflickr.com/3915/14859226204_8c99b89aff_b.jpg",
+     "license": "Public domain",
+     "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "creator": "Mussi Katz",
+     "title": "Happy Screws",
+     "code": "3C"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/110382334@N05/11303035213",
+     "image": "https://live.staticflickr.com/2885/11303035213_51af910380_b.jpg",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+     "creator": "Elle Rae_",
+     "title": "Screws",
+     "code": "3D"
+    }
+   ]
+  },
+  {
+   "point": "Hardware",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "Hardware",
+   "query": "Hardware",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:A_display_of_parts_drawers_in_a_hardware_store_in_Israel.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/82/A_display_of_parts_drawers_in_a_hardware_store_in_Israel.jpg/1280px-A_display_of_parts_drawers_in_a_hardware_store_in_Israel.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "creator": "Daniel Rosehill",
+     "title": "A display of parts drawers in a hardware store in Israel.jpg",
+     "code": "4A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Diverse_historische_PC-Hardware_202201_HOF08845.png",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Diverse_historische_PC-Hardware_202201_HOF08845.png/1280px-Diverse_historische_PC-Hardware_202201_HOF08845.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 4.0",
+     "license_url": "https://creativecommons.org/licenses/by/4.0",
+     "creator": "PantheraLeo1359531",
+     "title": "Diverse historische PC-Hardware 202201 HOF08845.png",
+     "code": "4B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Douglas_Yeadon_Hardware,_High_Street,_Boston_Spa_(26th_April_2020).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Douglas_Yeadon_Hardware%2C_High_Street%2C_Boston_Spa_%2826th_April_2020%29.jpg/1280px-Douglas_Yeadon_Hardware%2C_High_Street%2C_Boston_Spa_%2826th_April_2020%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Mtaylor848",
+     "title": "Douglas Yeadon Hardware, High Street, Boston Spa (26th April 2020).jpg",
+     "code": "4C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:HILO_Carding_Machine_at_Forum_Open_Hardware_2023,_Berlin.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3f/HILO_Carding_Machine_at_Forum_Open_Hardware_2023%2C_Berlin.jpg/1280px-HILO_Carding_Machine_at_Forum_Open_Hardware_2023%2C_Berlin.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "creator": "Open Knowledge Foundation Deutschland",
+     "title": "HILO Carding Machine at Forum Open Hardware 2023, Berlin.jpg",
+     "code": "4D"
+    }
+   ]
+  },
+  {
+   "point": "Wood and veneer",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "Wood and veneer",
+   "query": "Wood and veneer",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Clay_-_Preview_-_Oak_Veneer_01_(Jandre_van_Heerden_via_Poly_Haven).webp",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Clay_-_Preview_-_Oak_Veneer_01_%28Jandre_van_Heerden_via_Poly_Haven%29.webp/1280px-Clay_-_Preview_-_Oak_Veneer_01_%28Jandre_van_Heerden_via_Poly_Haven%29.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "Jandre van Heerden (https://polyhaven.com/all?a=Jandre%20van%20Heerden)",
+     "title": "Clay - Preview - Oak Veneer 01 (Jandre van Heerden via Poly Haven).webp",
+     "code": "5A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Oak_veneer_01_-_Preview_(Jandre_van_Heerden_via_Poly_Haven).png",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/8/8c/Oak_veneer_01_-_Preview_%28Jandre_van_Heerden_via_Poly_Haven%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "Jandre van Heerden (https://polyhaven.com/all?a=Jandre%20van%20Heerden)",
+     "title": "Oak veneer 01 - Preview (Jandre van Heerden via Poly Haven).png",
+     "code": "5B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Oak_veneer_01_diff_16k_(Jandre_van_Heerden_via_Poly_Haven).png",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Oak_veneer_01_diff_16k_%28Jandre_van_Heerden_via_Poly_Haven%29.png/1280px-Oak_veneer_01_diff_16k_%28Jandre_van_Heerden_via_Poly_Haven%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "Jandre van Heerden (https://polyhaven.com/all?a=Jandre%20van%20Heerden)",
+     "title": "Oak veneer 01 diff 16k (Jandre van Heerden via Poly Haven).png",
+     "code": "5C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Oak_veneer_01_disp_16k_(Jandre_van_Heerden_via_Poly_Haven).png",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Oak_veneer_01_disp_16k_%28Jandre_van_Heerden_via_Poly_Haven%29.png/1280px-Oak_veneer_01_disp_16k_%28Jandre_van_Heerden_via_Poly_Haven%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "Jandre van Heerden (https://polyhaven.com/all?a=Jandre%20van%20Heerden)",
+     "title": "Oak veneer 01 disp 16k (Jandre van Heerden via Poly Haven).png",
+     "code": "5D"
+    }
+   ]
+  }
+ ]
+}

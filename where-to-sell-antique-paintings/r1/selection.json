@@ -1,0 +1,38 @@
+{
+  "result": "blocked",
+  "selected": 0,
+  "blocked": [
+    {
+      "point": "Is it an original painting or a print",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Look with a magnifier",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Tilt it in the light",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Look at the edges",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Check the back",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "How do I find out who painted it",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Find the signature",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Read the back",
+      "reason": "target lacks automatic section, description, or anchor"
+    }
+  ]
+}

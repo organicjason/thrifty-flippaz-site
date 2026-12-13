@@ -1,0 +1,293 @@
+{
+ "slug": "where-to-sell-antique-clocks",
+ "guide": "src/content/guides/where-to-sell-antique-clocks.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "What to check, ranked by how much it tells you",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "What to check, ranked by how much it tells you",
+   "query": "What to check, ranked by how much it tells you",
+   "candidates": []
+  },
+  {
+   "point": "Movement type",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "Movement type",
+   "query": "Movement type",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:%22Chesno%22_civic_movement_logotype.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/f/fa/%22Chesno%22_civic_movement_logotype.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "\"Chesno\" civic movement",
+     "title": "\"Chesno\" civic movement logotype.jpg",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Chronograph_watch_%22Guinand_60.50%22_with_automatic_movement_type_Valjoux_7750.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Chronograph_watch_%22Guinand_60.50%22_with_automatic_movement_type_Valjoux_7750.jpg/1280px-Chronograph_watch_%22Guinand_60.50%22_with_automatic_movement_type_Valjoux_7750.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "creator": "Rschley www.richy-schley.de",
+     "title": "Chronograph watch \"Guinand 60.50\" with automatic movement type Valjoux 7750.jpg",
+     "code": "1B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Chronograph_watch_%22Guinand_60.50%22_with_automatic_movement_type_Valjoux_7750_(cropped).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Chronograph_watch_%22Guinand_60.50%22_with_automatic_movement_type_Valjoux_7750_%28cropped%29.jpg/1280px-Chronograph_watch_%22Guinand_60.50%22_with_automatic_movement_type_Valjoux_7750_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "creator": "Rschley www.richy-schley.de",
+     "title": "Chronograph watch \"Guinand 60.50\" with automatic movement type Valjoux 7750 (cropped).jpg",
+     "code": "1C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Damasko_DC56_-_German_analog_chronograph_wristwatch_with_mechanical_movement_type_Valjoux_7750.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Damasko_DC56_-_German_analog_chronograph_wristwatch_with_mechanical_movement_type_Valjoux_7750.jpg/1280px-Damasko_DC56_-_German_analog_chronograph_wristwatch_with_mechanical_movement_type_Valjoux_7750.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Markdjwilliams",
+     "title": "Damasko DC56 - German analog chronograph wristwatch with mechanical movement type Valjoux 7750.jpg",
+     "code": "1D"
+    }
+   ]
+  },
+  {
+   "point": "Maker's stamp on the movement",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "Maker's stamp on the movement",
+   "query": "Maker's stamp on the movement",
+   "candidates": []
+  },
+  {
+   "point": "Paper label inside the case",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "Paper label inside the case",
+   "query": "Paper label inside the case",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:PlayStation_2_Game_Case_-_Inside.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/PlayStation_2_Game_Case_-_Inside.jpg/1280px-PlayStation_2_Game_Case_-_Inside.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Aya19790",
+     "title": "PlayStation 2 Game Case - Inside.jpg",
+     "code": "2A"
+    },
+    {
+     "source": "wikimedia",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=109348472",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/b/b8/Lefaucheaux_Double_Action_Pinfire_Revolver_And_Case_With_Cartridges_%2848708105833%29.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Auckland Museum Collections from Auckland, Aotearoa New Zealand",
+     "title": "Lefaucheaux Double Action Pinfire Revolver And Case With Cartridges (48708105833",
+     "code": "2B"
+    },
+    {
+     "source": "wikimedia",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=106326470",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Fuller%27s_calculator_in_case.jpg",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "creator": "Thincat",
+     "title": "Fuller's calculator in case",
+     "code": "2C"
+    }
+   ]
+  },
+  {
+   "point": "Originality",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "Originality",
+   "query": "Originality",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Originality_(14752679421).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/46/Originality_%2814752679421%29.jpg/1280px-Originality_%2814752679421%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "creator": "Charlie Hindhaugh",
+     "title": "Originality (14752679421).jpg",
+     "code": "3A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:TPQ_Originality_Dimension.png",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/7/73/TPQ_Originality_Dimension.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Cyberklutz",
+     "title": "TPQ Originality Dimension.png",
+     "code": "3B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:TPQ_Originality_Table.png",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/5/59/TPQ_Originality_Table.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Cyberklutz",
+     "title": "TPQ Originality Table.png",
+     "code": "3C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Threshold_of_originality_variations.png",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/7/77/Threshold_of_originality_variations.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Alejitao123, Tuomas Kuosmanen",
+     "title": "Threshold of originality variations.png",
+     "code": "3D"
+    }
+   ]
+  },
+  {
+   "point": "Movement material",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "Movement material",
+   "query": "Movement material",
+   "candidates": [
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/47078752@N02/8246960244",
+     "image": "https://live.staticflickr.com/8205/8246960244_94e9744a8e_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "transmediale",
+     "title": "Movement Materials and What We Can Do by Andrew Norman Wilson",
+     "code": "4A"
+    }
+   ]
+  },
+  {
+   "point": "Name on the dial",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "Name on the dial",
+   "query": "Name on the dial",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Praha_Astronomical_Clock_Dial_01.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Praha_Astronomical_Clock_Dial_01.jpg/1280px-Praha_Astronomical_Clock_Dial_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Uoaei1",
+     "title": "Praha Astronomical Clock Dial 01.jpg",
+     "code": "5A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:TESA_CCMA-P_150_mm_0.02_mm_dial_caliper.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/TESA_CCMA-P_150_mm_0.02_mm_dial_caliper.jpg/1280px-TESA_CCMA-P_150_mm_0.02_mm_dial_caliper.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Lucasbosch",
+     "title": "TESA CCMA-P 150 mm 0.02 mm dial caliper.jpg",
+     "code": "5B"
+    },
+    {
+     "source": "wikimedia",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=166300524",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Michael_Thacker_Court_name_sign%2C_St_Dials%2C_Cwmbran_-_geograph.org.uk_-_7746321.jpg",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+     "creator": "Jaggery",
+     "title": "Michael Thacker Court name sign, St Dials, Cwmbran - geograph.org.uk - 7746321",
+     "code": "5C"
+    },
+    {
+     "source": "wikimedia",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=166292553",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/6/62/Flying_Start_name_sign%2C_St_Dials%2C_Cwmbran_-_geograph.org.uk_-_7745516.jpg",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+     "creator": "Jaggery",
+     "title": "Flying Start name sign, St Dials, Cwmbran - geograph.org.uk - 7745516",
+     "code": "5D"
+    }
+   ]
+  },
+  {
+   "point": "Running and completeness",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "Running and completeness",
+   "query": "Running and completeness",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Grosmont_running_in_board.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/3/37/Grosmont_running_in_board.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 3.0",
+     "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+     "creator": "XTOV at English Wikipedia",
+     "title": "Grosmont running in board.jpg",
+     "code": "6A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Man_in_pelvis_cloth_running_and_jumping_(rbm-QP301M8-1887-159).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Man_in_pelvis_cloth_running_and_jumping_%28rbm-QP301M8-1887-159%29.jpg/1280px-Man_in_pelvis_cloth_running_and_jumping_%28rbm-QP301M8-1887-159%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Muybridge, Eadweard, 1830-1904",
+     "title": "Man in pelvis cloth running and jumping (rbm-QP301M8-1887-159).jpg",
+     "code": "6B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Man_in_pelvis_cloth_running_and_jumping_(rbm-QP301M8-1887-159a~12).jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Man_in_pelvis_cloth_running_and_jumping_%28rbm-QP301M8-1887-159a~12%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Muybridge, Eadweard, 1830-1904",
+     "title": "Man in pelvis cloth running and jumping (rbm-QP301M8-1887-159a~12).jpg",
+     "code": "6C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Man_in_pelvis_cloth_running_and_jumping_(rbm-QP301M8-1887-159a~3).jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/0/00/Man_in_pelvis_cloth_running_and_jumping_%28rbm-QP301M8-1887-159a~3%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Muybridge, Eadweard, 1830-1904",
+     "title": "Man in pelvis cloth running and jumping (rbm-QP301M8-1887-159a~3).jpg",
+     "code": "6D"
+    }
+   ]
+  }
+ ]
+}

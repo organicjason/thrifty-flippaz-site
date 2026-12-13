@@ -1,0 +1,38 @@
+{
+  "result": "blocked",
+  "selected": 0,
+  "blocked": [
+    {
+      "point": "What should I check before anything leaves",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "What are my options for leftovers",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Ask the estate sale company",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Consign or sell the good pieces",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "List bulky items locally",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Donate usable goods",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Recycle properly",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Haul the rest",
+      "reason": "target lacks automatic section, description, or anchor"
+    }
+  ]
+}

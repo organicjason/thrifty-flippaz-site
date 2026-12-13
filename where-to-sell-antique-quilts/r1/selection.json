@@ -1,0 +1,38 @@
+{
+  "result": "blocked",
+  "selected": 0,
+  "blocked": [
+    {
+      "point": "What to check, ranked by how much it tells you",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "newest",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Batting (the filling)",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Quilting stitches",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Fabrics and dyes",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Black light",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Pattern and style",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Signature or date",
+      "reason": "target lacks automatic section, description, or anchor"
+    }
+  ]
+}

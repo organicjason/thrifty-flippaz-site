@@ -1,0 +1,38 @@
+{
+  "result": "blocked",
+  "selected": 0,
+  "blocked": [
+    {
+      "point": "Who buys antique and vintage lamps",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Antique dealers and antique malls",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Lighting restorers and specialist lighting dealers",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Mid-century and vintage furniture dealers",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Estate sale companies",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Local Marketplace and Craigslist buyers",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Online collectors",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "What makes an old lamp worth more",
+      "reason": "target lacks automatic section, description, or anchor"
+    }
+  ]
+}

@@ -1,0 +1,159 @@
+{
+ "slug": "where-to-sell-antique-lamps",
+ "guide": "src/content/guides/where-to-sell-antique-lamps.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "Who buys antique and vintage lamps",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "Who buys antique and vintage lamps",
+   "query": "Who buys antique and vintage lamps",
+   "candidates": []
+  },
+  {
+   "point": "Antique dealers and antique malls",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "Antique dealers and antique malls",
+   "query": "Antique dealers and antique malls",
+   "candidates": []
+  },
+  {
+   "point": "Lighting restorers and specialist lighting dealers",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "Lighting restorers and specialist lighting dealers",
+   "query": "Lighting restorers and specialist lighting dealers",
+   "candidates": []
+  },
+  {
+   "point": "Mid-century and vintage furniture dealers",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "Mid-century and vintage furniture dealers",
+   "query": "Mid-century and vintage furniture dealers",
+   "candidates": []
+  },
+  {
+   "point": "Estate sale companies",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "Estate sale companies",
+   "query": "Estate sale companies",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Beautiful_Homes_for_Sale_(1909)_(ADVERT_89).jpeg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Beautiful_Homes_for_Sale_%281909%29_%28ADVERT_89%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Trine Agency",
+     "title": "Beautiful Homes for Sale (1909) (ADVERT 89).jpeg",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox,_Hillegersberg,_Rotterdam_(2023)_01.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox%2C_Hillegersberg%2C_Rotterdam_%282023%29_01.jpg/1280px-De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox%2C_Hillegersberg%2C_Rotterdam_%282023%29_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Donald Trung Quoc Don (Ch\u1eef H\u00e1n: \u5fb5\u570b\u55ae) - Wikimedia Commons - \u00a9 CC BY-SA 4.0 Intern",
+     "title": "De Rotterdamsche Vastgoed Maatschappij \"for sale\" on a mailbox, Hillegersberg, Rotterdam (2023) 01.jpg",
+     "code": "1B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox,_Hillegersberg,_Rotterdam_(2023)_02.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox%2C_Hillegersberg%2C_Rotterdam_%282023%29_02.jpg/1280px-De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox%2C_Hillegersberg%2C_Rotterdam_%282023%29_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Donald Trung Quoc Don (Ch\u1eef H\u00e1n: \u5fb5\u570b\u55ae) - Wikimedia Commons - \u00a9 CC BY-SA 4.0 Intern",
+     "title": "De Rotterdamsche Vastgoed Maatschappij \"for sale\" on a mailbox, Hillegersberg, Rotterdam (2023) 02.jpg",
+     "code": "1C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Home_for_Sale_(1909)_(ADVERT_87).jpeg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Home_for_Sale_%281909%29_%28ADVERT_87%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Kelley Real Estate and Investment",
+     "title": "Home for Sale (1909) (ADVERT 87).jpeg",
+     "code": "1D"
+    }
+   ]
+  },
+  {
+   "point": "Local Marketplace and Craigslist buyers",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "Local Marketplace and Craigslist buyers",
+   "query": "Local Marketplace and Craigslist buyers",
+   "candidates": []
+  },
+  {
+   "point": "Online collectors",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "Online collectors",
+   "query": "Online collectors",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Quentin_Massys,_The_Tax_Collectors,_Kunstmuseum_Liechtenstein.webp",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Quentin_Massys%2C_The_Tax_Collectors%2C_Kunstmuseum_Liechtenstein.webp/1280px-Quentin_Massys%2C_The_Tax_Collectors%2C_Kunstmuseum_Liechtenstein.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Quinten Massijs",
+     "title": "Quentin Massys, The Tax Collectors, Kunstmuseum Liechtenstein.webp",
+     "code": "2A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Quentin_Massys_-_Two_Tax_Collectors,_ex-Hagley_Hall,_now_Liechtenstein.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/6/67/Quentin_Massys_-_Two_Tax_Collectors%2C_ex-Hagley_Hall%2C_now_Liechtenstein.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Quinten Massijs",
+     "title": "Quentin Massys - Two Tax Collectors, ex-Hagley Hall, now Liechtenstein.jpg",
+     "code": "2B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Star_trek_online_logo.png",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/7/73/Star_trek_online_logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Cryptic Studios",
+     "title": "Star trek online logo.png",
+     "code": "2C"
+    }
+   ]
+  },
+  {
+   "point": "What makes an old lamp worth more",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "What makes an old lamp worth more",
+   "query": "What makes an old lamp worth more",
+   "candidates": []
+  }
+ ]
+}

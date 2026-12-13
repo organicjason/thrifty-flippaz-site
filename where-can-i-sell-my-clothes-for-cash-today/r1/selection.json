@@ -1,0 +1,34 @@
+{
+  "result": "blocked",
+  "selected": 0,
+  "blocked": [
+    {
+      "point": "The short answer",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Where can I sell used clothes for cash in person",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Crossroads Trading",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Freestyle Clothing Exchange",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "How much do you get for selling clothes for cash",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "picks",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "When is cash today the wrong move",
+      "reason": "target lacks automatic section, description, or anchor"
+    }
+  ]
+}

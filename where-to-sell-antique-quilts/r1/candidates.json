@@ -1,0 +1,323 @@
+{
+ "slug": "where-to-sell-antique-quilts",
+ "guide": "src/content/guides/where-to-sell-antique-quilts.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "What to check, ranked by how much it tells you",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "What to check, ranked by how much it tells you",
+   "query": "What to check, ranked by how much it tells you",
+   "candidates": []
+  },
+  {
+   "point": "newest",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "newest",
+   "query": "newest",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Newest_Harley_Motor.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/2/25/Newest_Harley_Motor.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "Guywhodrives",
+     "title": "Newest Harley Motor.jpg",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Norwichs_newest_bridge_(geograph_5788941).jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/a/af/Norwichs_newest_bridge_%28geograph_5788941%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "creator": "Evelyn Simak",
+     "title": "Norwichs newest bridge (geograph 5788941).jpg",
+     "code": "1B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Peace_Boat%E2%80%99s_Newest_Logo.png",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/a/a8/Peace_Boat%E2%80%99s_Newest_Logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY 4.0",
+     "license_url": "https://creativecommons.org/licenses/by/4.0",
+     "creator": "Peace Boat",
+     "title": "Peace Boat\u2019s Newest Logo.png",
+     "code": "1C"
+    },
+    {
+     "source": "nasa",
+     "page": "https://www.flickr.com/photos/24662369@N07/32730661044",
+     "image": "https://live.staticflickr.com/3816/32730661044_e82cbf4fc0_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "NASA Goddard Photo and Video",
+     "title": "Alien crop circle? No, that\u2019s just NASA\u2019s newest balloon launch pad",
+     "code": "1D"
+    }
+   ]
+  },
+  {
+   "point": "Batting (the filling)",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "Batting (the filling)",
+   "query": "Batting (the filling)",
+   "candidates": []
+  },
+  {
+   "point": "Quilting stitches",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "Quilting stitches",
+   "query": "Quilting stitches",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:File-Location-_Quilt_Stitches_Store-Inspiration-_(bef54f36-1dd8-b71b-0b8b-9313ff3ca572).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/File-Location-_Quilt_Stitches_Store-Inspiration-_%28bef54f36-1dd8-b71b-0b8b-9313ff3ca572%29.jpg/1280px-File-Location-_Quilt_Stitches_Store-Inspiration-_%28bef54f36-1dd8-b71b-0b8b-9313ff3ca572%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "NPS",
+     "title": "File-Location- Quilt Stitches Store-Inspiration- (bef54f36-1dd8-b71b-0b8b-9313ff3ca572).jpg",
+     "code": "2A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Gee%27s_Bend_quilting_bee.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Gee%27s_Bend_quilting_bee.jpg/1280px-Gee%27s_Bend_quilting_bee.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "creator": "Andre Natta",
+     "title": "Gee's Bend quilting bee.jpg",
+     "code": "2B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:William_Kieckhofel,_Crazy_Quilt_(Stitches),_c._1937,_NGA_12216.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/William_Kieckhofel%2C_Crazy_Quilt_%28Stitches%29%2C_c._1937%2C_NGA_12216.jpg/1280px-William_Kieckhofel%2C_Crazy_Quilt_%28Stitches%29%2C_c._1937%2C_NGA_12216.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "William Kieckhofel",
+     "title": "William Kieckhofel, Crazy Quilt (Stitches), c. 1937, NGA 12216.jpg",
+     "code": "2C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:William_Kieckhofel,_Crazy_Quilt_Stitches,_c._1937,_NGA_15266.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/William_Kieckhofel%2C_Crazy_Quilt_Stitches%2C_c._1937%2C_NGA_15266.jpg/1280px-William_Kieckhofel%2C_Crazy_Quilt_Stitches%2C_c._1937%2C_NGA_15266.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "William Kieckhofel",
+     "title": "William Kieckhofel, Crazy Quilt Stitches, c. 1937, NGA 15266.jpg",
+     "code": "2D"
+    }
+   ]
+  },
+  {
+   "point": "Fabrics and dyes",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "Fabrics and dyes",
+   "query": "Fabrics and dyes",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Fabric_Dyes_in_Glastonbury_M74_Roundhouse_-_55404163195.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Fabric_Dyes_in_Glastonbury_M74_Roundhouse_-_55404163195.jpg/1280px-Fabric_Dyes_in_Glastonbury_M74_Roundhouse_-_55404163195.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 4.0",
+     "license_url": "https://creativecommons.org/licenses/by/4.0",
+     "creator": "Tim Sheerman-Chase",
+     "title": "Fabric Dyes in Glastonbury M74 Roundhouse - 55404163195.jpg",
+     "code": "3A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:NATURAL_DYES.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/NATURAL_DYES.jpg/1280px-NATURAL_DYES.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "SEN Heritage Looms - Sophia Tsourinaki",
+     "title": "NATURAL DYES.jpg",
+     "code": "3B"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/184393744@N06/51376387480",
+     "image": "https://live.staticflickr.com/65535/51376387480_86491e697e_b.jpg",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+     "creator": "MumblerJamie",
+     "title": "Fabric and Dyes",
+     "code": "3C"
+    }
+   ]
+  },
+  {
+   "point": "Black light",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "Black light",
+   "query": "Black light",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Arizona_bark_scorpion_glowing_under_ultraviolet_light.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/9/95/Arizona_bark_scorpion_glowing_under_ultraviolet_light.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Balexan Bryce Alexander",
+     "title": "Arizona bark scorpion glowing under ultraviolet light.jpg",
+     "code": "4A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Black_light_fluorescent_bulb.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2f/Black_light_fluorescent_bulb.jpg/1280px-Black_light_fluorescent_bulb.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "Pimplup",
+     "title": "Black light fluorescent bulb.jpg",
+     "code": "4B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Black_light_inspection.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Black_light_inspection.jpg/1280px-Black_light_inspection.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Staff Sgt. Magen M. Reeves",
+     "title": "Black light inspection.jpg",
+     "code": "4C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:LED_black_light_flashlight.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/LED_black_light_flashlight.jpg/1280px-LED_black_light_flashlight.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "El Grafo",
+     "title": "LED black light flashlight.jpg",
+     "code": "4D"
+    }
+   ]
+  },
+  {
+   "point": "Pattern and style",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "Pattern and style",
+   "query": "Pattern and style",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:53561355-islamic-ornament-pattern-seamless-geometric-background-in-arabian-style.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/53561355-islamic-ornament-pattern-seamless-geometric-background-in-arabian-style.jpg/1280px-53561355-islamic-ornament-pattern-seamless-geometric-background-in-arabian-style.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Moelja",
+     "title": "53561355-islamic-ornament-pattern-seamless-geometric-background-in-arabian-style.jpg",
+     "code": "5A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Colors_and_flower_pattern_in_japanese_style_WA01_017Lef.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/c/ce/Colors_and_flower_pattern_in_japanese_style_WA01_017Lef.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "creator": "ElizabethSt88",
+     "title": "Colors and flower pattern in japanese style WA01 017Lef.jpg",
+     "code": "5B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Sichuan_brocade,_double_bird_pattern_(Sasanian_style).png",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/b/b7/Sichuan_brocade%2C_double_bird_pattern_%28Sasanian_style%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Unknown authorUnknown author",
+     "title": "Sichuan brocade, double bird pattern (Sasanian style).png",
+     "code": "5C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Sichuan_brocade,_double_hwak_pattern_(Sogdian_style).jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/0/02/Sichuan_brocade%2C_double_hwak_pattern_%28Sogdian_style%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Unknown authorUnknown author",
+     "title": "Sichuan brocade, double hwak pattern (Sogdian style).jpg",
+     "code": "5D"
+    }
+   ]
+  },
+  {
+   "point": "Signature or date",
+   "section": null,
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "Signature or date",
+   "query": "Signature or date",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Corners,_date_and_signature_on_the_L%C3%B3pez_building.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Corners%2C_date_and_signature_on_the_L%C3%B3pez_building.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "GALoPaX",
+     "title": "Corners, date and signature on the L\u00f3pez building.jpg",
+     "code": "6A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Lettre_manuscrite,_sans_date_ni_signature,_adress%C3%A9e_au_Roi_-_bpt6k1092141j_(1_of_8).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Lettre_manuscrite%2C_sans_date_ni_signature%2C_adress%C3%A9e_au_Roi_-_bpt6k1092141j_%281_of_8%29.jpg/1280px-Lettre_manuscrite%2C_sans_date_ni_signature%2C_adress%C3%A9e_au_Roi_-_bpt6k1092141j_%281_of_8%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "",
+     "title": "Lettre manuscrite, sans date ni signature, adress\u00e9e au Roi - bpt6k1092141j (1 of 8).jpg",
+     "code": "6B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Lettre_manuscrite,_sans_date_ni_signature,_adress%C3%A9e_au_Roi_-_bpt6k1092141j_(2_of_8).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Lettre_manuscrite%2C_sans_date_ni_signature%2C_adress%C3%A9e_au_Roi_-_bpt6k1092141j_%282_of_8%29.jpg/1280px-Lettre_manuscrite%2C_sans_date_ni_signature%2C_adress%C3%A9e_au_Roi_-_bpt6k1092141j_%282_of_8%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "",
+     "title": "Lettre manuscrite, sans date ni signature, adress\u00e9e au Roi - bpt6k1092141j (2 of 8).jpg",
+     "code": "6C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Lettre_manuscrite,_sans_date_ni_signature,_adress%C3%A9e_au_Roi_-_bpt6k1092141j_(4_of_8).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/76/Lettre_manuscrite%2C_sans_date_ni_signature%2C_adress%C3%A9e_au_Roi_-_bpt6k1092141j_%284_of_8%29.jpg/1280px-Lettre_manuscrite%2C_sans_date_ni_signature%2C_adress%C3%A9e_au_Roi_-_bpt6k1092141j_%284_of_8%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "",
+     "title": "Lettre manuscrite, sans date ni signature, adress\u00e9e au Roi - bpt6k1092141j (4 of 8).jpg",
+     "code": "6D"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,38 @@
+{
+  "result": "blocked",
+  "selected": 0,
+  "blocked": [
+    {
+      "point": "What to check, ranked by how much it tells you",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Maker and movement markings",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Movement serial number",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Case metal stamps",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Railroad features",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Originality",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Running condition",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Dial",
+      "reason": "target lacks automatic section, description, or anchor"
+    }
+  ]
+}

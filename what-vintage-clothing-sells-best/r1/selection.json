@@ -1,0 +1,38 @@
+{
+  "result": "blocked",
+  "selected": 0,
+  "blocked": [
+    {
+      "point": "The short answer",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "The categories that move",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Band, tour and promo T-shirts",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Denim",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Jackets",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Sportswear",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Designer",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "What decides the price",
+      "reason": "target lacks automatic section, description, or anchor"
+    }
+  ]
+}

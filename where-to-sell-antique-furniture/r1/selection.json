@@ -1,0 +1,38 @@
+{
+  "result": "blocked",
+  "selected": 0,
+  "blocked": [
+    {
+      "point": "What to check first, ranked by how much it tells you",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Maker's mark or label",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Dovetails on the drawers",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Original finish",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Tool marks on backs and drawer bottoms",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Screws and nails",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Hardware",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Wood and veneer",
+      "reason": "target lacks automatic section, description, or anchor"
+    }
+  ]
+}

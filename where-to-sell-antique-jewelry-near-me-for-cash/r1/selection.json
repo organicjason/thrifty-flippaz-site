@@ -1,0 +1,38 @@
+{
+  "result": "blocked",
+  "selected": 0,
+  "blocked": [
+    {
+      "point": "Who buys antique jewelry for cash",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Gold and silver buyers",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Jewelers",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Thrifty Flippaz",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Sort before you sell",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Solid gold and silver",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Signed pieces",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Everything else",
+      "reason": "target lacks automatic section, description, or anchor"
+    }
+  ]
+}

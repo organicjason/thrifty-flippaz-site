@@ -1,0 +1,38 @@
+{
+  "result": "blocked",
+  "selected": 0,
+  "blocked": [
+    {
+      "point": "What to check, ranked by how much it tells you",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Movement type",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Maker's stamp on the movement",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Paper label inside the case",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Originality",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Movement material",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Name on the dial",
+      "reason": "target lacks automatic section, description, or anchor"
+    },
+    {
+      "point": "Running and completeness",
+      "reason": "target lacks automatic section, description, or anchor"
+    }
+  ]
+}

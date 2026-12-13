@@ -1,0 +1,130 @@
+{
+ "slug": "where-to-sell-antique-lamps",
+ "guide": "src/content/guides/where-to-sell-antique-lamps.md",
+ "title": "Where to sell antique lamps",
+ "round": 1,
+ "points": [
+  {
+   "point": "Who buys antique and vintage lamps",
+   "section": null,
+   "query": "Who buys antique and vintage lamps",
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "Who buys antique and vintage lamps",
+   "tried": [
+    "Who buys antique and vintage lamps"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Antique dealers and antique malls",
+   "section": null,
+   "query": "Antique dealers and antique malls",
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "Antique dealers and antique malls",
+   "tried": [
+    "Antique dealers and antique malls"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Lighting restorers and specialist lighting dealers",
+   "section": null,
+   "query": "Lighting restorers and specialist lighting dealers",
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "Lighting restorers and specialist lighting dealers",
+   "tried": [
+    "Lighting restorers and specialist lighting dealers"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Mid-century and vintage furniture dealers",
+   "section": null,
+   "query": "Mid-century and vintage furniture dealers",
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "Mid-century and vintage furniture dealers",
+   "tried": [
+    "Mid-century and vintage furniture dealers"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Estate sale companies",
+   "section": null,
+   "query": "Estate sale companies",
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "Estate sale companies",
+   "tried": [
+    "Estate sale companies"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox%2C_Hillegersberg%2C_Rotterdam_%282023%29_02.jpg/1280px-De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox%2C_Hillegersberg%2C_Rotterdam_%282023%29_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox%2C_Hillegersberg%2C_Rotterdam_%282023%29_01.jpg/1280px-De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox%2C_Hillegersberg%2C_Rotterdam_%282023%29_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/a/a6/Beautiful_Homes_for_Sale_%281909%29_%28ADVERT_89%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/a/ad/Home_for_Sale_%281909%29_%28ADVERT_87%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Local Marketplace and Craigslist buyers",
+   "section": null,
+   "query": "Local Marketplace and Craigslist buyers",
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "Local Marketplace and Craigslist buyers",
+   "tried": [
+    "Local Marketplace and Craigslist buyers"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Online collectors",
+   "section": null,
+   "query": "Online collectors",
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "Online collectors",
+   "tried": [
+    "Online collectors"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Quentin_Massys%2C_The_Tax_Collectors%2C_Kunstmuseum_Liechtenstein.webp/1280px-Quentin_Massys%2C_The_Tax_Collectors%2C_Kunstmuseum_Liechtenstein.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/6/67/Quentin_Massys_-_Two_Tax_Collectors%2C_ex-Hagley_Hall%2C_now_Liechtenstein.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/7/73/Star_trek_online_logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "What makes an old lamp worth more",
+   "section": null,
+   "query": "What makes an old lamp worth more",
+   "description": null,
+   "alt": null,
+   "tag": null,
+   "anchor": "What makes an old lamp worth more",
+   "tried": [
+    "What makes an old lamp worth more"
+   ],
+   "seen": [],
+   "dry": 1
+  }
+ ],
+ "complete": false
+}
