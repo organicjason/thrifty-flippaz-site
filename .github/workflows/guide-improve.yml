@@ -70,13 +70,14 @@ jobs:
         with:
           node-version: 22
       - name: Test readiness outcomes offline
-        run: node --test scripts/guide_readiness.test.mjs
+        run: node --test scripts/guide_readiness.test.mjs scripts/guide_select.test.mjs
       - name: Select the next unclaimed guide and check its research inputs
         env:
           GSC_CLIENT_ID: ${{ secrets.GSC_CLIENT_ID }}
           GSC_CLIENT_SECRET: ${{ secrets.GSC_CLIENT_SECRET }}
           GSC_REFRESH_TOKEN: ${{ secrets.GSC_REFRESH_TOKEN }}
           GSC_SITE_URL: ${{ vars.GSC_SITE_URL }}
+          GUIDE_OPENAI_MODEL: ${{ vars.GUIDE_OPENAI_MODEL }}
           HAS_SERPER: ${{ secrets.SERPER_API_KEY != '' }}
           HAS_CSE: ${{ secrets.GOOGLE_CSE_API_KEY != '' && secrets.GOOGLE_CSE_CX != '' }}
           GUIDE_AUTOMATION_ENABLED: ${{ vars.GUIDE_AUTOMATION_ENABLED }}
@@ -136,7 +137,9 @@ jobs:
             case ",$ACTIVE," in *,"$REQUESTED_SLUG",*) echo "Guide already claimed"; exit 1;; esac
             SLUG="$REQUESTED_SLUG"
           else
-            RESULT="$(npm run --silent guide:select -- --skip "$ACTIVE")"
+            flags=()
+            if [[ "$GITHUB_EVENT_NAME" == schedule ]]; then flags+=(--rotate); fi
+            RESULT="$(npm run --silent guide:select -- "${flags[@]}" --skip "$ACTIVE")"
             SLUG="$(node -e 'console.log(JSON.parse(process.argv[1]).slug)' "$RESULT")"
           fi
           [[ "$SLUG" =~ ^[a-z0-9]+([a-z0-9-]*[a-z0-9])?$ ]] || { echo "::error::invalid guide slug"; exit 1; }
@@ -250,11 +253,25 @@ jobs:
         run: |
           pip install -q pillow torch transformers
           mkdir -p /tmp/guide-images
+          if git ls-remote --exit-code --heads origin guide-images-data >/dev/null; then
+            git fetch --no-tags origin refs/heads/guide-images-data:refs/remotes/origin/guide-images-data
+            # Export only the selected guide's candidate manifests. Never import
+            # state, applied flags, old captions, picks, executables or symlinks.
+            while IFS= read -r file; do
+              [[ "$file" =~ ^$SLUG/r[0-9]+/candidates[.]json$ ]] || continue
+              mkdir -p "/tmp/guide-source/$(dirname "$file")"
+              git show "origin/guide-images-data:$file" > "/tmp/guide-source/$file"
+            done < <(git ls-tree -r --name-only origin/guide-images-data -- "$SLUG/")
+            python3 scripts/guide_images/reuse.py --source /tmp/guide-source --out /tmp/guide-images --slug "$SLUG"
+            if [[ -f "/tmp/guide-images/$SLUG/r0/candidates.json" ]]; then
+              python3 scripts/guide_images/auto_pick.py --data /tmp/guide-images --slug "$SLUG" || test "$?" -eq 2
+            fi
+          fi
           for round in 1 2 3 4 5 6; do
             python3 scripts/guide_images/find.py --out /tmp/guide-images --count 1 --slug "$SLUG"
             python3 scripts/guide_images/auto_pick.py --data /tmp/guide-images --slug "$SLUG" || test "$?" -eq 2
           done
-          python3 scripts/guide_images/apply.py --data /tmp/guide-images --slug "$SLUG"
+          python3 scripts/guide_images/apply.py --data /tmp/guide-images --writer --slug "$SLUG"
           npm run guide:photos -- --slug "$SLUG"
           npm run guide:receipt -- --slug "$SLUG" --stage photos --run-id "$GITHUB_RUN_ID"             --checked-at "$(date -u +%FT%TZ)" --artifact "/tmp/guide-images"
 
