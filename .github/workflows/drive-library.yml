@@ -1,0 +1,40 @@
+name: Drive library (sort by type, no copies)
+# Jay 2026-12-13: one drop folder, footage classified, no duplicate clips. See scripts/drive_library.py.
+on:
+  schedule:
+    - cron: '23 */2 * * *'
+  workflow_dispatch:
+  push:
+    branches: [production/cloudflare]
+    paths: [scripts/drive_library.py]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: video-pipeline-production
+  cancel-in-progress: false
+
+jobs:
+  sort:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: production/cloudflare
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq rclone python3-pil python3-numpy
+      - name: Dedupe and sort Drive
+        env:
+          VIDEO_DRIVE_JSON: ${{ secrets.VIDEO_DRIVE_JSON }}
+          G_ID: ${{ secrets.VIDEO_CLIENT_ID }}
+          G_SECRET: ${{ secrets.VIDEO_CLIENT_SECRET }}
+          G_TOKEN: ${{ secrets.VIDEO_REFRESH_TOKEN }}
+        run: |
+          set -o pipefail
+          if [ -z "$VIDEO_DRIVE_JSON" ]; then
+            VIDEO_DRIVE_JSON=$(/usr/bin/python3 -c 'import json,os; c=lambda k: os.environ[k].strip().strip(chr(34)).strip(); print(json.dumps(dict(client_id=c("G_ID"),client_secret=c("G_SECRET"),refresh_token=c("G_TOKEN"))))')
+            export VIDEO_DRIVE_JSON
+          fi
+          unset G_ID G_SECRET G_TOKEN
+          /usr/bin/python3 scripts/drive_library.py | tee -a "$GITHUB_STEP_SUMMARY"
