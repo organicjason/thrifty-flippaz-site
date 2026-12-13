@@ -28,6 +28,8 @@ After building with the eBay audit, run `node --experimental-strip-types scripts
 
 | Workflow | Trigger | How it runs | Where | Pacing | State | Left to do |
 |---|---|---|---|---|---|---|
+| Script video editor: phone clips -> Reels, no AI (Jay 2026-12-13) | every 30 min | `scripts/video_rules.py` via `video-pipeline.yml` | GitHub | — | SCRIPT (first live run pending) | Jay picks music; tune shot rules after first cuts |
+| Video music: free business-use tracks from Openverse | on merge / when picks change | `scripts/music_pull.py` via `music.yml` | GitHub | — | SCRIPT (first live pull pending) | Jay picks track numbers |
 | Agent guard: one rulebook for every coder (Jay 2026-12-13) | every PR (Site check) | `node scripts/agent_guard.mjs` (+ `--overlap`) | GitHub | — | LIVE | — |
 | Guide live certification | daily verifier | Resolve the scheduled build and merged PR, compare reviewed files with the live revision, and fetch the exact post-merge Search Console row. Two distinct guides and builds are required. | GitHub Actions | read-only | SCRIPT | Manual diagnostic guide builds stay outside the scheduled pilot count. |
 | Guide research readiness | guide workflow schedule and relevant production pushes | Select the next unclaimed guide, query its Search Console baseline and record search-provider configuration in the run artifact. Uses zero model calls and zero search credits. | GitHub Actions | read-only checkout credentials | SCRIPT | Inspect the receipt for missing setup or missing metrics before generation. |
