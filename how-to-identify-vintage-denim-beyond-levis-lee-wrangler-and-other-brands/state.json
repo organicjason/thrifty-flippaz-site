@@ -1,100 +1,152 @@
 {
  "slug": "how-to-identify-vintage-denim-beyond-levis-lee-wrangler-and-other-brands",
- "guide": "src/content/guides/how-to-identify-vintage-denim-beyond-levis-lee-wrangler-and-other-brands.md",
+ "guide": "src/content/guide-data/how-to-identify-vintage-denim-beyond-levis-lee-wrangler-and-other-brands.json",
  "title": "How to identify vintage denim \u2014 beyond Levi's: Lee, Wrangler, and other brands",
- "round": 1,
+ "round": 2,
  "points": [
   {
-   "point": "Lee hair-on-hide patch",
-   "query": "vintage leather patch denim jeans",
-   "anchor": "Lee's early patches were hair-on-hide (real cowhide with the hair on)",
+   "point": "Read every label inside \u2014 Older",
+   "section": "Read every label inside",
+   "query": "vintage jeans care label",
+   "description": "A dated older jeans label with care instructions written in words.",
+   "alt": "A dated older jeans label with care instructions written in words.",
+   "tag": "Older",
+   "anchor": "Read every label inside",
    "tried": [
-    "vintage leather patch denim jeans"
+    "vintage jeans care label"
    ],
    "seen": [],
    "dry": 1
   },
   {
-   "point": "Union Made labels",
-   "query": "union made clothing label vintage",
-   "anchor": "Small \u201cUnion Made\u201d tags in seams \u2014 Amalgamated Clothing Workers and successors",
+   "point": "Read every label inside \u2014 Later",
+   "section": "Read every label inside",
+   "query": "denim care symbols",
+   "description": "A later jeans care label with a row of laundry symbols.",
+   "alt": "A later jeans care label with a row of laundry symbols.",
+   "tag": "Later",
+   "anchor": "Read every label inside",
    "tried": [
-    "union made clothing label vintage"
+    "denim care symbols"
    ],
    "seen": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/06/Popular_Magazine_v074_n06_1925-01-07.Street_%26_Smith_%28LB-Darwin-IA%29.djvu/page1-960px-Popular_Magazine_v074_n06_1925-01-07.Street_%26_Smith_%28LB-Darwin-IA%29.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Life_in_the_Old_World_-_Vol._I.djvu/page1-1280px-Life_in_the_Old_World_-_Vol._I.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "https://live.staticflickr.com/65535/52051418092_ea401bbc67_b.jpg",
+    "https://live.staticflickr.com/65535/52052494228_b150de8cba_b.jpg",
+    "https://live.staticflickr.com/65535/52052702704_6248c5cccf_b.jpg",
+    "https://live.staticflickr.com/65535/52052955370_21e9e9c841_b.jpg"
    ],
    "dry": 0
   },
   {
-   "point": "Selvedge ID line",
-   "query": "selvedge denim outseam edge",
-   "anchor": "A coloured line (often red, also other colours) woven into the outseam edge",
+   "point": "If it's a Lee, look at the back patch and pockets \u2014 Older",
+   "section": "If it's a Lee, look at the back patch and pockets",
+   "query": "vintage Lee Riders patch",
+   "description": "An older Lee Riders back patch with the surface and lettering visible.",
+   "alt": "An older Lee Riders back patch with the surface and lettering visible.",
+   "tag": "Older",
+   "anchor": "If it's a Lee, look at the back patch and pockets",
    "tried": [
-    "selvedge denim outseam edge"
+    "vintage Lee Riders patch"
    ],
    "seen": [],
    "dry": 1
   },
   {
-   "point": "Wrangler W stitch",
-   "query": "Wrangler jeans back pocket stitching",
-   "anchor": "The \u201cW\u201d stitching on back pockets, the rope-logo patch",
+   "point": "If it's a Lee, look at the back patch and pockets \u2014 Later",
+   "section": "If it's a Lee, look at the back patch and pockets",
+   "query": "Lee jeans leather patch",
+   "description": "A later Lee back patch showing its material and lettering.",
+   "alt": "A later Lee back patch showing its material and lettering.",
+   "tag": "Later",
+   "anchor": "If it's a Lee, look at the back patch and pockets",
    "tried": [
-    "Wrangler jeans back pocket stitching"
-   ],
-   "seen": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Wrangler_jeans_back_detail_%282026-01-27%29.jpg/1280px-Wrangler_jeans_back_detail_%282026-01-27%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Wrangler_13MWZ_jeans_back_detail_%282026-01-27%29_2.jpg/1280px-Wrangler_13MWZ_jeans_back_detail_%282026-01-27%29_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://upload.wikimedia.org/wikipedia/commons/7/7d/Wrangler_jeans_back_detail_%282026-01-27%29.jpg",
-    "https://upload.wikimedia.org/wikipedia/commons/e/ed/Wrangler_13MWZ_jeans_back_detail_%282026-01-27%29_2.jpg"
-   ],
-   "dry": 0
-  },
-  {
-   "point": "Lee lazy-S stitch",
-   "query": "Lee jeans back pocket stitch",
-   "anchor": "The lazy-S arc stitch on back pockets; \u201cUnion Made\u201d labels",
-   "tried": [
-    "Lee jeans back pocket stitch"
-   ],
-   "seen": [
-    "https://mm.dimu.org/image/022yi14gokrL?dimension=1200x1200"
-   ],
-   "dry": 0
-  },
-  {
-   "point": "Branded hardware",
-   "query": "vintage denim rivets buttons closeup",
-   "anchor": "Branded rivets and shank buttons, chain-stitched hems (a roping effect at the cuff)",
-   "tried": [
-    "vintage denim rivets buttons closeup"
+    "Lee jeans leather patch"
    ],
    "seen": [],
    "dry": 1
   },
   {
-   "point": "Chain-stitch hems",
-   "query": "chain stitch denim hem cuff",
-   "anchor": "Chain-stitch hems and period hardware are hard to fake convincingly",
+   "point": "If it's a Wrangler, find \"Blue Bell\" \u2014 Older",
+   "section": "If it's a Wrangler, find \"Blue Bell\"",
+   "query": "Wrangler Blue Bell label",
+   "description": "The Blue Bell name on the inside maker label of an older Wrangler pair.",
+   "alt": "The Blue Bell name on the inside maker label of an older Wrangler pair.",
+   "tag": "Older",
+   "anchor": "If it's a Wrangler, find \"Blue Bell\"",
+   "tried": [],
+   "seen": [],
+   "inconclusive": 1
+  },
+  {
+   "point": "If it's a Wrangler, find \"Blue Bell\" \u2014 Later",
+   "section": "If it's a Wrangler, find \"Blue Bell\"",
+   "query": "Wrangler VF label",
+   "description": "A later Wrangler label with VF printed on the tag.",
+   "alt": "A later Wrangler label with VF printed on the tag.",
+   "tag": "Later",
+   "anchor": "If it's a Wrangler, find \"Blue Bell\"",
+   "tried": [],
+   "seen": [],
+   "inconclusive": 1
+  },
+  {
+   "point": "Look at the zipper \u2014 Older",
+   "section": "Look at the zipper",
+   "query": "Talon metal zipper jeans",
+   "description": "The metal teeth, slider stamp and surrounding fly stitching on a dated older pair.",
+   "alt": "The metal teeth, slider stamp and surrounding fly stitching on a dated older pair.",
+   "tag": "Older",
+   "anchor": "Look at the zipper",
    "tried": [
-    "chain stitch denim hem cuff"
+    "Talon metal zipper jeans"
    ],
    "seen": [],
    "dry": 1
   },
   {
-   "point": "Storm Rider blanket lining",
-   "query": "blanket lined denim jacket collar",
-   "anchor": "the Storm Rider's blanket lining and corduroy collar on jackets",
+   "point": "Look at the zipper \u2014 Later",
+   "section": "Look at the zipper",
+   "query": "nylon coil zipper jeans",
+   "description": "Coil teeth and fly stitching on a dated later pair.",
+   "alt": "Coil teeth and fly stitching on a dated later pair.",
+   "tag": "Later",
+   "anchor": "Look at the zipper",
    "tried": [
-    "blanket lined denim jacket collar"
+    "nylon coil zipper jeans"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Turn up a cuff \u2014 Older",
+   "section": "Turn up a cuff",
+   "query": "selvedge jeans cuff",
+   "description": "The woven edge inside the turned cuff of a dated older pair.",
+   "alt": "The woven edge inside the turned cuff of a dated older pair.",
+   "tag": "Older",
+   "anchor": "Turn up a cuff",
+   "tried": [
+    "selvedge jeans cuff"
    ],
    "seen": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8e/A_Matter_Of_Business_by_Sinclair_Lewis.djvu/page1-1280px-A_Matter_Of_Business_by_Sinclair_Lewis.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Tellason_jeans_cuff.jpg/1280px-Tellason_jeans_cuff.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/4/42/Tellason_jeans_cuff.jpg"
    ],
    "dry": 0
+  },
+  {
+   "point": "Turn up a cuff \u2014 Later",
+   "section": "Turn up a cuff",
+   "query": "overlock jeans seam",
+   "description": "Overlock stitches around the cut edge of a later pair of jeans.",
+   "alt": "Overlock stitches around the cut edge of a later pair of jeans.",
+   "tag": "Later",
+   "anchor": "Turn up a cuff",
+   "tried": [
+    "overlock jeans seam"
+   ],
+   "seen": [],
+   "dry": 1
   }
  ],
  "complete": false

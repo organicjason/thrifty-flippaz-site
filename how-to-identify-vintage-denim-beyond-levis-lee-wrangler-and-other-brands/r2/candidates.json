@@ -1,0 +1,169 @@
+{
+ "slug": "how-to-identify-vintage-denim-beyond-levis-lee-wrangler-and-other-brands",
+ "guide": "src/content/guide-data/how-to-identify-vintage-denim-beyond-levis-lee-wrangler-and-other-brands.json",
+ "round": 2,
+ "points": [
+  {
+   "point": "Read every label inside \u2014 Older",
+   "section": "Read every label inside",
+   "description": "A dated older jeans label with care instructions written in words.",
+   "alt": "A dated older jeans label with care instructions written in words.",
+   "tag": "Older",
+   "anchor": "Read every label inside",
+   "query": "vintage jeans care label",
+   "candidates": []
+  },
+  {
+   "point": "Read every label inside \u2014 Later",
+   "section": "Read every label inside",
+   "description": "A later jeans care label with a row of laundry symbols.",
+   "alt": "A later jeans care label with a row of laundry symbols.",
+   "tag": "Later",
+   "anchor": "Read every label inside",
+   "query": "denim care symbols",
+   "candidates": [
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/61270229@N05/52052955370",
+     "image": "https://live.staticflickr.com/65535/52052955370_21e9e9c841_b.jpg",
+     "license": "Public domain",
+     "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "creator": "NavyMedicine",
+     "title": "NMRTC San Diego Sailors Paint Denim During SAAPM 2022",
+     "code": "1A"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/61270229@N05/52051418092",
+     "image": "https://live.staticflickr.com/65535/52051418092_ea401bbc67_b.jpg",
+     "license": "Public domain",
+     "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "creator": "NavyMedicine",
+     "title": "NMRTC San Diego Sailors Paint Denim During SAAPM 2022",
+     "code": "1B"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/61270229@N05/52052494228",
+     "image": "https://live.staticflickr.com/65535/52052494228_b150de8cba_b.jpg",
+     "license": "Public domain",
+     "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "creator": "NavyMedicine",
+     "title": "NMRTC San Diego Sailors Paint Denim During SAAPM 2022",
+     "code": "1C"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/61270229@N05/52052702704",
+     "image": "https://live.staticflickr.com/65535/52052702704_6248c5cccf_b.jpg",
+     "license": "Public domain",
+     "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "creator": "NavyMedicine",
+     "title": "NMRTC San Diego Sailors Paint Denim During SAAPM 2022",
+     "code": "1D"
+    }
+   ]
+  },
+  {
+   "point": "If it's a Lee, look at the back patch and pockets \u2014 Older",
+   "section": "If it's a Lee, look at the back patch and pockets",
+   "description": "An older Lee Riders back patch with the surface and lettering visible.",
+   "alt": "An older Lee Riders back patch with the surface and lettering visible.",
+   "tag": "Older",
+   "anchor": "If it's a Lee, look at the back patch and pockets",
+   "query": "vintage Lee Riders patch",
+   "candidates": []
+  },
+  {
+   "point": "If it's a Lee, look at the back patch and pockets \u2014 Later",
+   "section": "If it's a Lee, look at the back patch and pockets",
+   "description": "A later Lee back patch showing its material and lettering.",
+   "alt": "A later Lee back patch showing its material and lettering.",
+   "tag": "Later",
+   "anchor": "If it's a Lee, look at the back patch and pockets",
+   "query": "Lee jeans leather patch",
+   "candidates": []
+  },
+  {
+   "point": "If it's a Wrangler, find \"Blue Bell\" \u2014 Older",
+   "section": "If it's a Wrangler, find \"Blue Bell\"",
+   "description": "The Blue Bell name on the inside maker label of an older Wrangler pair.",
+   "alt": "The Blue Bell name on the inside maker label of an older Wrangler pair.",
+   "tag": "Older",
+   "anchor": "If it's a Wrangler, find \"Blue Bell\"",
+   "query": "Wrangler Blue Bell label",
+   "candidates": []
+  },
+  {
+   "point": "If it's a Wrangler, find \"Blue Bell\" \u2014 Later",
+   "section": "If it's a Wrangler, find \"Blue Bell\"",
+   "description": "A later Wrangler label with VF printed on the tag.",
+   "alt": "A later Wrangler label with VF printed on the tag.",
+   "tag": "Later",
+   "anchor": "If it's a Wrangler, find \"Blue Bell\"",
+   "query": "Wrangler VF label",
+   "candidates": []
+  },
+  {
+   "point": "Look at the zipper \u2014 Older",
+   "section": "Look at the zipper",
+   "description": "The metal teeth, slider stamp and surrounding fly stitching on a dated older pair.",
+   "alt": "The metal teeth, slider stamp and surrounding fly stitching on a dated older pair.",
+   "tag": "Older",
+   "anchor": "Look at the zipper",
+   "query": "Talon metal zipper jeans",
+   "candidates": []
+  },
+  {
+   "point": "Look at the zipper \u2014 Later",
+   "section": "Look at the zipper",
+   "description": "Coil teeth and fly stitching on a dated later pair.",
+   "alt": "Coil teeth and fly stitching on a dated later pair.",
+   "tag": "Later",
+   "anchor": "Look at the zipper",
+   "query": "nylon coil zipper jeans",
+   "candidates": []
+  },
+  {
+   "point": "Turn up a cuff \u2014 Older",
+   "section": "Turn up a cuff",
+   "description": "The woven edge inside the turned cuff of a dated older pair.",
+   "alt": "The woven edge inside the turned cuff of a dated older pair.",
+   "tag": "Older",
+   "anchor": "Turn up a cuff",
+   "query": "selvedge jeans cuff",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Tellason_jeans_cuff.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Tellason_jeans_cuff.jpg/1280px-Tellason_jeans_cuff.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "creator": "A Continuous Lean",
+     "title": "Tellason jeans cuff.jpg",
+     "code": "2A"
+    },
+    {
+     "source": "wikimedia",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=27105647",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/4/42/Tellason_jeans_cuff.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "A Continuous Lean",
+     "title": "Tellason jeans cuff",
+     "code": "2B"
+    }
+   ]
+  },
+  {
+   "point": "Turn up a cuff \u2014 Later",
+   "section": "Turn up a cuff",
+   "description": "Overlock stitches around the cut edge of a later pair of jeans.",
+   "alt": "Overlock stitches around the cut edge of a later pair of jeans.",
+   "tag": "Later",
+   "anchor": "Turn up a cuff",
+   "query": "overlock jeans seam",
+   "candidates": []
+  }
+ ]
+}

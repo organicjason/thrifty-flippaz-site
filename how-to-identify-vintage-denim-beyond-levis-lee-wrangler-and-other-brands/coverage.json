@@ -1,0 +1,51 @@
+{
+  "slug": "how-to-identify-vintage-denim-beyond-levis-lee-wrangler-and-other-brands",
+  "targets": 10,
+  "candidates": 6,
+  "selected": 1,
+  "blocked": [
+    {
+      "point": "Read every label inside \u2014 Older",
+      "reason": "no decodable licensed candidate"
+    },
+    {
+      "point": "If it's a Lee, look at the back patch and pockets \u2014 Older",
+      "reason": "no decodable licensed candidate"
+    },
+    {
+      "point": "If it's a Lee, look at the back patch and pockets \u2014 Later",
+      "reason": "no decodable licensed candidate"
+    },
+    {
+      "point": "If it's a Wrangler, find \"Blue Bell\" \u2014 Older",
+      "reason": "no decodable licensed candidate"
+    },
+    {
+      "point": "If it's a Wrangler, find \"Blue Bell\" \u2014 Later",
+      "reason": "no decodable licensed candidate"
+    },
+    {
+      "point": "Look at the zipper \u2014 Older",
+      "reason": "no decodable licensed candidate"
+    },
+    {
+      "point": "Look at the zipper \u2014 Later",
+      "reason": "no decodable licensed candidate"
+    },
+    {
+      "point": "Turn up a cuff \u2014 Older",
+      "reason": "top candidates were visually ambiguous"
+    },
+    {
+      "point": "Turn up a cuff \u2014 Later",
+      "reason": "no decodable licensed candidate"
+    }
+  ],
+  "proposed": [
+    {
+      "section": "Read every label inside",
+      "tag": "Later",
+      "source": "https://www.flickr.com/photos/61270229@N05/52052702704"
+    }
+  ]
+}
