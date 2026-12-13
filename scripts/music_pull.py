@@ -142,4 +142,4 @@ if __name__ == '__main__':
         d = Drive(Path(folder))
         d.inventory()
         dict(pull=pull, approve=approve, auto=auto)[mode](d, Path(folder))
-# First live pull started 2026-12-13 (merge of this line runs music.yml).
+# First live pull started 2026-12-13; retried after Jay freed Drive space (merge of this line runs music.yml).
