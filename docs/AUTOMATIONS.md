@@ -28,6 +28,7 @@ After building with the eBay audit, run `node --experimental-strip-types scripts
 
 | Workflow | Trigger | How it runs | Where | Pacing | State | Left to do |
 |---|---|---|---|---|---|---|
+| Drive inbox sorter: one drop folder, sorted by type (Jay 2026-12-13) | every 10 min | `automation/drive/inbox_sorter.gs` (Apps Script) | Jay's Google account | — | SCRIPT (needs Jay's one-time setup) | setup at script.google.com |
 | Agent guard: one rulebook for every coder (Jay 2026-12-13) | every PR (Site check) | `node scripts/agent_guard.mjs` (+ `--overlap`) | GitHub | — | LIVE | — |
 | Guide live certification | daily verifier | Resolve the scheduled build and merged PR, compare reviewed files with the live revision, and fetch the exact post-merge Search Console row. Two distinct guides and builds are required. | GitHub Actions | read-only | SCRIPT | Manual diagnostic guide builds stay outside the scheduled pilot count. |
 | Guide research readiness | guide workflow schedule and relevant production pushes | Select the next unclaimed guide, query its Search Console baseline and record search-provider configuration in the run artifact. Uses zero model calls and zero search credits. | GitHub Actions | read-only checkout credentials | SCRIPT | Inspect the receipt for missing setup or missing metrics before generation. |

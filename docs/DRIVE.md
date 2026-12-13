@@ -18,6 +18,16 @@ Inventory taken 2026-12-13 by Claude: 349 files (1.23 GB) in 37 folders. 33 of t
 | `TF Hunts` (My Drive top level, ID `1f5AJ2sYbKdPvVdhD4t15OICbdKVBX7yK`) | hunt reels (`scripts/hunt_reels/watch.py`, `hunt-watch.yml`) | a subfolder per shoot |
 | `TF Intake` (top level) | only open PR #108 (not merged) | nothing yet |
 
+## Jay's one drop folder: 01 Inbox (Jay 2026-12-13: "one folder of entry for me and a sub folder system that organizes it all by type")
+
+Jay drops everything (photos, videos, screenshots, voice memos, documents) into **Thrifty Flippaz/01 Inbox**. Nothing else.
+The **inbox sorter** (`automation/drive/inbox_sorter.gs`, Google Apps Script in organicjason's account, every 10 minutes)
+files each upload into `01 Inbox/Videos`, `Photos`, `Screenshots`, `Audio`, `Documents` or `Other`, and trashes exact copies.
+The video pipeline scans 01 Inbox with its subfolders, so sorted videos still reach it. No coder adds another drop folder.
+
+Setup (once, at a computer, signed in as organicjason): open https://script.google.com, New project, paste the file,
+save, choose `setup` in the function menu, Run, and approve access. To stop it: delete the project's trigger.
+
 ## Rules
 
 1. **No copies.** One file lives in one place. To show it somewhere else, use a Drive shortcut, never a copy.
