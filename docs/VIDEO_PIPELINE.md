@@ -1,3 +1,13 @@
+> **Editing is script-only (Jay 2026-12-13: "allowing AI to edit is asking for drift").** `scripts/video_rules.py`
+> answers every step the AI providers used to: shots come from the contact sheets (sharp, steady, well-lit seconds,
+> filming order), a `SALE_` clip with one verified sale becomes **What Sold**, everything else becomes **The Hunt**
+> (15 s, Story_Cut, no item names or prices), captions are Jay's own words via faster-whisper on the runner (JASON_
+> clips only), and the final check is measured, not looked at by a model. Same footage in, same cut out, $0.
+> Music: free tracks licensed for business use from Openverse (`scripts/music_pull.py`, workflow `music.yml`):
+> candidates land in `03_GOLDEN_SNAPSHOTS/music_candidates/`, Jay picks numbers, they go in
+> `config/music_approved.json`, and each video gets the next approved track for its style. CC BY credit lines are
+> saved next to the video as `<video>.credit.txt`. The AI path stays only behind repo variable `VIDEO_EDITOR=ai`.
+
 # Phone video pipeline
 
 Drop MOV or MP4 files into the private [intake](https://drive.google.com/drive/folders/1V3kQuIBwlO-_Rb2GN8ERyum8d7gHnHRg). The [workflow](https://github.com/organicjason/thrifty-flippaz-site/actions/workflows/video-pipeline.yml) checks at :08 and :38 past each UTC hour. A scheduled start can be delayed. Use Run workflow from the phone for an on-demand check. A green check alone does not establish a delivery.

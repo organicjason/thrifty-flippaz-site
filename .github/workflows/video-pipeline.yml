@@ -60,16 +60,28 @@ jobs:
           REVIEW: ${{ secrets.CHATGBTAPI != '' }}
           REQUEST: ${{ github.event_name == 'push' && 'check' || inputs.mode || 'process' }}
           ENABLED: ${{ vars.VIDEO_PAID_AUTHORIZED == 'true' }}
+          # Jay 2026-12-13: cuts are made by fixed rules (scripts/video_rules.py), no AI, no cost.
+          SCRIPTED: ${{ (vars.VIDEO_EDITOR || 'script') == 'script' }}
         run: |
           echo "Drive configured=$DRIVE DeepSeek configured=$WRITER OpenAI configured=$REVIEW Paid mode enabled=$ENABLED" | tee -a "$GITHUB_STEP_SUMMARY"
           mode=check
           if [ "$DRIVE" = true ] && [ "$REQUEST" != check ]; then mode=prepare; fi
           if [ "$mode" = prepare ] && [ "$REQUEST" = process ] && [ "$WRITER" = true ] && [ "$REVIEW" = true ] && [ "$ENABLED" = true ]; then mode=process; fi
+          if [ "$mode" = prepare ] && [ "$REQUEST" = process ] && [ "$SCRIPTED" = true ]; then mode=process; fi
+          echo "scripted=$SCRIPTED" >> "$GITHUB_OUTPUT"
           echo "mode=$mode" >> "$GITHUB_OUTPUT"
           echo "drive=$DRIVE" >> "$GITHUB_OUTPUT"
           echo "Effective mode=$mode" | tee -a "$GITHUB_STEP_SUMMARY"
       - if: steps.config.outputs.drive == 'true'
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone python3-pil python3-fonttools python3-brotli
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone python3-pil python3-fonttools python3-brotli python3-numpy
+      - name: Speech-to-text for JASON_ captions (faster-whisper, runs here, free)
+        if: steps.config.outputs.drive == 'true' && steps.config.outputs.scripted == 'true' && steps.config.outputs.mode == 'process'
+        run: /usr/bin/python3 -m pip install -q --break-system-packages faster-whisper
+      - uses: actions/cache@v4
+        if: steps.config.outputs.drive == 'true' && steps.config.outputs.scripted == 'true' && steps.config.outputs.mode == 'process'
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-base-en
       - name: Scan Drive and resume private receipts
         if: steps.config.outputs.drive == 'true'
         env:
@@ -78,9 +90,10 @@ jobs:
           G_ID: ${{ secrets.VIDEO_CLIENT_ID }}
           G_SECRET: ${{ secrets.VIDEO_CLIENT_SECRET }}
           G_TOKEN: ${{ secrets.VIDEO_REFRESH_TOKEN }}
-          VIDEO_PAID_AUTHORIZED: ${{ steps.config.outputs.mode == 'process' }}
-          DEEPSEEK_API_KEY: ${{ steps.config.outputs.mode == 'process' && secrets.DEEPSEEKAPI2 || '' }}
-          OPENAI_API_KEY: ${{ steps.config.outputs.mode == 'process' && secrets.CHATGBTAPI || '' }}
+          VIDEO_PAID_AUTHORIZED: ${{ steps.config.outputs.mode == 'process' && steps.config.outputs.scripted != 'true' }}
+          VIDEO_EDITOR: ${{ steps.config.outputs.scripted == 'true' && 'script' || 'ai' }}
+          DEEPSEEK_API_KEY: ${{ steps.config.outputs.mode == 'process' && steps.config.outputs.scripted != 'true' && secrets.DEEPSEEKAPI2 || '' }}
+          OPENAI_API_KEY: ${{ steps.config.outputs.mode == 'process' && steps.config.outputs.scripted != 'true' && secrets.CHATGBTAPI || '' }}
           DEEPSEEK_DAILY_BUDGET_USD: ${{ vars.DEEPSEEK_DAILY_BUDGET_USD || '1.50' }}
         run: |
           if [ -z "$VIDEO_DRIVE_JSON" ]; then

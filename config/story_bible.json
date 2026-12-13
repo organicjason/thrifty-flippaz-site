@@ -237,6 +237,30 @@
           "sold_and_remaining"
         ]
       ]
+    },
+    "The_Hunt": {
+      "seconds": [
+        12,
+        15
+      ],
+      "content_type": "the_hunt",
+      "plot_id": "coming_back",
+      "profiles": [
+        "Story_Cut"
+      ],
+      "beats": [
+        [
+          0,
+          3,
+          "hunt_opening"
+        ],
+        [
+          3,
+          15,
+          "hunt_moment"
+        ]
+      ],
+      "note": "Jay 2026-12-13: daily hunt footage cut by script. Visual only: no item names, prices or claims; Jay's own words as captions when filmed as JASON_."
     }
   },
   "effects_registry": {

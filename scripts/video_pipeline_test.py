@@ -134,7 +134,7 @@ class Video(unittest.TestCase):
         self.assertFalse(self.ai.calls)
 
     def test_routes(self):
-        self.assertEqual([len(BIBLE[k]) for k in ('series','plots','content_types')],[7,6,10])
+        self.assertEqual([len(BIBLE[k]) for k in ('series','plots','content_types')],[8,6,10])
         for route in BIBLE['series'].values():
             for name in route['profiles']:
                 timeline=slots(route,profile_for(name))
@@ -239,6 +239,58 @@ class Video(unittest.TestCase):
         rows=[dict(captured=t,sha256=str(t),routing=dict(series='Empty_Handed',item_slug=k))
               for t,k in [(1000,'a'),(1001,'b'),(1599,'a'),(2199,'a')]]
         self.assertEqual(sorted(len(x) for x in ingest.groups(rows)),[1,1,2])
+
+    def test_script_editor(self):
+        # Jay 2026-12-13: cuts are made by fixed rules, no AI. Same footage must give the same cut.
+        from video_rules import ScriptProviders
+        self.ai = ScriptProviders()
+        src = self.drive/ingest.RAW/'hunt.MOV'
+        render_video.ff('-f','lavfi','-i','testsrc2=s=288x512:r=30:d=18.3','-f','lavfi','-i',
+                        'anoisesrc=d=18.3:c=pink:r=48000:a=0.2:s=3','-c:v','libx264','-threads','2','-c:a','aac',str(src))
+        track = self.drive/ingest.GOLD/'Story_Cut__01_test_track.m4a'
+        render_video.ff('-f','lavfi','-i','anoisesrc=d=22:c=brown:r=48000:a=0.1:s=4','-c:a','aac',str(track))
+        self.assertEqual(self.scan('prepare'),{'prepared':1})
+        result = self.scan('process')
+        self.assertEqual(result.get('ready'),1,result)
+        record = json.loads(next((self.drive/ingest.WORK/'review').glob('*.json')).read_text())
+        self.assertEqual(record['graph']['series'],'The_Hunt')
+        self.assertEqual(record['graph']['audio_track']['music_bed'],'Story_Cut__01_test_track')
+        self.assertEqual(record['qa']['frames'],450)
+        graph = record['graph']
+        self.assertFalse(any(s['overlay_text'] for s in graph['scenes']))
+        again = ScriptProviders().compile(dict(slots=slots(BIBLE['series']['The_Hunt'],profile_for('Story_Cut')),
+            media=[dict(id=0,frames=549,routing=dict(roles=['hunt_opening','hunt_moment'],clear=[]),speech=[])]),
+            [next(self.drive.rglob('_contact_sheet.jpg'))])
+        self.assertEqual([c['start_frame'] for c in again['cuts']],[s['source_frame'] for s in graph['scenes']])
+        self.assertEqual(self.scan('process'),{'completed':1})
+
+    def test_music_pull(self):
+        # Openverse replies are simulated; licence and MIDI filters, candidates, approval and credit lines.
+        import music_pull
+        tone = self.root/'tone.mp3'
+        render_video.ff('-f','lavfi','-i','sine=f=220:d=45','-c:a','libmp3lame',str(tone))
+        def fake(url):
+            if url.startswith(music_pull.API):
+                return json.dumps({'results':[
+                    dict(id='a',title='Warm Soul/One',creator='Ann',license='by',license_version='4.0',filetype='mp3',
+                         duration=45000,url='https://x/a.mp3',foreign_landing_url='https://x/a',category='music'),
+                    dict(id='b',title='Share Alike',creator='Bo',license='by-sa',filetype='mp3',duration=45000,url='https://x/b.mp3'),
+                    dict(id='c',title='Midi Thing',creator='Cy',license='cc0',filetype='mid',duration=45000,url='https://x/c.mid'),
+                    dict(id='d',title='Free Beat',creator='Di',license='cc0',filetype='mp3',duration=45000,url='https://x/d.mp3')]}).encode()
+            return tone.read_bytes()
+        with patch.object(music_pull,'get',fake), patch.object(music_pull,'APPROVED',self.root/'approved.json'):
+            (self.root/'approved.json').write_text('{}')
+            with tempfile.TemporaryDirectory() as tmp:
+                d = ingest.Drive(Path(tmp),self.drive); d.inventory(); music_pull.auto(d,Path(tmp))
+            cands = json.loads((self.drive/music_pull.CANDIDATES/'candidates.json').read_text())
+            self.assertEqual(sorted({c['title'] for c in cands}),['Free Beat','Warm Soul/One'])
+            self.assertEqual(len(cands),4)
+            (self.root/'approved.json').write_text(json.dumps({'Story_Cut':['01','02']}))
+            with tempfile.TemporaryDirectory() as tmp:
+                d = ingest.Drive(Path(tmp),self.drive); d.inventory(); music_pull.auto(d,Path(tmp))
+        gold = sorted(p.name for p in (self.drive/ingest.GOLD).iterdir() if p.is_file())
+        self.assertEqual(gold,['Story_Cut__01_Warm SoulOne.m4a','Story_Cut__01_Warm SoulOne.txt','Story_Cut__02_Free Beat.m4a'])
+        self.assertIn('CC BY 4.0',(self.drive/ingest.GOLD/'Story_Cut__01_Warm SoulOne.txt').read_text())
 
 
 if __name__=='__main__':
