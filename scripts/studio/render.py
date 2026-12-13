@@ -341,6 +341,16 @@ def is_video(p):
     return p.lower().endswith(('.mp4', '.mov', '.m4v'))
 
 
+def hdr(path):
+    out = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries',
+                          'stream=color_transfer', '-of', 'csv=p=0', path], capture_output=True, text=True).stdout
+    return any(t in out for t in ('arib-std-b67', 'smpte2084'))
+
+
+TONEMAP = ('zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,'
+           'zscale=t=bt709:m=bt709:r=tv,format=yuv420p,')
+
+
 def shot_cmd(shot, media, tmp, idx):
     piece = shot['piece']
     dur = snap(shot['dur'])
@@ -355,7 +365,8 @@ def shot_cmd(shot, media, tmp, idx):
     args = ['ffmpeg', '-v', 'error', '-y']
     if src and is_video(src):
         args += ['-ss', str(float(shot.get('at', 0))), '-t', str(dur), '-i', src]
-        foot = f'[0:v]fps={FPS},scale={W}:{fh}:force_original_aspect_ratio=increase,crop={W}:{fh},setsar=1[f];'
+        tm = TONEMAP if hdr(src) else ''
+        foot = f'[0:v]{tm}fps={FPS},scale={W}:{fh}:force_original_aspect_ratio=increase,crop={W}:{fh},setsar=1,eq=contrast=1.04:saturation=1.08[f];'
     elif src:
         args += ['-loop', '1', '-t', str(dur), '-i', src]
         n = int(dur * FPS)
@@ -381,7 +392,7 @@ def shot_cmd(shot, media, tmp, idx):
         cur = f'v{i+1}'
     out = os.path.join(tmp, f'shot{idx:02d}.mp4')
     args += ['-filter_complex', g.rstrip(';'), '-map', f'[{cur}]', '-t', str(dur), '-r', str(FPS),
-             '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '18', '-pix_fmt', 'yuv420p', '-an', out]
+             '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-an', out]
     return args, out
 
 
@@ -389,9 +400,18 @@ def render(plan, media, out):
     shots = plan['shots']
     with tempfile.TemporaryDirectory() as tmp:
         files = []
+        global TONEMAP
         for i, s in enumerate(shots):
             cmd, f = shot_cmd(s, media, tmp, i)
-            subprocess.run(cmd, check=True)
+            try:
+                subprocess.run(cmd, check=True)
+            except subprocess.CalledProcessError:
+                if not TONEMAP:
+                    raise
+                print('tone map unavailable, rendering without it')
+                TONEMAP = ''
+                cmd, f = shot_cmd(s, media, tmp, i)
+                subprocess.run(cmd, check=True)
             files.append(f)
         lst = os.path.join(tmp, 'list.txt')
         open(lst, 'w').write(''.join(f"file '{f}'\n" for f in files))
