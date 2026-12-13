@@ -46,7 +46,8 @@ class Drive:
                 fields=('client_id','client_secret','refresh_token')
             need(all(isinstance(cred[k],str) and re.fullmatch(r'[\w./~-]+',cred[k])
                      for k in fields), 'invalid Drive OAuth configuration')
-            token = json.dumps(dict(refresh_token=cred['refresh_token'],token_type='Bearer',expiry='2000-01-01T00:00:00Z'))
+            # rclone ignores a refresh token unless an (expired) access token sits beside it.
+            token = json.dumps(dict(access_token='expired',refresh_token=cred['refresh_token'],token_type='Bearer',expiry='2000-01-01T00:00:00Z'))
             self.config.write_text('[tf]\ntype = drive\nscope = drive\nroot_folder_id = '+ROOT_ID+
                                   '\nclient_id = '+cred['client_id']+'\nclient_secret = '+cred['client_secret']+
                                   '\ntoken = '+token+'\n')

@@ -1,5 +1,5 @@
 name: Thrifty Flippaz video pipeline
-# Drive errors print a safe code or a blanked message ("Drive error code: ...") to diagnose a failed connection.
+# Drive token: rclone needs an expired access_token beside the refresh_token (fixed 2026-12-13).
 run-name: Video intake and private delivery
 on:
   push:
