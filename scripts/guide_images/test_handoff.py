@@ -17,6 +17,20 @@ class Scores:
 
 
 class Handoff(unittest.TestCase):
+    def test_applied_legacy_round_does_not_hold_new_brief(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder=Path(tmp)/"r1"
+            folder.mkdir()
+            (folder/"candidates.json").write_text("{}")
+            (folder/"picks.json").write_text("{}")
+            self.assertTrue(find.pending_review(tmp))
+            (folder/"applied.json").write_text('{"figures":1}')
+            self.assertFalse(find.pending_review(tmp))
+            second=Path(tmp)/"r2"
+            second.mkdir()
+            (second/"candidates.json").write_text("{}")
+            self.assertTrue(find.pending_review(tmp))
+
     def test_anchor_repair_avoids_guessing(self):
         points=[dict(point="Blue Bell",query="denim",anchor="Blue Bell"),
                 dict(point="tag",query="tag",anchor="tag")]
