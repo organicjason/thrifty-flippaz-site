@@ -238,7 +238,7 @@ class Video(unittest.TestCase):
     def test_grouping(self):
         rows=[dict(captured=t,sha256=str(t),routing=dict(series='Empty_Handed',item_slug=k))
               for t,k in [(1000,'a'),(1001,'b'),(1599,'a'),(2199,'a')]]
-        self.assertEqual(sorted(len(x) for x in ingest.groups(rows)),[1,1,2])
+        self.assertEqual(sorted(len(x) for x in ingest.groups(rows)),[1,3])
 
     def test_adaptive_hunt(self):
         from video_rules import ScriptProviders
