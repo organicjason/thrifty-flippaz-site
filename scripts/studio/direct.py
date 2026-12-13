@@ -1,4 +1,5 @@
-"""AI director + reviewer for the Thrifty Flippaz studio (Jay 2026-12-13).
+"""AI director + reviewer for the Thrifty Flippaz studio (Jay 2026-12-13; v2 same day after
+Jay rated v1 "pretty trash": captions, shot picks and look).
 
 The AI only writes and revises a plan made of pieces from render.PIECES. render.py makes
 every pixel. Rules: docs/VIDEO_BENCHMARKS.md.
@@ -6,7 +7,7 @@ every pixel. Rules: docs/VIDEO_BENCHMARKS.md.
     python3 scripts/studio/direct.py media_dir out_dir "notes from Jay"
 
 Writes out_dir/plan.json, out_dir/reel.mp4, out_dir/review.json.
-Needs OPENAI_API_KEY. STUDIO_MODEL overrides the model (default gpt-4o).
+Needs OPENAI_API_KEY. STUDIO_MODEL forces a model; otherwise the best available from PREFER.
 """
 import base64, json, os, re, subprocess, sys, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -14,25 +15,74 @@ import render
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 BENCH = open(os.path.join(ROOT, 'docs', 'VIDEO_BENCHMARKS.md')).read()
-MODEL = os.environ.get('STUDIO_MODEL', 'gpt-4o')
+BENCH_SHEETS = [os.path.join(ROOT, 'docs', 'video-benchmarks', f) for f in
+                ('major-score-frames-2s.jpg', 'patina-frames-1s.jpg')]
+PREFER = ['gpt-5.2', 'gpt-5.1', 'gpt-5', 'gpt-4.1', 'gpt-4o']
+API = 'https://api.openai.com/v1/'
+MODEL = None
+
+BANNED = ['great', 'amazing', 'awesome', 'perfect', 'condition', 'mint', 'flawless', 'steal', 'worth every',
+          'scored big', 'deal', "can't resist", 'must-have', 'gem', 'insane', 'crazy', 'epic', 'unbelievable',
+          'like new', 'brand new', 'excellent', 'pristine', 'see you next']
+
+VOICE = """House voice, real lines from the benchmarks (match this register: dry, specific, understated, never hype):
+- "This $29 coat / is a problem."            (hook: plain fact + deadpan turn)
+- "You leaving this / on the rack for $29?"   (hook: talks to the viewer)
+- "Somebody already broke it in for me."      (detail, self-aware)
+- "Vintage fox. / Finland Method."            (tag: what the label says, nothing more)
+- "My pricing strategy." ladder notes: "I know what I've got." / "I'm flexible." / "Firm on the quarter." / "Keep the quarter."
+- "My photo studio." -> "Goodwill parking lot."   "My sales office." -> "People's Coffee."  (gag: glamorous label, humble reality)
+- "Eight days later. / $375. Sold."           (payoff: time + number, full stop)
+- "This did absolutely nothing / to discourage my shopping habits." + tag "ANYWAY, BACK TO GOODWILL."  (ending: joke on himself)
+- "...to sell it to a buddy of mine." + "THAT'S SANTA CRUZ."  (ending: small, local, human)
+Bad (never write like this): "Great deal!", "Scored big.", "Worth every penny.", "Perfect condition.", "Can't resist a deal.",
+"See you next hunt.", any exclamation mark, any claim about condition, quality or authenticity you did not read on a tag."""
 
 
-def ai(messages, json_out=True):
-    body = dict(model=MODEL, temperature=0.4, messages=messages)
+def call(model, messages, json_out=True):
+    body = dict(model=model, messages=messages)
+    if not model.startswith(('gpt-5', 'o')):
+        body['temperature'] = 0.5
     if json_out:
         body['response_format'] = {'type': 'json_object'}
-    req = urllib.request.Request('https://api.openai.com/v1/chat/completions', json.dumps(body).encode(),
+    req = urllib.request.Request(API + 'chat/completions', json.dumps(body).encode(),
                                  {'Authorization': 'Bearer ' + os.environ['OPENAI_API_KEY'],
                                   'Content-Type': 'application/json'})
-    r = json.load(urllib.request.urlopen(req, timeout=180))
+    r = json.load(urllib.request.urlopen(req, timeout=300))
+    print('AI', model, 'usage:', r.get('usage', {}).get('total_tokens'))
     txt = r['choices'][0]['message']['content']
-    print('AI usage:', r.get('usage'))
     return json.loads(txt) if json_out else txt
 
 
-def img_part(path):
+def pick_model():
+    if os.environ.get('STUDIO_MODEL'):
+        return [os.environ['STUDIO_MODEL']]
+    try:
+        req = urllib.request.Request(API + 'models', headers={'Authorization': 'Bearer ' + os.environ['OPENAI_API_KEY']})
+        have = {m['id'] for m in json.load(urllib.request.urlopen(req, timeout=60))['data']}
+        got = [m for m in PREFER if m in have]
+        print('models available from preference list:', got)
+        return got or ['gpt-4o']
+    except Exception as e:
+        print('model list failed:', e)
+        return ['gpt-4o']
+
+
+def ai(messages, json_out=True):
+    global MODEL
+    for m in ([MODEL] if MODEL else pick_model()):
+        try:
+            out = call(m, messages, json_out)
+            MODEL = m
+            return out
+        except Exception as e:
+            print('model', m, 'failed:', e)
+    raise SystemExit('no model answered')
+
+
+def img_part(path, detail='high'):
     return dict(type='image_url', image_url=dict(url='data:image/jpeg;base64,' +
-                base64.b64encode(open(path, 'rb').read()).decode(), detail='high'))
+                base64.b64encode(open(path, 'rb').read()).decode(), detail=detail))
 
 
 def duration(p):
@@ -40,19 +90,47 @@ def duration(p):
                                 capture_output=True, text=True).stdout.strip() or 0)
 
 
+def sharpness(p, work):
+    """Sharpness every half second (variance of a Laplacian on a small gray frame). Higher = sharper, steadier."""
+    import numpy as np
+    from PIL import Image
+    d = os.path.join(work, os.path.basename(p) + '.sec')
+    os.makedirs(d, exist_ok=True)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', p, '-vf', 'fps=2,scale=240:-1,format=gray',
+                    os.path.join(d, '%04d.png')], check=True)
+    vals = []
+    for f in sorted(os.listdir(d)):
+        a = np.asarray(Image.open(os.path.join(d, f)), dtype=np.float32)
+        lap = a[1:-1, 1:-1] * 4 - a[:-2, 1:-1] - a[2:, 1:-1] - a[1:-1, :-2] - a[1:-1, 2:]
+        vals.append(float(lap.var()))
+    return vals  # index i = second i/2
+
+
 def survey(media, work):
-    """Contact sheet per clip (1 frame/s, stamped), stills list, transcripts."""
     os.makedirs(work, exist_ok=True)
-    sources, sheets, words = [], [], []
+    sources, sheets, words, sharp = [], [], [], {}
     for name in sorted(os.listdir(media)):
         p = os.path.join(media, name)
         if render.is_video(p):
             d = duration(p)
-            sources.append(dict(src=name, kind='video', seconds=round(d, 2)))
-            step = max(1.0, d / 48)
+            v = sharpness(p, work)
+            sharp[name] = v
+            med = sorted(v)[len(v) // 2] if v else 0
+            moments, seen = [], []
+            for i in sorted(range(len(v)), key=lambda i: -v[i]):
+                t = i / 2
+                if all(abs(t - s) >= 2.5 for s in seen):
+                    seen.append(t)
+                    moments.append(round(t, 1))
+                if len(moments) >= 12:
+                    break
+            blurry = [round(i / 2, 1) for i in range(len(v)) if v[i] < 0.45 * med]
+            sources.append(dict(src=name, kind='video', seconds=round(d, 2), sharpest_moments=sorted(moments),
+                                blurry_seconds=blurry[:60]))
+            step = max(0.5, d / 48)
             sheet = os.path.join(work, name + '.sheet.jpg')
             subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', p, '-vf',
-                            f"fps=1/{step},scale=200:-1,drawtext=text='{name} %{{pts\\:hms}}':x=4:y=4:fontsize=13:fontcolor=yellow:box=1:boxcolor=black,tile=8x6",
+                            f"fps=1/{step},scale=240:-1,drawtext=text='{name} %{{pts\\:hms}}':x=4:y=4:fontsize=14:fontcolor=yellow:box=1:boxcolor=black,tile=8x6",
                             '-frames:v', '1', sheet], check=True)
             sheets.append(sheet)
             tp = os.path.splitext(p)[0] + '.transcript.json'
@@ -60,26 +138,41 @@ def survey(media, work):
                 for s in json.load(open(tp)):
                     words.append(f"{name} {s['start']:.1f}-{s['end']:.1f}s: {s['text']}")
         elif name.lower().endswith(('.jpg', '.jpeg', '.png')):
-            sources.append(dict(src=name, kind='still'))
+            from PIL import Image
+            w, h = Image.open(p).size
+            screenshot = name.lower().endswith('.png') and h > w * 1.9
+            sources.append(dict(src=name, kind='screenshot' if screenshot else 'still'))
             sheets.append(p)
-    return sources, sheets, words
+    return sources, sheets, words, sharp
 
 
-SYSTEM = """You are the director of the Thrifty Flippaz video studio. You turn one day's raw footage into
-one finished vertical Reel that matches the house benchmarks below in look and quality, with its own story.
-You never draw anything: you write a plan of shots, each using ONE piece from the piece library, and a
-script renders it. Rules:
-- Pick ONE treatment that fits the material (hunt, product doc, sale reveal, comedy, BTS, ...).
-- Every fact on screen (prices, brands, dates, places, counts) must come from Jay's notes, the transcript
-  or something clearly readable in the footage. Never invent a price, brand, sale or date.
-- Each shot's dur is a multiple of 1.25 s. Total 15-30 s. Hook in the first 2.5 s, a payoff, a punchline ending.
-- 'at' is the start second inside a video source; pick moments where the subject is clear (use the stamped sheets).
-  Stills take no 'at'. Use each moment once; prefer variety.
-- Headline lines are short (2-5 words each), dry, self-aware; line 1 white, line 2 gold. End lines with a period.
-- Kickers are 'PLACE / DATE' or 'SOURCE / PRICE'.
-- Only use ladder/stat/chat when real numbers or a real conversation exist.
-- Don't show a screenshot that has buyer names, usernames or order numbers.
-Return JSON: {"treatment": "...", "why": "...", "shots": [ {"piece": "...", "src": "...", "at": 0, "dur": 2.5, ...piece fields} ]}
+SYSTEM = """You are the director of the Thrifty Flippaz video studio. You turn one day's raw footage into ONE
+finished vertical Reel that looks and feels like the two house benchmarks (Patina, Major Score), with its own story.
+You never draw anything: you write a plan of shots, each using ONE piece from the piece library; a script renders it.
+
+How to work:
+1. First describe every source in "sources_seen": what each video shows over time (use the stamped contact
+   sheets), what each still/screenshot shows. Be literal.
+2. Pick ONE treatment that fits what is actually there (hunt, product doc, sale reveal, comedy, BTS...).
+3. Write the plan.
+
+Hard rules:
+- Every fact on screen (prices, brands, dates, places, counts) must come from Jay's notes or the transcript,
+  or be clearly readable on a tag in the footage (then name the tag in "sources_seen"). Never invent.
+- Never describe condition, quality, value or authenticity. No hype words. No exclamation marks.
+- Video first: at least 70% of the reel's seconds must be from video sources. Spread shots across the whole clip;
+  pick 'at' from sharpest_moments and avoid blurry_seconds. Each moment used once.
+- Sources of kind "screenshot" (phone screen captures) may not be used as src. Read them for context only.
+- title_card must use a video src (its top strip shows footage).
+- Each shot's dur is a multiple of 1.25 s (1.25 / 2.5 / 3.75). Total 15-30 s. 6-12 shots.
+  Hook in the first 2.5 s, one payoff, a punchline ending (sticker or signoff).
+- Headline lines 2-6 words, end with a period. Line 1 white, line 2 gold. Kickers: 'PLACE / DATE' or 'SOURCE / PRICE'.
+- Only use ladder / stat / chat when real numbers or a real conversation exist.
+
+""" + VOICE + """
+
+Return JSON: {"sources_seen": {...}, "treatment": "...", "why": "...", "shots": [ {"piece": "...", "src": "...",
+"at": 0, "dur": 2.5, ...piece fields} ]}
 
 PIECE LIBRARY (piece: what it is. fields):
 """ + '\n'.join(f'- {k}: {v}' for k, v in render.PIECES.items()) + "\n\nHOUSE BENCHMARKS:\n" + BENCH
@@ -89,42 +182,66 @@ def numbers(text):
     return set(re.findall(r'\d+(?:\.\d+)?', text.replace(',', '')))
 
 
+SKIP = ('piece', 'src', 'at', 'dur', 'frac', 'gold', 'struck', 'me', 'pos')
+
+
 def strings(shot):
     out = []
     for k, v in shot.items():
-        if k in ('piece', 'src', 'at', 'dur', 'frac', 'gold', 'struck', 'me', 'pos'):
+        if k in SKIP:
             continue
         if isinstance(v, str):
             out.append(v)
         elif isinstance(v, list):
             for x in v:
-                out += [x] if isinstance(x, str) else [str(y) for kk, y in x.items() if kk not in ('frac', 'gold', 'struck', 'me')]
+                out += [x] if isinstance(x, str) else [str(y) for kk, y in x.items() if kk not in SKIP]
     return out
 
 
-def validate(plan, sources, facts):
-    """Fix what can be fixed (grid, clamps); return a list of problems the director must fix."""
+def validate(plan, sources, facts, sharp):
     probs, known = [], {s['src']: s for s in sources}
     allowed = numbers(facts)
-    total = 0
-    for i, s in enumerate(plan.get('shots', [])):
+    nums = [float(n) for n in allowed if len(n) < 6]
+    # simple sums/products of stated numbers are fine (two at $7 -> $14)
+    allowed |= {'%g' % (a + b) for a in nums for b in nums} | {'%g' % (a * b) for a in nums for b in nums if min(a, b) <= 10}
+    total = video = 0
+    shots = plan.get('shots', [])
+    if not 5 <= len(shots) <= 14:
+        probs.append(f'{len(shots)} shots; use 6-12')
+    for i, s in enumerate(shots):
         if s.get('piece') not in render.PIECES:
             probs.append(f"shot {i}: unknown piece {s.get('piece')}"); continue
-        if s.get('src') and s['src'] not in known:
-            probs.append(f"shot {i}: unknown src {s['src']}"); continue
-        s['dur'] = render.snap(s.get('dur', 2.5))
         src = known.get(s.get('src'))
+        if s.get('src') and not src:
+            probs.append(f"shot {i}: unknown src {s['src']}"); continue
+        if src and src['kind'] == 'screenshot':
+            probs.append(f"shot {i}: {s['src']} is a screenshot; use video instead")
+        if s['piece'] == 'title_card' and not (src and src['kind'] == 'video'):
+            probs.append(f'shot {i}: title_card needs a video src')
+        s['dur'] = render.snap(s.get('dur', 2.5))
         if src and src['kind'] == 'video':
             s['at'] = max(0.0, min(float(s.get('at', 0)), max(src['seconds'] - s['dur'], 0)))
-            if src['seconds'] < s['dur']:
-                probs.append(f"shot {i}: {s['src']} is only {src['seconds']} s, shorter than dur {s['dur']}")
+            v = sharp.get(s['src']) or []
+            if v:
+                med = sorted(v)[len(v) // 2]
+                win = v[int(s['at'] * 2):int((s['at'] + s['dur']) * 2)] or [med]
+                if sum(win) / len(win) < 0.5 * med:
+                    probs.append(f"shot {i}: {s['src']} at {s['at']}s is blurry; pick a sharpest_moment")
+            video += s['dur']
         total += s['dur']
         for t in strings(s):
+            if '!' in t:
+                probs.append(f"shot {i}: no exclamation marks ('{t}')")
+            hit = [b for b in BANNED if re.search(r'\b' + re.escape(b) + r'\b', t.lower())]
+            if hit:
+                probs.append(f"shot {i}: '{t}' uses banned hype/condition words {hit}; rewrite in the house voice")
             bad = [n for n in numbers(t) if n not in allowed]
             if bad:
                 probs.append(f"shot {i}: number(s) {bad} in '{t}' are not in Jay's notes or the transcript; remove them")
     if not 15 <= total <= 30:
         probs.append(f'total length {total}s; must be 15-30 s')
+    elif video < 0.7 * total:
+        probs.append(f'only {video}s of {total}s is video; at least 70% must be video')
     return probs
 
 
@@ -133,61 +250,73 @@ def shot_ends(video, plan, work):
     for i, s in enumerate(plan['shots']):
         t += s['dur']
         p = os.path.join(work, f'end{i:02d}.jpg')
-        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(t - 0.1), '-i', video, '-frames:v', '1',
-                        '-vf', 'scale=270:-1', p], check=True)
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(max(t - 0.1, 0)), '-i', video, '-frames:v', '1',
+                        '-vf', 'scale=300:-1', p], check=True)
         paths.append(p)
     sheet = os.path.join(work, 'review_sheet.jpg')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-pattern_type', 'glob', '-i', os.path.join(work, 'end*.jpg'),
-                    '-vf', 'tile=6x3', '-frames:v', '1', sheet], check=True)
+                    '-vf', 'tile=6x2', '-frames:v', '1', sheet], check=True)
     for p in paths:
         os.remove(p)
     return sheet
 
 
+def plan_until_valid(msgs, sources, facts, sharp, tries=4):
+    for attempt in range(tries):
+        plan = ai(msgs)
+        probs = validate(plan, sources, facts, sharp)
+        print('plan attempt', attempt, 'problems:', probs)
+        msgs.append(dict(role='assistant', content=json.dumps(plan)))
+        if not probs:
+            return plan
+        msgs.append(dict(role='user', content='Fix these problems and return the whole plan again: ' + '; '.join(probs)))
+    return None
+
+
+REVIEW = """You review a Thrifty Flippaz Reel against the house benchmarks. Images: (1) the last frame of each shot of
+the new render, in order; (2) Major Score frames; (3) Patina frames. The render must look and read like the benchmarks.
+Check hard: hook in the first 2.5 s; the subject clearly visible and sharp in every shot; footage not washed out or
+gray; text placement and hierarchy like the benchmarks; captions dry, specific, in the house voice (no hype, no
+condition claims); a real payoff; a punchline ending; no repeated or filler shots. Score 0-10 where 9 = could post
+next to the benchmarks. Return JSON {"score": n, "revisions": ["specific change to the plan (shot index, field, new value)", ...]}.
+""" + VOICE
+
+
 def main(media, out, notes):
     work = os.path.join(out, 'work')
-    sources, sheets, words = survey(media, work)
+    sources, sheets, words, sharp = survey(media, work)
     facts = notes + '\n' + '\n'.join(words)
     user = [dict(type='text', text=f"Jay's notes: {notes or '(none)'}\nSources: {json.dumps(sources)}\n"
-                 f"Transcript:\n" + ('\n'.join(words) or '(no speech)') +
-                 "\nThe images are the sources: stamped contact sheets for videos (1 frame per step), then stills.")]
-    sheets.sort(key=lambda p: not p.endswith('.sheet.jpg'))  # video sheets first
+                 "Transcript:\n" + ('\n'.join(words) or '(no speech)') +
+                 "\nImages: stamped contact sheets for each video, then stills/screenshots.")]
+    sheets.sort(key=lambda p: not p.endswith('.sheet.jpg'))
     user += [img_part(p) for p in sheets[:10]]
     msgs = [dict(role='system', content=SYSTEM), dict(role='user', content=user)]
-    plan = None
-    for attempt in range(3):
-        plan = ai(msgs)
-        probs = validate(plan, sources, facts)
-        print('plan attempt', attempt, 'problems:', probs)
-        if not probs:
-            break
-        msgs += [dict(role='assistant', content=json.dumps(plan)),
-                 dict(role='user', content='Fix these problems and return the whole plan again: ' + '; '.join(probs))]
-    if validate(plan, sources, facts):
-        raise SystemExit('director could not produce a valid plan: ' + '; '.join(validate(plan, sources, facts)))
+    plan = plan_until_valid(msgs, sources, facts, sharp)
+    if not plan:
+        raise SystemExit('director could not produce a valid plan')
     reel = os.path.join(out, 'reel.mp4')
     render.render(plan, media, reel)
-    # one review round against the benchmarks
-    sheet = shot_ends(reel, plan, work)
-    review = ai([dict(role='system', content='You review Thrifty Flippaz Reels against the house benchmarks. '
-                      'Image: the last frame of each shot of the render, in order. Check: hook in the first 2.5 s, '
-                      'readable text, story clear without sound, a payoff, a punchline ending, subject visible in '
-                      'each shot, no repeated shots, captions dry and short. Return JSON {"score": 0-10, '
-                      '"revisions": ["specific change to the plan", ...]} (empty list if it is good).\n\n' + BENCH),
-                 dict(role='user', content=[dict(type='text', text='Plan: ' + json.dumps(plan)), img_part(sheet)])])
-    print('review:', review)
-    if review.get('revisions') and review.get('score', 10) < 8:
-        msgs += [dict(role='assistant', content=json.dumps(plan)),
-                 dict(role='user', content='Reviewer requests: ' + '; '.join(review['revisions']) +
-                      '. Return the whole revised plan, same rules.')]
-        revised = ai(msgs)
-        if not validate(revised, sources, facts):
-            plan = revised
-            render.render(plan, media, reel)
-            review['revised'] = True
+    reviews = []
+    for rnd in range(2):
+        sheet = shot_ends(reel, plan, work)
+        review = ai([dict(role='system', content=REVIEW),
+                     dict(role='user', content=[dict(type='text', text='Plan: ' + json.dumps(plan['shots'])),
+                                                img_part(sheet)] + [img_part(b, 'low') for b in BENCH_SHEETS])])
+        print('review round', rnd, review)
+        reviews.append(review)
+        if review.get('score', 0) >= 9 or not review.get('revisions'):
+            break
+        msgs.append(dict(role='user', content='Reviewer (score %s/10) requests: ' % review.get('score') +
+                         '; '.join(map(str, review['revisions'])) + '. Return the whole revised plan, same rules.'))
+        revised = plan_until_valid(msgs, sources, facts, sharp, tries=3)
+        if not revised:
+            break
+        plan = revised
+        render.render(plan, media, reel)
     json.dump(plan, open(os.path.join(out, 'plan.json'), 'w'), indent=1)
-    json.dump(review, open(os.path.join(out, 'review.json'), 'w'), indent=1)
-    print('done', reel)
+    json.dump(dict(model=MODEL, reviews=reviews), open(os.path.join(out, 'review.json'), 'w'), indent=1)
+    print('done', reel, 'model', MODEL)
 
 
 if __name__ == '__main__':
