@@ -2,7 +2,7 @@
 
 **Read this first, every session.** It's where Jay is today and what comes first because of it. Where it disagrees with an older file, this one wins. Update it the same day anything changes: edit the sections, and add one line to the log at the bottom.
 
-Last updated: **December 10, 2026** (nightly run; situation unchanged since Jay's Dec 8 words).
+Last updated: **December 13, 2026** (nightly run; situation unchanged since Jay's Dec 8 words).
 
 ## Situation
 - **Night job ended.** About $1,000 of final pay is coming in. Cash on hand is a little over $200.
@@ -52,6 +52,7 @@ Last updated: **December 10, 2026** (nightly run; situation unchanged since Jay'
 - Craigslist, Posting fees: https://www.craigslist.org/about/help/posting_fees
 
 ## Log (newest first; one line per change)
+- 2026-12-13: Nightly: Find of the week + Gallery wall rotated (missed Friday Dec 11): signed 2003 ceramic face mask ($90) and Hartmann tweed suitcase ($75). No BOLO list: tonight's candidates (Dansk Kobenstyle, Le Creuset) had no openable dated US sale (LiveAuctioneers hides prices; MaxSold hits were Canadian).
 - 2026-12-10: Nightly: Thursday calendar refresh (12 sales Dec 10–24; new San Jose Blue Moon estate sale Dec 12–13; removed Seabright Craigslist listing taken down); site health no longer misreads data: images in srcset (#17); pogs + sports medals guides moved to data; 8 guide ID photos live, 4 more sheets reviewed.
 - 2026-12-09: Nightly: sales hub dedupe fixed (same listing link, same street number, or same organizer + area + dates now merge) and 2 new Santa Cruz County leads added (Aptos, Scotts Valley); 8 core zones still empty. 13 guide ID photos live.
 - 2026-12-08: Design drift fixed: pre-redesign global.css folded into tf.css (palette-mapped) and deleted; every inner page (Sell, Guides, guides, Past Finds, Shipping, 404…) opens with the kit PageHero like the home page; buttons no longer fall back to Arial; Site check now fails off-palette colors or extra stylesheets.
