@@ -13,7 +13,7 @@ import tempfile
 
 from compile_scene_graph import BROLL, LIMIT, classify, compile_graph, select_profile, profile_for
 from render_video import deliver
-from video_api import BIBLE, Hold, Providers, file_hash, fingerprint, need
+from video_api import BIBLE, Hold, file_hash, fingerprint, need
 
 RAW, VAULT, GOLD, READY = '01_RAW_INTAKE','02_INDEXED_VAULT','03_GOLDEN_SNAPSHOTS','04_READY_TO_POST'
 WORK = VAULT+'/_pipeline'
@@ -352,7 +352,13 @@ def sweep(d, mode, ai, now):
             style = profile_for(select_profile(route,batch[0].get('sale_slug')))
             bed = music_bed(d,style,batch)
             sheets = [d.fetch(x['sheet'],d.temp/(x['sha256']+'.jpg')) for x in batch]
-            graph = compile_graph(batch,sheets,ai)
+            try:
+                graph = compile_graph(batch,sheets,ai)
+            except Hold as exc:
+                # Incomplete hunts stay indexed for a compatible upload on the next scan.
+                if str(exc) in ('hunt needs footage','hunt needs clean opening'):
+                    return 'waiting: '+str(exc)
+                raise
             graph['audio_track']['music_bed'] = bed
             key = fingerprint([graph,d.known[GOLD+'/'+bed+'.m4a']['Hashes']['md5'] if bed!='none' else 'none'])
             d.put_json('graphs/'+key+'.json',graph)
@@ -374,16 +380,10 @@ if __name__=='__main__':
     os.umask(0o077)
     mode = sys.argv[1]
     need(mode in ('check','prepare','process'),'bad mode')
-    scripted = os.getenv('VIDEO_EDITOR','script')=='script'
-    if mode=='process' and not scripted:
-        need(os.getenv('VIDEO_PAID_AUTHORIZED')=='true','paid mode disabled')
+    from video_rules import ScriptProviders
     with tempfile.TemporaryDirectory() as folder:
         drive = Drive(Path(folder))
-        if scripted:
-            from video_rules import ScriptProviders
-            ai = ScriptProviders(drive)
-        else:
-            ai = Providers(drive)
+        ai = ScriptProviders(drive)
         report = sweep(drive,mode,ai,time.time())
         print(json.dumps(report))
         if os.getenv('GITHUB_STEP_SUMMARY'):

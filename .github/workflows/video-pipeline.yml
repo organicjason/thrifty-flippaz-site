@@ -40,7 +40,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone python3-pil python3-fonttools python3-brotli
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone python3-pil python3-fonttools python3-brotli python3-numpy
       - name: Offline pipeline tests with isolated local media
         run: /usr/bin/python3 scripts/video_pipeline_test.py
   intake:
@@ -48,28 +48,22 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
     permissions:
-      contents: write
+      contents: read
     steps:
       - uses: actions/checkout@v4
         with:
           ref: production/cloudflare
+          persist-credentials: false
       - name: Check configuration without exposing inputs
         id: config
         env:
           DRIVE: ${{ secrets.VIDEO_DRIVE_JSON != '' || secrets.VIDEO_REFRESH_TOKEN != '' }}
-          WRITER: ${{ secrets.DEEPSEEKAPI2 != '' }}
-          REVIEW: ${{ secrets.CHATGBTAPI != '' }}
           REQUEST: ${{ github.event_name == 'push' && 'process' || inputs.mode || 'process' }}
-          ENABLED: ${{ vars.VIDEO_PAID_AUTHORIZED == 'true' }}
-          # Jay 2026-12-13: cuts are made by fixed rules (scripts/video_rules.py), no AI, no cost.
-          SCRIPTED: ${{ (vars.VIDEO_EDITOR || 'script') == 'script' }}
         run: |
-          echo "Drive configured=$DRIVE DeepSeek configured=$WRITER OpenAI configured=$REVIEW Paid mode enabled=$ENABLED" | tee -a "$GITHUB_STEP_SUMMARY"
+          echo "Drive configured=$DRIVE; script-only editor" | tee -a "$GITHUB_STEP_SUMMARY"
           mode=check
-          if [ "$DRIVE" = true ] && [ "$REQUEST" != check ]; then mode=prepare; fi
-          if [ "$mode" = prepare ] && [ "$REQUEST" = process ] && [ "$WRITER" = true ] && [ "$REVIEW" = true ] && [ "$ENABLED" = true ]; then mode=process; fi
-          if [ "$mode" = prepare ] && [ "$REQUEST" = process ] && [ "$SCRIPTED" = true ]; then mode=process; fi
-          echo "scripted=$SCRIPTED" >> "$GITHUB_OUTPUT"
+          if [ "$DRIVE" = true ]; then mode="$REQUEST"; fi
+          echo "scripted=true" >> "$GITHUB_OUTPUT"
           echo "mode=$mode" >> "$GITHUB_OUTPUT"
           echo "drive=$DRIVE" >> "$GITHUB_OUTPUT"
           echo "Effective mode=$mode" | tee -a "$GITHUB_STEP_SUMMARY"
@@ -91,11 +85,7 @@ jobs:
           G_ID: ${{ secrets.VIDEO_CLIENT_ID }}
           G_SECRET: ${{ secrets.VIDEO_CLIENT_SECRET }}
           G_TOKEN: ${{ secrets.VIDEO_REFRESH_TOKEN }}
-          VIDEO_PAID_AUTHORIZED: ${{ steps.config.outputs.mode == 'process' && steps.config.outputs.scripted != 'true' }}
-          VIDEO_EDITOR: ${{ steps.config.outputs.scripted == 'true' && 'script' || 'ai' }}
-          DEEPSEEK_API_KEY: ${{ steps.config.outputs.mode == 'process' && steps.config.outputs.scripted != 'true' && secrets.DEEPSEEKAPI2 || '' }}
-          OPENAI_API_KEY: ${{ steps.config.outputs.mode == 'process' && steps.config.outputs.scripted != 'true' && secrets.CHATGBTAPI || '' }}
-          DEEPSEEK_DAILY_BUDGET_USD: ${{ vars.DEEPSEEK_DAILY_BUDGET_USD || '1.50' }}
+          VIDEO_EDITOR: script
         run: |
           if [ -z "$VIDEO_DRIVE_JSON" ]; then
             VIDEO_DRIVE_JSON=$(/usr/bin/python3 -c 'import json,os; c=lambda k: os.environ[k].strip().strip(chr(34)).strip(); print(json.dumps(dict(client_id=c("G_ID"),client_secret=c("G_SECRET"),refresh_token=c("G_TOKEN"))))')

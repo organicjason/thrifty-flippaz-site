@@ -1,14 +1,19 @@
 > **Editing is script-only (Jay 2026-12-13: "allowing AI to edit is asking for drift").** `scripts/video_rules.py`
 > answers every step the AI providers used to: shots come from the contact sheets (sharp, steady, well-lit seconds,
 > filming order), a `SALE_` clip with one verified sale becomes **What Sold**, everything else becomes **The Hunt**
-> (15 s, Story_Cut, no item names or prices), captions are Jay's own words via faster-whisper on the runner (JASON_
+> (adaptive, up to 15 s, Story_Cut, no item names or prices), captions are Jay's own words via faster-whisper on the runner (JASON_
 > clips only), and the final check is measured, not looked at by a model. Same footage in, same cut out, $0.
-> Music: free tracks licensed for business use from Openverse (`scripts/music_pull.py`, workflow `music.yml`):
-> candidates land in `03_GOLDEN_SNAPSHOTS/music_candidates/`, Jay picks numbers, they go in
-> `config/music_approved.json`, and each video gets the next approved track for its style. CC BY credit lines are
-> saved next to the video as `<video>.credit.txt`. The AI path stays only behind repo variable `VIDEO_EDITOR=ai`.
+> Without an approved track, export silently except for explicitly marked owner speech.
+> Both the Actions job and command line use ScriptProviders. No AI editor credentials are loaded.
 
 # Phone video pipeline
+
+## Adaptive Hunt assembly
+
+Within a capture group, fit each usable source once in time order. Keep a clean opening of at least 45 frames. Allow short inserts from 18 frames and reserve two end frames for camera timing. Prefer a 4.5 second shot ceiling, relaxing it when there is too little footage. Target 15 seconds, shortening down to 8 seconds. A single long clip can still use the existing highlight sequence. The allocator scores subsecond starts against the cached contact sheet, favors complete supported speech and sharp endings, and never loops a source range.
+
+A waiting batch lacks a clean opening or enough footage. It stays indexed and is reconsidered with new compatible clips. Unrelated sessions remain separate. Errors in files, sale evidence, rendering or upload still fail the job. Inspect the private encoded samples under `_pipeline/previews` alongside the review JSON and delivery hashes. Brightness and contrast checks do not certify privacy. Review the final cut before posting.
+
 
 Drop MOV or MP4 files into the private [intake](https://drive.google.com/drive/folders/1V3kQuIBwlO-_Rb2GN8ERyum8d7gHnHRg). The [workflow](https://github.com/organicjason/thrifty-flippaz-site/actions/workflows/video-pipeline.yml) checks at :08 and :38 past each UTC hour. A scheduled start can be delayed. Use Run workflow from the phone for an on-demand check. A green check alone does not establish a delivery.
 
@@ -38,14 +43,14 @@ account's Drive. Prefer a dedicated account with access only to the production
 folders. The helper checks all four folders, saves the secret directly to
 Actions and requests check mode. It will not overwrite an existing secret.
 Confirm four readable folders in the GitHub intake job. Scheduled runs can now
-prepare media. Leave paid mode off until separately approved.
+process media by script.
 
 ### Alternative with an owner-managed OAuth client
 
 1. Give the runner a Google OAuth client with a refresh token for the Drive account that can write to the four folders. The ChatGPT Drive connection is separate. For a browser-only grant, use an owner-controlled web OAuth client with the [OAuth Playground](https://developers.google.com/oauthplayground/) redirect URI, use that client's credentials in Playground, request offline Drive access and exchange the authorization code there. Full Drive scope is broad. Prefer an account limited to this production folder. Never paste credentials into chat, logs or this repository.
 2. In [Actions secrets](https://github.com/organicjason/thrifty-flippaz-site/settings/secrets/actions), save VIDEO_DRIVE_JSON as one JSON object containing three string fields, client_id, client_secret and refresh_token. The runner writes a temporary private rclone config scoped to the existing folder. Run check. Expect four readable folders. This checks read access only.
-3. In [reference assets](https://drive.google.com/drive/folders/1ZWS--YlOTEGulhqIOKtaJ1oZt1S7Gd-d), supply only audio cleared for this use. Story_Cut reads vintage_soul_instrumental.m4a and Proof_Cut reads percussive_crate_dig_beat.m4a. Supply enough duration for the full edit. Missing audio holds the render.
-4. Use prepare to create sidecars without spending or moving originals. Paid process mode requires separate owner authorization through the VIDEO_PAID_AUTHORIZED [Actions variable](https://github.com/organicjason/thrifty-flippaz-site/settings/variables/actions) set to true, plus DEEPSEEKAPI2 and CHATGBTAPI secrets. Enabling it authorizes scheduled processing too. Leave it absent for preparation only. Without Drive the run only reports configuration flags.
+3. Only use audio cleared for this use. If no approved track exists, the script can export without one.
+4. Use prepare for sidecars only. Process runs the script-only edit and private delivery.
 
 ## Editing defaults
 
@@ -67,10 +72,10 @@ For an approved change, edit only the relevant JSON settings, increment version,
 
 ## Processing and recovery
 
-FFmpeg reads each new source once on the runner for extraction. The [vault](https://drive.google.com/drive/folders/1tSooZ0ax6pw33TV9HsruMVfEbM7N9XZk) caches a 1 fps contact sheet up to 300 KB and mono AAC parts up to 250 KB each. Whisper receives only owner audio parts. DeepSeek selects JSON routes and frame ranges from sheets and timestamped evidence. An index and move intent preserve the destination across interrupted moves. Only referenced originals are fetched for assembly. No model receives a full video.
+FFmpeg reads each new source once on the runner for extraction. The [vault](https://drive.google.com/drive/folders/1tSooZ0ax6pw33TV9HsruMVfEbM7N9XZk) caches a 1 fps contact sheet up to 300 KB and mono AAC parts up to 250 KB each. Local transcription runs only on marked owner audio. Fixed rules select the route and frame ranges. An index and move intent preserve the destination across interrupted moves. Only referenced originals are fetched for assembly. No model receives a full video.
 
-The renderer measures the encoded 1080 × 1920 MP4, checks 30 fps, frame count, audio duration, loudness near −14 LUFS, −18 dB speech ducking in the mix and burned-in graphics. OpenAI receives sampled rendered JPEGs for independent review. Sampling cannot certify every frame. Only a passing review can put an MP4 in [Ready to post](https://drive.google.com/drive/folders/1ld0TH7KBWOY0NaqEv9sgBkS-dTAfOPm-). Nothing here posts to social accounts.
+The renderer measures the encoded 1080 × 1920 MP4, checks 30 fps, frame count, audio duration, loudness near −14 LUFS, −18 dB speech ducking in the mix and burned-in graphics. Local checks measure brightness and contrast on sampled frames. Sampling cannot certify every frame. Only a passing review can put an MP4 in [Ready to post](https://drive.google.com/drive/folders/1ld0TH7KBWOY0NaqEv9sgBkS-dTAfOPm-). Nothing here posts to social accounts.
 
-The vault's _pipeline folder holds requests, graphs and review receipts. Check the receipt against the uploaded MD5 and the source hashes. Completed inputs are skipped. An ambiguous provider response retains its reservation pending reconciliation. Do not clear a reservation to force a retry. Shared guide-worker-state budget holds cap each provider at $1.50 per UTC day across participating jobs. Other work can consume that headroom. A daily cap can delay a run.
+The vault's _pipeline folder holds requests, graphs and review receipts. Check the receipt against the uploaded MD5 and the source hashes. Completed inputs are skipped.
 
 PR tests use isolated local rclone storage, generated test patterns, nonmusical test noise and simulated answers. They exercise timing, template changes, refused evidence, receipt visibility, QA failure, resume and duplicate suppression. The live acceptance test still requires an authorized private run, its review receipt and inspection of the actual Drive MP4 with sound on and off.

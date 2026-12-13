@@ -113,7 +113,9 @@ def compile_graph(indexes, sheets, ai):
     style = profile_for(name)
     timeline = slots(route,style)
     need(all(any(s['role'] in x['routing']['roles'] for x in indexes) for s in timeline),'missing beat evidence')
-    need(sum(x['frames'] for x in indexes)>=sum(s['frames'] for s in timeline),'short shoot')
+    adaptive = series == 'The_Hunt' and getattr(ai,'scripted',False)
+    if not adaptive:
+        need(sum(x['frames'] for x in indexes)>=sum(s['frames'] for s in timeline),'short shoot')
     if series in ('What_Sold','Forty_Dollars_Entered_Chat'):
         need(sale, 'missing unique verified sale')
     media = [dict(id=i, frames=x['frames'], routing=x['routing'], speech=x['segments'] if x['owner_audio'] else [])
@@ -127,7 +129,12 @@ verified_sale_and_shipping and small_sale_payout and the first choice shot. The 
 Select clear physical object footage for the first slot without speech. Match each role precisely.
 Use exactly one supplied payoff. Use supporting speech when necessary for an observation, research,
 a current status, tally, item detail or outcome. Do not infer events, prices or connections. If impossible return {}."""
-    plan = ai.decide('compile',prompt,dict(slots=timeline,media=media,payoffs=BIBLE['payoffs'],sale=sale),sheets)
+    plan = None
+    if not adaptive or (len(media)==1 and media[0]['frames']>=route['seconds'][1]*FPS):
+        plan = ai.decide('compile',prompt,dict(slots=timeline,media=media,payoffs=BIBLE['payoffs'],sale=sale),sheets)
+    if adaptive and not plan:
+        timeline, plan = ai.hunt_plan(media,sheets,route['seconds'][1]*FPS,
+                                      round(style['cut_rhythm_sec']['max']*FPS))
     need(set(plan)=={'payoff','cuts'} and plan['payoff'] in BIBLE['payoffs'] and
          isinstance(plan['cuts'],list) and len(plan['cuts'])==len(timeline),'incomplete graph')
     scenes, voices, used, proof = [], [], {}, {}

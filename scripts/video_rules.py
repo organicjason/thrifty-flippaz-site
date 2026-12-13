@@ -5,7 +5,7 @@ except the one-time faster-whisper model download.
   transcribe  faster-whisper on the runner, only for JASON_ clips (verbatim words, chooses nothing)
   classify    SALE_ clip with one verified sale -> What_Sold; everything else -> The_Hunt
   compile     fill every beat from the contact sheets: sharpest, steady, well-lit seconds, in filming order
-  review      measured checks on the rendered frames (not black, not blank, not frozen)
+  review      measured checks on the sampled rendered frames (brightness and contrast)
 """
 import math
 
@@ -86,6 +86,82 @@ class ScriptProviders:
                     clear=clear_corners(scores), clean=longest >= 2, private=False,
                     roles=[b[2] for b in BIBLE['series'][series]['beats']])
 
+    def hunt_plan(self, media, sheets, target, shot_cap):
+        """Allocate a chronological edit from actual frame capacities, not fixed slots."""
+        windows = []
+        for m, sheet in zip(media, sheets):
+            opening = not windows
+            role = 'hunt_opening' if opening else 'hunt_moment'
+            if role not in m['routing']['roles'] or (opening and not m['routing']['clean']):
+                continue
+            # Reserve two frames for phones with slightly different audio/video tails.
+            available = m['frames'] - 2
+            minimum = 45 if opening else 18
+            if available < minimum:
+                continue
+            scores = seconds_scores(sheet, m['frames']/30)
+            # Collect continuous spans. Never extend through a black or blank sample.
+            best = None
+            stop = available
+            for i in reversed(range(len(scores))):
+                s = scores[i]
+                if not (12 <= s['bright'] <= 245 and s['spread'] >= 6):
+                    stop = i*30
+                    continue
+                if opening and not (s['good'] and i+1 < len(scores) and scores[i+1]['good']):
+                    continue
+                capacity = stop-i*30
+                if capacity >= minimum and (best is None or capacity > best[0]):
+                    best = (capacity, i*30)
+            if best:
+                windows.append((m, scores, best[1], best[0], minimum, role))
+
+        if not windows:
+            raise Hold('hunt needs clean opening')
+        # Fit one shot per eligible source. If many very short shots would crowd
+        # the sequence, drop the shortest inserts first, never the opener.
+        while sum(w[4] for w in windows) > target:
+            windows.pop(min(range(1,len(windows)), key=lambda i: windows[i][3]))
+        total = min(target, sum(w[3] for w in windows))
+        if total < 240:
+            raise Hold('hunt needs footage')
+        lengths = [w[4] for w in windows]
+        # Share remaining frames fairly. Short inserts keep their natural length.
+        # Longer holds are allowed when the preferred shot cap would waste footage.
+        for ceiling in (shot_cap, target):
+            while sum(lengths) < total:
+                eligible = [i for i,w in enumerate(windows) if lengths[i] < min(w[3],ceiling)]
+                if not eligible:
+                    break
+                lengths[min(eligible,key=lambda i: lengths[i])] += 1
+
+        timeline, cuts, at = [], [], 0
+        for i, ((m,scores,left,capacity,_,role),n) in enumerate(zip(windows,lengths)):
+            slot = dict(role=role, frames=n, at=at)
+            right = left+capacity-n
+            starts = set(range(left,right+1,5)) | {right}
+            for speech in m['speech']:
+                starts.add(speech['start_ms']*30//1000)
+            best = None
+            for start in sorted(t for t in starts if left <= t <= right):
+                samples = scores[start//30:math.ceil((start+n)/30)]
+                if not i and not all(s['good'] for s in samples[:2]):
+                    continue
+                voice = self.speech(m,start,n,i,slot)
+                value = sum((min(start+n,(j+1)*30)-max(start,j*30)) *
+                            (min(s['score'],3) - int(not s['good']))
+                            for j,s in enumerate(samples,start//30))/n
+                # Favor ending on a sharp detail after a pan or rack search.
+                value += .55 * min(samples[-1]['score'], 2) if samples[-1]['good'] else 0
+                rank = (voice is not None, value, -start)
+                if best is None or rank > best[0]:
+                    best = (rank,dict(source=m['id'],start_frame=start,speech=voice))
+            need(best is not None,'hunt needs clean opening')
+            cuts.append(best[1])
+            timeline.append(slot)
+            at += n
+        return timeline, dict(payoff='watch', cuts=cuts)
+
     def compile(self, data, sheets):
         media = data['media']
         scores = [seconds_scores(p, m['frames']/30) for p, m in zip(sheets, media)]
@@ -137,10 +213,7 @@ class ScriptProviders:
 
     def review(self, frames, expected):
         need(0 < len(frames) <= 10, 'invalid QA sample')
-        last = None
         for path in frames:
             a = np.asarray(Image.open(path).convert('L'), dtype=np.float32)
             need(12 <= a.mean() <= 245 and a.std() >= 6, 'black or blank frame')
-            last = a
-        keys = ['object_first', 'readable', 'clear_focus', 'private_details_absent', 'story_matches', 'text_matches']
-        return {k: True for k in keys} if last is not None else {}
+        return {'sampled_frames':len(frames), 'brightness_and_contrast':True}
