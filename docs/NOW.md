@@ -70,3 +70,9 @@ Last updated: **December 13, 2026** (nightly run; situation unchanged since Jay'
 - 2026-12-07: File started. Night job ended (final pay about $1,000; about $200 on hand). Storage unit tomorrow. Consignment-only at 35% (site updated). Channel order: Marketplace, then eBay, then Depop; free local channels to set up.
 - 2026-12-13: Videos now finish without music when no approved track exists; Jay adds music in Instagram. (claude/no-music)
 - 2026-12-13: Clips from one outing (within 3 hours) now become one video instead of one video per clip; fixes 'short shoot' holds.
+## NEXT BUILD (Jay approved 2026-12-13): day grouping + AI labels, script editing
+Status 2026-12-13 18:48 UTC run: 10 clips indexed, 0 videos. Cause: each clip is its own candidate; clips shorter than the series length are held ("short shoot"); 1 "incomplete graph".
+1. DONE 2026-12-13: clips within 3 hours grouped into one video.
+2. AI labels only (key: secret CHATGBTAPI, cheapest OpenAI vision model): per clip send ~6 contact-sheet frames + transcript; JSON answer from a fixed list: series (8 story_bible names), best_window [start,end], item_on_camera bool. temperature 0, cache answer by clip sha in WORK so same clip = same label. Script (video_rules.py) still does every cut. Fallback with no key: The_Hunt.
+3. Fix schedule: cron '8,38 * * * *' has never fired (all runs today were push/PR). Check Actions tab for a disabled schedule; default branch is main.
+Music: none for now (merged #223); Jay adds music in Instagram.
