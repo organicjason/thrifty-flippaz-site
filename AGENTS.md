@@ -1,8 +1,20 @@
 # Rules for any agent working on Thrifty Flippaz
 
-The one rulebook for every agent (Claude, ChatGPT, Codex, anything else).
+The one rulebook for every agent (Claude, ChatGPT/Codex, DeepSeek, Dash, Gemini, Copilot,
+Cursor, anything else). Every other instruction file in this repo (`CLAUDE.md`, `GEMINI.md`,
+`.github/copilot-instructions.md`, `.cursorrules`) is only a pointer here. **Never put rules
+in those files; put them in this one** (Site check enforces it, §11).
 These rules bind agents only. **Jay is never blocked by them**: he can change
 anything, anywhere, any time, and agents adapt to what he did.
+
+**Start here, every session, whichever coder you are:**
+1. [docs/NOW.md](docs/NOW.md): where Jay is today and what comes first. It wins over older files.
+   Read its log: it says what the last coder finished and left half done.
+2. [docs/AUTOMATIONS.md](docs/AUTOMATIONS.md): work a task out once, then it becomes a script
+   and a registry row. Use what's there; register anything new before finishing.
+3. [docs/HANDOFF.md](docs/HANDOFF.md) (who Jay is, accounts, history) and
+   [docs/PROJECT-MAP.md](docs/PROJECT-MAP.md) (every open problem). We are not working on FORGE.
+4. This whole file, before changing anything. §11 covers switching between coders.
 
 **Posting is back on (Jay, 2026-12-03: "populate Instagram and Facebook today… no double jobs, one flow"; was paused 2026-11-30).**
 One publisher only: the Cloudflare poster `workers/ig-poster` (`PAUSED = false`); GitHub `ig-nightly.yml` stays off (`IG_PUBLISH: '0'`).
@@ -230,18 +242,15 @@ hand each time.
   conflicts to the hold list itself (`scripts/ebay_hold_sync.py`, since 2026-12-07); it
   never writes sold overrides.
 
-## 8. Instagram nightly publisher
+## 8. Instagram and Facebook Page publisher
 
-- `.github/workflows/ig-nightly.yml` runs `scripts/ig_publish.py` every hour,
-  8:41 AM–9:41 PM Pacific, **1 item per run at a random minute (~14/day)**. Jay can't risk
-  spam/bot flags: never raise the pace without his OK. It reads `/feeds/instagram.json`, skips items listed in
-  `data/ig/posted.json` (branch `ig-data`), and takes the next `IG_PER_RUN`
-  (repo variable, default 2).
-- **LIVE since 2026-11-29** (Jay said "just start posting"). Pause by setting repo
-  variable `IG_PUBLISH=0`. Pushes to `ig-test/**` are always dry.
+- **One publisher: the Cloudflare worker `workers/ig-poster`** (`PAUSED = false` in
+  `workers/ig-poster/index.js`; set `PAUSED = true` to stop every post). Pace and queue are at the
+  top of this file: 30–60 min apart at a random minute, 7 AM–11 PM (~20/day). Never raise it without Jay's OK.
+- **`.github/workflows/ig-nightly.yml` stays off** (`IG_PUBLISH: '0'`, Jay 2026-12-03: "no double
+  jobs, one flow"). Never turn it back on: two publishers means double posts.
 - Token: secret `METATOKEN2` (never expires; Meta's data-access window must be
-  renewed about every 90 days — the run warns 21 days ahead). Never print it.
-- Tonight's plan and results: `data/ig/plan.md` on `ig-data`, and the run summary.
+  renewed about every 90 days). Never print it.
 - Hashtags (`src/lib/social.ts`): **5 max** — Instagram's cap since Dec 2025.
   2 specific (maker if searchable, else era/category) + `#santacruzvintage`
   `#bayareavintage` + `#thriftyflippaz`. No `#santacruz` (swamped by mountain
@@ -269,3 +278,30 @@ The repeatable path:
 **Never list drug-related (cannabis, mushroom/psychedelic) or nude imagery on Marketplace** —
 Facebook prohibits it; those stickers are eBay-only. The export script filters them.
 When an item sells, mark it sold on Marketplace too (nightly audit lists sold items).
+
+## 11. Switching coders (Jay 2026-12-13: "it shouldn't matter which AI codes something")
+
+Jay moves between Claude, ChatGPT/Codex, DeepSeek, Dash and others. Work must survive every switch.
+
+**Starting:**
+- Read the "Start here" list at the top. Don't trust your own chat memory over the repo: the repo is the truth.
+- List open PRs into `production/cloudflare`. If one touches your files, build on its branch or wait (§2).
+  Site check fails a PR whose files overlap another open PR updated in the last 3 days.
+- Use the existing script for a task (`docs/AUTOMATIONS.md`). Don't write a second version of something that exists.
+
+**While working:**
+- Don't rename, move or rewrite a script, workflow or data file another coder built unless the task needs it;
+  if you change how it's called, update its registry row and every caller in the same PR.
+- Never delete the protected files in `scripts/agent_guard.mjs` (Search Console and IndexNow keys,
+  the banner, the stylesheet, the rulebook files). Site check fails if one goes missing.
+- Your own tool's habits don't override this file (no new rule files, stylesheets, frameworks or hosts).
+
+**Stopping (even mid-task, even if the chat is about to end):**
+- Push everything. Nothing lives only on your machine or in your chat.
+- Open the PR, or if it isn't ready, push the branch and add one line to the log in `docs/NOW.md`:
+  what's done, what's half done, the branch name, the next step.
+- A coder who picks up the work starts from that line, not from scratch.
+
+**Stale work:** an open PR with no update in 7 days is abandoned. The next coder either finishes it
+(if it's still wanted) or closes it with a one-line reason, and logs that in `docs/NOW.md`.
+
