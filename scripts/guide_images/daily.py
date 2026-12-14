@@ -111,11 +111,12 @@ def search(rows, root, day, lookup, pace=1.15, workers=3):
     active = set(os.getenv("GUIDE_PHOTO_EXCLUDE", "").split(","))
     result = {}
     queries = {}
-    for n, _, slug, path, meta, body in rows:
+    for _, _, slug, path, meta, body in rows:
         q, offset = plan(slug, meta["title"], past.get(slug, {}))
         queries.setdefault((q, offset), []).append(slug)
         result[slug] = dict(
-            photos=n,
+            # Ordinary editorial photos are not captioned identification figures.
+            photos=body.count('class="tf-idfig"'),
             query=q,
             offset=offset,
             held=slug in active,
@@ -199,7 +200,7 @@ def store(root, day, report, history):
     summary = (
         f"## Guide photos · {day}\n\n{counts['searched']} of {counts['guides']} searches returned. "
         f"{counts['with_candidates']} guides have candidates from {counts['unique_sources']} distinct files. "
-        f"{counts['without_figures']} guides have no ID figure. These are review candidates only.\n"
+        f"{counts['without_figures']} guides had no ID figure at search time. These are review candidates only.\n"
     )
     lines = [
         summary,
@@ -244,7 +245,10 @@ def main():
     day = datetime.date.fromisoformat(a.day).isoformat()
     root = a.data / ".daily"
     if (root / (day + ".json")).is_file():
-        print("Sweep already recorded", day)
+        receipt = json.loads((root / (day + ".json")).read_text())
+        if receipt["day"] != day or not receipt["counts"]["searched"]:
+            raise SystemExit("Invalid or failed prior sweep")
+        print("Sweep already recorded", day, receipt["counts"])
         return
     rows = find.pick_guides(10**6)
     if not rows or len({r[2] for r in rows}) != len(rows):

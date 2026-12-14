@@ -71,6 +71,18 @@ class Daily(unittest.TestCase):
             report, h = daily.search(rows, root, "2026-12-14", fetch, 0)
             self.assertEqual((len(report), len(queries)), (125, 1))
             self.assertTrue(report["g1"]["held"])
+            one = [
+                (
+                    2,
+                    False,
+                    "g1",
+                    str(p),
+                    {"title": "Dovetail joints"},
+                    '![generic](cover.jpg) <figure class="tf-idfig">',
+                )
+            ]
+            measured, _ = daily.search(one, root, "2026-12-14", fetch, 0)
+            self.assertEqual(measured["g1"]["photos"], 1)
             daily.store(root, "2026-12-14", report, h)
             self.assertEqual(
                 json.loads((root / "2026-12-14.json").read_text())["counts"][
