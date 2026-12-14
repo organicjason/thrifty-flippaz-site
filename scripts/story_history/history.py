@@ -20,7 +20,7 @@ def read(path):
 def drive_scan(d):
     """Read metadata only. Reuse the phone job's authentication and inventory."""
     d.inventory()
-    out = dict(media={}, indexes=[], plans={}, graphs={}, events=[])
+    out = dict(media={}, indexes=[], plans={}, graphs={}, events=[], unresolved=[], labels={})
     for path, meta in sorted(d.known.items()):
         if not path.endswith(".json"):
             if meta.get("ID"):
@@ -32,6 +32,8 @@ def drive_scan(d):
             kind = "plans"
         elif path.startswith("02_INDEXED_VAULT/_pipeline/graphs/"):
             kind = "graphs"
+        elif path.startswith("02_INDEXED_VAULT/_pipeline/media-labels-"):
+            kind = "labels"
         elif path.startswith("02_INDEXED_VAULT/_pipeline/" + PREFIX):
             kind = "events"
         else:
@@ -41,9 +43,18 @@ def drive_scan(d):
         row = json.loads(d.rc("cat", d.remote(path)))
         if kind == "indexes":
             original = d.known.get(row["media"], {})
-            if original.get("Hashes", {}).get("md5") != row["md5"]:
-                raise ValueError("Vault source missing or changed")
+            if not original.get("ID") or original.get("Hashes", {}).get("md5") != row["md5"]:
+                out["unresolved"].append([meta.get("ID"),"vault source missing or changed"])
+                if original.get("ID"):
+                    out.setdefault("quarantine",[]).append(original["ID"])
+                continue
             out[kind].append(dict(row, id=original["ID"]))
+        elif kind == "labels":
+            if row.get("version") != 1:
+                raise ValueError("Unknown label version")
+            for sha, label in row["labels"].items():
+                if out["labels"].setdefault(sha,label) != label:
+                    raise ValueError("Conflicting media labels")
         elif kind == "events":
             out[kind].extend(row["events"])
         else:
@@ -63,7 +74,7 @@ def drive_scan(d):
 def catalog(scan):
     assets = {key: dict(name=name, edits=[]) for key, name in scan["media"].items()}
     by_hash = defaultdict(list)
-    unresolved = []
+    unresolved = list(scan.get("unresolved", []))
     for row in scan["indexes"]:
         key = row["id"]
         stamp = row.get("captured")
@@ -72,6 +83,27 @@ def catalog(scan):
                            private=row["routing"].get("private", False),
                            segments=row.get("segments", []) if row.get("owner_audio") else [])
         by_hash[row["sha256"]].append(key)
+    for key in scan.get("quarantine", []):
+        if key in assets:
+            assets[key]["private"] = True
+    for digest, label in scan.get("labels", {}).items():
+        for key in label.get("ids", []):
+            if key not in assets:
+                continue
+            asset = assets[key]
+            if asset.get("sha256",digest) != digest:
+                unresolved.append([key,"source identity conflict"])
+                asset["private"] = True
+                continue
+            asset["sha256"] = digest
+            if label.get("private") is not False or label.get("subject") in ("screen","unknown"):
+                asset["private"] = True
+            if (label.get("kind")=="photo" and label.get("private") is False and
+                    label.get("subject") not in (None,"unknown","screen") and not label.get("candidate_unit")
+                    and label.get("evidence_scope")!="illustration_only"):
+                asset["original_photo"] = True
+            if label.get("windows"):
+                asset["ranges"] = label["windows"]
     for plan_id, plan in scan["plans"].items():
         sources = plan.get("studio", {}).get("sources") or plan.get("source_files", {})
         for i, shot in enumerate(plan["shots"]):
@@ -104,7 +136,7 @@ def inventory(unit, sales, overrides, holds, active, posted, today):
     override = next((overrides[k] for k in (slug, ebay) if k and k in overrides), None)
     receipts = {k: {field: posted[k][field] for field in ("media_id", "fb_id")
                     if posted[k].get(field)}
-                for k in (slug, "sold-" + slug, "sold-prices-" + slug) if k in posted}
+                for k in (slug, "sold-" + slug, "sold-prices-" + slug, "treasure-" + slug) if k in posted}
     result = dict(receipts={k: v for k, v in receipts.items() if v}, status="unknown")
     if override is not None or matches:
         result["status"] = "sold"
@@ -120,7 +152,41 @@ def inventory(unit, sales, overrides, holds, active, posted, today):
     return result
 
 
-def build(scan, events, today, bible, *, sales=(), overrides=None, holds=(), active=(), posted=None):
+def first_look(uid, unit, assets, evidence, posted, active, sales, holds, overrides, platforms, today):
+    """Private classification only. No listing creation, publication or inventory writes."""
+    slug = unit.get("slug") or uid
+    ebay = unit.get("ebay")
+    keys = {uid, slug}
+    receipt = "first-look-" + uid
+    result = dict(id=receipt, subject=uid, content_type="the_shop", purpose="first_look",
+                  stage="hold", sources=[])
+    photos = [k for k in unit["product"] if assets[k].get("original_photo")
+              and not assets[k].get("private") and not assets[k].get("ranges")]
+    price = evidence.get("asking_cents")
+    records = [row for key in keys for row in platforms.get(key, {}).values()]
+    if (unit["status"] in ("hold","sold") or ebay in holds or keys.intersection(overrides)
+            or (ebay and ebay in overrides) or any(s.get("slug") in keys for s in sales)):
+        return dict(result,reason="sold or held")
+    if (keys.intersection(active) or ebay or any(
+            r.get("status") not in ("not_posted","draft") or r.get("postedAt") or r.get("listingId")
+            for r in records)):
+        return dict(result,reason="listing history or unresolved status")
+    if posted is None or any(k in posted for k in [receipt,*keys]) or unit["receipts"]:
+        return dict(result,reason="prior exposure or missing social history")
+    if not photos:
+        return dict(result,reason="missing item-specific original photo")
+    if type(price) is not int or price <= 0:
+        return dict(result,reason="missing asking price")
+    if (evidence.get("checked_on") != today.isoformat() or not evidence.get("source")
+            or not all(evidence.get(flag) is True for flag in
+                       ("available","never_listed","first_social_look","eligible","open_to_inquiries"))):
+        return dict(result,reason="missing current availability or first-look evidence")
+    return dict(result,stage="review",sources=photos,asking_cents=price,
+                call_to_action="Message me before I list it.")
+
+
+def build(scan, events, today, bible, *, sales=(), overrides=None, holds=(), active=(), posted=None,
+          platforms=None):
     assets, unresolved = catalog(scan)
     start = today - timedelta(days=6)
     timeline, units, ownership, links = {}, {}, {}, {}
@@ -156,7 +222,7 @@ def build(scan, events, today, bible, *, sales=(), overrides=None, holds=(), act
                 raise ValueError("Unbound item reference")
             if ref["role"] == "product":
                 uid = ref["unit"]
-                if ownership.setdefault(ref["id"], uid) != uid:
+                if ownership.setdefault(asset.get("sha256",ref["id"]), uid) != uid:
                     raise ValueError("Product detail cannot identify two units")
         for uid, fields in e.get("units", {}).items():
             unit = units.setdefault(uid, dict(events=[], context=[], product=[], research=[]))
@@ -166,6 +232,10 @@ def build(scan, events, today, bible, *, sales=(), overrides=None, holds=(), act
                 if field in ("slug", "ebay") and unit.get(field):
                     if links.setdefault((field, unit[field]), uid) != uid:
                         raise ValueError("Shared listing requires unit reconciliation")
+            if fields.get("paid_cents") is not None:
+                unit.setdefault("acquired",e["date"])
+            if "first_look" in fields:
+                unit["first_look"] = fields["first_look"]
             unit["events"].append(key)
             for ref in e.get("media", []):
                 role, source = ref["role"], ref["id"]
@@ -201,19 +271,30 @@ def build(scan, events, today, bible, *, sales=(), overrides=None, holds=(), act
                                    and not assets[r["id"]].get("private")))
         route("week/" + today.isoformat(), "behind_the_scenes", "Reel", "come_back",
               recap, plot="shop_vs_hunt", reason=None if recap else "missing week footage")
+    previews = []
     for uid, u in units.items():
         u.update(inventory(u, sales, overrides or {}, holds, active, posted or {}, today))
         slug = u.get("slug", "")
         detail = u["product"]
+        if u.get("first_look") and u["status"] != "available":
+            previews.append(first_look(uid,u,assets,u["first_look"],posted,active,sales,holds,
+                                       overrides or {},platforms or {},today))
         # Data from a rendered edit never supplies identity or transaction evidence.
         if u.get("paid_cents") is not None and detail:
-            route(uid, None, "Reel", "watch", detail + u["context"], "Treasure_Acquired",
-                  reason="check current status" if u["status"] in ("unlinked", "unknown", "hold") else None)
+            reason = ("outside window" if not start <= date.fromisoformat(u["acquired"]) <= today else
+                      "already sold" if u["status"] == "sold" else
+                      "already posted" if u["receipts"] else
+                      "missing posting history" if posted is None else
+                      "check current status" if u["status"] != "available" else None)
+            route(uid, None, "Reel", "watch", detail + u["context"], "Treasure_Acquired", reason=reason)
         if u["status"] == "sold":
             sale = u.get("sale", {})
-            if sale.get("date") and start <= date.fromisoformat(sale["date"]) <= today:
+            in_week = sale.get("date") and start <= date.fromisoformat(sale["date"]) <= today
+            if in_week:
                 week.append("sale/" + uid)
-            reason = ("already posted" if "sold-" + slug in u["receipts"] else
+            reason = ("outside window" if sale.get("date") and not in_week else
+                      "already posted" if "sold-" + slug in u["receipts"] else
+                      "missing posting history" if posted is None else
                       "verify transaction" if not sale or sale.get("price") is None else
                       "missing product detail" if not detail else None)
             route(uid, None, "Reel", "come_back", detail + u["context"], "What_Sold", reason=reason)
@@ -233,7 +314,7 @@ def build(scan, events, today, bible, *, sales=(), overrides=None, holds=(), act
         day = (a.get("captured") or "undated")[:10]
         if day == "undated" or start.isoformat() <= day <= today.isoformat():
             pending[day].append(source)
-    return dict(as_of=today.isoformat(), since=start.isoformat(), days=days, stories=arcs, pending=pending,
+    return dict(previews=previews, as_of=today.isoformat(), since=start.isoformat(), days=days, stories=arcs, pending=pending,
                 events=timeline, units=units, week=week, outputs=outputs, assets=assets,
                 candidate_links=suggestions, unresolved=unresolved, publication_log_supplied=posted is not None)
 
@@ -265,6 +346,7 @@ def main():
                    overrides=read(data / "sold-overrides.json")["items"],
                    holds=read(data / "availability-holds.json")["itemIds"],
                    active={item["slug"] for item in feed},
+                   platforms=read(data / "platform-listings.json")["items"],
                    posted=read(posted) if posted.exists() else None)
     if args.out.resolve().is_relative_to(ROOT) and (ROOT / ".git").exists():
         parser.error("Choose a private output outside the checkout")

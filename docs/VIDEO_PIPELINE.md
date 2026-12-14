@@ -139,3 +139,33 @@ Review pending clips and candidate links against the actual sources. Legacy
 shots without stable references remain unresolved. Run again after the next
 capture, edit, verified sale or posting receipt. Scheduled ingestion and
 automatic reuse by the poster remain outside this review.
+
+### First Look and repeat stories
+
+A photo-only find can be previewed socially before a marketplace listing exists.
+Keep the preview ID stable across platforms and across later listing creation.
+A social receipt prevents another introduction. It never creates a marketplace
+listing. Record an acquisition when paid_cents first appears. Later photography
+does not make the purchase new again. Sales and acquisitions outside the weekly
+window stay in history. A sold item cannot be a new find.
+
+For private replay, an event may supply first_look on its unit with checked_on
+(Pacific date), source, asking_cents, and verified flags for available,
+never_listed, first_social_look, eligible and open_to_inquiries. A product photo
+must belong to the exact unit. Research screenshots, contextual footage and likely
+matches cannot qualify. Missing evidence holds the draft. The dated evidence is
+a snapshot, so check again at publication time. No request to post is emitted.
+
+The running joke is doing enough work to sell something while still putting off
+the formal listing. Use the steps that actually happened. Let the photo, price
+and invitation to buy make the joke. Example for an inventoried find with
+documented research and a confirmed asking price:
+
+> Found it. Researched it. Put it in inventory. Took pictures and wrote a whole
+> post about how I still haven't posted it.
+>
+> [Item] · $[asking price]. Message me if you want it.
+>
+> If it sells before I list it, I'm calling that efficiency.
+
+This is a writing reference only. Do not send a placeholder to the publisher.
