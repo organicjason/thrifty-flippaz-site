@@ -2,7 +2,7 @@
 
 **Read this first, every session.** It's where Jay is today and what comes first because of it. Where it disagrees with an older file, this one wins. Update it the same day anything changes: edit the sections, and add one line to the log at the bottom.
 
-Last updated: **December 13, 2026** (nightly run; situation unchanged since Jay's Dec 8 words).
+Last updated: **December 14, 2026** (nightly run; situation unchanged since Jay's Dec 8 words).
 
 ## Situation
 - **Night job ended.** About $1,000 of final pay is coming in. Cash on hand is a little over $200.
@@ -52,6 +52,7 @@ Last updated: **December 13, 2026** (nightly run; situation unchanged since Jay'
 - Craigslist, Posting fees: https://www.craigslist.org/about/help/posting_fees
 
 ## Log (newest first; one line per change)
+- 2026-12-14: Nightly: Monday calendar refresh (Dec 14–28): 4 sales, pre-Christmas week is thin; added A & A Auction Gallery's online holiday sale (Santa Cruz, Thu Dec 17). Shipped the 7 guide ID photos from guide-photos/2026-12-11 that never got a PR (stamps, fur coat, vinyl). New picks pushed to guide-images-data for sports medals (3) and quilts (2), for the 2:33 AM job. Most other pending sheets are blocked by the automatic selector or hold off-topic candidates. No BOLO list: no openable dated sale found for tonight's candidate (vintage Polo Ralph Lauren).
 - 2026-12-13: Drive library sorter live (drive-library.yml, every 2 h): exact duplicates to trash (vault > Library > raw > B-roll > Inbox), Inbox and B-roll moved (never copied): videos -> 01_RAW_INTAKE (video job files them in the vault), photos/screenshots/audio/docs -> Library/<type>/<YYYY-MM>. Ends the archive-copy doubling for new clips.
 - 2026-12-13: HANDOFF (next session, Jay approved): build the one-library sorter: 01 Inbox is Jay's only drop folder; a script MOVES (never copies) files into a library sorted by type and shoot date (Videos/<date> <place>, Photos/<date>), trashes exact duplicates (same MD5), and the video job reads originals in place (no vault copies; scripts/video_intake.py preserve=True currently copies archives into 02_INDEXED_VAULT and doubles storage). Then list what's inside organicjason's 4 GB Media-Archive-2026-12-12 zips (ChatGPT export) before Jay deletes it. Drive filled up on 2026-12-13 (403 on writes); Jay freed space. Repo made public 2026-12-13 so Actions are free. Still to confirm: music pull and first real video cut.
 - 2026-12-13: Video job connected to Drive (Jay's Google project tf-video-517615; secrets VIDEO_CLIENT_ID / VIDEO_CLIENT_SECRET / VIDEO_REFRESH_TOKEN) and switched to script-only editing (no AI, $0): hunt clips -> 15 s The Hunt Reels, SALE_ clips with a verified sale -> What Sold, JASON_ speech captioned by faster-whisper. Free licensed music from Openverse: candidates pulled to 03_GOLDEN_SNAPSHOTS/music_candidates on merge; Jay picks numbers. Privacy page /privacy live for the Google sign-in.
