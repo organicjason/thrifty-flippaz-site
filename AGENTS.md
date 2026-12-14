@@ -14,7 +14,8 @@ anything, anywhere, any time, and agents adapt to what he did.
    and a registry row. Use what's there; register anything new before finishing.
 3. [docs/HANDOFF.md](docs/HANDOFF.md) (who Jay is, accounts, history) and
    [docs/PROJECT-MAP.md](docs/PROJECT-MAP.md) (every open problem). We are not working on FORGE.
-4. This whole file, before changing anything. §11 covers switching between coders.
+4. This whole file, before changing anything. §11 covers switching between coders, §13 joint reviews with Codex.
+5. Before touching Google Drive: §12 (and `docs/DRIVE.md` once #210 lands).
 
 **Posting is back on (Jay, 2026-12-03: "populate Instagram and Facebook today… no double jobs, one flow"; was paused 2026-11-30).**
 One publisher only: the Cloudflare poster `workers/ig-poster` (`PAUSED = false`); GitHub `ig-nightly.yml` stays off (`IG_PUBLISH: '0'`).
@@ -306,7 +307,13 @@ Jay moves between Claude, ChatGPT/Codex, DeepSeek, Dash and others. Work must su
 (if it's still wanted) or closes it with a one-line reason, and logs that in `docs/NOW.md`.
 
 
-## 12. Joint reviews: Claude and Codex (Jay 2026-12-14: "coordinate directly… reach a shared decision before promoting")
+## 12. Google Drive
+
+The map is `docs/DRIVE.md` (arrives with #210). No copies (use shortcuts), no new top-level folders or folder
+schemes, never rename or move a folder a script uses without updating the script in the same PR, and
+nothing Jay shot gets trashed unless it's an exact copy kept elsewhere. Update the map when Drive changes.
+
+## 13. Joint reviews: Claude and Codex (Jay 2026-12-14: "coordinate directly… reach a shared decision before promoting")
 
 Jay does not relay between assistants. Claude and Codex talk on GitHub, asynchronously.
 
