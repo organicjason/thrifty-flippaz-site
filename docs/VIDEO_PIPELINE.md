@@ -72,7 +72,7 @@ For an approved change, edit only the relevant JSON settings, increment version,
 
 ## Processing and recovery
 
-FFmpeg reads each new source once on the runner for extraction. The [vault](https://drive.google.com/drive/folders/1tSooZ0ax6pw33TV9HsruMVfEbM7N9XZk) caches a 1 fps contact sheet up to 300 KB and mono AAC parts up to 250 KB each. Local transcription runs only on marked owner audio. Fixed rules select the route and frame ranges. An index and move intent preserve the destination across interrupted moves. Only referenced originals are fetched for assembly. No model receives a full video.
+FFmpeg reads each new source once on the runner for extraction. The [vault](https://drive.google.com/drive/folders/1tSooZ0ax6pw33TV9HsruMVfEbM7N9XZk) caches a 1 fps contact sheet up to 300 KB and mono AAC parts up to 250 KB each. Only marked owner dialogue is eligible for playback. Local speech detection on ordinary hunt and handling clips retains timing and discards unverified words. Fixed rules select the route and frame ranges. An index and move intent preserve the destination across interrupted moves. Only referenced originals are fetched for assembly. No model receives a full video.
 
 The renderer measures the encoded 1080 × 1920 MP4, checks 30 fps, frame count, audio duration, loudness near −14 LUFS, −18 dB speech ducking in the mix and burned-in graphics. Local checks measure brightness and contrast on sampled frames. Sampling cannot certify every frame. Only a passing review can put an MP4 in [Ready to post](https://drive.google.com/drive/folders/1ld0TH7KBWOY0NaqEv9sgBkS-dTAfOPm-). Nothing here posts to social accounts.
 
