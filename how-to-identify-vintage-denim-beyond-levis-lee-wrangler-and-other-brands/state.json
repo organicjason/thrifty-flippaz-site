@@ -2,7 +2,7 @@
  "slug": "how-to-identify-vintage-denim-beyond-levis-lee-wrangler-and-other-brands",
  "guide": "src/content/guide-data/how-to-identify-vintage-denim-beyond-levis-lee-wrangler-and-other-brands.json",
  "title": "How to identify vintage denim \u2014 beyond Levi's: Lee, Wrangler, and other brands",
- "round": 2,
+ "round": 3,
  "points": [
   {
    "point": "Read every label inside \u2014 Older",
@@ -13,10 +13,12 @@
    "tag": "Older",
    "anchor": "Read every label inside",
    "tried": [
-    "vintage jeans care label"
+    "vintage jeans care label",
+    "vintage jeans care label label"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 2,
+   "done": true
   },
   {
    "point": "Read every label inside \u2014 Later",
@@ -27,7 +29,8 @@
    "tag": "Later",
    "anchor": "Read every label inside",
    "tried": [
-    "denim care symbols"
+    "denim care symbols",
+    "denim care symbols label"
    ],
    "seen": [
     "https://live.staticflickr.com/65535/52051418092_ea401bbc67_b.jpg",
@@ -35,7 +38,7 @@
     "https://live.staticflickr.com/65535/52052702704_6248c5cccf_b.jpg",
     "https://live.staticflickr.com/65535/52052955370_21e9e9c841_b.jpg"
    ],
-   "dry": 0
+   "dry": 1
   },
   {
    "point": "If it's a Lee, look at the back patch and pockets \u2014 Older",
@@ -46,10 +49,12 @@
    "tag": "Older",
    "anchor": "If it's a Lee, look at the back patch and pockets",
    "tried": [
-    "vintage Lee Riders patch"
+    "vintage Lee Riders patch",
+    "vintage Lee Riders patch label"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 2,
+   "done": true
   },
   {
    "point": "If it's a Lee, look at the back patch and pockets \u2014 Later",
@@ -60,10 +65,12 @@
    "tag": "Later",
    "anchor": "If it's a Lee, look at the back patch and pockets",
    "tried": [
-    "Lee jeans leather patch"
+    "Lee jeans leather patch",
+    "Lee jeans leather patch label"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 2,
+   "done": true
   },
   {
    "point": "If it's a Wrangler, find \"Blue Bell\" \u2014 Older",
@@ -75,7 +82,7 @@
    "anchor": "If it's a Wrangler, find \"Blue Bell\"",
    "tried": [],
    "seen": [],
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "If it's a Wrangler, find \"Blue Bell\" \u2014 Later",
@@ -87,7 +94,7 @@
    "anchor": "If it's a Wrangler, find \"Blue Bell\"",
    "tried": [],
    "seen": [],
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Look at the zipper \u2014 Older",
@@ -98,10 +105,12 @@
    "tag": "Older",
    "anchor": "Look at the zipper",
    "tried": [
-    "Talon metal zipper jeans"
+    "Talon metal zipper jeans",
+    "Talon metal zipper jeans label"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 2,
+   "done": true
   },
   {
    "point": "Look at the zipper \u2014 Later",
@@ -115,7 +124,8 @@
     "nylon coil zipper jeans"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Turn up a cuff \u2014 Older",
@@ -126,13 +136,14 @@
    "tag": "Older",
    "anchor": "Turn up a cuff",
    "tried": [
-    "selvedge jeans cuff"
+    "selvedge jeans cuff",
+    "selvedge jeans cuff label"
    ],
    "seen": [
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Tellason_jeans_cuff.jpg/1280px-Tellason_jeans_cuff.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://upload.wikimedia.org/wikipedia/commons/4/42/Tellason_jeans_cuff.jpg"
    ],
-   "dry": 0
+   "dry": 1
   },
   {
    "point": "Turn up a cuff \u2014 Later",
@@ -146,7 +157,8 @@
     "overlock jeans seam"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   }
  ],
  "complete": false
