@@ -1,0 +1,49 @@
+name: Deploy pipeline clock (Cloudflare)
+# Puts workers/pipeline-cron on Cloudflare with a 20-minute timer (Jay 2026-12-14). It starts
+# video-pipeline.yml and joint-automerge.yml on time, which GitHub's own schedule doesn't.
+# Needs GitHub secret PIPELINE_DISPATCH_TOKEN: a fine-grained token for this repository only,
+# permission Actions: Read and write, nothing else. Stored as an encrypted Worker secret, never printed.
+on:
+  push:
+    branches: [production/cloudflare]
+    paths: ['workers/pipeline-cron/**', '.github/workflows/pipeline-cron-deploy.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency: pipeline-cron-deploy
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      A: a55044847801a4b899ac92ef999a9364
+      NAME: tf-pipeline-cron
+      API: https://api.cloudflare.com/client/v4
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy
+        env:
+          CF: ${{ secrets.CLOUDFLARE }}
+          TOKEN: ${{ secrets.PIPELINE_DISPATCH_TOKEN }}
+        run: |
+          set -o pipefail
+          if [ -z "$TOKEN" ]; then
+            echo "::warning::PIPELINE_DISPATCH_TOKEN secret not set yet; clock not deployed. Add it, then run this workflow." 
+            echo "Pipeline clock waiting for the PIPELINE_DISPATCH_TOKEN secret." >> "$GITHUB_STEP_SUMMARY"; exit 0
+          fi
+          T="$(printf '%s' "$CF" | tr -d '[:space:]')"; H="Authorization: Bearer $T"
+          ok() { echo "$1" | jq -e '.success' >/dev/null || { echo "::error::$2: $(echo "$1" | jq -c '.errors')"; exit 1; }; }
+          KID=$(curl -s -H "$H" "$API/accounts/$A/storage/kv/namespaces?per_page=100" | jq -r '.result[]? | select(.title=="tf-pipeline-cron") | .id')
+          if [ -z "$KID" ]; then
+            R=$(curl -s -X POST -H "$H" -H 'Content-Type: application/json' -d '{"title":"tf-pipeline-cron"}' "$API/accounts/$A/storage/kv/namespaces"); ok "$R" "create storage"
+            KID=$(echo "$R" | jq -r .result.id)
+          fi
+          jq -n --arg kid "$KID" '{main_module:"index.js",compatibility_date:"2025-01-01",
+            bindings:[{type:"kv_namespace",name:"STATE",namespace_id:$kid}],keep_bindings:["secret_text"]}' > /tmp/meta.json
+          R=$(curl -s -X PUT -H "$H" -F "metadata=@/tmp/meta.json;type=application/json" \
+               -F "index.js=@workers/pipeline-cron/index.js;type=application/javascript+module" \
+               "$API/accounts/$A/workers/scripts/$NAME"); ok "$R" "upload code"
+          jq -n --arg v "$(printf '%s' "$TOKEN" | tr -d '[:space:]')" '{name:"DISPATCH_TOKEN",text:$v,type:"secret_text"}' > /tmp/s.json
+          R=$(curl -s -X PUT -H "$H" -H 'Content-Type: application/json' --data-binary @/tmp/s.json "$API/accounts/$A/workers/scripts/$NAME/secrets"); rm -f /tmp/s.json; ok "$R" "set token"
+          R=$(curl -s -X PUT -H "$H" -H 'Content-Type: application/json' -d '[{"cron":"*/20 * * * *"}]' "$API/accounts/$A/workers/scripts/$NAME/schedules"); ok "$R" "set timer"
+          echo "Pipeline clock live: every 20 minutes." >> "$GITHUB_STEP_SUMMARY"
