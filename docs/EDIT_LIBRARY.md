@@ -58,7 +58,8 @@ The Studio director picks techniques by the effect a beat needs, from this map o
 - Jump cut (built (hunt reels))
 - Price ladder with strikes (built (Studio B))
 - Comparison bars that grow (built (Studio B))
-- Message bubbles, one at a time (built (Studio B))
+- Redrawn message bubbles (retired) (not eligible)
+- Cropped original message (not built yet)
 - Corporate title vs reality (built (Studio B))
 - Tilted sticker with pop (built (Studio B))
 - Hold on the punchline (built (Studio B))
@@ -92,7 +93,8 @@ The Studio director picks techniques by the effect a beat needs, from this map o
 
 - Pull-back reveal (built (Studio B))
 - Three-strip rack opener (not built yet)
-- Message bubbles, one at a time (built (Studio B))
+- Redrawn message bubbles (retired) (not eligible)
+- Cropped original message (not built yet)
 - Corporate title vs reality (built (Studio B))
 - Whip pan / motion-blur transition (built (hunt reels))
 - Montage (not built yet)
@@ -105,7 +107,8 @@ The Studio director picks techniques by the effect a beat needs, from this map o
 - Match cut (not built yet)
 - Cutaway / insert detail (built (Studio B))
 - Continuous inspection progress line (not built yet)
-- Message bubbles, one at a time (built (Studio B))
+- Redrawn message bubbles (retired) (not eligible)
+- Cropped original message (not built yet)
 - J-cut (not built yet)
 - L-cut (not built yet)
 - Music at ~96 BPM (Jay (in Instagram))
@@ -320,17 +323,31 @@ The Studio director picks techniques by the effect a beat needs, from this map o
 - **Benchmark:** Major Score 12.5-16.25 s
 - **Source:** docs/VIDEO_BENCHMARKS.md, Drive: Video Style References / 00-Claude-Video-Reference-Logic.txt
 
-### Message bubbles, one at a time
+### Redrawn message bubbles (retired)
 
 *graphic · built (Studio B) · effects: place, continuity, deadpan_comedy*
+
+**Not eligible:** Jay 2026-12-14: no reconstructed chat, even when the words are real. Use message_crop, or skip the beat.
 
 - **What:** Real message text in bubbles, incoming then reply.
 - **Why it works:** Moves the story forward in time without new footage.
 - **Rule:** Reply lands ~20 frames after the first; buyer names, faces and Venmo never shown.
 - **Avoid:** Any private detail; invented messages.
-- **How we do it:** Studio piece "chat" with real bubble text; screen recordings go through fetch_media crop/blur first.
+- **How we do it:** Legacy Studio piece "chat" (p_chat) redraws bubbles. Never selected; kept only so old plans are recognised and rejected.
 - **Benchmark:** Patina F490/511
 - **Source:** docs/VIDEO_BENCHMARKS.md, Drive: Video Style References / 00-Claude-Video-Reference-Logic.txt
+
+### Cropped original message
+
+*footage · not built yet · effects: place, continuity, deadpan_comedy*
+
+- **What:** A crop of the original message screen recording or screenshot, framed on the message text.
+- **Why it works:** Moves the story forward in time with real evidence instead of a reconstruction.
+- **Rule:** Crop so names, avatars, numbers, payment details and faces sit outside the frame; a common first name and a tiny generic icon may stay. If no crop hides the identifying details, skip the beat. Reply beat lands ~20 frames after the first.
+- **Avoid:** Redrawn or retyped bubbles; blur boxes inside the frame; invented messages.
+- **How we do it:** Not built: Studio needs a reviewed source-region crop (FFmpeg crop=w:h:x:y on the original clip, coordinates checked per clip) before the footage piece. Today Studio only scale-fills whole clips (scripts/studio/render.py:369).
+- **Benchmark:** Patina F490/511 (beat timing only)
+- **Source:** AGENTS.md, Jay, 2026-12-14 chat (series voice, glossary, running jokes)
 
 ### Corporate title vs reality
 
@@ -494,7 +511,7 @@ The Studio director picks techniques by the effect a beat needs, from this map o
 
 ## Episode recipes
 
-- **Morning grind:** House color grade (tf-warm LUT) → Smash cut → Corporate title vs reality → Two-line hook, gold line delayed → Message bubbles, one at a time → Comparison bars that grow → End on the open question → Tilted sticker with pop
+- **Morning grind:** House color grade (tf-warm LUT) → Smash cut → Corporate title vs reality → Two-line hook, gold line delayed → Cropped original message → Comparison bars that grow → End on the open question → Tilted sticker with pop
 - **Sourcing run:** House color grade (tf-warm LUT) → Three-strip rack opener → Cold open on the item → Speed ramp → Cutaway / insert detail → Detail callout with gold dash underline → Comparison bars that grow → Hold on the punchline → Tilted sticker with pop
 - **Product doc:** House color grade (tf-warm LUT) → Cold open on the item → Slow push-in → Cutaway / insert detail → Continuous inspection progress line → Pull-back reveal → Sold reveal with a hold → Hold on the punchline
 - **Sale reveal:** House color grade (tf-warm LUT) → Cold open on the item → Price ladder with strikes → Sold reveal with a hold → Comparison bars that grow → Tilted sticker with pop
@@ -504,9 +521,10 @@ The Studio director picks techniques by the effect a beat needs, from this map o
 
 1. Continuous inspection progress line (used by 1 recipe)
 2. Three-strip rack opener (used by 1 recipe)
-3. Speed ramp (used by 1 recipe)
-4. Montage (used by 1 recipe)
-5. Match cut (used by 0 recipes)
-6. J-cut (used by 0 recipes)
-7. L-cut (used by 0 recipes)
-8. Sound hit on the reveal (used by 0 recipes)
+3. Cropped original message (used by 1 recipe)
+4. Speed ramp (used by 1 recipe)
+5. Montage (used by 1 recipe)
+6. Match cut (used by 0 recipes)
+7. J-cut (used by 0 recipes)
+8. L-cut (used by 0 recipes)
+9. Sound hit on the reveal (used by 0 recipes)

@@ -16,6 +16,10 @@ def validate(d):
     errs += [f"{t['id']}: unknown source {t['source']}" for t in d['techniques'] if t['source'] not in d['sources']]
     errs += [f"recipe {r}: unknown technique {i}" for r, l in d['episode_recipes'].items() for i in l if i not in ids]
     errs += [f"{t['id']}: missing 'how'" for t in d['techniques'] if not t.get('how')]
+    off = {t['id'] for t in d['techniques'] if t.get('eligible') is False}
+    errs += [f"{t['id']}: ineligible without a reason" for t in d['techniques'] if t['id'] in off and not t.get('ineligible')]
+    errs += [f"recipe {r}: selects ineligible {i}" for r, l in d['episode_recipes'].items() for i in l if i in off]
+    errs += [f"recipe {r}: selects reconstructed chat" for r, l in d['episode_recipes'].items() if 'chat_bubbles' in l]
     errs += [f"effect {e}: no technique" for e in d['effects'] if not any(e in t['effects'] for t in d['techniques'])]
     return errs
 
@@ -29,12 +33,15 @@ def render(d):
     L += [f"- {p['rule']}" for p in d['principles']]
     L += ['', '## Effects and what produces them', '']
     for e, desc in d['effects'].items():
-        names = [f"{t['name']} ({STATUS[t['status']]})" for t in d['techniques'] if e in t['effects']]
+        names = [f"{t['name']} ({STATUS[t['status']] if t.get('eligible') is not False else 'not eligible'})" for t in d['techniques'] if e in t['effects']]
         L += [f"**{e.replace('_', ' ').capitalize()}**: {desc}.", '', *[f"- {n}" for n in names], '']
     L += ['## Techniques', '']
     for t in d['techniques']:
         L += [f"### {t['name']}", '', f"*{t['kind']} · {STATUS[t['status']]} · effects: {', '.join(t['effects'])}*", '',
               f"- **What:** {t['what']}", f"- **Why it works:** {t['why']}", f"- **Rule:** {t['rule']}", f"- **Avoid:** {t['avoid']}"]
+        if t.get('eligible') is False:
+            L.insert(len(L) - 4, f"**Not eligible:** {t['ineligible']}")
+            L.insert(len(L) - 4, '')
         if t.get('how'):
             L.append(f"- **How we do it:** {t['how']}")
         if t.get('benchmark'):
@@ -43,7 +50,7 @@ def render(d):
     L += ['## Episode recipes', '']
     for r, ids in d['episode_recipes'].items():
         L.append(f"- **{r.replace('_', ' ').capitalize()}:** " + ' → '.join(T[i]['name'] for i in ids))
-    todo = [t for t in d['techniques'] if t['status'] == 'not_built']
+    todo = [t for t in d['techniques'] if t['status'] == 'not_built' and t.get('eligible') is not False]
     use = {t['id']: sum(t['id'] in l for l in d['episode_recipes'].values()) for t in todo}
     L += ['', '## Build queue (not built, most-used first)', '']
     L += [f"{i + 1}. {T[k]['name']} (used by {v} recipe{'s' if v != 1 else ''})" for i, (k, v) in enumerate(sorted(use.items(), key=lambda kv: -kv[1]))]

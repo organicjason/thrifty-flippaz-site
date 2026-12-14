@@ -335,7 +335,7 @@
   {
    "id": "chat_bubbles",
    "kind": "graphic",
-   "name": "Message bubbles, one at a time",
+   "name": "Redrawn message bubbles (retired)",
    "effects": [
     "place",
     "continuity",
@@ -348,7 +348,27 @@
    "source": "benchmarks",
    "benchmark": "Patina F490/511",
    "status": "studio_b",
-   "how": "Studio piece \"chat\" with real bubble text; screen recordings go through fetch_media crop/blur first."
+   "how": "Legacy Studio piece \"chat\" (p_chat) redraws bubbles. Never selected; kept only so old plans are recognised and rejected.",
+   "eligible": false,
+   "ineligible": "Jay 2026-12-14: no reconstructed chat, even when the words are real. Use message_crop, or skip the beat."
+  },
+  {
+   "id": "message_crop",
+   "kind": "footage",
+   "name": "Cropped original message",
+   "effects": [
+    "place",
+    "continuity",
+    "deadpan_comedy"
+   ],
+   "what": "A crop of the original message screen recording or screenshot, framed on the message text.",
+   "why": "Moves the story forward in time with real evidence instead of a reconstruction.",
+   "rule": "Crop so names, avatars, numbers, payment details and faces sit outside the frame; a common first name and a tiny generic icon may stay. If no crop hides the identifying details, skip the beat. Reply beat lands ~20 frames after the first.",
+   "avoid": "Redrawn or retyped bubbles; blur boxes inside the frame; invented messages.",
+   "source": "house",
+   "benchmark": "Patina F490/511 (beat timing only)",
+   "status": "not_built",
+   "how": "Not built: Studio needs a reviewed source-region crop (FFmpeg crop=w:h:x:y on the original clip, coordinates checked per clip) before the footage piece. Today Studio only scale-fills whole clips (scripts/studio/render.py:369)."
   },
   {
    "id": "glam_label_vs_reality",
@@ -599,7 +619,7 @@
    "smash_cut",
    "glam_label_vs_reality",
    "staggered_two_line_hook",
-   "chat_bubbles",
+   "message_crop",
    "stat_bars_grow",
    "cliffhanger_question",
    "sticker_pop_ending"
