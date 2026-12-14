@@ -6,7 +6,7 @@
   "searched": 124,
   "with_candidates": 113,
   "unique_sources": 382,
-  "without_figures": 92
+  "without_figures": 94
  },
  "guides": {
   "are-my-old-dolls-worth-anything": {
@@ -5327,7 +5327,7 @@
    "status": "review"
   },
   "how-to-sell-an-inherited-toy-collection": {
-   "photos": 1,
+   "photos": 0,
    "query": "tinplate toy",
    "offset": 0,
    "held": false,
@@ -5921,7 +5921,7 @@
    "status": "review"
   },
   "how-to-sell-an-inherited-collection-in-santa-cruz-county": {
-   "photos": 2,
+   "photos": 0,
    "query": "antique silver marks",
    "offset": 0,
    "held": false,
