@@ -18,7 +18,7 @@ jobs:
         with:
           fetch-depth: 2
           persist-credentials: false
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone python3-pil python3-fonttools python3-brotli python3-numpy && /usr/bin/python3 -m pip install -q --break-system-packages opencv-python-headless
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone python3-pil python3-fonttools python3-brotli python3-numpy libheif-examples imagemagick && /usr/bin/python3 -m pip install -q --break-system-packages opencv-python-headless
       - name: Drive sign-in (same as studio.yml)
         env:
           VIDEO_DRIVE_JSON: ${{ secrets.VIDEO_DRIVE_JSON }}
@@ -41,16 +41,20 @@ jobs:
           PY
       - name: Fetch originals, render, deliver
         run: |
-          plans=$(git diff --name-only HEAD~1 HEAD -- 'episodes/*.json' || true)
+          plans=$(git diff --name-only HEAD~1 HEAD -- 'episodes/*.json' | grep -v preview || true)
+          if git diff --name-only HEAD~1 HEAD | grep -q 'episodes/preview.json'; then
+            python3 scripts/studio/fetch_media.py episodes/preview.json preview "$RUNNER_TEMP/rclone.conf"
+            montage preview/* -auto-orient -thumbnail 200x356 -tile 8x -geometry +4+4 -label '%f' -quality 60 preview-sheet.jpg
+            rclone --config "$RUNNER_TEMP/rclone.conf" copyto preview-sheet.jpg "tf:04_READY_TO_POST/_review/intake-preview.jpg"
+            echo "Preview sheet delivered"
+            [ -z "$plans" ] && exit 0
+          fi
           [ -z "$plans" ] && plans=$(ls -t episodes/*.json | head -1)
           mkdir -p out
           for plan in $plans; do
             name=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['name'])" "$plan")
             rm -rf media && mkdir media
-            python3 -c "import json,sys;[print(k,v) for k,v in json.load(open(sys.argv[1])).get('drive',{}).items()]" "$plan" | while read fname id; do
-              mkdir -p "dl/$id" && rclone --config "$RUNNER_TEMP/rclone.conf" backend copyid g: "$id" "dl/$id/"
-              mv "dl/$id/"* "media/$fname"
-            done
+            python3 scripts/studio/fetch_media.py "$plan" media "$RUNNER_TEMP/rclone.conf"
             ls -la media
             python3 scripts/studio/render.py "$plan" media "out/$name.mp4"
             ffprobe -v error -show_entries format=duration:stream=width,height,r_frame_rate -of compact "out/$name.mp4"
