@@ -36,6 +36,8 @@ jobs:
           git fetch --no-tags origin production/cloudflare
           test "$(git rev-parse FETCH_HEAD)" = "$GUIDE_BASE_SHA"
           git -c user.name=site-check -c user.email=site-check@users.noreply.github.com merge --no-commit --no-ff "$GUIDE_BASE_SHA"
+      - name: Install ffmpeg for Studio decode tests
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: Test shared Studio handoff and review logic
         run: |
           python3 scripts/test_joint_review.py
