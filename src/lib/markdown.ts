@@ -40,6 +40,17 @@ export function renderGuideBody(md: string, topic = ''): {
   related: { href: string; text: string }[];
   sections: { id: string; text: string }[];
 } {
+  // Commons sometimes appends a photographer's email request to the display
+  // name. Keep the attribution and both links, without publishing that request.
+  md = md.replace(
+    /(<span class="tf-idfig__credit">Photo: <a [^>]+>)([^<]*)(<\/a>)/g,
+    (_credit, opening: string, creator: string, closing: string) => {
+      if (!creator.includes('@')) return _credit;
+      const author = creator.split(/\s+(?:I(?:'|&#x27;|’)d appreciate|please (?:e?mail|contact)|contact me)\b/i)[0].trim();
+      if (!author || author.includes('@')) return _credit;
+      return opening + author.replace(/^(.+) \(\1\)$/, '$1') + closing;
+    }
+  );
   // The trailing "Related: [a](/guides/x/) · [b](/guides/y/)" line becomes cards in the template.
   const related: { href: string; text: string }[] = [];
   md = md.replace(/^Related:\s*(.+)$/m, (_m, line: string) => {
