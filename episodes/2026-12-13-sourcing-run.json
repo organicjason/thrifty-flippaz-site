@@ -1,0 +1,24 @@
+{
+ "name": "2026-12-13-sourcing-run",
+ "treatment": "Sourcing Run (Goodwill hunt): went back in for B-roll, fresh rack, live find, lookup, haul, tally, punchline",
+ "motion": "b",
+ "drive": {
+  "racks.mov": "1pKW74ctnIfs3QMRYxqA5kXA7fX6cBP9X",
+  "find.mov": "1nXHYLMIJ7ewXAAtpC3plKtBTuYNjYqpk",
+  "lookup.png": "1bftkVwyC5KcvcHacp2pTweTEepIHaWoI",
+  "trunk.jpg": "1B0KAKkQnutkPOC-4i4hSqvoBt8cR3ZbZ",
+  "trunk_pile.jpg": "1rlS3SQ3YYiUVz4pzgShxKAC_oXHFmGLv"
+ },
+ "facts": "Jay, Dec 13-14: went back into Goodwill for B-roll, fresh rack rolled out, found two YoungLA sweats at $7 each and bought both (on video, IMG_6515). Same haul: Bed|Stu purse, woven basket, bamboo jewelry box, gloves, makeup case. Spent $60, could be about $300 (Jay's estimate). Bed|Stu Rockababy shows $295 new at Nordstrom/Dillard's in his lookup screenshot. Nothing listed yet. IMG_6515 starts at 2.0 s to keep the Goodwill worker's face out.",
+ "shots": [
+  {"piece": "hook", "src": "racks.mov", "at": 0, "dur": 2.5, "kicker": "Goodwill / Dec 13", "lines": ["Went back in", "for B-roll."]},
+  {"piece": "hook", "src": "find.mov", "at": 2.0, "dur": 2.5, "lines": ["Fresh rack", "rolls out."]},
+  {"piece": "reveal", "src": "find.mov", "at": 4.5, "dur": 2.5, "kicker": "Goodwill / $7 each", "lines": ["Left with", "two YoungLA sweats."]},
+  {"piece": "tag", "src": "lookup.png", "dur": 2.5, "focal": [0.5, 0.3], "kicker": "Bed|Stu Rockababy / same trip", "lines": ["Market research.", "$295 new."]},
+  {"piece": "hook", "src": "trunk.jpg", "dur": 2.5, "focal": [0.3, 0.45], "kicker": "Same trip", "lines": ["Purse. Gloves. Makeup case.", "Basket. Jewelry box."]},
+  {"piece": "stat", "src": "trunk_pile.jpg", "dur": 3.75, "kicker": "Dec 13 / Santa Cruz",
+   "rows": [{"label": "Spent", "value": "$60", "frac": 0.2}, {"label": "Could be", "value": "~$300", "frac": 1.0, "gold": true}],
+   "foot": "Jay's estimate / not sold yet"},
+  {"piece": "sticker", "src": "trunk_pile.jpg", "dur": 3.75, "lines": ["Went in for B-roll.", "Came out with inventory."], "tag": "B-roll status: unclear."}
+ ]
+}
