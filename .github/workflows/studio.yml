@@ -19,7 +19,12 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone python3-pil python3-fonttools python3-brotli python3-numpy && /usr/bin/python3 -m pip install -q --break-system-packages faster-whisper
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone python3-venv
+      - name: Install shared Studio dependencies and transcription
+        run: |
+          /usr/bin/python3 -m venv "$RUNNER_TEMP/studio"
+          "$RUNNER_TEMP/studio/bin/python" -m pip install -q -r scripts/studio/requirements.txt faster-whisper
+          echo "$RUNNER_TEMP/studio/bin" >> "$GITHUB_PATH"
       - uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
@@ -44,19 +49,16 @@ jobs:
           p.write_text('[g]\n' + base + '\n[tf]\n' + base + 'root_folder_id = 1swhlbQDTxVyrIR1T5yRi1SF0ACphTkTp\n')
           p.chmod(0o600)
           PY
-      - name: Download footage
-        run: |
-          mkdir -p media
-          grep -E '^[A-Za-z0-9_-]{20,}$' config/studio-request.txt | while read id; do
-            rclone --config "$RUNNER_TEMP/rclone.conf" backend copyid g: "$id" media/ && echo "got $id" || echo "FAILED $id"
-          done
-          ls -la media
+      - name: Stage each Drive original separately
+        env:
+          RCLONE_CONFIG: ${{ runner.temp }}/rclone.conf
+        run: /usr/bin/python3 scripts/studio/workspace.py stage
       - name: Transcripts (faster-whisper, free)
         run: |
           for f in media/*; do
             case "${f,,}" in *.mov|*.mp4|*.m4v) ;; *) continue ;; esac
             ffmpeg -v error -y -i "$f" -ac 1 -ar 16000 "$RUNNER_TEMP/a.wav" || continue
-            /usr/bin/python3 - "$RUNNER_TEMP/a.wav" "${f%.*}.transcript.json" <<'PY' || echo "transcript failed: $f"
+            python3 - "$RUNNER_TEMP/a.wav" "${f%.*}.transcript.json" <<'PY' || echo "transcript failed: $f"
           import json, sys, wave, numpy as np
           from faster_whisper import WhisperModel
           w = wave.open(sys.argv[1]); a = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
@@ -70,8 +72,8 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.CHATGBTAPI }}
         run: |
           notes=$(sed -n 's/^notes: *//p' config/studio-request.txt)
-          /usr/bin/python3 scripts/studio/direct.py media out "$notes"
-          cat out/plan.json out/review.json
+          python3 scripts/studio/direct.py media out "$notes"
+          /usr/bin/python3 scripts/studio/workspace.py seal
       - name: Save to Drive 04_READY_TO_POST
         run: |
           name="studio-$(date -u +%Y%m%d)-${{ github.run_id }}"

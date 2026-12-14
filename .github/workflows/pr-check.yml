@@ -3,6 +3,7 @@ name: Site check
 # Runs on every proposed site change. Agents publish (merge) only when this passes.
 on:
   pull_request:
+    types: [opened, synchronize, reopened, edited]
     branches: [production/cloudflare]
   workflow_call:
     inputs:
@@ -16,6 +17,7 @@ on:
 permissions:
   contents: read
   pull-requests: read
+  issues: read
 
 jobs:
   check:
@@ -34,6 +36,17 @@ jobs:
           git fetch --no-tags origin production/cloudflare
           test "$(git rev-parse FETCH_HEAD)" = "$GUIDE_BASE_SHA"
           git -c user.name=site-check -c user.email=site-check@users.noreply.github.com merge --no-commit --no-ff "$GUIDE_BASE_SHA"
+      - name: Test shared Studio handoff and review logic
+        run: |
+          python3 scripts/test_joint_review.py
+          python3 -m venv "$RUNNER_TEMP/studio-check"
+          "$RUNNER_TEMP/studio-check/bin/python" -m pip install -q -r scripts/studio/requirements.txt
+          "$RUNNER_TEMP/studio-check/bin/python" -m unittest discover -s scripts/studio
+      - name: Check linked joint decision for this PR revision
+        if: github.event_name == 'pull_request' && (startsWith(github.head_ref, 'joint/') || contains(github.event.pull_request.body, 'Joint review:'))
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/joint_review.py "${{ github.event.pull_request.number }}" "${{ github.event.pull_request.head.sha }}"
       - uses: actions/setup-node@v4
         with:
           node-version: 22

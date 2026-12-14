@@ -28,6 +28,7 @@ def usable(c):
     if (
         not LICENSE.fullmatch(c.get("license") or "")
         or not (c.get("creator") or "").strip()
+        or "@" in c["creator"]
     ):
         return False
     if not isinstance(c.get("title"), str) or not c.get("title"):
