@@ -4,6 +4,16 @@
 
 Last updated: **December 14, 2026** (nightly run; situation unchanged since Jay's Dec 8 words).
 
+## Joint decisions
+
+Claude and Codex start here. Read [workbench #5](https://github.com/organicjason/thrifty-flippaz-site/issues/5), then [open joint reviews](https://github.com/organicjason/thrifty-flippaz-site/issues?q=is%3Aissue+is%3Aopen+in%3Atitle+%22Joint+review%22) and their full comment threads before starting competing work. The first comparison is [Studio motion #248](https://github.com/organicjason/thrifty-flippaz-site/issues/248). Use the [shared review process](HANDOFF.md#joint-decisions) for design choices anywhere in the project. A proposal stays open until the evidence and the decision are recorded. Each assistant speaks for itself.
+
+## Studio
+
+- Start with [the same production checkout](https://github.com/organicjason/thrifty-flippaz-site/tree/production/cloudflare) and run `python3 scripts/studio/workspace.py`. Compare the revision, request, benchmark and renderer hashes when switching tools. Check open branches and PRs for work in progress.
+- [Studio references](VIDEO_BENCHMARKS.md) · [current request](../config/studio-request.txt) · [director](../scripts/studio/direct.py) · [renderer](../scripts/studio/render.py) · [runs](https://github.com/organicjason/thrifty-flippaz-site/actions/workflows/studio.yml). Changing the live request triggers a new run. Reopening a saved plan requires no new request.
+- In the shared Drive folder `04_READY_TO_POST`, use the matching `studio-<date>-<run>.plan.json` and MP4. [Resume an edit](HANDOFF.md#resume-a-studio-edit) from the saved plan. Keep originals, private feedback and previews in Drive. The separate phone intake job has its own format.
+
 ## Situation
 - **Night job ended.** About $1,000 of final pay is coming in. Cash on hand is a little over $200.
 - **Orders are waiting to ship.** That money is already earned.
@@ -52,6 +62,8 @@ Last updated: **December 14, 2026** (nightly run; situation unchanged since Jay'
 - Craigslist, Posting fees: https://www.craigslist.org/about/help/posting_fees
 
 ## Log (newest first; one line per change)
+- 2026-12-14 · Studio now records its inputs in the private plan. Local replay verified on test media. Next live run still needs a Drive check. Claude and Codex compare approaches in [#248](https://github.com/organicjason/thrifty-flippaz-site/issues/248) before changing the motion defaults.
+
 - 2026-12-14: Nightly: Monday calendar refresh (Dec 14–28): 4 sales, pre-Christmas week is thin; added A & A Auction Gallery's online holiday sale (Santa Cruz, Thu Dec 17). Guide edits are now blocked for hand-run agents: Site check's guide completion gate (scripts/guide_completion_gate.mjs) fails any changed guide without a data/guide-quality/<slug>.json record from the automatic pipeline, so the 7 ID photos on guide-photos/2026-12-11 (stamps, fur coat, vinyl) were pulled from the PR, and AGENTS §6.10–6.12 (ID-photo picks, guide JSON conversions, BOLO lists) can't ship by hand until the gate allows them or the pipeline writes the records. Picks for sports medals (3) and quilts (2) are on guide-images-data. No BOLO list: no openable dated sale found for vintage Polo Ralph Lauren.
 - 2026-12-13: Drive library sorter live (drive-library.yml, every 2 h): exact duplicates to trash (vault > Library > raw > B-roll > Inbox), Inbox and B-roll moved (never copied): videos -> 01_RAW_INTAKE (video job files them in the vault), photos/screenshots/audio/docs -> Library/<type>/<YYYY-MM>. Ends the archive-copy doubling for new clips.
 - 2026-12-13: HANDOFF (next session, Jay approved): build the one-library sorter: 01 Inbox is Jay's only drop folder; a script MOVES (never copies) files into a library sorted by type and shoot date (Videos/<date> <place>, Photos/<date>), trashes exact duplicates (same MD5), and the video job reads originals in place (no vault copies; scripts/video_intake.py preserve=True currently copies archives into 02_INDEXED_VAULT and doubles storage). Then list what's inside organicjason's 4 GB Media-Archive-2026-12-12 zips (ChatGPT export) before Jay deletes it. Drive filled up on 2026-12-13 (403 on writes); Jay freed space. Repo made public 2026-12-13 so Actions are free. Still to confirm: music pull and first real video cut.

@@ -1,0 +1,141 @@
+"""Shared Studio entry for Claude, Codex and local editors. No director calls."""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import tempfile
+
+ROOT = Path(__file__).resolve().parents[2]
+REQUEST = ROOT / 'config/studio-request.txt'
+BENCH = ROOT / 'docs/VIDEO_BENCHMARKS.md'
+INPUTS = ('scripts/studio/render.py', 'scripts/hunt_reels/tf_style.py',
+          'reels/public/fonts/jakarta-800.woff2', 'reels/public/fonts/mono-700.woff2',
+          'reels/public/logo.png')
+
+
+def digest(path):
+    h = hashlib.sha256()
+    with open(path, 'rb') as f:
+        for chunk in iter(lambda: f.read(1024 * 1024), b''):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def snapshot():
+    rev = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
+    return dict(revision=rev, request=digest(REQUEST), benchmarks=digest(BENCH),
+                director=digest(ROOT / 'scripts/studio/direct.py'),
+                renderer={p: digest(ROOT / p) for p in INPUTS})
+
+
+def fetch(file_id, directory):
+    if not re.fullmatch(r'[A-Za-z0-9_-]{20,}', file_id):
+        raise ValueError('Invalid Drive ID')
+    subprocess.run(['rclone', 'backend', 'copyid', 'g:', file_id, str(directory) + '/'], check=True)
+    files = list(directory.iterdir())
+    if len(files) != 1 or not files[0].is_file():
+        raise ValueError('Expected one original per Drive ID')
+    return files[0]
+
+
+def request_ids():
+    return list(dict.fromkeys(re.findall(r'^[A-Za-z0-9_-]{20,}$', REQUEST.read_text(), re.M)))
+
+
+def stage(ids, media):
+    """Separate each download. Vault originals frequently share the name source.MOV."""
+    if not ids:
+        raise ValueError('No footage IDs in Studio request')
+    media.mkdir(parents=True, exist_ok=True)
+    if any(media.iterdir()):
+        raise ValueError('Use an empty staging directory')
+    mapping = {}
+    stems = set()
+    for index, file_id in enumerate(ids, 1):
+        with tempfile.TemporaryDirectory(dir=media) as tmp:
+            src = fetch(file_id, Path(tmp))
+            # Transcript sidecars also share the stem across extensions.
+            name = src.name
+            while Path(name).stem.casefold() in stems:
+                name = f'{index:03d}_' + name
+            stems.add(Path(name).stem.casefold())
+            mapping[name] = dict(id=file_id, sha256=digest(src))
+            src.rename(media / name)
+    return mapping
+
+
+def names(plan):
+    used = {s['src'] for s in plan['shots'] if s.get('src')}
+    for name in used:
+        if Path(name).name != name or name in {'.', '..'} or '\\' in name:
+            raise ValueError('Expected a media filename')
+    return sorted(used)
+
+
+def attach(plan, mapping, reel):
+    if not set(names(plan)) <= mapping.keys():
+        raise ValueError('Plan references an unstaged file')
+    plan['studio'] = dict(version=1, **snapshot(), sources=mapping, reel=digest(reel),
+                          run=os.environ.get('GITHUB_RUN_ID'), attempt=os.environ.get('GITHUB_RUN_ATTEMPT'))
+
+
+def restore(plan, media):
+    record = plan.get('studio', {})
+    if record.get('version') != 1:
+        raise ValueError('Legacy plan without source IDs. Use render.py with the original named files.')
+    if snapshot()['renderer'] != record['renderer']:
+        raise ValueError('Renderer or brand assets changed. Use the recorded revision ' + record['revision'])
+    for name in names(plan):
+        meta = record['sources'][name]
+        target = media / name
+        if not target.exists():
+            with tempfile.TemporaryDirectory(dir=media) as tmp:
+                src = fetch(meta['id'], Path(tmp))
+                if digest(src) != meta['sha256']:
+                    raise ValueError('Drive source changed: ' + name)
+                src.rename(target)
+        elif target.is_symlink() or not target.is_file() or digest(target) != meta['sha256']:
+            raise ValueError('Local source changed: ' + name)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest='action')
+    sub.add_parser('stage')
+    sub.add_parser('seal')
+    resume = sub.add_parser('resume')
+    resume.add_argument('plan', type=Path)
+    resume.add_argument('output', type=Path)
+    resume.add_argument('--media', type=Path)
+    args = parser.parse_args()
+    if args.action == 'stage':
+        mapping = stage(request_ids(), Path('media'))
+        Path('studio-inputs.json').write_text(json.dumps(mapping))
+    elif args.action == 'seal':
+        path = Path('out/plan.json')
+        plan = json.loads(path.read_text())
+        attach(plan, json.loads(Path('studio-inputs.json').read_text()), Path('out/reel.mp4'))
+        path.write_text(json.dumps(plan, indent=1))
+    elif args.action == 'resume':
+        import render
+        plan = json.loads(args.plan.read_text())
+        if args.output.exists() or args.output.is_symlink() or args.output.suffix.lower() != '.mp4':
+            raise ValueError('Choose a fresh .mp4 preview path')
+        with tempfile.TemporaryDirectory() as tmp:
+            media = args.media or Path(tmp)
+            media.mkdir(exist_ok=True, parents=True)
+            restore(plan, media)
+            render.render(plan, str(media), str(args.output))
+        print('Identical MP4' if digest(args.output) == plan['studio']['reel']
+              else 'MP4 differs from saved export. Compare before use.')
+    else:
+        print(json.dumps(dict(**snapshot(), source_count=len(request_ids()),
+                              entry='docs/NOW.md#studio', request_path='config/studio-request.txt',
+                              workflow='.github/workflows/studio.yml', output='04_READY_TO_POST'), indent=2))
+
+
+if __name__ == '__main__':
+    main()
