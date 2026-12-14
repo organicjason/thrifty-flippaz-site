@@ -63,8 +63,8 @@ def request(history, output):
     ids, digests = [], set()
     for k in dict.fromkeys(output["sources"]):
         a = assets.get(k, {})
-        # positive clearance only: indexed as not private, with a known digest
-        if not (ID.fullmatch(k) and a.get("private") is False and a.get("sha256")):
+        # positive clearance only: an explicit index decision or a digest-matched public label (history.catalog)
+        if not (ID.fullmatch(k) and a.get("cleared") is True and not a.get("private") and a.get("sha256")):
             continue
         if a["sha256"] in digests:
             continue                                  # an alias of footage already listed

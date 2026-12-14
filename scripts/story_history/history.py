@@ -81,6 +81,8 @@ def catalog(scan):
         when = datetime.fromtimestamp(stamp, PT).isoformat() if stamp else None
         assets[key].update(captured=when, sha256=row["sha256"], series=row["routing"]["series"],
                            private=row["routing"].get("private", False),
+                           # Explicit decisions only: a missing privacy field never clears a source (#270).
+                           cleared=row["routing"].get("private") is False,
                            segments=row.get("segments", []) if row.get("owner_audio") else [])
         by_hash[row["sha256"]].append(key)
     for key in scan.get("quarantine", []):
@@ -98,12 +100,17 @@ def catalog(scan):
             asset["sha256"] = digest
             if label.get("private") is not False or label.get("subject") in ("screen","unknown"):
                 asset["private"] = True
+            else:
+                asset["cleared"] = True              # explicit, digest-matched public label
             if (label.get("kind")=="photo" and label.get("private") is False and
                     label.get("subject") not in (None,"unknown","screen") and not label.get("candidate_unit")
                     and label.get("evidence_scope")!="illustration_only"):
                 asset["original_photo"] = True
             if label.get("windows"):
                 asset["ranges"] = label["windows"]
+    for asset in assets.values():
+        if asset.get("private"):
+            asset["cleared"] = False                 # private, screen, quarantine or conflict always wins
     for plan_id, plan in scan["plans"].items():
         sources = plan.get("studio", {}).get("sources") or plan.get("source_files", {})
         for i, shot in enumerate(plan["shots"]):

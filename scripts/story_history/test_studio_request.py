@@ -108,7 +108,7 @@ class StudioBridge(unittest.TestCase):
     def test_alias_of_rendered_clip_stays_covered(self):
         alias = "5" * 25 + "alias"
         self.scan["media"][alias] = "IMG_1 copy.MOV"
-        self.scan["indexes"].append(dict(id=alias, sha256="h" + V1, captured=1797196121, routing={"series": "The_Hunt"}))
+        self.scan["indexes"].append(dict(id=alias, sha256="h" + V1, captured=1797196121, routing={"series": "The_Hunt", "private": False}))
         src = {"a": dict(id=V1, sha256="h" + V1), "b": dict(id=V2, sha256="h" + V2)}
         self.scan["plans"]["plan1"] = dict(studio=dict(sources=src), shots=[dict(src="a", at=0, dur=2.5),
                                                                            dict(src="b", at=0, dur=2.5)])
@@ -126,6 +126,42 @@ class StudioBridge(unittest.TestCase):
         self.assertIsNone(reason)
         self.assertNotIn("Private errand", text)
         self.assertIn("Fresh rack at Goodwill", text)
+
+    # Codex regressions on 9544bdf (#270): clearance is explicit, through history.build
+    def labelled(self, drop_index=(), labels=None):
+        self.scan["indexes"] = [r for r in self.scan["indexes"] if r["id"] not in drop_index]
+        self.scan["labels"] = labels or {}
+        return self.history()
+
+    def public(self, key, kind="video", subject="rack"):
+        return {"h" + key: dict(ids=[key], private=False, subject=subject, kind=kind)}
+
+    def test_label_clears_an_unindexed_photo_in_order(self):
+        h = self.labelled(drop_index=(S1,), labels=self.public(S1, kind="photo", subject="tag"))
+        text, reason = request(h, self.hunt(h))
+        self.assertIsNone(reason)
+        self.assertEqual(self.workspace_ids(text), [V1, S1, V2])
+
+    def test_reviewed_video_labels_clear_unindexed_videos(self):
+        labels = {**self.public(V2), **self.public(S1, kind="photo", subject="tag")}
+        h = self.labelled(drop_index=(S1, V2), labels=labels)
+        self.assertEqual(self.workspace_ids(request(h, self.hunt(h))[0]), [V1, S1, V2])
+
+    def test_missing_privacy_alone_never_clears(self):
+        for r in self.scan["indexes"]:
+            if r["id"] == V2:
+                r["routing"].pop("private")
+        h = self.labelled()
+        self.assertEqual(request(h, self.hunt(h)), (None, "needs two distinct videos"))
+
+    def test_private_or_screen_label_stays_held(self):
+        for bad in (dict(private=True, subject="rack"), dict(private=False, subject="screen")):
+            h = self.labelled(labels={"h" + V2: dict(ids=[V2], kind="video", **bad)})
+            self.assertEqual(request(h, self.hunt(h)), (None, "needs two distinct videos"), bad)
+
+    def test_conflicting_label_digest_stays_held(self):
+        h = self.labelled(labels={"other-digest": dict(ids=[V2], private=False, subject="rack", kind="video")})
+        self.assertEqual(request(h, self.hunt(h)), (None, "needs two distinct videos"))
 
 
 if __name__ == "__main__":
