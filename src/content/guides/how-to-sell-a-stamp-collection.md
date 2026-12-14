@@ -43,6 +43,8 @@ Start with the oldest pages and any album devoted to one country or one subject.
 
 These are what a buyer checks once a stamp looks interesting, and they're why two copies of the same stamp can sell far apart. The APS expertizing service lists what it treats as faults.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/how-to-sell-a-stamp-collection/r1-1A.webp" alt="Perforated edges of a Basutoland stamp overprinted 12½ cents" width="1024" height="839" loading="lazy" /><figcaption>Follow the white teeth around all four edges. Look for short teeth or gaps where a tooth has torn away.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Basutoland_1961_12%C2%BD_Cent_Surcharged_Stamp_Aeroplane_Over_Lancers_Gap_GB-BA_65a.jpg" rel="noopener" target="_blank">De La Rue &amp; Co. Ltd. | Government Printer, Pretoria (O)</a>, Public domain, via Wikimedia Commons</span></figcaption></figure>
+
 | Check | Sound | Faulted |
 | --- | --- | --- |
 | **Paper** | Whole and even | Tears, thins, pinholes, scuffs |
@@ -59,6 +61,8 @@ The National Postal Museum's grading scale runs the same way: a superb stamp has
 ## Covers and postal history
 
 A cover is a whole envelope or card that went through the mail. Collectors of postal history pay for the postmarks, route and rate as much as for the stamp.
+
+<figure class="tf-idfig"><img src="/assets/guide-photos/how-to-sell-a-stamp-collection/r1-3A.webp" alt="Ukrainian first-day cover with a postmark across the portrait stamp" width="1200" height="857" loading="lazy" /><figcaption>Keep the envelope intact. The postmark crosses the corner of the stamp onto the envelope.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Bohdan_Stupka._1941-2012_-_First_day_cover_(Postmark_Kyiv-01001).jpg" rel="noopener" target="_blank">Roysma</a>, Public domain, via Wikimedia Commons</span></figcaption></figure>
 
 | | Keep whole | Usually bulk |
 | --- | --- | --- |
@@ -85,6 +89,8 @@ Many inherited collections include sheets and books of unused US stamps from the
 ## Certificates: when a stamp is worth expertizing
 
 An expert certificate is an opinion on whether a stamp is genuine and in the condition claimed. The APS runs its own expertizing service (APEX) and says it's easier to sell an item with a certificate attesting to its genuineness.
+
+<figure class="tf-idfig"><img src="/assets/guide-photos/how-to-sell-a-stamp-collection/r1-4A.webp" alt="Professional Stamp Experts certificate for a four-cent stamp with a flaw noted above the photo" width="779" height="1200" loading="lazy" /><figcaption>Match the stamp to the photo on the certificate. Here the opinion calls out a short perforation at lower left.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Professional_Stamp_Experts_certificate_for_Scott_215,_1888_4%C2%A2_Carmine.jpg" rel="noopener" target="_blank">Mikepascoe</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en" rel="license noopener" target="_blank">CC0</a>, via Wikimedia Commons</span></figcaption></figure>
 
 | Expertize | Don't bother |
 | --- | --- |

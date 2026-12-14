@@ -1,3 +1,9 @@
+import { addedPhotos, checkPhotoAdditions } from "./guide_photo_additions.mjs";
+import { execFileSync } from "node:child_process";
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+
 import assert from "node:assert/strict";
 import test from "node:test";
 import { auditGuideRecord } from "./guide_completion_gate.mjs";
@@ -97,4 +103,47 @@ test("review-ready rejects any manual or missing pipeline stage", () => {
   const missing = structuredClone(record);
   delete missing.pipeline.stages.photos;
   assert.ok(auditGuideRecord(missing, guide).some((error) => error.includes("stage photos")));
+});
+
+const article = "---\nslug: coins\n---\n\nCheck the date.\n\nMore details.\n";
+const block = '<figure class="tf-idfig"><img src="/assets/guide-photos/coins/r1-1A.webp" alt="Coin edge" width="320" height="200" loading="lazy" /><figcaption>Check this edge.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Coin.jpg" rel="noopener" target="_blank">Photographer</a>, Public domain, via Wikimedia Commons</span></figcaption></figure>';
+const inserted = article.replace("More details.", block + "\n\nMore details.");
+
+test("existing Markdown accepts a credited insert without changing the article", () => {
+  assert.equal(addedPhotos(article, inserted, "coins").length, 1);
+  const cc0 = inserted.replace("Public domain", '<a href="https://creativecommons.org/publicdomain/zero/1.0/deed.en" rel="license noopener" target="_blank">CC0</a>');
+  assert.equal(addedPhotos(article, cc0, "coins").length, 1);
+});
+
+test("article, attribution, image and markup changes cannot use the photo path", () => {
+  for (const bad of [
+    inserted.replace("slug: coins", "slug: altered"), inserted.replace("Check the date.", "Changed."),
+    inserted.replace("More details.", ""), inserted.replace("Coin edge", " "),
+    inserted.replace("Check this edge.", "<script>bad()</script>"),
+    inserted.replace("Photographer", ""), inserted.replace("Public domain", "CC BY-NC"),
+    inserted.replace("commons.wikimedia.org", "example.org"), inserted.replace("/coins/", "/other/"),
+    inserted.replace("r1-1A.webp", "../bad.webp"), inserted.replace(block, block+"\n\n"+block),
+    inserted.replace("loading", 'onerror="bad()" loading'), article
+  ]) assert.throws(() => addedPhotos(article, bad, "coins"));
+  assert.throws(() => addedPhotos(inserted, article, "coins"));
+});
+
+test("verify the base revision and decode new assets before allowing photo additions", async t => {
+  const {default: sharp} = await import("sharp");
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), "guide-photos-"));
+  t.after(() => fs.rmSync(root, {recursive:true, force:true}));
+  const git = (...args) => execFileSync("git", ["-c","user.name=Test","-c","user.email=test@example.org",...args],{cwd:root});
+  const file = "src/content/guides/coins.md", asset = "public/assets/guide-photos/coins/r1-1A.webp";
+  const write = (p, data) => fs.writeFileSync(path.join(root,p),data);
+  for (const p of [file,asset]) fs.mkdirSync(path.dirname(path.join(root,p)), {recursive:true});
+  git("init","-q"); write(file, article); git("add","."); git("commit","-qm","base");
+  const base = git("rev-parse","HEAD").toString().trim();
+  const run = () => checkPhotoAdditions({root, file, base, files:[file,asset]});
+  const pixels = await sharp({create:{width:320,height:200,channels:3,background:"white"}}).webp().toBuffer();
+  write(asset,pixels); write(file,inserted); git("add","."); git("commit","-qm","add photo");
+  assert.equal(await run(),1);
+  write(file,inserted.replace('width="320"', 'width="321"'));
+  await assert.rejects(run, /dimensions/);
+  write(file,inserted); write(asset, "broken"); await assert.rejects(run);
+  fs.unlinkSync(path.join(root, asset)); await assert.rejects(run);
 });

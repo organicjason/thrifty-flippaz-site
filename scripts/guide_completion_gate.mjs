@@ -4,6 +4,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
+import { checkPhotoAdditions } from "./guide_photo_additions.mjs";
 import { benchmarkBlockers } from "./guide_improve.mjs";
 
 const ROOT = process.cwd();
@@ -130,7 +131,7 @@ function changedFiles(base) {
   const explicit = process.argv.filter((arg) => arg.startsWith("src/content/guides/") || arg.startsWith("src/content/guide-data/"));
   if (explicit.length) return explicit;
   if (!base) throw new Error("Pass --base <sha/ref> or explicit guide file paths");
-  return execFileSync("git", ["diff", "--name-only", base, "HEAD"], { encoding: "utf8" })
+  return execFileSync("git", ["diff", "--no-renames", "--name-only", base, "HEAD"], { encoding: "utf8" })
     .split("\n")
     .map((line) => line.trim())
     .filter(Boolean);
@@ -141,7 +142,7 @@ function parseArgs() {
   return { base: index >= 0 ? process.argv[index + 1] : process.env.GUIDE_BASE_SHA };
 }
 
-export function runGate(files, root = ROOT) {
+export async function runGate(files, root = ROOT, base) {
   const changedGuides = files.filter(isGuidePath);
   if (changedGuides.length === 0) {
     console.log("Guide completion gate: no guide content changed.");
@@ -153,6 +154,17 @@ export function runGate(files, root = ROOT) {
     const slug = slugFromGuidePath(file);
     const recordPath = path.join(root, "data", "guide-quality", `${slug}.json`);
     const guidePath = path.join(root, file);
+    if (base && file.endsWith(".md") && !fs.existsSync(recordPath) &&
+        !files.includes("data/guide-quality/" + slug + ".json") &&
+        !fs.existsSync(path.join(root, "src/content/guide-data", slug + ".json"))) {
+      try {
+        const count = await checkPhotoAdditions({root, file, base, files});
+        console.log(file + ": " + count + " verified photo inserts, no guide completion credit.");
+      } catch (error) {
+        failures.push(file + ": photo-only check failed: " + error.message);
+      }
+      continue;
+    }
     if (!fs.existsSync(recordPath)) {
       failures.push(`${file}: missing ${path.relative(root, recordPath)}`);
       continue;
@@ -171,7 +183,7 @@ export function runGate(files, root = ROOT) {
     console.error("Guide completion gate failed:\n- " + failures.join("\n- "));
     return 1;
   }
-  console.log(`Guide completion gate passed for ${changedGuides.length} changed guide(s).`);
+  console.log(`Guide change checks passed for ${changedGuides.length} changed guide(s).`);
   return 0;
 }
 
@@ -179,7 +191,7 @@ const invokedDirectly = process.argv[1] && fileURLToPath(import.meta.url) === pa
 if (invokedDirectly) {
   try {
     const { base } = parseArgs();
-    process.exitCode = runGate(changedFiles(base));
+    process.exitCode = await runGate(changedFiles(base), ROOT, base);
   } catch (error) {
     console.error(`Guide completion gate error: ${error.message}`);
     process.exitCode = 1;
