@@ -114,6 +114,12 @@ Every receipt is rechecked: it must be in review, inside 7 days, unchanged and u
 available units' product photos, and What_Sold needs a verified sale. No queue file means the existing feed
 posting runs unchanged. A malformed queue holds everything in it. The publisher is not wired to the queue yet.
 
+**Studio bridge (#270, dry run).** `python3 scripts/story_history/studio_request.py --history <history.json>`
+turns each Reel output in review into a Studio request: `motion: b`, notes built only from the events' date,
+summary, unit names and recorded paid_cents, and the output's explicitly cleared Drive IDs in order (an index decision or a digest-matched public label; a missing privacy field never clears). It holds outputs
+with fewer than two distinct videos, outputs an existing 04_READY_TO_POST plan already covers, and held outputs.
+`--write` replaces `config/studio-request.txt`, which starts Studio once merged. Nothing posts.
+
 Each batch has an `events` array. Example using fictional identifiers:
 
 ```json

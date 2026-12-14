@@ -18,3 +18,19 @@ python3 scripts/studio/video_check.py \
 - A private cut must have one silent 1080 × 1920 video stream at 24 fps, continuous shot ranges, cues within those ranges and the expected decoded frame count. The check cannot establish what each frame shows. Inspect privacy, readability, evidence and narrative before approval.
 
 Reuse the same private report to avoid decoding unchanged files again. Only use a report you created and trust. The script rereads the timeline and product records every time. A nonzero exit means the check needs attention. Private inputs and reports stay outside the repository. No publishing step runs.
+
+## Test a video request before spending
+
+Run the local check on **reviewed** label exports and original media. Keep both outside Git. Use an empty report path on each run.
+
+```sh
+python3 scripts/studio/footage_check.py --labels "$PRIVATE/labels" \
+  --media "$PRIVATE/originals" --request config/studio-request.txt \
+  --report "$PRIVATE/preflight.json"
+```
+
+The checker reads version 1 `media-labels-*.json` batches. Request IDs look up the recorded digests. It hashes the files in the supplied directory, discards aliases and groups by explicit session. It checks each requested group alone and with local alternatives from that session. Omit `--request` to scan all sessions. No Drive reads, edits, model calls or uploads occur.
+
+The private report compares the original selection and each candidate. The timing probe uses whole 1.25-second intervals inside permitted ranges, video only, with up to 15 seconds counted per source. It asks the Studio validator to check time and source balance. A pass means at least one candidate fits that probe. The suggested timing is for an editor, with placeholder captions. Keep the original request unchanged until the editor checks the story, privacy, source mapping, sharpness and prior use. Review-only sections and extra photos cannot satisfy this video-only check.
+
+Exit 0 means a timing candidate exists, 2 means hold, and 1 means the inputs or output path need attention. A hold can still leave enough material for a separately reviewed manual edit. Never change privacy or evidence labels to make the check pass.
