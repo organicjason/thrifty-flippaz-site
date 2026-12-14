@@ -32,9 +32,12 @@ def events_for(history, output):
     return [history["events"][k] for k in (unit or {}).get("events", []) if k in history["events"]]
 
 
-def notes(history, output):
+def notes(history, output, ids):
+    """Facts only from events that contribute eligible footage to this request."""
     parts = []
-    for e in sorted(events_for(history, output), key=lambda e: (e["date"], e["id"])):
+    chosen = set(ids)
+    events = [e for e in events_for(history, output) if any(m.get("id") in chosen for m in e.get("media", []))]
+    for e in sorted(events, key=lambda e: (e["date"], e["id"])):
         line = f"{e['date']}. {e.get('summary', '').strip()}".strip()
         for uid, fields in sorted(e.get("units", {}).items()):
             name = fields.get("name") or history["units"].get(uid, {}).get("name")
@@ -54,24 +57,43 @@ def request(history, output):
     if output["stage"] != "review":
         return None, output.get("reason") or output["stage"]
     assets = history["assets"]
-    ids = [k for k in dict.fromkeys(output["sources"])
-           if k in assets and not assets[k].get("private") and ID.match(k)]
+    for field in ("subject", "series", "plot_id", "content_type"):
+        if any(c in str(output.get(field) or "") for c in "\r\n"):
+            return None, "unsafe field"
+    ids, digests = [], set()
+    for k in dict.fromkeys(output["sources"]):
+        a = assets.get(k, {})
+        # positive clearance only: indexed as not private, with a known digest
+        if not (ID.fullmatch(k) and a.get("private") is False and a.get("sha256")):
+            continue
+        if a["sha256"] in digests:
+            continue                                  # an alias of footage already listed
+        digests.add(a["sha256"])
+        ids.append(k)
     videos = [k for k in ids if assets[k].get("name", "").lower().endswith(VIDEO)]
-    if len({assets[k].get("sha256", k) for k in videos}) < 2:
+    if len(videos) < 2:
         return None, "needs two distinct videos"
+    by_digest = {}
+    for a in assets.values():
+        for e in a.get("edits", []):
+            if a.get("sha256") and e.get("plan"):
+                by_digest.setdefault(a["sha256"], set()).add(e["plan"])
     covered = None
     for k in videos:
-        plans = {e["plan"] for e in assets[k].get("edits", []) if e.get("plan")}
+        plans = by_digest.get(assets[k]["sha256"], set())
         covered = plans if covered is None else covered & plans
     if covered:
         return None, "already rendered in " + sorted(covered)[0]
-    text = notes(history, output)
+    text = notes(history, output, ids)
     if not text:
         return None, "no recorded facts"
     head = (f"# Studio request from story history (#270): {output['subject']} "
             f"({output.get('series') or output.get('content_type')}, {output.get('plot_id')}). Edit by hand or regenerate.\n"
             "# Lines: \"motion: b\", \"notes: ...\" (recorded facts only) and Drive file IDs (videos and stills).\n")
-    return head + "motion: b\nnotes: " + text + "\n" + "".join(k + "\n" for k in ids), None
+    body = head + "motion: b\nnotes: " + text + "\n" + "".join(k + "\n" for k in ids)
+    if list(dict.fromkeys(re.findall(r"^[A-Za-z0-9_-]{20,}$", body, re.M))) != ids:
+        return None, "request parse mismatch"        # what workspace.request_ids() would stage
+    return body, None
 
 
 def plan(history):

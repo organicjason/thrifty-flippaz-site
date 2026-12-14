@@ -76,6 +76,57 @@ class StudioBridge(unittest.TestCase):
         out = plan(self.history())
         self.assertEqual([r["subject"] for r in out["ready"]], ["goodwill/hunt"])
 
+    # Codex regressions on 7380aa5 (#270)
+    def workspace_ids(self, text):
+        import sys, tempfile
+        from pathlib import Path
+        from unittest import mock
+        sys.path.insert(0, str(ROOT / "scripts/studio"))
+        import workspace
+        with tempfile.TemporaryDirectory() as d:
+            req = Path(d, "studio-request.txt")
+            req.write_text(text)
+            with mock.patch.object(workspace, "REQUEST", req):
+                return workspace.request_ids()
+
+    def test_workspace_reads_exactly_the_selected_ids(self):
+        h = self.history()
+        text, _ = request(h, self.hunt(h))
+        self.assertEqual(self.workspace_ids(text), [V1, S1, V2])
+
+    def test_newline_in_header_field_cannot_inject_an_id(self):
+        self.event["id"] = "goodwill/hunt\n" + P1 + "\nx"
+        h = self.history()
+        o = next(o for o in h["outputs"] if o["subject"] == self.event["id"])
+        self.assertEqual(request(h, o), (None, "unsafe field"))
+
+    def test_unindexed_video_is_not_cleared(self):
+        self.scan["indexes"] = [r for r in self.scan["indexes"] if r["id"] != V2]
+        h = self.history()
+        self.assertEqual(request(h, self.hunt(h)), (None, "needs two distinct videos"))
+
+    def test_alias_of_rendered_clip_stays_covered(self):
+        alias = "5" * 25 + "alias"
+        self.scan["media"][alias] = "IMG_1 copy.MOV"
+        self.scan["indexes"].append(dict(id=alias, sha256="h" + V1, captured=1797196121, routing={"series": "The_Hunt"}))
+        src = {"a": dict(id=V1, sha256="h" + V1), "b": dict(id=V2, sha256="h" + V2)}
+        self.scan["plans"]["plan1"] = dict(studio=dict(sources=src), shots=[dict(src="a", at=0, dur=2.5),
+                                                                           dict(src="b", at=0, dur=2.5)])
+        self.event["media"] = [dict(id=alias, role="context"), dict(id=V2, role="context")]
+        h = self.history()
+        self.assertEqual(request(h, self.hunt(h)), (None, "already rendered in plan1"))
+
+    def test_private_only_event_stays_out_of_recap_notes(self):
+        day2 = dict(id="home/private", story="home", date="2026-12-14", evidence="note",
+                    summary="Private errand that must not appear.", media=[dict(id=P1, role="context")])
+        self.event.pop("route")
+        h = json.loads(json.dumps(build(self.scan, [self.event, day2], DAY, BIBLE, posted={}), default=list))
+        recap = next(o for o in h["outputs"] if o["subject"].startswith("week/"))
+        text, reason = request(h, recap)
+        self.assertIsNone(reason)
+        self.assertNotIn("Private errand", text)
+        self.assertIn("Fresh rack at Goodwill", text)
+
 
 if __name__ == "__main__":
     unittest.main()
