@@ -11,6 +11,7 @@ import numpy as np
 from PIL import Image, ImageOps
 
 from video_api import ROOT, file_hash, fingerprint, need
+from video_labels import crop_ok
 
 PT = ZoneInfo('America/Los_Angeles')
 
@@ -134,6 +135,7 @@ def memory(labels, events, matches, sales, plans=()):
             if digest:
                 source_events[digest].append(dict(event=event['id'],role=ref['role'],unit=ref.get('unit')))
     evergreen, by_object = defaultdict(list), defaultdict(list)
+    review = {}
     for digest,item in sorted(labels.items(),key=lambda p: (p[1].get('captured') or 0,p[0])):
         stamp = item.get('captured')
         day = datetime.fromtimestamp(stamp,PT).date().isoformat() if stamp else 'undated'
@@ -147,7 +149,7 @@ def memory(labels, events, matches, sales, plans=()):
             # if reviewed ranges exist. Previously used shots sort behind fresh ones.
             windows = item.get('windows')
             if windows is None and use:
-                windows = [dict(use=use, evergreen=True)]
+                review[digest] = 'missing reviewed archive range'
             for shot in windows or []:
                 if not shot.get('evergreen'):
                     continue
@@ -157,9 +159,13 @@ def memory(labels, events, matches, sales, plans=()):
                 evergreen[shot['use']].append(dict(source=digest, capture_day=day, evidence=False,
                     start=shot.get('start'), end=shot.get('end'), status='review',
                     previous_edits=len(item.get('edit_history',[])), session=item.get('session')))
+        if item.get('issue') or item.get('use')=='review':
+            review[digest] = item.get('issue','unresolved classification')
+        if day == 'undated':
+            review.setdefault(digest,'unknown capture day')
         days[day].append(dict(source=digest, captured=stamp, use=item['use'],
                               events=source_events.get(digest,[]),
-                              selection='crop_only' if item.get('crop',{}).get('reviewed') else
+                              selection='crop_only' if crop_ok(item) else
                               'context_only' if item.get('private',True) else 'review'))
     for shot, hit in matches.items():
         if not hit:
@@ -183,17 +189,20 @@ def memory(labels, events, matches, sales, plans=()):
     for plan in plans:
         day = plan['date']
         for beat in plan['beats']:
-            choices = [r for r in days.get(day,[]) if r['use']==beat['use']]
+            choices = [r for r in days.get(day,[]) if r['use']==beat['use']
+                       and r['selection']!='context_only' and r['source'] not in review]
+            if beat.get('thread'):
+                choices = [r for r in choices if labels[r['source']].get('thread')==beat['thread']]
             if beat.get('unit'):
                 choices = [r for r in choices if any(ref['unit']==beat['unit'] and ref['role']=='product'
                            for ref in r['events'])]
             fallback = []
-            if not beat.get('unit') and beat.get('use') in ('morning','arrival','browsing','transition'):
+            if not beat.get('unit') and not beat.get('thread') and beat.get('use') in ('morning','arrival','browsing','transition'):
                 category = {'arrival':'approach','browsing':'search','morning':'morning','transition':'travel'}[beat['use']]
                 fallback = [b for b in evergreen.get(category,[]) if b['capture_day'] < day]
             fallback.sort(key=lambda b: b['previous_edits'])
             outlines.append(dict(date=day, requested=beat, observations=choices, illustrative_only=fallback))
-    return dict(days=days, intent=list(plans), outlines=outlines, evergreen=evergreen,
+    return dict(days=days, review=review, intent=list(plans), outlines=outlines, evergreen=evergreen,
                 object_leads={k:v for k,v in by_object.items() if len(v)>1},
                 copies={k:v['ids'] for k,v in labels.items() if len(v.get('ids',[]))>1},
                 labels=labels, events=seen, threads=threads,

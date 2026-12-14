@@ -4,6 +4,7 @@ import math
 import re
 from datetime import date
 
+from video_labels import allowed_frames
 from video_api import ROOT, BIBLE, need, file_hash, fingerprint
 
 ZONES = BIBLE['guardrails']['zones']
@@ -125,6 +126,13 @@ def compile_graph(indexes, sheets, ai):
         need(sale, 'missing unique verified sale')
     media = [dict(id=i, frames=x['frames'], routing=x['routing'], speech=x['segments'] if x['owner_audio'] else [])
              for i,x in enumerate(indexes)]
+    if scripted:
+        for row,clip in zip(media,indexes):
+            label = clip.get('label',{})
+            row['ranges'] = allowed_frames(label,clip['frames'],FPS,series)
+            if series=='What_Sold':
+                need(label.get('origin')=='reviewed' and label.get('sale_slug')==sale_key,
+                     'unconfirmed sale footage')
     prompt = """Compile the supplied JSON timeline. Return {"payoff":"watch","cuts":[{"source":0,"start_frame":0,"speech":null}]}.
 One cut per slot in order, source is a zero-based input number, start_frame a zero-based integer at 30fps,
 speech a zero-based supplied owner segment number or null. Never split or invent speech. Never reuse footage.
@@ -151,6 +159,8 @@ a current status, tally, item detail or outcome. Do not infer events, prices or 
         r = x['routing']
         role,n = slot['role'],slot['frames']
         need(role in r['roles'] and start+n<=x['frames'],'unsupported selection')
+        if scripted:
+            need(any(a<=start and start+n<=b for a,b in media[src]['ranges']),'outside shot evidence')
         spans = used.setdefault(x['sha256'],[])
         need(all(b<=start or a>=start+n for a,b in spans),'reused footage')
         spans.append((start,start+n))
@@ -195,7 +205,7 @@ a current status, tally, item detail or outcome. Do not infer events, prices or 
             need(len(text)*FPS <= badge_frames*25,'receipt too fast')
         if text:
             need(corner in r['clear'],'obstructed safe zone')
-        scenes.append(dict(scene_number=i+1,beat_role='object_first_hook' if not i else role,
+        scenes.append(dict(scene_number=i+1,beat_role=role,
                            frames=n,duration_sec=n/FPS,source_frame=start,media_file=x['media'],
                            sha256=x['sha256'],focal_point_quadrant=focus,graphic_safe_zone=corner,
                            effect_preset=effect,overlay_text=text,callout_pin=pin,badge_frames=badge_frames,sfx_cue=None))

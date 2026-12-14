@@ -221,7 +221,7 @@ def ingest(d, key, ai, active, preserve=False):
             source['sale_slug'] = sale_slug  # the script editor routes a verified sale by its file name
         if scripted and (correction or screen):
             source['reviewed_label'] = (classify_shot(correction, True) if correction else
-                classify_shot(dict(subject='screen', description='Screen capture for review',private=True), True))
+                classify_shot(dict(subject='screen',use='private',description='Screen capture for review',private=True), True))
         route = classify(ai, source, sheet)
         base = VAULT+'/'+route['series']+'/'+meta['sha256']
         index = dict(**meta,sale_slug=sale_slug,routing=route,owner_audio=owner,segments=segments if owner else [],
@@ -371,7 +371,8 @@ def sweep(d, mode, ai, now):
                 if x['sha256'] in ai.labels:
                     label = classify_shot(ai.labels[x['sha256']],True)
                 sale = x.get('sale_slug')
-                x = apply_label(x,label,bool(sale and verified_sale(sale)))
+                x = apply_label(x,label,sale if sale and verified_sale(sale) else None)
+                label = x['label']
                 observations[x['sha256']] = dict(label, kind='video', captured=x.get('captured'),
                     ids=[d.known[x['media']].get('ID')], segments=x['segments'] if x['owner_audio'] else [])
                 route = x['routing']['series']

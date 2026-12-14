@@ -5,13 +5,13 @@ from pathlib import Path
 import subprocess
 
 from video_api import file_hash, need
+from video_labels import crop_ok, audit_row
 
 
 def export(labels, source, output):
     row = labels.get(file_hash(source), {})
     crop = row.get('crop', {})
-    need(row.get('use')=='buyer_message' and crop.get('reviewed') is True
-         and crop.get('source_only') is True, 'missing reviewed source window')
+    need(crop_ok(row) and not audit_row(row), 'missing reviewed source window')
     x,y,w,h,start,end = [crop[field] for field in ('x','y','w','h','start_ms','end_ms')]
     need(all(type(n) is int and n>=0 for n in (x,y,w,h,start,end))
          and w*h>0 and start<end and not any(n%2 for n in (x,y,w,h)), 'invalid crop')

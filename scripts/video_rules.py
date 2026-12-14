@@ -62,7 +62,15 @@ def ai_label(info, sheet):
     key = os.environ.get('OPENAI_API_KEY', '').strip()
     if not key:
         return unknown()
-    prompt = ("Inspect this contact sheet in order. Return JSON with subject (one of "
+    prompt = ("Frames run left-to-right, one per second. Duration in seconds: "+str(info['duration'])+
+              ". Give the narrowest continuous range that shows the action. Separate different uses. "
+              "For shopping footage return windows as a list of {start,end,use,evergreen:false}. "
+              "Seconds from source start, end exclusive. Use search for rack or inspection, "
+              "location_only for storefront, interior for entry, approach for approach. "
+              "Never include a label close-up in a browsing range. If unsure, give low confidence. "
+              "Also return use for the whole clip independently from its subject. Permitted uses: "
+              + ', '.join(sorted(set(USES.values()))) + ". "
+              "Inspect this contact sheet in order. Return JSON with subject (one of "
               + ', '.join(USES) + "), description (brief literal action, no names or numbers), "
               "objects (up to six specific visible objects with distinguishing details, lowercase "
               "noun phrases), confidence (high/low) and private (boolean). "
@@ -77,6 +85,7 @@ def ai_label(info, sheet):
         req = urllib.request.Request('https://api.openai.com/v1/chat/completions', json.dumps(body).encode(),
                                      {'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json'})
         answer = json.loads(json.load(urllib.request.urlopen(req, timeout=60))['choices'][0]['message']['content'])
+        answer['duration'] = info['duration']
         return classify_shot(answer)
     except Exception as e:
         print('Visual review required:', type(e).__name__)
@@ -111,7 +120,7 @@ class ScriptProviders:
         sale = info.get('sale_slug')
         label = info.get('reviewed_label') or ai_label(info, sheet)
         self.last_label = label
-        result = route(label, longest >= 2, bool(sale and verified_sale(sale)))
+        result = route(label, longest >= 2, sale if sale and verified_sale(sale) else None)
         result['clear'] = clear_corners(scores)
         return result
 
@@ -131,17 +140,19 @@ class ScriptProviders:
             scores = seconds_scores(sheet, m['frames']/30)
             # Collect continuous spans. Never extend through a black or blank sample.
             best = None
-            stop = available
-            for i in reversed(range(len(scores))):
-                s = scores[i]
-                if not (12 <= s['bright'] <= 245 and s['spread'] >= 6):
-                    stop = i*30
-                    continue
-                if opening and not (s['good'] and i+1 < len(scores) and scores[i+1]['good']):
-                    continue
-                capacity = stop-i*30
-                if capacity >= minimum and (best is None or capacity > best[0]):
-                    best = (capacity, i*30)
+            for left,right in m['ranges']:
+                stop = min(available,right)
+                for i in reversed(range(left//30,min(len(scores),math.ceil(stop/30)))):
+                    s = scores[i]
+                    if not (12 <= s['bright'] <= 245 and s['spread'] >= 6):
+                        stop = i*30
+                        continue
+                    if opening and not (s['good'] and i+1 < len(scores) and scores[i+1]['good']):
+                        continue
+                    begin = max(left,i*30)
+                    capacity = stop-begin
+                    if capacity >= minimum and (best is None or capacity > best[0]):
+                        best = (capacity,begin)
             if best:
                 windows.append((m, scores, best[1], best[0], minimum, role))
 

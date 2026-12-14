@@ -68,3 +68,24 @@ message and an unconfirmed shelf find. Repeat the same input. Require no duplica
 render, no changes to originals, distinct sources in an edit, and an actual outcome
 before using a sale. Capture only aggregate counts in GitHub. No live deployment
 or scheduled reliability is implied by offline results.
+
+## Evidence checks before selection
+
+A subject, visible action, use and privacy state travel together. A range is
+half-open [start, end) in source seconds. Round the start up and end down to
+whole frames. Phone selection and the final graph both check the bounds.
+A browsing range can never extend through a tag close-up to satisfy duration.
+Guessed, overlapping, private or contradictory inputs stay out. Only reviewed
+illustrative windows may enter the reusable pool. A camera shot with a sale
+filename also needs a matching reviewed sale_slug and verified transaction.
+
+Studio reads the same reviewed batches via its existing temporary rclone config.
+For local review set TF_MEDIA_LABELS to the private batch file. Missing inputs
+and raw screens stay out of the survey. A tag or item reveal requires explicit
+item evidence. Replay of an already sealed legacy plan remains a separate path.
+
+Check input classification independently from routing. A replay of reviewed
+labels measures enforcement. Evaluate automatic predictions on unseen clips
+against separately reviewed subjects, uses, privacy and timing, including
+missed and incorrect matches. Keep the raw counts and list uncertain examples.
+Never count an abstention as a correct identification.

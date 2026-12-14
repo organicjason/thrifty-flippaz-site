@@ -244,8 +244,11 @@ class Video(unittest.TestCase):
         from video_rules import ScriptProviders
         from video_labels import classify_shot
         self.ai = ScriptProviders()
-        patcher = patch('video_rules.ai_label',return_value=classify_shot(
-            dict(subject='rack',description='A clothing rack',private=False,confidence='high')))
+        def classify(info, sheet):
+            return classify_shot(dict(subject='rack',use='browsing',duration=info['duration'],
+                description='A clothing rack',private=False,confidence='high',
+                windows=[dict(start=0,end=info['duration'],use='search',evergreen=False)]))
+        patcher = patch('video_rules.ai_label',side_effect=classify)
         patcher.start()
         self.addCleanup(patcher.stop)
 
@@ -348,8 +351,11 @@ class Video(unittest.TestCase):
     def test_labels_and_evergreen(self):
         from video_labels import route, classify_shot, unknown
         from video_memory import memory
-        label = classify_shot(dict(subject='coffee',description='cup',confidence='high',private=False))
-        uncertain = classify_shot(dict(subject='rack',description='shirt',confidence='low',private=False))
+        label = classify_shot(dict(subject='coffee',use='morning',description='cup',confidence='high',private=False,
+            kind='video',duration=5,windows=[dict(use='morning',start=1,end=3,evergreen=True,illustrative_only=True)]),True)
+        inferred=classify_shot(dict(label,confidence='high'))
+        self.assertFalse(inferred['windows'][0]['evergreen'])
+        uncertain = classify_shot(dict(subject='rack',use='browsing',description='shirt',confidence='low',private=False))
         self.assertEqual(uncertain,unknown())
         for shot in [label,uncertain,dict(label,subject='object')]:
             self.assertFalse(route(shot,True)['roles'])
@@ -388,6 +394,91 @@ class Video(unittest.TestCase):
         raw.write_bytes(b'changed')
         with self.assertRaisesRegex(Hold,'missing reviewed'):
             export({},raw,self.root/'crop.mp4')
+
+
+
+    def test_reject_contradictory_or_tentative_labels(self):
+        from video_labels import classify_shot, route, normalize_rows
+        shot = dict(kind='video',subject='rack',use='browsing',description='Browsing hangers',
+                    duration=10,private=False,confidence='high',
+                    windows=[dict(start=0,end=3,use='search',evergreen=False)])
+        self.assertEqual(route(classify_shot(shot),True)['series'],'The_Hunt')
+        for patch_row in (dict(use='morning'),dict(editorial_role='processing'),
+                          dict(windows=[]),dict(private=True),dict(description=''),
+                          dict(windows=[dict(start=0,end=11,use='search',evergreen=True)]),
+                          dict(display_rule='context_only')):
+            bad = dict(shot,**patch_row)
+            out = normalize_rows({'a':bad,'b':shot})
+            self.assertFalse(route(classify_shot(out['a'],True),True)['roles'])
+            self.assertTrue(route(classify_shot(out['b'],True),True)['roles'])
+        self.assertFalse(route(classify_shot(dict(shot,confidence='low')),True)['roles'])
+
+    def test_mixed_source_range_and_final_cut_guard(self):
+        from video_labels import classify_shot,allowed_frames,route
+        from video_rules import ScriptProviders
+        ai=ScriptProviders()
+        label=classify_shot(dict(kind='video',subject='inspection',description='Browse then tag',
+            use='inspection',private=False,duration=6,windows=[
+                dict(use='search',start=.35,end=1.75,evergreen=True,illustrative_only=True),
+                dict(use='denim_patch',start=3.3,end=5.4,evergreen=False)]),True)
+        self.assertEqual(allowed_frames(label,180,30,'The_Hunt'),[(11,52)])
+        opener=classify_shot(dict(kind='video',subject='rack',description='Rail',
+            use='browsing',private=False,duration=6,windows=[
+                dict(use='search',start=0,end=5,evergreen=False)]), True)
+        sheet=self.root/'bounds.jpg'
+        sheet.write_bytes(b'test')
+        rows=[dict(sheet_sha256=file_hash(sheet),sha256=str(i)*64,frames=180,label=a,
+                   routing=dict(route(a,True),clear=[]),owner_audio=False,segments=[],media='shot')
+              for i,a in enumerate([opener,label])]
+        def plan(start):
+            return ([dict(role='hunt_opening',at=0,frames=55),dict(role='hunt_moment',at=55,frames=40)],
+                dict(payoff='watch',cuts=[dict(source=0,start_frame=0,speech=None),
+                                         dict(source=1,start_frame=start,speech=None)]))
+        with patch.object(ai,'hunt_plan',return_value=plan(12)):
+            graph=compile_graph(rows,[sheet,sheet],ai)
+            self.assertEqual(graph['scenes'][0]['beat_role'],'hunt_opening')
+        for start in [10,13,100]:
+            with patch.object(ai,'hunt_plan',return_value=plan(start)),self.assertRaisesRegex(Hold,'outside shot evidence'):
+                compile_graph(rows,[sheet,sheet],ai)
+
+    def test_no_sale_from_class_or_wrong_unit(self):
+        from video_labels import classify_shot,route
+        obj=dict(kind='video',subject='object',use='inspection',private=False,confidence='high',
+                 description='Shelf object',sale_slug='actual')
+        self.assertFalse(route(classify_shot(obj),True,'actual')['roles'])
+        self.assertFalse(route(classify_shot(obj,True),True,'different')['roles'])
+        self.assertFalse(route(classify_shot(dict(obj,candidate_unit='possible'),True),True,'actual')['roles'])
+        self.assertEqual(route(classify_shot(obj,True),True,'actual')['roles'],['original_find'])
+
+    def test_screen_context_never_a_whole_shot(self):
+        from video_memory import memory
+        from video_labels import normalize_rows
+        row=dict(kind='video',subject='screen',description='Inquiry',duration=8,use='buyer_message',
+                 private=True,captured=1797196121,thread='first')
+        crop=dict(x=2,y=6,w=640,h=80,start_ms=500,end_ms=3500,reviewed=True,source_only=True)
+        labels=normalize_rows({'a':row,'b':dict(row,crop=crop),'c':dict(row,crop=crop,thread='second'),
+                              'd':dict(row,crop=dict(crop,end_ms=9000))})
+        result=memory(labels,[],{},[],[dict(date='2026-12-13',beats=[
+            dict(use='buyer_message',thread='first')])])
+        self.assertEqual([(s['source'],s['selection']) for s in result['outlines'][0]['observations']],
+                         [('b','crop_only')])
+        self.assertIn('d',result['review'])
+        self.assertEqual(len(result['threads']['first']),2)
+
+    def test_studio_uses_same_windows(self):
+        from studio.direct import source_policy, validate
+        row=dict(kind='video',subject='rack',description='Shirts',use='browsing',
+                 private=False,duration=10,windows=[
+                 dict(start=1.25,end=2.5,use='search',illustrative_only=True,evergreen=True)])
+        self.assertIsNone(source_policy(dict(row,private=True),'video'))
+        self.assertIsNone(source_policy(None,'video'))
+        src=dict(src='rack.mov',kind='video',seconds=10,policy=source_policy(row,'video'))
+        def problems(t,role):
+            shot=dict(piece='hook',src='rack.mov',dur=1.25,at=t,source_use=role)
+            return any('outside labeled' in s for s in validate(dict(shots=[shot]),[src],'',{}))
+        self.assertFalse(problems(1.25,'search'))
+        self.assertTrue(problems(1.26,'search'))
+        self.assertTrue(problems(1.25,'tag'))
 
 
 if __name__=='__main__':
