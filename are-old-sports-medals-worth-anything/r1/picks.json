@@ -1,0 +1,5 @@
+{"figures": [
+ {"code": "2B", "verdict": "correct", "caption": "Original ribbon and pin bar still attached to the medal's suspension. Kept together like this, the medal is complete.", "alt": "Silver cross medal hanging from its original purple and white ribbon with a pin bar", "anchor": "Original ribbon, pin, box or frame: Keep it with the medal"},
+ {"code": "2D", "verdict": "correct", "caption": "A fitted presentation case. Keep the case with the medal it came with.", "alt": "Closed dark leather medal presentation case with a gold crown on the lid", "anchor": "Original ribbon, pin, box or frame: Keep it with the medal"},
+ {"code": "3A", "verdict": "correct", "caption": "A letter naming the athlete: a 1996 congressional letter congratulating Carl Lewis on his Olympic long jump. Paperwork like this ties medals to the person who won them.", "alt": "Typed letter on House of Representatives letterhead addressed to Carl Lewis, signed", "anchor": "a name plate and a provenance letter sold as one documented lot"}
+]}
