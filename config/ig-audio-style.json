@@ -1,0 +1,9 @@
+{
+  "Story_Cut": ["lofi hip hop", "vintage soul", "jazz hop", "lofi", "soul jazz", "vintage funk"],
+  "Proof_Cut": ["vintage funk", "lofi hip hop", "soul jazz", "lofi", "jazz hop", "vintage soul"],
+  "tempo_window": [72, 102],
+  "reserve_only": ["1035303666061396"],
+  "exclude_ids": ["302055452405923", "570046535593338"],
+  "exclude_recordings": [["Giulio Cercato", "Me Gusta"], ["Jumbo", "Funk Shui"]],
+  "avoid": ["pop", "happy", "sunshine", "sunny", "tropical", "cheerful", "uplifting", "summer", "ukulele", "disco pop", "good vibes", "feel good", "fiesta", "party", "reggaeton", "edm", "house", "corporate", "carnival", "birthday", "christmas", "wedding", "holiday", "halloween", "new year", "valentine", "jingle bells"]
+}
