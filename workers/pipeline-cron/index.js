@@ -2,6 +2,7 @@
 // GitHub's built-in token can't start other workflows. Every 20 minutes this Worker starts the intake
 // pipeline (unless a run is already queued or running) and the joint auto-merge, using a fine-grained
 // token that can only start workflows (Actions: read and write on this one repository). Nothing else.
+// Deployed once the PIPELINE_DISPATCH_TOKEN secret exists (Jay added it 2026-12-14).
 const REPO = "organicjason/thrifty-flippaz-site";
 const REF = "production/cloudflare";
 const JOBS = [
