@@ -29,6 +29,8 @@ seoDescription: "Consignment shops take clean, current, in-season name-brand and
 3. Ask how they pay: consignment (paid when it sells), cash now, or store trade. Crossroads Trading and Freestyle Clothing Exchange both offer cash or trade.
 4. Pull anything vintage or labelled designer first, and get it looked at separately.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/what-kind-of-clothes-do-consignment-shops-take/r20261214-55A.webp" alt="Clothing care tag with a row of symbols and washing instructions" width="809" height="1080" loading="lazy" /><figcaption>Read the care tag before preparing the garment for consignment. Include the printed instructions when you photograph the labels.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Laundry_symbols_on_a_care_label_attached_to_a_shirt.JPG" rel="noopener" target="_blank">Mk2010</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license noopener" target="_blank">CC BY-SA 3.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 ## Local places that take clothes
 
 * **Crossroads Trading**, 811 Pacific Ave, Santa Cruz. Buys gently used clothing for cash or trade. Open 11 AM–7 PM every day, with a drop-off selling option ([store page](https://crossroadstrading.com/location/santa-cruz-pacific-ave/)). They look for name-brand and designer clothing.

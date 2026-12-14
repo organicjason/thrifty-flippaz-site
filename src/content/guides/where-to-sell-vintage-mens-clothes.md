@@ -39,6 +39,8 @@ A shop sells to whoever walks in this month. Menswear collectors search online f
 4. **Wear:** fading and repairs can add appeal on workwear. Holes, stains and odor on dress clothes take value away.
 5. **Measurements:** chest pit to pit, shoulder, sleeve and length. For pants, waist, rise, inseam and leg opening.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-vintage-mens-clothes/r20261214-73A.webp" alt="Handwritten name and date on a narrow sewn-in tailoring label" width="1080" height="483" loading="lazy" /><figcaption>Look inside the jacket pockets for a label like this. Copy handwritten numbers and dates exactly and keep a photograph of the stitching around them.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Suit_MET_1979.59.13b_label.jpg" rel="noopener" target="_blank">Lanvin / Jeanne Lanvin</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener" target="_blank">CC0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 Take clear photos of the front, back, every label and the zipper pull. Those photos are enough for us or another buyer to tell you if it's worth selling.
 
 ## What lowers the value of men's vintage?

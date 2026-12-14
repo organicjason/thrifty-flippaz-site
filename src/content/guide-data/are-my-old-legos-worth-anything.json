@@ -98,6 +98,22 @@
           "see": "Licensed-theme minifigures",
           "means": "Some sell well on their own."
         }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/are-my-old-legos-worth-anything/r20261214-4A.webp",
+          "alt": "LEGO Batman figure with a cape and pointed cowl",
+          "caption": "Check the small parts against the set inventory. On this figure the cape and pointed cowl are separate pieces to account for.",
+          "width": 357,
+          "height": 514,
+          "credit": {
+            "name": "DC",
+            "url": "https://commons.wikimedia.org/wiki/File:Batman_lego_minifigure_2.jpg",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "via": "Wikimedia Commons"
+          }
+        }
       ]
     },
     {

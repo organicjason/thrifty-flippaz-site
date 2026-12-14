@@ -147,3 +147,30 @@ test("verify the base revision and decode new assets before allowing photo addit
   write(file,inserted); write(asset, "broken"); await assert.rejects(run);
   fs.unlinkSync(path.join(root, asset)); await assert.rejects(run);
 });
+
+test("added data figures preserve the entire article and require matched license and credit", async () => {
+  const { addedDataPhotos } = await import("./guide_photo_additions.mjs");
+  const original = {slug:"coins", checks:[{title:"Read the edge"},{title:"Find the date",figures:[]}]};
+  const candidate = structuredClone(original);
+  const image = {src:"/assets/guide-photos/coins/r1-1A.webp", alt:"Reeded edge", caption:"Inspect these ridges.",
+    width:320, height:200, credit:{name:"Author",url:"https://commons.wikimedia.org/wiki/File:Edge.jpg",
+      license:"CC BY-SA 4.0",licenseUrl:"https://creativecommons.org/licenses/by-sa/4.0/",via:"Wikimedia Commons"}};
+  candidate.checks[0].figures = [image];
+  const parse = (next, base = original) => addedDataPhotos(JSON.stringify(base),JSON.stringify(next),"coins");
+  assert.equal(parse(candidate).length, 1);
+  for (const change of [
+    g => g.checks.reverse(), g => g.checks[0].title="Rewrite", g => g.extra=true,
+    g => g.checks[0].figures[0].credit.license="CC BY-NC 4.0",
+    g => g.checks[0].figures[0].credit.license="CC BY 4.0",
+    g => g.checks[0].figures[0].tag="Real", g => g.checks[1].figures.push(image),
+    g => g.checks[0].figures[0].src="/assets/guide-photos/other/r1-1A.webp"
+  ]) {
+    const altered = structuredClone(candidate);
+    change(altered);
+    assert.throws(() => parse(altered));
+  }
+  assert.throws(() => parse(original,candidate));
+  const by = inserted.replace("Public domain", '<a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener" target="_blank">CC BY 4.0</a>');
+  assert.equal(addedPhotos(article, by, "coins").length, 1);
+  assert.throws(() => addedPhotos(article, by.replace("CC BY 4.0","CC BY-SA 4.0"), "coins"));
+});

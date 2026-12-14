@@ -19,6 +19,8 @@ Full answer, step by step
 1. 4 Capture the knowledge while you sellFor the good pieces: what it is, where it came from, what's complete, what's flawed. Said once, on the record, it becomes the listing's provenance — and the family's copy of the story, which is often the part they actually wanted.
 1. 5 Sell in waves, not in a weekendA category at a time, over weeks or months. Each wave is priced from recent sold prices, sold through the right channel, and settled before the next begins — no deadline discounts anywhere in the process.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/downsizing-in-santa-cruz-selling-a-lifetime-collection/r20261214-21A.webp" alt="Closed blue international postage stamp album with a printed title" width="850" height="592" loading="lazy" /><figcaption>For a shelf of albums, photograph each spine or cover and a few inside pages. Keep your photos grouped by volume.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Scott_Postage_Stamp_Album_1946.jpg" rel="noopener" target="_blank">bomont57</a>, <a href="https://creativecommons.org/licenses/by/2.0/" rel="license noopener" target="_blank">CC BY 2.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 Real numbers
 
 ## What each route pays a downsizer

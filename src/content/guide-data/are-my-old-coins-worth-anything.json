@@ -38,6 +38,22 @@
           "see": "A foreign coin",
           "means": "Put it in its own pile. This guide's dates are for US coins only."
         }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/are-my-old-coins-worth-anything/r20261214-1A.webp",
+          "alt": "1879 Morgan dollar with the date below the portrait",
+          "caption": "Look below the portrait for the date. This one reads 1879. Leave room below the numbers when you photograph it.",
+          "width": 1080,
+          "height": 1080,
+          "credit": {
+            "name": "Brandon Grossardt for the coin image. George T. Morgan for the coin design.",
+            "url": "https://commons.wikimedia.org/wiki/File:1879S_Morgan_Dollar_NGC_MS67plus_Obverse.png",
+            "license": "Public domain",
+            "licenseUrl": "https://commons.wikimedia.org/wiki/File:1879S_Morgan_Dollar_NGC_MS67plus_Obverse.png",
+            "via": "Wikimedia Commons"
+          }
+        }
       ]
     },
     {
@@ -77,6 +93,22 @@
         {
           "see": "A shiny, polished or scrubbed surface",
           "means": "Cleaned. Collectors can tell straight away, and a cleaned coin sells for much less than the same coin left alone."
+        }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/are-my-old-coins-worth-anything/r20261214-2A.webp",
+          "alt": "Reverse of a Morgan dollar with an S between the wreath and the lettering",
+          "caption": "Look just above the D and O in DOLLAR. The tiny S below the wreath is the mint mark.",
+          "width": 1080,
+          "height": 1080,
+          "credit": {
+            "name": "Brandon Grossardt for the coin image. George T. Morgan for the coin design.",
+            "url": "https://commons.wikimedia.org/wiki/File:1879S_Morgan_Dollar_NGC_MS67plus_Reverse.png",
+            "license": "Public domain",
+            "licenseUrl": "https://commons.wikimedia.org/wiki/File:1879S_Morgan_Dollar_NGC_MS67plus_Reverse.png",
+            "via": "Wikimedia Commons"
+          }
         }
       ]
     },

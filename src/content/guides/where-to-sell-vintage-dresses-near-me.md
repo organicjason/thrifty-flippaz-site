@@ -20,6 +20,8 @@ These shops' own pages or official listings say they buy or consign:
 
 The quick signs, covered in more depth in our guide to [telling if it's vintage clothing](/guides/how-to-tell-if-its-vintage-clothing/):
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-vintage-dresses-near-me/r20261214-71A.webp" alt="Peter Barron neckline label with smaller tags sewn underneath" width="810" height="1080" loading="lazy" /><figcaption>Lift the brand label gently and photograph the smaller tags too. They can carry the size, fiber content and care details.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Vintage_Peter_Barron_of_London_wool_dress_label.jpg" rel="noopener" target="_blank">Smirkybec</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 * **A metal zipper,** especially at the side or center back, often stamped with the maker's name on the pull.
 * **A union label** sewn into a seam.
 * **No care label**, or an early-style care label.

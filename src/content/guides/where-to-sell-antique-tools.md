@@ -19,6 +19,8 @@ order: 96
 
 Look for a **maker's name** stamped or cast into the tool: on the body or lever cap of a plane, the medallion or blade of a saw, the blade or handle of a chisel, the face of a rule or level. Unmarked and generic tools rarely justify separate listings.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-antique-tools/r20261214-64A.webp" alt="Long metal hand plane with a front knob and rear wooden handle" width="1080" height="676" loading="lazy" /><figcaption>Include the full length of the sole, the front knob and rear handle. Add a close-up of any number cast into the body.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Stanley_No.6_Fore_plane.jpg" rel="noopener" target="_blank">Andrew Fogg</a>, <a href="https://creativecommons.org/licenses/by/2.0/" rel="license noopener" target="_blank">CC BY 2.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 Tools that tend to have buyers:
 
 * Hand planes, especially complete ones with original parts.

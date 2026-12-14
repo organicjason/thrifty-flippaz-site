@@ -11,6 +11,8 @@ shop: ["lobby cards", "press kit", "poster"]
 
 Memorabilia is anything kept because of who or what it's connected to. The buyer depends on the subject, so sort before you shop it around:
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-memorabilia-near-me/r20261214-68A.webp" alt="Black-and-white photograph of two ballplayers holding bats" width="1080" height="917" loading="lazy" /><figcaption>Keep related photographs with the item. Record names and dates from the back separately so later notes stay distinct from the original print.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Lefty_O%27Doul_and_Joe_DiMaggio_autograph_baseball_bat_1950.jpg" rel="noopener" target="_blank">Unknown</a>, Public domain, via Wikimedia Commons</span></figcaption></figure>
+
 * **Music:** concert posters, tour programs, backstage passes, fan-club items, promo material from record labels. Bought by collectors of that band, and by poster collectors.
 * **Movies and TV:** studio posters, lobby cards, press kits, promotional giveaways, toys tied to a release. Bought by collectors of that film or franchise.
 * **Political:** campaign buttons, posters, convention items. A specialist field with its own collectors.

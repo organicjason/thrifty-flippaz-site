@@ -102,6 +102,22 @@
           "see": "Rust",
           "means": "Lowers the value."
         }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/how-much-is-my-vintage-singer-sewing-machine-worth/r20261214-24A.webp",
+          "alt": "Black Singer sewing machine with a large handwheel on the right",
+          "caption": "Locate the large wheel at the right end before testing. If the wheel resists gentle movement, leave it there and describe what happened.",
+          "width": 1080,
+          "height": 1003,
+          "credit": {
+            "name": "Luis Miguel Bugallo Sánchez (Lmbuga)",
+            "url": "https://commons.wikimedia.org/wiki/File:2015._M%C3%A1quina_de_coser_Singer._Sewing_machine._Galiza_MC2.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "via": "Wikimedia Commons"
+          }
+        }
       ]
     },
     {

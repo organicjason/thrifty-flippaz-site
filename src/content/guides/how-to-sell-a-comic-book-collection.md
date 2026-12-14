@@ -19,6 +19,8 @@ Full answer, step by step
 1. **Grade honestly.** Spine, cover gloss, page quality, completeness (no missing pages, no cut coupons, no marker). Restoration — colour touch, trimmed edges — must be detected and disclosed; graded or not, it changes the price bracket entirely.
 1. **Decide per tier: graded, raw single, run, or box.** Grading pays only on clean, genuinely valuable keys. Complete runs sell as runs. Common modern books sell by the long box, priced as what they are.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/how-to-sell-a-comic-book-collection/r20261214-31A.webp" alt="Jackie Robinson comic with the issue and price near the top edge" width="600" height="858" loading="lazy" /><figcaption>Keep the top edge in frame. The title, issue information and cover price help separate a particular issue from other comics about the same player.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Jackie_Robinson_No5_comic_book_cover.jpg" rel="noopener" target="_blank">Fawcett Publications</a>, Public domain, via Wikimedia Commons</span></figcaption></figure>
+
 Real numbers
 
 ## What comics actually sell for — the shape of it

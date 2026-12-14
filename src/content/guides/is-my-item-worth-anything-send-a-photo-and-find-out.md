@@ -18,6 +18,8 @@ Full answer, step by step
 1. 3 Sold listings get checkedRecent completed sales of the same item in comparable condition — what they sold for, how many sold, and how many listed copies are sitting unsold. Asking prices are ignored on purpose.
 1. 4 You get the plain answerDoes it typically sell? What does it typically sell for? How fast does it sell? Plus a recommendation: sell it yourself (and how), consign it, take it to a local shop, or don't bother — whichever the evidence supports.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/is-my-item-worth-anything-send-a-photo-and-find-out/r20261214-47A.webp" alt="Underside of a glazed pottery vase with a circular foot and a faint center mark" width="1026" height="1080" loading="lazy" /><figcaption>Turn the piece over. Take one picture of the whole foot ring like this, then move closer for the faint mark in the middle.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Stangl_Pottery_ball_vase_stamp.jpg" rel="noopener" target="_blank">Dreamyshade</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 Things people send: a vintage jacket with a label they can't date, a boxed toy from a parent's attic, a camera, a watch, a first pressing, a designer bag, a single Pokémon card, something brand-new still sealed. The categories across this site's guides are the usual suspects, but the check isn't limited to them — if it might have collectible value, it qualifies.
 
 Real numbers

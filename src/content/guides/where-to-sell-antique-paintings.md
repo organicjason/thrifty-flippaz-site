@@ -24,6 +24,8 @@ A print can still be worth something (some are signed limited editions), but it'
 3. **Search the name.** Look for the artist in auction results. Auction houses publish past results, and an artist with a record of sales has a market.
 4. **Note the subject, size, medium and support** (oil on canvas, oil on board, watercolor on paper).
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-antique-paintings/r20261214-59A.webp" alt="Painted signature and date among short colored brushstrokes" width="1080" height="305" loading="lazy" /><figcaption>Look for a date beside the signature. Take a close-up that includes some surrounding paint so the lettering stays in context.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Signature_of_Paul_Signac_on_the_painting_%22Moulin_d%27Edam%22.jpg" rel="noopener" target="_blank">Paul Signac</a>, Public domain, via Wikimedia Commons</span></figcaption></figure>
+
 California has a long history of regional painting, and Santa Cruz County has its own artists. If the signature or a label points to a local or California painter, it's worth checking that name properly before selling.
 
 ## Who buys antique paintings?

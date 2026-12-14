@@ -1,7 +1,7 @@
 name: Guide ID photos (nightly)
 run-name: ${{ inputs.recovery_slot && format('Guide photo catch-up {0}', inputs.recovery_slot) || 'Guide ID photos (nightly)' }}
-# Search and catalogue licensed evidence. Only the checked writer may
-# apply new automatic picks. Shared concurrency protects real branch claims.
+# Sweep every published guide, then deepen the smaller research queue.
+# Photo editors use the dated outputs. Discovery never publishes by itself.
 on:
   push:
     branches: [production/cloudflare]
@@ -15,7 +15,7 @@ on:
         type: string
         required: false
       count:
-        description: guides to search this run
+        description: additional deep-search guides after the all-guide sweep
         default: '10'
       slug:
         description: only this guide (optional)
@@ -96,13 +96,25 @@ jobs:
           git -C gi add "$PHOTO_RECEIPT"
           git -C gi commit -qm "Reserve photo round $GITHUB_RUN_ID"
           git -C gi push -q origin guide-images-data
+      - name: Search the full guide inventory and save one row per guide
+        if: steps.slot.outputs.duplicate != 'true' && (github.event_name != 'workflow_dispatch' || inputs.slug == '')
+        run: |
+          day="${PHOTO_RECEIPT##*/}"
+          day="${day:-$(date -u +%F)}"
+          python3 scripts/guide_images/daily.py --data gi --day "$day"
+          git -C gi add .daily
+          if ! git -C gi diff --cached --quiet; then
+            git -C gi commit -qm "Daily guide photo coverage $day run $GITHUB_RUN_ID"
+            git -C gi push -q origin guide-images-data
+          fi
+          echo "[Every guide and its photo sources](https://github.com/$GITHUB_REPOSITORY/blob/guide-images-data/.daily/latest.md)" >> "$GITHUB_STEP_SUMMARY"
       - name: Catalogue previous rounds for re-scoring during guide production
         if: steps.slot.outputs.duplicate != 'true'
         env:
           PHOTO_DISCOVERY_ONLY: 'true'
         run: |
           python3 scripts/guide_images/auto_pick.py --data gi ${ONE:+--slug "$ONE"}
-      - name: Find the next round of candidates
+      - name: Deepen the next research briefs without limiting daily coverage
         if: steps.slot.outputs.duplicate != 'true'
         env:
           PHOTO_DISCOVERY_ONLY: 'true'
@@ -113,6 +125,7 @@ jobs:
           python3 scripts/guide_images/auto_pick.py --data gi ${ONE:+--slug "$ONE"}
           python3 scripts/guide_images/catalogue.py gi ${ONE:+--slug "$ONE"}
           if [[ -n "$PHOTO_RECEIPT" ]]; then
+            test -s "gi/.daily/${PHOTO_RECEIPT##*/}.json"
             sed -i 's/^status=started$/status=searched/' "gi/$PHOTO_RECEIPT"
             grep -E '^[a-z0-9-]+: round [0-9]+,' find.log >> "gi/$PHOTO_RECEIPT" || test "$?" = 1
           fi

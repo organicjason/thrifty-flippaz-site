@@ -27,6 +27,8 @@ Common loose toys go the other way. Shipping and fees eat the price, so sell the
 
 Look for the things that make a collector care:
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-vintage-toys-near-me/r20261214-75A.webp" alt="Small toy car with two figures and wear along the painted body" width="1080" height="608" loading="lazy" /><figcaption>Count the figures and wheels. Show any missing paint in close-up before comparing your car with a boxed example.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Old_tin_car_toy_photo_5.jpg" rel="noopener" target="_blank">Alfvanbeem</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener" target="_blank">CC0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 1. **A maker's mark and date.** Usually stamped on the back, foot or underside. Photograph it.
 2. **Original packaging.** A box or card, even a worn one, changes how a toy sells.
 3. **Completeness.** Accessories, weapons, inserts, instructions. Bag small parts so they don't get separated.

@@ -31,6 +31,8 @@ Open the back door or the case and work down this list. The higher a check sits,
 
 Look behind the dial. A mechanical movement is a set of plates and gears with winding arbors (the square posts a key fits on), driven by hanging weights or a coiled spring. A battery movement is a small plastic box with a battery slot.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-antique-clocks/r20261214-57A.webp" alt="Clock mechanism with brass gears visible inside its case" width="1080" height="720" loading="lazy" /><figcaption>Photograph the gears and the whole mounting plate through the open case. Leave the mechanism in place.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Unusual_antique_clock_mechanism_(29834271786).jpg" rel="noopener" target="_blank">Thomas Quine</a>, <a href="https://creativecommons.org/licenses/by/2.0/" rel="license noopener" target="_blank">CC BY 2.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 | | Mechanical | Battery (quartz) |
 | --- | --- | --- |
 | **Powered by** | Weights or a wound spring | A battery |

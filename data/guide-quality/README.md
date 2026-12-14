@@ -8,9 +8,11 @@ One JSON record per guide. A new or rewritten guide cannot pass Site check until
 
 Draft records preserve real evidence without pretending unfinished work is ready. Missing numbers stay missing in a draft; never invent them.
 
-## Photo additions to published Markdown
+## Photo additions to published guides
 
-For an existing Markdown guide without a benchmark record, Site check compares the PR with the production base. Only a standalone figure from `scripts/guide_images/apply.py` and its new local WebP can be inserted. Keep the original text, frontmatter and previous figures intact. The narrow check accepts Wikimedia Commons public domain and CC0 credits, verifies the image decodes at its stated dimensions and rejects duplicate photos within the batch. Check the source license, subject, placement, caption and credit visually at 390 and 1280 px. This path grants no guide completion credit. JSON, drafts and article changes still need the full review.
+The daily guide photo search covers the full inventory. See the [review procedure](../../scripts/guide_images/README.md). The ten-guide research queue is additional work. The number of search results does not measure publication.
+
+Site check compares the PR with the production base. Existing Markdown may receive standalone figures. An empty identification check in a published JSON guide may receive one example. Only local WebPs with matching dimensions and Wikimedia Commons public domain, CC0, CC BY or CC BY-SA credit qualify. Preserve attribution and the source license. Visually verify the source, placement, caption and credit at 390 and 1280 px. Existing articles, previous figures, comparison pairs and benchmark records stay protected. A photo addition grants no full-guide completion credit.
 
 ## Improvement flow
 

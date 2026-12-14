@@ -27,6 +27,8 @@ The catch is the work: grading every record honestly, photographing labels and c
 
 Sort the collection into three piles:
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-vintage-records-near-me/r20261214-74A.webp" alt="Black Parlophone label with a large 45 and small catalog lettering" width="499" height="500" loading="lazy" /><figcaption>Read the small print around the center hole. Record the label name, speed and catalog number before looking for a sold match.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:The_Beatles_-_Blue_Jay_Way_-_Vinyl_Record.png" rel="noopener" target="_blank">Parlophone Records</a>, Public domain, via Wikimedia Commons</span></figcaption></figure>
+
 1. **Keepers for online sale.** Original pressings of in-demand albums in good condition, rare small-label pressings, records with valuable extras.
 2. **Store or fair pile.** Good records of moderate value that a store will happily buy.
 3. **Bulk lot.** Common titles and worn copies, sold together locally.

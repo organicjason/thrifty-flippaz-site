@@ -48,6 +48,8 @@ Agree on a date by which everyone marks or removes what they want. Photograph ea
 
 Pull these into one room before any donating or hauling, then check them:
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/estate-cleanout-in-santa-cruz-county-what-to-do-with-a-house-full-of-stuff/r20261214-22A.webp" alt="Small impressed lettering on a piece of metal hollowware" width="360" height="240" loading="lazy" /><figcaption>Look underneath metal serving pieces before sorting them. A side-lit close-up can bring out a maker’s name that disappears in a room photo.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:ATSF_Holloware_MakersMark_Dscn0982_mark_crop.jpg" rel="noopener" target="_blank">Lar</a>, <a href="https://creativecommons.org/licenses/by/2.5/" rel="license noopener" target="_blank">CC BY 2.5</a>, via Wikimedia Commons</span></figcaption></figure>
+
 * **Anything old with a maker's mark:** silver, glass, china, pottery, furniture. See [How to tell if an antique is valuable](/guides/how-to-tell-if-an-antique-is-valuable/) and [How to tell if it's silver](/guides/how-to-tell-if-antique-is-silver/).
 * **Jewellery and watches**, including costume pieces: [gold marks and karat stamps](/guides/how-to-identify-gold-jewelry-marks-and-karat-stamps/), [vintage watches](/guides/how-to-identify-vintage-watches/).
 * **Records, comics, cards, toys, stamps and coins:** [vintage vinyl](/guides/how-to-identify-vintage-vinyl-records/), [what collectibles are worth money](/guides/what-collectibles-are-worth-money/).
