@@ -1,0 +1,64 @@
+# Render an episode plan (episodes/*.json) with the Studio renderer from Drive originals and
+# deliver it to Drive 04_READY_TO_POST. Plans list their Drive IDs under "drive" {filename: id},
+# so nothing is downloaded by hand. No posting: Jay (or the poster) publishes from Drive.
+name: Episode render
+on:
+  push:
+    branches: [claude/episodes]
+    paths: ['episodes/*.json']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+          persist-credentials: false
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone python3-pil python3-fonttools python3-brotli python3-numpy && /usr/bin/python3 -m pip install -q --break-system-packages opencv-python-headless
+      - name: Drive sign-in (same as studio.yml)
+        env:
+          VIDEO_DRIVE_JSON: ${{ secrets.VIDEO_DRIVE_JSON }}
+          G_ID: ${{ secrets.VIDEO_CLIENT_ID }}
+          G_SECRET: ${{ secrets.VIDEO_CLIENT_SECRET }}
+          G_TOKEN: ${{ secrets.VIDEO_REFRESH_TOKEN }}
+        run: |
+          /usr/bin/python3 - <<'PY'
+          import json, os, pathlib
+          raw = os.environ.get('VIDEO_DRIVE_JSON') or ''
+          c = lambda k: os.environ.get(k, '').strip().strip('"').strip()
+          cred = json.loads(raw) if raw.strip() else dict(client_id=c('G_ID'), client_secret=c('G_SECRET'), refresh_token=c('G_TOKEN'))
+          if cred.get('provider') == 'rclone':
+              cred.update(client_id='', client_secret='')
+          tok = json.dumps(dict(access_token='expired', refresh_token=cred['refresh_token'], token_type='Bearer', expiry='2000-01-01T00:00:00Z'))
+          base = 'type = drive\nscope = drive\nclient_id = %s\nclient_secret = %s\ntoken = %s\n' % (cred.get('client_id', ''), cred.get('client_secret', ''), tok)
+          p = pathlib.Path(os.environ['RUNNER_TEMP']) / 'rclone.conf'
+          p.write_text('[g]\n' + base + '\n[tf]\n' + base + 'root_folder_id = 1swhlbQDTxVyrIR1T5yRi1SF0ACphTkTp\n')
+          p.chmod(0o600)
+          PY
+      - name: Fetch originals, render, deliver
+        run: |
+          plans=$(git diff --name-only HEAD~1 HEAD -- 'episodes/*.json' || true)
+          [ -z "$plans" ] && plans=$(ls -t episodes/*.json | head -1)
+          mkdir -p out
+          for plan in $plans; do
+            name=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1]))['name'])" "$plan")
+            rm -rf media && mkdir media
+            python3 -c "import json,sys;[print(k,v) for k,v in json.load(open(sys.argv[1])).get('drive',{}).items()]" "$plan" | while read fname id; do
+              mkdir -p "dl/$id" && rclone --config "$RUNNER_TEMP/rclone.conf" backend copyid g: "$id" "dl/$id/"
+              mv "dl/$id/"* "media/$fname"
+            done
+            ls -la media
+            python3 scripts/studio/render.py "$plan" media "out/$name.mp4"
+            ffprobe -v error -show_entries format=duration:stream=width,height,r_frame_rate -of compact "out/$name.mp4"
+            ffmpeg -v error -y -i "out/$name.mp4" -vf "fps=1/2,scale=216:-1,tile=6x2" -frames:v 1 "out/$name-sheet.jpg"
+            rclone --config "$RUNNER_TEMP/rclone.conf" copyto "out/$name.mp4" "tf:04_READY_TO_POST/$name.mp4"
+            echo "Delivered $name.mp4 to 04_READY_TO_POST"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: episodes-${{ github.sha }}
+          path: out/

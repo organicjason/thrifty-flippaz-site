@@ -1,0 +1,19 @@
+{
+ "name": "2026-12-14-morning-grind",
+ "treatment": "Morning Grind: daily update, real dilemma, question as the punchline tag",
+ "motion": "b",
+ "drive": {"coffee.mov": "1WyVTbNDkrpt43LxKghX1sh6mCVEVHf9K"},
+ "facts": "All numbers from Jay on 2026-12-14: $40 on hand, gas light on, Yeti 1400 listed at $400 with an interested buyer, an $800 payment clears Dec 17, the Yeti powers the studio lights. Buyer details kept out (bubble text only).",
+ "shots": [
+  {"piece": "hook", "src": "coffee.mov", "at": 0, "dur": 2.5, "kicker": "People's Coffee / Dec 14", "lines": ["5:30 AM.", "Heading to the office."]},
+  {"piece": "hook", "src": "coffee.mov", "at": 2.5, "dur": 2.5, "kicker": "Operating budget / $40", "lines": ["Gas light's on.", "We call that a deadline."]},
+  {"piece": "chat", "src": "coffee.mov", "at": 5, "dur": 3.75, "caption": ["Someone wants", "the Yeti."], "kicker": "Marketplace / Dec 14",
+   "bubbles": [{"me": false, "text": "Good morning! I am interested"}, {"me": true, "text": "works great hold a charge well"}]},
+  {"piece": "hook", "src": "coffee.mov", "at": 8.75, "dur": 2.5, "kicker": "Goal Zero Yeti 1400 / $400", "lines": ["It powers", "the studio lights."]},
+  {"piece": "hook", "src": "coffee.mov", "at": 11.25, "dur": 2.5, "lines": ["Just realized that.", "Just now."]},
+  {"piece": "stat", "src": "coffee.mov", "at": 13.75, "dur": 3.75, "kicker": "Dec 2026 / Santa Cruz",
+   "rows": [{"label": "Cash on hand", "value": "$40", "frac": 0.05}, {"label": "Yeti, listed at", "value": "$400", "frac": 0.5},
+            {"label": "Clears Dec 17", "value": "$800", "frac": 1.0, "gold": true}], "foot": "Real numbers / before gas"},
+  {"piece": "sticker", "src": "coffee.mov", "at": 17.5, "dur": 3.75, "lines": ["Sell the power", "to fund the place that needs it."], "tag": "Sell it or keep it?"}
+ ]
+}
