@@ -9,7 +9,6 @@ The plan may only choose content, focal point and push/pull direction. Easing an
 live here, so the AI director cannot drift them.
 """
 import numpy as np
-import cv2
 
 FPS = 24
 
@@ -84,6 +83,7 @@ def zoom_at(shot, f, n):
 def photo(src, w, h, z, fx, fy):
     """render.cjs photo(): cover-fit w x h, times zoom z, crop placed at the focal point.
     src is a uint8 RGB array already at PRESCALE x cover size of (w, h)."""
+    import cv2  # B only; the A path never needs OpenCV
     ih, iw = src.shape[:2]
     scale = max(w / iw, h / ih) * z
     sw, sh = w / scale, h / scale
@@ -94,6 +94,7 @@ def photo(src, w, h, z, fx, fy):
 
 def prescale(rgb, w, h):
     """Resize once to PRESCALE x the cover size of (w, h)."""
+    import cv2
     ih, iw = rgb.shape[:2]
     s = max(w / iw, h / ih) * PRESCALE
     return cv2.resize(rgb, (max(1, round(iw * s)), max(1, round(ih * s))), interpolation=cv2.INTER_AREA)
