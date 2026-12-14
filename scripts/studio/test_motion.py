@@ -160,3 +160,120 @@ class TestProofPieceTimings(unittest.TestCase):
         self.assertAlmostEqual(MO.pop(0), 0.0)
         self.assertGreater(max(MO.pop(i / 10) for i in range(11)), 1.0)   # overshoots
         self.assertAlmostEqual(MO.pop(1), 1.0)
+
+
+class TestDirectorGuards(unittest.TestCase):
+    def test_short_ladder_is_a_plan_problem_not_a_crash(self):
+        import direct
+        short = dict(V4, dur=1.25)
+        probs = direct.validate(dict(shots=[short]), [], '', {})
+        self.assertTrue(any('ladder with 4 rows needs dur' in p for p in probs))
+        ok = direct.validate(dict(shots=[dict(V4)]), [], '', {})
+        self.assertFalse(any('ladder' in p for p in ok))
+
+
+class TestMotionAuthority(unittest.TestCase):
+    """Codex regressions on b2d8fd1: the request alone decides motion, for every render and the saved plan."""
+
+    def run_director(self, motion, proposed):
+        import json, tempfile
+        from unittest import mock
+        import direct
+        shots = [dict(piece='hook', dur=2.5, lines=['a.'])]
+        seen = []
+        plans = iter([dict(shots=shots, **proposed) for _ in range(3)])
+        reviews = iter([dict(score=5, revisions=['x']), dict(score=5, revisions=['y'])])
+        with tempfile.TemporaryDirectory() as out, \
+                mock.patch.object(direct, 'survey', return_value=([dict(kind='video')] * 2, [], [], {})), \
+                mock.patch.object(direct, 'studio_labels', return_value={}), \
+                mock.patch.object(direct, 'plan_until_valid', side_effect=lambda *a, **k: next(plans, None)), \
+                mock.patch.object(direct, 'shot_ends', return_value='sheet.jpg'), \
+                mock.patch.object(direct, 'img_part', return_value={}), \
+                mock.patch.object(direct, 'ai', side_effect=lambda *a, **k: next(reviews)), \
+                mock.patch.object(direct.render, 'render', side_effect=lambda p, m, o: seen.append(p.get('motion', 'a'))):
+            direct.main('media', out, 'notes', motion)
+            saved = json.load(open(os.path.join(out, 'plan.json'))).get('motion', 'a')
+        return seen, saved
+
+    def test_b_request_gives_b_everywhere(self):
+        self.assertEqual(self.run_director('b', {}), (['b', 'b', 'b'], 'b'))
+
+    def test_a_or_empty_request_overrides_model_b(self):
+        for motion in ('a', ''):
+            self.assertEqual(self.run_director(motion, dict(motion='b')), (['a', 'a', 'a'], 'a'))
+
+    def test_default_without_proposal_is_a(self):
+        self.assertEqual(self.run_director('', {}), (['a', 'a', 'a'], 'a'))
+
+
+class TestOfflineCompare(unittest.TestCase):
+    def test_same_plan_renders_a_and_b(self):
+        import json, tempfile
+        from pathlib import Path
+        from PIL import Image
+        import workspace
+        with tempfile.TemporaryDirectory() as d:
+            media, out = Path(d, 'media'), Path(d, 'out')
+            media.mkdir()
+            Image.new('RGB', (540, 960), (90, 70, 50)).save(media / 'still.jpg')
+            plan = dict(motion='b', shots=[dict(piece='hook', src='still.jpg', dur=1.25, lines=['A coat.', 'Fur.']),
+                                           dict(V4, src='still.jpg')])
+            res = workspace.compare(plan, out, media)
+            self.assertEqual(set(res), {'a', 'b'})
+            self.assertTrue(all('sha256' in r for r in res.values()), res)
+            self.assertNotEqual(res['a']['sha256'], res['b']['sha256'])
+            self.assertTrue(Path(out, 'compare.json').exists())
+            with self.assertRaises(ValueError):            # never reuse a directory with old A/B files
+                workspace.compare(plan, out, media)
+
+    def cli(self, plan, d):
+        import json, subprocess, sys
+        from pathlib import Path
+        from PIL import Image
+        media, out = Path(d, 'media'), Path(d, 'out')
+        media.mkdir()
+        Image.new('RGB', (540, 960), (90, 70, 50)).save(media / 'still.jpg')
+        Path(d, 'p.json').write_text(json.dumps(plan))
+        script = Path(__file__).with_name('workspace.py')
+        r = subprocess.run([sys.executable, str(script), 'compare', str(Path(d, 'p.json')), str(out), '--media', str(media)],
+                           capture_output=True, text=True)
+        return r, out
+
+    def test_cli_short_ladder_fails_without_a_pair(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as d:
+            r, out = self.cli(dict(shots=[dict(V4, src='still.jpg', dur=1.25)]), d)
+            self.assertNotEqual(r.returncode, 0)
+            self.assertIn('"b": "failed"', r.stdout)
+            self.assertNotIn('needs at least', r.stdout + r.stderr)   # error text stays private
+            self.assertFalse(Path(out, 'B.mp4').exists())
+            self.assertIn('needs at least', Path(out, 'compare.json').read_text())
+
+    def test_cli_keeps_source_names_out_of_public_output(self):
+        import hashlib, json, subprocess, sys, tempfile
+        from pathlib import Path
+        sentinel = 'SENTINEL_private_clip_name.MOV'
+        with tempfile.TemporaryDirectory() as d:
+            media, out = Path(d, 'media'), Path(d, 'out')
+            media.mkdir()
+            bad = media / sentinel
+            bad.write_bytes(b'not a movie' * 50)
+            sha = hashlib.sha256(bad.read_bytes()).hexdigest()
+            plan = dict(studio=dict(version=1, sources={sentinel: dict(id='x' * 25, sha256=sha)}),
+                        shots=[dict(piece='hook', src=sentinel, dur=1.25, lines=['a.'])])
+            Path(d, 'p.json').write_text(json.dumps(plan))
+            r = subprocess.run([sys.executable, str(Path(__file__).with_name('workspace.py')), 'compare',
+                                str(Path(d, 'p.json')), str(out), '--media', str(media)], capture_output=True, text=True)
+            self.assertNotEqual(r.returncode, 0)
+            self.assertNotIn('SENTINEL', r.stdout)
+            self.assertNotIn('SENTINEL', r.stderr)
+            self.assertIn('SENTINEL', Path(out, 'compare.json').read_text())   # kept privately
+
+    def test_cli_valid_replay_makes_two_files(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as d:
+            r, out = self.cli(dict(shots=[dict(piece='hook', src='still.jpg', dur=1.25, lines=['A coat.', 'Fur.'])]), d)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertTrue(Path(out, 'A.mp4').stat().st_size and Path(out, 'B.mp4').stat().st_size)

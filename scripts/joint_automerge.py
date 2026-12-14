@@ -83,6 +83,62 @@ def push_workflows(root='.'):
     return found
 
 
+def workflows_at(sha, base_workflows):
+    """Push-triggered workflows as they will be after the merge: the PR head's files win over the base's,
+    so a workflow added or changed by the PR is planned too."""
+    import subprocess, tempfile
+    subprocess.run(['git', 'fetch', '-q', '--depth=1', 'origin', sha], check=True)
+    names = subprocess.run(['git', 'ls-tree', '--name-only', sha, '.github/workflows/'], check=True,
+                           capture_output=True, text=True).stdout.split()
+    with tempfile.TemporaryDirectory() as d:
+        os.makedirs(os.path.join(d, '.github/workflows'))
+        for n in names:
+            if n.endswith(('.yml', '.yaml')):
+                blob = subprocess.run(['git', 'show', f'{sha}:{n}'], check=True, capture_output=True, text=True).stdout
+                open(os.path.join(d, n), 'w').write(blob)
+        head = push_workflows(d)
+    seen = {n for n, _, _ in head}
+    return head + [w for w in base_workflows if w[0] not in seen]
+
+
+def dispatch(name):
+    """True if started. GitHub only dispatches workflows already on the default branch (main), so a
+    workflow the merge just added waits until the post-deploy sync brings it to main."""
+    try:
+        api('POST', f'actions/workflows/{name}/dispatches', {'ref': BASE})
+        return True
+    except HTTPError as e:
+        if e.code in (404, 422):
+            return False
+        raise
+
+
+PENDING = '<!-- joint-automerge-pending {sha} {name} -->'
+DONE = '<!-- joint-automerge-dispatched {sha} {name} -->'
+
+
+def retry_pending():
+    """Start workflows a recent merge could not start yet (not on main at the time)."""
+    out = []
+    closed = get('pulls?state=closed&base=' + BASE.replace('/', '%2F') + '&sort=updated&direction=desc&per_page=20')
+    for pr in closed:
+        if not pr.get('merged_at') or not pr['head']['ref'].startswith('joint/'):
+            continue
+        issue = issue_for(pr)
+        if not issue:
+            continue
+        bodies = [c['body'] for c in comments(issue)]
+        for m in re.finditer(r'<!-- joint-automerge-pending ([0-9a-f]{40}) (\S+) -->', '\n'.join(bodies)):
+            sha, name = m.groups()
+            if any(DONE.format(sha=sha, name=name) in b for b in bodies):
+                continue
+            if dispatch(name):
+                api('POST', f'issues/{issue}/comments', {'body': f'**Auto-merge •** started `{name}` for the merge of '
+                    f'`{sha[:7]}` now that it is on main.{FOOT}\n' + DONE.format(sha=sha, name=name)})
+                out.append(f'#{pr["number"]}: started {name}')
+    return out
+
+
 def plan(files, workflows):
     """(blocking reason or None, workflows to dispatch after the merge)."""
     site = [f for f in files if SITE.match(f)]
@@ -142,7 +198,7 @@ def handle(pr, workflows):
         if len(batch) < 100:
             break
         page += 1
-    blocked, dispatch = plan(files, workflows)
+    blocked, to_start = plan(files, workflows_at(sha, workflows))
     if blocked:
         say(issue, sha, 'blocked', f'#{num} is approved by both on `{sha[:7]}` and Site check passed, but it {blocked}.', thread)
         return f'#{num}: {blocked}'
@@ -156,15 +212,24 @@ def handle(pr, workflows):
         say(issue, sha, 'merge', f'#{num} is approved and checked on `{sha[:7]}` but GitHub refused the merge '
             f'({e.code}: {e.read().decode(errors="replace")[:200]}). Owner: update the branch.', thread)
         return f'#{num}: merge refused {e.code}'
-    for name in dispatch:
-        api('POST', f'actions/workflows/{name}/dispatches', {'ref': BASE})
-    started = ', '.join(dispatch) or 'none needed'
+    started, waiting = [], []
+    for name in to_start:
+        (started if dispatch(name) else waiting).append(name)
+    note = f'Started: {", ".join(started) or "none needed"}.'
+    if waiting:
+        note += (f' Waiting for main: {", ".join(waiting)} (new here; starts automatically once the deploy syncs main).'
+                 + ''.join('\n' + PENDING.format(sha=sha, name=n) for n in waiting))
     say(issue, sha, 'merged', f'merged #{num} (`{sha[:7]}`) as {res.get("sha", "")[:7]}. Both roles supported it and Site check passed. '
-        f'Started: {started}.', thread)
-    return f'#{num}: merged, dispatched {started}'
+        + note, thread)
+    return f'#{num}: merged; {note}'
 
 
 def main():
+    try:
+        for line in retry_pending():
+            print(line)
+    except Exception as e:
+        print(f'pending dispatch retry: error {e}')
     workflows = push_workflows()
     prs = get('pulls?state=open&base=' + BASE.replace('/', '%2F') + '&per_page=100')
     for pr in prs:

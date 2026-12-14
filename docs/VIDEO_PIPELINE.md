@@ -106,6 +106,14 @@ unknown. A review candidate is never authority to publish. Recheck live eligibil
 in the existing publisher. No schedules, site updates, paid calls or social writes
 are part of this command.
 
+**Approved queue (#264, dry run).** Jay approves an output by adding a receipt made with
+`approved_queue.approve()` to a private queue file. The receipt is bound to subject, channel, purpose,
+caption and ordered media digests. At dispatch time, rebuild history and run
+`python3 scripts/story_history/approved_queue.py --history <fresh history> --queue <private queue> --posted <posting log> --as-of <date>`.
+Every receipt is rechecked: it must be in review, inside 7 days, unchanged and unposted, Shop posts may use only
+available units' product photos, and What_Sold needs a verified sale. No queue file means the existing feed
+posting runs unchanged. A malformed queue holds everything in it. The publisher is not wired to the queue yet.
+
 Each batch has an `events` array. Example using fictional identifiers:
 
 ```json
