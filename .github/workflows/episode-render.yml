@@ -5,7 +5,7 @@ name: Episode render
 on:
   push:
     branches: [claude/episodes]
-    paths: ['episodes/*.json']
+    paths: ['episodes/*.json', '.github/workflows/episode-render.yml']
   workflow_dispatch:
 permissions:
   contents: read
