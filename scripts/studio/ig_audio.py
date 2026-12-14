@@ -1,4 +1,4 @@
-"""Read-only Sound Collection shortlist. No media writes or audio downloads."""
+"""Read-only Sound Collection shortlist. Temporary preview analysis only. No playback, saved audio or publishing."""
 import argparse
 import json
 import os
@@ -11,6 +11,7 @@ import urllib.request
 from pathlib import Path
 
 from workspace import ROOT, digest
+from ig_audio_features import fit, measure
 
 BRIEF = ROOT / 'config/ig-audio-review.json'
 PROFILES = json.loads((ROOT / 'config/story_bible.json').read_text())['content_defaults']
@@ -26,7 +27,8 @@ def normalized(text):
 def allowed(row):
     title = normalized(row['title'])
     artist = normalized(row['display_artist'])
-    return (str(row['audio_id']) not in STYLE['exclude_ids']
+    return (str(row['audio_id']) not in STYLE['exclude_ids'] + STYLE['reserve_only']
+            and not (artist == 'lightbox music' and title == 'boom bap')
             and not any(artist == normalized(a) and normalized(t) in title
                         for a, t in STYLE['exclude_recordings'])
             and not any(' '+word+' ' in ' '+title+' ' for word in STYLE['avoid']))
@@ -122,7 +124,7 @@ def usable(row, ms):
             and row.get('is_ads_eligible') is not False)
 
 
-def choose(brief, get=graph):
+def choose(brief, get=graph, analyze=measure):
     ms, cuts = brief['duration_ms'], brief['cuts_ms']
     if not (isinstance(ms, int) and 0 < ms <= 1200000 and cuts == sorted(set(cuts))
             and all(isinstance(t, int) and 0 < t < ms for t in cuts)
@@ -150,15 +152,38 @@ def choose(brief, get=graph):
             score = rank_track(row, term, rank, short) - index / 4
             if key not in choices or score > choices[key][0]:
                 choices[key] = (score, term, row)
-    results, artists, lanes = [], set(), set()
-    for key in sorted(choices, key=lambda k: (-choices[k][0], k)):
+    # Sample across all searches, with no more than two recordings per artist.
+    from collections import Counter
+    pool, sampled, errors = [], Counter(), Counter()
+    excluded_artists = {normalized(a) for a, _ in STYLE['exclude_recordings']}
+    ordered = sorted(choices, key=lambda k: (-choices[k][0], k))
+    for pos in range(6):
+        for term in terms:
+            items = [k for k in ordered if choices[k][1] == term]
+            if len(items) <= pos:
+                continue
+            key = items[pos]
+            _, _, row = choices[key]
+            artist = normalized(row['display_artist'])
+            if sampled[artist] >= 2 or artist in excluded_artists or sum(sampled.values()) >= 24:
+                continue
+            sampled[artist] += 1
+            metrics = analyze(row.get('download_url'), brief)
+            if isinstance(metrics, str):
+                errors[metrics] += 1
+                continue
+            score = fit(metrics, STYLE['tempo_window'])
+            if score is not None:
+                pool.append((score, key, metrics))
+    print('Preview analysis', dict(attempts=sum(sampled.values()), failures=dict(errors), matched=len(pool)), flush=True)
+    results, artists, checks = [], set(), 0
+    for score, key, metrics in sorted(pool, reverse=True):
         _, term, row = choices[key]
-        lane = {'lofi hip hop':'lofi', 'vintage funk':'funk'}.get(term, term)
-        if lane in lanes or normalized(row['display_artist']) in artists:
+        if normalized(row['display_artist']) in artists:
             continue
-        if len(results) == 4:
+        if len(results) == 3 or checks >= 4:
             break
-        lanes.add(lane)
+        checks += 1
         check = get(key, user_id=uid)
         if (not usable(check, ms) or str(check['audio_id']) != key
                 or any(check[k] != row[k] for k in ('title', 'display_artist'))):
@@ -169,7 +194,7 @@ def choose(brief, get=graph):
                     profile=profile, median_shot_ms=statistics.median(spans),
                     candidates=len(choices), search=term, audio_id=key,
                     title=check['title'][:150], artist=check['display_artist'][:150],
-                    track_ms=int(check['duration_in_ms']), instagram_preview=url or f'https://www.instagram.com/reels/audio/{key}/',
+                    measurements=metrics, track_ms=int(check['duration_in_ms']), instagram_preview=url or f'https://www.instagram.com/reels/audio/{key}/',
                     temporary_preview_available=bool(check.get('download_url') or row.get('download_url')),
                     published=False))
     if not results:
@@ -198,10 +223,10 @@ def main():
     if os.environ.get('GITHUB_STEP_SUMMARY'):
         with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as out:
             print('## Instagram music review', file=out)
-            print('Metadata matches only. Nothing posted. No audio mixed.', file=out)
+            print('Measured preview matches for listening review. Nothing posted. No audio mixed.', file=out)
             for pick in [result, *result['alternatives']]:
                 label = re.sub(r'[^\w .,()&-]', '', pick['title']+' by '+pick['artist'])
-                print(f"- [{label}](https://www.instagram.com/reels/audio/{pick['audio_id']}/) ({pick['search']})", file=out)
+                print(f"- [{label}](https://www.instagram.com/reels/audio/{pick['audio_id']}/) ({pick['search']}, ~{pick['measurements']['bpm']} BPM)", file=out)
 
 
 if __name__ == '__main__':

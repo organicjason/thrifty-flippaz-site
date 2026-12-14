@@ -33,18 +33,33 @@ class Review(unittest.TestCase):
         self.assertEqual(path, '12')
         return dict(self.row)
 
+    @staticmethod
+    def sample(url, brief):
+        return dict(pulse=.25, low=.16, bright=.13, bpm=86, cuts_near_attack=2, cuts_checked=4)
+
     def test_read_only(self):
-        result = audio.choose(self.brief, self.get)
+        result = audio.choose(self.brief, self.get, self.sample)
         self.assertEqual(result['candidates'], 1)
         self.assertEqual(result['audio_id'], '12')
         self.assertFalse(result['published'])
         self.assertNotIn('never-print', json.dumps(result))
         self.assertEqual(self.calls, ['me/accounts'] + ['ig_audio']*6 + ['12'])
 
+    def test_preview_required(self):
+        with self.assertRaises(audio.Hold):
+            audio.choose(self.brief, self.get, lambda *_: 'unavailable')
+        for key in ['1035303666061396', '570046535593338']:
+            self.assertFalse(audio.allowed(dict(self.row, audio_id=key)))
+        self.assertIsNone(audio.fit(dict(self.sample(None, None), bpm=132), [72,102]))
+        import ig_audio_features as features
+        self.assertFalse(features.safe_url('https://example.org/not.fbcdn.net'))
+        self.assertFalse(features.safe_url('http://a.fbcdn.net/test'))
+        self.assertTrue(features.safe_url('https://a.fbcdn.net/test'))
+
     def test_wrong_account(self):
         self.ig['username'] = 'wrong'
         with self.assertRaises(audio.Hold):
-            audio.choose(self.brief, self.get)
+            audio.choose(self.brief, self.get, self.sample)
         self.assertEqual(self.calls, ['me/accounts'])
 
     def test_taste(self):
@@ -58,12 +73,12 @@ class Review(unittest.TestCase):
     def test_excluded(self):
         self.brief['exclude_ids'] = ['12']
         with self.assertRaises(audio.Hold):
-            audio.choose(self.brief, self.get)
+            audio.choose(self.brief, self.get, self.sample)
 
     def test_wrong_metadata(self):
         self.rows = [dict(self.row, title='Changed')]
         with self.assertRaises(audio.Hold):
-            audio.choose(self.brief, self.get)
+            audio.choose(self.brief, self.get, self.sample)
 
     def test_transport(self):
         response = MagicMock()
