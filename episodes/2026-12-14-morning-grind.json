@@ -1,19 +1,133 @@
 {
- "name": "2026-12-14-morning-grind",
+ "name": "2026-12-14-morning-grind-v2",
  "treatment": "Morning Grind: daily update, real dilemma, question as the punchline tag",
  "motion": "b",
- "drive": {"coffee.mov": "1WyVTbNDkrpt43LxKghX1sh6mCVEVHf9K"},
- "facts": "All numbers from Jay on 2026-12-14: $40 on hand, gas light on, Yeti 1400 listed at $400 with an interested buyer, an $800 payment clears Dec 17, the Yeti powers the studio lights. Buyer details kept out (bubble text only).",
+ "drive": {
+  "coffee.mov": "1WyVTbNDkrpt43LxKghX1sh6mCVEVHf9K"
+ },
+ "facts": "All numbers from Jay on 2026-12-14: $40 on hand, gas light on, Yeti 1400 listed at $400 with an interested buyer, an $800 payment clears Dec 17, the Yeti powers the studio lights. Buyer details kept out (bubble text only). Added 08:23: Buck 110 (listed $20 on Marketplace) buyer asked to pick up today; Jay offered People's Coffee. Not sold yet, so shown as pending.",
  "shots": [
-  {"piece": "hook", "src": "coffee.mov", "at": 0, "dur": 2.5, "kicker": "People's Coffee / Dec 14", "lines": ["5:30 AM.", "Heading to the office."]},
-  {"piece": "hook", "src": "coffee.mov", "at": 2.5, "dur": 2.5, "kicker": "Operating budget / $40", "lines": ["Gas light's on.", "We call that a deadline."]},
-  {"piece": "chat", "src": "coffee.mov", "at": 5, "dur": 3.75, "caption": ["Someone wants", "the Yeti."], "kicker": "Marketplace / Dec 14",
-   "bubbles": [{"me": false, "text": "Good morning! I am interested"}, {"me": true, "text": "works great hold a charge well"}]},
-  {"piece": "hook", "src": "coffee.mov", "at": 8.75, "dur": 2.5, "kicker": "Goal Zero Yeti 1400 / $400", "lines": ["It powers", "the studio lights."]},
-  {"piece": "hook", "src": "coffee.mov", "at": 11.25, "dur": 2.5, "lines": ["Just realized that.", "Just now."]},
-  {"piece": "stat", "src": "coffee.mov", "at": 13.75, "dur": 3.75, "kicker": "Dec 2026 / Santa Cruz",
-   "rows": [{"label": "Cash on hand", "value": "$40", "frac": 0.05}, {"label": "Yeti, listed at", "value": "$400", "frac": 0.5},
-            {"label": "Clears Dec 17", "value": "$800", "frac": 1.0, "gold": true}], "foot": "Real numbers / before gas"},
-  {"piece": "sticker", "src": "coffee.mov", "at": 17.5, "dur": 3.75, "lines": ["Sell the power", "to fund the place that needs it."], "tag": "Sell it or keep it?"}
+  {
+   "piece": "hook",
+   "src": "coffee.mov",
+   "at": 0,
+   "dur": 2.5,
+   "kicker": "People's Coffee / Dec 14",
+   "lines": [
+    "5:30 AM.",
+    "Heading to the office."
+   ]
+  },
+  {
+   "piece": "hook",
+   "src": "coffee.mov",
+   "at": 2.5,
+   "dur": 2.5,
+   "kicker": "Operating budget / $40",
+   "lines": [
+    "Gas light's on.",
+    "We call that a deadline."
+   ]
+  },
+  {
+   "piece": "chat",
+   "src": "coffee.mov",
+   "at": 20,
+   "dur": 3.75,
+   "caption": [
+    "My sales office.",
+    "People's Coffee."
+   ],
+   "kicker": "Marketplace / Buck 110 / $20",
+   "bubbles": [
+    {
+     "me": false,
+     "text": "Can I come get it today?"
+    },
+    {
+     "me": true,
+     "text": "We can meet at peoples coffee"
+    }
+   ]
+  },
+  {
+   "piece": "chat",
+   "src": "coffee.mov",
+   "at": 5,
+   "dur": 3.75,
+   "caption": [
+    "Someone wants",
+    "the Yeti."
+   ],
+   "kicker": "Marketplace / Dec 14",
+   "bubbles": [
+    {
+     "me": false,
+     "text": "Good morning! I am interested"
+    },
+    {
+     "me": true,
+     "text": "works great hold a charge well"
+    }
+   ]
+  },
+  {
+   "piece": "hook",
+   "src": "coffee.mov",
+   "at": 8.75,
+   "dur": 2.5,
+   "kicker": "Goal Zero Yeti 1400 / $400",
+   "lines": [
+    "It powers",
+    "the studio lights."
+   ]
+  },
+  {
+   "piece": "hook",
+   "src": "coffee.mov",
+   "at": 11.25,
+   "dur": 2.5,
+   "lines": [
+    "Just realized that.",
+    "Just now."
+   ]
+  },
+  {
+   "piece": "stat",
+   "src": "coffee.mov",
+   "at": 13.75,
+   "dur": 3.75,
+   "kicker": "Dec 2026 / Santa Cruz",
+   "rows": [
+    {
+     "label": "Cash on hand",
+     "value": "$40",
+     "frac": 0.05
+    },
+    {
+     "label": "Knife pickup, today",
+     "value": "$20",
+     "frac": 0.025
+    },
+    {
+     "label": "Clears Dec 17",
+     "value": "$800",
+     "frac": 1.0,
+     "gold": true
+    }
+   ],
+   "foot": "Real numbers / pending until paid"
+  },
+  {
+   "piece": "sticker",
+   "src": "coffee.mov",
+   "at": 17.5,
+   "dur": 3.75,
+   "lines": [
+    "Sell the power",
+    "to fund the place that needs it."
+   ],
+   "tag": "Sell it or keep it?"
+  }
  ]
 }
