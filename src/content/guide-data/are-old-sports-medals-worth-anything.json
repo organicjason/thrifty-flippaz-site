@@ -75,6 +75,22 @@
           "see": "A championship or a named early meet",
           "means": "List it on its own, with its own photos."
         }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/are-old-sports-medals-worth-anything/r20261214-7A.webp",
+          "alt": "Medal with PARIS and 1924 in relief below a group of sports symbols",
+          "caption": "Read the inscription line by line. The place and year here are Paris and 1924. Those details identify the event, while the recipient needs separate evidence.",
+          "width": 480,
+          "height": 640,
+          "credit": {
+            "name": "André Rivaud",
+            "url": "https://commons.wikimedia.org/wiki/File:2000-158-26_Award,_Medal,_Olympic,_Silver,_Paris_1924,_Reverse_(7315871276).jpg",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "via": "Wikimedia Commons"
+          }
+        }
       ]
     },
     {
@@ -115,7 +131,23 @@
       "callout": {
         "kind": "flag",
         "text": "Don't polish medals bright. Polishing wears down the lettering and the engraving that identify the medal."
-      }
+      },
+      "figures": [
+        {
+          "src": "/assets/guide-photos/are-old-sports-medals-worth-anything/r20261214-8A.webp",
+          "alt": "Medal attached to a folded ribbon beside a color scale",
+          "caption": "Include the whole ribbon and the point where it joins the medal. A close-up of the face alone misses both.",
+          "width": 480,
+          "height": 640,
+          "credit": {
+            "name": "Naval History & Heritage Command from Washington, DC, USA",
+            "url": "https://commons.wikimedia.org/wiki/File:2000-158-42_Award,_Medal,_Olympic,_Silver,Reverse_(7203941342).jpg",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "via": "Wikimedia Commons"
+          }
+        }
+      ]
     }
   ],
   "results": [

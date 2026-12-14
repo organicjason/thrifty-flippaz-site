@@ -1,5 +1,6 @@
 // An editorial photo insert is not an automatic guide delivery. Accept only
-// complete, standalone blocks from guide_images/apply.py on existing Markdown.
+// complete, standalone blocks from guide_images/apply.py on published guides.
+import { isDeepStrictEqual } from "node:util";
 import { execFileSync } from "node:child_process";
 import { createHash } from "node:crypto";
 import fs from "node:fs";
@@ -14,9 +15,45 @@ const figure = new RegExp([
   /<figcaption>(?<caption>[^<>]+)<span class="tf-idfig__credit">Photo: /.source,
   /<a href="(?<page>https:\/\/commons\.wikimedia\.org\/wiki\/File:[^"<>\s]+)" rel="noopener" target="_blank">/.source,
   /(?<creator>[^<>]+)<\/a>, /.source,
-  /(?:Public domain|<a href="https:\/\/creativecommons\.org\/publicdomain\/zero\/1\.0\/(?:deed\.en)?" rel="license noopener" target="_blank">CC0<\/a>)/.source,
+  /(?:Public domain|<a href="(?<url>https:\/\/creativecommons\.org\/[^"<> ]+)" rel="license noopener" target="_blank">(?<license>[^<>]+)<\/a>)/.source,
   /, via Wikimedia Commons<\/span><\/figcaption><\/figure>$/.source,
 ].join(""), "u");
+
+function checkLicense(license, url, page) {
+  if (license === 'Public domain' && url === page) return;
+  if (license === 'CC0' && /^https:\/\/creativecommons\.org\/publicdomain\/zero\/1\.0\/(?:deed\.en)?$/.test(url)) return;
+  const pair = /^CC (BY(?:-SA)?) (1\.0|2\.0|2\.5|3\.0|4\.0)$/.exec(license);
+  if (pair && url === 'https://creativecommons.org/licenses/' + pair[1].toLowerCase() + '/' + pair[2] + '/') return;
+  throw new Error("license missing, restricted or inconsistent with its URL");
+}
+
+// Strip only the new figures, then compare the entire parsed guide with the base.
+// No removals, edits, fabricated comparisons, retagging or draft promotion.
+export function addedDataPhotos(before, after, slug) {
+  const original = JSON.parse(before), restored = JSON.parse(after);
+  if (original.slug !== slug || !Array.isArray(original.checks)) throw new Error("wrong base guide");
+  const additions = [];
+  for (const [i, check] of restored.checks.entries()) {
+    const old = original.checks[i];
+    if (!old || isDeepStrictEqual(old.figures, check.figures)) continue;
+    if (old.figures?.length || !Array.isArray(check.figures) || check.figures.length !== 1)
+      throw new Error("only an empty check can receive one new example");
+    const f = check.figures[0], c = f.credit;
+    if (f.tag || !c || c.via !== "Wikimedia Commons" || !/^https:\/\/commons\.wikimedia\.org\/wiki\/File:[^\s"<>]+$/.test(c.url)
+        || !/^\/assets\/guide-photos\/[a-z0-9-]+\/r[1-9]\d*-\d+[A-Z]\.webp$/.test(f.src)
+        || !f.src.startsWith('/assets/guide-photos/' + slug + '/')
+        || ![f.alt, f.caption, c.name].every(v => typeof v === "string" && v.trim() && !/[<>]/.test(v)))
+      throw new Error("invalid local figure or attribution");
+    checkLicense(c.license, c.licenseUrl, c.url);
+    if (before.includes(f.src) || before.includes(c.url) || additions.some(a => a.src === f.src || a.credit.url === c.url))
+      throw new Error("photo already used");
+    additions.push(f);
+    if (Object.hasOwn(old, "figures")) check.figures = old.figures;
+    else delete check.figures;
+  }
+  if (!additions.length || !isDeepStrictEqual(original, restored)) throw new Error("guide content changed");
+  return additions;
+}
 
 export function addedPhotos(before, after, slug) {
   const bodyStart = before.indexOf("\n---\n", 4) + 5;
@@ -35,6 +72,7 @@ export function addedPhotos(before, after, slug) {
     if (![f.alt, f.creator, f.caption].every(s => s.trim()) ||
         !/[\p{L}\p{N}]/u.test(f.alt) || !/[\p{L}\p{N}]/u.test(f.caption) ||
         f.alt.length > 250 || f.caption.length > 400) throw new Error("invalid photo details");
+    if (f.license) checkLicense(f.license, f.url, f.page);
     for (const key of [f.src, f.page]) {
       if (seen.has(key) || before.includes(key)) throw new Error("photo already used: " + key);
       seen.add(key);
@@ -46,10 +84,11 @@ export function addedPhotos(before, after, slug) {
 }
 
 export async function checkPhotoAdditions({root, file, base, files}) {
-  const slug = path.basename(file, ".md");
+  const slug = path.parse(file).name;
   const git = (...args) => execFileSync("git", args, {cwd: root, encoding:"utf8"});
   const before = git("show", base + ":" + file);
-  const photos = addedPhotos(before, fs.readFileSync(path.join(root, file), "utf8"), slug);
+  const parse = file.endsWith(".json") ? addedDataPhotos : addedPhotos;
+  const photos = parse(before, fs.readFileSync(path.join(root, file), "utf8"), slug);
   const dir = 'public/assets/guide-photos/' + slug + '/';
   const assets = files.filter(p => p.startsWith(dir));
   const added = new Set(git("diff", "--no-renames", "--diff-filter=A", "--name-only", base, "HEAD", "--", dir).trim().split("\n"));

@@ -18,6 +18,8 @@ Ignore active listings. Anyone can ask any price, and the unsold ones sitting th
 
 A comp only counts if it's the same thing in the same state. Check:
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/how-to-price-collectibles-to-sell/r20261214-30A.webp" alt="Pottery mark with IOLANTHE above a diamond-shaped stamp" width="810" height="1080" loading="lazy" /><figcaption>Copy the lettering and sketch the diamond mark. Compare both with the underside in the sold listing before treating it as a match.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Antique_c1881-1898_Emblem_in_toilet_Dublin,_Ireland_Pottery_on_toliet_wall.jpg" rel="noopener" target="_blank">Derekmb1</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 1. **Exact identity.** Maker, model, pattern, edition, size, colour, year. Search the number or mark, not a description.
 2. **Condition.** Chips, fading, missing parts, wear, odour. Compare yours with the photos, not the title.
 3. **Completeness.** Box, lid, instructions, accessories, paperwork.

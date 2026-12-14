@@ -31,6 +31,8 @@ Work down the list for each good piece. The higher a check sits, the more it dec
 
 Sort the pile first, because each group sells differently.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-sports-collectibles-near-me/r20261214-69A.webp" alt="Early baseball card showing a player in a gray uniform on a yellow background" width="588" height="1024" loading="lazy" /><figcaption>Keep the strip with the player’s name and team visible. Photograph the entire reverse too, especially any advertisement or series name.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Billy_Gilbert,_St._Louis_Cardinals,_baseball_card_portrait.jpg" rel="noopener" target="_blank">American Tobacco Company</a>, Public domain, via Wikimedia Commons</span></figcaption></figure>
+
 | Group | Examples | Who buys it |
 | --- | --- | --- |
 | **Trading cards** | Raw and graded cards, sets, wax boxes | Card shops, card buyers, online card collectors. See [How to sell a sports card collection](/guides/how-to-sell-a-sports-card-collection/). |

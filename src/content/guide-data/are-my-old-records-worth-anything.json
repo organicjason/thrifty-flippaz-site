@@ -93,6 +93,22 @@
           "see": "Matrix numbers that match no listed pressing",
           "means": "Can't place it yet: see Result 5."
         }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/are-my-old-records-worth-anything/r20261214-5A.webp",
+          "alt": "Handwritten MCA 354-W2 in the smooth band of a record",
+          "caption": "Look between the last groove and the label. Copy the letters and the suffix after the dash. Repeat on the other side.",
+          "width": 1080,
+          "height": 608,
+          "credit": {
+            "name": "W.carter",
+            "url": "https://commons.wikimedia.org/wiki/File:Matrix_number_on_the_1973_vinyl_LP_album_Goodbye_Yellow_Brick_Road_by_Elton_John.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "via": "Wikimedia Commons"
+          }
+        }
       ]
     },
     {

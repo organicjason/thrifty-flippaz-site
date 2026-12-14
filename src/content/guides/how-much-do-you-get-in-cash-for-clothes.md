@@ -113,6 +113,8 @@ Everything they don't pick comes back to you on an in-person sale, and Crossroad
 
 For a store visit: the clothes clean and folded in bags, plus your ID.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/how-much-do-you-get-in-cash-for-clothes/r20261214-23A.webp" alt="Cache D’Or label and a smaller fabric tag at the neckline" width="810" height="1080" loading="lazy" /><figcaption>Include both the brand and the smaller tag beside it. Turn the little tag over for a second photo if it has writing on the back.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Vintage_Cache_D%27Or_two-piece_outfit_label.jpg" rel="noopener" target="_blank">Smirkybec</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 For a vintage buyer or consignment, photograph each piece:
 
 * The whole garment, front and back, laid flat

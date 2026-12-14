@@ -154,9 +154,10 @@ export async function runGate(files, root = ROOT, base) {
     const slug = slugFromGuidePath(file);
     const recordPath = path.join(root, "data", "guide-quality", `${slug}.json`);
     const guidePath = path.join(root, file);
-    if (base && file.endsWith(".md") && !fs.existsSync(recordPath) &&
+    if (base && !fs.existsSync(recordPath) &&
         !files.includes("data/guide-quality/" + slug + ".json") &&
-        !fs.existsSync(path.join(root, "src/content/guide-data", slug + ".json"))) {
+        ((file.endsWith(".md") && !fs.existsSync(path.join(root, "src/content/guide-data", slug + ".json"))) ||
+         (file.endsWith(".json") && !fs.existsSync(path.join(root, "src/content/guides", slug + ".md"))))) {
       try {
         const count = await checkPhotoAdditions({root, file, base, files});
         console.log(file + ": " + count + " verified photo inserts, no guide completion credit.");

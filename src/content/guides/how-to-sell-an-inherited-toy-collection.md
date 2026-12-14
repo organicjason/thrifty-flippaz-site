@@ -23,6 +23,8 @@ Full answer, step by step
 1. **Singles go on eBay; commons get sold together in bundles by line.** A lot of 30 common Hot Wheels sells to a different buyer than a single redline — both sell, at honest prices, when they're separated.
 1. **Keep the family's pieces out of the sale pile entirely.** Anything with personal meaning gets set aside before pricing starts. Deciding under no time pressure is the whole point — see [our guide to selling an inherited collection](/guides/how-to-sell-an-inherited-collection-in-santa-cruz-county) on the emotional cost of sorting.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/how-to-sell-an-inherited-toy-collection/r20261214-34A.webp" alt="Painted tin clown riding a three-wheeled toy motorcycle" width="1080" height="829" loading="lazy" /><figcaption>Check the projecting parts first. A side view records the rider, front wheel and handlebars together before you look for a maker’s mark underneath.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Tin_toy_clown_on_motorcycle,_Mus%C3%A9e_du_jouet_de_Colmar.JPG" rel="noopener" target="_blank">Alf van Beem</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener" target="_blank">CC0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 None of this requires the family to know toys. It requires time and sold data — which is exactly the part that can be handed off.
 
 Real numbers

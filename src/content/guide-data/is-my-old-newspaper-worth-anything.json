@@ -54,7 +54,23 @@
       "callout": {
         "kind": "flag",
         "text": "A world-famous issue in a trunk, attic or flea-market box is suspect. Collector Phil Barber is contacted weekly about \"original\" 1865 Heralds, and none so far has proven genuine."
-      }
+      },
+      "figures": [
+        {
+          "src": "/assets/guide-photos/is-my-old-newspaper-worth-anything/r20261214-50A.webp",
+          "alt": "Newspaper front page with the Junee masthead above columns of type",
+          "caption": "Start with the large name across the top. Keep the narrow line of issue details just beneath it in the same shot.",
+          "width": 690,
+          "height": 1000,
+          "credit": {
+            "name": "Published by: Clarence Ernest Bennett; Digitisted by Bidgee",
+            "url": "https://commons.wikimedia.org/wiki/File:Front_page_of_the_Junee_Southern_Cross_newspaper_on_27_Oct_1944.jpg",
+            "license": "Public domain",
+            "licenseUrl": "https://commons.wikimedia.org/wiki/File:Front_page_of_the_Junee_Southern_Cross_newspaper_on_27_Oct_1944.jpg",
+            "via": "Wikimedia Commons"
+          }
+        }
+      ]
     },
     {
       "title": "Read the small print on every edge",

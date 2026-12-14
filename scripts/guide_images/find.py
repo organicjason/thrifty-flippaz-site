@@ -43,11 +43,11 @@ def relevant(title, query):
     return bool(words & have) and not JUNK_TITLE.search(title or "")
 
 
-def get_json(url, tries=3):
+def get_json(url, tries=3, timeout=40):
     for i in range(tries):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA})
-            return json.load(urllib.request.urlopen(req, timeout=40))
+            return json.load(urllib.request.urlopen(req, timeout=timeout))
         except Exception as e:  # rate limits / transient
             if i == tries - 1:
                 print("  ! fetch failed:", url[:90], e)
@@ -180,12 +180,12 @@ def points_from_benchmark(slug):
     return points or None
 
 
-def commons(query):
+def commons(query, *, offset=0, attempts=3, timeout=40):
     q = urllib.parse.urlencode({"action": "query", "format": "json", "generator": "search", "gsrsearch": query,
-                                "gsrnamespace": 6, "gsrlimit": 10, "prop": "imageinfo", "iiprop": "url|extmetadata|mime",
+                                "gsrnamespace": 6, "gsrlimit": 10, "gsroffset": offset, "prop": "imageinfo", "iiprop": "url|extmetadata|mime",
                                 "iiurlwidth": 1200, "iiextmetadatafilter": "LicenseShortName|LicenseUrl|Artist|ImageDescription"})
     out = []
-    result = get_json("https://commons.wikimedia.org/w/api.php?" + q)
+    result = get_json("https://commons.wikimedia.org/w/api.php?" + q, tries=attempts, timeout=timeout)
     if not isinstance(result, dict) or "error" in result:
         return None
     pages = result.get("query", {}).get("pages")

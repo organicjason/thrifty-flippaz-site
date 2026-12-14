@@ -27,6 +27,10 @@ No. Charity thrift stores run on donations and don't pay for what comes in. If y
 
 Donated clothes are priced for a quick sale. Before a bag goes in the bin, pull out anything that could be worth more somewhere else:
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/best-thrift-stores-in-santa-cruz/r20261214-12A.webp" alt="Red Levi’s tab sewn into the left edge of a denim pocket" width="1080" height="810" loading="lazy" /><figcaption>Zoom in on the E in LEVI’S. Photograph the whole pocket as well as the tab, since later reproductions can carry capital letters too.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Levi%27s_501_%27big_E%27_Red_Tab_(2025-12-30).jpg" rel="noopener" target="_blank">Olgierd Rudak</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener" target="_blank">CC0</a>, via Wikimedia Commons</span></figcaption></figure>
+
+<figure class="tf-idfig"><img src="/assets/guide-photos/best-thrift-stores-in-santa-cruz/r20261214-13A.webp" alt="Red Levi’s pocket tab with a lowercase e" width="1080" height="810" loading="lazy" /><figcaption>Compare the lowercase e here with the capital E above. It is a quick way to sort the pile before checking the inside tags.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Levi%27s_501_%27small_e%27_Red_Tab_(2025-12-29).jpg" rel="noopener" target="_blank">Olgierd Rudak</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener" target="_blank">CC0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 1. **Old denim.** Look for a red tab with "LEVI'S" in all capitals, or a selvedge edge inside the outseam.
 2. **Band and event tees** with single-stitch hems and thin, soft cotton.
 3. **Union labels, metal zippers** and labels from makers that no longer exist.

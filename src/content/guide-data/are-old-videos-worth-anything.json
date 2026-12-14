@@ -22,6 +22,22 @@
           "see": "Handwritten label, or a VHS-C, Hi8 or MiniDV cassette",
           "means": "A family or camcorder recording. Almost never has resale value, but can be priceless to you. Footage of local events or places can interest local historical groups."
         }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/are-old-videos-worth-anything/r20261214-9A.webp",
+          "alt": "Black VHS cassette with two reel windows and a blank center panel",
+          "caption": "Photograph the broad face and the narrow spine. This blank panel alone tells you nothing about the recording.",
+          "width": 1080,
+          "height": 598,
+          "credit": {
+            "name": "Ggga21",
+            "url": "https://commons.wikimedia.org/wiki/File:A_VHS_TDK_HS_cassette.jpg",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "via": "Wikimedia Commons"
+          }
+        }
       ]
     },
     {
@@ -105,6 +121,22 @@
         {
           "see": "Missing original box, or a replacement case",
           "means": "Lower value."
+        }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/are-old-videos-worth-anything/r20261214-10A.webp",
+          "alt": "VHS cassette beside a ruler with both reels visible",
+          "caption": "Look through both clear windows in bright light for spotting on the tape edges. Leave the cassette closed.",
+          "width": 640,
+          "height": 448,
+          "credit": {
+            "name": "Damian Yerrick (☎)",
+            "url": "https://commons.wikimedia.org/wiki/File:VHS_cassette_with_ruler.jpg",
+            "license": "Public domain",
+            "licenseUrl": "https://commons.wikimedia.org/wiki/File:VHS_cassette_with_ruler.jpg",
+            "via": "Wikimedia Commons"
+          }
         }
       ]
     }

@@ -15,6 +15,8 @@ Full answer, step by step
 
 Four things set a bag's price, and none of them is “what it cost new.”
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/how-to-sell-designer-handbags-in-santa-cruz/r20261214-37A.webp" alt="Close view of a patterned bag with leather trim at the lower corner" width="720" height="1080" loading="lazy" /><figcaption>Take the corner photo from an angle like this. Show the piping, the base and the point where the trim meets the fabric.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Handbag_(48708932902).jpg" rel="noopener" target="_blank">Auckland Museum Collections from Auckland, Aotearoa New Zealand</a>, <a href="https://creativecommons.org/licenses/by/2.0/" rel="license noopener" target="_blank">CC BY 2.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 * **Brand & model:** a Neverfull and a Speedy are different markets. Find the model name from the shape, dimensions, and hardware before pricing anything.
 * **Date code / serial tag:** Louis Vuitton, Gucci, Prada, and others hide a code inside — on a leather tab, behind a pocket, on a seam tag. Photograph it. It dates the bag and supports (never proves by itself) authenticity.
 * **Signs of the real thing:** even stitching, correct hardware weight and markings, quality lining, consistent logos. One wrong detail matters more than nine right ones.

@@ -115,7 +115,23 @@
       "callout": {
         "kind": "flag",
         "text": "Don't wear an unworn vintage pair \"once, carefully\". Aged polyurethane midsoles have collapsed after one step, turning a collectible into a project."
-      }
+      },
+      "figures": [
+        {
+          "src": "/assets/guide-photos/how-to-identify-vintage-sneakers/r20261214-28A.webp",
+          "alt": "Pair of Nike sneakers viewed from underneath and from the side",
+          "caption": "Compare the tread at both heels with the forefoot. Include the edge where the sole joins the upper so a buyer can check for separation.",
+          "width": 508,
+          "height": 364,
+          "credit": {
+            "name": "TnMaster",
+            "url": "https://commons.wikimedia.org/wiki/File:Nike_Air_Max_Plus.jpg",
+            "license": "Public domain",
+            "licenseUrl": "https://commons.wikimedia.org/wiki/File:Nike_Air_Max_Plus.jpg",
+            "via": "Wikimedia Commons"
+          }
+        }
+      ]
     }
   ],
   "results": [

@@ -18,6 +18,8 @@ Turn each one over before you look up the signature. A studio credit, a dated in
 
 Write down five things for each piece:
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/how-to-sell-autographs-and-signed-photos-in-santa-cruz/r20261214-36A.webp" alt="Signature in dark ink beside red baseball stitching" width="1080" height="810" loading="lazy" /><figcaption>Show where the signature sits against the seams. Add a second view of the ball’s printed markings so the buyer can identify the ball separately.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Baseball_with_autograph.jpg" rel="noopener" target="_blank">BOLTandK2</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="license noopener" target="_blank">CC BY-SA 2.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 * **The signer**, and whether anyone else signed it.
 * **What they wrote.** "Best wishes," a character name, or a dedication to a named person.
 * **The size and image.** An 8 × 10 close-up and an 11 × 14 still are separate comparisons.
