@@ -112,13 +112,13 @@ def grad(kind):
     return _GRAD[kind]
 
 
-def panel(color, logo_on_rule=True):
+def panel(color, logo_on_rule=True, strip=STRIP):
     """Card layout: transparent strip on top, gold rule, colored panel below."""
     img = canvas()
-    ImageDraw.Draw(img).rectangle([0, STRIP, W, H], fill=color + (255,))
-    ImageDraw.Draw(img).rectangle([0, STRIP - 4, W, STRIP + 6], fill=GOLD + (255,))
+    ImageDraw.Draw(img).rectangle([0, strip, W, H], fill=color + (255,))
+    ImageDraw.Draw(img).rectangle([0, strip - 4, W, strip + 6], fill=GOLD + (255,))
     if logo_on_rule:
-        put_logo(img, y=STRIP - 120, w=200)
+        put_logo(img, y=strip - 120, w=200)
     return img
 
 
@@ -243,7 +243,7 @@ def p_chat(s):
 
 
 def p_ladder(s):
-    base = panel(GREEN)
+    base = panel(GREEN, strip=MO.LADDER_STRIP)
     t = canvas()
     y = 120
     if s.get('kicker'):
@@ -258,7 +258,7 @@ def p_ladder(s):
         L = canvas()
         d = ImageDraw.Draw(L)
         if r.get('gold'):
-            d.rectangle([0, y - 30, W, y + 170], fill=GOLD)
+            d.rectangle([0, y - MO.LADDER_BAND_TOP, W, y - MO.LADDER_BAND_TOP + 200], fill=GOLD)
         ink = GREEN if r.get('gold') else WHITE
         d.text((X, y), str(r.get('label', '')).upper(), font=M(26), fill=GREEN if r.get('gold') else GOLD)
         pf = J(96)
@@ -269,10 +269,10 @@ def p_ladder(s):
         if r.get('note'):
             d.text((X + 400, y + 72), r['note'], font=J(48), fill=ink)
         if not r.get('gold'):
-            d.rectangle([X, y + 185, W - X, y + 187], fill=(255, 255, 255, 60))
+            d.rectangle([X, y + 178, W - X, y + 180], fill=(255, 255, 255, 60))
         layers.append((L, 0.4 + step * i))
-        y += 220
-    return STRIP, base, layers
+        y += MO.LADDER_ROW_STEP
+    return MO.LADDER_STRIP, base, layers
 
 
 def p_stat(s):
@@ -333,6 +333,275 @@ def p_signoff(s):
 
 
 BUILD = {k: globals()['p_' + k] for k in PIECES}
+
+
+# ---------- B: frame-drawn motion (issue #248), opt-in with plan "motion": "b" ----------
+# A (above + shot_cmd) stays the default and the control. B reuses every piece's layers,
+# moves the photo around its focal point, and draws entrances per frame from motion.py.
+# The price ladder gets its own B layout: rows, jokes and strikes as separate timed layers.
+
+import numpy as np
+import motion as MO
+
+
+def p_ladder_b(s):
+    """V4 stack timing: rows every 30 frames, joke +3, strike on superseded asks at next row +1."""
+    base = panel(GREEN, strip=MO.LADDER_STRIP)
+    t = canvas()
+    y = 120
+    if s.get('kicker'):
+        y = kicker(t, X, y, s['kicker'])
+    if s.get('header'):
+        text_block(t, X, y, [s['header']], size=80, colors=(WHITE,))
+    layers = [dict(img=t, start_f=0, lift=0)]
+    rows = s.get('rows', [])[:5]
+    y = MO.LADDER_ROW0_Y
+    pf = J(96)
+    for i, r in enumerate(rows):
+        start = i * MO.ROW_STEP_F
+        L = canvas()
+        d = ImageDraw.Draw(L)
+        if r.get('gold'):
+            d.rectangle([0, y - MO.LADDER_BAND_TOP, W, y - MO.LADDER_BAND_TOP + 200], fill=GOLD)
+        ink = GREEN if r.get('gold') else WHITE
+        d.text((X, y), str(r.get('label', '')).upper(), font=M(26), fill=GREEN if r.get('gold') else GOLD)
+        d.text((X, y + 42), r['price'], font=pf, fill=ink)
+        if not r.get('gold'):
+            d.rectangle([X, y + 178, W - X, y + 180], fill=(255, 255, 255, 60))
+        layers.append(dict(img=L, start_f=start, lift=MO.ROW_LIFT, fade_f=MO.ROW_FADE_F, move_f=MO.ROW_MOVE_F))
+        if r.get('note'):
+            N = canvas()
+            ImageDraw.Draw(N).text((X + 400, y + 72), r['note'], font=J(48), fill=ink)
+            layers.append(dict(img=N, start_f=start + MO.JOKE_DELAY_F, lift=MO.JOKE_LIFT,
+                               fade_f=MO.JOKE_FADE_F, move_f=MO.JOKE_MOVE_F))
+        if r.get('struck') and i + 1 < len(rows):
+            pw = ImageDraw.Draw(Image.new('RGB', (1, 1))).textlength(r['price'], font=pf)
+            S = canvas()
+            sy = y + 98
+            ImageDraw.Draw(S).rectangle([X - 6, sy, X + pw + 6, sy + MO.STRIKE_PX], fill=GOLD)
+            layers.append(dict(img=S, start_f=(i + 1) * MO.ROW_STEP_F + MO.STRIKE_DELAY_F, lift=0,
+                               wipe=(X - 6, pw + 12)))
+        y += MO.LADDER_ROW_STEP
+    return MO.LADDER_STRIP, base, layers
+
+
+def _split_lines(lines, first=1):
+    return lines[:first], lines[first:]
+
+
+def p_hook_b(s):
+    """V4 hook: kicker + line 1 present, line 2 (gold) rises at +12 frames."""
+    lines = s.get('lines', [])
+    top = s.get('pos') == 'top'
+    base = grad('top' if top else 'bottom').copy()
+    put_logo(base, y=150)
+    y = 420 if top else 1430 - headline_height(lines) - (KICK * 2 if s.get('kicker') else 0)
+    t = canvas()
+    if s.get('kicker'):
+        y = kicker(t, X, y, s['kicker'])
+    a, b = _split_lines(lines)
+    y = text_block(t, X, y, a)
+    L = [dict(img=t, start_f=0, lift=0)]
+    if b:
+        t2 = canvas()
+        text_block(t2, X, y, b, colors=(GOLD,))
+        L.append(dict(img=t2, start_f=MO.HOOK_LINE2_F, lift=MO.TEXT_LIFT))
+    return H, base, L
+
+
+def p_reveal_b(s):
+    """V4 price scene: kicker + line 1 present, the payoff line (gold) rises at +6 frames."""
+    lines = s.get('lines', [])
+    base = grad('bottom').copy()
+    t = canvas()
+    y = 1430 - headline_height(lines, 108) - KICK * 2
+    if s.get('kicker'):
+        y = kicker(t, X, y, s['kicker'])
+    a, b = _split_lines(lines)
+    y = text_block(t, X, y, a, size=108)
+    L = [dict(img=t, start_f=0, lift=0)]
+    if b:
+        t2 = canvas()
+        text_block(t2, X, y, b, size=108, colors=(GOLD,))
+        L.append(dict(img=t2, start_f=MO.REVEAL_LINE2_F, lift=MO.TEXT_LIFT))
+    return H, base, L
+
+
+def p_stat_b(s):
+    """V4 math scene: row 1 present with its bar growing; later rows every 30 frames, bars grow."""
+    base = panel(CREAM)
+    t = canvas()
+    y = STRIP + 170
+    if s.get('kicker'):
+        y = kicker(t, X, y, s['kicker'], col=INK, size=26)
+    L = [dict(img=t, start_f=0, lift=0)]
+    rows = s.get('rows', [])[:3]
+    for i, r in enumerate(rows):
+        start = i * MO.STAT_ROW_STEP_F
+        T = canvas()
+        d = ImageDraw.Draw(T)
+        d.text((X, y), r['label'], font=J(60), fill=INK)
+        d.text((X, y + 70), r['value'], font=J(130), fill=INK)
+        d.rectangle([X, y + 235, W - X, y + 247], fill=(11, 61, 36, 40))
+        L.append(dict(img=T, start_f=start, lift=0 if i == 0 else MO.TEXT_LIFT))
+        bw = (W - 2 * X) * min(max(float(r.get('frac', 1)), 0), 1)
+        B = canvas()
+        ImageDraw.Draw(B).rectangle([X, y + 235, X + bw, y + 247], fill=GOLD if r.get('gold') else INK)
+        L.append(dict(img=B, start_f=start, lift=0, wipe=(X, bw),
+                      grow_f=MO.STAT_BAR_GROW_F[min(i, 1)]))
+        y += 330
+    if s.get('foot'):
+        F = canvas()
+        kicker(F, X, y, s['foot'], col=INK, size=26)
+        L.append(dict(img=F, start_f=(len(rows) - 1) * MO.STAT_ROW_STEP_F, lift=MO.TEXT_LIFT))
+    return STRIP, base, L
+
+
+def p_sticker_b(s):
+    """V4 joke scene: line 1 present, gold line at +6.3, remaining lines at +16.9, sticker pops at +45."""
+    lines = s.get('lines', [])
+    base = grad('bottom').copy()
+    put_logo(base, y=150)
+    y = 1300 - headline_height(lines)
+    L = []
+    for i, line in enumerate(lines):
+        T = canvas()
+        y = text_block(T, X, y, [line], colors=(WHITE,) if i == 0 else (GOLD,) if i == 1 else (WHITE,))
+        start = 0 if i == 0 else MO.STICKER_LINE2_F if i == 1 else MO.STICKER_LINE3_F
+        L.append(dict(img=T, start_f=start, lift=0 if i == 0 else MO.TEXT_LIFT))
+    if s.get('tag'):
+        f = M(36)
+        d = ImageDraw.Draw(Image.new('RGB', (1, 1)))
+        w = int(d.textlength(s['tag'].upper(), font=f)) + 70
+        tag = Image.new('RGBA', (w, 100), GOLD + (255,))
+        ImageDraw.Draw(tag).text((35, 28), s['tag'].upper(), font=f, fill=GREEN)
+        tag = tag.rotate(4, expand=True, resample=Image.BICUBIC)
+        L.append(dict(tag=tag, center=(X + 40 + tag.width // 2, y + 40 + tag.height // 2),
+                      start_f=MO.STICKER_TAG_F, lift=0))
+    return H, base, L
+
+
+B_PIECES = {'ladder': p_ladder_b, 'hook': p_hook_b, 'reveal': p_reveal_b, 'stat': p_stat_b,
+            'sticker': p_sticker_b}
+
+
+def _arr(img):
+    bb = img.getbbox()
+    if not bb:
+        return None
+    a = np.asarray(img.crop(bb), dtype=np.float32)
+    return bb, a[..., :3], a[..., 3:4] / 255.0
+
+
+def _over(frame, L, alpha=1.0, dy=0.0, wipe=None, f=0, start_f=0, grow_f=None):
+    bb, rgb, a = L
+    x0, y0, x1, y1 = bb
+    y0 += int(round(dy)); y1 += int(round(dy))
+    a = a * alpha
+    if wipe:
+        wx, ww = wipe
+        grow = int(round(ww * MO.ease((f - start_f) / (grow_f or MO.STRIKE_GROW_F))))
+        cut = max(0, min(x1, int(wx + grow)) - x0)
+        a = a.copy(); a[:, cut:] = 0
+    cy0, cy1 = max(y0, 0), min(y1, H)
+    if cy1 <= cy0:
+        return
+    a, rgb = a[cy0 - y0:cy1 - y0], rgb[cy0 - y0:cy1 - y0]
+    reg = frame[cy0:cy1, x0:x1].astype(np.float32)
+    frame[cy0:cy1, x0:x1] = (reg * (1 - a) + rgb * a + 0.5).astype(np.uint8)
+
+
+def _source_frames(shot, media, fh, n):
+    """Yield n prescaled RGB frames (video decoded at 24 fps, still repeated, or green when the
+    shot has no src). A named source that is missing or decodes to no frames is an error, never
+    black padding (#248)."""
+    src = os.path.join(media, shot['src']) if shot.get('src') else None
+    if src and not os.path.isfile(src):
+        raise FileNotFoundError(f"shot source missing: {shot['src']}")
+    pw, ph = int(W * MO.PRESCALE) // 2 * 2, int(fh * MO.PRESCALE) // 2 * 2
+    if src and is_video(src):
+        tm = TONEMAP if hdr(src) else ''
+        vf = f'{tm}fps={FPS},scale={pw}:{ph}:force_original_aspect_ratio=increase,crop={pw}:{ph},format=rgb24'
+        p = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', str(float(shot.get('at', 0))), '-t', str(n / FPS + 0.2),
+                              '-i', src, '-vf', vf, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'],
+                             stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        buf = p.stdout.read(pw * ph * 3)
+        if len(buf) != pw * ph * 3:
+            p.stdout.close(); err = p.stderr.read().decode(errors='replace').strip(); p.stderr.close(); p.wait()
+            raise RuntimeError(f"shot source decoded no frames: {shot['src']}: {err[-300:]}")
+        last = np.frombuffer(buf, np.uint8).reshape(ph, pw, 3)
+        for i in range(n):
+            if i:
+                buf = p.stdout.read(pw * ph * 3)
+                if len(buf) == pw * ph * 3:
+                    last = np.frombuffer(buf, np.uint8).reshape(ph, pw, 3)
+            yield last     # a clip shorter than the shot holds its last real frame
+        p.stdout.close(); p.stderr.close(); p.wait()
+    else:
+        if src:
+            still = MO.prescale(np.asarray(Image.open(src).convert('RGB')), W, fh)
+        else:
+            still = np.zeros((ph, pw, 3), np.uint8); still[:] = GREEN
+        for _ in range(n):
+            yield still
+
+
+def shot_frames_b(shot, media):
+    """Every frame of one shot, B motion. Yields HxWx3 uint8."""
+    dur = snap(shot['dur'])
+    shot = dict(shot, dur=dur)
+    n = int(round(dur * FPS))
+    if shot['piece'] == 'ladder':
+        need = MO.ladder_min_frames(len(shot.get('rows', [])[:5]))
+        if n < need:
+            raise ValueError(f"ladder with {len(shot.get('rows', [])[:5])} rows needs at least {need} frames "
+                             f"({need / FPS:.2f} s); shot dur is {dur} s")
+    if shot['piece'] in B_PIECES:
+        fh, base, layers = B_PIECES[shot['piece']](shot)
+    else:
+        fh, base, raw = BUILD[shot['piece']](shot)
+        layers = [dict(img=L, start_f=int(round(st * FPS)), lift=MO.TEXT_LIFT if st > 0 else 0) for L, st in raw]
+    B = _arr(base)
+    Ls = [(_arr(l['img']) if 'img' in l else None, l) for l in layers]
+    _, _, fx, fy = MO.camera_params(shot)
+    for f, src in enumerate(_source_frames(shot, media, fh, n)):
+        frame = np.zeros((H, W, 3), np.uint8)
+        frame[:fh] = MO.photo(src, W, fh, MO.zoom_at(shot, f, n), fx, fy)
+        if B:
+            _over(frame, B)
+        for arr, l in Ls:
+            if 'tag' in l:
+                if f >= l['start_f']:
+                    sc = MO.pop((f - l['start_f']) / MO.STICKER_POP_F)
+                    tg = l['tag'].resize((max(1, int(l['tag'].width * sc)), max(1, int(l['tag'].height * sc))))
+                    full = canvas()
+                    full.alpha_composite(tg, (int(l['center'][0] - tg.width / 2), int(l['center'][1] - tg.height / 2)))
+                    ta = _arr(full)
+                    if ta:
+                        _over(frame, ta)
+                continue
+            if arr is None:
+                continue
+            al, dy = MO.entrance(f, l['start_f'], l['lift'], l.get('fade_f'), l.get('move_f'))
+            if l.get('wipe'):
+                if f < l['start_f']:
+                    continue
+                _over(frame, arr, 1.0, 0, l['wipe'], f, l['start_f'], l.get('grow_f'))
+            elif al > 0:
+                _over(frame, arr, al, dy)
+        yield frame
+
+
+def render_shot_b(shot, media, out):
+    enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}',
+                            '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17',
+                            '-pix_fmt', 'yuv420p', '-an', out], stdin=subprocess.PIPE)
+    for fr in shot_frames_b(shot, media):
+        enc.stdin.write(fr.tobytes())
+    enc.stdin.close()
+    if enc.wait():
+        raise RuntimeError('encode failed: ' + out)
+    return out
 
 
 # ---------- footage + compositing (ffmpeg) ----------
@@ -402,6 +671,9 @@ def render(plan, media, out):
         files = []
         global TONEMAP
         for i, s in enumerate(shots):
+            if plan.get('motion') == 'b':
+                files.append(render_shot_b(s, media, os.path.join(tmp, f'shot{i:02d}.mp4')))
+                continue
             cmd, f = shot_cmd(s, media, tmp, i)
             try:
                 subprocess.run(cmd, check=True)

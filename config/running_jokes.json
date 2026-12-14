@@ -1,0 +1,459 @@
+{
+  "version": 1,
+  "title": "Professional treasure hunter. Empire under construction.",
+  "premise": "Jay is building a resale business from scratch in Santa Cruz. Some days he has to earn the money for the hunt that morning. The departments have impressive names. The same guy runs all of them. The part that keeps surprising him is how much work gets done while he’s busy sharing the hunt.",
+  "voice": "First person. Dry, specific and in on the joke. Give the audience one detail they can see. Let Jay be the punchline. Keep the people he buys from, works for and sells to out of the line of fire.",
+  "catch_up": "For anybody just getting here, I’m a professional treasure hunter. My office is a coffee shop. My photo studio’s the hood of my car. Shipping and receiving? Walk around to the back. We just got a storage unit. That’s our second location.",
+  "rhythm": [
+    "Morning Grind opens with what today depends on. Let a real sound, the cup or the first message start the day.",
+    "The Hunt shows the decision. Get close enough to see what stopped Jay. Give the viewer time to make their own call.",
+    "The follow-up shows what changed. An inquiry, a listing, a sale and money clearing are different events.",
+    "The weekly recap compares one documented starting point with one current result. Bring a newcomer up to speed in one line. Leave one honest question open."
+  ],
+  "rules": [
+    "One running joke is enough. Sometimes the only callback is the cup, the hood or the trunk latch.",
+    "Every line here is sample copy. For a new use, write from the verified detail that changed. Never treat draft copy as a quote, transaction, receipt or instruction to post.",
+    "Use real evidence for any amount, clock time, scarcity, offer, location, item, purchase, availability or outcome. Never turn a rough morning into a permanent hardship claim.",
+    "A lead is a lead. A message is a message. Use an approved crop of the original exchange. A social preview cannot change a marketplace status.",
+    "An old rack shot can establish the rhythm of a hunt. Show the actual object for the reveal. Keep a helpful guide, a price, a calendar date or a maker’s work easy to see.",
+    "Track the whole audience across channels. Editing an asset does not mean anyone saw it. A receipt records delivery. When context is unclear, leave the joke out."
+  ],
+  "threads": [
+    {
+      "id": "office",
+      "title": "The office",
+      "premise": "The coffee shop is headquarters. The real business happens between sips.",
+      "status": "Established by Jay. Morning Grind is the daily opening.",
+      "visual": "Frame the same cup at the start. Later, cut straight from a buyer inquiry to the cup. The audience can supply the word office.",
+      "beats": [
+        {
+          "id": "clock_in",
+          "trigger": "Coffee shop workday",
+          "requires": [
+            "coffee_office"
+          ],
+          "example": "Made it to the office. The rent’s by the cup.",
+          "stage": "setup"
+        },
+        {
+          "id": "meeting",
+          "trigger": "A real buyer message during coffee",
+          "requires": [
+            "coffee_office",
+            "availability_question"
+          ],
+          "example": "First meeting of the day. Somebody wants to know if it’s still available.",
+          "stage": "callback"
+        },
+        {
+          "id": "branch",
+          "trigger": "A verified handoff at the coffee shop",
+          "requires": [
+            "coffee_office",
+            "pickup_here"
+          ],
+          "example": "Made the handoff. I didn’t even have to leave the office.",
+          "stage": "advance"
+        }
+      ],
+      "bridge": "The coffee shop doubles as my office.",
+      "origin": "Morning Grind. The cup starts the day. The counter doubles as a desk.",
+      "next_step": "When a real buyer interrupts the routine, let the message and the coffee appear in the same sequence."
+    },
+    {
+      "id": "studio",
+      "title": "The photo studio",
+      "premise": "The studio is the hood of the car. The weather gets a vote in production.",
+      "status": "Established by Jay. The storage unit is a possible future studio.",
+      "visual": "Let the clean product photo fill the frame, then widen to show the windshield. Save the indoor comparison until there’s an actual shoot.",
+      "beats": [
+        {
+          "id": "wide",
+          "trigger": "A product was photographed on the hood",
+          "requires": [
+            "hood_photo"
+          ],
+          "example": "Here’s the product shot. Back up a little. That’s the whole studio.",
+          "stage": "setup"
+        },
+        {
+          "id": "weather",
+          "trigger": "Rain actually interrupts photography",
+          "requires": [
+            "hood_photo",
+            "rain_delay"
+          ],
+          "example": "The studio’s closed. It’s wet.",
+          "stage": "callback"
+        },
+        {
+          "id": "indoors",
+          "trigger": "The first verified indoor product shoot",
+          "requires": [
+            "hood_photo",
+            "first_indoor_shoot"
+          ],
+          "example": "First indoor shoot. The forecast just lost its job.",
+          "stage": "advance"
+        }
+      ],
+      "bridge": "My photo studio’s the hood of my car.",
+      "origin": "Jay photographs finds on the hood. The parking lot location gag also appears in Patina.",
+      "next_step": "After the first real indoor shoot, match the framing of the same setup on the hood."
+    },
+    {
+      "id": "warehouse",
+      "title": "The warehouse",
+      "premise": "The trunk is inventory, the car is the building and the storage unit is expansion.",
+      "status": "The trunk haul and storage rental are established. A completed move needs its own proof.",
+      "visual": "Use the trunk latch as a transition. Match it to the storage door on moving day. Let the empty trunk be the reveal.",
+      "beats": [
+        {
+          "id": "count",
+          "trigger": "The weekly pile appears in the trunk",
+          "requires": [
+            "trunk_haul"
+          ],
+          "example": "I forgot how much I bought this week. Then I opened the warehouse.",
+          "stage": "setup"
+        },
+        {
+          "id": "expansion",
+          "trigger": "The storage rental is new and the move is underway",
+          "requires": [
+            "trunk_history",
+            "unit_rented"
+          ],
+          "example": "Big news. We’re opening a second location.",
+          "stage": "callback"
+        },
+        {
+          "id": "commute",
+          "trigger": "Stock has actually moved out of the car",
+          "requires": [
+            "trunk_history",
+            "stock_moved"
+          ],
+          "example": "I can finally drive away from work without taking the warehouse with me.",
+          "stage": "advance"
+        }
+      ],
+      "bridge": "I’ve been running the warehouse out of my trunk.",
+      "origin": "The trunk recap starts with forgetting the size of the haul. The pile reminds Jay.",
+      "next_step": "Repeat the trunk angle when stock moves and the car gets its space back."
+    },
+    {
+      "id": "first_dibs",
+      "title": "Procrastination with benefits",
+      "premise": "Sharing a find can do some of the selling while the formal listing waits. Followers get the first chance.",
+      "status": "First Dibs is Jay’s chosen premise. The internal first_look identity stays the same. Each caption is a draft.",
+      "visual": "Start with the real item and the actual asking price. Follow up with the real outcome. No imitation message bubbles.",
+      "beats": [
+        {
+          "id": "preview",
+          "trigger": "An eligible, priced, never-listed item is cleared for a first social preview",
+          "requires": [
+            "first_look_ready"
+          ],
+          "example": "I was gonna put this on Marketplace. But you guys are already here. First dibs. Message me if you want it. Save me the trouble of listing it.",
+          "stage": "setup"
+        },
+        {
+          "id": "interest",
+          "trigger": "A buyer actually replies to that preview",
+          "requires": [
+            "preview_inquiry"
+          ],
+          "example": "I was gonna sit down and write the listing. Now I’m answering questions about it.",
+          "stage": "callback"
+        },
+        {
+          "id": "shortcut",
+          "trigger": "A confirmed sale attributable to the preview preceded any formal listing",
+          "requires": [
+            "sold_from_preview",
+            "before_listing"
+          ],
+          "example": "I can finally cross ‘list it’ off my to-do list. It sold.",
+          "stage": "advance"
+        }
+      ],
+      "bridge": "You follow the hunt, you get first dibs.",
+      "origin": "Jay enjoys sharing finds. A photo and a price can reach the person who wants one before the formal listing is finished.",
+      "next_step": "Come back to the same item when it gets an inquiry, sells early or finally gets listed."
+    },
+    {
+      "id": "shopping",
+      "title": "Questionable shopping habits",
+      "premise": "A risky buy works out quickly enough to encourage the very habit Jay was questioning. A slow piece gets to argue the other side.",
+      "status": "Major Score established the fox coat story. Keep the Kantex transaction separate from Patina.",
+      "visual": "Give the object, the decision and the verified outcome separate beats. A later rack shot can finish the joke without an extra line.",
+      "beats": [
+        {
+          "id": "bet",
+          "trigger": "Jay actually questioned the buy",
+          "requires": [
+            "questionable_buy"
+          ],
+          "example": "I knew exactly why I should leave it there. I was hoping I’d forget.",
+          "stage": "setup"
+        },
+        {
+          "id": "reward",
+          "trigger": "The questioned purchase sells quickly",
+          "requires": [
+            "questionable_buy",
+            "quick_sale"
+          ],
+          "example": "The worst thing that could’ve happened to me was for this to work.",
+          "stage": "callback"
+        },
+        {
+          "id": "encore",
+          "trigger": "A second verified result reinforces the original decision",
+          "requires": [
+            "questionable_buy",
+            "quick_sale",
+            "second_sale"
+          ],
+          "example": "Once could’ve been luck. Twice is starting to sound like a business plan.",
+          "stage": "advance"
+        },
+        {
+          "id": "counter",
+          "trigger": "Another item is still sitting after a verified interval",
+          "requires": [
+            "fox_eight_days",
+            "sitting_item"
+          ],
+          "example": "The coat sold in eight days. This one apparently has a longer-term vision.",
+          "stage": "reversal"
+        }
+      ],
+      "bridge": "I was starting to question my shopping habits.",
+      "origin": "Major Score. A quick fox coat sale did absolutely nothing to discourage the shopping habit.",
+      "next_step": "The next time the math works, show why. When it fails, give the unsold piece the last word."
+    },
+    {
+      "id": "runway",
+      "title": "Fumes and a dream",
+      "premise": "Sometimes the sourcing budget depends on that morning’s work. The comedy is in the logistics. The persistence is real.",
+      "status": "Jay’s recurring premise. Confirm the circumstances for each day.",
+      "visual": "Cut from the morning plan to work and then to the decision at the rack. Keep private balances and customer details off screen.",
+      "beats": [
+        {
+          "id": "morning",
+          "trigger": "Today’s hunt depends on work still to be done",
+          "requires": [
+            "day_funded_by_work"
+          ],
+          "example": "Running on fumes and a dream. I’ve got big plans for this afternoon. This morning I’ve gotta go pay for ’em.",
+          "stage": "setup"
+        },
+        {
+          "id": "budget",
+          "trigger": "The day’s work has actually been paid",
+          "requires": [
+            "day_funded_by_work",
+            "work_paid"
+          ],
+          "example": "The finance department just got off work. Let’s go shopping.",
+          "stage": "callback"
+        },
+        {
+          "id": "pass",
+          "trigger": "Jay leaves empty-handed with the budget intact",
+          "requires": [
+            "work_paid",
+            "no_buy",
+            "goodwill_visit"
+          ],
+          "example": "Got paid. Went to Goodwill. Still have the money. Weird day.",
+          "stage": "advance"
+        }
+      ],
+      "bridge": "Some days I have to go earn the money for the hunt first.",
+      "origin": "Coffee First. Goodwill Twice. Client work funds the hunt and going back to get footage leads to another purchase.",
+      "next_step": "Show the day the budget survives a trip intact. A pass is a result."
+    },
+    {
+      "id": "progress",
+      "title": "The empire, so far",
+      "premise": "The work predates the tracking. Let an ordinary milestone show the scale of the operation and how far it has come.",
+      "status": "Start with a dated baseline. Earlier unknowns stay unknown. The comparison comes after a second observation.",
+      "visual": "Pair the same action, object or place across two dates. Keep the first and latest states visible long enough to compare.",
+      "beats": [
+        {
+          "id": "baseline",
+          "trigger": "The first reliable tracking record is in hand",
+          "requires": [
+            "tracking_started"
+          ],
+          "example": "I’ve been doing this a while. I just started keeping score.",
+          "stage": "setup"
+        },
+        {
+          "id": "change",
+          "trigger": "The same measure shows documented progress over a week",
+          "requires": [
+            "tracking_started",
+            "measured_progress"
+          ],
+          "example": "I was going to tell you I got nothing done this week. Unfortunately, I kept records.",
+          "stage": "callback"
+        },
+        {
+          "id": "return",
+          "trigger": "A completed milestone frees up time for another hunt",
+          "requires": [
+            "caught_up",
+            "new_find"
+          ],
+          "example": "Finally got caught up. So I went out and found more work.",
+          "stage": "advance"
+        }
+      ],
+      "bridge": "I’ve been building this thing for a while. We just started keeping score.",
+      "origin": "Jay was already working on the business when tracking began.",
+      "next_step": "Compare two dated observations of the same measure. Count the work that got finished, including the work done by sharing the hunt."
+    }
+  ],
+  "surfaces": {
+    "the_hunt": {
+      "goal": "Let viewers make the buy or pass call.",
+      "threads": [
+        "runway",
+        "shopping"
+      ],
+      "treatment": "Show the deciding detail before the answer. End with the actual choice."
+    },
+    "the_find": {
+      "goal": "Make the viewer curious about the find.",
+      "threads": [
+        "shopping",
+        "warehouse"
+      ],
+      "treatment": "Open on the piece. Reveal the size of the pile only when the haul is the joke."
+    },
+    "id_and_value": {
+      "goal": "Give the viewer an identification detail worth saving.",
+      "threads": [
+        "studio",
+        "shopping"
+      ],
+      "treatment": "Keep the mark or verified sold comparison legible. Use the wide studio shot as the last beat."
+    },
+    "the_shop": {
+      "goal": "Let a buyer see the item, price and next action.",
+      "threads": [
+        "first_dibs",
+        "studio"
+      ],
+      "treatment": "First Dibs is a single social introduction. Regular listings lead with current availability. Use a studio callback only when the real shoot supports it."
+    },
+    "selling_consignment": {
+      "goal": "Make the next step for a local seller clear.",
+      "threads": [
+        "office",
+        "studio"
+      ],
+      "treatment": "Show the actual intake or photo process. Keep terms and contact details clear."
+    },
+    "behind_the_scenes": {
+      "goal": "Show how Jay makes the day work.",
+      "threads": [
+        "office",
+        "runway",
+        "warehouse",
+        "studio",
+        "progress",
+        "first_dibs"
+      ],
+      "treatment": "Morning Grind asks what needs to happen today. The weekly recap answers what changed."
+    },
+    "results_followups": {
+      "goal": "Close an earlier question with evidence.",
+      "threads": [
+        "shopping",
+        "first_dibs",
+        "progress",
+        "runway"
+      ],
+      "treatment": "Return to the original decision. Show the receipt or elapsed time. Keep sale price, shipping and net distinct."
+    },
+    "santa_cruz_resources": {
+      "goal": "Give people a route they can use.",
+      "threads": [
+        "office",
+        "runway"
+      ],
+      "treatment": "Lead with the verified date, route and hours. A coffee stop is optional. A planned stop is not a visit."
+    },
+    "photography_vintage_soul": {
+      "goal": "Give a photograph room to tell the story.",
+      "threads": [
+        "studio",
+        "progress"
+      ],
+      "treatment": "Let the real image carry it. The hood reflection may be all the callback you need."
+    },
+    "community": {
+      "goal": "Let the person or place be the reason to watch.",
+      "threads": [
+        "office",
+        "progress"
+      ],
+      "treatment": "Lead with the maker’s work. Keep Jay’s joke on Jay and leave it out if it steals the moment."
+    }
+  },
+  "post_kinds": {
+    "item": "the_shop",
+    "comps": "id_and_value",
+    "sold": "results_followups",
+    "guide": "id_and_value",
+    "sales": "santa_cruz_resources",
+    "first_look": "the_shop",
+    "morning_grind": "behind_the_scenes",
+    "weekly_recap": "behind_the_scenes"
+  },
+  "modes": {
+    "morning_grind": [
+      "office",
+      "runway",
+      "progress",
+      "first_dibs"
+    ],
+    "weekly_recap": [
+      "warehouse",
+      "progress",
+      "shopping"
+    ],
+    "first_look": [
+      "first_dibs"
+    ],
+    "item": [
+      "studio"
+    ],
+    "comps": [
+      "shopping",
+      "studio"
+    ],
+    "guide": [
+      "studio"
+    ],
+    "sales": [
+      "office",
+      "runway"
+    ],
+    "sold": [
+      "shopping",
+      "first_dibs",
+      "progress"
+    ]
+  },
+  "visual_language": {
+    "Story_Cut": "Let the actual action play before the line. Use a recurring shot or a wide reveal. Keep the last beat dry.",
+    "Proof_Cut": "Show the object first, the deciding detail second and the verified result long enough to read. Let the reaction come last.",
+    "poster": "One real image and one clean headline. Keep price, dates or the practical detail easy to read. Use the caption for the turn. Bring back the visual cue before repeating the wording."
+  }
+}

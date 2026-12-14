@@ -13,6 +13,7 @@ import tempfile
 
 from compile_scene_graph import BROLL, LIMIT, classify, compile_graph, select_profile, profile_for
 from render_video import deliver
+from video_labels import VERSION, reviewed_labels, classify_shot, unknown, apply_label
 from video_api import BIBLE, Hold, file_hash, fingerprint, need
 
 RAW, VAULT, GOLD, READY = '01_RAW_INTAKE','02_INDEXED_VAULT','03_GOLDEN_SNAPSHOTS','04_READY_TO_POST'
@@ -99,6 +100,11 @@ class Drive:
                         need(digest and digest==self.known[key].get('Hashes',{}).get('md5')
                              and item['Size']==self.known[key]['Size'],'ambiguous archive video')
                         continue
+                if directory==RAW and key in self.known:
+                    md5 = item.get('Hashes',{}).get('md5')
+                    need(md5 and md5==self.known[key].get('Hashes',{}).get('md5')
+                         and item['Size']==self.known[key]['Size'],'ambiguous raw video')
+                    continue
                 need(key not in self.known, 'duplicate Drive path')
                 self.known[key] = item
 
@@ -195,7 +201,10 @@ def ingest(d, key, ai, active, preserve=False):
     # A model-generated description is never a sales identifier.
     ref = re.match(r'^(?:JASON_)?SALE_([a-z0-9-]+)__',Path(key).name)
     sale_slug = ref[1] if ref and not preserve else None
-    route_key = cache+fingerprint([owner,sale_slug])+'.json'
+    scripted = getattr(ai, 'scripted', False)
+    correction = getattr(ai,'labels',{}).get(meta['sha256'])
+    screen = Path(key).name.lower().startswith(('screenrecording','screen recording'))
+    route_key = cache+fingerprint([owner,sale_slug,VERSION,correction,screen] if scripted else [owner,sale_slug])+'.json'
     index = d.read_json(route_key)
     sheet = d.fetch(WORK+'/'+cache+'_contact_sheet.jpg',dest/'_contact_sheet.jpg')
     if not index:
@@ -210,10 +219,15 @@ def ingest(d, key, ai, active, preserve=False):
         source = {'duration':meta['seconds'],'transcript':segments if owner else []}
         if sale_slug and getattr(ai,'scripted',False):
             source['sale_slug'] = sale_slug  # the script editor routes a verified sale by its file name
+        if scripted and (correction or screen):
+            source['reviewed_label'] = (classify_shot(correction, True) if correction else
+                classify_shot(dict(subject='screen',use='private',description='Screen capture for review',private=True), True))
         route = classify(ai, source, sheet)
         base = VAULT+'/'+route['series']+'/'+meta['sha256']
         index = dict(**meta,sale_slug=sale_slug,routing=route,owner_audio=owner,segments=segments if owner else [],
                      media=base+'/source.MOV',sheet=base+'/_contact_sheet.jpg',md5=md5)
+        if scripted:
+            index.update(label=ai.last_label, label_version=VERSION)
         d.put_json(route_key,index)
     base = index['media'].rsplit('/',1)[0]
     need(base==VAULT+'/'+index['routing']['series']+'/'+meta['sha256'],'invalid destination')
@@ -258,14 +272,41 @@ def music_bed(d, style, batch):
     return 'none'  # no approved music: silent video, Jay adds music in Instagram (2026-12-13)
 
 
+def speech_cues(d, x, ai):
+    """VAD timestamps only. Do not treat every nearby speaker as the owner."""
+    if (x.get('owner_audio') or not x['parts'] or (d.root!='tf:' and not getattr(ai,'local_cues',False)) or
+            x['label'].get('subject') not in {'rack','fresh_rack','inspection','haul','carry','storage','packing'}):
+        return []
+    cache='moments/voice-v1/'+x['sha256']+'.json'
+    cues=d.read_json(cache)
+    if cues is None:
+        cues=[]
+        for i,name in enumerate(x['parts']):
+            need(name==f'audio-{i:02d}.m4a','bad audio part')
+            audio=d.fetch(x['media'].rsplit('/',1)[0]+'/'+name,d.temp/(x['sha256']+name))
+            for seg in ai.transcribe(audio,min(30,x['seconds']-30*i)):
+                a=max(0,round((30*i+seg['start'])*1000))
+                b=min(int(x['seconds']*1000),round((30*i+seg['end'])*1000))
+                if a<b and seg['text'].strip():
+                    cues.append(dict(start_ms=a,end_ms=b))
+        d.put_json(cache,cues)
+    return cues
+
+
 def groups(rows):
     current = {}
     for row in sorted(rows,key=lambda x:(x['captured'] or 0,x['sha256'])):
-        k = row['routing']['series'],row['routing']['item_slug'],row.get('sale_slug')
+        series = row['routing']['series']
+        label = row.get('label', {})
+        session = label.get('session')
+        subject = session if series=='The_Hunt' else row['routing']['item_slug']
+        if not session and not row['captured']:
+            subject = row['sha256']
+        k = series,subject,row.get('sale_slug'),session
         last = current.get(k)
-        # One video per outing (Jay 2026-12-13): clips within 3 hours join; unknown times join too.
+        # A same-day coffee stop or a different store is not another angle of a find.
         gap = (row['captured'] or 0)-(last[-1]['captured'] or 0) if last and row['captured'] and last[-1]['captured'] else 0
-        if last and (gap>=10800 or len(last)>=LIMIT):
+        if last and (gap >= (10800 if session else 600) or len(last)>=LIMIT):
             yield last
             current.pop(k)
         current.setdefault(k,[]).append(row)
@@ -284,6 +325,9 @@ def sweep(d, mode, ai, now):
     if mode=='check':
         return {'folders_readable':4}
     active = mode=='process'
+    scripted = getattr(ai,'scripted',False)
+    if active and scripted:
+        ai.labels = reviewed_labels(d, WORK)
     if active:
         for path in sorted(d.known):
             if path.startswith(WORK+'/pending/') and path.endswith('.json'):
@@ -306,9 +350,11 @@ def sweep(d, mode, ai, now):
                 item = d.known[key]
                 digest = item['Hashes']['md5']
                 need(re.fullmatch('[0-9a-f]{32}',digest),'no source digest')
-                if archive and digest in seen:
+                if digest in seen:
                     return 'duplicate_kept'
                 seen.add(digest)
+                if not archive and WORK+'/indexed/'+digest+'.json' in d.known:
+                    return 'duplicate_kept'
                 if archive:
                     if WORK+'/indexed/'+digest+'.json' in d.known:
                         return 'archive_indexed'
@@ -329,7 +375,7 @@ def sweep(d, mode, ai, now):
             attempt(process)
     if not active:
         return dict(events)
-    rows = []
+    rows, observations = [], {}
     for path in sorted(d.known):
         if not re.fullmatch(VAULT+r'/[A-Za-z_]+/[a-f0-9]{64}/_index.json',path):
             continue
@@ -340,6 +386,19 @@ def sweep(d, mode, ai, now):
                  x['media']==path.replace('_index.json','source.MOV') and x['sheet']==path.replace('_index.json','_contact_sheet.jpg'),
                  'index mismatch')
             need(d.read_json('pending/'+x['md5']+'.json')==x,'changed index')
+            if scripted:
+                from compile_scene_graph import verified_sale
+                label = x.get('label',unknown()) if x.get('label_version')==VERSION else unknown()
+                if x['sha256'] in ai.labels:
+                    label = classify_shot(ai.labels[x['sha256']],True)
+                sale = x.get('sale_slug')
+                x = apply_label(x,label,sale if sale and verified_sale(sale) else None)
+                label = x['label']
+                duration=label.get('duration',x['seconds'])
+                observations[x['sha256']] = dict(label, kind='video', duration=duration, captured=x.get('captured'),
+                    speech_cues=speech_cues(d,x,ai),
+                    ids=[d.known[x['media']].get('ID')], segments=x['segments'] if x['owner_audio'] else [])
+                route = x['routing']['series']
             if route==BROLL:
                 return 'b_roll'
             if WORK+'/delivered/'+x['sha256']+'.json' in d.known:
@@ -347,6 +406,14 @@ def sweep(d, mode, ai, now):
             rows.append(x)
             return 'candidate'
         attempt(collect)
+    if scripted:
+        from video_memory import record_memory
+        anchors={}
+        attempt(lambda: record_memory(d, WORK, ai.labels, observations,anchors))
+        for row in rows:
+            row['target']=anchors.get(row['sha256'])
+        if not events['memory'] or any(k.startswith('held:') for k in events):
+            return dict(events)
     for batch in groups(rows):
         def produce():
             route = BIBLE['series'][batch[0]['routing']['series']]
@@ -357,7 +424,7 @@ def sweep(d, mode, ai, now):
                 graph = compile_graph(batch,sheets,ai)
             except Hold as exc:
                 # Incomplete hunts stay indexed for a compatible upload on the next scan.
-                if str(exc) in ('hunt needs footage','hunt needs clean opening'):
+                if str(exc) in ('hunt needs footage','hunt needs clean opening','sequence needs variety','missing beat evidence','short shoot') and scripted:
                     return 'waiting: '+str(exc)
                 raise
             graph['audio_track']['music_bed'] = bed

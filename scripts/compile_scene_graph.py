@@ -4,6 +4,7 @@ import math
 import re
 from datetime import date
 
+from video_labels import allowed_frames
 from video_api import ROOT, BIBLE, need, file_hash, fingerprint
 
 ZONES = BIBLE['guardrails']['zones']
@@ -103,7 +104,12 @@ def compile_graph(indexes, sheets, ai):
     first = indexes[0]['routing']
     series, item = first['series'], first['item_slug']
     need(series in BIBLE['series'], 'unrouted footage')
-    need(all(a['routing']['series']==series and a['routing']['item_slug']==item for a in indexes),'different items')
+    scripted = getattr(ai, 'scripted', False)
+    need(all(a['routing']['series']==series and (a['routing']['item_slug']==item or
+             (scripted and series=='The_Hunt')) for a in indexes),'different items')
+    if scripted:
+        need(len({x['sha256'] for x in indexes}) >= 2, 'hunt needs footage' if series=='The_Hunt' else 'sequence needs variety')
+        need(len({x.get('label',{}).get('session') for x in indexes}) == 1, 'mixed outings')
     route = BIBLE['series'][series]
     sale_key = indexes[0].get('sale_slug')
     need(all(x.get('sale_slug')==sale_key for x in indexes),'mixed sale references')
@@ -120,6 +126,17 @@ def compile_graph(indexes, sheets, ai):
         need(sale, 'missing unique verified sale')
     media = [dict(id=i, frames=x['frames'], routing=x['routing'], speech=x['segments'] if x['owner_audio'] else [])
              for i,x in enumerate(indexes)]
+    if scripted:
+        for row,clip in zip(media,indexes):
+            label = clip.get('label',{})
+            row['ranges'] = allowed_frames(label,clip['frames'],FPS,series)
+            if series=='The_Hunt':
+                row['target']=clip.get('target')
+                row['rollout']=next(((math.ceil(w['start']*FPS),math.floor(w['end']*FPS))
+                                      for w in label.get('windows',[]) if w['use']=='rollout'),None)
+            if series=='What_Sold':
+                need(label.get('origin')=='reviewed' and label.get('sale_slug')==sale_key,
+                     'unconfirmed sale footage')
     prompt = """Compile the supplied JSON timeline. Return {"payoff":"watch","cuts":[{"source":0,"start_frame":0,"speech":null}]}.
 One cut per slot in order, source is a zero-based input number, start_frame a zero-based integer at 30fps,
 speech a zero-based supplied owner segment number or null. Never split or invent speech. Never reuse footage.
@@ -130,7 +147,7 @@ Select clear physical object footage for the first slot without speech. Match ea
 Use exactly one supplied payoff. Use supporting speech when necessary for an observation, research,
 a current status, tally, item detail or outcome. Do not infer events, prices or connections. If impossible return {}."""
     plan = None
-    if not adaptive or (len(media)==1 and media[0]['frames']>=route['seconds'][1]*FPS):
+    if not adaptive:
         plan = ai.decide('compile',prompt,dict(slots=timeline,media=media,payoffs=BIBLE['payoffs'],sale=sale),sheets)
     if adaptive and not plan:
         timeline, plan = ai.hunt_plan(media,sheets,route['seconds'][1]*FPS,
@@ -146,6 +163,8 @@ a current status, tally, item detail or outcome. Do not infer events, prices or 
         r = x['routing']
         role,n = slot['role'],slot['frames']
         need(role in r['roles'] and start+n<=x['frames'],'unsupported selection')
+        if scripted:
+            need(any(a<=start and start+n<=b for a,b in media[src]['ranges']),'outside shot evidence')
         spans = used.setdefault(x['sha256'],[])
         need(all(b<=start or a>=start+n for a,b in spans),'reused footage')
         spans.append((start,start+n))
@@ -190,10 +209,24 @@ a current status, tally, item detail or outcome. Do not infer events, prices or 
             need(len(text)*FPS <= badge_frames*25,'receipt too fast')
         if text:
             need(corner in r['clear'],'obstructed safe zone')
-        scenes.append(dict(scene_number=i+1,beat_role='object_first_hook' if not i else role,
+        scenes.append(dict(scene_number=i+1,beat_role=role,
                            frames=n,duration_sec=n/FPS,source_frame=start,media_file=x['media'],
                            sha256=x['sha256'],focal_point_quadrant=focus,graphic_safe_zone=corner,
                            effect_preset=effect,overlay_text=text,callout_pin=pin,badge_frames=badge_frames,sfx_cue=None))
+    if scripted:
+        if adaptive:
+            for row in media:
+                target=row.get('target')
+                if target:
+                    need(any(c['source']==row['id'] and c['start_frame']<=target['start'] and
+                             c['start_frame']+s['frames']>=target['end']
+                             for c,s in zip(plan['cuts'],timeline)),'find missing from cut')
+        lengths = {}
+        for scene in scenes:
+            digest = scene['sha256']
+            lengths[digest] = lengths.get(digest, 0) + scene['frames']
+        need(len(lengths) >= 2 and max(lengths.values()) * 5 <= sum(lengths.values()) * 3,
+             'sequence needs variety')
     required = {'verified_sale_and_shipping','small_sale_payout','jason_observation','actual_decision',
                 'honest_recap','research_or_sold_comp','current_status','sold_and_remaining','days_listed_ticker'}
     for _,_,role in route['beats']:

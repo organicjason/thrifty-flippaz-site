@@ -1,0 +1,235 @@
+"""Shot-level labels. Editorial uses and the series assigned to an edit are separate."""
+import math
+import json
+import re
+
+from video_api import BIBLE, need
+
+FALLBACK = BIBLE['fallback']
+HUNT = 'The_Hunt'
+USES = {
+    'coffee': 'morning', 'road': 'transition', 'carry': 'transition',
+    'storefront': 'arrival', 'approach': 'arrival', 'entry': 'arrival',
+    'rack': 'browsing', 'fresh_rack': 'browsing', 'inspection': 'inspection',
+    'tag': 'identification', 'object': 'inspection', 'haul': 'processing',
+    'storage': 'storage', 'packing': 'fulfillment', 'handoff': 'fulfillment',
+    'listing': 'listing', 'cleaning': 'processing', 'work': 'hustle',
+    'screen': 'private', 'unknown': 'review'
+}
+# Only these visible actions are evidence for a shopping sequence.
+HUNT_SHOTS = {'storefront', 'approach', 'entry', 'rack', 'fresh_rack', 'inspection'}
+OPENERS = {'storefront', 'approach', 'entry', 'rack', 'fresh_rack'}
+VERSION = 3
+SCREEN_USES = {'private','research','buyer_message','account_check','automation'}
+# A mixed source may contain a rack search followed by one specific tag.
+RANGE_USES = {'approach':{'approach'}, 'storefront':{'location_only'}, 'entry':{'interior'},
+              'rack':{'search'}, 'fresh_rack':{'rollout','search'}, 'inspection':{'search','denim_patch','inspection'},
+              'road':{'travel'}, 'coffee':{'morning'}}
+HUNT_RANGES = {'rollout','approach','location_only','interior','search'}
+
+
+def number(n):
+    return type(n) in (int,float) and math.isfinite(n)
+
+
+def valid_windows(subject, windows, duration):
+    if not isinstance(windows,list) or not windows or not number(duration) or duration<=0:
+        return False
+    last = 0
+    for w in windows:
+        if not isinstance(w,dict) or not isinstance(w.get('use'),str):
+            return False
+        a,b = w.get('start'), w.get('end')
+        if (w['use'] not in RANGE_USES.get(subject,{USES[subject]}) or
+                not number(a) or not number(b) or not last<=a<b<=duration or
+                type(w.get('evergreen')) is not bool):
+            return False
+        if w['evergreen'] and (w.get('illustrative_only') is not True or
+                w['use'] not in HUNT_RANGES|{'morning','travel'}):
+            return False
+        last = b
+    return True
+
+
+def hunt_ranges(label):
+    if label.get('private',True) or label.get('subject') not in HUNT_SHOTS:
+        return []
+    if not valid_windows(label['subject'],label.get('windows'),label.get('duration')):
+        return []
+    return [(w['start'],w['end']) for w in label['windows'] if w['use'] in HUNT_RANGES]
+
+
+def allowed_frames(label, frames, fps, series):
+    if series != HUNT:
+        return [(0,frames)] if not label.get('windows') else []
+    return [(math.ceil(start*fps),min(frames,math.floor(end*fps)))
+            for start,end in hunt_ranges(label) if math.ceil(start*fps)<min(frames,math.floor(end*fps))]
+
+
+def crop_ok(row):
+    c = row.get('crop')
+    if not (isinstance(c,dict) and row.get('kind')=='video' and row.get('subject')=='screen'
+            and row.get('use')=='buyer_message' and row.get('private') is True
+            and c.get('reviewed') is True and c.get('source_only') is True):
+        return False
+    if not all(type(c.get(k)) is int and c[k]>=0 for k in ('x','y','w','h','start_ms','end_ms')):
+        return False
+    return (all(c[k]%2==0 for k in ('x','y','w','h')) and c['w']>0 and c['h']>0
+            and number(row.get('duration')) and c['start_ms']<c['end_ms']<=row['duration']*1000)
+
+
+def audit_row(row):
+    """An invalid record cannot silently become an asset or a fallback."""
+    if not isinstance(row,dict):
+        return 'malformed'
+    s = row.get('subject')
+    kind = row.get('kind')
+    if not isinstance(s,str) or s not in USES or s=='unknown':
+        return 'unknown subject'
+    if kind not in ('video','photo','screenshot') or type(row.get('private')) is not bool:
+        return 'missing kind or privacy'
+    if not isinstance(row.get('description'),str) or not 0<len(row['description'].strip())<=160:
+        return 'missing visible action'
+    if (kind=='screenshot' and s!='screen') or (kind=='photo' and s=='screen'):
+        return 'screen type conflict'
+    if s=='screen' and not row['private']:
+        return 'unprotected screen'
+    if row.get('display_rule') is not None:
+        rule = ('reviewed_crop_only' if 'crop' in row else 'context_only' if row['private'] else
+                'listed_ranges_only' if 'windows' in row else 'review_for_specific_story')
+        if row['display_rule'] != rule:
+            return 'conflicting display rule'
+    if row.get('candidate_unit') and (row.get('sale_slug') or row.get('sequence')):
+        return 'unresolved identity'
+    if not valid_use(row):
+        return 'conflicting use'
+    if 'windows' in row and (kind!='video' or not valid_windows(s,row['windows'],row.get('duration'))):
+        return 'invalid shot ranges'
+    if 'crop' in row and not crop_ok(row):
+        return 'invalid crop'
+    if row.get('session') and not (isinstance(row['session'],str) and re.fullmatch('[a-z0-9_]{2,60}',row['session'])):
+        return 'invalid session'
+    return None
+
+
+def valid_use(row):
+    use = row.get('use')
+    return (isinstance(use,str) and row.get('editorial_role',use)==use and
+            (use in SCREEN_USES if row['subject']=='screen' else use==USES[row['subject']]))
+
+
+def normalize_rows(rows):
+    clean = {}
+    for key, row in rows.items():
+        reason = audit_row(row)
+        if reason:
+            clean[key] = dict(unknown(), kind='unknown', issue=reason, ids=[])
+        else:
+            clean[key] = row
+    return clean
+
+
+def reviewed_labels(drive, work):
+    labels = {}
+    for path, info in sorted(drive.known.items()):
+        if not (path.startswith(work + '/media-labels-') and path.endswith('.json')):
+            continue
+        need(info['Size'] <= 4000000, 'oversize label file')
+        doc = json.loads(drive.rc('cat', drive.remote(path)))
+        need(doc['version'] == 1, 'unsupported label file')
+        for digest, row in doc['labels'].items():
+            need(re.fullmatch(r'[0-9a-f]{64}',digest),'invalid media label')
+            need(labels.setdefault(digest, row) == row, 'conflicting media labels')
+    return normalize_rows(labels)
+
+
+def unknown():
+    return dict(subject='unknown', use='review', private=True, description='Needs review', objects=[])
+
+
+def classify_shot(answer, reviewed=False):
+    if not isinstance(answer, dict):
+        return unknown()
+    subject = answer.get('subject')
+    if (not isinstance(subject, str) or subject not in USES
+            or type(answer.get('private')) is not bool
+            or (not reviewed and answer.get('confidence') != 'high')):
+        return unknown()
+    if reviewed and 'kind' in answer and audit_row(answer):
+        return unknown()
+    if not valid_use(answer) or subject=='unknown':
+        return unknown()
+    if 'windows' in answer and not valid_windows(subject,answer['windows'],answer.get('duration')):
+        return unknown()
+    if not reviewed and subject in HUNT_SHOTS and 'windows' not in answer:
+        return unknown()
+    text = answer.get('description')
+    if not isinstance(text, str) or not 0 < len(text.strip()) <= 160:
+        return unknown()
+    label = dict(subject=subject, use=USES[subject], private=answer['private'] or
+                 subject in ('screen', 'unknown'), description=text.strip(),
+                 origin='reviewed' if reviewed else 'vision')
+    if isinstance(answer.get('objects'), list):
+        label['objects'] = [v for v in answer['objects'][:6] if isinstance(v, str)
+                            and re.fullmatch('[a-z][a-z -]{2,48}', v)]
+    if 'windows' in answer:
+        ranges = [dict(w) for w in answer['windows']]
+        if not reviewed:
+            for w in ranges:
+                w['evergreen'] = False
+        label.update(windows=ranges, duration=answer['duration'])
+    if reviewed:
+        for k in ('use', 'thread', 'crop', 'candidate_unit', 'captured', 'ids', 'sequence', 'sale_slug'):
+            if k in answer:
+                label[k] = answer[k]
+    if reviewed and answer.get('session'):
+        need(re.fullmatch('[a-z0-9_]{2,60}', answer['session']), 'bad outing ID')
+        label['session'] = answer['session']
+    return label
+
+
+def route(label, clean, sale=False):
+    subject = label['subject']
+    series, roles = FALLBACK, []
+    if not label['private']:
+        if sale and label.get('origin')=='reviewed' and label.get('sale_slug')==sale:
+            # An exact verified sale is necessary but cannot make every clip a handoff.
+            roles = {'packing': ['packing_or_handoff'], 'handoff': ['packing_or_handoff'],
+                     'object': ['original_find'], 'inspection': ['original_find'],
+                     'tag': ['verified_sale_and_shipping'], 'listing': ['verified_sale_and_shipping']}.get(subject, [])
+            if roles:
+                series = 'What_Sold'
+        elif sale:
+            pass
+        elif label.get('sequence') and label.get('origin')=='reviewed':
+            # Use an explicit reviewed sequence for series requiring evidence beyond the frame.
+            seq = label['sequence']
+            series = seq['series']
+            need(series in BIBLE['series'] and series not in ('What_Sold','Forty_Dollars_Entered_Chat')
+                 and BIBLE['series'][series]['seconds'], 'unsupported sequence')
+            supported = {beat[2] for beat in BIBLE['series'][series]['beats']}
+            need(seq['roles'] and set(seq['roles']) <= supported and
+                 re.fullmatch(r'[a-z0-9]{1,28}(?:_[a-z0-9]{1,28}){1,2}',seq['item_slug']),
+                 'unsupported sequence role')
+            roles = seq['roles']
+        elif hunt_ranges(label):
+            series = HUNT
+            roles = ['hunt_moment']
+            if subject in OPENERS and clean:
+                roles.insert(0, 'hunt_opening')
+    slug = 'sale_item' if sale else 'shot_' + subject
+    if not sale and roles and label.get('sequence') and label.get('origin')=='reviewed':
+        slug = label['sequence']['item_slug']
+    return dict(series=series, item_slug=slug, focus='center', clean=clean,
+                private=label['private'], roles=roles)
+
+
+def apply_label(index, label, sale):
+    # Reinterpret a cached index in memory only. Keep immutable media paths and receipts.
+    old = index['routing']
+    if label.get('windows') and abs(index['seconds']-label['duration']) > .05:
+        label = unknown()
+    if index.get('sale_slug') and (not sale or label.get('sale_slug') != index['sale_slug']):
+        label = unknown()
+    return dict(index, label=label, label_version=VERSION,
+                routing=dict(route(label, old['clean'], sale), clear=old['clear']))

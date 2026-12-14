@@ -1,0 +1,122 @@
+# Intake and footage connections
+
+The phone workflow reads the same private Drive records as the history reader in #252.
+The two share evidence. Day memory helps an editor assemble a plan. The item history
+checks listing eligibility, sales and prior publication. Neither is a second publisher.
+
+## One source at a time
+
+1. Keep the original in Drive. Check byte digests before another classification.
+   Group exact copies and preserve aliases. A duplicate filename with different
+   bytes needs reconciliation. Never discard one to make the other fit.
+2. Extract a contact sheet and capture time. The existing vision request describes
+   a shot, its use and visible objects. No key, low confidence, errors and old generic
+   labels wait for review. A reviewed SHA-256 correction takes priority without
+   editing a saved index or a delivery receipt.
+3. Read private `media-labels-*.json` batches under `02_INDEXED_VAULT/_pipeline`.
+   Each has version 1 and a labels map from source SHA-256 to kind, subject, use,
+   description, captured (Unix seconds), session, private (boolean) and ids (Drive
+   originals). Optional thread connects messages. Optional candidate_unit is a lead.
+   A batch can include private screenshots for chronology without admitting pixels
+   to a cut. Do not put private files, names, screenshots or IDs in GitHub.
+4. Store sampled image descriptors in the same private location. Compare new sources
+   against prior stills and clips. Reuse cached comparisons when no source changed.
+   A geometry match may be the same background. A color match may be different objects.
+   Neither connects an item, condition, price or transaction without corroboration.
+   The photo index also scans the existing Library/Photos and Library/Screenshots
+   folders. Phone photos without reviewed descriptions remain review candidates.
+5. Keep event evidence separate from daily intent. Read the same story-events batches
+   as the shared history reader. A day-plan file is optional. Example for a private
+   `day-plan-YYYYMMDD.json` in the same folder:
+
+```json
+{"date":"2026-12-14","beats":[{"use":"morning"},{"use":"buyer_message"},{"use":"hustle"},{"use":"browsing"},{"use":"processing"},{"use":"inspection","unit":"example-item"}]}
+```
+
+The immutable day-memory result contains a capture timeline in Pacific time, threads,
+object leads, aliases, unit events, matches, observations for each planned beat and
+separate illustrative suggestions. It never fills a product reveal with archive
+footage. Use only real item evidence for a reveal. A request for a missing shot
+stays open. Exact unit and shop slug bindings are required for a sales lookup.
+Only the existing phone job produces automatic edits. Evergreen selections are
+suggestions for an editor and do not trigger a second post.
+
+## Archive and privacy
+
+Morning, travel, approach, interior and rack clips are reusable as context.
+Store signs are location-specific. Keep the original date. Use a cutaway from a
+different day without implying it documents the specific find. A private frame
+or a close-up of a different item cannot stand in for that reveal.
+
+A first name or icon alone need not rule out a conversation. Keep full names,
+pickup details, addresses, other conversations and account screens outside the
+selected region. Use the original recording. Never draw chat bubbles or invent
+a reply. A reviewed buyer_message entry may carry a crop with x, y, w, h,
+start_ms, end_ms, reviewed and source_only. Recheck the complete crop after
+decoding. Use a fresh private output outside Git.
+
+```sh
+python3 scripts/video_crop.py "$LABEL_FILE" "$ORIGINAL" "$OUTPUT"
+python3 scripts/video_pipeline_test.py
+```
+
+## Verification
+
+The first production run still needs to verify the Drive receipts. Compare a known
+mixed day, one long isolated shot, two copies, a public store exterior, a private
+message and an unconfirmed shelf find. Repeat the same input. Require no duplicate
+render, no changes to originals, distinct sources in an edit, and an actual outcome
+before using a sale. Capture only aggregate counts in GitHub. No live deployment
+or scheduled reliability is implied by offline results.
+
+## Evidence checks before selection
+
+A subject, visible action, use and privacy state travel together. A range is
+half-open [start, end) in source seconds. Round the start up and end down to
+whole frames. Phone selection and the final graph both check the bounds.
+A browsing range can never extend through a tag close-up to satisfy duration.
+Guessed, overlapping, private or contradictory inputs stay out. Only reviewed
+illustrative windows may enter the reusable pool. A camera shot with a sale
+filename also needs a matching reviewed sale_slug and verified transaction.
+
+Studio reads the same reviewed batches via its existing temporary rclone config.
+For local review set TF_MEDIA_LABELS to the private batch file. Missing inputs
+and raw screens stay out of the survey. A tag or item reveal requires explicit
+item evidence. Replay of an already sealed legacy plan remains a separate path.
+
+Check input classification independently from routing. A replay of reviewed
+labels measures enforcement. Evaluate automatic predictions on unseen clips
+against separately reviewed subjects, uses, privacy and timing, including
+missed and incorrect matches. Keep the raw counts and list uncertain examples.
+Never count an abstention as a correct identification.
+
+## How the editor locates a find
+
+The phone job builds a private moment index during the existing intake pass.
+Look up a moment by item, date, place, story, activity, source or use. The same
+frame may belong to several stories. A group photo can show two items without
+becoming the individual product photo for either listing. A morning routine
+link is contextual. A buyer inquiry, account check or research screen does
+not establish a sale. Private screens stay outside the automatic cut.
+
+For each new pair of sources captured within seven days, video_moments.py
+checks local photo features against frames about 200 ms apart from time zero.
+It looks for an embedded image in the upper right of a phone lookup. A new
+screenshot can generate a private lead before classification. Geometry can
+miss a folded item or match its background. A lead only suggests timing.
+The results keep separate occurrences, peak time, match strength and supporting
+image time. The cache includes negatives and accepts a photo arriving later.
+Event and unit links persist beyond the automatic comparison window.
+
+A rollout gets up to two seconds from its own beginning. A sustained match
+inside an eligible search range reserves the first appearance, up to 0.7 s
+of approach and a hold. Nearby speech can extend it within the source limits.
+The graph rejects a plan that drops this interval. Both windows may come
+from one source. The existing distinct-source and duration checks still apply.
+A visual lead cannot assign an inventory identity or authorize playback.
+Treat an unresolved pull as missing. An evergreen shot is context only.
+
+Keep the source hash, overlapping evidence, evergreen ranges, speech and
+unclassified gaps. Never use an unclassified gap or a single missed match as
+a reason to remove an original. The private moment index reports gaps for
+review. It does not delete files or replace a previously delivered edit.

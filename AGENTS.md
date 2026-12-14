@@ -327,6 +327,10 @@ Claim files on the issue before editing them.
 **Sign-off (the PR check enforces it):** a comment whose *first line* is exactly
 `Claude support <40-char head SHA>` or `Codex support <sha>` (or `object`), followed by a non-empty `Reason: …` line and a
 non-empty `Test: …` line saying what you ran. The PR merges only when both roles say `support` for the current head.
+**Merging is automatic** (Jay 2026-12-14: "I don't need step by step approvals, I need work done fast"):
+`joint-automerge.yml` merges a `joint/` PR as soon as both roles support its current head and Site check passes,
+re-runs a check that ran before the second vote, marks drafts ready and starts the deploy. Nobody waits or retries by hand.
+It skips site-page PRs (§2 screenshots) and says why on the issue. Owners: just push and sign; reviewers: just test and sign.
 
 **Roles (before any work):** the issue names one **branch owner** and one **independent reviewer**.
 Only the owner writes to or integrates the `joint/` branch. The reviewer tests, challenges and posts evidence on the issue

@@ -9,12 +9,18 @@ every pixel. Rules: docs/VIDEO_BENCHMARKS.md.
 Writes out_dir/plan.json, out_dir/reel.mp4, out_dir/review.json.
 Needs OPENAI_API_KEY. STUDIO_MODEL forces a model; otherwise the best available from PREFER.
 """
+import hashlib
+from pathlib import Path
 import base64, json, os, re, subprocess, sys, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import render
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-BENCH = open(os.path.join(ROOT, 'docs', 'VIDEO_BENCHMARKS.md')).read()
+sys.path.insert(0,os.path.join(ROOT,'scripts'))
+from video_labels import normalize_rows, audit_row
+
+with open(os.path.join(ROOT, 'docs', 'VIDEO_BENCHMARKS.md')) as reference:
+    BENCH = reference.read()
 BENCH_SHEETS = [os.path.join(ROOT, 'docs', 'video-benchmarks', f) for f in
                 ('major-score-frames-2s.jpg', 'patina-frames-1s.jpg')]
 PREFER = ['gpt-5.2', 'gpt-5.1', 'gpt-5', 'gpt-4.1', 'gpt-4o']
@@ -106,13 +112,57 @@ def sharpness(p, work):
     return vals  # index i = second i/2
 
 
-def survey(media, work):
+def studio_labels():
+    """Use the existing private Drive credential or a local reviewed batch for offline checks."""
+    local = os.environ.get('TF_MEDIA_LABELS')
+    if local:
+        paths = [Path(local)]
+    else:
+        scratch = Path(os.environ['RUNNER_TEMP'])
+        folder = scratch/'studio-labels'
+        folder.mkdir(exist_ok=True)
+        subprocess.run(['rclone','--config',str(scratch/'rclone.conf'),'copy',
+                        'tf:02_INDEXED_VAULT/_pipeline',str(folder),'--max-depth','1',
+                        '--include','media-labels-*.json','--max-size','4M','--log-level','ERROR'],
+                       check=True,timeout=120)
+        paths = sorted(folder.glob('media-labels-*.json'))
+    rows = {}
+    for path in paths:
+        doc = json.loads(path.read_text())
+        if doc['version']!=1:
+            raise ValueError('Unknown label batch')
+        for key,row in doc['labels'].items():
+            if rows.setdefault(key,row)!=row:
+                raise ValueError('Conflicting shot labels')
+    return normalize_rows(rows)
+
+
+def source_policy(row,kind):
+    if audit_row(row) or row['private'] or row['kind']!=kind or row.get('candidate_unit'):
+        return None
+    return dict(subject=row['subject'],use=row['use'],windows=row.get('windows'),
+                item_specific=bool(row.get('confirmed_unit')) and not row.get('windows'))
+
+
+def survey(media, work, labels):
     os.makedirs(work, exist_ok=True)
     sources, sheets, words, sharp = [], [], [], {}
     for name in sorted(os.listdir(media)):
         p = os.path.join(media, name)
-        if render.is_video(p):
+        is_video = render.is_video(p)
+        if not is_video and not name.lower().endswith(('.jpg','.jpeg','.png')):
+            continue
+        with open(p,'rb') as original:
+            digest = hashlib.file_digest(original,'sha256').hexdigest()
+        policy = source_policy(labels.get(digest), 'video' if is_video else 'photo')
+        if not policy or any(src['digest']==digest for src in sources):
+            continue
+        if is_video:
+            if name.lower().startswith(('screenrecording','screen recording')):
+                raise ValueError('Use a reviewed source crop before editing screen footage')
             d = duration(p)
+            if policy['windows'] and abs(labels[digest]['duration']-d) > .05:
+                continue
             v = sharpness(p, work)
             sharp[name] = v
             med = sorted(v)[len(v) // 2] if v else 0
@@ -125,7 +175,7 @@ def survey(media, work):
                 if len(moments) >= 12:
                     break
             blurry = [round(i / 2, 1) for i in range(len(v)) if v[i] < 0.45 * med]
-            sources.append(dict(src=name, kind='video', seconds=round(d, 2), sharpest_moments=sorted(moments),
+            sources.append(dict(src=name, kind='video', digest=digest, policy=policy, seconds=round(d, 2), sharpest_moments=sorted(moments),
                                 blurry_seconds=blurry[:60]))
             step = max(0.5, d / 48)
             sheet = os.path.join(work, name + '.sheet.jpg')
@@ -141,7 +191,9 @@ def survey(media, work):
             from PIL import Image
             w, h = Image.open(p).size
             screenshot = name.lower().endswith('.png') and h > w * 1.9
-            sources.append(dict(src=name, kind='screenshot' if screenshot else 'still'))
+            if screenshot:
+                continue
+            sources.append(dict(src=name, kind='still', digest=digest,policy=policy))
             sheets.append(p)
     return sources, sheets, words, sharp
 
@@ -160,14 +212,15 @@ Hard rules:
 - Every fact on screen (prices, brands, dates, places, counts) must come from Jay's notes or the transcript,
   or be clearly readable on a tag in the footage (then name the tag in "sources_seen"). Never invent.
 - Never describe condition, quality, value or authenticity. No hype words. No exclamation marks.
-- Video first: at least 70% of the reel's seconds must be from video sources. Spread shots across the whole clip;
+- Video first: at least 70% of the reel's seconds must be from video sources. Use distinct sources, at most 60% of video time from one original;
   pick 'at' from sharpest_moments and avoid blurry_seconds. Each moment used once.
 - Sources of kind "screenshot" (phone screen captures) may not be used as src. Read them for context only.
+- Set shot source_use to the exact visible use. If windows are supplied use one matching window, entirely within its times. Never use illustrative shots to prove an item or transaction. A product tag or reveal needs item_specific=true.
 - title_card must use a video src (its top strip shows footage).
 - Each shot's dur is a multiple of 1.25 s (1.25 / 2.5 / 3.75). Total 15-30 s (10-30 s if under 20 s of footage exists; shorter beats padded). 5-12 shots. Never reuse a moment.
   Hook in the first 2.5 s, one payoff, a punchline ending (sticker or signoff).
 - Headline lines 2-6 words, end with a period. Line 1 white, line 2 gold. Kickers: 'PLACE / DATE' or 'SOURCE / PRICE'.
-- Only use ladder / stat / chat when real numbers or a real conversation exist.
+- Never draw or rewrite messages. Use only actual reviewed message crops. Only use ladder / stat with real numbers.
 
 """ + VOICE + """
 
@@ -175,14 +228,14 @@ Return JSON: {"sources_seen": {...}, "treatment": "...", "why": "...", "shots": 
 "at": 0, "dur": 2.5, ...piece fields} ]}
 
 PIECE LIBRARY (piece: what it is. fields):
-""" + '\n'.join(f'- {k}: {v}' for k, v in render.PIECES.items()) + "\n\nHOUSE BENCHMARKS:\n" + BENCH
+""" + '\n'.join(f'- {k}: {v}' for k, v in render.PIECES.items() if k != 'chat') + "\n\nHOUSE BENCHMARKS:\n" + BENCH
 
 
 def numbers(text):
     return set(re.findall(r'\d+(?:\.\d+)?', text.replace(',', '')))
 
 
-SKIP = ('piece', 'src', 'at', 'dur', 'frac', 'gold', 'struck', 'me', 'pos')
+SKIP = ('source_use','piece', 'src', 'at', 'dur', 'frac', 'gold', 'struck', 'me', 'pos')
 
 
 def strings(shot):
@@ -213,6 +266,9 @@ def validate(plan, sources, facts, sharp):
     if not 4 <= len(shots) <= 14:
         probs.append(f'{len(shots)} shots; use 5-12')
     for i, s in enumerate(shots):
+        if s.get('piece') == 'chat' or 'bubbles' in s:
+            probs.append('Use the original message crop only')
+            continue
         if s.get('piece') not in render.PIECES:
             probs.append(f"shot {i}: unknown piece {s.get('piece')}"); continue
         src = known.get(s.get('src'))
@@ -223,8 +279,21 @@ def validate(plan, sources, facts, sharp):
         if s['piece'] == 'title_card' and not (src and src['kind'] == 'video'):
             probs.append(f'shot {i}: title_card needs a video src')
         s['dur'] = render.snap(s.get('dur', 2.5))
+        policy = src.get('policy') if src else None
+        if policy:
+            if s['piece'] in ('reveal','tag') and not policy['item_specific']:
+                probs.append(f"shot {i}: missing item evidence")
+            if not policy['windows'] and s.get('source_use')!=policy['use']:
+                probs.append(f"shot {i}: wrong source use")
         if src and src['kind'] == 'video':
             s['at'] = max(0.0, min(float(s.get('at', 0)), max(src['seconds'] - s['dur'], 0)))
+            if s['dur'] > src['seconds']:
+                probs.append(f"shot {i}: source too short")
+            if policy and policy['windows'] and not any(
+                    w['use']==s.get('source_use') and w['start']<=s['at']
+                    and s['at']+s['dur']<=w['end']
+                    and (w['evergreen'] or policy['item_specific']) for w in policy['windows']):
+                probs.append(f"shot {i}: outside labeled range")
             v = sharp.get(s['src']) or []
             if v:
                 med = sorted(v)[len(v) // 2]
@@ -249,6 +318,12 @@ def validate(plan, sources, facts, sharp):
             bad = [n for n in numbers(t) if n not in allowed]
             if bad:
                 probs.append(f"shot {i}: number(s) {bad} in '{t}' are not in Jay's notes or the transcript; remove them")
+    lengths = {}
+    for name, start, end in used:
+        key = known[name].get('digest',name)
+        lengths[key] = lengths.get(key,0) + end-start
+    if video and (len(lengths)<2 or max(lengths.values()) > video*.6 + .001):
+        probs.append('Need more distinct source footage. No original may fill over 60% of video time.')
     if not floor <= total <= 30:
         probs.append(f'total length {total}s; must be {floor}-30 s')
     elif video < 0.7 * total:
@@ -295,7 +370,9 @@ next to the benchmarks. Return JSON {"score": n, "revisions": ["specific change 
 
 def main(media, out, notes):
     work = os.path.join(out, 'work')
-    sources, sheets, words, sharp = survey(media, work)
+    sources, sheets, words, sharp = survey(media, work, studio_labels())
+    if sum(src['kind']=='video' for src in sources)<2:
+        raise SystemExit('Waiting for distinct labeled footage')
     facts = notes + '\n' + '\n'.join(words)
     user = [dict(type='text', text=f"Jay's notes: {notes or '(none)'}\nSources: {json.dumps(sources)}\n"
                  "Transcript:\n" + ('\n'.join(words) or '(no speech)') +
