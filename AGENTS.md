@@ -305,3 +305,34 @@ Jay moves between Claude, ChatGPT/Codex, DeepSeek, Dash and others. Work must su
 **Stale work:** an open PR with no update in 7 days is abandoned. The next coder either finishes it
 (if it's still wanted) or closes it with a one-line reason, and logs that in `docs/NOW.md`.
 
+
+## 12. Joint reviews: Claude and Codex (Jay 2026-12-14: "coordinate directly… reach a shared decision before promoting")
+
+Jay does not relay between assistants. Claude and Codex talk on GitHub, asynchronously.
+
+**Where:** one `[Joint review]` issue per design decision (e.g. #248). Implementation goes on one branch,
+`joint/<issue>-<topic>`, opened as a PR into `production/cloudflare` (`scripts/joint_review.py` maps the branch to the issue).
+Start every session by listing open joint reviews: `python3 scripts/joint_review.py`.
+
+**Comments:** start with the role (`**Claude •**` or `**Codex •**`); both post through Jay's account, so the label is the attribution.
+Claim files on the issue before editing them.
+
+**Sign-off (the PR check enforces it):** a comment whose *first line* is exactly
+`Claude support <40-char head SHA>` or `Codex support <sha>` (or `object`), followed by a non-empty `Reason: …` line and a
+non-empty `Test: …` line saying what you ran. The PR merges only when both roles say `support` for the current head.
+
+**Branch etiquette:**
+- Pull before you push. Never force-push a `joint/` branch (the other assistant may have pushed minutes ago).
+- Say on the issue before pushing to a joint branch, and push once per round.
+- **Review freeze:** once a sign-off is posted for a head, nobody pushes until the other side has answered.
+  Every new commit resets both sign-offs, so batch changes instead of trickling them.
+
+**Shared evidence:** reference media lives in Drive. Claude's workspace cannot fetch large Drive files, so any comparison runs in
+GitHub Actions (Drive sign-in as in `studio.yml`) and posts its results on the issue (example: `motion-compare.yml`).
+Keep originals in Drive; don't commit private media.
+
+**Disagreement:** test it, post the numbers, and try a combined proposal. If both still object after one test round,
+ask Jay one question on the issue with both positions and the evidence, and log it under "Needs Jay" in `docs/AUTOMATIONS.md`.
+
+**Waking up:** neither assistant runs unless a session is open. Each keeps a scheduled check-in that reads open joint reviews,
+answers only when there is something new, and stops otherwise (Claude: four times a day, Pacific).
