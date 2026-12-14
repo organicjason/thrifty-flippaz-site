@@ -1,0 +1,23 @@
+{
+  "id":"patina_v6",
+  "category":"the_find",
+  "treatment":"product_doc",
+  "source":"Patina V6, Patina-and-Major-Score-Cues.csv and docs/VIDEO_BENCHMARKS.md. Scene cuts measured, motion and cue onsets estimated.",
+  "use_when":"One item has visible character, inspectable details and a documented local sale with a human payoff.",
+  "avoid_when":"No sale yet or the story depends on invented dialogue.",
+  "fps":24,
+  "steps":[
+    {"id":"opener","frames":60,"technique":"rack_strip_opener","direction":"Start with the rack. Bring in alternating strips, then move date to the tab.","cues":{"middle":12,"bottom":24},"requires":["place_date"]},
+    {"id":"question","frames":60,"technique":"staggered_two_line_hook","direction":"Reveal the whole piece. Ask about the choice, with paid cost on the delayed line.","cues":{"gold":9},"requires":["paid"]},
+    {"id":"character","frames":60,"technique":"slow_push_in","direction":"Move toward the wear. Let a short aside explain why it caught the eye.","requires":["detail"]},
+    {"id":"material","frames":60,"technique":"inspection_progress_line","direction":"Start an inspection line at zero. Keep the material mark clear. Advance one quarter.","cues":{"inspection_start":0},"requires":["material_mark"]},
+    {"id":"maker","frames":60,"technique":"inspection_progress_line","direction":"Match caption position. Bring the maker into focus and continue to halfway.","requires":["maker_mark"]},
+    {"id":"construction","frames":60,"technique":"inspection_progress_line","direction":"Move the label below the construction detail. Continue the same line to three quarters.","requires":["construction"]},
+    {"id":"hardware","frames":60,"technique":"inspection_progress_line","direction":"Finish on a readable hardware mark, then complete the inspection line.","requires":["mark"]},
+    {"id":"location_gag","optional":"location","frames":60,"technique":"glam_label_vs_reality","direction":"Give the everyday work spot a grand title. Clear the cream flash, pull back and let the real location land.","cues":{"flash_start":0,"flash_clear":5,"location":14},"requires":["location"]},
+    {"id":"meetup","optional":"exchange","frames":60,"technique":"message_crop","direction":"Use only a reviewed, anonymized crop of the original recording. Never redraw messages. Drop this beat when absent. Archived cues describe the old exchange only.","cues":{"first":10,"second":31},"retime":true,"requires":["redacted_original"]},
+    {"id":"sale","frames":60,"technique":"sold_reveal_hold","direction":"Return to the full piece. Keep the paid cost subordinate to the verified sale.","cues":{"sale":1},"requires":["paid","sale"]},
+    {"id":"setup","frames":60,"technique":"slow_push_in","direction":"Revisit the opening subject from a fresh view. Start the thought and withhold the answer.","cues":{"setup":1},"requires":["setup"]},
+    {"id":"payoff","frames":60,"technique":"hold_on_punchline","direction":"Cut to the real local outcome on cream. Add the short sign-off only after the answer.","cues":{"answer":1,"signoff":21},"requires":["outcome"]}
+  ]
+}
