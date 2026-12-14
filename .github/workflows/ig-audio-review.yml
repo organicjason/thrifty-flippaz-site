@@ -1,0 +1,22 @@
+name: Instagram audio review
+on:
+  workflow_dispatch:
+  push:
+    branches: [production/cloudflare, codex/instagram-audio-review]
+    paths: [config/ig-audio-review.json, scripts/studio/ig_audio.py, .github/workflows/ig-audio-review.yml]
+permissions:
+  contents: read
+jobs:
+  shortlist:
+    if: github.repository == 'organicjason/thrifty-flippaz-site' && (github.ref == 'refs/heads/production/cloudflare' || github.ref == 'refs/heads/codex/instagram-audio-review')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 4
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest discover -s scripts/studio -p test_ig_audio.py
+      - name: Check account and rank Sound Collection metadata only
+        env:
+          IG_TOKEN: ${{ secrets.METATOKEN2 }}
+        run: python3 scripts/studio/ig_audio.py
