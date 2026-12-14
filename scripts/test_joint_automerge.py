@@ -25,6 +25,31 @@ class AutoMerge(unittest.TestCase):
         self.assertIn('cloudflare-pages.yml', names)
         self.assertNotIn('sync-from-main.yml', names)   # pushes to main, not production
 
+    def test_new_workflow_waits_for_main(self):
+        import io
+        from unittest import mock
+        from urllib.error import HTTPError
+        import joint_automerge as J
+        err = HTTPError('u', 404, 'Not Found', {}, io.BytesIO(b'{}'))
+        with mock.patch.object(J, 'api', side_effect=err):
+            self.assertFalse(J.dispatch('studio-compare.yml'))
+        with mock.patch.object(J, 'api', return_value={}):
+            self.assertTrue(J.dispatch('cloudflare-pages.yml'))
+
+    def test_head_workflows_are_planned(self):
+        import os, subprocess
+        import joint_automerge as J
+        root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+        sha = subprocess.run(['git', 'rev-parse', 'HEAD'], cwd=root, capture_output=True, text=True).stdout.strip()
+        cwd = os.getcwd()
+        os.chdir(root)
+        try:
+            names = {n for n, _, _ in J.workflows_at(sha, [('only-on-base.yml', None, True)])}
+        finally:
+            os.chdir(cwd)
+        self.assertIn('cloudflare-pages.yml', names)
+        self.assertIn('only-on-base.yml', names)
+
 
 if __name__ == '__main__':
     unittest.main()

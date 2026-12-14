@@ -1,4 +1,4 @@
-# Studio A/B replay (#248): editing this file makes .github/workflows/studio-compare.yml re-render one saved
+# Studio A/B replay (#248, first run 2026-12-14 after #268 merged): editing this file makes .github/workflows/studio-compare.yml re-render one saved
 # 04_READY_TO_POST plan twice on identical sources, motion A and motion B, into 04_READY_TO_POST/compare/.
 # No director or reviewer calls (no paid API), nothing posts. "plan: newest" = the newest studio-*.plan.json.
 plan: newest
