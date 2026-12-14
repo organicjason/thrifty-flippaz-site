@@ -89,6 +89,21 @@ class Video(unittest.TestCase):
         if os.getenv('TF_TEST_OUTPUT'):
             shutil.copyfile(output,os.environ['TF_TEST_OUTPUT'])
 
+    def test_time_budget_defers_without_cutting(self):
+        # #272: past the budget nothing new is ingested or produced; receipts let the next run continue.
+        import contextlib, io
+        src = self.drive/ingest.RAW/'JASON_budget_SENTINEL.MOV'
+        render_video.ff('-f','lavfi','-i','testsrc2=s=288x512:r=30:d=3','-c:v','libx264','-threads','2',str(src))
+        err = io.StringIO()
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stderr(err):
+            result = ingest.sweep(ingest.Drive(Path(tmp),self.drive),'process',self.ai,time.time()+200,budget=0)
+        self.assertEqual(result,{'deferred: time budget':1})
+        self.assertTrue(src.exists())
+        self.assertFalse(list(self.drive.rglob('_index.json')))
+        self.assertFalse(list((self.drive/ingest.READY).glob('*.mp4')))
+        self.assertIn('[intake] stopped at time budget',err.getvalue())
+        self.assertNotIn('SENTINEL',err.getvalue())
+
     def test_auth_variants(self):
         for cred in [dict(refresh_token='fixture',provider='rclone'),
                      dict(refresh_token='fixture',client_id='id',client_secret='value')]:

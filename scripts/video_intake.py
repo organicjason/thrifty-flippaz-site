@@ -10,6 +10,7 @@ import re
 import subprocess
 import sys
 import tempfile
+import time
 
 from compile_scene_graph import BROLL, LIMIT, classify, compile_graph, select_profile, profile_for
 from render_video import deliver
@@ -313,9 +314,17 @@ def groups(rows):
     yield from current.values()
 
 
-def sweep(d, mode, ai, now):
+def sweep(d, mode, ai, now, budget=None):
+    """budget: seconds after which no new ingest starts (#272). Deferred sources resume next run."""
+    started = time.time()
+    deadline = started + budget if budget is not None else None
     d.inventory()
     events = Counter()
+    def beat(stage):
+        # Public log: stage, elapsed time and counts only. Never names, IDs or provider text.
+        counts = {('held' if k.startswith('held:') else k): v for k, v in events.items()}
+        print(f'[intake] {stage} t={int(time.time()-started)}s {json.dumps(counts, sort_keys=True)}',
+              file=sys.stderr, flush=True)
     def attempt(fn):
         try:
             events[fn()] += 1
@@ -372,9 +381,18 @@ def sweep(d, mode, ai, now):
                     h = item['Hashes']['md5']
                     d.put_json('indexed/'+h+'.json',{'sha256':d.read_json('pending/'+h+'.json')['sha256']})
                 return outcome
+            if deadline is not None and time.time() > deadline:
+                events['deferred: time budget'] += 1
+                continue
             attempt(process)
+            beat('ingest')
     if not active:
         return dict(events)
+    if events['deferred: time budget']:
+        # Never cut a shoot from part of its clips; the next run continues from the receipts.
+        beat('stopped at time budget')
+        return dict(events)
+    beat('collect')
     rows, observations = [], {}
     for path in sorted(d.known):
         if not re.fullmatch(VAULT+r'/[A-Za-z_]+/[a-f0-9]{64}/_index.json',path):
@@ -414,6 +432,7 @@ def sweep(d, mode, ai, now):
             row['target']=anchors.get(row['sha256'])
         if not events['memory'] or any(k.startswith('held:') for k in events):
             return dict(events)
+    beat('produce')
     for batch in groups(rows):
         def produce():
             route = BIBLE['series'][batch[0]['routing']['series']]
@@ -452,7 +471,8 @@ if __name__=='__main__':
     with tempfile.TemporaryDirectory() as folder:
         drive = Drive(Path(folder))
         ai = ScriptProviders(drive)
-        report = sweep(drive,mode,ai,time.time())
+        budget = float(os.getenv('INTAKE_BUDGET_MIN') or 15)*60
+        report = sweep(drive,mode,ai,time.time(),budget=budget)
         print(json.dumps(report))
         if os.getenv('GITHUB_STEP_SUMMARY'):
             with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as summary:
