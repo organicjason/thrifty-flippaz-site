@@ -1,0 +1,36 @@
+name: Joint auto-merge
+# Jay 2026-12-14: "I don't need step by step approvals, I need work done fast."
+# Merges a joint/ PR once both roles support its current head and Site check passes; re-runs a
+# Site check that failed only because it ran before the second vote. See scripts/joint_automerge.py.
+on:
+  issue_comment:
+    types: [created, edited]
+  workflow_run:
+    workflows: ["Site check"]
+    types: [completed]
+  schedule:
+    - cron: '*/15 * * * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+  issues: write
+  actions: write
+concurrency:
+  group: joint-automerge
+  cancel-in-progress: false
+jobs:
+  merge:
+    if: >-
+      github.event_name != 'issue_comment' ||
+      (!github.event.issue.pull_request && startsWith(github.event.issue.title, '[Joint review]') &&
+       (startsWith(github.event.comment.body, 'Claude ') || startsWith(github.event.comment.body, 'Codex ')))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: production/cloudflare   # trusted code only; nothing from the PR branch runs here
+      - run: python3 scripts/joint_automerge.py
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
