@@ -54,8 +54,9 @@ jobs:
             ls -la media
             python3 scripts/studio/render.py "$plan" media "out/$name.mp4"
             ffprobe -v error -show_entries format=duration:stream=width,height,r_frame_rate -of compact "out/$name.mp4"
-            ffmpeg -v error -y -i "out/$name.mp4" -vf "fps=1/2,scale=216:-1,tile=6x2" -frames:v 1 "out/$name-sheet.jpg"
+            ffmpeg -v error -y -i "out/$name.mp4" -vf "fps=1,scale=180:-1,tile=11x2" -frames:v 1 "out/$name-sheet.jpg"
             rclone --config "$RUNNER_TEMP/rclone.conf" copyto "out/$name.mp4" "tf:04_READY_TO_POST/$name.mp4"
+            rclone --config "$RUNNER_TEMP/rclone.conf" copyto "out/$name-sheet.jpg" "tf:04_READY_TO_POST/_review/$name-sheet.jpg"
             echo "Delivered $name.mp4 to 04_READY_TO_POST"
           done
       - uses: actions/upload-artifact@v4
