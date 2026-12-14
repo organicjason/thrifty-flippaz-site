@@ -41,6 +41,8 @@ Be honest about what you couldn't test. "Untested" is a description buyers under
 * A view through the lens with light behind it.
 * Every accessory laid out together.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-vintage-cameras-near-me/r20261214-70A.webp" alt="Small camera lens with white lettering and a threaded mount" width="1080" height="779" loading="lazy" /><figcaption>Photograph the writing on the barrel and the mount together. Add a straight-on view of the glass with the cap off.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:D-Mount_Camera_Lens_(Cromemco).jpg" rel="noopener" target="_blank">Cromemco</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 Don't open the back on a roll of film you might want developed, and don't try to free a stuck shutter or clean inside the lens yourself.
 
 ## Can someone near Santa Cruz sell it for me?

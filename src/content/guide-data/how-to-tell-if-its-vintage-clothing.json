@@ -38,6 +38,22 @@
           "see": "A copyright year or season code (for example SP78) on a tag",
           "means": "The year it dates from. Check it is at least 20 years ago."
         }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/how-to-tell-if-its-vintage-clothing/r20261214-44A.webp",
+          "alt": "Shetland wool label with wash symbols and a small size tab",
+          "caption": "Read the fiber content, care instructions and size separately. This label puts the symbols in a column and the size on a second tab.",
+          "width": 1080,
+          "height": 810,
+          "credit": {
+            "name": "Elkagye",
+            "url": "https://commons.wikimedia.org/wiki/File:Label_with_care_symbols.JPG",
+            "license": "Public domain",
+            "licenseUrl": "https://commons.wikimedia.org/wiki/File:Label_with_care_symbols.JPG",
+            "via": "Wikimedia Commons"
+          }
+        }
       ]
     },
     {

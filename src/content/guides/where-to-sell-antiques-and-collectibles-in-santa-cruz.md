@@ -33,6 +33,8 @@ The split
 * **To a shop or lot:** mid-value decorative pieces a local dealer can turn, and commons bundled into one lot listing.
 * **To donation:** damaged, incomplete, or common items under the threshold. Get the receipt.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-antiques-and-collectibles-in-santa-cruz/r20261214-65A.webp" alt="Circular backstamp showing a bird with HAND-PAINTED and ENGLAND" width="1080" height="810" loading="lazy" /><figcaption>Look under the piece for a complete backstamp. Keep the lettering around the rim of the stamp in frame as well as the bird in the middle.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:-2021-12-30_Backstamp,_Vintage_Toni_Raymond_Studio_Pottery_hand_painted_face_pickle_Jar,_Trimingham,_Norfolk.JPG" rel="noopener" target="_blank">Kolforn (Kolforn) I&#x27;d appreciate if you could mail me (Kolforn@gmail.com) if you</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 This is the same three-pile split as in [our guide to selling an inherited collection](/guides/how-to-sell-an-inherited-collection-in-santa-cruz-county), and it's why this service works *alongside* estate-sale companies rather than against them: they get the house, the collectibles get pulled first, and both sides — including you — end up with more.
 
 The local angle

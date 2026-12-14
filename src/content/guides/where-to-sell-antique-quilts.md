@@ -31,6 +31,10 @@ No single clue dates a quilt. Quilt historian Kimberly Wulfert's rule: a quilt's
 
 Look at the quilting stitches, the ones that go through all three layers (top, batting, back). Then turn it over: the back shows the same line.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-antique-quilts/r20261214-61A.webp" alt="Quilters stitching a striped quilt stretched across a frame" width="1080" height="810" loading="lazy" /><figcaption>Look where the fabric is held taut on the frame. On your quilt, turn the same area over and follow the line of stitches across the back.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Gee%27s_Bend_quilting_bee.jpg" rel="noopener" target="_blank">Andre Natta</a>, <a href="https://creativecommons.org/licenses/by/2.0/" rel="license noopener" target="_blank">CC BY 2.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-antique-quilts/r20261214-62A.webp" alt="Chart of decorative feather, cross and branching stitches" width="812" height="1080" loading="lazy" /><figcaption>These branching stitches decorate seams. To check the quilting itself, look for the stitches that pass through the layers and appear on the back.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:William_Kieckhofel,_Crazy_Quilt_(Stitches),_c._1937,_NGA_12216.jpg" rel="noopener" target="_blank">William Kieckhofel</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener" target="_blank">CC0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 | | Hand-quilted | Machine-quilted | Tied |
 | --- | --- | --- | --- |
 | **Stitches** | Small running stitches, slightly uneven in length and spacing | Continuous, very regular, even line | Knots of yarn or thread at intervals, no quilting lines |

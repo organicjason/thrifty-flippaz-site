@@ -33,6 +33,8 @@ What doesn't sell well: large shelves of small common figurines, chipped pieces,
 4. Check for glue lines at the neck, wrists and anything that sticks out.
 5. Note everything you find, honestly. Buyers ask.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-figurines-near-me/r20261214-67A.webp" alt="Porcelain figure holding a tray beside a raised basket" width="539" height="1080" loading="lazy" /><figcaption>Check the fingers, edges of the tray and other projecting details first. Photograph the same areas from behind to catch small repairs.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:17xx_Figurine_Meissen_anagoria.JPG" rel="noopener" target="_blank">Meissen porcelain plant</a>, Public domain, via Wikimedia Commons</span></figcaption></figure>
+
 ## Where can I sell figurines near Santa Cruz?
 
 * **Antique and collectible shops** for good pieces, at a price that leaves them room to resell.

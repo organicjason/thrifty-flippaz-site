@@ -30,7 +30,23 @@
       "callout": {
         "kind": "flag",
         "text": "A too-cheap Leica is a research project, not a bargain. Compare the engravings, viewfinder window and top-plate edges with a known real one before you call it a Leica."
-      }
+      },
+      "figures": [
+        {
+          "src": "/assets/guide-photos/how-to-identify-vintage-cameras/r20261214-26A.webp",
+          "alt": "Rolleicord camera with the name above two stacked lenses",
+          "caption": "Read the nameplate above the upper lens. This one says Rolleicord. Take a separate shot of the lettering on each lens.",
+          "width": 1044,
+          "height": 946,
+          "credit": {
+            "name": "Jojo659 at German Wikipedia",
+            "url": "https://commons.wikimedia.org/wiki/File:Rolleicord-01.jpg",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "via": "Wikimedia Commons"
+          }
+        }
+      ]
     },
     {
       "title": "Read the ring around the front of the lens",
@@ -173,6 +189,22 @@
         {
           "see": "Crumbling or sticky foam light seals around the back",
           "means": "Cheap and easy to replace. A small point to mention, not a reason to discount heavily."
+        }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/how-to-identify-vintage-cameras/r20261214-27A.webp",
+          "alt": "Open waist-level finder showing the square focusing screen",
+          "caption": "Open the viewing hood gently and check the screen. A photo from above shows what the front view leaves out.",
+          "width": 843,
+          "height": 1080,
+          "credit": {
+            "name": "Fluffigkatt",
+            "url": "https://commons.wikimedia.org/wiki/File:Rolleicord,_Focusing_Screen.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "via": "Wikimedia Commons"
+          }
         }
       ]
     }

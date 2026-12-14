@@ -10,6 +10,8 @@ order: 115
 
 Handle coins by the edges, over a soft towel, and leave them in their holders, albums and folders. Then sort into groups:
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/best-way-to-sell-an-inherited-coin-collection/r20261214-14A.webp" alt="Coins in individual holders in a clear album page" width="810" height="1080" loading="lazy" /><figcaption>Leave the coins in their holders. Photograph a whole page first, then the dates and notes on the individual holders.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:A_coin_album_page_with_silver_coins.jpg" rel="noopener" target="_blank">Billjones94</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 1. **Already graded coins** in sealed plastic holders with a grade and certification number. These are already identified.
 2. **Mint and proof sets** in original government packaging. Keep them in it.
 3. **Silver US coins.** US dimes, quarters and half dollars dated 1964 and earlier are 90% silver. Older silver dollars are silver too.
@@ -32,6 +34,10 @@ Cleaning, polishing or dipping coins leaves scratches and an unnatural shine tha
 * **Condition (grade).** Wear on the high points of the design matters a lot. A coin with sharp detail can be worth many times a worn one.
 * **Errors and varieties.** Doubled dies, off-centre strikes and other mistakes have their own collectors.
 * **Metal content.** For common silver and gold, metal value sets a floor.
+
+<figure class="tf-idfig"><img src="/assets/guide-photos/best-way-to-sell-an-inherited-coin-collection/r20261214-15A.webp" alt="1904 half dollar showing the date below Liberty" width="703" height="701" loading="lazy" /><figcaption>Start with the date below Liberty. Keep the rim and the small details in the hair in focus so a buyer can compare wear.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:1904_Barber_Half_PCGS_CAC_AU50_Obverse.png" rel="noopener" target="_blank">Brandon Grossardt for the coin image; Charles Barber for the coin design.</a>, Public domain, via Wikimedia Commons</span></figcaption></figure>
+
+<figure class="tf-idfig"><img src="/assets/guide-photos/best-way-to-sell-an-inherited-coin-collection/r20261214-16A.webp" alt="Eagle and shield on the reverse of a Barber half dollar" width="701" height="700" loading="lazy" /><figcaption>Turn the coin over for a second photo. Include the area under the eagle and the lettering along the lower rim.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:1904_Barber_Half_PCGS_CAC_AU50_Reverse.png" rel="noopener" target="_blank">Brandon Grossardt for the coin image; Charles Barber for the coin design.</a>, Public domain, via Wikimedia Commons</span></figcaption></figure>
 
 <figure class="tf-idfig"><img src="/assets/guide-photos/best-way-to-sell-an-inherited-coin-collection/r1-5A.webp" alt="1955 Lincoln cent with doubled date and lettering" width="1190" height="1200" loading="lazy" /><figcaption>A 1955 doubled die Lincoln cent: the date and lettering appear twice, slightly offset.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:1955_doubled_die_Lincoln_cent.jpg" rel="noopener" target="_blank">Lost Dutchman Rare Coins for image, Victor David Brenner for coin</a>, Public domain, via Wikimedia Commons</span></figcaption></figure>
 

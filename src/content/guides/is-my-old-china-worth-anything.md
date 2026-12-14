@@ -10,6 +10,8 @@ order: 53
 
 Turn a plate over. The **backstamp** usually names the maker, often the pattern, and sometimes the country of origin. Photograph it.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/is-my-old-china-worth-anything/r20261214-49A.webp" alt="Reference chart of porcelain marks with different outlines and lettering" width="665" height="882" loading="lazy" /><figcaption>Compare the outline as well as the words. A small crown, shield or change in lettering can narrow the search for a matching backstamp.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Mezhyhirya_porcelain_marks_01.png" rel="noopener" target="_blank">Unknown authorUnknown author</a>, Public domain, via Wikimedia Commons</span></figcaption></figure>
+
 ## What decides the value
 
 * **Maker and pattern:** some makers and patterns have steady buyers; many don't.

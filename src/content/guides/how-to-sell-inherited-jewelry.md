@@ -11,6 +11,8 @@ shop: ["necklace"]
 
 Use a magnifying glass or your phone camera zoomed in, and check clasps, inside ring bands and the backs of pendants and brooches. Make four piles:
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/how-to-sell-inherited-jewelry/r20261214-38A.webp" alt="Several tiny rectangular punches along a curved metal surface" width="834" height="468" loading="lazy" /><figcaption>Keep the marks together in one photo before zooming in on each. A maker’s punch and the nearby number answer different questions.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Hallmarks_for_Sophies_Silver_in_Visby,_Sweden.jpg" rel="noopener" target="_blank">W.carter</a>, <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener" target="_blank">CC BY 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 1. **Precious metal.** Stamped 10K, 14K, 18K, 22K (or 417, 585, 750) for gold; 925 or "Sterling" for silver; PLAT or PT for platinum. See [How to identify gold jewelry marks and karat stamps](/guides/how-to-identify-gold-jewelry-marks-and-karat-stamps/).
 2. **Signed and designer pieces.** A maker's name or logo stamped on the piece. Fine jewellery houses and well-known costume makers like Trifari, Napier, Monet and Miriam Haskell all have collectors.
 3. **Antique and period pieces.** Handmade work, old-style clasps, mourning jewellery, cameos, hair work, older settings. See [How to tell if vintage jewelry is valuable](/guides/how-to-tell-if-vintage-jewelry-is-valuable/).

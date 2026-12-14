@@ -16,6 +16,8 @@ Full answer, step by step
 
 Age and maker hide in the hardware. Before any price gets discussed, these are the checks:
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/how-to-sell-vintage-jackets-in-santa-cruz/r20261214-39A.webp" alt="Black leather jacket with an angled zipper, snap lapels and sleeve patches" width="1080" height="1071" loading="lazy" /><figcaption>Lay the jacket flat with the zipper visible. Include the lapel snaps, pocket layout and patches so the details can be compared with another example.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Lewis_Leathers_Bronx_Aviakit_Jacket.jpg" rel="noopener" target="_blank">Timken Bearing</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license noopener" target="_blank">CC BY-SA 3.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 * **Labels:** brand label, size tag style, union labels (a union bug dates many US-made jackets), and care labels — their presence, wording, and design all bracket the era.
 * **Zippers:** Talon, Conmar, YKK, Scovill — zipper brand and pull style are dating evidence collectors check first. A replaced zipper lowers value; an original working one raises it.
 * **Construction:** single-stitch vs double-stitch seams, selvedge on denim, lining material, and hardware weight separate true vintage from modern retro reissues.

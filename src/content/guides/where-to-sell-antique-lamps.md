@@ -26,6 +26,8 @@ seoDescription: "Antique dealers, lighting restorers, mid-century dealers, estat
 * **Pairs.** Matching pairs often sell better than two singles.
 * **Finish.** Original patina on bronze and brass is usually preferred over a polished-bright or repainted finish.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-antique-lamps/r20261214-58A.webp" alt="Domed floral glass shade and rounded green lamp base" width="957" height="1080" loading="lazy" /><figcaption>Photograph the shade and base together so their proportions are clear. Follow with separate views of the rim, fittings and any marks.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Pansy_border_table_lamp_-_Tiffany_Studios_(49359844287).jpg" rel="noopener" target="_blank">Tim Evanson from Cleveland Heights, Ohio, USA</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="license noopener" target="_blank">CC BY-SA 2.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 ## Is it a real antique or a reproduction?
 
 Many styles, Tiffany-style leaded shades in particular, have been reproduced for decades. "Tiffany-style" describes a look, not a maker. Signs worth checking:

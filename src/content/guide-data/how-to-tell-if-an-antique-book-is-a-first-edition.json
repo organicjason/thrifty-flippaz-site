@@ -134,6 +134,22 @@
           "see": "Marked as an advance reading copy (ARC)",
           "means": "A copy that came before publication. Collectors treat ARCs separately, not as first editions."
         }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/how-to-tell-if-an-antique-book-is-a-first-edition/r20261214-40A.webp",
+          "alt": "Title page of The Four Feathers with the publisher at the bottom",
+          "caption": "Compare the line breaks, publisher and date at the foot of the page. Matching the title alone cannot establish the edition.",
+          "width": 717,
+          "height": 1080,
+          "credit": {
+            "name": "Smith, Elder & Co.",
+            "url": "https://commons.wikimedia.org/wiki/File:Four_feathers_first_UK_edition_title_page.jpg",
+            "license": "Public domain",
+            "licenseUrl": "https://commons.wikimedia.org/wiki/File:Four_feathers_first_UK_edition_title_page.jpg",
+            "via": "Wikimedia Commons"
+          }
+        }
       ]
     }
   ],

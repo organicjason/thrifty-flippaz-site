@@ -13,6 +13,8 @@ shop: ["aloha"]
 
 The *Journal of Antiques and Collectibles* lists the construction details collectors check on older aloha shirts:
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-vintage-hawaiian-shirts/r20261214-72A.webp" alt="Red aloha shirt with pale flowers and a printed collar" width="831" height="1080" loading="lazy" /><figcaption>Follow the pattern across the front opening and pocket. Photograph the buttons and inside neck label separately.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Guiness_hilo_hattie_aloha_shirt.jpg" rel="noopener" target="_blank">Tammy Green from Chicago, USA</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="license noopener" target="_blank">CC BY-SA 2.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 * **Fabric:** silky rayon above all, and sometimes silk, including early shirts cut from Japanese kimono silk. Early shirts also used crepe fabrics.
 * **Buttons:** coconut buttons.
 * **Collar:** "the longer and wider the collar, the older the shirt." Older collars often have a loop for the top button and no topstitching.

@@ -10,6 +10,8 @@ order: 117
 
 Estate sales draw two kinds of buyer: dealers and collectors who arrive early looking for specific things, and local shoppers furnishing a home. The categories that usually move fastest:
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/what-sells-best-at-estate-sales/r20261214-56A.webp" alt="Hand saws, clamps and other tools laid out in groups" width="1080" height="810" loading="lazy" /><figcaption>Separate saws from clamps and lay the tools out with their handles visible. Add close-ups of any cast or stamped names.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Vintage-tools-02.jpg" rel="noopener" target="_blank">Ctsu</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 * **Tools.** Hand tools, power tools, workshop equipment, garden tools.
 * **Furniture with style or quality.** Mid-century modern pieces, solid wood, well-made smaller pieces that fit modern homes.
 * **Jewelry**, both fine and costume.

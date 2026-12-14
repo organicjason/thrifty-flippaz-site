@@ -30,6 +30,8 @@ Work down this list with the watch in good light. The higher a check sits, the m
 
 Open the back cover (on many watches it's hinged; on others the back or bezel unscrews) and look at the movement. American movements usually carry the maker's name, and often a grade or model name, the jewel count and the serial number. If the back doesn't open with gentle pressure, stop: a slipped knife leaves scratches that lower the value.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-antique-pocket-watches/r20261214-60A.webp" alt="Circular brass pocket watch movement with engraved lettering" width="1080" height="810" loading="lazy" /><figcaption>If the movement is already visible, capture the whole plate before zooming in on the engraving. Keep movement photos separate from case markings.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Movement_of_a_Pocket_Watch_by_E_D_Johnson.jpg" rel="noopener" target="_blank">Sharoncom</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license noopener" target="_blank">CC BY-SA 3.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 | Marking on the movement | What it tells you |
 | --- | --- |
 | Maker's name (Elgin, Waltham, Hamilton, Illinois, Hampden…) | Which factory records and serial lists apply |

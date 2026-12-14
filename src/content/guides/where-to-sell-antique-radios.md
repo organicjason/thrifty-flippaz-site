@@ -30,6 +30,8 @@ Turn the radio around and work down this list before you plug anything in (don't
 
 antiqueradio.org says model numbers "are often printed on a paper label attached to the back, inside, or bottom of the radio cabinet," and the number may also be printed on the cabinet itself. The label can carry a tube diagram too. A serial number, it says, is generally not useful for identification without the company's factory records.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-antique-radios/r20261214-63A.webp" alt="Exposed radio chassis with tubes and a row of push buttons" width="1080" height="720" loading="lazy" /><figcaption>If the back is already open, photograph the layout from a distance. Leave the chassis and tubes in place and keep your hands outside the cabinet.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Chassis_of_Vacuum_Tube_Radio.JPG" rel="noopener" target="_blank">TeWeBs</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 | You find | What it gives you |
 | --- | --- |
 | Paper label with maker and model | The full identity. Photograph it before anything else. |
