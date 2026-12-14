@@ -121,6 +121,18 @@
         ]
       }
     },
+    "mexican-serape-poncho": {
+      "facebook_marketplace": {
+        "status": "posted",
+        "url": "https://www.facebook.com/marketplace/item/1959780908733680/",
+        "listingId": "1959780908733680",
+        "postedAt": "2026-12-14",
+        "verifiedAt": "2026-12-14T13:52:43Z",
+        "evidence": [
+          "data/marketplace/marketplace-posted.json (Dash)"
+        ]
+      }
+    },
     "mother-the-runaway-jeans": {
       "facebook_marketplace": {
         "status": "posted",
