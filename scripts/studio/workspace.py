@@ -11,7 +11,8 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[2]
 REQUEST = ROOT / 'config/studio-request.txt'
 BENCH = ROOT / 'docs/VIDEO_BENCHMARKS.md'
-INPUTS = ('scripts/studio/render.py', 'scripts/hunt_reels/tf_style.py',
+INPUTS = ('scripts/studio/render.py', 'scripts/studio/motion.py',
+          'scripts/hunt_reels/tf_style.py',
           'reels/public/fonts/jakarta-800.woff2', 'reels/public/fonts/mono-700.woff2',
           'reels/public/logo.png', 'scripts/studio/motion.py')
 
