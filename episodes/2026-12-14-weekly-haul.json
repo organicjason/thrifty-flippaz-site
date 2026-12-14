@@ -11,13 +11,86 @@
  },
  "facts": "From Jay 2026-12-14: the trunk is a week of sourcing, all backlog to list; Sunday's two Goodwills: spent $60, could be about $300. From Jay's Dec 13 ID screenshots: Butterfly Brand Maasai shuka, $2.99 thrift tag; woven lidded bamboo basket. Nothing listed yet.",
  "shots": [
-  {"piece": "hook", "src": "trunk_wide.jpg", "dur": 2.5, "kicker": "This week / Santa Cruz", "lines": ["One week of sourcing.", "One trunk."]},
-  {"piece": "gag_card", "src": "trunk_jacket.jpg", "dur": 2.5, "caption": ["Inventory management."], "kicker": "On location", "lines": ["The back of my car."]},
-  {"piece": "tag", "src": "shuka.jpg", "dur": 2.5, "focal": [0.5, 0.45], "kicker": "Butterfly Brand / Thrift tag $2.99", "lines": ["Maasai shuka.", "Woven in Kenya."]},
-  {"piece": "tag", "src": "basket.jpg", "dur": 2.5, "focal": [0.3, 0.5], "kicker": "Goodwill / This week", "lines": ["Hand-woven basket.", "Star weave, lid on."]},
-  {"piece": "stat", "src": "trunk_pile.jpg", "dur": 3.75, "kicker": "Sunday / Two Goodwills",
-   "rows": [{"label": "Spent", "value": "$60", "frac": 0.2}, {"label": "Could be", "value": "~$300", "frac": 1.0, "gold": true}],
-   "foot": "Jay's estimate / not sold yet"},
-  {"piece": "sticker", "src": "trunk_pile.jpg", "dur": 3.75, "lines": ["Sourced: a week's worth.", "Listed: zero."], "tag": "Shipping & fulfillment: pending."}
+  {
+   "piece": "hook",
+   "src": "trunk_wide.jpg",
+   "dur": 2.5,
+   "kicker": "This week / Santa Cruz",
+   "lines": [
+    "One week of sourcing.",
+    "One trunk."
+   ]
+  },
+  {
+   "piece": "gag_card",
+   "src": "trunk_jacket.jpg",
+   "dur": 2.5,
+   "caption": [
+    "Inventory management."
+   ],
+   "kicker": "On location",
+   "lines": [
+    "The back of my car."
+   ]
+  },
+  {
+   "piece": "tag",
+   "src": "shuka.jpg",
+   "dur": 2.5,
+   "focal": [
+    0.5,
+    0.45
+   ],
+   "kicker": "Butterfly Brand / Thrift tag $2.99",
+   "lines": [
+    "Maasai shuka.",
+    "Woven in Kenya."
+   ]
+  },
+  {
+   "piece": "hook",
+   "src": "basket.jpg",
+   "dur": 2.5,
+   "focal": [
+    0.25,
+    0.3
+   ],
+   "kicker": "Goodwill / This week",
+   "lines": [
+    "Hand-woven basket.",
+    "Star weave, lid on."
+   ],
+   "pos": "bottom"
+  },
+  {
+   "piece": "stat",
+   "src": "trunk_pile.jpg",
+   "dur": 3.75,
+   "kicker": "Sunday / Two Goodwills",
+   "rows": [
+    {
+     "label": "Spent",
+     "value": "$60",
+     "frac": 0.2
+    },
+    {
+     "label": "Could be",
+     "value": "~$300",
+     "frac": 1.0,
+     "gold": true
+    }
+   ],
+   "foot": "Jay's estimate / not sold yet"
+  },
+  {
+   "piece": "sticker",
+   "src": "trunk_pile.jpg",
+   "dur": 3.75,
+   "lines": [
+    "Sourced: a week's worth.",
+    "Listed: zero."
+   ],
+   "tag": "Shipping & fulfillment: pending."
+  }
  ]
 }
