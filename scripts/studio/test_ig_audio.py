@@ -1,4 +1,6 @@
 import json
+import contextlib
+import io
 import os
 import unittest
 from unittest.mock import patch, MagicMock
@@ -8,6 +10,7 @@ import ig_audio as audio
 
 class Review(unittest.TestCase):
     def setUp(self):
+        self.enterContext(contextlib.redirect_stdout(io.StringIO()))
         self.brief = dict(reel='a'*64, content_type='the_hunt', duration_ms=35000,
                           cuts_ms=[1750,3500,5250,7000])
         self.row = dict(audio_id='12', title='Test Instrumental', display_artist='Fixture',
@@ -36,13 +39,21 @@ class Review(unittest.TestCase):
         self.assertEqual(result['audio_id'], '12')
         self.assertFalse(result['published'])
         self.assertNotIn('never-print', json.dumps(result))
-        self.assertEqual(self.calls, ['me/accounts'] + ['ig_audio']*3 + ['12'])
+        self.assertEqual(self.calls, ['me/accounts'] + ['ig_audio']*6 + ['12'])
 
     def test_wrong_account(self):
         self.ig['username'] = 'wrong'
         with self.assertRaises(audio.Hold):
             audio.choose(self.brief, self.get)
         self.assertEqual(self.calls, ['me/accounts'])
+
+    def test_taste(self):
+        for row in (dict(self.row, audio_id='302055452405923'),
+                    dict(self.row, title='Me Gusta (Instrumental)', display_artist='Giulio Cercato'),
+                    dict(self.row, title='Happy Pop (Instrumental)')):
+            self.assertFalse(audio.allowed(row))
+        self.assertGreater(audio.rank_track(dict(self.row, title='Dusty Soul'), 'soul', 2, False),
+                           audio.rank_track(self.row, 'soul', 1, False))
 
     def test_excluded(self):
         self.brief['exclude_ids'] = ['12']

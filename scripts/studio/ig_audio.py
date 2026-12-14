@@ -16,11 +16,32 @@ BRIEF = ROOT / 'config/ig-audio-review.json'
 PROFILES = json.loads((ROOT / 'config/story_bible.json').read_text())['content_defaults']
 ACCOUNT = 'thriftyflippaz'
 GRAPH = 'https://graph.facebook.com/v27.0/'
-SEARCH = {
-    'Story_Cut': ('soul', 'lofi', 'jazz'),
-    'Proof_Cut': ('funk', 'boom bap', 'hip hop'),
-    'the_hunt': ('funk', 'vintage soul', 'groove'),
-}
+STYLE = json.loads((ROOT / 'config/ig-audio-style.json').read_text())
+
+
+def normalized(text):
+    return re.sub(r'[^a-z0-9]+', ' ', text.casefold()).strip().replace('lo fi', 'lofi')
+
+
+def allowed(row):
+    title = normalized(row['title'])
+    artist = normalized(row['display_artist'])
+    return (str(row['audio_id']) not in STYLE['exclude_ids']
+            and not any(artist == normalized(a) and normalized(t) in title
+                        for a, t in STYLE['exclude_recordings'])
+            and not any(' '+word+' ' in ' '+title+' ' for word in STYLE['avoid']))
+
+
+def rank_track(row, term, rank, short):
+    # Metadata, not a claim about audio features or licensing.
+    title = normalized(row['title'])
+    tokens = set(title.split())
+    match = tokens.intersection({'lofi', 'soul', 'soulful', 'funk', 'funky', 'vintage',
+                                 'groove', 'dusty', 'vinyl', 'crate', 'boom', 'bap', 'jazz'})
+    return (6 * min(2, len(match)) + 4 * (term in title) + 2 * ('instrumental' in tokens)
+            + 4 * (term in ('lofi hip hop', 'boom bap', 'vintage funk'))
+            + 2 * (term in (('funk', 'boom bap') if short else ('lofi', 'soul')))
+            - min(rank, 18) / 3)
 
 
 class Hold(Exception):
@@ -111,8 +132,7 @@ def choose(brief, get=graph):
     profile = PROFILES[category]
     spans = [b-a for a, b in zip([0]+cuts, cuts+[ms])]
     short = statistics.median(spans) <= 2500
-    words = SEARCH.get(category, SEARCH[profile])
-    terms = list(dict.fromkeys([('funk' if short else words[0]), *words]))[:3]
+    terms = STYLE[profile]
     uid = account(get)
     print('Verified Instagram account @' + ACCOUNT, flush=True)
     choices = {}
@@ -125,29 +145,36 @@ def choose(brief, get=graph):
         print('Music search', term, 'returned', len(rows), flush=True)
         for rank, row in enumerate(rows):
             key = str(row.get('audio_id'))
-            if key in excluded or not usable(row, ms):
+            if key in excluded or not usable(row, ms) or not allowed(row):
                 continue
-            title = row['title'].lower()
-            score = (20 - 3*index - min(rank, 10) + 9*('instrumental' in title)
-                     + 4*(term in title) + 5*bool(preview(row))
-                     + 5*(row.get('is_ads_eligible') is True))
+            score = rank_track(row, term, rank, short) - index / 4
             if key not in choices or score > choices[key][0]:
                 choices[key] = (score, term, row)
-    for key in sorted(choices, key=lambda k: (-choices[k][0], k))[:3]:
+    results, artists, lanes = [], set(), set()
+    for key in sorted(choices, key=lambda k: (-choices[k][0], k)):
         _, term, row = choices[key]
+        lane = {'lofi hip hop':'lofi', 'boom bap':'lofi', 'vintage funk':'funk'}.get(term, term)
+        if lane in lanes or normalized(row['display_artist']) in artists:
+            continue
+        if len(results) == 3:
+            break
+        lanes.add(lane)
         check = get(key, user_id=uid)
         if (not usable(check, ms) or str(check['audio_id']) != key
                 or any(check[k] != row[k] for k in ('title', 'display_artist'))):
             continue
         url = preview(check) or preview(row)
-        return dict(status='review_only', reel=brief['reel'], duration_ms=ms,
+        artists.add(normalized(row['display_artist']))
+        results.append(dict(status='review_only', reel=brief['reel'], duration_ms=ms,
                     profile=profile, median_shot_ms=statistics.median(spans),
                     candidates=len(choices), search=term, audio_id=key,
                     title=check['title'][:150], artist=check['display_artist'][:150],
-                    track_ms=int(check['duration_in_ms']), instagram_preview=url,
+                    track_ms=int(check['duration_in_ms']), instagram_preview=url or f'https://www.instagram.com/reels/audio/{key}/',
                     temporary_preview_available=bool(check.get('download_url') or row.get('download_url')),
-                    published=False)
-    raise Hold('No eligible music verified for this edit')
+                    published=False))
+    if not results:
+        raise Hold('No eligible music verified for this edit')
+    return dict(**results[0], alternatives=results[1:])
 
 
 def main():
