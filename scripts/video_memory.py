@@ -3,6 +3,7 @@ import base64
 from collections import defaultdict
 from datetime import datetime
 import json
+import math
 from pathlib import Path
 import subprocess
 from zoneinfo import ZoneInfo
@@ -209,7 +210,7 @@ def memory(labels, events, matches, sales, plans=()):
                 units=units, sales=verified, candidates=suggestions)
 
 
-def record_memory(d, work, reviewed, observations):
+def record_memory(d, work, reviewed, observations, anchors=None):
     """Incrementally cache local features. Keep originals and review records immutable."""
     labels = dict(observations)
     for digest, label in reviewed.items():
@@ -312,6 +313,14 @@ def record_memory(d, work, reviewed, observations):
         d.put_json(cache,hits)
     sales = json.loads((ROOT/'src/data/recent-sales.json').read_text())['sales']
     result = memory(labels, events, hits, sales, plans)
+    from video_moments import connect, choose
+    links,graph=connect(d,labels,original,features,events)
+    result['moment_index']=graph
+    result['match_ranges']=links
+    result['cut_targets']={k:target for k,hits in links.items()
+        if (target:=choose(labels[k],hits,math.floor(labels[k]['duration']*30)))}
+    if anchors is not None and not failures:
+        anchors.update(result['cut_targets'])
     result['incomplete_visual_sources'] = failures
     key = 'day-memory/'+fingerprint(result)+'.json'
     if work+'/'+key not in d.known:

@@ -481,5 +481,139 @@ class Video(unittest.TestCase):
         self.assertTrue(problems(1.25,'tag'))
 
 
+    def test_reference_drives_cut(self):
+        import cv2
+        import numpy as np
+        from video_moments import scan,choose,describe
+        from video_rules import ScriptProviders
+        rng=np.random.default_rng(6)
+        mark=rng.integers(0,255,(216,168,3),dtype=np.uint8)
+        path=self.root/'late.avi'
+        v=cv2.VideoWriter(str(path),cv2.VideoWriter_fourcc(*'MJPG'),10,(240,360))
+        # The reveal starts late, between the old integer samples.
+        for i in range(90):
+            rgb=np.full((360,240,3),80,dtype=np.uint8)
+            if 74<=i<80:
+                rgb[60:276,36:204]=mark
+            v.write(rgb[:,:,::-1])
+        v.release()
+        hit=scan(path,{'photo':describe(mark),'other':describe(255-mark)},9)
+        self.assertFalse(hit['other'])
+        self.assertEqual(len(hit['photo']),1)
+        match=dict(hit['photo'][0],reference='photo')
+        self.assertTrue(match['stable'])
+        row=dict(private=False,subject='rack',windows=[dict(use='search',start=0,end=9,evergreen=False)],
+                 speech_cues=[dict(start_ms=6300,end_ms=8650)])
+        clip=choose(row,[match],270)
+        self.assertLessEqual(clip['start'],189)
+        self.assertGreaterEqual(clip['end'],260)
+        other=dict(row,private=True)
+        self.assertIsNone(choose(other,[match],270))
+        self.assertIsNone(choose(dict(row,windows=[dict(row['windows'][0],evergreen=True)]),[match],270))
+        self.assertIsNone(choose(row,[dict(match,stable=False)],270))
+        media=[dict(id=i,frames=270,routing=dict(roles=['hunt_opening','hunt_moment'],clean=True,clear=[]),
+                    ranges=[(0,270)],speech=[],target=clip if i==2 else None) for i in range(4)]
+        scores=[dict(bright=100,spread=40,score=3 if i<3 else 1,good=True) for i in range(9)]
+        with patch('video_rules.seconds_scores',return_value=scores):
+            tl,plan=ScriptProviders().hunt_plan(media,[None]*4,450,135)
+        self.assertEqual(plan['cuts'][2]['start_frame'],clip['start'])
+        self.assertEqual(tl[2]['frames'],clip['end']-clip['start'])
+
+    def test_rollout_separate_and_frame_zero(self):
+        from video_moments import choose,runs
+        from video_rules import ScriptProviders
+        base=dict(private=False,subject='fresh_rack',windows=[
+            dict(use='rollout',start=0,end=3,evergreen=False),dict(use='search',start=3,end=9,evergreen=False)])
+        hit=dict(next(runs([(0,18),(200,16),(400,25)],9000)),reference='a')
+        self.assertIsNone(choose(base,[hit],270))
+        first=dict(base,windows=[dict(use='search',start=0,end=9,evergreen=False)])
+        self.assertEqual(choose(first,[hit],270)['start'],0)
+        clip=choose(base,[dict(hit,start_ms=6500,end_ms=7300,peak_ms=7000)],270)
+        media=[dict(id=i,frames=270,routing=dict(roles=['hunt_opening','hunt_moment'],clean=True,clear=[]),
+                    ranges=[(0,270)],speech=[]) for i in range(3)]
+        media[1].update(target=clip,rollout=(0,90),ranges=[(0,90),(90,270)])
+        with patch('video_rules.seconds_scores',return_value=[dict(bright=100,spread=40,score=1,good=True)]*9):
+            tl,plan=ScriptProviders().hunt_plan(media,[None]*3,450,135)
+        self.assertEqual([i['source'] for i in plan['cuts']],[0,1,1,2])
+        self.assertEqual((plan['cuts'][1]['start_frame'],tl[1]['frames']),(0,60))
+        self.assertEqual(plan['cuts'][2]['start_frame'],clip['start'])
+
+    def test_moment_matrix(self):
+        from video_moments import matrix
+        rows={'a':dict(ids=['one','copy'],private=True,subject='screen',use='research',duration=8,
+                  moments=[dict(start_ms=0,end_ms=500,use='research',units=['pair-a']),
+                           dict(start_ms=1000,end_ms=1700,use='research',units=['pair-b'])]),
+              'b':dict(ids=['two'],private=False,subject='haul',use='processing',place='car',
+                  moments=[dict(use='together',units=['pair-a','pair-b'],stories=['week','day'])])}
+        graph=matrix(rows,[],{})
+        a,b=(set(graph['by']['unit'][u]) for u in ('pair-a','pair-b'))
+        self.assertEqual(len(a),2)
+        self.assertEqual(a&b,set(graph['by']['place']['car']))
+        self.assertEqual(len(graph['moments']),3)
+        self.assertTrue(all(graph['moments'][i]['scope']=='context_only' for i in a^b))
+        rows['a']['moments'][0]['end_ms']=9000
+        with self.assertRaises(Hold):
+            matrix(rows,[],{})
+
+    def test_private_cues_and_ambiguous_links(self):
+        from video_moments import matrix,choose
+        from types import SimpleNamespace
+        x=dict(parts=['audio-00.m4a'],sha256='e'*64,seconds=2,media='folder/source.MOV',
+               label=dict(subject='rack'),owner_audio=False)
+        saved={}
+        d=SimpleNamespace(temp=self.root,root='tf:',fetch=lambda k,p:p,put_json=saved.__setitem__,read_json=saved.get)
+        ai=SimpleNamespace(transcribe=lambda p,n:[dict(start=.1,end=1.7,text='Discard this')])
+        self.assertEqual(ingest.speech_cues(d,x,ai),[dict(start_ms=100,end_ms=1700)])
+        self.assertNotIn('Discard',str(saved))
+        self.assertFalse(x['owner_audio'])
+        ai.transcribe=None
+        self.assertTrue(ingest.speech_cues(d,x,ai))
+        screen=dict(subject='screen',private=True,duration=2,moments=[
+            dict(use='reference',start_ms=0,end_ms=800,units=['one']),
+            dict(use='reference',start_ms=900,end_ms=1800,units=['two'])])
+        row=dict(subject='rack',private=False,kind='video',duration=3,
+                 windows=[dict(use='search',start=0,end=2,evergreen=False)])
+        hit=dict(start_ms=0,end_ms=500,peak_ms=100,stable=True,inliers=20,
+                 reference='screen',reference_ms=1000,steer=False)
+        m=matrix(dict(rack=row,screen=screen),[],dict(rack=[hit]))
+        self.assertEqual(list(m['by']['candidate']),['two'])
+        self.assertEqual(m['retention']['rack']['unclassified_ms'],[[2000,3000]])
+        self.assertIsNone(choose(row,[hit],90))
+
+    def test_late_reference_receipt_reuse(self):
+        from video_moments import connect
+        from types import SimpleNamespace
+        original=self.root/'original.mov'
+        original.write_bytes(b'fixture')
+        key=file_hash(original)
+        labels={key:dict(kind='video',subject='rack',private=False,duration=5,captured=1000,ids=['file'])}
+        records={}
+        def fetch(src,p):
+            shutil.copyfile(original,p)
+            return p
+        def put(name,data):
+            records[name]=data
+            d.known[ingest.WORK+'/'+name]={}
+        d=SimpleNamespace(known={},temp=self.root,fetch=fetch,read_json=records.get,put_json=put)
+        sources={'file':'a.mov'}
+        features={}
+        def run():
+            return connect(d,labels,sources,features,[])[0]
+        self.assertEqual(run(),{})
+        def detect(path,refs,duration):
+            return {k:[dict(start_ms=0,end_ms=600,stable=True,inliers=20,peak_ms=200)] for k in refs}
+        with patch('video_moments.scan',side_effect=detect) as scan:
+            for i in ('a','b'):
+                labels[i]=dict(kind='photo',private=False,use='review',captured=None)
+                features[i]=[(0,dict(points=[1]))]
+                self.assertFalse(run()[key][-1]['steer'])
+                self.assertEqual(list(scan.call_args.args[1]),[i+'@0'])
+            self.assertEqual(len(run()[key]),2)
+            self.assertEqual(scan.call_count,2)
+            labels['b'].update(use='inspection',captured=1010)
+            self.assertTrue(any(t['steer'] for t in run()[key]))
+            self.assertEqual(scan.call_count,2)
+
+
 if __name__=='__main__':
     unittest.main(verbosity=2)

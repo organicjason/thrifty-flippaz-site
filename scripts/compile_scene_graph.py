@@ -130,6 +130,10 @@ def compile_graph(indexes, sheets, ai):
         for row,clip in zip(media,indexes):
             label = clip.get('label',{})
             row['ranges'] = allowed_frames(label,clip['frames'],FPS,series)
+            if series=='The_Hunt':
+                row['target']=clip.get('target')
+                row['rollout']=next(((math.ceil(w['start']*FPS),math.floor(w['end']*FPS))
+                                      for w in label.get('windows',[]) if w['use']=='rollout'),None)
             if series=='What_Sold':
                 need(label.get('origin')=='reviewed' and label.get('sale_slug')==sale_key,
                      'unconfirmed sale footage')
@@ -210,6 +214,13 @@ a current status, tally, item detail or outcome. Do not infer events, prices or 
                            sha256=x['sha256'],focal_point_quadrant=focus,graphic_safe_zone=corner,
                            effect_preset=effect,overlay_text=text,callout_pin=pin,badge_frames=badge_frames,sfx_cue=None))
     if scripted:
+        if adaptive:
+            for row in media:
+                target=row.get('target')
+                if target:
+                    need(any(c['source']==row['id'] and c['start_frame']<=target['start'] and
+                             c['start_frame']+s['frames']>=target['end']
+                             for c,s in zip(plan['cuts'],timeline)),'find missing from cut')
         lengths = {}
         for scene in scenes:
             digest = scene['sha256']

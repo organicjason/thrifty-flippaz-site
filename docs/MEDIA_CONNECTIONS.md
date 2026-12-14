@@ -89,3 +89,34 @@ labels measures enforcement. Evaluate automatic predictions on unseen clips
 against separately reviewed subjects, uses, privacy and timing, including
 missed and incorrect matches. Keep the raw counts and list uncertain examples.
 Never count an abstention as a correct identification.
+
+## How the editor locates a find
+
+The phone job builds a private moment index during the existing intake pass.
+Look up a moment by item, date, place, story, activity, source or use. The same
+frame may belong to several stories. A group photo can show two items without
+becoming the individual product photo for either listing. A morning routine
+link is contextual. A buyer inquiry, account check or research screen does
+not establish a sale. Private screens stay outside the automatic cut.
+
+For each new pair of sources captured within seven days, video_moments.py
+checks local photo features against frames about 200 ms apart from time zero.
+It looks for an embedded image in the upper right of a phone lookup. A new
+screenshot can generate a private lead before classification. Geometry can
+miss a folded item or match its background. A lead only suggests timing.
+The results keep separate occurrences, peak time, match strength and supporting
+image time. The cache includes negatives and accepts a photo arriving later.
+Event and unit links persist beyond the automatic comparison window.
+
+A rollout gets up to two seconds from its own beginning. A sustained match
+inside an eligible search range reserves the first appearance, up to 0.7 s
+of approach and a hold. Nearby speech can extend it within the source limits.
+The graph rejects a plan that drops this interval. Both windows may come
+from one source. The existing distinct-source and duration checks still apply.
+A visual lead cannot assign an inventory identity or authorize playback.
+Treat an unresolved pull as missing. An evergreen shot is context only.
+
+Keep the source hash, overlapping evidence, evergreen ranges, speech and
+unclassified gaps. Never use an unclassified gap or a single missed match as
+a reason to remove an original. The private moment index reports gaps for
+review. It does not delete files or replace a previously delivered edit.

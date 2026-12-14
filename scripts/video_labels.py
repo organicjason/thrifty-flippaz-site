@@ -23,9 +23,9 @@ VERSION = 3
 SCREEN_USES = {'private','research','buyer_message','account_check','automation'}
 # A mixed source may contain a rack search followed by one specific tag.
 RANGE_USES = {'approach':{'approach'}, 'storefront':{'location_only'}, 'entry':{'interior'},
-              'rack':{'search'}, 'fresh_rack':{'search'}, 'inspection':{'search','denim_patch','inspection'},
+              'rack':{'search'}, 'fresh_rack':{'rollout','search'}, 'inspection':{'search','denim_patch','inspection'},
               'road':{'travel'}, 'coffee':{'morning'}}
-HUNT_RANGES = {'approach','location_only','interior','search'}
+HUNT_RANGES = {'rollout','approach','location_only','interior','search'}
 
 
 def number(n):

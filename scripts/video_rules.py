@@ -1,7 +1,7 @@
 """Script editor: the same contract the AI providers filled, answered by fixed rules (Jay 2026-12-13:
 "allowing AI to edit is asking for drift"). Same footage in, same cut out. Only classification can use the configured vision service.
 
-  transcribe  faster-whisper on the runner, only for JASON_ clips (verbatim words, chooses nothing)
+  transcribe  faster-whisper on the runner, speech cues stay private until the speaker is verified
   classify    record what each shot shows. Uncertain or private inputs stay out of auto edits.
   compile     fill every beat from the contact sheets: sharpest, steady, well-lit seconds, in filming order
   review      measured checks on the sampled rendered frames (brightness and contrast)
@@ -65,7 +65,10 @@ def ai_label(info, sheet):
     prompt = ("Frames run left-to-right, one per second. Duration in seconds: "+str(info['duration'])+
               ". Give the narrowest continuous range that shows the action. Separate different uses. "
               "For shopping footage return windows as a list of {start,end,use,evergreen:false}. "
-              "Seconds from source start, end exclusive. Use search for rack or inspection, "
+              "Seconds from source start, end exclusive. Mark a moving fresh rack as rollout from its first "
+              "appearance until it stops or browsing begins. Split off search, including the physical pull "
+              "and first clear garment view even at 0. Keep the tag close-up separate. Never infer a pull. "
+              "Use search for rack or inspection, "
               "location_only for storefront, interior for entry, approach for approach. "
               "Never include a label close-up in a browsing range. If unsure, give low confidence. "
               "Also return use for the whole clip independently from its subject. Permitted uses: "
@@ -138,6 +141,26 @@ class ScriptProviders:
             if available < minimum:
                 continue
             scores = seconds_scores(sheet, m['frames']/30)
+            # A confirmed range is still required. A reference can steer only inside it.
+            target_shot=m.get('target')
+            roll=m.get('rollout')
+            if roll:
+                a,b=roll
+                end=min(b,available,a+60)
+                if end-a>=minimum and (not opening or all(z['good'] for z in scores[a//30:a//30+2])):
+                    windows.append((m,scores,a,end-a,end-a,role))
+                    if not target_shot:
+                        continue
+                    role,minimum='hunt_moment',18
+            if target_shot:
+                a,b=target_shot['start'],target_shot['end']
+                need(any(l<=a<b<=r for l,r in m['ranges']) and b<=available and b-a<=shot_cap,
+                     'find outside shot evidence')
+                if b-a<minimum:
+                    b=min(next(r for l,r in m['ranges'] if l<=a<b<=r),available,a+minimum)
+                need(b-a>=minimum,'hunt needs footage')
+                windows.append((m,scores,a,b-a,b-a,role))
+                continue
             # Collect continuous spans. Never extend through a black or blank sample.
             best = None
             for left,right in m['ranges']:
@@ -161,7 +184,9 @@ class ScriptProviders:
         # Fit one shot per eligible source. If many very short shots would crowd
         # the sequence, drop the shortest inserts first, never the opener.
         while sum(w[4] for w in windows) > target:
-            windows.pop(min(range(1,len(windows)), key=lambda i: windows[i][3]))
+            removable=[i for i in range(1,len(windows)) if not windows[i][0].get('target')]
+            need(removable,'hunt needs footage')
+            windows.pop(min(removable, key=lambda i: windows[i][3]))
         if len(windows) < 2:
             raise Hold('hunt needs footage')
         total = min(target, sum(min(w[3], shot_cap) for w in windows))
@@ -184,6 +209,8 @@ class ScriptProviders:
             for start in sorted(t for t in starts if left <= t <= right):
                 samples = scores[start//30:math.ceil((start+n)/30)]
                 if not i and not all(s['good'] for s in samples[:2]):
+                    continue
+                if any(z['bright']<12 or z['bright']>245 or z['spread']<6 for z in samples):
                     continue
                 voice = self.speech(m,start,n,i,slot)
                 value = sum((min(start+n,(j+1)*30)-max(start,j*30)) *

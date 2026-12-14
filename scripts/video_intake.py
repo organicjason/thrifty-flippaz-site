@@ -272,6 +272,27 @@ def music_bed(d, style, batch):
     return 'none'  # no approved music: silent video, Jay adds music in Instagram (2026-12-13)
 
 
+def speech_cues(d, x, ai):
+    """VAD timestamps only. Do not treat every nearby speaker as the owner."""
+    if (x.get('owner_audio') or not x['parts'] or (d.root!='tf:' and not getattr(ai,'local_cues',False)) or
+            x['label'].get('subject') not in {'rack','fresh_rack','inspection','haul','carry','storage','packing'}):
+        return []
+    cache='moments/voice-v1/'+x['sha256']+'.json'
+    cues=d.read_json(cache)
+    if cues is None:
+        cues=[]
+        for i,name in enumerate(x['parts']):
+            need(name==f'audio-{i:02d}.m4a','bad audio part')
+            audio=d.fetch(x['media'].rsplit('/',1)[0]+'/'+name,d.temp/(x['sha256']+name))
+            for seg in ai.transcribe(audio,min(30,x['seconds']-30*i)):
+                a=max(0,round((30*i+seg['start'])*1000))
+                b=min(int(x['seconds']*1000),round((30*i+seg['end'])*1000))
+                if a<b and seg['text'].strip():
+                    cues.append(dict(start_ms=a,end_ms=b))
+        d.put_json(cache,cues)
+    return cues
+
+
 def groups(rows):
     current = {}
     for row in sorted(rows,key=lambda x:(x['captured'] or 0,x['sha256'])):
@@ -373,7 +394,9 @@ def sweep(d, mode, ai, now):
                 sale = x.get('sale_slug')
                 x = apply_label(x,label,sale if sale and verified_sale(sale) else None)
                 label = x['label']
-                observations[x['sha256']] = dict(label, kind='video', captured=x.get('captured'),
+                duration=label.get('duration',x['seconds'])
+                observations[x['sha256']] = dict(label, kind='video', duration=duration, captured=x.get('captured'),
+                    speech_cues=speech_cues(d,x,ai),
                     ids=[d.known[x['media']].get('ID')], segments=x['segments'] if x['owner_audio'] else [])
                 route = x['routing']['series']
             if route==BROLL:
@@ -385,7 +408,12 @@ def sweep(d, mode, ai, now):
         attempt(collect)
     if scripted:
         from video_memory import record_memory
-        attempt(lambda: record_memory(d, WORK, ai.labels, observations))
+        anchors={}
+        attempt(lambda: record_memory(d, WORK, ai.labels, observations,anchors))
+        for row in rows:
+            row['target']=anchors.get(row['sha256'])
+        if not events['memory'] or any(k.startswith('held:') for k in events):
+            return dict(events)
     for batch in groups(rows):
         def produce():
             route = BIBLE['series'][batch[0]['routing']['series']]
