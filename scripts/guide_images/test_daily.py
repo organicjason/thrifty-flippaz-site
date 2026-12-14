@@ -32,6 +32,7 @@ class Daily(unittest.TestCase):
         self.assertTrue(daily.usable(photo()))
         for change in [
             dict(creator=""),
+            dict(creator="Author. Please contact me at photo@example.org"),
             dict(license="CC BY-NC"),
             dict(license_url="https://example.org/"),
             dict(page="http://commons.wikimedia.org/"),
