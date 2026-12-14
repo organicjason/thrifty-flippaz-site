@@ -79,3 +79,83 @@ The renderer measures the encoded 1080 × 1920 MP4, checks 30 fps, frame count, 
 The vault's _pipeline folder holds requests, graphs and review receipts. Check the receipt against the uploaded MD5 and the source hashes. Completed inputs are skipped.
 
 PR tests use isolated local rclone storage, generated test patterns, nonmusical test noise and simulated answers. They exercise timing, template changes, refused evidence, receipt visibility, QA failure, resume and duplicate suppression. The live acceptance test still requires an authorized private run, its review receipt and inspection of the actual Drive MP4 with sound on and off.
+
+## Shared story history
+
+The private source of truth for story links is a set of append-only event batches in
+`02_INDEXED_VAULT/_pipeline/story-events-*.json`. Each editor writes a fresh batch
+with a unique suffix. Repeated identical events collapse. A conflicting event ID, a
+shared listing or a product image assigned to different units stops the replay.
+Keep these files, source material and generated indexes out of Git.
+
+Run from the production checkout with the existing phone environment and Drive
+credentials. During review use the branch linked in #252. The reader only lists
+files and reads metadata JSON. The working snapshot is an exclusive local write.
+
+```sh
+umask 077
+python3 -m unittest discover -s scripts/story_history
+python3 scripts/story_history/history.py --drive --out "$HOME/story-$(date +%s).json"
+```
+
+Use `--scan /private/scan.json` instead of `--drive` to replay a saved metadata
+scan. Supply additional batches via repeated `--events`. Supply a freshly built
+`--feed dist/ops/local-feed.json` and current `--posted /private/posted.json`
+for shop review. Without these inputs availability or prior posting can remain
+unknown. A review candidate is never authority to publish. Recheck live eligibility
+in the existing publisher. No schedules, site updates, paid calls or social writes
+are part of this command.
+
+Each batch has an `events` array. Example using fictional identifiers:
+
+```json
+{
+  "events": [{
+    "id": "trip-1/discovery",
+    "story": "trip-1",
+    "arc": "sourcing",
+    "date": "2026-01-15",
+    "summary": "Two items from one rack.",
+    "evidence": "Owner note and inspected rack clip",
+    "units": {"unit-a": {"name": "Item A"}, "unit-b": {"name": "Item B"}},
+    "media": [{"role": "context", "id": "rack-drive-id"}],
+    "route": {"series": "The_Hunt", "content": "the_hunt", "fmt": "Reel", "payoff": "watch"}
+  }]
+}
+```
+
+Use the capture day in Pacific time for an observation and retain the original
+capture timestamp on archive assets. Assign each physical item a stable unit ID.
+Subsequent events reuse that ID and can add paid_cents, slug and ebay (string)
+once confirmed. Link product details, research and candidate references to a
+single unit with `unit`. Only product details can enter a shop draft. Context
+belongs to the outing, archive is illustrative and edit means a rendered file.
+An edited shot has no bearing on publication or a sale. Receipt IDs come from
+the existing poster. No receipt proves a sale on its own.
+
+Read `week` for a rolling seven-day view, `stories` for ongoing threads,
+`units` for the full history, and `outputs` for Story Bible routing and holds.
+Review pending clips and candidate links against the actual sources. Legacy
+shots without stable references remain unresolved. Run again after the next
+capture, edit, verified sale or posting receipt. Scheduled ingestion and
+automatic reuse by the poster remain outside this review.
+
+### First Look and repeat stories
+
+A photo-only find can be previewed socially before a marketplace listing exists.
+Keep the preview ID stable across platforms and across later listing creation.
+A social receipt prevents another introduction. It never creates a marketplace
+listing. Record an acquisition when paid_cents first appears. Later photography
+does not make the purchase new again. Sales and acquisitions outside the weekly
+window stay in history. A sold item cannot be a new find.
+
+For private replay, an event may supply first_look on its unit with checked_on
+(Pacific date), source, asking_cents, and verified flags for available,
+never_listed, first_social_look, eligible and open_to_inquiries. A product photo
+must belong to the exact unit. Research screenshots, contextual footage and likely
+matches cannot qualify. Missing evidence holds the draft. The dated evidence is
+a snapshot, so check again at publication time. No request to post is emitted.
+
+The editorial idea is the moment Jay realizes the preview itself has done the
+work of a listing. Use only documented steps. Keep the punchline open for Jay’s
+review. No recurring caption has been approved.
