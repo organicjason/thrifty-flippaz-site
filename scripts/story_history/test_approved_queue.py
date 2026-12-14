@@ -92,7 +92,8 @@ class ApprovedQueue(unittest.TestCase):
         e = self.shop_a(h)
         e["media"] = e["media"] + [dict(id="rack", sha256="h-rack")]
         from approved_queue import digest
-        e["digest"] = digest(e["subject"], e["channel"], e["purpose"], e["caption"], e["media"])
+        e["digest"] = digest(e["subject"], e["channel"], e["purpose"], e["caption"], e["media"],
+                             e["approved_by"], e["approved_on"])
         self.assertIn(plan(self.queue(e), h, {}, DAY)["held"][0]["reason"],
                       ("source not routed for this output", "only product photos can show the item"))
 
@@ -103,7 +104,8 @@ class ApprovedQueue(unittest.TestCase):
         e = self.shop_a(h)
         e["media"].append(dict(id="shot", sha256="h-shot"))
         from approved_queue import digest
-        e["digest"] = digest(e["subject"], e["channel"], e["purpose"], e["caption"], e["media"])
+        e["digest"] = digest(e["subject"], e["channel"], e["purpose"], e["caption"], e["media"],
+                             e["approved_by"], e["approved_on"])
         self.assertEqual(plan(self.queue(e), h, {}, DAY)["held"][0]["reason"], "private or unknown source")
 
     def test_what_sold_needs_verified_transaction(self):
@@ -126,6 +128,33 @@ class ApprovedQueue(unittest.TestCase):
         h = self.history()
         out = plan(self.queue(self.shop_a(h), self.shop_a(h, caption="Other caption.")), h, {}, DAY)
         self.assertEqual((len(out["ready"]), out["held"][0]["reason"]), (1, "duplicate approval"))
+
+    # Codex regressions on 2127850 (#264)
+    def test_edited_receipt_id_cannot_bypass_posted(self):
+        h = self.history()
+        e = dict(self.shop_a(h), id="changed")
+        self.assertEqual(plan(self.queue(e), h, {}, DAY)["held"][0]["reason"], "receipt id mismatch")
+        good = self.shop_a(h)
+        self.assertEqual(plan(self.queue(good), h, {"shop:a:instagram": {"media_id": "1"}}, DAY)["held"][0]["reason"],
+                         "already posted")
+
+    def test_missing_approver_or_bad_types_hold_the_queue(self):
+        h = self.history()
+        for field, value in (("approved_by", None), ("purpose", []), ("caption", 5), ("id", None)):
+            out = plan(self.queue(dict(self.shop_a(h), **{field: value})), h, {}, DAY)
+            self.assertEqual((out["mode"], out["ready"]), ("hold", []), field)
+
+    def test_revived_date_or_changed_approver_breaks_digest(self):
+        h = self.history()
+        old = self.shop_a(h, on="2026-11-01")
+        for change in (dict(approved_on="2026-12-14"), dict(approved_by="Someone")):
+            self.assertEqual(plan(self.queue(dict(old, **change)), h, {}, DAY)["held"][0]["reason"],
+                             "content changed after approval")
+
+    def test_duplicate_media_in_carousel(self):
+        h = self.history()
+        e = self.shop_a(h, media=("a", "a"))
+        self.assertEqual(plan(self.queue(e), h, {}, DAY)["held"][0]["reason"], "duplicate media")
 
 
 if __name__ == "__main__":

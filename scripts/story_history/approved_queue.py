@@ -34,10 +34,16 @@ PURPOSES = {
 FIELDS = ("id", "subject", "channel", "purpose", "caption", "media", "approved_by", "approved_on", "digest")
 
 
-def digest(subject, channel, purpose, caption, media):
-    """sha256 over the approved content; media order matters."""
+def key(purpose, subject, channel):
+    """The one receipt ID for an approval; also its posting-log key."""
+    return f"{purpose}:{subject}:{channel}"
+
+
+def digest(subject, channel, purpose, caption, media, approved_by, approved_on):
+    """sha256 over the approved content, approver and date; media order matters."""
     body = json.dumps(dict(subject=subject, channel=channel, purpose=purpose, caption=caption,
-                           media=[[m["id"], m["sha256"]] for m in media]),
+                           media=[[m["id"], m["sha256"]] for m in media],
+                           approved_by=approved_by, approved_on=approved_on),
                       sort_keys=True, ensure_ascii=False, separators=(",", ":"))
     return hashlib.sha256(body.encode("utf8")).hexdigest()
 
@@ -48,10 +54,9 @@ def approve(history, subject, channel, purpose, caption, media_ids, approved_by,
     if out is None or out["stage"] != "review":
         raise ValueError("Only an output in review can be approved")
     media = [dict(id=k, sha256=history["assets"][k]["sha256"]) for k in media_ids]
-    rid = f"{purpose}:{subject}:{channel}"
-    return dict(id=rid, subject=subject, channel=channel, purpose=purpose, caption=caption, media=media,
+    return dict(id=key(purpose, subject, channel), subject=subject, channel=channel, purpose=purpose, caption=caption, media=media,
                 approved_by=approved_by, approved_on=approved_on,
-                digest=digest(subject, channel, purpose, caption, media))
+                digest=digest(subject, channel, purpose, caption, media, approved_by, approved_on))
 
 
 def _output(history, subject, purpose):
@@ -65,6 +70,8 @@ def _wellformed(queue):
         return False
     for e in queue["approvals"]:
         if not isinstance(e, dict) or any(f not in e for f in FIELDS) or not isinstance(e["media"], list):
+            return False
+        if not all(isinstance(e[f], str) for f in FIELDS if f != "media"):
             return False
         if not all(isinstance(m, dict) and isinstance(m.get("id"), str) and isinstance(m.get("sha256"), str)
                    for m in e["media"]):
@@ -80,16 +87,19 @@ def check(e, history, posted, today, seen):
     """Reason this receipt can't post now, or None."""
     if e["channel"] not in CHANNELS or e["purpose"] not in PURPOSES:
         return "unsupported channel or purpose"
-    if digest(e["subject"], e["channel"], e["purpose"], e["caption"], e["media"]) != e["digest"]:
-        return "content changed after approval"          # edited caption, swapped or reordered media
-    if not str(e["caption"]).strip() or not str(e["approved_by"]).strip():
+    if e["id"] != key(e["purpose"], e["subject"], e["channel"]):
+        return "receipt id mismatch"
+    if digest(e["subject"], e["channel"], e["purpose"], e["caption"], e["media"],
+              e["approved_by"], e["approved_on"]) != e["digest"]:
+        return "content changed after approval"          # edited caption, media order, approver or date
+    if not e["caption"].strip() or not e["approved_by"].strip():
         return "no approved caption"
     if not today - timedelta(days=WINDOW_DAYS - 1) <= date.fromisoformat(e["approved_on"]) <= today:
         return "outside window"
-    key = (e["subject"], e["channel"], e["purpose"])
-    if key in seen:
+    slot = (e["subject"], e["channel"], e["purpose"])
+    if slot in seen:
         return "duplicate approval"
-    seen.add(key)
+    seen.add(slot)
     unit = history["units"].get(e["subject"], {})
     status = unit.get("status")
     if e["purpose"] == "shop" and status != "available":
@@ -101,6 +111,8 @@ def check(e, history, posted, today, seen):
         return "history: " + (out.get("reason") or out["stage"])
     if not e["media"]:
         return "no media"
+    if len({m["id"] for m in e["media"]}) != len(e["media"]):
+        return "duplicate media"
     assets = history["assets"]
     for m in e["media"]:
         a = assets.get(m["id"])
@@ -119,7 +131,7 @@ def check(e, history, posted, today, seen):
     slug = unit.get("slug") or e["subject"]
     if posted is None:
         return "missing posting history"
-    if e["id"] in posted or any(k in posted for k in PURPOSES[e["purpose"]]["receipts"](slug)):
+    if key(e["purpose"], e["subject"], e["channel"]) in posted or any(k in posted for k in PURPOSES[e["purpose"]]["receipts"](slug)):
         return "already posted"
     return None
 
