@@ -206,6 +206,13 @@ class TestMotionAuthority(unittest.TestCase):
         self.assertEqual(self.run_director('', {}), (['a', 'a', 'a'], 'a'))
 
 
+def recorded(plan, media):
+    import hashlib
+    from pathlib import Path
+    sha = hashlib.sha256(Path(media, 'still.jpg').read_bytes()).hexdigest()
+    return dict(plan, studio=dict(version=1, sources={'still.jpg': dict(id='s' * 25, sha256=sha)}))
+
+
 class TestOfflineCompare(unittest.TestCase):
     def test_same_plan_renders_a_and_b(self):
         import json, tempfile
@@ -218,6 +225,7 @@ class TestOfflineCompare(unittest.TestCase):
             Image.new('RGB', (540, 960), (90, 70, 50)).save(media / 'still.jpg')
             plan = dict(motion='b', shots=[dict(piece='hook', src='still.jpg', dur=1.25, lines=['A coat.', 'Fur.']),
                                            dict(V4, src='still.jpg')])
+            plan = recorded(plan, media)
             res = workspace.compare(plan, out, media)
             self.assertEqual(set(res), {'a', 'b'})
             self.assertTrue(all('sha256' in r for r in res.values()), res)
@@ -233,7 +241,7 @@ class TestOfflineCompare(unittest.TestCase):
         media, out = Path(d, 'media'), Path(d, 'out')
         media.mkdir()
         Image.new('RGB', (540, 960), (90, 70, 50)).save(media / 'still.jpg')
-        Path(d, 'p.json').write_text(json.dumps(plan))
+        Path(d, 'p.json').write_text(json.dumps(recorded(plan, media)))
         script = Path(__file__).with_name('workspace.py')
         r = subprocess.run([sys.executable, str(script), 'compare', str(Path(d, 'p.json')), str(out), '--media', str(media)],
                            capture_output=True, text=True)
@@ -245,7 +253,7 @@ class TestOfflineCompare(unittest.TestCase):
         with tempfile.TemporaryDirectory() as d:
             r, out = self.cli(dict(shots=[dict(V4, src='still.jpg', dur=1.25)]), d)
             self.assertNotEqual(r.returncode, 0)
-            self.assertIn('"b": "failed"', r.stdout)
+            self.assertIn('"b": "failed: ladder with"', r.stdout)      # fixed reason code only
             self.assertNotIn('needs at least', r.stdout + r.stderr)   # error text stays private
             self.assertFalse(Path(out, 'B.mp4').exists())
             self.assertIn('needs at least', Path(out, 'compare.json').read_text())
@@ -269,6 +277,24 @@ class TestOfflineCompare(unittest.TestCase):
             self.assertNotIn('SENTINEL', r.stdout)
             self.assertNotIn('SENTINEL', r.stderr)
             self.assertIn('SENTINEL', Path(out, 'compare.json').read_text())   # kept privately
+
+    def test_legacy_plan_is_refused_with_a_public_reason(self):
+        import json, subprocess, sys, tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as d:
+            Path(d, 'p.json').write_text(json.dumps(dict(shots=[dict(piece='hook', src='SENTINEL.MOV', dur=1.25, lines=['a.'])])))
+            r = subprocess.run([sys.executable, str(Path(__file__).with_name('workspace.py')), 'compare',
+                                str(Path(d, 'p.json')), str(Path(d, 'out')), '--media', str(Path(d, 'media'))],
+                               capture_output=True, text=True)
+            self.assertNotEqual(r.returncode, 0)
+            self.assertIn('Legacy plan without a source record', r.stderr)
+            self.assertNotIn('SENTINEL', r.stdout + r.stderr)
+
+    def test_public_reason_never_echoes_names(self):
+        import workspace
+        self.assertEqual(workspace.public_reason('ValueError: Drive source changed: IMG_6515.MOV'), 'Drive source changed')
+        self.assertEqual(workspace.public_reason('CalledProcessError: rclone failed on IMG_1.MOV'),
+                         'other (see private compare.json)')
 
     def test_cli_valid_replay_makes_two_files(self):
         import tempfile
