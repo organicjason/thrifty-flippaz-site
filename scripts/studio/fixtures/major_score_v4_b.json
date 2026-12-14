@@ -1,0 +1,18 @@
+{
+ "motion": "b",
+ "note": "Major Score V4 story (real numbers from fox.json) built from Studio pieces, for the #248 cue comparison against the archived V4 master. Photos come from Codex's asset ZIP.",
+ "shots": [
+  {"piece": "hook", "src": "rack.jpeg", "dur": 2.5, "kicker": "Goodwill / Nov 5", "lines": ["This $29 coat", "is a problem."]},
+  {"piece": "tag", "src": "tag.jpeg", "dur": 2.5, "kicker": "Inside the lining", "lines": ["Vintage fox.", "Finland Method."]},
+  {"piece": "ladder", "src": "01_fox_jacket.jpg", "dur": 5.0, "kicker": "eBay / I paid $29", "header": "My pricing strategy.",
+   "rows": [{"label": "First ask", "price": "$799", "note": "I know what I've got.", "struck": true},
+            {"label": "After a few cuts", "price": "$420", "note": "I'm flexible.", "struck": true},
+            {"label": "My offer / expired", "price": "$416.25", "note": "Firm on the quarter."},
+            {"label": "Buyer counter", "price": "$375", "note": "Keep the quarter.", "gold": true}]},
+  {"piece": "reveal", "src": "01_fox_jacket.jpg", "dur": 2.5, "kicker": "Nov 13 / eBay", "lines": ["Eight days later.", "$375. Sold."]},
+  {"piece": "stat", "src": "02_fox_jacket.jpg", "dur": 3.75, "kicker": "November 2026 / Santa Cruz",
+   "rows": [{"label": "All month at Goodwill", "value": "$349.91", "frac": 0.933},
+            {"label": "One fox coat", "value": "$375", "frac": 1.0, "gold": true}], "foot": "eBay sale / before fees"},
+  {"piece": "sticker", "src": "rack.jpeg", "dur": 3.75, "lines": ["This did absolutely nothing", "to discourage my shopping habits."], "tag": "Anyway, back to Goodwill."}
+ ]
+}
