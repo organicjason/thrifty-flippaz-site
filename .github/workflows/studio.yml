@@ -44,13 +44,10 @@ jobs:
           p.write_text('[g]\n' + base + '\n[tf]\n' + base + 'root_folder_id = 1swhlbQDTxVyrIR1T5yRi1SF0ACphTkTp\n')
           p.chmod(0o600)
           PY
-      - name: Download footage
-        run: |
-          mkdir -p media
-          grep -E '^[A-Za-z0-9_-]{20,}$' config/studio-request.txt | while read id; do
-            rclone --config "$RUNNER_TEMP/rclone.conf" backend copyid g: "$id" media/ && echo "got $id" || echo "FAILED $id"
-          done
-          ls -la media
+      - name: Stage each Drive original separately
+        env:
+          RCLONE_CONFIG: ${{ runner.temp }}/rclone.conf
+        run: /usr/bin/python3 scripts/studio/workspace.py stage
       - name: Transcripts (faster-whisper, free)
         run: |
           for f in media/*; do
@@ -71,7 +68,7 @@ jobs:
         run: |
           notes=$(sed -n 's/^notes: *//p' config/studio-request.txt)
           /usr/bin/python3 scripts/studio/direct.py media out "$notes"
-          cat out/plan.json out/review.json
+          /usr/bin/python3 scripts/studio/workspace.py seal
       - name: Save to Drive 04_READY_TO_POST
         run: |
           name="studio-$(date -u +%Y%m%d)-${{ github.run_id }}"
