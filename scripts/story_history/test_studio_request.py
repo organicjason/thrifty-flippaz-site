@@ -134,7 +134,10 @@ class StudioBridge(unittest.TestCase):
         return self.history()
 
     def public(self, key, kind="video", subject="rack"):
-        return {"h" + key: dict(ids=[key], private=False, subject=subject, kind=kind)}
+        """A fully reviewed public label (passes video_labels.audit_row)."""
+        use = {"rack": "browsing", "tag": "identification"}[subject]
+        return {"h" + key: dict(ids=[key], private=False, subject=subject, kind=kind,
+                                description="Reviewed test source.", use=use)}
 
     def test_label_clears_an_unindexed_photo_in_order(self):
         h = self.labelled(drop_index=(S1,), labels=self.public(S1, kind="photo", subject="tag"))
@@ -161,6 +164,23 @@ class StudioBridge(unittest.TestCase):
 
     def test_conflicting_label_digest_stays_held(self):
         h = self.labelled(labels={"other-digest": dict(ids=[V2], private=False, subject="rack", kind="video")})
+        self.assertEqual(request(h, self.hunt(h)), (None, "needs two distinct videos"))
+
+    # Codex regressions on a083edc (#270)
+    def test_private_index_is_sticky_in_either_order(self):
+        def private_then_public(order):
+            rows = [dict(id=V2, sha256="h" + V2, captured=1797196121, routing={"series": "The_Hunt", "private": p})
+                    for p in order]
+            self.scan["indexes"] = [r for r in self.scan["indexes"] if r["id"] != V2] + rows
+            h = self.history()
+            return request(h, self.hunt(h))
+        for order in ((True, False), (False, True)):
+            self.setUp()
+            self.assertEqual(private_then_public(order), (None, "needs two distinct videos"), order)
+
+    def test_incomplete_label_never_clears(self):
+        label = {"h" + V2: dict(ids=[V2], kind="video", private=False)}       # no subject, use or description
+        h = self.labelled(drop_index=(V2,), labels=label)
         self.assertEqual(request(h, self.hunt(h)), (None, "needs two distinct videos"))
 
 
