@@ -143,9 +143,20 @@ def memory(labels, events, matches, sales, plans=()):
         if item.get('kind')=='video' and not item.get('private',True):
             use = {'coffee':'morning','approach':'approach','road':'travel','rack':'search',
                    'entry':'interior','fresh_rack':'search','storefront':'location_only'}.get(subject)
-            if use:
-                evergreen[use].append(dict(source=digest, capture_day=day, evidence=False,
-                    status='review', session=item.get('session')))
+            # A pan and a tag reveal may share one file. Never offer the whole file
+            # if reviewed ranges exist. Previously used shots sort behind fresh ones.
+            windows = item.get('windows')
+            if windows is None and use:
+                windows = [dict(use=use, evergreen=True)]
+            for shot in windows or []:
+                if not shot.get('evergreen'):
+                    continue
+                if 'windows' in item:
+                    need(shot.get('illustrative_only') is True and
+                         0 <= shot['start'] < shot['end'] <= item['duration'], 'bad archive window')
+                evergreen[shot['use']].append(dict(source=digest, capture_day=day, evidence=False,
+                    start=shot.get('start'), end=shot.get('end'), status='review',
+                    previous_edits=len(item.get('edit_history',[])), session=item.get('session')))
         days[day].append(dict(source=digest, captured=stamp, use=item['use'],
                               events=source_events.get(digest,[]),
                               selection='crop_only' if item.get('crop',{}).get('reviewed') else
@@ -180,6 +191,7 @@ def memory(labels, events, matches, sales, plans=()):
             if not beat.get('unit') and beat.get('use') in ('morning','arrival','browsing','transition'):
                 category = {'arrival':'approach','browsing':'search','morning':'morning','transition':'travel'}[beat['use']]
                 fallback = [b for b in evergreen.get(category,[]) if b['capture_day'] < day]
+            fallback.sort(key=lambda b: b['previous_edits'])
             outlines.append(dict(date=day, requested=beat, observations=choices, illustrative_only=fallback))
     return dict(days=days, intent=list(plans), outlines=outlines, evergreen=evergreen,
                 object_leads={k:v for k,v in by_object.items() if len(v)>1},
