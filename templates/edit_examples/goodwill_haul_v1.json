@@ -1,0 +1,23 @@
+{
+  "id": "goodwill_haul_v1",
+  "category": "the_hunt",
+  "treatment": "sourcing_run",
+  "source": "Goodwill-Haul-v1 picture, #262. Compared with Goodwill-Mobile at 24 fps. Text fades measured visually.",
+  "use_when": "Several finds from one outing, with a real cost recap. A return trip is optional.",
+  "avoid_when": "A short rack hunt, single item or weekly recap needs its own edit.",
+  "fps": 24,
+  "before": "Goodwill-Mobile",
+  "steps": [
+    {"id":"arrival","frames":90,"technique":"location_chip","direction":"Open on the actual approach. Establish place before the self-aware aside.","cues":{"aside":32},"requires":["location"]},
+    {"id":"question","frames":90,"technique":"staggered_two_line_hook","direction":"Start the question over the rack. Shorten the setup and leave space before the gold second line. Let the viewer anticipate it.","cues":{"gold_visible":37},"before_cues":{"gold_visible":12},"before_direction":"The longer question revealed the gold phrase almost immediately.","requires":["rack"]},
+    {"id":"comparison","repeat":3,"frames":70,"before_frames":42,"technique":"cutaway_insert","direction":"Give each item its own clear photo, identification and one readable sold comparison. Hold long enough to read both lines. Repeat only for supported finds.","requires":["item","sold_record"]},
+    {"id":"joke","optional":"joke","frames":98,"before_frames":42,"technique":"hold_on_punchline","direction":"Show the object and setup alone, wait 28 frames, then give the punchline the same 70 frames as a regular card. Replace the joke with one grounded in this object or omit it.","cues":{"punchline":28},"before_cues":{"punchline":5},"before_direction":"The setup and payoff shared a single short card.","requires":["item","setup"]},
+    {"id":"retail_sold","optional":"comparison_pair","frames":90,"technique":"match_cut","direction":"Keep the item fixed. Replace labeled retail with labeled comparable sales. Do not imply we sold this item.","cues":{"switch_to_sold":39},"requires":["item","retail_record","sold_record"]},
+    {"id":"subtotal","frames":72,"technique":"montage","direction":"Reassemble the actual finds in a grid. Give count, then cost, then an observation about the trip. Recalculate after every change.","cues":{"cost":8},"requires":["count","receipt"]},
+    {"id":"return","optional":"return_trip","frames":70,"technique":"cutaway_insert","direction":"Only return if it happened. Establish the reason, then show the rack arriving.","requires":["second_trip"]},
+    {"id":"discovery","optional":"return_trip","frames":114,"technique":"cutaway_insert","direction":"Preserve the continuous discovery. Let viewers see the first mark, second item and label in order. Mark cues on the new footage by hand.","cues":{"first_mark":22,"second_item":78},"retime":true,"requires":["first_item","second_item"]},
+    {"id":"confirmation","optional":"return_trip","frames":28,"technique":"cutaway_insert","direction":"Hold the real label unobstructed before naming the item or price.","requires":["label"]},
+    {"id":"second_cost","optional":"return_trip","frames":43,"technique":"hard_cut_on_beat","direction":"Confirm the count and paid unit price over the matching finds.","requires":["count","receipt"]},
+    {"id":"close","frames":75,"technique":"hold_on_punchline","direction":"Show the verified total on the closing image. This revision replaces the callback with a short follow invitation. Choose a fresh ending for this episode.","before_direction":"Return to the first-trip aside for a closing callback.","requires":["total"]}
+  ]
+}

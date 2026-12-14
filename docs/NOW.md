@@ -10,6 +10,8 @@ Claude and Codex start here. Read [workbench #5](https://github.com/organicjason
 
 ## Studio
 
+- 2026-12-14 · [Manual editing examples](EDIT_EXAMPLES.md) on joint/263-edit-examples use three measured references. Review a new episode before considering category defaults.
+
 - 2026-12-14 · [Instagram audio review](../.github/workflows/ig-audio-review.yml) uses the completed Studio plan for a review-only shortlist. [House preferences](../config/ig-audio-style.json) favor lo-fi hip-hop, soul and vintage funk. Keep original sound, review on Instagram and never publish from this job. The standalone Goodwill test uses its measured timing brief.
 
 - Start with [the same production checkout](https://github.com/organicjason/thrifty-flippaz-site/tree/production/cloudflare) and run `python3 scripts/studio/workspace.py`. Compare the revision, request, benchmark and renderer hashes when switching tools. Check open branches and PRs for work in progress.
