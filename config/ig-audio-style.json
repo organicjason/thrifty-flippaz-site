@@ -3,5 +3,5 @@
   "Proof_Cut": ["vintage funk", "boom bap", "lofi hip hop", "funk", "soul", "lofi"],
   "exclude_ids": ["302055452405923"],
   "exclude_recordings": [["Giulio Cercato", "Me Gusta"]],
-  "avoid": ["pop", "happy", "sunshine", "sunny", "tropical", "cheerful", "uplifting", "summer", "ukulele", "disco pop", "good vibes", "feel good", "fiesta", "party", "reggaeton", "edm", "house", "corporate", "carnival"]
+  "avoid": ["pop", "happy", "sunshine", "sunny", "tropical", "cheerful", "uplifting", "summer", "ukulele", "disco pop", "good vibes", "feel good", "fiesta", "party", "reggaeton", "edm", "house", "corporate", "carnival", "birthday", "christmas", "wedding", "holiday", "halloween", "new year", "valentine", "jingle bells"]
 }

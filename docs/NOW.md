@@ -10,6 +10,8 @@ Claude and Codex start here. Read [workbench #5](https://github.com/organicjason
 
 ## Studio
 
+- 2026-12-14 · [Instagram audio review](../.github/workflows/ig-audio-review.yml) uses the completed Studio plan for a review-only shortlist. [House preferences](../config/ig-audio-style.json) favor lo-fi hip-hop, soul and vintage funk. Keep original sound, review on Instagram and never publish from this job. The standalone Goodwill test uses its measured timing brief.
+
 - Start with [the same production checkout](https://github.com/organicjason/thrifty-flippaz-site/tree/production/cloudflare) and run `python3 scripts/studio/workspace.py`. Compare the revision, request, benchmark and renderer hashes when switching tools. Check open branches and PRs for work in progress.
 - [Studio references](VIDEO_BENCHMARKS.md) · [current request](../config/studio-request.txt) · [director](../scripts/studio/direct.py) · [renderer](../scripts/studio/render.py) · [runs](https://github.com/organicjason/thrifty-flippaz-site/actions/workflows/studio.yml). Changing the live request triggers a new run. Reopening a saved plan requires no new request.
 - In the shared Drive folder `04_READY_TO_POST`, use the matching `studio-<date>-<run>.plan.json` and MP4. [Resume an edit](HANDOFF.md#resume-a-studio-edit) from the saved plan. Keep originals, private feedback and previews in Drive. The separate phone intake job has its own format.

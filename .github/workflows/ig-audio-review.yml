@@ -1,21 +1,46 @@
 name: Instagram audio review
 on:
+  workflow_run:
+    workflows: [Studio]
+    types: [completed]
+    branches: [production/cloudflare]
   workflow_dispatch:
   push:
     branches: [production/cloudflare, codex/instagram-audio-review]
-    paths: [config/ig-audio-style.json, config/ig-audio-review.json, scripts/studio/ig_audio.py, .github/workflows/ig-audio-review.yml]
+    paths: [config/ig-audio-style.json, config/ig-audio-review.json, scripts/studio/ig_audio.py, scripts/studio/ig_audio_plan.py, .github/workflows/ig-audio-review.yml]
 permissions:
   contents: read
 jobs:
   shortlist:
-    if: github.repository == 'organicjason/thrifty-flippaz-site' && (github.ref == 'refs/heads/production/cloudflare' || github.ref == 'refs/heads/codex/instagram-audio-review')
+    if: >-
+      github.repository == 'organicjason/thrifty-flippaz-site' &&
+      ((github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' &&
+        github.event.workflow_run.head_repository.full_name == github.repository &&
+        github.event.workflow_run.head_branch == 'production/cloudflare' &&
+        github.event.workflow_run.path == '.github/workflows/studio.yml') ||
+       (github.event_name != 'workflow_run' &&
+        (github.ref == 'refs/heads/production/cloudflare' || github.ref == 'refs/heads/codex/instagram-audio-review')))
     runs-on: ubuntu-24.04
     timeout-minutes: 4
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.event_name == 'workflow_run' && 'production/cloudflare' || github.sha }}
           persist-credentials: false
       - run: python3 -m unittest discover -s scripts/studio -p test_ig_audio.py
+      - name: Read timing from this completed Studio plan
+        if: github.event_name == 'workflow_run'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq rclone python3-pil
+      - name: Reduce plan to cut timings without printing raw footage details
+        if: github.event_name == 'workflow_run'
+        env:
+          VIDEO_DRIVE_JSON: ${{ secrets.VIDEO_DRIVE_JSON }}
+          G_ID: ${{ secrets.VIDEO_CLIENT_ID }}
+          G_SECRET: ${{ secrets.VIDEO_CLIENT_SECRET }}
+          G_TOKEN: ${{ secrets.VIDEO_REFRESH_TOKEN }}
+          STUDIO_RUN: ${{ github.event.workflow_run.id }}
+          STUDIO_ATTEMPT: ${{ github.event.workflow_run.run_attempt }}
+        run: /usr/bin/python3 scripts/studio/ig_audio_plan.py > config/ig-audio-review.json
       - name: Check account and rank Sound Collection metadata only
         env:
           IG_TOKEN: ${{ secrets.METATOKEN2 }}

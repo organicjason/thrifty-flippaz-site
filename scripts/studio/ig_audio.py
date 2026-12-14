@@ -153,10 +153,10 @@ def choose(brief, get=graph):
     results, artists, lanes = [], set(), set()
     for key in sorted(choices, key=lambda k: (-choices[k][0], k)):
         _, term, row = choices[key]
-        lane = {'lofi hip hop':'lofi', 'boom bap':'lofi', 'vintage funk':'funk'}.get(term, term)
+        lane = {'lofi hip hop':'lofi', 'vintage funk':'funk'}.get(term, term)
         if lane in lanes or normalized(row['display_artist']) in artists:
             continue
-        if len(results) == 3:
+        if len(results) == 4:
             break
         lanes.add(lane)
         check = get(key, user_id=uid)
@@ -195,6 +195,13 @@ def main():
     except Hold as err:
         raise SystemExit('Review blocked: ' + str(err)) from None
     print('REVIEW ' + json.dumps(result, ensure_ascii=True))
+    if os.environ.get('GITHUB_STEP_SUMMARY'):
+        with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as out:
+            print('## Instagram music review', file=out)
+            print('Metadata matches only. Nothing posted. No audio mixed.', file=out)
+            for pick in [result, *result['alternatives']]:
+                label = re.sub(r'[^\w .,()&-]', '', pick['title']+' by '+pick['artist'])
+                print(f"- [{label}](https://www.instagram.com/reels/audio/{pick['audio_id']}/) ({pick['search']})", file=out)
 
 
 if __name__ == '__main__':
