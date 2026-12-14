@@ -36,7 +36,7 @@ ENTER_MOVE_F = 15 / 1.3    # 11.5 frames
 TEXT_LIFT = 62          # render.cjs enter() default dy
 ROW_LIFT = 35           # stack rows: enter(..., 35)
 JOKE_LIFT = 22          # stack joke: enter(..., 22)
-JOKE_DELAY_F = 3        # cues F123/153/183/213 vs rows F120/150/180/210
+JOKE_DELAY_F = 0.19 * 15  # enter((elapsed-.19)*2): 2.85 frames after its row (cue F123 = first whole frame)
 ROW_STEP_F = 30         # rows every 30 frames (beat 0,2,4,6 at 15 frames per beat)
 STRIKE_DELAY_F = 1      # strikes start F151/181: next row + 1
 STRIKE_GROW_F = 7       # ease((beat-start)*2.2) settles in 15/2.2 = 6.8 frames
@@ -100,14 +100,21 @@ def prescale(rgb, w, h):
     return cv2.resize(rgb, (max(1, round(iw * s)), max(1, round(ih * s))), interpolation=cv2.INTER_AREA)
 
 
-def entrance(f, start_f, lift):
+# Stack entrances are faster than the default: rows enter(elapsed*1.6, .., 35) and jokes
+# enter((elapsed-.19)*2, .., 22), with elapsed in beats of 15 frames (120-frame stack scene).
+ROW_FADE_F, ROW_MOVE_F = 15 / (1.6 * 1.65), 15 / (1.6 * 1.3)     # 5.68 / 7.21 frames
+JOKE_FADE_F, JOKE_MOVE_F = 15 / (2 * 1.65), 15 / (2 * 1.3)       # 4.55 / 5.77 frames
+
+
+def entrance(f, start_f, lift, fade_f=None, move_f=None):
     """(alpha 0..1, y offset px) for a layer that enters at start_f."""
+    fade_f, move_f = fade_f or ENTER_FADE_F, move_f or ENTER_MOVE_F
     t = f - start_f
     if start_f <= 0 and not lift:
         return 1.0, 0.0        # static layer: on screen from the first frame
     if t < 0:
         return 0.0, lift
-    return ease(t / ENTER_FADE_F), lift * (1 - ease(t / ENTER_MOVE_F))
+    return ease(t / fade_f), lift * (1 - ease(t / move_f))
 
 
 # ---- Proof_Cut piece timings (V4 render.cjs, frames from each shot's own start; #248) ----

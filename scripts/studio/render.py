@@ -368,11 +368,12 @@ def p_ladder_b(s):
         d.text((X, y + 42), r['price'], font=pf, fill=ink)
         if not r.get('gold'):
             d.rectangle([X, y + 185, W - X, y + 187], fill=(255, 255, 255, 60))
-        layers.append(dict(img=L, start_f=start, lift=MO.ROW_LIFT))
+        layers.append(dict(img=L, start_f=start, lift=MO.ROW_LIFT, fade_f=MO.ROW_FADE_F, move_f=MO.ROW_MOVE_F))
         if r.get('note'):
             N = canvas()
             ImageDraw.Draw(N).text((X + 400, y + 72), r['note'], font=J(48), fill=ink)
-            layers.append(dict(img=N, start_f=start + MO.JOKE_DELAY_F, lift=MO.JOKE_LIFT))
+            layers.append(dict(img=N, start_f=start + MO.JOKE_DELAY_F, lift=MO.JOKE_LIFT,
+                               fade_f=MO.JOKE_FADE_F, move_f=MO.JOKE_MOVE_F))
         if r.get('struck') and i + 1 < len(rows):
             pw = ImageDraw.Draw(Image.new('RGB', (1, 1))).textlength(r['price'], font=pf)
             S = canvas()
@@ -566,7 +567,7 @@ def shot_frames_b(shot, media):
                 continue
             if arr is None:
                 continue
-            al, dy = MO.entrance(f, l['start_f'], l['lift'])
+            al, dy = MO.entrance(f, l['start_f'], l['lift'], l.get('fade_f'), l.get('move_f'))
             if l.get('wipe'):
                 if f < l['start_f']:
                     continue

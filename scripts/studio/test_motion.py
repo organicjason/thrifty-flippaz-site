@@ -31,7 +31,16 @@ class TestLadderCues(unittest.TestCase):
         self.assertEqual(self.starts(MO.ROW_LIFT), [120, 150, 180, 210])
 
     def test_jokes(self):
-        self.assertEqual(self.starts(MO.JOKE_LIFT), [123, 153, 183, 213])
+        # first whole frame with the joke visible: F123/153/183/213
+        firsts = [next(f for f in range(240) if MO.entrance(f, l['start_f'], l['lift'], l.get('fade_f'))[0] > 0) + STACK
+                  for l in self.layers[1:] if l['lift'] == MO.JOKE_LIFT]
+        self.assertEqual(firsts, [123, 153, 183, 213])
+
+    def test_stack_fades_match_render_cjs(self):
+        row = [l for l in self.layers if l.get('lift') == MO.ROW_LIFT][0]
+        # rows: alpha = ease(elapsed_beats*1.6*1.65), 15 frames per beat
+        for t in (1, 2, 4):
+            self.assertAlmostEqual(MO.entrance(t, 0, 35, row['fade_f'])[0], MO.ease(t / 15 * 1.6 * 1.65), places=6)
 
     def test_strikes_only_superseded_asks(self):
         self.assertEqual(self.starts(wipe=True), [151, 181])
