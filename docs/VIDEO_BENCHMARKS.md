@@ -10,8 +10,10 @@ tone, humor, scene order, pacing and payoff change with each video.
 type, not a template for every video. Anything the pipeline renders must be judged
 side by side against these two.
 
-Source files (Drive, organicjason): folder "Thrifty Flippaz - Video Style References"
-(id `1duhfzbkIRHGlj9vjx33H8sU2EskF_hzO`)
+Source files in the shared [Thrifty Flippaz - Video Style References](https://drive.google.com/drive/folders/1duhfzbkIRHGlj9vjx33H8sU2EskF_hzO) folder
+
+- `00-Claude-Video-Reference-Logic.txt` contains the production decisions and archived V4 visual source. Both editors use the same reference.
+- `Patina-and-Major-Score.pdf` and `Patina-and-Major-Score-Cues.csv` give visual examples and 24 fps timing. Patina motion estimates come from the final export. The archived V4 code documents that particular edit. The active renderer is `scripts/studio/render.py`.
 - `01-Patina-Visual.mp4`: 30.0 s, 1080x1920, 24 fps, no audio track
 - `02-Major-Score-V4-Visual.mp4`: 20.0 s, 1080x1920, 24 fps (the V4 upload had AAC audio)
 
