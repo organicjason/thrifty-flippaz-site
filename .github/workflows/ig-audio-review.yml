@@ -6,7 +6,7 @@ on:
     branches: [production/cloudflare]
   workflow_dispatch:
   push:
-    branches: [production/cloudflare, codex/instagram-audio-review]
+    branches: [production/cloudflare, codex/soul-funk-review]
     paths: [config/ig-audio-style.json, config/ig-audio-review.json, scripts/studio/ig_audio.py, scripts/studio/ig_audio_plan.py, scripts/studio/ig_audio_features.py, .github/workflows/ig-audio-review.yml]
 permissions:
   contents: read
@@ -19,7 +19,7 @@ jobs:
         github.event.workflow_run.head_branch == 'production/cloudflare' &&
         github.event.workflow_run.path == '.github/workflows/studio.yml') ||
        (github.event_name != 'workflow_run' &&
-        (github.ref == 'refs/heads/production/cloudflare' || github.ref == 'refs/heads/codex/instagram-audio-review')))
+        (github.ref == 'refs/heads/production/cloudflare' || github.ref == 'refs/heads/codex/soul-funk-review')))
     runs-on: ubuntu-24.04
     timeout-minutes: 9
     steps:
