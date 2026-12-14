@@ -14,6 +14,8 @@ Use the [running jokes and business milestones](RUNNING_JOKES.md) alongside the 
 
 ## Studio
 
+- 2026-12-14 · [Manual haul renderer](HAUL.md) uses the saved Goodwill timing. Private 980-frame review tested on joint/262-haul. Select by hand. No publishing.
+
 - 2026-12-14 · [Manual editing examples](EDIT_EXAMPLES.md) on joint/263-edit-examples use three measured references. Review a new episode before considering category defaults.
 
 - 2026-12-14 · [Instagram audio review](../.github/workflows/ig-audio-review.yml) uses the completed Studio plan for a review-only shortlist. [House preferences](../config/ig-audio-style.json) favor lo-fi hip-hop, soul and vintage funk. Keep original sound, review on Instagram and never publish from this job. The standalone Goodwill test uses its measured timing brief.
