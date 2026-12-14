@@ -75,6 +75,9 @@ jobs:
         env:
           RCLONE_CONFIG: ${{ runner.temp }}/rclone.conf
         run: |
-          [ -f compare/compare.json ] && rclone copyto compare/compare.json \
-            "tf:04_READY_TO_POST/compare/$PLAN-run${{ github.run_id }}-${{ github.run_attempt }}-failed.json" || true
-          echo "A/B replay failed; diagnostics saved privately in Drive 04_READY_TO_POST/compare." >> "$GITHUB_STEP_SUMMARY"
+          if [ -f compare/compare.json ] && rclone copyto compare/compare.json \
+               "tf:04_READY_TO_POST/compare/$PLAN-run${{ github.run_id }}-${{ github.run_attempt }}-failed.json" 2>/dev/null; then
+            echo "A/B replay failed; diagnostics saved privately in Drive 04_READY_TO_POST/compare." >> "$GITHUB_STEP_SUMMARY"
+          else
+            echo "A/B replay failed; diagnostics could not be saved." >> "$GITHUB_STEP_SUMMARY"
+          fi

@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -181,12 +182,31 @@ def main():
         path.write_text(json.dumps(plan, indent=1))
     elif args.action == 'compare':
         args.media.mkdir(parents=True, exist_ok=True)
+        args.outdir.mkdir(parents=True, exist_ok=True)
+        if any(args.outdir.iterdir()):
+            raise SystemExit('Use an empty output directory')
+        # Everything this process and its children (ffmpeg, rclone) write goes to a private log at the
+        # file-descriptor level, so source names and IDs never reach the public Actions log.
+        private = Path(tempfile.mkdtemp()) / 'compare.log'
+        saved = os.dup(1), os.dup(2)
+        log = os.open(private, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+        results, crash = None, None
         try:
-            results = compare(json.loads(args.plan.read_text()), args.outdir, args.media)
-        except Exception as e:                 # source names and IDs stay out of public logs
-            args.outdir.mkdir(parents=True, exist_ok=True)
-            (args.outdir / 'compare.json').write_text(json.dumps(dict(error=f'{type(e).__name__}: {e}')))
-            raise SystemExit('A/B replay could not stage or render; see the private compare.json')
+            os.dup2(log, 1); os.dup2(log, 2)
+            try:
+                results = compare(json.loads(args.plan.read_text()), args.outdir, args.media)
+            except Exception as e:
+                crash = f'{type(e).__name__}: {e}'
+        finally:
+            sys.stdout.flush(); sys.stderr.flush()
+            os.dup2(saved[0], 1); os.dup2(saved[1], 2)
+            os.close(log)
+        report = args.outdir / 'compare.json'
+        data = json.loads(report.read_text()) if report.exists() else {}
+        data.update(log=private.read_text(errors='replace')[-20000:], error=crash)
+        report.write_text(json.dumps(data, indent=1))
+        if crash:
+            raise SystemExit('A/B replay could not stage or render; details are in the private compare.json')
         # Public logs get status only; source errors stay in the private compare.json.
         print(json.dumps({m: ('ok' if 'sha256' in r else 'failed') for m, r in results.items()}))
         if not all('sha256' in r for r in results.values()):

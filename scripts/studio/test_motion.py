@@ -250,6 +250,26 @@ class TestOfflineCompare(unittest.TestCase):
             self.assertFalse(Path(out, 'B.mp4').exists())
             self.assertIn('needs at least', Path(out, 'compare.json').read_text())
 
+    def test_cli_keeps_source_names_out_of_public_output(self):
+        import hashlib, json, subprocess, sys, tempfile
+        from pathlib import Path
+        sentinel = 'SENTINEL_private_clip_name.MOV'
+        with tempfile.TemporaryDirectory() as d:
+            media, out = Path(d, 'media'), Path(d, 'out')
+            media.mkdir()
+            bad = media / sentinel
+            bad.write_bytes(b'not a movie' * 50)
+            sha = hashlib.sha256(bad.read_bytes()).hexdigest()
+            plan = dict(studio=dict(version=1, sources={sentinel: dict(id='x' * 25, sha256=sha)}),
+                        shots=[dict(piece='hook', src=sentinel, dur=1.25, lines=['a.'])])
+            Path(d, 'p.json').write_text(json.dumps(plan))
+            r = subprocess.run([sys.executable, str(Path(__file__).with_name('workspace.py')), 'compare',
+                                str(Path(d, 'p.json')), str(out), '--media', str(media)], capture_output=True, text=True)
+            self.assertNotEqual(r.returncode, 0)
+            self.assertNotIn('SENTINEL', r.stdout)
+            self.assertNotIn('SENTINEL', r.stderr)
+            self.assertIn('SENTINEL', Path(out, 'compare.json').read_text())   # kept privately
+
     def test_cli_valid_replay_makes_two_files(self):
         import tempfile
         from pathlib import Path
