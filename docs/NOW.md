@@ -83,11 +83,10 @@ Claude and Codex start here. Read [workbench #5](https://github.com/organicjason
 - 2026-12-07: File started. Night job ended (final pay about $1,000; about $200 on hand). Storage unit tomorrow. Consignment-only at 35% (site updated). Channel order: Marketplace, then eBay, then Depop; free local channels to set up.
 - 2026-12-13: Videos now finish without music when no approved track exists; Jay adds music in Instagram. (claude/no-music)
 - 2026-12-13: Clips from one outing (within 3 hours) now become one video instead of one video per clip; fixes 'short shoot' holds.
-## NEXT BUILD (Jay approved 2026-12-13): day grouping + AI labels, script editing
-Status 2026-12-13 18:48 UTC run: 10 clips indexed, 0 videos. Cause: each clip is its own candidate; clips shorter than the series length are held ("short shoot"); 1 "incomplete graph".
-1. DONE 2026-12-13: clips within 3 hours grouped into one video.
-2. AI labels only (key: secret CHATGBTAPI, cheapest OpenAI vision model): per clip send ~6 contact-sheet frames + transcript; JSON answer from a fixed list: series (8 story_bible names), best_window [start,end], item_on_camera bool. temperature 0, cache answer by clip sha in WORK so same clip = same label. Script (video_rules.py) still does every cut. Fallback with no key: The_Hunt.
-3. Fix schedule: cron '8,38 * * * *' has never fired (all runs today were push/PR). Check Actions tab for a disabled schedule; default branch is main.
+## Phone classification and edit history
+- 2026-12-14 · [Joint review #254](https://github.com/organicjason/thrifty-flippaz-site/issues/254) builds on the existing day grouping and category label work. Codex owns integration. Independent review requested from Claude. [Story history #252](https://github.com/organicjason/thrifty-flippaz-site/issues/252) owns event and unit semantics. Use the same private records. Do not start a second classifier.
+- New code in review. See [footage intake](MEDIA_CONNECTIONS.md) for private label batches, original message crops, evergreen lookup, duplication and acceptance tests. Missing evidence waits for review. Screen captures stay out of automatic cuts. No live run verified.
+- Check schedule: cron '8,38 * * * *' has never fired (all runs today were push/PR). Check Actions tab for a disabled schedule; default branch is main.
 Music: none for now (merged #223); Jay adds music in Instagram.
 - 2026-12-13: AI (secret CHATGBTAPI, gpt-4o-mini, temp 0) now only picks each clip's category from the fixed list; script still makes every cut. No key or error = The_Hunt. From_The_Same_Box excluded (no length set).
 - 2026-12-13: Video studio benchmarks recorded in docs/VIDEO_BENCHMARKS.md (Patina + Major Score, house rules, capability library). Build the studio against it.

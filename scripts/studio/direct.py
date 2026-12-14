@@ -9,12 +9,14 @@ every pixel. Rules: docs/VIDEO_BENCHMARKS.md.
 Writes out_dir/plan.json, out_dir/reel.mp4, out_dir/review.json.
 Needs OPENAI_API_KEY. STUDIO_MODEL forces a model; otherwise the best available from PREFER.
 """
+import hashlib
 import base64, json, os, re, subprocess, sys, urllib.request
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import render
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-BENCH = open(os.path.join(ROOT, 'docs', 'VIDEO_BENCHMARKS.md')).read()
+with open(os.path.join(ROOT, 'docs', 'VIDEO_BENCHMARKS.md')) as reference:
+    BENCH = reference.read()
 BENCH_SHEETS = [os.path.join(ROOT, 'docs', 'video-benchmarks', f) for f in
                 ('major-score-frames-2s.jpg', 'patina-frames-1s.jpg')]
 PREFER = ['gpt-5.2', 'gpt-5.1', 'gpt-5', 'gpt-4.1', 'gpt-4o']
@@ -112,6 +114,10 @@ def survey(media, work):
     for name in sorted(os.listdir(media)):
         p = os.path.join(media, name)
         if render.is_video(p):
+            if name.lower().startswith(('screenrecording','screen recording')):
+                raise ValueError('Use a reviewed source crop before editing screen footage')
+            with open(p,'rb') as source:
+                digest = hashlib.file_digest(source,'sha256').hexdigest()
             d = duration(p)
             v = sharpness(p, work)
             sharp[name] = v
@@ -125,7 +131,7 @@ def survey(media, work):
                 if len(moments) >= 12:
                     break
             blurry = [round(i / 2, 1) for i in range(len(v)) if v[i] < 0.45 * med]
-            sources.append(dict(src=name, kind='video', seconds=round(d, 2), sharpest_moments=sorted(moments),
+            sources.append(dict(src=name, kind='video', digest=digest, seconds=round(d, 2), sharpest_moments=sorted(moments),
                                 blurry_seconds=blurry[:60]))
             step = max(0.5, d / 48)
             sheet = os.path.join(work, name + '.sheet.jpg')
@@ -160,14 +166,14 @@ Hard rules:
 - Every fact on screen (prices, brands, dates, places, counts) must come from Jay's notes or the transcript,
   or be clearly readable on a tag in the footage (then name the tag in "sources_seen"). Never invent.
 - Never describe condition, quality, value or authenticity. No hype words. No exclamation marks.
-- Video first: at least 70% of the reel's seconds must be from video sources. Spread shots across the whole clip;
+- Video first: at least 70% of the reel's seconds must be from video sources. Use distinct sources, at most 60% of video time from one original;
   pick 'at' from sharpest_moments and avoid blurry_seconds. Each moment used once.
 - Sources of kind "screenshot" (phone screen captures) may not be used as src. Read them for context only.
 - title_card must use a video src (its top strip shows footage).
 - Each shot's dur is a multiple of 1.25 s (1.25 / 2.5 / 3.75). Total 15-30 s (10-30 s if under 20 s of footage exists; shorter beats padded). 5-12 shots. Never reuse a moment.
   Hook in the first 2.5 s, one payoff, a punchline ending (sticker or signoff).
 - Headline lines 2-6 words, end with a period. Line 1 white, line 2 gold. Kickers: 'PLACE / DATE' or 'SOURCE / PRICE'.
-- Only use ladder / stat / chat when real numbers or a real conversation exist.
+- Never draw or rewrite messages. Use only actual reviewed message crops. Only use ladder / stat with real numbers.
 
 """ + VOICE + """
 
@@ -175,7 +181,7 @@ Return JSON: {"sources_seen": {...}, "treatment": "...", "why": "...", "shots": 
 "at": 0, "dur": 2.5, ...piece fields} ]}
 
 PIECE LIBRARY (piece: what it is. fields):
-""" + '\n'.join(f'- {k}: {v}' for k, v in render.PIECES.items()) + "\n\nHOUSE BENCHMARKS:\n" + BENCH
+""" + '\n'.join(f'- {k}: {v}' for k, v in render.PIECES.items() if k != 'chat') + "\n\nHOUSE BENCHMARKS:\n" + BENCH
 
 
 def numbers(text):
@@ -213,6 +219,9 @@ def validate(plan, sources, facts, sharp):
     if not 4 <= len(shots) <= 14:
         probs.append(f'{len(shots)} shots; use 5-12')
     for i, s in enumerate(shots):
+        if s.get('piece') == 'chat' or 'bubbles' in s:
+            probs.append('Use the original message crop only')
+            continue
         if s.get('piece') not in render.PIECES:
             probs.append(f"shot {i}: unknown piece {s.get('piece')}"); continue
         src = known.get(s.get('src'))
@@ -249,6 +258,12 @@ def validate(plan, sources, facts, sharp):
             bad = [n for n in numbers(t) if n not in allowed]
             if bad:
                 probs.append(f"shot {i}: number(s) {bad} in '{t}' are not in Jay's notes or the transcript; remove them")
+    lengths = {}
+    for name, start, end in used:
+        key = known[name].get('digest',name)
+        lengths[key] = lengths.get(key,0) + end-start
+    if video and (len(lengths)<2 or max(lengths.values()) > video*.6 + .001):
+        probs.append('Need more distinct source footage. No original may fill over 60% of video time.')
     if not floor <= total <= 30:
         probs.append(f'total length {total}s; must be {floor}-30 s')
     elif video < 0.7 * total:

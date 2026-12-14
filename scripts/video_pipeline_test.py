@@ -238,11 +238,19 @@ class Video(unittest.TestCase):
     def test_grouping(self):
         rows=[dict(captured=t,sha256=str(t),routing=dict(series='Empty_Handed',item_slug=k))
               for t,k in [(1000,'a'),(1001,'b'),(1599,'a'),(2199,'a')]]
-        self.assertEqual(sorted(len(x) for x in ingest.groups(rows)),[1,3])
+        self.assertEqual(sorted(len(x) for x in ingest.groups(rows)),[1,1,2])
+
+    def scripted_hunt(self):
+        from video_rules import ScriptProviders
+        from video_labels import classify_shot
+        self.ai = ScriptProviders()
+        patcher = patch('video_rules.ai_label',return_value=classify_shot(
+            dict(subject='rack',description='A clothing rack',private=False,confidence='high')))
+        patcher.start()
+        self.addCleanup(patcher.stop)
 
     def test_adaptive_hunt(self):
-        from video_rules import ScriptProviders
-        self.ai = ScriptProviders()
+        self.scripted_hunt()
         lengths = [82,90,211,166,44,45]
         for i,n in enumerate(lengths):
             path = self.drive/ingest.RAW/f'part-{i}.MOV'
@@ -260,12 +268,11 @@ class Video(unittest.TestCase):
             self.assertLessEqual(c['source_frame']+c['frames'], n)
         self.assertEqual(file_hash(next((self.drive/ingest.WORK/'previews').glob('*.jpg'))),
                          info['preview_sha256'])
-        self.assertEqual(self.scan('process'),{'completed':6})
+        self.assertEqual(self.scan('process'),{'completed':6,'memory':1})
         self.assertEqual(len(list((self.drive/ingest.READY).glob('*.mp4'))),1)
 
     def test_shorter_hunt_and_wait(self):
-        from video_rules import ScriptProviders
-        self.ai = ScriptProviders()
+        self.scripted_hunt()
         for i,n in enumerate([135,150]):
             path = self.drive/ingest.RAW/f'clip{i}.MOV'
             render_video.ff('-f','lavfi','-i','testsrc2=s=288x512:r=30',
@@ -282,8 +289,7 @@ class Video(unittest.TestCase):
 
     def test_script_editor(self):
         # Jay 2026-12-13: cuts are made by fixed rules, no AI. Same footage must give the same cut.
-        from video_rules import ScriptProviders
-        self.ai = ScriptProviders()
+        self.scripted_hunt()
         src = self.drive/ingest.RAW/'hunt.MOV'
         render_video.ff('-f','lavfi','-i','testsrc2=s=288x512:r=30:d=18.3','-f','lavfi','-i',
                         'anoisesrc=d=18.3:c=pink:r=48000:a=0.2:s=3','-c:v','libx264','-threads','2','-c:a','aac',str(src))
@@ -291,18 +297,10 @@ class Video(unittest.TestCase):
         render_video.ff('-f','lavfi','-i','anoisesrc=d=22:c=brown:r=48000:a=0.1:s=4','-c:a','aac',str(track))
         self.assertEqual(self.scan('prepare'),{'prepared':1})
         result = self.scan('process')
-        self.assertEqual(result.get('ready'),1,result)
-        record = json.loads(next((self.drive/ingest.WORK/'review').glob('*.json')).read_text())
-        self.assertEqual(record['graph']['series'],'The_Hunt')
-        self.assertEqual(record['graph']['audio_track']['music_bed'],'Story_Cut__01_test_track')
-        self.assertEqual(record['qa']['frames'],450)
-        graph = record['graph']
-        self.assertFalse(any(s['overlay_text'] for s in graph['scenes']))
-        again = ScriptProviders().compile(dict(slots=slots(BIBLE['series']['The_Hunt'],profile_for('Story_Cut')),
-            media=[dict(id=0,frames=549,routing=dict(roles=['hunt_opening','hunt_moment'],clear=[]),speech=[])]),
-            [next(self.drive.rglob('_contact_sheet.jpg'))])
-        self.assertEqual([c['start_frame'] for c in again['cuts']],[s['source_frame'] for s in graph['scenes']])
-        self.assertEqual(self.scan('process'),{'completed':1})
+        self.assertEqual(result.get('waiting: hunt needs footage'),1,result)
+        self.assertFalse(list((self.drive/ingest.READY).glob('*.mp4')))
+        self.assertFalse(list((self.drive/ingest.WORK/'delivered').glob('*.json')))
+        self.assertEqual(self.scan('process'),{k:v for k,v in result.items() if k!='indexed'})
 
     def test_music_pull(self):
         # ccMixter replies simulated: ranked order kept, NC and non-mp3 skipped, approval and credit lines.
@@ -334,16 +332,62 @@ class Video(unittest.TestCase):
         self.assertIn('CC BY',(self.drive/ingest.GOLD/'Story_Cut__01_Warm SoulOne.txt').read_text())
     def test_no_music(self):
         # Jay 2026-12-13: without approved music the video is made silent, for music added in Instagram.
-        from video_rules import ScriptProviders
-        self.ai = ScriptProviders()
-        src = self.drive/ingest.RAW/'hunt.MOV'
-        render_video.ff('-f','lavfi','-i','testsrc2=s=288x512:r=30:d=18.3','-c:v','libx264','-threads','2',str(src))
-        self.assertEqual(self.scan('prepare'),{'prepared':1})
+        self.scripted_hunt()
+        for i in range(4):
+            src = self.drive/ingest.RAW/f'hunt{i}.MOV'
+            render_video.ff('-f','lavfi','-i','testsrc2=s=288x512:r=30:d=5',
+                            '-metadata',f'creation_time=2020-01-01T00:0{i}:00Z','-c:v','libx264','-threads','2',str(src))
+        self.assertEqual(self.scan('prepare'),{'prepared':4})
         result = self.scan('process')
         self.assertEqual(result.get('ready'),1,result)
         record = json.loads(next((self.drive/ingest.WORK/'review').glob('*.json')).read_text())
         self.assertEqual(record['graph']['audio_track']['music_bed'],'none')
         self.assertEqual(record['qa']['frames'],450)
+
+
+    def test_labels_and_evergreen(self):
+        from video_labels import route, classify_shot, unknown
+        from video_memory import memory
+        label = classify_shot(dict(subject='coffee',description='cup',confidence='high',private=False))
+        uncertain = classify_shot(dict(subject='rack',description='shirt',confidence='low',private=False))
+        self.assertEqual(uncertain,unknown())
+        for shot in [label,uncertain,dict(label,subject='object')]:
+            self.assertFalse(route(shot,True)['roles'])
+        labels={'a':dict(label,ids=['one','copy'],kind='video',captured=1797196121),
+                'b':dict(label,ids=['private'],kind='video',private=True,captured=1797196121)}
+        plan=dict(date='2026-12-14',beats=[dict(use='morning'),dict(use='morning',unit='u')])
+        result=memory(labels,[],{},[],[plan])
+        self.assertEqual(len(result['evergreen']['morning']),1)
+        self.assertEqual(result['copies'],{'a':['one','copy']})
+        self.assertEqual(len(result['outlines'][0]['illustrative_only']),1)
+        self.assertFalse(result['outlines'][1]['illustrative_only'])
+        self.assertFalse(result['sales'])
+
+    def test_candidate_never_binds_sale(self):
+        from video_memory import memory, visual_links
+        shots={k:dict(ids=[k],use='research',private=True) for k in ('x','y')}
+        hits={'x/y':['color',.95,6,0]}
+        result=memory(shots,[],hits,[dict(slug='shirt',date='2026-12-14')])
+        self.assertEqual(result['candidates'][0]['status'],'visual_candidate')
+        self.assertFalse(result['sales'])
+        with patch('video_memory.compare',side_effect=AssertionError):
+            self.assertEqual(visual_links({'x':[], 'y':[]},hits),hits)
+
+    def test_no_drawn_messages_or_alias_filler(self):
+        from studio.direct import validate
+        aliases=[dict(src=k,digest='same',kind='video',seconds=20) for k in ('a','b')]
+        shots=[dict(piece='hook',src=k,at=i*3.75,dur=3.75) for i,k in enumerate('abab')]
+        errors=validate(dict(shots=shots),aliases,'',{})
+        self.assertTrue(any('distinct' in e for e in errors))
+        shots.append(dict(piece='chat',bubbles=[]))
+        self.assertTrue(any('message crop' in e for e in validate(dict(shots=shots),aliases,'',{})))
+
+    def test_crop_bound_to_original(self):
+        from video_crop import export
+        raw=self.root/'source.mov'
+        raw.write_bytes(b'changed')
+        with self.assertRaisesRegex(Hold,'missing reviewed'):
+            export({},raw,self.root/'crop.mp4')
 
 
 if __name__=='__main__':

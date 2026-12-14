@@ -1,0 +1,299 @@
+"""Private, replayable day and item index. A visual match never grants sale or publishing rights."""
+import base64
+from collections import defaultdict
+from datetime import datetime
+import json
+from pathlib import Path
+import subprocess
+from zoneinfo import ZoneInfo
+
+import numpy as np
+from PIL import Image, ImageOps
+
+from video_api import ROOT, file_hash, fingerprint, need
+
+PT = ZoneInfo('America/Los_Angeles')
+
+
+def describe(rgb):
+    import cv2
+    cv2.setNumThreads(1)
+    height, width = rgb.shape[:2]
+    small = cv2.resize(rgb, (384, max(1, round(height * 384 / width))))
+    keys, desc = cv2.SIFT_create(nfeatures=700, contrastThreshold=.02).detectAndCompute(
+        cv2.cvtColor(small, cv2.COLOR_RGB2GRAY), None)
+    if desc is None:
+        return None
+    hsv = cv2.cvtColor(cv2.resize(rgb,(128,192)),cv2.COLOR_RGB2HSV)
+    vivid = hsv[(hsv[:,:,1]>104)&(hsv[:,:,2]>80)]
+    hues = np.bincount((vivid[:,0].astype(int)+5)%180//10,minlength=18)
+    color = (hues / max(1,len(vivid))).round(4) if len(vivid)>3000 else np.zeros(18)
+    return dict(color=color.tolist(), points=[list(map(round, k.pt)) for k in keys],
+                features=base64.b64encode(desc.astype('uint8').tobytes()).decode())
+
+
+def compare(a, b):
+    """Local features with ratio and geometry checks. Return evidence, never an identity."""
+    import cv2
+    if not a or not b or min(len(a['points']), len(b['points'])) < 8:
+        return 0
+    def unpack(row):
+        return np.frombuffer(base64.b64decode(row['features']), dtype='uint8').reshape(-1,128)
+    pairs = cv2.BFMatcher().knnMatch(unpack(a), unpack(b), k=2)
+    good = {m.trainIdx:m for m,n in pairs if m.distance < .76*n.distance}
+    if len(good)<8:
+        return 0
+    x = np.float32([a['points'][m.queryIdx] for m in good.values()])
+    y = np.float32([b['points'][i] for i in good])
+    transform, mask = cv2.estimateAffinePartial2D(x, y, ransacReprojThreshold=6)
+    if transform is None or mask.sum()<8:
+        return 0
+    if min(np.linalg.norm(np.ptp(p[mask.ravel()>0],axis=0)) for p in (x,y)) < 25:
+        return 0
+    return int(mask.sum())
+
+
+def sample(path, seconds=None):
+    if seconds is None:
+        if path.suffix.lower() in ('.heic','.heif'):
+            converted = path.with_suffix('.converted.jpg')
+            subprocess.run(['heif-convert',str(path),str(converted)],check=True,
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=45)
+            path = converted
+        with Image.open(path) as im:
+            return [(0, describe(np.asarray(ImageOps.exif_transpose(im).convert('RGB'))))]
+    import cv2
+    video = cv2.VideoCapture(str(path))
+    try:
+        result = []
+        for second in sorted(set([0, 1] + [int(i*seconds/6) for i in range(1,6)])):
+            if second >= seconds:
+                continue
+            video.set(cv2.CAP_PROP_POS_MSEC, second*1000)
+            ok, frame = video.read()
+            if ok:
+                result.append((second,describe(cv2.cvtColor(frame, cv2.COLOR_BGR2RGB))))
+        return result
+    finally:
+        video.release()
+
+
+def palette(a, b):
+    if not a or not b:
+        return 0
+    x,y = np.asarray(a['color']),np.asarray(b['color'])
+    if min(np.sum(x>.06),np.sum(y>.06)) < 3:
+        return 0
+    score = np.sqrt(x*y).sum()
+    return round(float(score),3) if score>=.93 else 0
+
+
+def visual_links(features, known=None):
+    """Only compare pairs affected by new media. One receipt per unordered pair."""
+    previous = known or {}
+    links = {}
+    keys = sorted(features)
+    for pos, one in enumerate(keys):
+        for two in keys[pos+1:]:
+            pair = one + '/' + two
+            if pair in previous:
+                links[pair] = previous[pair]
+                continue
+            best = max(((compare(a,b),t,u) for t,a in features[one] for u,b in features[two]),
+                       default=(0,0,0))
+            color = max(((palette(a,b),t,u) for t,a in features[one] for u,b in features[two]),
+                        default=(0,0,0))
+            links[pair] = (['geometry', *best] if best[0] else
+                           ['color', *color] if color[0] else None)
+    return links
+
+
+def memory(labels, events, matches, sales, plans=()):
+    days, threads, by_id, units = defaultdict(list), defaultdict(list), {}, defaultdict(list)
+    source_events, suggestions = defaultdict(list), []
+    for digest, item in labels.items():
+        for source in item.get('ids', []):
+            if source:
+                need(by_id.setdefault(source,digest)==digest, 'source changed')
+        if item.get('thread'):
+            threads[item['thread']].append(digest)
+    bindings, confirmed, seen = {}, {}, {}
+    for event in events:
+        if event['id'] in seen:
+            need(seen[event['id']]==event,'event conflict')
+            continue
+        seen[event['id']] = event
+        for unit, fields in event.get('units',{}).items():
+            units[unit].append(event['id'])
+            slug = fields.get('slug')
+            if slug:
+                need(bindings.setdefault(slug,unit)==unit and confirmed.setdefault(unit,slug)==slug,
+                     'ambiguous inventory link')
+        for ref in event.get('media',[]):
+            digest = by_id.get(ref['id'])
+            if digest:
+                source_events[digest].append(dict(event=event['id'],role=ref['role'],unit=ref.get('unit')))
+    evergreen, by_object = defaultdict(list), defaultdict(list)
+    for digest,item in sorted(labels.items(),key=lambda p: (p[1].get('captured') or 0,p[0])):
+        stamp = item.get('captured')
+        day = datetime.fromtimestamp(stamp,PT).date().isoformat() if stamp else 'undated'
+        subject = item.get('subject')
+        for phrase in item.get('objects',[]):
+            by_object[phrase].append(digest)
+        if item.get('kind')=='video' and not item.get('private',True):
+            use = {'coffee':'morning','approach':'approach','road':'travel','rack':'search',
+                   'entry':'interior','fresh_rack':'search','storefront':'location_only'}.get(subject)
+            if use:
+                evergreen[use].append(dict(source=digest, capture_day=day, evidence=False,
+                    status='review', session=item.get('session')))
+        days[day].append(dict(source=digest, captured=stamp, use=item['use'],
+                              events=source_events.get(digest,[]),
+                              selection='crop_only' if item.get('crop',{}).get('reviewed') else
+                              'context_only' if item.get('private',True) else 'review'))
+    for shot, hit in matches.items():
+        if not hit:
+            continue
+        a,b = shot.split('/')
+        if a in labels and b in labels:
+            suggestions.append(dict(sources=[a,b], at_seconds=hit[2:], method=hit[0], score=hit[1],
+                                    references=source_events.get(a,[])+source_events.get(b,[]),
+                                    status='visual_candidate'))
+    # A possible visual match can retrieve prior research, never a price or proof of ownership.
+    for suggestion in suggestions:
+        related = {labels[k].get('candidate_unit') for k in suggestion['sources']} - {None}
+        suggestion['research_events'] = sorted({e for u in related for e in units.get(u, [])})
+    verified = {}
+    for slug,unit in bindings.items():
+        rows = [s for s in sales if s.get('slug')==slug]
+        if len(rows)==1 and rows[0].get('date'):
+            verified[unit] = {k:rows[0][k] for k in ('date','price','shipping') if k in rows[0]}
+    # A plan is a request, never evidence of a completed scene or a sale.
+    outlines = []
+    for plan in plans:
+        day = plan['date']
+        for beat in plan['beats']:
+            choices = [r for r in days.get(day,[]) if r['use']==beat['use']]
+            if beat.get('unit'):
+                choices = [r for r in choices if any(ref['unit']==beat['unit'] and ref['role']=='product'
+                           for ref in r['events'])]
+            fallback = []
+            if not beat.get('unit') and beat.get('use') in ('morning','arrival','browsing','transition'):
+                category = {'arrival':'approach','browsing':'search','morning':'morning','transition':'travel'}[beat['use']]
+                fallback = [b for b in evergreen.get(category,[]) if b['capture_day'] < day]
+            outlines.append(dict(date=day, requested=beat, observations=choices, illustrative_only=fallback))
+    return dict(days=days, intent=list(plans), outlines=outlines, evergreen=evergreen,
+                object_leads={k:v for k,v in by_object.items() if len(v)>1},
+                copies={k:v['ids'] for k,v in labels.items() if len(v.get('ids',[]))>1},
+                labels=labels, events=seen, threads=threads,
+                units=units, sales=verified, candidates=suggestions)
+
+
+def record_memory(d, work, reviewed, observations):
+    """Incrementally cache local features. Keep originals and review records immutable."""
+    labels = dict(observations)
+    for digest, label in reviewed.items():
+        prior = labels.get(digest,{})
+        ids = sorted(set(filter(None, prior.get('ids',[])+label.get('ids',[]))))
+        labels[digest] = dict({**prior, **label},ids=ids)
+    events, plans, features, failures = [], [], {}, []
+    old = {}
+    for key in sorted(d.known):
+        if key.startswith(work+'/story-events-') and key.endswith('.json'):
+            events.extend(d.read_json(key[len(work)+1:])['events'])
+        elif key.startswith(work+'/day-plan-') and key.endswith('.json'):
+            plans.append(d.read_json(key[len(work)+1:]))
+    # Each source stays addressable after a rename. Include the still-photo collection.
+    original = {row['ID']:k for k,row in d.known.items() if row.get('ID')}
+    if d.root=='tf:':
+        for folder in ('Library/Photos','Library/Screenshots'):
+            entries = json.loads(d.rc('lsjson',d.remote(folder),'-R','--files-only','--hash-type','md5'))
+            for row in entries:
+                if row.get('ID'):
+                    path = folder+'/'+row['Path']
+                    original[row['ID']] = path
+                    d.known[path] = row
+    # Match moved originals and byte-identical aliases before fetching another copy.
+    hashes = {row.get('ID'): row.get('Hashes',{}).get('md5') for row in d.known.values()}
+    md5_index = {hashes[i]:k for k,label in labels.items() for i in label.get('ids',[]) if i and hashes.get(i)}
+    for key,meta in list(d.known.items()):
+        if key.startswith(work+'/') or not meta.get('ID'):
+            continue
+        same = md5_index.get(meta.get('Hashes',{}).get('md5'))
+        if same:
+            ids = labels[same].setdefault('ids',[])
+            if meta['ID'] not in ids:
+                ids.append(meta['ID'])
+            continue
+        if not key.startswith(('01_RAW_INTAKE/','Library/Photos/', 'Library/Screenshots/')):
+            continue
+        suffix = Path(key).suffix.lower()
+        if suffix not in ('.jpg','.jpeg','.heic','.heif','.png','.webp'):
+            continue
+        if not meta.get('ID') or any(meta['ID'] in a.get('ids',[]) for a in labels.values()):
+            continue
+        # Unknown screenshots are private evidence. Never send stills to a model.
+        md5 = meta['Hashes']['md5']
+        cached = d.read_json('visual/stills/'+md5+'.json')
+        if not cached:
+            path = d.fetch(key,d.temp/(md5+suffix))
+            if suffix in ('.heic','.heif'):
+                import re
+                with path.open('rb') as fh:
+                    match = re.search(rb'20[0-9]{2}:[0-9]{2}:[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}',fh.read(262144))
+                stamp = match[0].decode() if match else None
+            else:
+                with Image.open(path) as photo:
+                    stamp = photo.getexif().get(306)
+            captured = None
+            if stamp:
+                try:
+                    captured = datetime.strptime(stamp,'%Y:%m:%d %H:%M:%S').replace(tzinfo=PT).timestamp()
+                except ValueError:
+                    pass
+            cached = dict(sha256=file_hash(path),captured=captured)
+            d.put_json('visual/stills/'+md5+'.json',cached)
+        screen = suffix=='.png' or 'Screenshots/' in key
+        md5_index[md5] = cached['sha256']
+        labels.setdefault(cached['sha256'],dict(ids=[meta['ID']],use='review',private=screen,
+                        kind='screenshot' if screen else 'photo',captured=cached['captured']))
+    for digest,item in sorted(labels.items()):
+        if item.get('private') or item.get('kind')=='screenshot':
+            continue
+        name = 'visual/v1/'+digest+'.json'
+        try:
+            data = d.read_json(name)
+            if data is None:
+                key = next((original[v] for v in item.get('ids',[]) if v in original),None)
+                if not key:
+                    continue
+                path = d.fetch(key,d.temp/(digest+'.original'+Path(key).suffix.lower()))
+                need(file_hash(path)==digest,'visual source changed')
+                seconds = None
+                if item['kind']=='video':
+                    seconds = float(subprocess.check_output(['ffprobe','-v','error','-show_entries',
+                        'format=duration','-of','csv=p=0',str(path)],timeout=30))
+                data = sample(path,seconds)
+                need(data,'no visual samples')
+                d.put_json(name,data)
+                path.unlink()
+            features[digest] = data
+        except Exception:
+            failures.append(digest)
+    # One immutable comparison cache per source set. New sources reuse old pair scores.
+    cache = 'visual/pairs/'+fingerprint(sorted(features))+'.json'
+    hits = d.read_json(cache)
+    if hits is None:
+        candidates = [k for k in d.known if k.startswith(work+'/visual/pairs/')]
+        if candidates:
+            newest = max(candidates,key=lambda k:d.known[k].get('ModTime',''))
+            old = d.read_json(newest[len(work)+1:])
+        hits = visual_links(features, old)
+        d.put_json(cache,hits)
+    sales = json.loads((ROOT/'src/data/recent-sales.json').read_text())['sales']
+    result = memory(labels, events, hits, sales, plans)
+    result['incomplete_visual_sources'] = failures
+    key = 'day-memory/'+fingerprint(result)+'.json'
+    if work+'/'+key not in d.known:
+        d.put_json(key,result)
+    need(not failures,'visual samples incomplete')
+    return 'memory'

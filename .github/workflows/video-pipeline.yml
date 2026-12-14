@@ -40,7 +40,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone python3-pil python3-fonttools python3-brotli python3-numpy
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone python3-pil python3-fonttools python3-brotli python3-numpy python3-opencv libheif-examples
       - name: Offline pipeline tests with isolated local media
         run: /usr/bin/python3 scripts/video_pipeline_test.py
   intake:
@@ -68,7 +68,7 @@ jobs:
           echo "drive=$DRIVE" >> "$GITHUB_OUTPUT"
           echo "Effective mode=$mode" | tee -a "$GITHUB_STEP_SUMMARY"
       - if: steps.config.outputs.drive == 'true'
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone python3-pil python3-fonttools python3-brotli python3-numpy
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone python3-pil python3-fonttools python3-brotli python3-numpy python3-opencv libheif-examples
       - name: Speech-to-text for JASON_ captions (faster-whisper, runs here, free)
         if: steps.config.outputs.drive == 'true' && steps.config.outputs.scripted == 'true' && steps.config.outputs.mode == 'process'
         run: /usr/bin/python3 -m pip install -q --break-system-packages faster-whisper

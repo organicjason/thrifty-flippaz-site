@@ -103,7 +103,12 @@ def compile_graph(indexes, sheets, ai):
     first = indexes[0]['routing']
     series, item = first['series'], first['item_slug']
     need(series in BIBLE['series'], 'unrouted footage')
-    need(all(a['routing']['series']==series and a['routing']['item_slug']==item for a in indexes),'different items')
+    scripted = getattr(ai, 'scripted', False)
+    need(all(a['routing']['series']==series and (a['routing']['item_slug']==item or
+             (scripted and series=='The_Hunt')) for a in indexes),'different items')
+    if scripted:
+        need(len({x['sha256'] for x in indexes}) >= 2, 'hunt needs footage' if series=='The_Hunt' else 'sequence needs variety')
+        need(len({x.get('label',{}).get('session') for x in indexes}) == 1, 'mixed outings')
     route = BIBLE['series'][series]
     sale_key = indexes[0].get('sale_slug')
     need(all(x.get('sale_slug')==sale_key for x in indexes),'mixed sale references')
@@ -130,7 +135,7 @@ Select clear physical object footage for the first slot without speech. Match ea
 Use exactly one supplied payoff. Use supporting speech when necessary for an observation, research,
 a current status, tally, item detail or outcome. Do not infer events, prices or connections. If impossible return {}."""
     plan = None
-    if not adaptive or (len(media)==1 and media[0]['frames']>=route['seconds'][1]*FPS):
+    if not adaptive:
         plan = ai.decide('compile',prompt,dict(slots=timeline,media=media,payoffs=BIBLE['payoffs'],sale=sale),sheets)
     if adaptive and not plan:
         timeline, plan = ai.hunt_plan(media,sheets,route['seconds'][1]*FPS,
@@ -194,6 +199,13 @@ a current status, tally, item detail or outcome. Do not infer events, prices or 
                            frames=n,duration_sec=n/FPS,source_frame=start,media_file=x['media'],
                            sha256=x['sha256'],focal_point_quadrant=focus,graphic_safe_zone=corner,
                            effect_preset=effect,overlay_text=text,callout_pin=pin,badge_frames=badge_frames,sfx_cue=None))
+    if scripted:
+        lengths = {}
+        for scene in scenes:
+            digest = scene['sha256']
+            lengths[digest] = lengths.get(digest, 0) + scene['frames']
+        need(len(lengths) >= 2 and max(lengths.values()) * 5 <= sum(lengths.values()) * 3,
+             'sequence needs variety')
     required = {'verified_sale_and_shipping','small_sale_payout','jason_observation','actual_decision',
                 'honest_recap','research_or_sold_comp','current_status','sold_and_remaining','days_listed_ticker'}
     for _,_,role in route['beats']:
