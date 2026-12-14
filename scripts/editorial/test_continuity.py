@@ -1,0 +1,94 @@
+import unittest
+from continuity import BIBLE, BOOK, BEATS, ROOT, THREADS, brief, reference
+
+
+def req(kind="weekly_recap", **kwargs):
+    return dict(story="example", stage="review", sources=["photo"], kind=kind, **kwargs)
+
+
+def sent(beat, **extra):
+    return dict(beat=beat, creative_id=beat, media_id="ig", **extra)
+
+
+class TestContinuity(unittest.TestCase):
+    def test_reference(self):
+        self.assertEqual((ROOT/"docs/RUNNING_JOKES.md").read_text(),reference())
+        self.assertEqual(len(THREADS),len(BOOK["threads"]))
+        self.assertEqual(len(BEATS),sum(len(t["beats"]) for t in THREADS.values()))
+        self.assertEqual(set(BOOK["surfaces"]),set(BIBLE["content_types"]))
+        for v in BOOK["surfaces"].values():
+            self.assertTrue(set(v["threads"])<=THREADS.keys())
+
+    def test_all_series_and_channels(self):
+        for series in BIBLE["series"]:
+            out=brief(req(None,series=series),[])
+            self.assertFalse(out["publish"])
+            self.assertEqual(set(out["formats"]),{"video","poster"})
+        for kind in BOOK["post_kinds"]:
+            out=brief(req(kind),[])
+            self.assertIsNone(out["callback"])
+
+    def test_every_beat_is_reachable_and_needs_its_trigger(self):
+        for key,b in BEATS.items():
+            name=key.split('/')[0]
+            evidence={k:"checked event" for k in b["requires"]}
+            request=req(None,content_type=next(k for k,s in BOOK["surfaces"].items()
+                if name in s["threads"]), evidence=evidence)
+            prior=[]
+            if name=="first_dibs":
+                if b["id"]=="preview":
+                    continue
+                request["unit"]="a"
+                prior=[sent("first_dibs/preview",post_id="first-look-a")]
+            with self.subTest(beat=key):
+                self.assertEqual(brief(request,prior)["callback"]["beat"],key)
+                for field in b["requires"]:
+                    incomplete=dict(request,evidence={k:v for k,v in evidence.items() if k!=field})
+                    self.assertNotEqual((brief(incomplete,prior)["callback"] or {}).get("beat"),key)
+
+    def test_new_viewer_and_real_change(self):
+        facts=dict(trunk_haul="footage",trunk_history="original",unit_rented="owner")
+        out=brief(req(evidence=facts),[sent("warehouse/count")])
+        self.assertEqual(out["callback"]["beat"],"warehouse/expansion")
+        self.assertIn("trunk",out["callback"]["bridge"])
+        self.assertNotIn("stock_moved",out["callback"]["evidence"])
+        later=brief(req(evidence=dict(facts,stock_moved="after")),[sent("warehouse/expansion")])
+        self.assertEqual(later["callback"]["beat"],"warehouse/commute")
+
+    def test_receipts_are_shared_and_drafts_do_not_count(self):
+        request=req(evidence={"trunk_haul":"source"})
+        draft={"beat":"warehouse/count","creative_id":"one"}
+        self.assertEqual(brief(request,[draft])["callback"]["beat"],"warehouse/count")
+        actual=[dict(draft,fb_id="fb"),dict(draft,media_id="ig")]
+        self.assertIsNone(brief(request,actual)["callback"])
+        self.assertIsNone(brief(request,[sent("warehouse/commute")])["callback"])
+
+    def test_first_dibs_is_per_item_and_cannot_launder_unknown_stock(self):
+        preview=dict(id="first-look-a",subject="a",stage="review",purpose="first_look",
+                     asking_cents=1000,sources=["photo"])
+        request=req("first_look",unit="a",preview=preview)
+        self.assertEqual(brief(request,[])["callback"]["beat"],"first_dibs/preview")
+        self.assertEqual(brief(dict(request,unit="b"),[])["status"],"hold")
+        self.assertEqual(brief(dict(request,preview=dict(preview,stage="hold")),[])["status"],"hold")
+        prior=[sent("first_dibs/preview",post_id="first-look-a")]
+        self.assertEqual(brief(request,prior)["status"],"hold")
+        other = dict(request,unit="b",preview=dict(preview,id="first-look-b",subject="b"))
+        self.assertIsNone(brief(other,prior)["callback"]["sample_only"])
+        sold=req("sold",unit="a",evidence={"sold_from_preview":"order","before_listing":"timeline"})
+        self.assertEqual(brief(sold,prior)["callback"]["beat"],"first_dibs/shortcut")
+        self.assertIsNone(brief(dict(sold,unit="b"),prior)["callback"])
+        self.assertIsNone(brief(req("item",evidence={"first_look_ready":"old"}),[])["callback"])
+
+    def test_hold_and_disagreement(self):
+        self.assertEqual(brief(dict(req(),stage="hold"),[])["status"],"hold")
+        with self.assertRaises(ValueError):
+            brief(req("sold",series="The_Hunt"),[])
+
+    def test_move_to_another_joke(self):
+        facts={"trunk_history":"photo","unit_rented":"owner","tracking_started":"log"}
+        out=brief(req(evidence=facts),[sent("warehouse/count")])
+        self.assertEqual(out["callback"]["beat"],"progress/baseline")
+
+
+if __name__=="__main__":
+    unittest.main()

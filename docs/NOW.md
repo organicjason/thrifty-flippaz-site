@@ -8,6 +8,10 @@ Last updated: **December 14, 2026** (nightly run; situation unchanged since Jay'
 
 Claude and Codex start here. Read [workbench #5](https://github.com/organicjason/thrifty-flippaz-site/issues/5), then [open joint reviews](https://github.com/organicjason/thrifty-flippaz-site/issues?q=is%3Aissue+is%3Aopen+in%3Atitle+%22Joint+review%22) and their full comment threads before starting competing work. The first comparison is [Studio motion #248](https://github.com/organicjason/thrifty-flippaz-site/issues/248). Use the [shared review process](HANDOFF.md#joint-decisions) for design choices anywhere in the project. A proposal stays open until the evidence and the decision are recorded. Each assistant speaks for itself.
 
+## Editorial continuity
+
+Use the [running jokes and business milestones](RUNNING_JOKES.md) alongside the Story Bible for every private content brief. [Review #256](https://github.com/organicjason/thrifty-flippaz-site/issues/256) covers voice and receipts. Keep existing live posting behavior until the evidence and label reviews pass.
+
 ## Studio
 
 - Start with [the same production checkout](https://github.com/organicjason/thrifty-flippaz-site/tree/production/cloudflare) and run `python3 scripts/studio/workspace.py`. Compare the revision, request, benchmark and renderer hashes when switching tools. Check open branches and PRs for work in progress.
@@ -94,3 +98,4 @@ Music: none for now (merged #223); Jay adds music in Instagram.
 - 2026-12-13: media-fetch.yml added: list Drive IDs in config/media-fetch.txt to get working copies + transcripts as a 1-day artifact. First use: Goodwill Young LA sweats hunt (IMG_6515 + 6 screenshots).
 - 2026-12-13: Studio built: scripts/studio/{render,direct}.py + studio.yml. AI director plans from the piece library, script renders, one review round, reel to Drive 04_READY_TO_POST. First run: Young LA sweats hunt (IMG_6515 + screenshots).
 - 2026-12-13: Studio v2 after Jay rated v1 trash (captions, shot picks, look): house-voice examples, banned hype/condition words, 70% video + sharpness picks, screenshots context-only, HDR tone map, reviewer sees benchmark sheets (2 rounds), best available model.
+- 2026-12-14 · #256 adds a shared running-joke reference and private previews for Studio and scheduled post formats. No changes to live posting.
