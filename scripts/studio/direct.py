@@ -164,7 +164,7 @@ Hard rules:
   pick 'at' from sharpest_moments and avoid blurry_seconds. Each moment used once.
 - Sources of kind "screenshot" (phone screen captures) may not be used as src. Read them for context only.
 - title_card must use a video src (its top strip shows footage).
-- Each shot's dur is a multiple of 1.25 s (1.25 / 2.5 / 3.75). Total 15-30 s. 6-12 shots.
+- Each shot's dur is a multiple of 1.25 s (1.25 / 2.5 / 3.75). Total 15-30 s (10-30 s if under 20 s of footage exists; shorter beats padded). 5-12 shots. Never reuse a moment.
   Hook in the first 2.5 s, one payoff, a punchline ending (sticker or signoff).
 - Headline lines 2-6 words, end with a period. Line 1 white, line 2 gold. Kickers: 'PLACE / DATE' or 'SOURCE / PRICE'.
 - Only use ladder / stat / chat when real numbers or a real conversation exist.
@@ -205,9 +205,13 @@ def validate(plan, sources, facts, sharp):
     # simple sums/products of stated numbers are fine (two at $7 -> $14)
     allowed |= {'%g' % (a + b) for a in nums for b in nums} | {'%g' % (a * b) for a in nums for b in nums if min(a, b) <= 10}
     total = video = 0
+    used = []  # (src, start, end) windows already on screen
+    bench = {part.strip().lower().rstrip('.') for l in re.findall(r'"([^"]{8,})"', VOICE) for part in l.split(' / ')}
+    footage = sum(x.get('seconds', 0) for x in sources if x['kind'] == 'video')
+    floor = 15 if footage >= 20 else 10  # thin footage: a shorter reel beats a padded one
     shots = plan.get('shots', [])
-    if not 5 <= len(shots) <= 14:
-        probs.append(f'{len(shots)} shots; use 6-12')
+    if not 4 <= len(shots) <= 14:
+        probs.append(f'{len(shots)} shots; use 5-12')
     for i, s in enumerate(shots):
         if s.get('piece') not in render.PIECES:
             probs.append(f"shot {i}: unknown piece {s.get('piece')}"); continue
@@ -227,9 +231,16 @@ def validate(plan, sources, facts, sharp):
                 win = v[int(s['at'] * 2):int((s['at'] + s['dur']) * 2)] or [med]
                 if sum(win) / len(win) < 0.5 * med:
                     probs.append(f"shot {i}: {s['src']} at {s['at']}s is blurry; pick a sharpest_moment")
+            for (u, a, b) in used:
+                if u == s['src'] and s['at'] < b - 0.25 and s['at'] + s['dur'] > a + 0.25:
+                    probs.append(f"shot {i}: reuses {s['src']} {a}-{b}s already on screen; every moment once")
+                    break
+            used.append((s['src'], s['at'], s['at'] + s['dur']))
             video += s['dur']
         total += s['dur']
         for t in strings(s):
+            if t.strip().lower().rstrip('.') in bench:
+                probs.append(f"shot {i}: '{t}' copies a benchmark line word for word; write a new one in that voice")
             if '!' in t:
                 probs.append(f"shot {i}: no exclamation marks ('{t}')")
             hit = [b for b in BANNED if re.search(r'\b' + re.escape(b) + r'\b', t.lower())]
@@ -238,8 +249,8 @@ def validate(plan, sources, facts, sharp):
             bad = [n for n in numbers(t) if n not in allowed]
             if bad:
                 probs.append(f"shot {i}: number(s) {bad} in '{t}' are not in Jay's notes or the transcript; remove them")
-    if not 15 <= total <= 30:
-        probs.append(f'total length {total}s; must be 15-30 s')
+    if not floor <= total <= 30:
+        probs.append(f'total length {total}s; must be {floor}-30 s')
     elif video < 0.7 * total:
         probs.append(f'only {video}s of {total}s is video; at least 70% must be video')
     return probs

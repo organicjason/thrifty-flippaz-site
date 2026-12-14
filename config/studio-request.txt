@@ -1,8 +1,9 @@
-# Studio request (run 2, v2 director 2026-12-13): editing this file makes .github/workflows/studio.yml produce one Reel into
+# Studio request (run 3, adds IMG_6528 2026-12-13): editing this file makes .github/workflows/studio.yml produce one Reel into
 # Thrifty Flippaz Drive / 04_READY_TO_POST. Lines: "notes: ..." (Jay's facts, the only allowed
 # source for prices/dates besides the transcript) and Drive file IDs (videos and stills).
 notes: Goodwill, Dec 13 2026. Went back into Goodwill to get b-roll, walked into a fresh rack, found two Young LA sweats for $7 each, bought both, got it on video, came back out. Jay calls it The Hunt.
 1nXHYLMIJ7ewXAAtpC3plKtBTuYNjYqpk
+1pKW74ctnIfs3QMRYxqA5kXA7fX6cBP9X
 1OIy-aXCkB6HXIAK6o6tLfkrtw2UMz_R4
 1cZpNHnPcnh_lkCSg3uV1pTuEUiPWuGA4
 1t9kdPzPoifRJ9YCIiAp7OmffreE7HQeZ
