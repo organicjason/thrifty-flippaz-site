@@ -322,7 +322,9 @@ def sweep(d, mode, ai, now, budget=None):
     events = Counter()
     def beat(stage):
         # Public log: stage, elapsed time and counts only. Never names, IDs or provider text.
-        counts = {('held' if k.startswith('held:') else k): v for k, v in events.items()}
+        counts = Counter()
+        for k, v in events.items():
+            counts['held' if k.startswith('held:') else k] += v
         print(f'[intake] {stage} t={int(time.time()-started)}s {json.dumps(counts, sort_keys=True)}',
               file=sys.stderr, flush=True)
     def attempt(fn):
@@ -388,8 +390,12 @@ def sweep(d, mode, ai, now, budget=None):
             beat('ingest')
     if not active:
         return dict(events)
-    if events['deferred: time budget']:
+    def out_of_time():
+        return deadline is not None and time.time() > deadline
+    if events['deferred: time budget'] or out_of_time():
         # Never cut a shoot from part of its clips; the next run continues from the receipts.
+        if not events['deferred: time budget']:
+            events['deferred: time budget'] += 1
         beat('stopped at time budget')
         return dict(events)
     beat('collect')
@@ -434,6 +440,10 @@ def sweep(d, mode, ai, now, budget=None):
             return dict(events)
     beat('produce')
     for batch in groups(rows):
+        if out_of_time():
+            events['deferred: time budget'] += 1
+            beat('stopped at time budget')
+            break
         def produce():
             route = BIBLE['series'][batch[0]['routing']['series']]
             style = profile_for(select_profile(route,batch[0].get('sale_slug')))

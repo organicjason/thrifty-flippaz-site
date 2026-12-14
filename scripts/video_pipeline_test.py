@@ -104,6 +104,36 @@ class Video(unittest.TestCase):
         self.assertIn('[intake] stopped at time budget',err.getvalue())
         self.assertNotIn('SENTINEL',err.getvalue())
 
+    def test_budget_checked_before_delivery_and_holds_summed(self):
+        # Codex on a0095c8: an indexed clip awaiting delivery must not be produced past the budget,
+        # and two distinct holds must count as held=2 in the public heartbeat.
+        import contextlib, io
+        src = self.drive/ingest.RAW/'JASON_retry.MOV'
+        render_video.ff('-f','lavfi','-i','testsrc2=s=288x512:r=30:d=20.3','-f','lavfi','-i',
+                        'anoisesrc=d=20.3:c=pink:r=48000:a=0.2:s=7','-c:v','libx264','-threads','2','-c:a','aac',str(src))
+        render_video.ff('-f','lavfi','-i','anoisesrc=d=22:c=brown:r=48000:a=0.1:s=5','-c:a','aac',
+                        str(self.drive/ingest.GOLD/'vintage_soul_instrumental.m4a'))
+        with patch.object(ingest,'deliver',side_effect=Hold('interrupted')):
+            self.scan('process')                                   # indexed, delivery interrupted
+        self.assertEqual(len(list(self.drive.rglob('_index.json'))),1)
+        with patch.object(ingest,'deliver') as spy, tempfile.TemporaryDirectory() as tmp, \
+                contextlib.redirect_stderr(io.StringIO()):
+            result = ingest.sweep(ingest.Drive(Path(tmp),self.drive),'process',self.ai,time.time()+200,budget=0)
+        self.assertEqual(spy.call_count,0)
+        self.assertNotIn('ready',result)
+        self.assertFalse(list((self.drive/ingest.WORK/'delivered').glob('*.json')) if (self.drive/ingest.WORK/'delivered').exists() else [])
+        self.assertEqual(self.scan('process').get('ready'),1)      # a fresh budget finishes it
+        for name,d in (('JASON_a_SECRET.MOV',2),('JASON_b_SECRET.MOV',3)):   # distinct bytes
+            render_video.ff('-f','lavfi','-i',f'testsrc2=s=288x512:r=30:d={d}','-c:v','libx264','-threads','2',
+                            str(self.drive/ingest.RAW/name))
+        err = io.StringIO()
+        with patch.object(ingest,'ingest',side_effect=[Hold('first reason'),Hold('second reason')]), \
+                tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stderr(err):
+            ingest.sweep(ingest.Drive(Path(tmp),self.drive),'process',self.ai,time.time()+200,budget=600)
+        self.assertIn('"held": 2',err.getvalue())
+        self.assertNotIn('reason',err.getvalue())
+        self.assertNotIn('SECRET',err.getvalue())
+
     def test_auth_variants(self):
         for cred in [dict(refresh_token='fixture',provider='rclone'),
                      dict(refresh_token='fixture',client_id='id',client_secret='value')]:
