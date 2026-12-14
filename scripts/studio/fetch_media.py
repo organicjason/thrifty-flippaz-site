@@ -16,9 +16,16 @@ for name, spec in json.load(open(plan)).get('drive', {}).items():
     src = glob.glob(tmp + '/*')[0]
     out = os.path.join(media, name)
     if src.lower().endswith('.heic'):
-        jpg = src + '.jpg'
-        subprocess.run(['heif-convert', src, jpg], check=True, capture_output=True)
-        src = jpg
+        try:
+            from pillow_heif import register_heif_opener  # bundles the HEVC decoder iPhone photos need
+            from PIL import Image, ImageOps
+            register_heif_opener()
+            jpg = src + '.jpg'
+            ImageOps.exif_transpose(Image.open(src)).convert('RGB').save(jpg, quality=92)
+            src = jpg
+        except Exception as e:
+            print('skipped', name, '(HEIC decode failed:', e, ')')
+            continue
     vf = []
     if spec.get('crop'):
         vf.append(f"crop={spec['crop']}")
