@@ -46,6 +46,8 @@ Newer words from Jay win over this list; record them here the same day.
    goes to Marketplace too, except restricted imagery (drug-related/nude designs are eBay-only).
 5. **Cheap first:** scripts and GitHub Actions (free) → DeepSeek worker `tf-deepseek`
    (label an issue `deepseek`; see docs/AUTOMATIONS.md) → Claude only to plan, review, judge. Don't burn credits on work a script can do.
+   **Script the mundane as you go** (Jay 2026-12-14): when you repeat a lookup or read a long log by hand, turn it into a
+   script that prints only what matters (e.g. `scripts/joint_status.py`, `scripts/ci_failure.py <run or job id>`), and use it.
 6. **Don't hand problems back to Jay.** Solve blockers; when only Jay can act, give the one
    smallest action with the exact link, logged under "Needs Jay" in `docs/AUTOMATIONS.md`.
    Don't invent tasks or bring up unrelated projects. We are not working on FORGE.
