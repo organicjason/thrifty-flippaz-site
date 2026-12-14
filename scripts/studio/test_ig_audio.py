@@ -43,7 +43,7 @@ class Review(unittest.TestCase):
         self.assertEqual(result['audio_id'], '12')
         self.assertFalse(result['published'])
         self.assertNotIn('never-print', json.dumps(result))
-        self.assertEqual(self.calls, ['me/accounts'] + ['ig_audio']*6 + ['12'])
+        self.assertEqual(self.calls, ['me/accounts'] + ['ig_audio']*12 + ['12'])
 
     def test_preview_required(self):
         with self.assertRaises(audio.Hold):
@@ -111,3 +111,38 @@ class Review(unittest.TestCase):
         for run, attempt in [('63','1'), ('62','2')]:
             with self.assertRaises(audio.Hold):
                 source.plan_brief(plan, run, attempt)
+
+    def test_soul_and_funk_have_separate_places(self):
+        rows = {}
+        def fetch(path, **args):
+            if path == 'me/accounts':
+                return dict(data=[dict(instagram_business_account=self.ig)])
+            if path != 'ig_audio':
+                return rows[path]
+            term = args['search_query']
+            group = next(g for g, spec in audio.STYLE['groups'].items() if term in spec['queries'])
+            group_id = ['soul','funk','lofi'].index(group)
+            for i in range(10):
+                key = str(group_id*100+i+10)
+                rows[key] = dict(self.row, title=group+key, audio_id=key, display_artist='Artist'+key,
+                                 download_url=group)
+            return dict(audio=[v for v in rows.values() if v['download_url']==group])
+
+        def analyze(group, brief):
+            return dict(self.sample(None, brief), bpm={'funk':115,'soul':69,'lofi':87}[group])
+        result = audio.choose(self.brief, fetch, analyze)
+        picks = [result]+result['alternatives']
+        self.assertEqual(audio.Counter(r['group'] for r in picks), {'soul':6, 'funk':6, 'lofi':2})
+        self.assertEqual(len(set(r['audio_id'] for r in picks)), 14)
+        self.assertEqual(len(set(r['artist'] for r in picks)), 14)
+        self.assertFalse(result['published'])
+
+    def test_reference_does_not_blacklist_the_artist(self):
+        for artist in ('Brotheration_Records', 'Brotheration Records', 'Brotheration'):
+            row = dict(self.row, display_artist=artist)
+            self.assertFalse(audio.allowed(dict(row, title='Old School Soul Groovin (Instrumental)')))
+            self.assertTrue(audio.allowed(dict(row, title='Bassed On Funk')))
+        self.assertEqual(audio.STYLE['Story_Cut'][0], 'funk')
+        for ref in audio.STYLE['references']:
+            self.assertTrue(audio.allowed(dict(self.row, title=ref['title'], display_artist=ref['artist'])))
+            self.assertIn(ref['query'], audio.STYLE['groups'][ref['group']]['queries'])

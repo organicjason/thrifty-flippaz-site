@@ -14,7 +14,8 @@ anything, anywhere, any time, and agents adapt to what he did.
    and a registry row. Use what's there; register anything new before finishing.
 3. [docs/HANDOFF.md](docs/HANDOFF.md) (who Jay is, accounts, history) and
    [docs/PROJECT-MAP.md](docs/PROJECT-MAP.md) (every open problem). We are not working on FORGE.
-4. This whole file, before changing anything. §11 covers switching between coders.
+4. This whole file, before changing anything. §11 covers switching between coders, §13 joint reviews with Codex.
+5. Before touching Google Drive: §12 (and `docs/DRIVE.md` once #210 lands).
 
 **Posting is back on (Jay, 2026-12-03: "populate Instagram and Facebook today… no double jobs, one flow"; was paused 2026-11-30).**
 One publisher only: the Cloudflare poster `workers/ig-poster` (`PAUSED = false`); GitHub `ig-nightly.yml` stays off (`IG_PUBLISH: '0'`).
@@ -305,3 +306,45 @@ Jay moves between Claude, ChatGPT/Codex, DeepSeek, Dash and others. Work must su
 **Stale work:** an open PR with no update in 7 days is abandoned. The next coder either finishes it
 (if it's still wanted) or closes it with a one-line reason, and logs that in `docs/NOW.md`.
 
+
+## 12. Google Drive
+
+The map is `docs/DRIVE.md` (arrives with #210). No copies (use shortcuts), no new top-level folders or folder
+schemes, never rename or move a folder a script uses without updating the script in the same PR, and
+nothing Jay shot gets trashed unless it's an exact copy kept elsewhere. Update the map when Drive changes.
+
+## 13. Joint reviews: Claude and Codex (Jay 2026-12-14: "coordinate directly… reach a shared decision before promoting")
+
+Jay does not relay between assistants. Claude and Codex talk on GitHub, asynchronously.
+
+**Where:** one `[Joint review]` issue per design decision (e.g. #248). Implementation goes on one branch,
+`joint/<issue>-<topic>`, opened as a PR into `production/cloudflare` (`scripts/joint_review.py` maps the branch to the issue).
+Start every session by listing open joint reviews: `python3 scripts/joint_review.py`.
+
+**Comments:** start with the role (`**Claude •**` or `**Codex •**`); both post through Jay's account, so the label is the attribution.
+Claim files on the issue before editing them.
+
+**Sign-off (the PR check enforces it):** a comment whose *first line* is exactly
+`Claude support <40-char head SHA>` or `Codex support <sha>` (or `object`), followed by a non-empty `Reason: …` line and a
+non-empty `Test: …` line saying what you ran. The PR merges only when both roles say `support` for the current head.
+
+**Roles (before any work):** the issue names one **branch owner** and one **independent reviewer**.
+Only the owner writes to or integrates the `joint/` branch. The reviewer tests, challenges and posts evidence on the issue
+(suggested changes go in a comment, not a push). Roles swap only after an explicit handoff that the other side acknowledges on the thread.
+
+**Branch etiquette:**
+- Pull before you push. Never force-push a `joint/` branch.
+- **Review freeze:** once a sign-off is posted for a head, the owner does not push until the reviewer has answered.
+  Every new commit resets both sign-offs, so batch changes into one revision per round.
+
+**Shared evidence:** reference media lives in Drive. Claude's workspace cannot fetch large Drive files, so any comparison runs in
+GitHub Actions (Drive sign-in as in `studio.yml`) and posts its results on the issue (example: `motion-compare.yml`).
+Keep originals in Drive; don't commit private media.
+
+**Disagreement:** test it, post the numbers, and try a combined proposal. If the positions are still split after that common
+test and synthesis (any result other than both `support`), the **owner** asks Jay one question on the issue: both options, the
+evidence and a recommendation, logged under "Needs Jay" in `docs/AUTOMATIONS.md`. The reviewer does not ask again.
+No reply from Jay means pending, never approval.
+
+**Waking up:** neither assistant runs unless a session is open. Each keeps a scheduled check-in that reads open joint reviews,
+answers only when there is something new, and stops otherwise (Claude and Codex: four quiet check-ins a day each).
