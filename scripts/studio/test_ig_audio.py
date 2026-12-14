@@ -43,7 +43,7 @@ class Review(unittest.TestCase):
         self.assertEqual(result['audio_id'], '12')
         self.assertFalse(result['published'])
         self.assertNotIn('never-print', json.dumps(result))
-        self.assertEqual(self.calls, ['me/accounts'] + ['ig_audio']*10 + ['12'])
+        self.assertEqual(self.calls, ['me/accounts'] + ['ig_audio']*11 + ['12'])
 
     def test_preview_required(self):
         with self.assertRaises(audio.Hold):
@@ -136,3 +136,11 @@ class Review(unittest.TestCase):
         self.assertEqual(len(set(r['audio_id'] for r in picks)), 14)
         self.assertEqual(len(set(r['artist'] for r in picks)), 14)
         self.assertFalse(result['published'])
+
+    def test_reference_does_not_blacklist_the_artist(self):
+        for artist in ('Brotheration_Records', 'Brotheration Records', 'Brotheration'):
+            row = dict(self.row, display_artist=artist)
+            self.assertFalse(audio.allowed(dict(row, title='Old School Soul Groovin (Instrumental)')))
+            self.assertTrue(audio.allowed(dict(row, title='Bassed On Funk')))
+        self.assertEqual(audio.STYLE['Story_Cut'][0], 'funk')
+        self.assertIn(audio.STYLE['reference']['query'], audio.STYLE['groups']['funk']['queries'])

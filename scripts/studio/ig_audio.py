@@ -25,12 +25,18 @@ def normalized(text):
     return re.sub(r'[^a-z0-9]+', ' ', text.casefold()).strip().replace('lo fi', 'lofi')
 
 
+def same_artist(a, b):
+    def canonical(s):
+        return normalized(s).replace(' records', '').strip()
+    return canonical(a) == canonical(b)
+
+
 def allowed(row):
     title = normalized(row['title'])
     artist = normalized(row['display_artist'])
     return (str(row['audio_id']) not in STYLE['exclude_ids'] + STYLE['reserve_only']
             and not (artist == 'lightbox music' and title == 'boom bap')
-            and not any(artist == normalized(a) and normalized(t) in title
+            and not any(same_artist(artist, a) and normalized(t) in title
                         for a, t in STYLE['exclude_recordings'])
             and not any(' '+word+' ' in ' '+title+' ' for word in STYLE['avoid']))
 
@@ -141,7 +147,7 @@ def choose(brief, get=graph, analyze=measure):
     choices = {}
     sources = defaultdict(set)
     excluded = set(map(str, brief.get('exclude_ids', [])))
-    excluded_artists = {normalized(a) for a, _ in STYLE['exclude_recordings']}
+    reference = STYLE['reference']
     for group in groups:
         for index, term in enumerate(STYLE['groups'][group]['queries']):
             response = get('ig_audio', user_id=uid, audio_type='music', search_query=term)
@@ -153,11 +159,10 @@ def choose(brief, get=graph, analyze=measure):
                 key = str(row.get('audio_id'))
                 if key in excluded or not usable(row, ms) or not allowed(row):
                     continue
-                artist = normalized(row['display_artist'])
-                if artist in excluded_artists:
-                    continue
                 sources[key].add((group, term))
                 score = rank_track(row, term, rank, short) - index
+                if term == reference['query']:
+                    score += 5
                 if key not in choices or score > choices[key][0]:
                     choices[key] = (score, group, term, row)
     # Sample each musical style independently. Reuse one measurement per asset.
@@ -181,6 +186,13 @@ def choose(brief, get=graph, analyze=measure):
         # Favor multiple corroborating searches over a word in the title alone.
         hits = sum(g == group for g, _ in sources[key])
         score += 2 * (hits-1) + 1.5 * (term != group)
+        if group == reference['group']:
+            # Low-band energy is a preference signal, not an instrument detector.
+            score += min(1.0, metrics['low'] / .32) * 5
+            if (group, reference['query']) in sources[key]:
+                score += 2
+            if same_artist(artist, reference['artist']) and normalized(reference['title']) in normalized(row['title']):
+                score += 10
         pool[group].append((score, key, metrics))
     print('Preview analysis', dict(attempts=dict(attempts), failures=dict(failures),
           matched={g: len(pool[g]) for g in groups}), flush=True)
@@ -240,6 +252,8 @@ def main():
     if os.environ.get('GITHUB_STEP_SUMMARY'):
         with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as out:
             print('## Instagram music review', file=out)
+            ref = STYLE['reference']
+            print(f"Style reference · [{ref['title']}](https://pixabay.com/music/funk-bassed-on-funk-brotheration-records-{ref['pixabay_id']}/) by {ref['artist']}.", file=out)
             print('Measured preview matches for listening review. Nothing posted. No audio mixed.', file=out)
             previous = None
             for pick in [result, *result['alternatives']]:

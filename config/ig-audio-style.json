@@ -1,13 +1,17 @@
 {
-  "Story_Cut": ["soul", "funk", "lofi"],
+  "Story_Cut": ["funk", "soul", "lofi"],
   "Proof_Cut": ["funk", "soul", "lofi"],
   "groups": {
     "soul": {"queries": ["vintage soul", "soul jazz", "deep soul", "soul"], "tempo": [65, 112], "limit": 6},
-    "funk": {"queries": ["vintage funk", "70s funk", "funk band", "funk"], "tempo": [80, 126], "limit": 6},
+    "funk": {"queries": ["slap bass funk", "vintage funk", "70s funk", "funk band", "funk"], "tempo": [80, 126], "limit": 6},
     "lofi": {"queries": ["lofi hip hop", "jazz hop"], "tempo": [72, 102], "limit": 2}
+  },
+  "reference": {
+    "title": "Bassed On Funk", "artist": "Brotheration Records", "pixabay_id": "173124",
+    "group": "funk", "query": "slap bass funk"
   },
   "reserve_only": ["1035303666061396"],
   "exclude_ids": ["302055452405923", "570046535593338"],
-  "exclude_recordings": [["Giulio Cercato", "Me Gusta"], ["Jumbo", "Funk Shui"]],
+  "exclude_recordings": [["Giulio Cercato", "Me Gusta"], ["Jumbo", "Funk Shui"], ["Brotheration Records", "Old School Soul Groovin"]],
   "avoid": ["pop", "happy", "sunshine", "sunny", "tropical", "cheerful", "uplifting", "summer", "ukulele", "disco pop", "good vibes", "feel good", "fiesta", "party", "reggaeton", "edm", "house", "corporate", "carnival", "birthday", "christmas", "wedding", "holiday", "halloween", "new year", "valentine", "jingle bells", "phonk", "funk carioca", "brasil", "brazilian", "funk mandelao", "baile", "montagem", "automotivo", "rave", "trap", "dubstep", "electro", "techno", "remix", "funk mtg", "samba", "slowed", "sped up", "phonkhouse"]
 }
