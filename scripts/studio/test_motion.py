@@ -160,3 +160,13 @@ class TestProofPieceTimings(unittest.TestCase):
         self.assertAlmostEqual(MO.pop(0), 0.0)
         self.assertGreater(max(MO.pop(i / 10) for i in range(11)), 1.0)   # overshoots
         self.assertAlmostEqual(MO.pop(1), 1.0)
+
+
+class TestDirectorGuards(unittest.TestCase):
+    def test_short_ladder_is_a_plan_problem_not_a_crash(self):
+        import direct
+        short = dict(V4, dur=1.25)
+        probs = direct.validate(dict(shots=[short]), [], '', {})
+        self.assertTrue(any('ladder with 4 rows needs dur' in p for p in probs))
+        ok = direct.validate(dict(shots=[dict(V4)]), [], '', {})
+        self.assertFalse(any('ladder' in p for p in ok))

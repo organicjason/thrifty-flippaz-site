@@ -279,6 +279,10 @@ def validate(plan, sources, facts, sharp):
         if s['piece'] == 'title_card' and not (src and src['kind'] == 'video'):
             probs.append(f'shot {i}: title_card needs a video src')
         s['dur'] = render.snap(s.get('dur', 2.5))
+        if s['piece'] == 'ladder':
+            need = render.MO.ladder_min_frames(len(s.get('rows', [])[:5])) / render.FPS
+            if s['dur'] < need:
+                probs.append(f"shot {i}: ladder with {len(s.get('rows', [])[:5])} rows needs dur >= {render.snap(need + 0.6)} s")
         policy = src.get('policy') if src else None
         if policy:
             if s['piece'] in ('reveal','tag') and not policy['item_specific']:
@@ -368,7 +372,9 @@ next to the benchmarks. Return JSON {"score": n, "revisions": ["specific change 
 """ + VOICE
 
 
-def main(media, out, notes):
+def main(media, out, notes, motion=None):
+    """motion: 'b' renders with the #248 frame-drawn motion (V4 timings); anything else keeps A."""
+    motion = (motion if motion is not None else os.environ.get('STUDIO_MOTION', '')).strip().lower()
     work = os.path.join(out, 'work')
     sources, sheets, words, sharp = survey(media, work, studio_labels())
     if sum(src['kind']=='video' for src in sources)<2:
@@ -383,6 +389,8 @@ def main(media, out, notes):
     plan = plan_until_valid(msgs, sources, facts, sharp)
     if not plan:
         raise SystemExit('director could not produce a valid plan')
+    if motion == 'b':
+        plan['motion'] = 'b'
     reel = os.path.join(out, 'reel.mp4')
     render.render(plan, media, reel)
     reviews = []
@@ -400,7 +408,7 @@ def main(media, out, notes):
         revised = plan_until_valid(msgs, sources, facts, sharp, tries=3)
         if not revised:
             break
-        plan = revised
+        plan = dict(revised, motion='b') if motion == 'b' else revised
         render.render(plan, media, reel)
     json.dump(plan, open(os.path.join(out, 'plan.json'), 'w'), indent=1)
     json.dump(dict(model=MODEL, reviews=reviews), open(os.path.join(out, 'review.json'), 'w'), indent=1)
