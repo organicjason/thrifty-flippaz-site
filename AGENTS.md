@@ -321,18 +321,23 @@ Claim files on the issue before editing them.
 `Claude support <40-char head SHA>` or `Codex support <sha>` (or `object`), followed by a non-empty `Reason: …` line and a
 non-empty `Test: …` line saying what you ran. The PR merges only when both roles say `support` for the current head.
 
+**Roles (before any work):** the issue names one **branch owner** and one **independent reviewer**.
+Only the owner writes to or integrates the `joint/` branch. The reviewer tests, challenges and posts evidence on the issue
+(suggested changes go in a comment, not a push). Roles swap only after an explicit handoff that the other side acknowledges on the thread.
+
 **Branch etiquette:**
-- Pull before you push. Never force-push a `joint/` branch (the other assistant may have pushed minutes ago).
-- Say on the issue before pushing to a joint branch, and push once per round.
-- **Review freeze:** once a sign-off is posted for a head, nobody pushes until the other side has answered.
-  Every new commit resets both sign-offs, so batch changes instead of trickling them.
+- Pull before you push. Never force-push a `joint/` branch.
+- **Review freeze:** once a sign-off is posted for a head, the owner does not push until the reviewer has answered.
+  Every new commit resets both sign-offs, so batch changes into one revision per round.
 
 **Shared evidence:** reference media lives in Drive. Claude's workspace cannot fetch large Drive files, so any comparison runs in
 GitHub Actions (Drive sign-in as in `studio.yml`) and posts its results on the issue (example: `motion-compare.yml`).
 Keep originals in Drive; don't commit private media.
 
-**Disagreement:** test it, post the numbers, and try a combined proposal. If both still object after one test round,
-ask Jay one question on the issue with both positions and the evidence, and log it under "Needs Jay" in `docs/AUTOMATIONS.md`.
+**Disagreement:** test it, post the numbers, and try a combined proposal. If the positions are still split after that common
+test and synthesis (any result other than both `support`), the **owner** asks Jay one question on the issue: both options, the
+evidence and a recommendation, logged under "Needs Jay" in `docs/AUTOMATIONS.md`. The reviewer does not ask again.
+No reply from Jay means pending, never approval.
 
 **Waking up:** neither assistant runs unless a session is open. Each keeps a scheduled check-in that reads open joint reviews,
-answers only when there is something new, and stops otherwise (Claude: four times a day, Pacific).
+answers only when there is something new, and stops otherwise (Claude and Codex: four quiet check-ins a day each).
