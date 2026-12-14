@@ -11,6 +11,8 @@ from zoneinfo import ZoneInfo
 ROOT = Path(__file__).resolve().parents[2]
 PT = ZoneInfo("America/Los_Angeles")
 PREFIX = "story-events-"
+sys.path.insert(0, str(ROOT / "scripts"))
+from video_labels import audit_row  # noqa: E402  (the same review rules Studio applies)
 
 
 def read(path):
@@ -79,8 +81,15 @@ def catalog(scan):
         key = row["id"]
         stamp = row.get("captured")
         when = datetime.fromtimestamp(stamp, PT).isoformat() if stamp else None
+        prior = assets[key]
+        conflict = "sha256" in prior and prior["sha256"] != row["sha256"]
+        private = row["routing"].get("private", False) is not False or bool(prior.get("private")) or conflict
         assets[key].update(captured=when, sha256=row["sha256"], series=row["routing"]["series"],
-                           private=row["routing"].get("private", False),
+                           # A private or conflicting index is sticky whatever the scan order (#270).
+                           private=private,
+                           # Explicit decisions only: a missing privacy field never clears a source.
+                           cleared=(row["routing"].get("private") is False and prior.get("cleared", True)
+                                    and not private),
                            segments=row.get("segments", []) if row.get("owner_audio") else [])
         by_hash[row["sha256"]].append(key)
     for key in scan.get("quarantine", []):
@@ -98,12 +107,17 @@ def catalog(scan):
             asset["sha256"] = digest
             if label.get("private") is not False or label.get("subject") in ("screen","unknown"):
                 asset["private"] = True
+            elif audit_row(label) is None:
+                asset["cleared"] = True              # explicit, digest-matched, fully reviewed public label
             if (label.get("kind")=="photo" and label.get("private") is False and
                     label.get("subject") not in (None,"unknown","screen") and not label.get("candidate_unit")
                     and label.get("evidence_scope")!="illustration_only"):
                 asset["original_photo"] = True
             if label.get("windows"):
                 asset["ranges"] = label["windows"]
+    for asset in assets.values():
+        if asset.get("private"):
+            asset["cleared"] = False                 # private, screen, quarantine or conflict always wins
     for plan_id, plan in scan["plans"].items():
         sources = plan.get("studio", {}).get("sources") or plan.get("source_files", {})
         for i, shot in enumerate(plan["shots"]):
