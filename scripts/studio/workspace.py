@@ -103,6 +103,17 @@ def restore(plan, media):
             raise ValueError('Local source changed: ' + name)
 
 
+SAFE = ('Use an empty output directory', 'Drive source changed', 'Local source changed', 'Invalid Drive ID',
+        'Expected one original per Drive ID', 'Expected a media filename', 'Legacy plan without a source record',
+        'rendered file does not decode', 'ladder with', 'shot source missing', 'shot source decoded no frames')
+
+
+def public_reason(message):
+    """A fixed reason code for public logs: only our own message prefixes, never file names, IDs or tool output."""
+    text = message.split(': ', 1)[1] if ': ' in message and message.split(': ', 1)[0].isidentifier() else message
+    return next((p for p in SAFE if text.startswith(p)), 'other (see private compare.json)')
+
+
 def frames(path):
     out = subprocess.run(['ffprobe', '-v', 'error', '-count_frames', '-select_streams', 'v:0', '-show_entries',
                           'stream=nb_read_frames', '-of', 'csv=p=0', str(path)], capture_output=True, text=True)
@@ -114,8 +125,8 @@ def frames(path):
 
 def compare(plan, outdir, media):
     """Offline A/B: render one saved plan twice on identical sources, A and B (#248). No paid calls.
-    Sources come from the plan's own record; a legacy plan without one is staged from the request IDs
-    and must reference only those files. A renderer change since the plan is expected here."""
+    Sources come from the plan's own record; a legacy plan without one is refused (its files can't be mapped).
+    A renderer change since the plan is expected here."""
     import render
     outdir.mkdir(parents=True, exist_ok=True)
     if any(outdir.iterdir()):
@@ -134,11 +145,10 @@ def compare(plan, outdir, media):
             elif digest(target) != meta['sha256']:
                 raise ValueError('Local source changed: ' + name)
     else:
-        if not any(media.iterdir()):
-            stage(request_ids(), media)
-        missing = set(names(plan)) - {p.name for p in media.iterdir()}
-        if missing:
-            raise ValueError('Legacy plan uses files the request does not stage: ' + ', '.join(sorted(missing)))
+        # Plans saved before Studio recorded its inputs downloaded every original into one folder by Drive name;
+        # vault originals share names (source.MOV), so those files overwrote each other and the shot-to-file
+        # mapping can't be rebuilt honestly.
+        raise ValueError('Legacy plan without a source record; run Studio once to save a replayable plan')
     results = {}
     for mode in ('a', 'b'):
         variant = {k: v for k, v in plan.items() if k not in ('motion', 'studio')}
@@ -206,9 +216,11 @@ def main():
         data.update(log=private.read_text(errors='replace')[-20000:], error=crash)
         report.write_text(json.dumps(data, indent=1))
         if crash:
-            raise SystemExit('A/B replay could not stage or render; details are in the private compare.json')
+            raise SystemExit('A/B replay could not stage or render (' + public_reason(crash) + '); '
+                             'details are in the private compare.json')
         # Public logs get status only; source errors stay in the private compare.json.
-        print(json.dumps({m: ('ok' if 'sha256' in r else 'failed') for m, r in results.items()}))
+        print(json.dumps({m: ('ok' if 'sha256' in r else 'failed: ' + public_reason(r.get('error', '')))
+                          for m, r in results.items()}))
         if not all('sha256' in r for r in results.values()):
             raise SystemExit('A/B replay incomplete; nothing to upload')
     elif args.action == 'resume':
