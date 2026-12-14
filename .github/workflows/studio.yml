@@ -72,6 +72,8 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.CHATGBTAPI }}
         run: |
           notes=$(sed -n 's/^notes: *//p' config/studio-request.txt)
+          export STUDIO_MOTION=$(sed -n 's/^motion: *//p' config/studio-request.txt)
+          echo "motion: ${STUDIO_MOTION:-a}" | tee -a "$GITHUB_STEP_SUMMARY"
           python3 scripts/studio/direct.py media out "$notes"
           /usr/bin/python3 scripts/studio/workspace.py seal
       - name: Save to Drive 04_READY_TO_POST
