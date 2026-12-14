@@ -84,3 +84,41 @@ class TestControlUnchanged(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class TestProofPieceTimings(unittest.TestCase):
+    """V4 offsets from each shot's own start (handoff cue index): hook F12, sale F246 (=240+6),
+    stat row 2 F330 (=300+30), gold line F397 (=390+7), last lines F407 (=390+17), sticker F436 (=390+45)."""
+
+    def first_visible(self, layer):
+        for f in range(0, 120):
+            if MO.entrance(f, layer['start_f'], layer.get('lift', 0))[0] > 0:
+                return f
+        return None
+
+    def test_hook_line2_at_12(self):
+        _, _, L = R.p_hook_b(dict(piece='hook', lines=['This $29 coat', 'is a problem.'], kicker='Goodwill / Nov 5'))
+        self.assertEqual([self.first_visible(l) for l in L], [0, 12])
+
+    def test_sale_line_at_6(self):
+        _, _, L = R.p_reveal_b(dict(piece='reveal', lines=['Eight days later.', '$375. Sold.'], kicker='Nov 13 / eBay'))
+        self.assertEqual([self.first_visible(l) for l in L], [0, 6])
+
+    def test_stat_second_row_at_30_and_bars_grow(self):
+        _, _, L = R.p_stat_b(dict(piece='stat', kicker='Nov 2026', rows=[
+            dict(label='All month', value='$349.91', frac=0.93), dict(label='One coat', value='$375', frac=1, gold=True)]))
+        rows = [l for l in L if l.get('lift') == MO.TEXT_LIFT and not l.get('wipe')]
+        bars = [l for l in L if l.get('wipe')]
+        self.assertEqual(rows[0]['start_f'], 30)
+        self.assertEqual([b['start_f'] for b in bars], [0, 30])
+
+    def test_sticker_lines_and_pop(self):
+        _, _, L = R.p_sticker_b(dict(piece='sticker', lines=['This did', 'absolutely nothing', 'to discourage my shopping habits.'],
+                                     tag='Anyway, back to Goodwill.'))
+        text = [l for l in L if 'img' in l]
+        self.assertEqual([self.first_visible(l) for l in text], [0, 7, 17])
+        tag = [l for l in L if 'tag' in l][0]
+        self.assertEqual(tag['start_f'], 45)
+        self.assertAlmostEqual(MO.pop(0), 0.0)
+        self.assertGreater(max(MO.pop(i / 10) for i in range(11)), 1.0)   # overshoots
+        self.assertAlmostEqual(MO.pop(1), 1.0)

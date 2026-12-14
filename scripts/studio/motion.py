@@ -108,3 +108,25 @@ def entrance(f, start_f, lift):
     if t < 0:
         return 0.0, lift
     return ease(t / ENTER_FADE_F), lift * (1 - ease(t / ENTER_MOVE_F))
+
+
+# ---- Proof_Cut piece timings (V4 render.cjs, frames from each shot's own start; #248) ----
+# hook: line b enter(u-.75) in a 60-frame scene -> 0.75*15 = 11.25 -> first visible F12
+HOOK_LINE2_F = 11.25
+# price/reveal: line b enter(u-.35) -> 0.35*15 = 5.25 -> visible F6 (V4 F246 = 240 + 6)
+REVEAL_LINE2_F = 5.25
+# math/stat (90 frames, beat = u*1.5 -> 15 frames per beat): row 2 enter((beat-2)*1.6) -> 30 frames;
+# bar 1 ease(beat*.72) settles in 15/.72 = 20.8 frames; bar 2 ease((beat-2)*.62) in 15/.62 = 24.2
+STAT_ROW_STEP_F = 30
+STAT_BAR_GROW_F = (15 / 0.72, 15 / 0.62)
+# joke/sticker (90 frames, 22.5 frames per unit): gold line enter(u-.28) -> 6.3; last lines
+# enter(u-.75) -> 16.9; sticker when u > 2 -> 45, scale pop((u-2)*3.7) settles in 22.5/3.7 = 6.1
+STICKER_LINE2_F = 6.3
+STICKER_LINE3_F = 16.875
+STICKER_TAG_F = 45
+STICKER_POP_F = 22.5 / 3.7
+
+
+def entrance_at(f, start_f, lift):
+    """entrance() with fractional starts (V4 offsets are not whole frames)."""
+    return entrance(f, start_f, lift)

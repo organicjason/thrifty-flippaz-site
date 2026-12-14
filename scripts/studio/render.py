@@ -384,6 +384,106 @@ def p_ladder_b(s):
     return STRIP, base, layers
 
 
+def _split_lines(lines, first=1):
+    return lines[:first], lines[first:]
+
+
+def p_hook_b(s):
+    """V4 hook: kicker + line 1 present, line 2 (gold) rises at +12 frames."""
+    lines = s.get('lines', [])
+    top = s.get('pos') == 'top'
+    base = grad('top' if top else 'bottom').copy()
+    put_logo(base, y=150)
+    y = 420 if top else 1430 - headline_height(lines) - (KICK * 2 if s.get('kicker') else 0)
+    t = canvas()
+    if s.get('kicker'):
+        y = kicker(t, X, y, s['kicker'])
+    a, b = _split_lines(lines)
+    y = text_block(t, X, y, a)
+    L = [dict(img=t, start_f=0, lift=0)]
+    if b:
+        t2 = canvas()
+        text_block(t2, X, y, b, colors=(GOLD,))
+        L.append(dict(img=t2, start_f=MO.HOOK_LINE2_F, lift=MO.TEXT_LIFT))
+    return H, base, L
+
+
+def p_reveal_b(s):
+    """V4 price scene: kicker + line 1 present, the payoff line (gold) rises at +6 frames."""
+    lines = s.get('lines', [])
+    base = grad('bottom').copy()
+    t = canvas()
+    y = 1430 - headline_height(lines, 108) - KICK * 2
+    if s.get('kicker'):
+        y = kicker(t, X, y, s['kicker'])
+    a, b = _split_lines(lines)
+    y = text_block(t, X, y, a, size=108)
+    L = [dict(img=t, start_f=0, lift=0)]
+    if b:
+        t2 = canvas()
+        text_block(t2, X, y, b, size=108, colors=(GOLD,))
+        L.append(dict(img=t2, start_f=MO.REVEAL_LINE2_F, lift=MO.TEXT_LIFT))
+    return H, base, L
+
+
+def p_stat_b(s):
+    """V4 math scene: row 1 present with its bar growing; later rows every 30 frames, bars grow."""
+    base = panel(CREAM)
+    t = canvas()
+    y = STRIP + 170
+    if s.get('kicker'):
+        y = kicker(t, X, y, s['kicker'], col=INK, size=26)
+    L = [dict(img=t, start_f=0, lift=0)]
+    rows = s.get('rows', [])[:3]
+    for i, r in enumerate(rows):
+        start = i * MO.STAT_ROW_STEP_F
+        T = canvas()
+        d = ImageDraw.Draw(T)
+        d.text((X, y), r['label'], font=J(60), fill=INK)
+        d.text((X, y + 70), r['value'], font=J(130), fill=INK)
+        d.rectangle([X, y + 235, W - X, y + 247], fill=(11, 61, 36, 40))
+        L.append(dict(img=T, start_f=start, lift=0 if i == 0 else MO.TEXT_LIFT))
+        bw = (W - 2 * X) * min(max(float(r.get('frac', 1)), 0), 1)
+        B = canvas()
+        ImageDraw.Draw(B).rectangle([X, y + 235, X + bw, y + 247], fill=GOLD if r.get('gold') else INK)
+        L.append(dict(img=B, start_f=start, lift=0, wipe=(X, bw),
+                      grow_f=MO.STAT_BAR_GROW_F[min(i, 1)]))
+        y += 330
+    if s.get('foot'):
+        F = canvas()
+        kicker(F, X, y, s['foot'], col=INK, size=26)
+        L.append(dict(img=F, start_f=(len(rows) - 1) * MO.STAT_ROW_STEP_F, lift=MO.TEXT_LIFT))
+    return STRIP, base, L
+
+
+def p_sticker_b(s):
+    """V4 joke scene: line 1 present, gold line at +6.3, remaining lines at +16.9, sticker pops at +45."""
+    lines = s.get('lines', [])
+    base = grad('bottom').copy()
+    put_logo(base, y=150)
+    y = 1300 - headline_height(lines)
+    L = []
+    for i, line in enumerate(lines):
+        T = canvas()
+        y = text_block(T, X, y, [line], colors=(WHITE,) if i == 0 else (GOLD,) if i == 1 else (WHITE,))
+        start = 0 if i == 0 else MO.STICKER_LINE2_F if i == 1 else MO.STICKER_LINE3_F
+        L.append(dict(img=T, start_f=start, lift=0 if i == 0 else MO.TEXT_LIFT))
+    if s.get('tag'):
+        f = M(36)
+        d = ImageDraw.Draw(Image.new('RGB', (1, 1)))
+        w = int(d.textlength(s['tag'].upper(), font=f)) + 70
+        tag = Image.new('RGBA', (w, 100), GOLD + (255,))
+        ImageDraw.Draw(tag).text((35, 28), s['tag'].upper(), font=f, fill=GREEN)
+        tag = tag.rotate(4, expand=True, resample=Image.BICUBIC)
+        L.append(dict(tag=tag, center=(X + 40 + tag.width // 2, y + 40 + tag.height // 2),
+                      start_f=MO.STICKER_TAG_F, lift=0))
+    return H, base, L
+
+
+B_PIECES = {'ladder': p_ladder_b, 'hook': p_hook_b, 'reveal': p_reveal_b, 'stat': p_stat_b,
+            'sticker': p_sticker_b}
+
+
 def _arr(img):
     bb = img.getbbox()
     if not bb:
@@ -392,14 +492,14 @@ def _arr(img):
     return bb, a[..., :3], a[..., 3:4] / 255.0
 
 
-def _over(frame, L, alpha=1.0, dy=0.0, wipe=None, f=0, start_f=0):
+def _over(frame, L, alpha=1.0, dy=0.0, wipe=None, f=0, start_f=0, grow_f=None):
     bb, rgb, a = L
     x0, y0, x1, y1 = bb
     y0 += int(round(dy)); y1 += int(round(dy))
     a = a * alpha
     if wipe:
         wx, ww = wipe
-        grow = int(round(ww * MO.ease((f - start_f) / MO.STRIKE_GROW_F)))
+        grow = int(round(ww * MO.ease((f - start_f) / (grow_f or MO.STRIKE_GROW_F))))
         cut = max(0, min(x1, int(wx + grow)) - x0)
         a = a.copy(); a[:, cut:] = 0
     cy0, cy1 = max(y0, 0), min(y1, H)
@@ -440,13 +540,13 @@ def shot_frames_b(shot, media):
     dur = snap(shot['dur'])
     shot = dict(shot, dur=dur)
     n = int(round(dur * FPS))
-    if shot['piece'] == 'ladder':
-        fh, base, layers = p_ladder_b(shot)
+    if shot['piece'] in B_PIECES:
+        fh, base, layers = B_PIECES[shot['piece']](shot)
     else:
         fh, base, raw = BUILD[shot['piece']](shot)
         layers = [dict(img=L, start_f=int(round(st * FPS)), lift=MO.TEXT_LIFT if st > 0 else 0) for L, st in raw]
     B = _arr(base)
-    Ls = [(_arr(l['img']), l) for l in layers]
+    Ls = [(_arr(l['img']) if 'img' in l else None, l) for l in layers]
     _, _, fx, fy = MO.camera_params(shot)
     for f, src in enumerate(_source_frames(shot, media, fh, n)):
         frame = np.zeros((H, W, 3), np.uint8)
@@ -454,13 +554,23 @@ def shot_frames_b(shot, media):
         if B:
             _over(frame, B)
         for arr, l in Ls:
+            if 'tag' in l:
+                if f >= l['start_f']:
+                    sc = MO.pop((f - l['start_f']) / MO.STICKER_POP_F)
+                    tg = l['tag'].resize((max(1, int(l['tag'].width * sc)), max(1, int(l['tag'].height * sc))))
+                    full = canvas()
+                    full.alpha_composite(tg, (int(l['center'][0] - tg.width / 2), int(l['center'][1] - tg.height / 2)))
+                    ta = _arr(full)
+                    if ta:
+                        _over(frame, ta)
+                continue
             if arr is None:
                 continue
             al, dy = MO.entrance(f, l['start_f'], l['lift'])
             if l.get('wipe'):
                 if f < l['start_f']:
                     continue
-                _over(frame, arr, 1.0, 0, l['wipe'], f, l['start_f'])
+                _over(frame, arr, 1.0, 0, l['wipe'], f, l['start_f'], l.get('grow_f'))
             elif al > 0:
                 _over(frame, arr, al, dy)
         yield frame
