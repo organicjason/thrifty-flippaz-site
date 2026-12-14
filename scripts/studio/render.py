@@ -335,6 +335,149 @@ def p_signoff(s):
 BUILD = {k: globals()['p_' + k] for k in PIECES}
 
 
+# ---------- B: frame-drawn motion (issue #248), opt-in with plan "motion": "b" ----------
+# A (above + shot_cmd) stays the default and the control. B reuses every piece's layers,
+# moves the photo around its focal point, and draws entrances per frame from motion.py.
+# The price ladder gets its own B layout: rows, jokes and strikes as separate timed layers.
+
+import numpy as np
+import motion as MO
+
+
+def p_ladder_b(s):
+    """V4 stack timing: rows every 30 frames, joke +3, strike on superseded asks at next row +1."""
+    base = panel(GREEN)
+    t = canvas()
+    y = 120
+    if s.get('kicker'):
+        y = kicker(t, X, y, s['kicker'])
+    if s.get('header'):
+        text_block(t, X, y, [s['header']], size=80, colors=(WHITE,))
+    layers = [dict(img=t, start_f=0, lift=0)]
+    rows = s.get('rows', [])[:5]
+    y = STRIP + 110
+    pf = J(96)
+    for i, r in enumerate(rows):
+        start = i * MO.ROW_STEP_F
+        L = canvas()
+        d = ImageDraw.Draw(L)
+        if r.get('gold'):
+            d.rectangle([0, y - 30, W, y + 170], fill=GOLD)
+        ink = GREEN if r.get('gold') else WHITE
+        d.text((X, y), str(r.get('label', '')).upper(), font=M(26), fill=GREEN if r.get('gold') else GOLD)
+        d.text((X, y + 42), r['price'], font=pf, fill=ink)
+        if not r.get('gold'):
+            d.rectangle([X, y + 185, W - X, y + 187], fill=(255, 255, 255, 60))
+        layers.append(dict(img=L, start_f=start, lift=MO.ROW_LIFT))
+        if r.get('note'):
+            N = canvas()
+            ImageDraw.Draw(N).text((X + 400, y + 72), r['note'], font=J(48), fill=ink)
+            layers.append(dict(img=N, start_f=start + MO.JOKE_DELAY_F, lift=MO.JOKE_LIFT))
+        if r.get('struck') and i + 1 < len(rows):
+            pw = ImageDraw.Draw(Image.new('RGB', (1, 1))).textlength(r['price'], font=pf)
+            S = canvas()
+            sy = y + 98
+            ImageDraw.Draw(S).rectangle([X - 6, sy, X + pw + 6, sy + MO.STRIKE_PX], fill=GOLD)
+            layers.append(dict(img=S, start_f=(i + 1) * MO.ROW_STEP_F + MO.STRIKE_DELAY_F, lift=0,
+                               wipe=(X - 6, pw + 12)))
+        y += 220
+    return STRIP, base, layers
+
+
+def _arr(img):
+    bb = img.getbbox()
+    if not bb:
+        return None
+    a = np.asarray(img.crop(bb), dtype=np.float32)
+    return bb, a[..., :3], a[..., 3:4] / 255.0
+
+
+def _over(frame, L, alpha=1.0, dy=0.0, wipe=None, f=0, start_f=0):
+    bb, rgb, a = L
+    x0, y0, x1, y1 = bb
+    y0 += int(round(dy)); y1 += int(round(dy))
+    a = a * alpha
+    if wipe:
+        wx, ww = wipe
+        grow = int(round(ww * MO.ease((f - start_f) / MO.STRIKE_GROW_F)))
+        cut = max(0, min(x1, int(wx + grow)) - x0)
+        a = a.copy(); a[:, cut:] = 0
+    cy0, cy1 = max(y0, 0), min(y1, H)
+    if cy1 <= cy0:
+        return
+    a, rgb = a[cy0 - y0:cy1 - y0], rgb[cy0 - y0:cy1 - y0]
+    reg = frame[cy0:cy1, x0:x1].astype(np.float32)
+    frame[cy0:cy1, x0:x1] = (reg * (1 - a) + rgb * a + 0.5).astype(np.uint8)
+
+
+def _source_frames(shot, media, fh, n):
+    """Yield n prescaled RGB frames (video decoded at 24 fps, still repeated, or green)."""
+    src = os.path.join(media, shot['src']) if shot.get('src') else None
+    pw, ph = int(W * MO.PRESCALE) // 2 * 2, int(fh * MO.PRESCALE) // 2 * 2
+    if src and is_video(src):
+        tm = TONEMAP if hdr(src) else ''
+        vf = f'{tm}fps={FPS},scale={pw}:{ph}:force_original_aspect_ratio=increase,crop={pw}:{ph},format=rgb24'
+        p = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', str(float(shot.get('at', 0))), '-t', str(n / FPS + 0.2),
+                              '-i', src, '-vf', vf, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
+        last = None
+        for _ in range(n):
+            buf = p.stdout.read(pw * ph * 3)
+            if len(buf) == pw * ph * 3:
+                last = np.frombuffer(buf, np.uint8).reshape(ph, pw, 3)
+            yield last if last is not None else np.zeros((ph, pw, 3), np.uint8)
+        p.stdout.close(); p.wait()
+    else:
+        if src:
+            still = MO.prescale(np.asarray(Image.open(src).convert('RGB')), W, fh)
+        else:
+            still = np.zeros((ph, pw, 3), np.uint8); still[:] = GREEN
+        for _ in range(n):
+            yield still
+
+
+def shot_frames_b(shot, media):
+    """Every frame of one shot, B motion. Yields HxWx3 uint8."""
+    dur = snap(shot['dur'])
+    shot = dict(shot, dur=dur)
+    n = int(round(dur * FPS))
+    if shot['piece'] == 'ladder':
+        fh, base, layers = p_ladder_b(shot)
+    else:
+        fh, base, raw = BUILD[shot['piece']](shot)
+        layers = [dict(img=L, start_f=int(round(st * FPS)), lift=MO.TEXT_LIFT if st > 0 else 0) for L, st in raw]
+    B = _arr(base)
+    Ls = [(_arr(l['img']), l) for l in layers]
+    _, _, fx, fy = MO.camera_params(shot)
+    for f, src in enumerate(_source_frames(shot, media, fh, n)):
+        frame = np.zeros((H, W, 3), np.uint8)
+        frame[:fh] = MO.photo(src, W, fh, MO.zoom_at(shot, f, n), fx, fy)
+        if B:
+            _over(frame, B)
+        for arr, l in Ls:
+            if arr is None:
+                continue
+            al, dy = MO.entrance(f, l['start_f'], l['lift'])
+            if l.get('wipe'):
+                if f < l['start_f']:
+                    continue
+                _over(frame, arr, 1.0, 0, l['wipe'], f, l['start_f'])
+            elif al > 0:
+                _over(frame, arr, al, dy)
+        yield frame
+
+
+def render_shot_b(shot, media, out):
+    enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}',
+                            '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17',
+                            '-pix_fmt', 'yuv420p', '-an', out], stdin=subprocess.PIPE)
+    for fr in shot_frames_b(shot, media):
+        enc.stdin.write(fr.tobytes())
+    enc.stdin.close()
+    if enc.wait():
+        raise RuntimeError('encode failed: ' + out)
+    return out
+
+
 # ---------- footage + compositing (ffmpeg) ----------
 
 def is_video(p):
@@ -402,6 +545,9 @@ def render(plan, media, out):
         files = []
         global TONEMAP
         for i, s in enumerate(shots):
+            if plan.get('motion') == 'b':
+                files.append(render_shot_b(s, media, os.path.join(tmp, f'shot{i:02d}.mp4')))
+                continue
             cmd, f = shot_cmd(s, media, tmp, i)
             try:
                 subprocess.run(cmd, check=True)
