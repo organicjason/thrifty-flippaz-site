@@ -1,0 +1,4 @@
+{"figures": [
+ {"code": "2B", "verdict": "correct", "caption": "Hand quilting in progress: quilters at the Gee's Bend quilting bee stitch by hand through the quilt, which is rolled on a frame as they work.", "alt": "Several women hand-stitching a large striped quilt stretched and rolled on a quilting frame", "anchor": "Look at the quilting stitches, the ones that go through all three layers"},
+ {"code": "2C", "verdict": "wrong", "why": "Searching \"quilting stitches\" brings up sheets of decorative crazy-quilt embroidery like this 1930s rendering.", "caption": "Feather and cross stitches like these decorate the seams on top. The quilting stitch is the plain running stitch through all three layers, which shows on the back too.", "alt": "Painted chart of decorative embroidery stitches from a crazy quilt in rows", "anchor": "Look at the quilting stitches, the ones that go through all three layers"}
+]}
