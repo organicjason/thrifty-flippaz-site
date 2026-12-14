@@ -156,16 +156,6 @@ must belong to the exact unit. Research screenshots, contextual footage and like
 matches cannot qualify. Missing evidence holds the draft. The dated evidence is
 a snapshot, so check again at publication time. No request to post is emitted.
 
-The running joke is doing enough work to sell something while still putting off
-the formal listing. Use the steps that actually happened. Let the photo, price
-and invitation to buy make the joke. Example for an inventoried find with
-documented research and a confirmed asking price:
-
-> Found it. Researched it. Put it in inventory. Took pictures and wrote a whole
-> post about how I still haven't posted it.
->
-> [Item] · $[asking price]. Message me if you want it.
->
-> If it sells before I list it, I'm calling that efficiency.
-
-This is a writing reference only. Do not send a placeholder to the publisher.
+The editorial idea is the moment Jay realizes the preview itself has done the
+work of a listing. Use only documented steps. Keep the punchline open for Jay’s
+review. No recurring caption has been approved.
