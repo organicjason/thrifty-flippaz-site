@@ -147,3 +147,30 @@ jobs:
           github-token: ${{ github.token }}
           stage: run
           status: ${{ job.status }}
+
+  # A deploy started by the joint auto-merge (workflow_dispatch with GITHUB_TOKEN) does not fire
+  # sync-main.yml's workflow_run trigger, so it syncs main itself after a successful deploy (AGENTS.md §3).
+  sync-main:
+    needs: deploy
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/production/cloudflare'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: sync-main
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Merge production into main
+        run: |
+          git config user.name "tf-sync"; git config user.email "tf-sync@users.noreply.github.com"
+          git fetch origin production/cloudflare
+          if git diff --quiet HEAD origin/production/cloudflare; then echo "main already matches production" >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          git merge --no-ff -X theirs origin/production/cloudflare -m "Sync main with production/cloudflare (${{ github.sha }})"
+          git checkout origin/production/cloudflare -- . && git diff --cached --quiet || git commit -qm "Match production files exactly"
+          git diff --quiet HEAD origin/production/cloudflare || { echo "::error::main still differs from production"; exit 1; }
+          git push origin HEAD:main
+          echo "main synced to production ${{ github.sha }}" >> "$GITHUB_STEP_SUMMARY"

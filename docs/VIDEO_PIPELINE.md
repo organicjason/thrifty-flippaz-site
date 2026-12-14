@@ -106,9 +106,17 @@ unknown. A review candidate is never authority to publish. Recheck live eligibil
 in the existing publisher. No schedules, site updates, paid calls or social writes
 are part of this command.
 
+**Approved queue (#264, dry run).** Jay approves an output by adding a receipt made with
+`approved_queue.approve()` to a private queue file. The receipt is bound to subject, channel, purpose,
+caption and ordered media digests. At dispatch time, rebuild history and run
+`python3 scripts/story_history/approved_queue.py --history <fresh history> --queue <private queue> --posted <posting log> --as-of <date>`.
+Every receipt is rechecked: it must be in review, inside 7 days, unchanged and unposted, Shop posts may use only
+available units' product photos, and What_Sold needs a verified sale. No queue file means the existing feed
+posting runs unchanged. A malformed queue holds everything in it. The publisher is not wired to the queue yet.
+
 **Studio bridge (#270, dry run).** `python3 scripts/story_history/studio_request.py --history <history.json>`
 turns each Reel output in review into a Studio request: `motion: b`, notes built only from the events' date,
-summary, unit names and recorded paid_cents, and the output's non-private Drive IDs in order. It holds outputs
+summary, unit names and recorded paid_cents, and the output's explicitly cleared Drive IDs in order (an index decision or a digest-matched public label; a missing privacy field never clears). It holds outputs
 with fewer than two distinct videos, outputs an existing 04_READY_TO_POST plan already covers, and held outputs.
 `--write` replaces `config/studio-request.txt`, which starts Studio once merged. Nothing posts.
 

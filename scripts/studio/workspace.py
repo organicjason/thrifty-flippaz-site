@@ -6,6 +6,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -102,6 +103,61 @@ def restore(plan, media):
             raise ValueError('Local source changed: ' + name)
 
 
+def frames(path):
+    out = subprocess.run(['ffprobe', '-v', 'error', '-count_frames', '-select_streams', 'v:0', '-show_entries',
+                          'stream=nb_read_frames', '-of', 'csv=p=0', str(path)], capture_output=True, text=True)
+    try:
+        return int(out.stdout.strip() or 0)
+    except ValueError:
+        return 0
+
+
+def compare(plan, outdir, media):
+    """Offline A/B: render one saved plan twice on identical sources, A and B (#248). No paid calls.
+    Sources come from the plan's own record; a legacy plan without one is staged from the request IDs
+    and must reference only those files. A renderer change since the plan is expected here."""
+    import render
+    outdir.mkdir(parents=True, exist_ok=True)
+    if any(outdir.iterdir()):
+        raise ValueError('Use an empty output directory (no stale A/B files)')
+    record = plan.get('studio', {})
+    if record.get('version') == 1:
+        for name in names(plan):
+            meta = record['sources'][name]
+            target = media / name
+            if not target.exists():
+                with tempfile.TemporaryDirectory(dir=media) as tmp:
+                    src = fetch(meta['id'], Path(tmp))
+                    if digest(src) != meta['sha256']:
+                        raise ValueError('Drive source changed: ' + name)
+                    src.rename(target)
+            elif digest(target) != meta['sha256']:
+                raise ValueError('Local source changed: ' + name)
+    else:
+        if not any(media.iterdir()):
+            stage(request_ids(), media)
+        missing = set(names(plan)) - {p.name for p in media.iterdir()}
+        if missing:
+            raise ValueError('Legacy plan uses files the request does not stage: ' + ', '.join(sorted(missing)))
+    results = {}
+    for mode in ('a', 'b'):
+        variant = {k: v for k, v in plan.items() if k not in ('motion', 'studio')}
+        if mode == 'b':
+            variant['motion'] = 'b'
+        out = outdir / f'{mode.upper()}.mp4'
+        try:
+            render.render(variant, str(media), str(out))
+            if frames(out) < 1:
+                raise RuntimeError('rendered file does not decode')
+            results[mode] = dict(file=out.name, sha256=digest(out))
+        except (ValueError, RuntimeError, FileNotFoundError, subprocess.CalledProcessError) as e:
+            results[mode] = dict(error=str(e))   # private diagnostics: compare.json only, never stdout
+            if out.exists():
+                out.unlink()
+    (outdir / 'compare.json').write_text(json.dumps(dict(results, plan_shots=len(plan['shots'])), indent=1))
+    return results
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='action')
@@ -111,6 +167,10 @@ def main():
     resume.add_argument('plan', type=Path)
     resume.add_argument('output', type=Path)
     resume.add_argument('--media', type=Path)
+    cmp = sub.add_parser('compare')
+    cmp.add_argument('plan', type=Path)
+    cmp.add_argument('outdir', type=Path)
+    cmp.add_argument('--media', type=Path, default=Path('media'))
     args = parser.parse_args()
     if args.action == 'stage':
         mapping = stage(request_ids(), Path('media'))
@@ -120,6 +180,37 @@ def main():
         plan = json.loads(path.read_text())
         attach(plan, json.loads(Path('studio-inputs.json').read_text()), Path('out/reel.mp4'))
         path.write_text(json.dumps(plan, indent=1))
+    elif args.action == 'compare':
+        args.media.mkdir(parents=True, exist_ok=True)
+        args.outdir.mkdir(parents=True, exist_ok=True)
+        if any(args.outdir.iterdir()):
+            raise SystemExit('Use an empty output directory')
+        # Everything this process and its children (ffmpeg, rclone) write goes to a private log at the
+        # file-descriptor level, so source names and IDs never reach the public Actions log.
+        private = Path(tempfile.mkdtemp()) / 'compare.log'
+        saved = os.dup(1), os.dup(2)
+        log = os.open(private, os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+        results, crash = None, None
+        try:
+            os.dup2(log, 1); os.dup2(log, 2)
+            try:
+                results = compare(json.loads(args.plan.read_text()), args.outdir, args.media)
+            except Exception as e:
+                crash = f'{type(e).__name__}: {e}'
+        finally:
+            sys.stdout.flush(); sys.stderr.flush()
+            os.dup2(saved[0], 1); os.dup2(saved[1], 2)
+            os.close(log)
+        report = args.outdir / 'compare.json'
+        data = json.loads(report.read_text()) if report.exists() else {}
+        data.update(log=private.read_text(errors='replace')[-20000:], error=crash)
+        report.write_text(json.dumps(data, indent=1))
+        if crash:
+            raise SystemExit('A/B replay could not stage or render; details are in the private compare.json')
+        # Public logs get status only; source errors stay in the private compare.json.
+        print(json.dumps({m: ('ok' if 'sha256' in r else 'failed') for m, r in results.items()}))
+        if not all('sha256' in r for r in results.values()):
+            raise SystemExit('A/B replay incomplete; nothing to upload')
     elif args.action == 'resume':
         import render
         plan = json.loads(args.plan.read_text())
