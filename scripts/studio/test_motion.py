@@ -170,3 +170,56 @@ class TestDirectorGuards(unittest.TestCase):
         self.assertTrue(any('ladder with 4 rows needs dur' in p for p in probs))
         ok = direct.validate(dict(shots=[dict(V4)]), [], '', {})
         self.assertFalse(any('ladder' in p for p in ok))
+
+
+class TestMotionAuthority(unittest.TestCase):
+    """Codex regressions on b2d8fd1: the request alone decides motion, for every render and the saved plan."""
+
+    def run_director(self, motion, proposed):
+        import json, tempfile
+        from unittest import mock
+        import direct
+        shots = [dict(piece='hook', dur=2.5, lines=['a.'])]
+        seen = []
+        plans = iter([dict(shots=shots, **proposed) for _ in range(3)])
+        reviews = iter([dict(score=5, revisions=['x']), dict(score=5, revisions=['y'])])
+        with tempfile.TemporaryDirectory() as out, \
+                mock.patch.object(direct, 'survey', return_value=([dict(kind='video')] * 2, [], [], {})), \
+                mock.patch.object(direct, 'studio_labels', return_value={}), \
+                mock.patch.object(direct, 'plan_until_valid', side_effect=lambda *a, **k: next(plans, None)), \
+                mock.patch.object(direct, 'shot_ends', return_value='sheet.jpg'), \
+                mock.patch.object(direct, 'img_part', return_value={}), \
+                mock.patch.object(direct, 'ai', side_effect=lambda *a, **k: next(reviews)), \
+                mock.patch.object(direct.render, 'render', side_effect=lambda p, m, o: seen.append(p.get('motion', 'a'))):
+            direct.main('media', out, 'notes', motion)
+            saved = json.load(open(os.path.join(out, 'plan.json'))).get('motion', 'a')
+        return seen, saved
+
+    def test_b_request_gives_b_everywhere(self):
+        self.assertEqual(self.run_director('b', {}), (['b', 'b', 'b'], 'b'))
+
+    def test_a_or_empty_request_overrides_model_b(self):
+        for motion in ('a', ''):
+            self.assertEqual(self.run_director(motion, dict(motion='b')), (['a', 'a', 'a'], 'a'))
+
+    def test_default_without_proposal_is_a(self):
+        self.assertEqual(self.run_director('', {}), (['a', 'a', 'a'], 'a'))
+
+
+class TestOfflineCompare(unittest.TestCase):
+    def test_same_plan_renders_a_and_b(self):
+        import json, tempfile
+        from pathlib import Path
+        from PIL import Image
+        import workspace
+        with tempfile.TemporaryDirectory() as d:
+            media, out = Path(d, 'media'), Path(d, 'out')
+            media.mkdir()
+            Image.new('RGB', (540, 960), (90, 70, 50)).save(media / 'still.jpg')
+            plan = dict(motion='b', shots=[dict(piece='hook', src='still.jpg', dur=1.25, lines=['A coat.', 'Fur.']),
+                                           dict(V4, src='still.jpg')])
+            res = workspace.compare(plan, out, media)
+            self.assertEqual(set(res), {'a', 'b'})
+            self.assertTrue(all('sha256' in r for r in res.values()), res)
+            self.assertNotEqual(res['a']['sha256'], res['b']['sha256'])
+            self.assertTrue(Path(out, 'compare.json').exists())

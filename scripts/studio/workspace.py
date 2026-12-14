@@ -102,6 +102,46 @@ def restore(plan, media):
             raise ValueError('Local source changed: ' + name)
 
 
+def compare(plan, outdir, media):
+    """Offline A/B: render one saved plan twice on identical sources, A and B (#248). No paid calls.
+    Sources come from the plan's own record; a legacy plan without one is staged from the request IDs
+    and must reference only those files. A renderer change since the plan is expected here."""
+    import render
+    outdir.mkdir(parents=True, exist_ok=True)
+    record = plan.get('studio', {})
+    if record.get('version') == 1:
+        for name in names(plan):
+            meta = record['sources'][name]
+            target = media / name
+            if not target.exists():
+                with tempfile.TemporaryDirectory(dir=media) as tmp:
+                    src = fetch(meta['id'], Path(tmp))
+                    if digest(src) != meta['sha256']:
+                        raise ValueError('Drive source changed: ' + name)
+                    src.rename(target)
+            elif digest(target) != meta['sha256']:
+                raise ValueError('Local source changed: ' + name)
+    else:
+        if not any(media.iterdir()):
+            stage(request_ids(), media)
+        missing = set(names(plan)) - {p.name for p in media.iterdir()}
+        if missing:
+            raise ValueError('Legacy plan uses files the request does not stage: ' + ', '.join(sorted(missing)))
+    results = {}
+    for mode in ('a', 'b'):
+        variant = {k: v for k, v in plan.items() if k not in ('motion', 'studio')}
+        if mode == 'b':
+            variant['motion'] = 'b'
+        out = outdir / f'{mode.upper()}.mp4'
+        try:
+            render.render(variant, str(media), str(out))
+            results[mode] = dict(file=out.name, sha256=digest(out))
+        except (ValueError, RuntimeError, FileNotFoundError) as e:
+            results[mode] = dict(error=str(e))
+    (outdir / 'compare.json').write_text(json.dumps(dict(results, plan_shots=len(plan['shots'])), indent=1))
+    return results
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='action')
@@ -111,6 +151,10 @@ def main():
     resume.add_argument('plan', type=Path)
     resume.add_argument('output', type=Path)
     resume.add_argument('--media', type=Path)
+    cmp = sub.add_parser('compare')
+    cmp.add_argument('plan', type=Path)
+    cmp.add_argument('outdir', type=Path)
+    cmp.add_argument('--media', type=Path, default=Path('media'))
     args = parser.parse_args()
     if args.action == 'stage':
         mapping = stage(request_ids(), Path('media'))
@@ -120,6 +164,9 @@ def main():
         plan = json.loads(path.read_text())
         attach(plan, json.loads(Path('studio-inputs.json').read_text()), Path('out/reel.mp4'))
         path.write_text(json.dumps(plan, indent=1))
+    elif args.action == 'compare':
+        args.media.mkdir(parents=True, exist_ok=True)
+        print(json.dumps(compare(json.loads(args.plan.read_text()), args.outdir, args.media), indent=1))
     elif args.action == 'resume':
         import render
         plan = json.loads(args.plan.read_text())

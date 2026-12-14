@@ -372,6 +372,15 @@ next to the benchmarks. Return JSON {"score": n, "revisions": ["specific change 
 """ + VOICE
 
 
+def apply_motion(plan, motion):
+    """The request is the only authority for motion: 'b' sets B, anything else forces A,
+    whatever the model proposed. Applies to every render and to the saved plan."""
+    plan = {k: v for k, v in plan.items() if k != 'motion'}
+    if motion == 'b':
+        plan['motion'] = 'b'
+    return plan
+
+
 def main(media, out, notes, motion=None):
     """motion: 'b' renders with the #248 frame-drawn motion (V4 timings); anything else keeps A."""
     motion = (motion if motion is not None else os.environ.get('STUDIO_MOTION', '')).strip().lower()
@@ -389,8 +398,7 @@ def main(media, out, notes, motion=None):
     plan = plan_until_valid(msgs, sources, facts, sharp)
     if not plan:
         raise SystemExit('director could not produce a valid plan')
-    if motion == 'b':
-        plan['motion'] = 'b'
+    plan = apply_motion(plan, motion)
     reel = os.path.join(out, 'reel.mp4')
     render.render(plan, media, reel)
     reviews = []
@@ -408,7 +416,7 @@ def main(media, out, notes, motion=None):
         revised = plan_until_valid(msgs, sources, facts, sharp, tries=3)
         if not revised:
             break
-        plan = dict(revised, motion='b') if motion == 'b' else revised
+        plan = apply_motion(revised, motion)
         render.render(plan, media, reel)
     json.dump(plan, open(os.path.join(out, 'plan.json'), 'w'), indent=1)
     json.dump(dict(model=MODEL, reviews=reviews), open(os.path.join(out, 'review.json'), 'w'), indent=1)

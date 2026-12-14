@@ -1,0 +1,73 @@
+name: Studio A/B replay
+# #248: re-render one saved Studio plan with motion A and motion B on the same sources. No paid calls; never posts.
+on:
+  push:
+    branches: [production/cloudflare]
+    paths: [config/studio-compare.txt]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: studio
+  cancel-in-progress: false
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone python3-venv
+      - name: Install shared Studio dependencies
+        run: |
+          /usr/bin/python3 -m venv "$RUNNER_TEMP/studio"
+          "$RUNNER_TEMP/studio/bin/python" -m pip install -q -r scripts/studio/requirements.txt
+          echo "$RUNNER_TEMP/studio/bin" >> "$GITHUB_PATH"
+      - name: Drive sign-in
+        env:
+          VIDEO_DRIVE_JSON: ${{ secrets.VIDEO_DRIVE_JSON }}
+          G_ID: ${{ secrets.VIDEO_CLIENT_ID }}
+          G_SECRET: ${{ secrets.VIDEO_CLIENT_SECRET }}
+          G_TOKEN: ${{ secrets.VIDEO_REFRESH_TOKEN }}
+        run: |
+          /usr/bin/python3 - <<'PY'
+          import json, os, pathlib
+          raw = os.environ.get('VIDEO_DRIVE_JSON') or ''
+          c = lambda k: os.environ.get(k, '').strip().strip('"').strip()
+          cred = json.loads(raw) if raw.strip() else dict(client_id=c('G_ID'), client_secret=c('G_SECRET'), refresh_token=c('G_TOKEN'))
+          if cred.get('provider') == 'rclone':
+              cred.update(client_id='', client_secret='')
+          tok = json.dumps(dict(access_token='expired', refresh_token=cred['refresh_token'], token_type='Bearer', expiry='2000-01-01T00:00:00Z'))
+          base = 'type = drive\nscope = drive\nclient_id = %s\nclient_secret = %s\ntoken = %s\n' % (cred.get('client_id', ''), cred.get('client_secret', ''), tok)
+          p = pathlib.Path(os.environ['RUNNER_TEMP']) / 'rclone.conf'
+          p.write_text('[g]\n' + base + '\n[tf]\n' + base + 'root_folder_id = 1swhlbQDTxVyrIR1T5yRi1SF0ACphTkTp\n')
+          p.chmod(0o600)
+          PY
+      - name: Fetch the saved plan
+        env:
+          RCLONE_CONFIG: ${{ runner.temp }}/rclone.conf
+        run: |
+          want=$(sed -n 's/^plan: *//p' config/studio-compare.txt | tr -d '[:space:]')
+          if [ -z "$want" ] || [ "$want" = newest ]; then
+            want=$(rclone lsf tf:04_READY_TO_POST --files-only --include 'studio-*.plan.json' | sort | tail -1)
+          fi
+          case "$want" in studio-*.plan.json) ;; *) echo "not a Studio plan: $want"; exit 1 ;; esac
+          rclone copyto "tf:04_READY_TO_POST/$want" saved.plan.json
+          echo "PLAN=${want%.plan.json}" >> "$GITHUB_ENV"
+          echo "Replaying $want" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Render A and B
+        env:
+          RCLONE_CONFIG: ${{ runner.temp }}/rclone.conf
+        run: |
+          python3 scripts/studio/workspace.py compare saved.plan.json compare --media media
+          cat compare/compare.json | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Save to Drive 04_READY_TO_POST/compare
+        env:
+          RCLONE_CONFIG: ${{ runner.temp }}/rclone.conf
+        run: |
+          for m in A B; do
+            [ -f "compare/$m.mp4" ] && rclone copyto "compare/$m.mp4" "tf:04_READY_TO_POST/compare/$PLAN-$m.mp4"
+          done
+          rclone copyto compare/compare.json "tf:04_READY_TO_POST/compare/$PLAN-compare.json"
+          echo "Saved to 04_READY_TO_POST/compare/$PLAN-{A,B}.mp4" | tee -a "$GITHUB_STEP_SUMMARY"
