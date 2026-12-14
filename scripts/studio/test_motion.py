@@ -52,9 +52,38 @@ class TestLadderCues(unittest.TestCase):
     def test_strike_grows_then_holds(self):
         frames = list(R.shot_frames_b(V4, '/nonexistent'))
         self.assertEqual(len(frames), 120)
-        y, x = R.STRIP + 110 + 98 + 3, R.X + 40          # inside the first strike
+        y, x = MO.LADDER_ROW0_Y + 98 + 3, R.X + 40          # inside the first strike
         self.assertNotEqual(tuple(frames[31 + 6][y, x]), tuple(frames[30][y, x]))
         self.assertEqual(tuple(frames[60][y, x]), tuple(frames[119][y, x]))
+
+    def test_settled_layout_matches_v4_master(self):
+        # Codex's frame comparison: first strike top y=889 at F151+, counter band top y=1374 at F230.
+        import numpy as np
+        strike = [l for l in self.layers if l.get('wipe')][0]
+        self.assertEqual(strike['img'].getbbox()[1], 889)
+        cols = [np.asarray(l['img'])[:, 5, 3] for l in self.layers[1:] if 'img' in l]
+        band = [c for c in cols if c.any()]
+        self.assertEqual(len(band), 1)                     # only the gold counter row reaches the edge
+        self.assertEqual(int(np.argmax(band[0] > 0)), 1374)
+
+    def test_short_ladder_rejected(self):
+        with self.assertRaises(ValueError):
+            list(R.shot_frames_b(dict(V4, dur=1.25), '/nonexistent'))
+        self.assertLessEqual(MO.ladder_min_frames(4), 120)   # the V4 fixture (5 s) still fits
+
+
+class TestSourceErrors(unittest.TestCase):
+    def test_missing_source_fails(self):
+        with self.assertRaises(FileNotFoundError):
+            next(R.shot_frames_b(dict(piece='hook', dur=1.25, src='missing.mp4', lines=['a.']), '/nonexistent'))
+
+    def test_undecodable_video_fails(self):
+        import tempfile
+        with tempfile.TemporaryDirectory() as d:
+            with open(os.path.join(d, 'bad.mp4'), 'wb') as fh:
+                fh.write(b'not a video at all' * 100)
+            with self.assertRaises(RuntimeError):
+                next(R.shot_frames_b(dict(piece='hook', dur=1.25, src='bad.mp4', lines=['a.']), d))
 
 
 class TestEntrance(unittest.TestCase):

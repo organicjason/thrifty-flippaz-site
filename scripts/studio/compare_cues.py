@@ -40,15 +40,15 @@ def mask(fr, kind):
 
 # (name, V4 cue frame, shot, mask kind, V4 region, B region) in full-size px.
 # V4 coordinates from render.cjs (rows y=812+202k, joke x>=439); B from render.py
-# (rows y=STRIP+110+220k, joke x>=X+400). Joke 4 sits on the gold band, so it uses 'ink'.
+# (rows y=791+202k since the #250 layout fix, joke x>=X+400). Joke 4 sits on the gold band, so it uses 'ink'.
 CUES = []
 for k, f in enumerate((120, 150, 180, 210)):
-    vy, by = 812 + 202 * k, STRIP + 110 + 220 * k
+    vy, by = 812 + 202 * k, 791 + 202 * k
     price_kind = 'ink' if k == 3 else 'cream'
     CUES.append((f'row {k + 1}', f, 'stack', 'gold' if k == 3 else 'cream', (60, vy + 40, 430, vy + 120), (60, by + 40, 470, by + 150)))
     CUES.append((f'joke {k + 1}', f + 3, 'stack', price_kind, (439, vy + 50, 1000, vy + 110), (X + 400, by + 70, 1040, by + 130)))
 for k, f in ((0, 151), (1, 181)):
-    vy, by = 812 + 202 * k, STRIP + 110 + 220 * k
+    vy, by = 812 + 202 * k, 791 + 202 * k
     CUES.append((f'strike {k + 1}', f, 'stack', 'gold', (69, vy + 72, 300, vy + 88), (X - 6, by + 94, 340, by + 110)))
 CUES += [
     ('hook gold line', 12, 'hook', 'gold', (60, 1370, 1000, 1500), (60, 1200, 1000, 1440)),

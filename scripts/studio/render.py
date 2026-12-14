@@ -112,13 +112,13 @@ def grad(kind):
     return _GRAD[kind]
 
 
-def panel(color, logo_on_rule=True):
+def panel(color, logo_on_rule=True, strip=STRIP):
     """Card layout: transparent strip on top, gold rule, colored panel below."""
     img = canvas()
-    ImageDraw.Draw(img).rectangle([0, STRIP, W, H], fill=color + (255,))
-    ImageDraw.Draw(img).rectangle([0, STRIP - 4, W, STRIP + 6], fill=GOLD + (255,))
+    ImageDraw.Draw(img).rectangle([0, strip, W, H], fill=color + (255,))
+    ImageDraw.Draw(img).rectangle([0, strip - 4, W, strip + 6], fill=GOLD + (255,))
     if logo_on_rule:
-        put_logo(img, y=STRIP - 120, w=200)
+        put_logo(img, y=strip - 120, w=200)
     return img
 
 
@@ -243,7 +243,7 @@ def p_chat(s):
 
 
 def p_ladder(s):
-    base = panel(GREEN)
+    base = panel(GREEN, strip=MO.LADDER_STRIP)
     t = canvas()
     y = 120
     if s.get('kicker'):
@@ -258,7 +258,7 @@ def p_ladder(s):
         L = canvas()
         d = ImageDraw.Draw(L)
         if r.get('gold'):
-            d.rectangle([0, y - 30, W, y + 170], fill=GOLD)
+            d.rectangle([0, y - MO.LADDER_BAND_TOP, W, y - MO.LADDER_BAND_TOP + 200], fill=GOLD)
         ink = GREEN if r.get('gold') else WHITE
         d.text((X, y), str(r.get('label', '')).upper(), font=M(26), fill=GREEN if r.get('gold') else GOLD)
         pf = J(96)
@@ -269,10 +269,10 @@ def p_ladder(s):
         if r.get('note'):
             d.text((X + 400, y + 72), r['note'], font=J(48), fill=ink)
         if not r.get('gold'):
-            d.rectangle([X, y + 185, W - X, y + 187], fill=(255, 255, 255, 60))
+            d.rectangle([X, y + 178, W - X, y + 180], fill=(255, 255, 255, 60))
         layers.append((L, 0.4 + step * i))
-        y += 220
-    return STRIP, base, layers
+        y += MO.LADDER_ROW_STEP
+    return MO.LADDER_STRIP, base, layers
 
 
 def p_stat(s):
@@ -346,7 +346,7 @@ import motion as MO
 
 def p_ladder_b(s):
     """V4 stack timing: rows every 30 frames, joke +3, strike on superseded asks at next row +1."""
-    base = panel(GREEN)
+    base = panel(GREEN, strip=MO.LADDER_STRIP)
     t = canvas()
     y = 120
     if s.get('kicker'):
@@ -355,19 +355,19 @@ def p_ladder_b(s):
         text_block(t, X, y, [s['header']], size=80, colors=(WHITE,))
     layers = [dict(img=t, start_f=0, lift=0)]
     rows = s.get('rows', [])[:5]
-    y = STRIP + 110
+    y = MO.LADDER_ROW0_Y
     pf = J(96)
     for i, r in enumerate(rows):
         start = i * MO.ROW_STEP_F
         L = canvas()
         d = ImageDraw.Draw(L)
         if r.get('gold'):
-            d.rectangle([0, y - 30, W, y + 170], fill=GOLD)
+            d.rectangle([0, y - MO.LADDER_BAND_TOP, W, y - MO.LADDER_BAND_TOP + 200], fill=GOLD)
         ink = GREEN if r.get('gold') else WHITE
         d.text((X, y), str(r.get('label', '')).upper(), font=M(26), fill=GREEN if r.get('gold') else GOLD)
         d.text((X, y + 42), r['price'], font=pf, fill=ink)
         if not r.get('gold'):
-            d.rectangle([X, y + 185, W - X, y + 187], fill=(255, 255, 255, 60))
+            d.rectangle([X, y + 178, W - X, y + 180], fill=(255, 255, 255, 60))
         layers.append(dict(img=L, start_f=start, lift=MO.ROW_LIFT, fade_f=MO.ROW_FADE_F, move_f=MO.ROW_MOVE_F))
         if r.get('note'):
             N = canvas()
@@ -381,8 +381,8 @@ def p_ladder_b(s):
             ImageDraw.Draw(S).rectangle([X - 6, sy, X + pw + 6, sy + MO.STRIKE_PX], fill=GOLD)
             layers.append(dict(img=S, start_f=(i + 1) * MO.ROW_STEP_F + MO.STRIKE_DELAY_F, lift=0,
                                wipe=(X - 6, pw + 12)))
-        y += 220
-    return STRIP, base, layers
+        y += MO.LADDER_ROW_STEP
+    return MO.LADDER_STRIP, base, layers
 
 
 def _split_lines(lines, first=1):
@@ -512,21 +512,31 @@ def _over(frame, L, alpha=1.0, dy=0.0, wipe=None, f=0, start_f=0, grow_f=None):
 
 
 def _source_frames(shot, media, fh, n):
-    """Yield n prescaled RGB frames (video decoded at 24 fps, still repeated, or green)."""
+    """Yield n prescaled RGB frames (video decoded at 24 fps, still repeated, or green when the
+    shot has no src). A named source that is missing or decodes to no frames is an error, never
+    black padding (#248)."""
     src = os.path.join(media, shot['src']) if shot.get('src') else None
+    if src and not os.path.isfile(src):
+        raise FileNotFoundError(f"shot source missing: {shot['src']}")
     pw, ph = int(W * MO.PRESCALE) // 2 * 2, int(fh * MO.PRESCALE) // 2 * 2
     if src and is_video(src):
         tm = TONEMAP if hdr(src) else ''
         vf = f'{tm}fps={FPS},scale={pw}:{ph}:force_original_aspect_ratio=increase,crop={pw}:{ph},format=rgb24'
         p = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', str(float(shot.get('at', 0))), '-t', str(n / FPS + 0.2),
-                              '-i', src, '-vf', vf, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'], stdout=subprocess.PIPE)
-        last = None
-        for _ in range(n):
-            buf = p.stdout.read(pw * ph * 3)
-            if len(buf) == pw * ph * 3:
-                last = np.frombuffer(buf, np.uint8).reshape(ph, pw, 3)
-            yield last if last is not None else np.zeros((ph, pw, 3), np.uint8)
-        p.stdout.close(); p.wait()
+                              '-i', src, '-vf', vf, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'],
+                             stdout=subprocess.PIPE, stderr=subprocess.PIPE)
+        buf = p.stdout.read(pw * ph * 3)
+        if len(buf) != pw * ph * 3:
+            p.stdout.close(); err = p.stderr.read().decode(errors='replace').strip(); p.stderr.close(); p.wait()
+            raise RuntimeError(f"shot source decoded no frames: {shot['src']}: {err[-300:]}")
+        last = np.frombuffer(buf, np.uint8).reshape(ph, pw, 3)
+        for i in range(n):
+            if i:
+                buf = p.stdout.read(pw * ph * 3)
+                if len(buf) == pw * ph * 3:
+                    last = np.frombuffer(buf, np.uint8).reshape(ph, pw, 3)
+            yield last     # a clip shorter than the shot holds its last real frame
+        p.stdout.close(); p.stderr.close(); p.wait()
     else:
         if src:
             still = MO.prescale(np.asarray(Image.open(src).convert('RGB')), W, fh)
@@ -541,6 +551,11 @@ def shot_frames_b(shot, media):
     dur = snap(shot['dur'])
     shot = dict(shot, dur=dur)
     n = int(round(dur * FPS))
+    if shot['piece'] == 'ladder':
+        need = MO.ladder_min_frames(len(shot.get('rows', [])[:5]))
+        if n < need:
+            raise ValueError(f"ladder with {len(shot.get('rows', [])[:5])} rows needs at least {need} frames "
+                             f"({need / FPS:.2f} s); shot dur is {dur} s")
     if shot['piece'] in B_PIECES:
         fh, base, layers = B_PIECES[shot['piece']](shot)
     else:

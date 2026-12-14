@@ -105,6 +105,21 @@ def prescale(rgb, w, h):
 ROW_FADE_F, ROW_MOVE_F = 15 / (1.6 * 1.65), 15 / (1.6 * 1.3)     # 5.68 / 7.21 frames
 JOKE_FADE_F, JOKE_MOVE_F = 15 / (2 * 1.65), 15 / (2 * 1.3)       # 4.55 / 5.77 frames
 
+# Ladder layout (V4 stack, settled positions measured on the archived master at F151/F230, #248):
+# first strike top y=889, buyer-counter band top y=1374, rows 202 px apart.
+LADDER_STRIP = 705        # V4 stack header: photo strip 705 px (other cards keep 730)
+LADDER_ROW0_Y = 791        # row label top; price at +42, strike at +98 -> 889
+LADDER_ROW_STEP = 202
+LADDER_BAND_TOP = 23       # gold band starts 23 px above its row -> 791 + 3*202 - 23 = 1374
+
+
+def ladder_min_frames(n_rows):
+    """Frames a ladder shot needs so its last row and joke settle fully on screen."""
+    if n_rows <= 0:
+        return 1
+    settle = max(ROW_MOVE_F, JOKE_DELAY_F + JOKE_MOVE_F)
+    return int((n_rows - 1) * ROW_STEP_F + settle) + 2
+
 
 def entrance(f, start_f, lift, fade_f=None, move_f=None):
     """(alpha 0..1, y offset px) for a layer that enters at start_f."""
