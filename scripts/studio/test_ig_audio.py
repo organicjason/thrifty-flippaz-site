@@ -43,7 +43,7 @@ class Review(unittest.TestCase):
         self.assertEqual(result['audio_id'], '12')
         self.assertFalse(result['published'])
         self.assertNotIn('never-print', json.dumps(result))
-        self.assertEqual(self.calls, ['me/accounts'] + ['ig_audio']*11 + ['12'])
+        self.assertEqual(self.calls, ['me/accounts'] + ['ig_audio']*12 + ['12'])
 
     def test_preview_required(self):
         with self.assertRaises(audio.Hold):
@@ -143,4 +143,6 @@ class Review(unittest.TestCase):
             self.assertFalse(audio.allowed(dict(row, title='Old School Soul Groovin (Instrumental)')))
             self.assertTrue(audio.allowed(dict(row, title='Bassed On Funk')))
         self.assertEqual(audio.STYLE['Story_Cut'][0], 'funk')
-        self.assertIn(audio.STYLE['reference']['query'], audio.STYLE['groups']['funk']['queries'])
+        for ref in audio.STYLE['references']:
+            self.assertTrue(audio.allowed(dict(self.row, title=ref['title'], display_artist=ref['artist'])))
+            self.assertIn(ref['query'], audio.STYLE['groups'][ref['group']]['queries'])
