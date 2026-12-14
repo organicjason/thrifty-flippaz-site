@@ -106,6 +106,12 @@ unknown. A review candidate is never authority to publish. Recheck live eligibil
 in the existing publisher. No schedules, site updates, paid calls or social writes
 are part of this command.
 
+**Studio bridge (#270, dry run).** `python3 scripts/story_history/studio_request.py --history <history.json>`
+turns each Reel output in review into a Studio request: `motion: b`, notes built only from the events' date,
+summary, unit names and recorded paid_cents, and the output's non-private Drive IDs in order. It holds outputs
+with fewer than two distinct videos, outputs an existing 04_READY_TO_POST plan already covers, and held outputs.
+`--write` replaces `config/studio-request.txt`, which starts Studio once merged. Nothing posts.
+
 Each batch has an `events` array. Example using fictional identifiers:
 
 ```json
