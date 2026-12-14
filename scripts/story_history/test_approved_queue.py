@@ -156,6 +156,33 @@ class ApprovedQueue(unittest.TestCase):
         e = self.shop_a(h, media=("a", "a"))
         self.assertEqual(plan(self.queue(e), h, {}, DAY)["held"][0]["reason"], "duplicate media")
 
+    # Codex regressions on 4da41c0 (#264)
+    def test_cli_omitted_vs_null_queue(self):
+        import subprocess, sys, tempfile
+        from pathlib import Path
+        script = Path(__file__).with_name("approved_queue.py")
+        with tempfile.TemporaryDirectory() as d:
+            hist, null = Path(d, "h.json"), Path(d, "q.json")
+            hist.write_text(json.dumps(self.history()))
+            null.write_text("null")
+            run = lambda *extra: json.loads(subprocess.run(
+                [sys.executable, str(script), "--history", str(hist), "--as-of", "2026-12-14", *extra],
+                check=True, capture_output=True, text=True).stdout)
+            self.assertEqual(run()["mode"], "control")
+            self.assertEqual(run("--queue", str(Path(d, "missing.json")))["mode"], "control")
+            self.assertEqual(run("--queue", str(null))["mode"], "hold")
+
+    def test_strict_version_type(self):
+        h = self.history()
+        for v in (True, 1.0, "1"):
+            out = plan(dict(version=v, approvals=[self.shop_a(h)]), h, {}, DAY)
+            self.assertEqual((out["mode"], out["ready"]), ("hold", []), v)
+
+    def test_distinct_ids_identical_bytes(self):
+        self.scan["indexes"][2]["sha256"] = "h-a"          # a2 is a byte copy of a
+        h = self.history()
+        self.assertEqual(plan(self.queue(self.shop_a(h)), h, {}, DAY)["held"][0]["reason"], "duplicate media")
+
 
 if __name__ == "__main__":
     unittest.main()

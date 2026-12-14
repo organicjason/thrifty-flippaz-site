@@ -66,7 +66,8 @@ def _output(history, subject, purpose):
 
 
 def _wellformed(queue):
-    if not isinstance(queue, dict) or queue.get("version") != VERSION or not isinstance(queue.get("approvals"), list):
+    if (not isinstance(queue, dict) or type(queue.get("version")) is not int or queue["version"] != VERSION
+            or not isinstance(queue.get("approvals"), list)):
         return False
     for e in queue["approvals"]:
         if not isinstance(e, dict) or any(f not in e for f in FIELDS) or not isinstance(e["media"], list):
@@ -111,7 +112,7 @@ def check(e, history, posted, today, seen):
         return "history: " + (out.get("reason") or out["stage"])
     if not e["media"]:
         return "no media"
-    if len({m["id"] for m in e["media"]}) != len(e["media"]):
+    if len({m["id"] for m in e["media"]}) != len(e["media"]) or len({m["sha256"] for m in e["media"]}) != len(e["media"]):
         return "duplicate media"
     assets = history["assets"]
     for m in e["media"]:
@@ -157,12 +158,14 @@ def main():
     p.add_argument("--posted", type=Path)
     p.add_argument("--as-of", type=date.fromisoformat, required=True)
     a = p.parse_args()
-    queue = None
+    queue = None                                   # control only when no queue file exists
     if a.queue and a.queue.exists():
         try:
             queue = json.loads(a.queue.read_text(encoding="utf8"))
         except ValueError:
             queue = "malformed"
+        if queue is None:
+            queue = "malformed"                    # a present file holding JSON null is a hold, never control
     posted = json.loads(a.posted.read_text(encoding="utf8")) if a.posted and a.posted.exists() else None
     history = json.loads(a.history.read_text(encoding="utf8"))
     print(json.dumps(plan(queue, history, posted, a.as_of), indent=2, sort_keys=True))
