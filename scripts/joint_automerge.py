@@ -127,9 +127,11 @@ def handle(pr, workflows):
         return f'#{num}: Site check running'
     if run['conclusion'] != 'success':
         started = when(run.get('run_started_at') or run['created_at'])
-        if started < last_vote:
+        base_moved = when(get('commits/' + BASE.replace('/', '%2F'))['commit']['committer']['date'])
+        if started < last_vote or (started < base_moved and run['run_attempt'] < 5):
+            # a vote, or a merge (e.g. the PR the agent guard said overlaps), landed after the check ran
             api('POST', f'actions/runs/{run["id"]}/rerun-failed-jobs')
-            return f'#{num}: re-ran Site check (it ran before the second vote)'
+            return f'#{num}: re-ran Site check (it predates the last vote or merge)'
         say(issue, sha, 'check', f'#{num} has both supports for `{sha[:7]}` but Site check failed after the votes: '
             f'{run["html_url"]}. Owner: fix and push a new head.', thread)
         return f'#{num}: Site check failed'
