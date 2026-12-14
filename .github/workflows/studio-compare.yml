@@ -59,15 +59,22 @@ jobs:
       - name: Render A and B
         env:
           RCLONE_CONFIG: ${{ runner.temp }}/rclone.conf
-        run: |
-          python3 scripts/studio/workspace.py compare saved.plan.json compare --media media
-          cat compare/compare.json | tee -a "$GITHUB_STEP_SUMMARY"
-      - name: Save to Drive 04_READY_TO_POST/compare
+        run: python3 scripts/studio/workspace.py compare saved.plan.json compare --media media
+      - name: Save both files to Drive 04_READY_TO_POST/compare
         env:
           RCLONE_CONFIG: ${{ runner.temp }}/rclone.conf
         run: |
-          for m in A B; do
-            [ -f "compare/$m.mp4" ] && rclone copyto "compare/$m.mp4" "tf:04_READY_TO_POST/compare/$PLAN-$m.mp4"
-          done
-          rclone copyto compare/compare.json "tf:04_READY_TO_POST/compare/$PLAN-compare.json"
-          echo "Saved to 04_READY_TO_POST/compare/$PLAN-{A,B}.mp4" | tee -a "$GITHUB_STEP_SUMMARY"
+          # Only a complete, fresh pair from this run; names carry the run so a rerun never pairs with stale files.
+          test -s compare/A.mp4 && test -s compare/B.mp4
+          tag="$PLAN-run${{ github.run_id }}-${{ github.run_attempt }}"
+          for m in A B; do rclone copyto "compare/$m.mp4" "tf:04_READY_TO_POST/compare/$tag-$m.mp4"; done
+          rclone copyto compare/compare.json "tf:04_READY_TO_POST/compare/$tag-compare.json"
+          echo "Saved 04_READY_TO_POST/compare/$tag-{A,B}.mp4" | tee -a "$GITHUB_STEP_SUMMARY"
+      - name: Keep failure diagnostics private
+        if: failure()
+        env:
+          RCLONE_CONFIG: ${{ runner.temp }}/rclone.conf
+        run: |
+          [ -f compare/compare.json ] && rclone copyto compare/compare.json \
+            "tf:04_READY_TO_POST/compare/$PLAN-run${{ github.run_id }}-${{ github.run_attempt }}-failed.json" || true
+          echo "A/B replay failed; diagnostics saved privately in Drive 04_READY_TO_POST/compare." >> "$GITHUB_STEP_SUMMARY"

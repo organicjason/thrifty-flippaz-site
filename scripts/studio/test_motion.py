@@ -223,3 +223,37 @@ class TestOfflineCompare(unittest.TestCase):
             self.assertTrue(all('sha256' in r for r in res.values()), res)
             self.assertNotEqual(res['a']['sha256'], res['b']['sha256'])
             self.assertTrue(Path(out, 'compare.json').exists())
+            with self.assertRaises(ValueError):            # never reuse a directory with old A/B files
+                workspace.compare(plan, out, media)
+
+    def cli(self, plan, d):
+        import json, subprocess, sys
+        from pathlib import Path
+        from PIL import Image
+        media, out = Path(d, 'media'), Path(d, 'out')
+        media.mkdir()
+        Image.new('RGB', (540, 960), (90, 70, 50)).save(media / 'still.jpg')
+        Path(d, 'p.json').write_text(json.dumps(plan))
+        script = Path(__file__).with_name('workspace.py')
+        r = subprocess.run([sys.executable, str(script), 'compare', str(Path(d, 'p.json')), str(out), '--media', str(media)],
+                           capture_output=True, text=True)
+        return r, out
+
+    def test_cli_short_ladder_fails_without_a_pair(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as d:
+            r, out = self.cli(dict(shots=[dict(V4, src='still.jpg', dur=1.25)]), d)
+            self.assertNotEqual(r.returncode, 0)
+            self.assertIn('"b": "failed"', r.stdout)
+            self.assertNotIn('needs at least', r.stdout + r.stderr)   # error text stays private
+            self.assertFalse(Path(out, 'B.mp4').exists())
+            self.assertIn('needs at least', Path(out, 'compare.json').read_text())
+
+    def test_cli_valid_replay_makes_two_files(self):
+        import tempfile
+        from pathlib import Path
+        with tempfile.TemporaryDirectory() as d:
+            r, out = self.cli(dict(shots=[dict(piece='hook', src='still.jpg', dur=1.25, lines=['A coat.', 'Fur.'])]), d)
+            self.assertEqual(r.returncode, 0, r.stderr)
+            self.assertTrue(Path(out, 'A.mp4').stat().st_size and Path(out, 'B.mp4').stat().st_size)

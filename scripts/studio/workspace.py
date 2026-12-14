@@ -102,12 +102,23 @@ def restore(plan, media):
             raise ValueError('Local source changed: ' + name)
 
 
+def frames(path):
+    out = subprocess.run(['ffprobe', '-v', 'error', '-count_frames', '-select_streams', 'v:0', '-show_entries',
+                          'stream=nb_read_frames', '-of', 'csv=p=0', str(path)], capture_output=True, text=True)
+    try:
+        return int(out.stdout.strip() or 0)
+    except ValueError:
+        return 0
+
+
 def compare(plan, outdir, media):
     """Offline A/B: render one saved plan twice on identical sources, A and B (#248). No paid calls.
     Sources come from the plan's own record; a legacy plan without one is staged from the request IDs
     and must reference only those files. A renderer change since the plan is expected here."""
     import render
     outdir.mkdir(parents=True, exist_ok=True)
+    if any(outdir.iterdir()):
+        raise ValueError('Use an empty output directory (no stale A/B files)')
     record = plan.get('studio', {})
     if record.get('version') == 1:
         for name in names(plan):
@@ -135,9 +146,13 @@ def compare(plan, outdir, media):
         out = outdir / f'{mode.upper()}.mp4'
         try:
             render.render(variant, str(media), str(out))
+            if frames(out) < 1:
+                raise RuntimeError('rendered file does not decode')
             results[mode] = dict(file=out.name, sha256=digest(out))
-        except (ValueError, RuntimeError, FileNotFoundError) as e:
-            results[mode] = dict(error=str(e))
+        except (ValueError, RuntimeError, FileNotFoundError, subprocess.CalledProcessError) as e:
+            results[mode] = dict(error=str(e))   # private diagnostics: compare.json only, never stdout
+            if out.exists():
+                out.unlink()
     (outdir / 'compare.json').write_text(json.dumps(dict(results, plan_shots=len(plan['shots'])), indent=1))
     return results
 
@@ -166,7 +181,16 @@ def main():
         path.write_text(json.dumps(plan, indent=1))
     elif args.action == 'compare':
         args.media.mkdir(parents=True, exist_ok=True)
-        print(json.dumps(compare(json.loads(args.plan.read_text()), args.outdir, args.media), indent=1))
+        try:
+            results = compare(json.loads(args.plan.read_text()), args.outdir, args.media)
+        except Exception as e:                 # source names and IDs stay out of public logs
+            args.outdir.mkdir(parents=True, exist_ok=True)
+            (args.outdir / 'compare.json').write_text(json.dumps(dict(error=f'{type(e).__name__}: {e}')))
+            raise SystemExit('A/B replay could not stage or render; see the private compare.json')
+        # Public logs get status only; source errors stay in the private compare.json.
+        print(json.dumps({m: ('ok' if 'sha256' in r else 'failed') for m, r in results.items()}))
+        if not all('sha256' in r for r in results.values()):
+            raise SystemExit('A/B replay incomplete; nothing to upload')
     elif args.action == 'resume':
         import render
         plan = json.loads(args.plan.read_text())
