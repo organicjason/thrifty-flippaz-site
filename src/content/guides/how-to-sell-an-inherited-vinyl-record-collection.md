@@ -20,10 +20,6 @@ Full answer, step by step
 1. **Grade honestly.** Media and cover graded separately, flaws said out loud. A record's grade moves its price more than almost any other factor.
 1. **Route each tier.** Identified keys sell singly on eBay or Discogs. Solid mid-tier titles sell singly or in small genre lots. Commons go by the crate to a local shop — priced as commons, which is fair once the keys are out.
 
-<figure class="tf-idfig"><img src="/assets/guide-photos/how-to-sell-an-inherited-vinyl-record-collection/r1-1C.webp" alt="Capitol 45 label, Tavares Heaven Must Be Missing an Angel, matrix S94018A" width="1200" height="1196" loading="lazy" /><figcaption>Same record, different label layout: the matrix reads S94018A and the credits sit in different places. Match details like these against the discography.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Heaven_must_be_missing_an_angel_part_1_by_tavares_US_vinyl_(variant_3).png" rel="noopener" target="_blank">Capitol Records</a>, Public domain, via Wikimedia Commons</span></figcaption></figure>
-
-<figure class="tf-idfig"><img src="/assets/guide-photos/how-to-sell-an-inherited-vinyl-record-collection/r1-1A.webp" alt="Capitol 45 label, Tavares Heaven Must Be Missing an Angel, matrix S45-94018A" width="738" height="740" loading="lazy" /><figcaption>Two US pressings of the same Tavares single on Capitol, 4270. This label prints the matrix as S45-94018A.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Heaven_must_be_missing_an_angel_part_1_by_tavares_US_vinyl_(variant_2).png" rel="noopener" target="_blank">Capitol Records</a>, Public domain, via Wikimedia Commons</span></figcaption></figure>
-
 Real numbers
 
 ## What records actually sell for — the shape of it
