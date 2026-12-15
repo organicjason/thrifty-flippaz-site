@@ -4,6 +4,12 @@
 
 This is the one standard for everything Thrifty Flippaz *creates*: videos, posts, cards, captions, listings copy and guides. Every coder (Claude, Codex, DeepSeek, any other) and every script follows it. Where any other doc, config, prompt, comment or past instruction says something different about what we make, **this file wins**. Fix the other place in the same PR. `AGENTS.md` stays the rulebook for *how coders work*. This file is *what the work must produce*.
 
+## Live today vs target
+
+This is the production standard. A rule here does not by itself mean a deployment passed. Use [#296](https://github.com/organicjason/thrifty-flippaz-site/issues/296) for the latest evidence. The pre-#301 camera preview proved intake and private delivery only. It failed the finished-video standard.
+
+[#301](https://github.com/organicjason/thrifty-flippaz-site/pull/301) routes new Studio work to private previews and shares the daily reservation ledger with intake. The first automated Studio B profile covers eligible Hunt footage. A missing speaker approval leaves speech silent. Instagram and Facebook must hold when a current, channel-specific approval or stock evidence is missing. Marketplace and other profiles still require separate verification.
+
 ## 1. The end product
 
 - **Quality bar: Patina and Major Score.** Every video is judged side by side against them ([benchmarks](VIDEO_BENCHMARKS.md)). The look and quality are constant. Subject, story, tone, humor, order, pacing and payoff change with each video.

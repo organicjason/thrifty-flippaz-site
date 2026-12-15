@@ -18,8 +18,6 @@ const PACES = { A: [55, 75], B: [45, 60] };   // minutes between posts: ~1 an ho
 const GAP_MIN = PACES.B[0];
 const MAX_PHOTOS = 8;                         // keeps one run under the free plan's 50 requests
 const MEDIA = "https://tf-media.pages.dev";   // Reels + SOLD cards (scripts/make_media.py)
-// Hashtag test: the two place tags rotate per post; stats rank the sets (tagset field).
-const TAGSETS = [["#santacruzvintage", "#bayareavintage"], ["#vintagefinds", "#thriftfinds"], ["#vintageshop", "#resellercommunity"]];
 const REPOST_EVERY = 6;                       // every 6th post slot is a winner repost, when there are any
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -56,7 +54,75 @@ function pace(ts) {
   return (day + evening) % 2 === 0 ? "B" : "A";
 }
 
-async function publish(cid, igId, tok, log) {
+// Consume the private approved_queue.py receipt format. The old media manifest
+// auto-approves templates, so its IDs alone are never permission to publish.
+async function fresh(url) {
+  const r = await fetch(url, {cache:"no-store", headers:{...UA, "Cache-Control":"no-cache"}});
+  if (!r.ok) throw Error("current inventory unavailable");
+  return r.json();
+}
+async function sha(bytes) {
+  const d = await crypto.subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(d), n => n.toString(16).padStart(2,"0")).join("");
+}
+const approvedQueue = async env => {
+  const q = await env.STATE.get("approved_queue", "json");
+  return q?.version === 1 && Array.isArray(q.approvals) && q.approvals.every(r=>r && typeof r.purpose==="string") ? q.approvals : [];
+};
+function purpose(q, slot) {
+  const kind = {item:"shop",sold:"what_sold",comps:"comps",guide:"guide",sales:"sales",sold_card:"sold_card"}[q.kind];
+  return kind && (slot === "feed" ? kind : kind + "_" + slot);
+}
+function receiptFor(rows, q, channel, slot) {
+  const purposeId = purpose(q,slot);
+  if (!purposeId) return;
+  const id = [purposeId,q.id,channel].join(":");
+  const match = rows.filter(r => r.id === id);
+  const r = match[0];
+  if (match.length !== 1 || r.approved_by !== "Jay" || r.purpose !== purposeId ||
+      r.subject !== q.id || r.channel !== channel || r.revoked || !Array.isArray(r.media) ||
+      r.caption !== (slot === "story" ? "" : q.caption) || !/^\d{4}-\d{2}-\d{2}$/.test(r.approved_on)) return;
+  const age = Date.now() - Date.parse(r.approved_on+"T00:00:00Z");
+  if (age >= 0 && age < 7*86400000) return r;
+}
+async function guardFor(env,q,channel,slot) {
+  const receipt = receiptFor(await approvedQueue(env),q,channel,slot);
+  if (!receipt) return null;
+  const urls = slot === "story" ? [q.story_url || q.image_url] :
+    q.images?.length > 1 ? q.images.slice(0,MAX_PHOTOS) : [q.image_url];
+  if (urls.length !== receipt.media.length || new Set(urls).size !== urls.length ||
+      new Set(receipt.media.map(m=>m.sha256)).size !== urls.length) return null;
+  const canonical = r => JSON.stringify({approved_by:r.approved_by,approved_on:r.approved_on,
+    caption:r.caption,channel:r.channel,media:r.media.map(m=>[m.id,m.sha256]),purpose:r.purpose,subject:r.subject});
+  if (await sha(new TextEncoder().encode(canonical(receipt))) !== receipt.digest) return null;
+  const bytesMatch = async () => {
+    for (const [i,url] of urls.entries()) {
+      if (receipt.media[i].id !== url || !url.startsWith("https://")) return false;
+      const photo = await fetch(url,{cache:"no-store",redirect:"error"});
+      if (!photo.ok || !photo.headers.get("Content-Type")?.startsWith("image/") ||
+          await sha(await photo.arrayBuffer()) !== receipt.media[i].sha256) return false;
+    }
+    return true;
+  };
+  // Check bytes before staging and again before publication. Re-read the authorization
+  // and the live queue after all long operations, including the container wait.
+  if (!await bytesMatch()) return null;
+  return async (final = false) => {
+    if (final && !await bytesMatch()) throw Error("media changed");
+    const sold = q.kind === "sold_card";
+    const [rows,ids,item] = await Promise.all([approvedQueue(env),
+      fresh(env.SITE + (sold ? "/feeds/sold.json" : "/feeds/ig-ids.json")),
+      fresh(sold ? MEDIA + "/manifest.json" : env.SITE + "/feeds/ig/" + encodeURIComponent(q.id) + ".json")]);
+    const latest = receiptFor(rows,q,channel,slot);
+    const current = sold ? ids.some(r=>r.slug===q.slug && r.date===q.date) &&
+      item.approved?.includes(q.id) && item.sold?.some(r=>r.slug===q.slug && r.date===q.date && r.url===q.image_url) :
+      Array.isArray(ids) && ids.includes(q.id) && JSON.stringify(item)===JSON.stringify(q);
+    if (!current || !latest || latest.digest!==receipt.digest || canonical(latest)!==canonical(receipt))
+      throw Error("approval or stock changed");
+  };
+}
+
+async function publish(cid, igId, tok, log, check) {
   let st = null;
   for (let i = 0; i < 4; i++) {
     st = (await call(`${FB}/${cid}?fields=status_code&access_token=${tok}`)).status_code;
@@ -64,12 +130,14 @@ async function publish(cid, igId, tok, log) {
     await sleep(5000);
   }
   if (st !== "FINISHED") { log.push(`container status ${st}`); return null; }
+  await check(true);
   const p = await call(`${FB}/${igId}/media_publish`, { creation_id: cid, access_token: tok });
   if (!p.id) { log.push(`publish failed: ${JSON.stringify(p.error).slice(0, 200)}`); return null; }
   return p.id;
 }
 
-async function postInstagram(q, igId, tok, locId, log) {
+async function postInstagram(q, igId, tok, locId, log, check) {
+  if (!check) return null;
   const imgs = (q.images || []).slice(0, MAX_PHOTOS);
   const base = { caption: q.caption, access_token: tok };
   if (locId) base.location_id = locId;
@@ -77,80 +145,51 @@ async function postInstagram(q, igId, tok, locId, log) {
   if (imgs.length > 1) {
     const kids = [];
     for (const u of imgs) {
-      const k = await call(`${FB}/${igId}/media`, { image_url: u, is_carousel_item: "true", access_token: tok });
-      if (k.id) kids.push(k.id);
+      await check();
+      const k = await call(`${FB}/${igId}/media`, { image_url:u, is_carousel_item:"true", access_token:tok });
+      if (!k.id) return null;
+      kids.push(k.id);
     }
-    if (kids.length >= 2) {
-      c = await call(`${FB}/${igId}/media`, { ...base, media_type: "CAROUSEL", children: kids.join(",") });
-      if (c.error && JSON.stringify(c.error).toLowerCase().includes("location")) {
-        delete base.location_id;
-        c = await call(`${FB}/${igId}/media`, { ...base, media_type: "CAROUSEL", children: kids.join(",") });
-      }
-      if (c.id) log.push(`carousel: ${kids.length} photos`);
-    }
-  }
-  if (!c || !c.id) {
-    const single = { ...base, image_url: q.image_url };
-    if (q.alt_text) single.alt_text = q.alt_text;
+    await check();
+    c = await call(`${FB}/${igId}/media`, {...base, media_type:"CAROUSEL", children:kids.join(",")});
+  } else {
+    const single = { ...base, image_url:q.image_url };
+    if (q.alt_text) single.alt_text=q.alt_text;
+    await check();
     c = await call(`${FB}/${igId}/media`, single);
-    if (c.error && JSON.stringify(c.error).toLowerCase().includes("location")) {
-      delete single.location_id; c = await call(`${FB}/${igId}/media`, single);
-    }
-    if (c.error && JSON.stringify(c.error).includes("alt_text")) {
-      delete single.alt_text; c = await call(`${FB}/${igId}/media`, single);
-    }
   }
   if (!c.id) { log.push(`instagram create failed: ${JSON.stringify(c.error).slice(0, 200)}`); return null; }
-  const mid = await publish(c.id, igId, tok, log);
+  const mid = await publish(c.id, igId, tok, log, check);
   if (!mid) return null;
   const link = (await call(`${FB}/${mid}?fields=permalink&access_token=${tok}`)).permalink || "";
   return [mid, link];
 }
 
-async function postReel(q, url, caption, igId, tok, locId, log) {
-  const p = { media_type: "REELS", video_url: url, caption, share_to_feed: "true", access_token: tok };
-  if (locId) p.location_id = locId;
-  let c = await call(`${FB}/${igId}/media`, p);
-  if (c.error && JSON.stringify(c.error).toLowerCase().includes("location")) { delete p.location_id; c = await call(`${FB}/${igId}/media`, p); }
-  if (!c.id) { log.push(`reel create failed: ${JSON.stringify(c.error).slice(0, 200)}`); return null; }
-  let st = null;
-  for (let i = 0; i < 20; i++) {           // video processing: up to ~5 min
-    await sleep(15000);
-    st = (await call(`${FB}/${c.id}?fields=status_code&access_token=${tok}`)).status_code;
-    if (["FINISHED", "ERROR", "EXPIRED"].includes(st)) break;
-  }
-  if (st !== "FINISHED") { log.push(`reel status ${st}`); return null; }
-  const r = await call(`${FB}/${igId}/media_publish`, { creation_id: c.id, access_token: tok });
-  if (!r.id) { log.push(`reel publish failed: ${JSON.stringify(r.error).slice(0, 200)}`); return null; }
-  return [r.id, (await call(`${FB}/${r.id}?fields=permalink&access_token=${tok}`)).permalink || ""];
+// Automatic video posting remains off. No photo fallback for a failed carousel.
+async function stories(q, igId, tok, log, check) {
+  if (!check) return null;
+  await check();
+  const c = await call(`${FB}/${igId}/media`, { image_url:q.story_url || q.image_url, media_type:"STORIES", access_token:tok });
+  return c.id ? publish(c.id,igId,tok,log,check) : null;
 }
 
-async function stories(imageUrl, igId, tok, page, log) {
-  const c = await call(`${FB}/${igId}/media`, { image_url: imageUrl, media_type: "STORIES", access_token: tok });
-  const ig = c.id ? (await publish(c.id, igId, tok, log)) || "failed" : "failed";
-  // Jay 2026-12-03: no Facebook Stories (they repeat the feed post right next to them). Instagram only.
-  return [ig, "off"];
-}
-
-const fbText = (cap) => cap.replace(/(Shop it|Read it|Full calendar with links): (thriftyflippaz\.com\/\S+) \(link in bio\)/, "$1: https://$2");
-
-async function postFacebook(q, page) {
+async function postFacebook(q, page, check) {
+  if (!check) return {error:{message:"no approved Facebook revision"}};
   const tok = page.access_token;
   const imgs = (q.images || []).slice(0, MAX_PHOTOS);
   if (imgs.length > 1) {
-    const ids = [];
-    for (const u of imgs) {
-      const x = await call(`${FB}/${page.id}/photos`, { url: u, published: "false", access_token: tok });
-      if (x.id) ids.push(x.id);
+    const data = { message:q.caption, access_token:tok };
+    for (const [i,u] of imgs.entries()) {
+      await check();
+      const x = await call(`${FB}/${page.id}/photos`, {url:u,published:"false",access_token:tok});
+      if (!x.id) return x;
+      data[`attached_media[${i}]`] = JSON.stringify({media_fbid:x.id});
     }
-    if (ids.length >= 2) {
-      const data = { message: fbText(q.caption), access_token: tok };
-      ids.forEach((id, i) => { data[`attached_media[${i}]`] = JSON.stringify({ media_fbid: id }); });
-      const r = await call(`${FB}/${page.id}/feed`, data);
-      if (r.id) return r;
-    }
+    await check(true);
+    return call(`${FB}/${page.id}/feed`, data);
   }
-  return call(`${FB}/${page.id}/photos`, { url: q.image_url, message: fbText(q.caption), access_token: tok });
+  await check(true);
+  return call(`${FB}/${page.id}/photos`, {url:q.image_url,message:q.caption,access_token:tok});
 }
 
 // "Just sold" Stories: one per waiting run, for verified sales in the last 14 days (cards from make_media.py).
@@ -158,35 +197,23 @@ async function soldStory(env, meta, now) {
   if (meta.last_sold_story && now - meta.last_sold_story < 20 * 60) return [];
   const manifest = await call(`${MEDIA}/manifest.json`);
   const doneSold = JSON.parse((await env.STATE.get("sold_done")) || "[]");
-  const approved = manifest.approved || [];
-  const s = (manifest.sold || []).find((x) => !doneSold.includes(x.slug) && approved.includes("sold:" + x.slug));
-  if (!s) return [];
+  const rows = await approvedQueue(env);
+  const q = (manifest.sold || []).map(x => ({id:"sold:"+x.slug,kind:"sold_card",slug:x.slug,date:x.date,image_url:x.url}))
+    .find(x => !doneSold.includes(x.slug) && receiptFor(rows,x,"instagram","story"));
+  if (!q) return [];
+  const check = await guardFor(env,q,"instagram","story");
+  if (!check) return [];
   const tok = env.IG_TOKEN;
   const acc = await call(`${FB}/me/accounts?fields=access_token,instagram_business_account&access_token=${tok}`);
   const page = (acc.data || []).find((a) => a.instagram_business_account);
   if (!page) return ["sold story: no page"];
   const log = [];
-  let ig, fb;
-  if (AUTO_VIDEO && s.video) {   // motion SOLD story on Instagram; Facebook gets the still card
-    const igId = page.instagram_business_account.id;
-    const c = await call(`${FB}/${igId}/media`, { media_type: "STORIES", video_url: s.video, access_token: tok });
-    let st = null;
-    for (let i = 0; c.id && i < 16; i++) {
-      await sleep(15000);
-      st = (await call(`${FB}/${c.id}?fields=status_code&access_token=${tok}`)).status_code;
-      if (["FINISHED", "ERROR", "EXPIRED"].includes(st)) break;
-    }
-    const pub = st === "FINISHED" ? await call(`${FB}/${igId}/media_publish`, { creation_id: c.id, access_token: tok }) : {};
-    ig = pub.id || "failed";
-    if (!pub.id) log.push(`sold video story: ${st || JSON.stringify(c.error || {}).slice(0, 150)}`);
-    fb = "off";   // no Facebook Stories
-  } else {
-    [ig, fb] = await stories(s.url, page.instagram_business_account.id, tok, page, log);
-  }
-  doneSold.push(s.slug);
+  const ig = await stories(q,page.instagram_business_account.id,tok,log,check);
+  if (!ig) return log;
+  doneSold.push(q.slug);
   await env.STATE.put("sold_done", JSON.stringify(doneSold.slice(-200)));
   await env.STATE.put("meta", JSON.stringify({ ...meta, last_sold_story: now }));
-  return [`sold story ${s.slug}: instagram ${ig === "failed" ? "skipped" : "posted"}, facebook ${fb === "failed" ? "skipped" : "posted"}`, ...log];
+  return ["approved sold story posted", ...log];
 }
 
 async function run(env, force = false) {
@@ -215,7 +242,9 @@ async function run(env, force = false) {
   try {
     const tok = env.IG_TOKEN;
     // tiny id list + one item (the full list costs too much CPU for the free plan's 10 ms)
-    const ids = await call(`${env.SITE}/feeds/ig-ids.json`);
+    const rows = await approvedQueue(env);
+    if (!rows.length) return ["held: no approved revisions"];
+    const ids = (await fresh(`${env.SITE}/feeds/ig-ids.json`)).filter(id => rows.some(r=>r.subject===id));
     if (!Array.isArray(ids)) return ["could not read the post queue"];
     // done = posted on both; also skip a post attempted in the last 24 h that didn't finish (never hammer one post)
     const recent = (t) => !!t && now - t < 86400;
@@ -227,25 +256,23 @@ async function run(env, force = false) {
     };
     const reposts = JSON.parse((await env.STATE.get("reposts")) || "[]");
     const nPosts = Object.values(posted).filter((r) => r.media_id).length;
-    let qid = ids.find((id) => !done(id));
+    const actionable = (r,id) => {
+      const rec = posted[id] || {};
+      const age = Date.now() - Date.parse(r.approved_on+"T00:00:00Z");
+      return r.subject===id && !r.revoked && age>=0 && age<7*86400000 &&
+        !/_(story|repost)$/.test(r.purpose) && (r.channel==="instagram"
+        ? !rec.media_id && !igBlocked && !recent(rec.attempt_at)
+        : r.channel==="facebook" && !rec.fb_id && !fbBlocked && !recent(rec.fb_attempt_at));
+    };
+    let qid = ids.find(id => !done(id) && rows.some(r=>actionable(r,id)));
     let repost = false;
-    const rid = reposts.find((id) => ids.includes(id));   // still for sale
+    const rid = reposts.find(id => ids.includes(id) && posted[id] && rows.some(r=>r.subject===id && r.purpose.endsWith("_repost")));   // still for sale
     if (rid && !igBlocked && !fbBlocked && (!qid || nPosts % REPOST_EVERY === REPOST_EVERY - 1)) { qid = rid; repost = true; }
-    if (!qid) return [igBlocked ? "Instagram paused; nothing left for Facebook" : "queue empty: everything is posted"];
+    if (!qid) return [igBlocked ? "Instagram paused; nothing left for Facebook" : "no due approved revision"];
     if (igBlocked) log.push(`Instagram paused by Meta until ${new Date(meta.blocked_until * 1000).toISOString()}: Facebook only`);
-    const q = await call(`${env.SITE}/feeds/ig/${qid}.json`);
-    if (!q.id) return [`could not read item ${qid}`];
-    // hashtag test: swap the place-tag pair
-    const tagset = (nPosts % TAGSETS.length);
-    const caption = (repost ? "Still available.\n" : "") + q.caption.replace(TAGSETS[0].join(" "), TAGSETS[tagset].join(" "));
-    const manifest = await call(`${MEDIA}/manifest.json`);
-    // Jay reviews generated media first: only ids in manifest.approved may post.
-    const approved = manifest.approved || [];
-    // Jay 2026-11-30: videos are posted by Jay in the Instagram app (he adds the music); never automatically.
-    const reelUrl = AUTO_VIDEO && !repost && approved.includes(q.id) && manifest.reels && manifest.reels[q.id];
-    const track = reelUrl && manifest.music && manifest.music[q.id];
-    const reelCaption = track && track.license !== "cc0"   // CC BY music needs a credit line
-      ? `${caption}\n\nMusic: "${track.title}" by ${track.creator} (CC BY, ${track.foreign_landing_url})` : caption;
+    const q = await fresh(`${env.SITE}/feeds/ig/${qid}.json`);
+    if (q.id !== qid || !q.caption?.trim()) return ["held: invalid post"];
+    const caption = q.caption;
 
     const acc = await call(`${FB}/me/accounts?fields=name,access_token,instagram_business_account,location&access_token=${tok}`);
     const page = (acc.data || []).find((a) => a.instagram_business_account);
@@ -259,11 +286,16 @@ async function run(env, force = false) {
     if (repost) {
       const rec = posted[q.id];
       log.push(`repost: ${q.id}`);
-      const r = await postInstagram({ ...q, caption }, igId, tok, locId, log);
-      const f = await postFacebook({ ...q, caption }, page);
+      const igCheck = await guardFor(env,q,"instagram","repost");
+      const fbCheck = await guardFor(env,q,"facebook","repost");
+      if (!igCheck && !fbCheck) return ["held: repost needs approval"];
+      // Consume the slot before writing, even on an ambiguous network result.
+      await env.STATE.put("reposts", JSON.stringify(reposts.filter(id=>id!==q.id)));
+      const r = await postInstagram(q,igId,tok,locId,log,igCheck);
+      const f = await postFacebook(q,page,fbCheck);
       const at = Math.floor(Date.now() / 1000);
       (rec.reposts = rec.reposts || []).push({ at, media_id: r && r[0], permalink: r && r[1], fb_id: f.post_id || f.id || null });
-      await env.STATE.put("reposts", JSON.stringify(reposts.filter((id) => id !== q.id)));
+
       if (r) { rec.at_last_repost = at; log.push(`instagram: ${r[1]}`); }
       await env.STATE.put("posted", JSON.stringify(posted));
       const p = PACES[pace(at)];
@@ -271,52 +303,55 @@ async function run(env, force = false) {
       return log;
     }
     const rec = posted[q.id] || {};
+    const igCheck = !rec.media_id && !igBlocked && !recent(rec.attempt_at) && await guardFor(env,q,"instagram","feed");
+    const fbCheck = !rec.fb_id && rec.format!=="reel" && !fbBlocked && !recent(rec.fb_attempt_at) && await guardFor(env,q,"facebook","feed");
+    if (!igCheck && !fbCheck) return ["held: no approved feed revision"];
     log.push(`item: ${q.id} ($${q.price})`);
     const head = caption.split("\n")[0].slice(0, 60);
-    if (!rec.media_id && !igBlocked) {
+    if (!rec.media_id && igCheck) {
       // Always look before posting: an earlier attempt may have gone live without being recorded
       // (Meta sometimes publishes and still returns an error). Never post the same caption twice.
       const recent = await call(`${FB}/${igId}/media?fields=id,caption,permalink,timestamp&limit=15&access_token=${tok}`);
       const hit = (recent.data || []).find((m) => (m.caption || "").startsWith(head));
       if (hit) { Object.assign(rec, { media_id: hit.id, permalink: hit.permalink, at: Math.floor(Date.parse(hit.timestamp) / 1000) || now, found_live: true, story_id: rec.story_id || "skipped (found live)" }); log.push(`instagram: already live, not posting again: ${hit.permalink}`); }
     }
-    if (!rec.fb_id && !fbBlocked) {
-      const fbHead = fbText(caption).split("\n")[0].slice(0, 60);
+    if (!rec.fb_id && fbCheck) {
+      const fbHead = caption.split("\n")[0].slice(0, 60);
       const recentFb = await call(`${FB}/${page.id}/posts?fields=id,message&limit=15&access_token=${page.access_token}`);
       const fhit = (recentFb.data || []).find((m) => (m.message || "").startsWith(fbHead));
       if (fhit) { rec.fb_id = fhit.id; rec.fb_story_id = rec.fb_story_id || "skipped (found live)"; log.push(`facebook: already live, not posting again: ${fhit.id}`); }
     }
-    if ((!rec.media_id && !igBlocked) || (!rec.fb_id && !fbBlocked)) {
-      if (!rec.media_id && !igBlocked) rec.attempt_at = now;
-      if (!rec.fb_id && !fbBlocked) rec.fb_attempt_at = now;
+    if ((!rec.media_id && igCheck) || (!rec.fb_id && fbCheck)) {
+      if (!rec.media_id && igCheck) rec.attempt_at = now;
+      if (!rec.fb_id && fbCheck) rec.fb_attempt_at = now;
       posted[q.id] = rec;
       await env.STATE.put("posted", JSON.stringify(posted));   // saved before posting, so a crash can't cause a repeat
     }
-    if (!rec.media_id && !igBlocked) {
+    if (!rec.media_id && igCheck) {
       let r = null, format = (q.images || []).length > 1 ? "carousel" : "photo";
-      if (reelUrl) {
-        r = await postReel(q, reelUrl, reelCaption, igId, tok, locId, log);
-        if (r) { format = "reel"; log.push("format: reel"); }
-      }
-      if (!r) r = await postInstagram({ ...q, caption }, igId, tok, locId, log);
+      r = await postInstagram(q,igId,tok,locId,log,igCheck);
       if (r) {
         const at = Math.floor(Date.now() / 1000); const t = pacific(at);
         Object.assign(rec, { media_id: r[0], permalink: r[1], at, hour_pt: t.hour, weekday: t.weekday,
           category: q.category, price: q.price, tags: (caption.match(/#\w+/g) || []), photos: (q.images || []).length,
-          pace: pace(at), format, tagset: TAGSETS[tagset].join(" "),
+          pace: pace(at), format, tagset: (caption.match(/#\w+/g) || []).join(" "),
           via: "cloudflare" });
         log.push(`instagram: ${r[1]}`);
       }
     }
-    if (rec.media_id && !rec.story_id) {
-      const c = await call(`${FB}/${igId}/media`, { image_url: q.story_url || q.image_url, media_type: "STORIES", access_token: tok });
-      rec.story_id = c.id ? (await publish(c.id, igId, tok, log)) || "failed" : "failed";
-      log.push(`instagram story: ${rec.story_id === "failed" ? "skipped" : "posted"}`);
+    if (rec.media_id) {
+      posted[q.id] = rec;
+      await env.STATE.put("posted", JSON.stringify(posted));
+      if (!rec.story_id && !igBlocked) {
+        const check = await guardFor(env,q,"instagram","story");
+        if (check) {
+          rec.story_id = await stories(q,igId,tok,log,check) || "failed";
+          await env.STATE.put("posted", JSON.stringify(posted));
+        }
+      }
     }
-    if (!rec.fb_id && !fbBlocked) {
-      const r = rec.format === "reel"
-        ? await call(`${FB}/${page.id}/videos`, { file_url: reelUrl, description: fbText(caption), access_token: page.access_token })
-        : await postFacebook({ ...q, caption }, page);
+    if (!rec.fb_id && fbCheck) {
+      const r = await postFacebook(q,page,fbCheck);
       if (r.post_id || r.id) { rec.fb_id = r.post_id || r.id; rec.fb_published_at = Math.floor(Date.now() / 1000); log.push(`facebook: https://www.facebook.com/${rec.fb_id}`); posted[q.id] = rec; await env.STATE.put("posted", JSON.stringify(posted)); }
       else log.push(`facebook failed: ${JSON.stringify(r.error).slice(0, 200)}`);
     }
@@ -337,8 +372,10 @@ async function run(env, force = false) {
     await env.STATE.put("meta", JSON.stringify({ ...meta, ...extra, next_gap_min: rand(p[0], p[1]), busy_until: 0, last_post_at: now, last_run: lastLog }));
     return log;
   } catch (e) {
-    await env.STATE.put("meta", JSON.stringify({ ...meta, busy_until: 0 }));
-    return [...log, `error: ${String(e).slice(0, 200)}`];
+    return [...log, "held: posting check failed"];
+  } finally {
+    const current = JSON.parse((await env.STATE.get("meta")) || "{}");
+    if (current.busy_until === now+600) await env.STATE.put("meta",JSON.stringify({...current,busy_until:0}));
   }
 }
 
@@ -437,7 +474,6 @@ async function replies(env) {
   return log;
 }
 
-const AUTO_VIDEO = false; // Jay 2026-11-30: no automatic Reels or video Stories; he posts videos himself with in-app music
 const PAUSED = false; // Jay 2026-12-03: resume after the duplicate fix, with a test post
 
 export default {
@@ -475,7 +511,7 @@ export default {
       const manifest = await call(`${MEDIA}/manifest.json`);
       const meta = JSON.parse((await env.STATE.get("meta")) || "{}");
       return Response.json({ queue: Array.isArray(ids) ? ids.length : ids, next: qid, photos: (q.images || []).length,
-        reel_ready: !!(manifest.reels && manifest.reels[qid]), reel_approved: (manifest.approved || []).includes(qid),
+        reel_ready: !!(manifest.reels && manifest.reels[qid]), auto_video: false, feed_receipt: !!receiptFor(await approvedQueue(env),q,"instagram","feed"),
         pace_now: pace(Math.floor(Date.now() / 1000)), meta });
     }
     if (url.pathname === "/status") {

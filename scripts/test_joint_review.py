@@ -28,6 +28,17 @@ class JointReview(unittest.TestCase):
         self.assertEqual(assess(comments, SHA, 'owner')['Codex'], 'object')
         self.assertEqual(set(assess(comments, 'c' * 40, 'owner').values()), {'pending'})
 
+    def test_301_handoff_only(self):
+        from joint_review import review_state
+        pr = dict(head=dict(ref='joint/296-labels'), base=dict(ref='production/cloudflare'))
+        own = dict(user=dict(login='owner'), body='Owner authorization #301 '+SHA+'\nScope: one PR\nRecorded by: Codex')
+        votes = [vote('Codex'), own]
+        self.assertEqual(set(review_state(301,pr,votes,SHA,'owner').values()),{'support'})
+        self.assertIn('pending',review_state(302,pr,votes,SHA,'owner').values())
+        self.assertIn('pending',review_state(301,pr,votes,'b'*40,'owner').values())
+        votes.append(vote('Codex','object'))
+        self.assertIn('object',review_state(301,pr,votes,SHA,'owner').values())
+
     def test_missing_evidence(self):
         msg = vote('Claude')
         msg['body'] = msg['body'].split('\nTest')[0]
