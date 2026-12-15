@@ -1122,6 +1122,42 @@ class Chapters(unittest.TestCase):
         with self.assertRaises(Hold):
             d.fetch(f'{vault}/Unsorted_B_Roll/{h_broll}/source.MOV', Path('/nonexistent'))
 
+class Budget(unittest.TestCase):
+    """Jay 2026-12-15: $2/day OpenAI cap shared by labelling and Studio."""
+
+    def drive(self):
+        class D:
+            known = {}
+            def put_json(self, key, data):
+                self.known[ingest.WORK+'/'+key] = {}
+        return D()
+
+    def test_cap_reservations_and_deferral(self):
+        import datetime, openai_budget as ob
+        d = self.drive()
+        day = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+        one = ob.upper_charge('gpt-4o-mini', 3000, 600)
+        self.assertLess(one, 1000)                              # under a tenth of a cent per label
+        ob.reserve(d, ingest.WORK, 'gpt-4o-mini', 3000, 600, 'label')
+        self.assertEqual(ob.spent_today(d.known, ingest.WORK, day), one)
+        d.known[f'{ingest.WORK}/spend/openai/{day}/{2_000_000 - one}-{"0"*16}.json'] = {}
+        with self.assertRaises(Hold) as stop:
+            ob.reserve(d, ingest.WORK, 'gpt-4o-mini', 3000, 600, 'label')
+        self.assertEqual(str(stop.exception), 'deferred: openai budget')
+        with patch.dict(os.environ, OPENAI_DAILY_BUDGET_USD='50'):
+            self.assertEqual(ob.cap_microdollars(), 2_000_000)  # never above Jay's $2
+        with self.assertRaises(ValueError):
+            ob.upper_charge('gpt-unknown', 1, 1)
+
+    def test_label_over_cap_makes_no_call(self):
+        import video_rules
+        def over(*args):
+            raise Hold('deferred: openai budget')
+        with patch.dict(os.environ, OPENAI_API_KEY='test-key'), \
+                patch('urllib.request.urlopen') as call, self.assertRaises(Hold):
+            video_rules.ai_label(dict(duration=3), Path(__file__), budget=over)
+        call.assert_not_called()
+
 
 if __name__=='__main__':
     unittest.main(verbosity=2)

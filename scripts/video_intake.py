@@ -432,6 +432,11 @@ def sweep(d, mode, ai, now, budget=None):
             events[fn()] += 1
         except Deferred:
             events['deferred: time budget'] += 1
+        except Hold as exc:
+            if str(exc).startswith('deferred:'):
+                events[str(exc)] += 1    # e.g. the daily paid-AI cap: waits, never a failure
+            else:
+                events['held: '+str(exc)] += 1
         except Exception as exc:
             # Provider errors and filenames can contain private text.
             events['held: '+(str(exc) if isinstance(exc,Hold) else type(exc).__name__)] += 1
