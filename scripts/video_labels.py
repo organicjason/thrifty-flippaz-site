@@ -135,7 +135,7 @@ def reviewed_labels(drive, work):
         if not (path.startswith(work + '/media-labels-') and path.endswith('.json')):
             continue
         need(info['Size'] <= 4000000, 'oversize label file')
-        doc = json.loads(drive.rc('cat', drive.remote(path)))
+        doc = json.loads(drive.cat(path) if hasattr(drive, 'cat') else drive.rc('cat', drive.remote(path)))
         need(doc['version'] == 1, 'unsupported label file')
         for digest, row in doc['labels'].items():
             need(re.fullmatch(r'[0-9a-f]{64}',digest),'invalid media label')

@@ -27,8 +27,15 @@ NESTED = re.compile(re.escape(VAULT+'/'+BROLL+'/') +
 ROOT_ID = '1swhlbQDTxVyrIR1T5yRi1SF0ACphTkTp'
 
 
-def cmd(*args):
-    return subprocess.run(args, capture_output=True, check=True, timeout=360).stdout
+def cmd(*args, timeout=360):
+    return subprocess.run(args, capture_output=True, check=True, timeout=timeout).stdout
+
+
+SAFE_PART = re.compile(r'[a-zA-Z0-9_ .()-]+')
+
+
+def safe_path(path):
+    return all(p and p not in ('.','..') and SAFE_PART.fullmatch(p) for p in path.split('/'))
 
 
 class Drive:
@@ -56,16 +63,16 @@ class Drive:
                                   '\ntoken = '+token+'\n')
             self.root = 'tf:'
         self.known = {}
+        self.receipts = temp/'receipts'
 
     def remote(self, path):
-        need(all(p and p not in ('.','..') and re.fullmatch(r'[a-zA-Z0-9_ .()-]+',p)
-                 for p in path.split('/')), 'unsafe Drive path')
+        need(safe_path(path), 'unsafe Drive path')
         return self.root+path
 
-    def rc(self, *args):
+    def rc(self, *args, timeout=360):
         try:
             return cmd('rclone','--config',str(self.config),'--retries','3','--retries-sleep','3s',
-                       '--low-level-retries','2','--timeout','90s','--log-level','ERROR',*args)
+                       '--low-level-retries','2','--timeout','90s','--log-level','ERROR',*args,timeout=timeout)
         except subprocess.CalledProcessError as exc:
             # Name the cause without echoing rclone's text (it can hold file names or tokens).
             err = (exc.stderr or b'').decode('utf8','replace')
@@ -110,6 +117,34 @@ class Drive:
                 need(key not in self.known, 'duplicate Drive path')
                 self.known[key] = item
 
+    def prefetch(self):
+        """Copy every small JSON receipt in one rclone process (#272).
+        Reading them one `rclone cat` at a time refreshed the token per file and outran the job limit."""
+        keys = sorted(k for k, v in self.known.items()
+                      if k.endswith('.json') and v.get('Size', 0) < 4_000_000 and safe_path(k)
+                      and (k.startswith(WORK+'/') or k.endswith('/_index.json')))
+        if not keys:
+            return 0
+        listing = self.temp/'receipts.txt'
+        listing.write_text(''.join(k+'\n' for k in keys))
+        try:
+            self.rc('copy', self.root, str(self.receipts), '--files-from-raw', str(listing),
+                    '--transfers', '16', '--checkers', '16', timeout=600)
+        except (subprocess.CalledProcessError, subprocess.TimeoutExpired, Hold):
+            pass  # Anything missing is read one by one below.
+        return sum((self.receipts/k).is_file() for k in keys)
+
+    def cat(self, key):
+        """A known file's bytes. The prefetched copy is used only while its md5 matches the inventory."""
+        remote = self.remote(key)
+        md5 = self.known.get(key, {}).get('Hashes', {}).get('md5')
+        local = self.receipts/key
+        if md5 and local.is_file():
+            data = local.read_bytes()
+            if hashlib.md5(data).hexdigest() == md5:
+                return data
+        return self.rc('cat', remote)
+
     def stat(self, key):
         return json.loads(self.rc('lsjson',self.remote(key),'--stat','--hash-type','md5'))
 
@@ -137,7 +172,7 @@ class Drive:
         if path not in self.known:
             return None
         need(self.known[path]['Size']<4_000_000,'oversize receipt')
-        return json.loads(self.rc('cat',self.remote(path)))
+        return json.loads(self.cat(path))
 
     def move(self, src, dest, md5):
         if dest not in self.known:
@@ -335,11 +370,15 @@ def sweep(d, mode, ai, now, budget=None):
     def attempt(fn):
         try:
             events[fn()] += 1
+        except Hold as exc:
+            # A budget stop inside a step is a deferral, not a hold. The next run resumes from saved caches.
+            events[str(exc) if str(exc).startswith('deferred:') else 'held: '+str(exc)] += 1
         except Exception as exc:
             # Provider errors and filenames can contain private text.
             events['held: '+(str(exc) if isinstance(exc,Hold) else type(exc).__name__)] += 1
     if mode=='check':
         return {'folders_readable':4}
+    print(f'[intake] receipts prefetched={d.prefetch()} t={int(time.time()-started)}s', file=sys.stderr, flush=True)
     active = mode=='process'
     scripted = getattr(ai,'scripted',False)
     timeline = {}
@@ -417,11 +456,17 @@ def sweep(d, mode, ai, now, budget=None):
         return dict(events)
     beat('collect')
     rows, observations = [], {}
-    for path in sorted(d.known):
-        if not re.fullmatch(VAULT+r'/[A-Za-z_]+/[a-f0-9]{64}/_index.json',path):
-            continue
+    indexes = [k for k in sorted(d.known) if re.fullmatch(VAULT+r'/[A-Za-z_]+/[a-f0-9]{64}/_index.json',k)]
+    for n, path in enumerate(indexes):
+        if out_of_time():
+            # Never produce from part of the collection. Per-clip caches already written are kept.
+            events['deferred: time budget'] += 1
+            beat(f'stopped at time budget in collect {n}/{len(indexes)}')
+            return dict(events)
+        if n and n % 50 == 0:
+            beat(f'collect {n}/{len(indexes)}')
         def collect():
-            x = json.loads(d.rc('cat',d.remote(path)))
+            x = json.loads(d.cat(path))
             route = x['routing']['series']
             need(path==VAULT+'/'+route+'/'+x['sha256']+'/_index.json' and
                  x['media']==path.replace('_index.json','source.MOV') and x['sheet']==path.replace('_index.json','_contact_sheet.jpg'),
@@ -450,7 +495,11 @@ def sweep(d, mode, ai, now, budget=None):
     if scripted:
         from video_memory import record_memory
         anchors={}
-        attempt(lambda: record_memory(d, WORK, ai.labels, observations,anchors,timeline,activity))
+        beat('memory')
+        attempt(lambda: record_memory(d, WORK, ai.labels, observations,anchors,timeline,activity,stop=out_of_time))
+        if events['deferred: time budget']:
+            beat('stopped at time budget in memory')
+            return dict(events)
         for row in rows:
             row['target']=anchors.get(row['sha256'])
         if not events['memory'] or any(k.startswith('held:') for k in events):

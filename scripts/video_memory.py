@@ -11,7 +11,7 @@ from zoneinfo import ZoneInfo
 import numpy as np
 from PIL import Image, ImageOps
 
-from video_api import ROOT, file_hash, fingerprint, need
+from video_api import ROOT, Hold, file_hash, fingerprint, need
 from video_labels import crop_ok
 from video_timeline import blocks, memberships, still_time
 
@@ -211,8 +211,12 @@ def memory(labels, events, matches, sales, plans=()):
                 units=units, sales=verified, candidates=suggestions)
 
 
-def record_memory(d, work, reviewed, observations, anchors=None, timeline=None, activity=None):
-    """Incrementally cache local features. Keep originals and review records immutable."""
+def record_memory(d, work, reviewed, observations, anchors=None, timeline=None, activity=None, stop=None):
+    """Incrementally cache local features. Keep originals and review records immutable.
+    stop: callable; once true, stop before the next new feature (#272). Saved caches carry over to the next run."""
+    def check_time():
+        if stop is not None and stop():
+            raise Hold('deferred: time budget')
     labels = dict(observations)
     for digest, label in reviewed.items():
         prior = labels.get(digest,{})
@@ -259,6 +263,7 @@ def record_memory(d, work, reviewed, observations, anchors=None, timeline=None, 
         cache_key = 'visual/stills-v2/'+md5+'.json'
         cached = d.read_json(cache_key)
         if not cached:
+            check_time()
             path = d.fetch(key,d.temp/(md5+suffix))
             captured, basis = still_time(path)
             cached = dict(sha256=file_hash(path), captured=captured, basis=basis)
@@ -271,6 +276,8 @@ def record_memory(d, work, reviewed, observations, anchors=None, timeline=None, 
         if item.get('private') or item.get('kind')=='screenshot':
             continue
         name = 'visual/v1/'+digest+'.json'
+        if work+"/"+name not in d.known:
+            check_time()
         try:
             data = d.read_json(name)
             if data is None:

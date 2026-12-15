@@ -104,6 +104,42 @@ class Video(unittest.TestCase):
         self.assertIn('[intake] stopped at time budget',err.getvalue())
         self.assertNotIn('SENTINEL',err.getvalue())
 
+    def test_receipts_prefetched_once_and_memory_stop_defers(self):
+        # #272: a repeat scan reads cached receipts from one bulk copy, not one rclone process each,
+        # and a budget stop inside record_memory is a deferral (exit 0), never a hold or a partial cut.
+        self.scripted_hunt()
+        for i,n in enumerate([135,150]):
+            render_video.ff('-f','lavfi','-i','testsrc2=s=288x512:r=30','-frames:v',str(n),
+                            '-metadata',f'creation_time=2020-01-01T00:0{i}:00Z','-c:v','libx264','-threads','2',
+                            str(self.drive/ingest.RAW/f'clip{i}.MOV'))
+        first = self.scan('process')
+        calls, real = [], ingest.Drive.rc
+        def spy(d,*args,**kw):
+            calls.append(args[0])
+            return real(d,*args,**kw)
+        with patch.object(ingest.Drive,'rc',spy):
+            second = self.scan('process')
+        self.assertEqual(calls.count('copy'),1)
+        self.assertEqual(calls.count('cat'),0,calls)
+        with patch('video_memory.record_memory',side_effect=Hold('deferred: time budget')):
+            result = self.scan('process')
+        self.assertEqual(result.get('deferred: time budget'),1,result)
+        self.assertFalse([k for k in result if k.startswith('held')])
+        self.assertNotIn('ready',result)
+
+    def test_prefetched_receipt_must_match_inventory(self):
+        work = self.drive/ingest.WORK
+        work.mkdir(parents=True,exist_ok=True)
+        (work/'probe.json').write_text('{"a": 1}')
+        with tempfile.TemporaryDirectory() as tmp:
+            d = ingest.Drive(Path(tmp),self.drive)
+            d.inventory()
+            self.assertGreaterEqual(d.prefetch(),1)
+            cached = d.receipts/ingest.WORK/'probe.json'
+            self.assertEqual(cached.read_text(),'{"a": 1}')
+            cached.write_text('{"a": 2}')                       # stale or tampered copy is ignored
+            self.assertEqual(d.read_json('probe.json'),{'a':1})
+
     def test_budget_checked_before_delivery_and_holds_summed(self):
         # Codex on a0095c8: an indexed clip awaiting delivery must not be produced past the budget,
         # and two distinct holds must count as held=2 in the public heartbeat.
