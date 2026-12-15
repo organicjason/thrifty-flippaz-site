@@ -34,6 +34,8 @@ def cmd(*args):
 class Drive:
     def __init__(self, temp, local=None):
         self.temp = temp
+        self.business_only = local is None
+        self.local_inputs = {}
         self.config = temp/'rclone.conf'
         self.config.touch(mode=0o600, exist_ok=False)
         if local:
@@ -82,6 +84,18 @@ class Drive:
 
     def inventory(self):
         self.known = {}
+        if self.business_only:
+            # Do not enumerate personal raw media, B-roll, stills or vault originals.
+            for directory in (WORK,READY):
+                args = ['lsjson',self.remote(directory),'--files-only','--hash-type','md5',
+                        '--drive-skip-shortcuts']
+                if directory == WORK:
+                    args.append('-R')
+                for item in json.loads(self.rc(*args)):
+                    key = directory+'/'+item['Path']
+                    need(key not in self.known,'duplicate receipt path')
+                    self.known[key] = item
+            return
         roots = json.loads(self.rc('lsjson',self.root,'--dirs-only','--max-depth','1'))
         names = Counter(item['Path'] for item in roots)
         for directory in [RAW, VAULT, GOLD, READY, *ARCHIVES]:
@@ -141,6 +155,8 @@ class Drive:
         return json.loads(self.rc('lsjson',self.remote(key),'--stat','--hash-type','md5'))
 
     def fetch(self, key, dest):
+        if key in self.local_inputs:
+            return self.local_inputs[key]
         item = self.known[key]
         if not dest.exists():
             self.rc('copyto',self.remote(key),str(dest))
@@ -345,12 +361,44 @@ def groups(rows, activity=None):
     yield from current.values()
 
 
-def review_cut(d, ai, batch, indexed, checkpoint):
+def camera_input(d,h,stamp):
+    """Fetch by the current business inventory, never by an archived path or stale receipt."""
+    need(h in d.phone_files and re.fullmatch('[a-f0-9]{64}',h),'missing TF Intake source')
+    folder = d.temp/('review-'+h)
+    folder.mkdir(exist_ok=True)
+    src = folder/'source.MOV'
+    if not src.exists():
+        d.rc('copyto',d.phone_files[h],str(src),'--drive-skip-shortcuts')
+    need(file_hash(src)==h,'TF Intake source changed')
+    x = extract(src,folder,picture_only=True)
+    need(x['captured']==stamp,'TF Intake time changed')
+    return src, folder/'_contact_sheet.jpg', x
+
+
+def reviewed_camera(d,ai,h,timeline):
+    """Feed the ordinary graph compiler from TF originals when reviewed ranges permit."""
+    from compile_scene_graph import verified_sale
+    label = classify_shot(ai.labels[h],True)
+    sale = label.get('sale_slug')
+    if label['private'] or (sale and not verified_sale(sale)):
+        return None
+    src, sheet, meta = camera_input(d,h,timeline[h]['captured'])
+    route = ai.classify(dict(duration=meta['seconds'],reviewed_label=label,sale_slug=sale),sheet)
+    media = 'TF Intake/'+h+'.MOV'
+    d.local_inputs[media] = src
+    d.local_inputs[media+'.jpg'] = sheet
+    x = dict(meta,media=media,sheet=media+'.jpg',routing=route,owner_audio=False,
+             segments=[],sale_slug=sale)
+    return apply_label(x,label,sale)
+
+
+def review_cut(d, ai, batch, checkpoint):
     """A silent review inside the vault. Never issues a delivered or publishable receipt."""
     route = BIBLE['series']['The_Hunt']
     name = select_profile(route)
     style = profile_for(name)
-    key = fingerprint(['camera-review-v2',batch,route,style])
+    source_ids = [d.phone_ids[h] for h,_,_ in batch] if d.business_only else []
+    key = fingerprint(['TF-Intake-v1',batch,route,style])
     output = WORK+'/previews/'+key+'.mp4'
     receipt = d.read_json('review/'+key+'.json')
     if receipt and output in d.known:
@@ -360,19 +408,7 @@ def review_cut(d, ai, batch, indexed, checkpoint):
     sources, sheets, media = {}, [], []
     for h, stamp, subject in batch:
         checkpoint()
-        folder = d.temp/('review-'+h)
-        folder.mkdir(exist_ok=True)
-        src = folder/'source.MOV'
-        if h in indexed:
-            x = indexed[h]
-            d.fetch(x['media'],src)
-            sheet = d.fetch(x['sheet'],folder/'_contact_sheet.jpg')
-        else:
-            d.rc('copyto',d.phone_files[h],str(src),'--drive-skip-shortcuts')
-            x = extract(src,folder,picture_only=True)
-            sheet = folder/'_contact_sheet.jpg'
-        need(file_hash(src)==h and x['captured']==stamp and
-             file_hash(sheet)==x['sheet_sha256'],'review input changed')
+        src, sheet, x = camera_input(d,h,stamp)
         sources[h]=src
         sheets.append(sheet)
         media.append(dict(id=h,frames=x['frames'],speech=[],ranges=[(0,x['frames'])],
@@ -390,7 +426,9 @@ def review_cut(d, ai, batch, indexed, checkpoint):
                    effect_preset='raw_clean' if i==1 else 'detail_hold',
                    overlay_text=None,callout_pin=None)
               for i,(s,c) in enumerate(zip(slots,plan['cuts']),1)]
-    graph = dict(series='The_Hunt',review_only=True,capture_order=batch,style_profile=name,
+    graph = dict(series='The_Hunt' if any(v[2] for v in batch) else 'Capture_Review',
+                 source_scope='TF Intake',source_ids=source_ids,review_only=True,
+                 capture_order=batch,style_profile=name,
                  style_digest=fingerprint(style),total_duration_sec=sum(s['frames'] for s in scenes)/30,
                  scenes=scenes,audio_track=dict(music_bed='none',voice_clips=[]),qa_verification={})
     checkpoint()
@@ -427,13 +465,22 @@ def sweep(d, mode, ai, now, budget=None):
             # Provider errors and filenames can contain private text.
             events['held: '+(str(exc) if isinstance(exc,Hold) else type(exc).__name__)] += 1
     if mode=='check':
+        if d.business_only:
+            from video_source import intake_remote
+            remote = intake_remote(d.read_json('capture-source.json') or {})
+            d.rc('lsjson',remote,'--files-only','--drive-skip-shortcuts')
+            return {'TF Intake readable':1}
         return {'folders_readable':4}
     active = mode=='process'
     scripted = getattr(ai,'scripted',False)
     timeline = {}
     activity = {}
-    if scripted and (active or mode == 'timeline'):
+    if scripted and (active or mode == 'timeline' or d.business_only):
         timeline = refresh(d, WORK)
+        if d.business_only:
+            need(hasattr(d,'phone_files'),'missing TF Intake configuration')
+            events['TF Intake videos'] = sum(r['kind']=='video' for r in timeline.values())
+            beat('TF Intake only')
         if timeline:
             summary = blocks(timeline)
             print('[intake] capture timeline', len(timeline), 'unique,',
@@ -444,10 +491,12 @@ def sweep(d, mode, ai, now, budget=None):
             return dict(timeline=len(timeline))
     if active and scripted:
         ai.labels = reviewed_labels(d, WORK)
-        if not out_of_time():
+        if d.business_only:
+            ai.labels = {h:dict(v,ids=timeline[h]['ids']) for h,v in ai.labels.items() if h in timeline}
+        if not d.business_only and not out_of_time():
             beat('prefetch')
             d.warm()
-    if active:
+    if active and not d.business_only:
         for path in sorted(d.known):
             if path.startswith(WORK+'/pending/') and path.endswith('.json'):
                 h = Path(path).stem
@@ -462,7 +511,7 @@ def sweep(d, mode, ai, now, budget=None):
                 attempt(recover)
     seen = set()
     # Explicit raw uploads take priority over unlabelled archive duplicates.
-    for key in sorted(d.known, key=lambda k:(not k.startswith(RAW+'/'), not bool(NESTED.fullmatch(k)), k)):
+    for key in sorted(() if d.business_only else d.known, key=lambda k:(not k.startswith(RAW+'/'), not bool(NESTED.fullmatch(k)), k)):
         archive = bool(NESTED.fullmatch(key)) or key.startswith(tuple(a+'/' for a in ARCHIVES))
         if (archive or key.startswith(RAW+'/')) and key.lower().endswith(('.mov','.mp4')):
             def process():
@@ -506,7 +555,23 @@ def sweep(d, mode, ai, now, budget=None):
         return dict(events)
     beat('collect')
     rows, observations, indexed = [], {}, {}
-    for path in sorted(d.known):
+    if d.business_only:
+        for h,label in ai.labels.items():
+            if (timeline[h]['kind']!='video' or timeline[h]['basis']!='com.apple.quicktime.creationdate'
+                or label.get('private',True) or d.phone_labels.get(h,{}).get('private')
+                or not (label.get('windows') or label.get('sale_slug') or label.get('sequence'))
+                or WORK+'/delivered/'+h+'.json' in d.known):
+                continue
+            def candidate():
+                checkpoint()
+                row = reviewed_camera(d,ai,h,timeline)
+                if not row or row['routing']['series']==BROLL:
+                    return 'b_roll'
+                indexed[h] = row
+                rows.append(row)
+                return 'candidate'
+            attempt(candidate)
+    for path in sorted(() if d.business_only else d.known):
         if not re.fullmatch(VAULT+r'/[A-Za-z_]+/[a-f0-9]{64}/_index.json',path):
             continue
         def collect():
@@ -546,7 +611,7 @@ def sweep(d, mode, ai, now, budget=None):
     beat('collected')
     if scripted and timeline and not any(k.startswith('held:') for k in events):
         from video_timeline import review_groups, preceding_context
-        for batch in review_groups(timeline, indexed, ai.labels, d.phone_labels, d.known, WORK):
+        for batch in review_groups(timeline, indexed, ai.labels, d.phone_labels, d.known, WORK, getattr(d,'camera_uploads',())):
             if out_of_time():
                 events['deferred: time budget'] += 1
                 return dict(events)
@@ -559,12 +624,17 @@ def sweep(d, mode, ai, now, budget=None):
                         d.put_json(key,record)
                     return 'private context'
                 attempt(remember)
-            attempt(lambda: review_cut(d, ai, batch, indexed, checkpoint))
+            attempt(lambda: review_cut(d, ai, batch, checkpoint))
             beat('private review')
     if scripted:
         from video_memory import record_memory
         anchors={}
         beat('memory')
+        if d.business_only:
+            for h,r in d.phone_labels.items():
+                if h in timeline and h not in ai.labels:
+                    observations[h] = dict(use=r.get('use','review'),subject=r.get('subject','unknown'),
+                                           kind=timeline[h]['kind'],private=True,ids=timeline[h]['ids'])
         attempt(lambda: record_memory(d, WORK, ai.labels, observations,anchors,timeline,activity,
                                       {x['sha256'] for x in rows}, checkpoint))
         beat('grouped')
@@ -590,6 +660,9 @@ def sweep(d, mode, ai, now, budget=None):
                 if str(exc) in ('hunt needs footage','hunt needs clean opening','sequence needs variety','missing beat evidence','short shoot') and scripted:
                     return 'waiting: '+str(exc)
                 raise
+            if d.business_only:
+                graph['source_scope'] = 'TF Intake'
+                graph['source_ids'] = [d.phone_ids[x['sha256']] for x in batch]
             graph['audio_track']['music_bed'] = bed
             key = fingerprint([graph,d.known[GOLD+'/'+bed+'.m4a']['Hashes']['md5'] if bed!='none' else 'none'])
             d.put_json('graphs/'+key+'.json',graph)

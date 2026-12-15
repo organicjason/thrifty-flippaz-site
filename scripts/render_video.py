@@ -301,7 +301,7 @@ def deliver(d,graph,ai,key,*,review_sources=None):
     result = audit(output,graph,expected,ai)
     final = {**graph,'qa_verification':{k:True for k in graph['qa_verification']}}
     record = dict(md5=file_hash(output,'md5'),sha256=file_hash(output),graph=final,qa=result,bed=file_hash(bed))
-    if getattr(ai,'scripted',False) and graph['series']=='The_Hunt':
+    if getattr(ai,'scripted',False) and (review_only or graph['series']=='The_Hunt'):
         # Private proof from the encoded MP4. Keep unverified semantic checks unset.
         proof = work/'preview.jpg'
         ff('-i',str(output),'-vf','fps=2,scale=144:256,tile=6x5','-frames:v','1','-q:v','3',str(proof))

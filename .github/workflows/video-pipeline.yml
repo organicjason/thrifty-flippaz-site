@@ -69,15 +69,7 @@ jobs:
           echo "Effective mode=$mode" | tee -a "$GITHUB_STEP_SUMMARY"
       - if: steps.config.outputs.drive == 'true'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone python3-pil python3-fonttools python3-brotli python3-numpy python3-opencv libheif-examples
-      - name: Speech-to-text for JASON_ captions (faster-whisper, runs here, free)
-        if: steps.config.outputs.drive == 'true' && steps.config.outputs.scripted == 'true' && steps.config.outputs.mode == 'process'
-        run: /usr/bin/python3 -m pip install -q --break-system-packages faster-whisper
-      - uses: actions/cache@v4
-        if: steps.config.outputs.drive == 'true' && steps.config.outputs.scripted == 'true' && steps.config.outputs.mode == 'process'
-        with:
-          path: ~/.cache/huggingface
-          key: whisper-base-en
-      - name: Group captures, verify private drafts and resume deliveries
+      - name: Read TF Intake only and verify private delivery
         if: steps.config.outputs.drive == 'true'
         env:
           VIDEO_DRIVE_JSON: ${{ secrets.VIDEO_DRIVE_JSON }}
@@ -87,7 +79,6 @@ jobs:
           G_TOKEN: ${{ secrets.VIDEO_REFRESH_TOKEN }}
           INTAKE_BUDGET_MIN: 15
           VIDEO_EDITOR: script
-          OPENAI_API_KEY: ${{ secrets.CHATGBTAPI }}
         run: |
           if [ -z "$VIDEO_DRIVE_JSON" ]; then
             VIDEO_DRIVE_JSON=$(/usr/bin/python3 -c 'import json,os; c=lambda k: os.environ[k].strip().strip(chr(34)).strip(); print(json.dumps(dict(client_id=c("G_ID"),client_secret=c("G_SECRET"),refresh_token=c("G_TOKEN"))))')
