@@ -139,7 +139,7 @@ day memory and passes group membership to the editor.
   still apply. Unknown dates stay separate unless an editor supplied a session.
 - The owner-approved source in `_pipeline/capture-source.json` is read only.
   The private `capture-timeline.json` caches dates by Drive ID and checksum,
-  merges copies by SHA-256 and flags known exports. Only direct TF Intake files enter the production timeline. The shared workspace holds receipts and outputs. The only mutable output is
+  merges copies by SHA-256 and flags known exports. Only direct TF Intake files enter the production timeline today. Per Jay (2026-12-15) the Thrifty Flippaz library is the base and TF Intake is its phone drop. Widening is in #289. The shared workspace holds receipts and outputs. The only mutable output is
   this index. An unchanged rescan writes nothing. Original files remain in place.
   A new phone-only item stays in review until it has eligible footage and labels.
   Keep both JSON files out of the repository.
