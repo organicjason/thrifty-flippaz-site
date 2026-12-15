@@ -250,6 +250,71 @@ def editorial_notes(d):
     return notes
 
 
+# One aggregate commitment to the complete unclassified camera cohort in
+# #306's production inventory. No source names, IDs or individual hashes here.
+FIRST_CAMERA_SET='617c59769231d5dd710e8f041a68caf8d369c6b27ab448b099e25cc65e99170b'
+FIRST_BATCH='labels/first-296.json'
+
+
+def first_camera_batch(d,ai):
+    """A single serialized production push may consume Jay's 12-source, $0.24 authorization."""
+    from openai_budget import upper_charge
+    from video_rules import LABEL_MAX_INPUT, LABEL_MAX_OUTPUT
+    if (os.getenv('TF_FIRST_CAMERA_296')!='1' or not getattr(ai,'story_mode',False)
+            or os.getenv('GITHUB_REF')!='refs/heads/production/cloudflare'
+            or os.getenv('GITHUB_EVENT_NAME')!='push' or os.getenv('GITHUB_RUN_ATTEMPT')!='1'
+            or not os.getenv('OPENAI_API_KEY','').strip() or WORK+'/'+FIRST_BATCH in d.known):
+        return set()
+    pending=[]
+    for h,(meta,x) in d.unclassified.items():
+        if (x.get('label')!=unknown() or x.get('sale_slug') or x.get('owner_audio') or
+                d.intents.get(h)=='exclude_test' or restricted(d,h,meta['Path'],ai.labels.get(h))
+                or any(k.startswith(WORK+'/labels/') and k.endswith('/'+h+'.json') for k in d.known)
+                or any(WORK+'/'+folder+'/'+h+'.json' in d.known for folder in ('delivered','story-drafts'))):
+            continue
+        pending.append(h)
+    if len(pending)!=12 or fingerprint(sorted(pending))!=FIRST_CAMERA_SET:
+        raise Hold('first camera inventory changed')
+    limit=upper_charge('gpt-4o-mini',LABEL_MAX_INPUT,LABEL_MAX_OUTPUT)*len(pending)
+    need(limit<=240000,'first camera authorization exceeded')
+    # Fail closed after an interruption. Even a second push cannot reopen the batch.
+    d.put_json(FIRST_BATCH,dict(cohort=FIRST_CAMERA_SET,count=len(pending),
+               max_microdollars=limit,run_id=os.environ['GITHUB_RUN_ID']))
+    return set(pending)
+
+
+def first_camera_label(d,ai,h,x,sheet_key,prior):
+    from video_rules import ai_label,label_hold,LABEL_MAX_INPUT,LABEL_MAX_OUTPUT
+    from openai_budget import upper_charge
+    attempt='labels/attempt-first/'+h+'.json'
+    target='labels/v2/'+h+'.json'
+    need(h in d.first_camera and x['label']==unknown() and
+         all(WORK+'/'+k not in d.known for k in (attempt,target,'labels/v3/'+h+'.json')),
+         'first camera decision exists')
+    d.first_camera.remove(h)
+    sheet=d.fetch(sheet_key,d.temp/(h+'.jpg'))
+    need(file_hash(sheet)==x['sheet_sha256'],'first camera image changed')
+    record=dict(version=2,source=h,parent=fingerprint(x),sheet=x['sheet_sha256'],
+                run_id=os.environ['GITHUB_RUN_ID'],cohort=FIRST_CAMERA_SET)
+    def reserve(model,inputs,outputs,purpose):
+        need((model,inputs,outputs,purpose)==('gpt-4o-mini',LABEL_MAX_INPUT,LABEL_MAX_OUTPUT,'label')
+             and upper_charge(model,inputs,outputs)<=20000 and WORK+'/'+attempt not in d.known,
+             'invalid first camera reservation')
+        d.put_json(attempt,record)
+        ai.spend(model,inputs,outputs,purpose)
+    try:
+        label=ai_label(dict(duration=x['seconds'],candidate=(prior or {}).get('subject')),sheet,budget=reserve)
+    except Hold as exc:
+        if not str(exc).startswith('label service unavailable:'):
+            raise
+        label=label_hold('service unavailable')
+    # A conflict remains a hold in every downstream reader.
+    if prior and not label.get('private',True) and prior.get('subject')!=label.get('subject'):
+        label=label_hold('conflicting labels')
+    d.put_json(target,dict(record,label=label))
+    return label
+
+
 def relabel(d, ai, h, meta, x):
     """Bind a versioned label to an existing index. Never replace an earlier decision."""
     purpose=getattr(d,'intents',{}).get(h)
@@ -272,7 +337,8 @@ def relabel(d, ai, h, meta, x):
     base=VAULT+'/'+BROLL+'/'+h+'/'
     need(x['media']==base+'source.MOV' and x['sheet']==base+'_contact_sheet.jpg',
          'unexpected original index path')
-    if (not correction and x['label']==unknown() and
+    first=h in getattr(d,'first_camera',set())
+    if (not first and not correction and x['label']==unknown() and
             not any(WORK+'/labels/'+sub+'/'+h+'.json' in d.known for sub in ('v2','v3','attempt-v3'))):
         return 'waiting: unclassified original'
     marker=d.read_json('indexed/'+x['md5']+'.json')
@@ -303,6 +369,11 @@ def relabel(d, ai, h, meta, x):
         return 'waiting: interrupted correction'
     elif rev:
         label=rev['label']
+    elif WORK+'/labels/attempt-first/'+h+'.json' in d.known:
+        d.denied.add(h)
+        return 'waiting: interrupted first decision'
+    elif first:
+        label=first_camera_label(d,ai,h,x,sheet_key,correction)
     elif x['label']!=unknown():
         d.denied.add(h)
         return 'private source'
@@ -332,6 +403,10 @@ def relabel(d, ai, h, meta, x):
         d.denied.add(h)
         d.known.pop(index_key,None)
         reason=label.get('hold_reason')
+        if reason=='privacy' and label.get('privacy_status') in ('screen','private','uncertain'):
+            return 'excluded: '+label['privacy_status']
+        if reason in ('conflicting labels','service unavailable'):
+            return 'excluded: '+reason
         if reason in {'privacy','low confidence','invalid response','unrecognized subject','invalid description',
                       'no evidence windows','invalid timing','unsupported or overlapping windows',
                       'unexpected windows','refusal or incomplete'}:
@@ -350,7 +425,7 @@ def relabel(d, ai, h, meta, x):
     d.revisions[h]=dict(label,editorial_purpose=purpose)
     if purpose=='hunt_broll':
         return 'trimmed B-roll'
-    return 'reused label'
+    return 'first camera label' if first else 'reused label'
 
 
 def ingest(d, key, ai, active, preserve=False):
@@ -713,7 +788,7 @@ def sweep(d, mode, ai, now, budget=None):
             age = now-dt.datetime.fromisoformat(item['ModTime'].replace('Z','+00:00')).timestamp()
             if age<120:
                 return 'settling'
-            if os.getenv('TF_RECEIPTS_ONLY')=='1':
+            if os.getenv('TF_RECEIPTS_ONLY')=='1' or os.getenv('TF_FIRST_CAMERA_296')=='1':
                 return 'deferred: fresh footage awaits scheduled intake'
             outcome = ingest(d,key,ai,active,preserve=True)
             decision = d.read_json('pending/'+digest+'.json')
@@ -748,6 +823,7 @@ def sweep(d, mode, ai, now, budget=None):
         d.review_timings={}
         if getattr(d,'unclassified',{}):
             events['backlog'] = len(d.unclassified)
+            d.first_camera=first_camera_batch(d,ai)
         for h,(meta,prior) in sorted(getattr(d,'unclassified',{}).items()):
             if out_of_time():
                 events['deferred: time budget'] += 1

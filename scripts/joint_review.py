@@ -73,7 +73,10 @@ def review_state(number, pr, thread, sha, owner):
     # One additional owner-reviewed handoff repair after the two changes above.
     repair = (str(number)=='306' and branch=='joint/296-handoffs' and
               'Existing handoffs only. No paid pass or publication.' in (pr.get('body') or ''))
-    if not (labels or renderer or day or repair) or states['Claude'] == 'object':
+    # One owner-approved #296 follow-up, with a separate SHA-bound record.
+    first = (str(number)=='307' and branch=='joint/296-first-classification' and
+             'One initial camera pass only. Maximum $0.24.' in (pr.get('body') or ''))
+    if not (labels or renderer or day or repair or first) or states['Claude'] == 'object':
         return states
     # This records the owner's explicit delegation, never a vote attributed to Claude.
     approval = 'pending'

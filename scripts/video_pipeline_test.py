@@ -1177,6 +1177,24 @@ class Budget(unittest.TestCase):
 
 
 class StructuredLabels(unittest.TestCase):
+    def test_single_pass_declines_wrong_cohort_or_repeat(self):
+        from types import SimpleNamespace
+        from unittest.mock import Mock
+        d=SimpleNamespace(known={},unclassified={},put_json=Mock())
+        ai=SimpleNamespace(story_mode=True,labels={})
+        with patch.dict(os.environ,TF_FIRST_CAMERA_296='1',GITHUB_REF='refs/heads/production/cloudflare',
+                        GITHUB_EVENT_NAME='push',GITHUB_RUN_ATTEMPT='1',OPENAI_API_KEY='offline'):
+            with self.assertRaisesRegex(Hold,'inventory changed'):
+                ingest.first_camera_batch(d,ai)
+            for key,value in [('GITHUB_EVENT_NAME','schedule'),('GITHUB_RUN_ATTEMPT','2'),
+                              ('GITHUB_REF','refs/heads/main'),('TF_FIRST_CAMERA_296','0')]:
+                with patch.dict(os.environ,{key:value}):
+                    self.assertFalse(ingest.first_camera_batch(d,ai))
+            d.known[ingest.WORK+'/'+ingest.FIRST_BATCH]={}
+            self.assertFalse(ingest.first_camera_batch(d,ai))
+        d.put_json.assert_not_called()
+
+
     def test_owner_notes_never_clear_privacy_or_bill_for_tests(self):
         from types import SimpleNamespace
         from video_rules import checked_label
