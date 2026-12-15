@@ -19,6 +19,18 @@ This is the one standard for everything Thrifty Flippaz *creates*: videos, posts
 - **Voice:** first person, dry, specific, in on the joke. Jay is the punchline. The people he buys from, works for and sells to are never the target ([running jokes](../config/running_jokes.json)).
 - **Real numbers only:** every price, date and total comes from a record (a purchase note or receipt, a sale record, a verified comp). If the record is missing, the beat is cut. It is never guessed and never left out silently.
 
+## Live today vs target (keep this honest; update it in the PR that changes it)
+
+| Area | Target (this file) | Live on 2026-12-15 |
+|---|---|---|
+| Finished video | Patina/Major Score bar, §1 checks | Phone pipeline makes private review cuts only. No story cut has passed §1 yet. The 16:27 Capture_Review proves intake and delivery, not a finished video. |
+| Labels | AI labels every new clip under the cap | Pending #301. Until it merges, new clips are `unknown`. The 11 clips indexed on Dec 15 need a versioned relabel (#296). |
+| Captions in Jay's words | Verified owner speech bound to frames | Transcription support only (#301). Phone uploads need an owner-speech check before captions appear. |
+| Paid-AI cap | $2/day shared by labelling and Studio | Labelling only (#301). Studio `direct.py` still calls OpenAI directly, uncapped. |
+| Approval queue | Everything is a private draft until Jay approves | Studio writes straight to `04_READY_TO_POST`. The IG worker posts photos and carousels without `manifest.approved`, rewrites hashtags, and can post up to 9 min after selecting. |
+| Inventory check | Fresh sold/held/listed check right before every post, repost and Facebook retry | Feed membership only. Not yet checked at write time. |
+| 24 fps | Everywhere | Studio, haul and edit examples are at 24 fps. The phone pipeline templates are still at 30 fps. |
+
 ## 2. Where each part of the standard lives (one place each)
 
 | What | The one source | Notes |
