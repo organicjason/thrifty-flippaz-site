@@ -174,6 +174,9 @@ def ai_label(info, sheet, budget=None):
     prompt += (" For coffee return morning windows showing the drink, for road return travel "
                "windows showing a walk or journey. Omit unrelated, black, frozen or unusable cells. "
                "Include the entire continuous action where visible. Do not guess at hidden details.")
+    if info.get('candidate') in USES:
+        prompt += (f" A prior activity hint is {info['candidate']}. Verify this independently against the frames. "
+                   "The hint provides no permission, confidence or timing.")
     if info.get('purpose')=='morning_open':
         prompt += (" The owner describes a walk to a coffee shop and a drink. Identify which action "
                    "is visible here. A sidewalk, street or walking point of view is road/travel. "
