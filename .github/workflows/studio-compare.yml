@@ -49,35 +49,43 @@ jobs:
           RCLONE_CONFIG: ${{ runner.temp }}/rclone.conf
         run: |
           want=$(sed -n 's/^plan: *//p' config/studio-compare.txt | tr -d '[:space:]')
+          source=tf:02_INDEXED_VAULT/_pipeline/previews
+          list=$(rclone lsf "$source" --files-only --include '*.plan.json' --format 'tp' --separator '|')
           if [ -z "$want" ] || [ "$want" = newest ]; then
-            want=$(rclone lsf tf:04_READY_TO_POST --files-only --include 'studio-*.plan.json' | sort | tail -1)
+            want=$(printf '%s\n' "$list" | sort | tail -1 | cut -d'|' -f2)
           fi
-          case "$want" in studio-*.plan.json) ;; *) echo "not a Studio plan: $want"; exit 1 ;; esac
-          rclone copyto "tf:04_READY_TO_POST/$want" saved.plan.json
+          [[ "$want" =~ ^(studio-[A-Za-z0-9_-]+|[a-f0-9]{64})[.]plan[.]json$ ]] || exit 1
+          if ! printf '%s\n' "$list" | cut -d'|' -f2 | grep -Fxq "$want"; then
+            # Read-only compatibility for old plans. All new results remain private.
+            source=tf:04_READY_TO_POST
+          fi
+          rclone copyto "$source/$want" saved.plan.json --drive-skip-shortcuts
+          expected=$(python3 -c 'import json;print(json.load(open("saved.plan.json"))["studio"]["reel"])')
+          [[ "$expected" =~ ^[a-f0-9]{64}$ ]] || exit 1
+          test "$expected" = "$(rclone cat "$source/${want%.plan.json}.mp4" | sha256sum | cut -d' ' -f1)"
           echo "PLAN=${want%.plan.json}" >> "$GITHUB_ENV"
-          echo "Replaying $want" | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Render A and B
         env:
           RCLONE_CONFIG: ${{ runner.temp }}/rclone.conf
         run: python3 scripts/studio/workspace.py compare saved.plan.json compare --media media
-      - name: Save both files to Drive 04_READY_TO_POST/compare
+      - name: Save both files to Drive 02_INDEXED_VAULT/_pipeline/review/compare
         env:
           RCLONE_CONFIG: ${{ runner.temp }}/rclone.conf
         run: |
           # Only a complete, fresh pair from this run; names carry the run so a rerun never pairs with stale files.
           test -s compare/A.mp4 && test -s compare/B.mp4
           tag="$PLAN-run${{ github.run_id }}-${{ github.run_attempt }}"
-          for m in A B; do rclone copyto "compare/$m.mp4" "tf:04_READY_TO_POST/compare/$tag-$m.mp4"; done
-          rclone copyto compare/compare.json "tf:04_READY_TO_POST/compare/$tag-compare.json"
-          echo "Saved 04_READY_TO_POST/compare/$tag-{A,B}.mp4" | tee -a "$GITHUB_STEP_SUMMARY"
+          for m in A B; do rclone copyto "compare/$m.mp4" "tf:02_INDEXED_VAULT/_pipeline/review/compare/$tag-$m.mp4"; done
+          rclone copyto compare/compare.json "tf:02_INDEXED_VAULT/_pipeline/review/compare/$tag-compare.json"
+          echo "Saved two private review variants" >> "$GITHUB_STEP_SUMMARY"
       - name: Keep failure diagnostics private
         if: failure()
         env:
           RCLONE_CONFIG: ${{ runner.temp }}/rclone.conf
         run: |
           if [ -f compare/compare.json ] && rclone copyto compare/compare.json \
-               "tf:04_READY_TO_POST/compare/$PLAN-run${{ github.run_id }}-${{ github.run_attempt }}-failed.json" 2>/dev/null; then
-            echo "A/B replay failed; diagnostics saved privately in Drive 04_READY_TO_POST/compare." >> "$GITHUB_STEP_SUMMARY"
+               "tf:02_INDEXED_VAULT/_pipeline/review/compare/$PLAN-run${{ github.run_id }}-${{ github.run_attempt }}-failed.json" 2>/dev/null; then
+            echo "A/B replay failed; diagnostics saved privately in Drive 02_INDEXED_VAULT/_pipeline/review/compare." >> "$GITHUB_STEP_SUMMARY"
           else
             echo "A/B replay failed; diagnostics could not be saved." >> "$GITHUB_STEP_SUMMARY"
           fi

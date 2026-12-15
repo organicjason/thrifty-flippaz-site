@@ -119,7 +119,8 @@ def checked_label(answer,duration):
     if not isinstance(answer,dict):
         return label_hold('invalid response')
     if answer.get('privacy')!='clear' or answer.get('subject')=='screen':
-        return label_hold('privacy')
+        reason='screen' if answer.get('subject')=='screen' else answer.get('privacy')
+        return dict(label_hold('privacy'),privacy_status=reason if reason in ('private','screen') else 'uncertain')
     if answer.get('confidence')!='high':
         return label_hold('low confidence')
     subject=answer.get('subject')

@@ -483,7 +483,25 @@ def day_windows(labels, timeline, context, events, phone, intents, hints, candid
                     r['sequence']=identity
                     r['basis']=basis if i in points else 'between'
                     if r['basis']=='between':
-                        r['status']='context'
+                        # Time alone never grants eligibility. Keep an already cleared
+                        # action when both event anchors show the same outing.
+                        def same_hunt(other):
+                            item=labels[other['source']]
+                            return (other['status']=='candidate' and
+                                    item.get('subject') in HUNT_SHOTS and
+                                    item.get('origin') in ('vision','reviewed') and
+                                    item.get('session')==labels[r['source']].get('session') and
+                                    bool(item.get('windows')) and not item.get('private',True))
+                        anchors=[j for j in points if same_hunt(seq[j])]
+                        left=max((j for j in anchors if j<i),default=None)
+                        right=min((j for j in anchors if j>i),default=None)
+                        if (basis=='event' and same_hunt(r) and left is not None and right is not None
+                                and all(seq[j]['place_change']!='different area' for j in range(left+1,right+1))
+                                and set(timeline[seq[left]['source']].get('cells',[])).intersection(
+                                    timeline[r['source']].get('cells',[]),timeline[seq[right]['source']].get('cells',[]))):
+                            r['basis']='activity'
+                        else:
+                            r['status']='context'
                     members.append(r['number'])
                 if members:
                     windows.append(dict(id=identity,basis=basis,key=key,rows=members))
@@ -568,7 +586,12 @@ def write_day_review(d,work,day,view,labels,events,live_ids):
             if not tag and len(w.get('rows',[]))>1:
                 tag='Group '+str(w['rows'][0])
             caption=row['kind'].capitalize()
-            if tag: caption+='  /  '+tag
+            suggestion=row.get('timing_review')
+            if suggestion:
+                interval=next(iter(suggestion['intervals']),None)
+                caption+='  /  '+(f'Check {interval[0]:g} to {interval[1]:g} s' if interval else 'Check timing')
+            elif tag:
+                caption+='  /  '+tag
             if row.get('basis')=='between': caption+='  /  possible'
             text(81,y+13,caption,9,'#46665C',False,216)
             text(306,y+32,row['status'].upper(),8,'#326B58',True)
@@ -722,6 +745,11 @@ def record_memory(d, work, reviewed, observations, anchors=None, timeline=None, 
         corrections=getattr(d,'boundaries',[])
         windows=day_windows(labels,timeline or {},d.find_context,events,getattr(d,'phone_labels',{}),
                             d.intents,getattr(d,'hints',{}),candidates or set(),corrections)
+        for view in windows.values():
+            for row in view['rows']:
+                hint=getattr(d,'review_timings',{}).get(row['source'])
+                if hint and row['status']=='context':
+                    row['timing_review']=hint
         result['day_windows']=windows
         d.selection={}
         d.selection_basis={}

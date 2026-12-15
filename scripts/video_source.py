@@ -111,18 +111,21 @@ def business_drive():
                 decision = self.read_json('pending/'+md5+'.json')
                 if not decision or decision.get('sha256')!=h or decision.get('md5')!=md5:
                     continue
-                # Only an explicit restriction denies. The script-only default for an
-                # unclassified camera original (subject 'unknown') is review-only, not denied:
-                # it stays unbound but may enter a private camera review (Codex on #296).
-                if decision['routing'].get('private') and decision.get('label',{}).get('subject') != 'unknown':
+                # A generic old index may use a later reviewed decision. A hold
+                # remains binding on every alias. Never fall back to a bare cut.
+                if decision['routing'].get('private') and (decision.get('label') or {}).get('subject') != 'unknown':
                     self.denied.add(h)
                 series = decision['routing']['series']
-                if (series==BROLL and h in self.phone_ids and h not in vault and
-                        decision.get('label',{}).get('subject')=='unknown' and not decision.get('sale_slug')):
-                    # Recover only in-place camera originals whose first pass had no label.
+                if (series==BROLL and (decision.get('label') or {}).get('subject')=='unknown'
+                        and not decision.get('sale_slug')):
+                    # One digest, even when a phone upload is already vaulted. The
+                    # recovery path may read existing decisions but never buy another.
+                    if h in vault:
+                        need(vault[h]==decision['media'] and
+                             self.library[vault[h]]['Hashes']['md5']==md5,'ambiguous library alias')
                     self.unclassified[h]=(meta,decision)
-                morning=(series==BROLL and h in self.phone_ids and
-                         decision.get('label',{}).get('subject') in ('road','coffee') and
+                morning=(series==BROLL and
+                         (decision.get('label') or {}).get('subject') in ('road','coffee') and
                          decision['label'].get('windows') and not decision.get('sale_slug'))
                 if (series==BROLL and not morning) or decision['routing']['private'] or not re.fullmatch('[A-Za-z_]+',series):
                     continue

@@ -66,6 +66,18 @@ class JointReview(unittest.TestCase):
         self.assertEqual(check(305,'day-windows',day,day)['Owner'],'support')
         self.assertIn('Claude',check(305,'day-windows',SHA,SHA))
 
+    def test_one_handoff_repair(self):
+        from joint_review import review_state
+        pr=dict(head=dict(ref='joint/296-handoffs'),base=dict(ref='production/cloudflare'),
+                body='Existing handoffs only. No paid pass or publication.')
+        user=dict(user=dict(login='owner'),body='Owner authorization #306 '+SHA+'\nScope: repair only\nRecorded by: Codex')
+        votes=[vote('Codex'),user]
+        self.assertEqual(review_state(306,pr,votes,SHA,'owner')['Owner'],'support')
+        self.assertIn('Claude',review_state(307,pr,votes,SHA,'owner'))
+        self.assertIn('Claude',review_state(306,dict(pr,body=''),votes,SHA,'owner'))
+        self.assertEqual(review_state(306,pr,votes,'b'*40,'owner')['Owner'],'pending')
+        self.assertEqual(review_state(306,pr,votes+[vote('Claude','object')],SHA,'owner')['Claude'],'object')
+
     def test_missing_evidence(self):
         msg = vote('Claude')
         msg['body'] = msg['body'].split('\nTest')[0]

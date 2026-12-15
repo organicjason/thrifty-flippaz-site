@@ -23,6 +23,31 @@ def drive_scan(d):
     """Read metadata only. Reuse the phone job's authentication and inventory."""
     d.inventory()
     out = dict(media={}, indexes=[], plans={}, graphs={}, events=[], unresolved=[], labels={})
+    work = "02_INDEXED_VAULT/_pipeline/"
+    phone = {}
+    denied = set()
+    cfg = work+"capture-source.json"
+    if cfg in d.known:
+        from video_source import intake_remote
+        from video_labels import normalize_rows
+        remote=intake_remote(json.loads(d.rc("cat",d.remote(cfg))))
+        for item in json.loads(d.rc("lsjson",remote,"--files-only","--hash-type","md5","--drive-skip-shortcuts")):
+            name=item["Path"]
+            if name.startswith("TF-Intake-Labels-") and name.endswith(".json"):
+                if "/" in name or item["Size"]>4_000_000:
+                    raise ValueError("Invalid phone labels")
+                batch=json.loads(d.rc("cat",remote+name,"--drive-skip-shortcuts"))
+                if batch.get("version")!=1:
+                    raise ValueError("Unknown phone label version")
+                for h,r in normalize_rows(batch["labels"]).items():
+                    if r.get("private",True) or r.get("decision","Candidate")!="Candidate" or r.get("candidate_unit"):
+                        denied.add(h)
+                continue
+            md5=item.get("Hashes",{}).get("md5")
+            if not md5 or not item.get("ID"):
+                continue
+            out["media"][item["ID"]]=name
+            phone.setdefault(md5,[]).append(item)
     for path, meta in sorted(d.known.items()):
         if not path.endswith(".json"):
             if meta.get("ID"):
@@ -30,9 +55,23 @@ def drive_scan(d):
             continue
         if path.endswith("/_index.json"):
             kind = "indexes"
+        elif path.startswith(work+"previews/") and path.endswith(".plan.json"):
+            if path[:-len(".plan.json")]+".mp4" not in d.known:
+                out["unresolved"].append([meta.get("ID"),"missing preview"])
+                continue
+            kind = "plans"
+        elif path.startswith(work+"editorial-notes-"):
+            kind = "notes"
+        elif path.startswith((work+"labels/v2/",work+"labels/v3/")):
+            kind = "decisions"
         elif path.startswith("04_READY_TO_POST/") and path.endswith(".plan.json"):
             kind = "plans"
-        elif path.startswith("02_INDEXED_VAULT/_pipeline/graphs/"):
+        elif path.startswith(work+"graphs/"):
+            key=Path(path).stem
+            if work+"review/"+key+".json" not in d.known and "04_READY_TO_POST/"+key+".mp4" not in d.known:
+                continue
+            if work+"previews/"+key+".plan.json" in d.known:
+                continue
             kind = "graphs"
         elif path.startswith("02_INDEXED_VAULT/_pipeline/media-labels-"):
             kind = "labels"
@@ -43,8 +82,37 @@ def drive_scan(d):
         if meta["Size"] > 4_000_000:
             raise ValueError("Oversize metadata")
         row = json.loads(d.rc("cat", d.remote(path)))
+        if kind=="plans" and path.startswith(work+"previews/"):
+            prefix=path[:-len(".plan.json")]
+            receipt_key=work+"review/"+Path(prefix).name+".json"
+            if receipt_key in d.known:
+                receipt=json.loads(d.rc("cat",d.remote(receipt_key)))
+                if (receipt.get("sha256")!=row.get("studio",{}).get("reel") or
+                    (receipt.get("md5") and receipt["md5"]!=d.known[prefix+".mp4"]["Hashes"]["md5"])):
+                    out["unresolved"].append([meta.get("ID"),"preview receipt mismatch"])
+                    continue
+        if kind=="notes":
+            denied.update(h for h,n in row.get("notes",{}).items() if n["purpose"]=="exclude_test")
+            denied.update(row.get("boundaries",{}).get("exclude",[]))
+            continue
+        if kind=="decisions":
+            if row.get("source")!=Path(path).stem or row.get("label",{}).get("private",True):
+                denied.add(Path(path).stem)
+            continue
         if kind == "indexes":
             original = d.known.get(row["media"], {})
+            aliases=phone.get(row["md5"],[])
+            if aliases and original and original.get("Hashes",{}).get("md5")!=row["md5"]:
+                denied.add(row["sha256"])
+            if aliases:
+                from video_timeline import screen_name
+                if any(screen_name(r["Path"]) for r in aliases):
+                    denied.add(row["sha256"])
+                if not original:
+                    original=min(aliases,key=lambda r:r["ID"])
+                for alias in aliases:
+                    if alias["ID"]!=original.get("ID"):
+                        out["indexes"].append(dict(row,id=alias["ID"]))
             if not original.get("ID") or original.get("Hashes", {}).get("md5") != row["md5"]:
                 out["unresolved"].append([meta.get("ID"),"vault source missing or changed"])
                 if original.get("ID"):
@@ -61,6 +129,7 @@ def drive_scan(d):
             out[kind].extend(row["events"])
         else:
             out[kind][meta["ID"]] = row
+    out["denied"]=sorted(denied)
     # Stills can move from raw intake to the library without changing Drive ID.
     folders = {"Library", "02 Products", "03 Past Finds", "04 Vault & Sold"}
     for root in json.loads(d.rc("lsjson", d.root, "--dirs-only", "--max-depth", "1")):
@@ -115,7 +184,11 @@ def catalog(scan):
                 asset["original_photo"] = True
             if label.get("windows"):
                 asset["ranges"] = label["windows"]
+    denied=set(scan.get("denied",()))
+    denied.update(a["sha256"] for a in assets.values() if a.get("private") and a.get("sha256"))
     for asset in assets.values():
+        if asset.get("sha256") in denied:
+            asset["private"]=True
         if asset.get("private"):
             asset["cleared"] = False                 # private, screen, quarantine or conflict always wins
     for plan_id, plan in scan["plans"].items():
@@ -133,7 +206,10 @@ def catalog(scan):
                                               duration=shot.get("dur"), source_sha256=digest))
     for graph_id, graph in scan["graphs"].items():
         for i, scene in enumerate(graph["scenes"]):
-            matches = by_hash[scene["sha256"]]
+            matches = list(dict.fromkeys(by_hash[scene["sha256"]]))
+            source_ids=graph.get("source_ids") or []
+            if i<len(source_ids) and source_ids[i] in matches:
+                matches=[source_ids[i]]
             if len(matches) != 1:
                 unresolved.append([graph_id, i])
                 continue
