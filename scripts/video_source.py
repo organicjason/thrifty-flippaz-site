@@ -107,7 +107,10 @@ def business_drive():
                 decision = self.read_json('pending/'+md5+'.json')
                 if not decision or decision.get('sha256')!=h or decision.get('md5')!=md5:
                     continue
-                if decision['routing'].get('private'):
+                # Only an explicit restriction denies. The script-only default for an
+                # unclassified camera original (subject 'unknown') is review-only, not denied:
+                # it stays unbound but may enter a private camera review (Codex on #296).
+                if decision['routing'].get('private') and decision.get('label',{}).get('subject') != 'unknown':
                     self.denied.add(h)
                 series = decision['routing']['series']
                 if series==BROLL or decision['routing']['private'] or not re.fullmatch('[A-Za-z_]+',series):

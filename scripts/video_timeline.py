@@ -140,6 +140,14 @@ def scan_sources(entries, cache, fetch):
     return files
 
 
+def camera_name(key):
+    """A camera original under any name (TF_ shortcut uploads, IMG_*.MOV). Screen recordings,
+    exports and editing copies never qualify; capture dates are checked separately."""
+    return bool(re.fullmatch(r'TF_\d{14}_[0-9a-f]{16}\.mov', key, re.I) or
+                (Path(key).suffix.lower() in VIDEOS and not key.lower().startswith(
+                    ('screenrecording', 'screen recording', 'rpreplay', 'studio-', 'copy_'))))
+
+
 def refresh(d, work):
     """Use only the owner-approved business intake. The workspace stores receipts."""
     config = d.read_json('capture-source.json')
@@ -200,7 +208,7 @@ def refresh(d, work):
             if h not in d.phone_ids or item['ID'] < d.phone_ids[h]:
                 d.phone_files[h] = remote+key
                 d.phone_ids[h] = item['ID']
-            if re.fullmatch(r'TF_\d{14}_[0-9a-f]{16}\.mov',key,re.I):
+            if camera_name(key):
                 d.camera_uploads.add(h)
 
     if hasattr(d,'bind_sources'):

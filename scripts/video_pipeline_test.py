@@ -1002,6 +1002,20 @@ class Chapters(unittest.TestCase):
         d.bind_sources(timeline)
         self.assertEqual(sorted(d.inputs.values()), sorted([h_tf, h_lib]))
         self.assertEqual(d.denied, {h_broll})                      # private decision: denied everywhere
+        # An unclassified camera original (script-only default) is review-only, not denied.
+        h_new = 'e'*64
+        d.entries.append(dict(Path='IMG_0002.MOV', ID='tf5', Hashes=dict(md5='5'*32)))
+        d.phone_ids[h_new], d.phone_files[h_new] = 'tf5', 'tf:IMG_0002.MOV'
+        d.known[ingest.WORK+'/indexed/'+'5'*32+'.json'] = {}
+        decisions['5'*32] = dict(sha256=h_new, md5='5'*32, media=f'{vault}/Unsorted_B_Roll/{h_new}/source.MOV',
+                                 routing=dict(series='Unsorted_B_Roll', private=True), label=dict(subject='unknown'))
+        d.bind_sources(dict(timeline, **{h_new: self.video(1)}))
+        self.assertEqual(d.denied, {h_broll})
+        self.assertNotIn(h_new, d.inputs.values())
+        from video_timeline import camera_name
+        self.assertEqual([camera_name(n) for n in ('IMG_6592.mov', 'TF_20261215054446_31a4278353c1cd0a.mov',
+                          'ScreenRecording_12-14-2026.mp4', 'Studio-df41.mp4', 'copy_55CF.mov', 'IMG_6201.png')],
+                         [True, True, False, False, False, False])
         self.assertEqual(d.known[f'{vault}/The_Hunt/{h_lib}/_index.json'], dict(ID='i2'))
         # #291's renderer resolves each scene to the source this collector bound.
         sources = render_video.scene_sources(d, [dict(sha256=h_tf), dict(sha256=h_lib)])
