@@ -89,7 +89,23 @@
       "callout": {
         "kind": "flag",
         "text": "Don't scrub it with abrasives or polishing compound: it dulls the gloss, and gloss is what the $800-plus plates had. Mild soap and water, or sell it as found."
-      }
+      },
+      "figures": [
+        {
+          "src": "/assets/guide-photos/what-are-old-porcelain-signs-worth/r20261215-4A.webp",
+          "alt": "Black and cream enamel sign with visible mounting holes",
+          "caption": "Inspect the corners, mounting holes, surface gloss and any enamel loss before assigning condition.",
+          "width": 1080,
+          "height": 720,
+          "credit": {
+            "name": "Kritzolina",
+            "url": "https://commons.wikimedia.org/wiki/File:Enamel_sign_in_the_Museum_for_Sepulkralkultur,_Kassel_01.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "via": "Wikimedia Commons"
+          }
+        }
+      ]
     }
   ],
   "results": [

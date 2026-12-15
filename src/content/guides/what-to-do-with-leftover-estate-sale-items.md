@@ -38,6 +38,8 @@ Vintage clothes, designer pieces and older labels can be worth more than estate 
 * Tools and hardware in the back of the garage.
 * Toys and games in closets and attics.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/what-to-do-with-leftover-estate-sale-items/r20261215-12A.webp" alt="Close view of several stamped marks on an old spoon" width="1080" height="748" loading="lazy" /><figcaption>Small marks on silverware can be easy to miss, so photograph them before leftover metalware is donated or scrapped.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Closeup_view_of_the_hallmarks_in_an_antique_silver_spoon_from_Colonial_era,_photographed_in_West_Bengal,_India,_December_7,_2023.jpg" rel="noopener" target="_blank">Billjones94</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener" target="_blank">CC0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 ## Checklist to empty the house after the sale
 
 * Leftovers sorted into consign or sell, donate, recycle, haul.

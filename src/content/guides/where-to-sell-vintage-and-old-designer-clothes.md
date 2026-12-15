@@ -20,6 +20,8 @@ Collectors and vintage shoppers work differently. They search by designer, label
 * **Size and measurements.** Older sizing runs differently from today's. Buyers decide on measurements, not the size tag.
 * **Authenticity.** Fakes exist for many big names. Clean stitching, a sensible fabric-content label and consistent hardware all help a buyer trust it.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-vintage-and-old-designer-clothes/r20261215-15A.webp" alt="John Marks vintage dress label inside a black garment" width="810" height="1080" loading="lazy" /><figcaption>A clear maker-label photograph is the first step in checking an older designer piece.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Vintage_John_Marks_dress_label.jpg" rel="noopener" target="_blank">Smirkybec</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 ## Where can I sell vintage designer clothes?
 
 * **Online through a consignment seller.** Someone experienced lists, photographs and ships the piece to buyers searching for it nationally. Thrifty Flippaz does this from Santa Cruz and keeps 35% when it sells. If it doesn't sell, you owe nothing.

@@ -39,6 +39,8 @@ Possibly. The IRS notes that the gross proceeds from selling inherited property 
 
 The whole calculation depends on proving value at the date of death. Start this early, before things are sold:
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/is-selling-inherited-items-taxable/r20261215-8A.webp" alt="Historic auction invoice with handwritten entries" width="723" height="1080" loading="lazy" /><figcaption>Keep invoices and sale records together so the item, date and amount can be traced later.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Invoice_from_Rudolph_Lepke%27s_Kunst-Auctions-Haus_-_DPLA_-_7fb45f49facd02081286f2908fb6a2e4.jpg" rel="noopener" target="_blank">Rudolph Lepke&#x27;s Kunst-Auctions-Haus</a>, Public domain, via Wikimedia Commons</span></figcaption></figure>
+
 1. **Write down the date of death** and keep a copy of any estate inventory or appraisal.
 2. **Photograph items as they are**, especially anything of real value, with marks and labels visible.
 3. **Save evidence of value near the date of death**: a written appraisal for valuable items, or printouts of comparable sold listings from that time.

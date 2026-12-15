@@ -34,6 +34,8 @@ Later makers from the 1950s and '60s, such as Reyn Spooner, Paradise Island and 
 
 According to the same source, condition, size, maker and color drive value:
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-vintage-hawaiian-shirts/r20261215-26A.webp" alt="Brown aloha shirt with an all-over printed pattern" width="720" height="1080" loading="lazy" /><figcaption>Compare the label, print alignment, buttons, seams, fabric and condition together.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Brown_aloha_shirt.jpg" rel="noopener" target="_blank">Sam Howzit</a>, <a href="https://creativecommons.org/licenses/by/2.0/" rel="license noopener" target="_blank">CC BY 2.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 * **Background color:** black backgrounds are often the most wanted, and white the least, because white is the most common.
 * **Number of colors:** most prints use three to five colors. Shirts with seven or eight are scarcer.
 * **Size:** larger sizes sell for more than small ones.

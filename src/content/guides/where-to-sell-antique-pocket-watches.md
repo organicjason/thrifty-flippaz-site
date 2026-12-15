@@ -48,6 +48,8 @@ For unfamiliar or foreign movements, the NAWCC's identification index links to D
 
 The number that matters is on the **movement**, not the case. A case number counts cases, not watches, and can't be looked up to date anything; the published dating tables were compiled from movement factory records.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-antique-pocket-watches/r20261215-23A.webp" alt="Open 1879 pocket-watch movement with engraved markings" width="800" height="800" loading="lazy" /><figcaption>Movement engravings and serials are often more useful for identification than the dial alone.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Leon_l_gallet_pocket_watch_movement_1879.jpg" rel="noopener" target="_blank">Time Maven at English Wikipedia</a>, Public domain, via Wikimedia Commons</span></figcaption></figure>
+
 | Number | Where | What a lookup gives you |
 | --- | --- | --- |
 | Movement serial | Engraved on the movement plate | Model, size, jewel count and an estimated production year (Pocket Watch Database, for American makers) |

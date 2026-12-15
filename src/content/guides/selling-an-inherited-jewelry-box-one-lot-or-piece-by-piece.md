@@ -23,6 +23,8 @@ Before you ask anyone for a price on the whole box, lay the pieces on a light to
 
 Copy everything stamped inside the band. If it says **14K RGP**, the last three letters matter: RGP means rolled gold plate, a gold layer over base metal, not solid 14K. If all you can read is 14K, write "band stamped 14K" and photograph the stamp. A whole-ring weight includes the setting and stones, so record it as a total weight. See [How to identify gold jewelry marks and karat stamps](/guides/how-to-identify-gold-jewelry-marks-and-karat-stamps/).
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/selling-an-inherited-jewelry-box-one-lot-or-piece-by-piece/r20261215-9A.webp" alt="Tiny stamped hallmark on dark metal" width="405" height="590" loading="lazy" /><figcaption>A worn stamp needs a sharp close-up before its letters or numbers are described.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Jewelry_hallmark_.png" rel="noopener" target="_blank">Mwsa94</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 Describe the stone separately, for example "one clear stone in a four-prong setting" if that's what you see. A metal stamp says nothing about the stone. If calling it a natural diamond would change the price, look for a matching report or have it tested: [GIA explains](https://www.gia.edu/gia-faq-analysis-grading-identify-laboratory-grown-diamonds) that natural and laboratory-grown diamonds can't be told apart by ordinary gemological observation and need advanced lab testing.
 
 ## What did buyers actually pay?

@@ -11,6 +11,8 @@ shop: ["figurines"]
 
 Turn it over. Most collectible figurines are marked on the base with a maker's stamp, a printed or impressed logo, and often a model or mould number and a name. Photograph the base in good light before anything else.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-figurines-near-me/r20261215-24A.webp" alt="Maker&#x27;s mark on the base of a porcelain figurine" width="1048" height="1080" loading="lazy" /><figcaption>A full, sharp base-mark photo is the fastest starting point for identifying a figurine maker.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:2026.03.28_Figurine_%22Malachite_Casket%22_of_Minsk_Porcelain_Factory_Mark.jpg" rel="noopener" target="_blank">Tess Mattew</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 Well-known names that collectors search for include Hummel, Lladró, Royal Doulton, Goebel, Precious Moments and Department 56, among many others. Many makers changed their mark over the years, which collectors use to date a piece. Search the maker plus "mark" or "backstamp" to find a chart for yours.
 
 No mark at all usually means a souvenir or decorative piece, though some older pieces lost a paper label. Look for a faint outline where a sticker used to be.
