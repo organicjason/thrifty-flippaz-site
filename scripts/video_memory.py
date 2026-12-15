@@ -568,7 +568,12 @@ def write_day_review(d,work,day,view,labels,events,live_ids):
             if not tag and len(w.get('rows',[]))>1:
                 tag='Group '+str(w['rows'][0])
             caption=row['kind'].capitalize()
-            if tag: caption+='  /  '+tag
+            suggestion=row.get('timing_review')
+            if suggestion:
+                interval=next(iter(suggestion['intervals']),None)
+                caption+='  /  '+(f'Check {interval[0]:g} to {interval[1]:g} s' if interval else 'Check timing')
+            elif tag:
+                caption+='  /  '+tag
             if row.get('basis')=='between': caption+='  /  possible'
             text(81,y+13,caption,9,'#46665C',False,216)
             text(306,y+32,row['status'].upper(),8,'#326B58',True)
@@ -722,6 +727,11 @@ def record_memory(d, work, reviewed, observations, anchors=None, timeline=None, 
         corrections=getattr(d,'boundaries',[])
         windows=day_windows(labels,timeline or {},d.find_context,events,getattr(d,'phone_labels',{}),
                             d.intents,getattr(d,'hints',{}),candidates or set(),corrections)
+        for view in windows.values():
+            for row in view['rows']:
+                hint=getattr(d,'review_timings',{}).get(row['source'])
+                if hint and row['status']=='context':
+                    row['timing_review']=hint
         result['day_windows']=windows
         d.selection={}
         d.selection_basis={}

@@ -293,7 +293,7 @@ class Video(unittest.TestCase):
         self.assertFalse(self.ai.calls)
 
     def test_routes(self):
-        self.assertEqual([len(BIBLE[k]) for k in ('series','plots','content_types')],[8,6,10])
+        self.assertEqual([len(BIBLE[k]) for k in ('series','plots','content_types')],[9,6,10])
         for route in BIBLE['series'].values():
             for name in route['profiles']:
                 timeline=slots(route,profile_for(name))
@@ -1212,24 +1212,23 @@ class StructuredLabels(unittest.TestCase):
         self.assertEqual(set(obj['schema']['required']),set(answer))
         self.assertFalse(obj['schema']['additionalProperties'])
 
-    def test_uncertain_network_result_cannot_bill_twice(self):
+    def test_incomplete_attempt_and_unclassified_alias_never_call_the_model(self):
         from types import SimpleNamespace
-        from video_api import fingerprint
-        from unittest.mock import Mock
-        with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ,OPENAI_API_KEY='offline'):
-            sheet=Path(folder)/'sample.jpg'
-            sheet.write_bytes(b'fixture')
-            receipts={}
-            d=SimpleNamespace(temp=Path(folder),read_json=receipts.get,put_json=receipts.__setitem__,
-                              fetch=lambda *args:sheet)
-            ai=SimpleNamespace(spend=Mock())
-            x=dict(seconds=2.9,sheet_sha256=file_hash(sheet))
-            with patch('urllib.request.urlopen',side_effect=TimeoutError) as http:
-                for msg in ['unavailable','reconciliation']:
-                    with self.assertRaisesRegex(Hold,msg):
-                        ingest.corrected_label(d,ai,'a'*64,x,'sheet',{})
-                http.assert_called_once()
-                ai.spend.assert_called_once()
+        from video_labels import unknown
+        h='e'*64
+        base=ingest.VAULT+'/'+ingest.BROLL+'/'+h+'/'
+        x=dict(sha256=h,md5='a'*32,label=unknown(),media=base+'source.MOV',sheet=base+'_contact_sheet.jpg')
+        meta=dict(Path=x['media'],ID='live',Hashes=dict(md5=x['md5']))
+        marker='labels/attempt-v3/'+h+'.json'
+        d=SimpleNamespace(phone_ids={h:'live'},known={},library={base+'_index.json':{},x['sheet']:{},x['media']:meta},
+            intents={},phone_labels={},denied=set(),record=lambda path:x,
+            read_json=lambda key:{'sha256':h} if key.startswith('indexed/') or key==marker else None)
+        ai=SimpleNamespace(labels={})
+        with patch.dict(os.environ,OPENAI_API_KEY='offline'),patch('video_rules.ai_label',side_effect=AssertionError):
+            self.assertEqual(ingest.relabel(d,ai,h,meta,x),'waiting: unclassified original')
+            d.known[ingest.WORK+'/'+marker]={}
+            self.assertEqual(ingest.relabel(d,ai,h,meta,x),'waiting: interrupted correction')
+            self.assertIn(h,d.denied)
 
 
 class StudioEntry(unittest.TestCase):

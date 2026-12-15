@@ -94,6 +94,37 @@ def intake_ids():
         for h,v in normalize_rows(doc['labels']).items():
             if labels.setdefault(h,v)!=v or v.get('private',True) or v.get('candidate_unit'):
                 blocked.add(h)
+    # Never resurrect held aliases or tests in a separate Studio request or A/B replay.
+    records=read('lsjson',work,'-R','--files-only','--include','labels/v[23]/*.json',
+                 '--include','editorial-notes-*.json','--include','labels/attempt-v3/*.json',
+                 '--include','pending/*.json')
+    paths={entry['Path'] for entry in records}
+    for key in sorted(paths):
+        if re.fullmatch(r'editorial-notes-[0-9]{8}-[0-9]{2}\.json',key):
+            doc=read('cat',work+key)
+            blocked.update(h for h,n in doc.get('notes',{}).items() if n['purpose']=='exclude_test')
+            blocked.update(doc.get('boundaries',{}).get('exclude',[]))
+        elif re.fullmatch(r'labels/(?:v[23]|attempt-v3)/[a-f0-9]{64}\.json',key):
+            h=Path(key).stem
+            if not key.startswith('labels/v3/') and 'labels/v3/'+h+'.json' in paths:
+                continue
+            row=read('cat',work+key)
+            if row.get('source')!=h or row.get('label',{}).get('private',True):
+                blocked.add(h)
+        elif re.fullmatch(r'pending/[a-f0-9]{32}\.json',key):
+            row=read('cat',work+key)
+            h=row['sha256']
+            label=row.get('label',{})
+            if row['routing'].get('private',True) and (label.get('subject')!='unknown' or label.get('hold_reason')):
+                blocked.add(h)
+            elif not row['routing'].get('private',True) and label.get('windows'):
+                labels.setdefault(h,dict(label,kind='video'))
+    for h,label in phone_labels.items():
+        if h in labels and (label.get('subject')!=labels[h].get('subject') or
+                (label.get('windows') and label['windows']!=labels[h].get('windows'))):
+            blocked.add(h)
+        elif label.get('windows'):
+            labels.setdefault(h,label)
     for folder in ('02_INDEXED_VAULT','Library','06 B-roll (thrift clips for reels)',
                    '01 Inbox (drop new item photos here)'):
         for r in read('lsjson','tf:'+folder,'-R','--files-only','--hash-type','md5'):
@@ -115,7 +146,7 @@ def check_staged(mapping, media, live, labels, blocked):
         origin,md5,expected = live[record['id']]
         h = record['sha256']
         kind = 'video' if Path(name).suffix.lower() in ('.mov','.mp4','.m4v') else 'photo'
-        if h in blocked or labels.get(h,{}).get('kind')!=kind:
+        if h in blocked or labels.get(h,{}).get('kind')!=kind or labels[h].get('private',True):
             raise ValueError('Studio needs an eligible reviewed original')
         if expected and h!=expected:
             raise ValueError('Vault digest mismatch')
@@ -234,7 +265,8 @@ def compare(plan, outdir, media):
             variant['motion'] = 'b'
         out = outdir / f'{mode.upper()}.mp4'
         try:
-            render.render(variant, str(media), str(out))
+            from direct import render_plan
+            render_plan(variant, str(media), str(out))
             if frames(out) < 1:
                 raise RuntimeError('rendered file does not decode')
             results[mode] = dict(file=out.name, sha256=digest(out))
@@ -244,6 +276,35 @@ def compare(plan, outdir, media):
                 out.unlink()
     (outdir / 'compare.json').write_text(json.dumps(dict(results, plan_shots=len(plan['shots'])), indent=1))
     return results
+
+
+def alternate_inputs(key):
+    """Resolve the exact rules draft from private review. Never choose the newest implicitly."""
+    if not re.fullmatch('[0-9a-f]{64}',key):
+        raise ValueError('Invalid private draft reference')
+    root='tf:02_INDEXED_VAULT/_pipeline/'
+    def read(path):
+        return json.loads(subprocess.run(['rclone','cat',root+path,'--drive-skip-shortcuts'],
+                          check=True,capture_output=True,timeout=90).stdout)
+    review=read('review/'+key+'.json')
+    graph=read('graphs/'+key+'.json')
+    from video_api import fingerprint
+    if (not graph.get('story') or not graph.get('review_only') or fingerprint(graph)!=key
+            or not review['qa']['technical_checks'] or
+            any(review['graph'].get(k)!=v for k,v in graph.items())):
+        raise ValueError('Draft graph or receipt changed')
+    actual=subprocess.run(['rclone','lsjson',root+'previews/'+key+'.mp4','--stat','--hash-type','md5',
+                           '--drive-skip-shortcuts'],check=True,capture_output=True,timeout=90)
+    if not review.get('md5') or json.loads(actual.stdout)['Hashes']['md5']!=review['md5']:
+        raise ValueError('Private draft changed')
+    ids=review['graph']['source_ids']
+    if len(ids)!=len(graph['scenes']):
+        raise ValueError('Incomplete draft provenance')
+    linked={}
+    for i,scene in zip(ids,graph['scenes']):
+        if linked.setdefault(i,scene['sha256'])!=scene['sha256']:
+            raise ValueError('Conflicting draft source')
+    return linked,graph['studio_plan']
 
 
 def main():
@@ -263,16 +324,61 @@ def main():
     if args.action == 'stage':
         ids = request_ids()
         live, labels, blocked = intake_ids()
+        references=re.findall(r'^alternate:[ \t]*(.*)$',REQUEST.read_text(),re.M)
+        if references:
+            if len(references)!=1 or ids:
+                raise SystemExit('Choose one draft without additional media')
+            linked,base=alternate_inputs(references[0].strip())
+            ids=list(linked)
         if not set(ids) <= live.keys():
             raise SystemExit('Studio request contains media outside the business library')
         mapping = stage(ids, Path('media'))
         check_staged(mapping,Path('media'),live,labels,blocked)
+        if references:
+            name_by_hash={}
+            for name,entry in mapping.items():
+                if entry['sha256']!=linked[entry['id']]:
+                    raise SystemExit('Alternate source changed')
+                name_by_hash[entry['sha256']]=name
+            # The provider receives scene timing and treatment, without Drive identifiers.
+            selected=[]
+            for s in base['shots']:
+                shot={k:v for k,v in s.items() if k!='captions'}
+                shot['src']=name_by_hash[Path(shot['src']).stem]
+                selected.append(shot)
+            for name,entry in mapping.items():
+                label=labels[entry['sha256']]
+                allowed=label.get('windows',[])
+                if not allowed:
+                    raise SystemExit('Missing current activity evidence')
+                windows=[]
+                for shot in selected:
+                    if shot['src']!=name:
+                        continue
+                    a,b=shot['at'],shot['at']+shot['dur']
+                    if not any(w['start']<=a<b<=w['end'] and w['use']==shot['source_use'] for w in allowed):
+                        raise SystemExit('Draft window no longer eligible')
+                    windows.append(dict(start=a,end=b,use=shot['source_use'],evergreen=False))
+                label['windows']=windows
+            Path('studio-base.json').write_text(json.dumps(dict(shots=selected,recipe=base['recipe'])))
+        Path('studio-labels.json').write_text(json.dumps(dict(version=1,
+            labels={r['sha256']:labels[r['sha256']] for r in mapping.values()})))
         Path('studio-inputs.json').write_text(json.dumps(mapping))
     elif args.action == 'seal':
         path = Path('out/plan.json')
         plan = json.loads(path.read_text())
-        attach(plan, json.loads(Path('studio-inputs.json').read_text()), Path('out/reel.mp4'))
+        reel=Path('out/reel.mp4')
+        attach(plan, json.loads(Path('studio-inputs.json').read_text()), reel)
+        if Path('studio-base.json').is_file():
+            plan['studio']['alternate_of']=re.search(r'^alternate:[ \t]*([a-f0-9]{64})',REQUEST.read_text(),re.M)[1]
+        count=frames(reel)
+        if count<=0 or count!=round(sum(s['dur'] for s in plan['shots'])*24):
+            raise SystemExit('Unexpected Studio output frame count')
         path.write_text(json.dumps(plan, indent=1))
+        receipt=dict(version=1,run_id=os.environ.get('GITHUB_RUN_ID'),review_only=True,
+                     sha256=digest(reel),plan_sha256=digest(path),sources=plan['studio']['sources'],
+                     qa=dict(frames=count,technical_checks=True,editorial_approval=None))
+        Path('out/receipt.json').write_text(json.dumps(receipt,sort_keys=True))
     elif args.action == 'compare':
         args.media.mkdir(parents=True, exist_ok=True)
         args.outdir.mkdir(parents=True, exist_ok=True)
@@ -287,7 +393,14 @@ def main():
         try:
             os.dup2(log, 1); os.dup2(log, 2)
             try:
-                results = compare(json.loads(args.plan.read_text()), args.outdir, args.media)
+                plan=json.loads(args.plan.read_text())
+                live,labels,blocked=intake_ids()
+                for name in names(plan):
+                    source=plan['studio']['sources'][name]
+                    if (source['id'] not in live or source['sha256'] in blocked
+                            or source['sha256'] not in labels or labels[source['sha256']].get('private',True)):
+                        raise ValueError('Current source policy blocks replay')
+                results = compare(plan, args.outdir, args.media)
             except Exception as e:
                 crash = f'{type(e).__name__}: {e}'
         finally:
@@ -315,7 +428,8 @@ def main():
             media = args.media or Path(tmp)
             media.mkdir(exist_ok=True, parents=True)
             restore(plan, media)
-            render.render(plan, str(media), str(args.output))
+            from direct import render_plan
+            render_plan(plan, str(media), str(args.output))
         print('Identical MP4' if digest(args.output) == plan['studio']['reel']
               else 'MP4 differs from saved export. Compare before use.')
     else:

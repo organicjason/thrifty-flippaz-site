@@ -26,7 +26,9 @@ TECHNIQUES = {x['id']:x for x in LIBRARY['techniques']
               if x['status']=='studio_b' and x.get('eligible',True)}
 RECIPES = {name:[k for k in keys if k in TECHNIQUES]
            for name,keys in LIBRARY['episode_recipes'].items()}
-BENCHMARK = hashlib.sha256((BENCH + json.dumps(LIBRARY,sort_keys=True)).encode()).hexdigest()
+from edit_examples import catalog
+EXAMPLES = {key:example for group in catalog().values() for key,example in group.items()}
+BENCHMARK = hashlib.sha256((BENCH + json.dumps([LIBRARY,EXAMPLES],sort_keys=True)).encode()).hexdigest()
 BENCH_SHEETS = [os.path.join(ROOT, 'docs', 'video-benchmarks', f) for f in
                 ('major-score-frames-2s.jpg', 'patina-frames-1s.jpg')]
 PREFER = ['gpt-5.2', 'gpt-5.1', 'gpt-5', 'gpt-4.1', 'gpt-4o']
@@ -246,6 +248,10 @@ SYSTEM += "\nAvailable Studio B techniques by recipe:\n" + json.dumps(RECIPES)
 SYSTEM += "\n" + "\n".join(k+": "+x["rule"] for k,x in TECHNIQUES.items())
 
 
+SYSTEM += "\nMeasured examples (techniques, frames at 24 fps). Use the timing, never copy their story.\n" + json.dumps({
+    k:[[step['technique'],step['frames']] for step in v['steps']] for k,v in EXAMPLES.items()})
+
+
 def numbers(text):
     return set(re.findall(r'\d+(?:\.\d+)?', text.replace(',', '')))
 
@@ -366,7 +372,8 @@ def validate(plan, sources, facts, sharp, *, activity_only=False):
 def activity_plan(spans, morning, date, sources, sharp):
     """Direct only verified activity windows without a second model or new factual claims."""
     from video_api import need
-    recipe='morning_grind' if morning else 'sourcing_run'
+    from video_api import BIBLE
+    recipe=BIBLE['series']['Morning_Grind' if morning else 'The_Hunt']['studio_recipe']
     techniques=RECIPES[recipe]
     need(4<=len(spans)<=14 and all(s['frames']>0 and s['frames']%30==0 for s in spans)
          and 360<=sum(s['frames'] for s in spans)<=720,'invalid Studio timing')
@@ -395,7 +402,8 @@ def activity_plan(spans, morning, date, sources, sharp):
                       if morning else ['Just looking.', 'That’s my story.'])
         elif i==len(spans)-1:
             lines=['I pay rent', 'by the cup.'] if morning else ['My willpower','waited outside.']
-            if 'sticker_pop_ending' in techniques and s['frames']>=90:
+            if ('sticker_pop_ending' in techniques and
+                    s['frames']>=EXAMPLES['major_score_v4']['steps'][-1]['frames']):
                 card=dict(piece='sticker',lines=lines,tag='MORNING GRIND' if morning else 'JUST LOOKING')
             else:
                 card=dict(piece='signoff',lines=lines,foot='THRIFTY FLIPPAZ')
@@ -423,7 +431,20 @@ def activity_plan(spans, morning, date, sources, sharp):
 
 
 def render_plan(plan,media,reel):
-    """One render entry for all Studio plans, including automatic intake and revisions."""
+    """One renderer. Only the staged, source-bound owner cues can add speech."""
+    if os.environ.get('TF_VERIFIED_STAGE')=='1':
+        from video_story import shot_caption
+        for s in plan['shots']:
+            s.pop('captions',None)
+            if not s.get('src') or not render.is_video(s['src']):
+                continue
+            source=Path(media)/s['src']
+            sidecar=source.with_suffix('.transcript.json')
+            if sidecar.is_file():
+                with source.open('rb') as f:
+                    h=hashlib.file_digest(f,'sha256').hexdigest()
+                s['captions']=shot_caption(json.loads(sidecar.read_text()),h,
+                    round(s['at']*render.FPS),round(s['dur']*render.FPS))
     render.render(plan,media,reel)
 
 
@@ -446,7 +467,16 @@ def shot_ends(video, plan, work):
 def plan_until_valid(msgs, sources, facts, sharp, tries=4):
     for attempt in range(tries):
         plan = ai(msgs)
-        probs = validate(plan, sources, facts, sharp)
+        alternate=bool(os.environ.get('TF_DRAFT_PLAN'))
+        probs = validate(plan, sources, facts, sharp, activity_only=alternate)
+        if alternate:
+            shots=plan.get('shots',[])
+            if any('captions' in s or s.get('piece') not in
+                   ('hook','footage','callout','gag_card','sticker','signoff') or not s.get('src')
+                   for s in shots):
+                probs.append('Keep activity-only pieces on original video and leave speech to verified cues.')
+            if not 15<=sum(s.get('dur',0) for s in shots)<=30:
+                probs.append('Keep the alternate within the house runtime.')
         print('plan attempt', attempt, 'problems:', probs)
         msgs.append(dict(role='assistant', content=json.dumps(plan)))
         if not probs:
@@ -487,6 +517,11 @@ def main(media, out, notes, motion=None):
                  "\nImages: stamped contact sheets for each video, then stills/screenshots.")]
     sheets.sort(key=lambda p: not p.endswith('.sheet.jpg'))
     user += [img_part(p) for p in sheets[:10]]
+    original=os.environ.get('TF_DRAFT_PLAN')
+    if original:
+        base=json.loads(Path(original).read_text())
+        user.append(dict(type='text',text='Alternate of this rules cut. Keep its story and evidence. '+
+                         json.dumps(base,ensure_ascii=False)))
     msgs = [dict(role='system', content=SYSTEM), dict(role='user', content=user)]
     plan = plan_until_valid(msgs, sources, facts, sharp)
     if not plan:

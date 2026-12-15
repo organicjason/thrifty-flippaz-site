@@ -1,6 +1,22 @@
 # Phone video pipeline
 
-[The Thrifty Flippaz Way](THRIFTY_FLIPPAZ_WAY.md) sets the acceptance standard. The production job uses TF Intake and the indexed vault. Contact-sheet classification and Studio reserve from one private $2 UTC daily ledger. The two jobs share the production concurrency group. A request that does not fit waits. Keep the original decisions unchanged. Only eligible in-place originals with the old unclassified default can get a new `labels/v2` receipt. Explicit restrictions still apply.
+[The Thrifty Flippaz Way](THRIFTY_FLIPPAZ_WAY.md) sets the acceptance standard. The production job uses TF Intake and the indexed vault. Contact-sheet classification and Studio reserve from one private $2 UTC daily ledger. The two jobs share the production concurrency group. A request that does not fit waits. Keep the original decisions unchanged. The one-time correction in #303 is complete. Existing unknowns only reuse saved decisions. A timing suggestion in day review has no power to grant access. Explicit holds cover the entire digest across aliases.
+
+## Integration record for [#296](https://github.com/organicjason/thrifty-flippaz-site/issues/296)
+
+| Handoff | Producer and consumer | Proof or remaining gap |
+| --- | --- | --- |
+| Capture to intake | TF Intake and vault to video_source and video_intake | Read originals in place. Match receipt, MD5, SHA-256, capture clock and all alias restrictions. Unclassified duplicates enter review once with no extra purchase of labels. |
+| Mixed media to story | video_timeline, video_memory and chapter hints to compile_graph | Pacific days, location hints and event evidence supply the same windows to the day review and the selector. An intervening screen is context. Only verified eligible windows can supply pixels. |
+| Story to rules cut | Story Bible, editorial brief, technique recipes and example measurements to video_story and Studio | Hunt and Morning Grind use the shared Studio B engine. Automatic selection requires eligible phone footage. Proposed timings stay off screen. A shot can only depict the action it documents. |
+| Direction to replay | Studio workspace, optional Director, comparison and history | Use an explicitly selected rules draft for an alternate. Keep requested variants private. Identical-source comparisons read private plans, with read-only support for older named plans. No automatic model request for a rules edit. |
+| Speech to captions | Owner interval receipt to transcription and shot_caption | Both workflows require hash-bound owner cues inside a shot. Verify actual words and frames on a new draft. |
+| Render to history | Private preview MP4, source plan, review, graph and story history | An orphan plan does not prove delivery. Check the encoded file and source provenance. Story history can resolve an in-place index without a second vault video. |
+| Owner review to feed | approved_queue and the IG worker | Explicitly bind exact caption, URL order, bytes, ID and channel. The private export is a dry run. Transfer to KV and publication remain unverified. |
+| Product evidence to sale and haul | History and Studio haul checks | The manual haul still has its own compositor. Sale, product doc and multi-find parity require verified evidence and a same-input comparison before any retirement. |
+| Screens, research and voice | Chapter and story events, local picture matching, research store and editorial continuity | Raw messages stay private. Redacted screen insertion, research import and publication-aware callbacks are incomplete. A shelf photo or a screen cannot supply transaction proof. |
+| Other creation paths | Legacy hunt workflow, nightly media and Remotion, SOLD assets, feed cards, IG audio review and music list | These still have separate output paths. The old hunt path uses link-shared inputs and a release. Keep private originals out. A legacy manifest flag cannot authorize a destination post. No profile or audio parity claimed. |
+| Other destinations | Marketplace export, site feeds and crosslisting | Their own stock filters remain in place. The private approval queue is not yet the common delivery source. No automatic activation. |
 
 ## Production Hunt assembly
 
@@ -15,21 +31,12 @@ Within a capture group, fit each usable source once in time order. Keep a clean 
 A waiting batch lacks a clean opening or enough footage. It stays indexed and is reconsidered with new compatible clips. Unrelated sessions remain separate. Errors in files, sale evidence, rendering or upload still fail the job. Inspect the private encoded samples under `_pipeline/previews` alongside the review JSON and delivery hashes. Brightness and contrast checks do not certify privacy. Review the final cut before posting.
 
 
-> **One media home (Jay 2026-12-15: "I have 100's of videos on my thrifty flipped library so let's use that as the base").** The Thrifty Flippaz library (the shared folder's vault, `Library/` and the two Nov 29 archives) is the base that edits draw from. **TF Intake** stays the phone drop that feeds the library: new clips, photos and chapter notes land there and are indexed into the library, never moved or deleted. Status: production still reads only TF Intake (#288). Widening edits to the whole library is in [joint review #289](https://github.com/organicjason/thrifty-flippaz-site/issues/289). Until it merges, older library clips can't enter new edits.
-
-Today the production [workflow](https://github.com/organicjason/thrifty-flippaz-site/actions/workflows/video-pipeline.yml)
-uses only the Thrifty Flippaz **TF Intake** folder. Both the phone job and new
-Studio requests check the private source configuration. An inaccessible source
-stops work. The shared vault holds historical records, private previews and receipts.
-No original moves. A scheduled start can be delayed.
-
 ## Existing footage
 
-Currently only files present directly in TF Intake qualify for new edits (to be widened to the whole library per #289). Archive
-copies and old requests cannot add clips. The timeline groups by capture
-time and merges identical files. For each private draft, compare the
-source IDs in its receipt with the intake inventory and check the encoded
-MP4 digest. Historical plans can still be replayed separately.
+The phone drop and the indexed vault are one pool of originals. Use the phone copy when both aliases match.
+A private activity review can suggest technically usable seconds without changing source permission.
+An unclassified clip still needs content evidence. A held source cannot be admitted by a note or a matching location.
+The day files in the private review folder link back to the original sources. Use the date, revision and row to correct boundaries.
 
 ## Connect Drive once
 
@@ -57,22 +64,22 @@ process media by script.
 | [Story_Cut](../templates/story_cut.json) | Storage, slow inventory, payouts, empty trips and collection follow-ups. Editorial default for Santa Cruz community, photography and Vintage Soul. | 2.2–4.5 seconds per shot. Warm grade, grain, cream and green, four-frame dissolves between unobstructed shots. More room for the supplied bed in pauses. |
 | [Proof_Cut](../templates/proof_cut.json) | Treasure and verified sales. Default for ID, maker details and product reveals. Collection episodes use it with a linked sale. | 1.2–2.8 seconds. Clean cuts, true-color contrast, gold and rust. A supported detail can receive a pointer. Verified receipts spring in. |
 
-The [Story Bible](../config/story_bible.json) names ten content types, six plots and seven executable series. Series routing takes precedence over category defaults. A community-only clip without a matching series stays in B-roll. No invented eighth series. The compiler currently delivers vertical Reels. A reference hash identifies the underlying example, with its original name independent of the style ID.
+The [Story Bible](../config/story_bible.json) names ten content types, six plots and nine named series. Series routing takes precedence over category defaults. A community-only clip without a matching series stays in B-roll. The compiler currently delivers vertical Reels. A reference hash identifies the underlying example, with its original name independent of the style ID.
 
 For an approved change, edit only the relevant JSON settings, increment version, run the offline checks and merge the reviewed change. Keep both names permanent. cut_rhythm_sec sets the bounds for dividing each beat into even shots. badge_duration_frames caps a receipt at the shorter of the configured duration and the actual shot. Spoken captions always cover their entire selected segment. A card that would be unreadable holds the edit. The graph records the selected version and a digest. A mismatched renderer refuses the graph. Finished receipts remain tied to the old version, and the next compilation reads the merged settings. Preserve winning examples separately. Registry effects outside the supported renderer are design references.
 
 ## Source evidence
 
 - The legacy JASON_ prefix has no speaker authority in TF Intake. Use verified owner intervals above. A transcription cannot establish identity. Keep private conversations out of intake.
-- For a sale episode, use SALE_exact-shop-slug__ followed by the clip name on each related input. JASON_ can precede SALE_. Match one exact verified record in src/data/recent-sales.json. Missing shipping displays as unknown. A guessed item name, asking price or spoken estimate cannot supply a sold price.
-- Allow two minutes after upload. Clips up to 180 seconds are grouped by series, item, sale reference and capture gaps under ten minutes, up to twelve clips. Missing capture time leaves a clip separate. Use simple filenames with letters, numbers, spaces, periods, underscores, hyphens or parentheses.
-- Every selected shot must fit an evidenced beat. The opening is clean for at least 45 frames at 30 fps. Receipt cards and captions must fit the clear opposite corner. A centered subject needs an explicitly clear corner. An unsupported story waits for evidence.
+- Filenames and descriptions alone cannot prove a sale. Use matched sale evidence.
+- Allow two minutes for uploads to settle. Clips up to 180 seconds enter the capture day by phone time. An event can continue across several hours. Missing times stay undated. Capture order and eligibility are separate decisions.
+- The automatic story must have a hook, evidence, payoff and ending. Only approved owner speech can supply captions.
 
 ## Processing and recovery
 
-FFmpeg reads each new source once on the runner for extraction. The [vault](https://drive.google.com/drive/folders/1tSooZ0ax6pw33TV9HsruMVfEbM7N9XZk) caches a 1 fps contact sheet up to 300 KB and mono AAC parts up to 250 KB each. Only marked owner dialogue is eligible for playback. Local speech detection on ordinary hunt and handling clips retains timing and discards unverified words. Fixed rules select the route and frame ranges. An index and move intent preserve the destination across interrupted moves. Only referenced originals are fetched for assembly. No model receives a full video.
+The job reuses a one-frame-per-second contact sheet and the private index. It checks the original hash before cutting. It never moves a phone original. On a missing or changed delivery receipt, reconcile the draft before considering a retry.
 
-The renderer measures the encoded 1080 × 1920 MP4, checks 30 fps, frame count, audio duration, loudness near −14 LUFS, −18 dB speech ducking in the mix and burned-in graphics. Local checks measure brightness and contrast on sampled frames. Sampling cannot certify every frame. Only a passing review can put an MP4 in [Ready to post](https://drive.google.com/drive/folders/1ld0TH7KBWOY0NaqEv9sgBkS-dTAfOPm-). Nothing here posts to social accounts.
+Private story drafts require 1080 × 1920 at 24 fps, 30 frames per beat and the correct total frame count. The job stores a source-bound Studio plan, private MP4 and receipt. Reviewers verify the Drive bytes and decoded frames at the destination. Publication is a separate owner decision.
 
 The vault's _pipeline folder holds requests, graphs and review receipts. Check the receipt against the uploaded MD5 and the source hashes. Completed inputs are skipped.
 
@@ -109,14 +116,16 @@ are part of this command.
 caption and ordered media digests. At dispatch time, rebuild history and run
 `python3 scripts/story_history/approved_queue.py --history <fresh history> --queue <private queue> --posted <posting log> --as-of <date>`.
 Every receipt is rechecked: it must be in review, inside 7 days, unchanged and unposted, Shop posts may use only
-available units' product photos, and What_Sold needs a verified sale. No queue file means the existing feed
-posting runs unchanged. A malformed queue holds everything in it. The publisher is not wired to the queue yet.
+available units' product photos, and What_Sold needs a verified sale. The live worker holds when its approval queue is empty. The offline control mode grants no authority.
+To bind an exact Shop or What Sold feed revision, supply destination to approve at the time of Jay’s approval.
+Use --poster-feed with a private JSON object keyed by current feed ID to export only matching URL and byte receipts.
+Older Drive-only approvals cannot be upgraded automatically. The worker independently checks live availability and byte hashes.
 
 **Studio bridge (#270, dry run).** `python3 scripts/story_history/studio_request.py --history <history.json>`
 turns each Reel output in review into a Studio request: `motion: b`, notes built only from the events' date,
 summary, unit names and recorded paid_cents, and the output's explicitly cleared Drive IDs in order (an index decision or a digest-matched public label; a missing privacy field never clears). It holds outputs
-with fewer than two distinct videos, outputs an existing 04_READY_TO_POST plan already covers, and held outputs.
-`--write` replaces `config/studio-request.txt`, which starts Studio once merged. Nothing posts.
+with fewer than two distinct videos, outputs covered by a delivered preview plan or historical plan, and held outputs.
+Use `--write /private/studio-request.txt` to prepare a private request outside the checkout. On explicit owner instruction, the existing Studio dispatch can read the private `_pipeline/studio-request.txt` from Drive. No source IDs belong in GitHub. This does not grant publication.
 
 Each batch has an `events` array. Example using fictional identifiers:
 
@@ -172,11 +181,15 @@ The editorial idea is the moment Jay realizes the preview itself has done the
 work of a listing. Use only documented steps. Keep the punchline open for Jay’s
 review. No recurring caption has been approved.
 
+## Requested alternate
+
+Only on Jay’s request, the existing Studio request may reference a private rules graph with an alternate field instead of a list of media IDs. Do not commit private evidence to GitHub. The workspace resolves the graph, checks the original MP4 receipt, stages only the same originals, and limits eligibility to the already selected evidence. The regular shared budget applies. A new draft has no publication approval.
+
 ## Chapter notes and the library pool (#289)
 
 - **Notes:** Jay's one-tap Shortcut saves `yyyyMMdd_HHmmss_<TYPE>.txt` into TF Intake, containing `<TYPE> | <dictated words>`. The types are MORNING, HUSTLE, HUNT, STORAGE, SUPPLIES, PREP, LISTING, SOLD and DONE. The time in the file name is the clock. Drive upload time never is.
 - **Chapters:** a chapter runs until the next note, DONE, or 6 hours. Clips join it by original capture time once they are 15 minutes old. Everything is recomputed on each run, so late notes and late uploads regroup.
 - **Hints only:** a HUNT splits into items at gaps of more than 240 s. HUNT and STORAGE suggest their series. PREP, LISTING and SOLD link to a HUNT from the last 14 days on exact words, or record a lead. Nothing reroutes, names a price or claims a sale.
-- **Reviews:** unknown, undelivered clips in one chapter get their own private silent review, which keeps MORNING and HUSTLE footage findable.
+- **Reviews:** unclassified footage stays visible in the private day review. A chapter hint cannot authorize a raw preview.
 - **Privacy:** hints and words live in the private `_pipeline/chapters/` receipt. Logs show counts per type only. Code: `scripts/video_chapters.py`.
 - **Library pool:** indexed originals in `02_INDEXED_VAULT/<series>/<sha256>/source.MOV` join TF Intake clips under the same eligibility rules, deduped by SHA-256 with the TF Intake copy preferred. Editing copies, exports, previews and the loose My Drive clips stay out.

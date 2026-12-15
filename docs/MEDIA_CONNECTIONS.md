@@ -195,7 +195,7 @@ the remaining budget. Earlier private receipts survive a deferred scan.
 
 ## Find and haul context (#296)
 
-The private day-memory record keeps a `find_context` index, ordered by capture time within each outing. Check the neighboring videos, stills, screenshots and screen recordings before requesting a label. Stored location tokens represent overlapping approximate areas. They cannot name a store or decide that a video and a photo show the same item. Missing GPS stays unknown. Backfill is limited to ten media files per scan, with notes and nearby stills first. No raw coordinates go to GitHub or the label provider.
+The private day-memory record keeps a `find_context` index, ordered by capture time within each outing. Check the neighboring videos, stills, screenshots and screen recordings before requesting a label. Stored location tokens represent overlapping approximate areas. They cannot name a store or decide that a video and a photo show the same item. Missing GPS stays unknown. Backfill is limited to twenty media files and 600 MB per scan, with notes and nearby stills first. No raw coordinates go to GitHub or the label provider.
 
 Use existing private `story-events-` batches to record an owner's haul update. Bind a purchase only to the distinct unit named in the confirmation. When a description fits several pieces, leave the media association unresolved until the owner distinguishes them. Use a product media reference with the matching unit. Set `acquisition` on that unit to `bought` or `passed`, set `acquisition_source` to `owner` or `purchase_record`, and retain the supporting evidence in that event. Include `paid_cents` only for a documented amount. Do not spread a haul total across individual items.
 

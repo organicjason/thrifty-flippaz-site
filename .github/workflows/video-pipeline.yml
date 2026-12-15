@@ -105,7 +105,9 @@ jobs:
           VIDEO_EDITOR: script
           # AI labels what is in each clip; the rules still make every cut (Jay 2026-12-13 #233,
           # 2026-12-15 "rules + AI suggests"). Shared daily cap with Studio: $2 (openai_budget.py).
-          OPENAI_API_KEY: ${{ secrets.CHATGBTAPI }}
+          # Explicitly scoped repair pushes consume only existing receipts.
+          OPENAI_API_KEY: ${{ !contains(github.event.head_commit.message, '[receipt-only]') && secrets.CHATGBTAPI || '' }}
+          TF_RECEIPTS_ONLY: ${{ contains(github.event.head_commit.message, '[receipt-only]') && '1' || '0' }}
           TF_SERIAL_VIDEO_BUDGET: '1'
           OPENAI_DAILY_BUDGET_USD: '2.00'
         run: |
