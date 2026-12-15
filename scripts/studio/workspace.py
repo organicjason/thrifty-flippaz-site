@@ -47,6 +47,17 @@ def request_ids():
     return list(dict.fromkeys(re.findall(r'^[A-Za-z0-9_-]{20,}$', REQUEST.read_text(), re.M)))
 
 
+def intake_ids():
+    """New requests can stage only direct business originals. Historical replay is separate."""
+    sys.path.insert(0, str(ROOT/'scripts'))
+    from video_source import intake_remote
+    def read(*args):
+        return json.loads(subprocess.run(['rclone',*args,'--drive-skip-shortcuts'],
+                          check=True,capture_output=True,timeout=120).stdout)
+    remote = intake_remote(read('cat','tf:02_INDEXED_VAULT/_pipeline/capture-source.json'))
+    return {r['ID'] for r in read('lsjson',remote,'--files-only') if r.get('ID')}
+
+
 def stage(ids, media):
     """Separate each download. Vault originals frequently share the name source.MOV."""
     if not ids:
@@ -183,7 +194,10 @@ def main():
     cmp.add_argument('--media', type=Path, default=Path('media'))
     args = parser.parse_args()
     if args.action == 'stage':
-        mapping = stage(request_ids(), Path('media'))
+        ids = request_ids()
+        if not set(ids) <= intake_ids():
+            raise SystemExit('Studio request contains media outside TF Intake')
+        mapping = stage(ids, Path('media'))
         Path('studio-inputs.json').write_text(json.dumps(mapping))
     elif args.action == 'seal':
         path = Path('out/plan.json')
