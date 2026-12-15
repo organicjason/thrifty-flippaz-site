@@ -97,6 +97,7 @@ jobs:
           # AI labels what is in each clip; the rules still make every cut (Jay 2026-12-13 #233,
           # 2026-12-15 "rules + AI suggests"). Shared daily cap with Studio: $2 (openai_budget.py).
           OPENAI_API_KEY: ${{ secrets.CHATGBTAPI }}
+          TF_SERIAL_VIDEO_BUDGET: '1'
           OPENAI_DAILY_BUDGET_USD: '2.00'
         run: |
           if [ -z "$VIDEO_DRIVE_JSON" ]; then

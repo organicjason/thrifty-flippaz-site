@@ -1,14 +1,14 @@
-> **Editing is script-only (Jay 2026-12-13: "allowing AI to edit is asking for drift").** `scripts/video_rules.py`
-> answers every step the AI providers used to: shots come from the contact sheets (sharp, steady, well-lit seconds,
-> filming order), a `SALE_` clip with one verified sale becomes **What Sold**, everything else becomes **The Hunt**
-> (adaptive, up to 15 s, Story_Cut, no item names or prices), captions are Jay's own words via faster-whisper on the runner (JASON_
-> clips only), and the final check is measured, not looked at by a model. Same footage in, same cut out, $0.
-> Without an approved track, export silently except for explicitly marked owner speech.
-> Both the Actions job and command line use ScriptProviders. No AI editor credentials are loaded.
-
 # Phone video pipeline
 
-## Adaptive Hunt assembly
+[The Thrifty Flippaz Way](THRIFTY_FLIPPAZ_WAY.md) sets the acceptance standard. The production job uses TF Intake and the indexed vault. Contact-sheet classification and Studio reserve from one private $2 UTC daily ledger. The two jobs share the production concurrency group. A request that does not fit waits. Keep the original decisions unchanged. Only eligible in-place originals with the old unclassified default can get a new `labels/v2` receipt. Explicit restrictions still apply.
+
+## Production Hunt assembly
+
+The script chooses chronological, non-overlapping evidence windows from the same outing. Studio B supplies the hook, visible details, reveal and sign-off on the 24 fps grid. A private 15-second draft requires 360 decoded frames at 1080×1920. Verify its bytes, scene evidence, captions and ending before claiming success. A bare camera review fails this standard. New Studio plans and MP4s stay in `02_INDEXED_VAULT/_pipeline/previews`.
+
+A phone filename never establishes who spoke. Only Jay can confirm a sole-speaker interval in the access-controlled `_pipeline/owner-speech-v1/<source SHA-256>.json` record. The record requires `version` 1, the same `sha256`, `speaker` and `approved_by` both Jay, `private` false and sorted `ranges` with integer `start_ms`, exclusive `end_ms` and `only_speaker` true. Each span is at most 30 seconds. The runner transcribes only those spans locally and draws only safe complete cues within the actual selected frames. No receipt means no transcript and no voice caption. Story text is separate from speech.
+
+## Earlier 30 fps profiles and offline references
 
 Within a capture group, fit each usable source once in time order. Keep a clean opening of at least 45 frames. Allow short inserts from 18 frames and reserve two end frames for camera timing. Prefer a 4.5 second shot ceiling, relaxing it when there is too little footage. Target 15 seconds, shortening down to 8 seconds. A single long clip can still use the existing highlight sequence. The allocator scores subsecond starts against the cached contact sheet, favors complete supported speech and sharp endings, and never loops a source range.
 
@@ -63,7 +63,7 @@ For an approved change, edit only the relevant JSON settings, increment version,
 
 ## Source evidence
 
-- Use a JASON_ filename prefix only on recordings where Jason is the sole speaker. Other clips provide visuals only. A transcription cannot establish identity. Keep private conversations out of intake.
+- The legacy JASON_ prefix has no speaker authority in TF Intake. Use verified owner intervals above. A transcription cannot establish identity. Keep private conversations out of intake.
 - For a sale episode, use SALE_exact-shop-slug__ followed by the clip name on each related input. JASON_ can precede SALE_. Match one exact verified record in src/data/recent-sales.json. Missing shipping displays as unknown. A guessed item name, asking price or spoken estimate cannot supply a sold price.
 - Allow two minutes after upload. Clips up to 180 seconds are grouped by series, item, sale reference and capture gaps under ten minutes, up to twelve clips. Missing capture time leaves a clip separate. Use simple filenames with letters, numbers, spaces, periods, underscores, hyphens or parentheses.
 - Every selected shot must fit an evidenced beat. The opening is clean for at least 45 frames at 30 fps. Receipt cards and captions must fit the clear opposite corner. A centered subject needs an explicitly clear corner. An unsupported story waits for evidence.

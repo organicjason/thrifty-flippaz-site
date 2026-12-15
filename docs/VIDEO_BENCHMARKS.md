@@ -1,5 +1,8 @@
 # Video benchmarks: the studio rulebook
 
+> Part of [the Thrifty Flippaz Way](THRIFTY_FLIPPAZ_WAY.md), the one standard for everything we create. Where this file disagrees with it, the Way wins.
+
+
 Jay, 2026-12-13. The video system is an AI-directed, programmatic video studio:
 AI reads the day's material, picks a creative treatment, chooses pieces from a
 reusable capability library, directs the scripted renderer, reviews the render

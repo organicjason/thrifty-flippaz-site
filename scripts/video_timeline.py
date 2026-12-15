@@ -140,7 +140,7 @@ def scan_sources(entries, cache, fetch):
     return files
 
 
-SCREEN_NAMES = ('screenrecording', 'screen recording', 'rpreplay')
+SCREEN_NAMES = ('screenrecording', 'screen recording', 'screen_recording', 'screen-recording', 'rpreplay')
 
 
 def screen_name(key):
@@ -221,6 +221,7 @@ def refresh(d, work):
             if screen_name(key):
                 d.screen_digests.add(h)
 
+    d.live_timeline = labels
     if hasattr(d,'bind_sources'):
         d.bind_sources(labels)
         for h in d.camera_uploads:

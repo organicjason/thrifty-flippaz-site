@@ -294,6 +294,9 @@ def scene_sources(d, scenes):
 
 
 def deliver(d,graph,ai,key,*,review_sources=None):
+    if graph.get('story'):
+        from video_story import render_story
+        return render_story(d,graph,key)
     if hasattr(d,'bind_sources'):
         graph = dict(graph,**scene_sources(d,graph['scenes']))
         if graph.get('review_only') and all(not v[2]['subject'] for v in graph['capture_order']):

@@ -51,6 +51,7 @@ def intake_ids():
     """Check current membership before staging. Never stage outputs or working copies."""
     sys.path.insert(0, str(ROOT/'scripts'))
     from video_source import intake_remote
+    from video_timeline import screen_name
     from video_labels import normalize_rows
     def read(*args):
         return json.loads(subprocess.run(['rclone',*args,'--drive-skip-shortcuts'],
@@ -60,6 +61,8 @@ def intake_ids():
     allowed = {}
     labels = {}
     blocked = set()
+    restricted_md5 = set()
+    phone_labels = {}
     def add(row,scope,sha=None):
         md5 = row.get('Hashes',{}).get('md5')
         if row.get('ID') and md5:
@@ -73,10 +76,13 @@ def intake_ids():
             if doc['version']!=1:
                 raise ValueError('Invalid phone label version')
             for h,v in normalize_rows(doc['labels']).items():
-                if v.get('private',True) or v.get('candidate_unit'):
+                if phone_labels.setdefault(h,v)!=v or v.get('private',True) or v.get('candidate_unit') or v.get('decision','Candidate')!='Candidate':
                     blocked.add(h)
         elif Path(r['Path']).suffix.lower() in ('.mov','.mp4','.m4v','.jpg','.jpeg','.png'):
-            add(r,'TF Intake')
+            if screen_name(r['Path']) or r['Path'].lower().startswith(('studio-','copy_')):
+                restricted_md5.add(r.get('Hashes',{}).get('md5'))
+            else:
+                add(r,'TF Intake')
     for r in read('lsjson',work,'--files-only','--include','media-labels-*.json'):
         if not re.fullmatch(r'media-labels-[A-Za-z0-9_.-]+\.json',r['Path']):
             continue
@@ -100,7 +106,7 @@ def intake_ids():
                   and not path.name.lower().startswith(('studio-','copy_'))
                   and '_pipeline' not in path.parts):
                 add(r,'Thrifty Flippaz library')
-    return allowed,labels,blocked
+    return {i:v for i,v in allowed.items() if v[1] not in restricted_md5},labels,blocked
 
 
 def check_staged(mapping, media, live, labels, blocked):
@@ -315,7 +321,7 @@ def main():
     else:
         print(json.dumps(dict(**snapshot(), source_count=len(request_ids()),
                               entry='docs/NOW.md#studio', request_path='config/studio-request.txt',
-                              workflow='.github/workflows/studio.yml', output='04_READY_TO_POST'), indent=2))
+                              workflow='.github/workflows/studio.yml', output='02_INDEXED_VAULT/_pipeline/previews'), indent=2))
 
 
 if __name__ == '__main__':

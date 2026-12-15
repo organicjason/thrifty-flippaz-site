@@ -1128,10 +1128,15 @@ class Budget(unittest.TestCase):
     def drive(self):
         class D:
             known = {}
+            def rc(self,*args):
+                return '[]'
+            def remote(self,key):
+                return key
             def put_json(self, key, data):
                 self.known[ingest.WORK+'/'+key] = {}
         return D()
 
+    @patch.dict(os.environ,GITHUB_ACTIONS='true',TF_SERIAL_VIDEO_BUDGET='1')
     def test_cap_reservations_and_deferral(self):
         import datetime, openai_budget as ob
         d = self.drive()
@@ -1149,6 +1154,18 @@ class Budget(unittest.TestCase):
         with self.assertRaises(ValueError):
             ob.upper_charge('gpt-unknown', 1, 1)
 
+    @patch.dict(os.environ,GITHUB_ACTIONS='true',TF_SERIAL_VIDEO_BUDGET='1')
+    def test_stale_ledger(self):
+        import datetime, openai_budget as ob
+        a,b=self.drive(),self.drive()
+        day=datetime.datetime.now(datetime.timezone.utc).date().isoformat()
+        one=ob.upper_charge('gpt-4o-mini',3000,600)
+        a.known[f'{ingest.WORK}/spend/openai/{day}/{2000000-one}-{"a"*16}.json']={}
+        b.rc=lambda *args: json.dumps([dict(Path=k[len(ingest.WORK)+1:]) for k in a.known])
+        ob.reserve(a,ingest.WORK,'gpt-4o-mini',3000,600,'label')
+        with self.assertRaisesRegex(Hold,'deferred: openai budget'):
+            ob.reserve(b,ingest.WORK,'gpt-4o-mini',3000,600,'label')
+
     def test_label_over_cap_makes_no_call(self):
         import video_rules
         def over(*args):
@@ -1157,6 +1174,32 @@ class Budget(unittest.TestCase):
                 patch('urllib.request.urlopen') as call, self.assertRaises(Hold):
             video_rules.ai_label(dict(duration=3), Path(__file__), budget=over)
         call.assert_not_called()
+
+
+class ReviewOnly(unittest.TestCase):
+    def test_alias_privacy(self):
+        from types import SimpleNamespace
+        d=SimpleNamespace(screen_digests={'a'},phone_labels={'b':{'private':True},
+                          'c':{'subject':'conflict','private':False}})
+        for key,h in [('RPReplay_Final1.MP4','d'),('ScreenRecording_12.mov','d'),
+                      ('IMG_1.MOV','a'),('IMG_2.MOV','b'),('IMG_3.MOV','c')]:
+            self.assertTrue(ingest.restricted(d,h,key))
+        self.assertFalse(ingest.restricted(d,'d','IMG_4.MOV'))
+
+    def test_speech_must_be_bound_to_a_whole_approved_interval(self):
+        from video_story import verified_ranges, shot_caption
+        h='f'*64
+        row=dict(start_ms=500,end_ms=1100,only_speaker=True)
+        r=dict(version=1,sha256=h,approved_by='Jay',private=False,speaker='Jay',ranges=[row])
+        self.assertEqual(verified_ranges(r,h),[(500,1100)])
+        for bad in [None,dict(r,private=True),dict(r,speaker='unknown'),dict(r,sha256='a'*64),
+                    dict(r,ranges=[dict(row,only_speaker=False)])]:
+            self.assertFalse(verified_ranges(bad,h))
+        words=[dict(row,sha256=h,text='One more rack.')]
+        self.assertEqual(shot_caption(words,h,0,30)[0]['start'],12)
+        self.assertFalse(shot_caption(words,h,13,30))
+        self.assertFalse(shot_caption(words,h,0,24))
+        self.assertFalse(shot_caption(words,'b'*64,0,30))
 
 
 if __name__=='__main__':

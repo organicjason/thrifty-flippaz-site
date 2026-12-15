@@ -46,7 +46,9 @@ Bad (never write like this): "Great deal!", "Scored big.", "Worth every penny.",
 
 
 def call(model, messages, json_out=True):
-    body = dict(model=model, messages=messages)
+    from openai_budget import reserve_studio
+    reserve_studio(model)
+    body = dict(model=model, messages=messages, max_tokens=4096)
     if not model.startswith(('gpt-5', 'o')):
         body['temperature'] = 0.5
     if json_out:
@@ -82,7 +84,10 @@ def ai(messages, json_out=True):
             MODEL = m
             return out
         except Exception as e:
-            print('model', m, 'failed:', e)
+            from video_api import Hold
+            if isinstance(e, Hold):
+                raise
+            print('model', m, 'failed:', type(e).__name__)
     raise SystemExit('no model answered')
 
 
