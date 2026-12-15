@@ -14,6 +14,7 @@ import time
 
 from compile_scene_graph import BROLL, LIMIT, classify, compile_graph, select_profile, profile_for
 from render_video import deliver
+from video_timeline import blocks, memberships, refresh, video_time
 from video_labels import VERSION, reviewed_labels, classify_shot, unknown, apply_label
 from video_api import BIBLE, Hold, file_hash, fingerprint, need
 
@@ -151,12 +152,11 @@ class Drive:
 
 def extract(path, out):
     info = json.loads(cmd('ffprobe','-v','error','-show_entries',
-                          'format=duration:format_tags=creation_time:stream=codec_type','-of','json',str(path)))
+                          'format=duration:format_tags=creation_time,com.apple.quicktime.creationdate:stream=codec_type','-of','json',str(path)))
     n = float(info['format']['duration'])
     need(0<n<=180 and math.isfinite(n),'clip outside 180 second limit')
     need(any(x['codec_type']=='video' for x in info['streams']),'missing picture')
-    stamp = info['format'].get('tags',{}).get('creation_time')
-    capture = dt.datetime.fromisoformat(stamp.replace('Z','+00:00')) if stamp else None
+    capture, _ = video_time(info['format'].get('tags', {}))
     def ff(*args):
         cmd('ffmpeg','-nostdin','-v','error','-xerror','-y','-i',str(path),*args)
     sheet = out/'_contact_sheet.jpg'
@@ -178,7 +178,7 @@ def extract(path, out):
             need(0<audio.stat().st_size<=250000,'audio limit')
             parts.append(audio.name)
     return dict(sha256=file_hash(path),seconds=n,frames=math.floor(n*30),parts=parts,
-                sheet_sha256=file_hash(sheet),captured=capture.timestamp() if capture and capture.tzinfo else None)
+                sheet_sha256=file_hash(sheet),captured=capture)
 
 
 def ingest(d, key, ai, active, preserve=False):
@@ -294,23 +294,28 @@ def speech_cues(d, x, ai):
     return cues
 
 
-def groups(rows):
+def groups(rows, activity=None):
+    # Private evidence participates in temporal ordering, never in this eligible list.
+    activity = activity or {}
+    fallback = memberships(blocks({x['sha256']:x for x in rows}))
     current = {}
-    for row in sorted(rows,key=lambda x:(x['captured'] or 0,x['sha256'])):
+    ordered = []
+    for row in rows:
+        h = row['sha256']
+        group, stamp = activity.get(h, (fallback.get(h), row.get('captured')))
+        ordered.append((stamp or 0, h, group, row))
+    for stamp, h, group, row in sorted(ordered, key=lambda x:x[:2]):
         series = row['routing']['series']
-        label = row.get('label', {})
-        session = label.get('session')
-        subject = session if series=='The_Hunt' else row['routing']['item_slug']
-        if not session and not row['captured']:
-            subject = row['sha256']
-        k = series,subject,row.get('sale_slug'),session
-        last = current.get(k)
-        # A same-day coffee stop or a different store is not another angle of a find.
-        gap = (row['captured'] or 0)-(last[-1]['captured'] or 0) if last and row['captured'] and last[-1]['captured'] else 0
-        if last and (gap >= (10800 if session else 600) or len(last)>=LIMIT):
-            yield last
-            current.pop(k)
-        current.setdefault(k,[]).append(row)
+        session = row.get('label', {}).get('session')
+        subject = session if series == 'The_Hunt' else row['routing']['item_slug']
+        # Unknown times cannot attach to a nearby story. Keep explicit editorial sessions.
+        boundary = group if group is not None else ('undated', session or h)
+        k = boundary, series, subject, row.get('sale_slug'), session
+        batch = current.setdefault(k, [])
+        if len(batch) >= LIMIT:
+            yield batch
+            current[k] = batch = []
+        batch.append(row)
     yield from current.values()
 
 
@@ -337,6 +342,18 @@ def sweep(d, mode, ai, now, budget=None):
         return {'folders_readable':4}
     active = mode=='process'
     scripted = getattr(ai,'scripted',False)
+    timeline = {}
+    activity = {}
+    if scripted and (active or mode == 'timeline'):
+        timeline = refresh(d, WORK)
+        if timeline:
+            summary = blocks(timeline)
+            print('[intake] capture timeline', len(timeline), 'unique,',
+                  sum(map(len, summary['days'].values())), 'groups,',
+                  len(summary['undated']), 'undated', file=sys.stderr, flush=True)
+        if mode == 'timeline':
+            need(timeline, 'missing intake timeline')
+            return dict(timeline=len(timeline))
     if active and scripted:
         ai.labels = reviewed_labels(d, WORK)
     if active:
@@ -433,13 +450,13 @@ def sweep(d, mode, ai, now, budget=None):
     if scripted:
         from video_memory import record_memory
         anchors={}
-        attempt(lambda: record_memory(d, WORK, ai.labels, observations,anchors))
+        attempt(lambda: record_memory(d, WORK, ai.labels, observations,anchors,timeline,activity))
         for row in rows:
             row['target']=anchors.get(row['sha256'])
         if not events['memory'] or any(k.startswith('held:') for k in events):
             return dict(events)
     beat('produce')
-    for batch in groups(rows):
+    for batch in groups(rows, activity):
         if out_of_time():
             events['deferred: time budget'] += 1
             beat('stopped at time budget')
@@ -476,7 +493,7 @@ if __name__=='__main__':
     import time
     os.umask(0o077)
     mode = sys.argv[1]
-    need(mode in ('check','prepare','process'),'bad mode')
+    need(mode in ('check','prepare','process','timeline'),'bad mode')
     from video_rules import ScriptProviders
     with tempfile.TemporaryDirectory() as folder:
         drive = Drive(Path(folder))

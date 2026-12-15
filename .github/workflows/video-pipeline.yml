@@ -10,9 +10,9 @@ on:
   workflow_dispatch:
     inputs:
       mode:
-        description: Check setup, prepare sidecars, or run the authorized pipeline
+        description: Check setup, refresh the private timeline, prepare sidecars, or process footage
         type: choice
-        options: [check, prepare, process]
+        options: [check, timeline, prepare, process]
         default: process
   pull_request:
     branches: [production/cloudflare]
