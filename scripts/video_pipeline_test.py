@@ -163,6 +163,32 @@ class Video(unittest.TestCase):
         self.assertEqual(len(list(self.drive.rglob('*.MOV'))),4)
         self.assertTrue(src.exists())
 
+    def test_phone_original_indexed_in_place(self):
+        # #289: an IMG_ name in TF Intake is labelled and indexed where it is. The vault gets the
+        # index and contact sheet, never a second copy of the video, and the original stays put.
+        src = self.drive/'TF Intake'/'IMG_0001.MOV'
+        src.parent.mkdir()
+        render_video.ff('-f','lavfi','-i','testsrc2=s=180x320:r=30:d=2','-c:v','libx264',str(src))
+        class InPlace(ingest.Drive):
+            def inventory(self):
+                super().inventory()
+                self.in_place = True
+                key = 'TF Intake/IMG_0001.MOV'
+                self.known[key] = json.loads(self.rc('lsjson',self.remote(key),'--stat','--hash-type','md5'))
+                self.phone_queue = {key: self.known[key]}
+        def scan():
+            with tempfile.TemporaryDirectory() as tmp:
+                return ingest.sweep(InPlace(Path(tmp),self.drive),'process',self.ai,time.time()+200)
+        first = scan()
+        self.assertEqual(first.get('indexed'),1,first)
+        self.assertFalse([k for k in first if k.startswith('held')])
+        self.assertTrue(src.exists())
+        self.assertEqual(list(self.drive.rglob('source.MOV')),[])
+        self.assertEqual(len(list((self.drive/ingest.VAULT).rglob('_index.json'))),1)
+        self.assertTrue((self.drive/ingest.WORK/'indexed'/(file_hash(src,'md5')+'.json')).exists())
+        self.assertEqual(scan().get('duplicate_kept'),1)
+        self.assertEqual(self.ai.calls,['classify'])
+
     def test_reviewed_archive(self):
         src = self.drive/ingest.ARCHIVES[0]/'clip.MOV'
         src.parent.mkdir()

@@ -265,6 +265,15 @@ def ingest(d, key, ai, active, preserve=False):
         d.put(base+'/'+name,d.fetch(WORK+'/'+cache+name,dest/name))
     # Commit the resumable intent before moving a source. No deletion API.
     d.put_json('pending/'+md5+'.json',index)
+    if preserve and getattr(d,'in_place',False):
+        # #289: index the phone original where it is. The vault folder keeps only the index,
+        # contact sheet and audio parts; the business vault has no room for a second copy.
+        path = d.temp/'_index.json'
+        path.write_text(json.dumps(index,sort_keys=True,allow_nan=False))
+        d.put(base+'/_index.json',path)
+        # Selection binds it on the next run through bind_sources, which checks live membership.
+        d.known.pop(base+'/_index.json',None)
+        return 'indexed'
     if preserve:
         # The inbox and legacy vault are read-only inputs. Keep the user's files.
         original = d.fetch(key,dest/'source.mov')
@@ -510,6 +519,28 @@ def sweep(d, mode, ai, now, budget=None):
                 continue
             attempt(process)
             beat('ingest')
+    # #289: TF Intake originals without an index are labelled and indexed in place.
+    for key in sorted(getattr(d,'phone_queue',{})):
+        if not active:
+            break
+        def index_phone():
+            item = d.known[key]
+            digest = item['Hashes']['md5']
+            if WORK+'/indexed/'+digest+'.json' in d.known or digest in seen:
+                return 'duplicate_kept'
+            seen.add(digest)
+            age = now-dt.datetime.fromisoformat(item['ModTime'].replace('Z','+00:00')).timestamp()
+            if age<120:
+                return 'settling'
+            outcome = ingest(d,key,ai,active,preserve=True)
+            if outcome=='indexed':
+                d.put_json('indexed/'+digest+'.json',{'sha256':d.read_json('pending/'+digest+'.json')['sha256']})
+            return outcome
+        if out_of_time():
+            events['deferred: time budget'] += 1
+            continue
+        attempt(index_phone)
+        beat('index')
     if not active:
         return dict(events)
     if events['deferred: time budget'] or out_of_time():

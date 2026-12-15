@@ -8,6 +8,7 @@ import hashlib
 
 # Bind the private configuration to the single approved read-only source.
 PHONE_ROOT_SHA256 = '3696a12ea805cd26206c9397ab8cdb29631b480b3ecb0dd7c250e92264083db9'
+PHONE = 'TF Intake'  # key prefix for queued phone originals (read from the approved remote only)
 
 
 def intake_remote(config):
@@ -58,6 +59,18 @@ def business_drive():
             self.source = intake_remote(config)
             self.entries = json.loads(self.rc('lsjson',self.source,'--files-only',
                                               '--hash-type','md5','--drive-skip-shortcuts'))
+            # #289: originals in TF Intake with no index yet (any camera name, e.g. IMG_1234.MOV)
+            # are labelled and indexed in place. Exports and editing copies are never indexed.
+            self.in_place = True
+            self.phone_queue = {}
+            for item in self.entries:
+                name, md5 = item['Path'], item.get('Hashes',{}).get('md5','')
+                if (name.lower().endswith(('.mov','.mp4','.m4v')) and re.fullmatch('[a-f0-9]{32}',md5)
+                        and not name.lower().startswith(('studio-','copy_'))
+                        and WORK+'/indexed/'+md5+'.json' not in self.known):
+                    key = PHONE+'/'+name
+                    self.known[key] = item
+                    self.phone_queue[key] = item
 
         def library_entries(self):
             # Timeline scan input for library originals, named by their vault path.
@@ -112,6 +125,12 @@ def business_drive():
                   'unique videos,',len(self.inputs),'eligible,',library,'from the library only',flush=True)
 
         def fetch(self,key,dest):
+            if key.startswith(PHONE+'/'):
+                need(key in self.phone_queue,'unqueued TF Intake file')
+                if not dest.exists():
+                    self.rc('copyto',self.source+key[len(PHONE)+1:],str(dest),'--drive-skip-shortcuts')
+                need(file_hash(dest,'md5')==self.known[key]['Hashes']['md5'],'TF Intake source changed')
+                return dest
             if key.lower().endswith(('.mov','.mp4','.m4v')):
                 need(key in self.inputs,'clip outside TF Intake and the library')
                 h = self.inputs[key]
