@@ -120,3 +120,26 @@ Keep the source hash, overlapping evidence, evergreen ranges, speech and
 unclassified gaps. Never use an unclassified gap or a single missed match as
 a reason to remove an original. The private moment index reports gaps for
 review. It does not delete files or replace a previously delivered edit.
+
+
+## Capture time groups
+
+The phone job refreshes the private capture timeline before editing. The manual
+`timeline` mode runs only that step. The ordinary `process` mode also updates
+day memory and passes group membership to the editor.
+
+- Read original QuickTime dates first, then timezone-aware media creation times.
+  Read EXIF Original or Digitized dates on stills. Offset-free phone dates use
+  Los Angeles time. Ambiguous daylight-saving times stay undated.
+- Order by media time and SHA-256. Split at Pacific midnight or at least
+  3,600 seconds between consecutive starts. Rebuild on each scan so late uploads
+  land in their original place. Drive arrival times and file numbers never set order.
+- Screenshots stay private. Context can connect events in time without proving a
+  sale or a product match. Explicit session, series, sale and item boundaries
+  still apply. Unknown dates stay separate unless an editor supplied a session.
+- The owner-approved source in `_pipeline/capture-source.json` is read only.
+  The private `capture-timeline.json` caches dates by Drive ID and checksum,
+  merges copies by SHA-256 and flags known exports. The only mutable output is
+  this index. An unchanged rescan writes nothing. Original files remain in place.
+  A new phone-only item stays in review until it has eligible footage and labels.
+  Keep both JSON files out of the repository.

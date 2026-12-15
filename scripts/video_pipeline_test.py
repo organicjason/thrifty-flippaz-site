@@ -282,8 +282,111 @@ class Video(unittest.TestCase):
 
     def test_grouping(self):
         rows=[dict(captured=t,sha256=str(t),routing=dict(series='Empty_Handed',item_slug=k))
-              for t,k in [(1000,'a'),(1001,'b'),(1599,'a'),(2199,'a')]]
+              for t,k in [(1000,'a'),(1001,'b'),(4599,'a'),(8199,'a')]]
         self.assertEqual(sorted(len(x) for x in ingest.groups(rows)),[1,1,2])
+
+    def test_capture_clock(self):
+        from video_timeline import still_time, video_time
+        from PIL import Image
+        exif = Image.Exif()
+        exif[306] = '2021:01:01 12:00:00'  # modified later, never a capture clock
+        exif[34665] = {36867:'2020:01:01 03:00:00',36881:'-05:00'}
+        path = self.root/'screen.png'
+        Image.new('RGB',(8,8)).save(path,exif=exif)
+        stamp, source = still_time(path)
+        self.assertEqual((stamp,source),(1577865600,'exif'))
+        self.assertEqual(video_time({'creation_time':'2020-01-01T08:00:01Z',
+            'com.apple.quicktime.creationdate':'2020-01-01T00:00:00-0800'})[0],stamp)
+        exif[34665] = {36867:'2020:01:01 00:00:00'}
+        Image.new('RGB',(8,8)).save(path,exif=exif)
+        self.assertEqual(still_time(path),(stamp,'exif_pacific'))
+        exif[34665] = {36867:'2020:11:01 01:30:00'}
+        Image.new('RGB',(8,8)).save(path,exif=exif)
+        self.assertIsNone(still_time(path)[0])
+        exif = Image.Exif()
+        exif[306] = '2021:01:01 12:00:00'
+        Image.new('RGB',(8,8)).save(path,exif=exif)
+        self.assertIsNone(still_time(path)[0])
+        self.assertIsNone(video_time({})[0])
+
+    def test_activity_grouping(self):
+        from video_timeline import blocks, memberships
+        start = 1577865600  # Pacific midnight
+        labels = {h: dict(captured=start+t) for h,t in
+                  [('b',0),('a',0),('evening',-1),('bridge',3500),('next',6900),('split',10500)]}
+        labels['bridge'].update(kind='screenshot',private=True)
+        labels['none'] = dict(captured=None)
+        result=blocks(labels)
+        self.assertEqual(result,blocks(dict(reversed(list(labels.items())))))
+        self.assertEqual(result['undated'],['none'])
+        self.assertEqual(len(result['days']),2)
+        self.assertEqual([g['sources'] for g in result['days']['2020-01-01']],
+                         [['a','b','bridge','next'],['split']])
+        activity={h:(group,labels[h]['captured']) for h,group in memberships(result).items()}
+        def clip(h,session=None):
+            return dict(sha256=h,captured=labels[h]['captured'],routing=dict(series='The_Hunt'),
+                        label=dict(session=session))
+        selected=[clip('split'),clip('next'),clip('a'),clip('b','other'),clip('none')]
+        batches=list(ingest.groups(selected,activity))
+        self.assertIn(['a','next'],[[r['sha256'] for r in g] for g in batches])
+        self.assertEqual(sorted(map(len,batches)),[1,1,1,2])
+        self.assertEqual(len(list(ingest.groups(selected))),5)
+
+    def test_capture_cache(self):
+        from video_timeline import scan_sources, by_digest
+        from PIL import Image
+        path=self.root/'in.png'
+        Image.new('RGB',(2,2)).save(path)
+        meta=dict(Path='incoming.png',ID='a',Hashes=dict(md5=file_hash(path,'md5')))
+        def fetch(item):
+            return Path(shutil.copyfile(path,self.root/'temporary.png'))
+        files=scan_sources([meta,dict(meta,ID='b')],{},fetch)
+        self.assertEqual(len(files),2)
+        self.assertEqual(len(by_digest(files)),1)
+        self.assertEqual(scan_sources([meta],files,lambda _:self.fail('refetched')),{'a':files['a']})
+        self.assertTrue(path.is_file())
+        with self.assertRaises(Hold):
+            scan_sources([dict(meta,Hashes=dict(md5='1'*32))],files,fetch)
+        self.assertTrue(path.is_file())
+
+    def test_phone_timeline_refresh(self):
+        import hashlib
+        from types import SimpleNamespace
+        from PIL import Image
+        import video_timeline as clock
+        work=ingest.WORK
+        source=self.root/'screen.png'
+        img=Image.new('RGB',(8,8))
+        exif=Image.Exif()
+        exif[34665]={36867:'2020:01:01 09:12:21'}
+        img.save(source,exif=exif)
+        state={'capture-source.json':{'folder':'fixture'}}
+        item=dict(Path='arbitrary.png',ID='phone1',Hashes=dict(md5=file_hash(source,'md5')))
+        counts=[]
+        def rc(op,src,*args):
+            if op=='lsjson':
+                self.assertEqual(src,'tf,root_folder_id=fixture:')
+                self.assertIn('--drive-skip-shortcuts',args)
+                return json.dumps([item])
+            self.assertEqual(op,'copyto')
+            if src.startswith('tf,'):
+                counts.append('read')
+                shutil.copyfile(source,args[0])
+            else:
+                counts.append('write')
+                self.assertEqual(args[0],work+'/capture-timeline.json')
+                state['capture-timeline.json']=json.loads(Path(src).read_text())
+        d=SimpleNamespace(known={},read_json=state.get,rc=rc,temp=self.root,
+                          remote=lambda path:path,stat=lambda path:dict(Hashes=dict(
+                              md5=file_hash(self.root/'capture-timeline.json','md5'))))
+        with self.assertRaises(Hold):
+            clock.refresh(d,work)
+        with patch.object(clock,'PHONE_ROOT_SHA256',hashlib.sha256(b'fixture').hexdigest()):
+            first=clock.refresh(d,work)
+            self.assertEqual(first,clock.refresh(d,work))
+            self.assertEqual(counts,['read','write'])
+            self.assertEqual(first[file_hash(source)]['kind'],'screenshot')
+            self.assertIn('2020-01-01',state['capture-timeline.json']['days'])
 
     def scripted_hunt(self):
         from video_rules import ScriptProviders
