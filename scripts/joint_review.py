@@ -58,12 +58,19 @@ def comments(issue):
 
 
 def review_state(number, pr, thread, sha, owner):
-    """Jay authorized the reviewer substitution for #301 and its one authorized correction."""
+    """Allow only the specified #296 handoffs, each with its own revision-bound record."""
     entries = list(thread)
     states = assess(entries, sha, owner)
-    correction=(str(number)=='303' and 'Follow-up to #301. Structured labels for #296.' in (pr.get('body') or ''))
-    if ((str(number) != '301' and not correction) or pr['head']['ref'] != 'joint/296-labels' or
-            issue_for(pr) != '296' or pr.get('base', {}).get('ref') != 'production/cloudflare'):
+    branch = pr['head']['ref']
+    if issue_for(pr) != '296' or pr.get('base', {}).get('ref') != 'production/cloudflare':
+        return states
+    labels = branch == 'joint/296-labels' and (str(number) == '301' or
+        (str(number) == '303' and 'Follow-up to #301. Structured labels for #296.' in (pr.get('body') or '')))
+    # Claude's usage-limit handoff on #296. Jay approved these two changes only.
+    renderer = str(number) == '304' and branch == 'joint/296-studio-renderer'
+    day = (branch == 'joint/296-day-windows' and
+           sha == '04356ecd9b2b621f757abd7d785f5f8bec911e50')
+    if not (labels or renderer or day) or states['Claude'] == 'object':
         return states
     # This records the owner's explicit delegation, never a vote attributed to Claude.
     approval = 'pending'
