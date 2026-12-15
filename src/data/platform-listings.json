@@ -55,7 +55,7 @@
         "url": "https://www.facebook.com/marketplace/item/30067682756168712/",
         "listingId": "30067682756168712",
         "postedAt": "2026-12-14",
-        "verifiedAt": "2026-12-15T03:13:56Z",
+        "verifiedAt": "2026-12-15T03:14:18Z",
         "evidence": [
           "data/marketplace/marketplace-posted.json (Dash)"
         ]
@@ -116,6 +116,18 @@
         "listingId": "2123549171664810",
         "postedAt": "2026-12-08",
         "verifiedAt": "2026-12-08T18:19:30Z",
+        "evidence": [
+          "data/marketplace/marketplace-posted.json (Dash)"
+        ]
+      }
+    },
+    "ironwood-bear-carving-fish": {
+      "facebook_marketplace": {
+        "status": "posted",
+        "url": "https://www.facebook.com/marketplace/item/2213801325842840/",
+        "listingId": "2213801325842840",
+        "postedAt": "2026-12-14",
+        "verifiedAt": "2026-12-15T03:14:18Z",
         "evidence": [
           "data/marketplace/marketplace-posted.json (Dash)"
         ]
