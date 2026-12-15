@@ -59,11 +59,28 @@ def hunt_ranges(label):
     return [(w['start'],w['end']) for w in label['windows'] if w['use'] in HUNT_RANGES]
 
 
+def without_seconds(ranges, cut, fps):
+    """Remove only the seconds with a readable phone/account number or address (Jay 2026-12-15)."""
+    out = []
+    for a, b in ranges:
+        for c in sorted(cut):
+            x, y = math.floor(c*fps), math.ceil((c+1)*fps)
+            if y <= a or x >= b:
+                continue
+            if x > a:
+                out.append((a, x))
+            a = max(a, y)
+        if a < b:
+            out.append((a, b))
+    return out
+
+
 def allowed_frames(label, frames, fps, series):
+    cut = label.get('sensitive_seconds') or []
     if series != HUNT:
-        return [(0,frames)] if not label.get('windows') else []
-    return [(math.ceil(start*fps),min(frames,math.floor(end*fps)))
-            for start,end in hunt_ranges(label) if math.ceil(start*fps)<min(frames,math.floor(end*fps))]
+        return without_seconds([(0,frames)], cut, fps) if not label.get('windows') else []
+    return without_seconds([(math.ceil(start*fps),min(frames,math.floor(end*fps)))
+            for start,end in hunt_ranges(label) if math.ceil(start*fps)<min(frames,math.floor(end*fps))], cut, fps)
 
 
 def crop_ok(row):
@@ -178,6 +195,9 @@ def classify_shot(answer, reviewed=False):
             for w in ranges:
                 w['evergreen'] = False
         label.update(windows=ranges, duration=answer['duration'])
+    cut = answer.get('sensitive_seconds')
+    if isinstance(cut, list) and cut and all(type(c) is int and c >= 0 for c in cut):
+        label['sensitive_seconds'] = sorted(set(cut))
     if reviewed:
         for k in ('use', 'thread', 'crop', 'candidate_unit', 'captured', 'ids', 'sequence', 'sale_slug'):
             if k in answer:

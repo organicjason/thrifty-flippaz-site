@@ -1204,23 +1204,28 @@ class StructuredLabels(unittest.TestCase):
         self.assertEqual(ingest.relabel(d,None,h,{},{}),'excluded: test footage')
         self.assertIn(h,d.denied)
         for subject,use in [('road','travel'),('coffee','morning')]:
-            row=dict(privacy='clear',subject=subject,confidence='high',description='Morning.',
+            row=dict(sensitive=[],subject=subject,confidence='high',description='Morning.',
                      objects=[],windows=[dict(start=0,end=8,use=use)])
-            for flag in ['private','clear']:
-                label=checked_label(dict(row,privacy=flag),7.5)
+            for subj in ['screen',subject]:
+                label=checked_label(dict(row,subject=subj),7.5)
                 x=dict(label=label,seconds=7.5,captured=1)
                 self.assertFalse(story_ranges(x))
                 label['editorial_purpose']='morning_open'
-                self.assertEqual(bool(story_ranges(x)),flag=='clear')
+                self.assertEqual(bool(story_ranges(x)),subj==subject)
 
     def test_checked_windows(self):
         import video_rules as vr
-        answer=dict(privacy='clear',subject='rack',confidence='high',description='Rack of jackets',
+        answer=dict(sensitive=[],subject='rack',confidence='high',description='Rack of jackets',
                     objects=['jacket'],windows=[dict(start=0,end=3,use='search')])
         out=vr.checked_label(answer,2.9)
         self.assertEqual(out['use'],'browsing')
         self.assertEqual(out['windows'],[dict(start=0,end=2.9,use='search',evergreen=False)])
-        for invalid in [dict(privacy='uncertain'),dict(privacy='private'),dict(confidence='low'),
+        # Jay 2026-12-15: a readable phone/account number trims that second, never the clip.
+        cut=vr.checked_label(dict(answer,sensitive=[1]),2.9)
+        self.assertFalse(cut['private'])
+        self.assertEqual(cut['windows'],[dict(start=0,end=1,use='search',evergreen=False),
+                                         dict(start=2,end=2.9,use='search',evergreen=False)])
+        for invalid in [dict(sensitive=None),dict(sensitive=[9]),dict(confidence='low'),
                         dict(subject='screen'),dict(windows=answer['windows']*2),dict(windows=[]),
                         dict(windows=[dict(start=0,end=4,use='search')])]:
             held=vr.checked_label(dict(answer,**invalid),2.9)
@@ -1229,6 +1234,49 @@ class StructuredLabels(unittest.TestCase):
         self.assertTrue(obj['strict'])
         self.assertEqual(set(obj['schema']['required']),set(answer))
         self.assertFalse(obj['schema']['additionalProperties'])
+
+    def test_privacy_recheck_runs_once_and_only_for_people_holds(self):
+        from unittest.mock import Mock
+        from types import SimpleNamespace
+        from video_labels import unknown
+        from video_rules import label_hold
+        held=dict(label_hold('privacy'),privacy_status='private')
+        screen=dict(label_hold('privacy'),privacy_status='screen')
+        self.assertTrue(ingest.privacy_hold(held))
+        self.assertFalse(ingest.privacy_hold(screen) or ingest.privacy_hold(label_hold('low confidence')))
+        a,b,c='a'*64,'b'*64,'c'*64
+        store={'labels/v2/'+a+'.json':dict(label=held),'labels/v2/'+b+'.json':dict(label=screen)}
+        meta=dict(Path='x.MOV')
+        d=SimpleNamespace(known={},intents={},denied=set(),phone_labels={},put_json=Mock(),
+            read_json=lambda k:store.get(k),
+            unclassified={a:(meta,dict(label=unknown())),b:(meta,dict(label=unknown())),c:(meta,dict(label=held))})
+        ai=SimpleNamespace(story_mode=True,labels={})
+        env=dict(TF_PRIVACY_RECHECK_296='1',GITHUB_REF='refs/heads/production/cloudflare',GITHUB_EVENT_NAME='push',
+                 GITHUB_RUN_ATTEMPT='1',OPENAI_API_KEY='k',GITHUB_RUN_ID='9')
+        with patch.dict(os.environ,env):
+            self.assertEqual(ingest.privacy_recheck_batch(d,ai),{a,c})
+            d.put_json.assert_called_once()
+            for k,v in [('GITHUB_RUN_ATTEMPT','2'),('TF_PRIVACY_RECHECK_296','0'),('GITHUB_REF','refs/heads/main')]:
+                with patch.dict(os.environ,{k:v}):
+                    self.assertFalse(ingest.privacy_recheck_batch(d,ai))
+            d.known[ingest.WORK+'/'+ingest.PRIVACY_BATCH]={}
+            self.assertFalse(ingest.privacy_recheck_batch(d,ai))
+        # An interrupted attempt never calls the model again; a receipt is reused without a call.
+        x=dict(sheet_sha256='s'*64,seconds=5,label=held)
+        d2=SimpleNamespace(known={ingest.WORK+'/labels/attempt-v4/'+a+'.json':{}},read_json=lambda k:None,privacy_recheck={a})
+        with patch('video_rules.ai_label',side_effect=AssertionError):
+            self.assertEqual(ingest.privacy_recheck(d2,None,a,x,'k',held),'waiting: interrupted privacy re-check')
+            clear=dict(subject='rack',private=False)
+            receipt=dict(version=4,source=a,sheet=x['sheet_sha256'],parent=ingest.fingerprint(held),label=clear)
+            d3=SimpleNamespace(known={},read_json=lambda k:receipt if k=='labels/v4/'+a+'.json' else None)
+            self.assertEqual(ingest.privacy_recheck(d3,None,a,x,'k',held),clear)
+            d4=SimpleNamespace(known={},read_json=lambda k:None,privacy_recheck=set())
+            self.assertEqual(ingest.privacy_recheck(d4,None,a,x,'k',held),held)
+
+    def test_sensitive_seconds_trim_frames_not_clips(self):
+        from video_labels import allowed_frames
+        self.assertEqual(allowed_frames(dict(sensitive_seconds=[1]),90,30,'What_Sold'),[(0,30),(60,90)])
+        self.assertEqual(allowed_frames({},90,30,'What_Sold'),[(0,90)])
 
     def test_incomplete_attempt_and_unclassified_alias_never_call_the_model(self):
         from types import SimpleNamespace

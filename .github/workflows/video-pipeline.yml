@@ -101,8 +101,10 @@ jobs:
           G_ID: ${{ secrets.VIDEO_CLIENT_ID }}
           G_SECRET: ${{ secrets.VIDEO_CLIENT_SECRET }}
           G_TOKEN: ${{ secrets.VIDEO_REFRESH_TOKEN }}
-          INTAKE_BUDGET_MIN: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[first-camera-296]') && 19 || 15 }}
+          INTAKE_BUDGET_MIN: ${{ github.event_name == 'push' && (contains(github.event.head_commit.message, '[first-camera-296]') || contains(github.event.head_commit.message, '[privacy-recheck-296]')) && 19 || 15 }}
           TF_FIRST_CAMERA_296: ${{ github.event_name == 'push' && github.run_attempt == 1 && contains(github.event.head_commit.message, '[first-camera-296]') && '1' || '0' }}
+          # Jay 2026-12-15: one re-check of camera clips held only for people/names (about $0.42, no retry).
+          TF_PRIVACY_RECHECK_296: ${{ github.event_name == 'push' && github.run_attempt == 1 && contains(github.event.head_commit.message, '[privacy-recheck-296]') && '1' || '0' }}
           VIDEO_EDITOR: script
           # AI labels what is in each clip; the rules still make every cut (Jay 2026-12-13 #233,
           # 2026-12-15 "rules + AI suggests"). Shared daily cap with Studio: $2 (openai_budget.py).

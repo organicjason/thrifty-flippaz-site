@@ -95,18 +95,32 @@ def intake_ids():
             if labels.setdefault(h,v)!=v or v.get('private',True) or v.get('candidate_unit'):
                 blocked.add(h)
     # Never resurrect held aliases or tests in a separate Studio request or A/B replay.
-    records=read('lsjson',work,'-R','--files-only','--include','labels/v[23]/*.json',
+    records=read('lsjson',work,'-R','--files-only','--include','labels/v[234]/*.json',
                  '--include','editorial-notes-*.json','--include','labels/attempt-v3/*.json',
                  '--include','pending/*.json')
     paths={entry['Path'] for entry in records}
+    # Jay 2026-12-15: a v4 privacy re-check supersedes the earlier people/names hold.
+    cleared=set()
     for key in sorted(paths):
+        if re.fullmatch(r'labels/v4/[a-f0-9]{64}\.json',key):
+            h=Path(key).stem
+            row=read('cat',work+key)
+            if row.get('source')==h and row.get('version')==4 and not row.get('label',{}).get('private',True):
+                cleared.add(h)
+                if row['label'].get('windows'):
+                    labels.setdefault(h,dict(row['label'],kind='video'))
+            else:
+                blocked.add(h)
+    for key in sorted(paths):
+        if key.startswith('labels/v4/'):
+            continue
         if re.fullmatch(r'editorial-notes-[0-9]{8}-[0-9]{2}\.json',key):
             doc=read('cat',work+key)
             blocked.update(h for h,n in doc.get('notes',{}).items() if n['purpose']=='exclude_test')
             blocked.update(doc.get('boundaries',{}).get('exclude',[]))
         elif re.fullmatch(r'labels/(?:v[23]|attempt-v3)/[a-f0-9]{64}\.json',key):
             h=Path(key).stem
-            if not key.startswith('labels/v3/') and 'labels/v3/'+h+'.json' in paths:
+            if h in cleared or (not key.startswith('labels/v3/') and 'labels/v3/'+h+'.json' in paths):
                 continue
             row=read('cat',work+key)
             if row.get('source')!=h or row.get('label',{}).get('private',True):
@@ -115,6 +129,8 @@ def intake_ids():
             row=read('cat',work+key)
             h=row['sha256']
             label=row.get('label',{})
+            if h in cleared:
+                continue
             if row['routing'].get('private',True) and (label.get('subject')!='unknown' or label.get('hold_reason')):
                 blocked.add(h)
             elif not row['routing'].get('private',True) and label.get('windows'):

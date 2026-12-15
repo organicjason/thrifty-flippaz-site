@@ -62,7 +62,7 @@ def drive_scan(d):
             kind = "plans"
         elif path.startswith(work+"editorial-notes-"):
             kind = "notes"
-        elif path.startswith((work+"labels/v2/",work+"labels/v3/")):
+        elif path.startswith((work+"labels/v2/",work+"labels/v3/",work+"labels/v4/")):
             kind = "decisions"
         elif path.startswith("04_READY_TO_POST/") and path.endswith(".plan.json"):
             kind = "plans"
