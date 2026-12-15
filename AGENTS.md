@@ -8,8 +8,6 @@ These rules bind agents only. **Jay is never blocked by them**: he can change
 anything, anywhere, any time, and agents adapt to what he did.
 
 **Start here, every session, whichever coder you are:**
-0. [docs/THRIFTY_FLIPPAZ_WAY.md](docs/THRIFTY_FLIPPAZ_WAY.md): the one standard for everything we *create* (Jay, 2026-12-15).
-   Where any doc, config, prompt or old instruction disagrees about the end product, it wins; fix the other place in the same PR.
 1. [docs/NOW.md](docs/NOW.md): where Jay is today and what comes first. It wins over older files.
    Read its log: it says what the last coder finished and left half done.
 2. [docs/AUTOMATIONS.md](docs/AUTOMATIONS.md): work a task out once, then it becomes a script
