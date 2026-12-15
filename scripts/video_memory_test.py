@@ -1,0 +1,95 @@
+"""Photo memory regression checks. All Drive reads are mapped to local files."""
+import hashlib
+import json
+from pathlib import Path
+import tempfile
+import unittest
+
+from video_api import Hold
+from video_intake import Drive, ROOT_ID, WORK
+from video_memory import record_memory
+
+
+class PhotoMemory(unittest.TestCase):
+    def setUp(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        self.root = Path(tmp.name)
+        self.store = self.root/'drive'
+        for folder in ('Library/Photos', 'Library/Screenshots', WORK):
+            (self.store/folder).mkdir(parents=True)
+        self.sources = {}
+        self.pinned = 'tf,root_folder_id='+ROOT_ID+':'
+
+    def add(self, name, data, source):
+        path = self.store/'Library'/name
+        path.write_bytes(data)
+        self.sources[path] = source
+        return hashlib.sha256(data).hexdigest()
+
+    def run_index(self, timeline=None, reviewed=None, root=None, hints=None):
+        with tempfile.TemporaryDirectory() as tmp:
+            d = Drive(Path(tmp),self.store)
+            d.root = root or self.pinned
+            d.phone_labels = hints or {}
+            local = d.rc
+            def rc(command,*args):
+                mapped = [str(self.store/a[len(d.root):]) if a.startswith(d.root) else a for a in args]
+                if command=='lsjson' and '-R' in args:
+                    self.assertIn('--drive-skip-shortcuts',args)
+                    self.assertIn(d.root, ('tf:',self.pinned))
+                    rows=json.loads(local(command,*mapped))
+                    for row in rows:
+                        row['ID']=self.sources[Path(mapped[0])/row['Path']]
+                    return json.dumps(rows)
+                if command=='copy':
+                    self.assertIn('/visual/stills-v2',mapped[0])
+                    self.assertTrue(Path(mapped[1]).is_relative_to(d.temp))
+                return local(command,*mapped)
+            d.rc = rc
+            for path in (self.store/WORK).rglob('*.json'):
+                key=str(path.relative_to(self.store))
+                d.known[key]=dict(Size=path.stat().st_size,
+                                  Hashes=dict(md5=hashlib.md5(path.read_bytes()).hexdigest()))
+            record_memory(d,WORK,reviewed or {},{},timeline=timeline or {},candidates=[])
+            outputs = list((self.store/WORK/'day-memory').glob('*.json'))
+            self.assertEqual(len(outputs),1)
+            return json.loads(outputs[0].read_bytes())
+
+    def test_pinned_library_merges_phone_alias_and_reuses_receipts(self):
+        h = self.add('Photos/a.heic', b'same', 'archive')
+        other = self.add('Photos/b.jpg', b'other', 'second')
+        screen = self.add('Screenshots/ui.jpg', b'private', 'screen')
+        timeline = {h:dict(kind='photo',captured=1700000000,basis='exif',ids=['phone'])}
+        result = self.run_index(timeline)
+        self.assertEqual(set(result['labels']),{h,other,screen})
+        self.assertEqual(result['copies'][h],['archive','phone'])
+        self.assertTrue(result['labels'][screen]['private'])
+        self.assertTrue(result['labels'][h]['private'])
+        self.assertEqual(set(result['review']),{h,other,screen})
+        self.assertEqual(self.run_index(timeline),result)
+
+    def test_private_alias_overrides_review_and_phone_hint_can_only_restrict(self):
+        h=self.add('Photos/p.jpg',b'one','photo')
+        self.add('Screenshots/copy.jpg',b'one','screen')
+        k=self.add('Photos/q.jpg',b'two','another')
+        reviewed={x:dict(ids=[],use='inspection',private=False,kind='photo',captured=None) for x in (h,k)}
+        timeline={k:dict(kind='photo',captured=None,basis='undated',ids=['phone'])}
+        result=self.run_index(timeline,reviewed,hints={k:dict(private=True)})
+        self.assertEqual(result['copies'][h],['photo','screen'])
+        self.assertTrue(all(row['private'] for row in result['labels'].values()))
+
+    def test_other_drive_cannot_supply_photos(self):
+        self.add('Photos/no.jpg',b'not in scope','outside')
+        self.assertEqual(self.run_index(root='tf,root_folder_id=other:')['labels'],{})
+
+    def test_legacy_drive_and_conflicting_review(self):
+        h=self.add('Photos/photo.jpg',b'current','original')
+        wrong = 'f'*64
+        with self.assertRaisesRegex(Hold,'source changed'):
+            self.run_index(root='tf:',reviewed={wrong:dict(ids=['original'],kind='photo',
+                           use='review',private=True,captured=None)})
+
+
+if __name__=='__main__':
+    unittest.main()
