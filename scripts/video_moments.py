@@ -83,12 +83,13 @@ def runs(samples, duration):
                        stable=len(group)>=2 and count>=14)
 
 
-def scan(path, refs, seconds):
+def scan(path, refs, seconds, checkpoint=lambda: None):
     """One decode for all new reference images. Record every occurrence, not just a file score."""
     seen=defaultdict(list)
     for t,rgb in frames(path):
         if t>=seconds*1000:
             break
+        checkpoint()
         features = describe(rgb)
         for key,ref in refs.items():
             score = compare(ref,features)
@@ -224,9 +225,13 @@ def nearby(row,other):
     return abs(a-b)<=7*86400
 
 
-def connect(d,labels,original,features,events):
+def connect(d,labels,original,features,events,checkpoint=None,membership=None):
     """Incremental, hash-bound receipts. Late photos rescan only affected pairs."""
     refs,links={},{}
+    def related_time(a,b):
+        if membership is None:
+            return nearby(labels[a],labels[b])
+        return a in membership and membership[a]==membership.get(b)
     def source(k):
         from pathlib import Path
         key=next((original[v] for v in labels[k].get('ids',[]) if v in original),None)
@@ -235,8 +240,10 @@ def connect(d,labels,original,features,events):
         need(file_hash(path)==k,'changed moment source')
         return path
     for k,row in labels.items():
+        if checkpoint:
+            checkpoint()
         if not any(r.get('kind')=='video' and r.get('subject') in TRACK
-                and not r.get('private',True) and nearby(row,r) for r in labels.values()):
+                and not r.get('private',True) and related_time(k,h) for h,r in labels.items()):
             continue
         if row.get('kind')=='photo' and k in features and features[k][0][1]:
             refs[k+'@0']=features[k][0][1]
@@ -256,7 +263,9 @@ def connect(d,labels,original,features,events):
     for k,row in labels.items():
         if row.get('kind')!='video' or row.get('subject') not in TRACK or row.get('private',True):
             continue
-        related={key:ref for key,ref in refs.items() if nearby(row,labels[key.split('@')[0]])}
+        if checkpoint:
+            checkpoint()
+        related={key:ref for key,ref in refs.items() if related_time(k,key.split('@')[0])}
         if not related:
             continue
         prefix='moments/v1/matches/'+k+'/'
@@ -272,7 +281,8 @@ def connect(d,labels,original,features,events):
             todo={p:v for p,v in related.items() if p not in matches}
             if todo:
                 path=source(k)
-                matches.update(scan(path,todo,row['duration']))
+                args = (checkpoint,) if checkpoint else ()
+                matches.update(scan(path,todo,row['duration'],*args))
                 path.unlink()
             d.put_json(cache,matches)
         links[k]=[dict(h,reference=p.split('@')[0],reference_ms=int(p.split('@')[1]),

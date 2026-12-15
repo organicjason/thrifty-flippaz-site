@@ -388,6 +388,88 @@ class Video(unittest.TestCase):
             self.assertEqual(first[file_hash(source)]['kind'],'screenshot')
             self.assertIn('2020-01-01',state['capture-timeline.json']['days'])
 
+    def test_review_bounds(self):
+        from video_timeline import review_groups
+        timeline={k:dict(kind='video',basis='com.apple.quicktime.creationdate',captured=1800000000+i)
+                  for i,k in enumerate('abcdef')}
+        timeline['c']['kind']='screenshot'
+        labels={k:dict(subject='rack',private=False) for k in 'be'}
+        def groups():
+            return [[h for h,_,_ in batch] for batch in review_groups(
+                dict(reversed(list(timeline.items()))),{}, {},labels,{},ingest.WORK)]
+        self.assertEqual(groups(),[['b','d','e']])
+        for change in [dict(private=True,subject='screen'),dict(subject='road',private=False),
+                       dict(session='another',subject='rack',private=False)]:
+            labels['d']=change
+            self.assertEqual(groups(),[])
+        del labels['d']
+        timeline['d']['basis']='export'
+        self.assertEqual(groups(),[])
+        timeline['d']['basis']='com.apple.quicktime.creationdate'
+        timeline['e']['captured']+=4000
+        self.assertEqual(groups(),[])
+
+    def test_private_context_and_framing(self):
+        from PIL import Image,ImageDraw
+        from video_rules import sticker_span
+        from video_timeline import preceding_context
+        timeline={k:dict(captured=1800000000+i) for i,k in enumerate('abcd')}
+        phone={k:dict(subject='screen',private=True,use='account_check',description='omit')
+               for k in 'ad'}
+        self.assertEqual(preceding_context(timeline,phone,{},'c'),
+                         [dict(source='a',captured=1800000000,use='account_check',scope='context_only')])
+        sheet=Image.new('RGB',(400,360),'gray')
+        path=self.root/'sheet.png'
+        draw=ImageDraw.Draw(sheet)
+        for i in range(2):
+            draw.rectangle((i*100+30,225,i*100+67,260),fill='white',outline='red',width=6)
+            sheet.save(path)
+            self.assertEqual(sticker_span(path,240),None if i==0 else (4,6))
+
+    def test_private_camera_review(self):
+        from video_rules import ScriptProviders
+        self.ai=ScriptProviders()
+        originals={}
+        timeline={}
+        for i in range(3):
+            src=self.root/f'phone-{i}.MOV'
+            stamp=f'2020-01-01T12:0{i}:00+0000'
+            render_video.ff('-f','lavfi','-i',f'testsrc2=s=288x512:r=30:d={5+i}',
+                            '-movflags','use_metadata_tags','-metadata','com.apple.quicktime.creationdate='+stamp,
+                            '-c:v','libx264','-threads','2',str(src))
+            import video_timeline as clock
+            row=clock.metadata(src)
+            h=row.pop('sha256')
+            originals[h]=str(src)
+            timeline[h]=dict(row,ids=[str(i)])
+        def refresh(d,work):
+            d.phone_files=originals
+            d.phone_labels={h:dict(subject='rack',private=False) for h in list(originals)[::2]}
+            return timeline
+        with patch.object(ingest,'refresh',refresh), patch('video_memory.sample',side_effect=AssertionError):
+            report=self.scan('process')
+            self.assertEqual(report.get('private draft'),1,report)
+            receipt=json.loads(next((self.drive/ingest.WORK/'review').glob('*.json')).read_text())
+            clips=receipt['graph']['scenes']
+            self.assertEqual([x['sha256'] for x in clips],list(originals))
+            self.assertTrue(receipt['graph']['review_only'])
+            self.assertEqual(receipt['qa']['frames'],sum(x['frames'] for x in clips))
+            self.assertFalse(list((self.drive/ingest.READY).rglob('*')))
+            self.assertFalse((self.drive/ingest.WORK/'delivered').exists())
+            with patch.object(ingest,'deliver',side_effect=AssertionError):
+                self.assertEqual(self.scan('process').get('review verified'),1)
+            output,=(self.drive/ingest.WORK/'previews').glob('*.mp4')
+            self.assertEqual(file_hash(output),receipt['sha256'])
+            output.write_bytes(b'conflict')
+            self.assertEqual(self.scan('process').get('held: review changed'),1)
+
+    def test_deadline_inside_matching(self):
+        from video_memory import visual_links
+        def expired():
+            raise TimeoutError()
+        with self.assertRaises(TimeoutError):
+            visual_links({'a':[], 'b':[]},checkpoint=expired)
+
     def scripted_hunt(self):
         from video_rules import ScriptProviders
         from video_labels import classify_shot
