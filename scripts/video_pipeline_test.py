@@ -1176,6 +1176,62 @@ class Budget(unittest.TestCase):
         call.assert_not_called()
 
 
+class StructuredLabels(unittest.TestCase):
+    def test_owner_notes_never_clear_privacy_or_bill_for_tests(self):
+        from types import SimpleNamespace
+        from video_rules import checked_label
+        from video_story import story_ranges
+        h='b'*64
+        d=SimpleNamespace(intents={h:'exclude_test'},denied=set())
+        self.assertEqual(ingest.relabel(d,None,h,{},{}),'excluded: test footage')
+        self.assertIn(h,d.denied)
+        for subject,use in [('road','travel'),('coffee','morning')]:
+            row=dict(privacy='clear',subject=subject,confidence='high',description='Morning.',
+                     objects=[],windows=[dict(start=0,end=8,use=use)])
+            for flag in ['private','clear']:
+                label=checked_label(dict(row,privacy=flag),7.5)
+                x=dict(label=label,seconds=7.5,captured=1)
+                self.assertFalse(story_ranges(x))
+                label['editorial_purpose']='morning_open'
+                self.assertEqual(bool(story_ranges(x)),flag=='clear')
+
+    def test_checked_windows(self):
+        import video_rules as vr
+        answer=dict(privacy='clear',subject='rack',confidence='high',description='Rack of jackets',
+                    objects=['jacket'],windows=[dict(start=0,end=3,use='search')])
+        out=vr.checked_label(answer,2.9)
+        self.assertEqual(out['use'],'browsing')
+        self.assertEqual(out['windows'],[dict(start=0,end=2.9,use='search',evergreen=False)])
+        for invalid in [dict(privacy='uncertain'),dict(privacy='private'),dict(confidence='low'),
+                        dict(subject='screen'),dict(windows=answer['windows']*2),dict(windows=[]),
+                        dict(windows=[dict(start=0,end=4,use='search')])]:
+            held=vr.checked_label(dict(answer,**invalid),2.9)
+            self.assertTrue(held['private'] and held.get('hold_reason'))
+        obj=vr.label_format()['json_schema']
+        self.assertTrue(obj['strict'])
+        self.assertEqual(set(obj['schema']['required']),set(answer))
+        self.assertFalse(obj['schema']['additionalProperties'])
+
+    def test_uncertain_network_result_cannot_bill_twice(self):
+        from types import SimpleNamespace
+        from video_api import fingerprint
+        from unittest.mock import Mock
+        with tempfile.TemporaryDirectory() as folder, patch.dict(os.environ,OPENAI_API_KEY='offline'):
+            sheet=Path(folder)/'sample.jpg'
+            sheet.write_bytes(b'fixture')
+            receipts={}
+            d=SimpleNamespace(temp=Path(folder),read_json=receipts.get,put_json=receipts.__setitem__,
+                              fetch=lambda *args:sheet)
+            ai=SimpleNamespace(spend=Mock())
+            x=dict(seconds=2.9,sheet_sha256=file_hash(sheet))
+            with patch('urllib.request.urlopen',side_effect=TimeoutError) as http:
+                for msg in ['unavailable','reconciliation']:
+                    with self.assertRaisesRegex(Hold,msg):
+                        ingest.corrected_label(d,ai,'a'*64,x,'sheet',{})
+                http.assert_called_once()
+                ai.spend.assert_called_once()
+
+
 class ReviewOnly(unittest.TestCase):
     def test_alias_privacy(self):
         from types import SimpleNamespace

@@ -64,6 +64,50 @@ def still_time(path):
     return None, 'undated'
 
 
+def place_tokens(path,secret):
+    """Match overlapping coarse cells within this private library. Never persist coordinates."""
+    import hmac
+    try:
+        if path.suffix.lower() in VIDEOS:
+            tags=json.loads(subprocess.check_output(['ffprobe','-v','error','-show_entries',
+                'format_tags=com.apple.quicktime.location.ISO6709,location,location-eng',
+                '-of','json',str(path)],timeout=40,stderr=subprocess.DEVNULL))['format']['tags']
+            value=next(tags[k] for k in ('com.apple.quicktime.location.ISO6709','location','location-eng') if tags.get(k))
+            match=re.match(r'^([+-][0-9]{2}(?:[.][0-9]+)?)([+-][0-9]{3}(?:[.][0-9]+)?)(?=[+/-]|$)',value)
+            if not match:
+                return []
+            lat,lon=map(float,match.groups())
+        else:
+            if path.suffix.lower() in ('.heic','.heif'):
+                with path.open('rb') as f:
+                    data=f.read(1024*1024)
+                head=re.search(b'MM\x00[*]|II[*]\x00',data)
+                if not head:
+                    return []
+                exif=Image.Exif()
+                exif.load(data[head.start():])
+                gps=exif.get_ifd(34853)
+            else:
+                with Image.open(path) as im:
+                    gps=im.getexif().get_ifd(34853)
+            def decimal(i,positive,negative):
+                ref=gps[i]
+                if isinstance(ref,bytes):
+                    ref=ref.decode('ascii')
+                if ref not in (positive,negative):
+                    raise ValueError()
+                d,m,s=map(float,gps[i+1])
+                return (d+m/60+s/3600)*(1 if ref==positive else -1)
+            lat,lon=decimal(1,'N','S'),decimal(3,'E','W')
+        if not (-90<=lat<=90 and -180<=lon<=180) or (lat==lon==0):
+            return []
+        # Half-cell overlaps reduce boundary errors. A shared cell is context, not a place name.
+        return [hmac.new(secret.encode(),f'{a}:{b}:{math.floor(500*lat+a/2)}:{math.floor(500*lon+b/2)}'.encode(),
+                         'sha256').hexdigest()[:24] for a in range(2) for b in range(2)]
+    except Exception:
+        return []  # Missing location is never evidence of a different store.
+
+
 def metadata(path):
     suffix = path.suffix.lower()
     if suffix in VIDEOS:
@@ -114,7 +158,7 @@ def by_digest(files):
     return rows
 
 
-def scan_sources(entries, cache, fetch):
+def scan_sources(entries, cache, fetch, secret=None):
     """Reuse only unchanged Drive IDs with the same byte digest. Never persist filenames."""
     files = {}
     for item in entries:
@@ -132,6 +176,8 @@ def scan_sources(entries, cache, fetch):
         try:
             need(file_hash(source, 'md5') == md5, 'source changed during scan')
             row = metadata(source)
+            if secret and row['kind'] in ('video','photo') and not screen_name(path.name):
+                row['cells']=place_tokens(source,secret)
             if path.name.lower().startswith(('studio-', 'copy_')) and row['captured']:
                 row['basis'] = 'export'
             files[key] = dict(row, md5=md5)
@@ -187,7 +233,7 @@ def refresh(d, work):
 
     # Library base (#289): indexed vault originals join by SHA-256. TF Intake copies win.
     library = d.library_entries() if hasattr(d, 'library_entries') else []
-    files = scan_sources(entries + library, old.get('files', {}), fetch)
+    files = scan_sources(entries + library, old.get('files', {}), fetch, folder)
     labels = by_digest(files)
     # Phone batches give private review context, never a publication grant.
     from video_labels import normalize_rows
@@ -226,6 +272,37 @@ def refresh(d, work):
         d.bind_sources(labels)
         for h in d.camera_uploads:
             labels[h]['camera_upload'] = True
+    if getattr(d,'story_context',False):
+        # Upgrade existing receipts gradually, starting with fresh notes and neighboring stills.
+        # Keep missing or stale results from entering the cache or granting eligibility.
+        excluded=set(d.screen_digests)|set(d.denied)|{h for h,k in d.intents.items() if k=='exclude_test'}
+        starts=[labels[h]['captured'] for h in d.intents if h not in excluded and h in labels and labels[h]['captured']]
+        cells={v['sha256']:v['cells'] for v in files.values() if 'cells' in v}
+        todo={}
+        for item in entries+library:
+            f=files.get(item.get('ID'))
+            if not f or not f['captured'] or f['kind'] not in ('photo','video') or f['basis']=='export':
+                continue
+            h=f['sha256']
+            if h in cells or h in excluded or item.get('Size',0)>250000000 or d.phone_labels.get(h,{}).get('private'):
+                continue
+            if f['kind']=='video' and f['basis']!='com.apple.quicktime.creationdate':
+                continue
+            near=any(abs(t-f['captured'])<=300 for t in starts)
+            priority=(0 if h in d.intents else 1 if near else 2,-f['captured'],h)
+            todo.setdefault(h,(priority,item))
+        for h,(_,item) in sorted(todo.items(),key=lambda z:z[1][0])[:10]:
+            path=fetch(item)
+            try:
+                need(file_hash(path)==h,'context bytes changed')
+                cells[h]=place_tokens(path,folder)
+            finally:
+                path.unlink(missing_ok=True)
+        for key,v in list(files.items()):
+            h=v['sha256']
+            if h in cells:
+                files[key]=dict(v,cells=cells[h])
+                labels[h]['cells']=cells[h]
     result = dict(version=2, source='TF Intake + library', timezone=PT.key, gap_seconds=GAP, files=files, **blocks(labels))
     if result != old:
         path = d.temp / name

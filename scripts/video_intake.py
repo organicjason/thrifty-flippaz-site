@@ -222,8 +222,68 @@ def restricted(d, digest, name, correction=None):
     return bool(row and (row.get('kind')!='video' or row.get('basis')!='com.apple.quicktime.creationdate'))
 
 
+def editorial_notes(d):
+    """Source-bound intent is not consent, verified speech, a transaction or a cut list."""
+    notes={}
+    for path in sorted(d.known):
+        if not re.fullmatch(re.escape(WORK)+r'/editorial-notes-[0-9]{8}-[0-9]{2}\.json',path):
+            continue
+        record=d.read_json(path[len(WORK)+1:])
+        need(record['version']==1 and record['editor']=='Jay','invalid editorial notes')
+        for h,row in record['notes'].items():
+            purpose=row['purpose']
+            need(re.fullmatch('[a-f0-9]{64}',h) and purpose in
+                 ('hunt_broll','exclude_test','morning_open'),'invalid editorial intent')
+            if notes.setdefault(h,purpose)!=purpose:
+                notes[h]='exclude_test'
+    return notes
+
+
+def correction_batch(d):
+    """The nine fallback receipts from production run 49601215408 only. No new entrants."""
+    prefix=WORK+'/labels/v2/'
+    keys=set()
+    for key,row in d.known.items():
+        if not key.startswith(prefix) or not re.fullmatch('[a-f0-9]{64}\\.json',key[len(prefix):]):
+            continue
+        stamp=dt.datetime.fromisoformat(row['ModTime'].replace('Z','+00:00'))
+        if (dt.datetime(2026,12,15,17,31,tzinfo=dt.timezone.utc)<=stamp<
+                dt.datetime(2026,12,15,17,35,tzinfo=dt.timezone.utc)):
+            keys.add(Path(key).stem)
+    return keys if len(keys)==9 else set()
+
+
+def corrected_label(d,ai,h,x,sheet_key,rev):
+    """Keep the first decision. Never repeat an attempt after an ambiguous network failure."""
+    from video_rules import ai_label
+    token='labels/v3/'+h+'.json'
+    attempt='labels/attempt-v3/'+h+'.json'
+    prior=d.read_json(token)
+    purpose=getattr(d,'intents',{}).get(h)
+    identity=dict(version=3,source=h,parent=fingerprint(rev),sheet=x['sheet_sha256'],purpose=purpose)
+    if prior is not None:
+        need(all(prior.get(k)==v for k,v in identity.items()),'changed structured decision')
+        return prior['label']
+    if d.read_json(attempt) is not None:
+        raise Hold('structured label attempt needs reconciliation')
+    if not os.getenv('OPENAI_API_KEY','').strip():
+        raise Hold('missing label credential')
+    sheet=d.fetch(sheet_key,d.temp/(h+'.jpg'))
+    need(file_hash(sheet)==x['sheet_sha256'],'relabel image changed')
+    def once(*args):
+        ai.spend(*args)
+        d.put_json(attempt,identity)
+    label=ai_label(dict(duration=x['seconds'],purpose=purpose),sheet,budget=once)
+    d.put_json(token,dict(identity,label=label,run_id=os.getenv('GITHUB_RUN_ID')))
+    return label
+
+
 def relabel(d, ai, h, meta, x):
     """Bind a versioned label to an existing index. Never replace an earlier decision."""
+    purpose=getattr(d,'intents',{}).get(h)
+    if purpose=='exclude_test':
+        d.denied.add(h)
+        return 'excluded: test footage'
     phone=getattr(d,'phone_labels',{}).get(h)
     correction=ai.labels.get(h)
     if phone and (phone.get('windows') or phone.get('crop') or phone.get('sequence') or phone.get('sale_slug')):
@@ -249,14 +309,22 @@ def relabel(d, ai, h, meta, x):
         d.known.pop(index_key,None)
     token='labels/v2/'+h+'.json'
     rev=d.read_json(token)
-    if rev and rev.get('label',{}).get('private',True):
+    if rev is not None:
+        need(rev.get('version')==2 and rev['source']==h and rev['parent']==fingerprint(x) and
+             rev['sheet']==x['sheet_sha256'],'relabel receipt changed')
+    retry=(h in getattr(d,'correction_set',()) and rev and rev['label']==unknown() and
+           x.get('label')==unknown() and not phone and not correction)
+    if retry and not purpose:
+        d.denied.add(h)
+        return 'waiting: editorial intent'
+    if retry:
+        label=corrected_label(d,ai,h,x,sheet_key,rev)
+    elif rev and rev['label'].get('private',True):
         d.denied.add(h)
         return 'private or uncertain'
-    if correction:
+    elif correction:
         label=classify_shot(correction,True)
     elif rev:
-        need(rev['source']==h and rev['parent']==fingerprint(x) and
-             rev['sheet']==x['sheet_sha256'],'relabel receipt changed')
         label=rev['label']
     elif os.getenv('OPENAI_API_KEY'):
         sheet=d.fetch(sheet_key,d.temp/(h+'.jpg'))
@@ -276,11 +344,27 @@ def relabel(d, ai, h, meta, x):
     if label.get('private',True) or label.get('subject')=='unknown':
         d.denied.add(h)
         d.known.pop(index_key,None)
+        reason=label.get('hold_reason')
+        if reason in {'privacy','low confidence','invalid response','unrecognized subject','invalid description',
+                      'no evidence windows','invalid timing','unsupported or overlapping windows',
+                      'unexpected windows','refusal or incomplete'}:
+            return 'excluded: '+reason
         return 'private or uncertain'
     d.known[index_key]=d.library[index_key]
     d.inputs[x['media']]=h
     d.known[x['media']]=meta
-    d.revisions[h]=label
+    if purpose=='hunt_broll':
+        from video_story import trimmed_broll
+        label=trimmed_broll(d,x,label)
+        if label.get('private',True):
+            d.denied.add(h)
+            d.known.pop(index_key,None)
+            return 'waiting: no usable B-roll'
+    d.revisions[h]=dict(label,editorial_purpose=purpose)
+    if purpose=='hunt_broll':
+        return 'trimmed B-roll'
+    if retry:
+        return 'structured label'
     return 'reused label' if rev or correction else 'relabeled'
 
 
@@ -536,6 +620,8 @@ def sweep(d, mode, ai, now, budget=None):
     timeline = {}
     activity = {}
     if scripted and (active or mode == 'timeline'):
+        d.intents=editorial_notes(d) if active else {}
+        d.story_context=active and getattr(ai,'story_mode',False)
         timeline = refresh(d, WORK)
         if timeline:
             summary = blocks(timeline)
@@ -561,6 +647,10 @@ def sweep(d, mode, ai, now, budget=None):
         attempt(chapters)
     if active and scripted:
         ai.labels = reviewed_labels(d, WORK)
+        for h,note in hints.items():
+            if note.get('chapter')=='MORNING':
+                d.intents.setdefault(h,'morning_open')
+        d.denied=set(getattr(d,'denied',())) | {h for h,k in d.intents.items() if k=='exclude_test'}
         if not out_of_time():
             beat('prefetch')
             d.warm()
@@ -668,6 +758,7 @@ def sweep(d, mode, ai, now, budget=None):
     if scripted:
         if getattr(d,'unclassified',{}):
             events['backlog'] = len(d.unclassified)
+            d.correction_set=correction_batch(d)
         for h,(meta,prior) in sorted(getattr(d,'unclassified',{}).items()):
             if out_of_time():
                 events['deferred: time budget'] += 1
@@ -699,12 +790,20 @@ def sweep(d, mode, ai, now, budget=None):
                     label = classify_shot(ai.labels[x['sha256']],True)
                 if restricted(d,x['sha256'],x['media'],ai.labels.get(x['sha256'])):
                     return 'private source'
+                if d.intents.get(x['sha256'])=='morning_open' and not label.get('private',True):
+                    label=dict(label,editorial_purpose='morning_open')
                 sale = x.get('sale_slug')
                 x = apply_label(x,label,sale if sale and verified_sale(sale) else None)
                 label = x['label']
                 if getattr(ai,'story_mode',False) and not label.get('private',True):
                     from video_story import story_ranges
-                    if story_ranges(x):
+                    purpose=d.intents.get(x['sha256'])
+                    if purpose=='hunt_broll':
+                        x['routing']=dict(x['routing'],series=BROLL,roles=[])
+                    elif purpose=='morning_open':
+                        x['routing']=dict(x['routing'],series='Morning_Grind' if story_ranges(x) else BROLL,
+                                          item_slug='morning_open')
+                    elif story_ranges(x):
                         # A bounded close-up can support the Studio evidence beat only.
                         x['routing']=dict(x['routing'],series='The_Hunt',private=False)
                 indexed[x['sha256']] = x
@@ -785,13 +884,15 @@ def sweep(d, mode, ai, now, budget=None):
             break
         def produce():
             if getattr(ai,'story_mode',False):
-                if batch[0]['routing']['series']!='The_Hunt':
+                if batch[0]['routing']['series'] not in ('The_Hunt','Morning_Grind'):
                     return 'waiting: approved story profile'
                 if not any(x['sha256'] in d.phone_ids for x in batch):
                     return 'waiting: phone footage'
-            route = BIBLE['series'][batch[0]['routing']['series']]
-            style = profile_for(select_profile(route,batch[0].get('sale_slug')))
-            bed = 'none' if getattr(ai,'story_mode',False) else music_bed(d,style,batch)
+            bed='none'
+            if not getattr(ai,'story_mode',False):
+                route = BIBLE['series'][batch[0]['routing']['series']]
+                style = profile_for(select_profile(route,batch[0].get('sale_slug')))
+                bed = music_bed(d,style,batch)
             sheets = [d.fetch(x['sheet'],d.temp/(x['sha256']+'.jpg')) for x in batch]
             try:
                 graph = compile_graph(batch,sheets,ai)
@@ -802,6 +903,7 @@ def sweep(d, mode, ai, now, budget=None):
                 raise
             if graph.get('story'):
                 from video_story import finish_voice
+                # Save related evidence in private review only. It never adds a source to the edit.
                 finish_voice(d,graph,ai)
                 key=fingerprint(graph)
                 d.put_json('graphs/'+key+'.json',graph)
