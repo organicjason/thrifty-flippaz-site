@@ -52,3 +52,18 @@ slug or a slug already in use, and says why in the run summary.
 python3 scripts/intake/prepare.py --local <photos dir> --data <intake-data dir>
 python3 scripts/intake/publish.py --data <intake-data dir> --dry
 ```
+
+## Rules for this automation (moved from AGENTS.md so the PR no longer overlaps it)
+
+10. **Intake drafts (every night, Jay 2026-12-02: listing must be easy when he pushes go).** On
+   branch `intake-data`, every `items/<id>/` with `item.json` but no `draft.json`: look at `sheet.jpg`
+   and the full photos, read `note` (what Jay knows), identify the item, find **real sold comps**
+   (eBay sold, auction results: title, price, date, link; never invent one), and write `draft.json`
+   (format in `scripts/intake/README.md`) in the house voice of existing `src/content/products`.
+   **Never guess:** anything the photos don't show for sure (maker, era, material, size, damage,
+   authenticity) becomes a `questions` entry and stays out of the title and body until answered.
+   Then one comment on the **Intake review** issue (label `needs-jay`; open it if missing): per item,
+   the cover photo link, title, price and why, and the numbered questions. When Jay answers (that
+   issue or a chat), write the answers in, fix the draft to match, set `"approved": true`, push. The
+   12:47 AM job publishes approved drafts as a PR `intake/<date>`; check and merge it under §2/§4.
+   Never unpause posting from here; that is Jay's call.
