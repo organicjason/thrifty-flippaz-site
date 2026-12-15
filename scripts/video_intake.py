@@ -533,8 +533,11 @@ def sweep(d, mode, ai, now, budget=None):
         def index_phone():
             item = d.known[key]
             digest = item['Hashes']['md5']
-            if WORK+'/indexed/'+digest+'.json' in d.known or digest in seen:
+            if WORK+'/indexed/'+digest+'.json' in d.known:
+                held_back.discard(h_queued)  # a verified index receipt releases every alias
                 return 'duplicate_kept'
+            if digest in seen:
+                return 'duplicate_kept'      # same bytes as an alias that is not indexed yet: stays held
             seen.add(digest)
             age = now-dt.datetime.fromisoformat(item['ModTime'].replace('Z','+00:00')).timestamp()
             if age<120:
@@ -548,7 +551,7 @@ def sweep(d, mode, ai, now, budget=None):
                 d.denied = set(getattr(d,'denied',())) | {decision['sha256']}
             if outcome=='indexed':
                 d.put_json('indexed/'+digest+'.json',{'sha256':decision['sha256']})
-            if outcome in ('indexed','duplicate_kept'):
+            if outcome=='indexed':
                 held_back.discard(h_queued)
             return outcome
         if out_of_time():

@@ -243,6 +243,40 @@ class Video(unittest.TestCase):
             ingest.sweep(d,'process',self.ai,time.time()+200)
             self.assertEqual(d.held_back,set())                              # indexed: released
 
+    def test_alias_release_follows_the_index_receipt(self):
+        # Codex on 575e513: two names with identical bytes. Settled and indexed: both released.
+        # Still settling: the seen-only duplicate stays held with its original.
+        self.scripted_hunt()
+        folder = self.drive/'TF Intake'
+        folder.mkdir()
+        render_video.ff('-f','lavfi','-i','testsrc2=s=180x320:r=30:d=2','-c:v','libx264',str(folder/'IMG_0010.MOV'))
+        shutil.copy(folder/'IMG_0010.MOV', folder/'IMG_0011.MOV')
+        h = file_hash(folder/'IMG_0010.MOV')
+        class InPlace(ingest.Drive):
+            def inventory(self):
+                super().inventory()
+                self.in_place, self.phone_queue = True, {}
+                for n, name in enumerate(('IMG_0010.MOV', 'IMG_0011.MOV')):
+                    key = 'TF Intake/'+name
+                    self.known[key] = dict(json.loads(self.rc('lsjson',self.remote(key),'--stat','--hash-type','md5')),
+                                           ID=f'alias-{n}')
+                    self.phone_queue[key] = self.known[key]
+        def timeline(d, work):
+            d.phone_labels, d.phone_files = {}, {}
+            return {h: dict(kind='video', captured=1.0, basis='com.apple.quicktime.creationdate',
+                            ids=['alias-0', 'alias-1'])}
+        with tempfile.TemporaryDirectory() as tmp, patch.object(ingest,'refresh',side_effect=timeline):
+            d = InPlace(Path(tmp),self.drive)
+            result = ingest.sweep(d,'process',self.ai,time.time())          # settling
+            self.assertEqual(result.get('settling'),1,result)
+            self.assertEqual(result.get('duplicate_kept'),1,result)
+            self.assertEqual(d.held_back,{h})
+        with tempfile.TemporaryDirectory() as tmp, patch.object(ingest,'refresh',side_effect=timeline):
+            d = InPlace(Path(tmp),self.drive)
+            result = ingest.sweep(d,'process',self.ai,time.time()+200)
+            self.assertEqual((result.get('indexed'), result.get('duplicate_kept')), (1, 1), result)
+            self.assertEqual(d.held_back,set())
+
     def test_reviewed_archive(self):
         src = self.drive/ingest.ARCHIVES[0]/'clip.MOV'
         src.parent.mkdir()
