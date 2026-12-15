@@ -291,7 +291,11 @@ def refresh(d, work):
             near=any(abs(t-f['captured'])<=300 for t in starts)
             priority=(0 if h in d.intents else 1 if near else 2,-f['captured'],h)
             todo.setdefault(h,(priority,item))
-        for h,(_,item) in sorted(todo.items(),key=lambda z:z[1][0])[:10]:
+        remaining=600_000_000
+        for h,(_,item) in sorted(todo.items(),key=lambda z:z[1][0])[:20]:
+            if item.get('Size',0)>remaining:
+                continue
+            remaining-=item.get('Size',0)
             path=fetch(item)
             try:
                 need(file_hash(path)==h,'context bytes changed')

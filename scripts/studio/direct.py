@@ -391,7 +391,8 @@ def activity_plan(spans, morning, date, sources, sharp):
     for i,s in enumerate(spans):
         if i==0:
             card=dict(piece='hook',kicker=('MORNING GRIND' if morning else 'THE HUNT')+' / '+stamp,
-                      lines=['My commute.', 'On foot.'] if morning else ['Just looking.', 'That’s my story.'])
+                      lines=['My commute.', 'On foot.' if s.get('confirmed_walk') else 'Coffee first.']
+                      if morning else ['Just looking.', 'That’s my story.'])
         elif i==len(spans)-1:
             lines=['I pay rent', 'by the cup.'] if morning else ['My willpower','waited outside.']
             if 'sticker_pop_ending' in techniques and s['frames']>=90:

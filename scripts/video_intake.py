@@ -225,12 +225,23 @@ def restricted(d, digest, name, correction=None):
 def editorial_notes(d):
     """Source-bound intent is not consent, verified speech, a transaction or a cut list."""
     notes={}
+    d.boundaries=[]
     for path in sorted(d.known):
         if not re.fullmatch(re.escape(WORK)+r'/editorial-notes-[0-9]{8}-[0-9]{2}\.json',path):
             continue
         record=d.read_json(path[len(WORK)+1:])
         need(record['version']==1 and record['editor']=='Jay','invalid editorial notes')
-        for h,row in record['notes'].items():
+        if 'boundaries' in record:
+            change=record['boundaries']
+            need(isinstance(change,dict) and set(change)<= {'stop_after','exclude','group','activity'} and
+                 all(isinstance(change.get(k,[]),list) for k in ('stop_after','exclude')) and
+                 all(isinstance(change.get(k,{}),dict) for k in ('group','activity')),
+                 'invalid boundary note')
+            d.boundaries.append(change)
+            for h in change.get('exclude',[]):
+                need(re.fullmatch('[a-f0-9]{64}',h),'invalid exclusion')
+                notes[h]='exclude_test'
+        for h,row in record.get('notes',{}).items():
             purpose=row['purpose']
             need(re.fullmatch('[a-f0-9]{64}',h) and purpose in
                  ('hunt_broll','exclude_test','morning_open'),'invalid editorial intent')
@@ -647,6 +658,7 @@ def sweep(d, mode, ai, now, budget=None):
             return 'chapters'
         attempt(chapters)
     if active and scripted:
+        d.hints=hints
         ai.labels = reviewed_labels(d, WORK)
         for h,note in hints.items():
             if note.get('chapter')=='MORNING':
@@ -791,16 +803,25 @@ def sweep(d, mode, ai, now, budget=None):
                     label = classify_shot(ai.labels[x['sha256']],True)
                 if restricted(d,x['sha256'],x['media'],ai.labels.get(x['sha256'])):
                     return 'private source'
-                if d.intents.get(x['sha256'])=='morning_open' and not label.get('private',True):
+                # Read the phone clock rather than upload time or the server clock.
+                stamp=timeline.get(x['sha256'],{}).get('captured')
+                intent=d.intents.get(x['sha256'])
+                if stamp and getattr(ai,'story_mode',False):
+                    x=dict(x,captured=stamp)
+                    if not intent and label.get('subject') in ('road','coffee'):
+                        from video_timeline import PT
+                        if dt.datetime.fromtimestamp(stamp,PT).hour<12:
+                            intent='morning_open'
+                if intent=='morning_open' and not label.get('private',True):
                     label=dict(label,editorial_purpose='morning_open')
                 sale = x.get('sale_slug')
                 x = apply_label(x,label,sale if sale and verified_sale(sale) else None)
                 label = x['label']
                 if getattr(ai,'story_mode',False) and not label.get('private',True):
                     from video_story import story_ranges
-                    purpose=d.intents.get(x['sha256'])
+                    purpose=intent
                     if purpose=='hunt_broll':
-                        x['routing']=dict(x['routing'],series=BROLL,roles=[])
+                        x['routing']=dict(x['routing'],series='The_Hunt' if story_ranges(x) else BROLL)
                     elif purpose=='morning_open':
                         x['routing']=dict(x['routing'],series='Morning_Grind' if story_ranges(x) else BROLL,
                                           item_slug='morning_open')
@@ -869,8 +890,15 @@ def sweep(d, mode, ai, now, budget=None):
         anchors={}
         beat('memory')
         attempt(lambda: record_memory(d, WORK, ai.labels, observations,anchors,timeline,activity,
-                                      {x['sha256'] for x in rows}, checkpoint))
+                                      {x['sha256'] for x in rows if not getattr(ai,'story_mode',False)
+                                       or x['routing']['series'] in ('The_Hunt','Morning_Grind')}, checkpoint))
         beat('grouped')
+        if getattr(ai,'story_mode',False):
+            rows=[row for row in rows if row['sha256'] in getattr(d,'selection',{})]
+            for row in rows:
+                row['day_window']=d.selection[row['sha256']]
+                row['day_basis']=d.selection_basis[row['sha256']]
+            events['private daily reviews']=len(getattr(d,'review_days',[]))
         for row in rows:
             row['target']=anchors.get(row['sha256'])
         if not events['memory'] or any(k.startswith('held:') for k in events):
