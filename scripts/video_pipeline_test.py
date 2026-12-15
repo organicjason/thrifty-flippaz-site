@@ -922,9 +922,32 @@ class Chapters(unittest.TestCase):
         batches = list(vc.review_batches(timeline, hints, indexed, {}, {'private': dict(private=True)},
                                          {'w/delivered/done.json': {}}, 'w', set(timeline), 5))
         self.assertEqual([[h for h, _, _ in b] for b in batches], [['u1', 'u2', 'u3']])
-        self.assertEqual(batches[0][0][2], dict(source='chapter', subject=None, chapter='HUSTLE'))
+        self.assertEqual(batches[0][0][2], dict(source='TF Intake', subject=None))
+        denied = list(vc.review_batches(timeline, hints, indexed, {}, {}, {}, 'w', set(timeline), 5,
+                                        denied={'u2'}))
+        self.assertNotIn('u2', [h for b in denied for h, _, _ in b])
         lone = {'u1': hints['u1']}
         self.assertEqual(list(vc.review_batches(timeline, lone, {}, {}, {}, {}, 'w', set(timeline), 5)), [])
+
+    def test_chapter_hint_keeps_the_review_key_and_denial_reaches_both_paths(self):
+        # Codex on 50ab317: a HUSTLE hint alone must not change the camera review receipt key,
+        # and a digest denied by a private decision must not enter either review path.
+        import video_chapters as vc
+        from video_timeline import review_groups
+        t0 = self.stamp('20261215080000')
+        timeline = {h: dict(self.video(t0+i*30), camera_upload=True) for i, h in enumerate(['c1', 'c2'])}
+        camera = list(review_groups(timeline, {}, {}, {}, {}, 'w'))
+        hints = {h: dict(chapter='HUSTLE', since=t0) for h in timeline}
+        chapter = list(vc.review_batches(timeline, hints, {}, {}, {}, {}, 'w', set(timeline), 5))
+        self.assertEqual(camera, chapter)
+        self.assertEqual(ingest.fingerprint(['camera-review-v2', camera[0]]),
+                         ingest.fingerprint(['camera-review-v2', chapter[0]]))
+        timeline['bad'] = dict(self.video(t0+60), camera_upload=True)
+        self.assertEqual([h for b in review_groups(timeline, {}, {}, {}, {}, 'w', skip={'bad'}) for h, _, _ in b],
+                         ['c1', 'c2'])
+        hints['bad'] = dict(chapter='HUSTLE', since=t0)
+        self.assertNotIn('bad', [h for b in vc.review_batches(timeline, hints, {}, {}, {}, {}, 'w', set(timeline), 5,
+                                                               denied={'bad'}) for h, _, _ in b])
 
     def test_library_original_joins_the_pool_and_reads_from_the_vault(self):
         import video_source
@@ -952,6 +975,7 @@ class Chapters(unittest.TestCase):
         timeline['d'*64] = self.video(1)                           # in neither place: ignored
         d.bind_sources(timeline)
         self.assertEqual(sorted(d.inputs.values()), sorted([h_tf, h_lib]))
+        self.assertEqual(d.denied, {h_broll})                      # private decision: denied everywhere
         self.assertEqual(d.known[f'{vault}/The_Hunt/{h_lib}/_index.json'], dict(ID='i2'))
         # #291's renderer resolves each scene to the source this collector bound.
         sources = render_video.scene_sources(d, [dict(sha256=h_tf), dict(sha256=h_lib)])

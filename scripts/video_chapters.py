@@ -123,8 +123,12 @@ def counts(hints):
     return dict(sorted(out.items()))
 
 
-def review_batches(timeline, hints, indexed, reviewed, phone, known, work, fetchable, limit):
-    """Unknown, undelivered, non-private videos that share a chapter (or a hunt item)."""
+def review_batches(timeline, hints, indexed, reviewed, phone, known, work, fetchable, limit, denied=frozenset()):
+    """Unknown, undelivered, non-private videos that share a chapter (or a hunt item).
+
+    Each entry uses the same evidence as review_groups, so the review receipt key depends
+    only on the ordered clips. A chapter hint alone never causes a second render.
+    """
     groups = {}
     for h, hint in hints.items():
         row = timeline.get(h, {})
@@ -132,7 +136,8 @@ def review_batches(timeline, hints, indexed, reviewed, phone, known, work, fetch
         label = x.get('label', {})
         if (row.get('kind') != 'video' or row.get('basis') != 'com.apple.quicktime.creationdate'
                 or h in reviewed or h in phone or label.get('subject') not in (None, 'unknown')
-                or x.get('sale_slug') or f'{work}/delivered/{h}.json' in known or h not in fetchable):
+                or x.get('sale_slug') or f'{work}/delivered/{h}.json' in known or h not in fetchable
+                or h in denied):
             continue
         groups.setdefault((hint['since'], hint.get('item', 0), hint['chapter']), []).append(h)
     for key in sorted(groups):
@@ -140,5 +145,6 @@ def review_batches(timeline, hints, indexed, reviewed, phone, known, work, fetch
         for start in range(0, len(videos) - 1, limit):
             part = videos[start:start + limit]
             if len(part) >= 2:
-                yield [(h, timeline[h]['captured'], dict(source='chapter', subject=None, chapter=key[2]))
+                yield [(h, timeline[h]['captured'],
+                        dict(source='TF Intake', subject=None) if timeline[h].get('ids') else None)
                        for h in part]

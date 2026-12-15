@@ -563,9 +563,10 @@ def sweep(d, mode, ai, now, budget=None):
         from video_chapters import review_batches
         from compile_scene_graph import LIMIT as REVIEW_LIMIT
         fetchable = set(indexed) | set(getattr(d, 'phone_files', {}))
+        denied = frozenset(getattr(d, 'denied', ()))
         own = list(review_batches(timeline, hints, indexed, ai.labels, d.phone_labels, d.known, WORK,
-                                  fetchable, REVIEW_LIMIT))
-        skip = frozenset(h for batch in own for h, _, _ in batch)
+                                  fetchable, REVIEW_LIMIT, denied))
+        skip = denied | frozenset(h for batch in own for h, _, _ in batch)
         for batch in own + list(review_groups(timeline, indexed, ai.labels, d.phone_labels, d.known, WORK, skip)):
             if out_of_time():
                 events['deferred: time budget'] += 1

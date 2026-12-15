@@ -72,6 +72,9 @@ def business_drive():
             # Preserve matching edit decisions. A decision applies only when its original is
             # present in TF Intake or in the library vault folder named by its SHA-256.
             self.inputs = {}
+            # An explicitly private decision denies that digest everywhere, including
+            # its TF Intake alias in camera-only and chapter reviews (Codex on #292).
+            self.denied = set()
             items = {r['ID']:r for r in self.entries if r.get('ID')}
             vault = {k.split('/')[-2]:k for k in self.library if k.endswith('/source.MOV')}
             eligible = {h for h,r in timeline.items() if r['kind']=='video' and
@@ -91,6 +94,8 @@ def business_drive():
                 decision = self.read_json('pending/'+md5+'.json')
                 if not decision or decision.get('sha256')!=h or decision.get('md5')!=md5:
                     continue
+                if decision['routing'].get('private'):
+                    self.denied.add(h)
                 series = decision['routing']['series']
                 if series==BROLL or decision['routing']['private'] or not re.fullmatch('[A-Za-z_]+',series):
                     continue
