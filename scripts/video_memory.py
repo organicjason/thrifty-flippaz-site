@@ -483,7 +483,25 @@ def day_windows(labels, timeline, context, events, phone, intents, hints, candid
                     r['sequence']=identity
                     r['basis']=basis if i in points else 'between'
                     if r['basis']=='between':
-                        r['status']='context'
+                        # Time alone never grants eligibility. Keep an already cleared
+                        # action when both event anchors show the same outing.
+                        def same_hunt(other):
+                            item=labels[other['source']]
+                            return (other['status']=='candidate' and
+                                    item.get('subject') in HUNT_SHOTS and
+                                    item.get('origin') in ('vision','reviewed') and
+                                    item.get('session')==labels[r['source']].get('session') and
+                                    bool(item.get('windows')) and not item.get('private',True))
+                        anchors=[j for j in points if same_hunt(seq[j])]
+                        left=max((j for j in anchors if j<i),default=None)
+                        right=min((j for j in anchors if j>i),default=None)
+                        if (basis=='event' and same_hunt(r) and left is not None and right is not None
+                                and all(seq[j]['place_change']!='different area' for j in range(left+1,right+1))
+                                and set(timeline[seq[left]['source']].get('cells',[])).intersection(
+                                    timeline[r['source']].get('cells',[]),timeline[seq[right]['source']].get('cells',[]))):
+                            r['basis']='activity'
+                        else:
+                            r['status']='context'
                     members.append(r['number'])
                 if members:
                     windows.append(dict(id=identity,basis=basis,key=key,rows=members))

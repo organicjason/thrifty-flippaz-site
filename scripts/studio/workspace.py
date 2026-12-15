@@ -251,7 +251,7 @@ def compare(plan, outdir, media):
                     if digest(src) != meta['sha256']:
                         raise ValueError('Drive source changed: ' + name)
                     src.rename(target)
-            elif digest(target) != meta['sha256']:
+            elif target.is_symlink() or not target.is_file() or digest(target) != meta['sha256']:
                 raise ValueError('Local source changed: ' + name)
     else:
         # Plans saved before Studio recorded its inputs downloaded every original into one folder by Drive name;
@@ -394,12 +394,19 @@ def main():
             os.dup2(log, 1); os.dup2(log, 2)
             try:
                 plan=json.loads(args.plan.read_text())
-                live,labels,blocked=intake_ids()
-                for name in names(plan):
-                    source=plan['studio']['sources'][name]
-                    if (source['id'] not in live or source['sha256'] in blocked
-                            or source['sha256'] not in labels or labels[source['sha256']].get('private',True)):
-                        raise ValueError('Current source policy blocks replay')
+                if plan.get('studio',{}).get('version')!=1:
+                    raise ValueError('Legacy plan without a source record; run Studio once to save a replayable plan')
+                # A local replay verifies the recorded SHA-256 without needing a Drive account.
+                # Production and every remote fetch must recheck live membership and restrictions.
+                local=all((args.media/name).is_file() and not (args.media/name).is_symlink()
+                          for name in names(plan))
+                if not local or os.environ.get('RCLONE_CONFIG'):
+                    live,labels,blocked=intake_ids()
+                    for name in names(plan):
+                        source=plan['studio']['sources'][name]
+                        if (source['id'] not in live or source['sha256'] in blocked
+                                or source['sha256'] not in labels or labels[source['sha256']].get('private',True)):
+                            raise ValueError('Current source policy blocks replay')
                 results = compare(plan, args.outdir, args.media)
             except Exception as e:
                 crash = f'{type(e).__name__}: {e}'
