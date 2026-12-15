@@ -139,7 +139,7 @@ day memory and passes group membership to the editor.
   still apply. Unknown dates stay separate unless an editor supplied a session.
 - The owner-approved source in `_pipeline/capture-source.json` is read only.
   The private `capture-timeline.json` caches dates by Drive ID and checksum,
-  merges copies by SHA-256 and flags known exports. The only mutable output is
+  merges copies by SHA-256 and flags known exports. Only direct TF Intake files enter the production timeline. The shared workspace holds receipts and outputs. The only mutable output is
   this index. An unchanged rescan writes nothing. Original files remain in place.
   A new phone-only item stays in review until it has eligible footage and labels.
   Keep both JSON files out of the repository.
@@ -157,7 +157,13 @@ sheet in the vault’s private `_pipeline/previews` directory. On replay the job
 checks the MP4 digest against its review receipt before reading the clips.
 It creates no delivered markers or publishing permissions for a preview.
 
-Batch-read immutable records and verify each digest on use. Group the entire
+For a new camera batch without editorial labels, two or more shortcut
+originals with QuickTime camera dates can produce a private chronological
+review. No story, price or sale is assigned. A known restricted file prevents
+that route. Studio checks request IDs against the live TF Intake folder
+before staging. The service login does not determine the source folder.
+
+Verify each digest on use. Group the entire
 day before matching. Only undelivered candidates and references in their own
 time block enter expensive matching. Collection and comparison loops check
 the remaining budget. Earlier private receipts survive a deferred scan.

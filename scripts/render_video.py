@@ -269,6 +269,12 @@ def audit(file,graph,expected,ai):
 
 
 def deliver(d,graph,ai,key,*,review_sources=None):
+    if hasattr(d,'bind_sources'):
+        hashes = [s['sha256'] for s in graph['scenes']]
+        need(all(h in d.phone_ids for h in hashes),'clip outside TF Intake')
+        graph = dict(graph,source_scope='TF Intake',source_ids=[d.phone_ids[h] for h in hashes])
+        if graph.get('review_only') and all(not v[2]['subject'] for v in graph['capture_order']):
+            graph['series']='Capture_Review'
     ready = '04_READY_TO_POST/'+key+'.mp4'
     review_only = review_sources is not None
     need(review_only == bool(graph.get('review_only')), 'review output scope')
@@ -301,7 +307,7 @@ def deliver(d,graph,ai,key,*,review_sources=None):
     result = audit(output,graph,expected,ai)
     final = {**graph,'qa_verification':{k:True for k in graph['qa_verification']}}
     record = dict(md5=file_hash(output,'md5'),sha256=file_hash(output),graph=final,qa=result,bed=file_hash(bed))
-    if getattr(ai,'scripted',False) and graph['series']=='The_Hunt':
+    if getattr(ai,'scripted',False) and (review_only or graph['series']=='The_Hunt'):
         # Private proof from the encoded MP4. Keep unverified semantic checks unset.
         proof = work/'preview.jpg'
         ff('-i',str(output),'-vf','fps=2,scale=144:256,tile=6x5','-frames:v','1','-q:v','3',str(proof))

@@ -15,8 +15,7 @@ from video_api import file_hash, need
 
 PT = ZoneInfo('America/Los_Angeles')
 GAP = 3600
-# Bind the private configuration to the single approved read-only source.
-PHONE_ROOT_SHA256 = '3696a12ea805cd26206c9397ab8cdb29631b480b3ecb0dd7c250e92264083db9'
+from video_source import PHONE_ROOT_SHA256
 VIDEOS = {'.mov', '.mp4', '.m4v'}
 STILLS = {'.heic', '.heif', '.png', '.jpeg', '.jpg', '.webp', '.dng'}
 
@@ -142,7 +141,7 @@ def scan_sources(entries, cache, fetch):
 
 
 def refresh(d, work):
-    """Load TF Intake and indexed vault sources without moving or copying originals in Drive."""
+    """Use only the owner-approved business intake. The workspace stores receipts."""
     config = d.read_json('capture-source.json')
     if config is None:
         return {}
@@ -151,21 +150,23 @@ def refresh(d, work):
     # Only list and download on the phone remote. Writes stay in the original private workspace.
     remote = 'tf,root_folder_id=' + folder + ':'
     options = ('--drive-skip-shortcuts',)
-    entries = json.loads(d.rc('lsjson', remote, '--files-only', '--hash-type', 'md5', *options))
+    entries = d.entries if hasattr(d,'entries') else json.loads(
+        d.rc('lsjson',remote,'--files-only','--hash-type','md5',*options))
+    # Drive permits same-name aliases. Keep every ID when the bytes match.
+    # A by-name download is unsafe only if those aliases disagree.
+    paths = {}
     for item in entries:
-        need('/' not in item['Path'] and item['Path'] not in ('.', '..'), 'invalid phone path')
-    vault = work.split('/')[0]
-    archive = {k: v for k, v in d.known.items() if k.startswith(vault + '/') and
-               k.endswith('/source.MOV') and v.get('ID')}
-    entries.extend(dict(v, Path=k) for k, v in archive.items())
+        name = item['Path']
+        need('/' not in name and name not in ('.', '..'), 'invalid phone path')
+        if Path(name).suffix.lower() in VIDEOS | STILLS | {'.json'}:
+            md5 = item.get('Hashes',{}).get('md5')
+            need(md5 and paths.setdefault(name,md5)==md5,'conflicting TF Intake names')
     name = 'capture-timeline.json'
     old = d.read_json(name) or {}
 
     def fetch(item):
         k = item['Path']
         tmp = d.temp / ('capture' + Path(k).suffix.lower())
-        if k in archive:
-            return d.fetch(k, tmp)
         d.rc('copyto', remote + k, str(tmp), *options)
         return tmp
 
@@ -175,10 +176,10 @@ def refresh(d, work):
     from video_labels import normalize_rows
     d.phone_labels = {}
     d.phone_files = {}
+    d.phone_ids = {}
+    d.camera_uploads = set()
     for item in entries:
         key = item['Path']
-        if key in archive:
-            continue
         if re.fullmatch(r'TF-Intake-Labels-\d{8}\.json',key):
             need(0 < item['Size'] < 4_000_000, 'bad intake labels')
             path = fetch(item)
@@ -193,9 +194,18 @@ def refresh(d, work):
                 if d.phone_labels.setdefault(h,row) != row:
                     d.phone_labels[h] = dict(private=True, subject='conflict')
         elif item.get('ID') in files:
-            d.phone_files[files[item['ID']]['sha256']] = remote+key
+            h = files[item['ID']]['sha256']
+            if h not in d.phone_ids or item['ID'] < d.phone_ids[h]:
+                d.phone_files[h] = remote+key
+                d.phone_ids[h] = item['ID']
+            if re.fullmatch(r'TF_\d{14}_[0-9a-f]{16}\.mov',key,re.I):
+                d.camera_uploads.add(h)
 
-    result = dict(version=1, timezone=PT.key, gap_seconds=GAP, files=files, **blocks(labels))
+    if hasattr(d,'bind_sources'):
+        d.bind_sources(labels)
+        for h in d.camera_uploads:
+            labels[h]['camera_upload'] = True
+    result = dict(version=2, source='TF Intake', timezone=PT.key, gap_seconds=GAP, files=files, **blocks(labels))
     if result != old:
         path = d.temp / name
         path.write_text(json.dumps(result, sort_keys=True, allow_nan=False))
@@ -213,10 +223,24 @@ def review_groups(timeline, indexed, reviewed, phone, known, work):
     """Bound a private camera review by two compatible, independent subject labels."""
     from video_labels import HUNT_SHOTS
     from compile_scene_graph import BROLL, LIMIT
+    def entry(h,subject):
+        row = timeline[h]
+        evidence = dict(source='TF Intake',subject=subject) if row.get('ids') else subject
+        return (h,row['captured'],evidence)
     # Ignore arrival order and filenames. No interpolation across outings, exports,
     # explicitly restricted clips, sale claims, or separately routed footage.
     for groups in reversed(list(blocks(timeline)['days'].values())):
         for group in reversed(groups):
+            # New camera-only batches have no editorial claim. Never admit a
+            # known private source, export, recording or a previously routed clip.
+            videos = [h for h in group['sources'] if timeline[h]['kind']=='video']
+            if len(videos)>=2 and all(
+                    timeline[h].get('camera_upload') and h not in reviewed and h not in phone and h not in indexed
+                    and timeline[h]['basis']=='com.apple.quicktime.creationdate'
+                    and f'{work}/delivered/{h}.json' not in known for h in videos):
+                for start in range(0,len(videos)-1,LIMIT):
+                    yield [entry(h,None) for h in videos[start:start+LIMIT]]
+                continue
             pending, end = [], 0
             for h in group['sources'] + [None]:
                 row = timeline.get(h, {})
@@ -240,7 +264,7 @@ def review_groups(timeline, indexed, reviewed, phone, known, work):
                         yield pending[:end]
                     pending, end = [], 0
                 if not blocked and (pending or anchor):
-                    pending.append((h, row['captured'], evidence[0]['subject'] if anchor else None))
+                    pending.append(entry(h,evidence[0]['subject'] if anchor else None))
                     if anchor:
                         end = len(pending)
 

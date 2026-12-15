@@ -15,23 +15,19 @@ Within a capture group, fit each usable source once in time order. Keep a clean 
 A waiting batch lacks a clean opening or enough footage. It stays indexed and is reconsidered with new compatible clips. Unrelated sessions remain separate. Errors in files, sale evidence, rendering or upload still fail the job. Inspect the private encoded samples under `_pipeline/previews` alongside the review JSON and delivery hashes. Brightness and contrast checks do not certify privacy. Review the final cut before posting.
 
 
-Drop MOV or MP4 files into the private [intake](https://drive.google.com/drive/folders/1V3kQuIBwlO-_Rb2GN8ERyum8d7gHnHRg). The [workflow](https://github.com/organicjason/thrifty-flippaz-site/actions/workflows/video-pipeline.yml) checks at :08 and :38 past each UTC hour. A scheduled start can be delayed. Use Run workflow from the phone for an on-demand check. A green check alone does not establish a delivery.
+The production [workflow](https://github.com/organicjason/thrifty-flippaz-site/actions/workflows/video-pipeline.yml)
+uses only the Thrifty Flippaz **TF Intake** folder. Both the phone job and new
+Studio requests check the private source configuration. An inaccessible source
+stops work. The shared vault holds historical records, private previews and receipts.
+No original moves. A scheduled start can be delayed.
 
 ## Existing footage
 
-In addition to raw intake, the scanner accepts nested MOV and MP4 originals under
-`02_INDEXED_VAULT/Unsorted_B_Roll/<group>/<clip>/`, the photo inbox and the old
-06 B-roll folder. Originals in these archives stay in place. The runner treats
-them as visuals only. Raw intake has priority. Matching MD5s share one preparation.
-A conflicting duplicate name in an archive stops the scan. The runner ignores
-archive stills, previews, cached derivatives and finished exports.
-
-For private edits completed outside Actions, record a reviewed export in
-`02_INDEXED_VAULT/_pipeline/archive-delivered/<source-md5>.json` with md5, sha256,
-output (relative to the production root), output_md5 and output_sha256.
-The scanner checks the output MD5 against Drive before skipping those archive
-inputs. A missing or changed export puts the item on hold. These receipts
-are distinct from automated review. Explicit raw intake still allows a re-edit.
+Only files present directly in TF Intake qualify for new edits. Archive
+copies and old requests cannot add clips. The timeline groups by capture
+time and merges identical files. For each private draft, compare the
+source IDs in its receipt with the intake inventory and check the encoded
+MP4 digest. Historical plans can still be replayed separately.
 
 ## Connect Drive once
 
