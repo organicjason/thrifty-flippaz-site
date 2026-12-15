@@ -15,7 +15,9 @@ Within a capture group, fit each usable source once in time order. Keep a clean 
 A waiting batch lacks a clean opening or enough footage. It stays indexed and is reconsidered with new compatible clips. Unrelated sessions remain separate. Errors in files, sale evidence, rendering or upload still fail the job. Inspect the private encoded samples under `_pipeline/previews` alongside the review JSON and delivery hashes. Brightness and contrast checks do not certify privacy. Review the final cut before posting.
 
 
-The production [workflow](https://github.com/organicjason/thrifty-flippaz-site/actions/workflows/video-pipeline.yml)
+> **One media home (Jay 2026-12-15: "I have 100's of videos on my thrifty flipped library so let's use that as the base").** The Thrifty Flippaz library (the shared folder's vault, `Library/` and the two Nov 29 archives) is the base that edits draw from. **TF Intake** stays the phone drop that feeds the library: new clips, photos and chapter notes land there and are indexed into the library, never moved or deleted. Status: production still reads only TF Intake (#288). Widening edits to the whole library is in [joint review #289](https://github.com/organicjason/thrifty-flippaz-site/issues/289). Until it merges, older library clips can't enter new edits.
+
+Today the production [workflow](https://github.com/organicjason/thrifty-flippaz-site/actions/workflows/video-pipeline.yml)
 uses only the Thrifty Flippaz **TF Intake** folder. Both the phone job and new
 Studio requests check the private source configuration. An inaccessible source
 stops work. The shared vault holds historical records, private previews and receipts.
@@ -23,7 +25,7 @@ No original moves. A scheduled start can be delayed.
 
 ## Existing footage
 
-Only files present directly in TF Intake qualify for new edits. Archive
+Currently only files present directly in TF Intake qualify for new edits (to be widened to the whole library per #289). Archive
 copies and old requests cannot add clips. The timeline groups by capture
 time and merges identical files. For each private draft, compare the
 source IDs in its receipt with the intake inventory and check the encoded
