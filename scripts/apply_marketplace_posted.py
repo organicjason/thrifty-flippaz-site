@@ -50,6 +50,9 @@ def listing_id(row):
 def apply(src, ledger, mapping, now):
     products = {n[:-3] for n in os.listdir(P("src/content/products")) if n.endswith(".md")}
     changed, skipped = [], []
+    # The last row for a slug wins (posted rows first, then ended), decided before writing, so a slug
+    # listed twice (e.g. posted under two listing ids) can't rewrite the ledger on every run.
+    final = {}
     for status, rows in (("posted", src.get("posted", [])), ("ended", src.get("ended", []))):
         for row in rows:
             slug, lid = str(row.get("slug") or "").strip(), listing_id(row)
@@ -59,23 +62,27 @@ def apply(src, ledger, mapping, now):
             if not lid:
                 skipped.append(f"{status}: {slug} has no Marketplace listing id or /marketplace/item/ link")
                 continue
-            old = ledger["items"].get(slug, {}).get("facebook_marketplace", {})
-            rec = {
-                "status": status,
-                "url": f"https://www.facebook.com/marketplace/item/{lid}/",
-                "listingId": lid,
-                "postedAt": old.get("postedAt") if old.get("listingId") == lid and old.get("postedAt") else (row.get("date") or None),
-                "verifiedAt": now,
-                "evidence": ["data/marketplace/marketplace-posted.json (Dash)"],
-            }
-            if status == "ended" and row.get("why"):
-                rec["note"] = str(row["why"])[:200]
-            same = {k: v for k, v in old.items() if k != "verifiedAt"} == {k: v for k, v in rec.items() if k != "verifiedAt"}
-            if not same:
-                ledger["items"].setdefault(slug, {})["facebook_marketplace"] = rec
-                changed.append(f"{status}: {slug} ({lid})")
             if status == "posted" and mapping["map"].get(lid) != slug:
                 mapping["map"][lid] = slug
+                changed.append(f"map: {lid} -> {slug}")
+            final.pop(slug, None)
+            final[slug] = (status, row, lid)
+    for slug, (status, row, lid) in final.items():
+        old = ledger["items"].get(slug, {}).get("facebook_marketplace", {})
+        rec = {
+            "status": status,
+            "url": f"https://www.facebook.com/marketplace/item/{lid}/",
+            "listingId": lid,
+            "postedAt": old.get("postedAt") if old.get("listingId") == lid and old.get("postedAt") else (row.get("date") or None),
+            "verifiedAt": now,
+            "evidence": ["data/marketplace/marketplace-posted.json (Dash)"],
+        }
+        if status == "ended" and row.get("why"):
+            rec["note"] = str(row["why"])[:200]
+        same = {k: v for k, v in old.items() if k != "verifiedAt"} == {k: v for k, v in rec.items() if k != "verifiedAt"}
+        if not same:
+            ledger["items"].setdefault(slug, {})["facebook_marketplace"] = rec
+            changed.append(f"{status}: {slug} ({lid})")
     return changed, skipped
 
 
