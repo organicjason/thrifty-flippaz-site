@@ -24,7 +24,12 @@ checks listing eligibility, sales and prior publication. Neither is a second pub
    A geometry match may be the same background. A color match may be different objects.
    Neither connects an item, condition, price or transaction without corroboration.
    The photo index also scans the existing Library/Photos and Library/Screenshots
-   folders. Phone photos without reviewed descriptions remain review candidates.
+   folders on the pinned Thrifty Flippaz drive. TF Intake remains the phone drop.
+   Day memory joins both sources by SHA-256, keeps the original Drive IDs and
+   counts a matching photo once. The capture timeline still describes phone input.
+   Check the private day-memory labels and copies for the combined photo count.
+   A screenshot alias or a private phone label restricts the whole digest.
+   Unreviewed photos wait for review. Indexing grants no publication rights.
 5. Keep event evidence separate from daily intent. Read the same story-events batches
    as the shared history reader. A day-plan file is optional. Example for a private
    `day-plan-YYYYMMDD.json` in the same folder:
