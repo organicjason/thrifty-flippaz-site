@@ -171,3 +171,12 @@ a snapshot, so check again at publication time. No request to post is emitted.
 The editorial idea is the moment Jay realizes the preview itself has done the
 work of a listing. Use only documented steps. Keep the punchline open for Jay’s
 review. No recurring caption has been approved.
+
+## Chapter notes and the library pool (#289)
+
+- **Notes:** Jay's one-tap Shortcut saves `yyyyMMdd_HHmmss_<TYPE>.txt` into TF Intake, containing `<TYPE> | <dictated words>`. The types are MORNING, HUSTLE, HUNT, STORAGE, SUPPLIES, PREP, LISTING, SOLD and DONE. The time in the file name is the clock. Drive upload time never is.
+- **Chapters:** a chapter runs until the next note, DONE, or 6 hours. Clips join it by original capture time once they are 15 minutes old. Everything is recomputed on each run, so late notes and late uploads regroup.
+- **Hints only:** a HUNT splits into items at gaps of more than 240 s. HUNT and STORAGE suggest their series. PREP, LISTING and SOLD link to a HUNT from the last 14 days on exact words, or record a lead. Nothing reroutes, names a price or claims a sale.
+- **Reviews:** unknown, undelivered clips in one chapter get their own private silent review, which keeps MORNING and HUSTLE footage findable.
+- **Privacy:** hints and words live in the private `_pipeline/chapters/` receipt. Logs show counts per type only. Code: `scripts/video_chapters.py`.
+- **Library pool:** indexed originals in `02_INDEXED_VAULT/<series>/<sha256>/source.MOV` join TF Intake clips under the same eligibility rules, deduped by SHA-256 with the TF Intake copy preferred. Editing copies, exports, previews and the loose My Drive clips stay out.

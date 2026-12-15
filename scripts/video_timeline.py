@@ -167,10 +167,12 @@ def refresh(d, work):
     def fetch(item):
         k = item['Path']
         tmp = d.temp / ('capture' + Path(k).suffix.lower())
-        d.rc('copyto', remote + k, str(tmp), *options)
+        d.rc('copyto', (d.remote(k) if item.get('library') else remote + k), str(tmp), *options)
         return tmp
 
-    files = scan_sources(entries, old.get('files', {}), fetch)
+    # Library base (#289): indexed vault originals join by SHA-256. TF Intake copies win.
+    library = d.library_entries() if hasattr(d, 'library_entries') else []
+    files = scan_sources(entries + library, old.get('files', {}), fetch)
     labels = by_digest(files)
     # Phone batches give private review context, never a publication grant.
     from video_labels import normalize_rows
@@ -205,7 +207,7 @@ def refresh(d, work):
         d.bind_sources(labels)
         for h in d.camera_uploads:
             labels[h]['camera_upload'] = True
-    result = dict(version=2, source='TF Intake', timezone=PT.key, gap_seconds=GAP, files=files, **blocks(labels))
+    result = dict(version=2, source='TF Intake + library', timezone=PT.key, gap_seconds=GAP, files=files, **blocks(labels))
     if result != old:
         path = d.temp / name
         path.write_text(json.dumps(result, sort_keys=True, allow_nan=False))
@@ -219,7 +221,7 @@ def refresh(d, work):
     return labels
 
 
-def review_groups(timeline, indexed, reviewed, phone, known, work):
+def review_groups(timeline, indexed, reviewed, phone, known, work, skip=frozenset()):
     """Bound a private camera review by two compatible, independent subject labels."""
     from video_labels import HUNT_SHOTS
     from compile_scene_graph import BROLL, LIMIT
@@ -233,7 +235,7 @@ def review_groups(timeline, indexed, reviewed, phone, known, work):
         for group in reversed(groups):
             # New camera-only batches have no editorial claim. Never admit a
             # known private source, export, recording or a previously routed clip.
-            videos = [h for h in group['sources'] if timeline[h]['kind']=='video']
+            videos = [h for h in group['sources'] if timeline[h]['kind']=='video' and h not in skip]
             if len(videos)>=2 and all(
                     timeline[h].get('camera_upload') and h not in reviewed and h not in phone and h not in indexed
                     and timeline[h]['basis']=='com.apple.quicktime.creationdate'
@@ -251,7 +253,7 @@ def review_groups(timeline, indexed, reviewed, phone, known, work):
                 evidence = [r for r in (reviewed.get(h), phone.get(h), prior if
                             prior.get('subject') not in (None,'unknown') else None) if r is not None]
                 anchor = bool(evidence)
-                blocked = (row.get('basis') != 'com.apple.quicktime.creationdate' or
+                blocked = (h in skip or row.get('basis') != 'com.apple.quicktime.creationdate' or
                            x.get('sale_slug') or x.get('routing',{}).get('series',BROLL) != BROLL or
                            f'{work}/delivered/{h}.json' in known or
                            any(r.get('private', True) or r.get('subject') not in HUNT_SHOTS or
