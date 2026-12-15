@@ -140,12 +140,19 @@ def scan_sources(entries, cache, fetch):
     return files
 
 
+SCREEN_NAMES = ('screenrecording', 'screen recording', 'rpreplay')
+
+
+def screen_name(key):
+    return key.lower().startswith(SCREEN_NAMES)
+
+
 def camera_name(key):
     """A camera original under any name (TF_ shortcut uploads, IMG_*.MOV). Screen recordings,
     exports and editing copies never qualify; capture dates are checked separately."""
     return bool(re.fullmatch(r'TF_\d{14}_[0-9a-f]{16}\.mov', key, re.I) or
-                (Path(key).suffix.lower() in VIDEOS and not key.lower().startswith(
-                    ('screenrecording', 'screen recording', 'rpreplay', 'studio-', 'copy_'))))
+                (Path(key).suffix.lower() in VIDEOS and not screen_name(key) and
+                 not key.lower().startswith(('studio-', 'copy_'))))
 
 
 def refresh(d, work):
@@ -188,6 +195,7 @@ def refresh(d, work):
     d.phone_files = {}
     d.phone_ids = {}
     d.camera_uploads = set()
+    d.screen_digests = set()  # any alias named as a screen recording restricts the digest
     for item in entries:
         key = item['Path']
         if re.fullmatch(r'TF-Intake-Labels-\d{8}\.json',key):
@@ -210,6 +218,8 @@ def refresh(d, work):
                 d.phone_ids[h] = item['ID']
             if camera_name(key):
                 d.camera_uploads.add(h)
+            if screen_name(key):
+                d.screen_digests.add(h)
 
     if hasattr(d,'bind_sources'):
         d.bind_sources(labels)

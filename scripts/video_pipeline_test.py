@@ -189,6 +189,30 @@ class Video(unittest.TestCase):
         self.assertEqual(scan().get('duplicate_kept'),1)
         self.assertEqual(self.ai.calls,['classify'])
 
+    def test_first_sweep_screen_is_denied_before_review(self):
+        # Codex on ec3b691: a screen indexed in this sweep must be denied before the review
+        # selectors run, and a screen-named alias restricts its digest.
+        self.scripted_hunt()
+        src = self.drive/'TF Intake'/'ScreenRecording_1.MOV'
+        src.parent.mkdir()
+        render_video.ff('-f','lavfi','-i','testsrc2=s=180x320:r=30:d=2','-c:v','libx264',str(src))
+        class InPlace(ingest.Drive):
+            def inventory(self):
+                super().inventory()
+                self.in_place = True
+                key = 'TF Intake/ScreenRecording_1.MOV'
+                self.known[key] = json.loads(self.rc('lsjson',self.remote(key),'--stat','--hash-type','md5'))
+                self.phone_queue = {key: self.known[key]}
+        with tempfile.TemporaryDirectory() as tmp:
+            d = InPlace(Path(tmp),self.drive)
+            ingest.sweep(d,'process',self.ai,time.time()+200)
+            self.assertEqual(d.denied, {file_hash(src)})
+        from video_timeline import screen_name, camera_name
+        self.assertTrue(screen_name('ScreenRecording_12-14-2026 11-11-34_1.mp4'))
+        self.assertTrue(screen_name('RPReplay_Final1.MP4'))
+        self.assertFalse(camera_name('RPReplay_Final1.MP4'))
+        self.assertFalse(screen_name('IMG_0001.MOV'))
+
     def test_reviewed_archive(self):
         src = self.drive/ingest.ARCHIVES[0]/'clip.MOV'
         src.parent.mkdir()

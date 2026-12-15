@@ -533,8 +533,14 @@ def sweep(d, mode, ai, now, budget=None):
             if age<120:
                 return 'settling'
             outcome = ingest(d,key,ai,active,preserve=True)
+            decision = d.read_json('pending/'+digest+'.json')
+            if decision and decision['routing'].get('private') and \
+                    decision.get('label',{}).get('subject') != 'unknown':
+                # An explicit restriction found in this sweep applies before either review
+                # selector runs, not only from the next scan (Codex on #297).
+                d.denied = set(getattr(d,'denied',())) | {decision['sha256']}
             if outcome=='indexed':
-                d.put_json('indexed/'+digest+'.json',{'sha256':d.read_json('pending/'+digest+'.json')['sha256']})
+                d.put_json('indexed/'+digest+'.json',{'sha256':decision['sha256']})
             return outcome
         if out_of_time():
             events['deferred: time budget'] += 1
@@ -594,7 +600,9 @@ def sweep(d, mode, ai, now, budget=None):
         from video_chapters import review_batches
         from compile_scene_graph import LIMIT as REVIEW_LIMIT
         fetchable = set(indexed) | set(getattr(d, 'phone_files', {}))
-        denied = frozenset(getattr(d, 'denied', ()))
+        # Restrictions by digest across all aliases: explicit private decisions (including ones
+        # made earlier in this sweep) and any TF Intake alias named as a screen recording.
+        denied = frozenset(getattr(d, 'denied', ())) | frozenset(getattr(d, 'screen_digests', ()))
         own = list(review_batches(timeline, hints, indexed, ai.labels, d.phone_labels, d.known, WORK,
                                   fetchable, REVIEW_LIMIT, denied))
         skip = denied | frozenset(h for batch in own for h, _, _ in batch)
