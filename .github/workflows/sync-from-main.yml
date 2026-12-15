@@ -19,6 +19,7 @@ on:
 permissions:
   contents: write
   actions: write
+  issues: write # Marketplace QC posts one comment per new failure on #5
 
 concurrency:
   group: sync-from-main
@@ -61,6 +62,15 @@ jobs:
             git push origin HEAD:production/cloudflare
             echo "changed=true" >> "$GITHUB_OUTPUT"
           fi
+      - name: Marketplace delivery QC (#164)
+        # Read-only check that Dash's postings reached the ledger and map exactly once.
+        # A failure is posted once on #5 and never blocks the sales sync or the deploy.
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -o pipefail
+          python3 scripts/check_marketplace_delivery.py --receipt mp-qc.json --post-issue 5 | tee -a "$GITHUB_STEP_SUMMARY"
       - name: Publish
         if: steps.copy.outputs.changed == 'true'
         env:

@@ -2,7 +2,7 @@
 
 **Read this first, every session.** It's where Jay is today and what comes first because of it. Where it disagrees with an older file, this one wins. Update it the same day anything changes: edit the sections, and add one line to the log at the bottom.
 
-Last updated: **December 14, 2026** (nightly run; situation unchanged since Jay's Dec 8 words).
+Last updated: **December 15, 2026** (nightly run; situation unchanged since Jay's Dec 8 words).
 
 ## Joint decisions
 
@@ -72,6 +72,7 @@ Use the [running jokes and business milestones](RUNNING_JOKES.md) alongside the 
 - Craigslist, Posting fees: https://www.craigslist.org/about/help/posting_fees
 
 ## Log (newest first; one line per change)
+- 2026-12-15: Nightly: Marketplace delivery QC live in sync-from-main (#164 slice 2; check_marketplace_delivery.py + 13 offline tests). It found the Davis & Sanford tripod posted to Marketplace twice on Dec 14 (listing ids 1696477602216392 and 30067682756168712); apply_marketplace_posted.py rewrote the ledger on every sync because of it (fixed: last row per slug wins, map-only changes now saved). Stale PRs closed per §11: #68 (its schema already on production), #96 (GitHub schedules fire daily now; it also changed the poster), #69 (check never wired in; branch kept). #108 intake kept open: still wanted (registry 'Intake: photos → item page' TODO), needs its held-item review answered. No recurring duty due (Tue). Comps (#33): no openable dated sale for the Pickard Great Seal plate or the Traverse tripod (eBay, Poshmark, EBTH refuse the cloud). Guide work still blocked by the completion gate.
 - 2026-12-14 · Studio now records its inputs in the private plan. Local replay verified on test media. Next live run still needs a Drive check. Claude and Codex compare approaches in [#248](https://github.com/organicjason/thrifty-flippaz-site/issues/248) before changing the motion defaults.
 
 - 2026-12-14: Nightly: Monday calendar refresh (Dec 14–28): 4 sales, pre-Christmas week is thin; added A & A Auction Gallery's online holiday sale (Santa Cruz, Thu Dec 17). Guide edits are now blocked for hand-run agents: Site check's guide completion gate (scripts/guide_completion_gate.mjs) fails any changed guide without a data/guide-quality/<slug>.json record from the automatic pipeline, so the 7 ID photos on guide-photos/2026-12-11 (stamps, fur coat, vinyl) were pulled from the PR, and AGENTS §6.10–6.12 (ID-photo picks, guide JSON conversions, BOLO lists) can't ship by hand until the gate allows them or the pipeline writes the records. Picks for sports medals (3) and quilts (2) are on guide-images-data. No BOLO list: no openable dated sale found for vintage Polo Ralph Lauren.
