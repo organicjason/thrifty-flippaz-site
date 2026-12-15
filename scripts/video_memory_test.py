@@ -34,6 +34,43 @@ class FindContext(unittest.TestCase):
         self.assertEqual(r['b']['acquisition'],'unconfirmed')
 
 
+class DaySequence(unittest.TestCase):
+    def test_private_context_across_eight_hours_and_late_arrival(self):
+        from datetime import datetime
+        from video_memory import PT, day_windows
+        start=datetime(2026,1,10,6,tzinfo=PT).timestamp()
+        rows={h:dict(captured=start+secs,kind=kind,private=kind!='video',ids=[h])
+              for h,secs,kind in [('a',0,'video'),('b',100,'screenshot'),('c',28800,'video'),
+                                  ('d',90000,'video')]}
+        event=dict(id='episode',media=[dict(id=h) for h in 'acd'])
+        def read(corrections):
+            return day_windows(rows,{'a':{'cells':['n']},'c':{'cells':['n']},'d':{}},
+                               rows,[event],{},{},{},set(rows),corrections)
+        result=read([])
+        a,b,c=result['2026-01-10']['rows']
+        self.assertEqual(a['sequence'],c['sequence'])
+        self.assertEqual((b['status'],b['basis'],c['place_change']),('context','between','nearby'))
+        self.assertNotEqual(c['sequence'],result['2026-01-11']['rows'][0]['sequence'])
+        rows['later']=dict(captured=start+30,kind='photo',private=False)
+        a,photo,b,c=read([{'stop_after':['b']}])['2026-01-10']['rows']
+        self.assertNotEqual(a['part'],c['part'])
+        self.assertEqual(b['part'],photo['part'])
+        self.assertNotEqual(a['sequence'],c['sequence'])
+
+    def test_visible_morning_order_without_notes(self):
+        from datetime import datetime
+        from video_memory import PT, day_windows
+        start=datetime(2026,1,10,6,tzinfo=PT).timestamp()
+        rows={s:dict(captured=start+i*800,kind='video',private=False,subject=s)
+              for i,s in enumerate(['road','screen','coffee'])}
+        rows['screen']['private']=True
+        context={s:dict(kind='video' if s!='screen' else 'screen recording') for s in rows}
+        result=day_windows(rows,{h:{} for h in rows},context,[],{},{},{},set(rows),[])
+        a,b,c=result['2026-01-10']['rows']
+        self.assertEqual(a['sequence'],c['sequence'])
+        self.assertEqual([a['status'],b['status'],c['status']],['candidate','context','candidate'])
+
+
 class PhotoMemory(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()

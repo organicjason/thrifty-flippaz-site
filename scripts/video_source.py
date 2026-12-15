@@ -121,7 +121,10 @@ def business_drive():
                         decision.get('label',{}).get('subject')=='unknown' and not decision.get('sale_slug')):
                     # Recover only in-place camera originals whose first pass had no label.
                     self.unclassified[h]=(meta,decision)
-                if series==BROLL or decision['routing']['private'] or not re.fullmatch('[A-Za-z_]+',series):
+                morning=(series==BROLL and h in self.phone_ids and
+                         decision.get('label',{}).get('subject') in ('road','coffee') and
+                         decision['label'].get('windows') and not decision.get('sale_slug'))
+                if (series==BROLL and not morning) or decision['routing']['private'] or not re.fullmatch('[A-Za-z_]+',series):
                     continue
                 folder = VAULT+'/'+series+'/'+h+'/'
                 need(decision['media']==folder+'source.MOV','unexpected decision path')

@@ -4,6 +4,25 @@ The phone workflow reads the same private Drive records as the history reader in
 The two share evidence. Day memory helps an editor assemble a plan. The item history
 checks listing eligibility, sales and prior publication. Neither is a second publisher.
 
+## Read the day first
+
+The existing production intake groups dated originals in Pacific capture order. It keeps undated
+media separate. Matching location cells give approximate proximity. Missing GPS stays unknown.
+Story events, chapter notes, supported visible actions and stable matches can connect a sequence
+across hours. Private screens and intervening photos provide context. A later item match outside
+the store can suggest a purchase. Only an owner statement or a purchase record confirms it.
+
+The two most recent capture days get linked views under the private pipeline review folder.
+Each view comes from the same day memory used to select footage for Studio. Gold denotes a
+candidate for review. Source permissions, evidence ranges and previous delivery still apply.
+Each story receipt points back to its day memory. The views contain no precise coordinates.
+
+For a correction, resolve the date, view revision and last row Jay saw to the source SHA-256.
+Save a new version 1 Jay editorial note with a boundaries object. Its stop_after and exclude
+lists hold source hashes. Its group and activity maps use source hashes as keys. A boundary
+survives a late upload and never grants consent. A correction can span an outing but cannot
+join different Pacific dates.
+
 ## One source at a time
 
 1. Keep the original in Drive. Check byte digests before another classification.

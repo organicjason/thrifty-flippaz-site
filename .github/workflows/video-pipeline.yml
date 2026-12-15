@@ -10,6 +10,12 @@ on:
       - scripts/video_timeline.py
       - scripts/video_memory.py
       - scripts/video_chapters.py
+      - scripts/video_story.py
+      - scripts/video_intake.py
+      - scripts/video_rules.py
+      - scripts/studio/direct.py
+      - scripts/studio/render.py
+      - templates/edit_library.json
   schedule:
     - cron: '8,38 * * * *'
   workflow_dispatch:
@@ -24,6 +30,9 @@ on:
     paths:
       - .github/workflows/video-pipeline.yml
       - scripts/video_*.py
+      - scripts/studio/direct.py
+      - scripts/studio/render.py
+      - templates/edit_library.json
       - scripts/compile_scene_graph.py
       - scripts/render_video.py
       - config/story_bible.json
@@ -45,7 +54,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone python3-pil python3-fonttools python3-brotli python3-numpy python3-opencv libheif-examples
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone python3-pil python3-fonttools python3-brotli python3-numpy python3-opencv libheif-examples python3-reportlab
       - name: Offline pipeline tests with isolated local media
         run: |
           /usr/bin/python3 scripts/video_memory_test.py
@@ -75,7 +84,7 @@ jobs:
           echo "drive=$DRIVE" >> "$GITHUB_OUTPUT"
           echo "Effective mode=$mode" | tee -a "$GITHUB_STEP_SUMMARY"
       - if: steps.config.outputs.drive == 'true'
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone python3-pil python3-fonttools python3-brotli python3-numpy python3-opencv libheif-examples
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone python3-pil python3-fonttools python3-brotli python3-numpy python3-opencv libheif-examples python3-reportlab
       - name: Speech-to-text for Jay's own words in captions (faster-whisper, runs here, free)
         if: steps.config.outputs.drive == 'true' && steps.config.outputs.scripted == 'true' && steps.config.outputs.mode == 'process'
         run: /usr/bin/python3 -m pip install -q --break-system-packages faster-whisper
