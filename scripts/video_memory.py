@@ -13,6 +13,7 @@ from PIL import Image, ImageOps
 
 from video_api import ROOT, file_hash, fingerprint, need
 from video_labels import crop_ok
+from video_timeline import blocks, memberships, still_time
 
 PT = ZoneInfo('America/Los_Angeles')
 
@@ -203,14 +204,14 @@ def memory(labels, events, matches, sales, plans=()):
                 fallback = [b for b in evergreen.get(category,[]) if b['capture_day'] < day]
             fallback.sort(key=lambda b: b['previous_edits'])
             outlines.append(dict(date=day, requested=beat, observations=choices, illustrative_only=fallback))
-    return dict(days=days, review=review, intent=list(plans), outlines=outlines, evergreen=evergreen,
+    return dict(capture_groups=blocks(labels), days=days, review=review, intent=list(plans), outlines=outlines, evergreen=evergreen,
                 object_leads={k:v for k,v in by_object.items() if len(v)>1},
                 copies={k:v['ids'] for k,v in labels.items() if len(v.get('ids',[]))>1},
                 labels=labels, events=seen, threads=threads,
                 units=units, sales=verified, candidates=suggestions)
 
 
-def record_memory(d, work, reviewed, observations, anchors=None):
+def record_memory(d, work, reviewed, observations, anchors=None, timeline=None, activity=None):
     """Incrementally cache local features. Keep originals and review records immutable."""
     labels = dict(observations)
     for digest, label in reviewed.items():
@@ -255,25 +256,13 @@ def record_memory(d, work, reviewed, observations, anchors=None):
             continue
         # Unknown screenshots are private evidence. Never send stills to a model.
         md5 = meta['Hashes']['md5']
-        cached = d.read_json('visual/stills/'+md5+'.json')
+        cache_key = 'visual/stills-v2/'+md5+'.json'
+        cached = d.read_json(cache_key)
         if not cached:
             path = d.fetch(key,d.temp/(md5+suffix))
-            if suffix in ('.heic','.heif'):
-                import re
-                with path.open('rb') as fh:
-                    match = re.search(rb'20[0-9]{2}:[0-9]{2}:[0-9]{2} [0-9]{2}:[0-9]{2}:[0-9]{2}',fh.read(262144))
-                stamp = match[0].decode() if match else None
-            else:
-                with Image.open(path) as photo:
-                    stamp = photo.getexif().get(306)
-            captured = None
-            if stamp:
-                try:
-                    captured = datetime.strptime(stamp,'%Y:%m:%d %H:%M:%S').replace(tzinfo=PT).timestamp()
-                except ValueError:
-                    pass
-            cached = dict(sha256=file_hash(path),captured=captured)
-            d.put_json('visual/stills/'+md5+'.json',cached)
+            captured, basis = still_time(path)
+            cached = dict(sha256=file_hash(path), captured=captured, basis=basis)
+            d.put_json(cache_key,cached)
         screen = suffix=='.png' or 'Screenshots/' in key
         md5_index[md5] = cached['sha256']
         labels.setdefault(cached['sha256'],dict(ids=[meta['ID']],use='review',private=screen,
@@ -312,10 +301,27 @@ def record_memory(d, work, reviewed, observations, anchors=None):
         hits = visual_links(features, old)
         d.put_json(cache,hits)
     sales = json.loads((ROOT/'src/data/recent-sales.json').read_text())['sales']
+    # Metadata-only phone sources cannot enter visual matching, speech or rendering.
+    # Add them to the chronology only. An independent reviewed label can supply roles.
+    visual_labels = labels.copy()
+    for h, row in (timeline or {}).items():
+        prior = labels.get(h, dict(use='review', private=True, kind=row['kind'], ids=[]))
+        stamp = row['captured'] if row['captured'] is not None else prior.get('captured')
+        labels[h] = dict(prior, captured=stamp, time_basis=row['basis'],
+                         ids=sorted(set(filter(None, prior.get('ids', []) + row['ids']))))
     result = memory(labels, events, hits, sales, plans)
-    from video_moments import connect, choose
-    links,graph=connect(d,labels,original,features,events)
-    result['moment_index']=graph
+    if activity is not None:
+        for h, group in memberships(result['capture_groups']).items():
+            activity[h] = (group, labels[h]['captured'])
+    from video_moments import connect, choose, matrix
+    # Unlinked historical research is private context, never a required match source.
+    for h, row in list(visual_labels.items()):
+        if (row.get('use') == 'research' and row.get('private')
+                and not any(i in original for i in row.get('ids', []))):
+            result['review'][h] = 'unlinked research'
+            del visual_labels[h]
+    links,_=connect(d,visual_labels,original,features,events)
+    result['moment_index']=matrix(labels,events,links)
     result['match_ranges']=links
     result['cut_targets']={k:target for k,hits in links.items()
         if (target:=choose(labels[k],hits,math.floor(labels[k]['duration']*30)))}
