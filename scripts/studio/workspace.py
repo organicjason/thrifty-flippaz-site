@@ -72,8 +72,15 @@ def resolve_rechecks(paths, cat, labels, blocked):
             earlier=index[h].get('label')
         if recheck_state(h,receipt,earlier,index.get(h,{}).get('sheet_sha256'))=='clear':
             cleared.add(h)
-            if receipt['label'].get('windows'):
-                labels.setdefault(h,dict(receipt['label'],kind='video'))
+            v4=receipt['label']
+            cut=sorted(set(v4.get('sensitive_seconds') or []))
+            if h in labels:
+                # An older label (e.g. a library row) may cover more time. Keep its ranges but
+                # always carry the re-check's cut seconds, so allowed_frames drops them (#309).
+                prior=labels[h]
+                labels[h]=dict(prior,sensitive_seconds=sorted(set(prior.get('sensitive_seconds') or [])|set(cut)))
+            elif v4.get('windows'):
+                labels[h]=dict(v4,kind='video')
         else:
             blocked.add(h)
     return cleared

@@ -1334,6 +1334,52 @@ class StructuredLabels(unittest.TestCase):
         resolve_rechecks(set(files),files.get,{},blocked)
         self.assertIn(h,blocked)
 
+    def test_recheck_cut_survives_an_older_full_label_in_studio(self):
+        from video_rules import label_hold
+        from video_api import fingerprint
+        from video_labels import allowed_frames
+        from studio.workspace import resolve_rechecks
+        h,sheet,md5='a'*64,'c'*64,'b'*32
+        held=dict(label_hold('privacy'),privacy_status='private')
+        v4=dict(subject='rack',use='browsing',private=False,description='Rack',duration=4,sensitive_seconds=[1],
+                windows=[dict(start=0,end=1,use='search',evergreen=False),dict(start=2,end=4,use='search',evergreen=False)])
+        files={'labels/v2/'+h+'.json':dict(version=2,source=h,label=held),
+               'labels/v4/'+h+'.json':dict(version=4,source=h,sheet=sheet,parent=fingerprint(held),label=v4),
+               'pending/'+md5+'.json':dict(sha256=h,md5=md5,sheet_sha256=sheet,label=held)}
+        older=dict(subject='rack',use='browsing',private=False,description='Rack',duration=4,kind='video',ids=['x'],
+                   windows=[dict(start=0,end=4,use='search',evergreen=False)])
+        for start in ({}, {h:older}):
+            labels=dict(start)
+            resolve_rechecks(set(files),files.get,labels,set())
+            frames=allowed_frames(labels[h],96,24,'The_Hunt')
+            self.assertFalse(any(a<48 and b>24 for a,b in frames), frames)
+            self.assertEqual(sum(b-a for a,b in frames),72)
+
+    def test_recheck_trigger_binds_to_the_309_merge_commit(self):
+        import subprocess, tempfile, yaml
+        from pathlib import Path
+        wf=yaml.safe_load((Path(__file__).parent.parent/'.github/workflows/video-pipeline.yml').read_text())
+        step=next(st for job in wf['jobs'].values() for st in job.get('steps',[]) if st.get('id')=='recheck')
+        merge='9'*40
+        def run(sha,event='workflow_dispatch',attempt='1',merged=True):
+            with tempfile.TemporaryDirectory() as t:
+                (Path(t)/'git').write_text('#!/bin/sh\necho %s\n'%sha)
+                (Path(t)/'gh').write_text('#!/bin/sh\necho %s\n'%(merge if merged else ''))
+                for f in ('git','gh'):
+                    (Path(t)/f).chmod(0o755)
+                out=Path(t)/'out'
+                env=dict(os.environ,PATH=t+':'+os.environ['PATH'],GITHUB_RUN_ATTEMPT=attempt,GITHUB_EVENT_NAME=event,
+                         GITHUB_REF='refs/heads/production/cloudflare',GITHUB_SHA=sha,GITHUB_OUTPUT=str(out),
+                         GITHUB_REPOSITORY='o/r')
+                subprocess.run(['bash','-e','-c',step['run']],env=env,check=True)
+                return out.read_text().strip()
+        self.assertEqual(run(merge),'on=1')
+        self.assertEqual(run(merge,event='push'),'on=1')
+        self.assertEqual(run('1'*40),'on=0')            # unrelated commit, even one mentioning the tag
+        self.assertEqual(run(merge,attempt='2'),'on=0')
+        self.assertEqual(run(merge,event='schedule'),'on=0')
+        self.assertEqual(run(merge,merged=False),'on=0')
+
     def test_sensitive_seconds_trim_frames_not_clips(self):
         from video_labels import allowed_frames
         self.assertEqual(allowed_frames(dict(sensitive_seconds=[1]),90,30,'What_Sold'),[(0,30),(60,90)])

@@ -96,12 +96,17 @@ jobs:
       - name: Is this run the approved privacy re-check merge (#309)?
         id: recheck
         # The auto-merge's own push cannot start workflows, so it dispatches this one on the
-        # branch. Claim only when the commit being run is the tagged merge itself, first attempt.
+        # branch. Claim only when the commit being run is #309's own merge commit, per GitHub,
+        # on the first attempt. Any other commit, even one that mentions the tag, claims nothing.
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           on=0
           if [ "$GITHUB_RUN_ATTEMPT" = 1 ] && { [ "$GITHUB_EVENT_NAME" = push ] || [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; } \
-             && [ "$(git rev-parse HEAD)" = "$GITHUB_SHA" ] \
-             && git log -1 --format=%B HEAD | grep -qF '[privacy-recheck-296]'; then on=1; fi
+             && [ "$GITHUB_REF" = refs/heads/production/cloudflare ] && [ "$(git rev-parse HEAD)" = "$GITHUB_SHA" ]; then
+            merged=$(gh api "repos/$GITHUB_REPOSITORY/pulls/309" --jq 'select(.merged and .base.ref=="production/cloudflare") | .merge_commit_sha' || true)
+            if [ -n "$merged" ] && [ "$merged" = "$GITHUB_SHA" ]; then on=1; fi
+          fi
           echo "on=$on" >> "$GITHUB_OUTPUT"
       - name: Index the library and phone drop, then verify private delivery
         if: steps.config.outputs.drive == 'true'
