@@ -250,45 +250,6 @@ def editorial_notes(d):
     return notes
 
 
-def correction_batch(d):
-    """The nine fallback receipts from production run 49601215408 only. No new entrants."""
-    prefix=WORK+'/labels/v2/'
-    keys=set()
-    for key,row in d.known.items():
-        if not key.startswith(prefix) or not re.fullmatch('[a-f0-9]{64}\\.json',key[len(prefix):]):
-            continue
-        stamp=dt.datetime.fromisoformat(row['ModTime'].replace('Z','+00:00'))
-        if (dt.datetime(2026,12,15,17,31,tzinfo=dt.timezone.utc)<=stamp<
-                dt.datetime(2026,12,15,17,35,tzinfo=dt.timezone.utc)):
-            keys.add(Path(key).stem)
-    return keys if len(keys)==9 else set()
-
-
-def corrected_label(d,ai,h,x,sheet_key,rev):
-    """Keep the first decision. Never repeat an attempt after an ambiguous network failure."""
-    from video_rules import ai_label
-    token='labels/v3/'+h+'.json'
-    attempt='labels/attempt-v3/'+h+'.json'
-    prior=d.read_json(token)
-    purpose=getattr(d,'intents',{}).get(h)
-    identity=dict(version=3,source=h,parent=fingerprint(rev),sheet=x['sheet_sha256'],purpose=purpose)
-    if prior is not None:
-        need(all(prior.get(k)==v for k,v in identity.items()),'changed structured decision')
-        return prior['label']
-    if d.read_json(attempt) is not None:
-        raise Hold('structured label attempt needs reconciliation')
-    if not os.getenv('OPENAI_API_KEY','').strip():
-        raise Hold('missing label credential')
-    sheet=d.fetch(sheet_key,d.temp/(h+'.jpg'))
-    need(file_hash(sheet)==x['sheet_sha256'],'relabel image changed')
-    def once(*args):
-        ai.spend(*args)
-        d.put_json(attempt,identity)
-    label=ai_label(dict(duration=x['seconds'],purpose=purpose),sheet,budget=once)
-    d.put_json(token,dict(identity,label=label,run_id=os.getenv('GITHUB_RUN_ID')))
-    return label
-
-
 def relabel(d, ai, h, meta, x):
     """Bind a versioned label to an existing index. Never replace an earlier decision."""
     purpose=getattr(d,'intents',{}).get(h)
@@ -297,16 +258,23 @@ def relabel(d, ai, h, meta, x):
         return 'excluded: test footage'
     phone=getattr(d,'phone_labels',{}).get(h)
     correction=ai.labels.get(h)
-    if phone and (phone.get('windows') or phone.get('crop') or phone.get('sequence') or phone.get('sale_slug')):
-        correction=correction or phone
-    if restricted(d,h,meta['Path'],correction):
+    if phone and correction and (phone['subject']!=correction['subject'] or
+            (phone.get('windows') and correction.get('windows') and phone['windows']!=correction['windows'])):
+        d.denied.add(h)
+        return 'conflicting labels'
+    correction=correction or phone
+    if restricted(d,h,meta['Path'],correction) or x.get('label',{}).get('hold_reason'):
         d.denied.add(h)
         return 'private source'
-    need(x['sha256']==h and x['md5']==meta['Hashes']['md5'] and d.phone_ids[h]==meta['ID'],
+    live_id=d.phone_ids.get(h) or d.library.get(x['media'],{}).get('ID')
+    need(x['sha256']==h and x['md5']==meta['Hashes']['md5'] and live_id and live_id==meta['ID'],
          'relabel identity changed')
     base=VAULT+'/'+BROLL+'/'+h+'/'
     need(x['media']==base+'source.MOV' and x['sheet']==base+'_contact_sheet.jpg',
          'unexpected original index path')
+    if (not correction and x['label']==unknown() and
+            not any(WORK+'/labels/'+sub+'/'+h+'.json' in d.known for sub in ('v2','v3','attempt-v3'))):
+        return 'waiting: unclassified original'
     marker=d.read_json('indexed/'+x['md5']+'.json')
     need(marker and marker.get('sha256')==h, 'original receipt changed')
     sheet_key=base+'_contact_sheet.jpg'
@@ -323,35 +291,43 @@ def relabel(d, ai, h, meta, x):
     if rev is not None:
         need(rev.get('version')==2 and rev['source']==h and rev['parent']==fingerprint(x) and
              rev['sheet']==x['sheet_sha256'],'relabel receipt changed')
-    retry=(h in getattr(d,'correction_set',()) and rev and rev['label']==unknown() and
-           x.get('label')==unknown() and not phone and not correction)
-    if retry and not purpose:
+    # #303's correction is complete. Consume the receipt without calling a model.
+    latest=d.read_json('labels/v3/'+h+'.json')
+    if latest:
+        need(rev and latest.get('version')==3 and latest['source']==h and
+             latest['sheet']==x['sheet_sha256'] and latest['parent']==fingerprint(rev)
+             and rev['label']==unknown() and x['label']==unknown(),'invalid correction chain')
+        label=latest['label']
+    elif d.read_json('labels/attempt-v3/'+h+'.json') is not None:
         d.denied.add(h)
-        return 'waiting: editorial intent'
-    if retry:
-        label=corrected_label(d,ai,h,x,sheet_key,rev)
-    elif rev and rev['label'].get('private',True):
-        d.denied.add(h)
-        return 'private or uncertain'
-    elif correction:
-        label=classify_shot(correction,True)
+        return 'waiting: interrupted correction'
     elif rev:
         label=rev['label']
-    elif os.getenv('OPENAI_API_KEY'):
-        sheet=d.fetch(sheet_key,d.temp/(h+'.jpg'))
-        need(file_hash(sheet)==x['sheet_sha256'],'relabel image changed')
-        from video_rules import ai_label
-        label=ai_label(dict(duration=x['seconds']),sheet,budget=ai.spend)
-        d.put_json(token,dict(version=2, source=h,parent=fingerprint(x),
-                              sheet=x['sheet_sha256'],label=label))
+    elif x['label']!=unknown():
+        d.denied.add(h)
+        return 'private source'
+    elif correction:
+        label=classify_shot(correction,True)
+        if not label.get('private',True) and not label.get('windows'):
+            # A candidate is a request for review. Local quality estimates do
+            # not establish content, consent, speaker identity or a purchase.
+            from video_rules import seconds_scores
+            sheet=d.fetch(sheet_key,d.temp/(h+'.jpg'))
+            need(file_hash(sheet)==x['sheet_sha256'],'candidate sheet changed')
+            intervals=[]
+            for i,score in enumerate(seconds_scores(sheet,x['seconds'])):
+                if score['good']:
+                    if not intervals or intervals[-1][1]!=i:
+                        intervals.append([i,i])
+                    intervals[-1][1]=min(i+1,x['seconds'])
+            d.review_timings[h]=dict(scope='review_only',sheet=x['sheet_sha256'],
+                                     intervals=[r for r in intervals if r[1]-r[0]>=1.25])
+            return 'waiting: activity timing review'
     else:
-        d.known.pop(index_key,None)
-        return 'waiting: label service'
-    if phone and not correction and phone['subject'] != label.get('subject'):
-        from video_labels import HUNT_SHOTS
-        if not {phone['subject'],label.get('subject')}<=HUNT_SHOTS:
-            d.denied.add(h)
-            return 'conflicting labels'
+        return 'waiting: unclassified original'
+    if correction and not label.get('private',True) and label.get('subject')!=correction.get('subject'):
+        d.denied.add(h)
+        return 'conflicting labels'
     if label.get('private',True) or label.get('subject')=='unknown':
         d.denied.add(h)
         d.known.pop(index_key,None)
@@ -374,9 +350,7 @@ def relabel(d, ai, h, meta, x):
     d.revisions[h]=dict(label,editorial_purpose=purpose)
     if purpose=='hunt_broll':
         return 'trimmed B-roll'
-    if retry:
-        return 'structured label'
-    return 'reused label' if rev or correction else 'relabeled'
+    return 'reused label'
 
 
 def ingest(d, key, ai, active, preserve=False):
@@ -739,6 +713,8 @@ def sweep(d, mode, ai, now, budget=None):
             age = now-dt.datetime.fromisoformat(item['ModTime'].replace('Z','+00:00')).timestamp()
             if age<120:
                 return 'settling'
+            if os.getenv('TF_RECEIPTS_ONLY')=='1':
+                return 'deferred: fresh footage awaits scheduled intake'
             outcome = ingest(d,key,ai,active,preserve=True)
             decision = d.read_json('pending/'+digest+'.json')
             if decision and decision['routing'].get('private') and \
@@ -769,9 +745,9 @@ def sweep(d, mode, ai, now, budget=None):
         beat('stopped at time budget')
         return dict(events)
     if scripted:
+        d.review_timings={}
         if getattr(d,'unclassified',{}):
             events['backlog'] = len(d.unclassified)
-            d.correction_set=correction_batch(d)
         for h,(meta,prior) in sorted(getattr(d,'unclassified',{}).items()):
             if out_of_time():
                 events['deferred: time budget'] += 1
@@ -797,9 +773,9 @@ def sweep(d, mode, ai, now, budget=None):
             need(d.read_json('pending/'+x['md5']+'.json')==x,'changed index')
             if scripted:
                 from compile_scene_graph import verified_sale
-                label = x.get('label',unknown()) if x.get('label_version')==VERSION else unknown()
+                label = (x.get('label') or unknown()) if x.get('label_version')==VERSION else unknown()
                 label = getattr(d,'revisions',{}).get(x['sha256'],label)
-                if x['sha256'] in ai.labels:
+                if x['sha256'] in ai.labels and x['sha256'] not in getattr(d,'revisions',{}):
                     label = classify_shot(ai.labels[x['sha256']],True)
                 if restricted(d,x['sha256'],x['media'],ai.labels.get(x['sha256'])):
                     return 'private source'
@@ -891,7 +867,7 @@ def sweep(d, mode, ai, now, budget=None):
         beat('memory')
         attempt(lambda: record_memory(d, WORK, ai.labels, observations,anchors,timeline,activity,
                                       {x['sha256'] for x in rows if not getattr(ai,'story_mode',False)
-                                       or x['routing']['series'] in ('The_Hunt','Morning_Grind')}, checkpoint))
+                                       or BIBLE['series'].get(x['routing']['series'],{}).get('studio_recipe')}, checkpoint))
         beat('grouped')
         if getattr(ai,'story_mode',False):
             rows=[row for row in rows if row['sha256'] in getattr(d,'selection',{})]
@@ -911,10 +887,12 @@ def sweep(d, mode, ai, now, budget=None):
             break
         def produce():
             if getattr(ai,'story_mode',False):
-                if batch[0]['routing']['series'] not in ('The_Hunt','Morning_Grind'):
+                if not BIBLE['series'].get(batch[0]['routing']['series'],{}).get('studio_recipe'):
                     return 'waiting: approved story profile'
                 if not any(x['sha256'] in d.phone_ids for x in batch):
                     return 'waiting: phone footage'
+                if not all(d.inputs.get(x['media'])==x['sha256'] for x in batch):
+                    return 'waiting: unresolved original'
             bed='none'
             if not getattr(ai,'story_mode',False):
                 route = BIBLE['series'][batch[0]['routing']['series']]

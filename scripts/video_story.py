@@ -9,7 +9,7 @@ import subprocess
 import sys
 from zoneinfo import ZoneInfo
 
-from video_api import Hold, need, file_hash
+from video_api import Hold, need, file_hash, fingerprint
 from video_labels import HUNT_SHOTS, valid_windows
 from video_rules import seconds_scores
 
@@ -216,7 +216,9 @@ def compile_story(indexes,sheets):
         remaining=c['units']
         start=c['at']
         while remaining:
-            units=2 if remaining%2==0 else min(3,remaining)
+            # Keep the opening within the measured hook. Never pad a short original.
+            hook=direct.EXAMPLES['patina_v6']['steps'][0]['frames']//GRID
+            units=min(remaining,hook) if not spans else (2 if remaining%2==0 else min(3,remaining))
             x=c['x']
             spans.append(dict(sha256=x['sha256'],media_file=x['media'],source_frame=start,
                               frames=units*GRID,evidence=c['w']['use'],subject=x['label']['subject'],
@@ -227,12 +229,18 @@ def compile_story(indexes,sheets):
             remaining-=units
     need(len(spans)>=4,'missing beat evidence')
     date=datetime.fromtimestamp(spans[0]['capture_time'],ZoneInfo('America/Los_Angeles'))
+    from editorial.continuity import brief
+    series=indexes[0]['routing']['series']
+    direction=brief(dict(series=series,stage='review',story=date.date().isoformat(),
+                         sources=sorted(tally)),[])
+    need(direction['status']=='preview' and not direction['publish'],'missing editorial direction')
     plan=direct.activity_plan(spans,morning,date,sources,sharp)
+    plan['editorial']=direction
     for i,(span,shot) in enumerate(zip(spans,plan['shots'])):
         span['scene_number']=i+1
         span['card']={k:v for k,v in shot.items() if k not in ('src','source_use','at','dur')}
-    return dict(series='Morning_Grind' if morning else 'The_Hunt',version=2,story=True,
-                review_only=True,style_profile='Story_Cut',studio_plan=plan,day_window=list(window) if window else None,
+    return dict(series=series,version=2,story=True,
+                review_only=True,style_profile=direction['profile'],studio_plan=plan,day_window=list(window) if window else None,
                 motion=plan['motion'],fps=FPS,grid=GRID,scenes=spans,total_duration_sec=15,
                 audio_track=dict(music_bed='none',voice_clips=[]),qa_verification={})
 
@@ -279,6 +287,8 @@ def render_story(d,graph,key):
     if rec and ready in d.known:
         need(rec['graph']==graph and d.stat(ready)['Hashes']['md5']==rec['md5'],'changed story')
         return 'story verified'
+    need(not rec and ready not in d.known and WORK+'/previews/'+key+'.plan.json' not in d.known,
+         'incomplete private draft needs reconciliation')
     work=d.temp/key
     work.mkdir(exist_ok=True)
     shots=[]
@@ -303,11 +313,19 @@ def render_story(d,graph,key):
     subprocess.run(['ffmpeg','-nostdin','-y','-v','error','-xerror','-i',str(output),'-vf',
                     'fps=2,scale=144:256,tile=6x5','-frames:v','1',str(preview)],
                    capture_output=True,check=True,timeout=90)
+    # Use the same source manifest and replay format as an explicit Studio request.
+    from studio.workspace import attach
+    mapping={shot['src']:dict(id=file_id,sha256=scene['sha256'],source_scope=scope)
+             for shot,scene,file_id,scope in zip(shots,scenes,graph['source_ids'],graph['source_origins'])}
+    sealed=dict(plan)
+    attach(sealed,mapping,output)
+    sealed['studio'].update(graph=key,request=None)
+    d.put_json('previews/'+key+'.plan.json',sealed)
     d.put(WORK+'/previews/'+key+'.jpg',preview)
     context={s['sha256']:d.find_context[s['sha256']] for s in scenes
              if s['sha256'] in getattr(d,'find_context',{})}
     d.put_json('review/'+key+'.json',dict(graph=graph,sha256=file_hash(output),find_context=context,
-        day_memory=getattr(d,'memory_key',None),
+        day_memory=getattr(d,'memory_key',None),plan_fingerprint=fingerprint(sealed),
         md5=file_hash(output,'md5'),preview_sha256=file_hash(preview),
         run_id=os.getenv('GITHUB_RUN_ID'),qa=dict(frames=frames,technical_checks=True,editorial_approval=None)))
     d.put(ready,output)
@@ -337,7 +355,7 @@ def transcribe_staged():
             segments=captions(source,h,json.loads(record.read_bytes()),ScriptProviders(),tmp)
             if segments:
                 source.with_suffix('.transcript.json').write_text(json.dumps([
-                    dict(start=s['start_ms']/1000,end=s['end_ms']/1000,text=s['text']) for s in segments]))
+                    dict(s,start=s['start_ms']/1000,end=s['end_ms']/1000) for s in segments]))
 
 
 if __name__=='__main__' and sys.argv[1:]==['--verified-stage']:

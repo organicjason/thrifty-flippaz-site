@@ -101,7 +101,7 @@ def compile_graph(indexes, sheets, ai):
     need(0 < len(indexes)==len(sheets)<=LIMIT, 'invalid selection size')
     for x,p in zip(indexes,sheets):
         need(file_hash(p)==x['sheet_sha256'] and not x['routing']['private'], 'index and sheet mismatch')
-    if getattr(ai,'story_mode',False) and indexes[0]['routing']['series'] in ('The_Hunt','Morning_Grind'):
+    if getattr(ai,'story_mode',False) and BIBLE['series'].get(indexes[0]['routing']['series'],{}).get('studio_recipe'):
         need(len({x['routing']['series'] for x in indexes})==1,'mixed series')
         from video_story import compile_story
         return compile_story(indexes,sheets)

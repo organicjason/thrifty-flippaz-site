@@ -238,7 +238,16 @@
         ]
       ]
     },
+    "Morning_Grind": {
+      "seconds": [15, 15],
+      "content_type": "behind_the_scenes",
+      "plot_id": "coming_back",
+      "profiles": ["Story_Cut"],
+      "studio_recipe": "morning_grind",
+      "beats": [[0, 3, "travel"], [3, 15, "morning"]]
+    },
     "The_Hunt": {
+      "studio_recipe": "sourcing_run",
       "seconds": [
         12,
         15
@@ -260,7 +269,7 @@
           "hunt_moment"
         ]
       ],
-      "note": "Jay 2026-12-13: daily hunt footage cut by script. Visual only: no item names, prices or claims; Jay's own words as captions when filmed as JASON_."
+      "note": "Use verified visual evidence in capture order. Caption only verified owner speech intervals. An outing alone establishes no transaction."
     }
   },
   "effects_registry": {

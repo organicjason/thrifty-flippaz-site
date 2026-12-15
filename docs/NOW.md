@@ -25,7 +25,7 @@ Use the [running jokes and business milestones](RUNNING_JOKES.md) alongside the 
 
 - Start with [the same production checkout](https://github.com/organicjason/thrifty-flippaz-site/tree/production/cloudflare) and run `python3 scripts/studio/workspace.py`. Compare the revision, request, benchmark and renderer hashes when switching tools. Check open branches and PRs for work in progress.
 - [Studio references](VIDEO_BENCHMARKS.md) · [current request](../config/studio-request.txt) · [director](../scripts/studio/direct.py) · [renderer](../scripts/studio/render.py) · [runs](https://github.com/organicjason/thrifty-flippaz-site/actions/workflows/studio.yml). Changing the live request triggers a new run. Reopening a saved plan requires no new request.
-- In the private Drive folder `02_INDEXED_VAULT/_pipeline/previews`, use the matching `studio-<date>-<run>.plan.json` and MP4. [Resume an edit](HANDOFF.md#resume-a-studio-edit) from the saved plan. Keep originals, private feedback and previews in Drive. The separate phone intake job has its own format.
+- In the private Drive folder `02_INDEXED_VAULT/_pipeline/previews`, use the matching `studio-<date>-<run>.plan.json` and MP4. [Resume an edit](HANDOFF.md#resume-a-studio-edit) from the saved plan. Keep originals, private feedback and previews in Drive. The phone graph and Studio use the same sealed plan for private comparison and history.
 
 ## Situation
 - **Night job ended.** About $1,000 of final pay is coming in. Cash on hand is a little over $200.
@@ -110,3 +110,5 @@ Music: none for now (merged #223); Jay adds music in Instagram.
 - 2026-12-14 · #256 adds a shared running-joke reference and private previews for Studio and scheduled post formats. No changes to live posting.
 
 - 2026-12-15 · [#303](https://github.com/organicjason/thrifty-flippaz-site/pull/303) merged. The [production pass](https://github.com/organicjason/thrifty-flippaz-site/actions/runs/49613639956) held six camera sources and excluded three tests. No new story. [#304](https://github.com/organicjason/thrifty-flippaz-site/pull/304) covers shared Studio rendering. The separate #296 day integration uses the same private timeline for selection and owner corrections. A new private story remains unverified.
+
+- 2026-12-15 · [#304](https://github.com/organicjason/thrifty-flippaz-site/pull/304) and [#305](https://github.com/organicjason/thrifty-flippaz-site/pull/305) merged. Follow the integration record in [VIDEO_PIPELINE.md](VIDEO_PIPELINE.md) for remaining #296 handoffs and proof requirements. A day review is not a finished story.

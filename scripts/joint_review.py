@@ -70,7 +70,10 @@ def review_state(number, pr, thread, sha, owner):
     renderer = str(number) == '304' and branch == 'joint/296-studio-renderer'
     day = (branch == 'joint/296-day-windows' and
            sha == '04356ecd9b2b621f757abd7d785f5f8bec911e50')
-    if not (labels or renderer or day) or states['Claude'] == 'object':
+    # One additional owner-reviewed handoff repair after the two changes above.
+    repair = (str(number)=='306' and branch=='joint/296-handoffs' and
+              'Existing handoffs only. No paid pass or publication.' in (pr.get('body') or ''))
+    if not (labels or renderer or day or repair) or states['Claude'] == 'object':
         return states
     # This records the owner's explicit delegation, never a vote attributed to Claude.
     approval = 'pending'

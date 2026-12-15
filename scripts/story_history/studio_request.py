@@ -1,11 +1,11 @@
 """Studio bridge (#270): turn Reel outputs in review into Studio requests. Dry run by default; never posts.
 
     python3 scripts/story_history/studio_request.py --history /private/history.json            # print requests
-    python3 scripts/story_history/studio_request.py --history /private/history.json --write     # replace config/studio-request.txt
+    python3 scripts/story_history/studio_request.py --history /private/history.json --write /private/studio-request.txt
 
 Notes come only from the events themselves (date, summary, unit names, recorded paid_cents), so the director
 gets no facts Jay didn't record. Held outputs, outputs with fewer than two distinct videos, and outputs whose
-videos an existing 04_READY_TO_POST plan already covers produce no request.
+videos an existing private preview or historical plan already covers produce no request.
 """
 import argparse
 import json
@@ -13,7 +13,6 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
-REQUEST = ROOT / "config/studio-request.txt"
 VIDEO = (".mov", ".mp4", ".m4v")
 ID = re.compile(r"^[A-Za-z0-9_-]{20,}$")
 
@@ -76,8 +75,8 @@ def request(history, output):
     by_digest = {}
     for a in assets.values():
         for e in a.get("edits", []):
-            if a.get("sha256") and e.get("plan"):
-                by_digest.setdefault(a["sha256"], set()).add(e["plan"])
+            if a.get("sha256") and (e.get("plan") or e.get("graph")):
+                by_digest.setdefault(a["sha256"], set()).add(e.get("plan") or e["graph"])
     covered = None
     for k in videos:
         plans = by_digest.get(assets[k]["sha256"], set())
@@ -110,11 +109,17 @@ def plan(history):
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--history", required=True, type=Path)
-    p.add_argument("--write", action="store_true", help="replace config/studio-request.txt with the first ready request")
+    p.add_argument("--write", type=Path, help="create a private request outside the checkout")
     a = p.parse_args()
     out = plan(json.loads(a.history.read_text(encoding="utf8")))
     if a.write and out["ready"]:
-        REQUEST.write_text(out["ready"][0]["request"], encoding="utf8")
+        import os
+        if a.write.resolve().is_relative_to(ROOT):
+            p.error("Keep private requests outside the repository")
+        with os.fdopen(os.open(a.write,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600),"w",encoding="utf8") as f:
+            f.write(out["ready"][0]["request"])
+        print(json.dumps(dict(ready=len(out["ready"]),held=len(out["held"]))))
+        return
     print(json.dumps(out, indent=2, sort_keys=True))
 
 

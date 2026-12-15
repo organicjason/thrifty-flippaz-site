@@ -119,6 +119,22 @@ class ApprovedQueue(unittest.TestCase):
         self.assertEqual(plan(self.queue(e), sold, {"sold-sku-a": {"media_id": "9"}}, DAY)["held"][0]["reason"],
                          "already posted")
 
+    def test_exact_destination_and_revocation(self):
+        from approved_queue import poster_queue
+        h=self.history()
+        h["assets"]["a"]["sha256"]="d"*64
+        q=dict(id="sku-a",kind="item",caption="Coat",image_url="https://example.org/a.jpg")
+        e=approve(h,"a","instagram","shop","Coat",["a"],"Jay","2026-12-14",destination=q)
+        def export(entry, item=q):
+            return poster_queue(self.queue(entry),h,{},DAY,{"sku-a":item})["approvals"]
+        self.assertEqual(export(e)[0]["media"][0]["id"],q["image_url"])
+        self.assertFalse(export(dict(e,revoked=True)))
+        self.assertFalse(export(e,dict(q,caption="Other")))
+        self.assertFalse(export(e,dict(q,image_url="https://example.org/b.jpg")))
+        self.assertFalse(export(self.shop_a(h)))
+        h["units"]["a"]["status"]="sold"
+        self.assertFalse(export(e))
+
     def test_no_caption_or_approver(self):
         h = self.history()
         for e in (self.shop_a(h, caption=" "), approve(h, "a", "instagram", "shop", "x", ["a"], "", "2026-12-14")):
