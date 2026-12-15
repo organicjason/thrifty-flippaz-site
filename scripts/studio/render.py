@@ -556,12 +556,27 @@ def shot_frames_b(shot, media):
         if n < need:
             raise ValueError(f"ladder with {len(shot.get('rows', [])[:5])} rows needs at least {need} frames "
                              f"({need / FPS:.2f} s); shot dur is {dur} s")
-    if shot['piece'] in B_PIECES:
+    if shot['piece']=='footage':
+        fh, base, layers = H, None, []
+    elif shot['piece'] in B_PIECES:
         fh, base, layers = B_PIECES[shot['piece']](shot)
     else:
         fh, base, raw = BUILD[shot['piece']](shot)
         layers = [dict(img=L, start_f=int(round(st * FPS)), lift=MO.TEXT_LIFT if st > 0 else 0) for L, st in raw]
-    B = _arr(base)
+    caption_layers=[]
+    for cue in shot.get('captions',[]):
+        tile=canvas()
+        draw=ImageDraw.Draw(tile)
+        font=J(53)
+        lines=wrap(cue['text'],font,890,draw)
+        if len(lines)>3 or not 0<=cue['start']<cue['end']<=n:
+            raise ValueError('caption outside visible interval')
+        y=1070 if shot['piece']=='callout' else 410
+        draw.rounded_rectangle((65,y-18,1015,y+70*len(lines)+9),radius=20,fill=(0,0,0,215))
+        for j,line in enumerate(lines):
+            draw.text((540,y+70*j),line,anchor='mt',font=font,fill=WHITE)
+        caption_layers.append((cue['start'],cue['end'],_arr(tile)))
+    B = _arr(base) if base is not None else None
     Ls = [(_arr(l['img']) if 'img' in l else None, l) for l in layers]
     _, _, fx, fy = MO.camera_params(shot)
     for f, src in enumerate(_source_frames(shot, media, fh, n)):
@@ -589,6 +604,9 @@ def shot_frames_b(shot, media):
                 _over(frame, arr, 1.0, 0, l['wipe'], f, l['start_f'], l.get('grow_f'))
             elif al > 0:
                 _over(frame, arr, al, dy)
+        for start,end,tile in caption_layers:
+            if start<=f<end:
+                _over(frame,tile)
         yield frame
 
 

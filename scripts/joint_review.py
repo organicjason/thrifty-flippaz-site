@@ -57,6 +57,28 @@ def comments(issue):
         page += 1
 
 
+def review_state(number, pr, thread, sha, owner):
+    """Jay authorized the reviewer substitution for #301 only during the #296 handoff."""
+    entries = list(thread)
+    states = assess(entries, sha, owner)
+    if (str(number) != '301' or pr['head']['ref'] != 'joint/296-labels' or
+            issue_for(pr) != '296' or pr.get('base', {}).get('ref') != 'production/cloudflare'):
+        return states
+    # This records the owner's explicit delegation, never a vote attributed to Claude.
+    approval = 'pending'
+    for item in entries:
+        if item['user']['login'].lower() != owner.lower():
+            continue
+        lines = item['body'].strip().splitlines()
+        if lines and lines[0] == 'Owner authorization #301 '+sha:
+            if all(any(line.startswith(prefix) and line[len(prefix):].strip() for line in lines)
+                   for prefix in ('Scope: ', 'Recorded by: ')):
+                approval = 'support'
+        if lines and lines[0] == 'Owner revoke #301 '+sha:
+            approval = 'object'
+    return {'Codex': states['Codex'], 'Owner': approval}
+
+
 def main():
     if len(sys.argv) == 1:
         page = 1
@@ -79,7 +101,7 @@ def main():
     thread = get('issues/' + issue)
     if 'pull_request' in thread or not thread['title'].startswith('[Joint review]'):
         raise SystemExit('Expected a joint design issue')
-    states = assess(comments(issue), sha, REPO.split('/')[0])
+    states = review_state(pr['number'], pr, comments(issue), sha, REPO.split('/')[0])
     print(thread['html_url'], sha, states)
     if set(states.values()) != {'support'}:
         raise SystemExit('Joint review unresolved. Compare tests and update the issue for this head.')

@@ -41,12 +41,12 @@ def plan_brief(plan, run, attempt):
 def from_drive(drive, run, attempt):
     if not run.isdigit() or not attempt.isdigit():
         raise Hold('Invalid Studio run')
-    names = json.loads(drive.rc('lsjson', drive.remote('04_READY_TO_POST'), '--files-only',
+    names = json.loads(drive.rc('lsjson', drive.remote('02_INDEXED_VAULT/_pipeline/previews'), '--files-only',
                                 '--include', 'studio-*-'+run+'.plan.json'))
     matches = [x['Name'] for x in names if re.fullmatch(r'studio-[0-9]{8}-'+run+r'\.plan\.json', x['Name'])]
     if len(matches) != 1:
         raise Hold('Missing or ambiguous Studio plan')
-    plan = json.loads(drive.rc('cat', drive.remote('04_READY_TO_POST/'+matches[0]), '--count', '2000000'))
+    plan = json.loads(drive.rc('cat', drive.remote('02_INDEXED_VAULT/_pipeline/previews/'+matches[0]), '--count', '2000000'))
     return plan_brief(plan, run, attempt)
 
 

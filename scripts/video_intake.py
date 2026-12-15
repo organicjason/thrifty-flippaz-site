@@ -14,7 +14,7 @@ import time
 
 from compile_scene_graph import BROLL, LIMIT, classify, compile_graph, select_profile, profile_for
 from render_video import deliver
-from video_timeline import blocks, memberships, refresh, video_time
+from video_timeline import blocks, memberships, refresh, video_time, screen_name
 from video_labels import VERSION, reviewed_labels, classify_shot, unknown, apply_label
 from video_api import BIBLE, Hold, file_hash, fingerprint, need
 
@@ -112,14 +112,15 @@ class Drive:
 
     def warm(self):
         """Fetch small immutable records in one listing, checking each against inventory on use."""
-        if self.root != 'tf:':
+        if self.root not in ('tf:', 'tf,root_folder_id='+ROOT_ID+':'):
             return
         cache = self.temp/'records'
         paths = []
         for key, item in self.known.items():
             if (key.startswith(VAULT+'/') and item['Size'] < 4_000_000 and
+                    (self.root=='tf:' or not key.startswith(WORK+'/visual/stills-v2/')) and
                     (key.endswith('/_index.json') or re.fullmatch(re.escape(WORK)+
-                     r'/(?:pending|archive-delivered|visual/stills-v2)/[a-f0-9]{32}\.json',key))):
+                     r'/(?:pending|indexed|archive-delivered|visual/stills-v2)/[a-f0-9]{32}\.json',key))):
                 self.remote(key)
                 paths.append(key[len(VAULT)+1:])
         if paths:
@@ -207,6 +208,82 @@ def extract(path, out, *, picture_only=False):
                 sheet_sha256=file_hash(sheet),captured=capture)
 
 
+def restricted(d, digest, name, correction=None):
+    """Check all aliases before choosing a cache key, opening a sheet or calling a model."""
+    if (screen_name(Path(name).name) or digest in getattr(d,'screen_digests',()) or
+            digest in getattr(d,'denied',())):
+        return True
+    for label in (getattr(d,'phone_labels',{}).get(digest), correction):
+        if label is not None and (label.get('private',True) or label.get('issue') or
+                label.get('subject') in ('screen','conflict') or label.get('candidate_unit') or
+                label.get('decision','Candidate')!='Candidate' or label.get('kind') in ('screenshot','photo')):
+            return True
+    row=getattr(d,'live_timeline',{}).get(digest)
+    return bool(row and (row.get('kind')!='video' or row.get('basis')!='com.apple.quicktime.creationdate'))
+
+
+def relabel(d, ai, h, meta, x):
+    """Bind a versioned label to an existing index. Never replace an earlier decision."""
+    phone=getattr(d,'phone_labels',{}).get(h)
+    correction=ai.labels.get(h)
+    if phone and (phone.get('windows') or phone.get('crop') or phone.get('sequence') or phone.get('sale_slug')):
+        correction=correction or phone
+    if restricted(d,h,meta['Path'],correction):
+        d.denied.add(h)
+        return 'private source'
+    need(x['sha256']==h and x['md5']==meta['Hashes']['md5'] and d.phone_ids[h]==meta['ID'],
+         'relabel identity changed')
+    base=VAULT+'/'+BROLL+'/'+h+'/'
+    need(x['media']==base+'source.MOV' and x['sheet']==base+'_contact_sheet.jpg',
+         'unexpected original index path')
+    marker=d.read_json('indexed/'+x['md5']+'.json')
+    need(marker and marker.get('sha256')==h, 'original receipt changed')
+    sheet_key=base+'_contact_sheet.jpg'
+    index_key=base+'_index.json'
+    need(index_key in d.library and sheet_key in d.library,'missing original index')
+    d.known[index_key]=d.library[index_key]
+    d.known[sheet_key]=d.library[sheet_key]
+    try:
+        need(d.record(index_key)==x, 'changed original index')
+    finally:
+        d.known.pop(index_key,None)
+    token='labels/v2/'+h+'.json'
+    rev=d.read_json(token)
+    if rev and rev.get('label',{}).get('private',True):
+        d.denied.add(h)
+        return 'private or uncertain'
+    if correction:
+        label=classify_shot(correction,True)
+    elif rev:
+        need(rev['source']==h and rev['parent']==fingerprint(x) and
+             rev['sheet']==x['sheet_sha256'],'relabel receipt changed')
+        label=rev['label']
+    elif os.getenv('OPENAI_API_KEY'):
+        sheet=d.fetch(sheet_key,d.temp/(h+'.jpg'))
+        need(file_hash(sheet)==x['sheet_sha256'],'relabel image changed')
+        from video_rules import ai_label
+        label=ai_label(dict(duration=x['seconds']),sheet,budget=ai.spend)
+        d.put_json(token,dict(version=2, source=h,parent=fingerprint(x),
+                              sheet=x['sheet_sha256'],label=label))
+    else:
+        d.known.pop(index_key,None)
+        return 'waiting: label service'
+    if phone and not correction and phone['subject'] != label.get('subject'):
+        from video_labels import HUNT_SHOTS
+        if not {phone['subject'],label.get('subject')}<=HUNT_SHOTS:
+            d.denied.add(h)
+            return 'conflicting labels'
+    if label.get('private',True) or label.get('subject')=='unknown':
+        d.denied.add(h)
+        d.known.pop(index_key,None)
+        return 'private or uncertain'
+    d.known[index_key]=d.library[index_key]
+    d.inputs[x['media']]=h
+    d.known[x['media']]=meta
+    d.revisions[h]=label
+    return 'reused label' if rev or correction else 'relabeled'
+
+
 def ingest(d, key, ai, active, preserve=False):
     item = d.known[key]
     md5 = item['Hashes']['md5']
@@ -230,10 +307,17 @@ def ingest(d, key, ai, active, preserve=False):
     sale_slug = ref[1] if ref and not preserve else None
     scripted = getattr(ai, 'scripted', False)
     correction = getattr(ai,'labels',{}).get(meta['sha256'])
-    screen = Path(key).name.lower().startswith(('screenrecording','screen recording'))
+    screen = restricted(d,meta['sha256'],key,correction)
+    if screen:
+        correction = None
+        d.denied = set(getattr(d,'denied',())) | {meta['sha256']}
+    if getattr(d,'in_place',False) and getattr(d, 'live_timeline', None):
+        need(d.phone_ids.get(meta['sha256']) in d.live_timeline[meta['sha256']]['ids'],
+             'phone input identity changed')
     route_key = cache+fingerprint([owner,sale_slug,VERSION,correction,screen] if scripted else [owner,sale_slug])+'.json'
     index = d.read_json(route_key)
     sheet = d.fetch(WORK+'/'+cache+'_contact_sheet.jpg',dest/'_contact_sheet.jpg')
+    need(file_hash(sheet)==meta['sheet_sha256'],'contact sheet changed')
     if not index:
         segments = []
         for i,name in enumerate(meta['parts'] if owner else []):
@@ -264,6 +348,11 @@ def ingest(d, key, ai, active, preserve=False):
     for name in ['_contact_sheet.jpg']+meta['parts']:
         d.put(base+'/'+name,d.fetch(WORK+'/'+cache+name,dest/name))
     # Commit the resumable intent before moving a source. No deletion API.
+    if (preserve and getattr(ai,'story_mode',False) and not screen and not correction and
+            os.getenv('OPENAI_API_KEY') and index['label']['subject']=='unknown'):
+        # An uncertain model result is a privacy hold, not a pre-restoration backlog entry.
+        d.put_json('labels/v2/'+meta['sha256']+'.json',dict(version=2,source=meta['sha256'],
+                   parent=fingerprint(index),sheet=index['sheet_sha256'],label=index['label']))
     d.put_json('pending/'+md5+'.json',index)
     if preserve and getattr(d,'in_place',False):
         # #289: index the phone original where it is. The vault folder keeps only the index,
@@ -310,7 +399,7 @@ def music_bed(d, style, batch):
 
 def speech_cues(d, x, ai):
     """VAD timestamps only. Do not treat every nearby speaker as the owner."""
-    if (x.get('owner_audio') or not x['parts'] or (d.root!='tf:' and not getattr(ai,'local_cues',False)) or
+    if (getattr(ai,'story_mode',False) or x.get('owner_audio') or not x['parts'] or (d.root!='tf:' and not getattr(ai,'local_cues',False)) or
             x['label'].get('subject') not in {'rack','fresh_rack','inspection','haul','carry','storage','packing'}):
         return []
     cache='moments/voice-v1/'+x['sha256']+'.json'
@@ -432,6 +521,11 @@ def sweep(d, mode, ai, now, budget=None):
             events[fn()] += 1
         except Deferred:
             events['deferred: time budget'] += 1
+        except Hold as exc:
+            if str(exc).startswith('deferred:'):
+                events[str(exc)] += 1    # e.g. the daily paid-AI cap: waits, never a failure
+            else:
+                events['held: '+str(exc)] += 1
         except Exception as exc:
             # Provider errors and filenames can contain private text.
             events['held: '+(str(exc) if isinstance(exc,Hold) else type(exc).__name__)] += 1
@@ -552,7 +646,11 @@ def sweep(d, mode, ai, now, budget=None):
             if outcome=='indexed':
                 d.put_json('indexed/'+digest+'.json',{'sha256':decision['sha256']})
             if outcome=='indexed':
-                held_back.discard(h_queued)
+                if getattr(ai,'story_mode',False):
+                    # Never put fresh camera footage into an unlabelled fallback while awaiting binding.
+                    held_back.add(decision['sha256'])
+                else:
+                    held_back.discard(h_queued)
             return outcome
         if out_of_time():
             events['deferred: time budget'] += 1
@@ -567,6 +665,20 @@ def sweep(d, mode, ai, now, budget=None):
             events['deferred: time budget'] += 1
         beat('stopped at time budget')
         return dict(events)
+    if scripted:
+        if getattr(d,'unclassified',{}):
+            events['backlog'] = len(d.unclassified)
+        for h,(meta,prior) in sorted(getattr(d,'unclassified',{}).items()):
+            if out_of_time():
+                events['deferred: time budget'] += 1
+                return dict(events)
+            attempt(lambda: relabel(d,ai,h,meta,prior))
+            beat('label review')
+        # A deferred decision must not fall back to the old unclassified camera path.
+        held_back.update(set(getattr(d,'unclassified',{}))-set(getattr(d,'revisions',{})))
+        if any(k.startswith('held:') for k in events):
+            return dict(events)
+        beat('labels')
     beat('collect')
     rows, observations, indexed = [], {}, {}
     for path in sorted(d.known):
@@ -582,11 +694,19 @@ def sweep(d, mode, ai, now, budget=None):
             if scripted:
                 from compile_scene_graph import verified_sale
                 label = x.get('label',unknown()) if x.get('label_version')==VERSION else unknown()
+                label = getattr(d,'revisions',{}).get(x['sha256'],label)
                 if x['sha256'] in ai.labels:
                     label = classify_shot(ai.labels[x['sha256']],True)
+                if restricted(d,x['sha256'],x['media'],ai.labels.get(x['sha256'])):
+                    return 'private source'
                 sale = x.get('sale_slug')
                 x = apply_label(x,label,sale if sale and verified_sale(sale) else None)
                 label = x['label']
+                if getattr(ai,'story_mode',False) and not label.get('private',True):
+                    from video_story import story_ranges
+                    if story_ranges(x):
+                        # A bounded close-up can support the Studio evidence beat only.
+                        x['routing']=dict(x['routing'],series='The_Hunt',private=False)
                 indexed[x['sha256']] = x
                 duration=label.get('duration',x['seconds'])
                 observations[x['sha256']] = dict(label, kind='video', duration=duration, captured=x.get('captured'),
@@ -597,6 +717,14 @@ def sweep(d, mode, ai, now, budget=None):
                 return 'b_roll'
             if WORK+'/delivered/'+x['sha256']+'.json' in d.known:
                 return 'completed'
+            if WORK+'/story-drafts/'+x['sha256']+'.json' in d.known:
+                proof=d.read_json('story-drafts/'+x['sha256']+'.json')
+                prior=d.read_json('review/'+proof['graph']+'.json')
+                output=WORK+'/previews/'+proof['graph']+'.mp4'
+                need(prior and prior['graph'].get('story') and
+                     any(s['sha256']==x['sha256'] for s in prior['graph']['scenes']) and
+                     d.known.get(output,{}).get('Hashes',{}).get('md5')==prior['md5'],'story changed')
+                return 'story verified'
             if scripted:
                 observations[x['sha256']]['speech_cues'] = speech_cues(d,x,ai)
             rows.append(x)
@@ -619,7 +747,11 @@ def sweep(d, mode, ai, now, budget=None):
         own = list(review_batches(timeline, hints, indexed, ai.labels, d.phone_labels, d.known, WORK,
                                   fetchable, REVIEW_LIMIT, denied))
         skip = denied | frozenset(h for batch in own for h, _, _ in batch)
-        for batch in own + list(review_groups(timeline, indexed, ai.labels, d.phone_labels, d.known, WORK, skip)):
+        reviews = list(review_groups(
+            timeline, indexed, ai.labels, d.phone_labels, d.known, WORK, skip))
+        for batch in own + reviews:
+            if getattr(ai,'story_mode',False) and any(h in getattr(d,'unclassified',{}) for h,_,_ in batch):
+                continue  # a relabel never regenerates a bare camera preview
             if out_of_time():
                 events['deferred: time budget'] += 1
                 return dict(events)
@@ -652,9 +784,14 @@ def sweep(d, mode, ai, now, budget=None):
             beat('stopped at time budget')
             break
         def produce():
+            if getattr(ai,'story_mode',False):
+                if batch[0]['routing']['series']!='The_Hunt':
+                    return 'waiting: approved story profile'
+                if not any(x['sha256'] in d.phone_ids for x in batch):
+                    return 'waiting: phone footage'
             route = BIBLE['series'][batch[0]['routing']['series']]
             style = profile_for(select_profile(route,batch[0].get('sale_slug')))
-            bed = music_bed(d,style,batch)
+            bed = 'none' if getattr(ai,'story_mode',False) else music_bed(d,style,batch)
             sheets = [d.fetch(x['sheet'],d.temp/(x['sha256']+'.jpg')) for x in batch]
             try:
                 graph = compile_graph(batch,sheets,ai)
@@ -663,6 +800,17 @@ def sweep(d, mode, ai, now, budget=None):
                 if str(exc) in ('hunt needs footage','hunt needs clean opening','sequence needs variety','missing beat evidence','short shoot') and scripted:
                     return 'waiting: '+str(exc)
                 raise
+            if graph.get('story'):
+                from video_story import finish_voice
+                finish_voice(d,graph,ai)
+                key=fingerprint(graph)
+                d.put_json('graphs/'+key+'.json',graph)
+                result=deliver(d,graph,ai,key)
+                for h in sorted({s['sha256'] for s in graph['scenes']}):
+                    d.put_json('story-drafts/'+h+'.json',dict(graph=key))
+                return result
+            if getattr(ai,'story_mode',False):
+                return 'waiting: approved story profile'
             graph['audio_track']['music_bed'] = bed
             key = fingerprint([graph,d.known[GOLD+'/'+bed+'.m4a']['Hashes']['md5'] if bed!='none' else 'none'])
             d.put_json('graphs/'+key+'.json',graph)

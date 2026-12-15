@@ -101,6 +101,9 @@ def compile_graph(indexes, sheets, ai):
     need(0 < len(indexes)==len(sheets)<=LIMIT, 'invalid selection size')
     for x,p in zip(indexes,sheets):
         need(file_hash(p)==x['sheet_sha256'] and not x['routing']['private'], 'index and sheet mismatch')
+    if getattr(ai,'story_mode',False) and all(x['routing']['series']=='The_Hunt' for x in indexes):
+        from video_story import compile_story
+        return compile_story(indexes,sheets)
     first = indexes[0]['routing']
     series, item = first['series'], first['item_slug']
     need(series in BIBLE['series'], 'unrouted footage')

@@ -1,5 +1,5 @@
 # Studio: AI-directed, script-rendered Reels (Jay 2026-12-13, docs/VIDEO_BENCHMARKS.md).
-# Edit config/studio-request.txt (notes + Drive file IDs) -> one Reel in Drive 04_READY_TO_POST.
+# Edit config/studio-request.txt (notes + Drive file IDs) -> one Reel in Drive 02_INDEXED_VAULT/_pipeline/previews.
 name: Studio
 on:
   push:
@@ -9,7 +9,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: studio
+  group: video-pipeline-production
   cancel-in-progress: false
 jobs:
   reel:
@@ -53,21 +53,16 @@ jobs:
         env:
           RCLONE_CONFIG: ${{ runner.temp }}/rclone.conf
         run: /usr/bin/python3 scripts/studio/workspace.py stage
-      - name: Transcripts (faster-whisper, free)
-        run: |
-          for f in media/*; do
-            case "${f,,}" in *.mov|*.mp4|*.m4v) ;; *) continue ;; esac
-            ffmpeg -v error -y -i "$f" -ac 1 -ar 16000 "$RUNNER_TEMP/a.wav" || continue
-            python3 - "$RUNNER_TEMP/a.wav" "${f%.*}.transcript.json" <<'PY' || echo "transcript unavailable"
-          import json, sys, wave, numpy as np
-          from faster_whisper import WhisperModel
-          w = wave.open(sys.argv[1]); a = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
-          segs, _ = WhisperModel('base.en', compute_type='int8').transcribe(a)
-          json.dump([dict(start=round(s.start, 2), end=round(s.end, 2), text=s.text.strip()) for s in segs], open(sys.argv[2], 'w'), indent=1)
-          PY
-          done
+      - name: Transcribe verified owner intervals only
+        env:
+          RCLONE_CONFIG: ${{ runner.temp }}/rclone.conf
+        run: python3 scripts/video_story.py --verified-stage
       - name: Direct, render, review
         env:
+          RCLONE_CONFIG: ${{ runner.temp }}/rclone.conf
+          TF_SERIAL_VIDEO_BUDGET: '1'
+          OPENAI_DAILY_BUDGET_USD: '2.00'
+          STUDIO_MODEL: gpt-4o
           OPENAI_API_KEY: ${{ secrets.CHATGBTAPI }}
         run: |
           notes=$(sed -n 's/^notes: *//p' config/studio-request.txt)
@@ -75,9 +70,9 @@ jobs:
           echo "motion: ${STUDIO_MOTION:-a}" | tee -a "$GITHUB_STEP_SUMMARY"
           python3 scripts/studio/direct.py media out "$notes" > "$RUNNER_TEMP/direct.log" 2>&1
           /usr/bin/python3 scripts/studio/workspace.py seal
-      - name: Save to Drive 04_READY_TO_POST
+      - name: Save to Drive 02_INDEXED_VAULT/_pipeline/previews
         run: |
           name="studio-$(date -u +%Y%m%d)-${{ github.run_id }}"
-          rclone --config "$RUNNER_TEMP/rclone.conf" copyto out/reel.mp4 "tf:04_READY_TO_POST/$name.mp4"
-          rclone --config "$RUNNER_TEMP/rclone.conf" copyto out/plan.json "tf:04_READY_TO_POST/$name.plan.json"
-          echo "Saved $name.mp4 to 04_READY_TO_POST" | tee -a "$GITHUB_STEP_SUMMARY"
+          rclone --config "$RUNNER_TEMP/rclone.conf" copyto out/reel.mp4 "tf:02_INDEXED_VAULT/_pipeline/previews/$name.mp4"
+          rclone --config "$RUNNER_TEMP/rclone.conf" copyto out/plan.json "tf:02_INDEXED_VAULT/_pipeline/previews/$name.plan.json"
+          echo "Saved $name.mp4 to 02_INDEXED_VAULT/_pipeline/previews" | tee -a "$GITHUB_STEP_SUMMARY"

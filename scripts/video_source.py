@@ -53,6 +53,7 @@ def business_drive():
                                            '--drive-skip-shortcuts')):
                 key = VAULT+'/'+item['Path']
                 if re.fullmatch(VAULT+r'/[A-Za-z_]+/[a-f0-9]{64}/(source\.MOV|_index\.json|_contact_sheet\.jpg)',key):
+                    need(key not in self.library,'duplicate library entry')
                     self.library[key] = item
             config = self.read_json('capture-source.json')
             need(config,'missing TF Intake configuration')
@@ -85,6 +86,8 @@ def business_drive():
             # Preserve matching edit decisions. A decision applies only when its original is
             # present in TF Intake or in the library vault folder named by its SHA-256.
             self.inputs = {}
+            self.unclassified = {}
+            self.revisions = {}
             # An explicitly private decision denies that digest everywhere, including
             # its TF Intake alias in camera-only and chapter reviews (Codex on #292).
             self.denied = set()
@@ -92,6 +95,7 @@ def business_drive():
             vault = {k.split('/')[-2]:k for k in self.library if k.endswith('/source.MOV')}
             eligible = {h for h,r in timeline.items() if r['kind']=='video' and
                         r['basis']=='com.apple.quicktime.creationdate' and
+                        h not in getattr(self, 'screen_digests', set()) and
                         not self.phone_labels.get(h,{}).get('private')}
             library = 0
             for h in sorted(eligible):
@@ -113,6 +117,10 @@ def business_drive():
                 if decision['routing'].get('private') and decision.get('label',{}).get('subject') != 'unknown':
                     self.denied.add(h)
                 series = decision['routing']['series']
+                if (series==BROLL and h in self.phone_ids and h not in vault and
+                        decision.get('label',{}).get('subject')=='unknown' and not decision.get('sale_slug')):
+                    # Recover only in-place camera originals whose first pass had no label.
+                    self.unclassified[h]=(meta,decision)
                 if series==BROLL or decision['routing']['private'] or not re.fullmatch('[A-Za-z_]+',series):
                     continue
                 folder = VAULT+'/'+series+'/'+h+'/'
@@ -165,8 +173,15 @@ if __name__=='__main__':
         report = sweep(drive, 'timeline' if mode in ('check','prepare') else mode,
                        ScriptProviders(drive), time.time(),
                        budget=float(os.getenv('INTAKE_BUDGET_MIN','15'))*60)
+        if mode=='process':
+            if report.get('private story draft'):
+                report['editorial_status']='story draft for owner review'
+            elif report.get('private draft'):
+                report['editorial_status']='capture preview only - fails finished video standard'
+            else:
+                report['editorial_status']='no new story'
         print(json.dumps(report))
         if os.getenv('GITHUB_STEP_SUMMARY'):
             with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as out:
                 print(json.dumps(report),file=out)
-        sys.exit(int(any(k.startswith('held:') for k in report)))
+        sys.exit(int(any(k.startswith('held:') for k in report) or bool(report.get('private draft') and not report.get('private story draft'))))
