@@ -49,6 +49,18 @@
         ]
       }
     },
+    "davis-sanford-traverse-tripod": {
+      "facebook_marketplace": {
+        "status": "posted",
+        "url": "https://www.facebook.com/marketplace/item/30067682756168712/",
+        "listingId": "30067682756168712",
+        "postedAt": "2026-12-14",
+        "verifiedAt": "2026-12-15T03:13:34Z",
+        "evidence": [
+          "data/marketplace/marketplace-posted.json (Dash)"
+        ]
+      }
+    },
     "dennis-the-menace-signed-sketches": {
       "facebook_marketplace": {
         "status": "posted",
