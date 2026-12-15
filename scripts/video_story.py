@@ -324,7 +324,9 @@ def render_story(d,graph,key):
                     'fps=2,scale=144:256,tile=6x5','-frames:v','1',str(preview)],
                    capture_output=True,check=True,timeout=90)
     d.put(WORK+'/previews/'+key+'.jpg',preview)
-    d.put_json('review/'+key+'.json',dict(graph=graph,sha256=file_hash(output),
+    context={s['sha256']:d.find_context[s['sha256']] for s in scenes
+             if s['sha256'] in getattr(d,'find_context',{})}
+    d.put_json('review/'+key+'.json',dict(graph=graph,sha256=file_hash(output),find_context=context,
         md5=file_hash(output,'md5'),preview_sha256=file_hash(preview),
         run_id=os.getenv('GITHUB_RUN_ID'),qa=dict(frames=frames,technical_checks=True,editorial_approval=None)))
     d.put(ready,output)

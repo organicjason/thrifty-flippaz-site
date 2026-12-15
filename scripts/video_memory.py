@@ -244,6 +244,92 @@ def library_stills(d, work, checkpoint):
              '--drive-skip-shortcuts','--fast-list','--transfers','8','--retries','1')
 
 
+def find_context(labels,timeline,screen_hashes,excluded,events,geometry,links):
+    """Order observations before filtering pictures. Adjacency never grants edit rights."""
+    by_id={i:h for h,r in labels.items() for i in r.get('ids',[]) if i}
+    result={}
+    confirmations=defaultdict(set)
+    owners=defaultdict(set)
+    for event in events:
+        for ref in event.get('media',[]):
+            h=by_id.get(ref.get('id'))
+            uid=ref.get('unit')
+            if h and uid and ref.get('role')=='product' and uid in event.get('units',{}):
+                owners[h].add(uid)
+        for uid,u in event.get('units',{}).items():
+            if (event.get('evidence') and u.get('acquisition_source') in ('owner','purchase_record')
+                    and u.get('acquisition') in ('bought','passed')):
+                confirmations[uid].add(u['acquisition'])
+    def place(a,b):
+        left=timeline.get(a,{}).get('cells',[])
+        right=timeline.get(b,{}).get('cells',[])
+        if not left or not right:
+            return 'unknown'
+        return 'nearby' if set(left).intersection(right) else 'different area'
+    def kind(h):
+        if h in screen_hashes or (labels[h].get('kind')=='video' and labels[h].get('subject')=='screen'):
+            return 'screen recording'
+        return labels[h].get('kind','unknown')
+    def status(h):
+        unit=next(iter(owners[h])) if len(owners[h])==1 else None
+        if not unit or not confirmations[unit]:
+            return 'unconfirmed'
+        if len(confirmations[unit])!=1:
+            return 'conflicting evidence'
+        return 'confirmed bought' if 'bought' in confirmations[unit] else 'confirmed pass'
+    for day,groups in blocks(labels)['days'].items():
+        for group in groups:
+            sources=[h for h in group['sources'] if h not in excluded and
+                     timeline.get(h,{}).get('basis')!='export']
+            for i,h in enumerate(sources):
+                stamp=labels[h]['captured']
+                neighbors=[]
+                for k in sources[max(0,i-4):i+5]:
+                    if k==h:
+                        continue
+                    delta=labels[k]['captured']-stamp
+                    neighbors.append(dict(source=k,kind=kind(k),offset_seconds=delta,
+                                          place=place(h,k),scope='context_only'))
+                result[h]=dict(kind=kind(h),day=day,neighbors=neighbors,related=[],
+                               acquisition=status(h),scope='context_only')
+    def connect(a,b,method):
+        if a not in result or b not in result or a==b:
+            return
+        if labels[a]['captured']>labels[b]['captured']:
+            a,b=b,a
+        dt=labels[b]['captured']-labels[a]['captured']
+        overlap=owners[a] and owners[b] and owners[a]!=owners[b]
+        if overlap:
+            return
+        result[a]['related'].append(dict(source=b,method=method,offset_seconds=dt,place=place(a,b)))
+        result[b]['related'].append(dict(source=a,method=method,offset_seconds=-dt,place=place(a,b)))
+        # A follow-up must show the item outside or in the car. A later timestamp,
+        # a location change, a search or matching store fixtures cannot establish a purchase.
+        find=labels[a].get('setting')=='in_store' or labels[a].get('editorial_purpose')=='hunt_broll'
+        outside=labels[b].get('setting') in ('car','outside_store')
+        if (0<dt<=6*3600 and find and outside and kind(b)=='photo' and kind(a) in ('video','photo')
+                and not labels[a].get('private',True) and not labels[b].get('private',True)
+                and status(a)==status(b)=='unconfirmed'
+                and (method=='same item' or
+                     (labels[a].get('candidate_unit') and labels[a].get('candidate_unit')==labels[b].get('candidate_unit')))):
+            result[a]['acquisition']='likely bought'
+            result[b]['acquisition']='likely bought'
+    units=defaultdict(list)
+    for h in result:
+        if len(owners[h])==1:
+            units[next(iter(owners[h]))].append(h)
+    for seq in units.values():
+        for a,b in zip(seq,seq[1:]):
+            connect(a,b,'same item')
+    for pair,match in sorted(geometry.items()):
+        if match and match[0]=='geometry' and match[1]>=14:
+            connect(*pair.split('/'),'visual lead')
+    for h,rows in links.items():
+        for k in sorted({r['reference'] for r in rows if r.get('stable')}):
+            connect(h,k,'frame match')
+    return result
+
+
 def record_memory(d, work, reviewed, observations, anchors=None, timeline=None, activity=None,
                   candidates=None, checkpoint=lambda: None):
     """Incrementally cache local features. Keep originals and review records immutable."""
@@ -364,6 +450,13 @@ def record_memory(d, work, reviewed, observations, anchors=None, timeline=None, 
     links,_=connect(d,visual_labels,original,features,events,checkpoint, membership)
     result['moment_index']=matrix(labels,events,links)
     result['match_ranges']=links
+    if getattr(d,'story_context',False):
+        excluded={h for h,k in d.intents.items() if k=='exclude_test'}
+        d.find_context=find_context(labels,timeline or {},getattr(d,'screen_digests',set()),
+                                    excluded,events,hits,links)
+        result['find_context']=d.find_context
+        result['location_summary']=dict(tagged=sum(bool(r.get('cells')) for r in (timeline or {}).values()),
+                                         scanned=sum('cells' in r for r in (timeline or {}).values()))
     result['cut_targets']={k:target for k,hits in links.items()
         if (target:=choose(labels[k],hits,math.floor(labels[k]['duration']*30)))}
     if anchors is not None and not failures:

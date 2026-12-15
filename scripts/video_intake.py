@@ -620,6 +620,8 @@ def sweep(d, mode, ai, now, budget=None):
     timeline = {}
     activity = {}
     if scripted and (active or mode == 'timeline'):
+        d.intents=editorial_notes(d) if active else {}
+        d.story_context=active and getattr(ai,'story_mode',False)
         timeline = refresh(d, WORK)
         if timeline:
             summary = blocks(timeline)
@@ -645,7 +647,6 @@ def sweep(d, mode, ai, now, budget=None):
         attempt(chapters)
     if active and scripted:
         ai.labels = reviewed_labels(d, WORK)
-        d.intents=editorial_notes(d)
         for h,note in hints.items():
             if note.get('chapter')=='MORNING':
                 d.intents.setdefault(h,'morning_open')
@@ -902,6 +903,7 @@ def sweep(d, mode, ai, now, budget=None):
                 raise
             if graph.get('story'):
                 from video_story import finish_voice
+                # Save related evidence in private review only. It never adds a source to the edit.
                 finish_voice(d,graph,ai)
                 key=fingerprint(graph)
                 d.put_json('graphs/'+key+'.json',graph)
