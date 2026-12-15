@@ -152,9 +152,15 @@ def refresh(d, work):
     options = ('--drive-skip-shortcuts',)
     entries = d.entries if hasattr(d,'entries') else json.loads(
         d.rc('lsjson',remote,'--files-only','--hash-type','md5',*options))
+    # Drive permits same-name aliases. Keep every ID when the bytes match.
+    # A by-name download is unsafe only if those aliases disagree.
+    paths = {}
     for item in entries:
-        need('/' not in item['Path'] and item['Path'] not in ('.', '..'), 'invalid phone path')
-    need(len({item['Path'] for item in entries})==len(entries),'ambiguous business intake path')
+        name = item['Path']
+        need('/' not in name and name not in ('.', '..'), 'invalid phone path')
+        if Path(name).suffix.lower() in VIDEOS | STILLS | {'.json'}:
+            md5 = item.get('Hashes',{}).get('md5')
+            need(md5 and paths.setdefault(name,md5)==md5,'conflicting TF Intake names')
     name = 'capture-timeline.json'
     old = d.read_json(name) or {}
 
