@@ -1,0 +1,138 @@
+{
+ "slug": "where-to-sell-sports-collectibles-near-me",
+ "guide": "src/content/guides/where-to-sell-sports-collectibles-near-me.md",
+ "title": "Where to sell sports collectibles near me",
+ "round": 1,
+ "points": [
+  {
+   "point": "What to check, ranked by how much it tells you",
+   "section": "What to check, ranked by how much it tells you",
+   "query": "What to check, ranked by how much it tells you",
+   "description": "What to check, ranked by how much it tells you",
+   "alt": null,
+   "tag": null,
+   "anchor": "What to check, ranked by how much it tells you",
+   "tried": [
+    "What to check, ranked by how much it tells you"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Grade (cards)",
+   "section": "What to check, ranked by how much it tells you",
+   "query": "Grade (cards)",
+   "description": "Grade (cards)",
+   "alt": null,
+   "tag": null,
+   "anchor": "Grade (cards)",
+   "tried": [
+    "Grade (cards)"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/2295/2152056582_a93f9d06ee_b.jpg",
+    "https://live.staticflickr.com/8028/6956178128_f5f20c74ed_b.jpg",
+    "https://live.staticflickr.com/8150/6956176154_1bb6c0175e_b.jpg"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "What kind of sports collectible is it",
+   "section": "What kind of sports collectible is it?",
+   "query": "What kind of sports collectible is it",
+   "description": "What kind of sports collectible is it",
+   "alt": null,
+   "tag": null,
+   "anchor": "What kind of sports collectible is it",
+   "tried": [],
+   "seen": [],
+   "inconclusive": 1
+  },
+  {
+   "point": "Game-used and team-issued",
+   "section": "What kind of sports collectible is it?",
+   "query": "Game-used and team-issued",
+   "description": "Game-used and team-issued",
+   "alt": null,
+   "tag": null,
+   "anchor": "Game-used and team-issued",
+   "tried": [
+    "Game-used and team-issued"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/3841/14568998673_f0e9108f31_b.jpg",
+    "https://live.staticflickr.com/3895/14545487161_a29b958512_b.jpg",
+    "https://live.staticflickr.com/3904/14362427457_3d78a4af2f_b.jpg",
+    "https://live.staticflickr.com/3916/14568998423_72b1795d61_b.jpg"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Programs, tickets and media guides",
+   "section": "What kind of sports collectible is it?",
+   "query": "Programs, tickets and media guides",
+   "description": "Programs, tickets and media guides",
+   "alt": null,
+   "tag": null,
+   "anchor": "Programs, tickets and media guides",
+   "tried": [
+    "Programs, tickets and media guides"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Vintage equipment",
+   "section": "What kind of sports collectible is it?",
+   "query": "Vintage equipment",
+   "description": "Vintage equipment",
+   "alt": null,
+   "tag": null,
+   "anchor": "Vintage equipment",
+   "tried": [
+    "Vintage equipment"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/50/Vintage%2C_formerly_that_used_stereo_equipment_store.jpg/1280px-Vintage%2C_formerly_that_used_stereo_equipment_store.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Dusty_vintage_radio_equipment_is_surrounded_by_cobwebs_inside_an_abandoned_building.jpg/1280px-Dusty_vintage_radio_equipment_is_surrounded_by_cobwebs_inside_an_abandoned_building.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Detailed_view_of_vintage_audio_equipment_highlighting_various_electrical_components_and_circuits.jpg/1280px-Detailed_view_of_vintage_audio_equipment_highlighting_various_electrical_components_and_circuits.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/b/b0/Haslingfield%2C_vintage_agricultural_equipment_-_geograph.org.uk_-_8298414.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Medals",
+   "section": "What kind of sports collectible is it?",
+   "query": "Medals",
+   "description": "Medals",
+   "alt": null,
+   "tag": null,
+   "anchor": "Medals",
+   "tried": [
+    "Medals"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/3091/2564676913_def3fd292f.jpg"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Is the autograph authenticated",
+   "section": "Is the autograph authenticated?",
+   "query": "Is the autograph authenticated",
+   "description": "Is the autograph authenticated",
+   "alt": null,
+   "tag": null,
+   "anchor": "Is the autograph authenticated",
+   "tried": [
+    "Is the autograph authenticated"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/5337/10146825623_c168e4e717.jpg",
+    "https://live.staticflickr.com/7297/10146596314_eca963328c.jpg"
+   ],
+   "dry": 0
+  }
+ ],
+ "complete": false
+}

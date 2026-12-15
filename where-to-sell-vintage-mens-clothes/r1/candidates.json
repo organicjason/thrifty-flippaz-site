@@ -1,0 +1,231 @@
+{
+ "slug": "where-to-sell-vintage-mens-clothes",
+ "guide": "src/content/guides/where-to-sell-vintage-mens-clothes.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "What vintage men's clothing actually sells",
+   "section": "What vintage men's clothing actually sells?",
+   "description": "What vintage men's clothing actually sells",
+   "alt": null,
+   "tag": null,
+   "anchor": "What vintage men's clothing actually sells",
+   "query": "What vintage men's clothing actually sells",
+   "candidates": []
+  },
+  {
+   "point": "Military surplus",
+   "section": "What vintage men's clothing actually sells?",
+   "description": "Military surplus",
+   "alt": null,
+   "tag": null,
+   "anchor": "Military surplus",
+   "query": "Military surplus",
+   "candidates": [
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/17643132@N00/2437012533",
+     "image": "https://live.staticflickr.com/2112/2437012533_dac6f17123_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "firepile",
+     "title": "Black Hole Military Surplus",
+     "code": "1A"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/44451424@N00/4758356326",
+     "image": "https://live.staticflickr.com/4114/4758356326_9b5f687a43_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "breven52",
+     "title": "hobart military surplus welder",
+     "code": "1B"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/75062596@N00/16164593706",
+     "image": "https://live.staticflickr.com/7461/16164593706_ba3001ece1_b.jpg",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+     "creator": "Lars Plougmann",
+     "title": "Military surplus",
+     "code": "1C"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/26809429@N02/3352271137",
+     "image": "https://live.staticflickr.com/3579/3352271137_d2d4581e54_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "rutlo",
+     "title": "An old 7-11 turned into a military surplus store",
+     "code": "1D"
+    }
+   ]
+  },
+  {
+   "point": "Denim",
+   "section": "What vintage men's clothing actually sells?",
+   "description": "Denim",
+   "alt": null,
+   "tag": null,
+   "anchor": "Denim",
+   "query": "Denim",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Broken_twill_denim_Wrangler_13MWZ_jeans_(2026-01-21).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Broken_twill_denim_Wrangler_13MWZ_jeans_%282026-01-21%29.jpg/1280px-Broken_twill_denim_Wrangler_13MWZ_jeans_%282026-01-21%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Olgierd Rudak",
+     "title": "Broken twill denim Wrangler 13MWZ jeans (2026-01-21).jpg",
+     "code": "2A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Close-Up_of_Denim_Jeans.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Close-Up_of_Denim_Jeans.jpg/1280px-Close-Up_of_Denim_Jeans.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Partonez",
+     "title": "Close-Up of Denim Jeans.jpg",
+     "code": "2B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Close-up_of_Denim_Fabric.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Close-up_of_Denim_Fabric.jpg/1280px-Close-up_of_Denim_Fabric.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Andreiflorea993",
+     "title": "Close-up of Denim Fabric.jpg",
+     "code": "2C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Denim_130426.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/5/58/Denim_130426.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "Maurizio Baldi",
+     "title": "Denim 130426.jpg",
+     "code": "2D"
+    }
+   ]
+  },
+  {
+   "point": "Outerwear",
+   "section": "What vintage men's clothing actually sells?",
+   "description": "Outerwear",
+   "alt": null,
+   "tag": null,
+   "anchor": "Outerwear",
+   "query": "Outerwear",
+   "candidates": [
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/69131582@N00/3200222865",
+     "image": "https://live.staticflickr.com/3421/3200222865_7ccfb4e6e8_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "jbcurio",
+     "title": "Vintage Ad #704: Outerwear Mind",
+     "code": "3A"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/53499099@N00/5259423090",
+     "image": "https://live.staticflickr.com/5203/5259423090_9931fc80c5_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "CharmaineZoe's Marvelous Melange",
+     "title": "Georgian Fashion of 1836: Plate No 4 - Outerwear & Bonnets",
+     "code": "3B"
+    },
+    {
+     "source": "wikimedia",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=30849968",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/1/18/Auschwitz_outerwear_distinguish_yellow_Star_of_David.jpg",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+     "creator": "Takkk",
+     "title": "File:Auschwitz outerwear distinguish yellow Star of David.jpg",
+     "code": "3C"
+    },
+    {
+     "source": "wikimedia",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=37308605",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/d/da/Stole_%28outerwear%29.jpg",
+     "license": "CC0",
+     "license_url": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "David Ring",
+     "title": "<div class='fn'> stole (outerwear)</div>",
+     "code": "3D"
+    }
+   ]
+  },
+  {
+   "point": "Tees and sweatshirts",
+   "section": "What vintage men's clothing actually sells?",
+   "description": "Tees and sweatshirts",
+   "alt": null,
+   "tag": null,
+   "anchor": "Tees and sweatshirts",
+   "query": "Tees and sweatshirts",
+   "candidates": [
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/39908901@N06/7082256615",
+     "image": "https://live.staticflickr.com/7127/7082256615_7eac0658b6_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "m01229",
+     "title": "Insanely tacky tees and sweatshirts",
+     "code": "4A"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/87743767@N07/28675678256",
+     "image": "https://live.staticflickr.com/8419/28675678256_34ce5c6441_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Tradlands",
+     "title": "New labels for our vintage washed tees and sweatshirts coming this Fall.\ud83d\udc4c#wearit",
+     "code": "4B"
+    }
+   ]
+  },
+  {
+   "point": "Where can I sell vintage men's clothes near Santa Cruz",
+   "section": "Where can I sell vintage men's clothes near Santa Cruz?",
+   "description": "Where can I sell vintage men's clothes near Santa Cruz",
+   "alt": null,
+   "tag": null,
+   "anchor": "Where can I sell vintage men's clothes near Santa Cruz",
+   "query": "Where can I sell vintage men's clothes near Santa Cruz",
+   "candidates": []
+  },
+  {
+   "point": "Thrifty Flippaz",
+   "section": "Where can I sell vintage men's clothes near Santa Cruz?",
+   "description": "Thrifty Flippaz",
+   "alt": null,
+   "tag": null,
+   "anchor": "Thrifty Flippaz",
+   "query": "Thrifty Flippaz",
+   "candidates": []
+  },
+  {
+   "point": "Why do online buyers often pay more for men's vintage",
+   "section": "Why do online buyers often pay more for men's vintage?",
+   "description": "Why do online buyers often pay more for men's vintage",
+   "alt": null,
+   "tag": null,
+   "anchor": "Why do online buyers often pay more for men's vintage",
+   "query": "Why do online buyers often pay more for men's vintage",
+   "candidates": []
+  }
+ ]
+}

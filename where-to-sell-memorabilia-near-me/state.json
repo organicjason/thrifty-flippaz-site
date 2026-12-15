@@ -1,0 +1,144 @@
+{
+ "slug": "where-to-sell-memorabilia-near-me",
+ "guide": "src/content/guides/where-to-sell-memorabilia-near-me.md",
+ "title": "Where to sell memorabilia near me",
+ "round": 1,
+ "points": [
+  {
+   "point": "What counts as memorabilia, and who buys each kind",
+   "section": "What counts as memorabilia, and who buys each kind?",
+   "query": "What counts as memorabilia, and who buys each kind",
+   "description": "What counts as memorabilia, and who buys each kind",
+   "alt": null,
+   "tag": null,
+   "anchor": "What counts as memorabilia, and who buys each kind",
+   "tried": [
+    "What counts as memorabilia, and who buys each kind"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Music",
+   "section": "What counts as memorabilia, and who buys each kind?",
+   "query": "Music",
+   "description": "Music",
+   "alt": null,
+   "tag": null,
+   "anchor": "Music",
+   "tried": [
+    "Music"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Bagan%2C_Myanmar%2C_Music_is_the_Answer.jpg/1280px-Bagan%2C_Myanmar%2C_Music_is_the_Answer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Ambigram_Drum_Music.png/1280px-Ambigram_Drum_Music.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Kaohsiung_Music_Center_and_Great_Tiger_Bridge_during_2022_Taiwan_Lantern_Festival.jpg/1280px-Kaohsiung_Music_Center_and_Great_Tiger_Bridge_during_2022_Taiwan_Lantern_Festival.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Man_playing_Brazilian_folk_music_of_Recife.jpg/1280px-Man_playing_Brazilian_folk_music_of_Recife.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Movies and TV",
+   "section": "What counts as memorabilia, and who buys each kind?",
+   "query": "Movies and TV",
+   "description": "Movies and TV",
+   "alt": null,
+   "tag": null,
+   "anchor": "Movies and TV",
+   "tried": [
+    "Movies and TV"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Movies_on_TV_close_in_snow_-_Hillsboro%2C_Oregon.JPG/1280px-Movies_on_TV_close_in_snow_-_Hillsboro%2C_Oregon.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Movies_on_TV_at_night_-_Hillsboro%2C_Oregon.JPG/1280px-Movies_on_TV_at_night_-_Hillsboro%2C_Oregon.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Movies_on_TV_in_snow_-_Hillsboro%2C_Oregon.JPG/1280px-Movies_on_TV_in_snow_-_Hillsboro%2C_Oregon.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/d/df/Movies_on_TV_at_night_tower_-_Hillsboro%2C_Oregon.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Political",
+   "section": "What counts as memorabilia, and who buys each kind?",
+   "query": "Political",
+   "description": "Political",
+   "alt": null,
+   "tag": null,
+   "anchor": "Political",
+   "tried": [
+    "Political"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/3625/3293309513_5b7b57c119_b.jpg",
+    "https://live.staticflickr.com/4005/4459879028_9294b7d642_b.jpg"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Advertising and brands",
+   "section": "What counts as memorabilia, and who buys each kind?",
+   "query": "Advertising and brands",
+   "description": "Advertising and brands",
+   "alt": null,
+   "tag": null,
+   "anchor": "Advertising and brands",
+   "tried": [
+    "Advertising and brands"
+   ],
+   "seen": [
+    "https://collections.museumsvictoria.com.au/content/media/18/485918-large.jpg",
+    "https://live.staticflickr.com/1946/43505840160_b41c830001_b.jpg",
+    "https://live.staticflickr.com/3157/2337598549_a5ae829a34_b.jpg",
+    "https://live.staticflickr.com/5555/15011898958_82a4e69978.jpg"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Local history",
+   "section": "What counts as memorabilia, and who buys each kind?",
+   "query": "Local history",
+   "description": "Local history",
+   "alt": null,
+   "tag": null,
+   "anchor": "Local history",
+   "tried": [
+    "Local history"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Saky_Museum_of_History_and_Local_Lore_06.jpg/1280px-Saky_Museum_of_History_and_Local_Lore_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Local_history_exhibit%2C_St._Petersburg_Museum_of_History%2C_St._Petersburg%2C_FL-01.jpg/1280px-Local_history_exhibit%2C_St._Petersburg_Museum_of_History%2C_St._Petersburg%2C_FL-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Saky_Museum_of_History_and_Local_Lore_02.jpg/1280px-Saky_Museum_of_History_and_Local_Lore_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Local_history_exhibit%2C_St._Petersburg_Museum_of_History%2C_St._Petersburg%2C_FL_09.jpg/1280px-Local_history_exhibit%2C_St._Petersburg_Museum_of_History%2C_St._Petersburg%2C_FL_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "How do I tell if my memorabilia is real or a reproduction",
+   "section": "How do I tell if my memorabilia is real or a reproduction?",
+   "query": "How do I tell if my memorabilia is real or a reproduction",
+   "description": "How do I tell if my memorabilia is real or a reproduction",
+   "alt": null,
+   "tag": null,
+   "anchor": "How do I tell if my memorabilia is real or a reproduction",
+   "tried": [
+    "How do I tell if my memorabilia is real or a reproduction"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Look for printer and studio information",
+   "section": "How do I tell if my memorabilia is real or a reproduction?",
+   "query": "Look for printer and studio information",
+   "description": "Look for printer and studio information",
+   "alt": null,
+   "tag": null,
+   "anchor": "Look for printer and studio information",
+   "tried": [
+    "Look for printer and studio information"
+   ],
+   "seen": [],
+   "dry": 1
+  }
+ ],
+ "complete": false
+}

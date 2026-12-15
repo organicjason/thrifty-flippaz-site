@@ -1,0 +1,134 @@
+{
+ "slug": "where-to-sell-antique-tools",
+ "guide": "src/content/guides/where-to-sell-antique-tools.md",
+ "title": "Where to sell antique tools",
+ "round": 1,
+ "points": [
+  {
+   "point": "Who buys old tools",
+   "section": "Who buys old tools?",
+   "query": "Who buys old tools",
+   "description": "Who buys old tools",
+   "alt": null,
+   "tag": null,
+   "anchor": "Who buys old tools",
+   "tried": [],
+   "seen": [],
+   "inconclusive": 1
+  },
+  {
+   "point": "Hand-tool woodworkers",
+   "section": "Who buys old tools?",
+   "query": "Hand-tool woodworkers",
+   "description": "Hand-tool woodworkers",
+   "alt": null,
+   "tag": null,
+   "anchor": "Hand-tool woodworkers",
+   "tried": [
+    "Hand-tool woodworkers"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Stanley_No._45_Combination_Hand_Plane.jpg/1280px-Stanley_No._45_Combination_Hand_Plane.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/2/20/Carpentry_hand_tools.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/3/37/Woodworking_hand_tools.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/7/78/Woodworking_Hand_Tools.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Tool collectors",
+   "section": "Who buys old tools?",
+   "query": "Tool collectors",
+   "description": "Tool collectors",
+   "alt": null,
+   "tag": null,
+   "anchor": "Tool collectors",
+   "tried": [
+    "Tool collectors"
+   ],
+   "seen": [
+    "https://upload.wikimedia.org/wikipedia/commons/d/d7/Collectors_Lot_-_geograph.org.uk_-_528630.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Antique and vintage dealers",
+   "section": "Who buys old tools?",
+   "query": "Antique and vintage dealers",
+   "description": "Antique and vintage dealers",
+   "alt": null,
+   "tag": null,
+   "anchor": "Antique and vintage dealers",
+   "tried": [
+    "Antique and vintage dealers"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Flea markets and swap meets",
+   "section": "Who buys old tools?",
+   "query": "Flea markets and swap meets",
+   "description": "Flea markets and swap meets",
+   "alt": null,
+   "tag": null,
+   "anchor": "Flea markets and swap meets",
+   "tried": [
+    "Flea markets and swap meets"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Capsicum_baccatum_in_Sa%C3%BAde_flea_market%2C_S%C3%A3o_Paulo%2C_Brazil.jpg/1280px-Capsicum_baccatum_in_Sa%C3%BAde_flea_market%2C_S%C3%A3o_Paulo%2C_Brazil.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/20240907_Flea_Market_Izmailovo_Neman.jpg/1280px-20240907_Flea_Market_Izmailovo_Neman.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Beaudesert_Swap_Meet.jpg/1280px-Beaudesert_Swap_Meet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/20240907_Flea_Market_Izmailovo_Pressed_Glass_Borisov.jpg/1280px-20240907_Flea_Market_Izmailovo_Pressed_Glass_Borisov.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Local Marketplace and Craigslist buyers",
+   "section": "Who buys old tools?",
+   "query": "Local Marketplace and Craigslist buyers",
+   "description": "Local Marketplace and Craigslist buyers",
+   "alt": null,
+   "tag": null,
+   "anchor": "Local Marketplace and Craigslist buyers",
+   "tried": [],
+   "seen": [],
+   "inconclusive": 1
+  },
+  {
+   "point": "Estate sale companies",
+   "section": "Who buys old tools?",
+   "query": "Estate sale companies",
+   "description": "Estate sale companies",
+   "alt": null,
+   "tag": null,
+   "anchor": "Estate sale companies",
+   "tried": [
+    "Estate sale companies"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox%2C_Hillegersberg%2C_Rotterdam_%282023%29_02.jpg/1280px-De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox%2C_Hillegersberg%2C_Rotterdam_%282023%29_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox%2C_Hillegersberg%2C_Rotterdam_%282023%29_01.jpg/1280px-De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox%2C_Hillegersberg%2C_Rotterdam_%282023%29_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/4/41/Homes_for_sale_in_Hollywoodland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/a/ad/Home_for_Sale_%281909%29_%28ADVERT_87%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Which of my tools are worth selling one by one",
+   "section": "Which of my tools are worth selling one by one?",
+   "query": "Which of my tools are worth selling one by one",
+   "description": "Which of my tools are worth selling one by one",
+   "alt": null,
+   "tag": null,
+   "anchor": "Which of my tools are worth selling one by one",
+   "tried": [
+    "Which of my tools are worth selling one by one"
+   ],
+   "seen": [],
+   "dry": 1
+  }
+ ],
+ "complete": false
+}

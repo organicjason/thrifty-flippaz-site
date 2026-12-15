@@ -1,0 +1,108 @@
+{
+ "slug": "where-to-sell-antique-radios",
+ "guide": "src/content/guides/where-to-sell-antique-radios.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "What to check, ranked by how much it tells you",
+   "section": "What to check, ranked by how much it tells you",
+   "description": "What to check, ranked by how much it tells you",
+   "alt": null,
+   "tag": null,
+   "anchor": "What to check, ranked by how much it tells you",
+   "query": "What to check, ranked by how much it tells you",
+   "candidates": []
+  },
+  {
+   "point": "Cabinet condition",
+   "section": "What to check, ranked by how much it tells you",
+   "description": "Cabinet condition",
+   "alt": null,
+   "tag": null,
+   "anchor": "Cabinet condition",
+   "query": "Cabinet condition",
+   "candidates": []
+  },
+  {
+   "point": "Completeness and originality",
+   "section": "What to check, ranked by how much it tells you",
+   "description": "Completeness and originality",
+   "alt": null,
+   "tag": null,
+   "anchor": "Completeness and originality",
+   "query": "Completeness and originality",
+   "candidates": []
+  },
+  {
+   "point": "Restored or original electronics",
+   "section": "What to check, ranked by how much it tells you",
+   "description": "Restored or original electronics",
+   "alt": null,
+   "tag": null,
+   "anchor": "Restored or original electronics",
+   "query": "Restored or original electronics",
+   "candidates": []
+  },
+  {
+   "point": "Finding the maker and model number",
+   "section": "Finding the maker and model number",
+   "description": "Finding the maker and model number",
+   "alt": null,
+   "tag": null,
+   "anchor": "Finding the maker and model number",
+   "query": "Finding the maker and model number",
+   "candidates": []
+  },
+  {
+   "point": "Cabinet material: Bakelite, Catalin or wood",
+   "section": "Cabinet material: Bakelite, Catalin or wood?",
+   "description": "Cabinet material: Bakelite, Catalin or wood",
+   "alt": null,
+   "tag": null,
+   "anchor": "Cabinet material: Bakelite, Catalin or wood",
+   "query": "Cabinet material: Bakelite, Catalin or wood",
+   "candidates": []
+  },
+  {
+   "point": "How it ages",
+   "section": "Cabinet material: Bakelite, Catalin or wood?",
+   "description": "How it ages",
+   "alt": null,
+   "tag": null,
+   "anchor": "How it ages",
+   "query": "How it ages",
+   "candidates": []
+  },
+  {
+   "point": "Typical damage",
+   "section": "Cabinet material: Bakelite, Catalin or wood?",
+   "description": "Typical damage",
+   "alt": null,
+   "tag": null,
+   "anchor": "Typical damage",
+   "query": "Typical damage",
+   "candidates": [
+    {
+     "source": "wikimedia",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=32339687",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Figure-2-typical-damage-cases-of-laminates-and-sandwich-structures.jpg",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+     "creator": "Lkovaios",
+     "title": "Figure-2-typical-damage-cases-of-laminates-and-sandwich-structures",
+     "code": "1A"
+    },
+    {
+     "source": "wikimedia",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=10218597",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/2/22/Typical_damage_boundary_curve.png",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/",
+     "creator": "LaurensvanLieshout",
+     "title": "Typical damage boundary curve",
+     "code": "1B"
+    }
+   ]
+  }
+ ]
+}

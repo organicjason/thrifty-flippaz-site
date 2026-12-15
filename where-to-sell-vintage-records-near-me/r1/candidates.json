@@ -1,0 +1,251 @@
+{
+ "slug": "where-to-sell-vintage-records-near-me",
+ "guide": "src/content/guides/where-to-sell-vintage-records-near-me.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "What are my options for selling records locally",
+   "section": "What are my options for selling records locally?",
+   "description": "What are my options for selling records locally",
+   "alt": null,
+   "tag": null,
+   "anchor": "What are my options for selling records locally",
+   "query": "What are my options for selling records locally",
+   "candidates": []
+  },
+  {
+   "point": "Used record stores",
+   "section": "What are my options for selling records locally?",
+   "description": "Used record stores",
+   "alt": null,
+   "tag": null,
+   "anchor": "Used record stores",
+   "query": "Used record stores",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:100_Percent_Records_and_100_Percent_Stores.png",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/100_Percent_Records_and_100_Percent_Stores.png/1280px-100_Percent_Records_and_100_Percent_Stores.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Musicneed101",
+     "title": "100 Percent Records and 100 Percent Stores.png",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:111-SC-7511_-_Old_Chateau_used_for_American_stores_and_barracks-_-_NARA_-_55175804.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/111-SC-7511_-_Old_Chateau_used_for_American_stores_and_barracks-_-_NARA_-_55175804.jpg/1280px-111-SC-7511_-_Old_Chateau_used_for_American_stores_and_barracks-_-_NARA_-_55175804.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Unknown authorUnknown author or not provided",
+     "title": "111-SC-7511 - Old Chateau used for American stores and barracks- - NARA - 55175804.jpg",
+     "code": "1B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Bobs_Stores_Milford,_CT_(51714834708).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Bobs_Stores_Milford%2C_CT_%2851714834708%29.jpg/1280px-Bobs_Stores_Milford%2C_CT_%2851714834708%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "creator": "Mike Kalasnik from Unionville, CT, USA",
+     "title": "Bobs Stores Milford, CT (51714834708).jpg",
+     "code": "1C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Premier_Record_Stores,_Belfast,_January_2011_(01).JPG",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Premier_Record_Stores%2C_Belfast%2C_January_2011_%2801%29.JPG/1280px-Premier_Record_Stores%2C_Belfast%2C_January_2011_%2801%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "creator": "Ardfern",
+     "title": "Premier Record Stores, Belfast, January 2011 (01).JPG",
+     "code": "1D"
+    }
+   ]
+  },
+  {
+   "point": "Record fairs and swap meets",
+   "section": "What are my options for selling records locally?",
+   "description": "Record fairs and swap meets",
+   "alt": null,
+   "tag": null,
+   "anchor": "Record fairs and swap meets",
+   "query": "Record fairs and swap meets",
+   "candidates": []
+  },
+  {
+   "point": "Local listings",
+   "section": "What are my options for selling records locally?",
+   "description": "Local listings",
+   "alt": null,
+   "tag": null,
+   "anchor": "Local listings",
+   "query": "Local listings",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:6999Linmansangan_Santiago_local_access_road_25.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/6999Linmansangan_Santiago_local_access_road_25.jpg/1280px-6999Linmansangan_Santiago_local_access_road_25.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "Judgefloro",
+     "title": "6999Linmansangan Santiago local access road 25.jpg",
+     "code": "2A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:6999Linmansangan_Santiago_local_access_road_26.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1a/6999Linmansangan_Santiago_local_access_road_26.jpg/1280px-6999Linmansangan_Santiago_local_access_road_26.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "Judgefloro",
+     "title": "6999Linmansangan Santiago local access road 26.jpg",
+     "code": "2B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Ballot_for_the_2026_Kazakh_local_elections_-_party_list_-_back.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/3/38/Ballot_for_the_2026_Kazakh_local_elections_-_party_list_-_back.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Nurtenge",
+     "title": "Ballot for the 2026 Kazakh local elections - party list - back.jpg",
+     "code": "2C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Ballot_for_the_2026_Kazakh_local_elections_-_party_list_-_front.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/4/49/Ballot_for_the_2026_Kazakh_local_elections_-_party_list_-_front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Nurtenge",
+     "title": "Ballot for the 2026 Kazakh local elections - party list - front.jpg",
+     "code": "2D"
+    }
+   ]
+  },
+  {
+   "point": "Estate sales",
+   "section": "What are my options for selling records locally?",
+   "description": "Estate sales",
+   "alt": null,
+   "tag": null,
+   "anchor": "Estate sales",
+   "query": "Estate sales",
+   "candidates": [
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/48096488@N03/14937828976",
+     "image": "https://live.staticflickr.com/5590/14937828976_21e42362e5_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Toronto History",
+     "title": "Real estate sale sign",
+     "code": "3A"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/60455048@N02/30089729123",
+     "image": "https://live.staticflickr.com/5661/30089729123_7735726949_b.jpg",
+     "license": "Public domain",
+     "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "creator": "Queensland State Archives",
+     "title": "Harrow Estate Sale Poster",
+     "code": "3B"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/38434991@N08/8480421388",
+     "image": "https://live.staticflickr.com/8087/8480421388_e907091f17_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Homini:)",
+     "title": "Found Photo at Tacoma Estate Sale",
+     "code": "3C"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/48096488@N03/14960471642",
+     "image": "https://live.staticflickr.com/3855/14960471642_44d36ab318_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Toronto History",
+     "title": "Real estate sale signs",
+     "code": "3D"
+    }
+   ]
+  },
+  {
+   "point": "When is it better to sell records online",
+   "section": "When is it better to sell records online?",
+   "description": "When is it better to sell records online",
+   "alt": null,
+   "tag": null,
+   "anchor": "When is it better to sell records online",
+   "query": "When is it better to sell records online",
+   "candidates": []
+  },
+  {
+   "point": "eBay",
+   "section": "When is it better to sell records online?",
+   "description": "eBay",
+   "alt": null,
+   "tag": null,
+   "anchor": "eBay",
+   "query": "eBay",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:EBay_Live_at_MegaCon_Orlando_2026.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/EBay_Live_at_MegaCon_Orlando_2026.jpg/1280px-EBay_Live_at_MegaCon_Orlando_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 4.0",
+     "license_url": "https://creativecommons.org/licenses/by/4.0",
+     "creator": "Nielsoncaetanosalmeron",
+     "title": "EBay Live at MegaCon Orlando 2026.jpg",
+     "code": "4A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:EBay_headquarters_2018.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/EBay_headquarters_2018.jpg/1280px-EBay_headquarters_2018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Coolcaesar",
+     "title": "EBay headquarters 2018.jpg",
+     "code": "4B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Ebay_enterprise,_Dock_Junction.JPG",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Ebay_enterprise%2C_Dock_Junction.JPG/1280px-Ebay_enterprise%2C_Dock_Junction.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Michael Rivera",
+     "title": "Ebay enterprise, Dock Junction.JPG",
+     "code": "4C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:New_eBay_account_-_first_successful_purchase_(2023)_01.png",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/5/55/New_eBay_account_-_first_successful_purchase_%282023%29_01.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "eBay, Inc.",
+     "title": "New eBay account - first successful purchase (2023) 01.png",
+     "code": "4D"
+    }
+   ]
+  },
+  {
+   "point": "How do I decide which records to sell where",
+   "section": "How do I decide which records to sell where?",
+   "description": "How do I decide which records to sell where",
+   "alt": null,
+   "tag": null,
+   "anchor": "How do I decide which records to sell where",
+   "query": "How do I decide which records to sell where",
+   "candidates": []
+  }
+ ]
+}

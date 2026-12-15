@@ -1,0 +1,272 @@
+{
+ "slug": "where-to-sell-memorabilia-near-me",
+ "guide": "src/content/guides/where-to-sell-memorabilia-near-me.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "What counts as memorabilia, and who buys each kind",
+   "section": "What counts as memorabilia, and who buys each kind?",
+   "description": "What counts as memorabilia, and who buys each kind",
+   "alt": null,
+   "tag": null,
+   "anchor": "What counts as memorabilia, and who buys each kind",
+   "query": "What counts as memorabilia, and who buys each kind",
+   "candidates": []
+  },
+  {
+   "point": "Music",
+   "section": "What counts as memorabilia, and who buys each kind?",
+   "description": "Music",
+   "alt": null,
+   "tag": null,
+   "anchor": "Music",
+   "query": "Music",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Ambigram_Drum_Music.png",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Ambigram_Drum_Music.png/1280px-Ambigram_Drum_Music.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Basile Morin",
+     "title": "Ambigram Drum Music.png",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Bagan,_Myanmar,_Music_is_the_Answer.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/22/Bagan%2C_Myanmar%2C_Music_is_the_Answer.jpg/1280px-Bagan%2C_Myanmar%2C_Music_is_the_Answer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 4.0",
+     "license_url": "https://creativecommons.org/licenses/by/4.0",
+     "creator": "Vyacheslav Argenberg",
+     "title": "Bagan, Myanmar, Music is the Answer.jpg",
+     "code": "1B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Kaohsiung_Music_Center_and_Great_Tiger_Bridge_during_2022_Taiwan_Lantern_Festival.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Kaohsiung_Music_Center_and_Great_Tiger_Bridge_during_2022_Taiwan_Lantern_Festival.jpg/1280px-Kaohsiung_Music_Center_and_Great_Tiger_Bridge_during_2022_Taiwan_Lantern_Festival.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Tiouraren (Y.-C. Tsai)",
+     "title": "Kaohsiung Music Center and Great Tiger Bridge during 2022 Taiwan Lantern Festival.jpg",
+     "code": "1C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Man_playing_Brazilian_folk_music_of_Recife.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Man_playing_Brazilian_folk_music_of_Recife.jpg/1280px-Man_playing_Brazilian_folk_music_of_Recife.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Wilfredo Rodr\u00edguez (Wilfredor)",
+     "title": "Man playing Brazilian folk music of Recife.jpg",
+     "code": "1D"
+    }
+   ]
+  },
+  {
+   "point": "Movies and TV",
+   "section": "What counts as memorabilia, and who buys each kind?",
+   "description": "Movies and TV",
+   "alt": null,
+   "tag": null,
+   "anchor": "Movies and TV",
+   "query": "Movies and TV",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Movies_on_TV_at_night_-_Hillsboro,_Oregon.JPG",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Movies_on_TV_at_night_-_Hillsboro%2C_Oregon.JPG/1280px-Movies_on_TV_at_night_-_Hillsboro%2C_Oregon.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "creator": "M.O. Stevens",
+     "title": "Movies on TV at night - Hillsboro, Oregon.JPG",
+     "code": "2A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Movies_on_TV_at_night_tower_-_Hillsboro,_Oregon.JPG",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/d/df/Movies_on_TV_at_night_tower_-_Hillsboro%2C_Oregon.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "creator": "M.O. Stevens",
+     "title": "Movies on TV at night tower - Hillsboro, Oregon.JPG",
+     "code": "2B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Movies_on_TV_close_in_snow_-_Hillsboro,_Oregon.JPG",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5f/Movies_on_TV_close_in_snow_-_Hillsboro%2C_Oregon.JPG/1280px-Movies_on_TV_close_in_snow_-_Hillsboro%2C_Oregon.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "creator": "M.O. Stevens",
+     "title": "Movies on TV close in snow - Hillsboro, Oregon.JPG",
+     "code": "2C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Movies_on_TV_in_snow_-_Hillsboro,_Oregon.JPG",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Movies_on_TV_in_snow_-_Hillsboro%2C_Oregon.JPG/1280px-Movies_on_TV_in_snow_-_Hillsboro%2C_Oregon.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "creator": "M.O. Stevens",
+     "title": "Movies on TV in snow - Hillsboro, Oregon.JPG",
+     "code": "2D"
+    }
+   ]
+  },
+  {
+   "point": "Political",
+   "section": "What counts as memorabilia, and who buys each kind?",
+   "description": "Political",
+   "alt": null,
+   "tag": null,
+   "anchor": "Political",
+   "query": "Political",
+   "candidates": [
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/22714323@N06/3293309513",
+     "image": "https://live.staticflickr.com/3625/3293309513_5b7b57c119_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Tony Fischer Photography",
+     "title": "'Why?', Mike Luckovich, Pulitzer-Winning Political Cartoonist (1 of 4)",
+     "code": "3A"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/12836528@N00/4459879028",
+     "image": "https://live.staticflickr.com/4005/4459879028_9294b7d642_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "kevin dooley",
+     "title": "Political recession",
+     "code": "3B"
+    }
+   ]
+  },
+  {
+   "point": "Advertising and brands",
+   "section": "What counts as memorabilia, and who buys each kind?",
+   "description": "Advertising and brands",
+   "alt": null,
+   "tag": null,
+   "anchor": "Advertising and brands",
+   "query": "Advertising and brands",
+   "candidates": [
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/28634719@N02/15011898958",
+     "image": "https://live.staticflickr.com/5555/15011898958_82a4e69978.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "We Are Social",
+     "title": "Work work work :) #istanbul #turkey #ajans #socialmedia #sales #advertising #mar",
+     "code": "4A"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/141436406@N04/43505840160",
+     "image": "https://live.staticflickr.com/1946/43505840160_b41c830001_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "homegets.com",
+     "title": "Advertising brand branding - Credit to https://homegets.com/",
+     "code": "4B"
+    },
+    {
+     "source": "museumsvictoria",
+     "page": "https://collections.museumsvictoria.com.au/items/1396618",
+     "image": "https://collections.museumsvictoria.com.au/content/media/18/485918-large.jpg",
+     "license": "CC BY 4.0",
+     "license_url": "https://creativecommons.org/licenses/by/4.0/",
+     "creator": "",
+     "title": "Souvenir - Basil Watson, Union Jack Paper Parachute, Advertising 'Shell' Brand B",
+     "code": "4C"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/78601704@N00/2337598549",
+     "image": "https://live.staticflickr.com/3157/2337598549_a5ae829a34_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Gauravonomics",
+     "title": "Why Should Brands Embrace Social Media",
+     "code": "4D"
+    }
+   ]
+  },
+  {
+   "point": "Local history",
+   "section": "What counts as memorabilia, and who buys each kind?",
+   "description": "Local history",
+   "alt": null,
+   "tag": null,
+   "anchor": "Local history",
+   "query": "Local history",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Local_history_exhibit,_St._Petersburg_Museum_of_History,_St._Petersburg,_FL-01.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Local_history_exhibit%2C_St._Petersburg_Museum_of_History%2C_St._Petersburg%2C_FL-01.jpg/1280px-Local_history_exhibit%2C_St._Petersburg_Museum_of_History%2C_St._Petersburg%2C_FL-01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 4.0",
+     "license_url": "https://creativecommons.org/licenses/by/4.0",
+     "creator": "Myotus",
+     "title": "Local history exhibit, St. Petersburg Museum of History, St. Petersburg, FL-01.jpg",
+     "code": "5A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Local_history_exhibit,_St._Petersburg_Museum_of_History,_St._Petersburg,_FL_09.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Local_history_exhibit%2C_St._Petersburg_Museum_of_History%2C_St._Petersburg%2C_FL_09.jpg/1280px-Local_history_exhibit%2C_St._Petersburg_Museum_of_History%2C_St._Petersburg%2C_FL_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 4.0",
+     "license_url": "https://creativecommons.org/licenses/by/4.0",
+     "creator": "Myotus",
+     "title": "Local history exhibit, St. Petersburg Museum of History, St. Petersburg, FL 09.jpg",
+     "code": "5B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Saky_Museum_of_History_and_Local_Lore_02.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Saky_Museum_of_History_and_Local_Lore_02.jpg/1280px-Saky_Museum_of_History_and_Local_Lore_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 4.0",
+     "license_url": "https://creativecommons.org/licenses/by/4.0",
+     "creator": "Dmytro Petishkin",
+     "title": "Saky Museum of History and Local Lore 02.jpg",
+     "code": "5C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Saky_Museum_of_History_and_Local_Lore_06.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Saky_Museum_of_History_and_Local_Lore_06.jpg/1280px-Saky_Museum_of_History_and_Local_Lore_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 4.0",
+     "license_url": "https://creativecommons.org/licenses/by/4.0",
+     "creator": "Dmytro Petishkin",
+     "title": "Saky Museum of History and Local Lore 06.jpg",
+     "code": "5D"
+    }
+   ]
+  },
+  {
+   "point": "How do I tell if my memorabilia is real or a reproduction",
+   "section": "How do I tell if my memorabilia is real or a reproduction?",
+   "description": "How do I tell if my memorabilia is real or a reproduction",
+   "alt": null,
+   "tag": null,
+   "anchor": "How do I tell if my memorabilia is real or a reproduction",
+   "query": "How do I tell if my memorabilia is real or a reproduction",
+   "candidates": []
+  },
+  {
+   "point": "Look for printer and studio information",
+   "section": "How do I tell if my memorabilia is real or a reproduction?",
+   "description": "Look for printer and studio information",
+   "alt": null,
+   "tag": null,
+   "anchor": "Look for printer and studio information",
+   "query": "Look for printer and studio information",
+   "candidates": []
+  }
+ ]
+}

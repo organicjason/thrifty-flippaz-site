@@ -1,0 +1,122 @@
+{
+ "slug": "where-to-sell-antiques-and-collectibles-in-santa-cruz",
+ "guide": "src/content/guides/where-to-sell-antiques-and-collectibles-in-santa-cruz.md",
+ "title": "Where to sell antiques and collectibles in Santa Cruz",
+ "round": 1,
+ "points": [
+  {
+   "point": "Every option, compared on what you actually keep",
+   "section": "Every option, compared on what you actually keep",
+   "query": "Every option, compared on what you actually keep",
+   "description": "Every option, compared on what you actually keep",
+   "alt": null,
+   "tag": null,
+   "anchor": "Every option, compared on what you actually keep",
+   "tried": [
+    "Every option, compared on what you actually keep"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Estate sale company",
+   "section": "Every option, compared on what you actually keep",
+   "query": "Estate sale company",
+   "description": "Estate sale company",
+   "alt": null,
+   "tag": null,
+   "anchor": "Estate sale company",
+   "tried": [
+    "Estate sale company"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/5324/9405637487_a2a6fef0bf_m.jpg",
+    "https://live.staticflickr.com/5501/10234318653_c9f09ebe07_m.jpg",
+    "https://live.staticflickr.com/7423/10155295993_5468db1807_m.jpg",
+    "https://live.staticflickr.com/8240/8608590365_8a9d785fb7_m.jpg"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Antique shops (sell outright)",
+   "section": "Every option, compared on what you actually keep",
+   "query": "Antique shops (sell outright)",
+   "description": "Antique shops (sell outright)",
+   "alt": null,
+   "tag": null,
+   "anchor": "Antique shops (sell outright)",
+   "tried": [
+    "Antique shops (sell outright)"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Local consignment shops",
+   "section": "Every option, compared on what you actually keep",
+   "query": "Local consignment shops",
+   "description": "Local consignment shops",
+   "alt": null,
+   "tag": null,
+   "anchor": "Local consignment shops",
+   "tried": [
+    "Local consignment shops"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/65535/51323691510_eba92b5db1_b.jpg"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "DIY \u2014 eBay & Marketplace",
+   "section": "Every option, compared on what you actually keep",
+   "query": "DIY \u2014 eBay & Marketplace",
+   "description": "DIY \u2014 eBay & Marketplace",
+   "alt": null,
+   "tag": null,
+   "anchor": "DIY \u2014 eBay & Marketplace",
+   "tried": [],
+   "seen": [],
+   "inconclusive": 1
+  },
+  {
+   "point": "Consignment with me",
+   "section": "Every option, compared on what you actually keep",
+   "query": "Consignment with me",
+   "description": "Consignment with me",
+   "alt": null,
+   "tag": null,
+   "anchor": "Consignment with me",
+   "tried": [
+    "Consignment with me"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Which pile goes where \u2014 the routing rule",
+   "section": "Which pile goes where \u2014 the routing rule",
+   "query": "Which pile goes where \u2014 the routing rule",
+   "description": "Which pile goes where \u2014 the routing rule",
+   "alt": null,
+   "tag": null,
+   "anchor": "Which pile goes where \u2014 the routing rule",
+   "tried": [],
+   "seen": [],
+   "inconclusive": 1
+  },
+  {
+   "point": "To eBay (singly)",
+   "section": "Which pile goes where \u2014 the routing rule",
+   "query": "To eBay (singly)",
+   "description": "To eBay (singly)",
+   "alt": null,
+   "tag": null,
+   "anchor": "To eBay (singly)",
+   "tried": [],
+   "seen": [],
+   "inconclusive": 1
+  }
+ ],
+ "complete": false
+}

@@ -1,0 +1,139 @@
+{
+ "slug": "where-to-sell-antiques-and-collectibles-in-santa-cruz",
+ "guide": "src/content/guides/where-to-sell-antiques-and-collectibles-in-santa-cruz.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "Every option, compared on what you actually keep",
+   "section": "Every option, compared on what you actually keep",
+   "description": "Every option, compared on what you actually keep",
+   "alt": null,
+   "tag": null,
+   "anchor": "Every option, compared on what you actually keep",
+   "query": "Every option, compared on what you actually keep",
+   "candidates": []
+  },
+  {
+   "point": "Estate sale company",
+   "section": "Every option, compared on what you actually keep",
+   "description": "Estate sale company",
+   "alt": null,
+   "tag": null,
+   "anchor": "Estate sale company",
+   "query": "Estate sale company",
+   "candidates": [
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/59281281@N03/10234318653",
+     "image": "https://live.staticflickr.com/5501/10234318653_c9f09ebe07_m.jpg",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+     "creator": "International Real Estate Listings",
+     "title": "Herakleion, Crete, Greece Business For Sale - Coffee Bar in Crete for Sale",
+     "code": "1A"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/59281281@N03/10155295993",
+     "image": "https://live.staticflickr.com/7423/10155295993_5468db1807_m.jpg",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+     "creator": "International Real Estate Listings",
+     "title": "Pretoria, Gauteng, South Africa Apartment For Sale - New House on a New Area",
+     "code": "1B"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/59281281@N03/8608590365",
+     "image": "https://live.staticflickr.com/8240/8608590365_8a9d785fb7_m.jpg",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+     "creator": "International Real Estate Listings",
+     "title": "Carmona, Cavite, Philippines Townhome For Sale - CYPRESS TOWNHOUSE, CARMONA ESTA",
+     "code": "1C"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/59281281@N03/9405637487",
+     "image": "https://live.staticflickr.com/5324/9405637487_a2a6fef0bf_m.jpg",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+     "creator": "International Real Estate Listings",
+     "title": "Gros Islet, Caribbean, St Lucia Investing/Development For Sale - Prime Property ",
+     "code": "1D"
+    }
+   ]
+  },
+  {
+   "point": "Antique shops (sell outright)",
+   "section": "Every option, compared on what you actually keep",
+   "description": "Antique shops (sell outright)",
+   "alt": null,
+   "tag": null,
+   "anchor": "Antique shops (sell outright)",
+   "query": "Antique shops (sell outright)",
+   "candidates": []
+  },
+  {
+   "point": "Local consignment shops",
+   "section": "Every option, compared on what you actually keep",
+   "description": "Local consignment shops",
+   "alt": null,
+   "tag": null,
+   "anchor": "Local consignment shops",
+   "query": "Local consignment shops",
+   "candidates": [
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/165415395@N07/51323691510",
+     "image": "https://live.staticflickr.com/65535/51323691510_eba92b5db1_b.jpg",
+     "license": "Public domain",
+     "license_url": "https://creativecommons.org/publicdomain/mark/1.0/",
+     "creator": "National Interagency Fire Center",
+     "title": "Local Artist Helps with Fire Prevention",
+     "code": "2A"
+    }
+   ]
+  },
+  {
+   "point": "DIY \u2014 eBay & Marketplace",
+   "section": "Every option, compared on what you actually keep",
+   "description": "DIY \u2014 eBay & Marketplace",
+   "alt": null,
+   "tag": null,
+   "anchor": "DIY \u2014 eBay & Marketplace",
+   "query": "DIY \u2014 eBay & Marketplace",
+   "candidates": []
+  },
+  {
+   "point": "Consignment with me",
+   "section": "Every option, compared on what you actually keep",
+   "description": "Consignment with me",
+   "alt": null,
+   "tag": null,
+   "anchor": "Consignment with me",
+   "query": "Consignment with me",
+   "candidates": []
+  },
+  {
+   "point": "Which pile goes where \u2014 the routing rule",
+   "section": "Which pile goes where \u2014 the routing rule",
+   "description": "Which pile goes where \u2014 the routing rule",
+   "alt": null,
+   "tag": null,
+   "anchor": "Which pile goes where \u2014 the routing rule",
+   "query": "Which pile goes where \u2014 the routing rule",
+   "candidates": []
+  },
+  {
+   "point": "To eBay (singly)",
+   "section": "Which pile goes where \u2014 the routing rule",
+   "description": "To eBay (singly)",
+   "alt": null,
+   "tag": null,
+   "anchor": "To eBay (singly)",
+   "query": "To eBay (singly)",
+   "candidates": []
+  }
+ ]
+}

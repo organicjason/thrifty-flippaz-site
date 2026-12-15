@@ -1,0 +1,221 @@
+{
+ "slug": "where-to-sell-antique-tools",
+ "guide": "src/content/guides/where-to-sell-antique-tools.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "Who buys old tools",
+   "section": "Who buys old tools?",
+   "description": "Who buys old tools",
+   "alt": null,
+   "tag": null,
+   "anchor": "Who buys old tools",
+   "query": "Who buys old tools",
+   "candidates": []
+  },
+  {
+   "point": "Hand-tool woodworkers",
+   "section": "Who buys old tools?",
+   "description": "Hand-tool woodworkers",
+   "alt": null,
+   "tag": null,
+   "anchor": "Hand-tool woodworkers",
+   "query": "Hand-tool woodworkers",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Carpentry_hand_tools.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/2/20/Carpentry_hand_tools.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "creator": "Dolev",
+     "title": "Carpentry hand tools.jpg",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Stanley_No._45_Combination_Hand_Plane.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Stanley_No._45_Combination_Hand_Plane.jpg/1280px-Stanley_No._45_Combination_Hand_Plane.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "The Patriot Woodworker",
+     "title": "Stanley No. 45 Combination Hand Plane.jpg",
+     "code": "1B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Woodworking_Hand_Tools.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/7/78/Woodworking_Hand_Tools.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "",
+     "title": "Woodworking Hand Tools.jpg",
+     "code": "1C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Woodworking_hand_tools.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/3/37/Woodworking_hand_tools.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "creator": "Takkk",
+     "title": "Woodworking hand tools.jpg",
+     "code": "1D"
+    }
+   ]
+  },
+  {
+   "point": "Tool collectors",
+   "section": "Who buys old tools?",
+   "description": "Tool collectors",
+   "alt": null,
+   "tag": null,
+   "anchor": "Tool collectors",
+   "query": "Tool collectors",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Collectors_Lot_-_geograph.org.uk_-_528630.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/d/d7/Collectors_Lot_-_geograph.org.uk_-_528630.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "creator": "Donnylad",
+     "title": "Collectors Lot - geograph.org.uk - 528630.jpg",
+     "code": "2A"
+    }
+   ]
+  },
+  {
+   "point": "Antique and vintage dealers",
+   "section": "Who buys old tools?",
+   "description": "Antique and vintage dealers",
+   "alt": null,
+   "tag": null,
+   "anchor": "Antique and vintage dealers",
+   "query": "Antique and vintage dealers",
+   "candidates": []
+  },
+  {
+   "point": "Flea markets and swap meets",
+   "section": "Who buys old tools?",
+   "description": "Flea markets and swap meets",
+   "alt": null,
+   "tag": null,
+   "anchor": "Flea markets and swap meets",
+   "query": "Flea markets and swap meets",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:20240907_Flea_Market_Izmailovo_Neman.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/20240907_Flea_Market_Izmailovo_Neman.jpg/1280px-20240907_Flea_Market_Izmailovo_Neman.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Tess Mattew",
+     "title": "20240907 Flea Market Izmailovo Neman.jpg",
+     "code": "3A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:20240907_Flea_Market_Izmailovo_Pressed_Glass_Borisov.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/20240907_Flea_Market_Izmailovo_Pressed_Glass_Borisov.jpg/1280px-20240907_Flea_Market_Izmailovo_Pressed_Glass_Borisov.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Tess Mattew",
+     "title": "20240907 Flea Market Izmailovo Pressed Glass Borisov.jpg",
+     "code": "3B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Beaudesert_Swap_Meet.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Beaudesert_Swap_Meet.jpg/1280px-Beaudesert_Swap_Meet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "1925dodge",
+     "title": "Beaudesert Swap Meet.jpg",
+     "code": "3C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Capsicum_baccatum_in_Sa%C3%BAde_flea_market,_S%C3%A3o_Paulo,_Brazil.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Capsicum_baccatum_in_Sa%C3%BAde_flea_market%2C_S%C3%A3o_Paulo%2C_Brazil.jpg/1280px-Capsicum_baccatum_in_Sa%C3%BAde_flea_market%2C_S%C3%A3o_Paulo%2C_Brazil.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Wilfredo Rodr\u00edguez (Wilfredor)",
+     "title": "Capsicum baccatum in Sa\u00fade flea market, S\u00e3o Paulo, Brazil.jpg",
+     "code": "3D"
+    }
+   ]
+  },
+  {
+   "point": "Local Marketplace and Craigslist buyers",
+   "section": "Who buys old tools?",
+   "description": "Local Marketplace and Craigslist buyers",
+   "alt": null,
+   "tag": null,
+   "anchor": "Local Marketplace and Craigslist buyers",
+   "query": "Local Marketplace and Craigslist buyers",
+   "candidates": []
+  },
+  {
+   "point": "Estate sale companies",
+   "section": "Who buys old tools?",
+   "description": "Estate sale companies",
+   "alt": null,
+   "tag": null,
+   "anchor": "Estate sale companies",
+   "query": "Estate sale companies",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox,_Hillegersberg,_Rotterdam_(2023)_01.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox%2C_Hillegersberg%2C_Rotterdam_%282023%29_01.jpg/1280px-De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox%2C_Hillegersberg%2C_Rotterdam_%282023%29_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Donald Trung Quoc Don (Ch\u1eef H\u00e1n: \u5fb5\u570b\u55ae) - Wikimedia Commons - \u00a9 CC BY-SA 4.0 Intern",
+     "title": "De Rotterdamsche Vastgoed Maatschappij \"for sale\" on a mailbox, Hillegersberg, Rotterdam (2023) 01.jpg",
+     "code": "4A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox,_Hillegersberg,_Rotterdam_(2023)_02.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox%2C_Hillegersberg%2C_Rotterdam_%282023%29_02.jpg/1280px-De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox%2C_Hillegersberg%2C_Rotterdam_%282023%29_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Donald Trung Quoc Don (Ch\u1eef H\u00e1n: \u5fb5\u570b\u55ae) - Wikimedia Commons - \u00a9 CC BY-SA 4.0 Intern",
+     "title": "De Rotterdamsche Vastgoed Maatschappij \"for sale\" on a mailbox, Hillegersberg, Rotterdam (2023) 02.jpg",
+     "code": "4B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Home_for_Sale_(1909)_(ADVERT_87).jpeg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Home_for_Sale_%281909%29_%28ADVERT_87%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Kelley Real Estate and Investment",
+     "title": "Home for Sale (1909) (ADVERT 87).jpeg",
+     "code": "4C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Homes_for_sale_in_Hollywoodland.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/4/41/Homes_for_sale_in_Hollywoodland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Hollywoodland Real Estate Company",
+     "title": "Homes for sale in Hollywoodland.jpg",
+     "code": "4D"
+    }
+   ]
+  },
+  {
+   "point": "Which of my tools are worth selling one by one",
+   "section": "Which of my tools are worth selling one by one?",
+   "description": "Which of my tools are worth selling one by one",
+   "alt": null,
+   "tag": null,
+   "anchor": "Which of my tools are worth selling one by one",
+   "query": "Which of my tools are worth selling one by one",
+   "candidates": []
+  }
+ ]
+}
