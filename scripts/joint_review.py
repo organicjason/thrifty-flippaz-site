@@ -58,10 +58,11 @@ def comments(issue):
 
 
 def review_state(number, pr, thread, sha, owner):
-    """Jay authorized the reviewer substitution for #301 only during the #296 handoff."""
+    """Jay authorized the reviewer substitution for #301 and its one authorized correction."""
     entries = list(thread)
     states = assess(entries, sha, owner)
-    if (str(number) != '301' or pr['head']['ref'] != 'joint/296-labels' or
+    correction=(str(number)=='303' and 'Follow-up to #301. Structured labels for #296.' in (pr.get('body') or ''))
+    if ((str(number) != '301' and not correction) or pr['head']['ref'] != 'joint/296-labels' or
             issue_for(pr) != '296' or pr.get('base', {}).get('ref') != 'production/cloudflare'):
         return states
     # This records the owner's explicit delegation, never a vote attributed to Claude.
@@ -70,11 +71,11 @@ def review_state(number, pr, thread, sha, owner):
         if item['user']['login'].lower() != owner.lower():
             continue
         lines = item['body'].strip().splitlines()
-        if lines and lines[0] == 'Owner authorization #301 '+sha:
+        if lines and lines[0] == f'Owner authorization #{number} '+sha:
             if all(any(line.startswith(prefix) and line[len(prefix):].strip() for line in lines)
                    for prefix in ('Scope: ', 'Recorded by: ')):
                 approval = 'support'
-        if lines and lines[0] == 'Owner revoke #301 '+sha:
+        if lines and lines[0] == f'Owner revoke #{number} '+sha:
             approval = 'object'
     return {'Codex': states['Codex'], 'Owner': approval}
 

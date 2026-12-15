@@ -10,6 +10,30 @@ from video_intake import Drive, ROOT_ID, WORK
 from video_memory import record_memory
 
 
+class FindContext(unittest.TestCase):
+    def test_context_does_not_prove_a_purchase(self):
+        from video_memory import find_context
+        labels={h:dict(captured=1000+i,ids=[h],kind=k,private=k=='screenshot')
+                for i,(h,k) in enumerate(zip('abcde',['video','screenshot','video','photo','video']))}
+        labels['a'].update(setting='in_store')
+        labels['d'].update(setting='car')
+        def run(events):
+            return find_context(labels,dict(a=dict(cells=['x']),d=dict(cells=['y'])),{'c'},{'e'},
+                                events,{'a/d':['geometry',40]}, {})
+        r=run([])
+        self.assertEqual(r['a']['acquisition'],'unconfirmed')
+        self.assertEqual([v['kind'] for v in r['a']['neighbors']],['screenshot','screen recording','photo'])
+        self.assertEqual(r['a']['neighbors'][-1]['place'],'different area')
+        self.assertNotIn('e',r)
+        event=dict(evidence='owner note',units={'item':{}},
+                   media=[dict(id=h,unit='item',role='product') for h in 'ad'])
+        self.assertEqual(run([event])['a']['acquisition'],'likely bought')
+        event['units']['item'].update(acquisition='bought',acquisition_source='owner')
+        r=run([event])
+        self.assertEqual(r['d']['acquisition'],'confirmed bought')
+        self.assertEqual(r['b']['acquisition'],'unconfirmed')
+
+
 class PhotoMemory(unittest.TestCase):
     def setUp(self):
         tmp = tempfile.TemporaryDirectory()
