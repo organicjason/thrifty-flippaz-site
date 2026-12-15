@@ -265,6 +265,15 @@ def ingest(d, key, ai, active, preserve=False):
         d.put(base+'/'+name,d.fetch(WORK+'/'+cache+name,dest/name))
     # Commit the resumable intent before moving a source. No deletion API.
     d.put_json('pending/'+md5+'.json',index)
+    if preserve and getattr(d,'in_place',False):
+        # #289: index the phone original where it is. The vault folder keeps only the index,
+        # contact sheet and audio parts; the business vault has no room for a second copy.
+        path = d.temp/'_index.json'
+        path.write_text(json.dumps(index,sort_keys=True,allow_nan=False))
+        d.put(base+'/_index.json',path)
+        # Selection binds it on the next run through bind_sources, which checks live membership.
+        d.known.pop(base+'/_index.json',None)
+        return 'indexed'
     if preserve:
         # The inbox and legacy vault are read-only inputs. Keep the user's files.
         original = d.fetch(key,dest/'source.mov')
@@ -510,6 +519,34 @@ def sweep(d, mode, ai, now, budget=None):
                 continue
             attempt(process)
             beat('ingest')
+    # #289: TF Intake originals without an index are labelled and indexed in place.
+    for key in sorted(getattr(d,'phone_queue',{})):
+        if not active:
+            break
+        def index_phone():
+            item = d.known[key]
+            digest = item['Hashes']['md5']
+            if WORK+'/indexed/'+digest+'.json' in d.known or digest in seen:
+                return 'duplicate_kept'
+            seen.add(digest)
+            age = now-dt.datetime.fromisoformat(item['ModTime'].replace('Z','+00:00')).timestamp()
+            if age<120:
+                return 'settling'
+            outcome = ingest(d,key,ai,active,preserve=True)
+            decision = d.read_json('pending/'+digest+'.json')
+            if decision and decision['routing'].get('private') and \
+                    decision.get('label',{}).get('subject') != 'unknown':
+                # An explicit restriction found in this sweep applies before either review
+                # selector runs, not only from the next scan (Codex on #297).
+                d.denied = set(getattr(d,'denied',())) | {decision['sha256']}
+            if outcome=='indexed':
+                d.put_json('indexed/'+digest+'.json',{'sha256':decision['sha256']})
+            return outcome
+        if out_of_time():
+            events['deferred: time budget'] += 1
+            continue
+        attempt(index_phone)
+        beat('index')
     if not active:
         return dict(events)
     if events['deferred: time budget'] or out_of_time():
@@ -563,7 +600,9 @@ def sweep(d, mode, ai, now, budget=None):
         from video_chapters import review_batches
         from compile_scene_graph import LIMIT as REVIEW_LIMIT
         fetchable = set(indexed) | set(getattr(d, 'phone_files', {}))
-        denied = frozenset(getattr(d, 'denied', ()))
+        # Restrictions by digest across all aliases: explicit private decisions (including ones
+        # made earlier in this sweep) and any TF Intake alias named as a screen recording.
+        denied = frozenset(getattr(d, 'denied', ())) | frozenset(getattr(d, 'screen_digests', ()))
         own = list(review_batches(timeline, hints, indexed, ai.labels, d.phone_labels, d.known, WORK,
                                   fetchable, REVIEW_LIMIT, denied))
         skip = denied | frozenset(h for batch in own for h, _, _ in batch)
