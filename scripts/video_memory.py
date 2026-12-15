@@ -91,7 +91,7 @@ def palette(a, b):
     return round(float(score),3) if score>=.93 else 0
 
 
-def visual_links(features, known=None):
+def visual_links(features, known=None, checkpoint=lambda: None):
     """Only compare pairs affected by new media. One receipt per unordered pair."""
     previous = known or {}
     links = {}
@@ -102,6 +102,7 @@ def visual_links(features, known=None):
             if pair in previous:
                 links[pair] = previous[pair]
                 continue
+            checkpoint()
             best = max(((compare(a,b),t,u) for t,a in features[one] for u,b in features[two]),
                        default=(0,0,0))
             color = max(((palette(a,b),t,u) for t,a in features[one] for u,b in features[two]),
@@ -211,8 +212,10 @@ def memory(labels, events, matches, sales, plans=()):
                 units=units, sales=verified, candidates=suggestions)
 
 
-def record_memory(d, work, reviewed, observations, anchors=None, timeline=None, activity=None):
+def record_memory(d, work, reviewed, observations, anchors=None, timeline=None, activity=None,
+                  candidates=None, checkpoint=lambda: None):
     """Incrementally cache local features. Keep originals and review records immutable."""
+    checkpoint()
     labels = dict(observations)
     for digest, label in reviewed.items():
         prior = labels.get(digest,{})
@@ -257,6 +260,7 @@ def record_memory(d, work, reviewed, observations, anchors=None, timeline=None, 
         # Unknown screenshots are private evidence. Never send stills to a model.
         md5 = meta['Hashes']['md5']
         cache_key = 'visual/stills-v2/'+md5+'.json'
+        checkpoint()
         cached = d.read_json(cache_key)
         if not cached:
             path = d.fetch(key,d.temp/(md5+suffix))
@@ -267,7 +271,23 @@ def record_memory(d, work, reviewed, observations, anchors=None, timeline=None, 
         md5_index[md5] = cached['sha256']
         labels.setdefault(cached['sha256'],dict(ids=[meta['ID']],use='review',private=screen,
                         kind='screenshot' if screen else 'photo',captured=cached['captured']))
-    for digest,item in sorted(labels.items()):
+    # Group every source before expensive matching. Only an undelivered edit and
+    # the stills/research in its own capture block can affect this run's cuts.
+    selectable = set(labels)
+    for h, row in (timeline or {}).items():
+        prior = labels.get(h, dict(use='review', private=True, kind=row['kind'], ids=[]))
+        stamp = row['captured'] if row['captured'] is not None else prior.get('captured')
+        labels[h] = dict(prior, captured=stamp, time_basis=row['basis'],
+                         ids=sorted(set(filter(None, prior.get('ids', []) + row['ids']))))
+    membership = memberships(blocks(labels))
+    if candidates is not None:
+        active = {membership[h] for h in candidates if h in membership}
+        selectable = {h for h in selectable if h in candidates or
+                      (membership.get(h) in active and
+                       (labels[h].get('kind') != 'video' or labels[h].get('use') == 'research'))}
+    visual_labels = {h:labels[h] for h in sorted(selectable)}
+    for digest,item in visual_labels.items():
+        checkpoint()
         if item.get('private') or item.get('kind')=='screenshot':
             continue
         name = 'visual/v1/'+digest+'.json'
@@ -294,21 +314,13 @@ def record_memory(d, work, reviewed, observations, anchors=None, timeline=None, 
     cache = 'visual/pairs/'+fingerprint(sorted(features))+'.json'
     hits = d.read_json(cache)
     if hits is None:
-        candidates = [k for k in d.known if k.startswith(work+'/visual/pairs/')]
-        if candidates:
-            newest = max(candidates,key=lambda k:d.known[k].get('ModTime',''))
+        previous = [k for k in d.known if k.startswith(work+'/visual/pairs/')]
+        if previous and features:
+            newest = max(previous,key=lambda k:d.known[k].get('ModTime',''))
             old = d.read_json(newest[len(work)+1:])
-        hits = visual_links(features, old)
+        hits = visual_links(features, old, checkpoint)
         d.put_json(cache,hits)
     sales = json.loads((ROOT/'src/data/recent-sales.json').read_text())['sales']
-    # Metadata-only phone sources cannot enter visual matching, speech or rendering.
-    # Add them to the chronology only. An independent reviewed label can supply roles.
-    visual_labels = labels.copy()
-    for h, row in (timeline or {}).items():
-        prior = labels.get(h, dict(use='review', private=True, kind=row['kind'], ids=[]))
-        stamp = row['captured'] if row['captured'] is not None else prior.get('captured')
-        labels[h] = dict(prior, captured=stamp, time_basis=row['basis'],
-                         ids=sorted(set(filter(None, prior.get('ids', []) + row['ids']))))
     result = memory(labels, events, hits, sales, plans)
     if activity is not None:
         for h, group in memberships(result['capture_groups']).items():
@@ -320,7 +332,7 @@ def record_memory(d, work, reviewed, observations, anchors=None, timeline=None, 
                 and not any(i in original for i in row.get('ids', []))):
             result['review'][h] = 'unlinked research'
             del visual_labels[h]
-    links,_=connect(d,visual_labels,original,features,events)
+    links,_=connect(d,visual_labels,original,features,events,checkpoint, membership)
     result['moment_index']=matrix(labels,events,links)
     result['match_ranges']=links
     result['cut_targets']={k:target for k,hits in links.items()

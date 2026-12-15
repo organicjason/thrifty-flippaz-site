@@ -143,3 +143,21 @@ day memory and passes group membership to the editor.
   this index. An unchanged rescan writes nothing. Original files remain in place.
   A new phone-only item stays in review until it has eligible footage and labels.
   Keep both JSON files out of the repository.
+
+### Private capture review
+
+Process reads the approved phone folder’s version 1 TF-Intake-Labels batches.
+Two eligible shopping labels in one capture group bound a silent camera review.
+Original iPhone clips between them may appear for owner review only. An explicit
+privacy restriction, screen recording, export, conflicting role or other session
+breaks the sequence. Stills can establish chronology but supply no pixels.
+A sustained sticker can steer the closing cut. It supplies no sale or price.
+The script editor and encoder check the result and keep the MP4 and its contact
+sheet in the vault’s private `_pipeline/previews` directory. On replay the job
+checks the MP4 digest against its review receipt before reading the clips.
+It creates no delivered markers or publishing permissions for a preview.
+
+Batch-read immutable records and verify each digest on use. Group the entire
+day before matching. Only undelivered candidates and references in their own
+time block enter expensive matching. Collection and comparison loops check
+the remaining budget. Earlier private receipts survive a deferred scan.

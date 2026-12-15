@@ -77,7 +77,7 @@ jobs:
         with:
           path: ~/.cache/huggingface
           key: whisper-base-en
-      - name: Scan Drive and resume private receipts
+      - name: Group captures, verify private drafts and resume deliveries
         if: steps.config.outputs.drive == 'true'
         env:
           VIDEO_DRIVE_JSON: ${{ secrets.VIDEO_DRIVE_JSON }}
@@ -85,6 +85,7 @@ jobs:
           G_ID: ${{ secrets.VIDEO_CLIENT_ID }}
           G_SECRET: ${{ secrets.VIDEO_CLIENT_SECRET }}
           G_TOKEN: ${{ secrets.VIDEO_REFRESH_TOKEN }}
+          INTAKE_BUDGET_MIN: 15
           VIDEO_EDITOR: script
           OPENAI_API_KEY: ${{ secrets.CHATGBTAPI }}
         run: |
