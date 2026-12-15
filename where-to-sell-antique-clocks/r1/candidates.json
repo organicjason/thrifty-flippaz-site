@@ -5,8 +5,8 @@
  "points": [
   {
    "point": "What to check, ranked by how much it tells you",
-   "section": null,
-   "description": null,
+   "section": "What to check, ranked by how much it tells you",
+   "description": "What to check, ranked by how much it tells you",
    "alt": null,
    "tag": null,
    "anchor": "What to check, ranked by how much it tells you",
@@ -15,8 +15,8 @@
   },
   {
    "point": "Movement type",
-   "section": null,
-   "description": null,
+   "section": "What to check, ranked by how much it tells you",
+   "description": "Movement type",
    "alt": null,
    "tag": null,
    "anchor": "Movement type",
@@ -168,8 +168,8 @@
   },
   {
    "point": "Movement material",
-   "section": null,
-   "description": null,
+   "section": "What to check, ranked by how much it tells you",
+   "description": "Movement material",
    "alt": null,
    "tag": null,
    "anchor": "Movement material",

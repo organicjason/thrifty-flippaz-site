@@ -24,7 +24,9 @@
    "point": "The time math, item by item",
    "query": "The time math, item by item",
    "anchor": "The time math, item by item",
-   "candidates": []
+   "candidates": [],
+   "section": "The time math, item by item",
+   "description": "The time math, item by item"
   },
   {
    "point": "1. Identify & research",
@@ -41,7 +43,9 @@
      "title": "NASA Find Clues that May Help Identify Dark Matter",
      "code": "2A"
     }
-   ]
+   ],
+   "section": "The time math, item by item",
+   "description": "1. Identify & research"
   },
   {
    "point": "10\u201320 min",
@@ -115,7 +119,9 @@
      "title": "Aerial view of 3rd Field Hospital (2) - Photograph Darryl Henley Collection",
      "code": "4B"
     }
-   ]
+   ],
+   "section": "The time math, item by item",
+   "description": "2. Photograph"
   },
   {
    "point": "~5 min",
@@ -162,13 +168,17 @@
      "title": "Park Min-young at Incheon Airport on 02032026 (5).png",
      "code": "5D"
     }
-   ]
+   ],
+   "section": "The time math, item by item",
+   "description": "~5 min"
   },
   {
    "point": "3. Write & list",
    "query": "3. Write & list",
    "anchor": "3. Write & list",
-   "candidates": []
+   "candidates": [],
+   "section": "The time math, item by item",
+   "description": "3. Write & list"
   },
   {
    "point": "~5\u20137 min",
@@ -215,7 +225,9 @@
      "title": "Caprice en R\u00e9 min. pour piano - btv1b10860793f (5 of 7).jpg",
      "code": "6D"
     }
-   ]
+   ],
+   "section": "The time math, item by item",
+   "description": "~5\u20137 min"
   }
  ]
 }

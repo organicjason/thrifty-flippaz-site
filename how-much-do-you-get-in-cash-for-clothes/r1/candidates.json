@@ -7,7 +7,9 @@
    "point": "Era markers",
    "query": "vintage clothing tags labels",
    "anchor": "Era markers (tags, labels, stitching)",
-   "candidates": []
+   "candidates": [],
+   "section": "Selling to a vintage buyer",
+   "description": "Era markers"
   },
   {
    "point": "Brand label",
@@ -54,25 +56,33 @@
      "title": "Tiki Wednesday : Cotton Label Mockup : Adam",
      "code": "1D"
     }
-   ]
+   ],
+   "section": "What to photograph or bring",
+   "description": "Brand label"
   },
   {
    "point": "Care tag",
    "query": "vintage clothing care label",
    "anchor": "Every label: brand, size, care and country-of-origin tags",
-   "candidates": []
+   "candidates": [],
+   "section": "What to photograph or bring",
+   "description": "Care tag"
   },
   {
    "point": "Country-of-origin tag",
    "query": "vintage clothing country of origin tag",
    "anchor": "Every label: brand, size, care and country-of-origin tags",
-   "candidates": []
+   "candidates": [],
+   "section": "What to photograph or bring",
+   "description": "Country-of-origin tag"
   },
   {
    "point": "Tee hem stitching",
    "query": "vintage t-shirt hem stitching",
    "anchor": "For tees: the print and the hem stitching",
-   "candidates": []
+   "candidates": [],
+   "section": "What to photograph or bring",
+   "description": "Tee hem stitching"
   },
   {
    "point": "Jeans red tab",
@@ -119,7 +129,9 @@
      "title": "Levi's 501 'small e' Red Tab (2025-12-29).jpg",
      "code": "2D"
     }
-   ]
+   ],
+   "section": "What to photograph or bring",
+   "description": "Jeans red tab"
   },
   {
    "point": "Jeans back patch",
@@ -136,13 +148,17 @@
      "title": "Kurt Cobain Levi's 501 jeans back view.jpg",
      "code": "3A"
     }
-   ]
+   ],
+   "section": "What to photograph or bring",
+   "description": "Jeans back patch"
   },
   {
    "point": "Damage close-up",
    "query": "vintage clothing damage close up",
    "anchor": "Any damage, close up",
-   "candidates": []
+   "candidates": [],
+   "section": "What to photograph or bring",
+   "description": "Damage close-up"
   }
  ]
 }

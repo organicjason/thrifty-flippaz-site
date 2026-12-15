@@ -1,0 +1,210 @@
+{
+ "slug": "where-to-sell-vintage-y2k-clothes",
+ "guide": "src/content/guides/where-to-sell-vintage-y2k-clothes.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "What counts as Y2K clothing",
+   "section": "What counts as Y2K clothing?",
+   "description": "What counts as Y2K clothing",
+   "alt": null,
+   "tag": null,
+   "anchor": "What counts as Y2K clothing",
+   "query": "What counts as Y2K clothing",
+   "candidates": []
+  },
+  {
+   "point": "aesthetic",
+   "section": "What counts as Y2K clothing?",
+   "description": "aesthetic",
+   "alt": null,
+   "tag": null,
+   "anchor": "aesthetic",
+   "query": "aesthetic",
+   "candidates": [
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/11317612@N03/25575707753",
+     "image": "https://live.staticflickr.com/1625/25575707753_84f6b8725e.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "tophrrrr",
+     "title": "#aesthetic",
+     "code": "1A"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/11317612@N03/15083402521",
+     "image": "https://live.staticflickr.com/3840/15083402521_846b4156e3_b.jpg",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+     "creator": "tophrrrr",
+     "title": "HELP! MY AESTHETIC IS TIRED AND I CAN'T GET UP",
+     "code": "1B"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/52585952@N00/7098645953",
+     "image": "https://live.staticflickr.com/7228/7098645953_f44b479a37.jpg",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+     "creator": "marksdk",
+     "title": "ITU Aesthetic",
+     "code": "1C"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/79309168@N00/17166686754",
+     "image": "https://live.staticflickr.com/7682/17166686754_a433de1417_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "juli_franch",
+     "title": "Aesthetic",
+     "code": "1D"
+    }
+   ]
+  },
+  {
+   "point": "Which Y2K pieces sell",
+   "section": "Which Y2K pieces sell?",
+   "description": "Which Y2K pieces sell",
+   "alt": null,
+   "tag": null,
+   "anchor": "Which Y2K pieces sell",
+   "query": "Which Y2K pieces sell",
+   "candidates": []
+  },
+  {
+   "point": "Designer and logo pieces",
+   "section": "Which Y2K pieces sell?",
+   "description": "Designer and logo pieces",
+   "alt": null,
+   "tag": null,
+   "anchor": "Designer and logo pieces",
+   "query": "Designer and logo pieces",
+   "candidates": []
+  },
+  {
+   "point": "Signature mall-brand items",
+   "section": "Which Y2K pieces sell?",
+   "description": "Signature mall-brand items",
+   "alt": null,
+   "tag": null,
+   "anchor": "Signature mall-brand items",
+   "query": "Signature mall-brand items",
+   "candidates": []
+  },
+  {
+   "point": "Denim",
+   "section": "Which Y2K pieces sell?",
+   "description": "Denim",
+   "alt": null,
+   "tag": null,
+   "anchor": "Denim",
+   "query": "Denim",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Broken_twill_denim_Wrangler_13MWZ_jeans_(2026-01-21).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Broken_twill_denim_Wrangler_13MWZ_jeans_%282026-01-21%29.jpg/1280px-Broken_twill_denim_Wrangler_13MWZ_jeans_%282026-01-21%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Olgierd Rudak",
+     "title": "Broken twill denim Wrangler 13MWZ jeans (2026-01-21).jpg",
+     "code": "2A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Close-Up_of_Denim_Jeans.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Close-Up_of_Denim_Jeans.jpg/1280px-Close-Up_of_Denim_Jeans.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Partonez",
+     "title": "Close-Up of Denim Jeans.jpg",
+     "code": "2B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Close-up_of_Denim_Fabric.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Close-up_of_Denim_Fabric.jpg/1280px-Close-up_of_Denim_Fabric.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Andreiflorea993",
+     "title": "Close-up of Denim Fabric.jpg",
+     "code": "2C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Denim_130426.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/5/58/Denim_130426.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "Maurizio Baldi",
+     "title": "Denim 130426.jpg",
+     "code": "2D"
+    }
+   ]
+  },
+  {
+   "point": "Accessories",
+   "section": "Which Y2K pieces sell?",
+   "description": "Accessories",
+   "alt": null,
+   "tag": null,
+   "anchor": "Accessories",
+   "query": "Accessories",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:02024_0895_Clothing_accessories_of_Poland.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/02024_0895_Clothing_accessories_of_Poland.jpg/1280px-02024_0895_Clothing_accessories_of_Poland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Silar",
+     "title": "02024 0895 Clothing accessories of Poland.jpg",
+     "code": "3A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:A_man_pushing_phone_accessories_on_a_wheelbarrow.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/A_man_pushing_phone_accessories_on_a_wheelbarrow.jpg/1280px-A_man_pushing_phone_accessories_on_a_wheelbarrow.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Danjuma Anthony",
+     "title": "A man pushing phone accessories on a wheelbarrow.jpg",
+     "code": "3B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:A_man_pushing_phone_accessories_on_a_wheelbarrow_01.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/A_man_pushing_phone_accessories_on_a_wheelbarrow_01.jpg/1280px-A_man_pushing_phone_accessories_on_a_wheelbarrow_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Danjuma Anthony",
+     "title": "A man pushing phone accessories on a wheelbarrow 01.jpg",
+     "code": "3C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Accessories_for_sale.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Accessories_for_sale.jpg/1280px-Accessories_for_sale.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Pressciouss",
+     "title": "Accessories for sale.jpg",
+     "code": "3D"
+    }
+   ]
+  },
+  {
+   "point": "Where can I sell Y2K clothes",
+   "section": "Where can I sell Y2K clothes?",
+   "description": "Where can I sell Y2K clothes",
+   "alt": null,
+   "tag": null,
+   "anchor": "Where can I sell Y2K clothes",
+   "query": "Where can I sell Y2K clothes",
+   "candidates": []
+  }
+ ]
+}

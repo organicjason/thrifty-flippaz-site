@@ -5,8 +5,8 @@
  "points": [
   {
    "point": "Do I have to deal with it all right away",
-   "section": null,
-   "description": null,
+   "section": "Do I have to deal with it all right away?",
+   "description": "Do I have to deal with it all right away",
    "alt": null,
    "tag": null,
    "anchor": "Do I have to deal with it all right away",
@@ -15,8 +15,8 @@
   },
   {
    "point": "How do I sort inherited items",
-   "section": null,
-   "description": null,
+   "section": "How do I sort inherited items?",
+   "description": "How do I sort inherited items",
    "alt": null,
    "tag": null,
    "anchor": "How do I sort inherited items",
@@ -76,8 +76,8 @@
   },
   {
    "point": "Sell, high value",
-   "section": null,
-   "description": null,
+   "section": "How do I sort inherited items?",
+   "description": "Sell, high value",
    "alt": null,
    "tag": null,
    "anchor": "Sell, high value",
@@ -86,8 +86,8 @@
   },
   {
    "point": "Sell, household",
-   "section": null,
-   "description": null,
+   "section": "How do I sort inherited items?",
+   "description": "Sell, household",
    "alt": null,
    "tag": null,
    "anchor": "Sell, household",
@@ -137,8 +137,8 @@
   },
   {
    "point": "Donate or recycle",
-   "section": null,
-   "description": null,
+   "section": "How do I sort inherited items?",
+   "description": "Donate or recycle",
    "alt": null,
    "tag": null,
    "anchor": "Donate or recycle",
@@ -158,8 +158,8 @@
   },
   {
    "point": "What's the best way to sell inherited items",
-   "section": null,
-   "description": null,
+   "section": "What's the best way to sell inherited items?",
+   "description": "What's the best way to sell inherited items",
    "alt": null,
    "tag": null,
    "anchor": "What's the best way to sell inherited items",
@@ -168,8 +168,8 @@
   },
   {
    "point": "Collectibles and named pieces",
-   "section": null,
-   "description": null,
+   "section": "What's the best way to sell inherited items?",
+   "description": "Collectibles and named pieces",
    "alt": null,
    "tag": null,
    "anchor": "Collectibles and named pieces",

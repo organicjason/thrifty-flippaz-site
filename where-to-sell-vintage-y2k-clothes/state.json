@@ -1,0 +1,132 @@
+{
+ "slug": "where-to-sell-vintage-y2k-clothes",
+ "guide": "src/content/guides/where-to-sell-vintage-y2k-clothes.md",
+ "title": "Where to sell vintage Y2K clothes",
+ "round": 1,
+ "points": [
+  {
+   "point": "What counts as Y2K clothing",
+   "section": "What counts as Y2K clothing?",
+   "query": "What counts as Y2K clothing",
+   "description": "What counts as Y2K clothing",
+   "alt": null,
+   "tag": null,
+   "anchor": "What counts as Y2K clothing",
+   "tried": [
+    "What counts as Y2K clothing"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "aesthetic",
+   "section": "What counts as Y2K clothing?",
+   "query": "aesthetic",
+   "description": "aesthetic",
+   "alt": null,
+   "tag": null,
+   "anchor": "aesthetic",
+   "tried": [
+    "aesthetic"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/1625/25575707753_84f6b8725e.jpg",
+    "https://live.staticflickr.com/3840/15083402521_846b4156e3_b.jpg",
+    "https://live.staticflickr.com/7228/7098645953_f44b479a37.jpg",
+    "https://live.staticflickr.com/7682/17166686754_a433de1417_b.jpg"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Which Y2K pieces sell",
+   "section": "Which Y2K pieces sell?",
+   "query": "Which Y2K pieces sell",
+   "description": "Which Y2K pieces sell",
+   "alt": null,
+   "tag": null,
+   "anchor": "Which Y2K pieces sell",
+   "tried": [],
+   "seen": [],
+   "inconclusive": 1
+  },
+  {
+   "point": "Designer and logo pieces",
+   "section": "Which Y2K pieces sell?",
+   "query": "Designer and logo pieces",
+   "description": "Designer and logo pieces",
+   "alt": null,
+   "tag": null,
+   "anchor": "Designer and logo pieces",
+   "tried": [],
+   "seen": [],
+   "inconclusive": 1
+  },
+  {
+   "point": "Signature mall-brand items",
+   "section": "Which Y2K pieces sell?",
+   "query": "Signature mall-brand items",
+   "description": "Signature mall-brand items",
+   "alt": null,
+   "tag": null,
+   "anchor": "Signature mall-brand items",
+   "tried": [
+    "Signature mall-brand items"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Denim",
+   "section": "Which Y2K pieces sell?",
+   "query": "Denim",
+   "description": "Denim",
+   "alt": null,
+   "tag": null,
+   "anchor": "Denim",
+   "tried": [
+    "Denim"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Broken_twill_denim_Wrangler_13MWZ_jeans_%282026-01-21%29.jpg/1280px-Broken_twill_denim_Wrangler_13MWZ_jeans_%282026-01-21%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Close-Up_of_Denim_Jeans.jpg/1280px-Close-Up_of_Denim_Jeans.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Close-up_of_Denim_Fabric.jpg/1280px-Close-up_of_Denim_Fabric.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/5/58/Denim_130426.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Accessories",
+   "section": "Which Y2K pieces sell?",
+   "query": "Accessories",
+   "description": "Accessories",
+   "alt": null,
+   "tag": null,
+   "anchor": "Accessories",
+   "tried": [
+    "Accessories"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/02024_0895_Clothing_accessories_of_Poland.jpg/1280px-02024_0895_Clothing_accessories_of_Poland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/A_man_pushing_phone_accessories_on_a_wheelbarrow_01.jpg/1280px-A_man_pushing_phone_accessories_on_a_wheelbarrow_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/Accessories_for_sale.jpg/1280px-Accessories_for_sale.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/A_man_pushing_phone_accessories_on_a_wheelbarrow.jpg/1280px-A_man_pushing_phone_accessories_on_a_wheelbarrow.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Where can I sell Y2K clothes",
+   "section": "Where can I sell Y2K clothes?",
+   "query": "Where can I sell Y2K clothes",
+   "description": "Where can I sell Y2K clothes",
+   "alt": null,
+   "tag": null,
+   "anchor": "Where can I sell Y2K clothes",
+   "tried": [
+    "Where can I sell Y2K clothes"
+   ],
+   "seen": [],
+   "dry": 1
+  }
+ ],
+ "complete": false
+}

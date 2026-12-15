@@ -1,0 +1,139 @@
+{
+ "slug": "who-buys-vintage-clothing-near-me",
+ "guide": "src/content/guides/who-buys-vintage-clothing-near-me.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "Does anyone buy vintage clothing",
+   "section": "Does anyone buy vintage clothing?",
+   "description": "Does anyone buy vintage clothing",
+   "alt": null,
+   "tag": null,
+   "anchor": "Does anyone buy vintage clothing",
+   "query": "Does anyone buy vintage clothing",
+   "candidates": []
+  },
+  {
+   "point": "Who buys vintage clothing in Santa Cruz",
+   "section": "Who buys vintage clothing in Santa Cruz?",
+   "description": "Who buys vintage clothing in Santa Cruz",
+   "alt": null,
+   "tag": null,
+   "anchor": "Who buys vintage clothing in Santa Cruz",
+   "query": "Who buys vintage clothing in Santa Cruz",
+   "candidates": []
+  },
+  {
+   "point": "Buy-sell-trade counters",
+   "section": "Who buys vintage clothing in Santa Cruz?",
+   "description": "Buy-sell-trade counters",
+   "alt": null,
+   "tag": null,
+   "anchor": "Buy-sell-trade counters",
+   "query": "Buy-sell-trade counters",
+   "candidates": []
+  },
+  {
+   "point": "Crossroads Trading",
+   "section": "Who buys vintage clothing in Santa Cruz?",
+   "description": "Crossroads Trading",
+   "alt": null,
+   "tag": null,
+   "anchor": "Crossroads Trading",
+   "query": "Crossroads Trading",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Crossroads_Bar,_Malin_Head_-_geograph.org.uk_-_1382746.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Crossroads_Bar%2C_Malin_Head_-_geograph.org.uk_-_1382746.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "creator": "Dr Neil Clifton",
+     "title": "Crossroads Bar, Malin Head - geograph.org.uk - 1382746.jpg",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Crossroads_at_Green_Ore_-_geograph.org.uk_-_1266939.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/2/2f/Crossroads_at_Green_Ore_-_geograph.org.uk_-_1266939.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "creator": "Maurice Pullin",
+     "title": "Crossroads at Green Ore - geograph.org.uk - 1266939.jpg",
+     "code": "1B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Global_Survivor_2012-_%27Struggle_for_Survival%27_urban_poverty_simulation,_with_Joseph_Hernandez,_Trade_without_Borders,_and_Malcolm_Begbie,_Crossroads_Foundation_director_(6960883793).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Global_Survivor_2012-_%27Struggle_for_Survival%27_urban_poverty_simulation%2C_with_Joseph_Hernandez%2C_Trade_without_Borders%2C_and_Malcolm_Begbie%2C_Crossroads_Foundation_director_%286960883793%29.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "creator": "Crossroads Foundation Photos",
+     "title": "Global Survivor 2012- 'Struggle for Survival' urban poverty simulation, with Joseph Hernandez, Trade without Borders, and Malcolm Begbie, Crossroads Foundation director (6960883793).jpg",
+     "code": "1C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Global_Survivor_2012-_Taking_orders_in_the_Refugee_Run_-_with_Joseph_Hernandez,_Trade_without_Borders_and_Malcolm_Begbie,_Crossroads_Foundation_director_(6960743833).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Global_Survivor_2012-_Taking_orders_in_the_Refugee_Run_-_with_Joseph_Hernandez%2C_Trade_without_Borders_and_Malcolm_Begbie%2C_Crossroads_Foundation_director_%286960743833%29.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "creator": "Crossroads Foundation Photos",
+     "title": "Global Survivor 2012- Taking orders in the Refugee Run - with Joseph Hernandez, Trade without Borders and Malcolm Begbie, Crossroads Foundation director (6960743833).jpg",
+     "code": "1D"
+    }
+   ]
+  },
+  {
+   "point": "Freestyle Clothing Exchange",
+   "section": "Who buys vintage clothing in Santa Cruz?",
+   "description": "Freestyle Clothing Exchange",
+   "alt": null,
+   "tag": null,
+   "anchor": "Freestyle Clothing Exchange",
+   "query": "Freestyle Clothing Exchange",
+   "candidates": []
+  },
+  {
+   "point": "Vintage shops",
+   "section": "Who buys vintage clothing in Santa Cruz?",
+   "description": "Vintage shops",
+   "alt": null,
+   "tag": null,
+   "anchor": "Vintage shops",
+   "query": "Vintage shops",
+   "candidates": [
+    {
+     "source": "wikimedia",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=116267251",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/0/00/Vintage_shops%2C_Dublin.jpg",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+     "creator": "Sheila1988",
+     "title": "Vintage shops, Dublin",
+     "code": "2A"
+    }
+   ]
+  },
+  {
+   "point": "Thrifty Flippaz",
+   "section": "Who buys vintage clothing in Santa Cruz?",
+   "description": "Thrifty Flippaz",
+   "alt": null,
+   "tag": null,
+   "anchor": "Thrifty Flippaz",
+   "query": "Thrifty Flippaz",
+   "candidates": []
+  },
+  {
+   "point": "What vintage clothing sells best",
+   "section": "What vintage clothing sells best?",
+   "description": "What vintage clothing sells best",
+   "alt": null,
+   "tag": null,
+   "anchor": "What vintage clothing sells best",
+   "query": "What vintage clothing sells best",
+   "candidates": []
+  }
+ ]
+}

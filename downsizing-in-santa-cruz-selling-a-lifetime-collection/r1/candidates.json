@@ -24,19 +24,25 @@
    "point": "The plan: room by room, least-loved first",
    "query": "The plan: room by room, least-loved first",
    "anchor": "The plan: room by room, least-loved first",
-   "candidates": []
+   "candidates": [],
+   "section": "The plan: room by room, least-loved first",
+   "description": "The plan: room by room, least-loved first"
   },
   {
    "point": "What each route pays a downsizer",
    "query": "What each route pays a downsizer",
    "anchor": "What each route pays a downsizer",
-   "candidates": []
+   "candidates": [],
+   "section": "What each route pays a downsizer",
+   "description": "What each route pays a downsizer"
   },
   {
    "point": "eBay consignment",
    "query": "eBay consignment",
    "anchor": "eBay consignment",
-   "candidates": []
+   "candidates": [],
+   "section": "What each route pays a downsizer",
+   "description": "eBay consignment"
   },
   {
    "point": "Local consignment shops",
@@ -53,13 +59,17 @@
      "title": "Local Artist Helps with Fire Prevention",
      "code": "2A"
     }
-   ]
+   ],
+   "section": "What each route pays a downsizer",
+   "description": "Local consignment shops"
   },
   {
    "point": "DIY Marketplace / eBay",
    "query": "DIY Marketplace / eBay",
    "anchor": "DIY Marketplace / eBay",
-   "candidates": []
+   "candidates": [],
+   "section": "What each route pays a downsizer",
+   "description": "DIY Marketplace / eBay"
   },
   {
    "point": "Storage unit \u201cfor now\u201d",
@@ -106,7 +116,9 @@
      "title": "Preseli Storage Units - geograph.org.uk - 467008.jpg",
      "code": "3D"
     }
-   ]
+   ],
+   "section": "What each route pays a downsizer",
+   "description": "Storage unit \u201cfor now\u201d"
   },
   {
    "point": "The Santa Cruz angle",
@@ -153,7 +165,9 @@
      "title": "Iguana marina (Amblyrhynchus cristatus), Las Bachas, isla Santa Cruz, islas Gal\u00e1pagos, Ecuador, 2015-07-23, DD 23.jpg",
      "code": "4D"
     }
-   ]
+   ],
+   "section": "The Santa Cruz angle",
+   "description": "The Santa Cruz angle"
   }
  ]
 }

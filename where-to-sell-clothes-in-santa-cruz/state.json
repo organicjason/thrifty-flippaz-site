@@ -1,0 +1,131 @@
+{
+ "slug": "where-to-sell-clothes-in-santa-cruz",
+ "guide": "src/content/guides/where-to-sell-clothes-in-santa-cruz.md",
+ "title": "Where to sell clothes in Santa Cruz",
+ "round": 1,
+ "points": [
+  {
+   "point": "Where can I sell my clothes in Santa Cruz today",
+   "section": "Where can I sell my clothes in Santa Cruz today?",
+   "query": "Where can I sell my clothes in Santa Cruz today",
+   "description": "Where can I sell my clothes in Santa Cruz today",
+   "alt": null,
+   "tag": null,
+   "anchor": "Where can I sell my clothes in Santa Cruz today",
+   "tried": [
+    "Where can I sell my clothes in Santa Cruz today"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Crossroads Trading",
+   "section": "Where can I sell my clothes in Santa Cruz today?",
+   "query": "Crossroads Trading",
+   "description": "Crossroads Trading",
+   "alt": null,
+   "tag": null,
+   "anchor": "Crossroads Trading",
+   "tried": [
+    "Crossroads Trading"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/7287/8736085941_dc37f04a28_b.jpg",
+    "https://live.staticflickr.com/8095/8487510177_0aa6fd510d_b.jpg",
+    "https://live.staticflickr.com/8102/8564383194_946d0d542b_b.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/c/c1/The_Valley_Crossroads_Trading_Estate_-_geograph.org.uk_-_1391977.jpg"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Freestyle Clothing Exchange",
+   "section": "Where can I sell my clothes in Santa Cruz today?",
+   "query": "Freestyle Clothing Exchange",
+   "description": "Freestyle Clothing Exchange",
+   "alt": null,
+   "tag": null,
+   "anchor": "Freestyle Clothing Exchange",
+   "tried": [],
+   "seen": [],
+   "inconclusive": 1
+  },
+  {
+   "point": "cash or trade",
+   "section": "Where can I sell my clothes in Santa Cruz today?",
+   "query": "cash or trade",
+   "description": "cash or trade",
+   "alt": null,
+   "tag": null,
+   "anchor": "cash or trade",
+   "tried": [
+    "cash or trade"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/2904/14246146592_560e79d1c6_b.jpg"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "What's the best place to sell clothes in Santa Cruz",
+   "section": "What's the best place to sell clothes in Santa Cruz?",
+   "query": "What's the best place to sell clothes in Santa Cruz",
+   "description": "What's the best place to sell clothes in Santa Cruz",
+   "alt": null,
+   "tag": null,
+   "anchor": "What's the best place to sell clothes in Santa Cruz",
+   "tried": [
+    "What's the best place to sell clothes in Santa Cruz"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Current, in-season, name-brand clothes",
+   "section": "What's the best place to sell clothes in Santa Cruz?",
+   "query": "Current, in-season, name-brand clothes",
+   "description": "Current, in-season, name-brand clothes",
+   "alt": null,
+   "tag": null,
+   "anchor": "Current, in-season, name-brand clothes",
+   "tried": [
+    "Current, in-season, name-brand clothes"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Designer pieces",
+   "section": "What's the best place to sell clothes in Santa Cruz?",
+   "query": "Designer pieces",
+   "description": "Designer pieces",
+   "alt": null,
+   "tag": null,
+   "anchor": "Designer pieces",
+   "tried": [
+    "Designer pieces"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/1221/748405933_ce83ae9028_b.jpg",
+    "https://live.staticflickr.com/2732/4522267829_c4e207a935_b.jpg",
+    "https://live.staticflickr.com/4091/4839454263_a44b447652_b.jpg",
+    "https://live.staticflickr.com/7671/26635725323_10a7651172_b.jpg"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "A whole closet from a cleanout",
+   "section": "What's the best place to sell clothes in Santa Cruz?",
+   "query": "A whole closet from a cleanout",
+   "description": "A whole closet from a cleanout",
+   "alt": null,
+   "tag": null,
+   "anchor": "A whole closet from a cleanout",
+   "tried": [
+    "A whole closet from a cleanout"
+   ],
+   "seen": [],
+   "dry": 1
+  }
+ ],
+ "complete": false
+}

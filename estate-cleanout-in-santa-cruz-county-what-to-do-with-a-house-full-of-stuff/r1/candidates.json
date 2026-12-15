@@ -48,13 +48,17 @@
      "title": "SOLD: Glazed urn, no maker's mark",
      "code": "1D"
     }
-   ]
+   ],
+   "section": "What might sell, and how to spot it",
+   "description": "Maker's mark"
   },
   {
    "point": "Gold marks and karat stamps",
    "query": "gold jewelry karat stamp",
    "anchor": "gold marks and karat stamps",
-   "candidates": []
+   "candidates": [],
+   "section": "What might sell, and how to spot it",
+   "description": "Gold marks and karat stamps"
   },
   {
    "point": "Clothing labels",
@@ -101,7 +105,9 @@
      "title": "Matchbox label - Prone Shooter - Czechoslovakia (circa 1940s) - MBP1613983622.jpg",
      "code": "2D"
     }
-   ]
+   ],
+   "section": "What might sell, and how to spot it",
+   "description": "Clothing labels"
   },
   {
    "point": "Pyrex name",
@@ -154,7 +160,9 @@
      "title": "Book signed by Haile Selassie - Adligat.jpg",
      "code": "3D"
     }
-   ]
+   ],
+   "section": "What might sell, and how to spot it",
+   "description": "Signed items"
   },
   {
    "point": "Model number",
@@ -201,7 +209,9 @@
      "title": "Vintage Minolta Model XG 1 35mm SLR Film Camera, Aperture Priority, Made In Japan, Circa 1980s (16430012922).jpg",
      "code": "4D"
     }
-   ]
+   ],
+   "section": "What might sell, and how to spot it",
+   "description": "Model number"
   },
   {
    "point": "Boxed items",
@@ -248,7 +258,9 @@
      "title": "Vintage Box Cameras - Agfa B-2 Cadet - Circa 1937 - 1938 (L), Ansco Shur Shot - Circa 1948 (M), Ansco Shur-Shot Jr. - Circa 1948 (R), Use 120 Rollfilm, Made In USA (35878117842).jpg",
      "code": "5D"
     }
-   ]
+   ],
+   "section": "What might sell, and how to spot it",
+   "description": "Boxed items"
   },
   {
    "point": "Jewellery boxes",
@@ -295,7 +307,9 @@
      "title": "BT ArtBox - Money Box",
      "code": "6D"
     }
-   ]
+   ],
+   "section": "What not to throw out before checking",
+   "description": "Jewellery boxes"
   }
  ]
 }

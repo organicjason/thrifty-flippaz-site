@@ -1,0 +1,128 @@
+{
+ "slug": "who-buys-vintage-clothing-near-me",
+ "guide": "src/content/guides/who-buys-vintage-clothing-near-me.md",
+ "title": "Who buys vintage clothing near me?",
+ "round": 1,
+ "points": [
+  {
+   "point": "Does anyone buy vintage clothing",
+   "section": "Does anyone buy vintage clothing?",
+   "query": "Does anyone buy vintage clothing",
+   "description": "Does anyone buy vintage clothing",
+   "alt": null,
+   "tag": null,
+   "anchor": "Does anyone buy vintage clothing",
+   "tried": [
+    "Does anyone buy vintage clothing"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Who buys vintage clothing in Santa Cruz",
+   "section": "Who buys vintage clothing in Santa Cruz?",
+   "query": "Who buys vintage clothing in Santa Cruz",
+   "description": "Who buys vintage clothing in Santa Cruz",
+   "alt": null,
+   "tag": null,
+   "anchor": "Who buys vintage clothing in Santa Cruz",
+   "tried": [
+    "Who buys vintage clothing in Santa Cruz"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Buy-sell-trade counters",
+   "section": "Who buys vintage clothing in Santa Cruz?",
+   "query": "Buy-sell-trade counters",
+   "description": "Buy-sell-trade counters",
+   "alt": null,
+   "tag": null,
+   "anchor": "Buy-sell-trade counters",
+   "tried": [
+    "Buy-sell-trade counters"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Crossroads Trading",
+   "section": "Who buys vintage clothing in Santa Cruz?",
+   "query": "Crossroads Trading",
+   "description": "Crossroads Trading",
+   "alt": null,
+   "tag": null,
+   "anchor": "Crossroads Trading",
+   "tried": [
+    "Crossroads Trading"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Global_Survivor_2012-_Taking_orders_in_the_Refugee_Run_-_with_Joseph_Hernandez%2C_Trade_without_Borders_and_Malcolm_Begbie%2C_Crossroads_Foundation_director_%286960743833%29.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ab/Global_Survivor_2012-_%27Struggle_for_Survival%27_urban_poverty_simulation%2C_with_Joseph_Hernandez%2C_Trade_without_Borders%2C_and_Malcolm_Begbie%2C_Crossroads_Foundation_director_%286960883793%29.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/2/2f/Crossroads_at_Green_Ore_-_geograph.org.uk_-_1266939.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/3/3e/Crossroads_Bar%2C_Malin_Head_-_geograph.org.uk_-_1382746.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Freestyle Clothing Exchange",
+   "section": "Who buys vintage clothing in Santa Cruz?",
+   "query": "Freestyle Clothing Exchange",
+   "description": "Freestyle Clothing Exchange",
+   "alt": null,
+   "tag": null,
+   "anchor": "Freestyle Clothing Exchange",
+   "tried": [
+    "Freestyle Clothing Exchange"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Vintage shops",
+   "section": "Who buys vintage clothing in Santa Cruz?",
+   "query": "Vintage shops",
+   "description": "Vintage shops",
+   "alt": null,
+   "tag": null,
+   "anchor": "Vintage shops",
+   "tried": [
+    "Vintage shops"
+   ],
+   "seen": [
+    "https://upload.wikimedia.org/wikipedia/commons/0/00/Vintage_shops%2C_Dublin.jpg"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Thrifty Flippaz",
+   "section": "Who buys vintage clothing in Santa Cruz?",
+   "query": "Thrifty Flippaz",
+   "description": "Thrifty Flippaz",
+   "alt": null,
+   "tag": null,
+   "anchor": "Thrifty Flippaz",
+   "tried": [
+    "Thrifty Flippaz"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "What vintage clothing sells best",
+   "section": "What vintage clothing sells best?",
+   "query": "What vintage clothing sells best",
+   "description": "What vintage clothing sells best",
+   "alt": null,
+   "tag": null,
+   "anchor": "What vintage clothing sells best",
+   "tried": [
+    "What vintage clothing sells best"
+   ],
+   "seen": [],
+   "dry": 1
+  }
+ ],
+ "complete": false
+}

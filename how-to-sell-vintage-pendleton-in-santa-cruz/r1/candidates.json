@@ -7,7 +7,9 @@
    "point": "City on the label",
    "query": "Pendleton Oregon vintage clothing label",
    "anchor": "Older labels name Pendleton. Portland appears from about the 1950s",
-   "candidates": []
+   "candidates": [],
+   "section": "How a Pendleton piece gets identified, label first",
+   "description": "City on the label"
   },
   {
    "point": "Wool wording",
@@ -19,25 +21,33 @@
    "point": "Made in country",
    "query": "Pendleton made in USA label",
    "anchor": "Pendleton test-ran women's blouses in Mexico in 1992",
-   "candidates": []
+   "candidates": [],
+   "section": "How a Pendleton piece gets identified, label first",
+   "description": "Made in country"
   },
   {
    "point": "Woolmark symbol",
    "query": "Woolmark symbol clothing label",
    "anchor": "The mark was created in 1964, so a Woolmark label",
-   "candidates": []
+   "candidates": [],
+   "section": "How a Pendleton piece gets identified, label first",
+   "description": "Woolmark symbol"
   },
   {
    "point": "Since 1863 phrase",
    "query": "Pendleton since 1863 label",
    "anchor": "First appears around 1995. A late label",
-   "candidates": []
+   "candidates": [],
+   "section": "How a Pendleton piece gets identified, label first",
+   "description": "Since 1863 phrase"
   },
   {
    "point": "RN 29685 number",
    "query": "Pendleton RN 29685 tag",
    "anchor": "Confirms Pendleton made it. It does not date it",
-   "candidates": []
+   "candidates": [],
+   "section": "How a Pendleton piece gets identified, label first",
+   "description": "RN 29685 number"
   },
   {
    "point": "Care tag",
@@ -64,7 +74,9 @@
      "title": "Naval Hospital at Marine Corps Base Camp Pendleton 121018-N-PB383-337.jpg",
      "code": "1B"
     }
-   ]
+   ],
+   "section": "How a Pendleton piece gets identified, label first",
+   "description": "Care tag"
   }
  ]
 }

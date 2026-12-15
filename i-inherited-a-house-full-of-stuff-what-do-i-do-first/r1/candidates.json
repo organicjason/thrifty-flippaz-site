@@ -24,13 +24,17 @@
    "point": "The first steps, in order",
    "query": "The first steps, in order",
    "anchor": "The first steps, in order",
-   "candidates": []
+   "candidates": [],
+   "section": "The first steps, in order",
+   "description": "The first steps, in order"
   },
   {
    "point": "The early decisions, and what each one costs",
    "query": "The early decisions, and what each one costs",
    "anchor": "The early decisions, and what each one costs",
-   "candidates": []
+   "candidates": [],
+   "section": "The early decisions, and what each one costs",
+   "description": "The early decisions, and what each one costs"
   },
   {
    "point": "Pause and document first",
@@ -47,7 +51,9 @@
      "title": "6/52 - life on pause.",
      "code": "2A"
     }
-   ]
+   ],
+   "section": "The early decisions, and what each one costs",
+   "description": "Pause and document first"
   },
   {
    "point": "One flat offer for the contents",
@@ -64,7 +70,9 @@
      "title": "<div class='fn'> Tiny silver coin cleaned for ID, June 2018. Coin flat, not dish",
      "code": "3A"
     }
-   ]
+   ],
+   "section": "The early decisions, and what each one costs",
+   "description": "One flat offer for the contents"
   },
   {
    "point": "Hauler takes \u201cthe lot\u201d",
@@ -81,13 +89,17 @@
      "title": "Its beginning to feel a lot like christmas (2107947369).jpg",
      "code": "4A"
     }
-   ]
+   ],
+   "section": "The early decisions, and what each one costs",
+   "description": "Hauler takes \u201cthe lot\u201d"
   },
   {
    "point": "DIY selling everything",
    "query": "DIY selling everything",
    "anchor": "DIY selling everything",
-   "candidates": []
+   "candidates": [],
+   "section": "The early decisions, and what each one costs",
+   "description": "DIY selling everything"
   },
   {
    "point": "The Santa Cruz angle",
@@ -134,7 +146,9 @@
      "title": "Iguana marina (Amblyrhynchus cristatus), Las Bachas, isla Santa Cruz, islas Gal\u00e1pagos, Ecuador, 2015-07-23, DD 23.jpg",
      "code": "5D"
     }
-   ]
+   ],
+   "section": "The Santa Cruz angle",
+   "description": "The Santa Cruz angle"
   }
  ]
 }

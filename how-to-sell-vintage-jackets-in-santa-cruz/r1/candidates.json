@@ -7,7 +7,9 @@
    "point": "Brand label",
    "query": "Schott Perfecto jacket label",
    "anchor": "brand label, size tag style, union labels",
-   "candidates": []
+   "candidates": [],
+   "section": "How a vintage jacket gets identified \u2014 labels, zippers, construction",
+   "description": "Brand label"
   },
   {
    "point": "Union label",
@@ -54,43 +56,57 @@
      "title": "Members of the Union Label Chorus perform on a set that includes sewing machines",
      "code": "1D"
     }
-   ]
+   ],
+   "section": "How a vintage jacket gets identified \u2014 labels, zippers, construction",
+   "description": "Union label"
   },
   {
    "point": "Care label",
    "query": "vintage clothing care label",
    "anchor": "care labels \u2014 their presence, wording, and design",
-   "candidates": []
+   "candidates": [],
+   "section": "How a vintage jacket gets identified \u2014 labels, zippers, construction",
+   "description": "Care label"
   },
   {
    "point": "Zipper brand and pull",
    "query": "Talon zipper pull",
    "anchor": "zipper brand and pull style are dating evidence",
-   "candidates": []
+   "candidates": [],
+   "section": "How a vintage jacket gets identified \u2014 labels, zippers, construction",
+   "description": "Zipper brand and pull"
   },
   {
    "point": "Seam stitching",
    "query": "denim jacket single stitch seam",
    "anchor": "single-stitch vs double-stitch seams, selvedge on denim",
-   "candidates": []
+   "candidates": [],
+   "section": "How a vintage jacket gets identified \u2014 labels, zippers, construction",
+   "description": "Seam stitching"
   },
   {
    "point": "Leather condition",
    "query": "vintage leather jacket cracking",
    "anchor": "cracking at folds, lining tears, and odour",
-   "candidates": []
+   "candidates": [],
+   "section": "How a vintage jacket gets identified \u2014 labels, zippers, construction",
+   "description": "Leather condition"
   },
   {
    "point": "Levi's red tab",
    "query": "Levi's red tab jacket",
    "anchor": "red tab lettering, stitch type, patch material",
-   "candidates": []
+   "candidates": [],
+   "section": "How a vintage jacket gets identified \u2014 labels, zippers, construction",
+   "description": "Levi's red tab"
   },
   {
    "point": "Measurements",
    "query": "jacket pit to pit measurement",
    "anchor": "pit to pit, shoulder, sleeve, and length \u2014 measured flat",
-   "candidates": []
+   "candidates": [],
+   "section": "How a vintage jacket gets identified \u2014 labels, zippers, construction",
+   "description": "Measurements"
   }
  ]
 }

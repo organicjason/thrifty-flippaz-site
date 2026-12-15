@@ -5,8 +5,8 @@
  "points": [
   {
    "point": "What is my basis in something I inherited",
-   "section": null,
-   "description": null,
+   "section": "What is my basis in something I inherited?",
+   "description": "What is my basis in something I inherited",
    "alt": null,
    "tag": null,
    "anchor": "What is my basis in something I inherited",
@@ -15,8 +15,8 @@
   },
   {
    "point": "fair market value at the date of the person's death",
-   "section": null,
-   "description": null,
+   "section": "What is my basis in something I inherited?",
+   "description": "fair market value at the date of the person's death",
    "alt": null,
    "tag": null,
    "anchor": "fair market value at the date of the person's death",
@@ -36,8 +36,8 @@
   },
   {
    "point": "fair market value on the alternate valuation date",
-   "section": null,
-   "description": null,
+   "section": "What is my basis in something I inherited?",
+   "description": "fair market value on the alternate valuation date",
    "alt": null,
    "tag": null,
    "anchor": "fair market value on the alternate valuation date",
@@ -46,8 +46,8 @@
   },
   {
    "point": "When do I owe tax on selling inherited items",
-   "section": null,
-   "description": null,
+   "section": "When do I owe tax on selling inherited items?",
+   "description": "When do I owe tax on selling inherited items",
    "alt": null,
    "tag": null,
    "anchor": "When do I owe tax on selling inherited items",
@@ -56,8 +56,8 @@
   },
   {
    "point": "Is there a different rate for collectibles",
-   "section": null,
-   "description": null,
+   "section": "Is there a different rate for collectibles?",
+   "description": "Is there a different rate for collectibles",
    "alt": null,
    "tag": null,
    "anchor": "Is there a different rate for collectibles",
@@ -77,8 +77,8 @@
   },
   {
    "point": "Do I need to report the sale even if there's no gain",
-   "section": null,
-   "description": null,
+   "section": "Do I need to report the sale even if there's no gain?",
+   "description": "Do I need to report the sale even if there's no gain",
    "alt": null,
    "tag": null,
    "anchor": "Do I need to report the sale even if there's no gain",
@@ -87,8 +87,8 @@
   },
   {
    "point": "What records should I keep",
-   "section": null,
-   "description": null,
+   "section": "What records should I keep?",
+   "description": "What records should I keep",
    "alt": null,
    "tag": null,
    "anchor": "What records should I keep",
@@ -108,8 +108,8 @@
   },
   {
    "point": "Write down the date of death",
-   "section": null,
-   "description": null,
+   "section": "What records should I keep?",
+   "description": "Write down the date of death",
    "alt": null,
    "tag": null,
    "anchor": "Write down the date of death",

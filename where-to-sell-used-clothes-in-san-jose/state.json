@@ -1,0 +1,124 @@
+{
+ "slug": "where-to-sell-used-clothes-in-san-jose",
+ "guide": "src/content/guides/where-to-sell-used-clothes-in-san-jose.md",
+ "title": "Where to sell used clothes in San Jose",
+ "round": 1,
+ "points": [
+  {
+   "point": "Which San Jose stores buy used clothes",
+   "section": "Which San Jose stores buy used clothes?",
+   "query": "Which San Jose stores buy used clothes",
+   "description": "Which San Jose stores buy used clothes",
+   "alt": null,
+   "tag": null,
+   "anchor": "Which San Jose stores buy used clothes",
+   "tried": [],
+   "seen": [],
+   "inconclusive": 1
+  },
+  {
+   "point": "Crossroads Trading \u2013 West San Carlos",
+   "section": "Which San Jose stores buy used clothes?",
+   "query": "Crossroads Trading \u2013 West San Carlos",
+   "description": "Crossroads Trading \u2013 West San Carlos",
+   "alt": null,
+   "tag": null,
+   "anchor": "Crossroads Trading \u2013 West San Carlos",
+   "tried": [
+    "Crossroads Trading \u2013 West San Carlos"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Crossroads Trading \u2013 Blossom Hill",
+   "section": "Which San Jose stores buy used clothes?",
+   "query": "Crossroads Trading \u2013 Blossom Hill",
+   "description": "Crossroads Trading \u2013 Blossom Hill",
+   "alt": null,
+   "tag": null,
+   "anchor": "Crossroads Trading \u2013 Blossom Hill",
+   "tried": [
+    "Crossroads Trading \u2013 Blossom Hill"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "2nd STREET \u2013 Strawberry Park",
+   "section": "Which San Jose stores buy used clothes?",
+   "query": "2nd STREET \u2013 Strawberry Park",
+   "description": "2nd STREET \u2013 Strawberry Park",
+   "alt": null,
+   "tag": null,
+   "anchor": "2nd STREET \u2013 Strawberry Park",
+   "tried": [
+    "2nd STREET \u2013 Strawberry Park"
+   ],
+   "seen": [
+    "https://s0.geograph.org.uk/geophotos/01/21/54/1215451_9e611a6b.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/2/29/Gate_Ornamentation%2C_Dunraven_Park._-_geograph.org.uk_-_1215451.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/2/29/Gate_Ornamentation%2C_Dunraven_Park._-_geograph.org.uk_-_1215451.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "What do San Jose resale stores pay",
+   "section": "What do San Jose resale stores pay?",
+   "query": "What do San Jose resale stores pay",
+   "description": "What do San Jose resale stores pay",
+   "alt": null,
+   "tag": null,
+   "anchor": "What do San Jose resale stores pay",
+   "tried": [],
+   "seen": [],
+   "inconclusive": 1
+  },
+  {
+   "point": "What will they turn down",
+   "section": "What will they turn down?",
+   "query": "What will they turn down",
+   "description": "What will they turn down",
+   "alt": null,
+   "tag": null,
+   "anchor": "What will they turn down",
+   "tried": [
+    "What will they turn down"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/5287/5329143419_ff2d71eab8.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/0/0f/DJ_Snake_and_Lil_Jon_-_Turn_Down_for_What_%28Vinyl%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/3/38/Turn_Down_For_What_-_Single.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/f/fb/DJ_Snake_and_Lil_Jon_-_Turn_Down_for_What_%28Remix%29_Featuring_Juicy_J%2C_2_Chainz_and_French_Montana_%28cover%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "How do I make the trip worth it",
+   "section": "How do I make the trip worth it?",
+   "query": "How do I make the trip worth it",
+   "description": "How do I make the trip worth it",
+   "alt": null,
+   "tag": null,
+   "anchor": "How do I make the trip worth it",
+   "tried": [
+    "How do I make the trip worth it"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "What about vintage pieces",
+   "section": "What about vintage pieces?",
+   "query": "What about vintage pieces",
+   "description": "What about vintage pieces",
+   "alt": null,
+   "tag": null,
+   "anchor": "What about vintage pieces",
+   "tried": [],
+   "seen": [],
+   "inconclusive": 1
+  }
+ ],
+ "complete": false
+}

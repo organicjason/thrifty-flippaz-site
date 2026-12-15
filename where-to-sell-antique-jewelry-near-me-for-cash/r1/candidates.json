@@ -5,8 +5,8 @@
  "points": [
   {
    "point": "Who buys antique jewelry for cash",
-   "section": null,
-   "description": null,
+   "section": "Who buys antique jewelry for cash?",
+   "description": "Who buys antique jewelry for cash",
    "alt": null,
    "tag": null,
    "anchor": "Who buys antique jewelry for cash",
@@ -15,8 +15,8 @@
   },
   {
    "point": "Gold and silver buyers",
-   "section": null,
-   "description": null,
+   "section": "Who buys antique jewelry for cash?",
+   "description": "Gold and silver buyers",
    "alt": null,
    "tag": null,
    "anchor": "Gold and silver buyers",
@@ -36,8 +36,8 @@
   },
   {
    "point": "Jewelers",
-   "section": null,
-   "description": null,
+   "section": "Who buys antique jewelry for cash?",
+   "description": "Jewelers",
    "alt": null,
    "tag": null,
    "anchor": "Jewelers",
@@ -87,8 +87,8 @@
   },
   {
    "point": "Thrifty Flippaz",
-   "section": null,
-   "description": null,
+   "section": "Who buys antique jewelry for cash?",
+   "description": "Thrifty Flippaz",
    "alt": null,
    "tag": null,
    "anchor": "Thrifty Flippaz",
@@ -97,8 +97,8 @@
   },
   {
    "point": "Sort before you sell",
-   "section": null,
-   "description": null,
+   "section": "Sort before you sell",
+   "description": "Sort before you sell",
    "alt": null,
    "tag": null,
    "anchor": "Sort before you sell",
@@ -107,8 +107,8 @@
   },
   {
    "point": "Solid gold and silver",
-   "section": null,
-   "description": null,
+   "section": "Sort before you sell",
+   "description": "Solid gold and silver",
    "alt": null,
    "tag": null,
    "anchor": "Solid gold and silver",
@@ -158,8 +158,8 @@
   },
   {
    "point": "Signed pieces",
-   "section": null,
-   "description": null,
+   "section": "Sort before you sell",
+   "description": "Signed pieces",
    "alt": null,
    "tag": null,
    "anchor": "Signed pieces",
@@ -209,8 +209,8 @@
   },
   {
    "point": "Everything else",
-   "section": null,
-   "description": null,
+   "section": "Sort before you sell",
+   "description": "Everything else",
    "alt": null,
    "tag": null,
    "anchor": "Everything else",

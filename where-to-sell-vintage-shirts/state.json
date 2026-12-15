@@ -1,0 +1,143 @@
+{
+ "slug": "where-to-sell-vintage-shirts",
+ "guide": "src/content/guides/where-to-sell-vintage-shirts.md",
+ "title": "Where to sell vintage shirts",
+ "round": 1,
+ "points": [
+  {
+   "point": "Which kinds of vintage shirts sell",
+   "section": "Which kinds of vintage shirts sell?",
+   "query": "Which kinds of vintage shirts sell",
+   "description": "Which kinds of vintage shirts sell",
+   "alt": null,
+   "tag": null,
+   "anchor": "Which kinds of vintage shirts sell",
+   "tried": [
+    "Which kinds of vintage shirts sell"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Graphic tees",
+   "section": "Which kinds of vintage shirts sell?",
+   "query": "Graphic tees",
+   "description": "Graphic tees",
+   "alt": null,
+   "tag": null,
+   "anchor": "Graphic tees",
+   "tried": [
+    "Graphic tees"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/John_Pye_-_Junction_of_the_Greta_and_the_Tees_-_B1977.14.7705_-_Yale_Center_for_British_Art.jpg/1280px-John_Pye_-_Junction_of_the_Greta_and_the_Tees_-_B1977.14.7705_-_Yale_Center_for_British_Art.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ca/Junction_of_the_Greta_and_the_Tees_LCCN2003677549.jpg/1280px-Junction_of_the_Greta_and_the_Tees_LCCN2003677549.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/2/2d/Houndsooth_Shorts_with_Black_Tights%2C_a_Graphic_Tee%2C_and_Leather_Jacket_%2823321643639%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/6/6f/Graphic_Tees_Styled_for_Cool_Weather_%2816663498166%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Hawaiian/aloha shirts",
+   "section": "Which kinds of vintage shirts sell?",
+   "query": "Hawaiian/aloha shirts",
+   "description": "Hawaiian/aloha shirts",
+   "alt": null,
+   "tag": null,
+   "anchor": "Hawaiian/aloha shirts",
+   "tried": [
+    "Hawaiian/aloha shirts"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/174/414587178_409be54733_b.jpg",
+    "https://live.staticflickr.com/65535/51993756620_875d2f5d8e_b.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/9/9e/Tori_Richard_Aloha_Shirts_in_a_Store.JPG"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Western shirts",
+   "section": "Which kinds of vintage shirts sell?",
+   "query": "Western shirts",
+   "description": "Western shirts",
+   "alt": null,
+   "tag": null,
+   "anchor": "Western shirts",
+   "tried": [
+    "Western shirts"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Western_Bulldogs_real_life_mascot.jpg/1280px-Western_Bulldogs_real_life_mascot.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/UM_Western_09.04.21_0893_%2851427279021%29.jpg/1280px-UM_Western_09.04.21_0893_%2851427279021%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/African-Waxprint-in-Western-Style-Shirts-2.jpg/1280px-African-Waxprint-in-Western-Style-Shirts-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/f/fa/African-Waxprint-in-Western-Style-Shirts-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Wool and flannel shirts",
+   "section": "Which kinds of vintage shirts sell?",
+   "query": "Wool and flannel shirts",
+   "description": "Wool and flannel shirts",
+   "alt": null,
+   "tag": null,
+   "anchor": "Wool and flannel shirts",
+   "tried": [
+    "Wool and flannel shirts"
+   ],
+   "seen": [
+    "https://collections.museumsvictoria.com.au/content/media/36/1748386-large.jpg",
+    "https://collections.museumsvictoria.com.au/content/media/38/1748388-large.jpg",
+    "https://live.staticflickr.com/585/20061210613_e4dd0c5308.jpg"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Polo and sport shirts",
+   "section": "Which kinds of vintage shirts sell?",
+   "query": "Polo and sport shirts",
+   "description": "Polo and sport shirts",
+   "alt": null,
+   "tag": null,
+   "anchor": "Polo and sport shirts",
+   "tried": [
+    "Polo and sport shirts"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/3910/14981556330_672150e2dc_b.jpg",
+    "https://live.staticflickr.com/7497/15875127842_10514f6526_b.jpg",
+    "https://live.staticflickr.com/7517/15512578820_de076769f6_b.jpg"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Sweatshirts",
+   "section": "Which kinds of vintage shirts sell?",
+   "query": "Sweatshirts",
+   "description": "Sweatshirts",
+   "alt": null,
+   "tag": null,
+   "anchor": "Sweatshirts",
+   "tried": [
+    "Sweatshirts"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/5490/10825379913_e55314338e_b.jpg"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "How can I tell if a shirt is old",
+   "section": "How can I tell if a shirt is old?",
+   "query": "How can I tell if a shirt is old",
+   "description": "How can I tell if a shirt is old",
+   "alt": null,
+   "tag": null,
+   "anchor": "How can I tell if a shirt is old",
+   "tried": [],
+   "seen": [],
+   "inconclusive": 1
+  }
+ ],
+ "complete": false
+}

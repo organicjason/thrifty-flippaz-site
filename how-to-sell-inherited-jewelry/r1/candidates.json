@@ -7,7 +7,9 @@
    "point": "Gold karat stamps",
    "query": "gold jewelry karat stamp",
    "anchor": "Stamped 10K, 14K, 18K, 22K (or 417, 585, 750) for gold",
-   "candidates": []
+   "candidates": [],
+   "section": "How do I sort an inherited jewelry box?",
+   "description": "Gold karat stamps"
   },
   {
    "point": "Silver marks",
@@ -24,19 +26,25 @@
      "title": "Hallmarks for Sophies Silver in Visby, Sweden.jpg",
      "code": "1A"
     }
-   ]
+   ],
+   "section": "How do I sort an inherited jewelry box?",
+   "description": "Silver marks"
   },
   {
    "point": "Platinum marks",
    "query": "platinum jewelry stamp hallmark",
    "anchor": "PLAT or PT for platinum",
-   "candidates": []
+   "candidates": [],
+   "section": "How do I sort an inherited jewelry box?",
+   "description": "Platinum marks"
   },
   {
    "point": "Maker's name or logo",
    "query": "Trifari jewelry signature mark",
    "anchor": "A maker's name or logo stamped on the piece",
-   "candidates": []
+   "candidates": [],
+   "section": "How do I sort an inherited jewelry box?",
+   "description": "Maker's name or logo"
   },
   {
    "point": "Old-style clasps",
@@ -53,19 +61,25 @@
      "title": "Men like Jewelry too!",
      "code": "2A"
     }
-   ]
+   ],
+   "section": "How do I sort an inherited jewelry box?",
+   "description": "Old-style clasps"
   },
   {
    "point": "Grading reports and receipts",
    "query": "diamond grading report certificate",
    "anchor": "Keep any grading reports, receipts or appraisals that came with the jewellery",
-   "candidates": []
+   "candidates": [],
+   "section": "What about the stones?",
+   "description": "Grading reports and receipts"
   },
   {
    "point": "Photograph every stamp",
    "query": "jewelry hallmark stamp photograph",
    "anchor": "Photograph every piece and every stamp before it leaves the house",
-   "candidates": []
+   "candidates": [],
+   "section": "What should I do before selling anything?",
+   "description": "Photograph every stamp"
   }
  ]
 }

@@ -1,0 +1,180 @@
+{
+ "slug": "where-to-sell-clothes-in-santa-cruz",
+ "guide": "src/content/guides/where-to-sell-clothes-in-santa-cruz.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "Where can I sell my clothes in Santa Cruz today",
+   "section": "Where can I sell my clothes in Santa Cruz today?",
+   "description": "Where can I sell my clothes in Santa Cruz today",
+   "alt": null,
+   "tag": null,
+   "anchor": "Where can I sell my clothes in Santa Cruz today",
+   "query": "Where can I sell my clothes in Santa Cruz today",
+   "candidates": []
+  },
+  {
+   "point": "Crossroads Trading",
+   "section": "Where can I sell my clothes in Santa Cruz today?",
+   "description": "Crossroads Trading",
+   "alt": null,
+   "tag": null,
+   "anchor": "Crossroads Trading",
+   "query": "Crossroads Trading",
+   "candidates": [
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/17152247@N00/8736085941",
+     "image": "https://live.staticflickr.com/7287/8736085941_dc37f04a28_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "kennejima",
+     "title": "Crossroads Trading",
+     "code": "1A"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/48148847@N04/8564383194",
+     "image": "https://live.staticflickr.com/8102/8564383194_946d0d542b_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Scrubhiker (USCdyer)",
+     "title": "Wow..Crossroads Trading Co",
+     "code": "1B"
+    },
+    {
+     "source": "wikimedia",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=14135885",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/c/c1/The_Valley_Crossroads_Trading_Estate_-_geograph.org.uk_-_1391977.jpg",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+     "creator": "Eric Jones",
+     "title": "The Valley Crossroads Trading Estate - geograph.org.uk - 1391977",
+     "code": "1C"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/66884811@N08/8487510177",
+     "image": "https://live.staticflickr.com/8095/8487510177_0aa6fd510d_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "push 1",
+     "title": "crossroads",
+     "code": "1D"
+    }
+   ]
+  },
+  {
+   "point": "Freestyle Clothing Exchange",
+   "section": "Where can I sell my clothes in Santa Cruz today?",
+   "description": "Freestyle Clothing Exchange",
+   "alt": null,
+   "tag": null,
+   "anchor": "Freestyle Clothing Exchange",
+   "query": "Freestyle Clothing Exchange",
+   "candidates": []
+  },
+  {
+   "point": "cash or trade",
+   "section": "Where can I sell my clothes in Santa Cruz today?",
+   "description": "cash or trade",
+   "alt": null,
+   "tag": null,
+   "anchor": "cash or trade",
+   "query": "cash or trade",
+   "candidates": [
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/39160147@N03/14246146592",
+     "image": "https://live.staticflickr.com/2904/14246146592_560e79d1c6_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "JeepersMedia",
+     "title": "Walmart Cash Registers",
+     "code": "2A"
+    }
+   ]
+  },
+  {
+   "point": "What's the best place to sell clothes in Santa Cruz",
+   "section": "What's the best place to sell clothes in Santa Cruz?",
+   "description": "What's the best place to sell clothes in Santa Cruz",
+   "alt": null,
+   "tag": null,
+   "anchor": "What's the best place to sell clothes in Santa Cruz",
+   "query": "What's the best place to sell clothes in Santa Cruz",
+   "candidates": []
+  },
+  {
+   "point": "Current, in-season, name-brand clothes",
+   "section": "What's the best place to sell clothes in Santa Cruz?",
+   "description": "Current, in-season, name-brand clothes",
+   "alt": null,
+   "tag": null,
+   "anchor": "Current, in-season, name-brand clothes",
+   "query": "Current, in-season, name-brand clothes",
+   "candidates": []
+  },
+  {
+   "point": "Designer pieces",
+   "section": "What's the best place to sell clothes in Santa Cruz?",
+   "description": "Designer pieces",
+   "alt": null,
+   "tag": null,
+   "anchor": "Designer pieces",
+   "query": "Designer pieces",
+   "candidates": [
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/63311602@N08/26635725323",
+     "image": "https://live.staticflickr.com/7671/26635725323_10a7651172_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "loustejskal.com",
+     "title": "Atelier September Boutique, adjacent to the cafe, sells select design pieces, fu",
+     "code": "3A"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/85427765@N00/748405933",
+     "image": "https://live.staticflickr.com/1221/748405933_ce83ae9028_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Diabolic Preacher",
+     "title": "designer piece inside india gate",
+     "code": "3B"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/10361931@N06/4522267829",
+     "image": "https://live.staticflickr.com/2732/4522267829_c4e207a935_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Horia Varlan",
+     "title": "Copyright sign made of jigsaw puzzle pieces separated",
+     "code": "3C"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/10361931@N06/4839454263",
+     "image": "https://live.staticflickr.com/4091/4839454263_a44b447652_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Horia Varlan",
+     "title": "Large copyright sign made of jigsaw puzzle pieces",
+     "code": "3D"
+    }
+   ]
+  },
+  {
+   "point": "A whole closet from a cleanout",
+   "section": "What's the best place to sell clothes in Santa Cruz?",
+   "description": "A whole closet from a cleanout",
+   "alt": null,
+   "tag": null,
+   "anchor": "A whole closet from a cleanout",
+   "query": "A whole closet from a cleanout",
+   "candidates": []
+  }
+ ]
+}

@@ -5,8 +5,8 @@
  "points": [
   {
    "point": "Is it an original painting or a print",
-   "section": null,
-   "description": null,
+   "section": "Is it an original painting or a print?",
+   "description": "Is it an original painting or a print",
    "alt": null,
    "tag": null,
    "anchor": "Is it an original painting or a print",
@@ -56,8 +56,8 @@
   },
   {
    "point": "Look with a magnifier",
-   "section": null,
-   "description": null,
+   "section": "Is it an original painting or a print?",
+   "description": "Look with a magnifier",
    "alt": null,
    "tag": null,
    "anchor": "Look with a magnifier",
@@ -66,8 +66,8 @@
   },
   {
    "point": "Tilt it in the light",
-   "section": null,
-   "description": null,
+   "section": "Is it an original painting or a print?",
+   "description": "Tilt it in the light",
    "alt": null,
    "tag": null,
    "anchor": "Tilt it in the light",
@@ -117,8 +117,8 @@
   },
   {
    "point": "Look at the edges",
-   "section": null,
-   "description": null,
+   "section": "Is it an original painting or a print?",
+   "description": "Look at the edges",
    "alt": null,
    "tag": null,
    "anchor": "Look at the edges",
@@ -148,8 +148,8 @@
   },
   {
    "point": "Check the back",
-   "section": null,
-   "description": null,
+   "section": "Is it an original painting or a print?",
+   "description": "Check the back",
    "alt": null,
    "tag": null,
    "anchor": "Check the back",
@@ -199,8 +199,8 @@
   },
   {
    "point": "How do I find out who painted it",
-   "section": null,
-   "description": null,
+   "section": "How do I find out who painted it?",
+   "description": "How do I find out who painted it",
    "alt": null,
    "tag": null,
    "anchor": "How do I find out who painted it",
@@ -209,8 +209,8 @@
   },
   {
    "point": "Find the signature",
-   "section": null,
-   "description": null,
+   "section": "How do I find out who painted it?",
+   "description": "Find the signature",
    "alt": null,
    "tag": null,
    "anchor": "Find the signature",
@@ -260,8 +260,8 @@
   },
   {
    "point": "Read the back",
-   "section": null,
-   "description": null,
+   "section": "How do I find out who painted it?",
+   "description": "Read the back",
    "alt": null,
    "tag": null,
    "anchor": "Read the back",

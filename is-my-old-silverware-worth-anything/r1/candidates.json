@@ -5,8 +5,8 @@
  "points": [
   {
    "point": "Is it sterling or plate",
-   "section": null,
-   "description": null,
+   "section": "Is it sterling or plate?",
+   "description": "Is it sterling or plate",
    "alt": null,
    "tag": null,
    "anchor": "Is it sterling or plate",
@@ -107,8 +107,8 @@
   },
   {
    "point": "EP, EPNS, Silverplate or A1",
-   "section": null,
-   "description": null,
+   "section": "Is it sterling or plate?",
+   "description": "EP, EPNS, Silverplate or A1",
    "alt": null,
    "tag": null,
    "anchor": "EP, EPNS, Silverplate or A1",
@@ -117,8 +117,8 @@
   },
   {
    "point": "What sterling silverware is worth",
-   "section": null,
-   "description": null,
+   "section": "What sterling silverware is worth",
+   "description": "What sterling silverware is worth",
    "alt": null,
    "tag": null,
    "anchor": "What sterling silverware is worth",
@@ -127,8 +127,8 @@
   },
   {
    "point": "At least its metal",
-   "section": null,
-   "description": null,
+   "section": "What sterling silverware is worth",
+   "description": "At least its metal",
    "alt": null,
    "tag": null,
    "anchor": "At least its metal",
@@ -137,8 +137,8 @@
   },
   {
    "point": "More for the right pattern",
-   "section": null,
-   "description": null,
+   "section": "What sterling silverware is worth",
+   "description": "More for the right pattern",
    "alt": null,
    "tag": null,
    "anchor": "More for the right pattern",
@@ -178,8 +178,8 @@
   },
   {
    "point": "Knives are different",
-   "section": null,
-   "description": null,
+   "section": "What sterling silverware is worth",
+   "description": "Knives are different",
    "alt": null,
    "tag": null,
    "anchor": "Knives are different",
@@ -229,8 +229,8 @@
   },
   {
    "point": "Where to sell antique silverware",
-   "section": null,
-   "description": null,
+   "section": "Where to sell antique silverware",
+   "description": "Where to sell antique silverware",
    "alt": null,
    "tag": null,
    "anchor": "Where to sell antique silverware",

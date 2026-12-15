@@ -1,0 +1,108 @@
+{
+ "slug": "where-to-sell-antiques-near-me-for-cash",
+ "guide": "src/content/guides/where-to-sell-antiques-near-me-for-cash.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "Who will buy antiques near me",
+   "section": "Who will buy antiques near me?",
+   "description": "Who will buy antiques near me",
+   "alt": null,
+   "tag": null,
+   "anchor": "Who will buy antiques near me",
+   "query": "Who will buy antiques near me",
+   "candidates": []
+  },
+  {
+   "point": "Antique shops and dealers",
+   "section": "Who will buy antiques near me?",
+   "description": "Antique shops and dealers",
+   "alt": null,
+   "tag": null,
+   "anchor": "Antique shops and dealers",
+   "query": "Antique shops and dealers",
+   "candidates": []
+  },
+  {
+   "point": "Estate sale companies",
+   "section": "Who will buy antiques near me?",
+   "description": "Estate sale companies",
+   "alt": null,
+   "tag": null,
+   "anchor": "Estate sale companies",
+   "query": "Estate sale companies",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox,_Hillegersberg,_Rotterdam_(2023)_01.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox%2C_Hillegersberg%2C_Rotterdam_%282023%29_01.jpg/1280px-De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox%2C_Hillegersberg%2C_Rotterdam_%282023%29_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Donald Trung Quoc Don (Ch\u1eef H\u00e1n: \u5fb5\u570b\u55ae) - Wikimedia Commons - \u00a9 CC BY-SA 4.0 Intern",
+     "title": "De Rotterdamsche Vastgoed Maatschappij \"for sale\" on a mailbox, Hillegersberg, Rotterdam (2023) 01.jpg",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox,_Hillegersberg,_Rotterdam_(2023)_02.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox%2C_Hillegersberg%2C_Rotterdam_%282023%29_02.jpg/1280px-De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox%2C_Hillegersberg%2C_Rotterdam_%282023%29_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Donald Trung Quoc Don (Ch\u1eef H\u00e1n: \u5fb5\u570b\u55ae) - Wikimedia Commons - \u00a9 CC BY-SA 4.0 Intern",
+     "title": "De Rotterdamsche Vastgoed Maatschappij \"for sale\" on a mailbox, Hillegersberg, Rotterdam (2023) 02.jpg",
+     "code": "1B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Home_for_Sale_(1909)_(ADVERT_87).jpeg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Home_for_Sale_%281909%29_%28ADVERT_87%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Kelley Real Estate and Investment",
+     "title": "Home for Sale (1909) (ADVERT 87).jpeg",
+     "code": "1C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Homes_for_sale_in_Hollywoodland.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/4/41/Homes_for_sale_in_Hollywoodland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Hollywoodland Real Estate Company",
+     "title": "Homes for sale in Hollywoodland.jpg",
+     "code": "1D"
+    }
+   ]
+  },
+  {
+   "point": "Thrifty Flippaz",
+   "section": "Who will buy antiques near me?",
+   "description": "Thrifty Flippaz",
+   "alt": null,
+   "tag": null,
+   "anchor": "Thrifty Flippaz",
+   "query": "Thrifty Flippaz",
+   "candidates": []
+  },
+  {
+   "point": "Do antique shops buy from individuals",
+   "section": "Do antique shops buy from individuals?",
+   "description": "Do antique shops buy from individuals",
+   "alt": null,
+   "tag": null,
+   "anchor": "Do antique shops buy from individuals",
+   "query": "Do antique shops buy from individuals",
+   "candidates": []
+  },
+  {
+   "point": "Before you sell anything for cash",
+   "section": "Before you sell anything for cash",
+   "description": "Before you sell anything for cash",
+   "alt": null,
+   "tag": null,
+   "anchor": "Before you sell anything for cash",
+   "query": "Before you sell anything for cash",
+   "candidates": []
+  }
+ ]
+}

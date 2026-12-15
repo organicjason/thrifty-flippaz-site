@@ -1,0 +1,96 @@
+{
+ "slug": "where-to-sell-antiques-near-me-for-cash",
+ "guide": "src/content/guides/where-to-sell-antiques-near-me-for-cash.md",
+ "title": "Where to sell antiques near me for cash",
+ "round": 1,
+ "points": [
+  {
+   "point": "Who will buy antiques near me",
+   "section": "Who will buy antiques near me?",
+   "query": "Who will buy antiques near me",
+   "description": "Who will buy antiques near me",
+   "alt": null,
+   "tag": null,
+   "anchor": "Who will buy antiques near me",
+   "tried": [],
+   "seen": [],
+   "inconclusive": 1
+  },
+  {
+   "point": "Antique shops and dealers",
+   "section": "Who will buy antiques near me?",
+   "query": "Antique shops and dealers",
+   "description": "Antique shops and dealers",
+   "alt": null,
+   "tag": null,
+   "anchor": "Antique shops and dealers",
+   "tried": [
+    "Antique shops and dealers"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Estate sale companies",
+   "section": "Who will buy antiques near me?",
+   "query": "Estate sale companies",
+   "description": "Estate sale companies",
+   "alt": null,
+   "tag": null,
+   "anchor": "Estate sale companies",
+   "tried": [
+    "Estate sale companies"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox%2C_Hillegersberg%2C_Rotterdam_%282023%29_02.jpg/1280px-De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox%2C_Hillegersberg%2C_Rotterdam_%282023%29_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox%2C_Hillegersberg%2C_Rotterdam_%282023%29_01.jpg/1280px-De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox%2C_Hillegersberg%2C_Rotterdam_%282023%29_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/4/41/Homes_for_sale_in_Hollywoodland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/a/ad/Home_for_Sale_%281909%29_%28ADVERT_87%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Thrifty Flippaz",
+   "section": "Who will buy antiques near me?",
+   "query": "Thrifty Flippaz",
+   "description": "Thrifty Flippaz",
+   "alt": null,
+   "tag": null,
+   "anchor": "Thrifty Flippaz",
+   "tried": [
+    "Thrifty Flippaz"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Do antique shops buy from individuals",
+   "section": "Do antique shops buy from individuals?",
+   "query": "Do antique shops buy from individuals",
+   "description": "Do antique shops buy from individuals",
+   "alt": null,
+   "tag": null,
+   "anchor": "Do antique shops buy from individuals",
+   "tried": [
+    "Do antique shops buy from individuals"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Before you sell anything for cash",
+   "section": "Before you sell anything for cash",
+   "query": "Before you sell anything for cash",
+   "description": "Before you sell anything for cash",
+   "alt": null,
+   "tag": null,
+   "anchor": "Before you sell anything for cash",
+   "tried": [
+    "Before you sell anything for cash"
+   ],
+   "seen": [],
+   "dry": 1
+  }
+ ],
+ "complete": false
+}

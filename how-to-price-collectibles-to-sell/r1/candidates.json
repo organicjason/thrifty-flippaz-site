@@ -7,7 +7,9 @@
    "point": "Maker mark",
    "query": "collectible maker mark backstamp",
    "anchor": "Search the number or mark, not a description",
-   "candidates": []
+   "candidates": [],
+   "section": "How do I match my item to the right comparables?",
+   "description": "Maker mark"
   },
   {
    "point": "Model number",
@@ -34,7 +36,9 @@
      "title": "Autograph of Samuel W. Fernberger in red pencil and stamp the S.W. Fernberger Co",
      "code": "1B"
     }
-   ]
+   ],
+   "section": "How do I match my item to the right comparables?",
+   "description": "Model number"
   },
   {
    "point": "Pattern",
@@ -51,19 +55,25 @@
      "title": "Carl Hirschberg - NAME The Veteran YEAR 1893 MEDIUM oil on canvas CONDITION Relined.jpg",
      "code": "2A"
     }
-   ]
+   ],
+   "section": "How do I match my item to the right comparables?",
+   "description": "Pattern"
   },
   {
    "point": "Condition flaws",
    "query": "collectible chip crack flaw closeup",
    "anchor": "Chips, fading, missing parts, wear, odour",
-   "candidates": []
+   "candidates": [],
+   "section": "How do I match my item to the right comparables?",
+   "description": "Condition flaws"
   },
   {
    "point": "Box and packaging",
    "query": "vintage collectible original box packaging",
    "anchor": "Completeness. Box, lid, instructions, accessories, paperwork",
-   "candidates": []
+   "candidates": [],
+   "section": "How do I match my item to the right comparables?",
+   "description": "Box and packaging"
   },
   {
    "point": "Labels",
@@ -80,13 +90,17 @@
      "title": "Reyn Spooner Label",
      "code": "3A"
     }
-   ]
+   ],
+   "section": "What makes collectors pay more?",
+   "description": "Labels"
   },
   {
    "point": "Title name and number",
    "query": "collectible title name number listing",
    "anchor": "The exact name and number in the title, spelled the way collectors search",
-   "candidates": []
+   "candidates": [],
+   "section": "What makes collectors pay more?",
+   "description": "Title name and number"
   }
  ]
 }

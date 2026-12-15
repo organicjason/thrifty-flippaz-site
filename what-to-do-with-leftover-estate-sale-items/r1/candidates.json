@@ -5,8 +5,8 @@
  "points": [
   {
    "point": "What should I check before anything leaves",
-   "section": null,
-   "description": null,
+   "section": "What should I check before anything leaves?",
+   "description": "What should I check before anything leaves",
    "alt": null,
    "tag": null,
    "anchor": "What should I check before anything leaves",
@@ -15,8 +15,8 @@
   },
   {
    "point": "What are my options for leftovers",
-   "section": null,
-   "description": null,
+   "section": "What are my options for leftovers?",
+   "description": "What are my options for leftovers",
    "alt": null,
    "tag": null,
    "anchor": "What are my options for leftovers",
@@ -25,8 +25,8 @@
   },
   {
    "point": "Ask the estate sale company",
-   "section": null,
-   "description": null,
+   "section": "What are my options for leftovers?",
+   "description": "Ask the estate sale company",
    "alt": null,
    "tag": null,
    "anchor": "Ask the estate sale company",
@@ -46,8 +46,8 @@
   },
   {
    "point": "Consign or sell the good pieces",
-   "section": null,
-   "description": null,
+   "section": "What are my options for leftovers?",
+   "description": "Consign or sell the good pieces",
    "alt": null,
    "tag": null,
    "anchor": "Consign or sell the good pieces",
@@ -56,8 +56,8 @@
   },
   {
    "point": "List bulky items locally",
-   "section": null,
-   "description": null,
+   "section": "What are my options for leftovers?",
+   "description": "List bulky items locally",
    "alt": null,
    "tag": null,
    "anchor": "List bulky items locally",
@@ -66,8 +66,8 @@
   },
   {
    "point": "Donate usable goods",
-   "section": null,
-   "description": null,
+   "section": "What are my options for leftovers?",
+   "description": "Donate usable goods",
    "alt": null,
    "tag": null,
    "anchor": "Donate usable goods",
@@ -117,8 +117,8 @@
   },
   {
    "point": "Recycle properly",
-   "section": null,
-   "description": null,
+   "section": "What are my options for leftovers?",
+   "description": "Recycle properly",
    "alt": null,
    "tag": null,
    "anchor": "Recycle properly",
@@ -168,8 +168,8 @@
   },
   {
    "point": "Haul the rest",
-   "section": null,
-   "description": null,
+   "section": "What are my options for leftovers?",
+   "description": "Haul the rest",
    "alt": null,
    "tag": null,
    "anchor": "Haul the rest",

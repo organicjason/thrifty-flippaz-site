@@ -1,0 +1,190 @@
+{
+ "slug": "where-to-sell-antiques-on-consignment",
+ "guide": "src/content/guides/where-to-sell-antiques-on-consignment.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "How does antique consignment work",
+   "section": "How does antique consignment work?",
+   "description": "How does antique consignment work",
+   "alt": null,
+   "tag": null,
+   "anchor": "How does antique consignment work",
+   "query": "How does antique consignment work",
+   "candidates": []
+  },
+  {
+   "point": "Which kind of consigner suits which antiques",
+   "section": "Which kind of consigner suits which antiques?",
+   "description": "Which kind of consigner suits which antiques",
+   "alt": null,
+   "tag": null,
+   "anchor": "Which kind of consigner suits which antiques",
+   "query": "Which kind of consigner suits which antiques",
+   "candidates": []
+  },
+  {
+   "point": "Antique and consignment shops",
+   "section": "Which kind of consigner suits which antiques?",
+   "description": "Antique and consignment shops",
+   "alt": null,
+   "tag": null,
+   "anchor": "Antique and consignment shops",
+   "query": "Antique and consignment shops",
+   "candidates": []
+  },
+  {
+   "point": "Auction houses",
+   "section": "Which kind of consigner suits which antiques?",
+   "description": "Auction houses",
+   "alt": null,
+   "tag": null,
+   "anchor": "Auction houses",
+   "query": "Auction houses",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:1939_Chevrolet_Sold_at_auction_by_Coast2Coast_Auctions.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/1939_Chevrolet_Sold_at_auction_by_Coast2Coast_Auctions.jpg/1280px-1939_Chevrolet_Sold_at_auction_by_Coast2Coast_Auctions.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Rob Weiman",
+     "title": "1939 Chevrolet Sold at auction by Coast2Coast Auctions.jpg",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:1940-11-19_Ravenscrag_Auction_1.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/a/ae/1940-11-19_Ravenscrag_Auction_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "UnknownUnknown  (The Gazette)",
+     "title": "1940-11-19 Ravenscrag Auction 1.jpg",
+     "code": "1B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Auction_House,_Lakewood_Heritage_Center.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Auction_House%2C_Lakewood_Heritage_Center.jpg/1280px-Auction_House%2C_Lakewood_Heritage_Center.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Xnatedawgx",
+     "title": "Auction House, Lakewood Heritage Center.jpg",
+     "code": "1C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Auction_sales_are_frequent_because_as_farm_conditions_became_worse_families_move_into_smaller_houses_and_sell_excess_furniture_-_DPLA_-_6e32e643d9cbe3d07fb4aa0834db1f28.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/5/53/Auction_sales_are_frequent_because_as_farm_conditions_became_worse_families_move_into_smaller_houses_and_sell_excess_furniture_-_DPLA_-_6e32e643d9cbe3d07fb4aa0834db1f28.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Rothstein, Arthur",
+     "title": "Auction sales are frequent because as farm conditions became worse families move into smaller houses and sell excess furniture - DPLA - 6e32e643d9cbe3d07fb4aa0834db1f28.jpg",
+     "code": "1D"
+    }
+   ]
+  },
+  {
+   "point": "Estate sale companies",
+   "section": "Which kind of consigner suits which antiques?",
+   "description": "Estate sale companies",
+   "alt": null,
+   "tag": null,
+   "anchor": "Estate sale companies",
+   "query": "Estate sale companies",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox,_Hillegersberg,_Rotterdam_(2023)_01.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox%2C_Hillegersberg%2C_Rotterdam_%282023%29_01.jpg/1280px-De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox%2C_Hillegersberg%2C_Rotterdam_%282023%29_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Donald Trung Quoc Don (Ch\u1eef H\u00e1n: \u5fb5\u570b\u55ae) - Wikimedia Commons - \u00a9 CC BY-SA 4.0 Intern",
+     "title": "De Rotterdamsche Vastgoed Maatschappij \"for sale\" on a mailbox, Hillegersberg, Rotterdam (2023) 01.jpg",
+     "code": "2A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox,_Hillegersberg,_Rotterdam_(2023)_02.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox%2C_Hillegersberg%2C_Rotterdam_%282023%29_02.jpg/1280px-De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox%2C_Hillegersberg%2C_Rotterdam_%282023%29_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Donald Trung Quoc Don (Ch\u1eef H\u00e1n: \u5fb5\u570b\u55ae) - Wikimedia Commons - \u00a9 CC BY-SA 4.0 Intern",
+     "title": "De Rotterdamsche Vastgoed Maatschappij \"for sale\" on a mailbox, Hillegersberg, Rotterdam (2023) 02.jpg",
+     "code": "2B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Home_for_Sale_(1909)_(ADVERT_87).jpeg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Home_for_Sale_%281909%29_%28ADVERT_87%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Kelley Real Estate and Investment",
+     "title": "Home for Sale (1909) (ADVERT 87).jpeg",
+     "code": "2C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Homes_for_sale_in_Hollywoodland.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/4/41/Homes_for_sale_in_Hollywoodland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Hollywoodland Real Estate Company",
+     "title": "Homes for sale in Hollywoodland.jpg",
+     "code": "2D"
+    }
+   ]
+  },
+  {
+   "point": "Online consignment sellers",
+   "section": "Which kind of consigner suits which antiques?",
+   "description": "Online consignment sellers",
+   "alt": null,
+   "tag": null,
+   "anchor": "Online consignment sellers",
+   "query": "Online consignment sellers",
+   "candidates": []
+  },
+  {
+   "point": "Tumbleweed Found",
+   "section": "Which kind of consigner suits which antiques?",
+   "description": "Tumbleweed Found",
+   "alt": null,
+   "tag": null,
+   "anchor": "Tumbleweed Found",
+   "query": "Tumbleweed Found",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:OpenSUSE_Tumbleweed_in_KDE_6.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/OpenSUSE_Tumbleweed_in_KDE_6.jpg/1280px-OpenSUSE_Tumbleweed_in_KDE_6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 4.0",
+     "license_url": "https://creativecommons.org/licenses/by/4.0",
+     "creator": "GatoVerde95",
+     "title": "OpenSUSE Tumbleweed in KDE 6.jpg",
+     "code": "3A"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/25869955@N05/14736722018",
+     "image": "https://live.staticflickr.com/3915/14736722018_49a30d717f_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Forest & Kim",
+     "title": "Surveying for Tumbleweed - Maui",
+     "code": "3B"
+    }
+   ]
+  },
+  {
+   "point": "What should I ask before I sign a consignment agreement",
+   "section": "What should I ask before I sign a consignment agreement?",
+   "description": "What should I ask before I sign a consignment agreement",
+   "alt": null,
+   "tag": null,
+   "anchor": "What should I ask before I sign a consignment agreement",
+   "query": "What should I ask before I sign a consignment agreement",
+   "candidates": []
+  }
+ ]
+}

@@ -1,0 +1,130 @@
+{
+ "slug": "where-to-sell-antiques-on-consignment",
+ "guide": "src/content/guides/where-to-sell-antiques-on-consignment.md",
+ "title": "Where to sell antiques on consignment",
+ "round": 1,
+ "points": [
+  {
+   "point": "How does antique consignment work",
+   "section": "How does antique consignment work?",
+   "query": "How does antique consignment work",
+   "description": "How does antique consignment work",
+   "alt": null,
+   "tag": null,
+   "anchor": "How does antique consignment work",
+   "tried": [
+    "How does antique consignment work"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Which kind of consigner suits which antiques",
+   "section": "Which kind of consigner suits which antiques?",
+   "query": "Which kind of consigner suits which antiques",
+   "description": "Which kind of consigner suits which antiques",
+   "alt": null,
+   "tag": null,
+   "anchor": "Which kind of consigner suits which antiques",
+   "tried": [
+    "Which kind of consigner suits which antiques"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Antique and consignment shops",
+   "section": "Which kind of consigner suits which antiques?",
+   "query": "Antique and consignment shops",
+   "description": "Antique and consignment shops",
+   "alt": null,
+   "tag": null,
+   "anchor": "Antique and consignment shops",
+   "tried": [
+    "Antique and consignment shops"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Auction houses",
+   "section": "Which kind of consigner suits which antiques?",
+   "query": "Auction houses",
+   "description": "Auction houses",
+   "alt": null,
+   "tag": null,
+   "anchor": "Auction houses",
+   "tried": [
+    "Auction houses"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/1939_Chevrolet_Sold_at_auction_by_Coast2Coast_Auctions.jpg/1280px-1939_Chevrolet_Sold_at_auction_by_Coast2Coast_Auctions.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Auction_House%2C_Lakewood_Heritage_Center.jpg/1280px-Auction_House%2C_Lakewood_Heritage_Center.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/5/53/Auction_sales_are_frequent_because_as_farm_conditions_became_worse_families_move_into_smaller_houses_and_sell_excess_furniture_-_DPLA_-_6e32e643d9cbe3d07fb4aa0834db1f28.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/a/ae/1940-11-19_Ravenscrag_Auction_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Estate sale companies",
+   "section": "Which kind of consigner suits which antiques?",
+   "query": "Estate sale companies",
+   "description": "Estate sale companies",
+   "alt": null,
+   "tag": null,
+   "anchor": "Estate sale companies",
+   "tried": [
+    "Estate sale companies"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox%2C_Hillegersberg%2C_Rotterdam_%282023%29_02.jpg/1280px-De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox%2C_Hillegersberg%2C_Rotterdam_%282023%29_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox%2C_Hillegersberg%2C_Rotterdam_%282023%29_01.jpg/1280px-De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox%2C_Hillegersberg%2C_Rotterdam_%282023%29_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/4/41/Homes_for_sale_in_Hollywoodland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/a/ad/Home_for_Sale_%281909%29_%28ADVERT_87%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Online consignment sellers",
+   "section": "Which kind of consigner suits which antiques?",
+   "query": "Online consignment sellers",
+   "description": "Online consignment sellers",
+   "alt": null,
+   "tag": null,
+   "anchor": "Online consignment sellers",
+   "tried": [],
+   "seen": [],
+   "inconclusive": 1
+  },
+  {
+   "point": "Tumbleweed Found",
+   "section": "Which kind of consigner suits which antiques?",
+   "query": "Tumbleweed Found",
+   "description": "Tumbleweed Found",
+   "alt": null,
+   "tag": null,
+   "anchor": "Tumbleweed Found",
+   "tried": [
+    "Tumbleweed Found"
+   ],
+   "seen": [
+    "https://live.staticflickr.com/3915/14736722018_49a30d717f_b.jpg",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/OpenSUSE_Tumbleweed_in_KDE_6.jpg/1280px-OpenSUSE_Tumbleweed_in_KDE_6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "What should I ask before I sign a consignment agreement",
+   "section": "What should I ask before I sign a consignment agreement?",
+   "query": "What should I ask before I sign a consignment agreement",
+   "description": "What should I ask before I sign a consignment agreement",
+   "alt": null,
+   "tag": null,
+   "anchor": "What should I ask before I sign a consignment agreement",
+   "tried": [],
+   "seen": [],
+   "inconclusive": 1
+  }
+ ],
+ "complete": false
+}

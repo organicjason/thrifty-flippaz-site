@@ -18,43 +18,57 @@
      "title": "Mark Rothko, Seagram Murals, shown at the Fondation Louis Vuitton, Paris in 2024.jpg",
      "code": "1A"
     }
-   ]
+   ],
+   "section": "Identify first: brand, model, code, condition",
+   "description": "Date code / serial tag"
   },
   {
    "point": "Even stitching",
    "query": "Louis Vuitton stitching detail",
    "anchor": "even stitching, correct hardware weight and markings, quality lining",
-   "candidates": []
+   "candidates": [],
+   "section": "Identify first: brand, model, code, condition",
+   "description": "Even stitching"
   },
   {
    "point": "Hardware markings",
    "query": "Gucci hardware logo markings",
    "anchor": "correct hardware weight and markings, quality lining, consistent logos",
-   "candidates": []
+   "candidates": [],
+   "section": "Identify first: brand, model, code, condition",
+   "description": "Hardware markings"
   },
   {
    "point": "Consistent logos",
    "query": "Prada logo lining tag",
    "anchor": "quality lining, consistent logos. One wrong detail matters more",
-   "candidates": []
+   "candidates": [],
+   "section": "Identify first: brand, model, code, condition",
+   "description": "Consistent logos"
   },
   {
    "point": "Dust bag, box, strap, receipt",
    "query": "Louis Vuitton dust bag box",
    "anchor": "Tossing the dust bag, box, strap, or receipt",
-   "candidates": []
+   "candidates": [],
+   "section": "Mistakes that cost bag sellers money",
+   "description": "Dust bag, box, strap, receipt"
   },
   {
    "point": "Interior leather or fabric tags",
    "query": "Gucci interior leather tag",
    "anchor": "Gucci and Prada use interior leather or fabric tags",
-   "candidates": []
+   "candidates": [],
+   "section": "Where do I find the date code?",
+   "description": "Interior leather or fabric tags"
   },
   {
    "point": "Strap/shoulder-tab seam stamp",
    "query": "Louis Vuitton strap stamp",
    "anchor": "stamped on a strap/shoulder-tab seam \u2014 it varies by era",
-   "candidates": []
+   "candidates": [],
+   "section": "Where do I find the date code?",
+   "description": "Strap/shoulder-tab seam stamp"
   }
  ]
 }
