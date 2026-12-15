@@ -1,8 +1,7 @@
 // Exercise the production gate with in-memory responses. No Meta endpoint or live credentials.
 import {readFileSync} from "node:fs";
 import assert from "node:assert/strict";
-const code=readFileSync(new URL("../workers/ig-poster/index.js",import.meta.url),"utf8");
-const {guardFor,sha}=await import("data:text/javascript;base64,"+Buffer.from(code+"\nexport {guardFor,sha}").toString("base64"));
+import {guardFor,sha} from "../workers/ig-poster/index.js";
 const item={id:"sample",kind:"item",caption:"A coat. #local",image_url:"https://example.invalid/cover"};
 let stock=true, current=item, bytes="one", queue=[];
 const env={SITE:"https://example.invalid",STATE:{get:async()=>({version:1,approvals:queue})}};

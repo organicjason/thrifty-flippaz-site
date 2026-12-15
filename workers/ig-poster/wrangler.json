@@ -1,0 +1,12 @@
+{
+  "name": "tf-ig-poster",
+  "main": "index.js",
+  "compatibility_date": "2026-01-01",
+  "workers_dev": true,
+  "preview_urls": false,
+  "vars": {"SITE":"https://www.thriftyflippaz.com"},
+  "kv_namespaces": [{"binding":"STATE","id":"00000000000000000000000000000000"}],
+  "durable_objects":{"bindings":[{"name":"DAY","class_name":"DayBook"}]},
+  "migrations":[{"tag":"day-1","new_sqlite_classes":["DayBook"]}],
+  "triggers":{"crons":["*/10 * * * *"]}
+}

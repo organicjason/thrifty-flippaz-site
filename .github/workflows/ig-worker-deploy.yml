@@ -5,14 +5,57 @@ name: Deploy Cloudflare poster (Instagram + Facebook)
 # from the ig-data branch so nothing reposts, then writes data/ig/worker.json on ig-data,
 # which tells the GitHub publisher to stand down.
 on:
+  issues:
+    types: [opened, closed]
+  workflow_dispatch:
+  workflow_run:
+    workflows: ['Thrifty Flippaz video pipeline']
+    types: [completed]
   push:
     branches: [production/cloudflare, 'cf-deploy/**']   # cf-deploy/** = retry without code changes
     paths: ['workers/ig-poster/**', '.github/workflows/ig-worker-deploy.yml']
 permissions:
   contents: write
-concurrency: ig-worker-deploy
 jobs:
+  pair:
+    if: >-
+      github.event_name == 'issues' && github.event.issue.user.login == 'organicjason' &&
+      github.actor == 'organicjason' && github.event.sender.login == 'organicjason' &&
+      startsWith(github.event.issue.title, 'Pair publisher ') && github.run_attempt == 1
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: read
+    concurrency: tf-owner-pair
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ig-data
+          sparse-checkout: data/ig
+          persist-credentials: false
+      - name: Bind only the owner-authorized browser fingerprint
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TOKEN: ${{ secrets.CLOUDFLARE }}
+          TITLE: ${{ github.event.issue.title }}
+          NUMBER: ${{ github.event.issue.number }}
+          ACTION: ${{ github.event.action }}
+        run: |
+          set -euo pipefail
+          [[ "$TITLE" =~ ^Pair\ publisher\ ([a-f0-9]{64})$ ]] || exit 1
+          HASH="${BASH_REMATCH[1]}"
+          NS=$(jq -er '.kv|select(test("^[a-f0-9]{32}$"))' data/ig/worker.json)
+          URL="https://api.cloudflare.com/client/v4/accounts/a55044847801a4b899ac92ef999a9364/storage/kv/namespaces/$NS/values/day%3Aowner"
+          H="Authorization: Bearer $(printf '%s' "$TOKEN" | tr -d '[:space:]')"
+          if [ "$ACTION" = opened ]; then
+            gh api "repos/$GITHUB_REPOSITORY/issues/$NUMBER" | jq -e --arg title "$TITLE" '.state=="open" and .title==$title and .user.login=="organicjason" and (.pull_request|not)' >/dev/null
+            curl -fsS -X PUT -H "$H" --data-binary "$HASH" "$URL?expiration_ttl=15552000" | jq -e '.success'
+          elif [ "$(curl -fsS -H "$H" "$URL")" = "$HASH" ]; then
+            curl -fsS -X DELETE -H "$H" "$URL" | jq -e '.success'
+          fi
   deploy:
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/production/cloudflare'
+    concurrency: ig-worker-deploy
     runs-on: ubuntu-latest
     env:
       A: a55044847801a4b899ac92ef999a9364
@@ -20,6 +63,14 @@ jobs:
       API: https://api.cloudflare.com/client/v4
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check one-shot approval and install the existing pinned deployment CLI
+        run: |
+          node scripts/test_poster_guard.mjs
+          node --test workers/ig-poster/day.test.js
+          npm install --prefix "$RUNNER_TEMP/day-cli" --no-save --no-package-lock wrangler@4.169.0
       - name: Deploy
         env:
           CF: ${{ secrets.CLOUDFLARE }}
@@ -39,26 +90,20 @@ jobs:
 
           # first time only: copy the posted list from ig-data so nothing reposts
           CODE=$(curl -s -o /dev/null -w '%{http_code}' -H "$H" "$API/accounts/$A/storage/kv/namespaces/$KID/values/posted")
-          if [ "$CODE" != 200 ]; then
+          if [ "$CODE" != 200 ] && [ "$CODE" != 404 ]; then exit 1; fi
+          if [ "$CODE" = 404 ]; then
             git fetch -q origin ig-data && git show FETCH_HEAD:data/ig/posted.json > /tmp/posted.json || echo '{}' > /tmp/posted.json
             R=$(curl -s -X PUT -H "$H" --data-binary @/tmp/posted.json "$API/accounts/$A/storage/kv/namespaces/$KID/values/posted"); ok "$R" "seed posted list"
             echo "seeded $(jq 'length' /tmp/posted.json) posted items"
           fi
 
-          # upload the code
-          jq -n --arg kid "$KID" '{main_module:"index.js",compatibility_date:"2025-01-01",
-            bindings:[{type:"kv_namespace",name:"STATE",namespace_id:$kid},{type:"plain_text",name:"SITE",text:"https://www.thriftyflippaz.com"}],
-            keep_bindings:["secret_text"]}' > /tmp/meta.json
-          R=$(curl -s -X PUT -H "$H" -F "metadata=@/tmp/meta.json;type=application/json" \
-               -F "index.js=@workers/ig-poster/index.js;type=application/javascript+module" \
-               "$API/accounts/$A/workers/scripts/$NAME"); ok "$R" "upload code"
+          # Deploy the same poster with its transactional schedule and existing KV.
+          jq --arg kid "$KID" '.kv_namespaces[0].id=$kid' workers/ig-poster/wrangler.json > workers/ig-poster/prod.json
+          CLOUDFLARE_ACCOUNT_ID="$A" CLOUDFLARE_API_TOKEN="$T" "$RUNNER_TEMP/day-cli/node_modules/.bin/wrangler" deploy --config workers/ig-poster/prod.json
 
           # Meta token as an encrypted secret (from GitHub's METATOKEN2; never printed)
           jq -n --arg v "$(printf '%s' "$META" | tr -d '[:space:]')" '{name:"IG_TOKEN",text:$v,type:"secret_text"}' > /tmp/s.json
           R=$(curl -s -X PUT -H "$H" -H 'Content-Type: application/json' --data-binary @/tmp/s.json "$API/accounts/$A/workers/scripts/$NAME/secrets"); rm -f /tmp/s.json; ok "$R" "set token"
-
-          # timer: every 10 minutes (the code itself only posts 8 AM–10 PM PT, 50–75 min apart)
-          R=$(curl -s -X PUT -H "$H" -H 'Content-Type: application/json' -d '[{"cron":"*/10 * * * *"}]' "$API/accounts/$A/workers/scripts/$NAME/schedules"); ok "$R" "set timer"
 
           # read-only status page on workers.dev (optional)
           SUB=$(curl -s -H "$H" "$API/accounts/$A/workers/subdomain" | jq -r '.result.subdomain // empty')
@@ -67,6 +112,8 @@ jobs:
             curl -s -X POST -H "$H" -H 'Content-Type: application/json' -d '{"enabled":true}' "$API/accounts/$A/workers/scripts/$NAME/subdomain" >/dev/null
             URL="https://$NAME.$SUB.workers.dev"
           fi
+          curl --retry 5 --retry-all-errors -fsS "https://tf-ig-poster.thriftyflippaz.workers.dev/day" | grep -q 'Daily review'
+          test "$(curl -sS -o /dev/null -w '%{http_code}' 'https://tf-ig-poster.thriftyflippaz.workers.dev/day/list')" = 401
           echo "live. status page: ${URL:-none}"
           jq -n --arg kid "$KID" --arg url "$URL" --arg at "$(date -u +%FT%TZ)" '{kv:$kid,url:$url,live_since:$at}' > /tmp/worker.json
 
@@ -76,3 +123,35 @@ jobs:
           git fetch -q origin ig-data && git checkout -q -f -B ig-data FETCH_HEAD
           mkdir -p data/ig && cp /tmp/worker.json data/ig/worker.json
           git add data/ig/worker.json && (git diff --cached --quiet || git commit -qm "Cloudflare poster live") && git push -q origin ig-data
+
+  previews:
+    needs: deploy
+    if: >-
+      always() && !cancelled() &&
+      (needs.deploy.result == 'success' ||
+      (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event != 'pull_request' &&
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      (github.event.workflow_run.head_branch == 'production/cloudflare' || github.event.workflow_run.head_branch == 'main')))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+    concurrency: tf-private-poster-cache
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: production/cloudflare
+      - name: Locate the existing poster namespace
+        run: |
+          git fetch -q origin ig-data && git show FETCH_HEAD:data/ig/worker.json | jq -er '.kv | select(test("^[a-f0-9]{32}$")) | "KV_ID=\(.)"' >> "$GITHUB_ENV"
+          sudo apt-get update -qq && sudo apt-get install -y -qq rclone ffmpeg python3-pil
+      - name: Stage verified private drafts without publishing
+        env:
+          CF_ACCOUNT_ID: a55044847801a4b899ac92ef999a9364
+          CF_TOKEN: ${{ secrets.CLOUDFLARE }}
+          VIDEO_DRIVE_JSON: ${{ secrets.VIDEO_DRIVE_JSON }}
+          G_ID: ${{ secrets.VIDEO_CLIENT_ID }}
+          G_SECRET: ${{ secrets.VIDEO_CLIENT_SECRET }}
+          G_TOKEN: ${{ secrets.VIDEO_REFRESH_TOKEN }}
+        run: /usr/bin/python3 scripts/publisher_films.py
