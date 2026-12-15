@@ -2,6 +2,16 @@
 
 [The Thrifty Flippaz Way](THRIFTY_FLIPPAZ_WAY.md) sets the acceptance standard. The production job uses TF Intake and the indexed vault. Contact-sheet classification and Studio reserve from one private $2 UTC daily ledger. The two jobs share the production concurrency group. A request that does not fit waits. Keep the original decisions unchanged. The one-time correction in #303 is complete. Existing unknowns reuse saved decisions. The separate #296 owner authorization covers one first classification of the fixed 12-source cohort missed by the old alias filter. The production push claims this group once in private Drive, then records each attempt before spending. The total reservation cannot exceed $0.24 within the existing $2 UTC daily limit. A rerun, scheduled scan, prior attempt or changed cohort cannot trigger another charge. A timing suggestion in day review has no power to grant access. Explicit holds cover the entire digest across aliases.
 
+## Camera privacy in the daily review
+
+The [#307 production pass](https://github.com/organicjason/thrifty-flippaz-site/actions/runs/49634675701) exhausted its one-time authorization. All twelve decisions held the full source. None recorded a specific cause or time. Never reclassify them to fill in that information.
+
+The private day review includes affected days outside the normal two-day window. Each held row links to its original when available. The day memory row carries `privacy_hold` with a decision fingerprint, sheet digest, whole-source scope and separate `samples`. Times run from start inclusive to end exclusive, with corresponding zero-based 24 fps edit frames. The PDF shows the last included frame. These are one-second sample cells, not native-frame measurements.
+
+- `decision` records a category and sample interval from the same camera label request. A missing, malformed or contradictory response never grants access.
+- `local_hint` marks a possible person on a hash-checked legacy camera sheet. Cache it by decision under the existing private visual records. Neither detection nor absence establishes the original reason. The check never opens the original movie.
+- The full source stays denied across aliases. No unmarked gap is a safe range. Only a separately verified redacted derivative could supply pictures under [#294](https://github.com/organicjason/thrifty-flippaz-site/issues/294). The joint merger's bot dispatch uses existing receipts with the paid key disabled.
+
 ## Integration record for [#296](https://github.com/organicjason/thrifty-flippaz-site/issues/296)
 
 | Handoff | Producer and consumer | Proof or remaining gap |

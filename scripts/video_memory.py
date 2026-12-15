@@ -547,6 +547,9 @@ def write_day_review(d,work,day,view,labels,events,live_ids):
     names={e['id']:e.get('story','').replace('-',' ').capitalize() for e in events if any(e['id'] in r['events'] for r in entries)}
     ids={r['source']:next((k for k in labels[r['source']].get('ids',[]) if k and k in live_ids and
           re.fullmatch('[A-Za-z0-9_-]+',k)),None) for r in entries}
+    details=[(r,s) for r in entries if 'privacy_hold' in r
+             for s in r['privacy_hold']['samples'] or [None]]
+    pages=ceil(len(entries)/10)+ceil(len(details)/10)
     token=fingerprint([view,ids,names,1])[:16]
     path=work+'/review/day-'+day+'-'+token+'.pdf'
     if path in d.known:
@@ -587,7 +590,9 @@ def write_day_review(d,work,day,view,labels,events,live_ids):
                 tag='Group '+str(w['rows'][0])
             caption=row['kind'].capitalize()
             suggestion=row.get('timing_review')
-            if suggestion:
+            if row.get('privacy_hold'):
+                caption+='  /  Whole clip held. See privacy notes.'
+            elif suggestion:
                 interval=next(iter(suggestion['intervals']),None)
                 caption+='  /  '+(f'Check {interval[0]:g} to {interval[1]:g} s' if interval else 'Check timing')
             elif tag:
@@ -605,7 +610,34 @@ def write_day_review(d,work,day,view,labels,events,live_ids):
         text(18,40,'Reply with the date and last row of a story.',11,ink,True)
         text(290,40,token[:6].upper(),9,ink)
         text(18,20,'Context stays off screen. Candidate means eligible for review.',9)
-        text(365,40,f'{start//10+1}/{ceil(len(entries)/10)}',10,ink,True)
+        text(365,40,f'{start//10+1}/{pages}',10,ink,True)
+        pdf.showPage()
+    for start in range(0,len(details),10):
+        rect(0,608,420,104,ink)
+        text(20,685,'PRIVATE    /    '+day,10,'#FFCB42',True)
+        text(20,651,'Whole clips held',23,'#FFFFFF',True)
+        text(20,626,'One sample per second. Possible matches do not explain the original hold.',10,'#FFFFFF')
+        for j,(row,sample) in enumerate(details[start:start+10]):
+            y=553-j*54
+            hold=row['privacy_hold']
+            rect(0,y,420,54,'#F3F6F1' if j%2 else '#FFFFFF')
+            text(18,y+29,'%02d'%row['number'],15,ink,True)
+            text(18,y+11,row['time'],9,'#46665C')
+            text(81,y+32,f"{hold['reason'].capitalize()}  /  All {hold['seconds']:.2f} seconds held",11,ink,True)
+            note='No specific cause or time recorded'
+            if sample:
+                prefix='Possible ' if sample['origin']=='local_hint' else 'Flagged '
+                note=(f"{prefix}{sample['reason']}   {sample['start']:g}-{sample['end']:.2f} s"
+                      f"   /   Frames {sample['start_frame']}-{sample['end_frame']-1}")
+            text(81,y+13,note,9,'#46665C',False,305)
+            if ids[row['source']]:
+                text(394,y+23,'>',12,ink,True)
+                pdf.linkURL('https://drive.google.com/file/d/'+quote(ids[row['source']],safe='')+'/view',
+                            (8,y,416,y+54),relative=0,thickness=0)
+        rect(0,0,420,63,'#FFF6DE')
+        text(18,40,'Frame numbers use the 24 fps edit timeline.',11,ink,True)
+        text(18,20,'A gap between samples never clears footage for a cut.',9)
+        text(365,40,f'{ceil(len(entries)/10)+start//10+1}/{pages}',10,ink,True)
         pdf.showPage()
     pdf.save()
     d.put(path,file)
@@ -743,12 +775,16 @@ def record_memory(d, work, reviewed, observations, anchors=None, timeline=None, 
         result['location_summary']=dict(tagged=sum(bool(r.get('cells')) for r in (timeline or {}).values()),
                                          scanned=sum('cells' in r for r in (timeline or {}).values()))
         corrections=getattr(d,'boundaries',[])
+        holds=getattr(d,'privacy_holds',{})
         windows=day_windows(labels,timeline or {},d.find_context,events,getattr(d,'phone_labels',{}),
-                            d.intents,getattr(d,'hints',{}),candidates or set(),corrections)
+                            d.intents,getattr(d,'hints',{}),(candidates or set())-holds.keys(),corrections)
         for view in windows.values():
             for row in view['rows']:
                 hint=getattr(d,'review_timings',{}).get(row['source'])
-                if hint and row['status']=='context':
+                if row['source'] in holds:
+                    need(row['status']!='candidate','privacy hold entered selection')
+                    row['privacy_hold']=holds[row['source']]
+                elif hint and row['status']=='context':
                     row['timing_review']=hint
         result['day_windows']=windows
         d.selection={}
@@ -776,7 +812,8 @@ def record_memory(d, work, reviewed, observations, anchors=None, timeline=None, 
         d.put_json(key,result)
     if getattr(d,'story_context',False):
         d.memory_key=key
-        d.review_days=sorted(d.day_views)[-2:]
+        held_days={day for day,view in d.day_views.items() if any('privacy_hold' in r for r in view['rows'])}
+        d.review_days=sorted(held_days.union(sorted(d.day_views)[-2:]))
         live_ids=set(original)|{i for row in (timeline or {}).values() for i in row['ids']}
         for day in d.review_days:
             checkpoint()

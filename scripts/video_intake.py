@@ -315,6 +315,45 @@ def first_camera_label(d,ai,h,x,sheet_key,prior):
     return label
 
 
+def record_privacy_hold(d,h,x,decision):
+    """The original veto is binding. A review annotation has no route back into the editor."""
+    from video_rules import person_samples, privacy_cells
+    d.denied.add(h)
+    label=decision['label']
+    duration=x['seconds']
+    need(0<duration<=180 and x['sha256']==h,'invalid held camera receipt')
+    status=label.get('privacy_status')
+    evidence=dict(scope='whole_source',reason=status if status in ('private','screen','uncertain') else 'privacy',
+                  decision=fingerprint(decision),sheet=x['sheet_sha256'],seconds=duration,
+                  review_fps=24,start_frame=0,end_frame=math.ceil(duration*24),samples=[])
+    d.privacy_holds[h]=evidence
+    spans=privacy_cells(label.get('privacy_spans'),duration)
+    origin='decision'
+    # relabel has checked the original, alias vetoes and decision chain. Only
+    # look at legacy camera sheets, never a MOV, screen or explicit owner hold.
+    legacy=(decision is x or (decision.get('cohort')==FIRST_CAMERA_SET and decision.get('version')==2
+            and decision.get('source')==h and decision.get('parent')==fingerprint(x)
+            and decision.get('sheet')==x['sheet_sha256']))
+    if (legacy and 'privacy_spans' not in label and status=='private' and label.get('origin')=='vision'
+            and not x.get('owner_audio') and not x.get('sale_slug')):
+        origin='local_hint'
+        key='visual/hold-v1/'+evidence['decision']+'.json'
+        cached=d.read_json(key)
+        if cached is None:
+            sheet=d.fetch(x['sheet'],d.temp/(h+'.jpg'))
+            need(file_hash(sheet)==x['sheet_sha256'],'changed privacy review sheet')
+            spans=person_samples(sheet,duration)
+            d.put_json(key,dict(decision=evidence['decision'],spans=spans))
+        else:
+            spans=privacy_cells(cached.get('spans'),duration)
+            need(cached==dict(decision=evidence['decision'],spans=spans)
+                 and all(s['reason']=='person' for s in spans),'invalid privacy hints')
+    for span in spans:
+        end=min(span['end'],duration)
+        evidence['samples'].append(dict(origin=origin,reason=span['reason'],start=span['start'],end=end,
+                                        start_frame=span['start']*24,end_frame=math.ceil(end*24)))
+
+
 def relabel(d, ai, h, meta, x):
     """Bind a versioned label to an existing index. Never replace an earlier decision."""
     purpose=getattr(d,'intents',{}).get(h)
@@ -328,7 +367,7 @@ def relabel(d, ai, h, meta, x):
         d.denied.add(h)
         return 'conflicting labels'
     correction=correction or phone
-    if restricted(d,h,meta['Path'],correction) or x.get('label',{}).get('hold_reason'):
+    if restricted(d,h,meta['Path'],correction):
         d.denied.add(h)
         return 'private source'
     live_id=d.phone_ids.get(h) or d.library.get(x['media'],{}).get('ID')
@@ -352,6 +391,11 @@ def relabel(d, ai, h, meta, x):
         need(d.record(index_key)==x, 'changed original index')
     finally:
         d.known.pop(index_key,None)
+    if x['label'].get('hold_reason'):
+        d.denied.add(h)
+        if x['label']['hold_reason']=='privacy':
+            record_privacy_hold(d,h,x,x)
+        return 'private source'
     token='labels/v2/'+h+'.json'
     rev=d.read_json(token)
     if rev is not None:
@@ -403,6 +447,8 @@ def relabel(d, ai, h, meta, x):
         d.denied.add(h)
         d.known.pop(index_key,None)
         reason=label.get('hold_reason')
+        if reason=='privacy':
+            record_privacy_hold(d,h,x,latest or rev or d.read_json(token))
         if reason=='privacy' and label.get('privacy_status') in ('screen','private','uncertain'):
             return 'excluded: '+label['privacy_status']
         if reason in ('conflicting labels','service unavailable'):
@@ -708,6 +754,7 @@ def sweep(d, mode, ai, now, budget=None):
         attempt(chapters)
     if active and scripted:
         d.hints=hints
+        d.privacy_holds={}
         ai.labels = reviewed_labels(d, WORK)
         for h,note in hints.items():
             if note.get('chapter')=='MORNING':
@@ -799,7 +846,9 @@ def sweep(d, mode, ai, now, budget=None):
                 d.denied = set(getattr(d,'denied',())) | {decision['sha256']}
             if outcome=='indexed':
                 d.put_json('indexed/'+digest+'.json',{'sha256':decision['sha256']})
-            if outcome=='indexed':
+                if (getattr(ai,'story_mode',False) and decision.get('label',{}).get('hold_reason')=='privacy'
+                        and 'privacy_spans' in decision['label']):
+                    record_privacy_hold(d,decision['sha256'],decision,decision)
                 if getattr(ai,'story_mode',False):
                     # Never put fresh camera footage into an unlabelled fallback while awaiting binding.
                     held_back.add(decision['sha256'])
@@ -834,6 +883,8 @@ def sweep(d, mode, ai, now, budget=None):
         held_back.update(set(getattr(d,'unclassified',{}))-set(getattr(d,'revisions',{})))
         if any(k.startswith('held:') for k in events):
             return dict(events)
+        events['whole camera holds']=len(d.privacy_holds)
+        events['holds with sample leads']=sum(bool(r['samples']) for r in d.privacy_holds.values())
         beat('labels')
     beat('collect')
     rows, observations, indexed = [], {}, {}

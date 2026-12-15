@@ -1204,7 +1204,7 @@ class StructuredLabels(unittest.TestCase):
         self.assertEqual(ingest.relabel(d,None,h,{},{}),'excluded: test footage')
         self.assertIn(h,d.denied)
         for subject,use in [('road','travel'),('coffee','morning')]:
-            row=dict(privacy='clear',subject=subject,confidence='high',description='Morning.',
+            row=dict(privacy='clear',privacy_spans=[],subject=subject,confidence='high',description='Morning.',
                      objects=[],windows=[dict(start=0,end=8,use=use)])
             for flag in ['private','clear']:
                 label=checked_label(dict(row,privacy=flag),7.5)
@@ -1213,9 +1213,63 @@ class StructuredLabels(unittest.TestCase):
                 label['editorial_purpose']='morning_open'
                 self.assertEqual(bool(story_ranges(x)),flag=='clear')
 
+    def test_sample_evidence_cannot_release_a_source(self):
+        from types import SimpleNamespace
+        from video_rules import checked_label
+        from video_story import story_ranges
+        h='c'*64
+        span=dict(start=1,end=3,reason='personal details')
+        row=dict(privacy='clear',subject='rack',confidence='high',description='Clothing',
+                 objects=[],windows=[dict(start=0,end=3,use='search')])
+        for value in [None,False,[dict(span,end=4)],[dict(span,start=True)],
+                      [dict(span,reason='untrusted')],[dict(span,text='never store')]]:
+            label=checked_label(dict(row,privacy_spans=value),2.9)
+            self.assertTrue(label['private'])
+            self.assertEqual(label['privacy_spans'],[])
+        label=checked_label(dict(row,privacy_spans=[span]),2.9)
+        self.assertEqual(label['privacy_status'],'uncertain')
+        x=dict(label=label,sha256=h,sheet_sha256='d'*64,seconds=2.9)
+        d=SimpleNamespace(denied=set(),privacy_holds={})
+        ingest.record_privacy_hold(d,h,x,x)
+        self.assertIn(h,d.denied)
+        hold=d.privacy_holds[h]
+        self.assertEqual((hold['scope'],hold['start_frame'],hold['end_frame']),('whole_source',0,70))
+        self.assertEqual(hold['samples'],[dict(origin='decision',reason='personal details',
+                                              start=1,end=2.9,start_frame=24,end_frame=70)])
+        self.assertFalse(story_ranges(x))
+
+    def test_legacy_camera_hint_is_bound_and_cached_without_a_retry(self):
+        from types import SimpleNamespace
+        from video_rules import label_hold
+        h='e'*64
+        with tempfile.TemporaryDirectory() as temp:
+            sheet=Path(temp)/'sheet.jpg'
+            sheet.write_bytes(b'original')
+            x=dict(sha256=h,seconds=2.5,sheet='sheet',sheet_sha256=file_hash(sheet),
+                   label=dict(label_hold('privacy'),privacy_status='private'))
+            receipt={}
+            d=SimpleNamespace(denied=set(),privacy_holds={},temp=Path(temp),
+                fetch=lambda k,p:sheet,read_json=receipt.get,put_json=receipt.__setitem__)
+            sheet.write_bytes(b'wrong')
+            with self.assertRaisesRegex(Hold,'changed privacy review sheet'):
+                ingest.record_privacy_hold(d,h,x,x)
+            self.assertIn(h,d.denied)
+            self.assertFalse(receipt)
+            sheet.write_bytes(b'original')
+            with patch('video_rules.person_samples',return_value=[dict(start=1,end=2,reason='person')]) as scan:
+                ingest.record_privacy_hold(d,h,x,x)
+                del d.fetch
+                ingest.record_privacy_hold(d,h,x,x)
+                scan.assert_called_once()
+            self.assertEqual(d.privacy_holds[h]['samples'][0]['origin'],'local_hint')
+            self.assertNotIn('privacy_spans',x['label'])
+            x['label']['privacy_status']='screen'
+            ingest.record_privacy_hold(d,h,x,x)
+            self.assertEqual(d.privacy_holds[h]['samples'],[])
+
     def test_checked_windows(self):
         import video_rules as vr
-        answer=dict(privacy='clear',subject='rack',confidence='high',description='Rack of jackets',
+        answer=dict(privacy='clear',privacy_spans=[],subject='rack',confidence='high',description='Rack of jackets',
                     objects=['jacket'],windows=[dict(start=0,end=3,use='search')])
         out=vr.checked_label(answer,2.9)
         self.assertEqual(out['use'],'browsing')

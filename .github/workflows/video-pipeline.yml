@@ -54,7 +54,7 @@ jobs:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone python3-pil python3-fonttools python3-brotli python3-numpy python3-opencv libheif-examples python3-reportlab
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone python3-pil python3-fonttools python3-brotli python3-numpy python3-opencv opencv-data libheif-examples python3-reportlab
       - name: Offline pipeline tests with isolated local media
         run: |
           /usr/bin/python3 scripts/video_memory_test.py
@@ -82,9 +82,13 @@ jobs:
           echo "scripted=true" >> "$GITHUB_OUTPUT"
           echo "mode=$mode" >> "$GITHUB_OUTPUT"
           echo "drive=$DRIVE" >> "$GITHUB_OUTPUT"
+          # The joint merger dispatches with GITHUB_TOKEN, without a push payload.
+          if [ "$GITHUB_EVENT_NAME" = workflow_dispatch ] && [ "$GITHUB_ACTOR" = 'github-actions[bot]' ]; then
+            echo "joint_dispatch=true" >> "$GITHUB_OUTPUT"
+          fi
           echo "Effective mode=$mode" | tee -a "$GITHUB_STEP_SUMMARY"
       - if: steps.config.outputs.drive == 'true'
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone python3-pil python3-fonttools python3-brotli python3-numpy python3-opencv libheif-examples python3-reportlab
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone python3-pil python3-fonttools python3-brotli python3-numpy python3-opencv opencv-data libheif-examples python3-reportlab
       - name: Speech-to-text for Jay's own words in captions (faster-whisper, runs here, free)
         if: steps.config.outputs.drive == 'true' && steps.config.outputs.scripted == 'true' && steps.config.outputs.mode == 'process'
         run: /usr/bin/python3 -m pip install -q --break-system-packages faster-whisper
@@ -107,8 +111,8 @@ jobs:
           # AI labels what is in each clip; the rules still make every cut (Jay 2026-12-13 #233,
           # 2026-12-15 "rules + AI suggests"). Shared daily cap with Studio: $2 (openai_budget.py).
           # Explicitly scoped repair pushes consume only existing receipts.
-          OPENAI_API_KEY: ${{ !contains(github.event.head_commit.message, '[receipt-only]') && secrets.CHATGBTAPI || '' }}
-          TF_RECEIPTS_ONLY: ${{ contains(github.event.head_commit.message, '[receipt-only]') && '1' || '0' }}
+          OPENAI_API_KEY: ${{ steps.config.outputs.joint_dispatch != 'true' && !contains(github.event.head_commit.message, '[receipt-only]') && secrets.CHATGBTAPI || '' }}
+          TF_RECEIPTS_ONLY: ${{ (steps.config.outputs.joint_dispatch == 'true' || contains(github.event.head_commit.message, '[receipt-only]')) && '1' || '0' }}
           TF_SERIAL_VIDEO_BUDGET: '1'
           OPENAI_DAILY_BUDGET_USD: '2.00'
         run: |
