@@ -166,7 +166,8 @@ class ScriptProviders:
             run = run+1 if s['good'] else 0
             longest = max(longest, run)
         sale = info.get('sale_slug')
-        label = info.get('reviewed_label') or ai_label(info, sheet, self.spend if self.drive else None)
+        paid = dict(budget=self.spend) if self.drive else {}
+        label = info.get('reviewed_label') or ai_label(info, sheet, **paid)
         self.last_label = label
         result = route(label, longest >= 2, sale if sale and verified_sale(sale) else None)
         result['clear'] = clear_corners(scores)
