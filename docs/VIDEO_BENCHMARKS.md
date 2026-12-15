@@ -23,6 +23,12 @@ Source files in the shared [Thrifty Flippaz - Video Style References](https://dr
 Frame sheets: `docs/video-benchmarks/patina-frames-1s.jpg` (1 frame per second),
 `docs/video-benchmarks/major-score-frames-2s.jpg` (1 frame per 2 s).
 
+## One Studio renderer
+
+Both automatic intake and requested Studio edits use the director in `scripts/studio/direct.py`, the eligible pieces in `templates/edit_library.json`, the same plan validator and `render_plan`. The automatic adapter supplies hash-verified camera windows and timed owner captions. It spends nothing on an additional director call. The director uses the morning or sourcing recipe and records the benchmark revision with the private plan. A product reveal still needs item evidence. Unverified speech stays silent.
+
+Only Studio renders new production drafts. An unsupported or incomplete sequence waits for evidence. Prior review MP4s and the legacy offline replay code remain intact. An existing published example or a bare capture review cannot satisfy editorial acceptance.
+
 ## Constant: the house production language
 
 These hold for every video, whatever the treatment.

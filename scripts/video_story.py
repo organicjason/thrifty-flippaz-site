@@ -16,7 +16,6 @@ from video_rules import seconds_scores
 FPS=24
 GRID=30
 WINDOWS={'approach','interior','location_only','search','rollout','inspection','denim_patch'}
-DETAIL={'inspection','denim_patch','rollout','search'}
 
 
 def verified_ranges(record,h):
@@ -157,12 +156,23 @@ def compile_story(indexes,sheets):
     if morning:
         need(all(x['label'].get('editorial_purpose')=='morning_open' for x in indexes),
              'missing morning context')
-    limit=8 if morning else 7
+    from studio import direct
+    limit=7  # Studio permits at most 60% of video time from one original.
     choices=[]
+    sources=[]
+    sharp={}
     for x,sheet in sorted(zip(indexes,sheets),key=lambda z:z[0]['captured']):
         need(not x['routing']['private'] and file_hash(sheet)==x['sheet_sha256'],'unverified sheet')
         scores=seconds_scores(sheet,x['seconds'])
-        for w in story_ranges(x):
+        windows=story_ranges(x)
+        name=x['sha256']+'.MOV'
+        if not windows:
+            continue
+        sources.append(dict(src=name,kind='video',seconds=x['seconds'],digest=x['sha256'],
+                            policy=dict(item_specific=False,windows=windows,use=x['label']['use'])))
+        sharp[name]=[s['sharp'] for s in scores for _ in range(2)]
+        median=sorted(s['sharp'] for s in scores)[len(scores)//2]
+        for w in windows:
             left=math.ceil(w['start']*FPS)
             right=math.floor(min(w['end'],x['seconds'])*FPS)
             # One bounded run of good picture per window. Avoid black or clipped footage.
@@ -172,6 +182,9 @@ def compile_story(indexes,sheets):
                 while capacity:
                     samples=scores[start//FPS:math.ceil((start+capacity*GRID)/FPS)]
                     if samples and all(12<=s['bright']<=245 and s['spread']>=6 for s in samples):
+                        if sum(s['sharp'] for s in samples)/len(samples)<.5*median:
+                            capacity-=1
+                            continue
                         score=sum(s['score'] for s in samples)/len(samples)
                         candidate=(capacity,score,-start)
                         best=max(best,candidate) if best else candidate
@@ -195,7 +208,7 @@ def compile_story(indexes,sheets):
         remaining=c['units']
         start=c['at']
         while remaining:
-            units=2 if remaining in (2,4) else min(3,remaining)
+            units=2 if remaining%2==0 else min(3,remaining)
             x=c['x']
             spans.append(dict(sha256=x['sha256'],media_file=x['media'],source_frame=start,
                               frames=units*GRID,evidence=c['w']['use'],subject=x['label']['subject'],
@@ -205,60 +218,13 @@ def compile_story(indexes,sheets):
             remaining-=units
     need(len(spans)>=4,'missing beat evidence')
     date=datetime.fromtimestamp(spans[0]['capture_time'],ZoneInfo('America/Los_Angeles'))
-    stamp=date.strftime('%b %d').upper()
-    if morning:
-        # Use the walk and the drink only in observed order. No prices, unrelated outings or synthetic speech.
-        uses=[s['evidence'] for s in spans]
-        need(uses[0]=='travel' and uses[-1]=='morning' and uses==sorted(uses,reverse=True)
-             and uses.count('morning')>=2,'missing beat evidence')
-        reveal=uses.index('morning')
-        for i,s in enumerate(spans):
-            s['scene_number']=i+1
-            if i==0:
-                card=dict(piece='hook',kicker='MORNING GRIND / '+stamp,
-                          lines=['My commute.', 'On foot.'])
-            elif i==len(spans)-1:
-                card=dict(piece='signoff',lines=['I pay rent', 'by the cup.'],foot='THRIFTY FLIPPAZ')
-            elif i==reveal:
-                card=dict(piece='reveal',kicker='THE COFFEE SHOP',lines=['Made it to', 'the office.'])
-            elif i==1:
-                card=dict(piece='callout',pos='top',label=date.strftime('%I:%M %p').lstrip('0'))
-            else:
-                card=dict(piece='footage')
-            s['card']=card
-        return dict(series='Morning_Grind',version=1,story=True,review_only=True,style_profile='Story_Cut',
-                    motion='b',fps=FPS,grid=GRID,scenes=spans,total_duration_sec=15,
-                    audio_track=dict(music_bed='none',voice_clips=[]),qa_verification={})
-    payoff=max((i for i,s in enumerate(spans) if s['evidence'] in DETAIL and 0<i<len(spans)-1),default=None)
-    need(payoff is not None,'missing beat evidence')
-    cues={'rack':'Down the rail.','fresh_rack':'Fresh rack.','entry':'In I go.',
-          'storefront':'Here we go.','approach':'Almost there.','inspection':'Look closer.'}
-    shown=set()
-    for i,s in enumerate(spans):
-        obj=s['object']
-        s['scene_number']=i+1
-        if i==0:
-            card=dict(piece='hook',kicker='THE HUNT / '+stamp,
-                      lines=['Just looking.', 'That’s my story.'])
-        elif i==len(spans)-1:
-            card=dict(piece='signoff',lines=['My willpower','waited outside.'],foot='THRIFTY FLIPPAZ')
-        elif i==payoff:
-            card=dict(piece='reveal',kicker='THE DOUBLE TAKE',
-                      lines=['I stopped for',('the '+obj+'.') if obj else
-                             ('that rack.' if s['subject'] in ('rack','fresh_rack') else 'this detail.')])
-        else:
-            line=cues[s['subject']]
-            if obj and obj not in shown:
-                line=obj.capitalize()+'.'
-            if line in shown:
-                card=dict(piece='footage')
-            else:
-                card=dict(piece='callout',label=line,pos='top')
-                shown.add(line)
-                if obj: shown.add(obj)
-        s['card']=card
-    return dict(series='The_Hunt',version=1,story=True,review_only=True,style_profile='Story_Cut',
-                motion='b',fps=FPS,grid=GRID,scenes=spans,total_duration_sec=15,
+    plan=direct.activity_plan(spans,morning,date,sources,sharp)
+    for i,(span,shot) in enumerate(zip(spans,plan['shots'])):
+        span['scene_number']=i+1
+        span['card']={k:v for k,v in shot.items() if k not in ('src','source_use','at','dur')}
+    return dict(series='Morning_Grind' if morning else 'The_Hunt',version=2,story=True,
+                review_only=True,style_profile='Story_Cut',studio_plan=plan,
+                motion=plan['motion'],fps=FPS,grid=GRID,scenes=spans,total_duration_sec=15,
                 audio_track=dict(music_bed='none',voice_clips=[]),qa_verification={})
 
 
@@ -275,6 +241,8 @@ def finish_voice(d,graph,ai):
                 source=d.fetch(s['media_file'],d.temp/(h+'.MOV'))
                 cache[h]=captions(source,h,receipt,ai,d.temp)
         s['captions']=shot_caption(cache[h],h,s['source_frame'],s['frames'])
+    for shot,scene in zip(graph['studio_plan']['shots'],graph['scenes']):
+        shot['captions']=scene['captions']
     graph['qa_verification']=dict(verified_caption_count=sum(len(s['captions']) for s in graph['scenes']),
         verified_sources=sum(bool(v) for v in cache.values()),silent=True,editorial_approval=None)
 
@@ -284,16 +252,18 @@ def render_story(d,graph,key):
     from video_intake import WORK
     import os
     from render_video import scene_sources
-    sys.path.insert(0,str(Path(__file__).resolve().parent/'studio'))
-    import render as studio
+    from studio import direct
     import cv2
     cv2.setNumThreads(1)
     graph=dict(graph,**scene_sources(d,graph['scenes']))
     scenes=graph['scenes']
     kinds=[s['card']['piece'] for s in scenes]
-    need(kinds[0]=='hook' and kinds[-1]=='signoff' and 'reveal' in kinds and
+    plan=graph['studio_plan']
+    need(plan['benchmark']==direct.BENCHMARK and plan['motion']=='b' and
+         kinds[0]=='hook' and kinds[-1] in ('sticker','signoff') and
+         kinds[plan['payoff']] in ('callout','gag_card') and
          all(s['frames']%GRID==0 and s['frames']>0 for s in scenes) and
-         360<=sum(s['frames'] for s in scenes)<=720 and graph['fps']==studio.FPS==24,
+         360<=sum(s['frames'] for s in scenes)<=720 and graph['fps']==direct.render.FPS==24,
          'incomplete editorial draft')
     ready=WORK+'/previews/'+key+'.mp4'
     rec=d.read_json('review/'+key+'.json')
@@ -309,10 +279,11 @@ def render_story(d,graph,key):
         need(file_hash(file)==h,'story source changed')
         a,b=s['window']
         need(a*FPS<=s['source_frame'] and s['source_frame']+s['frames']<=b*FPS,'outside evidence')
-        shots.append(dict(s['card'],src=file.name,at=s['source_frame']/FPS,
+        shots.append(dict(s['card'],src=file.name,source_use=s['evidence'],at=s['source_frame']/FPS,
                           dur=s['frames']/FPS,captions=s.get('captions',[])))
     output=work/'story.mp4'
-    studio.render(dict(motion='b',shots=shots),str(d.temp),str(output))
+    need(shots==plan['shots'],'Studio plan differs from verified scenes')
+    direct.render_plan(plan,str(d.temp),str(output))
     probe=json.loads(subprocess.check_output(['ffprobe','-v','error','-count_frames',
           '-select_streams','v:0','-show_entries','stream=width,height,nb_read_frames,r_frame_rate',
           '-of','json',str(output)],timeout=100))['streams'][0]

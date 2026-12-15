@@ -21,6 +21,12 @@ from video_labels import normalize_rows, audit_row
 
 with open(os.path.join(ROOT, 'docs', 'VIDEO_BENCHMARKS.md')) as reference:
     BENCH = reference.read()
+LIBRARY = json.loads((Path(ROOT)/'templates/edit_library.json').read_text())
+TECHNIQUES = {x['id']:x for x in LIBRARY['techniques']
+              if x['status']=='studio_b' and x.get('eligible',True)}
+RECIPES = {name:[k for k in keys if k in TECHNIQUES]
+           for name,keys in LIBRARY['episode_recipes'].items()}
+BENCHMARK = hashlib.sha256((BENCH + json.dumps(LIBRARY,sort_keys=True)).encode()).hexdigest()
 BENCH_SHEETS = [os.path.join(ROOT, 'docs', 'video-benchmarks', f) for f in
                 ('major-score-frames-2s.jpg', 'patina-frames-1s.jpg')]
 PREFER = ['gpt-5.2', 'gpt-5.1', 'gpt-5', 'gpt-4.1', 'gpt-4o']
@@ -236,6 +242,10 @@ PIECE LIBRARY (piece: what it is. fields):
 """ + '\n'.join(f'- {k}: {v}' for k, v in render.PIECES.items() if k != 'chat') + "\n\nHOUSE BENCHMARKS:\n" + BENCH
 
 
+SYSTEM += "\nAvailable Studio B techniques by recipe:\n" + json.dumps(RECIPES)
+SYSTEM += "\n" + "\n".join(k+": "+x["rule"] for k,x in TECHNIQUES.items())
+
+
 def numbers(text):
     return set(re.findall(r'\d+(?:\.\d+)?', text.replace(',', '')))
 
@@ -256,7 +266,7 @@ def strings(shot):
     return out
 
 
-def validate(plan, sources, facts, sharp):
+def validate(plan, sources, facts, sharp, *, activity_only=False):
     probs, known = [], {s['src']: s for s in sources}
     allowed = numbers(facts)
     nums = [float(n) for n in allowed if len(n) < 6]
@@ -271,10 +281,12 @@ def validate(plan, sources, facts, sharp):
     if not 4 <= len(shots) <= 14:
         probs.append(f'{len(shots)} shots; use 5-12')
     for i, s in enumerate(shots):
+        if not activity_only and 'captions' in s:
+            probs.append('Speech overlays require verified source cues')
         if s.get('piece') == 'chat' or 'bubbles' in s:
             probs.append('Use the original message crop only')
             continue
-        if s.get('piece') not in render.PIECES:
+        if s.get('piece') not in render.PIECES and not (activity_only and s.get('piece')=='footage'):
             probs.append(f"shot {i}: unknown piece {s.get('piece')}"); continue
         src = known.get(s.get('src'))
         if s.get('src') and not src:
@@ -301,7 +313,9 @@ def validate(plan, sources, facts, sharp):
             if policy and policy['windows'] and not any(
                     w['use']==s.get('source_use') and w['start']<=s['at']
                     and s['at']+s['dur']<=w['end']
-                    and (w['evergreen'] or policy['item_specific']) for w in policy['windows']):
+                    and (w['evergreen'] or policy['item_specific'] or
+                         (activity_only and s['piece'] in ('hook','footage','callout','gag_card','sticker','signoff')))
+                    for w in policy['windows']):
                 probs.append(f"shot {i}: outside labeled range")
             v = sharp.get(s['src']) or []
             if v:
@@ -316,7 +330,8 @@ def validate(plan, sources, facts, sharp):
             used.append((s['src'], s['at'], s['at'] + s['dur']))
             video += s['dur']
         total += s['dur']
-        for t in strings(s):
+        # Speech cues are a separate, source-bound overlay, never a director-proposed fact.
+        for t in strings({k:v for k,v in s.items() if not (activity_only and k=='captions')}):
             if t.strip().lower().rstrip('.') in bench:
                 probs.append(f"shot {i}: '{t}' copies a benchmark line word for word; write a new one in that voice")
             if '!' in t:
@@ -337,7 +352,78 @@ def validate(plan, sources, facts, sharp):
         probs.append(f'total length {total}s; must be {floor}-30 s')
     elif video < 0.7 * total:
         probs.append(f'only {video}s of {total}s is video; at least 70% must be video')
+    if shots:
+        if shots[0].get('piece') not in ('hook','title_card'):
+            probs.append('Open with a house hook or title')
+        if shots[-1].get('piece') not in ('signoff','sticker'):
+            probs.append('Finish on a punchline')
+        if not any(x.get('piece') in ('callout','tag','reveal','gag_card','stat','ladder')
+                   for x in shots[1:-1]):
+            probs.append('Need a visible evidence beat')
     return probs
+
+
+def activity_plan(spans, morning, date, sources, sharp):
+    """Direct only verified activity windows without a second model or new factual claims."""
+    from video_api import need
+    recipe='morning_grind' if morning else 'sourcing_run'
+    techniques=RECIPES[recipe]
+    need(4<=len(spans)<=14 and all(s['frames']>0 and s['frames']%30==0 for s in spans)
+         and 360<=sum(s['frames'] for s in spans)<=720,'invalid Studio timing')
+    need(render.FPS==24 and render.GRID==1.25 and
+         'Patina' in BENCH and 'Major Score' in BENCH, 'missing Studio benchmarks')
+    need(('staggered_two_line_hook' if morning else 'cold_open_on_item') in techniques,
+         'missing opening technique')
+    stamp=date.strftime('%b %d').upper()
+    clock=date.strftime('%I:%M %p').lstrip('0')
+    if morning:
+        uses=[s['evidence'] for s in spans]
+        need(uses[0]=='travel' and uses[-1]=='morning' and uses==sorted(uses,reverse=True)
+             and uses.count('morning')>=2,'missing beat evidence')
+        payoff=uses.index('morning')
+        need('glam_label_vs_reality' in techniques,'missing contrast technique')
+    else:
+        payoff=max((i for i,s in enumerate(spans) if s['evidence'] in
+                   ('inspection','denim_patch','rollout','search') and 0<i<len(spans)-1),default=None)
+        need(payoff is not None and 'detail_callout_underline' in techniques,'missing beat evidence')
+    shots=[]
+    used=set()
+    for i,s in enumerate(spans):
+        if i==0:
+            card=dict(piece='hook',kicker=('MORNING GRIND' if morning else 'THE HUNT')+' / '+stamp,
+                      lines=['My commute.', 'On foot.'] if morning else ['Just looking.', 'That’s my story.'])
+        elif i==len(spans)-1:
+            lines=['I pay rent', 'by the cup.'] if morning else ['My willpower','waited outside.']
+            if 'sticker_pop_ending' in techniques and s['frames']>=90:
+                card=dict(piece='sticker',lines=lines,tag='MORNING GRIND' if morning else 'JUST LOOKING')
+            else:
+                card=dict(piece='signoff',lines=lines,foot='THRIFTY FLIPPAZ')
+        elif i==payoff:
+            if morning:
+                card=dict(piece='gag_card',caption='Head office.',kicker='THE COFFEE SHOP',
+                          lines=['I like my office', 'to go.'])
+            else:
+                subject=s['object'] or ('The rack' if s['subject'] in ('rack','fresh_rack') else 'Look closer')
+                card=dict(piece='callout',pos='top',label=subject.capitalize()+'.')
+        elif i==1:
+            card=dict(piece='callout',pos='top',label=clock)
+        elif not morning and s['object'] and s['object'] not in used and s['object']!=spans[payoff]['object']:
+            card=dict(piece='callout',pos='top',label=s['object'].capitalize()+'.')
+            used.add(s['object'])
+        else:
+            card=dict(piece='footage')
+        shots.append(dict(card,src=s['sha256']+'.MOV',source_use=s['evidence'],
+                          at=s['source_frame']/render.FPS,dur=s['frames']/render.FPS))
+    plan=apply_motion(dict(shots=shots,recipe=recipe,benchmark=BENCHMARK,payoff=payoff),'b')
+    original=[(s['at'],s['dur']) for s in shots]
+    errors=validate(plan,sources,stamp+' '+clock,sharp,activity_only=True)
+    need(not errors and original==[(s['at'],s['dur']) for s in shots], 'Studio rejected scene plan')
+    return plan
+
+
+def render_plan(plan,media,reel):
+    """One render entry for all Studio plans, including automatic intake and revisions."""
+    render.render(plan,media,reel)
 
 
 def shot_ends(video, plan, work):
@@ -381,6 +467,7 @@ def apply_motion(plan, motion):
     """The request is the only authority for motion: 'b' sets B, anything else forces A,
     whatever the model proposed. Applies to every render and to the saved plan."""
     plan = {k: v for k, v in plan.items() if k != 'motion'}
+    plan['benchmark']=BENCHMARK
     if motion == 'b':
         plan['motion'] = 'b'
     return plan
@@ -405,7 +492,7 @@ def main(media, out, notes, motion=None):
         raise SystemExit('director could not produce a valid plan')
     plan = apply_motion(plan, motion)
     reel = os.path.join(out, 'reel.mp4')
-    render.render(plan, media, reel)
+    render_plan(plan, media, reel)
     reviews = []
     for rnd in range(2):
         sheet = shot_ends(reel, plan, work)
@@ -422,7 +509,7 @@ def main(media, out, notes, motion=None):
         if not revised:
             break
         plan = apply_motion(revised, motion)
-        render.render(plan, media, reel)
+        render_plan(plan, media, reel)
     json.dump(plan, open(os.path.join(out, 'plan.json'), 'w'), indent=1)
     json.dump(dict(model=MODEL, reviews=reviews), open(os.path.join(out, 'review.json'), 'w'), indent=1)
     print('done', reel, 'model', MODEL)

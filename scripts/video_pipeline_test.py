@@ -1232,6 +1232,35 @@ class StructuredLabels(unittest.TestCase):
                 ai.spend.assert_called_once()
 
 
+class StudioEntry(unittest.TestCase):
+    def test_automatic_cuts_use_studio_recipes_and_source_checks(self):
+        from datetime import datetime
+        from studio import direct
+        a,b='a'*64,'b'*64
+        for morning,uses in [(True,('travel','morning')),(False,('search','inspection'))]:
+            sources=[dict(src=h+'.MOV',digest=h,kind='video',seconds=10,policy=dict(item_specific=False,
+                windows=[dict(start=0,end=8,use=u,evergreen=False)])) for h,u in zip((a,b),uses)]
+            spans=[dict(sha256=h,evidence=u,source_frame=i*60,frames=60,
+                         object=None,subject='rack') for h,u in zip((a,b),uses) for i in range(3)]
+            with patch.object(direct,'call',side_effect=AssertionError):
+                plan=direct.activity_plan(spans,morning,datetime(2026,1,1,7,30),sources,{})
+                self.assertEqual(plan['motion'],'b')
+                self.assertEqual(plan['benchmark'],direct.BENCHMARK)
+                self.assertEqual(plan['shots'][plan['payoff']]['piece'],'gag_card' if morning else 'callout')
+                self.assertEqual(plan['shots'][-1]['piece'],'signoff')
+                sources[0]['policy']['windows'][0]['start']=1
+                with self.assertRaises(Hold):
+                    direct.activity_plan(spans,morning,datetime(2026,1,1),sources,{})
+
+    def test_no_legacy_production_fallback(self):
+        from types import SimpleNamespace
+        ai=SimpleNamespace(story_mode=True)
+        with self.assertRaisesRegex(Hold,'requires Studio'):
+            render_video.deliver(None,{},ai,'key')
+        with self.assertRaisesRegex(Hold,'disabled in production'):
+            ingest.review_cut(None,ai,[],{},None)
+
+
 class ReviewOnly(unittest.TestCase):
     def test_alias_privacy(self):
         from types import SimpleNamespace
