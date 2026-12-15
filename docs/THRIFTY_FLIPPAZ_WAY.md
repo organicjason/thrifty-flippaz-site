@@ -25,8 +25,8 @@ Use [#296](https://github.com/organicjason/thrifty-flippaz-site/issues/296) for 
 
 | Area | Production behavior | Evidence still required |
 |---|---|---|
-| Finished video | The Hunt uses Studio B at 24 fps on eligible windows. Other legacy templates still have their earlier timebases. | Verify the new private MP4 against §1. |
-| Labels | Intake indexes originals in place. The first paid pass held nine generic unknowns and excluded two screens. | Check the structured decisions against the original receipts. |
+| Finished video | The Hunt and the Morning Grind opening use Studio B at 24 fps on eligible windows. Other legacy templates still have their earlier timebases. | Verify the new private MP4 against §1. |
+| Labels | Intake indexes originals in place. The first paid pass held nine generic unknowns and excluded two screens. | Exclude tests first. Use notes as context, then check privacy and visible windows. Store B-roll trims without changing the original. |
 | Captions | Only approved sole-speaker intervals on the exact source can supply captions. Unknown speakers stay silent. | Verify complete caption cues on selected frames. |
 | Budget | Intake and Studio share one serialized $2 daily OpenAI reservation ledger. | Use private receipts for totals. |
 | Approvals | New Studio drafts go to private previews. The poster requires a private receipt for each channel and revision. | No public test post. Only Jay approves publication. |
@@ -46,7 +46,7 @@ Use [#296](https://github.com/organicjason/thrifty-flippaz-site/issues/296) for 
 
 ## 3. One system
 
-- **One intake:** TF Intake is the phone drop. The Thrifty Flippaz library is the base. Clips are labelled and indexed in place. Chapter notes from the Tag Clip shortcut give context ([#289](https://github.com/organicjason/thrifty-flippaz-site/issues/289)).
+- **One intake:** TF Intake is the phone drop. The Thrifty Flippaz library is the base. Clips are labelled and indexed in place. Timestamped notes in TF Intake give chapter context ([#289](https://github.com/organicjason/thrifty-flippaz-site/issues/289)).
 - **One engine:** every format comes from the same plan and the same pieces: reels, cards, carousels and captions. The rules pick the recipe and make every cut. AI labels what is in each clip and may suggest an alternate cut on request ("rules + AI suggests", Jay 2026-12-15).
 - **One approval queue:** every output is a private draft until Jay approves it. Publishers (the IG worker, Marketplace, the site) only publish from that queue and never create or rewrite content.
 - **Nothing is stranded:** no existing piece is retired until the engine reproduces its output from the same inputs. Status lives in the #296 ledger.
@@ -79,7 +79,7 @@ A bare cut with no graphics, captions or story **fails**, and is reported as a f
 ## 7. What Jay supplies (the engine cannot invent it)
 
 - **Footage:** enough coverage per outing. The hook shot, the find, tag and detail close-ups, the purchase, the reaction.
-- **Tag Clip notes:** what's happening, and **"bought …" for purchases with the price**. Without them, a find is never shown as bought.
+- **Chapter notes:** what's happening, and **"bought …" for purchases with the price**. Without them, a find is never shown as bought.
 - **Final approval** of every draft before posting.
 
 ## 8. Formats standard today and formats that need Jay

@@ -101,7 +101,7 @@ def label_format():
     def choice(values):
         return dict(type='string',enum=list(values))
     span=obj(dict(start=dict(type='integer'),end=dict(type='integer'),
-                  use=choice(['approach','interior','location_only','search','rollout','inspection','denim_patch'])))
+                  use=choice(['approach','interior','location_only','search','rollout','inspection','denim_patch','morning','travel'])))
     fields=dict(privacy=choice(['clear','private','uncertain']),subject=choice(USES),
                 confidence=choice(['high','low']),description=dict(type='string'),
                 objects=dict(type='array',items=dict(type='string')),
@@ -131,7 +131,7 @@ def checked_label(answer,duration):
     row=dict(subject=subject,use=USES[subject],description=description,private=False,
              confidence='high',objects=answer.get('objects',[]))
     windows=answer.get('windows')
-    if subject in HUNT_SHOTS:
+    if subject in HUNT_SHOTS | {'road','coffee'}:
         if not windows or not isinstance(windows,list):
             return label_hold('no evidence windows')
         spans=[]
@@ -169,7 +169,17 @@ def ai_label(info, sheet, budget=None):
               "location_only, approach to approach, entry to interior, rack to search, fresh_rack to "
               "rollout while it moves then search, inspection to search while browsing then inspection "
               "for actual detail. Never count a label close-up as browsing. Use inspection only in store. "
-              "A separate object outside the store is object. For EVERY other subject return windows [].")
+              "A separate object outside the store is object. Return [] for subjects without a mapping.")
+    prompt += (" For coffee return morning windows showing the drink, for road return travel "
+               "windows showing a walk or journey. Omit unrelated, black, frozen or unusable cells. "
+               "Include the entire continuous action where visible. Do not guess at hidden details.")
+    if info.get('purpose')=='morning_open':
+        prompt += (" The owner describes a walk to a coffee shop and a drink. Identify which action "
+                   "is visible here. A sidewalk, street or walking point of view is road/travel. "
+                   "A drink, even a takeaway cup, is coffee/morning. Verify visually and assess privacy independently.")
+    if info.get('purpose')=='hunt_broll':
+        prompt += (" Store B-roll. Mark only usable ranges. Exclude dead time, aimless floor or ceiling "
+                   "frames, transitions and obstructed views. Use entry/interior for general store views.")
     img = base64.b64encode(sheet.read_bytes()).decode()
     need(budget is not None, 'missing labeling budget')
     need(len(prompt.encode())+3200 < LABEL_MAX_INPUT, 'label prompt exceeds reservation')

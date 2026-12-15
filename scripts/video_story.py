@@ -76,14 +76,65 @@ def shot_caption(segments,h,start,n):
             and s['end_ms']*FPS<=end*1000 and (s['end_ms']-s['start_ms'])>=450]
 
 
+def trimmed_broll(d,x,label):
+    """Non-destructive edit decisions on the original frame clock. No export or source move."""
+    from video_labels import unknown
+    h=x['sha256']
+    key='edits/broll-v1/'+h+'.json'
+    previous=d.read_json(key)
+    if previous is not None:
+        need(previous['source']==h and previous['label']==label,'B-roll evidence changed')
+        windows=previous['kept']
+    else:
+        import numpy as np
+        import cv2
+        source=d.fetch(x['media'],d.temp/(h+'.MOV'))
+        need(file_hash(source)==h,'B-roll source changed')
+        # Analyze small luminance samples at the output frame rate, never original audio.
+        raw=subprocess.check_output(['ffmpeg','-nostdin','-v','error','-xerror','-i',str(source),
+             '-an','-vf','fps=24,scale=72:128,format=gray','-f','rawvideo','-'],timeout=150,
+             stderr=subprocess.DEVNULL)
+        frames=np.frombuffer(raw,dtype=np.uint8).reshape((-1,128,72))
+        ok=[]; last=None; still=0
+        for a in frames:
+            delta=cv2.absdiff(a,last).mean() if last is not None else 0
+            still=still+1 if last is not None and delta<0.75 else 0
+            good=(10<a.mean()<246 and a.std()>6 and delta<65 and
+                  cv2.Laplacian(a,cv2.CV_32F).var()>5)
+            ok.append(good)
+            if still>=12:
+                ok[-still:]=[False]*still
+            last=a
+        windows=[]
+        for w in story_ranges(dict(x,label=label)):
+            left=math.ceil(w['start']*FPS)
+            right=min(len(ok),math.floor(w['end']*FPS))
+            start=left
+            for i in range(left,right+1):
+                if i==right or not ok[i]:
+                    if i-start>=12:
+                        windows.append(dict(w,start=start/FPS,end=i/FPS))
+                    start=i+1
+        d.put_json(key,dict(source=h,label=label,fps=FPS,kept=windows,review_only=True))
+    if not windows:
+        return unknown()
+    need(valid_windows(label['subject'],windows,x['seconds']) and all(
+        any(v['start']<=w['start']<w['end']<=v['end'] and w['use']==v['use']
+            for v in label['windows']) for w in windows),'invalid B-roll trim')
+    return dict(label,windows=windows)
+
+
 def story_ranges(x):
     l=x.get('label',{})
-    if (l.get('private',True) or l.get('subject') not in HUNT_SHOTS or
+    morning=l.get('editorial_purpose')=='morning_open'
+    allowed={'road','coffee'} if morning else HUNT_SHOTS
+    if (l.get('private',True) or l.get('subject') not in allowed or
             l.get('origin') not in ('vision','reviewed') or x.get('sale_slug') or l.get('sequence') or l.get('crop') or
             not valid_windows(l['subject'],l.get('windows'),l.get('duration')) or
             abs(l['duration']-x['seconds'])>.05 or not x.get('captured')):
         return []
-    return [w for w in l['windows'] if w['use'] in WINDOWS]
+    uses={'morning','travel'} if morning else WINDOWS
+    return [w for w in l['windows'] if w['use'] in uses]
 
 
 def detail(label):
@@ -102,6 +153,11 @@ def compile_story(indexes,sheets):
     need(len({x['sha256'] for x in indexes})==len(indexes),'duplicate story input')
     partition=blocks({x['sha256']:x for x in indexes})
     need(sum(map(len,partition['days'].values()))==1 and not partition['undated'],'mixed outings')
+    morning=all(x['routing']['series']=='Morning_Grind' for x in indexes)
+    if morning:
+        need(all(x['label'].get('editorial_purpose')=='morning_open' for x in indexes),
+             'missing morning context')
+    limit=8 if morning else 7
     choices=[]
     for x,sheet in sorted(zip(indexes,sheets),key=lambda z:z[0]['captured']):
         need(not x['routing']['private'] and file_hash(sheet)==x['sheet_sha256'],'unverified sheet')
@@ -112,7 +168,7 @@ def compile_story(indexes,sheets):
             # One bounded run of good picture per window. Avoid black or clipped footage.
             best=None
             for start in range(left,right-GRID+1,6):
-                capacity=min(7,(right-start)//GRID)
+                capacity=min(limit,(right-start)//GRID)
                 while capacity:
                     samples=scores[start//FPS:math.ceil((start+capacity*GRID)/FPS)]
                     if samples and all(12<=s['bright']<=245 and s['spread']>=6 for s in samples):
@@ -123,14 +179,14 @@ def compile_story(indexes,sheets):
                     capacity-=1
             if best:
                 choices.append(dict(x=x,w=w,at=-best[2],limit=best[0],units=0))
-    # Preserve variety. A single source can supply at most seven of twelve beats.
+    # Reserve enough time for both sides of the story.
     tally=Counter()
-    for _ in range(7):
+    for _ in range(limit):
         for choice in choices:
             h=choice['x']['sha256']
             if sum(tally.values())==12:
                 break
-            if choice['units']<choice['limit'] and tally[h]<7:
+            if choice['units']<choice['limit'] and tally[h]<limit:
                 choice['units']+=1
                 tally[h]+=1
     need(sum(tally.values())==12 and len(tally)>=2,'hunt needs footage')
@@ -147,9 +203,32 @@ def compile_story(indexes,sheets):
                               window=[c['w']['start'],c['w']['end']]))
             start+=units*GRID
             remaining-=units
-    need(len(spans)>=4 and any(s['evidence'] in DETAIL for s in spans),'missing beat evidence')
+    need(len(spans)>=4,'missing beat evidence')
     date=datetime.fromtimestamp(spans[0]['capture_time'],ZoneInfo('America/Los_Angeles'))
     stamp=date.strftime('%b %d').upper()
+    if morning:
+        # Use the walk and the drink only in observed order. No prices, unrelated outings or synthetic speech.
+        uses=[s['evidence'] for s in spans]
+        need(uses[0]=='travel' and uses[-1]=='morning' and uses==sorted(uses,reverse=True)
+             and uses.count('morning')>=2,'missing beat evidence')
+        reveal=uses.index('morning')
+        for i,s in enumerate(spans):
+            s['scene_number']=i+1
+            if i==0:
+                card=dict(piece='hook',kicker='MORNING GRIND / '+stamp,
+                          lines=['My commute.', 'On foot.'])
+            elif i==len(spans)-1:
+                card=dict(piece='signoff',lines=['I pay rent', 'by the cup.'],foot='THRIFTY FLIPPAZ')
+            elif i==reveal:
+                card=dict(piece='reveal',kicker='THE COFFEE SHOP',lines=['Made it to', 'the office.'])
+            elif i==1:
+                card=dict(piece='callout',pos='top',label=date.strftime('%I:%M %p').lstrip('0'))
+            else:
+                card=dict(piece='footage')
+            s['card']=card
+        return dict(series='Morning_Grind',version=1,story=True,review_only=True,style_profile='Story_Cut',
+                    motion='b',fps=FPS,grid=GRID,scenes=spans,total_duration_sec=15,
+                    audio_track=dict(music_bed='none',voice_clips=[]),qa_verification={})
     payoff=max((i for i,s in enumerate(spans) if s['evidence'] in DETAIL and 0<i<len(spans)-1),default=None)
     need(payoff is not None,'missing beat evidence')
     cues={'rack':'Down the rail.','fresh_rack':'Fresh rack.','entry':'In I go.',

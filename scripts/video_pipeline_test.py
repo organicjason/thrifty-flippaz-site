@@ -1177,6 +1177,24 @@ class Budget(unittest.TestCase):
 
 
 class StructuredLabels(unittest.TestCase):
+    def test_owner_notes_never_clear_privacy_or_bill_for_tests(self):
+        from types import SimpleNamespace
+        from video_rules import checked_label
+        from video_story import story_ranges
+        h='b'*64
+        d=SimpleNamespace(intents={h:'exclude_test'},denied=set())
+        self.assertEqual(ingest.relabel(d,None,h,{},{}),'excluded: test footage')
+        self.assertIn(h,d.denied)
+        for subject,use in [('road','travel'),('coffee','morning')]:
+            row=dict(privacy='clear',subject=subject,confidence='high',description='Morning.',
+                     objects=[],windows=[dict(start=0,end=8,use=use)])
+            for flag in ['private','clear']:
+                label=checked_label(dict(row,privacy=flag),7.5)
+                x=dict(label=label,seconds=7.5,captured=1)
+                self.assertFalse(story_ranges(x))
+                label['editorial_purpose']='morning_open'
+                self.assertEqual(bool(story_ranges(x)),flag=='clear')
+
     def test_checked_windows(self):
         import video_rules as vr
         answer=dict(privacy='clear',subject='rack',confidence='high',description='Rack of jackets',
