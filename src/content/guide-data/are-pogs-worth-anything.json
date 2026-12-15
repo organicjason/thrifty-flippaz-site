@@ -69,7 +69,23 @@
       "callout": {
         "kind": "flag",
         "text": "Pricing by piece count: 500 ordinary caps are still an ordinary lot. Buyers pay for named series, sealed packs and slammers."
-      }
+      },
+      "figures": [
+        {
+          "src": "/assets/guide-photos/are-pogs-worth-anything/r20261215-1A.webp",
+          "alt": "Rows of printed milk caps arranged in a display",
+          "caption": "Use the artwork, text and repeated borders to group matching milk-cap series before checking individual pieces.",
+          "width": 1080,
+          "height": 810,
+          "credit": {
+            "name": "Richard923888",
+            "url": "https://commons.wikimedia.org/wiki/File:Milk_caps_at_HKHM.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "via": "Wikimedia Commons"
+          }
+        }
+      ]
     },
     {
       "title": "Check the printing",

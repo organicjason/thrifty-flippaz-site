@@ -25,6 +25,8 @@ Sell locally when it's a common camera, a heavy outfit not worth shipping, or yo
 
 The identification itself (reading the body, lens and serial numbers) is covered step by step in [How to identify vintage cameras](/guides/how-to-identify-vintage-cameras/). For selling, the points buyers ask about are:
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-vintage-cameras-near-me/r20261215-25A.webp" alt="Zenit 11 camera and lens shown from three sides" width="1080" height="333" loading="lazy" /><figcaption>Several views reveal the model, lens, controls and visible condition that affect a camera&#x27;s value.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Camera_Zenit_11,_lens_Gelios_44M._View_from_three_sides.jpg" rel="noopener" target="_blank">Dmitry Makeev</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 1. **Does the shutter fire?** And do the slow and fast speeds sound different?
 2. **Is the lens clear?** Shine a flashlight through it and look for haze, fungus (thread-like webs) and scratches.
 3. **Does the meter work?** Many older meters need a battery that's no longer made, so say what you tested.

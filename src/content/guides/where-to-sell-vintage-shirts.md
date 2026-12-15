@@ -24,6 +24,8 @@ Plain, unbranded button-ups and dress shirts rarely sell well alone. They're bet
 
 Quick checks before you price anything:
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-vintage-shirts/r20261215-16A.webp" alt="Museum-displayed 1920 shirt with beadwork and button details" width="869" height="1080" loading="lazy" /><figcaption>Inspect button material, applied decoration, seams and overall construction together when estimating age.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Shirt,_Woodlands,_c._1920,_plastic_buttons,_glass_beads,_silk,_hide_-_Portland_Art_Museum_-_Portland,_Oregon_-_DSC09142.jpg" rel="noopener" target="_blank">Daderot</a>, Public domain, via Wikimedia Commons</span></figcaption></figure>
+
 1. **The tag.** Look at the brand's label style, a made-in country, and whether there's a care label at all. Search the tag brand plus "vintage tag" to compare.
 2. **The hem (tees).** A single row of stitching on the sleeve and bottom hem shows up on many older tees. Double-stitched hems are the norm on newer ones.
 3. **The fabric.** Thin, soft cotton or cotton-poly on tees. Rayon on Hawaiians and bowling shirts. Heavy wool on flannels.

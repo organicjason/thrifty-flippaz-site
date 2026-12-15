@@ -16,6 +16,8 @@ Usually not. Apart from securing the property, documents and anything perishable
 
 Work room by room with four labels:
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/what-to-do-with-inherited-stuff-and-how-to-sell-it/r20261215-11A.webp" alt="Rows of vinyl records in store bins" width="1080" height="717" loading="lazy" /><figcaption>Treat records as one category first, then pull titles and pressings that need individual research.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Vinyl_collection_at_a_record_store_(Unsplash).jpg" rel="noopener" target="_blank">Mr Cup / Fabien Barral iammrcup</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener" target="_blank">CC0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 1. **Keep.** Family keepsakes, photos, papers and anything someone has asked for. Set a date by which claims are made.
 2. **Sell, high value.** Anything with a maker's mark, model number, signature, karat stamp or brand label. Jewellery, watches, coins, records, cameras, cards, toys, designer bags, vintage clothing, art, silver.
 3. **Sell, household.** Furniture, kitchenware, tools, garden equipment, everyday decor.
