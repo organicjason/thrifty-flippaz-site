@@ -10,6 +10,8 @@ order: 64
 
 "Y2K" is what resellers call late-1990s and early-2000s fashion: low-rise jeans, baby tees, velour tracksuits, mini skirts, slip dresses, trucker hats, logo-print tops, metallic and mesh fabrics, butterfly and rhinestone details, and early-2000s sportswear and streetwear.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-vintage-y2k-clothes/r20261215-17A.webp" alt="Store display of low-rise jeans photographed in 2007" width="1080" height="720" loading="lazy" /><figcaption>A dated period photo helps separate an original mid-2000s low-rise silhouette from a later revival.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Selling_low-rise_jeans_in_2007.jpg" rel="noopener" target="_blank">INTVGene</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="license noopener" target="_blank">CC BY-SA 2.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 Buyers search for it two ways: by **brand** (a designer or mall label from that era) and by **aesthetic** (words like "Y2K," "2000s," "fairycore" or "cyber" plus the item). A good listing uses both.
 
 ## Which Y2K pieces sell?

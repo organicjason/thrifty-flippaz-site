@@ -64,6 +64,8 @@ Free · No obligation · One item is enough
 
 Send a clear photo (plus the label, model number, or maker's mark if there is one). I’ll check recent **sold** listings and tell you plainly: does this item typically sell on eBay, what does it usually sell for, and **how fast does it sell**. If it's a strong seller, I’ll say so and what I’d do with it. If it usually sits, I’ll say that too, and where it would do better. No pitch attached either way.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/is-my-item-worth-anything-send-a-photo-and-find-out/r20261215-20A.webp" alt="Stamped Kelly and Son maker&#x27;s mark" width="1080" height="540" loading="lazy" /><figcaption>Add a sharp mark photo to the full-object views so the maker can be searched exactly.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Maker%27s_mark_Kelly_%26_Son.jpg" rel="noopener" target="_blank">A.-K. D.</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener" target="_blank">CC0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 [Message on Facebook](https://m.me/thewaytogetaholdofme)
 
 [Email thriftyflippaz@gmail.com](mailto:thriftyflippaz@gmail.com)

@@ -70,6 +70,8 @@ A hauler charges for the space and labour your things take, not for what they're
 
 Estate-sale foot traffic is a local crowd. Antiques, collectibles, vintage clothing and designer pieces often have buyers all over the country who search for the exact item by name. Thrifty Flippaz takes those on consignment and sells them online:
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/what-is-an-estate-cleanout-and-how-much-does-it-cost/r20261215-10A.webp" alt="Assorted vintage hand tools arranged on a flat surface" width="1080" height="810" loading="lazy" /><figcaption>Lay tools out by type so branded or unusual pieces can be checked before the remainder is cleared.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Vintage-tools-01.jpg" rel="noopener" target="_blank">Ctsu</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 | | Consigning with Thrifty Flippaz |
 | --- | --- |
 | **How it starts** | Text a photo to 707-560-3071 |

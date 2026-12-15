@@ -26,4 +26,6 @@ Yes. Shops buy from the public, usually by appointment or at the counter. Bring 
 * Don't clean, polish or repair. Collectors pay for original surfaces.
 * Know what the same piece actually **sold** for. Asking prices online aren't sales.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-antiques-near-me-for-cash/r20261215-13A.webp" alt="Incised Hopf maker&#x27;s mark on wood" width="1080" height="718" loading="lazy" /><figcaption>Photograph an incised maker&#x27;s mark straight on and include enough surrounding material to show where it appears.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Hopf_maker%27s_mark.jpg" rel="noopener" target="_blank">A.-K. D.</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 Related: [Where to sell collectibles near me for cash](/guides/where-to-sell-collectibles-near-me-for-cash/) · [Buying and selling antiques and collectibles in Santa Cruz](/guides/buying-and-selling-antiques-collectibles-in-santa-cruz/) · [What antiques sell fast?](/guides/what-antiques-sell-fast/) · [Where to sell antique tools](/guides/where-to-sell-antique-tools/)

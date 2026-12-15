@@ -15,6 +15,8 @@ Full answer, step by step
 
 The label decides the channel. Treating all three tiers the same is how a $300 dress ends up in a $10 payout.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/how-to-sell-designer-clothes-in-santa-cruz/r20261215-7A.webp" alt="Betty Barclay label sewn inside a red dress" width="810" height="1080" loading="lazy" /><figcaption>Begin with a straight-on label photo so the maker can be read before choosing a selling route.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Vintage_Betty_Barclay_dress_label.jpg" rel="noopener" target="_blank">Smirkybec</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 * **Tier 1 — True designer:** Chanel, Hermès, Louis Vuitton, Dior, Gucci, Prada, Saint Laurent, Balenciaga. Buyers all over the country search these labels by name. Authentication and condition drive price. These should almost never go to a local counter.
 * **Tier 2 — Contemporary premium:** Theory, Vince, Rag & Bone, AllSaints, Eileen Fisher, premium denim. Sells steadily on eBay at modest prices — worth listing when it's clean, current, and a common size.
 * **Tier 3 — Vintage with demand:** single-stitch band tees, 90s streetwear, leather, branded denim, snapbacks, workwear. Not “designer” on the label, but this is where local counters underpay most reliably — a $40 vintage tee is a $40 eBay sale and a $10 counter payout.
