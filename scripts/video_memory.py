@@ -4,6 +4,7 @@ from collections import defaultdict
 from datetime import datetime
 import json
 import math
+import re
 from pathlib import Path
 import subprocess
 from zoneinfo import ZoneInfo
@@ -13,7 +14,7 @@ from PIL import Image, ImageOps
 
 from video_api import ROOT, file_hash, fingerprint, need
 from video_labels import crop_ok
-from video_timeline import blocks, memberships, still_time
+from video_timeline import STILLS, blocks, memberships, still_time
 
 PT = ZoneInfo('America/Los_Angeles')
 
@@ -212,6 +213,37 @@ def memory(labels, events, matches, sales, plans=()):
                 units=units, sales=verified, candidates=suggestions)
 
 
+def library_stills(d, work, checkpoint):
+    """Read the two existing stills folders on the configured business drive only."""
+    from video_intake import ROOT_ID, VAULT
+    pinned = 'tf,root_folder_id='+ROOT_ID+':'
+    if d.root not in ('tf:', pinned):
+        return
+    for folder in ('Library/Photos','Library/Screenshots'):
+        checkpoint()
+        entries = json.loads(d.rc('lsjson',d.remote(folder),'-R','--files-only',
+                                  '--hash-type','md5','--drive-skip-shortcuts'))
+        for row in entries:
+            if not row.get('ID'):
+                continue
+            path = folder+'/'+row['Path']
+            need(path not in d.known or d.known[path]['ID']==row['ID'],
+                 'ambiguous library photo path')
+            d.known[path] = row
+    # Drive.warm already covers tf:. The pinned adapter skips that legacy scan.
+    # Prefetch only immutable still receipts here. Drive.record verifies each MD5.
+    prefix = work+'/visual/stills-v2/'
+    receipts = sorted(k[len(prefix):] for k in d.known if k.startswith(prefix)
+                      and re.fullmatch(r'[0-9a-f]{32}\.json',k[len(prefix):]))
+    if d.root == pinned and receipts:
+        checkpoint()
+        manifest = d.temp/'still-receipts.txt'
+        manifest.write_text(''.join(name+'\n' for name in receipts))
+        cache = d.temp/'records'/prefix[len(VAULT)+1:]
+        d.rc('copy',d.remote(prefix.rstrip('/')),str(cache),'--files-from-raw',str(manifest),
+             '--drive-skip-shortcuts','--fast-list','--transfers','8','--retries','1')
+
+
 def record_memory(d, work, reviewed, observations, anchors=None, timeline=None, activity=None,
                   candidates=None, checkpoint=lambda: None):
     """Incrementally cache local features. Keep originals and review records immutable."""
@@ -229,35 +261,23 @@ def record_memory(d, work, reviewed, observations, anchors=None, timeline=None, 
         elif key.startswith(work+'/day-plan-') and key.endswith('.json'):
             plans.append(d.read_json(key[len(work)+1:]))
     # Each source stays addressable after a rename. Include the still-photo collection.
+    library_stills(d, work, checkpoint)
     original = {row['ID']:k for k,row in d.known.items() if row.get('ID')}
-    if d.root=='tf:':
-        for folder in ('Library/Photos','Library/Screenshots'):
-            entries = json.loads(d.rc('lsjson',d.remote(folder),'-R','--files-only','--hash-type','md5'))
-            for row in entries:
-                if row.get('ID'):
-                    path = folder+'/'+row['Path']
-                    original[row['ID']] = path
-                    d.known[path] = row
-    # Match moved originals and byte-identical aliases before fetching another copy.
-    hashes = {row.get('ID'): row.get('Hashes',{}).get('md5') for row in d.known.values()}
+    # Keep all live IDs. Only a verified SHA-256 can join a library still to a
+    # phone digest. A phone match keeps its existing review and privacy status.
+    hashes = {row.get('ID'):row.get('Hashes',{}).get('md5') for row in d.known.values()}
     md5_index = {hashes[i]:k for k,label in labels.items() for i in label.get('ids',[]) if i and hashes.get(i)}
-    for key,meta in list(d.known.items()):
+    for key,meta in sorted(d.known.items()):
         if key.startswith(work+'/') or not meta.get('ID'):
             continue
-        same = md5_index.get(meta.get('Hashes',{}).get('md5'))
-        if same:
-            ids = labels[same].setdefault('ids',[])
-            if meta['ID'] not in ids:
-                ids.append(meta['ID'])
-            continue
-        if not key.startswith(('01_RAW_INTAKE/','Library/Photos/', 'Library/Screenshots/')):
-            continue
         suffix = Path(key).suffix.lower()
-        if suffix not in ('.jpg','.jpeg','.heic','.heif','.png','.webp'):
+        if suffix not in STILLS or not key.startswith(('01_RAW_INTAKE/','Library/Photos/', 'Library/Screenshots/')):
+            same = md5_index.get(meta.get('Hashes',{}).get('md5'))
+            if same:
+                ids = labels[same].setdefault('ids',[])
+                if meta['ID'] not in ids:
+                    ids.append(meta['ID'])
             continue
-        if not meta.get('ID') or any(meta['ID'] in a.get('ids',[]) for a in labels.values()):
-            continue
-        # Unknown screenshots are private evidence. Never send stills to a model.
         md5 = meta['Hashes']['md5']
         cache_key = 'visual/stills-v2/'+md5+'.json'
         checkpoint()
@@ -267,10 +287,14 @@ def record_memory(d, work, reviewed, observations, anchors=None, timeline=None, 
             captured, basis = still_time(path)
             cached = dict(sha256=file_hash(path), captured=captured, basis=basis)
             d.put_json(cache_key,cached)
-        screen = suffix=='.png' or 'Screenshots/' in key
-        md5_index[md5] = cached['sha256']
-        labels.setdefault(cached['sha256'],dict(ids=[meta['ID']],use='review',private=screen,
-                        kind='screenshot' if screen else 'photo',captured=cached['captured']))
+        h = cached['sha256']
+        need(re.fullmatch('[0-9a-f]{64}',h), 'bad still digest')
+        screen = suffix=='.png' or key.startswith('Library/Screenshots/')
+        label = labels.setdefault(h,dict(ids=[],use='review',private=screen or h in (timeline or {}),
+                            kind='screenshot' if screen else 'photo',captured=cached['captured']))
+        label['ids'] = sorted(set(label.get('ids',[])+[meta['ID']]))
+        if screen:
+            label['private'] = True
     # Group every source before expensive matching. Only an undelivered edit and
     # the stills/research in its own capture block can affect this run's cuts.
     selectable = set(labels)
@@ -279,6 +303,11 @@ def record_memory(d, work, reviewed, observations, anchors=None, timeline=None, 
         stamp = row['captured'] if row['captured'] is not None else prior.get('captured')
         labels[h] = dict(prior, captured=stamp, time_basis=row['basis'],
                          ids=sorted(set(filter(None, prior.get('ids', []) + row['ids']))))
+        if row['kind'] in ('photo','screenshot'):
+            hint = getattr(d,'phone_labels',{}).get(h)
+            if row['kind']=='screenshot' or (hint and (hint.get('private',True) or
+                                                      hint.get('kind')=='screenshot')):
+                labels[h]['private'] = True
     membership = memberships(blocks(labels))
     if candidates is not None:
         active = {membership[h] for h in candidates if h in membership}
