@@ -33,6 +33,8 @@ order: 83
 5. **Get two or three offers** for anything substantial.
 6. **Don't sell your best coins in a bulk lot.** Ask what each is worth on its own.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/best-place-to-sell-coins-for-cash/r20261215-18A.webp" alt="American Gold Eagle coin on a plain background" width="800" height="398" loading="lazy" /><figcaption>Identify the exact coin type and denomination before comparing dealer, bullion-buyer and collector routes.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:American-Gold-Eagle.jpg" rel="noopener" target="_blank">Каль Николай</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license noopener" target="_blank">CC BY-SA 3.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 ## How do I find a trustworthy coin dealer?
 
 Look for a dealer who belongs to a professional association with a code of ethics. The Professional Numismatists Guild runs a "Find a PNG Dealer" search on its website for members near you. Ask how long they've been in business, and whether they'll explain how they arrived at their offer.

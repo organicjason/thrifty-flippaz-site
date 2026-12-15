@@ -107,6 +107,8 @@ Only after selling, donating and the HHW run does the hauler come. Your options:
 * Anything signed, boxed, or with a maker's mark or model number.
 * Tools and cameras, even if they look worn.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/estate-cleanout-in-santa-cruz-county-what-to-do-with-a-house-full-of-stuff/r20261215-19A.webp" alt="Small black Clix De Luxe vintage camera" width="1080" height="720" loading="lazy" /><figcaption>Model names around a lens or body can turn an unidentified camera into an exact-search item.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Clix_De_Luxe_Camera.jpg" rel="noopener" target="_blank">R.jeff.m</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 ## The checklist
 
 1. Secure documents, keys, jewellery and photos.

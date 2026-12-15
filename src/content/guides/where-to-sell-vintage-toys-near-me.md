@@ -44,6 +44,8 @@ The full sorting process, with how to split singles from lots, is in [How to sel
 * Breaking up sets so the pieces end up in different piles.
 * Selling everything in one lot to the first buyer who offers, before checking whether a few pieces deserve their own listings.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-vintage-toys-near-me/r20261215-27A.webp" alt="Old lithographed tin toy car" width="1080" height="810" loading="lazy" /><figcaption>Check a tin toy&#x27;s lithography, moving parts, missing pieces, rust and repairs before pricing it.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Old_tin_car_toy_photo_1.jpg" rel="noopener" target="_blank">Alfvanbeem</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener" target="_blank">CC0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 ## Can someone sell them for me?
 
 Yes. Thrifty Flippaz sells collectibles for you online, to buyers all over the country, and keeps 35% when they sell. If they don't sell, you owe nothing. Pickup is free across Santa Cruz County by arrangement, or meet at 17th & Brommer (People's Coffee, Live Oak) with a box. If you'd rather know first whether it's worth it, text a photo of the toys and their markings to 707-560-3071.

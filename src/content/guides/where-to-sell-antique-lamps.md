@@ -32,6 +32,8 @@ seoDescription: "Antique dealers, lighting restorers, mid-century dealers, estat
 
 Many styles, Tiffany-style leaded shades in particular, have been reproduced for decades. "Tiffany-style" describes a look, not a maker. Signs worth checking:
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-antique-lamps/r20261215-21A.webp" alt="Detail of a Tiffany Studios eighteen-light lily lamp" width="567" height="1080" loading="lazy" /><figcaption>Photograph the shade fittings, metalwork and base details as well as the full lamp when checking construction.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Tiffany_Studios_-_Eighteen-Light_Lily_Lamp_-_detail_-_HNT.jpg" rel="noopener" target="_blank">Eric Polk</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 * Marks that look crisp, new or glued on.
 * Lightweight metal bases where you'd expect heavy cast bronze.
 * Modern plugs, cords and sockets on a lamp described as untouched.
