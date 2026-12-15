@@ -268,11 +268,34 @@ def audit(file,graph,expected,ai):
     return dict(frames=count,lufs=float(levels['input_i']),peak=float(levels['input_tp']),checks=reviews)
 
 
+def scene_sources(d, scenes):
+    """Resolve the source the collector actually bound to each scene."""
+    origins, ids = [], []
+    for scene in scenes:
+        h = scene['sha256']
+        if h in d.phone_ids:
+            need(h in d.phone_files, 'missing phone file')
+            origin, file_id = 'TF Intake', d.phone_ids[h]
+        else:
+            path = scene.get('media_file')
+            if not path:
+                paths = [k for k,v in d.inputs.items() if v==h]
+                need(len(paths)==1, 'ambiguous library source')
+                path = paths[0]
+            need(d.inputs.get(path)==h and path in getattr(d,'library',{})
+                 and path.endswith('/'+h+'/source.MOV'), 'clip outside business library')
+            file_id = d.library[path].get('ID')
+            need(file_id and d.known[path].get('ID')==file_id, 'library membership changed')
+            origin = 'Thrifty Flippaz library'
+        origins.append(origin)
+        ids.append(file_id)
+    return dict(source_scope=origins[0] if len(set(origins))==1 else 'Mixed business sources',
+                source_origins=origins,source_ids=ids)
+
+
 def deliver(d,graph,ai,key,*,review_sources=None):
     if hasattr(d,'bind_sources'):
-        hashes = [s['sha256'] for s in graph['scenes']]
-        need(all(h in d.phone_ids for h in hashes),'clip outside TF Intake')
-        graph = dict(graph,source_scope='TF Intake',source_ids=[d.phone_ids[h] for h in hashes])
+        graph = dict(graph,**scene_sources(d,graph['scenes']))
         if graph.get('review_only') and all(not v[2]['subject'] for v in graph['capture_order']):
             graph['series']='Capture_Review'
     ready = '04_READY_TO_POST/'+key+'.mp4'

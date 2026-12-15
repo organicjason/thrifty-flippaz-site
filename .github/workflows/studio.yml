@@ -58,14 +58,13 @@ jobs:
           for f in media/*; do
             case "${f,,}" in *.mov|*.mp4|*.m4v) ;; *) continue ;; esac
             ffmpeg -v error -y -i "$f" -ac 1 -ar 16000 "$RUNNER_TEMP/a.wav" || continue
-            python3 - "$RUNNER_TEMP/a.wav" "${f%.*}.transcript.json" <<'PY' || echo "transcript failed: $f"
+            python3 - "$RUNNER_TEMP/a.wav" "${f%.*}.transcript.json" <<'PY' || echo "transcript unavailable"
           import json, sys, wave, numpy as np
           from faster_whisper import WhisperModel
           w = wave.open(sys.argv[1]); a = np.frombuffer(w.readframes(w.getnframes()), np.int16).astype(np.float32) / 32768
           segs, _ = WhisperModel('base.en', compute_type='int8').transcribe(a)
           json.dump([dict(start=round(s.start, 2), end=round(s.end, 2), text=s.text.strip()) for s in segs], open(sys.argv[2], 'w'), indent=1)
           PY
-            cat "${f%.*}.transcript.json" 2>/dev/null | head -40
           done
       - name: Direct, render, review
         env:
@@ -74,7 +73,7 @@ jobs:
           notes=$(sed -n 's/^notes: *//p' config/studio-request.txt)
           export STUDIO_MOTION=$(sed -n 's/^motion: *//p' config/studio-request.txt)
           echo "motion: ${STUDIO_MOTION:-a}" | tee -a "$GITHUB_STEP_SUMMARY"
-          python3 scripts/studio/direct.py media out "$notes"
+          python3 scripts/studio/direct.py media out "$notes" > "$RUNNER_TEMP/direct.log" 2>&1
           /usr/bin/python3 scripts/studio/workspace.py seal
       - name: Save to Drive 04_READY_TO_POST
         run: |

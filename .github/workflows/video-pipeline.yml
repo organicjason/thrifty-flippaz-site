@@ -4,7 +4,11 @@ run-name: Video intake and private delivery
 on:
   push:
     branches: [production/cloudflare]
-    paths: [.github/workflows/video-pipeline.yml]
+    paths:
+      - .github/workflows/video-pipeline.yml
+      - scripts/video_source.py
+      - scripts/video_timeline.py
+      - scripts/video_chapters.py
   schedule:
     - cron: '8,38 * * * *'
   workflow_dispatch:
@@ -69,7 +73,7 @@ jobs:
           echo "Effective mode=$mode" | tee -a "$GITHUB_STEP_SUMMARY"
       - if: steps.config.outputs.drive == 'true'
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone python3-pil python3-fonttools python3-brotli python3-numpy python3-opencv libheif-examples
-      - name: Read TF Intake only and verify private delivery
+      - name: Index the library and phone drop, then verify private delivery
         if: steps.config.outputs.drive == 'true'
         env:
           VIDEO_DRIVE_JSON: ${{ secrets.VIDEO_DRIVE_JSON }}
