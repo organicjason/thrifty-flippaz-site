@@ -52,6 +52,20 @@ class JointReview(unittest.TestCase):
         votes.append(dict(user=dict(login='owner'),body='Owner revoke #303 '+SHA))
         self.assertIn('object',review_state(303,pr,votes,SHA,'owner').values())
 
+    def test_renderer_and_pinned_day_only(self):
+        from joint_review import review_state
+        def check(n, branch, sha, current, base='production/cloudflare'):
+            pr=dict(head=dict(ref='joint/296-'+branch),base=dict(ref=base))
+            auth=dict(user=dict(login='owner'),body=f'Owner authorization #{n} {sha}\nScope: handoff\nRecorded by: Codex')
+            return review_state(n,pr,[auth,vote('Codex',sha=current)],current,'owner')
+        day='04356ecd9b2b621f757abd7d785f5f8bec911e50'
+        self.assertEqual(check(304,'studio-renderer',SHA,SHA)['Owner'],'support')
+        self.assertEqual(check(304,'studio-renderer',SHA,day)['Owner'],'pending')
+        self.assertIn('Claude',check(305,'studio-renderer',SHA,SHA))
+        self.assertIn('Claude',check(304,'studio-renderer',SHA,SHA,'main'))
+        self.assertEqual(check(305,'day-windows',day,day)['Owner'],'support')
+        self.assertIn('Claude',check(305,'day-windows',SHA,SHA))
+
     def test_missing_evidence(self):
         msg = vote('Claude')
         msg['body'] = msg['body'].split('\nTest')[0]
