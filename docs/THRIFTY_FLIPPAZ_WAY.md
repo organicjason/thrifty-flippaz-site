@@ -15,7 +15,7 @@ This is the one standard for everything Thrifty Flippaz *creates*: videos, posts
   - Jay's own words as captions when he speaks;
   - one payoff;
   - a punchline ending, never a call-to-action slide.
-- **Format:** 1080×1920 vertical, **24 fps**, cuts on the 1.25 s grid (30 frames), 15–30 s. Music is a separate layer that Jay adds in Instagram; the export carries picture and Jay's voice only.
+- **Format:** 1080×1920 vertical, **24 fps**, cuts on the 1.25 s grid (30 frames), 15–30 s. Music: until a better option is chosen, use royalty-free tracks in the house genre (funk, soul, lo-fi) that Jay has approved. Candidates already land in `03_GOLDEN_SNAPSHOTS/music_candidates`, and the approved ones rotate per style. With no approved track, the export is silent and Jay adds music in Instagram. A better music source is a later project, not a blocker.
 - **Voice:** first person, dry, specific, in on the joke. Jay is the punchline. The people he buys from, works for and sells to are never the target ([running jokes](../config/running_jokes.json)).
 - **Real numbers only:** every price, date and total comes from a record (a purchase note or receipt, a sale record, a verified comp). If the record is missing, the beat is cut. It is never guessed and never left out silently.
 
@@ -82,6 +82,7 @@ A bare cut with no graphics, captions or story **fails**, and is reported as a f
 | TF Intake is the only clip source (#288) | Library is the base, TF Intake is the drop (#289, #296) |
 | 01 Inbox is the only drop (2026-12-13) | TF Intake is the drop |
 | The_Hunt "visual only: no item names, prices or claims" | Names and prices appear when a record backs them (purchase note, receipt, sale). Otherwise they are cut. |
+| Music added only by Jay in Instagram | Jay-approved royalty-free tracks are used. Silent plus Instagram music only when none is approved. |
 | Pipeline templates at 30 fps | 24 fps, the benchmark grid. Templates convert when they fold into the engine. |
 | AI labelling removed from the video workflow (#288) | Restored under the $2/day cap (#296) |
 | Feed posts without approval | Every output goes through the one approval queue |
