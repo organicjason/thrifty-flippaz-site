@@ -163,6 +163,56 @@ class Video(unittest.TestCase):
         self.assertEqual(len(list(self.drive.rglob('*.MOV'))),4)
         self.assertTrue(src.exists())
 
+    def test_phone_original_indexed_in_place(self):
+        # #289: an IMG_ name in TF Intake is labelled and indexed where it is. The vault gets the
+        # index and contact sheet, never a second copy of the video, and the original stays put.
+        src = self.drive/'TF Intake'/'IMG_0001.MOV'
+        src.parent.mkdir()
+        render_video.ff('-f','lavfi','-i','testsrc2=s=180x320:r=30:d=2','-c:v','libx264',str(src))
+        class InPlace(ingest.Drive):
+            def inventory(self):
+                super().inventory()
+                self.in_place = True
+                key = 'TF Intake/IMG_0001.MOV'
+                self.known[key] = json.loads(self.rc('lsjson',self.remote(key),'--stat','--hash-type','md5'))
+                self.phone_queue = {key: self.known[key]}
+        def scan():
+            with tempfile.TemporaryDirectory() as tmp:
+                return ingest.sweep(InPlace(Path(tmp),self.drive),'process',self.ai,time.time()+200)
+        first = scan()
+        self.assertEqual(first.get('indexed'),1,first)
+        self.assertFalse([k for k in first if k.startswith('held')])
+        self.assertTrue(src.exists())
+        self.assertEqual(list(self.drive.rglob('source.MOV')),[])
+        self.assertEqual(len(list((self.drive/ingest.VAULT).rglob('_index.json'))),1)
+        self.assertTrue((self.drive/ingest.WORK/'indexed'/(file_hash(src,'md5')+'.json')).exists())
+        self.assertEqual(scan().get('duplicate_kept'),1)
+        self.assertEqual(self.ai.calls,['classify'])
+
+    def test_first_sweep_screen_is_denied_before_review(self):
+        # Codex on ec3b691: a screen indexed in this sweep must be denied before the review
+        # selectors run, and a screen-named alias restricts its digest.
+        self.scripted_hunt()
+        src = self.drive/'TF Intake'/'ScreenRecording_1.MOV'
+        src.parent.mkdir()
+        render_video.ff('-f','lavfi','-i','testsrc2=s=180x320:r=30:d=2','-c:v','libx264',str(src))
+        class InPlace(ingest.Drive):
+            def inventory(self):
+                super().inventory()
+                self.in_place = True
+                key = 'TF Intake/ScreenRecording_1.MOV'
+                self.known[key] = json.loads(self.rc('lsjson',self.remote(key),'--stat','--hash-type','md5'))
+                self.phone_queue = {key: self.known[key]}
+        with tempfile.TemporaryDirectory() as tmp:
+            d = InPlace(Path(tmp),self.drive)
+            ingest.sweep(d,'process',self.ai,time.time()+200)
+            self.assertEqual(d.denied, {file_hash(src)})
+        from video_timeline import screen_name, camera_name
+        self.assertTrue(screen_name('ScreenRecording_12-14-2026 11-11-34_1.mp4'))
+        self.assertTrue(screen_name('RPReplay_Final1.MP4'))
+        self.assertFalse(camera_name('RPReplay_Final1.MP4'))
+        self.assertFalse(screen_name('IMG_0001.MOV'))
+
     def test_reviewed_archive(self):
         src = self.drive/ingest.ARCHIVES[0]/'clip.MOV'
         src.parent.mkdir()
@@ -976,6 +1026,20 @@ class Chapters(unittest.TestCase):
         d.bind_sources(timeline)
         self.assertEqual(sorted(d.inputs.values()), sorted([h_tf, h_lib]))
         self.assertEqual(d.denied, {h_broll})                      # private decision: denied everywhere
+        # An unclassified camera original (script-only default) is review-only, not denied.
+        h_new = 'e'*64
+        d.entries.append(dict(Path='IMG_0002.MOV', ID='tf5', Hashes=dict(md5='5'*32)))
+        d.phone_ids[h_new], d.phone_files[h_new] = 'tf5', 'tf:IMG_0002.MOV'
+        d.known[ingest.WORK+'/indexed/'+'5'*32+'.json'] = {}
+        decisions['5'*32] = dict(sha256=h_new, md5='5'*32, media=f'{vault}/Unsorted_B_Roll/{h_new}/source.MOV',
+                                 routing=dict(series='Unsorted_B_Roll', private=True), label=dict(subject='unknown'))
+        d.bind_sources(dict(timeline, **{h_new: self.video(1)}))
+        self.assertEqual(d.denied, {h_broll})
+        self.assertNotIn(h_new, d.inputs.values())
+        from video_timeline import camera_name
+        self.assertEqual([camera_name(n) for n in ('IMG_6592.mov', 'TF_20261215054446_31a4278353c1cd0a.mov',
+                          'ScreenRecording_12-14-2026.mp4', 'Studio-df41.mp4', 'copy_55CF.mov', 'IMG_6201.png')],
+                         [True, True, False, False, False, False])
         self.assertEqual(d.known[f'{vault}/The_Hunt/{h_lib}/_index.json'], dict(ID='i2'))
         # #291's renderer resolves each scene to the source this collector bound.
         sources = render_video.scene_sources(d, [dict(sha256=h_tf), dict(sha256=h_lib)])
