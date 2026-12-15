@@ -78,6 +78,16 @@ class JointReview(unittest.TestCase):
         self.assertEqual(review_state(306,pr,votes,'b'*40,'owner')['Owner'],'pending')
         self.assertEqual(review_state(306,pr,votes+[vote('Claude','object')],SHA,'owner')['Claude'],'object')
 
+    def test_single_first_camera_pr(self):
+        from joint_review import review_state
+        pr=dict(head=dict(ref='joint/296-first-classification'),base=dict(ref='production/cloudflare'),
+                body='One initial camera pass only. Maximum $0.24.')
+        votes=[vote('Codex'),dict(user=dict(login='owner'),body='Owner authorization #307 '+SHA+'\nScope: one pass\nRecorded by: Codex')]
+        self.assertEqual(review_state(307,pr,votes,SHA,'owner')['Owner'],'support')
+        self.assertIn('Claude',review_state(308,pr,votes,SHA,'owner'))
+        self.assertEqual(review_state(307,pr,votes,'c'*40,'owner')['Owner'],'pending')
+        self.assertEqual(review_state(307,pr,votes+[vote('Claude','object')],SHA,'owner')['Claude'],'object')
+
     def test_missing_evidence(self):
         msg = vote('Claude')
         msg['body'] = msg['body'].split('\nTest')[0]
