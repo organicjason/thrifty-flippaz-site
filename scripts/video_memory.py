@@ -230,7 +230,7 @@ def record_memory(d, work, reviewed, observations, anchors=None, timeline=None, 
             plans.append(d.read_json(key[len(work)+1:]))
     # Each source stays addressable after a rename. Include the still-photo collection.
     original = {row['ID']:k for k,row in d.known.items() if row.get('ID')}
-    if d.root=='tf:' and not d.business_only:
+    if d.root=='tf:':
         for folder in ('Library/Photos','Library/Screenshots'):
             entries = json.loads(d.rc('lsjson',d.remote(folder),'-R','--files-only','--hash-type','md5'))
             for row in entries:

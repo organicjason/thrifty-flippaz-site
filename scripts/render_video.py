@@ -269,6 +269,12 @@ def audit(file,graph,expected,ai):
 
 
 def deliver(d,graph,ai,key,*,review_sources=None):
+    if hasattr(d,'bind_sources'):
+        hashes = [s['sha256'] for s in graph['scenes']]
+        need(all(h in d.phone_ids for h in hashes),'clip outside TF Intake')
+        graph = dict(graph,source_scope='TF Intake',source_ids=[d.phone_ids[h] for h in hashes])
+        if graph.get('review_only') and all(not v[2]['subject'] for v in graph['capture_order']):
+            graph['series']='Capture_Review'
     ready = '04_READY_TO_POST/'+key+'.mp4'
     review_only = review_sources is not None
     need(review_only == bool(graph.get('review_only')), 'review output scope')

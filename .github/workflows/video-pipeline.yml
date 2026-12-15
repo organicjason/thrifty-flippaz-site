@@ -85,4 +85,4 @@ jobs:
             export VIDEO_DRIVE_JSON
           fi
           unset G_ID G_SECRET G_TOKEN
-          /usr/bin/python3 scripts/video_intake.py ${{ steps.config.outputs.mode }}
+          /usr/bin/python3 scripts/video_source.py ${{ steps.config.outputs.mode }}

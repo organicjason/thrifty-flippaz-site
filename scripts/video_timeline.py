@@ -150,7 +150,8 @@ def refresh(d, work):
     # Only list and download on the phone remote. Writes stay in the original private workspace.
     remote = 'tf,root_folder_id=' + folder + ':'
     options = ('--drive-skip-shortcuts',)
-    entries = json.loads(d.rc('lsjson', remote, '--files-only', '--hash-type', 'md5', *options))
+    entries = d.entries if hasattr(d,'entries') else json.loads(
+        d.rc('lsjson',remote,'--files-only','--hash-type','md5',*options))
     for item in entries:
         need('/' not in item['Path'] and item['Path'] not in ('.', '..'), 'invalid phone path')
     need(len({item['Path'] for item in entries})==len(entries),'ambiguous business intake path')
@@ -194,6 +195,10 @@ def refresh(d, work):
             if re.fullmatch(r'TF_\d{14}_[0-9a-f]{16}\.mov',key,re.I):
                 d.camera_uploads.add(h)
 
+    if hasattr(d,'bind_sources'):
+        d.bind_sources(labels)
+        for h in d.camera_uploads:
+            labels[h]['camera_upload'] = True
     result = dict(version=2, source='TF Intake', timezone=PT.key, gap_seconds=GAP, files=files, **blocks(labels))
     if result != old:
         path = d.temp / name
@@ -208,10 +213,14 @@ def refresh(d, work):
     return labels
 
 
-def review_groups(timeline, indexed, reviewed, phone, known, work, uploads=()):
+def review_groups(timeline, indexed, reviewed, phone, known, work):
     """Bound a private camera review by two compatible, independent subject labels."""
     from video_labels import HUNT_SHOTS
     from compile_scene_graph import BROLL, LIMIT
+    def entry(h,subject):
+        row = timeline[h]
+        evidence = dict(source='TF Intake',subject=subject) if row.get('ids') else subject
+        return (h,row['captured'],evidence)
     # Ignore arrival order and filenames. No interpolation across outings, exports,
     # explicitly restricted clips, sale claims, or separately routed footage.
     for groups in reversed(list(blocks(timeline)['days'].values())):
@@ -220,11 +229,11 @@ def review_groups(timeline, indexed, reviewed, phone, known, work, uploads=()):
             # known private source, export, recording or a previously routed clip.
             videos = [h for h in group['sources'] if timeline[h]['kind']=='video']
             if len(videos)>=2 and all(
-                    h in uploads and h not in reviewed and h not in phone and h not in indexed
+                    timeline[h].get('camera_upload') and h not in reviewed and h not in phone and h not in indexed
                     and timeline[h]['basis']=='com.apple.quicktime.creationdate'
                     and f'{work}/delivered/{h}.json' not in known for h in videos):
                 for start in range(0,len(videos)-1,LIMIT):
-                    yield [(h,timeline[h]['captured'],None) for h in videos[start:start+LIMIT]]
+                    yield [entry(h,None) for h in videos[start:start+LIMIT]]
                 continue
             pending, end = [], 0
             for h in group['sources'] + [None]:
@@ -249,7 +258,7 @@ def review_groups(timeline, indexed, reviewed, phone, known, work, uploads=()):
                         yield pending[:end]
                     pending, end = [], 0
                 if not blocked and (pending or anchor):
-                    pending.append((h, row['captured'], evidence[0]['subject'] if anchor else None))
+                    pending.append(entry(h,evidence[0]['subject'] if anchor else None))
                     if anchor:
                         end = len(pending)
 
