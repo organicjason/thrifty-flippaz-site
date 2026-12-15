@@ -213,6 +213,36 @@ class Video(unittest.TestCase):
         self.assertFalse(camera_name('RPReplay_Final1.MP4'))
         self.assertFalse(screen_name('IMG_0001.MOV'))
 
+    def test_unprocessed_phone_original_is_held_back_from_review(self):
+        # Codex on #297: a queued original that is not indexed in this sweep (settling,
+        # deferred, failed) stays out of both review selectors by digest.
+        self.scripted_hunt()
+        src = self.drive/'TF Intake'/'IMG_0009.MOV'
+        src.parent.mkdir()
+        render_video.ff('-f','lavfi','-i','testsrc2=s=180x320:r=30:d=2','-c:v','libx264',str(src))
+        h = file_hash(src)
+        class InPlace(ingest.Drive):
+            def inventory(self):
+                super().inventory()
+                self.in_place = True
+                key = 'TF Intake/IMG_0009.MOV'
+                self.known[key] = dict(json.loads(self.rc('lsjson',self.remote(key),'--stat','--hash-type','md5')),
+                                       ID='phone-id')
+                self.phone_queue = {key: self.known[key]}
+        def timeline(d, work):
+            d.phone_labels, d.phone_files = {}, {}
+            item = next(iter(d.phone_queue.values()))
+            return {h: dict(kind='video', captured=1.0, basis='com.apple.quicktime.creationdate', ids=[item['ID']])}
+        with tempfile.TemporaryDirectory() as tmp, patch.object(ingest,'refresh',side_effect=timeline):
+            d = InPlace(Path(tmp),self.drive)
+            result = ingest.sweep(d,'process',self.ai,time.time())          # uploaded just now: settling
+            self.assertEqual(result.get('settling'),1,result)
+            self.assertEqual(d.held_back,{h})
+        with tempfile.TemporaryDirectory() as tmp, patch.object(ingest,'refresh',side_effect=timeline):
+            d = InPlace(Path(tmp),self.drive)
+            ingest.sweep(d,'process',self.ai,time.time()+200)
+            self.assertEqual(d.held_back,set())                              # indexed: released
+
     def test_reviewed_archive(self):
         src = self.drive/ingest.ARCHIVES[0]/'clip.MOV'
         src.parent.mkdir()

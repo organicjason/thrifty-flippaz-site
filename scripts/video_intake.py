@@ -520,9 +520,16 @@ def sweep(d, mode, ai, now, budget=None):
             attempt(process)
             beat('ingest')
     # #289: TF Intake originals without an index are labelled and indexed in place.
+    # Until one is indexed (settling, deferred, failed), its digest stays out of both review
+    # selectors for this sweep (Codex on #297). Drive IDs map to digests through the timeline.
+    id_digest = {i: h for h, row in timeline.items() for i in row.get('ids', [])}
+    held_back = d.held_back = set()
     for key in sorted(getattr(d,'phone_queue',{})):
         if not active:
             break
+        h_queued = id_digest.get(d.known[key].get('ID'))
+        if h_queued:
+            held_back.add(h_queued)
         def index_phone():
             item = d.known[key]
             digest = item['Hashes']['md5']
@@ -541,6 +548,8 @@ def sweep(d, mode, ai, now, budget=None):
                 d.denied = set(getattr(d,'denied',())) | {decision['sha256']}
             if outcome=='indexed':
                 d.put_json('indexed/'+digest+'.json',{'sha256':decision['sha256']})
+            if outcome in ('indexed','duplicate_kept'):
+                held_back.discard(h_queued)
             return outcome
         if out_of_time():
             events['deferred: time budget'] += 1
@@ -602,7 +611,8 @@ def sweep(d, mode, ai, now, budget=None):
         fetchable = set(indexed) | set(getattr(d, 'phone_files', {}))
         # Restrictions by digest across all aliases: explicit private decisions (including ones
         # made earlier in this sweep) and any TF Intake alias named as a screen recording.
-        denied = frozenset(getattr(d, 'denied', ())) | frozenset(getattr(d, 'screen_digests', ()))
+        denied = (frozenset(getattr(d, 'denied', ())) | frozenset(getattr(d, 'screen_digests', ()))
+                  | frozenset(held_back))
         own = list(review_batches(timeline, hints, indexed, ai.labels, d.phone_labels, d.known, WORK,
                                   fetchable, REVIEW_LIMIT, denied))
         skip = denied | frozenset(h for batch in own for h, _, _ in batch)
