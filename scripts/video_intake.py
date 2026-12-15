@@ -529,6 +529,7 @@ def groups(rows, activity=None):
 
 def review_cut(d, ai, batch, indexed, checkpoint):
     """A silent review inside the vault. Never issues a delivered or publishable receipt."""
+    need(not getattr(ai,'story_mode',False),'legacy preview disabled in production')
     route = BIBLE['series']['The_Hunt']
     name = select_profile(route)
     style = profile_for(name)
@@ -834,7 +835,7 @@ def sweep(d, mode, ai, now, budget=None):
             return dict(events)
         attempt(collect)
     beat('collected')
-    if scripted and timeline and not any(k.startswith('held:') for k in events):
+    if scripted and timeline and not getattr(ai,'story_mode',False) and not any(k.startswith('held:') for k in events):
         from video_timeline import review_groups, preceding_context
         from video_chapters import review_batches
         from compile_scene_graph import LIMIT as REVIEW_LIMIT
@@ -849,8 +850,6 @@ def sweep(d, mode, ai, now, budget=None):
         reviews = list(review_groups(
             timeline, indexed, ai.labels, d.phone_labels, d.known, WORK, skip))
         for batch in own + reviews:
-            if getattr(ai,'story_mode',False) and any(h in getattr(d,'unclassified',{}) for h,_,_ in batch):
-                continue  # a relabel never regenerates a bare camera preview
             if out_of_time():
                 events['deferred: time budget'] += 1
                 return dict(events)
