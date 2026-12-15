@@ -1,17 +1,11 @@
-// Thrifty Flippaz Instagram + Facebook Page poster, on Cloudflare's timer (free, doesn't skip).
-// Same rules as scripts/ig_publish.py, which stands down once this is live:
-//   - posts 7 AM–11 PM Pacific, one post at a time, random minute. Pace (Jay, 2026-12-03: "between
-//     one and two" an hour) alternates in 12-hour blocks: "B" 30–45 min apart, "A" 40–60 min apart. 7 AM–7 PM and 7 PM–7 AM
-//     swap pace every day, so every hour gets both paces and the stats can compare them.
-//   - carousel from the item's eBay photos (feed "images"), else the site photo
-//   - Instagram post + Story, Facebook Page post (all photos) + Story, Page location tag
-//   - records hour/day/type/price/tags per post for the what-hits stats
-// State lives in KV (binding STATE): "posted" (same shape as data/ig/posted.json), "meta".
-// Secrets: IG_TOKEN (Meta token, set by the deploy job from GitHub's METATOKEN2). Never logged.
-// Read-only endpoint: /posted.json (used by the nightly stats job and the GitHub publisher).
-// Also answers questions in comments on our own posts (replies(), below); status under meta.replies in /status.
+import {review} from "./review.js";
+import {dispatch} from "./delivery.js";
+export {DayBook} from "./day.js";
+export {sha,guardFor,postInstagram,postFacebook,stories,call};
 
-const FB = "https://graph.facebook.com/v21.0";
+// Single Cloudflare publisher. DayBook serializes owner-approved deliveries.
+// A private draft or an old unscheduled receipt alone grants no permission.
+const FB = "https://graph.facebook.com/v24.0";
 const UA = { "User-Agent": "Mozilla/5.0 (compatible; tf-ig-poster/1.0; +https://www.thriftyflippaz.com)" };
 const START_HOUR = 7, END_HOUR = 23;          // Pacific
 const PACES = { A: [55, 75], B: [45, 60] };   // minutes between posts: ~1 an hour while restarting after the Dec 3 limit (Jay asked 1–2/h)
@@ -85,8 +79,8 @@ function receiptFor(rows, q, channel, slot) {
   const age = Date.now() - Date.parse(r.approved_on+"T00:00:00Z");
   if (age >= 0 && age < 7*86400000) return r;
 }
-async function guardFor(env,q,channel,slot) {
-  const receipt = receiptFor(await approvedQueue(env),q,channel,slot);
+async function guardFor(env,q,channel,slot,read=approvedQueue) {
+  const receipt = receiptFor(await read(env),q,channel,slot);
   if (!receipt) return null;
   const urls = slot === "story" ? [q.story_url || q.image_url] :
     q.images?.length > 1 ? q.images.slice(0,MAX_PHOTOS) : [q.image_url];
@@ -98,7 +92,7 @@ async function guardFor(env,q,channel,slot) {
   const bytesMatch = async () => {
     for (const [i,url] of urls.entries()) {
       if (receipt.media[i].id !== url || !url.startsWith("https://")) return false;
-      const photo = await fetch(url,{cache:"no-store",redirect:"error"});
+      const photo = await fetch(url,{cache:"no-store",redirect:"manual"});
       if (!photo.ok || !photo.headers.get("Content-Type")?.startsWith("image/") ||
           await sha(await photo.arrayBuffer()) !== receipt.media[i].sha256) return false;
     }
@@ -110,7 +104,7 @@ async function guardFor(env,q,channel,slot) {
   return async (final = false) => {
     if (final && !await bytesMatch()) throw Error("media changed");
     const sold = q.kind === "sold_card";
-    const [rows,ids,item] = await Promise.all([approvedQueue(env),
+    const [rows,ids,item] = await Promise.all([read(env),
       fresh(env.SITE + (sold ? "/feeds/sold.json" : "/feeds/ig-ids.json")),
       fresh(sold ? MEDIA + "/manifest.json" : env.SITE + "/feeds/ig/" + encodeURIComponent(q.id) + ".json")]);
     const latest = receiptFor(rows,q,channel,slot);
@@ -165,7 +159,7 @@ async function postInstagram(q, igId, tok, locId, log, check) {
   return [mid, link];
 }
 
-// Automatic video posting remains off. No photo fallback for a failed carousel.
+// Video transfers use the same approval book. Never substitute a photo on failure.
 async function stories(q, igId, tok, log, check) {
   if (!check) return null;
   await check();
@@ -482,12 +476,17 @@ export default {
   async scheduled(event, env, ctx) {
     // PAUSED = true stops every post (feed posts and Stories).
     if (PAUSED) { console.log("paused"); return; }
-    const rl = await replies(env).catch((e) => [`replies error: ${String(e).slice(0, 200)}`]);
-    const log = await run(env);
+    const log = await dispatch(env,{call,guardFor,stories,postFacebook,postInstagram});
+    const rl = await replies(env).catch(() => ["Replies unavailable"]);
     console.log([...rl, ...log].join(" | "));
   },
   async fetch(req, env) {
     const url = new URL(req.url);
+    if(url.pathname==="/day" || url.pathname.startsWith("/day/")){
+      try {return await review(req,env);}
+      catch {return Response.json({error:"Cannot complete this request. Refresh to check the current schedule."},
+        {status:409,headers:{"Cache-Control":"private,no-store"}});}
+    }
     // Only the owner-private dashboard holds the read capability. Store its SHA-256 verifier here.
     if (url.pathname === "/api/ops-live") {
       const headers = {"Cache-Control":"private, no-store", "X-Robots-Tag":"noindex"};
@@ -511,7 +510,7 @@ export default {
       const manifest = await call(`${MEDIA}/manifest.json`);
       const meta = JSON.parse((await env.STATE.get("meta")) || "{}");
       return Response.json({ queue: Array.isArray(ids) ? ids.length : ids, next: qid, photos: (q.images || []).length,
-        reel_ready: !!(manifest.reels && manifest.reels[qid]), auto_video: false, feed_receipt: !!receiptFor(await approvedQueue(env),q,"instagram","feed"),
+        reel_ready: !!(manifest.reels && manifest.reels[qid]), auto_video: "approved slots only", feed_receipt: !!receiptFor(await approvedQueue(env),q,"instagram","feed"),
         pace_now: pace(Math.floor(Date.now() / 1000)), meta });
     }
     if (url.pathname === "/status") {

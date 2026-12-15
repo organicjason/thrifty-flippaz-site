@@ -6,6 +6,8 @@ Last updated: **December 15, 2026** (nightly run; situation unchanged since Jay'
 
 ## Joint decisions
 
+- 2026-12-15 · [Daily publishing](PUBLISHING.md) on joint/296-publisher. Jay requested one action to schedule the reviewed day, including Reels and Stories. Existing poster only. A local batch and cancellation passed with real feed data. Verify owner pairing, private Studio cache and live destination receipts before calling delivery complete. [#296](https://github.com/organicjason/thrifty-flippaz-site/issues/296).
+
 - 2026-12-15 · **[The Thrifty Flippaz Way](THRIFTY_FLIPPAZ_WAY.md) is the one standard for everything we create.** Patina and Major Score are the bar. Done means the result is verified against it. OpenAI is capped at $2/day for labelling and Studio. Everything folds into one engine ([#296](https://github.com/organicjason/thrifty-flippaz-site/issues/296)).
 - 2026-12-15 · **One media home (Jay 2026-12-15: "I have 100's of videos on my thrifty flipped library so let's use that as the base").** The Thrifty Flippaz library (the shared folder's vault, `Library/` and the two Nov 29 archives) is the base that edits draw from. **TF Intake** stays the phone drop that feeds the library: new clips, photos and chapter notes land there and are indexed into the library, never moved or deleted. #292, #297 and #299 joined indexed library clips and in-place uploads. #301 adds versioned labels under the $2 cap, verified owner intervals and private Studio B Hunt drafts. Verify production evidence on #296. Earlier raw reviews failed the finished-video bar.
 
