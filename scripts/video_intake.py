@@ -442,6 +442,20 @@ def sweep(d, mode, ai, now, budget=None):
         if mode == 'timeline':
             need(timeline, 'missing intake timeline')
             return dict(timeline=len(timeline))
+    hints = {}
+    if scripted and active and timeline and hasattr(d, 'chapter_notes'):
+        # #289: Jay's one-tap chapter notes are private hints, recomputed every run.
+        from video_chapters import assign, counts
+        def chapters():
+            nonlocal hints
+            hints = assign(timeline, d.chapter_notes(), now)
+            if hints:
+                key = 'chapters/'+fingerprint(hints)+'.json'
+                if WORK+'/'+key not in d.known:
+                    d.put_json(key, hints)
+            print('[intake] chapters', json.dumps(counts(hints)), file=sys.stderr, flush=True)
+            return 'chapters'
+        attempt(chapters)
     if active and scripted:
         ai.labels = reviewed_labels(d, WORK)
         if not out_of_time():
@@ -546,7 +560,13 @@ def sweep(d, mode, ai, now, budget=None):
     beat('collected')
     if scripted and timeline and not any(k.startswith('held:') for k in events):
         from video_timeline import review_groups, preceding_context
-        for batch in review_groups(timeline, indexed, ai.labels, d.phone_labels, d.known, WORK):
+        from video_chapters import review_batches
+        from compile_scene_graph import LIMIT as REVIEW_LIMIT
+        fetchable = set(indexed) | set(getattr(d, 'phone_files', {}))
+        own = list(review_batches(timeline, hints, indexed, ai.labels, d.phone_labels, d.known, WORK,
+                                  fetchable, REVIEW_LIMIT))
+        skip = frozenset(h for batch in own for h, _, _ in batch)
+        for batch in own + list(review_groups(timeline, indexed, ai.labels, d.phone_labels, d.known, WORK, skip)):
             if out_of_time():
                 events['deferred: time budget'] += 1
                 return dict(events)

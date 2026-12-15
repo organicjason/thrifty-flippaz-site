@@ -1,4 +1,9 @@
-"""One approved clip folder for the production phone editor and Studio."""
+"""TF Intake is the phone drop; the Thrifty Flippaz library is the base (Jay 2026-12-15, #289).
+
+New clips arrive in the one approved TF Intake folder. Indexed originals already in the
+library vault (02_INDEXED_VAULT/<series>/<sha256>/source.MOV) are eligible too. Editing
+copies, exports, previews and anything outside these two places stay out.
+"""
 import hashlib
 
 # Bind the private configuration to the single approved read-only source.
@@ -41,22 +46,45 @@ def business_drive():
                     digest = key.split('/')[-1]
                     if WORK+'/indexed/'+digest not in self.known:
                         del self.known[key]
+            # The library base: indexed originals only, one per SHA-256 folder.
+            self.library = {}
+            for item in json.loads(self.rc('lsjson',self.remote(VAULT),'-R','--files-only','--hash-type','md5',
+                                           '--drive-skip-shortcuts')):
+                key = VAULT+'/'+item['Path']
+                if re.fullmatch(VAULT+r'/[A-Za-z_]+/[a-f0-9]{64}/(source\.MOV|_index\.json|_contact_sheet\.jpg)',key):
+                    self.library[key] = item
             config = self.read_json('capture-source.json')
             need(config,'missing TF Intake configuration')
             self.source = intake_remote(config)
             self.entries = json.loads(self.rc('lsjson',self.source,'--files-only',
                                               '--hash-type','md5','--drive-skip-shortcuts'))
 
+        def library_entries(self):
+            # Timeline scan input for library originals, named by their vault path.
+            return [dict(item,Path=key,library=True) for key,item in sorted(self.library.items())
+                    if key.endswith('/source.MOV')]
+
+        def chapter_notes(self):
+            from video_chapters import read_notes
+            return read_notes(self.entries, lambda name: self.rc('cat',self.source+name,'--drive-skip-shortcuts'))
+
         def bind_sources(self, timeline):
-            # Preserve matching edit decisions without admitting vault footage.
-            # A decision only applies when its original is present in TF Intake.
+            # Preserve matching edit decisions. A decision applies only when its original is
+            # present in TF Intake or in the library vault folder named by its SHA-256.
             self.inputs = {}
             items = {r['ID']:r for r in self.entries if r.get('ID')}
+            vault = {k.split('/')[-2]:k for k in self.library if k.endswith('/source.MOV')}
             eligible = {h for h,r in timeline.items() if r['kind']=='video' and
                         r['basis']=='com.apple.quicktime.creationdate' and
                         not self.phone_labels.get(h,{}).get('private')}
+            library = 0
             for h in sorted(eligible):
-                meta = items[self.phone_ids[h]]
+                if h in self.phone_ids:
+                    meta = items[self.phone_ids[h]]
+                elif h in vault:
+                    meta = self.library[vault[h]]
+                else:
+                    continue
                 md5 = meta['Hashes']['md5']
                 if WORK+'/indexed/'+md5+'.json' not in self.known:
                     continue
@@ -68,20 +96,24 @@ def business_drive():
                     continue
                 folder = VAULT+'/'+series+'/'+h+'/'
                 need(decision['media']==folder+'source.MOV','unexpected decision path')
+                if h not in self.phone_ids:
+                    need(vault[h]==decision['media'],'library path mismatch')
+                    library += 1
                 self.inputs[decision['media']] = h
                 self.known[decision['media']] = meta
                 for suffix in ('_index.json','_contact_sheet.jpg'):
-                    self.known[folder+suffix] = self.stat(folder+suffix)
-            print('[intake] TF Intake only:',sum(r['kind']=='video' for r in timeline.values()),
-                  'unique videos',flush=True)
+                    self.known[folder+suffix] = self.library.get(folder+suffix) or self.stat(folder+suffix)
+            print('[intake] TF Intake + library:',sum(r['kind']=='video' for r in timeline.values()),
+                  'unique videos,',len(self.inputs),'eligible,',library,'from the library only',flush=True)
 
         def fetch(self,key,dest):
             if key.lower().endswith(('.mov','.mp4','.m4v')):
-                need(key in self.inputs,'clip outside TF Intake')
+                need(key in self.inputs,'clip outside TF Intake and the library')
                 h = self.inputs[key]
                 if not dest.exists():
-                    self.rc('copyto',self.phone_files[h],str(dest),'--drive-skip-shortcuts')
-                need(file_hash(dest)==h,'TF Intake source changed')
+                    # Prefer the TF Intake original; a library-only clip reads its vault original.
+                    self.rc('copyto',self.phone_files.get(h) or self.remote(key),str(dest),'--drive-skip-shortcuts')
+                need(file_hash(dest)==h,'source changed')
                 return dest
             return super().fetch(key,dest)
 

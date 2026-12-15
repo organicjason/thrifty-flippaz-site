@@ -844,6 +844,128 @@ class Video(unittest.TestCase):
             self.assertTrue(any(t['steer'] for t in run()[key]))
             self.assertEqual(scan.call_count,2)
 
+class Chapters(unittest.TestCase):
+    """#289: one-tap chapter notes are private hints; the library vault joins the source pool."""
+
+    def stamp(self, text):
+        from video_timeline import PT
+        from datetime import datetime
+        return datetime.strptime(text,'%Y%m%d%H%M%S').replace(tzinfo=PT).timestamp()
+
+    def notes(self, *rows):
+        import video_chapters as vc
+        bodies = {name: body.encode() for name, body in rows}
+        entries = [dict(Path=name, Size=len(body) or 0, ID='id-'+name) for name, body in bodies.items()]
+        entries.append(dict(Path='IMG_0001.MOV', Size=10, ID='clip'))       # not a note
+        entries.append(dict(Path='20261215_090000_HUNT.txt', Size=0, ID='e'))  # empty: ignored
+        return vc.read_notes(entries, lambda name: bodies[name])
+
+    def video(self, t):
+        return dict(kind='video', captured=t, basis='com.apple.quicktime.creationdate', ids=['x'])
+
+    def test_name_sets_time_and_words_stay_private(self):
+        import video_chapters as vc
+        notes = self.notes(('20261215_141502_HUNT.txt', 'HUNT | Goodwill on Main, forty bucks $40'))
+        self.assertEqual(len(notes), 1)
+        self.assertEqual(notes[0]['t'], self.stamp('20261215141502'))
+        self.assertEqual(notes[0]['words'], ['goodwill', 'main'])
+        self.assertIsNone(vc.note_time('20261315_141502_HUNT.txt'))   # bad month
+        self.assertIsNone(vc.note_time('20261215_141502_PARTY.txt'))  # unknown type
+        hints = {'a': dict(chapter='HUNT', since=1, item_words=['secret'])}
+        self.assertEqual(vc.counts(hints), {'HUNT': 1})
+
+    def test_chapters_items_settle_and_done(self):
+        import video_chapters as vc
+        t0 = self.stamp('20261215100000')
+        notes = self.notes(('20261215_100000_HUNT.txt', 'HUNT | Goodwill'),
+                           ('20261215_110000_DONE.txt', 'DONE'),
+                           ('20261215_120000_MORNING.txt', 'MORNING'))
+        timeline = {'before': self.video(t0-60), 'a': self.video(t0+10), 'b': self.video(t0+100),
+                    'c': self.video(t0+100+241), 'off': self.video(t0+3700),
+                    'm1': self.video(t0+7210), 'm2': self.video(t0+7220), 'late': self.video(t0+8000)}
+        hints = vc.assign(timeline, notes, now=t0+8000+600)   # 'late' is inside the settle window
+        self.assertNotIn('before', hints)
+        self.assertNotIn('off', hints)                          # after DONE
+        self.assertNotIn('late', hints)
+        self.assertEqual([hints[h]['item'] for h in 'abc'], [1, 1, 2])   # > 240 s splits the item
+        self.assertEqual(hints['a']['suggest'], 'The_Hunt')
+        self.assertEqual(hints['m1']['chapter'], 'MORNING')
+        self.assertNotIn('suggest', hints['m1'])
+        self.assertIn('late', vc.assign(timeline, notes, now=t0+8000+vc.SETTLE))
+        six = vc.assign({'z': self.video(t0+6*3600+5)},
+                        self.notes(('20261215_100000_STORAGE.txt', 'STORAGE')), now=t0+10*3600)
+        self.assertEqual(six, {})                               # chapters end after six hours
+
+    def test_follow_up_links_exact_words_and_marks_overlap_as_lead(self):
+        import video_chapters as vc
+        t0 = self.stamp('20261210100000')
+        notes = self.notes(('20261210_100000_HUNT.txt', 'HUNT | brass lamp'),
+                           ('20261212_090000_PREP.txt', 'PREP | cleaning the brass lamp'),
+                           ('20261213_090000_LISTING.txt', 'LISTING | brass tray'),
+                           ('20261230_090000_SOLD.txt', 'SOLD | brass lamp'))
+        timeline = {'p': self.video(self.stamp('20261212090500')),
+                    'l': self.video(self.stamp('20261213090500')),
+                    's': self.video(self.stamp('20261230090500'))}
+        hints = vc.assign(timeline, notes, now=self.stamp('20261231000000'))
+        self.assertEqual(hints['p']['hunt'], t0)
+        self.assertEqual(hints['l']['lead'], t0)
+        self.assertNotIn('hunt', hints['l'])
+        self.assertNotIn('hunt', hints['s'])                    # older than 14 days
+        self.assertNotIn('lead', hints['s'])
+
+    def test_unknown_clips_in_one_chapter_get_their_own_review(self):
+        import video_chapters as vc
+        t0 = self.stamp('20261215080000')
+        timeline = {h: self.video(t0+i*30) for i, h in enumerate(['u1', 'u2', 'known', 'private', 'done', 'u3'])}
+        hints = {h: dict(chapter='HUSTLE', since=t0) for h in timeline}
+        indexed = {'known': dict(label=dict(subject='rack'))}
+        batches = list(vc.review_batches(timeline, hints, indexed, {}, {'private': dict(private=True)},
+                                         {'w/delivered/done.json': {}}, 'w', set(timeline), 5))
+        self.assertEqual([[h for h, _, _ in b] for b in batches], [['u1', 'u2', 'u3']])
+        self.assertEqual(batches[0][0][2], dict(source='chapter', subject=None, chapter='HUSTLE'))
+        lone = {'u1': hints['u1']}
+        self.assertEqual(list(vc.review_batches(timeline, lone, {}, {}, {}, {}, 'w', set(timeline), 5)), [])
+
+    def test_library_original_joins_the_pool_and_reads_from_the_vault(self):
+        import video_source
+        IntakeDrive = video_source.business_drive()
+        d = IntakeDrive.__new__(IntakeDrive)
+        import hashlib
+        h_tf, h_lib, h_broll = 'a'*64, hashlib.sha256(b'x').hexdigest(), 'c'*64
+        vault = ingest.VAULT
+        d.entries = [dict(Path='TF_1.mov', ID='tf1', Hashes=dict(md5='1'*32))]
+        d.phone_ids, d.phone_files, d.phone_labels = {h_tf: 'tf1'}, {h_tf: 'tf:TF_1.mov'}, {}
+        d.library = {f'{vault}/The_Hunt/{h_lib}/source.MOV': dict(ID='v2', Hashes=dict(md5='2'*32)),
+                     f'{vault}/The_Hunt/{h_lib}/_index.json': dict(ID='i2'),
+                     f'{vault}/The_Hunt/{h_lib}/_contact_sheet.jpg': dict(ID='s2'),
+                     f'{vault}/Unsorted_B_Roll/{h_broll}/source.MOV': dict(ID='v3', Hashes=dict(md5='3'*32))}
+        d.known = {ingest.WORK+'/indexed/'+m*32+'.json': {} for m in '123'}
+        decisions = {'1'*32: dict(sha256=h_tf, md5='1'*32, media=f'{vault}/The_Hunt/{h_tf}/source.MOV',
+                                  routing=dict(series='The_Hunt', private=False)),
+                     '2'*32: dict(sha256=h_lib, md5='2'*32, media=f'{vault}/The_Hunt/{h_lib}/source.MOV',
+                                  routing=dict(series='The_Hunt', private=False)),
+                     '3'*32: dict(sha256=h_broll, md5='3'*32, media=f'{vault}/Unsorted_B_Roll/{h_broll}/source.MOV',
+                                  routing=dict(series='Unsorted_B_Roll', private=True))}
+        d.read_json = lambda key: decisions.get(key.split('/')[-1][:-5])
+        d.stat = lambda key: dict(ID='stat')
+        timeline = {h: self.video(1) for h in (h_tf, h_lib, h_broll)}
+        timeline['d'*64] = self.video(1)                           # in neither place: ignored
+        d.bind_sources(timeline)
+        self.assertEqual(sorted(d.inputs.values()), sorted([h_tf, h_lib]))
+        self.assertEqual(d.known[f'{vault}/The_Hunt/{h_lib}/_index.json'], dict(ID='i2'))
+        self.assertEqual([e['Path'] for e in d.library_entries()],
+                         sorted(k for k in d.library if k.endswith('source.MOV')))
+        copies = []
+        def rc(*args):
+            copies.append(args[1])
+            Path(args[2]).write_bytes(b'x')
+        d.rc, d.root = rc, 'tf:'
+        with tempfile.TemporaryDirectory() as tmp:
+            d.fetch(f'{vault}/The_Hunt/{h_lib}/source.MOV', Path(tmp)/'x.MOV')
+        self.assertEqual(copies, [f'tf:{vault}/The_Hunt/{h_lib}/source.MOV'])   # library-only: vault original
+        with self.assertRaises(Hold):
+            d.fetch(f'{vault}/Unsorted_B_Roll/{h_broll}/source.MOV', Path('/nonexistent'))
+
 
 if __name__=='__main__':
     unittest.main(verbosity=2)
