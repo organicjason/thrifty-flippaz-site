@@ -151,7 +151,15 @@ def compile_story(indexes,sheets):
     need(len({x['label'].get('session') for x in indexes})==1,'mixed outings')
     need(len({x['sha256'] for x in indexes})==len(indexes),'duplicate story input')
     partition=blocks({x['sha256']:x for x in indexes})
-    need(sum(map(len,partition['days'].values()))==1 and not partition['undated'],'mixed outings')
+    need(len(partition['days'])==1 and not partition['undated'],'mixed outings')
+    window=indexes[0].get('day_window')
+    if window:
+        need(window[0] in partition['days'] and all(x.get('day_window')==window and
+             x.get('day_basis') in {'event','chapter','owner','note','match','activity'} for x in indexes),
+             'mixed day windows')
+    else:
+        need(all(not x.get('day_window') for x in indexes) and
+             sum(map(len,partition['days'].values()))==1,'mixed outings')
     morning=all(x['routing']['series']=='Morning_Grind' for x in indexes)
     if morning:
         need(all(x['label'].get('editorial_purpose')=='morning_open' for x in indexes),
@@ -213,6 +221,7 @@ def compile_story(indexes,sheets):
             spans.append(dict(sha256=x['sha256'],media_file=x['media'],source_frame=start,
                               frames=units*GRID,evidence=c['w']['use'],subject=x['label']['subject'],
                               object=detail(x['label']),capture_time=x['captured'],
+                              confirmed_walk=x.get('day_basis')=='note' and morning,
                               window=[c['w']['start'],c['w']['end']]))
             start+=units*GRID
             remaining-=units
@@ -223,7 +232,7 @@ def compile_story(indexes,sheets):
         span['scene_number']=i+1
         span['card']={k:v for k,v in shot.items() if k not in ('src','source_use','at','dur')}
     return dict(series='Morning_Grind' if morning else 'The_Hunt',version=2,story=True,
-                review_only=True,style_profile='Story_Cut',studio_plan=plan,
+                review_only=True,style_profile='Story_Cut',studio_plan=plan,day_window=list(window) if window else None,
                 motion=plan['motion'],fps=FPS,grid=GRID,scenes=spans,total_duration_sec=15,
                 audio_track=dict(music_bed='none',voice_clips=[]),qa_verification={})
 
@@ -298,6 +307,7 @@ def render_story(d,graph,key):
     context={s['sha256']:d.find_context[s['sha256']] for s in scenes
              if s['sha256'] in getattr(d,'find_context',{})}
     d.put_json('review/'+key+'.json',dict(graph=graph,sha256=file_hash(output),find_context=context,
+        day_memory=getattr(d,'memory_key',None),
         md5=file_hash(output,'md5'),preview_sha256=file_hash(preview),
         run_id=os.getenv('GITHUB_RUN_ID'),qa=dict(frames=frames,technical_checks=True,editorial_approval=None)))
     d.put(ready,output)

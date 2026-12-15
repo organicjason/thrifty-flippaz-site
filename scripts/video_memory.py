@@ -13,7 +13,7 @@ import numpy as np
 from PIL import Image, ImageOps
 
 from video_api import ROOT, file_hash, fingerprint, need
-from video_labels import crop_ok
+from video_labels import HUNT_SHOTS, crop_ok
 from video_timeline import STILLS, blocks, memberships, still_time
 
 PT = ZoneInfo('America/Los_Angeles')
@@ -278,20 +278,19 @@ def find_context(labels,timeline,screen_hashes,excluded,events,geometry,links):
             return 'conflicting evidence'
         return 'confirmed bought' if 'bought' in confirmations[unit] else 'confirmed pass'
     for day,groups in blocks(labels)['days'].items():
-        for group in groups:
-            sources=[h for h in group['sources'] if h not in excluded and
-                     timeline.get(h,{}).get('basis')!='export']
-            for i,h in enumerate(sources):
-                stamp=labels[h]['captured']
-                neighbors=[]
-                for k in sources[max(0,i-4):i+5]:
-                    if k==h:
-                        continue
-                    delta=labels[k]['captured']-stamp
-                    neighbors.append(dict(source=k,kind=kind(k),offset_seconds=delta,
-                                          place=place(h,k),scope='context_only'))
-                result[h]=dict(kind=kind(h),day=day,neighbors=neighbors,related=[],
-                               acquisition=status(h),scope='context_only')
+        sources=[h for group in groups for h in group['sources'] if h not in excluded and
+                 timeline.get(h,{}).get('basis')!='export']
+        for i,h in enumerate(sources):
+            stamp=labels[h]['captured']
+            neighbors=[]
+            for k in sources[max(0,i-4):i+5]:
+                if k==h:
+                    continue
+                delta=labels[k]['captured']-stamp
+                neighbors.append(dict(source=k,kind=kind(k),offset_seconds=delta,
+                                      place=place(h,k),scope='context_only'))
+            result[h]=dict(kind=kind(h),day=day,neighbors=neighbors,related=[],
+                           acquisition=status(h),scope='context_only')
     def connect(a,b,method):
         if a not in result or b not in result or a==b:
             return
@@ -307,7 +306,7 @@ def find_context(labels,timeline,screen_hashes,excluded,events,geometry,links):
         # a location change, a search or matching store fixtures cannot establish a purchase.
         find=labels[a].get('setting')=='in_store' or labels[a].get('editorial_purpose')=='hunt_broll'
         outside=labels[b].get('setting') in ('car','outside_store')
-        if (0<dt<=6*3600 and find and outside and kind(b)=='photo' and kind(a) in ('video','photo')
+        if (dt>0 and result[a]['day']==result[b]['day'] and find and outside and kind(b)=='photo' and kind(a) in ('video','photo')
                 and not labels[a].get('private',True) and not labels[b].get('private',True)
                 and status(a)==status(b)=='unconfirmed'
                 and (method=='same item' or
@@ -328,6 +327,266 @@ def find_context(labels,timeline,screen_hashes,excluded,events,geometry,links):
         for k in sorted({r['reference'] for r in rows if r.get('stable')}):
             connect(h,k,'frame match')
     return result
+
+
+def day_windows(labels, timeline, context, events, phone, intents, hints, candidates, corrections):
+    """One capture clock per Pacific day. Keep chronology separate from permission to cut."""
+    by_id={i:h for h,r in labels.items() for i in r.get('ids',[]) if i}
+    subjects={'coffee':'Morning Grind','rack':'Hunt','entry':'Hunt','fresh_rack':'Hunt',
+              'storefront':'Hunt','inspection':'Inspection','approach':'Hunt','haul':'Haul',
+              'storage':'Storage','road':'Travel','listing':'Listing','packing':'Packing',
+              'handoff':'Handoff','object':'Item photo','tag':'Tag detail','work':'Work'}
+    uses={'account_check':'Platform check','buyer_message':'Buyer messages','research':'Research',
+          'automation':'Technical','processing':'Processing','fulfillment':'Fulfillment',
+          'morning':'Morning Grind','browsing':'Hunt','listing':'Listing','hustle':'Work'}
+    days=defaultdict(list)
+    evidence=defaultdict(list)
+    for event in sorted(events,key=lambda e:e['id']):
+        for ref in event.get('media',[]):
+            h=by_id.get(ref.get('id'))
+            if h and ref.get('sha256',h)==h:
+                evidence[h].append(event['id'])
+    # An owner correction uses the hash of the last row in the version the owner saw.
+    # Late arrivals cannot move the boundary by shifting row numbers.
+    stops=set()
+    excluded=set()
+    joins={}
+    assignments={}
+    for patch in corrections:
+        for h in patch.get('stop_after',[]):
+            need(h in labels,'unknown corrected boundary')
+            stops.add(h)
+        for h in patch.get('exclude',[]):
+            need(h in labels,'unknown correction')
+            excluded.add(h)
+        for h,activity in patch.get('activity',{}).items():
+            need(h in labels and isinstance(activity,str) and activity.isprintable()
+                 and 0<len(activity)<=48,'invalid activity correction')
+            assignments[h]=activity
+        for h,key in patch.get('group',{}).items():
+            need(h in labels and isinstance(key,str) and re.fullmatch('[a-z0-9_-]{1,48}',key),
+                 'invalid group correction')
+            joins[h]=key
+    for h,r in labels.items():
+        stamp=r.get('captured')
+        if not isinstance(stamp,(int,float)) or not math.isfinite(stamp) or stamp<=0:
+            continue
+        dt=datetime.fromtimestamp(stamp,PT)
+        day=dt.date().isoformat()
+        raw=timeline.get(h,{})
+        info=context.get(h,{})
+        hint=phone.get(h,{})
+        category=uses.get(r.get('use')) or subjects.get(r.get('subject'))
+        if not category and not hint.get('issue'):
+            category=uses.get(hint.get('use')) or subjects.get(hint.get('subject'))
+        purpose=intents.get(h)
+        kind=info.get('kind',r.get('kind','unknown'))
+        if purpose=='morning_open':
+            category='Morning Grind'
+        if purpose=='hunt_broll':
+            category='Store B-roll'
+        chapter=hints.get(h,{}).get('chapter')
+        category=assignments.get(h) or category or (chapter.title() if chapter else None)
+        skip=purpose=='exclude_test' or h in excluded or raw.get('basis')=='export'
+        if skip:
+            category='Test footage' if purpose=='exclude_test' else 'Excluded'
+        eligible=(not skip and h in candidates and h in timeline and not r.get('private',True) and kind=='video'
+                  and not hint.get('private') and not hint.get('issue') and h in context)
+        days[day].append(dict(source=h,captured=stamp,time=dt.strftime('%H:%M:%S'),kind=kind,
+                activity=category or 'Unclassified',events=sorted(set(evidence[h])),
+                location=bool(raw.get('cells')),status='excluded' if skip else
+                'candidate' if eligible else 'context',acquisition=info.get('acquisition','unconfirmed')))
+    out={}
+    for day,rows in sorted(days.items()):
+        rows.sort(key=lambda r:(r['captured'],r['source']))
+        segments=defaultdict(list)
+        part=0
+        prev=None
+        last_location=None
+        for n,r in enumerate(rows,1):
+            h=r['source']
+            r['number']=n
+            if prev in stops:
+                part+=1
+                last_location=None
+            r['part']=part
+            a=timeline.get(last_location,{}).get('cells',[])
+            b=timeline.get(h,{}).get('cells',[])
+            r['place_change']=('unknown' if not a or not b else
+                               'nearby' if set(a).intersection(b) else 'different area')
+            if r['status']!='excluded':
+                if b:
+                    last_location=h
+                segments[part].append(r)
+            prev=h
+        windows=[]
+        for part,seq in segments.items():
+            # A named event can cross hour gaps. An unrelated technical session or explicit
+            # end note prevents a later isolated screen from extending the main story.
+            seeds=defaultdict(list)
+            phases={}
+            phase=0
+            walk=None
+            hunt=None
+            for i,r in enumerate(seq):
+                h=r['source']
+                if r['activity']=='Technical' and (not i or seq[i-1]['activity']!='Technical'):
+                    phase+=1
+                phases[h]=phase
+                # Derive unmarked sequences only from compatible visible actions.
+                # A screenshot or still can sit between actions without supplying pixels.
+                label=labels[h]
+                subject=label.get('subject')
+                explicit=h in joins or r['events'] or hints.get(h,{}).get('since') or intents.get(h)
+                if explicit or r['activity'] in ('Technical','Work','Storage','Processing','Fulfillment'):
+                    walk=hunt=None
+                elif r['status']=='candidate':
+                    if subject=='road':
+                        hunt=None
+                        walk=i if r['time']<'12:00:00' else None
+                    elif subject=='coffee' and walk is not None and r['time']<'12:00:00':
+                        seeds[('activity','morning_open',walk)].extend([walk,i])
+                        walk=None
+                    elif subject in HUNT_SHOTS:
+                        walk=None
+                        if (hunt is None or r['place_change']=='different area' or
+                                (subject in ('approach','storefront') and
+                                 labels[seq[hunt]['source']].get('subject') not in ('storefront','approach')) or
+                                (r['captured']-seq[hunt]['captured']>=3600 and
+                                 r['place_change']!='nearby' and not label.get('session'))):
+                            hunt=i
+                        seeds[('activity','hunt',hunt)].append(i)
+                    else:
+                        walk=hunt=None
+                if h in joins:
+                    seeds[('owner',joins[h],0)].append(i)
+                elif r['events']:
+                    for e in r['events']:
+                        seeds[('event',e,phase)].append(i)
+                elif hints.get(h,{}).get('since'):
+                    seeds[('chapter',str(hints[h]['since']),phase)].append(i)
+                elif intents.get(h) in ('morning_open','hunt_broll'):
+                    seeds[('note',intents[h],phase)].append(i)
+            for (basis,key,phase),points in sorted(seeds.items(),key=lambda e:(e[0][0]!='owner',e[1][0])):
+                if len(points)<2 and basis not in ('owner','chapter'):
+                    continue
+                first,last=points[0],points[-1]
+                identity=fingerprint([day,part,basis,key,phase])[:16]
+                members=[]
+                for i in range(first,last+1):
+                    r=seq[i]
+                    if r.get('sequence') or (i not in points and (r['source'] in joins or
+                            (r['events'] and key not in r['events']) or r['activity']=='Technical')):
+                        continue
+                    # Intervening evidence supplies context. Only shared anchors, a supported
+                    # match or a common production role allow a clip to join the actual cut.
+                    r['sequence']=identity
+                    r['basis']=basis if i in points else 'between'
+                    if r['basis']=='between':
+                        r['status']='context'
+                    members.append(r['number'])
+                if members:
+                    windows.append(dict(id=identity,basis=basis,key=key,rows=members))
+            for i,r in enumerate(seq):
+                if r.get('sequence'):
+                    continue
+                h=r['source']
+                related={x['source'] for x in context.get(h,{}).get('related',[])
+                         if x['method'] in ('same item','frame match')}
+                prior=next((x for x in reversed(seq[:i]) if x['source'] in related and
+                            x['activity']!='Technical' and x.get('sequence') and
+                            phases[x['source']]==phases[h]),None)
+                previous=seq[i-1] if i else None
+                # Unanchored adjacent activities are descriptive context only.
+                if r['status']=='candidate' and not prior:
+                    previous=None
+                if (not prior and previous and r['activity']==previous['activity'] and
+                    r['activity']!='Unclassified' and r['place_change']!='different area' and
+                    not r['events'] and not previous['events'] and previous.get('basis')=='activity'):
+                    prior=previous
+                if prior and not r['events'] and r['activity']!='Technical' and not (r['status']=='candidate' and prior.get('basis')=='between'):
+                    r['sequence']=prior['sequence']
+                    r['basis']='match' if related and prior['source'] in related else 'activity'
+                    next(w for w in windows if w['id']==r['sequence'])['rows'].append(r['number'])
+                else:
+                    r['sequence']=fingerprint([day,part,h])[:16]
+                    r['basis']='activity'
+                    windows.append(dict(id=r['sequence'],basis='activity',key=r['activity'],rows=[r['number']]))
+            for w in windows:
+                w['rows'].sort()
+        out[day]=dict(rows=rows,windows=sorted(windows,key=lambda w:w['rows'][0]))
+    return out
+
+
+def write_day_review(d,work,day,view,labels,events,live_ids):
+    """A private, linked view of day memory. Reuse identical views without generating a second file."""
+    from reportlab.pdfgen import canvas
+    from reportlab.lib.colors import HexColor
+    from math import ceil
+    from urllib.parse import quote
+    entries=view['rows']
+    groups={w['id']:w for w in view['windows']}
+    names={e['id']:e.get('story','').replace('-',' ').capitalize() for e in events if any(e['id'] in r['events'] for r in entries)}
+    ids={r['source']:next((k for k in labels[r['source']].get('ids',[]) if k and k in live_ids and
+          re.fullmatch('[A-Za-z0-9_-]+',k)),None) for r in entries}
+    token=fingerprint([view,ids,names,1])[:16]
+    path=work+'/review/day-'+day+'-'+token+'.pdf'
+    if path in d.known:
+        return path
+    file=d.temp/'day.pdf'
+    pdf=canvas.Canvas(str(file),pagesize=(420,712),invariant=1)
+    pdf.setTitle('Thrifty Flippaz | '+day)
+    ink='#103D2D'
+    def rect(x,y,w,h,color):
+        pdf.setFillColor(HexColor(color))
+        pdf.rect(x,y,w,h,stroke=0,fill=1)
+    def text(x,y,s,size=11,color=ink,bold=False,width=360):
+        font='Helvetica-Bold' if bold else 'Helvetica'
+        pdf.setFont(font,size)
+        pdf.setFillColor(HexColor(color))
+        s=str(s)
+        if pdf.stringWidth(s,font,size)>width:
+            while s and pdf.stringWidth(s+'...',font,size)>width:
+                s=s[:-1]
+            s+='...'
+        pdf.drawString(x,y,s)
+    for start in range(0,len(entries),10):
+        rect(0,608,420,104,ink)
+        text(20,685,'THRIFTY FLIPPAZ    /    DAILY REVIEW',10,'#FFCB42',True)
+        text(20,651,datetime.fromisoformat(day).strftime('%A, %B %d'),23,'#FFFFFF',True)
+        text(20,626,f'{len(entries)} captures    /    Pacific time    /    Tap rows with > for Drive',10,'#FFFFFF')
+        for j,row in enumerate(entries[start:start+10]):
+            h=row['source']
+            y=553-j*54
+            rect(0,y,420,54,'#F3F6F1' if j%2 else '#FFFFFF')
+            rect(0,y,4,54,{'context':'#D3E0D9','excluded':'#B0B0B0','candidate':'#E6AB1B'}[row['status']])
+            text(18,y+29,'%02d'%row['number'],15,ink,True)
+            text(18,y+11,row['time'],9,'#46665C')
+            text(81,y+32,row['activity'],12,ink,True,204)
+            w=groups.get(row.get('sequence'),{})
+            tag=names.get(w.get('key')) or {'morning_open':'Morning Grind','hunt':'Hunt'}.get(w.get('key'),'')
+            if not tag and len(w.get('rows',[]))>1:
+                tag='Group '+str(w['rows'][0])
+            caption=row['kind'].capitalize()
+            if tag: caption+='  /  '+tag
+            if row.get('basis')=='between': caption+='  /  possible'
+            text(81,y+13,caption,9,'#46665C',False,216)
+            text(306,y+32,row['status'].upper(),8,'#326B58',True)
+            text(306,y+13,('Area change' if row['place_change']=='different area' else
+                             'Nearby' if row['place_change']=='nearby' else 'GPS' if row['location'] else ''),9,'#46665C')
+            if ids[h]:
+                text(394,y+23,'>',12,ink,True)
+                pdf.linkURL('https://drive.google.com/file/d/'+quote(ids[h],safe='')+'/view',
+                            (8,y,416,y+54),relative=0,thickness=0)
+        rect(0,0,420,63,'#FFF6DE')
+        text(18,40,'Reply with the date and last row of a story.',11,ink,True)
+        text(290,40,token[:6].upper(),9,ink)
+        text(18,20,'Context stays off screen. Candidate means eligible for review.',9)
+        text(365,40,f'{start//10+1}/{ceil(len(entries)/10)}',10,ink,True)
+        pdf.showPage()
+    pdf.save()
+    d.put(path,file)
+    return path
 
 
 def record_memory(d, work, reviewed, observations, anchors=None, timeline=None, activity=None,
@@ -382,7 +641,7 @@ def record_memory(d, work, reviewed, observations, anchors=None, timeline=None, 
         if screen:
             label['private'] = True
     # Group every source before expensive matching. Only an undelivered edit and
-    # the stills/research in its own capture block can affect this run's cuts.
+    # the stills/research in its own capture day can affect production matching.
     selectable = set(labels)
     for h, row in (timeline or {}).items():
         prior = labels.get(h, dict(use='review', private=True, kind=row['kind'], ids=[]))
@@ -395,6 +654,9 @@ def record_memory(d, work, reviewed, observations, anchors=None, timeline=None, 
                                                       hint.get('kind')=='screenshot')):
                 labels[h]['private'] = True
     membership = memberships(blocks(labels))
+    if getattr(d,'story_context',False):
+        # Day-wide visual matching yields leads only. Editing boundaries are applied below.
+        membership = {h:day for h,(day,_) in membership.items()}
     if candidates is not None:
         active = {membership[h] for h in candidates if h in membership}
         selectable = {h for h in selectable if h in candidates or
@@ -457,6 +719,25 @@ def record_memory(d, work, reviewed, observations, anchors=None, timeline=None, 
         result['find_context']=d.find_context
         result['location_summary']=dict(tagged=sum(bool(r.get('cells')) for r in (timeline or {}).values()),
                                          scanned=sum('cells' in r for r in (timeline or {}).values()))
+        corrections=getattr(d,'boundaries',[])
+        windows=day_windows(labels,timeline or {},d.find_context,events,getattr(d,'phone_labels',{}),
+                            d.intents,getattr(d,'hints',{}),candidates or set(),corrections)
+        result['day_windows']=windows
+        d.selection={}
+        d.selection_basis={}
+        for day,view in windows.items():
+            for row in view['rows']:
+                h=row['source']
+                if row['status']!='candidate':
+                    continue
+                # Neighboring media can explain a moment without supplying its pixels.
+                boundary=(day,row['part'],row['sequence'])
+                d.selection[h]=boundary
+                d.selection_basis[h]=row['basis']
+                if activity is not None:
+                    activity[h]=(boundary,row['captured'])
+        # Both review and the director consume the identical ordered view.
+        d.day_views=windows
     result['cut_targets']={k:target for k,hits in links.items()
         if (target:=choose(labels[k],hits,math.floor(labels[k]['duration']*30)))}
     if anchors is not None and not failures:
@@ -465,5 +746,12 @@ def record_memory(d, work, reviewed, observations, anchors=None, timeline=None, 
     key = 'day-memory/'+fingerprint(result)+'.json'
     if work+'/'+key not in d.known:
         d.put_json(key,result)
+    if getattr(d,'story_context',False):
+        d.memory_key=key
+        d.review_days=sorted(d.day_views)[-2:]
+        live_ids=set(original)|{i for row in (timeline or {}).values() for i in row['ids']}
+        for day in d.review_days:
+            checkpoint()
+            write_day_review(d,work,day,d.day_views[day],labels,events,live_ids)
     need(not failures,'visual samples incomplete')
     return 'memory'
