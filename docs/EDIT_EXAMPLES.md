@@ -1,5 +1,8 @@
 # From a hand edit to a reusable cut
 
+> Part of [the Thrifty Flippaz Way](THRIFTY_FLIPPAZ_WAY.md), the one standard for everything we create. Where this file disagrees with it, the Way wins.
+
+
 [Joint review #263](https://github.com/organicjason/thrifty-flippaz-site/issues/263) · [Studio](NOW.md#studio) · [Examples](../templates/edit_examples/)
 
 An editor picks a specific cut, records the choices that improved it and tests those choices on different material. The catalog leaves unrepresented Story Bible categories empty. Nothing selects a template by default or promotes a private decision into a shared rule.

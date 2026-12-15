@@ -1,4 +1,7 @@
 > **Editing is script-only (Jay 2026-12-13: "allowing AI to edit is asking for drift").** `scripts/video_rules.py`
+
+> Part of [the Thrifty Flippaz Way](THRIFTY_FLIPPAZ_WAY.md), the one standard for everything we create. Where this file disagrees with it, the Way wins.
+
 > answers every step the AI providers used to: shots come from the contact sheets (sharp, steady, well-lit seconds,
 > filming order), a `SALE_` clip with one verified sale becomes **What Sold**, everything else becomes **The Hunt**
 > (adaptive, up to 15 s, Story_Cut, no item names or prices), captions are Jay's own words via faster-whisper on the runner (JASON_

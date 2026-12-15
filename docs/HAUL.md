@@ -1,5 +1,8 @@
 # Cutting a multi-find haul
 
+> Part of [the Thrifty Flippaz Way](THRIFTY_FLIPPAZ_WAY.md), the one standard for everything we create. Where this file disagrees with it, the Way wins.
+
+
 Use this treatment for one outing with two to six first-trip finds. Choose it by hand. Short hunts, single finds and weekly recaps keep their own formats. The [saved Goodwill edit](../templates/edit_examples/goodwill_haul_v1.json) supplies the timing. The [general edit tool](EDIT_EXAMPLES.md) handles other references.
 
 ## Prepare a private edit
