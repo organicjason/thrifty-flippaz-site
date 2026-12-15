@@ -47,6 +47,38 @@ def request_ids():
     return list(dict.fromkeys(re.findall(r'^[A-Za-z0-9_-]{20,}$', REQUEST.read_text(), re.M)))
 
 
+def resolve_rechecks(paths, cat, labels, blocked):
+    """Jay 2026-12-15: a valid v4 privacy re-check supersedes only the people/names hold it names.
+    Same validation as intake and history (video_labels.recheck_state); invalid or interrupted blocks."""
+    from video_labels import recheck_state
+    rechecks={Path(k).stem for k in paths if re.fullmatch(r'labels/(?:v4|attempt-v4)/[a-f0-9]{64}\.json',k)}
+    cleared=set()
+    if not rechecks:
+        return cleared
+    index={}
+    for key in sorted(paths):
+        if re.fullmatch(r'pending/[a-f0-9]{32}\.json',key):
+            row=cat(key)
+            if row.get('sha256') in rechecks:
+                index[row['sha256']]=row
+    for h in sorted(rechecks):
+        receipt=cat('labels/v4/'+h+'.json') if 'labels/v4/'+h+'.json' in paths else None
+        earlier=None
+        for sub in ('v3','v2'):
+            if 'labels/'+sub+'/'+h+'.json' in paths:
+                earlier=cat('labels/'+sub+'/'+h+'.json').get('label')
+                break
+        if earlier is None and h in index:
+            earlier=index[h].get('label')
+        if recheck_state(h,receipt,earlier,index.get(h,{}).get('sheet_sha256'))=='clear':
+            cleared.add(h)
+            if receipt['label'].get('windows'):
+                labels.setdefault(h,dict(receipt['label'],kind='video'))
+        else:
+            blocked.add(h)
+    return cleared
+
+
 def intake_ids():
     """Check current membership before staging. Never stage outputs or working copies."""
     sys.path.insert(0, str(ROOT/'scripts'))
@@ -95,24 +127,15 @@ def intake_ids():
             if labels.setdefault(h,v)!=v or v.get('private',True) or v.get('candidate_unit'):
                 blocked.add(h)
     # Never resurrect held aliases or tests in a separate Studio request or A/B replay.
-    records=read('lsjson',work,'-R','--files-only','--include','labels/v[234]/*.json',
+    records=read('lsjson',work,'-R','--files-only','--include','labels/v[234]/*.json','--include','labels/attempt-v4/*.json',
                  '--include','editorial-notes-*.json','--include','labels/attempt-v3/*.json',
                  '--include','pending/*.json')
     paths={entry['Path'] for entry in records}
-    # Jay 2026-12-15: a v4 privacy re-check supersedes the earlier people/names hold.
-    cleared=set()
+    # Jay 2026-12-15: a valid v4 privacy re-check supersedes only the people/names hold it names.
+    # Same validation as intake (video_labels.recheck_state); an invalid or interrupted one blocks.
+    cleared=resolve_rechecks(paths,lambda key:read('cat',work+key),labels,blocked)
     for key in sorted(paths):
-        if re.fullmatch(r'labels/v4/[a-f0-9]{64}\.json',key):
-            h=Path(key).stem
-            row=read('cat',work+key)
-            if row.get('source')==h and row.get('version')==4 and not row.get('label',{}).get('private',True):
-                cleared.add(h)
-                if row['label'].get('windows'):
-                    labels.setdefault(h,dict(row['label'],kind='video'))
-            else:
-                blocked.add(h)
-    for key in sorted(paths):
-        if key.startswith('labels/v4/'):
+        if key.startswith(('labels/v4/','labels/attempt-v4/')):
             continue
         if re.fullmatch(r'editorial-notes-[0-9]{8}-[0-9]{2}\.json',key):
             doc=read('cat',work+key)

@@ -15,7 +15,7 @@ import time
 from compile_scene_graph import BROLL, LIMIT, classify, compile_graph, select_profile, profile_for
 from render_video import deliver
 from video_timeline import blocks, memberships, refresh, video_time, screen_name
-from video_labels import VERSION, reviewed_labels, classify_shot, unknown, apply_label
+from video_labels import VERSION, reviewed_labels, classify_shot, unknown, apply_label, privacy_hold, recheck_state
 from video_api import BIBLE, Hold, file_hash, fingerprint, need
 
 RAW, VAULT, GOLD, READY = '01_RAW_INTAKE','02_INDEXED_VAULT','03_GOLDEN_SNAPSHOTS','04_READY_TO_POST'
@@ -316,13 +316,7 @@ def first_camera_label(d,ai,h,x,sheet_key,prior):
 
 
 PRIVACY_BATCH='labels/privacy-recheck-296.json'
-PRIVACY_MAX_SOURCES=25
-
-
-def privacy_hold(label):
-    """A clip held only because people, faces or names were visible (rule removed by Jay 2026-12-15)."""
-    return (isinstance(label,dict) and label.get('hold_reason')=='privacy' and
-            label.get('privacy_status') in ('private','uncertain'))
+PRIVACY_MAX_SOURCES=21   # Jay approved about 21 clips, about $0.42
 
 
 def current_decision(d,h,x):
@@ -339,9 +333,12 @@ def privacy_recheck_batch(d,ai):
     One serialized production push, first attempt only. The marker closes the batch for good."""
     from openai_budget import upper_charge
     from video_rules import LABEL_MAX_INPUT, LABEL_MAX_OUTPUT
+    # The auto-merge starts this job by workflow_dispatch (its merge push cannot trigger runs), so the
+    # workflow sets the flag only when the commit being run is the tagged #309 merge, push or dispatch.
     if (os.getenv('TF_PRIVACY_RECHECK_296')!='1' or not getattr(ai,'story_mode',False)
             or os.getenv('GITHUB_REF')!='refs/heads/production/cloudflare'
-            or os.getenv('GITHUB_EVENT_NAME')!='push' or os.getenv('GITHUB_RUN_ATTEMPT')!='1'
+            or os.getenv('GITHUB_EVENT_NAME') not in ('push','workflow_dispatch')
+            or os.getenv('GITHUB_RUN_ATTEMPT')!='1'
             or not os.getenv('OPENAI_API_KEY','').strip() or WORK+'/'+PRIVACY_BATCH in d.known):
         return set()
     pending=[]
@@ -358,9 +355,9 @@ def privacy_recheck_batch(d,ai):
     if len(pending)>PRIVACY_MAX_SOURCES:
         raise Hold('privacy re-check larger than approved')
     limit=upper_charge('gpt-4o-mini',LABEL_MAX_INPUT,LABEL_MAX_OUTPUT)*len(pending)
-    need(limit<=500000,'privacy re-check authorization exceeded')
-    d.put_json(PRIVACY_BATCH,dict(cohort=fingerprint(pending),count=len(pending),
-               max_microdollars=limit,run_id=os.environ['GITHUB_RUN_ID']))
+    need(limit<=420000,'privacy re-check authorization exceeded')
+    d.put_json(PRIVACY_BATCH,dict(cohort=fingerprint(pending),count=len(pending),max_microdollars=limit,
+               run_id=os.environ['GITHUB_RUN_ID'],commit=os.environ.get('GITHUB_SHA')))
     return set(pending)
 
 
@@ -372,8 +369,7 @@ def privacy_recheck(d,ai,h,x,sheet_key,held):
     attempt='labels/attempt-v4/'+h+'.json'
     done=d.read_json(token)
     if done is not None:
-        need(done.get('version')==4 and done.get('source')==h and done.get('sheet')==x['sheet_sha256']
-             and done.get('parent')==fingerprint(held),'privacy re-check receipt changed')
+        need(recheck_state(h,done,held,x['sheet_sha256'])!='invalid','privacy re-check receipt changed')
         return done['label']
     if WORK+'/'+attempt in d.known or d.read_json(attempt) is not None:
         return 'waiting: interrupted privacy re-check'

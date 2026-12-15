@@ -1251,11 +1251,18 @@ class StructuredLabels(unittest.TestCase):
             read_json=lambda k:store.get(k),
             unclassified={a:(meta,dict(label=unknown())),b:(meta,dict(label=unknown())),c:(meta,dict(label=held))})
         ai=SimpleNamespace(story_mode=True,labels={})
-        env=dict(TF_PRIVACY_RECHECK_296='1',GITHUB_REF='refs/heads/production/cloudflare',GITHUB_EVENT_NAME='push',
-                 GITHUB_RUN_ATTEMPT='1',OPENAI_API_KEY='k',GITHUB_RUN_ID='9')
+        # The auto-merge starts the job by workflow_dispatch; the workflow sets the flag only on the tagged merge.
+        env=dict(TF_PRIVACY_RECHECK_296='1',GITHUB_REF='refs/heads/production/cloudflare',GITHUB_EVENT_NAME='workflow_dispatch',
+                 GITHUB_RUN_ATTEMPT='1',OPENAI_API_KEY='k',GITHUB_RUN_ID='9',GITHUB_SHA='f'*40)
         with patch.dict(os.environ,env):
             self.assertEqual(ingest.privacy_recheck_batch(d,ai),{a,c})
             d.put_json.assert_called_once()
+            self.assertEqual(d.put_json.call_args[0][1]['commit'],'f'*40)
+            with patch.dict(os.environ,GITHUB_EVENT_NAME='schedule'):
+                self.assertFalse(ingest.privacy_recheck_batch(SimpleNamespace(**dict(vars(d),known={})),ai))
+            big=SimpleNamespace(**dict(vars(d),known={},unclassified={'%064x'%i:(meta,dict(label=held)) for i in range(22)}))
+            with self.assertRaises(ingest.Hold):
+                ingest.privacy_recheck_batch(big,ai)
             for k,v in [('GITHUB_RUN_ATTEMPT','2'),('TF_PRIVACY_RECHECK_296','0'),('GITHUB_REF','refs/heads/main')]:
                 with patch.dict(os.environ,{k:v}):
                     self.assertFalse(ingest.privacy_recheck_batch(d,ai))
@@ -1272,6 +1279,60 @@ class StructuredLabels(unittest.TestCase):
             self.assertEqual(ingest.privacy_recheck(d3,None,a,x,'k',held),clear)
             d4=SimpleNamespace(known={},read_json=lambda k:None,privacy_recheck=set())
             self.assertEqual(ingest.privacy_recheck(d4,None,a,x,'k',held),held)
+
+    def test_one_recheck_validation_in_intake_studio_and_history(self):
+        import json
+        from types import SimpleNamespace
+        from video_rules import label_hold
+        from video_api import fingerprint
+        from studio.workspace import resolve_rechecks
+        from story_history.history import drive_scan
+        h,sheet,md5='a'*64,'c'*64,'b'*32
+        held=dict(label_hold('privacy'),privacy_status='private')
+        clear=dict(subject='rack',use='browsing',private=False,description='Rack',duration=4,
+                   windows=[dict(start=0,end=1,use='search',evergreen=False),dict(start=2,end=4,use='search',evergreen=False)],
+                   sensitive_seconds=[1])
+        v2=dict(version=2,source=h,label=held)
+        pending=dict(sha256=h,md5=md5,sheet_sha256=sheet,label=held,media='vault/source.MOV',
+                     routing=dict(series='B_Roll',private=True))
+        def receipt(parent): return dict(version=4,source=h,sheet=sheet,parent=parent,label=clear)
+        x=dict(sheet_sha256=sheet,seconds=4,label=held)
+        for parent,ok in [(fingerprint(held),True),('0'*64,False)]:
+            v4=receipt(parent)
+            # intake
+            d=SimpleNamespace(known={},read_json=lambda k,v4=v4:v4 if k=='labels/v4/'+h+'.json' else None)
+            if ok:
+                self.assertEqual(ingest.privacy_recheck(d,None,h,x,'k',held),clear)
+            else:
+                with self.assertRaises(Exception):
+                    ingest.privacy_recheck(d,None,h,x,'k',held)
+            # Studio
+            files={'labels/v2/'+h+'.json':v2,'labels/v4/'+h+'.json':v4,'pending/'+md5+'.json':pending}
+            labels,blocked={},set()
+            cleared=resolve_rechecks(set(files),files.get,labels,blocked)
+            self.assertEqual((h in cleared,h in blocked),(ok,not ok))
+            if ok:
+                self.assertEqual(labels[h]['windows'],clear['windows'])
+            # history
+            work='02_INDEXED_VAULT/_pipeline/'
+            docs={work+'labels/v2/'+h+'.json':v2,work+'labels/v4/'+h+'.json':v4,'vault/_index.json':pending}
+            class Drive:
+                root='tf:'
+                def inventory(inner):
+                    inner.known={k:{'Size':10} for k in docs}
+                    inner.known['vault/source.MOV']={'ID':'orig','Hashes':{'md5':md5}}
+                def remote(inner,path): return path
+                def rc(inner,cmd,*args): return json.dumps(docs[args[0]] if cmd=='cat' else [])
+            scan=drive_scan(Drive())
+            self.assertEqual(h in scan['denied'],not ok)
+            if ok:
+                self.assertFalse(scan['indexes'][0]['routing']['private'])
+                self.assertEqual(scan['indexes'][0]['label']['sensitive_seconds'],[1])
+        # An independent exclusion stays in force after a valid re-check.
+        files={'labels/v2/'+h+'.json':v2,'labels/v4/'+h+'.json':receipt(fingerprint(held)),'pending/'+md5+'.json':pending}
+        blocked={h}
+        resolve_rechecks(set(files),files.get,{},blocked)
+        self.assertIn(h,blocked)
 
     def test_sensitive_seconds_trim_frames_not_clips(self):
         from video_labels import allowed_frames
