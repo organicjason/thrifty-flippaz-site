@@ -48,14 +48,75 @@ def request_ids():
 
 
 def intake_ids():
-    """New requests can stage only direct business originals. Historical replay is separate."""
+    """Check current membership before staging. Never stage outputs or working copies."""
     sys.path.insert(0, str(ROOT/'scripts'))
     from video_source import intake_remote
+    from video_labels import normalize_rows
     def read(*args):
         return json.loads(subprocess.run(['rclone',*args,'--drive-skip-shortcuts'],
-                          check=True,capture_output=True,timeout=120).stdout)
-    remote = intake_remote(read('cat','tf:02_INDEXED_VAULT/_pipeline/capture-source.json'))
-    return {r['ID'] for r in read('lsjson',remote,'--files-only') if r.get('ID')}
+                          check=True,capture_output=True,timeout=150).stdout)
+    work = 'tf:02_INDEXED_VAULT/_pipeline/'
+    remote = intake_remote(read('cat',work+'capture-source.json'))
+    allowed = {}
+    labels = {}
+    blocked = set()
+    def add(row,scope,sha=None):
+        md5 = row.get('Hashes',{}).get('md5')
+        if row.get('ID') and md5:
+            allowed[row['ID']] = (scope,md5,sha)
+
+    for r in read('lsjson',remote,'--files-only','--hash-type','md5'):
+        if re.fullmatch(r'TF-Intake-Labels-\d{8}\.json',r['Path']):
+            if not 0 < r['Size'] < 4_000_000:
+                raise ValueError('Invalid phone labels')
+            doc = read('cat',remote+r['Path'])
+            if doc['version']!=1:
+                raise ValueError('Invalid phone label version')
+            for h,v in normalize_rows(doc['labels']).items():
+                if v.get('private',True) or v.get('candidate_unit'):
+                    blocked.add(h)
+        elif Path(r['Path']).suffix.lower() in ('.mov','.mp4','.m4v','.jpg','.jpeg','.png'):
+            add(r,'TF Intake')
+    for r in read('lsjson',work,'--files-only','--include','media-labels-*.json'):
+        if not re.fullmatch(r'media-labels-[A-Za-z0-9_.-]+\.json',r['Path']):
+            continue
+        if not 0 < r['Size'] < 4_000_000:
+            raise ValueError('Invalid library labels')
+        doc = read('cat',work+r['Path'])
+        if doc['version']!=1:
+            raise ValueError('Invalid library label version')
+        for h,v in normalize_rows(doc['labels']).items():
+            if labels.setdefault(h,v)!=v or v.get('private',True) or v.get('candidate_unit'):
+                blocked.add(h)
+    for folder in ('02_INDEXED_VAULT','Library','06 B-roll (thrift clips for reels)',
+                   '01 Inbox (drop new item photos here)'):
+        for r in read('lsjson','tf:'+folder,'-R','--files-only','--hash-type','md5'):
+            path = Path(r['Path'])
+            if folder=='02_INDEXED_VAULT':
+                m = re.fullmatch(r'[A-Za-z_]+/([a-f0-9]{64})/source\.MOV',r['Path'])
+                if m and m[1] in labels and m[1] not in blocked:
+                    add(r,'Thrifty Flippaz library',m[1])
+            elif (path.suffix.lower() in ('.mov','.mp4','.m4v','.jpg','.jpeg','.png')
+                  and not path.name.lower().startswith(('studio-','copy_'))
+                  and '_pipeline' not in path.parts):
+                add(r,'Thrifty Flippaz library')
+    return allowed,labels,blocked
+
+
+def check_staged(mapping, media, live, labels, blocked):
+    """Recheck the actual bytes before local transcription or director access."""
+    for name,record in mapping.items():
+        origin,md5,expected = live[record['id']]
+        h = record['sha256']
+        kind = 'video' if Path(name).suffix.lower() in ('.mov','.mp4','.m4v') else 'photo'
+        if h in blocked or labels.get(h,{}).get('kind')!=kind:
+            raise ValueError('Studio needs an eligible reviewed original')
+        if expected and h!=expected:
+            raise ValueError('Vault digest mismatch')
+        with (media/name).open('rb') as f:
+            if hashlib.file_digest(f,'md5').hexdigest()!=md5:
+                raise ValueError('Studio source changed during staging')
+        record['source_scope'] = origin
 
 
 def stage(ids, media):
@@ -195,9 +256,11 @@ def main():
     args = parser.parse_args()
     if args.action == 'stage':
         ids = request_ids()
-        if not set(ids) <= intake_ids():
-            raise SystemExit('Studio request contains media outside TF Intake')
+        live, labels, blocked = intake_ids()
+        if not set(ids) <= live.keys():
+            raise SystemExit('Studio request contains media outside the business library')
         mapping = stage(ids, Path('media'))
+        check_staged(mapping,Path('media'),live,labels,blocked)
         Path('studio-inputs.json').write_text(json.dumps(mapping))
     elif args.action == 'seal':
         path = Path('out/plan.json')

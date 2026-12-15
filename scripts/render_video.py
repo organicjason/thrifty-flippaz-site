@@ -271,8 +271,11 @@ def audit(file,graph,expected,ai):
 def deliver(d,graph,ai,key,*,review_sources=None):
     if hasattr(d,'bind_sources'):
         hashes = [s['sha256'] for s in graph['scenes']]
-        need(all(h in d.phone_ids for h in hashes),'clip outside TF Intake')
-        graph = dict(graph,source_scope='TF Intake',source_ids=[d.phone_ids[h] for h in hashes])
+        need(all(h in d.phone_ids for h in hashes),'clip outside business library')
+        origins = ['TF Intake' if d.phone_files[h].startswith(d.source) else
+                   'Thrifty Flippaz library' for h in hashes]
+        graph = dict(graph,source_scope=origins[0] if len(set(origins))==1 else 'Mixed business sources',
+                     source_origins=origins,source_ids=[d.phone_ids[h] for h in hashes])
         if graph.get('review_only') and all(not v[2]['subject'] for v in graph['capture_order']):
             graph['series']='Capture_Review'
     ready = '04_READY_TO_POST/'+key+'.mp4'
