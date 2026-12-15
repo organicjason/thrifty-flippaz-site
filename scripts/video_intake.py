@@ -222,6 +222,44 @@ def restricted(d, digest, name, correction=None):
     return bool(row and (row.get('kind')!='video' or row.get('basis')!='com.apple.quicktime.creationdate'))
 
 
+def correction_batch(d):
+    """The nine fallback receipts from production run 49601215408 only. No new entrants."""
+    prefix=WORK+'/labels/v2/'
+    keys=set()
+    for key,row in d.known.items():
+        if not key.startswith(prefix) or not re.fullmatch('[a-f0-9]{64}\\.json',key[len(prefix):]):
+            continue
+        stamp=dt.datetime.fromisoformat(row['ModTime'].replace('Z','+00:00'))
+        if (dt.datetime(2026,12,15,17,31,tzinfo=dt.timezone.utc)<=stamp<
+                dt.datetime(2026,12,15,17,35,tzinfo=dt.timezone.utc)):
+            keys.add(Path(key).stem)
+    return keys if len(keys)==9 else set()
+
+
+def corrected_label(d,ai,h,x,sheet_key,rev):
+    """Keep the first decision. Never repeat an attempt after an ambiguous network failure."""
+    from video_rules import ai_label
+    token='labels/v3/'+h+'.json'
+    attempt='labels/attempt-v3/'+h+'.json'
+    prior=d.read_json(token)
+    identity=dict(version=3,source=h,parent=fingerprint(rev),sheet=x['sheet_sha256'])
+    if prior is not None:
+        need(all(prior.get(k)==v for k,v in identity.items()),'changed structured decision')
+        return prior['label']
+    if d.read_json(attempt) is not None:
+        raise Hold('structured label attempt needs reconciliation')
+    if not os.getenv('OPENAI_API_KEY','').strip():
+        raise Hold('missing label credential')
+    sheet=d.fetch(sheet_key,d.temp/(h+'.jpg'))
+    need(file_hash(sheet)==x['sheet_sha256'],'relabel image changed')
+    def once(*args):
+        ai.spend(*args)
+        d.put_json(attempt,identity)
+    label=ai_label(dict(duration=x['seconds']),sheet,budget=once)
+    d.put_json(token,dict(identity,label=label,run_id=os.getenv('GITHUB_RUN_ID')))
+    return label
+
+
 def relabel(d, ai, h, meta, x):
     """Bind a versioned label to an existing index. Never replace an earlier decision."""
     phone=getattr(d,'phone_labels',{}).get(h)
@@ -249,14 +287,19 @@ def relabel(d, ai, h, meta, x):
         d.known.pop(index_key,None)
     token='labels/v2/'+h+'.json'
     rev=d.read_json(token)
-    if rev and rev.get('label',{}).get('private',True):
+    if rev is not None:
+        need(rev.get('version')==2 and rev['source']==h and rev['parent']==fingerprint(x) and
+             rev['sheet']==x['sheet_sha256'],'relabel receipt changed')
+    retry=(h in getattr(d,'correction_set',()) and rev and rev['label']==unknown() and
+           x.get('label')==unknown() and not phone and not correction)
+    if retry:
+        label=corrected_label(d,ai,h,x,sheet_key,rev)
+    elif rev and rev['label'].get('private',True):
         d.denied.add(h)
         return 'private or uncertain'
-    if correction:
+    elif correction:
         label=classify_shot(correction,True)
     elif rev:
-        need(rev['source']==h and rev['parent']==fingerprint(x) and
-             rev['sheet']==x['sheet_sha256'],'relabel receipt changed')
         label=rev['label']
     elif os.getenv('OPENAI_API_KEY'):
         sheet=d.fetch(sheet_key,d.temp/(h+'.jpg'))
@@ -276,11 +319,18 @@ def relabel(d, ai, h, meta, x):
     if label.get('private',True) or label.get('subject')=='unknown':
         d.denied.add(h)
         d.known.pop(index_key,None)
+        reason=label.get('hold_reason')
+        if reason in {'privacy','low confidence','invalid response','unrecognized subject','invalid description',
+                      'no evidence windows','invalid timing','unsupported or overlapping windows',
+                      'unexpected windows','refusal or incomplete'}:
+            return 'excluded: '+reason
         return 'private or uncertain'
     d.known[index_key]=d.library[index_key]
     d.inputs[x['media']]=h
     d.known[x['media']]=meta
     d.revisions[h]=label
+    if retry:
+        return 'structured label'
     return 'reused label' if rev or correction else 'relabeled'
 
 
@@ -668,6 +718,7 @@ def sweep(d, mode, ai, now, budget=None):
     if scripted:
         if getattr(d,'unclassified',{}):
             events['backlog'] = len(d.unclassified)
+            d.correction_set=correction_batch(d)
         for h,(meta,prior) in sorted(getattr(d,'unclassified',{}).items()):
             if out_of_time():
                 events['deferred: time budget'] += 1

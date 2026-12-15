@@ -39,6 +39,19 @@ class JointReview(unittest.TestCase):
         votes.append(vote('Codex','object'))
         self.assertIn('object',review_state(301,pr,votes,SHA,'owner').values())
 
+    def test_one_correction_only(self):
+        from joint_review import review_state
+        pr=dict(head=dict(ref='joint/296-labels'),base=dict(ref='production/cloudflare'),
+                body='Follow-up to #301. Structured labels for #296.')
+        auth=dict(user=dict(login='owner'),body='Owner authorization #303 '+SHA+'\nScope: correction\nRecorded by: Codex')
+        votes=[vote('Codex'),auth]
+        self.assertEqual(review_state(303,pr,votes,SHA,'owner')['Owner'],'support')
+        self.assertIn('pending',review_state(304,pr,votes,SHA,'owner').values())
+        self.assertIn('pending',review_state(303,dict(pr,body=''),votes,SHA,'owner').values())
+        self.assertIn('pending',review_state(301,pr,votes,SHA,'owner').values())
+        votes.append(dict(user=dict(login='owner'),body='Owner revoke #303 '+SHA))
+        self.assertIn('object',review_state(303,pr,votes,SHA,'owner').values())
+
     def test_missing_evidence(self):
         msg = vote('Claude')
         msg['body'] = msg['body'].split('\nTest')[0]

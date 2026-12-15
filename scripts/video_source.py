@@ -178,6 +178,8 @@ if __name__=='__main__':
                 report['editorial_status']='story draft for owner review'
             elif report.get('private draft'):
                 report['editorial_status']='capture preview only - fails finished video standard'
+            elif report.get('backlog') and not report.get('story verified'):
+                report['editorial_status']='no new story - backlog lacks cleared story evidence'
             else:
                 report['editorial_status']='no new story'
         print(json.dumps(report))

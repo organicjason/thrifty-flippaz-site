@@ -4,12 +4,6 @@
 
 This is the one standard for everything Thrifty Flippaz *creates*: videos, posts, cards, captions, listings copy and guides. Every coder (Claude, Codex, DeepSeek, any other) and every script follows it. Where any other doc, config, prompt, comment or past instruction says something different about what we make, **this file wins**. Fix the other place in the same PR. `AGENTS.md` stays the rulebook for *how coders work*. This file is *what the work must produce*.
 
-## Live today vs target
-
-This is the production standard. A rule here does not by itself mean a deployment passed. Use [#296](https://github.com/organicjason/thrifty-flippaz-site/issues/296) for the latest evidence. The pre-#301 camera preview proved intake and private delivery only. It failed the finished-video standard.
-
-[#301](https://github.com/organicjason/thrifty-flippaz-site/pull/301) routes new Studio work to private previews and shares the daily reservation ledger with intake. The first automated Studio B profile covers eligible Hunt footage. A missing speaker approval leaves speech silent. Instagram and Facebook must hold when a current, channel-specific approval or stock evidence is missing. Marketplace and other profiles still require separate verification.
-
 ## 1. The end product
 
 - **Quality bar: Patina and Major Score.** Every video is judged side by side against them ([benchmarks](VIDEO_BENCHMARKS.md)). The look and quality are constant. Subject, story, tone, humor, order, pacing and payoff change with each video.
@@ -25,17 +19,18 @@ This is the production standard. A rule here does not by itself mean a deploymen
 - **Voice:** first person, dry, specific, in on the joke. Jay is the punchline. The people he buys from, works for and sells to are never the target ([running jokes](../config/running_jokes.json)).
 - **Real numbers only:** every price, date and total comes from a record (a purchase note or receipt, a sale record, a verified comp). If the record is missing, the beat is cut. It is never guessed and never left out silently.
 
-## Live today vs target (keep this honest; update it in the PR that changes it)
+## Live today vs target
 
-| Area | Target (this file) | Live on 2026-12-15 |
+Use [#296](https://github.com/organicjason/thrifty-flippaz-site/issues/296) for production evidence. The 16:27 camera preview proved private delivery only. [#301](https://github.com/organicjason/thrifty-flippaz-site/pull/301) deployed these changes on December 15.
+
+| Area | Production behavior | Evidence still required |
 |---|---|---|
-| Finished video | Patina/Major Score bar, §1 checks | Phone pipeline makes private review cuts only. No story cut has passed §1 yet. The 16:27 Capture_Review proves intake and delivery, not a finished video. |
-| Labels | AI labels every new clip under the cap | Pending #301. Until it merges, new clips are `unknown`. The 11 clips indexed on Dec 15 need a versioned relabel (#296). |
-| Captions in Jay's words | Verified owner speech bound to frames | Transcription support only (#301). Phone uploads need an owner-speech check before captions appear. |
-| Paid-AI cap | $2/day shared by labelling and Studio | Labelling only (#301). Studio `direct.py` still calls OpenAI directly, uncapped. |
-| Approval queue | Everything is a private draft until Jay approves | Studio writes straight to `04_READY_TO_POST`. The IG worker posts photos and carousels without `manifest.approved`, rewrites hashtags, and can post up to 9 min after selecting. |
-| Inventory check | Fresh sold/held/listed check right before every post, repost and Facebook retry | Feed membership only. Not yet checked at write time. |
-| 24 fps | Everywhere | Studio, haul and edit examples are at 24 fps. The phone pipeline templates are still at 30 fps. |
+| Finished video | The Hunt uses Studio B at 24 fps on eligible windows. Other legacy templates still have their earlier timebases. | Verify the new private MP4 against §1. |
+| Labels | Intake indexes originals in place. The first paid pass held nine generic unknowns and excluded two screens. | Check the structured decisions against the original receipts. |
+| Captions | Only approved sole-speaker intervals on the exact source can supply captions. Unknown speakers stay silent. | Verify complete caption cues on selected frames. |
+| Budget | Intake and Studio share one serialized $2 daily OpenAI reservation ledger. | Use private receipts for totals. |
+| Approvals | New Studio drafts go to private previews. The poster requires a private receipt for each channel and revision. | No public test post. Only Jay approves publication. |
+| Inventory | The worker checks fresh feed membership and media bytes again before publishing, including reposts and Facebook retries. | The deployed feed must reflect current stock. |
 
 ## 2. Where each part of the standard lives (one place each)
 
