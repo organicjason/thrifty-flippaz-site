@@ -953,6 +953,10 @@ class Chapters(unittest.TestCase):
         d.bind_sources(timeline)
         self.assertEqual(sorted(d.inputs.values()), sorted([h_tf, h_lib]))
         self.assertEqual(d.known[f'{vault}/The_Hunt/{h_lib}/_index.json'], dict(ID='i2'))
+        # #291's renderer resolves each scene to the source this collector bound.
+        sources = render_video.scene_sources(d, [dict(sha256=h_tf), dict(sha256=h_lib)])
+        self.assertEqual(sources['source_origins'], ['TF Intake', 'Thrifty Flippaz library'])
+        self.assertEqual(sources['source_ids'], ['tf1', 'v2'])
         self.assertEqual([e['Path'] for e in d.library_entries()],
                          sorted(k for k in d.library if k.endswith('source.MOV')))
         copies = []
