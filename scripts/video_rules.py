@@ -48,6 +48,40 @@ def seconds_scores(sheet, duration):
     return out
 
 
+def sticker_span(sheet, frames):
+    """A sustained colored border around white paper is a framing cue, never price evidence."""
+    import cv2
+    import numpy as np
+    from PIL import Image
+    img = np.asarray(Image.open(sheet).convert('RGB'))
+    height, width = img.shape[0]//math.ceil(frames/120), img.shape[1]//4
+    runs = []
+    for tick in range(math.ceil(frames/30)):
+        y, x = tick//4*height, tick%4*width
+        hsv = cv2.cvtColor(img[y:y+height,x:x+width],cv2.COLOR_RGB2HSV)
+        bright = cv2.inRange(hsv,(0,100,140),(179,255,255))
+        mask = cv2.morphologyEx(bright,cv2.MORPH_CLOSE,np.ones((3,3),np.uint8))
+        boxes,_ = cv2.findContours(mask,cv2.RETR_EXTERNAL,cv2.CHAIN_APPROX_SIMPLE)
+        for box in boxes:
+            (cx,cy),(a,b),_=cv2.minAreaRect(box)
+            if not (width*.08 <= min(a,b) and max(a,b) <= min(width*.62,2.5*min(a,b))
+                    and cv2.contourArea(box) >= .68*a*b):
+                continue
+            r = int(min(a,b)*.23)
+            middle = hsv[int(cy)-r:int(cy)+r,int(cx)-r:int(cx)+r]
+            if not middle.size or ((middle[:,:,1]<85)&(middle[:,:,2]>155)).mean()<.65:
+                continue
+            if runs and runs[-1][1]==tick:
+                runs[-1][1]+=1
+            else:
+                runs.append([tick,tick+1])
+            break
+    if runs:
+        a,b=max(runs,key=lambda v:v[1]-v[0])
+        if b-a>=2 and a>=3:
+            return a,b
+
+
 def clear_corners(scores):
     good = [s for s in scores if s['good']] or scores
     detail = {z: sum(s['corners'][z] for s in good)/len(good) for z in ZONES}
@@ -127,6 +161,26 @@ class ScriptProviders:
         result['clear'] = clear_corners(scores)
         return result
 
+    def review_plan(self, media, sheets, target, shot_cap):
+        """Keep source order. Close on a sustained tag when there is enough lead-in."""
+        for i in range(1,len(media)):
+            m = media[i]
+            span = sticker_span(sheets[i],m['frames'])
+            if not span:
+                continue
+            a,b = span
+            stop = min(b*30,m['frames']-2)
+            start = max(a*30,stop-shot_cap)
+            if stop-start < 45:
+                continue
+            # First show the object in context. Leave out the pan to the detail.
+            detail = dict(m,lead_in=(30, min(start,90)),target=dict(start=start,end=stop))
+            try:
+                return self.hunt_plan(media[:i]+[detail],sheets[:i+1],target,shot_cap)
+            except Hold:
+                continue
+        return self.hunt_plan(media,sheets,target,shot_cap)
+
     def hunt_plan(self, media, sheets, target, shot_cap):
         """Allocate a chronological edit from actual frame capacities, not fixed slots."""
         windows = []
@@ -143,7 +197,7 @@ class ScriptProviders:
             scores = seconds_scores(sheet, m['frames']/30)
             # A confirmed range is still required. A reference can steer only inside it.
             target_shot=m.get('target')
-            roll=m.get('rollout')
+            roll=m.get('rollout') or m.get('lead_in')
             if roll:
                 a,b=roll
                 end=min(b,available,a+60)

@@ -171,6 +171,30 @@ def refresh(d, work):
 
     files = scan_sources(entries, old.get('files', {}), fetch)
     labels = by_digest(files)
+    # Phone batches give private review context, never a publication grant.
+    from video_labels import normalize_rows
+    d.phone_labels = {}
+    d.phone_files = {}
+    for item in entries:
+        key = item['Path']
+        if key in archive:
+            continue
+        if re.fullmatch(r'TF-Intake-Labels-\d{8}\.json',key):
+            need(0 < item['Size'] < 4_000_000, 'bad intake labels')
+            path = fetch(item)
+            need(file_hash(path,'md5') == item['Hashes']['md5'], 'intake labels changed')
+            batch = json.loads(path.read_bytes())
+            path.unlink()
+            need(batch['version'] == 1,'unsupported intake labels')
+            for h, row in normalize_rows(batch['labels']).items():
+                if h not in labels:
+                    continue
+                # A conflict blocks the source, regardless of listing order.
+                if d.phone_labels.setdefault(h,row) != row:
+                    d.phone_labels[h] = dict(private=True, subject='conflict')
+        elif item.get('ID') in files:
+            d.phone_files[files[item['ID']]['sha256']] = remote+key
+
     result = dict(version=1, timezone=PT.key, gap_seconds=GAP, files=files, **blocks(labels))
     if result != old:
         path = d.temp / name
@@ -183,3 +207,57 @@ def refresh(d, work):
         need(current['Hashes']['md5'] == file_hash(path, 'md5'), 'timeline checksum mismatch')
         d.known[dest] = current
     return labels
+
+
+def review_groups(timeline, indexed, reviewed, phone, known, work):
+    """Bound a private camera review by two compatible, independent subject labels."""
+    from video_labels import HUNT_SHOTS
+    from compile_scene_graph import BROLL, LIMIT
+    # Ignore arrival order and filenames. No interpolation across outings, exports,
+    # explicitly restricted clips, sale claims, or separately routed footage.
+    for groups in reversed(list(blocks(timeline)['days'].values())):
+        for group in reversed(groups):
+            pending, end = [], 0
+            for h in group['sources'] + [None]:
+                row = timeline.get(h, {})
+                if h and row['kind'] != 'video':
+                    continue
+                x = indexed.get(h, {})
+                prior = x.get('label', {})
+                evidence = [r for r in (reviewed.get(h), phone.get(h), prior if
+                            prior.get('subject') not in (None,'unknown') else None) if r is not None]
+                anchor = bool(evidence)
+                blocked = (row.get('basis') != 'com.apple.quicktime.creationdate' or
+                           x.get('sale_slug') or x.get('routing',{}).get('series',BROLL) != BROLL or
+                           f'{work}/delivered/{h}.json' in known or
+                           any(r.get('private', True) or r.get('subject') not in HUNT_SHOTS or
+                               r.get('kind','video') != 'video' or r.get('session') or
+                               r.get('sequence') or r.get('sale_slug') or r.get('windows') or
+                               r.get('candidate_unit') or r.get('decision','Candidate') != 'Candidate'
+                               for r in evidence))
+                if blocked or len(pending) >= LIMIT:
+                    if end >= 2:
+                        yield pending[:end]
+                    pending, end = [], 0
+                if not blocked and (pending or anchor):
+                    pending.append((h, row['captured'], evidence[0]['subject'] if anchor else None))
+                    if anchor:
+                        end = len(pending)
+
+
+def preceding_context(timeline, phone, reviewed, first):
+    """Record nearby private activity without inferring a transaction or including screen pixels."""
+    for groups in blocks(timeline)['days'].values():
+        for group in groups:
+            if first not in group['sources']:
+                continue
+            context = []
+            for h in group['sources']:
+                if h == first:
+                    return context
+                label = reviewed.get(h,phone.get(h,{}))
+                if (label.get('subject')=='screen' and label.get('private') is True and
+                        label.get('use') in ('buyer_message','account_check')):
+                    context.append(dict(source=h,captured=timeline[h]['captured'],
+                                        use=label['use'],scope='context_only'))
+    return []

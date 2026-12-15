@@ -110,6 +110,33 @@ class Drive:
                 need(key not in self.known, 'duplicate Drive path')
                 self.known[key] = item
 
+    def warm(self):
+        """Fetch small immutable records in one listing, checking each against inventory on use."""
+        if self.root != 'tf:':
+            return
+        cache = self.temp/'records'
+        paths = []
+        for key, item in self.known.items():
+            if (key.startswith(VAULT+'/') and item['Size'] < 4_000_000 and
+                    (key.endswith('/_index.json') or re.fullmatch(re.escape(WORK)+
+                     r'/(?:pending|archive-delivered|visual/stills-v2)/[a-f0-9]{32}\.json',key))):
+                self.remote(key)
+                paths.append(key[len(VAULT)+1:])
+        if paths:
+            manifest = self.temp/'records.txt'
+            manifest.write_text(''.join(k+'\n' for k in sorted(paths)))
+            self.rc('copy',self.remote(VAULT),str(cache),'--files-from-raw',str(manifest),
+                    '--drive-skip-shortcuts','--fast-list','--transfers','8','--retries','1')
+
+    def record(self, path):
+        self.remote(path)
+        need(path.startswith(VAULT+'/') and self.known[path]['Size']<4_000_000,'bad receipt')
+        cached = self.temp/'records'/path[len(VAULT)+1:]
+        if cached.is_file():
+            need(file_hash(cached,'md5')==self.known[path]['Hashes']['md5'],'changed receipt')
+            return json.loads(cached.read_bytes())
+        return json.loads(self.rc('cat',self.remote(path)))
+
     def stat(self, key):
         return json.loads(self.rc('lsjson',self.remote(key),'--stat','--hash-type','md5'))
 
@@ -136,8 +163,7 @@ class Drive:
         path = WORK+'/'+key
         if path not in self.known:
             return None
-        need(self.known[path]['Size']<4_000_000,'oversize receipt')
-        return json.loads(self.rc('cat',self.remote(path)))
+        return self.record(path)
 
     def move(self, src, dest, md5):
         if dest not in self.known:
@@ -150,7 +176,7 @@ class Drive:
         self.known[dest] = result
 
 
-def extract(path, out):
+def extract(path, out, *, picture_only=False):
     info = json.loads(cmd('ffprobe','-v','error','-show_entries',
                           'format=duration:format_tags=creation_time,com.apple.quicktime.creationdate:stream=codec_type','-of','json',str(path)))
     n = float(info['format']['duration'])
@@ -170,7 +196,7 @@ def extract(path, out):
             break
     need(sheet.exists() and 0<sheet.stat().st_size<=300000,'contact sheet limit')
     parts = []
-    if any(x['codec_type']=='audio' for x in info['streams']):
+    if not picture_only and any(x['codec_type']=='audio' for x in info['streams']):
         for i in range(math.ceil(n/30)):
             audio = out/f'audio-{i:02d}.m4a'
             ff('-ss',str(i*30),'-t','30','-map','0:a:0','-vn','-map_metadata','-1',
@@ -319,9 +345,62 @@ def groups(rows, activity=None):
     yield from current.values()
 
 
+def review_cut(d, ai, batch, indexed, checkpoint):
+    """A silent review inside the vault. Never issues a delivered or publishable receipt."""
+    route = BIBLE['series']['The_Hunt']
+    name = select_profile(route)
+    style = profile_for(name)
+    key = fingerprint(['camera-review-v2',batch,route,style])
+    output = WORK+'/previews/'+key+'.mp4'
+    receipt = d.read_json('review/'+key+'.json')
+    if receipt and output in d.known:
+        need(receipt['graph'].get('review_only') and
+             d.known[output]['Hashes']['md5']==receipt['md5'], 'review changed')
+        return 'review verified'
+    sources, sheets, media = {}, [], []
+    for h, stamp, subject in batch:
+        checkpoint()
+        folder = d.temp/('review-'+h)
+        folder.mkdir(exist_ok=True)
+        src = folder/'source.MOV'
+        if h in indexed:
+            x = indexed[h]
+            d.fetch(x['media'],src)
+            sheet = d.fetch(x['sheet'],folder/'_contact_sheet.jpg')
+        else:
+            d.rc('copyto',d.phone_files[h],str(src),'--drive-skip-shortcuts')
+            x = extract(src,folder,picture_only=True)
+            sheet = folder/'_contact_sheet.jpg'
+        need(file_hash(src)==h and x['captured']==stamp and
+             file_hash(sheet)==x['sheet_sha256'],'review input changed')
+        sources[h]=src
+        sheets.append(sheet)
+        media.append(dict(id=h,frames=x['frames'],speech=[],ranges=[(0,x['frames'])],
+                          routing=dict(roles=['hunt_opening','hunt_moment'],clean=True,clear=[])))
+    checkpoint()
+    try:
+        slots, plan = ai.review_plan(media,sheets,route['seconds'][1]*30,
+                                   round(style['cut_rhythm_sec']['max']*30))
+    except Hold as exc:
+        if str(exc) in ('hunt needs footage','hunt needs clean opening'):
+            return 'waiting: review footage'
+        raise
+    scenes = [dict(scene_number=i,beat_role=s['role'],frames=s['frames'],
+                   source_frame=c['start_frame'],sha256=c['source'],focal_point_quadrant='center',
+                   effect_preset='raw_clean' if i==1 else 'detail_hold',
+                   overlay_text=None,callout_pin=None)
+              for i,(s,c) in enumerate(zip(slots,plan['cuts']),1)]
+    graph = dict(series='The_Hunt',review_only=True,capture_order=batch,style_profile=name,
+                 style_digest=fingerprint(style),total_duration_sec=sum(s['frames'] for s in scenes)/30,
+                 scenes=scenes,audio_track=dict(music_bed='none',voice_clips=[]),qa_verification={})
+    checkpoint()
+    deliver(d,graph,ai,key,review_sources=sources)
+    return 'private draft'
+
+
 def sweep(d, mode, ai, now, budget=None):
-    """budget: seconds after which no new ingest starts (#272). Deferred sources resume next run."""
-    started = time.time()
+    """Stop starting work at the budget and resume from immutable receipts (#272)."""
+    started = time.monotonic()
     deadline = started + budget if budget is not None else None
     d.inventory()
     events = Counter()
@@ -330,11 +409,20 @@ def sweep(d, mode, ai, now, budget=None):
         counts = Counter()
         for k, v in events.items():
             counts['held' if k.startswith('held:') else k] += v
-        print(f'[intake] {stage} t={int(time.time()-started)}s {json.dumps(counts, sort_keys=True)}',
+        print(f'[intake] {stage} t={int(time.monotonic()-started)}s {json.dumps(counts, sort_keys=True)}',
               file=sys.stderr, flush=True)
+    def out_of_time():
+        return deadline is not None and time.monotonic() >= deadline
+    def checkpoint():
+        if out_of_time():
+            raise Deferred()
+    class Deferred(Exception):
+        pass
     def attempt(fn):
         try:
             events[fn()] += 1
+        except Deferred:
+            events['deferred: time budget'] += 1
         except Exception as exc:
             # Provider errors and filenames can contain private text.
             events['held: '+(str(exc) if isinstance(exc,Hold) else type(exc).__name__)] += 1
@@ -356,6 +444,9 @@ def sweep(d, mode, ai, now, budget=None):
             return dict(timeline=len(timeline))
     if active and scripted:
         ai.labels = reviewed_labels(d, WORK)
+        if not out_of_time():
+            beat('prefetch')
+            d.warm()
     if active:
         for path in sorted(d.known):
             if path.startswith(WORK+'/pending/') and path.endswith('.json'):
@@ -400,15 +491,13 @@ def sweep(d, mode, ai, now, budget=None):
                     h = item['Hashes']['md5']
                     d.put_json('indexed/'+h+'.json',{'sha256':d.read_json('pending/'+h+'.json')['sha256']})
                 return outcome
-            if deadline is not None and time.time() > deadline:
+            if out_of_time():
                 events['deferred: time budget'] += 1
                 continue
             attempt(process)
             beat('ingest')
     if not active:
         return dict(events)
-    def out_of_time():
-        return deadline is not None and time.time() > deadline
     if events['deferred: time budget'] or out_of_time():
         # Never cut a shoot from part of its clips; the next run continues from the receipts.
         if not events['deferred: time budget']:
@@ -416,12 +505,12 @@ def sweep(d, mode, ai, now, budget=None):
         beat('stopped at time budget')
         return dict(events)
     beat('collect')
-    rows, observations = [], {}
+    rows, observations, indexed = [], {}, {}
     for path in sorted(d.known):
         if not re.fullmatch(VAULT+r'/[A-Za-z_]+/[a-f0-9]{64}/_index.json',path):
             continue
         def collect():
-            x = json.loads(d.rc('cat',d.remote(path)))
+            x = d.record(path)
             route = x['routing']['series']
             need(path==VAULT+'/'+route+'/'+x['sha256']+'/_index.json' and
                  x['media']==path.replace('_index.json','source.MOV') and x['sheet']==path.replace('_index.json','_contact_sheet.jpg'),
@@ -435,22 +524,50 @@ def sweep(d, mode, ai, now, budget=None):
                 sale = x.get('sale_slug')
                 x = apply_label(x,label,sale if sale and verified_sale(sale) else None)
                 label = x['label']
+                indexed[x['sha256']] = x
                 duration=label.get('duration',x['seconds'])
                 observations[x['sha256']] = dict(label, kind='video', duration=duration, captured=x.get('captured'),
-                    speech_cues=speech_cues(d,x,ai),
+                    speech_cues=[],
                     ids=[d.known[x['media']].get('ID')], segments=x['segments'] if x['owner_audio'] else [])
                 route = x['routing']['series']
             if route==BROLL:
                 return 'b_roll'
             if WORK+'/delivered/'+x['sha256']+'.json' in d.known:
                 return 'completed'
+            if scripted:
+                observations[x['sha256']]['speech_cues'] = speech_cues(d,x,ai)
             rows.append(x)
             return 'candidate'
+        if out_of_time():
+            events['deferred: time budget'] += 1
+            beat('deferred collection')
+            return dict(events)
         attempt(collect)
+    beat('collected')
+    if scripted and timeline and not any(k.startswith('held:') for k in events):
+        from video_timeline import review_groups, preceding_context
+        for batch in review_groups(timeline, indexed, ai.labels, d.phone_labels, d.known, WORK):
+            if out_of_time():
+                events['deferred: time budget'] += 1
+                return dict(events)
+            context = preceding_context(timeline, d.phone_labels, ai.labels, batch[0][0])
+            if context:
+                def remember():
+                    record = dict(context=context,shoot=batch,transaction_verified=False)
+                    key = 'moments/context/'+fingerprint(record)+'.json'
+                    if WORK+'/'+key not in d.known:
+                        d.put_json(key,record)
+                    return 'private context'
+                attempt(remember)
+            attempt(lambda: review_cut(d, ai, batch, indexed, checkpoint))
+            beat('private review')
     if scripted:
         from video_memory import record_memory
         anchors={}
-        attempt(lambda: record_memory(d, WORK, ai.labels, observations,anchors,timeline,activity))
+        beat('memory')
+        attempt(lambda: record_memory(d, WORK, ai.labels, observations,anchors,timeline,activity,
+                                      {x['sha256'] for x in rows}, checkpoint))
+        beat('grouped')
         for row in rows:
             row['target']=anchors.get(row['sha256'])
         if not events['memory'] or any(k.startswith('held:') for k in events):

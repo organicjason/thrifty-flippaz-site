@@ -268,8 +268,13 @@ def audit(file,graph,expected,ai):
     return dict(frames=count,lufs=float(levels['input_i']),peak=float(levels['input_tp']),checks=reviews)
 
 
-def deliver(d,graph,ai,key):
+def deliver(d,graph,ai,key,*,review_sources=None):
     ready = '04_READY_TO_POST/'+key+'.mp4'
+    review_only = review_sources is not None
+    need(review_only == bool(graph.get('review_only')), 'review output scope')
+    if review_only:
+        ready = '02_INDEXED_VAULT/_pipeline/previews/'+key+'.mp4'
+        need(graph['audio_track']==dict(voice_clips=[],music_bed='none'), 'review audio')
     receipt = d.read_json('review/'+key+'.json')
     if receipt and ready in d.known:
         need(d.stat(ready)['Hashes']['md5']==receipt['md5'],'ready output conflict')
@@ -288,7 +293,7 @@ def deliver(d,graph,ai,key):
     for scene in graph['scenes']:
         h = scene['sha256']
         if h not in sources:
-            src = d.fetch(scene['media_file'],work/(h+'.MOV'))
+            src = review_sources[h] if review_only else d.fetch(scene['media_file'],work/(h+'.MOV'))
             need(file_hash(src)==h,'selected media changed')
             sources[h] = src
     output = work/'result.mp4'
@@ -303,5 +308,7 @@ def deliver(d,graph,ai,key):
         d.put('02_INDEXED_VAULT/_pipeline/previews/'+key+'.jpg',proof)
         record['preview_sha256'] = file_hash(proof)
         record['graph']['qa_verification']['focal_points_unobstructed'] = None
+    if review_only:
+        record['graph']['qa_verification'] = dict(technical_checks=True, editorial_approval=None)
     d.put_json('review/'+key+'.json',record)
     d.put(ready,output)
