@@ -132,7 +132,7 @@ def sync(d):
     films=[]
     rejected=0
     for path in sorted(dirs,key=lambda k:dirs[k]["ModTime"],reverse=True):
-        m=re.fullmatch(WORK+r"/review/((?:studio-bundle-)?[a-f0-9]{64})\.json",path)
+        m=re.fullmatch(WORK+r"/review/([a-f0-9]{64}|studio-bundle-[a-f0-9]{64}(?:-review-[0-9]+)?)\.json",path)
         if not m:
             continue
         target=WORK+"/previews/"+m[1]+".mp4"
@@ -147,7 +147,7 @@ def sync(d):
         if rec.get("md5")!=dirs[target]["Hashes"]["md5"]:
             continue
         if owner:
-            if not (rec.get('creative',{}).get('bundle')==m[1].removeprefix("studio-bundle-")
+            if not (rec.get('creative',{}).get('bundle')==m[1].removeprefix("studio-bundle-").split("-review-")[0]
                     and rec.get('review_only') is True and plan_key in dirs):
                 continue
         elif not rec.get("graph",{}).get("story"):
