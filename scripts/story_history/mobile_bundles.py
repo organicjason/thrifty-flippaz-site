@@ -149,7 +149,7 @@ def prepare_request(history, event):
 
 def checked_review(row):
     """Private preview display constraints, not a shot list or global clearance."""
-    if not isinstance(row,dict) or row.get('reviewed') is not True or row.get('scope')!='owner-private-preview' or row.get('use') not in ('buyer_message','inspection'):
+    if not isinstance(row,dict) or row.get('reviewed') is not True or row.get('scope')!='owner-private-preview' or row.get('use') not in ('buyer_message','account_check','inspection'):
         raise ValueError('Missing owner-preview source safety review')
     if not isinstance(row.get('description'),str) or not row['description'].strip():
         raise ValueError('Missing observed source description')

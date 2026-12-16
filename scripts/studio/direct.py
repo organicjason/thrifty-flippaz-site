@@ -180,7 +180,7 @@ def survey(media, work, labels):
             sys.path.insert(0,os.path.join(ROOT,'scripts/story_history'))
             from mobile_bundles import checked_review
             review=checked_review(review)
-            policy=dict(subject='screen' if review['use']=='buyer_message' else 'object',use=review['use'],windows=review['windows'],item_specific=False,sensitive_seconds=[],owner_review=True)
+            policy=dict(subject='screen' if review['use'] in ('buyer_message','account_check') else 'object',use=review['use'],windows=review['windows'],item_specific=False,sensitive_seconds=[],owner_review=True)
         else:
             policy = source_policy(labels.get(digest), 'video' if is_video else 'photo')
         if not policy or any(src['digest']==digest for src in sources):
@@ -261,7 +261,7 @@ Hard rules:
 - Each shot's dur is a multiple of 1.25 s (1.25 / 2.5 / 3.75). Total 15-30 s (10-30 s if under 20 s of footage exists; shorter beats padded). 5-12 shots. Never reuse a moment.
   Hook in the first 2.5 s, one payoff, a punchline ending (sticker or signoff).
 - Headline lines 2-6 words, end with a period. Line 1 white, line 2 gold. Kickers: 'PLACE / DATE' or 'SOURCE / PRICE'.
-- Never draw or rewrite messages. Use only actual reviewed message crops. Only use ladder / stat with real numbers.
+- All owner-selected footage is intentional content material. People, names and real messages are not grounds for excluding a video. Never draw or rewrite messages. For reviewed screen video, use actual pixels as focused POV: a tight shot on the moving message bubbles, typing, or relevant sales figures, not the entire screen. Put it after the branded hook. Choose screen_crop={"x":int,"y":int,"w":int,"h":int} on a 0–1000 normalized grid relative to the whole source frame (x/y top-left, w/h extent). Crop away irrelevant UI and any phone numbers, account/card numbers, passwords, addresses or credentials. Do not include a crop whose region cannot be safely used. Only use ladder / stat with real numbers.
 
 """ + VOICE + """
 
@@ -323,7 +323,7 @@ def validate(plan, sources, facts, sharp, *, activity_only=False, owner_bundle=F
             probs.append('Keep the owner chosen story in capture order after the hook')
         for src in sources:
             if src['policy'].get('subject')=='screen' and not any(s.get('src')==src['src'] for s in shots[1:]):
-                probs.append('Retain the intentional reviewed buyer-message beat after the opener')
+                probs.append('Retain the intentional reviewed screen evidence beat after the opener')
     if not 4 <= len(shots) <= 14:
         probs.append(f'{len(shots)} shots; use 5-12')
     for i, s in enumerate(shots):
@@ -348,8 +348,13 @@ def validate(plan, sources, facts, sharp, *, activity_only=False, owner_bundle=F
                 probs.append(f"shot {i}: ladder with {len(s.get('rows', [])[:5])} rows needs dur >= {render.snap(need + 0.6)} s")
         policy = src.get('policy') if src else None
         if policy:
-            if policy.get('subject')=='screen' and (i==0 or s['piece']!='footage'):
-                probs.append('Reviewed original message must be an unobstructed footage beat after the branded opener')
+            if policy.get('subject')=='screen':
+                if i==0 or s['piece']!='footage':
+                    probs.append('Reviewed original screen evidence must follow the branded opener as POV footage')
+                if not render.valid_screen_crop(s.get('screen_crop')):
+                    probs.append(f'shot {i}: choose a tight valid screen_crop focused on the relevant bubbles, typing or figures')
+            elif 'screen_crop' in s:
+                probs.append(f'shot {i}: screen_crop is only for reviewed screen evidence')
             if s['piece'] in ('reveal','tag') and not policy['item_specific']:
                 probs.append(f"shot {i}: missing item evidence")
             if not policy['windows'] and s.get('source_use')!=policy['use']:
@@ -493,7 +498,7 @@ def render_plan(plan,media,reel):
         plan['owner_original_audio']=True
         mapping=json.loads(Path('studio-inputs.json').read_text())
         for shot in plan['shots']:
-            shot['owner_audio_mute']=mapping.get(shot.get('src'),{}).get('owner_review',{}).get('use')=='buyer_message'
+            shot['owner_audio_mute']=mapping.get(shot.get('src'),{}).get('owner_review',{}).get('use') in ('buyer_message','account_check')
             shot['owner_screen']=shot['owner_audio_mute']
             # No private dialogue is invented or attributed; actual audio stays in this review draft.
     else:
@@ -580,7 +585,7 @@ def main(media, out, notes, motion=None):
                  "Transcript:\n" + ('\n'.join(words) or '(no speech)') +
                  "\nImages: stamped contact sheets for each video, then stills/screenshots.")]
     if owner_bundle:
-        user.append(dict(type='text',text='OWNER-CONFIRMED STORY: The note and the ordered selection define one intentional narrative. The sources above are in camera capture order and the images below correspond exactly to that order. Give every source a literal account in sources_seen keyed by its filename. Start with a distinct Thrifty Flippaz branded hook establishing the situation, then follow the source chronology through the setup, dialogue/action, turn and payoff. Use the actual original visual evidence and verified source speech. Unattributed speech context helps identify where talking happens but is not a verified claim or caption; preserve natural complete spoken phrases where they fit; never replace the story with generic shopping footage. Apply the benchmark motion graphics as editorial beats (not decorative fillers). Choose the recipe that fits the whole narrative. Use the footage piece for clean POV, including any reviewed buyer-message source inside its permitted window after the opening. The source review is only a display boundary, not a requested cut. Do not open on a chat screen or invent dialogue or transactions.'))
+        user.append(dict(type='text',text='OWNER-CONFIRMED STORY: The note and the ordered selection define one intentional narrative. The sources above are in camera capture order and the images below correspond exactly to that order. Give every source a literal account in sources_seen keyed by its filename. Start with a distinct Thrifty Flippaz branded hook establishing the situation, then follow the source chronology through the setup, dialogue/action, turn and payoff. Use the actual original visual evidence and verified source speech. Unattributed speech context helps identify where talking happens but is not a verified claim or caption; preserve natural complete spoken phrases where they fit; never replace the story with generic shopping footage. Apply the benchmark motion graphics as editorial beats (not decorative fillers). Choose the recipe that fits the whole narrative. Use the footage piece for focused POV: cut to real message bubbles and typing or relevant sales figures using screen_crop inside the permitted window after the opening. Crop away unrelated UI and sensitive identifiers. Every uploaded source is eligible editorial material; source review is only a display boundary, not a privacy classification or requested cut. Do not open on a chat screen or invent dialogue or transactions.'))
     else:
         sheets.sort(key=lambda p: not p.endswith('.sheet.jpg'))
     user += [img_part(p) for p in (sheets if owner_bundle else sheets[:10])]
