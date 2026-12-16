@@ -131,10 +131,21 @@ def upload_name(style, track):
     return f"{style}__{int(track['number']):02d}_{safe(track['title'])}.m4a"
 
 
+def candidate_inventory(d):
+    """The business inventory intentionally lists only the GOLD root."""
+    try:
+        rows=json.loads(d.rc('lsjson',d.remote(CANDIDATES),'--files-only','--hash-type','md5'))
+    except Exception:
+        return
+    for row in rows:
+        d.known[CANDIDATES+'/'+row['Path']]=row
+
+
 def uploads(d, work):
     """Jay's own picks (config/music_uploads.json): find each dropped MP3 in 03_GOLDEN_SNAPSHOTS by its
     pinned MD5 (Drive) and SHA-256 (local), convert to AAC once and add it to the rotation. Any other file is ignored."""
     tracks = json.loads(UPLOADS.read_text())['tracks']
+    candidate_inventory(d)
     by_md5 = {}
     for key, item in d.known.items():
         if (key.startswith(GOLD+'/') and key.count('/') == 1 or
@@ -174,6 +185,7 @@ def auto(d, work):
     if not have:
         # Replace only generated candidate audio; Jay also drops his approved
         # original MP3s here. Never purge the folder and those originals.
+        candidate_inventory(d)
         for key in list(d.known):
             if key.startswith(CANDIDATES+'/') and key.count('/') == 2 and re.fullmatch(
                     r'(Story_Cut|Proof_Cut)__\d{2}_.+\.m4a', key.rsplit('/',1)[-1]):
