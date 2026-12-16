@@ -71,6 +71,22 @@ class TestOpenAIBudget(unittest.TestCase):
             self.reserve()
         self.assertEqual(b.spent_today(self.d.known, WORK, r.day), 1804805)
 
+    def test_owner_bundle_render_is_not_deferred_but_still_counted(self):
+        for _ in range(5):
+            self.reserve()
+        with self.assertRaisesRegex(Hold, 'deferred: openai budget'):
+            self.reserve()
+        with patch.dict(os.environ, TF_OWNER_BUNDLE='a'*64):
+            r = self.reserve()
+            self.assertTrue(r.settle(dict(prompt_tokens=20000, completion_tokens=2000, total_tokens=22000)))
+            # Only the owner's Studio render is exempt; another purpose in the same run keeps the cap.
+            with self.assertRaisesRegex(Hold, 'deferred: openai budget'):
+                b.reserve(self.d, WORK, 'gpt-4o', 128000, 4096, 'labels')
+        with patch.dict(os.environ, TF_OWNER_BUNDLE='not-a-bundle'):
+            with self.assertRaisesRegex(Hold, 'deferred: openai budget'):
+                self.reserve()
+        self.assertEqual(b.spent_today(self.d.known, WORK, r.day), 5*360961 + 70001)
+
     def test_orphan_or_conflicting_settlement_holds(self):
         r = self.reserve()
         self.d.known[f'{WORK}/{b.SETTLED}{r.day}/1-{"a"*16}.json'] = {}
