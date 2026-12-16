@@ -30,12 +30,6 @@ _LOCK = Lock()
 
 def cap_microdollars():
     asked = Decimal(os.getenv('OPENAI_DAILY_BUDGET_USD', str(CAP_USD)))
-    # Jay approved exactly $0.75 of additional capacity for this private review on Dec 16.
-    # Test branch only: preserve the shared serialized reservation-and-settlement ledger.
-    if (os.getenv('GITHUB_ACTIONS') == 'true' and os.getenv('GITHUB_EVENT_NAME') == 'workflow_dispatch'
-            and os.getenv('GITHUB_WORKFLOW') == 'Studio' and os.getenv('GITHUB_REF_NAME') == 'joint/315-real-review'
-            and datetime.datetime.now(datetime.timezone.utc).date().isoformat() == '2026-12-16'):
-        return int((CAP_USD + Decimal('0.75')) * 1_000_000)
     return int(min(asked, CAP_USD) * 1_000_000)
 
 
@@ -136,6 +130,13 @@ class Reservation(int):
             return False
 
 
+def owner_render(purpose):
+    """Jay 2026-12-16: "no cap" for his own videos. A confirmed owner bundle's Director calls are
+    never deferred by the daily cap; each bundle renders once with at most two plan calls, and
+    every call is still reserved, settled and counted. Scheduled callers (labels, research) keep the cap."""
+    return purpose == 'studio' and bool(re.fullmatch(r'[0-9a-f]{64}', os.getenv('TF_OWNER_BUNDLE', '')))
+
+
 def reserve(drive, work, model, max_input_tokens, max_output_tokens, purpose):
     """Count the full authorization, even when the remote response times out."""
     if min(max_input_tokens,max_output_tokens) <= 0:
@@ -144,7 +145,7 @@ def reserve(drive, work, model, max_input_tokens, max_output_tokens, purpose):
         day = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
         charge = upper_charge(model, max_input_tokens, max_output_tokens)
         refresh_spend(drive, work, day)
-        if spent_today(drive.known, work, day) + charge > cap_microdollars():
+        if spent_today(drive.known, work, day) + charge > cap_microdollars() and not owner_render(purpose):
             raise Hold('deferred: openai budget')
         ident = uuid.uuid4().hex[:16]
         drive.put_json(f'{PREFIX}{day}/{charge}-{ident}.json',
