@@ -168,3 +168,13 @@ jobs:
           G_TOKEN: ${{ secrets.VIDEO_REFRESH_TOKEN }}
         run: /usr/bin/python3 scripts/story_history/sync_mobile_bundles.py
 
+  owner-studio:
+    # Same confirmed owner event, existing Studio renderer, private draft only.
+    needs: previews
+    if: needs.previews.result == 'success'
+    permissions:
+      contents: read
+    uses: organicjason/thrifty-flippaz-site/.github/workflows/studio.yml@production/cloudflare
+    with:
+      owner_bundle: true
+    secrets: inherit

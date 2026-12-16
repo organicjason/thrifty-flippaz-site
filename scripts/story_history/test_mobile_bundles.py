@@ -70,6 +70,25 @@ class TestBundles(unittest.TestCase):
         with self.assertRaises(ValueError):
             m.prepare_request({"events":{}},event)
 
+    def test_normal_request_consumption_is_ordered_and_idempotent(self):
+        r=m.confirm(self.sheet,[C,A,B],"Sale to hunt")
+        event=m.event_batch(self.sheet,r,self.ids)["events"][0]
+        h={"events":{event["id"]:event},"assets":{i:dict(name="clip.MOV",sha256=d,cleared=True,private=(i==J),edits=[dict(plan="old-generic")]) for i,d in ((I,A),(J,B),(K,C))}}
+        body,held=m.next_request(h,set())
+        self.assertEqual(held,0)
+        self.assertIn("bundle: "+r["id"],body)
+        self.assertIn("Sale to hunt",body)
+        self.assertEqual([line for line in body.splitlines() if line in {I,J,K}],[I,K])
+        name="studio-"+event["id"]
+        receipt={f"previews/{name}.mp4",f"previews/{name}.plan.json",f"review/{name}.json"}
+        self.assertEqual(m.next_request(h,receipt),(None,0))
+        self.assertEqual(m.next_request(h,{f"previews/{name}.mp4"}),(None,1))
+        h["assets"][K]["cleared"]=False
+        self.assertEqual(m.next_request(h,set()),(None,1))
+        h["assets"][K]["cleared"]=True
+        h["assets"][K]["sha256"]=D
+        self.assertEqual(m.next_request(h,set()),(None,1))
+
     def test_library_capture_and_unavailable_original(self):
         self.memory["labels"][D]=dict(ids=[M],kind="video",captured=T-10,time_basis="exif")
         sheet=m.make_sheet(self.timeline,self.memory,DAY,self.ids-{K})

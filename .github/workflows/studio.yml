@@ -5,6 +5,11 @@ on:
   push:
     branches: [production/cloudflare]
     paths: [config/studio-request.txt]
+  workflow_call:
+    inputs:
+      owner_bundle:
+        type: boolean
+        default: true
   workflow_dispatch:
     inputs:
       private_request:
@@ -23,6 +28,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          ref: production/cloudflare
           persist-credentials: false
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone python3-venv
       - name: Install shared Studio dependencies and transcription
@@ -63,15 +69,33 @@ jobs:
           rclone copyto tf:02_INDEXED_VAULT/_pipeline/studio-request.txt "$RUNNER_TEMP/request.txt" --drive-skip-shortcuts
           test -s "$RUNNER_TEMP/request.txt"
           cp "$RUNNER_TEMP/request.txt" config/studio-request.txt
+      - name: Read next confirmed owner bundle
+        id: owner
+        if: inputs.owner_bundle
+        env:
+          VIDEO_DRIVE_JSON: ${{ secrets.VIDEO_DRIVE_JSON }}
+          G_ID: ${{ secrets.VIDEO_CLIENT_ID }}
+          G_SECRET: ${{ secrets.VIDEO_CLIENT_SECRET }}
+          G_TOKEN: ${{ secrets.VIDEO_REFRESH_TOKEN }}
+        run: |
+          umask 077
+          python3 scripts/story_history/sync_mobile_bundles.py --next-request "$RUNNER_TEMP/owner-request.txt"
+          if test -s "$RUNNER_TEMP/owner-request.txt"; then
+            cp "$RUNNER_TEMP/owner-request.txt" config/studio-request.txt
+            echo 'ready=true' >> "$GITHUB_OUTPUT"
+          fi
       - name: Stage each Drive original separately
+        if: '!inputs.owner_bundle || steps.owner.outputs.ready == ''true'''
         env:
           RCLONE_CONFIG: ${{ runner.temp }}/rclone.conf
         run: python3 scripts/studio/workspace.py stage
       - name: Transcribe verified owner intervals only
+        if: '!inputs.owner_bundle || steps.owner.outputs.ready == ''true'''
         env:
           RCLONE_CONFIG: ${{ runner.temp }}/rclone.conf
         run: python3 scripts/video_story.py --verified-stage
       - name: Direct, render, review
+        if: '!inputs.owner_bundle || steps.owner.outputs.ready == ''true'''
         env:
           RCLONE_CONFIG: ${{ runner.temp }}/rclone.conf
           TF_VERIFIED_STAGE: '1'
@@ -81,6 +105,7 @@ jobs:
           OPENAI_API_KEY: ${{ secrets.CHATGBTAPI }}
         run: |
           notes=$(sed -n 's/^notes: *//p' config/studio-request.txt)
+          export TF_OWNER_BUNDLE=$(sed -n 's/^bundle: *//p' config/studio-request.txt)
           export STUDIO_MOTION=$(sed -n 's/^motion: *//p' config/studio-request.txt)
           echo "motion: ${STUDIO_MOTION:-a}" | tee -a "$GITHUB_STEP_SUMMARY"
           if test -f studio-base.json; then export TF_DRAFT_PLAN=studio-base.json; fi
@@ -88,8 +113,14 @@ jobs:
           python3 scripts/studio/direct.py media out "$notes" > "$RUNNER_TEMP/direct.log" 2>&1
           /usr/bin/python3 scripts/studio/workspace.py seal
       - name: Save to Drive 02_INDEXED_VAULT/_pipeline/previews
+        if: '!inputs.owner_bundle || steps.owner.outputs.ready == ''true'''
         run: |
           name="studio-$(date -u +%Y%m%d)-${{ github.run_id }}"
+          if [ '${{ inputs.owner_bundle }}' = true ]; then
+            bundle=$(sed -n 's/^bundle: *//p' config/studio-request.txt)
+            [[ "$bundle" =~ ^[a-f0-9]{64}$ ]] || exit 1
+            name="studio-bundle-$bundle"
+          fi
           export RCLONE_CONFIG="$RUNNER_TEMP/rclone.conf"
           store="tf:02_INDEXED_VAULT/_pipeline"
           save() {

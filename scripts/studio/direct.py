@@ -166,7 +166,9 @@ def source_policy(row,kind):
 def survey(media, work, labels):
     os.makedirs(work, exist_ok=True)
     sources, sheets, words, sharp = [], [], [], {}
-    for name in sorted(os.listdir(media)):
+    mapping=Path('studio-inputs.json')
+    staged=json.loads(mapping.read_text()) if mapping.is_file() and os.environ.get('TF_VERIFIED_STAGE')=='1' else None
+    for name in (staged if staged is not None else sorted(os.listdir(media))):
         p = os.path.join(media, name)
         is_video = render.is_video(p)
         if not is_video and not name.lower().endswith(('.jpg','.jpeg','.png')):
@@ -176,6 +178,11 @@ def survey(media, work, labels):
         policy = source_policy(labels.get(digest), 'video' if is_video else 'photo')
         if not policy or any(src['digest']==digest for src in sources):
             continue
+        label=labels[digest]
+        context=dict(description=label.get('description',''),objects=label.get('objects',[]),
+                     moments=label.get('moments',[]),capture_order=len(sources)+1)
+        if staged is not None and staged[name]['sha256']!=digest:
+            raise ValueError('Staged original changed')
         if is_video:
             if name.lower().startswith(('screenrecording','screen recording')):
                 raise ValueError('Use a reviewed source crop before editing screen footage')
@@ -195,7 +202,7 @@ def survey(media, work, labels):
                     break
             blurry = [round(i / 2, 1) for i in range(len(v)) if v[i] < 0.45 * med]
             sources.append(dict(src=name, kind='video', digest=digest, policy=policy, seconds=round(d, 2), sharpest_moments=sorted(moments),
-                                blurry_seconds=blurry[:60]))
+                                blurry_seconds=blurry[:60], **context))
             step = max(0.5, d / 48)
             sheet = os.path.join(work, name + '.sheet.jpg')
             subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', p, '-vf',
@@ -205,14 +212,15 @@ def survey(media, work, labels):
             tp = os.path.splitext(p)[0] + '.transcript.json'
             if os.path.exists(tp):
                 for s in json.load(open(tp)):
-                    words.append(f"{name} {s['start']:.1f}-{s['end']:.1f}s: {s['text']}")
+                    if s.get('sha256')==digest and type(s.get('start_ms')) is int and type(s.get('end_ms')) is int and 0<=s['start_ms']<s['end_ms']<=d*1000+50:
+                        words.append(f"{name} {s['start_ms']/1000:.1f}-{s['end_ms']/1000:.1f}s: {s['text']}")
         elif name.lower().endswith(('.jpg', '.jpeg', '.png')):
             from PIL import Image
             w, h = Image.open(p).size
             screenshot = name.lower().endswith('.png') and h > w * 1.9
             if screenshot:
                 continue
-            sources.append(dict(src=name, kind='still', digest=digest,policy=policy))
+            sources.append(dict(src=name, kind='still', digest=digest,policy=policy, **context))
             sheets.append(p)
     return sources, sheets, words, sharp
 
@@ -278,7 +286,7 @@ def strings(shot):
     return out
 
 
-def validate(plan, sources, facts, sharp, *, activity_only=False):
+def validate(plan, sources, facts, sharp, *, activity_only=False, owner_bundle=False):
     probs, known = [], {s['src']: s for s in sources}
     allowed = numbers(facts)
     nums = [float(n) for n in allowed if len(n) < 6]
@@ -290,6 +298,15 @@ def validate(plan, sources, facts, sharp, *, activity_only=False):
     footage = sum(x.get('seconds', 0) for x in sources if x['kind'] == 'video')
     floor = 15 if footage >= 20 else 10  # thin footage: a shorter reel beats a padded one
     shots = plan.get('shots', [])
+    if owner_bundle:
+        seen=plan.get('sources_seen')
+        if not isinstance(seen,dict) or set(seen)!=set(known) or not all(isinstance(v,str) and v.strip() for v in seen.values()):
+            probs.append('Describe every ordered source, even if not used on screen')
+        if shots and shots[0].get('piece') not in ('hook','title_card'):
+            probs.append('Begin with the branded house hook, not raw footage or messages')
+        order=[known[s['src']]['capture_order'] for s in shots[1:] if s.get('src') in known]
+        if order!=sorted(order):
+            probs.append('Keep the owner chosen story in capture order after the hook')
     if not 4 <= len(shots) <= 14:
         probs.append(f'{len(shots)} shots; use 5-12')
     for i, s in enumerate(shots):
@@ -325,7 +342,7 @@ def validate(plan, sources, facts, sharp, *, activity_only=False):
             if policy and policy['windows'] and not any(
                     w['use']==s.get('source_use') and w['start']<=s['at']
                     and s['at']+s['dur']<=w['end']
-                    and (w['evergreen'] or policy['item_specific'] or
+                    and (owner_bundle or w['evergreen'] or policy['item_specific'] or
                          (activity_only and s['piece'] in ('hook','footage','callout','gag_card','sticker','signoff')))
                     for w in policy['windows']):
                 probs.append(f"shot {i}: outside labeled range")
@@ -476,7 +493,7 @@ def plan_until_valid(msgs, sources, facts, sharp, tries=4):
     for attempt in range(tries):
         plan = ai(msgs)
         alternate=bool(os.environ.get('TF_DRAFT_PLAN'))
-        probs = validate(plan, sources, facts, sharp, activity_only=alternate)
+        probs = validate(plan, sources, facts, sharp, activity_only=alternate, owner_bundle=bool(os.environ.get('TF_OWNER_BUNDLE')))
         if alternate:
             shots=plan.get('shots',[])
             if any('captions' in s or s.get('piece') not in
@@ -519,12 +536,20 @@ def main(media, out, notes, motion=None):
     sources, sheets, words, sharp = survey(media, work, studio_labels())
     if sum(src['kind']=='video' for src in sources)<2:
         raise SystemExit('Waiting for distinct labeled footage')
+    owner_bundle=bool(os.environ.get('TF_OWNER_BUNDLE'))
+    if owner_bundle:
+        expected=list(json.loads(Path('studio-inputs.json').read_text()))
+        if [s['src'] for s in sources]!=expected:
+            raise SystemExit('Selected source could not be surveyed; hold the entire story')
     facts = notes + '\n' + '\n'.join(words)
     user = [dict(type='text', text=f"Jay's notes: {notes or '(none)'}\nSources: {json.dumps(sources)}\n"
                  "Transcript:\n" + ('\n'.join(words) or '(no speech)') +
                  "\nImages: stamped contact sheets for each video, then stills/screenshots.")]
-    sheets.sort(key=lambda p: not p.endswith('.sheet.jpg'))
-    user += [img_part(p) for p in sheets[:10]]
+    if owner_bundle:
+        user.append(dict(type='text',text='OWNER-CONFIRMED STORY: The note and the ordered selection define one intentional narrative. The sources above are in camera capture order and the images below correspond exactly to that order. Give every source a literal account in sources_seen keyed by its filename. Start with a distinct Thrifty Flippaz branded hook establishing the situation, then follow the source chronology through the setup, dialogue/action, turn and payoff. Use the actual original visual evidence and verified source speech; never replace the story with generic shopping footage. Apply the benchmark motion graphics as editorial beats (not decorative fillers). Choose the recipe that fits the whole narrative. Do not open on a chat screen or invent dialogue or transactions.'))
+    else:
+        sheets.sort(key=lambda p: not p.endswith('.sheet.jpg'))
+    user += [img_part(p) for p in (sheets if owner_bundle else sheets[:10])]
     original=os.environ.get('TF_DRAFT_PLAN')
     if original:
         base=json.loads(Path(original).read_text())

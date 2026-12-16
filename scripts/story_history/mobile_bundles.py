@@ -127,7 +127,7 @@ def event_batch(sheet, receipt, live_ids):
     key="bundle-"+receipt["id"]
     event=dict(id=key,story=key,arc="owner-bundle",date=receipt["date"],summary=receipt["note"],
                evidence="Owner confirmed media grouping and story note",
-               media=[dict(id=r["id"],role="context") for r in rows])
+               media=[dict(id=r["id"],role="context",kind=r["kind"],sha256=r["sha"]) for r in rows])
     # Positive examples are chronological, source-bound, and support future
     # suggestions. They are memory, not automatic identity or permission.
     example=dict(id=receipt["id"],sequence=[r["kind"] for r in rows],
@@ -143,8 +143,28 @@ def prepare_request(history, event):
     if history.get("events",{}).get(key)!=event:
         raise ValueError("Rebuild history with the confirmed event first")
     output=dict(subject=key,format="Reel",stage="review",
-                sources=[m["id"] for m in event["media"]])
+                sources=[m["id"] for m in event["media"]], owner_bundle=True)
     return request(history,output)
+
+
+def next_request(history, paths):
+    """Consume confirmed events, oldest first. A complete or interrupted delivery is never re-rendered automatically."""
+    held=0
+    for event in sorted(history["events"].values(), key=lambda e:(e["date"],e["id"])):
+        ident=event["id"]
+        if event.get("arc")!="owner-bundle" or not ident.startswith("bundle-") or not SHA.fullmatch(ident[7:]):
+            continue
+        name="studio-"+ident
+        artifacts={f"previews/{name}.mp4",f"previews/{name}.plan.json",f"review/{name}.json"}
+        present=artifacts & paths
+        if present:
+            held+=int(present!=artifacts)
+            continue
+        body,reason=prepare_request(history,event)
+        if not reason:
+            return body,held
+        held+=1
+    return None,held
 
 
 def main():

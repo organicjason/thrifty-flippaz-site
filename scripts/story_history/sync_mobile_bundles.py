@@ -19,7 +19,7 @@ from urllib.request import Request, urlopen
 
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/"scripts"))
-from mobile_bundles import make_sheet,event_batch,PT,SHA
+from mobile_bundles import make_sheet,event_batch,next_request,PT,SHA
 WORK='02_INDEXED_VAULT/_pipeline'
 
 
@@ -187,9 +187,34 @@ def sync(d,days):
     print(f"Confirmed owner bundles imported: {imported}; held: {held}. No publishing or model calls.")
 
 
+def prepare_next(d,out):
+    """Normal Studio entry: consume the same durable owner events imported by sync."""
+    from history import drive_scan,catalog
+    # The existing scanner expects the vault entries in known. The pinned business
+    # scanner exposes those separately, so join only these verified originals/indexes.
+    class HistoryView:
+        def __getattr__(self,key): return getattr(d,key)
+        def inventory(self):
+            d.inventory()
+            self.known={**d.known,**d.library}
+    view=HistoryView()
+    scan=drive_scan(view)
+    assets,_=catalog(scan)
+    events={e["id"]:e for e in scan["events"]}
+    history=dict(assets=assets,events=events,units={})
+    paths={p[len(WORK)+1:] for p in view.known if p.startswith(WORK+"/")}
+    request,held=next_request(history,paths)
+    if request:
+        if out.resolve().is_relative_to(ROOT):
+            raise ValueError("Keep owner requests outside the repository")
+        with out.open("x",encoding="utf8") as f: f.write(request)
+    print(f"Owner Studio request ready: {int(bool(request))}; held: {held}")
+
+
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--date",action="append",help="Capture day in Pacific time; default today")
+    p.add_argument("--next-request",type=Path,help="Prepare the next confirmed bundle for the existing Studio workflow")
     a=p.parse_args()
     if not os.environ.get("VIDEO_DRIVE_JSON"):
         os.environ["VIDEO_DRIVE_JSON"]=json.dumps(dict(client_id=os.environ["G_ID"].strip(),
@@ -197,4 +222,6 @@ if __name__=="__main__":
     os.umask(0o077)
     from video_source import business_drive
     with tempfile.TemporaryDirectory() as tmp:
-        sync(business_drive()(Path(tmp)),a.date or [datetime.now(PT).date().isoformat()])
+        d=business_drive()(Path(tmp))
+        if a.next_request: prepare_next(d,a.next_request)
+        else: sync(d,a.date or [datetime.now(PT).date().isoformat()])
