@@ -178,6 +178,7 @@ def auto(d, work):
             if key.startswith(CANDIDATES+'/') and key.count('/') == 2 and re.fullmatch(
                     r'(Story_Cut|Proof_Cut)__\d{2}_.+\.m4a', key.rsplit('/',1)[-1]):
                 d.rc('deletefile', d.remote(key))
+                d.known.pop(key,None)
         pull(d, work)
     if json.loads(APPROVED.read_text()):
         approve(d, work)
