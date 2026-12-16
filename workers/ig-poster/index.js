@@ -476,9 +476,13 @@ export default {
   async scheduled(event, env, ctx) {
     // PAUSED = true stops every post (feed posts and Stories).
     if (PAUSED) { console.log("paused"); return; }
-    const log = await dispatch(env,{call,guardFor,stories,postFacebook,postInstagram});
+    // Jay 2026-12-15: generic posts and carousels keep their own automatic schedule (run).
+    // The /day approval page is only for real content videos (dispatch). Both run every tick.
+    const day = await dispatch(env,{call,guardFor,stories,postFacebook,postInstagram})
+      .catch(e => [`day queue error: ${String(e).slice(0, 200)}`]);
     const rl = await replies(env).catch(() => ["Replies unavailable"]);
-    console.log([...rl, ...log].join(" | "));
+    const log = await run(env);
+    console.log([...day, ...rl, ...log].join(" | "));
   },
   async fetch(req, env) {
     const url = new URL(req.url);
@@ -510,7 +514,7 @@ export default {
       const manifest = await call(`${MEDIA}/manifest.json`);
       const meta = JSON.parse((await env.STATE.get("meta")) || "{}");
       return Response.json({ queue: Array.isArray(ids) ? ids.length : ids, next: qid, photos: (q.images || []).length,
-        reel_ready: !!(manifest.reels && manifest.reels[qid]), auto_video: "approved slots only", feed_receipt: !!receiptFor(await approvedQueue(env),q,"instagram","feed"),
+        reel_ready: !!(manifest.reels && manifest.reels[qid]), auto_video: "approved videos only; generic posts automatic", feed_receipt: !!receiptFor(await approvedQueue(env),q,"instagram","feed"),
         pace_now: pace(Math.floor(Date.now() / 1000)), meta });
     }
     if (url.pathname === "/status") {

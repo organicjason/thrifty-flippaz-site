@@ -1,5 +1,7 @@
 # Daily review
 
+Jay 2026-12-15: generic posts and carousels (shop items, sold cards, guides, sales) keep posting on their own automatic schedule, as before #310. The Daily review page below is only for real content videos.
+
 Use [Daily review](https://tf-ig-poster.thriftyflippaz.workers.dev/day) in Safari after deployment. Open **Pair with GitHub** on your own phone, check the device code, then submit the prefilled issue as organicjason. Keep the issue open while you use that device. Return to Safari and tap **Check connection** after the owner job finishes. GitHub receives only the public fingerprint. The browser cookie stays on the poster origin. The newest pairing replaces the previous one. Close the original issue without changing its title to revoke that fingerprint. Allow for GitHub processing and KV propagation. Signing out clears the local cookie. Pairing expires in 180 days.
 
 Choose **Today** or **Tomorrow**. Review the caption and swipe through the media. Each card shows its Pacific start time. Uncheck destinations to skip them. Facebook Stories start unchecked. Tap **Approve** once for the selected day. The timer works with the phone closed. Refresh to see per-destination status. **Cancel pending deliveries** stops outstanding jobs. It cannot recall a request already sent to Meta.
