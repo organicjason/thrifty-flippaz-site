@@ -188,77 +188,103 @@ def sync(d,days):
 
 
 def prepare_next(d,out):
-    """Normal Studio entry: consume the same durable owner events imported by sync."""
-    from history import drive_scan,catalog
-    # The existing scanner expects the vault entries in known. The pinned business
-    # scanner exposes those separately, so join only these verified originals/indexes.
-    class HistoryView:
-        def __getattr__(self,key): return getattr(d,key)
-        def inventory(self):
-            d.inventory()
-            self.known={**d.known,**d.library}
-    view=HistoryView()
-    scan=drive_scan(view)
-    assets,_=catalog(scan)
-    events={e["id"]:e for e in scan["events"]}
-    history=dict(assets=assets,events=events,units={})
-    paths={p[len(WORK)+1:] for p in view.known if p.startswith(WORK+"/")}
-    # Keep held inputs and private screen footage out of every ordinary request.
-    # Only an owner-confirmed bundle, with exact source bytes and a scoped
-    # reviewed display window, may supply them to this private preview.
+    """Consume the imported owner receipt and already analyzed sources; never scan the whole story history."""
+    from mobile_bundles import digest
+    sys.path.insert(0,str(ROOT/'scripts/studio'))
+    from workspace import intake_ids
+    import time
+    started=time.monotonic()
+    d.inventory()
+    paths={p[len(WORK)+1:] for p in d.known if p.startswith(WORK+"/")}
+    events={}
+    held=0
+    for key in sorted(paths):
+        if not re.fullmatch(r'story-events-bundle-[a-f0-9]{64}\.json',key):
+            continue
+        batch=d.read_json(key) or {}
+        receipt=batch.get('bundle',{})
+        ident=key.removeprefix('story-events-bundle-').removesuffix('.json')
+        if receipt.get('id')!=ident or receipt.get('version')!=1 or digest([receipt.get('date'),receipt.get('revision'),receipt.get('selected'),receipt.get('note')])!=ident:
+            held+=1; continue
+        ev=batch.get('events',[])
+        if len(ev)!=1 or ev[0].get('id')!='bundle-'+ident or ev[0].get('arc')!='owner-bundle' or ev[0].get('date')!=receipt.get('date') or ev[0].get('summary')!=receipt.get('note') or [m.get('sha256') for m in ev[0].get('media',[])]!=receipt.get('selected'):
+            held+=1; continue
+        events[ev[0]['id']]=ev[0]
     timeline=d.read_json("capture-timeline.json") or {}
     live=source_map(d)
     excluded=set()
-    for path in view.known:
-        if re.fullmatch(re.escape(WORK)+r'/editorial-notes-[0-9]{8}-[0-9]{2}\.json',path):
-            record=d.read_json(path[len(WORK)+1:]) or {}
+    for key in paths:
+        if re.fullmatch(r'editorial-notes-[0-9]{8}-[0-9]{2}\.json',key):
+            record=d.read_json(key) or {}
             excluded.update(h for h,n in record.get('notes',{}).items() if n.get('purpose')=='exclude_test')
             excluded.update(record.get('boundaries',{}).get('exclude',[]))
-    held=0
+    keys=[k for k in d.known if re.fullmatch(re.escape(WORK+"/day-memory/")+r"[a-f0-9]{64}\.json",k)]
+    memory=d.record(max(keys,key=lambda k:d.known[k]["ModTime"])) if keys else {}
+    print(f'Pinned inventory and saved reports read in {time.monotonic()-started:.1f}s',flush=True)
     for event in sorted(events.values(),key=lambda e:(e["date"],e["id"])):
-        if event.get("arc")!="owner-bundle": continue
+        name="studio-"+event["id"]
+        artifacts={f"previews/{name}.mp4",f"previews/{name}.plan.json",f"review/{name}.json"}
+        if artifacts & paths:
+            held+=int(not artifacts<=paths); continue
         refs=event.get("media",[])
         reviewed=event.get("source_reviews",{})
-        candidate=dict(assets={**assets},events={event["id"]:event},units={})
-        valid=True
-        for ref in refs:
-            ident=ref["id"]
-            sha=ref.get("sha256")
-            row=timeline.get("files",{}).get(ident,{})
-            source=live.get(ident,{})
-            if not sha or sha in excluded or row.get("sha256")!=sha or row.get("md5")!=source.get("Hashes",{}).get("md5"):
-                valid=False; break
-            if sha in reviewed:
-                try: checked_review(reviewed[sha])
-                except ValueError: valid=False; break
-                # Local to this one request, never persisted as catalog clearance.
-                candidate["assets"][ident]=dict(name=source["Path"],sha256=sha,cleared=True,private=False)
-        if not valid:
+        candidate=dict(assets={},events={event["id"]:event},units={})
+        selection={}
+        report={}
+        try:
+            for ref in refs:
+                ident=ref["id"]
+                sha=ref["sha256"]
+                row=timeline.get("files",{}).get(ident,{})
+                source=live.get(ident,{})
+                md5=source.get("Hashes",{}).get("md5")
+                if not SHA.fullmatch(sha) or sha in excluded or sha in selection or not md5 or row.get("sha256")!=sha or row.get("md5")!=md5:
+                    raise ValueError('Selected original changed or excluded')
+                selection[sha]=md5
+                if sha in reviewed:
+                    checked_review(reviewed[sha])
+                if ref.get('kind')!='screenshot':
+                    candidate["assets"][ident]=dict(name=source["Path"],sha256=sha,cleared=True,private=False)
+            report=project_report(memory,[r["sha256"] for r in refs if r.get("kind")!='screenshot'],reviewed)
+            # Same eligibility implementation the standalone stager used, but limited to
+            # this receipt and this inventory. No catalog rebuilding or unrelated per-source fetches.
+            started_check=time.monotonic()
+            allowed,labels,blocked=intake_ids(selected=selection,inventory=d,reader=d.rc)
+            for ref in refs:
+                sha,ident=ref["sha256"],ref["id"]
+                if sha not in report: continue
+                src=live[ident]
+                if sha in reviewed:
+                    if ident not in {r["ID"] for r in d.entries if r.get("ID")} or src["Path"].lower().startswith('studio-'):
+                        raise ValueError('Reviewed source outside pinned intake')
+                    report[sha]["source_scope"]='owner preview'
+                else:
+                    label=labels.get(sha,{})
+                    if ident not in allowed or sha in blocked or label.get('private') is not False or label.get('kind')!=ref['kind'] or allowed[ident][1]!=selection[sha]:
+                        raise ValueError('Selected original lacks current eligible label')
+                    report[sha]["source_scope"]=allowed[ident][0]
+                    report[sha]["stage_label"]=label
+                report[sha]["id"]=ident
+                report[sha]["md5"]=selection[sha]
+                approval="owner-speech-v1/"+sha+".json"
+                if approval in paths:
+                    report[sha]["speech_approval"]=d.read_json(approval)
+            print(f'Targeted decision check: {len(selection)} selected sources in {time.monotonic()-started_check:.1f}s',flush=True)
+        except (ValueError,KeyError,TypeError):
             held+=1; continue
         request,n=next_request(candidate,paths)
         held+=n
         if not request: continue
-        prefix=WORK+"/day-memory/"
-        keys=[k for k in view.known if re.fullmatch(re.escape(prefix)+r"[a-f0-9]{64}\.json",k)]
-        if not keys:
-            held+=1; continue
-        memory=d.record(max(keys,key=lambda k:view.known[k]["ModTime"]))
         ids=[line for line in request.splitlines() if line in candidate["assets"]]
-        try:
-            report=project_report(memory,[candidate["assets"][i]["sha256"] for i in ids],reviewed)
-        except ValueError:
+        if ids!=[x["id"] for x in report.values()]:
             held+=1; continue
-        for i in ids:
-            sha=candidate["assets"][i]["sha256"]
-            report[sha]["id"]=i
-            report[sha]["md5"]=live[i]["Hashes"]["md5"]
         if out.resolve().is_relative_to(ROOT):
             raise ValueError("Keep owner requests outside the repository")
         with out.with_suffix(".context.json").open("x",encoding="utf8") as f: json.dump(report,f)
         with out.open("x",encoding="utf8") as f: f.write(request)
-        print(f"Owner Studio request ready: 1; held: {held}")
+        print(f"Owner Studio request ready: 1; held: {held}; elapsed {time.monotonic()-started:.1f}s",flush=True)
         return
-    print(f"Owner Studio request ready: 0; held: {held}")
+    print(f"Owner Studio request ready: 0; held: {held}",flush=True)
 
 
 if __name__=="__main__":

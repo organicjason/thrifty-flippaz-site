@@ -86,17 +86,30 @@ def resolve_rechecks(paths, cat, labels, blocked):
     return cleared
 
 
-def intake_ids():
-    """Check current membership before staging. Never stage outputs or working copies."""
+def selected_decision_paths(paths, selected):
+    """Retain global exclusion notes, but only per-digest records for the requested originals."""
+    if selected is None:
+        return paths
+    hashes=set(selected)
+    md5s=set(selected.values())
+    return {p for p in paths if re.fullmatch(r'editorial-notes-[0-9]{8}-[0-9]{2}\.json',p)
+            or (p.startswith('pending/') and Path(p).stem in md5s)
+            or (p.startswith('labels/') and Path(p).stem in hashes)}
+
+
+def intake_ids(selected=None, inventory=None, reader=None):
+    """Check current decisions. For a confirmed bundle use its digest set and one pinned inventory."""
     sys.path.insert(0, str(ROOT/'scripts'))
     from video_source import intake_remote
     from video_timeline import screen_name
     from video_labels import normalize_rows
     def read(*args):
+        if reader is not None:
+            return json.loads(reader(*args,'--drive-skip-shortcuts'))
         return json.loads(subprocess.run(['rclone',*args,'--drive-skip-shortcuts'],
                           check=True,capture_output=True,timeout=150).stdout)
     work = 'tf:02_INDEXED_VAULT/_pipeline/'
-    remote = intake_remote(read('cat',work+'capture-source.json'))
+    remote = inventory.source if inventory is not None else intake_remote(read('cat',work+'capture-source.json'))
     allowed = {}
     labels = {}
     blocked = set()
@@ -107,7 +120,7 @@ def intake_ids():
         if row.get('ID') and md5:
             allowed[row['ID']] = (scope,md5,sha)
 
-    for r in read('lsjson',remote,'--files-only','--hash-type','md5'):
+    for r in (inventory.entries if inventory is not None else read('lsjson',remote,'--files-only','--hash-type','md5')):
         if re.fullmatch(r'TF-Intake-Labels-\d{8}\.json',r['Path']):
             if not 0 < r['Size'] < 4_000_000:
                 raise ValueError('Invalid phone labels')
@@ -115,6 +128,7 @@ def intake_ids():
             if doc['version']!=1:
                 raise ValueError('Invalid phone label version')
             for h,v in normalize_rows(doc['labels']).items():
+                if selected is not None and h not in selected: continue
                 if phone_labels.setdefault(h,v)!=v or v.get('private',True) or v.get('candidate_unit') or v.get('decision','Candidate')!='Candidate':
                     blocked.add(h)
         elif Path(r['Path']).suffix.lower() in ('.mov','.mp4','.m4v','.jpg','.jpeg','.png'):
@@ -122,7 +136,9 @@ def intake_ids():
                 restricted_md5.add(r.get('Hashes',{}).get('md5'))
             else:
                 add(r,'TF Intake')
-    for r in read('lsjson',work,'--files-only','--include','media-labels-*.json'):
+    pipeline_rows=[dict(v,Path=k.split('/_pipeline/',1)[1]) for k,v in inventory.known.items()
+                   if k.startswith('02_INDEXED_VAULT/_pipeline/')] if inventory is not None else None
+    for r in (pipeline_rows if pipeline_rows is not None else read('lsjson',work,'--files-only','--include','media-labels-*.json')):
         if not re.fullmatch(r'media-labels-[A-Za-z0-9_.-]+\.json',r['Path']):
             continue
         if not 0 < r['Size'] < 4_000_000:
@@ -131,13 +147,14 @@ def intake_ids():
         if doc['version']!=1:
             raise ValueError('Invalid library label version')
         for h,v in normalize_rows(doc['labels']).items():
+            if selected is not None and h not in selected: continue
             if labels.setdefault(h,v)!=v or v.get('private',True) or v.get('candidate_unit'):
                 blocked.add(h)
     # Never resurrect held aliases or tests in a separate Studio request or A/B replay.
-    records=read('lsjson',work,'-R','--files-only','--include','labels/v[234]/*.json','--include','labels/attempt-v4/*.json',
+    records=pipeline_rows if pipeline_rows is not None else read('lsjson',work,'-R','--files-only','--include','labels/v[234]/*.json','--include','labels/attempt-v4/*.json',
                  '--include','editorial-notes-*.json','--include','labels/attempt-v3/*.json',
                  '--include','pending/*.json')
-    paths={entry['Path'] for entry in records}
+    paths=selected_decision_paths({entry['Path'] for entry in records},selected)
     # Jay 2026-12-15: a valid v4 privacy re-check supersedes only the people/names hold it names.
     # Same validation as intake (video_labels.recheck_state); an invalid or interrupted one blocks.
     cleared=resolve_rechecks(paths,lambda key:read('cat',work+key),labels,blocked)
@@ -171,9 +188,11 @@ def intake_ids():
             blocked.add(h)
         elif label.get('windows'):
             labels.setdefault(h,label)
-    for folder in ('02_INDEXED_VAULT','Library','06 B-roll (thrift clips for reels)',
-                   '01 Inbox (drop new item photos here)'):
-        for r in read('lsjson','tf:'+folder,'-R','--files-only','--hash-type','md5'):
+    folders=('02_INDEXED_VAULT',) if inventory is not None else ('02_INDEXED_VAULT','Library','06 B-roll (thrift clips for reels)', '01 Inbox (drop new item photos here)')
+    for folder in folders:
+        rows=([dict(v,Path=k.removeprefix(folder+'/')) for k,v in inventory.library.items()]
+              if inventory is not None else read('lsjson','tf:'+folder,'-R','--files-only','--hash-type','md5'))
+        for r in rows:
             path = Path(r['Path'])
             if folder=='02_INDEXED_VAULT':
                 m = re.fullmatch(r'[A-Za-z_]+/([a-f0-9]{64})/source\.MOV',r['Path'])
@@ -202,7 +221,7 @@ def check_staged(mapping, media, live, labels, blocked):
         record['source_scope'] = origin
 
 
-def stage(ids, media):
+def stage(ids, media, transfers=1):
     """Separate each download. Vault originals frequently share the name source.MOV."""
     if not ids:
         raise ValueError('No footage IDs in Studio request')
@@ -211,16 +230,23 @@ def stage(ids, media):
         raise ValueError('Use an empty staging directory')
     mapping = {}
     stems = set()
-    for index, file_id in enumerate(ids, 1):
-        with tempfile.TemporaryDirectory(dir=media) as tmp:
-            src = fetch(file_id, Path(tmp))
-            # Transcript sidecars also share the stem across extensions.
-            name = src.name
-            while Path(name).stem.casefold() in stems:
-                name = f'{index:03d}_' + name
-            stems.add(Path(name).stem.casefold())
-            mapping[name] = dict(id=file_id, sha256=digest(src))
-            src.rename(media / name)
+    from concurrent.futures import ThreadPoolExecutor
+    with tempfile.TemporaryDirectory(dir=media) as scratch:
+        def download(pair):
+            index,file_id=pair
+            folder=Path(scratch)/str(index)
+            folder.mkdir()
+            src=fetch(file_id,folder)
+            return index,file_id,src,digest(src)
+        # Keep the owner's chronological ordering, irrespective of transfer completion order.
+        with ThreadPoolExecutor(max_workers=max(1,min(transfers,len(ids)))) as pool:
+            for index,file_id,src,sha in pool.map(download,enumerate(ids,1)):
+                name=src.name
+                while Path(name).stem.casefold() in stems:
+                    name=f'{index:03d}_'+name
+                stems.add(Path(name).stem.casefold())
+                mapping[name]=dict(id=file_id,sha256=sha)
+                src.rename(media/name)
     return mapping
 
 
@@ -369,7 +395,6 @@ def main():
     args = parser.parse_args()
     if args.action == 'stage':
         ids = request_ids()
-        live, labels, blocked = intake_ids()
         references=re.findall(r'^alternate:[ \t]*(.*)$',REQUEST.read_text(),re.M)
         if references:
             if len(references)!=1 or ids:
@@ -384,20 +409,26 @@ def main():
                 raise SystemExit('Owner request and exact source report disagree')
             sys.path.insert(0,str(ROOT/'scripts/story_history'))
             from mobile_bundles import checked_review
-            from video_source import intake_remote
-            work='tf:02_INDEXED_VAULT/_pipeline/'
-            config=json.loads(subprocess.check_output(['rclone','cat',work+'capture-source.json']))
-            rows=json.loads(subprocess.check_output(['rclone','lsjson',intake_remote(config),'--files-only','--hash-type','md5','--drive-skip-shortcuts']))
+            # Same-run manifest from the targeted catalog check. The downloaded bytes
+            # are independently checked against both exact digests; no second library scan.
+            live,labels,blocked={}, {}, set()
             for h,record in report.items():
-                if record.get('owner_review') is None: continue
-                review=checked_review(record['owner_review'])
-                match=next((x for x in rows if x.get('ID')==record['id'] and x.get('Hashes',{}).get('md5')==record['md5']),None)
-                if not match or match['Path'].lower().startswith('studio-'):
-                    raise SystemExit('Reviewed owner original no longer in pinned intake')
-                live[record['id']]=('owner private preview',record['md5'],h)
+                if not re.fullmatch(r'[a-f0-9]{64}',h) or not re.fullmatch(r'[a-f0-9]{32}',record.get('md5','')):
+                    raise ValueError('Invalid verified manifest digests')
+                if record.get('owner_review') is not None:
+                    checked_review(record['owner_review'])
+                else:
+                    label=record.get('stage_label')
+                    if not label or label.get('private') is not False:
+                        raise ValueError('Missing same-run eligible source label')
+                    labels[h]=label
+                live[record['id']]=(record['source_scope'],record['md5'],h)
+            print(f'Verified manifest: {len(live)} sources; staging only these originals',flush=True)
+        else:
+            live,labels,blocked=intake_ids()
         if not set(ids) <= live.keys():
             raise SystemExit('Studio request contains media outside the business library')
-        mapping = stage(ids, Path('media'))
+        mapping = stage(ids, Path('media'),transfers=3 if owner else 1)
         ordinary={}
         for name,record in mapping.items():
             if owner and (record['sha256'] not in report or report[record['sha256']]['id']!=record['id']):
@@ -412,6 +443,7 @@ def main():
             else:
                 ordinary[name]=record
         check_staged(ordinary,Path('media'),live,labels,blocked)
+        if owner: print(f'Exactly {len(mapping)} originals staged and checksum verified',flush=True)
         if references:
             name_by_hash={}
             for name,entry in mapping.items():
@@ -456,6 +488,8 @@ def main():
         receipt=dict(version=1,run_id=os.environ.get('GITHUB_RUN_ID'),review_only=True,
                      sha256=digest(reel),plan_sha256=digest(path),sources=plan['studio']['sources'],
                      qa=dict(frames=count,technical_checks=True,editorial_approval=None))
+        speech=Path('studio-transcription-summary.json')
+        if speech.is_file(): receipt['transcription']=json.loads(speech.read_text())
         Path('out/receipt.json').write_text(json.dumps(receipt,sort_keys=True))
     elif args.action == 'compare':
         args.media.mkdir(parents=True, exist_ok=True)

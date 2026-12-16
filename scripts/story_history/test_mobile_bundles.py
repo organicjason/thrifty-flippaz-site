@@ -111,3 +111,32 @@ class TestBundles(unittest.TestCase):
         self.memory["labels"][D]=dict(ids=[M],kind="video",captured=T-10,time_basis="exif")
         sheet=m.make_sheet(self.timeline,self.memory,DAY,self.ids-{K})
         self.assertEqual([r["sha"] for r in sheet["rows"]],[D,A,B])
+
+    def test_targeted_decisions_and_global_exclusions(self):
+        import sys
+        from pathlib import Path
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'studio'))
+        from workspace import selected_decision_paths
+        md5='a'*32
+        expected={'pending/'+md5+'.json','labels/v3/'+A+'.json','labels/v4/'+A+'.json',
+                  'labels/attempt-v4/'+A+'.json','editorial-notes-20261215-01.json'}
+        unrelated={'pending/'+f'{i:032x}'+'.json' for i in range(1000)} | {'labels/v3/'+B+'.json'}
+        self.assertEqual(selected_decision_paths(expected|unrelated,{A:md5}),expected)
+        self.assertEqual(selected_decision_paths(expected|unrelated,None),expected|unrelated)
+
+    def test_parallel_staging_keeps_order_and_distinct_names(self):
+        import sys, tempfile, hashlib
+        from pathlib import Path
+        from unittest.mock import patch
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'studio'))
+        import workspace
+        def fetch(ident,folder):
+            path=folder/'source.MOV'
+            path.write_bytes(ident.encode())
+            return path
+        with tempfile.TemporaryDirectory() as tmp, patch.object(workspace,'fetch',fetch):
+            media=Path(tmp)/'media'
+            result=workspace.stage([I,J,K],media,transfers=3)
+            self.assertEqual([r['id'] for r in result.values()],[I,J,K])
+            self.assertEqual(len(set(result)),3)
+            self.assertEqual([r['sha256'] for r in result.values()],[hashlib.sha256(i.encode()).hexdigest() for i in (I,J,K)])

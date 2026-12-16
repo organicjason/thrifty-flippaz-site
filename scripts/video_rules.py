@@ -234,13 +234,17 @@ class ScriptProviders:
         from video_intake import WORK
         return reserve(self.drive, WORK, model, max_input, max_output, purpose)
 
-    def transcribe(self, audio, seconds):
+    def warm_transcriber(self):
         global _whisper
-        need(audio.suffix == '.m4a' and 0 < seconds <= 30, 'invalid audio')
         if _whisper is None:
             from faster_whisper import WhisperModel
             _whisper = WhisperModel(WHISPER_MODEL, device='cpu', compute_type='int8')
-        segments, _ = _whisper.transcribe(str(audio), language='en', vad_filter=True, beam_size=5, temperature=0)
+        return _whisper
+
+    def transcribe(self, audio, seconds):
+        need(audio.suffix == '.m4a' and 0 < seconds <= 30, 'invalid audio')
+        model=self.warm_transcriber()
+        segments, _ = model.transcribe(str(audio), language='en', vad_filter=True, beam_size=5, temperature=0)
         return [dict(start=float(s.start), end=float(s.end), text=s.text.strip()) for s in segments]
 
     def decide(self, purpose, prompt, data, sheets):

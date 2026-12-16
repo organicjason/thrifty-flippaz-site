@@ -579,7 +579,7 @@ def main(media, out, notes, motion=None):
             raise SystemExit('Selected source report does not match staged originals')
         for src in sources:
             # No Drive identifiers are needed by the model.
-            src['analyzed_report']={k:v for k,v in report[src['digest']].items() if k not in ('id','md5')}
+            src['analyzed_report']={k:v for k,v in report[src['digest']].items() if k not in ('id','md5','source_scope','stage_label','speech_approval')}
     facts = notes + '\n' + '\n'.join(words)
     user = [dict(type='text', text=f"Jay's notes: {notes or '(none)'}\nSources: {json.dumps(sources)}\n"
                  "Transcript:\n" + ('\n'.join(words) or '(no speech)') +
