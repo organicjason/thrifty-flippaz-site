@@ -48,6 +48,7 @@ The Studio director picks techniques by the effect a beat needs, from this map o
 - Sold reveal with a hold (built (Studio B))
 - Comparison bars that grow (built (Studio B))
 - Sound hit on the reveal (not built yet)
+- Published story flashback (built (Studio B))
 
 **Deadpan comedy**: The joke lands through contrast or timing, unexplained.
 
@@ -63,6 +64,7 @@ The Studio director picks techniques by the effect a beat needs, from this map o
 - Corporate title vs reality (built (Studio B))
 - Tilted sticker with pop (built (Studio B))
 - Hold on the punchline (built (Studio B))
+- Published story flashback (built (Studio B))
 
 **Momentum**: Energy and pace; time feels like it moves fast.
 
@@ -71,9 +73,9 @@ The Studio director picks techniques by the effect a beat needs, from this map o
 - Jump cut (built (hunt reels))
 - Continuous inspection progress line (not built yet)
 - Three-strip rack opener (not built yet)
-- Whip pan / motion-blur transition (built (hunt reels))
-- Speed ramp (not built yet)
-- Montage (not built yet)
+- Whip pan / motion-blur transition (built (Studio B))
+- Speed ramp (built (Studio B))
+- Montage (built (Studio B))
 - Approved music timed to picture (built (Studio B))
 
 **Calm ritual**: Slower, atmospheric, human (coffee, morning).
@@ -86,8 +88,8 @@ The Studio director picks techniques by the effect a beat needs, from this map o
 
 - Match cut (built (Studio B))
 - Jump cut (built (hunt reels))
-- Whip pan / motion-blur transition (built (hunt reels))
-- Montage (not built yet)
+- Whip pan / motion-blur transition (built (Studio B))
+- Montage (built (Studio B))
 
 **Place**: Where are we? (Goodwill, the office, the unit).
 
@@ -96,8 +98,8 @@ The Studio director picks techniques by the effect a beat needs, from this map o
 - Redrawn message bubbles (retired) (not eligible)
 - Cropped original message (built (Studio B))
 - Corporate title vs reality (built (Studio B))
-- Whip pan / motion-blur transition (built (hunt reels))
-- Montage (not built yet)
+- Whip pan / motion-blur transition (built (Studio B))
+- Montage (built (Studio B))
 - Location / date chip (built (Reel template))
 
 **Continuity**: Smooth, invisible editing that keeps the viewer in the story.
@@ -114,6 +116,7 @@ The Studio director picks techniques by the effect a beat needs, from this map o
 - Approved music timed to picture (built (Studio B))
 - Word-by-word captions of Jay's voice (built (hunt reels))
 - House color grade (tf-warm LUT) (built (video tools cleanup))
+- Published story flashback (built (Studio B))
 
 **Emphasis**: One line, number or detail is made unmissable.
 
@@ -122,7 +125,7 @@ The Studio director picks techniques by the effect a beat needs, from this map o
 - Punch-in (instant zoom) (built (hunt reels))
 - Detail callout with gold dash underline (built (Studio B))
 - Sold reveal with a hold (built (Studio B))
-- Speed ramp (not built yet)
+- Speed ramp (built (Studio B))
 - Sound hit on the reveal (not built yet)
 
 **Ending**: The video closes on a beat that makes people rewatch, comment or follow.
@@ -201,7 +204,7 @@ The Studio director picks techniques by the effect a beat needs, from this map o
 - **Why it works:** Rhythm (Murch's third criterion): cuts that land on the pulse feel 'right'.
 - **Rule:** Cut points snap to multiples of 30 frames.
 - **Avoid:** Cutting mid-word in a caption read.
-- **How we do it:** Studio render.snap(): every shot length rounds to 1.25 s; concat with -c copy.
+- **How we do it:** Studio boundary sync_anchor attack resolves bounded timing shifts against actual approved music attack frames for nonspeech footage; graphic sync_anchor attack shifts existing emphasis entrance when safe. Null/grid retains old timing.
 - **Benchmark:** Patina cuts every 2.5 s
 - **Source:** https://nofilmschool.com/2016/11/6-rules-good-cutting-according-oscar-winning-editor-walter-murch, https://cloud.wikis.utexas.edu/wiki/spaces/rtf318/pages/80022510/Murch+s+Rule+of+Six
 
@@ -386,35 +389,35 @@ The Studio director picks techniques by the effect a beat needs, from this map o
 
 ### Whip pan / motion-blur transition
 
-*transition · built (hunt reels) · effects: momentum, time_compression, place*
+*transition · built (Studio B) · effects: momentum, time_compression, place*
 
 - **What:** Fast blurred move bridges two shots.
 - **Why it works:** Energy; signals a jump in place or time.
-- **Rule:** 6-8 frames with directional blur, on a beat.
+- **Rule:** Six-frame bridge on selected nonscreen, nonspeech action; optionally anchor to measured music attack.
 - **Avoid:** Calm ritual and evidence shots.
-- **How we do it:** FFmpeg xfade between shots: transition=smoothleft (or slideleft) duration 0.25 (6 frames), then tmix=frames=3 over the join for blur (hunt_reels fx writer does a whip).
+- **How we do it:** Studio boundary picture whip_pan, flash_cut, zoom_punch or cross_dissolve; renderer composites existing outgoing tail and incoming head without extending source windows or changing total duration.
 - **Source:** https://pixflow.net/blog/?p=93140
 
 ### Speed ramp
 
-*camera · not built yet · effects: momentum, emphasis*
+*camera · built (Studio B) · effects: momentum, emphasis*
 
 - **What:** Footage speeds up then eases into real time at the key moment.
 - **Why it works:** Compresses the boring part, lands on the moment.
-- **Rule:** Ease into 1x on the find; ramp only real video, never stills.
+- **Rule:** Use only on meaningful nonspeech video, with cut sound; preserve selected source bounds.
 - **Avoid:** Faces and speech.
-- **How we do it:** FFmpeg on real video only: split the clip, run the lead-in with setpts=0.5*PTS (2x), the moment at setpts=PTS, eased by stepping 0.5 -> 0.75 -> 1.0 over ~8 frames; concat.
+- **How we do it:** Studio shot speed_ramp snap_in, hero_slowmo or ramp_out maps source frames through a monotonic curve and blends adjacent decoded frames; sound muted to avoid distorted speech.
 - **Source:** https://pixflow.net/blog/?p=93140
 
 ### Montage
 
-*structure · not built yet · effects: time_compression, momentum, place*
+*structure · built (Studio B) · effects: time_compression, momentum, place*
 
 - **What:** Series of short shots that summarize a process (a week of sourcing).
 - **Why it works:** Many events in seconds; rhythm carries it.
-- **Rule:** Shots 0.6-1.25 s on the grid; one idea per montage.
+- **Rule:** 3–40 selected photo/video footage slots in a single beat; accelerate from 1.2 to 0.18 seconds, never montage screen or speech evidence.
 - **Avoid:** Mixing montage with evidence beats.
-- **How we do it:** Studio plan: several 0.625-1.25 s "hook"/plain shots in a row (needs a no-text shot piece; small build).
+- **How we do it:** Studio montage_slots and montage_curve compile an ordered selected block into exact 24 fps cuts; trim each video around its indexed moment, optionally align within bounded measured attacks.
 - **Source:** https://vimeo.com/blog/post/guide-to-film-cuts, https://www.masterclass.com/articles/essential-film-cuts, https://fiveable.me/lists/types-of-cuts-in-film-editing
 
 ### J-cut
@@ -509,6 +512,17 @@ The Studio director picks techniques by the effect a beat needs, from this map o
 - **How we do it:** FFmpeg lut3d=scripts/video_tools/tf-warm.cube in scripts/video_tools/clean.py (the cleanup pass before rendering).
 - **Source:** AGENTS.md, Jay, 2026-12-14 chat (series voice, glossary, running jokes)
 
+### Published story flashback
+
+*structure · built (Studio B) · effects: continuity, deadpan_comedy, payoff*
+
+- **What:** Show a brief inset from an actually published past episode.
+- **Why it works:** Connect the current episode to the ongoing journey or recurring joke.
+- **Rule:** Only a hash-matched confirmed publication. One 1.5s silent inset over a suitable current footage shot.
+- **Avoid:** Unpublished drafts, unconfirmed transactions, invented prices or unrelated callbacks.
+- **How we do it:** Director structured callback story_id from confirmed candidates plus reason; callback_flashback on one eligible shot. Existing renderer uses verified archive MP4; missing original omits the inset.
+- **Source:** AGENTS.md, Jay, 2026-12-14 chat (series voice, glossary, running jokes)
+
 ## Episode recipes
 
 - **Morning grind:** House color grade (tf-warm LUT) → Smash cut → Corporate title vs reality → Two-line hook, gold line delayed → Cropped original message → Comparison bars that grow → End on the open question → Tilted sticker with pop
@@ -521,6 +535,4 @@ The Studio director picks techniques by the effect a beat needs, from this map o
 
 1. Continuous inspection progress line (used by 1 recipe)
 2. Three-strip rack opener (used by 1 recipe)
-3. Speed ramp (used by 1 recipe)
-4. Montage (used by 1 recipe)
-5. Sound hit on the reveal (used by 0 recipes)
+3. Sound hit on the reveal (used by 0 recipes)
