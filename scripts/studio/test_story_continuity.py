@@ -120,6 +120,27 @@ class StoryContinuityTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'checksum|bytes changed'):
                 render.compose_owner_audio(shots,cuts,tmp,music=bed)
 
+    def test_real_message_crop_is_visible_evidence_without_forcing_graphic(self):
+        screen=source('screen.mp4',screen=True)
+        sources=[source('a.mp4'),screen,source('b.mp4')]
+        shots=[dict(src='a.mp4',piece='hook',at=0,dur=2.5,source_use='inspection'),
+               dict(src='screen.mp4',piece='footage',at=0,dur=2.5,source_use='inspection',
+                    screen_crop=dict(x=100,y=200,w=800,h=600)),
+               dict(src='b.mp4',piece='footage',at=0,dur=2.5,source_use='inspection'),
+               dict(src='b.mp4',piece='sticker',at=2.5,dur=2.5,source_use='inspection')]
+        plan=dict(shots=shots,sources_seen={s['src']:'evidence' for s in sources})
+        self.assertNotIn('Need a visible evidence beat',direct.validate(plan,sources,'',{},owner_bundle=True))
+        del shots[1]['screen_crop']
+        self.assertIn('Need a visible evidence beat',direct.validate(plan,sources,'',{},owner_bundle=True))
+
+    def test_caption_punctuation_is_mechanical_not_a_new_story(self):
+        story=dict(caption='Another $20! Still hunting!',series='Twenty_Dollar_Come_Up')
+        adjustments=[]
+        direct.normalize_owner_caption(story,adjustments)
+        self.assertEqual(story['caption'],'Another $20. Still hunting.')
+        self.assertEqual(story['series'],'Twenty_Dollar_Come_Up')
+        self.assertEqual(len(adjustments),1)
+
     def test_story_and_valid_handle(self):
         self.assertEqual(direct.story_problems(self.plan,self.sources),[])
 
