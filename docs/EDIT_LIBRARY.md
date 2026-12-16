@@ -29,7 +29,7 @@ The Studio director picks techniques by the effect a beat needs, from this map o
 - Cold open on the item (built (Studio B))
 - Slow push-in (built (Studio B))
 - End on the open question (built (Studio B))
-- J-cut (not built yet)
+- J-cut (built (Studio B))
 
 **Evidence**: Viewer believes the find is real (tags, labels, receipts).
 
@@ -54,12 +54,12 @@ The Studio director picks techniques by the effect a beat needs, from this map o
 - Two-line hook, gold line delayed (built (Studio B))
 - Pull-back reveal (built (Studio B))
 - Smash cut (built (Studio B))
-- Match cut (not built yet)
+- Match cut (built (Studio B))
 - Jump cut (built (hunt reels))
 - Price ladder with strikes (built (Studio B))
 - Comparison bars that grow (built (Studio B))
 - Redrawn message bubbles (retired) (not eligible)
-- Cropped original message (not built yet)
+- Cropped original message (built (Studio B))
 - Corporate title vs reality (built (Studio B))
 - Tilted sticker with pop (built (Studio B))
 - Hold on the punchline (built (Studio B))
@@ -74,17 +74,17 @@ The Studio director picks techniques by the effect a beat needs, from this map o
 - Whip pan / motion-blur transition (built (hunt reels))
 - Speed ramp (not built yet)
 - Montage (not built yet)
-- Music at ~96 BPM (Jay (in Instagram))
+- Approved music timed to picture (built (Studio B))
 
 **Calm ritual**: Slower, atmospheric, human (coffee, morning).
 
-- L-cut (not built yet)
-- Music at ~96 BPM (Jay (in Instagram))
+- L-cut (built (Studio B))
+- Approved music timed to picture (built (Studio B))
 - House color grade (tf-warm LUT) (built (video tools cleanup))
 
 **Time compression**: A day or a week shown in seconds.
 
-- Match cut (not built yet)
+- Match cut (built (Studio B))
 - Jump cut (built (hunt reels))
 - Whip pan / motion-blur transition (built (hunt reels))
 - Montage (not built yet)
@@ -94,7 +94,7 @@ The Studio director picks techniques by the effect a beat needs, from this map o
 - Pull-back reveal (built (Studio B))
 - Three-strip rack opener (not built yet)
 - Redrawn message bubbles (retired) (not eligible)
-- Cropped original message (not built yet)
+- Cropped original message (built (Studio B))
 - Corporate title vs reality (built (Studio B))
 - Whip pan / motion-blur transition (built (hunt reels))
 - Montage (not built yet)
@@ -104,14 +104,14 @@ The Studio director picks techniques by the effect a beat needs, from this map o
 
 - Slow push-in (built (Studio B))
 - Hard cut on the grid (built (Studio B))
-- Match cut (not built yet)
+- Match cut (built (Studio B))
 - Cutaway / insert detail (built (Studio B))
 - Continuous inspection progress line (not built yet)
 - Redrawn message bubbles (retired) (not eligible)
-- Cropped original message (not built yet)
-- J-cut (not built yet)
-- L-cut (not built yet)
-- Music at ~96 BPM (Jay (in Instagram))
+- Cropped original message (built (Studio B))
+- J-cut (built (Studio B))
+- L-cut (built (Studio B))
+- Approved music timed to picture (built (Studio B))
 - Word-by-word captions of Jay's voice (built (hunt reels))
 - House color grade (tf-warm LUT) (built (video tools cleanup))
 
@@ -129,7 +129,7 @@ The Studio director picks techniques by the effect a beat needs, from this map o
 
 - Tilted sticker with pop (built (Studio B))
 - End on the open question (built (Studio B))
-- L-cut (not built yet)
+- L-cut (built (Studio B))
 - Hold on the punchline (built (Studio B))
 
 ## Techniques
@@ -219,13 +219,13 @@ The Studio director picks techniques by the effect a beat needs, from this map o
 
 ### Match cut
 
-*cut · not built yet · effects: continuity, time_compression, deadpan_comedy*
+*cut · built (Studio B) · effects: continuity, time_compression, deadpan_comedy*
 
 - **What:** Cut between two shots that share a shape, position or motion.
 - **Why it works:** The eye carries across the cut, linking two times or places.
 - **Rule:** Subject in the same screen position on both sides of the cut (eye-trace).
 - **Avoid:** When framing can't match.
-- **How we do it:** Studio plan: choose two shots whose subject sits at the same focal point; set both shots' "focal" equal so the subject keeps its screen position.
+- **How we do it:** Choose visually aligned outgoing and incoming action, each with camera/focal if needed; picture=match_cut records the intentional hard join. Not a generated transition.
 - **Source:** https://vimeo.com/blog/post/guide-to-film-cuts, https://www.masterclass.com/articles/essential-film-cuts, https://fiveable.me/lists/types-of-cuts-in-film-editing
 
 ### Jump cut
@@ -339,13 +339,13 @@ The Studio director picks techniques by the effect a beat needs, from this map o
 
 ### Cropped original message
 
-*footage · not built yet · effects: place, continuity, deadpan_comedy*
+*footage · built (Studio B) · effects: place, continuity, deadpan_comedy*
 
 - **What:** A crop of the original message screen recording or screenshot, framed on the message text.
 - **Why it works:** Moves the story forward in time with real evidence instead of a reconstruction.
-- **Rule:** Crop so names, avatars, numbers, payment details and faces sit outside the frame; a common first name and a tiny generic icon may stay. If no crop hides the identifying details, skip the beat. Reply beat lands ~20 frames after the first.
+- **Rule:** Select a reviewed screen slot after the branded opener. Crop to the relevant real bubbles, typing or figures; exclude irrelevant or genuinely sensitive pixels. Choose the moment from the original, not invented timing.
 - **Avoid:** Redrawn or retyped bubbles; blur boxes inside the frame; invented messages.
-- **How we do it:** Not built: Studio needs a reviewed source-region crop (FFmpeg crop=w:h:x:y on the original clip, coordinates checked per clip) before the footage piece. Today Studio only scale-fills whole clips (scripts/studio/render.py:369).
+- **How we do it:** Studio plan piece footage plus normalized screen_crop {x,y,w,h} on the reviewed screen; renderer uses the real original-region pixels.
 - **Benchmark:** Patina F490/511 (beat timing only)
 - **Source:** AGENTS.md, Jay, 2026-12-14 chat (series voice, glossary, running jokes)
 
@@ -419,24 +419,24 @@ The Studio director picks techniques by the effect a beat needs, from this map o
 
 ### J-cut
 
-*sound · not built yet · effects: continuity, open_loop*
+*sound · built (Studio B) · effects: continuity, open_loop*
 
 - **What:** Next scene's audio starts before its picture.
 - **Why it works:** Builds anticipation for the incoming shot.
 - **Rule:** Audio leads by 6-12 frames.
 - **Avoid:** Silent exports (no effect).
-- **How we do it:** FFmpeg audio: next shot audio starts early, adelay negative = trim the next clip's audio to begin 6-12 frames (0.25-0.5 s) before its picture; amix with the outgoing audio.
+- **How we do it:** Studio boundary sound=lead, frames=6–12 where an approved incoming audio handle exists; compose_owner_audio blends the real incoming source.
 - **Source:** https://vimeo.com/blog/post/j-cuts-l-cuts
 
 ### L-cut
 
-*sound · not built yet · effects: continuity, calm_ritual, ending*
+*sound · built (Studio B) · effects: continuity, calm_ritual, ending*
 
 - **What:** Previous scene's audio carries over the new picture.
 - **Why it works:** Holds the emotional beat while moving on; good for endings.
 - **Rule:** Audio trails by 12-24 frames.
 - **Avoid:** Silent exports.
-- **How we do it:** FFmpeg audio: keep the outgoing clip's audio 0.5-1.0 s past the cut, afade out, amix under the new shot.
+- **How we do it:** Studio boundary sound=tail, frames=12–24 where an approved outgoing audio handle exists; compose_owner_audio blends the real outgoing source.
 - **Source:** https://vimeo.com/blog/post/j-cuts-l-cuts
 
 ### Sound hit on the reveal
@@ -451,15 +451,15 @@ The Studio director picks techniques by the effect a beat needs, from this map o
 - **Benchmark:** Jay's spec: cha-ching on the find
 - **Source:** https://pixflow.net/blog/?p=93140
 
-### Music at ~96 BPM
+### Approved music timed to picture
 
-*sound · Jay (in Instagram) · effects: momentum, continuity, calm_ritual*
+*sound · built (Studio B) · effects: momentum, continuity, calm_ritual*
 
 - **What:** Instrumental track whose beat matches the cut grid.
 - **Why it works:** 15 frames per beat makes every grid cut land on the beat.
-- **Rule:** Pick tracks near 96 BPM (or 48/192).
+- **Rule:** Use the exact approved recording and measured attack cues before cutting; 96 BPM is the reference grid, not an assumed tempo of every track.
 - **Avoid:** Tracks that fight the cuts.
-- **How we do it:** Manual now (Jay adds in Instagram). Pipeline option later: amix a licensed track, afade in/out, loudnorm to -14 LUFS with headroom.
+- **How we do it:** Studio stages approved MP3 before edit; measured audio attack frames guide cut/graphic choice and selectable music start; render.compose_owner_audio reuses that track and offset.
 - **Benchmark:** Major Score fox.wav 96 BPM
 - **Source:** docs/VIDEO_BENCHMARKS.md, Drive: Video Style References / 00-Claude-Video-Reference-Logic.txt
 
@@ -521,10 +521,6 @@ The Studio director picks techniques by the effect a beat needs, from this map o
 
 1. Continuous inspection progress line (used by 1 recipe)
 2. Three-strip rack opener (used by 1 recipe)
-3. Cropped original message (used by 1 recipe)
-4. Speed ramp (used by 1 recipe)
-5. Montage (used by 1 recipe)
-6. Match cut (used by 0 recipes)
-7. J-cut (used by 0 recipes)
-8. L-cut (used by 0 recipes)
-9. Sound hit on the reveal (used by 0 recipes)
+3. Speed ramp (used by 1 recipe)
+4. Montage (used by 1 recipe)
+5. Sound hit on the reveal (used by 0 recipes)

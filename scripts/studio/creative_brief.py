@@ -56,7 +56,7 @@ def menu():
 
 def _technique(tid):
     t = TECHNIQUES[tid]
-    return dict(id=tid, name=t['name'], what=t['what'], why=t['why'], rule=t['rule'], avoid=t['avoid'],
+    return dict(id=tid, name=t['name'], kind=t['kind'], effects=t['effects'], what=t['what'], why=t['why'], rule=t['rule'], avoid=t['avoid'],
                 renderable=t['status'] in RENDERABLE and t.get('eligible', True),
                 how=t.get('how', ''), benchmark=t.get('benchmark', ''))
 
@@ -80,7 +80,9 @@ def brief_for(series):
                     plot=BIBLE['plots'].get(s.get('plot_id'), ''), seconds=s.get('seconds'),
                     beats=[dict(id=b[2], start=b[0], end=b[1]) for b in s['beats']], note=s.get('note', ''),
                     recipe=s.get('studio_recipe')),
-        profile=dict(name=profile, look=JOKES['visual_language'][profile]),
+        profile=dict(name=profile, look=JOKES['visual_language'][profile],
+                     preferred_cut_seconds=_load(BIBLE['profiles'][profile])['cut_rhythm_sec']),
+        effects=LIBRARY['effects'], techniques=[_technique(tid) for tid in TECHNIQUES],
         recipes={name: [_technique(t) for t in ids] for name, ids in LIBRARY['episode_recipes'].items()},
         principles=[p['rule'] for p in LIBRARY['principles']],
         threads=threads,
@@ -104,6 +106,7 @@ def full():
                                                             requires=b['requires'], example=b['example'])
                                                        for b in t['beats']]) for t in JOKES['threads']]
     return dict(menu(), recipes=craft['recipes'], principles=craft['principles'], threads=threads,
+                effects=craft['effects'], techniques=craft['techniques'],
                 examples=[dict(e, matches=False) for e in craft['examples']], looks=JOKES['visual_language'])
 
 
@@ -127,15 +130,23 @@ def as_prompt(brief):
         s = brief['series']
         out += ['', f"SERIES {s['name']}: {s['goal']} {s['treatment']}", 'Plot: ' + s['plot'],
                 'Beats in order: ' + ' > '.join(b['id'] for b in s['beats']), 'Note: ' + s['note'],
-                f"Look ({brief['profile']['name']}): {brief['profile']['look']}", '', 'HOW A CUT IS JUDGED']
+                'Reference beat ranges (not a fixed script): '+json.dumps(s['beats']),
+                f"Look ({brief['profile']['name']}): {brief['profile']['look']}",
+                'Preferred rhythm in seconds (adapt to the current legal 24fps slots): '+json.dumps(brief['profile']['preferred_cut_seconds']), '', 'HOW A CUT IS JUDGED']
     out += ['- ' + p for p in brief['principles']]
-    out += ['', 'RECIPES (technique: what / why / rule / avoid; [not renderable yet] means describe the intent only)']
+    out += ['', 'VIEWER EFFECT -> EXISTING TECHNIQUES (choose the effect for each story beat first)']
+    for effect,meaning in brief['effects'].items():
+        usable=[t['id'] for t in brief['techniques'] if effect in t['effects'] and t['renderable']]
+        out.append(f"- {effect}: {meaning}. Available Studio techniques: {', '.join(usable) or '(none)'}.")
+    out += ['', 'RECIPES (suggested techniques, not fixed templates)']
     for name, techniques in brief['recipes'].items():
-        out.append(name + ':')
-        out += [f"  - {t['id']}{'' if t['renderable'] else ' [not renderable yet]'}: {t['what']} Why: {t['why']} "
-                f"Rule: {t['rule']} Avoid: {t['avoid']}" +
-                (f" Render using: {t['how']}" if t['renderable'] and t['how'] else '')
-                for t in techniques]
+        out.append(name + ': '+', '.join(t['id'] for t in techniques))
+    out += ['', 'FULL TECHNIQUE LIBRARY (what / why / rule / avoid; do not request unavailable effects)']
+    for t in brief['techniques']:
+        out.append(f"  - {t['id']}{'' if t['renderable'] else ' [not renderable yet]'} "
+                   f"({t['kind']}; effects: {', '.join(t['effects'])}): {t['what']} Why: {t['why']} "
+                   f"Rule: {t['rule']} Avoid: {t['avoid']}"+
+                   (f" Render using: {t['how']}" if t['renderable'] and t['how'] else ''))
     out += ['', 'RUNNING THREADS (use at most one callback, only when its evidence is present)']
     for t in brief['threads']:
         out.append(f"- {t['id']} ({t['title']}): {t['premise']} {t['visual']}".strip())

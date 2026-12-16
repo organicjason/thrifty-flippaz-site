@@ -188,8 +188,8 @@
    "avoid": "When framing can't match.",
    "source": "cut_types",
    "benchmark": "",
-   "status": "not_built",
-   "how": "Studio plan: choose two shots whose subject sits at the same focal point; set both shots' \"focal\" equal so the subject keeps its screen position."
+   "status": "studio_b",
+   "how": "Choose visually aligned outgoing and incoming action, each with camera/focal if needed; picture=match_cut records the intentional hard join. Not a generated transition."
   },
   {
    "id": "jump_cut",
@@ -363,12 +363,12 @@
    ],
    "what": "A crop of the original message screen recording or screenshot, framed on the message text.",
    "why": "Moves the story forward in time with real evidence instead of a reconstruction.",
-   "rule": "Crop so names, avatars, numbers, payment details and faces sit outside the frame; a common first name and a tiny generic icon may stay. If no crop hides the identifying details, skip the beat. Reply beat lands ~20 frames after the first.",
+   "rule": "Select a reviewed screen slot after the branded opener. Crop to the relevant real bubbles, typing or figures; exclude irrelevant or genuinely sensitive pixels. Choose the moment from the original, not invented timing.",
    "avoid": "Redrawn or retyped bubbles; blur boxes inside the frame; invented messages.",
    "source": "house",
    "benchmark": "Patina F490/511 (beat timing only)",
-   "status": "not_built",
-   "how": "Not built: Studio needs a reviewed source-region crop (FFmpeg crop=w:h:x:y on the original clip, coordinates checked per clip) before the footage piece. Today Studio only scale-fills whole clips (scripts/studio/render.py:369)."
+   "status": "studio_b",
+   "how": "Studio plan piece footage plus normalized screen_crop {x,y,w,h} on the reviewed screen; renderer uses the real original-region pixels."
   },
   {
    "id": "glam_label_vs_reality",
@@ -488,8 +488,8 @@
    "avoid": "Silent exports (no effect).",
    "source": "jl_cuts",
    "benchmark": "",
-   "status": "not_built",
-   "how": "FFmpeg audio: next shot audio starts early, adelay negative = trim the next clip's audio to begin 6-12 frames (0.25-0.5 s) before its picture; amix with the outgoing audio."
+   "status": "studio_b",
+   "how": "Studio boundary sound=lead, frames=6–12 where an approved incoming audio handle exists; compose_owner_audio blends the real incoming source."
   },
   {
    "id": "l_cut",
@@ -506,8 +506,8 @@
    "avoid": "Silent exports.",
    "source": "jl_cuts",
    "benchmark": "",
-   "status": "not_built",
-   "how": "FFmpeg audio: keep the outgoing clip's audio 0.5-1.0 s past the cut, afade out, amix under the new shot."
+   "status": "studio_b",
+   "how": "Studio boundary sound=tail, frames=12–24 where an approved outgoing audio handle exists; compose_owner_audio blends the real outgoing source."
   },
   {
    "id": "sfx_on_cut",
@@ -529,7 +529,7 @@
   {
    "id": "music_bed_96bpm",
    "kind": "sound",
-   "name": "Music at ~96 BPM",
+   "name": "Approved music timed to picture",
    "effects": [
     "momentum",
     "continuity",
@@ -537,12 +537,12 @@
    ],
    "what": "Instrumental track whose beat matches the cut grid.",
    "why": "15 frames per beat makes every grid cut land on the beat.",
-   "rule": "Pick tracks near 96 BPM (or 48/192).",
+   "rule": "Use the exact approved recording and measured attack cues before cutting; 96 BPM is the reference grid, not an assumed tempo of every track.",
    "avoid": "Tracks that fight the cuts.",
    "source": "benchmarks",
    "benchmark": "Major Score fox.wav 96 BPM",
-   "status": "manual",
-   "how": "Manual now (Jay adds in Instagram). Pipeline option later: amix a licensed track, afade in/out, loudnorm to -14 LUFS with headroom."
+   "status": "studio_b",
+   "how": "Studio stages approved MP3 before edit; measured audio attack frames guide cut/graphic choice and selectable music start; render.compose_owner_audio reuses that track and offset."
   },
   {
    "id": "word_captions",

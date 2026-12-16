@@ -290,6 +290,35 @@ def stage_owner_music(media, profile, bundle):
     return dict(src=name,sha256=t['sha256'],title=t['title'],artist=t['artist'],at=0)
 
 
+
+def music_edit_cues(path):
+    """Read the approved recording locally; report measured audio attacks, not guessed BPM.
+    45 seconds gives the Director possible start offsets and actual emphasis inside the
+    30-second maximum reel. No paid analysis, source modification or new storage."""
+    import numpy as np
+    raw=subprocess.check_output(['ffmpeg','-v','error','-i',str(path),'-t','45',
+                                 '-ac','1','-ar','8000','-f','f32le','-'])
+    samples=np.frombuffer(raw,dtype='<f4')
+    # 20ms RMS energy and positive change; prominent attack candidates, not a beat tracker.
+    n=len(samples)//160
+    if n<2:
+        return dict(analysis='no reliable audio attacks',attack_frames=[],start_frames=[0])
+    energy=np.sqrt(np.mean(samples[:n*160].reshape(n,160)**2,axis=1))
+    delta=np.maximum(np.diff(energy,prepend=energy[0]),0)
+    threshold=max(float(np.quantile(delta,.90)),float(np.max(delta))*.12,1e-5)
+    peaks=[i for i in range(1,n-1) if delta[i]>=threshold and
+           delta[i]>=delta[i-1] and delta[i]>=delta[i+1]]
+    chosen=[]
+    for i in sorted(peaks,key=lambda i:(-delta[i],i)):
+        if all(abs(i-k)>=6 for k in chosen): chosen.append(i)
+        if len(chosen)>=160: break
+    attacks=sorted(set(round(i*24/50) for i in chosen))
+    # At most five actual onset candidates in the intro, and zero. A complete reel
+    # can start here only if the decoded track extends at least another 30 seconds.
+    starts=[0]+[f for f in attacks if 0<f<=120 and f+720<=n*24/50][:5]
+    return dict(analysis='estimated prominent audio attacks from actual recording; not BPM/downbeat proof',
+                fps=24,attack_frames=attacks,start_frames=starts)
+
 def names(plan):
     used = {s['src'] for s in plan['shots'] if s.get('src')}
     if isinstance(plan.get('audio_bed'),dict) and plan['audio_bed'].get('src'):

@@ -539,9 +539,19 @@ def _source_frames(shot, media, fh, n):
     pw, ph = int(W * MO.PRESCALE) // 2 * 2, int(fh * MO.PRESCALE) // 2 * 2
     if src and is_video(src):
         tm = TONEMAP if hdr(src) else ''
+        # Retain the requested focal side in the original cover crop, before B motion.
+        # Previous center-crop threw away off-centre subject pixels before camera_params ran.
+        focal=shot.get('focal')
+        crop=f'crop={pw}:{ph}'
+        if focal is not None and shot.get('owner_screen') is not True:
+            import math
+            if not isinstance(focal,list) or len(focal)!=2 or any(
+                    type(v) not in (int,float) or not math.isfinite(v) or not 0<=v<=1 for v in focal):
+                raise ValueError('Invalid normalized source focal')
+            crop+=f':(iw-ow)*{focal[0]}:(ih-oh)*{focal[1]}'
         vf = (f'{tm}fps={FPS},{screen_crop_filter(shot)}scale={pw}:{ph}:force_original_aspect_ratio=decrease,pad={pw}:{ph}:(ow-iw)/2:(oh-ih)/2,format=rgb24'
               if shot.get('owner_screen') is True else
-              f'{tm}fps={FPS},scale={pw}:{ph}:force_original_aspect_ratio=increase,crop={pw}:{ph},format=rgb24')
+              f'{tm}fps={FPS},scale={pw}:{ph}:force_original_aspect_ratio=increase,{crop},format=rgb24')
         p = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', str(float(shot.get('at', 0))), '-t', str(n / FPS + 0.2),
                               '-i', src, '-vf', vf, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'],
                              stdout=subprocess.PIPE, stderr=subprocess.PIPE)
