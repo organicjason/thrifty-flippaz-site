@@ -69,5 +69,50 @@ class TestCreativeBrief(unittest.TestCase):
         self.assertEqual(cb.check_story(dict(plan, recipe='sourcing_run'), brief), [])
 
 
+class TestDirectorStoryFirst(unittest.TestCase):
+    """The owner-bundle Director must return a story from the brief, and shots that carry it."""
+
+    def plan(self, **change):
+        story = dict(series='Forty_Dollars_Entered_Chat', recipe='sale_reveal', ending='Back to Goodwill.',
+                     beats=[dict(beat='small_sale_payout', purpose='the $20 lands', source='s01'),
+                            dict(beat='choice', purpose='what to do with it', source='s02'),
+                            dict(beat='actual_decision', purpose='the next hunt', source='s03')])
+        shots = [dict(slot='s01w01', piece='hook', beat='hook'), dict(slot='s01w02', piece='footage', beat='small_sale_payout'),
+                 dict(slot='s02w01', piece='footage', beat='choice'), dict(slot='s03w01', piece='footage', beat='actual_decision'),
+                 dict(slot='s03w02', piece='signoff', beat='ending')]
+        plan = dict(story=story, shots=shots)
+        plan.update(change)
+        return plan
+
+    def test_story_problems(self):
+        aliases = {'s01', 's02', 's03'}
+        self.assertEqual(cb.story_problems(self.plan(), aliases), [])
+        self.assertTrue(cb.story_problems(self.plan(story=None), aliases)[0].startswith('Start with "story"'))
+        shots = self.plan()['shots']
+        out = cb.story_problems(self.plan(shots=[shots[0], shots[2], shots[1], shots[3], shots[4]]), aliases)
+        self.assertIn('shots must follow the story beat order', out)
+        out = cb.story_problems(self.plan(shots=[s for s in shots if s['beat'] != 'choice']), aliases)
+        self.assertIn('story beat choice has no shot', out)
+        self.assertIn('story beat sources must be source aliases: s03', cb.story_problems(self.plan(), {'s01', 's02'}))
+
+    def test_director_rejects_a_plan_without_a_story(self):
+        from unittest.mock import patch
+        import direct
+        slots = {f's0{i}w0{j}': dict(src=f'v{i}.MOV', at=0.0, dur=2.5, source_use='inspection') for i in (1, 2, 3) for j in (1, 2)}
+        aliases = {'s01': 'v1.MOV', 's02': 'v2.MOV', 's03': 'v3.MOV'}
+        replies = [self.plan(story=None), self.plan()]
+        seen = []
+        with patch.object(direct, 'ai', lambda msgs: replies.pop(0)), \
+             patch.object(direct, 'validate', lambda *a, **k: []), \
+             patch.object(direct, 'normalize_owner_ending', lambda *a: None), \
+             patch.object(direct, 'owner_checkpoint', lambda: None), \
+             patch.object(direct, 'retain_owner_diagnostics', lambda d: seen.append(d)):
+            msgs = []
+            plan = direct.plan_until_valid(msgs, [], '', {}, owner_choices=(slots, aliases))
+        self.assertEqual(plan['story']['series'], 'Forty_Dollars_Entered_Chat')
+        self.assertIn('Start with "story"', msgs[1]['content'])
+        self.assertEqual([s['src'] for s in plan['shots']][1:4], ['v1.MOV', 'v2.MOV', 'v3.MOV'])
+
+
 if __name__ == '__main__':
     unittest.main()

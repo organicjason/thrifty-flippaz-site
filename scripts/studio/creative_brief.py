@@ -90,6 +90,19 @@ def brief_for(series):
                   for key, e in sorted(examples.items(), key=lambda kv: kv[1]['category'] != content)])
 
 
+def full():
+    """Everything a story step needs before it has chosen a series: the series menu plus the
+    series-independent craft (recipes, principles, every thread, every measured example)."""
+    any_series = next(iter(BIBLE['series']))
+    craft = brief_for(any_series)
+    threads = [dict(id=t['id'], title=t['title'], premise=t['premise'], visual=t.get('visual', ''),
+                    bridge=t.get('bridge', ''), beats=[dict(id=b['id'], stage=b['stage'], trigger=b['trigger'],
+                                                            requires=b['requires'], example=b['example'])
+                                                       for b in t['beats']]) for t in JOKES['threads']]
+    return dict(menu(), recipes=craft['recipes'], principles=craft['principles'], threads=threads,
+                examples=[dict(e, matches=False) for e in craft['examples']], looks=JOKES['visual_language'])
+
+
 def as_prompt(brief):
     """Plain text for a model. Same content as the dict, nothing added."""
     i = brief['identity']
@@ -102,12 +115,15 @@ def as_prompt(brief):
         out += ['', 'CHOOSE ONE SERIES THE FOOTAGE ACTUALLY SUPPORTS']
         for name, s in brief['series'].items():
             out.append(f"- {name} ({s['content_type']}): {s['goal']} Beats: {' > '.join(s['beats'])}. {s['plot']} {s['note']}".strip())
-        out.append('Recipes: ' + ', '.join(brief['recipes']))
-        return '\n'.join(out)
-    s = brief['series']
-    out += ['', f"SERIES {s['name']}: {s['goal']} {s['treatment']}", 'Plot: ' + s['plot'],
-            'Beats in order: ' + ' > '.join(b['id'] for b in s['beats']), 'Note: ' + s['note'],
-            f"Look ({brief['profile']['name']}): {brief['profile']['look']}", '', 'HOW A CUT IS JUDGED']
+        if not isinstance(brief['recipes'], dict):
+            out.append('Recipes: ' + ', '.join(brief['recipes']))
+            return '\n'.join(out)
+        out += ['Looks:'] + [f'- {k}: {v}' for k, v in brief['looks'].items()] + ['', 'HOW A CUT IS JUDGED']
+    else:
+        s = brief['series']
+        out += ['', f"SERIES {s['name']}: {s['goal']} {s['treatment']}", 'Plot: ' + s['plot'],
+                'Beats in order: ' + ' > '.join(b['id'] for b in s['beats']), 'Note: ' + s['note'],
+                f"Look ({brief['profile']['name']}): {brief['profile']['look']}", '', 'HOW A CUT IS JUDGED']
     out += ['- ' + p for p in brief['principles']]
     out += ['', 'RECIPES (technique: what / why / rule / avoid; [not renderable yet] means describe the intent only)']
     for name, techniques in brief['recipes'].items():
@@ -172,6 +188,42 @@ def check_story(story, brief):
     if not str(story.get('ending', '')).strip():
         problems.append('name the ending: the dry last beat or payoff')
     return problems
+
+
+def check_shots(story, shots, sources=()):
+    """Shots must carry the story: each names its beat ("hook" first, "ending" last allowed),
+    beats appear in story order, and every story beat gets at least one shot.
+    sources: the valid source aliases a story beat may name."""
+    beats = [b.get('beat') for b in story.get('beats') or [] if isinstance(b, dict)]
+    problems = []
+    if sources:
+        bad = [b.get('source') for b in story.get('beats') or []
+               if isinstance(b, dict) and b.get('source') not in sources]
+        if bad:
+            problems.append('story beat sources must be source aliases: ' + ', '.join(map(str, bad)))
+    named = []
+    for i, shot in enumerate(shots):
+        beat = shot.get('beat')
+        if beat == 'hook' and i == 0 or beat == 'ending' and i == len(shots) - 1:
+            continue
+        if beat not in beats:
+            problems.append(f'shot {i}: name the story beat it serves ({", ".join(beats)})')
+            continue
+        named.append(beat)
+    if named != sorted(named, key=beats.index):
+        problems.append('shots must follow the story beat order')
+    for beat in beats:
+        if beat not in named:
+            problems.append(f'story beat {beat} has no shot')
+    return problems
+
+
+def story_problems(plan, sources=()):
+    """Full story check for a Director plan: the story plan itself, then its shots."""
+    story = plan.get('story')
+    if not isinstance(story, dict) or story.get('series') not in BIBLE['series']:
+        return ['Start with "story": choose a series from the menu, then its recipe, beats, ending']
+    return check_story(story, brief_for(story['series'])) + check_shots(story, plan.get('shots') or [], sources)
 
 
 if __name__ == '__main__':

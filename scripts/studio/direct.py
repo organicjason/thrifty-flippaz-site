@@ -27,6 +27,7 @@ TECHNIQUES = {x['id']:x for x in LIBRARY['techniques']
 RECIPES = {name:[k for k in keys if k in TECHNIQUES]
            for name,keys in LIBRARY['episode_recipes'].items()}
 from edit_examples import catalog
+import creative_brief
 EXAMPLES = {key:example for group in catalog().values() for key,example in group.items()}
 BENCHMARK = hashlib.sha256((BENCH + json.dumps([LIBRARY,EXAMPLES],sort_keys=True)).encode()).hexdigest()
 BENCH_SHEETS = [os.path.join(ROOT, 'docs', 'video-benchmarks', f) for f in
@@ -292,7 +293,7 @@ def numbers(text):
     return set(re.findall(r'\d+(?:\.\d+)?', text.replace(',', '')))
 
 
-SKIP = ('source_use','piece', 'src', 'at', 'dur', 'frac', 'gold', 'struck', 'me', 'pos')
+SKIP = ('source_use','piece', 'src', 'at', 'dur', 'frac', 'gold', 'struck', 'me', 'pos', 'beat')
 
 
 def strings(shot):
@@ -739,6 +740,8 @@ def plan_until_valid(msgs, sources, facts, sharp, tries=2, owner_choices=None):
         alternate=bool(os.environ.get('TF_DRAFT_PLAN'))
         if owner_choices:
             plan,probs=bind_owner_slots(raw,*owner_choices)
+            # Story first (#315): the plan must carry a series story built from the creative brief.
+            probs=creative_brief.story_problems(raw,set(owner_choices[1]))+probs
         else:
             plan,probs=raw,[]
         if not probs:
@@ -825,6 +828,20 @@ def main(media, out, notes, motion=None):
         user.append(dict(type='text',text='OWNER-CONFIRMED STORY: The note and the ordered selection define one intentional narrative. The sources above are in camera capture order and the images below correspond exactly to that order. Give every source a literal account in sources_seen keyed by its filename. Start with a distinct Thrifty Flippaz branded hook establishing the situation, then follow the source chronology through the setup, dialogue/action, turn and payoff. Use the actual original visual evidence and verified source speech. Unattributed speech context helps identify where talking happens but is not a verified claim or caption; preserve natural complete spoken phrases where they fit; never replace the story with generic shopping footage. Apply the benchmark motion graphics as editorial beats (not decorative fillers). Choose the recipe that fits the whole narrative. Use the footage piece for focused POV: cut to real message bubbles and typing or relevant sales figures using screen_crop inside the permitted window after the opening. Crop away unrelated UI and sensitive identifiers. Every uploaded source is eligible editorial material; source review is only a display boundary, not a privacy classification or requested cut. Do not open on a chat screen or invent dialogue or transactions.'))
         user.append(dict(type='text',text="""OWNER SLOT CONTRACT (overrides earlier JSON coordinate example only):
 Each source has a short src alias (s01 etc.), an image_stamp matching the contact sheet and a list of exact legal slots. Return sources_seen keyed by ALL short aliases, with a literal description for each. Choose each shot by its exact slot ID, NOT by generated src, at, dur or source_use. The pipeline binds those four fields to the selected legal slot. Do not include those coordinate fields. Use only that source's allowed_pieces. Plain original footage is piece "footage"; it needs no overlay. Screen evidence MUST be its original "footage" after the branded hook and include the valid focused integer screen_crop object. Never choose screen footage as opener. A non-screen hook may preview a later source, but after it the chosen slots must follow source capture order, with no overlapping moments (including the opener). Use the exact slot durations to total 15–30s across 5–12 shots. Do not use a tag/reveal where it is not in allowed_pieces; use a callout for a supported fact. Include a genuine evidence beat and a sticker or signoff ending. Omit proposed captions, extra keys, unsupported numbers and benchmark quotes. Example STRUCTURE ONLY: {"sources_seen":{"s01":"literal visual description"},"treatment":"...", "why":"...", "shots":[{"slot":"s02w01","piece":"hook","kicker":"THRIFTY FLIPPAZ","lines":["...","..."]},{"slot":"s01w01","piece":"footage","screen_crop":{"x":100,"y":100,"w":800,"h":600}}]}. Choose actual slot IDs, story, copy, crop and all editorial timing from the supplied sources and images; illustrative coordinates and IDs are not instructions to use them."""))
+        # The creative brief (#315): who Jay is, the series and their beats, the running threads,
+        # the purpose of each technique and the measured examples that worked. Story comes first.
+        user.append(dict(type='text',text='CREATIVE BRIEF\n'+creative_brief.as_prompt(creative_brief.full())))
+        user.append(dict(type='text',text="""STORY FIRST (overrides "omit extra keys" above for these two fields only):
+Before choosing any slot, decide the story and return it as "story":
+{"series": one series from the menu that this footage actually supports,
+ "recipe": one recipe name,
+ "beats": [{"beat": each of that series' beats in order, "purpose": what this beat does for the viewer, "source": the source alias that carries it}],
+ "callback": optional {"thread": id, "beat": id, "evidence": [requirement names actually present in these sources or notes]},
+ "ending": the dry last beat or payoff, in one line}.
+Then every shot names the story beat it serves in "beat" (the opening house hook may use "hook", the final sticker or signoff may use "ending").
+Shots follow the story beats in order, and every story beat gets at least one shot. Pick material, order, durations, pieces and copy
+to serve each beat's purpose and the series goal, with the timing and purpose of the measured examples, never their words.
+Use the running thread only when its evidence is present; one callback at most. A story that is one connected piece beats a list of good clips."""))
     else:
         sheets.sort(key=lambda p: not p.endswith('.sheet.jpg'))
     user += [img_part(p) for p in (sheets if owner_bundle else sheets[:10])]
