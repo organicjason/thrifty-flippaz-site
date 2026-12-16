@@ -488,6 +488,15 @@ def main():
         receipt=dict(version=1,run_id=os.environ.get('GITHUB_RUN_ID'),review_only=True,
                      sha256=digest(reel),plan_sha256=digest(path),sources=plan['studio']['sources'],
                      qa=dict(frames=count,technical_checks=True,editorial_approval=None))
+        bundle=os.getenv('TF_OWNER_BUNDLE','')
+        story=plan.get('story',{})
+        if (re.fullmatch(r'[a-f0-9]{64}',bundle) and plan.get('creative_brief_sha256')
+                and isinstance(story.get('caption'),str) and story['caption'].strip()
+                and len(story['caption'])<=2200):
+            with reel.open('rb') as f:
+                receipt['md5']=hashlib.file_digest(f,'md5').hexdigest()
+            receipt['creative']=dict(bundle=bundle,series=story['series'],caption=story['caption'],
+                                     brief_sha256=plan['creative_brief_sha256'])
         speech=Path('studio-transcription-summary.json')
         if speech.is_file(): receipt['transcription']=json.loads(speech.read_text())
         Path('out/receipt.json').write_text(json.dumps(receipt,sort_keys=True))
