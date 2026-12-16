@@ -1,12 +1,15 @@
 """Offline structural and audio continuity tests. No paid calls or private media."""
+import base64
 import copy
+import io
+import os
 import hashlib
 import json
 from pathlib import Path
 import subprocess
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import numpy as np
 
@@ -61,16 +64,63 @@ class StoryContinuityTest(unittest.TestCase):
         raw=dict(shots=[dict(slot=a,beat='hunt_opening',piece='hook',lines=['A hunt']),
                         dict(slot=b,beat='hunt_moment',piece='gag_card',lines=['Inspection'])],
                  boundaries=[dict(picture='cut',why='Continue the hunt',sound='lead',frames=20)],ambience_slot=None)
-        def complete(msgs,schema):
-            if 'story' in schema['properties']:
-                self.assertNotIn('shots',schema['properties'])
-                return dict(story=arc,sources_seen={'s01':'Opening','s02':'Inspection'})
-            self.assertNotIn('story',schema['properties'])
-            self.assertIn('LOCKED STORY',msgs[1]['content'][-1]['text'])
-            return raw
-        with patch.object(direct,'ai',side_effect=complete) as ai, patch.object(direct,'validate',return_value=[]):
-            plan=direct.direct_owner_episode([{},dict(content=[])],sources,'',{},(slots,aliases))
-        self.assertEqual(ai.call_count,2)
+        # Capture the actual JSON at the HTTP boundary. No paid model, Drive or rendering.
+        import openai_budget
+        requests=[]
+        replies=[dict(story=arc,sources_seen={'s01':'Opening','s02':'Inspection'}),raw]
+        def respond(request, **kwargs):
+            requests.append(json.loads(request.data))
+            return io.BytesIO(json.dumps(dict(choices=[dict(message=dict(content=json.dumps(replies.pop(0))))],
+                                              usage={})).encode())
+        with tempfile.TemporaryDirectory() as tmp:
+            from PIL import Image
+            fixture=Path(tmp)/'source.jpg'
+            Image.new('RGB',(100,100),(32,64,96)).save(fixture)
+            source_image=direct.img_part(fixture)
+            note="Jay's notes: A hunt followed by an inspection."
+            catalog=note+'\nSources: '+json.dumps(view)
+            with patch.object(direct,'MODEL','gpt-4o'), \
+                 patch.dict(os.environ,{'OPENAI_API_KEY':'offline-fixture'}), \
+                 patch.object(openai_budget,'reserve_studio') as reservation, \
+                 patch.object(direct.urllib.request,'urlopen',side_effect=respond), \
+                 patch.object(direct,'validate',return_value=[]):
+                reservation.return_value.__enter__.return_value=Mock()
+                plan=direct.direct_owner_episode([{},dict(content=[dict(type='text',text=catalog),source_image])],
+                                                 sources,'',{},(slots,aliases))
+            self.assertEqual(len(requests),2)
+            story_schema=requests[0]['response_format']['json_schema']['schema']
+            edit_schema=requests[1]['response_format']['json_schema']['schema']
+            self.assertNotIn('shots',story_schema['properties'])
+            self.assertNotIn('story',edit_schema['properties'])
+            messages=[r['messages'][1]['content'] for r in requests]
+            texts=['\n'.join(p['text'] for p in msg if p['type']=='text') for msg in messages]
+            # The actual outgoing requests contain the original owner evidence and
+            # every example's measured timing, graphics mapping, and evidence needs.
+            for msg,text in zip(messages,texts):
+                self.assertIn(catalog,text)
+                self.assertIn(source_image,msg)
+                self.assertIn(cb.JOKES['voice'],text)
+                self.assertIn(cb.JOKES['catch_up'],text)
+                self.assertIn(cb.LIBRARY['principles'][0]['rule'],text)
+                for example in cb._examples().values():
+                    for step in example['steps']:
+                        self.assertIn(step['direction'],text)
+                        self.assertIn('Evidence required: '+', '.join(step['requires'])+'.',text)
+                        self.assertIn('Cue frames: '+json.dumps(step.get('cues',{}),sort_keys=True)+'.',text)
+                self.assertIn(cb.TECHNIQUES['detail_callout_underline']['how'],text)
+            self.assertIn(cb.as_prompt(cb.full()),texts[0])
+            self.assertIn(cb.as_prompt(cb.brief_for('The_Hunt')),texts[1])
+            self.assertIn('LOCKED STORY',texts[1])
+            self.assertIn('hunt_moment',texts[1])
+            # Reference JPEGs are the exact repo files, not their names or descriptions.
+            for path in direct.BENCH_SHEETS:
+                label='HOUSE VISUAL BENCHMARK (reference only, not source footage): '+Path(path).stem
+                self.assertIn(label,texts[1])
+                expected=Path(path).read_bytes()
+                ref=next(p for p in messages[1] if p['type']=='image_url' and
+                         base64.b64decode(p['image_url']['url'].split(',',1)[1])==expected)
+                self.assertEqual(ref['image_url']['detail'],'high')
+            self.assertEqual(sum(p['type']=='image_url' for p in messages[1]),1+len(direct.BENCH_SHEETS))
         self.assertEqual(plan['story']['profile'],cb.brief_for('The_Hunt')['profile']['name'])
         self.assertEqual(plan['story']['shot_roles'],['Open the hunt','Inspect it'])
         self.assertEqual(plan['boundaries'][0]['sound'],'cut')

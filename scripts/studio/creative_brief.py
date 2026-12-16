@@ -57,7 +57,8 @@ def menu():
 def _technique(tid):
     t = TECHNIQUES[tid]
     return dict(id=tid, name=t['name'], what=t['what'], why=t['why'], rule=t['rule'], avoid=t['avoid'],
-                renderable=t['status'] in RENDERABLE and t.get('eligible', True))
+                renderable=t['status'] in RENDERABLE and t.get('eligible', True),
+                how=t.get('how', ''), benchmark=t.get('benchmark', ''))
 
 
 def brief_for(series):
@@ -84,9 +85,12 @@ def brief_for(series):
         principles=[p['rule'] for p in LIBRARY['principles']],
         threads=threads,
         examples=[dict(id=key, treatment=e['treatment'], category=e['category'], matches=e['category'] == content,
-                       use_when=e['use_when'], avoid_when=e['avoid_when'],
-                       steps=[dict(id=st['id'], technique=st['technique'], seconds=round(st['frames'] / e['fps'], 2),
-                                   direction=st.get('direction', '')) for st in e['steps']])
+                       use_when=e['use_when'], avoid_when=e['avoid_when'], fps=e['fps'], source=e['source'],
+                       steps=[dict(id=st['id'], technique=st['technique'], frames=st['frames'],
+                                   seconds=round(st['frames'] / e['fps'], 2),
+                                   direction=st.get('direction', ''), cues=st.get('cues', {}),
+                                   requires=st['requires'], optional=st.get('optional'),
+                                   repeat=st.get('repeat', 1), retime=st.get('retime', False)) for st in e['steps']])
                   for key, e in sorted(examples.items(), key=lambda kv: kv[1]['category'] != content)])
 
 
@@ -129,7 +133,9 @@ def as_prompt(brief):
     for name, techniques in brief['recipes'].items():
         out.append(name + ':')
         out += [f"  - {t['id']}{'' if t['renderable'] else ' [not renderable yet]'}: {t['what']} Why: {t['why']} "
-                f"Rule: {t['rule']} Avoid: {t['avoid']}" for t in techniques]
+                f"Rule: {t['rule']} Avoid: {t['avoid']}" +
+                (f" Render using: {t['how']}" if t['renderable'] and t['how'] else '')
+                for t in techniques]
     out += ['', 'RUNNING THREADS (use at most one callback, only when its evidence is present)']
     for t in brief['threads']:
         out.append(f"- {t['id']} ({t['title']}): {t['premise']} {t['visual']}".strip())
@@ -139,7 +145,14 @@ def as_prompt(brief):
     for e in brief['examples']:
         out.append(f"- {e['id']} ({e['treatment']}{', same kind of story' if e['matches'] else ''}): use when {e['use_when']} "
                    f"Avoid when {e['avoid_when']}")
-        out += [f"    {st['id']} {st['seconds']}s {st['technique']}: {st['direction']}" for st in e['steps']]
+        out.append(f"  Source: {e['source']}; reference timeline {e['fps']} fps. Cues are offsets from each shot start.")
+        for st in e['steps']:
+            out.append(f"    {st['id']} {st['frames']} frames ({st['seconds']}s) {st['technique']}: {st['direction']}"
+                       f" Evidence required: {', '.join(st['requires'])}."
+                       f" Cue frames: {json.dumps(st['cues'], sort_keys=True)}."
+                       + (f" Optional group: {st['optional']}." if st['optional'] else '')
+                       + (f" Reference repeat: {st['repeat']}." if st['repeat'] != 1 else '')
+                       + (" Retime cues to the new source action." if st['retime'] else ''))
     return '\n'.join(out)
 
 

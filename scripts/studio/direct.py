@@ -944,8 +944,8 @@ def direct_owner_episode(msgs, sources, facts, sharp, owner_choices):
              'Plan every prescribed series beat in order with the exact evidence alias and purpose. Never invent transactions or past posts. '
              'Use the source catalog, including the original screen evidence, to tell one continuous story. '
              'Write original dry copy; no recycled benchmark phrasing.'),
-        dict(role='user',content=msgs[1]['content']+[dict(type='text',text=cb.as_prompt(cb.menu()))])]
-    # The original user content includes the full creative brief, catalog, and images.
+        dict(role='user',content=msgs[1]['content']+[dict(type='text',text=cb.as_prompt(cb.full()))])]
+    # The first call sees the real source catalog/frames and the whole creative brief.
     raw=ai(story_prompt,schema=first_schema)
     locked=raw['story']
     selected=cb.brief_for(locked['series'])
@@ -963,7 +963,13 @@ def direct_owner_episode(msgs, sources, facts, sharp, owner_choices):
     for key in ('story','sources_seen'):
         edit_schema['properties'].pop(key);edit_schema['required'].remove(key)
     edit_schema['properties']['shots']['items']['properties']['beat']={'type':'string','enum':['hook']+[b['beat'] for b in locked['beats']]+['ending']}
-    # Exact same evidence, now interpreted with a fixed arc and selected series guidance.
+    # The second call gets both the actual source frames and the two existing visual
+    # gold standards, explicitly marked as references (not selectable source assets).
+    visual_references=[]
+    for path in BENCH_SHEETS:
+        visual_references.extend([
+            dict(type='text',text='HOUSE VISUAL BENCHMARK (reference only, not source footage): '+Path(path).stem),
+            img_part(path, 'high')])
     second=[dict(role='system',content=owner_system().replace(STORY_CONTRACT,'').replace(
         'Return only the owner episode schema: story, sources_seen, shots, boundaries, ambience_slot. No legacy treatment/why or raw src/at/dur fields.','Return only shots, boundaries, ambience_slot; no raw src/at/dur fields.')+
         '\nEDIT STEP: The story is locked. Return ONLY shots, boundaries and ambience_slot. '
@@ -971,8 +977,12 @@ def direct_owner_episode(msgs, sources, facts, sharp, owner_choices):
         'real messages, action and payoff connect to each other. Each locked beat must use its named source. '
         'Every intentional screen source must appear after the house hook. Use each selected interval once. '
         'Use allowed_pieces and valid crops exactly; favor distinct action and natural sound over repeated angles. '
+        'Apply the selected brief and actual benchmark sheets as editing direction: use the existing renderer pieces '
+        'and measured cue frames for the story-specific visual setup, evidence, explanatory graphics, turn and payoff. '
+        'Choose meaningful moments from the source frames; do not pad with pavement or incidental transit. '
+        'Reference images demonstrate composition, type hierarchy and visual sequencing; they are never source footage. '
         'Do not copy benchmark text. For the ending use fresh language. One boundary per adjacent pair, based on the actual visual or sound connection.'),
-        dict(role='user',content=msgs[1]['content']+[dict(type='text',text='LOCKED STORY (do not rewrite): '+json.dumps(locked,ensure_ascii=False)+'\n'+cb.as_prompt(selected))])]
+        dict(role='user',content=msgs[1]['content']+visual_references+[dict(type='text',text='LOCKED STORY (do not rewrite): '+json.dumps(locked,ensure_ascii=False)+'\n'+cb.as_prompt(selected))])]
     cut=ai(second,schema=edit_schema)
     combined=dict(cut,story=locked,sources_seen=raw['sources_seen'])
     plan,problems=bind_owner_slots(combined,slots,aliases)
@@ -1073,7 +1083,7 @@ def main(media, out, notes, motion=None):
             # No Drive identifiers are needed by the model.
             src['analyzed_report']={k:v for k,v in report[src['digest']].items() if k not in ('id','md5','source_scope','stage_label','speech_approval')}
     facts = notes + '\n' + '\n'.join(words)
-    owner_choices, brief = None, None
+    owner_choices = None
     source_view=sources
     if owner_bundle:
         slots,aliases,source_view=owner_slot_catalog(sources,sharp)
@@ -1095,8 +1105,6 @@ def main(media, out, notes, motion=None):
     if owner_choices:
         system=owner_system()
 
-        from creative_brief import full,as_prompt
-        brief=full()
         system+="\nThe shared brief governs current identity and treatment; the benchmark voice lines above are reference examples only, never reusable copy."
         
     msgs = [dict(role='system', content=system), dict(role='user', content=user)]
@@ -1104,7 +1112,7 @@ def main(media, out, notes, motion=None):
     if not plan:
         raise SystemExit('director could not produce a valid plan')
     plan = apply_motion(plan, motion)
-    if brief is not None:
+    if owner_choices:
         from creative_brief import brief_for
         brief=brief_for(plan['story']['series'])
         # Private sealed plan records precisely which shared direction was supplied.
