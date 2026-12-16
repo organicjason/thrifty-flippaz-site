@@ -18,6 +18,8 @@ Ignore active listings. Anyone can ask any price, and the unsold ones sitting th
 
 A comp only counts if it's the same thing in the same state. Check:
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/how-to-price-collectibles-to-sell/r20261216-13A.webp" alt="Obverse and reverse of an 1873-CC Seated Liberty dime" width="1075" height="600" loading="lazy" /><figcaption>A valid coin comparison must match the date, CC mint mark, design variant and condition—not merely the denomination.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:1873-CC-Without-Arrows-Dime-PCGS-MS-65-Rarest-CC-Coin-The-Confident-Carson-City-Coin-Collector.jpg" rel="noopener" target="_blank">WikiCoinPerson</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 <figure class="tf-idfig"><img src="/assets/guide-photos/how-to-price-collectibles-to-sell/r20261214-30A.webp" alt="Pottery mark with IOLANTHE above a diamond-shaped stamp" width="810" height="1080" loading="lazy" /><figcaption>Copy the lettering and sketch the diamond mark. Compare both with the underside in the sold listing before treating it as a match.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Antique_c1881-1898_Emblem_in_toilet_Dublin,_Ireland_Pottery_on_toliet_wall.jpg" rel="noopener" target="_blank">Derekmb1</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
 
 1. **Exact identity.** Maker, model, pattern, edition, size, colour, year. Search the number or mark, not a description.

@@ -16,6 +16,8 @@ seoDescription: "Consignment shops take clean, current, in-season name-brand and
 * **Current styles** their customers will buy this month.
 * **In-season** pieces: coats in fall, shorts in spring.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/what-kind-of-clothes-do-consignment-shops-take/r20261216-14A.webp" alt="1968 Bonnie Cashin blue wool tweed dress and coat set on mannequins" width="582" height="900" loading="lazy" /><figcaption>A complete, recognizable designer set gives a buyer the name, material, era and matching pieces in one view.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:1968_Bonnie_Cashin_dress_and_coat_set,_blue_wool_tweed.jpg" rel="noopener" target="_blank">Photographer for Rhode Island School of Design Museum of Art</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener" target="_blank">CC0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 ## What do they usually turn down?
 
 * Stains, holes, pilling, missing buttons, stretched collars.

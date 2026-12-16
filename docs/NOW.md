@@ -2,7 +2,7 @@
 
 **Read this first, every session.** It's where Jay is today and what comes first because of it. Where it disagrees with an older file, this one wins. Update it the same day anything changes: edit the sections, and add one line to the log at the bottom.
 
-Last updated: **December 15, 2026** (nightly run; situation unchanged since Jay's Dec 8 words).
+Last updated: **December 16, 2026** (nightly run; situation unchanged since Jay's Dec 8 words).
 
 ## Joint decisions
 
@@ -119,3 +119,5 @@ Music: none for now (merged #223); Jay adds music in Instagram.
 
 
 - 2026-12-16 · Studio run #8: targeted reads 164.5s, 10 originals staged in 7.9s; model warm 1.5s but all nine context calls failed at the PyAV decoder interface. Real faster-whisper test of the PCM bypass on those same nine hash-verified originals: warm 2.2s, 9 successful sources, 7 usable context segments, 20.64s total; one reviewed message screen intentionally skipped. No MP4 was delivered by #8. Paid calls now settle confirmed usage, retain uncertain reservations, stop after at most one plan correction, and never discard a valid owner preview to buy automated review. UTC $2 cap unchanged; prior reservations not retroactively refunded. [#315](https://github.com/organicjason/thrifty-flippaz-site/issues/315).
+- 2026-12-16 · Nightly (Claude): Marketplace QC now posts one recovery comment when an alerted fingerprint clears (#164, PR #321). Nightly guide duties (§6.11 conversions, §6.12 BOLO list, #18) are held by the guide completion gate: every changed or new guide file needs a `review_ready` benchmark record (#136). No new comps (#33): only retail and asking prices came up. The eBay hold sync added the Post cereal tokens lot (257830520084) by itself.
+

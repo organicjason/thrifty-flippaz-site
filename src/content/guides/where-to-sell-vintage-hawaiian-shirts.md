@@ -28,6 +28,8 @@ A shirt with a modern care label, polyester or cotton-poly fabric and plastic bu
 
 The article names the early makers from the golden age, roughly the early 1930s to the early 1950s. They include Kamehameha Garment Company (one of the first to make ready-to-wear aloha shirts, in 1936), Kahala, Watumull's, Malihini, Kuu-Ipo, Poi Pounder Togs and Surfriders Sportswear. It also names shirts designed by Eugene Savage and John "Keoni" Meigs for the Matson cruise line in the early 1950s.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-vintage-hawaiian-shirts/r20261216-25A.webp" alt="Display of Tori Richard aloha shirts beneath the brand sign" width="1080" height="1032" loading="lazy" /><figcaption>Start with the sewn label and compare the print, buttons and construction with confirmed shirts from the same maker.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Tori_Richard_Aloha_Shirts_in_a_Store.JPG" rel="noopener" target="_blank">Tori Richard</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license noopener" target="_blank">CC BY-SA 3.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 Later makers from the 1950s and '60s, such as Reyn Spooner, Paradise Island and Rai Nani, are still collected. The article says they sell for less than the earlier shirts.
 
 ## What makes one vintage Hawaiian shirt worth more than another?
