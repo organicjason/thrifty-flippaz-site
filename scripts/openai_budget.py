@@ -30,6 +30,12 @@ _LOCK = Lock()
 
 def cap_microdollars():
     asked = Decimal(os.getenv('OPENAI_DAILY_BUDGET_USD', str(CAP_USD)))
+    # Jay approved exactly $0.75 of additional capacity for this private review on Dec 16.
+    # Test branch only: preserve the shared serialized reservation-and-settlement ledger.
+    if (os.getenv('GITHUB_ACTIONS') == 'true' and os.getenv('GITHUB_EVENT_NAME') == 'workflow_dispatch'
+            and os.getenv('GITHUB_WORKFLOW') == 'Studio' and os.getenv('GITHUB_REF_NAME') == 'joint/315-real-review'
+            and datetime.datetime.now(datetime.timezone.utc).date().isoformat() == '2026-12-16'):
+        return int((CAP_USD + Decimal('0.75')) * 1_000_000)
     return int(min(asked, CAP_USD) * 1_000_000)
 
 
