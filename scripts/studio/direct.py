@@ -218,7 +218,9 @@ def survey(media, work, labels):
                 if len(moments) >= 12:
                     break
             blurry = [round(i / 2, 1) for i in range(len(v)) if v[i] < 0.45 * med]
-            sources.append(dict(src=name, kind='video', digest=digest, policy=policy, seconds=round(d, 2), sharpest_moments=sorted(moments),
+            has_audio=bool(subprocess.check_output(['ffprobe','-v','error','-select_streams','a:0',
+                    '-show_entries','stream=index','-of','csv=p=0',p]).strip())
+            sources.append(dict(src=name, kind='video', digest=digest, policy=policy, seconds=round(d, 2), has_audio=has_audio, sharpest_moments=sorted(moments),
                                 blurry_seconds=blurry[:60], **context))
             step = max(0.5, d / 48)
             sheet = os.path.join(work, name + '.sheet.jpg')
@@ -308,7 +310,7 @@ def strings(shot):
     return out
 
 
-def validate(plan, sources, facts, sharp, *, activity_only=False, owner_bundle=False):
+def validate(plan, sources, facts, sharp, *, activity_only=False, owner_bundle=False, owner_soft_slots=()):
     probs, known = [], {s['src']: s for s in sources}
     allowed = numbers(facts)
     nums = [float(n) for n in allowed if len(n) < 6]
@@ -384,7 +386,8 @@ def validate(plan, sources, facts, sharp, *, activity_only=False, owner_bundle=F
             if v:
                 med = sorted(v)[len(v) // 2]
                 win = v[int(s['at'] * 2):int((s['at'] + s['dur']) * 2)] or [med]
-                if sum(win) / len(win) < 0.5 * med:
+                if sum(win) / len(win) < 0.5 * med and not (owner_bundle and
+                        (s['src'],s['at'],s['dur'],s.get('source_use')) in owner_soft_slots):
                     probs.append(f"shot {i}: {s['src']} at {s['at']}s is blurry; pick a sharpest_moment")
             for (u, a, b) in used:
                 if u == s['src'] and s['at'] < b - 0.25 and s['at'] + s['dur'] > a + 0.25:
@@ -530,24 +533,284 @@ def shot_ends(video, plan, work):
     return sheet
 
 
-def plan_until_valid(msgs, sources, facts, sharp, tries=2):
+def owner_slot_catalog(sources, sharp):
+    """Enumerate mechanically legal choices; the Director still owns every editorial choice."""
+    slots, aliases, view = {}, {}, []
+    for index, src in enumerate(sources, 1):
+        alias = f's{index:02d}'
+        aliases[alias] = src['src']
+        policy = src['policy']
+        screen = policy.get('subject') == 'screen'
+        pieces = ['footage'] if screen else ['footage', 'hook', 'title_card', 'callout',
+                       'gag_card', 'stat', 'ladder', 'sticker', 'signoff']
+        if not screen and policy['item_specific']:
+            pieces += ['tag', 'reveal']
+        row = {k:v for k,v in src.items() if k not in ('src','digest','sharpest_moments','blurry_seconds')}
+        row.update(src=alias, image_stamp=src['src'], allowed_pieces=pieces, slots=[])
+        if src['kind'] != 'video':
+            row['allowed_pieces']=[p for p in pieces if p!='title_card']
+            for n,dur in enumerate((1.25,2.5,3.75),1):
+                ident=f'{alias}w{n:02d}'
+                slots[ident]=dict(src=src['src'],at=0,dur=dur,source_use=policy['use'])
+                row['slots'].append(dict(id=ident,at=0,dur=dur,use=policy['use'],
+                                         audio_before_frames=0,audio_after_frames=0))
+            view.append(row)
+            continue
+        seconds = src['seconds']
+        v = sharp.get(src['src']) or []
+        median = sorted(v)[len(v)//2] if v else 0
+        windows = policy['windows'] or [dict(start=0,end=seconds,use=policy['use'])]
+        speech = src.get('unattributed_speech_context', [])
+        options, soft_options = [], []
+        for w in windows:
+            lo, hi = max(0.0,w['start']), min(seconds,w['end'])
+            for dur in (1.25,2.5,3.75):
+                if hi-lo < dur:
+                    continue
+                # Include exact window edges, a half-second grid, and speech starts.
+                candidates = {lo,hi-dur}
+                candidates.update(i/2 for i in range(int(lo*2),int((hi-dur)*2)+1))
+                for moment in src.get('moments',[]):
+                    if isinstance(moment,dict):
+                        for key in ('start','end'):
+                            point=moment.get(key)
+                            if isinstance(point,(int,float)) and not isinstance(point,bool):
+                                candidates.add(point if key=='start' else point-dur)
+                candidates.update(z['start_ms']/1000 for z in speech
+                                  if type(z.get('start_ms')) is int)
+                ranked = []
+                for at in candidates:
+                    if not (lo<=at and at+dur<=hi and at+dur<=seconds):
+                        continue
+                    if any(at<c+1 and at+dur>c for c in policy.get('sensitive_seconds') or []):
+                        continue
+                    win=v[int(at*2):int((at+dur)*2)] or [median]
+                    clarity=sum(win)/len(win)
+                    if v and clarity<.5*median:
+                        if not screen:  # never relax screen legibility or display boundaries
+                            soft_options.append((clarity,at,dur,w['use']))
+                        continue
+                    # Prefer complete natural phrase when it fits; otherwise retain visual choices.
+                    complete=sum(1 for z in speech if type(z.get('start_ms')) is int
+                                 and type(z.get('end_ms')) is int and at<=z['start_ms']/1000
+                                 and z['end_ms']/1000<=at+dur)
+                    ranked.append((complete,clarity,at))
+                picks=[]
+                # A few separated candidates per duration per legal source interval.
+                for _,_,at in sorted(ranked,key=lambda x:(-x[0],-x[1],x[2])):
+                    if all(abs(at-previous)>=max(.5,dur/2) for previous in picks):
+                        picks.append(at)
+                    if len(picks)>=3:
+                        break
+                for at in picks:
+                    options.append((at,dur,w['use']))
+        soft = not options and bool(soft_options)
+        if soft:
+            # No sharp legal alternative exists: retain the best approved shot for owner review.
+            _,at,dur,use=max(soft_options,key=lambda x:(x[0],x[2],-x[1]))
+            options=[(at,dur,use)]
+        # Stable IDs and ordering; numeric source coordinates are never generated by the model.
+        for n,(at,dur,use) in enumerate(sorted(set(options)),1):
+            ident=f'{alias}w{n:02d}'
+            slots[ident]=dict(src=src['src'],at=at,dur=dur,source_use=use)
+            cut_seconds=policy.get('sensitive_seconds') or []
+            def handle_frames(side):
+                if screen or not src.get('has_audio'):
+                    return 0
+                for n in range(30,2,-1):
+                    lo,hi=(at-n/render.FPS,at) if side=='before' else (at+dur,at+dur+n/render.FPS)
+                    if lo>=0 and hi<=seconds+1e-6 and any(
+                            w['use']==use and w['start']<=lo+1e-6 and hi<=w['end']+1e-6 for w in windows
+                    ) and not any(lo<c+1 and hi>c for c in cut_seconds):
+                        return n
+                return 0
+            row['slots'].append(dict(id=ident,at=at,dur=dur,use=use,
+                                     audio_before_frames=handle_frames('before'),
+                                     audio_after_frames=handle_frames('after'),
+                                     moments=[i for i,m in enumerate(src.get('moments',[]))
+                                              if isinstance(m,dict) and isinstance(m.get('start'),(int,float))
+                                              and isinstance(m.get('end'),(int,float))
+                                              and m['start']<at+dur and m['end']>at]))
+            if soft:
+                slots[ident]['soft']=True
+                row['slots'][-1]['quality']='soft; owner review'
+        view.append(row)
+    return slots,aliases,view
+
+
+def bind_owner_slots(raw, slots, aliases):
+    """Resolve the Director's choices only; do not select, reorder, or rewrite shots."""
+    if not isinstance(raw,dict):
+        return {},['Return a JSON plan object']
+    plan=dict(raw)
+    evidence=plan.get('sources_seen')
+    if isinstance(evidence,dict):
+        plan['sources_seen']={aliases.get(k,k):v for k,v in evidence.items()}
+    shots=raw.get('shots')
+    if not isinstance(shots,list) or not all(isinstance(s,dict) for s in shots):
+        plan['shots']=[]
+        return plan,['Return a shots array of objects']
+    result, problems=[],[]
+    for i,shot in enumerate(shots):
+        s=dict(shot)
+        ident=s.pop('slot',None)
+        if not isinstance(ident,str) or ident not in slots:
+            problems.append(f'shot {i}: pick an existing slot ID from the catalog')
+        else:
+            # Only coordinates are resolved; the model's editorial piece, copy and crop stay intact.
+            s.update({k:v for k,v in slots[ident].items() if k in ('src','at','dur','source_use')})
+        result.append(s)
+    plan['shots']=result
+    return plan,problems
+
+
+def retain_owner_diagnostics(attempts):
+    """Rejected plans contain user media context: retain only in the existing Drive review folder."""
+    run=os.getenv('GITHUB_RUN_ID','')
+    if not (attempts and os.getenv('TF_OWNER_BUNDLE') and os.getenv('GITHUB_ACTIONS')=='true'
+            and re.fullmatch(r'\d+',run) and os.getenv('RCLONE_CONFIG')):
+        return
+    path=Path(os.environ['RUNNER_TEMP'])/f'studio-diagnostics-{run}.json'
+    path.write_text(json.dumps(dict(version=1,run_id=run,attempts=attempts),ensure_ascii=False))
+    try:
+        subprocess.run(['rclone','copyto',str(path),
+                        'tf:02_INDEXED_VAULT/_pipeline/review/'+path.name,
+                        '--immutable','--checksum','--log-level','ERROR'],
+                       check=True,capture_output=True,timeout=60)
+        print('Director failure diagnostics saved to Drive',flush=True)
+    except Exception as exc:
+        print('Director failure diagnostic retention failed: '+type(exc).__name__,flush=True)
+
+
+
+def _nonempty(value):
+    return isinstance(value,str) and bool(value.strip())
+
+
+def story_problems(plan, sources, facts=""):
+    """Validate the episode contract and the adjacent-cut contract against exact source intervals."""
+    problems=[]
+    story=plan.get('story')
+    shots=plan.get('shots',[])
+    if not isinstance(story,dict):
+        return ['Return story with series, recipe, profile, setup, turn, payoff, journey and caption']
+    for field in ('series','recipe','profile','setup','turn','payoff','journey','caption'):
+        if not _nonempty(story.get(field)):
+            problems.append('story.'+field+' is required')
+    caption=story.get('caption','')
+    if not isinstance(caption,str) or len(caption)>2200 or '!' in caption:
+        problems.append('Caption must be dry house voice, no exclamation marks, max 2200 characters')
+    elif numbers(caption)-numbers(facts):
+        problems.append('Caption includes a number not in verified notes/transcript')
+    if not isinstance(shots,list):
+        return problems+['Return shot list']
+    roles=story.get('shot_roles')
+    if not isinstance(roles,list) or len(roles)!=len(shots) or not all(_nonempty(v) for v in roles):
+        problems.append('Give each shot one narrative role in story.shot_roles, in order')
+    boundaries=plan.get('boundaries')
+    if not isinstance(boundaries,list) or len(boundaries)!=max(0,len(shots)-1):
+        return problems+['One ordered boundary is required for every adjacent shot pair']
+    known={s['src']:s for s in sources}
+    for i,join in enumerate(boundaries):
+        if not isinstance(join,dict) or not _nonempty(join.get('why')) or join.get('picture') not in ('cut','match_cut'):
+            problems.append(f'Boundary {i+1}: give a cut or match_cut and why the actual pictures connect')
+            continue
+        sound=join.get('sound')
+        frames=join.get('frames')
+        if sound=='cut':
+            if frames!=0:
+                problems.append(f'Boundary {i+1}: cut requires frames 0')
+            continue
+        if sound not in ('lead','tail') or type(frames) is not int or not 3<=frames<=30:
+            problems.append(f'Boundary {i+1}: sound lead/tail requires 3–30 frames')
+            continue
+        # Incoming source audio before its picture (J), or outgoing audio after its picture (L).
+        audio_shot=shots[i+1] if sound=='lead' else shots[i]
+        over=shots[i] if sound=='lead' else shots[i+1]
+        src=known.get(audio_shot.get('src'),{})
+        policy=src.get('policy',{})
+        if src.get('kind')!='video' or not src.get('has_audio') or policy.get('subject')=='screen' or not policy:
+            problems.append(f'Boundary {i+1}: cannot bridge from screen/still/unverified source audio')
+            continue
+        span=frames/render.FPS
+        at=audio_shot.get('at')
+        dur=audio_shot.get('dur')
+        if not isinstance(at,(int,float)) or not isinstance(dur,(int,float)) or span>over.get('dur',0):
+            problems.append(f'Boundary {i+1}: sound bridge exceeds picture duration')
+            continue
+        lo,hi=(at-span,at) if sound=='lead' else (at+dur,at+dur+span)
+        windows=policy.get('windows') or [dict(start=0,end=src.get('seconds',0),use=policy.get('use'))]
+        if lo<0 or hi>src.get('seconds',0)+1e-6 or not any(
+                w['use']==audio_shot.get('source_use') and w['start']<=lo+1e-6 and hi<=w['end']+1e-6 for w in windows
+        ) or any(lo<c+1 and hi>c for c in policy.get('sensitive_seconds') or []):
+            problems.append(f'Boundary {i+1}: sound handle outside exact approved source window; use cut or shorter handle')
+    return problems
+
+
+STORY_CONTRACT = """
+Direct the WHOLE episode before deciding shot slots. Return a story object first, then shot list, then boundaries.
+story: {series, recipe, profile, setup, turn, payoff, journey, caption, shot_roles:[one reason per shot]}.
+Use the real series and recipe for this material, not a forced joke. The journey is the larger business-story
+connection; each shot must make the setup, turn or payoff clearer. Keep the actual user's meaning.
+The caption is the companion social copy from this same story, grounded only in owner notes and evidence.
+For each shot choose an exact legal slot ID. Use labeled moments and images to select the meaningful action,
+not simply the sharpest frame; trim dead ends, keep complete gestures and speech when possible. Never pad
+with unrelated clips. Use an intentional hard cut or match cut, not arbitrary effects.
+Return boundaries (one per cut in order): [{picture:"cut"|"match_cut",why:"why outgoing and incoming
+pictures connect",sound:"cut"|"lead"|"tail",frames:0 or 3-30}].
+The slot catalog lists audio_before_frames and audio_after_frames. Never exceed them.
+Lead means using the incoming source's approved audio immediately BEFORE its picture; tail means continuing
+the outgoing source's approved audio AFTER its picture. Handles must be inside the same labeled source-use
+window and outside sensitive seconds (never bridge from a screen). Their length cannot exceed the neighboring
+shot. If no legal useful handle, use cut with frames:0; intentional silence is fine. Keep on-camera spoken
+phrases natural; favor audio continuity over padding. No requirement to force an effect or a particular thread.
+"""
+
+
+def plan_until_valid(msgs, sources, facts, sharp, tries=2, owner_choices=None, brief=None):
+    soft={tuple(s[k] for k in ('src','at','dur','source_use')) for s in owner_choices[0].values()
+          if s.get('soft')} if owner_choices else set()
+    diagnostics=[]
     for attempt in range(tries):
-        plan = ai(msgs)
+        try:
+            raw = ai(msgs)
+        except Exception:
+            retain_owner_diagnostics(diagnostics)
+            raise
         alternate=bool(os.environ.get('TF_DRAFT_PLAN'))
-        probs = validate(plan, sources, facts, sharp, activity_only=alternate, owner_bundle=bool(os.environ.get('TF_OWNER_BUNDLE')))
+        plan,probs=bind_owner_slots(raw,*owner_choices) if owner_choices else (raw,[])
+        if not probs:
+            try:
+                probs=validate(plan,sources,facts,sharp,activity_only=alternate,
+                               owner_bundle=bool(os.environ.get('TF_OWNER_BUNDLE')),owner_soft_slots=soft)
+                if owner_choices:
+                    probs+=story_problems(plan,sources,facts)
+                    if brief is not None:
+                        from creative_brief import check_story
+                        probs+=check_story(plan.get('story',{}),brief)
+            except (TypeError,ValueError,KeyError,AttributeError) as exc:
+                if not owner_choices:
+                    raise
+                probs=['Plan field type or missing field: '+type(exc).__name__]
         if alternate:
             shots=plan.get('shots',[])
-            if any('captions' in s or s.get('piece') not in
-                   ('hook','footage','callout','gag_card','sticker','signoff') or not s.get('src')
-                   for s in shots):
+            if any('captions' in x or x.get('piece') not in
+                   ('hook','footage','callout','gag_card','sticker','signoff') or not x.get('src')
+                   for x in shots):
                 probs.append('Keep activity-only pieces on original video and leave speech to verified cues.')
-            if not 15<=sum(s.get('dur',0) for s in shots)<=30:
+            if not 15<=sum(x.get('dur',0) for x in shots)<=30:
                 probs.append('Keep the alternate within the house runtime.')
         print(f'Director plan attempt {attempt+1}: {len(probs)} validation problems', flush=True)
-        msgs.append(dict(role='assistant', content=json.dumps(plan)))
+        msgs.append(dict(role='assistant', content=json.dumps(raw)))
         if not probs:
+            if owner_choices:
+                plan['quality_review']=[x['src'] for x in plan['shots'] if
+                    tuple(x[k] for k in ('src','at','dur','source_use')) in soft]
             return plan
+        if owner_choices:
+            diagnostics.append(dict(attempt=attempt+1,raw=raw,validated=plan,errors=probs))
         msgs.append(dict(role='user', content='Fix these problems and return the whole plan again: ' + '; '.join(probs)))
+    retain_owner_diagnostics(diagnostics)
     return None
 
 
@@ -591,7 +854,12 @@ def main(media, out, notes, motion=None):
             # No Drive identifiers are needed by the model.
             src['analyzed_report']={k:v for k,v in report[src['digest']].items() if k not in ('id','md5','source_scope','stage_label','speech_approval')}
     facts = notes + '\n' + '\n'.join(words)
-    user = [dict(type='text', text=f"Jay's notes: {notes or '(none)'}\nSources: {json.dumps(sources)}\n"
+    owner_choices, brief = None, None
+    source_view=sources
+    if owner_bundle:
+        slots,aliases,source_view=owner_slot_catalog(sources,sharp)
+        owner_choices=(slots,aliases)
+    user = [dict(type='text', text=f"Jay's notes: {notes or '(none)'}\nSources: {json.dumps(source_view)}\n"
                  "Transcript:\n" + ('\n'.join(words) or '(no speech)') +
                  "\nImages: stamped contact sheets for each video, then stills/screenshots.")]
     if owner_bundle:
@@ -604,8 +872,17 @@ def main(media, out, notes, motion=None):
         base=json.loads(Path(original).read_text())
         user.append(dict(type='text',text='Alternate of this rules cut. Keep its story and evidence. '+
                          json.dumps(base,ensure_ascii=False)))
-    msgs = [dict(role='system', content=SYSTEM), dict(role='user', content=user)]
-    plan = plan_until_valid(msgs, sources, facts, sharp)
+    system=SYSTEM
+    if owner_choices:
+        system+=STORY_CONTRACT
+        user.append(dict(type='text',text='Use the short IDs in sources_seen and slot IDs for every shot; exact coordinates come from the catalog.'))
+        # Fail closed while the shared brief adapter is awaiting the joint integration.
+        # No paid model call until the current guidance is available through the one adapter.
+        from creative_brief import brief_for, as_prompt
+        brief=brief_for()
+        user.append(dict(type='text',text=as_prompt(brief)))
+    msgs = [dict(role='system', content=system), dict(role='user', content=user)]
+    plan = plan_until_valid(msgs, sources, facts, sharp, owner_choices=owner_choices, brief=brief)
     if not plan:
         raise SystemExit('director could not produce a valid plan')
     plan = apply_motion(plan, motion)
