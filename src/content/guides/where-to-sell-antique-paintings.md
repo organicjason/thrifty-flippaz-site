@@ -55,6 +55,8 @@ An old frame can have value of its own, so keep it with the painting.
 * Any damage.
 * Measurements of the image and the frame.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-antique-paintings/r20261216-21A.webp" alt="Back corner of a stretched canvas with wooden keys" width="1080" height="807" loading="lazy" /><figcaption>Photograph the back: stretcher construction, keys, labels and fasteners can reveal evidence the painted face cannot.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Stretcher_bar_corner_with_keys.jpg" rel="noopener" target="_blank">JohanahoJ</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 <figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-antique-paintings/r20261215-22A.webp" alt="Painted signature reading Francesco Bosso" width="1080" height="433" loading="lazy" /><figcaption>Photograph the signature straight on, then include the full painting and its reverse for context.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Francesco_Bosso_signature_from_painting_c_1922-1933.jpg" rel="noopener" target="_blank">Francesco Bosso (19864-1933)</a>, Public domain, via Wikimedia Commons</span></figcaption></figure>
 
 Thrifty Flippaz takes antiques on consignment and sells online to buyers all over the country. For a painting by a recognised artist, the better route may be an auction house. Text the photos to 707-560-3071. Larger framed pieces can be picked up free across Santa Cruz County by arrangement.
