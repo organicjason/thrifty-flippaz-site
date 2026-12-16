@@ -300,8 +300,9 @@ def first_camera_label(d,ai,h,x,sheet_key,prior):
         need((model,inputs,outputs,purpose)==('gpt-4o-mini',LABEL_MAX_INPUT,LABEL_MAX_OUTPUT,'label')
              and upper_charge(model,inputs,outputs)<=20000 and WORK+'/'+attempt not in d.known,
              'invalid first camera reservation')
+        reservation = ai.spend(model,inputs,outputs,purpose)
         d.put_json(attempt,record)
-        ai.spend(model,inputs,outputs,purpose)
+        return reservation
     try:
         label=ai_label(dict(duration=x['seconds'],candidate=(prior or {}).get('subject')),sheet,budget=reserve)
     except Hold as exc:
@@ -384,9 +385,10 @@ def privacy_recheck(d,ai,h,x,sheet_key,held):
         need((model,inputs,outputs,purpose)==('gpt-4o-mini',LABEL_MAX_INPUT,LABEL_MAX_OUTPUT,'label')
              and upper_charge(model,inputs,outputs)<=20000 and WORK+'/'+attempt not in d.known,
              'invalid privacy re-check reservation')
+        reservation = ai.spend(model,inputs,outputs,purpose)
         d.put_json(attempt,record)
         d.known[WORK+'/'+attempt]={}
-        ai.spend(model,inputs,outputs,purpose)
+        return reservation
     try:
         label=ai_label(dict(duration=x['seconds']),sheet,budget=reserve)
     except Hold as exc:
@@ -1118,3 +1120,4 @@ if __name__=='__main__':
             with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as summary:
                 print(json.dumps(report),file=summary)
         sys.exit(int(any(k.startswith('held:') for k in report)))
+

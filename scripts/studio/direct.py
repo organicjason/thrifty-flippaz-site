@@ -11,7 +11,7 @@ Needs OPENAI_API_KEY. STUDIO_MODEL forces a model; otherwise the best available 
 """
 import hashlib
 from pathlib import Path
-import base64, json, os, re, subprocess, sys, urllib.request
+import base64, json, os, re, subprocess, sys, urllib.request, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import render
 
@@ -55,7 +55,6 @@ Bad (never write like this): "Great deal!", "Scored big.", "Worth every penny.",
 
 def call(model, messages, json_out=True):
     from openai_budget import reserve_studio
-    reserve_studio(model)
     body = dict(model=model, messages=messages, max_tokens=4096)
     if not model.startswith(('gpt-5', 'o')):
         body['temperature'] = 0.5
@@ -64,7 +63,12 @@ def call(model, messages, json_out=True):
     req = urllib.request.Request(API + 'chat/completions', json.dumps(body).encode(),
                                  {'Authorization': 'Bearer ' + os.environ['OPENAI_API_KEY'],
                                   'Content-Type': 'application/json'})
-    r = json.load(urllib.request.urlopen(req, timeout=300))
+    clock = time.monotonic()
+    with reserve_studio(model) as reservation:
+        print('Director model request started', flush=True)
+        r = json.load(urllib.request.urlopen(req, timeout=150))
+        reservation.settle(r.get('usage'))
+    print(f'Director model request completed in {time.monotonic()-clock:.1f}s', flush=True)
     print('AI', model, 'usage:', r.get('usage', {}).get('total_tokens'))
     txt = r['choices'][0]['message']['content']
     return json.loads(txt) if json_out else txt
@@ -86,17 +90,21 @@ def pick_model():
 
 def ai(messages, json_out=True):
     global MODEL
-    for m in ([MODEL] if MODEL else pick_model()):
-        try:
-            out = call(m, messages, json_out)
-            MODEL = m
-            return out
-        except Exception as e:
-            from video_api import Hold
-            if isinstance(e, Hold):
-                raise
-            print('model', m, 'failed:', type(e).__name__)
-    raise SystemExit('no model answered')
+    # A transport timeout may still have been billed. Never fan out or retry it.
+    from openai_budget import RATES
+    from video_api import Hold
+    model = MODEL or next((m for m in pick_model() if m in RATES), None)
+    if model not in RATES:
+        raise Hold('unpriced Studio model')
+    try:
+        result = call(model, messages, json_out)
+    except Hold:
+        raise
+    except Exception as exc:
+        print('Director model failure: '+type(exc).__name__, flush=True)
+        raise Hold('Studio model request failed') from None
+    MODEL = model
+    return result
 
 
 def img_part(path, detail='high'):
@@ -166,21 +174,37 @@ def source_policy(row,kind):
 def survey(media, work, labels):
     os.makedirs(work, exist_ok=True)
     sources, sheets, words, sharp = [], [], [], {}
-    for name in sorted(os.listdir(media)):
+    mapping=Path('studio-inputs.json')
+    staged=json.loads(mapping.read_text()) if mapping.is_file() and os.environ.get('TF_VERIFIED_STAGE')=='1' else None
+    for name in (staged if staged is not None else sorted(os.listdir(media))):
         p = os.path.join(media, name)
         is_video = render.is_video(p)
         if not is_video and not name.lower().endswith(('.jpg','.jpeg','.png')):
             continue
         with open(p,'rb') as original:
             digest = hashlib.file_digest(original,'sha256').hexdigest()
-        policy = source_policy(labels.get(digest), 'video' if is_video else 'photo')
+        review=(staged or {}).get(name,{}).get('owner_review') if os.environ.get('TF_OWNER_BUNDLE') else None
+        if review:
+            sys.path.insert(0,os.path.join(ROOT,'scripts/story_history'))
+            from mobile_bundles import checked_review
+            review=checked_review(review)
+            policy=dict(subject='screen' if review['use'] in ('buyer_message','account_check') else 'object',use=review['use'],windows=review['windows'],item_specific=False,sensitive_seconds=[],owner_review=True)
+        else:
+            policy = source_policy(labels.get(digest), 'video' if is_video else 'photo')
         if not policy or any(src['digest']==digest for src in sources):
             continue
+        label=review or labels[digest]
+        context=dict(description=label.get('description',''),objects=label.get('objects',[]),
+                     moments=label.get('moments',[]),capture_order=len(sources)+1)
+        if staged is not None and staged[name]['sha256']!=digest:
+            raise ValueError('Staged original changed')
         if is_video:
-            if name.lower().startswith(('screenrecording','screen recording')):
+            if name.lower().startswith(('screenrecording','screen recording')) and not review:
                 raise ValueError('Use a reviewed source crop before editing screen footage')
             d = duration(p)
-            if policy['windows'] and abs(labels[digest]['duration']-d) > .05:
+            if review and any(w['end']>d for w in policy['windows']):
+                raise ValueError('Reviewed windows exceed original duration')
+            if not review and policy['windows'] and abs(labels[digest]['duration']-d) > .05:
                 continue
             v = sharpness(p, work)
             sharp[name] = v
@@ -195,24 +219,30 @@ def survey(media, work, labels):
                     break
             blurry = [round(i / 2, 1) for i in range(len(v)) if v[i] < 0.45 * med]
             sources.append(dict(src=name, kind='video', digest=digest, policy=policy, seconds=round(d, 2), sharpest_moments=sorted(moments),
-                                blurry_seconds=blurry[:60]))
+                                blurry_seconds=blurry[:60], **context))
             step = max(0.5, d / 48)
             sheet = os.path.join(work, name + '.sheet.jpg')
             subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', p, '-vf',
                             f"fps=1/{step},scale=240:-1,drawtext=text='{name} %{{pts\\:hms}}':x=4:y=4:fontsize=14:fontcolor=yellow:box=1:boxcolor=black,tile=8x6",
                             '-frames:v', '1', sheet], check=True)
             sheets.append(sheet)
+            context_path=Path(p).with_suffix('.context-transcript.json')
+            if context_path.is_file() and os.environ.get('TF_OWNER_BUNDLE'):
+                raw=json.loads(context_path.read_text())
+                if raw.get('sha256')!=digest: raise ValueError('Owner speech context changed')
+                sources[-1]['unattributed_speech_context']=raw['segments']
             tp = os.path.splitext(p)[0] + '.transcript.json'
             if os.path.exists(tp):
                 for s in json.load(open(tp)):
-                    words.append(f"{name} {s['start']:.1f}-{s['end']:.1f}s: {s['text']}")
+                    if s.get('sha256')==digest and type(s.get('start_ms')) is int and type(s.get('end_ms')) is int and 0<=s['start_ms']<s['end_ms']<=d*1000+50:
+                        words.append(f"{name} {s['start_ms']/1000:.1f}-{s['end_ms']/1000:.1f}s: {s['text']}")
         elif name.lower().endswith(('.jpg', '.jpeg', '.png')):
             from PIL import Image
             w, h = Image.open(p).size
             screenshot = name.lower().endswith('.png') and h > w * 1.9
             if screenshot:
                 continue
-            sources.append(dict(src=name, kind='still', digest=digest,policy=policy))
+            sources.append(dict(src=name, kind='still', digest=digest,policy=policy, **context))
             sheets.append(p)
     return sources, sheets, words, sharp
 
@@ -239,7 +269,7 @@ Hard rules:
 - Each shot's dur is a multiple of 1.25 s (1.25 / 2.5 / 3.75). Total 15-30 s (10-30 s if under 20 s of footage exists; shorter beats padded). 5-12 shots. Never reuse a moment.
   Hook in the first 2.5 s, one payoff, a punchline ending (sticker or signoff).
 - Headline lines 2-6 words, end with a period. Line 1 white, line 2 gold. Kickers: 'PLACE / DATE' or 'SOURCE / PRICE'.
-- Never draw or rewrite messages. Use only actual reviewed message crops. Only use ladder / stat with real numbers.
+- All owner-selected footage is intentional content material. People, names and real messages are not grounds for excluding a video. Never draw or rewrite messages. For reviewed screen video, use actual pixels as focused POV: a tight shot on the moving message bubbles, typing, or relevant sales figures, not the entire screen. Put it after the branded hook. Choose screen_crop={"x":int,"y":int,"w":int,"h":int} on a 0–1000 normalized grid relative to the whole source frame (x/y top-left, w/h extent). Crop away irrelevant UI and any phone numbers, account/card numbers, passwords, addresses or credentials. Do not include a crop whose region cannot be safely used. Only use ladder / stat with real numbers.
 
 """ + VOICE + """
 
@@ -278,7 +308,7 @@ def strings(shot):
     return out
 
 
-def validate(plan, sources, facts, sharp, *, activity_only=False):
+def validate(plan, sources, facts, sharp, *, activity_only=False, owner_bundle=False):
     probs, known = [], {s['src']: s for s in sources}
     allowed = numbers(facts)
     nums = [float(n) for n in allowed if len(n) < 6]
@@ -290,6 +320,18 @@ def validate(plan, sources, facts, sharp, *, activity_only=False):
     footage = sum(x.get('seconds', 0) for x in sources if x['kind'] == 'video')
     floor = 15 if footage >= 20 else 10  # thin footage: a shorter reel beats a padded one
     shots = plan.get('shots', [])
+    if owner_bundle:
+        seen=plan.get('sources_seen')
+        if not isinstance(seen,dict) or set(seen)!=set(known) or not all(isinstance(v,str) and v.strip() for v in seen.values()):
+            probs.append('Describe every ordered source, even if not used on screen')
+        if shots and shots[0].get('piece') not in ('hook','title_card'):
+            probs.append('Begin with the branded house hook, not raw footage or messages')
+        order=[known[s['src']]['capture_order'] for s in shots[1:] if s.get('src') in known]
+        if order!=sorted(order):
+            probs.append('Keep the owner chosen story in capture order after the hook')
+        for src in sources:
+            if src['policy'].get('subject')=='screen' and not any(s.get('src')==src['src'] for s in shots[1:]):
+                probs.append('Retain the intentional reviewed screen evidence beat after the opener')
     if not 4 <= len(shots) <= 14:
         probs.append(f'{len(shots)} shots; use 5-12')
     for i, s in enumerate(shots):
@@ -298,7 +340,7 @@ def validate(plan, sources, facts, sharp, *, activity_only=False):
         if s.get('piece') == 'chat' or 'bubbles' in s:
             probs.append('Use the original message crop only')
             continue
-        if s.get('piece') not in render.PIECES and not (activity_only and s.get('piece')=='footage'):
+        if s.get('piece') not in render.PIECES and not ((activity_only or owner_bundle) and s.get('piece')=='footage'):
             probs.append(f"shot {i}: unknown piece {s.get('piece')}"); continue
         src = known.get(s.get('src'))
         if s.get('src') and not src:
@@ -314,6 +356,13 @@ def validate(plan, sources, facts, sharp, *, activity_only=False):
                 probs.append(f"shot {i}: ladder with {len(s.get('rows', [])[:5])} rows needs dur >= {render.snap(need + 0.6)} s")
         policy = src.get('policy') if src else None
         if policy:
+            if policy.get('subject')=='screen':
+                if i==0 or s['piece']!='footage':
+                    probs.append('Reviewed original screen evidence must follow the branded opener as POV footage')
+                if not render.valid_screen_crop(s.get('screen_crop')):
+                    probs.append(f'shot {i}: choose a tight valid screen_crop focused on the relevant bubbles, typing or figures')
+            elif 'screen_crop' in s:
+                probs.append(f'shot {i}: screen_crop is only for reviewed screen evidence')
             if s['piece'] in ('reveal','tag') and not policy['item_specific']:
                 probs.append(f"shot {i}: missing item evidence")
             if not policy['windows'] and s.get('source_use')!=policy['use']:
@@ -325,7 +374,7 @@ def validate(plan, sources, facts, sharp, *, activity_only=False):
             if policy and policy['windows'] and not any(
                     w['use']==s.get('source_use') and w['start']<=s['at']
                     and s['at']+s['dur']<=w['end']
-                    and (w['evergreen'] or policy['item_specific'] or
+                    and (owner_bundle or w['evergreen'] or policy['item_specific'] or
                          (activity_only and s['piece'] in ('hook','footage','callout','gag_card','sticker','signoff')))
                     for w in policy['windows']):
                 probs.append(f"shot {i}: outside labeled range")
@@ -453,6 +502,15 @@ def render_plan(plan,media,reel):
                     h=hashlib.file_digest(f,'sha256').hexdigest()
                 s['captions']=shot_caption(json.loads(sidecar.read_text()),h,
                     round(s['at']*render.FPS),round(s['dur']*render.FPS))
+    if os.environ.get('TF_OWNER_BUNDLE'):
+        plan['owner_original_audio']=True
+        mapping=json.loads(Path('studio-inputs.json').read_text())
+        for shot in plan['shots']:
+            shot['owner_audio_mute']=mapping.get(shot.get('src'),{}).get('owner_review',{}).get('use') in ('buyer_message','account_check')
+            shot['owner_screen']=shot['owner_audio_mute']
+            # No private dialogue is invented or attributed; actual audio stays in this review draft.
+    else:
+        plan.pop('owner_original_audio',None)
     render.render(plan,media,reel)
 
 
@@ -472,11 +530,11 @@ def shot_ends(video, plan, work):
     return sheet
 
 
-def plan_until_valid(msgs, sources, facts, sharp, tries=4):
+def plan_until_valid(msgs, sources, facts, sharp, tries=2):
     for attempt in range(tries):
         plan = ai(msgs)
         alternate=bool(os.environ.get('TF_DRAFT_PLAN'))
-        probs = validate(plan, sources, facts, sharp, activity_only=alternate)
+        probs = validate(plan, sources, facts, sharp, activity_only=alternate, owner_bundle=bool(os.environ.get('TF_OWNER_BUNDLE')))
         if alternate:
             shots=plan.get('shots',[])
             if any('captions' in s or s.get('piece') not in
@@ -485,7 +543,7 @@ def plan_until_valid(msgs, sources, facts, sharp, tries=4):
                 probs.append('Keep activity-only pieces on original video and leave speech to verified cues.')
             if not 15<=sum(s.get('dur',0) for s in shots)<=30:
                 probs.append('Keep the alternate within the house runtime.')
-        print('plan attempt', attempt, 'problems:', probs)
+        print(f'Director plan attempt {attempt+1}: {len(probs)} validation problems', flush=True)
         msgs.append(dict(role='assistant', content=json.dumps(plan)))
         if not probs:
             return plan
@@ -516,15 +574,31 @@ def main(media, out, notes, motion=None):
     """motion: 'b' renders with the #248 frame-drawn motion (V4 timings); anything else keeps A."""
     motion = (motion if motion is not None else os.environ.get('STUDIO_MOTION', '')).strip().lower()
     work = os.path.join(out, 'work')
+    clock = time.monotonic()
     sources, sheets, words, sharp = survey(media, work, studio_labels())
+    print(f'Director survey completed in {time.monotonic()-clock:.1f}s', flush=True)
     if sum(src['kind']=='video' for src in sources)<2:
         raise SystemExit('Waiting for distinct labeled footage')
+    owner_bundle=bool(os.environ.get('TF_OWNER_BUNDLE'))
+    if owner_bundle:
+        expected=list(json.loads(Path('studio-inputs.json').read_text()))
+        if [s['src'] for s in sources]!=expected:
+            raise SystemExit('Selected source could not be surveyed; hold the entire story')
+        report=json.loads(Path(os.environ['TF_OWNER_CONTEXT']).read_text())
+        if set(report)!={src['digest'] for src in sources}:
+            raise SystemExit('Selected source report does not match staged originals')
+        for src in sources:
+            # No Drive identifiers are needed by the model.
+            src['analyzed_report']={k:v for k,v in report[src['digest']].items() if k not in ('id','md5','source_scope','stage_label','speech_approval')}
     facts = notes + '\n' + '\n'.join(words)
     user = [dict(type='text', text=f"Jay's notes: {notes or '(none)'}\nSources: {json.dumps(sources)}\n"
                  "Transcript:\n" + ('\n'.join(words) or '(no speech)') +
                  "\nImages: stamped contact sheets for each video, then stills/screenshots.")]
-    sheets.sort(key=lambda p: not p.endswith('.sheet.jpg'))
-    user += [img_part(p) for p in sheets[:10]]
+    if owner_bundle:
+        user.append(dict(type='text',text='OWNER-CONFIRMED STORY: The note and the ordered selection define one intentional narrative. The sources above are in camera capture order and the images below correspond exactly to that order. Give every source a literal account in sources_seen keyed by its filename. Start with a distinct Thrifty Flippaz branded hook establishing the situation, then follow the source chronology through the setup, dialogue/action, turn and payoff. Use the actual original visual evidence and verified source speech. Unattributed speech context helps identify where talking happens but is not a verified claim or caption; preserve natural complete spoken phrases where they fit; never replace the story with generic shopping footage. Apply the benchmark motion graphics as editorial beats (not decorative fillers). Choose the recipe that fits the whole narrative. Use the footage piece for focused POV: cut to real message bubbles and typing or relevant sales figures using screen_crop inside the permitted window after the opening. Crop away unrelated UI and sensitive identifiers. Every uploaded source is eligible editorial material; source review is only a display boundary, not a privacy classification or requested cut. Do not open on a chat screen or invent dialogue or transactions.'))
+    else:
+        sheets.sort(key=lambda p: not p.endswith('.sheet.jpg'))
+    user += [img_part(p) for p in (sheets if owner_bundle else sheets[:10])]
     original=os.environ.get('TF_DRAFT_PLAN')
     if original:
         base=json.loads(Path(original).read_text())
@@ -536,28 +610,33 @@ def main(media, out, notes, motion=None):
         raise SystemExit('director could not produce a valid plan')
     plan = apply_motion(plan, motion)
     reel = os.path.join(out, 'reel.mp4')
-    render_plan(plan, media, reel)
-    reviews = []
-    for rnd in range(2):
-        sheet = shot_ends(reel, plan, work)
-        review = ai([dict(role='system', content=REVIEW),
-                     dict(role='user', content=[dict(type='text', text='Plan: ' + json.dumps(plan['shots'])),
-                                                img_part(sheet)] + [img_part(b, 'low') for b in BENCH_SHEETS])])
-        print('review round', rnd, review)
-        reviews.append(review)
-        if review.get('score', 0) >= 9 or not review.get('revisions'):
-            break
-        msgs.append(dict(role='user', content='Reviewer (score %s/10) requests: ' % review.get('score') +
-                         '; '.join(map(str, review['revisions'])) + '. Return the whole revised plan, same rules.'))
-        revised = plan_until_valid(msgs, sources, facts, sharp, tries=3)
-        if not revised:
-            break
-        plan = apply_motion(revised, motion)
-        render_plan(plan, media, reel)
+    # Preserve the first valid plan. Owner review is the actual delivered MP4,
+    # not another paid review/rewrite loop which can discard a successful render.
     json.dump(plan, open(os.path.join(out, 'plan.json'), 'w'), indent=1)
-    json.dump(dict(model=MODEL, reviews=reviews), open(os.path.join(out, 'review.json'), 'w'), indent=1)
+    clock = time.monotonic()
+    render_plan(plan, media, reel)
+    print(f'Director render completed in {time.monotonic()-clock:.1f}s', flush=True)
+    reviews = []
+    # Legacy non-bundle requests may receive one advisory benchmark review, never a paid rewrite.
+    if not owner_bundle:
+        try:
+            sheet = shot_ends(reel, plan, work)
+            reviews.append(ai([dict(role='system', content=REVIEW),
+                dict(role='user', content=[dict(type='text', text='Plan: '+json.dumps(plan['shots'])),
+                    img_part(sheet)] + [img_part(b,'low') for b in BENCH_SHEETS])]))
+        except Exception as exc:
+            print('Director advisory review deferred: '+type(exc).__name__, flush=True)
+    json.dump(dict(model=MODEL, reviews=reviews, status='awaiting_owner_review'),
+              open(os.path.join(out, 'review.json'), 'w'), indent=1)
     print('done', reel, 'model', MODEL)
 
 
 if __name__ == '__main__':
-    main(sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else '')
+    from video_api import Hold
+    try:
+        main(sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else '')
+    except Hold as exc:
+        category = str(exc) if str(exc) in ('deferred: openai budget', 'Studio model request failed', 'unpriced Studio model') else 'pipeline hold'
+        print('Director hold: '+category, flush=True)
+        sys.exit(1)
+

@@ -57,6 +57,7 @@ jobs:
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone python3-pil python3-fonttools python3-brotli python3-numpy python3-opencv libheif-examples python3-reportlab
       - name: Offline pipeline tests with isolated local media
         run: |
+          /usr/bin/python3 -m unittest discover -s scripts/story_history -p 'test_mobile_bundles.py'
           /usr/bin/python3 scripts/video_memory_test.py
           /usr/bin/python3 scripts/video_pipeline_test.py
   intake:

@@ -88,6 +88,31 @@ class JointReview(unittest.TestCase):
         self.assertEqual(review_state(307,pr,votes,'c'*40,'owner')['Owner'],'pending')
         self.assertEqual(review_state(307,pr,votes+[vote('Claude','object')],SHA,'owner')['Claude'],'object')
 
+    def test_owner_authorized_studio_317_only(self):
+        from joint_review import review_state
+        pr = dict(head=dict(ref='joint/315-studio-sight'),
+                  base=dict(ref='production/cloudflare'), body='Joint review: #315')
+        auth = dict(user=dict(login='owner'),
+                    body='Owner authorization #317 '+SHA+'\nScope: Studio fixes only\nRecorded by: Codex')
+        votes = [vote('Codex'), auth]
+        self.assertEqual(review_state(317, pr, votes, SHA, 'owner'),
+                         {'Codex':'support','Owner':'support'})
+        self.assertIn('pending', review_state(318, pr, votes, SHA, 'owner').values())
+        self.assertIn('pending', review_state(317, pr, votes, 'b'*40, 'owner').values())
+        self.assertIn('pending', review_state(317, pr, [auth], SHA, 'owner').values())
+        self.assertIn('pending', review_state(317, pr, [vote('Codex')], SHA, 'owner').values())
+        self.assertIn('pending', review_state(317, pr, [vote('Codex'),
+                      dict(auth, user=dict(login='visitor'))], SHA, 'owner').values())
+        self.assertIn('pending', review_state(317, pr, [vote('Codex'),
+                      dict(auth, body='Owner authorization #317 '+SHA)], SHA, 'owner').values())
+        self.assertEqual(review_state(317,pr,votes+[vote('Claude','object')],SHA,'owner')['Claude'],'object')
+        self.assertEqual(review_state(317,pr,votes+[vote('Codex','object')],SHA,'owner')['Codex'],'object')
+        self.assertEqual(review_state(317,pr,votes+[dict(user=dict(login='owner'),
+                         body='Owner revoke #317 '+SHA)],SHA,'owner')['Owner'],'object')
+        self.assertIn('Claude',review_state(317,dict(pr,base=dict(ref='main')),votes,SHA,'owner'))
+        sibling = dict(pr, head=dict(ref='joint/315-other'))
+        self.assertIn('Claude',review_state(317,sibling,votes,SHA,'owner'))
+
     def test_missing_evidence(self):
         msg = vote('Claude')
         msg['body'] = msg['body'].split('\nTest')[0]
@@ -96,3 +121,4 @@ class JointReview(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+

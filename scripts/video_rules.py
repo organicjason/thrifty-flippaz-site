@@ -7,6 +7,7 @@
   review      measured checks on the sampled rendered frames (brightness and contrast)
 """
 import math
+import subprocess
 
 import numpy as np
 from PIL import Image, ImageFilter
@@ -205,7 +206,7 @@ def ai_label(info, sheet, budget=None):
     img = base64.b64encode(sheet.read_bytes()).decode()
     need(budget is not None, 'missing labeling budget')
     need(len(prompt.encode())+3200 < LABEL_MAX_INPUT, 'label prompt exceeds reservation')
-    budget('gpt-4o-mini', LABEL_MAX_INPUT, LABEL_MAX_OUTPUT, 'label')  # Hold('deferred: …') over the cap
+    reservation = budget('gpt-4o-mini', LABEL_MAX_INPUT, LABEL_MAX_OUTPUT, 'label')
     body = dict(model='gpt-4o-mini', temperature=0, max_tokens=LABEL_MAX_OUTPUT,
                 response_format=label_format(),
                 messages=[dict(role='user', content=[dict(type='text', text=prompt),
@@ -213,7 +214,10 @@ def ai_label(info, sheet, budget=None):
     try:
         req = urllib.request.Request('https://api.openai.com/v1/chat/completions', json.dumps(body).encode(),
                                      {'Authorization': 'Bearer ' + key, 'Content-Type': 'application/json'})
-        choice=json.load(urllib.request.urlopen(req, timeout=60))['choices'][0]
+        response=json.load(urllib.request.urlopen(req, timeout=60))
+        if hasattr(reservation, 'settle'):
+            reservation.settle(response.get('usage'))
+        choice=response['choices'][0]
         if choice.get('finish_reason')!='stop' or choice['message'].get('refusal'):
             return label_hold('refusal or incomplete')
         return checked_label(json.loads(choice['message']['content']),info['duration'])
@@ -234,13 +238,21 @@ class ScriptProviders:
         from video_intake import WORK
         return reserve(self.drive, WORK, model, max_input, max_output, purpose)
 
-    def transcribe(self, audio, seconds):
+    def warm_transcriber(self):
         global _whisper
-        need(audio.suffix == '.m4a' and 0 < seconds <= 30, 'invalid audio')
         if _whisper is None:
             from faster_whisper import WhisperModel
             _whisper = WhisperModel(WHISPER_MODEL, device='cpu', compute_type='int8')
-        segments, _ = _whisper.transcribe(str(audio), language='en', vad_filter=True, beam_size=5, temperature=0)
+        return _whisper
+
+    def transcribe(self, audio, seconds):
+        need(audio.suffix == '.m4a' and 0 < seconds <= 30, 'invalid audio')
+        model=self.warm_transcriber()
+        pcm = subprocess.check_output(['ffmpeg','-nostdin','-v','error','-i',str(audio),
+                                       '-map','0:a:0','-ac','1','-ar','16000','-f','f32le','-'], timeout=60)
+        samples = np.frombuffer(pcm, dtype='<f4').copy()
+        need(samples.size > 0, 'empty audio')
+        segments, _ = model.transcribe(samples, language='en', vad_filter=True, beam_size=5, temperature=0.0)
         return [dict(start=float(s.start), end=float(s.end), text=s.text.strip()) for s in segments]
 
     def decide(self, purpose, prompt, data, sheets):
@@ -436,3 +448,4 @@ class ScriptProviders:
             a = np.asarray(Image.open(path).convert('L'), dtype=np.float32)
             need(12 <= a.mean() <= 245 and a.std() >= 6, 'black or blank frame')
         return {'sampled_frames':len(frames), 'brightness_and_contrast':True}
+

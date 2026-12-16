@@ -69,7 +69,7 @@ jobs:
       - name: Check one-shot approval and install the existing pinned deployment CLI
         run: |
           node scripts/test_poster_guard.mjs
-          node --test workers/ig-poster/day.test.js
+          node --test workers/ig-poster/day.test.js workers/ig-poster/studio-bundles.test.js
           npm install --prefix "$RUNNER_TEMP/day-cli" --no-save --no-package-lock wrangler@4.169.0
       - name: Deploy
         env:
@@ -157,3 +157,24 @@ jobs:
           G_SECRET: ${{ secrets.VIDEO_CLIENT_SECRET }}
           G_TOKEN: ${{ secrets.VIDEO_REFRESH_TOKEN }}
         run: /usr/bin/python3 scripts/publisher_films.py
+
+      - name: Refresh private camera-roll sheet and import owner bundles
+        env:
+          CF_ACCOUNT_ID: a55044847801a4b899ac92ef999a9364
+          CF_TOKEN: ${{ secrets.CLOUDFLARE }}
+          VIDEO_DRIVE_JSON: ${{ secrets.VIDEO_DRIVE_JSON }}
+          G_ID: ${{ secrets.VIDEO_CLIENT_ID }}
+          G_SECRET: ${{ secrets.VIDEO_CLIENT_SECRET }}
+          G_TOKEN: ${{ secrets.VIDEO_REFRESH_TOKEN }}
+        run: /usr/bin/python3 scripts/story_history/sync_mobile_bundles.py
+
+  owner-studio:
+    # Same confirmed owner event, existing Studio renderer, private draft only.
+    needs: previews
+    if: needs.previews.result == 'success'
+    permissions:
+      contents: read
+    uses: organicjason/thrifty-flippaz-site/.github/workflows/studio.yml@production/cloudflare
+    with:
+      owner_bundle: true
+    secrets: inherit
