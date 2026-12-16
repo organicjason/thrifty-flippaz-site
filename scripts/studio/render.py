@@ -521,7 +521,9 @@ def _source_frames(shot, media, fh, n):
     pw, ph = int(W * MO.PRESCALE) // 2 * 2, int(fh * MO.PRESCALE) // 2 * 2
     if src and is_video(src):
         tm = TONEMAP if hdr(src) else ''
-        vf = f'{tm}fps={FPS},scale={pw}:{ph}:force_original_aspect_ratio=increase,crop={pw}:{ph},format=rgb24'
+        vf = (f'{tm}fps={FPS},scale={pw}:{ph}:force_original_aspect_ratio=decrease,pad={pw}:{ph}:(ow-iw)/2:(oh-ih)/2,format=rgb24'
+              if shot.get('owner_screen') is True else
+              f'{tm}fps={FPS},scale={pw}:{ph}:force_original_aspect_ratio=increase,crop={pw}:{ph},format=rgb24')
         p = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', str(float(shot.get('at', 0))), '-t', str(n / FPS + 0.2),
                               '-i', src, '-vf', vf, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'],
                              stdout=subprocess.PIPE, stderr=subprocess.PIPE)
@@ -581,7 +583,7 @@ def shot_frames_b(shot, media):
     _, _, fx, fy = MO.camera_params(shot)
     for f, src in enumerate(_source_frames(shot, media, fh, n)):
         frame = np.zeros((H, W, 3), np.uint8)
-        frame[:fh] = MO.photo(src, W, fh, MO.zoom_at(shot, f, n), fx, fy)
+        frame[:fh] = MO.photo(src, W, fh, 1 if shot.get('owner_screen') is True else MO.zoom_at(shot, f, n), 0.5 if shot.get('owner_screen') is True else fx, 0.5 if shot.get('owner_screen') is True else fy)
         if B:
             _over(frame, B)
         for arr, l in Ls:
@@ -683,6 +685,29 @@ def shot_cmd(shot, media, tmp, idx):
     return args, out
 
 
+def mix_owner_audio(shots,media,video,out,tmp):
+    """Deterministic source sound for owner-only drafts, using the Director's exact cut."""
+    paths=[]
+    for i,shot in enumerate(shots):
+        duration=snap(shot['dur'])
+        src=os.path.join(media,shot.get('src') or '')
+        audio=False
+        if not shot.get('owner_audio_mute') and is_video(src) and os.path.isfile(src):
+            stream=subprocess.check_output(['ffprobe','-v','error','-select_streams','a:0','-show_entries','stream=index','-of','csv=p=0',src])
+            audio=bool(stream.strip())
+        path=os.path.join(tmp,f'audio{i:02d}.wav')
+        args=(['-ss',str(shot.get('at',0)),'-i',src,'-map','0:a:0'] if audio else
+              ['-f','lavfi','-i','anullsrc=r=48000:cl=stereo'])
+        subprocess.run(['ffmpeg','-v','error','-y',*args,'-vn','-af','apad',
+                        '-t',str(duration),'-ar','48000','-ac','2','-c:a','pcm_s16le',path],check=True)
+        paths.append(path)
+    lst=os.path.join(tmp,'audio-list.txt')
+    with open(lst,'w') as f: f.write(''.join(f"file '{p}'\n" for p in paths))
+    subprocess.run(['ffmpeg','-v','error','-y','-i',video,'-f','concat','-safe','0','-i',lst,
+                    '-map','0:v:0','-map','1:a:0','-c:v','copy','-c:a','aac','-b:a','160k',
+                    '-movflags','+faststart',out],check=True)
+
+
 def render(plan, media, out):
     shots = plan['shots']
     with tempfile.TemporaryDirectory() as tmp:
@@ -705,8 +730,11 @@ def render(plan, media, out):
             files.append(f)
         lst = os.path.join(tmp, 'list.txt')
         open(lst, 'w').write(''.join(f"file '{f}'\n" for f in files))
+        silent=os.path.join(tmp,'silent.mp4') if plan.get('owner_original_audio') is True else out
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst,
-                        '-c', 'copy', '-movflags', '+faststart', out], check=True)
+                        '-c', 'copy', '-movflags', '+faststart', silent], check=True)
+        if plan.get('owner_original_audio') is True:
+            mix_owner_audio(shots,media,silent,out,tmp)
     return out
 
 

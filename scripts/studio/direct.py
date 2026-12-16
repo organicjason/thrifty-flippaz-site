@@ -175,19 +175,28 @@ def survey(media, work, labels):
             continue
         with open(p,'rb') as original:
             digest = hashlib.file_digest(original,'sha256').hexdigest()
-        policy = source_policy(labels.get(digest), 'video' if is_video else 'photo')
+        review=(staged or {}).get(name,{}).get('owner_review') if os.environ.get('TF_OWNER_BUNDLE') else None
+        if review:
+            sys.path.insert(0,os.path.join(ROOT,'scripts/story_history'))
+            from mobile_bundles import checked_review
+            review=checked_review(review)
+            policy=dict(subject='screen' if review['use']=='buyer_message' else 'object',use=review['use'],windows=review['windows'],item_specific=False,sensitive_seconds=[],owner_review=True)
+        else:
+            policy = source_policy(labels.get(digest), 'video' if is_video else 'photo')
         if not policy or any(src['digest']==digest for src in sources):
             continue
-        label=labels[digest]
+        label=review or labels[digest]
         context=dict(description=label.get('description',''),objects=label.get('objects',[]),
                      moments=label.get('moments',[]),capture_order=len(sources)+1)
         if staged is not None and staged[name]['sha256']!=digest:
             raise ValueError('Staged original changed')
         if is_video:
-            if name.lower().startswith(('screenrecording','screen recording')):
+            if name.lower().startswith(('screenrecording','screen recording')) and not review:
                 raise ValueError('Use a reviewed source crop before editing screen footage')
             d = duration(p)
-            if policy['windows'] and abs(labels[digest]['duration']-d) > .05:
+            if review and any(w['end']>d for w in policy['windows']):
+                raise ValueError('Reviewed windows exceed original duration')
+            if not review and policy['windows'] and abs(labels[digest]['duration']-d) > .05:
                 continue
             v = sharpness(p, work)
             sharp[name] = v
@@ -209,6 +218,11 @@ def survey(media, work, labels):
                             f"fps=1/{step},scale=240:-1,drawtext=text='{name} %{{pts\\:hms}}':x=4:y=4:fontsize=14:fontcolor=yellow:box=1:boxcolor=black,tile=8x6",
                             '-frames:v', '1', sheet], check=True)
             sheets.append(sheet)
+            context_path=Path(p).with_suffix('.context-transcript.json')
+            if context_path.is_file() and os.environ.get('TF_OWNER_BUNDLE'):
+                raw=json.loads(context_path.read_text())
+                if raw.get('sha256')!=digest: raise ValueError('Owner speech context changed')
+                sources[-1]['unattributed_speech_context']=raw['segments']
             tp = os.path.splitext(p)[0] + '.transcript.json'
             if os.path.exists(tp):
                 for s in json.load(open(tp)):
@@ -307,6 +321,9 @@ def validate(plan, sources, facts, sharp, *, activity_only=False, owner_bundle=F
         order=[known[s['src']]['capture_order'] for s in shots[1:] if s.get('src') in known]
         if order!=sorted(order):
             probs.append('Keep the owner chosen story in capture order after the hook')
+        for src in sources:
+            if src['policy'].get('subject')=='screen' and not any(s.get('src')==src['src'] for s in shots[1:]):
+                probs.append('Retain the intentional reviewed buyer-message beat after the opener')
     if not 4 <= len(shots) <= 14:
         probs.append(f'{len(shots)} shots; use 5-12')
     for i, s in enumerate(shots):
@@ -315,7 +332,7 @@ def validate(plan, sources, facts, sharp, *, activity_only=False, owner_bundle=F
         if s.get('piece') == 'chat' or 'bubbles' in s:
             probs.append('Use the original message crop only')
             continue
-        if s.get('piece') not in render.PIECES and not (activity_only and s.get('piece')=='footage'):
+        if s.get('piece') not in render.PIECES and not ((activity_only or owner_bundle) and s.get('piece')=='footage'):
             probs.append(f"shot {i}: unknown piece {s.get('piece')}"); continue
         src = known.get(s.get('src'))
         if s.get('src') and not src:
@@ -331,6 +348,8 @@ def validate(plan, sources, facts, sharp, *, activity_only=False, owner_bundle=F
                 probs.append(f"shot {i}: ladder with {len(s.get('rows', [])[:5])} rows needs dur >= {render.snap(need + 0.6)} s")
         policy = src.get('policy') if src else None
         if policy:
+            if policy.get('subject')=='screen' and (i==0 or s['piece']!='footage'):
+                probs.append('Reviewed original message must be an unobstructed footage beat after the branded opener')
             if s['piece'] in ('reveal','tag') and not policy['item_specific']:
                 probs.append(f"shot {i}: missing item evidence")
             if not policy['windows'] and s.get('source_use')!=policy['use']:
@@ -470,6 +489,15 @@ def render_plan(plan,media,reel):
                     h=hashlib.file_digest(f,'sha256').hexdigest()
                 s['captions']=shot_caption(json.loads(sidecar.read_text()),h,
                     round(s['at']*render.FPS),round(s['dur']*render.FPS))
+    if os.environ.get('TF_OWNER_BUNDLE'):
+        plan['owner_original_audio']=True
+        mapping=json.loads(Path('studio-inputs.json').read_text())
+        for shot in plan['shots']:
+            shot['owner_audio_mute']=mapping.get(shot.get('src'),{}).get('owner_review',{}).get('use')=='buyer_message'
+            shot['owner_screen']=shot['owner_audio_mute']
+            # No private dialogue is invented or attributed; actual audio stays in this review draft.
+    else:
+        plan.pop('owner_original_audio',None)
     render.render(plan,media,reel)
 
 
@@ -545,13 +573,14 @@ def main(media, out, notes, motion=None):
         if set(report)!={src['digest'] for src in sources}:
             raise SystemExit('Selected source report does not match staged originals')
         for src in sources:
-            src['analyzed_report']=report[src['digest']]
+            # No Drive identifiers are needed by the model.
+            src['analyzed_report']={k:v for k,v in report[src['digest']].items() if k not in ('id','md5')}
     facts = notes + '\n' + '\n'.join(words)
     user = [dict(type='text', text=f"Jay's notes: {notes or '(none)'}\nSources: {json.dumps(sources)}\n"
                  "Transcript:\n" + ('\n'.join(words) or '(no speech)') +
                  "\nImages: stamped contact sheets for each video, then stills/screenshots.")]
     if owner_bundle:
-        user.append(dict(type='text',text='OWNER-CONFIRMED STORY: The note and the ordered selection define one intentional narrative. The sources above are in camera capture order and the images below correspond exactly to that order. Give every source a literal account in sources_seen keyed by its filename. Start with a distinct Thrifty Flippaz branded hook establishing the situation, then follow the source chronology through the setup, dialogue/action, turn and payoff. Use the actual original visual evidence and verified source speech; never replace the story with generic shopping footage. Apply the benchmark motion graphics as editorial beats (not decorative fillers). Choose the recipe that fits the whole narrative. Do not open on a chat screen or invent dialogue or transactions.'))
+        user.append(dict(type='text',text='OWNER-CONFIRMED STORY: The note and the ordered selection define one intentional narrative. The sources above are in camera capture order and the images below correspond exactly to that order. Give every source a literal account in sources_seen keyed by its filename. Start with a distinct Thrifty Flippaz branded hook establishing the situation, then follow the source chronology through the setup, dialogue/action, turn and payoff. Use the actual original visual evidence and verified source speech. Unattributed speech context helps identify where talking happens but is not a verified claim or caption; preserve natural complete spoken phrases where they fit; never replace the story with generic shopping footage. Apply the benchmark motion graphics as editorial beats (not decorative fillers). Choose the recipe that fits the whole narrative. Use the footage piece for clean POV, including any reviewed buyer-message source inside its permitted window after the opening. The source review is only a display boundary, not a requested cut. Do not open on a chat screen or invent dialogue or transactions.'))
     else:
         sheets.sort(key=lambda p: not p.endswith('.sheet.jpg'))
     user += [img_part(p) for p in (sheets if owner_bundle else sheets[:10])]

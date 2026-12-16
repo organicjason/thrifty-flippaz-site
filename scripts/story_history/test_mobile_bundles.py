@@ -97,6 +97,16 @@ class TestBundles(unittest.TestCase):
         with self.assertRaises(ValueError): m.project_report(mem,[B])
         with self.assertRaises(ValueError): m.project_report(mem,[C])
 
+    def test_owner_review_is_source_bound_preview_only(self):
+        review=dict(reviewed=True,scope='owner-private-preview',description='actual conversation',use='buyer_message',windows=[dict(start=6,end=10,use='buyer_message',evergreen=False)])
+        mem=dict(labels={A:dict(private=True)})
+        report=m.project_report(mem,[A],{A:review})
+        self.assertEqual(report[A]['owner_review'],review)
+        self.assertTrue(mem['labels'][A]['private'])
+        with self.assertRaises(ValueError): m.project_report(mem,[B],{A:review})
+        with self.assertRaises(ValueError): m.checked_review(dict(review,scope='public'))
+        with self.assertRaises(ValueError): m.checked_review(dict(review,windows=[dict(start=5,end=1,use='buyer_message',evergreen=False)]))
+
     def test_library_capture_and_unavailable_original(self):
         self.memory["labels"][D]=dict(ids=[M],kind="video",captured=T-10,time_basis="exif")
         sheet=m.make_sheet(self.timeline,self.memory,DAY,self.ids-{K})

@@ -332,6 +332,26 @@ def render_story(d,graph,key):
     return 'private story draft'
 
 
+def owner_context_transcript(source,h,provider,tmp):
+    """Local speech context only. Never assert speaker identity or create publishable captions."""
+    from compile_scene_graph import safe_text
+    duration=float(subprocess.check_output(['ffprobe','-v','error','-show_entries','format=duration','-of','csv=p=0',str(source)]))
+    has_audio=subprocess.check_output(['ffprobe','-v','error','-select_streams','a:0','-show_entries','stream=index','-of','csv=p=0',str(source)])
+    if not has_audio.strip(): return []
+    segments=[]
+    for start in range(0,math.ceil(duration),30):
+        length=min(30,duration-start)
+        if length<=0: continue
+        p=tmp/(h+f'-context-{start}.m4a')
+        subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-ss',str(start),'-i',str(source),'-t',str(length),'-vn','-map','0:a:0','-ac','1','-ar','16000','-c:a','aac','-b:a','40k',str(p)],capture_output=True,check=True,timeout=60)
+        for seg in provider.transcribe(p,length):
+            text=seg['text'].strip()
+            try: safe_text(text)
+            except Hold: continue
+            if text: segments.append(dict(start_ms=round((start+seg['start'])*1000),end_ms=round((start+seg['end'])*1000),text=text,speaker='unverified'))
+    return segments
+
+
 def transcribe_staged():
     """The standalone Studio request uses the same hash and speaker restrictions."""
     from video_intake import WORK
@@ -345,11 +365,17 @@ def transcribe_staged():
                        check=True,capture_output=True,timeout=120)
         for stale in Path('media').glob('*.transcript.json'):
             stale.unlink()
-        for source in Path('media').iterdir():
+        import os
+        owner=bool(os.environ.get('TF_OWNER_BUNDLE'))
+        mapping=json.loads(Path('studio-inputs.json').read_text()) if owner else {}
+        for source in list(Path('media').iterdir()):
             if source.suffix.lower() not in ('.mov','.mp4','.m4v'):
                 continue
             h=file_hash(source)
             record=records/'owner-speech-v1'/(h+'.json')
+            if owner and mapping.get(source.name,{}).get('sha256')==h and mapping[source.name].get('owner_review',{}).get('use')!='buyer_message':
+                context=owner_context_transcript(source,h,ScriptProviders(),tmp)
+                source.with_suffix('.context-transcript.json').write_text(json.dumps(dict(sha256=h,segments=context)))
             if not record.is_file():
                 continue
             segments=captions(source,h,json.loads(record.read_bytes()),ScriptProviders(),tmp)

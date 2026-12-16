@@ -147,7 +147,23 @@ def prepare_request(history, event):
     return request(history,output)
 
 
-def project_report(memory, digests):
+def checked_review(row):
+    """Private preview display constraints, not a shot list or global clearance."""
+    if not isinstance(row,dict) or row.get('reviewed') is not True or row.get('scope')!='owner-private-preview' or row.get('use') not in ('buyer_message','inspection'):
+        raise ValueError('Missing owner-preview source safety review')
+    if not isinstance(row.get('description'),str) or not row['description'].strip():
+        raise ValueError('Missing observed source description')
+    windows=row.get('windows')
+    if not isinstance(windows,list) or not windows: raise ValueError('Missing safe source windows')
+    last=0
+    for w in windows:
+        if type(w.get('start')) not in (int,float) or type(w.get('end')) not in (int,float) or not last<=w['start']<w['end'] or w.get('use')!=row['use'] or w.get('evergreen') is not False:
+            raise ValueError('Invalid safe source window')
+        last=w['end']
+    return row
+
+
+def project_report(memory, digests, reviews=None):
     """Project the actual existing moment-index report onto the exact selected originals.
 
     Untied reference leads, unverified speech and private source pixels are not facts.
@@ -159,6 +175,11 @@ def project_report(memory, digests):
     labels=memory.get("labels",{})
     report={}
     for sha in digests:
+        review=(reviews or {}).get(sha)
+        if review is not None:
+            review=checked_review(review)
+            report[sha]=dict(description=review["description"],objects=[],moments=[],owner_review=review,analysis_state="Director survey required; approved source windows only")
+            continue
         row=labels.get(sha,{})
         if not row or row.get("private") is not False or not isinstance(row.get("description"),str):
             raise ValueError("Selected original awaits its analyzed report")

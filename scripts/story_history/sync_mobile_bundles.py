@@ -19,7 +19,7 @@ from urllib.request import Request, urlopen
 
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/"scripts"))
-from mobile_bundles import make_sheet,event_batch,next_request,project_report,PT,SHA
+from mobile_bundles import make_sheet,event_batch,next_request,project_report,checked_review,PT,SHA
 WORK='02_INDEXED_VAULT/_pipeline'
 
 
@@ -65,7 +65,7 @@ def source_map(d):
     for row in d.entries:
         name=row.get("Path","")
         if (Path(name).name==name and name.lower().endswith(MEDIA)
-                and not name.lower().startswith(("studio-","copy_")) and row.get("ID")
+                and not name.lower().startswith("studio-") and row.get("ID")
                 and MD5.fullmatch(row.get("Hashes",{}).get("md5",""))):
             sources[row["ID"]]=dict(row,remote=d.source+name)
     for path,row in d.library.items():
@@ -203,26 +203,62 @@ def prepare_next(d,out):
     events={e["id"]:e for e in scan["events"]}
     history=dict(assets=assets,events=events,units={})
     paths={p[len(WORK)+1:] for p in view.known if p.startswith(WORK+"/")}
-    request,held=next_request(history,paths)
-    if request:
-        # Feed the real report, not just the metadata label or a manually written brief.
+    # Keep held inputs and private screen footage out of every ordinary request.
+    # Only an owner-confirmed bundle, with exact source bytes and a scoped
+    # reviewed display window, may supply them to this private preview.
+    timeline=d.read_json("capture-timeline.json") or {}
+    live=source_map(d)
+    excluded=set()
+    for path in view.known:
+        if re.fullmatch(re.escape(WORK)+r'/editorial-notes-[0-9]{8}-[0-9]{2}\.json',path):
+            record=d.read_json(path[len(WORK)+1:]) or {}
+            excluded.update(h for h,n in record.get('notes',{}).items() if n.get('purpose')=='exclude_test')
+            excluded.update(record.get('boundaries',{}).get('exclude',[]))
+    held=0
+    for event in sorted(events.values(),key=lambda e:(e["date"],e["id"])):
+        if event.get("arc")!="owner-bundle": continue
+        refs=event.get("media",[])
+        reviewed=event.get("source_reviews",{})
+        candidate=dict(assets={**assets},events={event["id"]:event},units={})
+        valid=True
+        for ref in refs:
+            ident=ref["id"]
+            sha=ref.get("sha256")
+            row=timeline.get("files",{}).get(ident,{})
+            source=live.get(ident,{})
+            if not sha or sha in excluded or row.get("sha256")!=sha or row.get("md5")!=source.get("Hashes",{}).get("md5"):
+                valid=False; break
+            if sha in reviewed:
+                try: checked_review(reviewed[sha])
+                except ValueError: valid=False; break
+                # Local to this one request, never persisted as catalog clearance.
+                candidate["assets"][ident]=dict(name=source["Path"],sha256=sha,cleared=True,private=False)
+        if not valid:
+            held+=1; continue
+        request,n=next_request(candidate,paths)
+        held+=n
+        if not request: continue
         prefix=WORK+"/day-memory/"
         keys=[k for k in view.known if re.fullmatch(re.escape(prefix)+r"[a-f0-9]{64}\.json",k)]
         if not keys:
-            print("Owner Studio held: moment report has not landed")
-            return
+            held+=1; continue
         memory=d.record(max(keys,key=lambda k:view.known[k]["ModTime"]))
-        ids=[line for line in request.splitlines() if line in assets]
+        ids=[line for line in request.splitlines() if line in candidate["assets"]]
         try:
-            report=project_report(memory,[assets[i]["sha256"] for i in ids])
+            report=project_report(memory,[candidate["assets"][i]["sha256"] for i in ids],reviewed)
         except ValueError:
-            print("Owner Studio held: selected moment report incomplete")
-            return
+            held+=1; continue
+        for i in ids:
+            sha=candidate["assets"][i]["sha256"]
+            report[sha]["id"]=i
+            report[sha]["md5"]=live[i]["Hashes"]["md5"]
         if out.resolve().is_relative_to(ROOT):
             raise ValueError("Keep owner requests outside the repository")
         with out.with_suffix(".context.json").open("x",encoding="utf8") as f: json.dump(report,f)
         with out.open("x",encoding="utf8") as f: f.write(request)
-    print(f"Owner Studio request ready: {int(bool(request))}; held: {held}")
+        print(f"Owner Studio request ready: 1; held: {held}")
+        return
+    print(f"Owner Studio request ready: 0; held: {held}")
 
 
 if __name__=="__main__":

@@ -376,10 +376,42 @@ def main():
                 raise SystemExit('Choose one draft without additional media')
             linked,base=alternate_inputs(references[0].strip())
             ids=list(linked)
+        owner_file=os.environ.get('TF_OWNER_CONTEXT')
+        owner = bool(re.search(r'^bundle: [a-f0-9]{64}$',REQUEST.read_text(),re.M))
+        report=json.loads(Path(owner_file).read_text()) if owner and owner_file else {}
+        if owner:
+            if references or not report or list(ids)!=[v['id'] for v in report.values()]:
+                raise SystemExit('Owner request and exact source report disagree')
+            sys.path.insert(0,str(ROOT/'scripts/story_history'))
+            from mobile_bundles import checked_review
+            from video_source import intake_remote
+            work='tf:02_INDEXED_VAULT/_pipeline/'
+            config=json.loads(subprocess.check_output(['rclone','cat',work+'capture-source.json']))
+            rows=json.loads(subprocess.check_output(['rclone','lsjson',intake_remote(config),'--files-only','--hash-type','md5','--drive-skip-shortcuts']))
+            for h,record in report.items():
+                if record.get('owner_review') is None: continue
+                review=checked_review(record['owner_review'])
+                match=next((x for x in rows if x.get('ID')==record['id'] and x.get('Hashes',{}).get('md5')==record['md5']),None)
+                if not match or match['Path'].lower().startswith('studio-'):
+                    raise SystemExit('Reviewed owner original no longer in pinned intake')
+                live[record['id']]=('owner private preview',record['md5'],h)
         if not set(ids) <= live.keys():
             raise SystemExit('Studio request contains media outside the business library')
         mapping = stage(ids, Path('media'))
-        check_staged(mapping,Path('media'),live,labels,blocked)
+        ordinary={}
+        for name,record in mapping.items():
+            if owner and (record['sha256'] not in report or report[record['sha256']]['id']!=record['id']):
+                raise SystemExit('Owner source bytes changed')
+            review=report.get(record['sha256'],{}).get('owner_review')
+            if review:
+                with (Path('media')/name).open('rb') as f:
+                    if hashlib.file_digest(f,'md5').hexdigest()!=live[record['id']][1]:
+                        raise SystemExit('Reviewed owner source changed')
+                record['source_scope']='owner private preview'
+                record['owner_review']=review
+            else:
+                ordinary[name]=record
+        check_staged(ordinary,Path('media'),live,labels,blocked)
         if references:
             name_by_hash={}
             for name,entry in mapping.items():
@@ -408,7 +440,7 @@ def main():
                 label['windows']=windows
             Path('studio-base.json').write_text(json.dumps(dict(shots=selected,recipe=base['recipe'])))
         Path('studio-labels.json').write_text(json.dumps(dict(version=1,
-            labels={r['sha256']:labels[r['sha256']] for r in mapping.values()})))
+            labels={r['sha256']:labels[r['sha256']] for r in mapping.values() if not r.get('owner_review')})))
         Path('studio-inputs.json').write_text(json.dumps(mapping))
     elif args.action == 'seal':
         path = Path('out/plan.json')
