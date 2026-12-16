@@ -11928,16 +11928,16 @@
     "deliveryOptions": [
      "SELLER_ARRANGED_LOCAL_PICKUP"
     ],
-    "estimatedAvailabilityStatus": "IN_STOCK",
-    "estimatedAvailableQuantity": 1,
-    "estimatedRemainingQuantity": 1,
-    "estimatedSoldQuantity": 0
+    "estimatedAvailabilityStatus": "OUT_OF_STOCK",
+    "estimatedAvailableQuantity": 0,
+    "estimatedRemainingQuantity": 0,
+    "estimatedSoldQuantity": 1
    }
   ],
   "images": [
    "https://i.ebayimg.com/images/g/AxUAAeSwO-hq6OV-/s-l1600.jpg"
   ],
-  "itemEndDate": null,
+  "itemEndDate": "2026-12-15T08:25:49.000Z",
   "localizedAspects": [
    {
     "name": "Type",

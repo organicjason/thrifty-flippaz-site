@@ -1,10 +1,15 @@
 # Listing completeness audit
 
-193 active listings · average score 71/100 · 32 complete
+192 active listings · average score 71/100 · 32 complete
+
+## Availability conflicts to hold
+
+- 1988-age-of-the-dinosaur-post-cereal-tokens-lot-6 (eBay 257830520084)
+
 
 | Gap | Listings |
 |---|---|
-| photos | 121 |
+| photos | 120 |
 | hedging | 72 |
 | size | 50 |
 | condition | 19 |
