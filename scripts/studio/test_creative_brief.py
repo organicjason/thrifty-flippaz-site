@@ -105,12 +105,16 @@ class TestDirectorStoryFirst(unittest.TestCase):
         slots = {f's0{i}w0{j}': dict(src=f'v{i}.MOV', at=0.0, dur=2.5, source_use='inspection') for i in (1, 2, 3) for j in (1, 2)}
         aliases = {'s01': 'v1.MOV', 's02': 'v2.MOV', 's03': 'v3.MOV'}
         replies = [self.plan(story=None), self.plan()]
-        seen = []
-        with patch.object(direct, 'ai', lambda msgs: replies.pop(0)), \
+        seen, schemas = [], []
+        def reply(msgs, schema=None):
+            schemas.append(schema)
+            return replies.pop(0)
+        with patch.object(direct, 'ai', reply), \
              patch.object(direct, 'validate', lambda *a, **k: []), \
              patch.object(direct, 'retain_owner_diagnostics', lambda d: seen.append(d)):
             msgs = []
             plan = direct.plan_until_valid(msgs, [], '', {}, owner_choices=(slots, aliases))
+        self.assertTrue(all(schema and 'story' in schema['required'] for schema in schemas))
         self.assertEqual(plan['story']['series'], 'Forty_Dollars_Entered_Chat')
         self.assertIn('Return story with series', msgs[1]['content'])
         self.assertEqual([s['src'] for s in plan['shots']][1:4], ['v1.MOV', 'v2.MOV', 'v3.MOV'])
