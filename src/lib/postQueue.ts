@@ -26,7 +26,11 @@ const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const day = (iso: string) => { const d = new Date(iso + 'T12:00:00Z'); return `${DOW[d.getUTCDay()]} ${M[d.getUTCMonth()]} ${d.getUTCDate()}`; };
 const card = (id: string) => `${SITE}/assets/tf/posts/${id}.jpg`;
 
-type EditorialCarousel = { slides: string[]; caption: string; altText: string; saleDate?: string; salePrice?: number };
+type EditorialCarousel = { slides: string[]; caption: string; altText: string; saleDate?: string; salePrice?: number; story?: string };
+type EditorialSale = { title: string; date: string; price: number; paid?: number; image: string; story: string; members?: string[] };
+type EditorialEntry = { id: string; series: string; status: string; format: string; source?: string; ownerConfirmed?: boolean; sale?: EditorialSale };
+const editorialPlan = (cfg as unknown as { editorialPlan?: EditorialEntry[] }).editorialPlan ?? [];
+const heldSubjects = (cfg as { heldEditorialSubjects?: Record<string, string> }).heldEditorialSubjects ?? {};
 const carousels = (cfg as { carousels?: Record<string, EditorialCarousel> }).carousels ?? {};
 
 export type QueueItem = {
@@ -145,10 +149,14 @@ function withCarousel(q: QueueItem): QueueItem {
     if (!/^\/assets\/tf\/carousels\/[a-z0-9/-]+\.jpg$/.test(path)) throw new Error(`Invalid carousel path: ${path}`);
     readFileSync('public' + path); // fail the build rather than expose a broken carousel
   }
+  if (c.story) {
+    if (!/^\/assets\/tf\/carousels\/[a-z0-9/-]+\.jpg$/.test(c.story)) throw new Error(`Invalid story path: ${c.story}`);
+    readFileSync('public' + c.story);
+  }
   const images = c.slides.map(path => SITE + path);
   const text = [q.caption.split('\n')[0], '', c.caption].join('\n');
   if (text.length > 2200) throw new Error(`Carousel caption too long: ${q.id}`);
-  return { ...q, images, image_url: images[0], caption: text, alt_text: c.altText };
+  return { ...q, images, image_url: images[0], caption: text, alt_text: c.altText, ...(c.story ? { story_url: SITE + c.story } : {}) };
 }
 
 async function guidePosts(): Promise<QueueItem[]> {
@@ -213,10 +221,39 @@ export function itemPost(p: Product): QueueItem {
 
 // What the poster already published (fetched into the build by cloudflare-pages.yml from the
 // poster's /posted.json). Empty when unavailable: then nothing is treated as posted.
-let POSTED: Record<string, { media_id?: string; fb_id?: string }> = {};
+let POSTED: Record<string, { media_id?: string; fb_id?: string; attempt_at?: string; fb_attempt_at?: string }> = {};
 try { POSTED = JSON.parse(readFileSync('src/data/posted.json', 'utf8')); } catch { POSTED = {}; }
 const wasPosted = (id: string) => !!(POSTED[id] && (POSTED[id].media_id || POSTED[id].fb_id));
 const postedBoth = (id: string) => !!(POSTED[id]?.media_id && POSTED[id]?.fb_id);
+
+// User-approved evergreen stories share the existing sold-card route and receipt IDs.
+ // Grouped sales must still match the canonical sales record; don't repeat an individually attempted sale.
+function editorialPosts(): QueueItem[] {
+  const sales = (recent as { sales: RecentSale[] }).sales || [];
+  return editorialPlan.flatMap(entry => {
+    const x = entry.sale;
+    const c = carousels[entry.id];
+    if (entry.status !== 'ready' || entry.format !== 'carousel+story' || !x || !c || !c.story || !entry.source || !/^sold-editorial-[a-z0-9-]+$/.test(entry.id)) return [];
+    if (!Number.isFinite(x.price) || x.price <= 0 || x.date !== c.saleDate || x.price !== c.salePrice) return [];
+    if (x.members?.length) {
+      if (new Set(x.members).size !== x.members.length) return [];
+      const records = x.members.map(slug => sales.find(s => s.slug === slug && s.date === x.date));
+      if (records.some(s => !s || typeof s.price !== 'number') || records.reduce((sum, s) => sum + (s?.price ?? 0), 0) !== x.price) return [];
+      if (x.members.some(slug => {
+        const receipt = POSTED['sold-' + slug];
+        return receipt?.media_id || receipt?.fb_id || receipt?.attempt_at || receipt?.fb_attempt_at;
+      })) return [];
+    } else if (!entry.ownerConfirmed) return [];
+    if (!x.image.startsWith('/assets/')) return [];
+    return [{
+      id: entry.id, kind: 'sold' as const, category: 'sold', price: x.price,
+      image_url: card(entry.id), images: [card(entry.id)],
+      caption: x.title, alt_text: x.title,
+      card: { title: x.title, image: x.image, price: money(x.price), date: x.date,
+        story: x.story, paid: x.paid == null ? null : money(x.paid) },
+    }];
+  });
+}
 
 /**
  * Jay 2026-12-03: one feed post per item, ever. An item with real sold comps gets the sold-prices
@@ -233,7 +270,9 @@ function compsFor(items: Product[]) {
 export async function contentPosts(): Promise<QueueItem[]> {
   const items = (await availableProducts()).filter((p) => p.data.image && !isRestricted(p));
   const s = salesPost();
-  return [...(s ? [s] : []), ...soldPosts(), ...compsFor(items), ...(await guidePosts())].map(withCarousel);
+  const editorial = editorialPosts();
+  const grouped = new Set(editorialPlan.filter(entry => editorial.some(q => q.id === entry.id) || wasPosted(entry.id)).flatMap(entry => entry.sale?.members ?? []));
+  return [...(s ? [s] : []), ...editorial, ...soldPosts().filter(q => !grouped.has(q.id.replace(/^sold-/, ''))), ...compsFor(items), ...(await guidePosts())].map(withCarousel);
 }
 
 /** Fair rotation through categories (one of each kind in turn, shop order kept within each), so the feed
@@ -291,5 +330,5 @@ export async function postQueue(): Promise<QueueItem[]> {
   const rest = all.filter((q) => !first.includes(q));
   const queue = [...sales, ...justSold.filter((q) => !postedBoth(q.id)), ...first,
     ...rest.filter((q) => wasPosted(q.id)), ...byQuality(rest.filter((q) => !wasPosted(q.id)))];
-  return queue.map((q) => ({ ...q, story_url: `${SITE}/assets/tf/stories/${q.id}.jpg` }));
+  return queue.filter(q => !heldSubjects[q.id]).map((q) => ({ ...q, story_url: q.story_url ?? `${SITE}/assets/tf/stories/${q.id}.jpg` }));
 }
