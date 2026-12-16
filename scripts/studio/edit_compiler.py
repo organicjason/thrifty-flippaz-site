@@ -170,6 +170,8 @@ def editorial_intent(plan,sources,brief,music=None):
             # stays respected for new plans; null/auto asks the compiler for a real hit.
             if s.get('sync_anchor') in (None,'auto'):
                 s['sync_anchor']='attack'
+        if s.get('sync_anchor')=='auto':
+            s['sync_anchor']='grid'
         if settings.get('grade') and src.get('policy',{}).get('subject')!='screen':
             s['profile_grade']={k:settings['grade'][k] for k in ('contrast','red','blue') if k in settings['grade']}
         used=shot_uses(s,src)
