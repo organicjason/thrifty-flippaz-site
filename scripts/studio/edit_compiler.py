@@ -16,9 +16,9 @@ remaps a selected video interval with a smooth curve; it mutes that shot's origi
 so never use it on speech or reviewed screen evidence. null/none keeps original speed.
 Boundary picture can be cut, match_cut, whip_pan, flash_cut, zoom_punch, cross_dissolve;
 six-frame visual bridges, no source-window expansion, avoid screen/evidence transitions.
-For an accelerating montage, set montage_curve to exponential or linear on 3–40 consecutive
+For an accelerating montage, set montage_curve to exponential or linear on at least three consecutive
 plain footage shots of the SAME beat (each uses a selected legal 1.25s slot, photo or video);
-or represent the same sequence as a single plain footage shot with montage_slots listing 3–40 ordered legal slot IDs (first equals slot). Other shots null. Compiler makes a 1.2s to 0.18s acceleration, preserving the meaningful
+or represent the same sequence as a single plain footage shot with montage_slots listing at least three ordered legal slot IDs (first equals slot). Other shots null. Compiler makes a 1.2s to 0.18s acceleration, preserving the meaningful
 selected instant, with attack snapping only if it retains the acceleration. Never montage a
 transaction, speech or screen crop. Photo focal motion remains available. History callback:
 choose a confirmed offered story_id and reason in story.callback; place callback_flashback
@@ -42,7 +42,7 @@ def ramp_positions(n,m,preset):
     return [(m-1)*curve(i/max(1,n-1)) for i in range(n)]
 
 def montage_lengths(count,curve):
-    if not 3<=count<=40 or curve not in CURVES: raise ValueError('Invalid montage')
+    if count<3 or curve not in CURVES: raise ValueError('Invalid montage')
     return [round(FPS*(1.2*(.18/1.2)**(i/(count-1)) if curve=='exponential' else
                        1.2+(.18-1.2)*i/(count-1))) for i in range(count)]
 
@@ -227,10 +227,10 @@ def compile_plan(plan,sources,music=None):
         j=i+1
         while j<len(shots) and shots[j].get('montage_curve')==c and shots[j].get('beat')==shots[i].get('beat'):j+=1
         group=shots[i:j]
-        if (c not in CURVES or not 3<=len(group)<=40 or len({s.get('beat') for s in group})!=1
+        if (c not in CURVES or len(group)<3 or (not p.get('frame_authored') and len(group)>40) or len({s.get('beat') for s in group})!=1
             or not all(s['piece']=='footage' and frames(s)==30 and ok(k) and no_bridge(k)
                        and s.get('speed_ramp') in (None,'none') for k,s in enumerate(group,i))):
-            problems.append('Montage needs 3–40 contiguous legal 1.25s footage/still slots, same nonspeech beat, cut sound')
+            problems.append('Montage needs at least three contiguous compatible 1.25s footage/still selections, same nonspeech beat, cut sound')
         else:
             start=sum(frames(s) for s in shots[:i]); lengths=montage_lengths(len(group),c)
             for k,n in enumerate(lengths,i):
@@ -265,14 +265,6 @@ def compile_plan(plan,sources,music=None):
                 resize(i,frames(s),'speed_ramp')
         anchor=s.get('sync_anchor') or 'grid'
         if anchor not in ANCHORS:problems.append('Unknown graphic anchor')
-        cue=graphic_anchor(s)
-        if anchor=='attack' and cue is not None:
-            start=sum(frames(x) for x in shots[:i])
-            # Store an attack near a normal emphasis entrance. Renderer limits to safe readable slack.
-            target=start+cue
-            # Never shorten the original time left to read a graphic.
-            hit=nearest(target,music,start+max(1,cue-8),target,radius=8)
-            if hit is not None:s['graphic_attack_frame']=hit-start;changes.append(dict(shot=i,kind='graphic_attack',frame=hit-start))
     for i,b in enumerate(joins):
         picture=b.get('picture')
         if picture not in PICTURE:problems.append('Unknown picture boundary');continue
@@ -282,26 +274,56 @@ def compile_plan(plan,sources,music=None):
             else:b['picture_frames']=6
         anchor=b.get('sync_anchor') or 'grid'
         if anchor not in ANCHORS:problems.append('Unknown cut anchor')
-        if anchor!='attack':continue
+        if anchor!='attack' or not music:continue
         a,c=shots[i:i+2]
+        from render import piece_min_frames
         if not (ok(i) and ok(i+1) and no_bridge(i) and no_bridge(i+1)
-                and a['piece']==c['piece']=='footage' and not a.get('montage_curve') and not c.get('montage_curve')):
-            continue # no sound/evidence damage for unavailable sync
+                and not a.get('montage_curve') and not c.get('montage_curve')
+                and not a.get('callback_flashback') and not c.get('callback_flashback')):
+            b['attack_status']='unavailable: speech, screen, bridge, montage or callback'
+            continue
         left,right=frames(a),frames(c);edge=sum(frames(s) for s in shots[:i+1])
-        hit=nearest(edge,music,edge-max(0,left-24),edge+max(0,right-24))
-        if hit is not None and hit!=edge:
-            resize(i,left+hit-edge,'cut_attack');resize(i+1,right-hit+edge,'cut_attack')
+        def min_read(s):
+            return (4 if p.get('frame_authored') else 24) if s['piece']=='footage' else piece_min_frames(
+                s['piece'],rows=len(s.get('rows') or []),tag=bool(s.get('tag')))
+        hit=nearest(edge,music,edge-max(0,left-min_read(a)),edge+max(0,right-min_read(c)))
+        if hit is not None:
+            if hit!=edge:
+                resize(i,left+hit-edge,'cut_attack');resize(i+1,right-hit+edge,'cut_attack')
             b['resolved_attack_frame']=hit
+            b['attack_status']='resolved'
+        else:
+            b['attack_status']='unavailable: no attack in readable timing window'
+    # Graphic anchors use FINAL picture boundaries, not the pre-snap grid.
+    # A delayed simple reveal/callout may still leave over a full beat to read.
+    # Staged stat/ladder/sticker entrances retain their measured minimum hold.
+    for i,s in enumerate(shots):
+        if s.get('sync_anchor')!='attack' or not music:continue
+        cue=graphic_anchor(s)
+        if cue is None:
+            s['attack_status']='unavailable: no emphasis layer'
+            continue
+        from render import piece_min_frames
+        start=sum(frames(x) for x in shots[:i]);target=start+cue
+        if s['piece'] in ('reveal','callout','tag'):
+            latest=max(cue,min(cue+8,frames(s)-30))
+        else:
+            latest=cue+max(0,frames(s)-piece_min_frames(s['piece'],rows=len(s.get('rows') or []),tag=bool(s.get('tag'))))
+        hit=nearest(target,music,start+max(1,cue-8),start+latest,radius=8)
+        if hit is not None:
+            s['graphic_attack_frame']=hit-start;s['attack_status']='resolved'
+            changes.append(dict(shot=i,kind='graphic_attack',frame=hit-start))
+        else:s['attack_status']='unavailable: no attack in readable timing window'
     if 'editorial_decisions' in p:
         audit=p['editorial_decisions']
         for i,row in enumerate(audit['shots']):
             s=shots[i]
             row.update(resolved_at=s['at'],resolved_frames=frames(s),
                        graphic_attack_frame=s.get('graphic_attack_frame'),
-                       sync_anchor=s.get('sync_anchor','grid'))
+                       sync_anchor=s.get('sync_anchor','grid'),attack_status=s.get('attack_status'))
         audit['boundaries']=[dict(boundary=i,picture=b['picture'],sound=b['sound'],
             sync_anchor=b.get('sync_anchor','grid'),resolved_attack_frame=b.get('resolved_attack_frame'),
-            why=b.get('why'),
+            why=b.get('why'),attack_status=b.get('attack_status'),
             techniques=(['match_cut'] if b['picture']=='match_cut' else ['whip_pan_transition'] if b['picture']=='whip_pan' else [])+
                        (['hard_cut_on_beat'] if b.get('resolved_attack_frame') is not None else [])+
                        (['j_cut'] if b['sound']=='lead' else ['l_cut'] if b['sound']=='tail' else []))
@@ -309,5 +331,5 @@ def compile_plan(plan,sources,music=None):
         if music:audit['music']=dict(applied=True,source=music.get('src'),offset=music.get('at'),profile_gain_db=music.get('profile_gain_db'))
         audit['unmatched_shots']=[r['shot'] for r in audit['shots'] if not r['matched'] and r.get('requested_resolved') is not True]
     if changes:p['compiled_edits']=changes
-    if not 0<sum(frames(s) for s in shots)<=30*FPS:problems.append('Compiled timeline outside 30-second limit')
+    if sum(frames(s) for s in shots)<=0 or (not p.get('frame_authored') and sum(frames(s) for s in shots)>30*FPS):problems.append('Compiled timeline duration invalid')
     return p,problems
