@@ -257,10 +257,22 @@ def stage_owner_music(media, profile, bundle):
     if not uploads.is_file() or not os.getenv('RCLONE_CONFIG'):
         return None
     tracks=[t for t in json.loads(uploads.read_text())['tracks'] if profile in t['styles']]
-    listing=json.loads(subprocess.check_output(['rclone','lsjson','tf:03_GOLDEN_SNAPSHOTS',
-        '--files-only','--hash','--hash-type','MD5'],text=True,timeout=60))
-    by_md5={x.get('Hashes',{}).get('md5',x.get('Hashes',{}).get('MD5')):x for x in listing
-            if x['Name'].lower().endswith('.mp3') and x.get('ID')}
+    # Jay uploads into this existing subfolder as well as its parent. Read both
+    # without moving originals, copying duplicates, or changing Drive permissions.
+    listing=[]
+    for folder in ('tf:03_GOLDEN_SNAPSHOTS','tf:03_GOLDEN_SNAPSHOTS/music_candidates'):
+        try:
+            listing.extend(json.loads(subprocess.check_output(['rclone','lsjson',folder,
+                '--files-only','--hash','--hash-type','MD5'],text=True,timeout=60)))
+        except subprocess.CalledProcessError:
+            if folder.endswith('/music_candidates'):
+                continue
+            raise
+    by_md5={}
+    for x in sorted(listing,key=lambda x:x.get('Name','')):
+        md5=x.get('Hashes',{}).get('md5',x.get('Hashes',{}).get('MD5'))
+        if x['Name'].lower().endswith('.mp3') and x.get('ID') and md5:
+            by_md5.setdefault(md5,x)
     available=[t for t in tracks if t['md5'] in by_md5]
     if not available:
         print('Owner music: approved source MP3s not yet in Drive',flush=True)
