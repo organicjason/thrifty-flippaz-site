@@ -703,6 +703,169 @@ def shot_cmd(shot, media, tmp, idx):
     return args, out
 
 
+def audio_source(shot,media):
+    src=os.path.join(media,shot.get('src') or '')
+    if shot.get('owner_audio_mute') or not is_video(src) or not os.path.isfile(src):
+        return None
+    stream=subprocess.check_output(['ffprobe','-v','error','-select_streams','a:0',
+                                    '-show_entries','stream=index','-of','csv=p=0',src])
+    return src if stream.strip() else None
+
+
+def get_samples(src,at,seconds):
+    """Decode exact stereo PCM samples; no synthesized dialogue and no source mutation."""
+    import numpy as np
+    count=round(seconds*48000)
+    if src is None:
+        return np.zeros((count,2),dtype=np.float32)
+    data=subprocess.check_output(['ffmpeg','-v','error','-ss',str(max(0,at)),'-i',src,
+        '-map','0:a:0','-vn','-t',str(seconds),'-ar','48000','-ac','2',
+        '-f','f32le','-acodec','pcm_f32le','-'])
+    a=np.frombuffer(data,dtype='<f4').reshape(-1,2)
+    out=np.zeros((count,2),dtype=np.float32)
+    out[:min(len(a),count)]=a[:count]
+    return out
+
+
+def audio_gain(samples,target_db=-20.0,max_gain_db=8.0):
+    """Match audible source levels by active RMS. Do not amplify digital silence."""
+    import numpy as np
+    if not len(samples):
+        return 1.0
+    full=len(samples)//4800*4800
+    blocks=samples[:full].reshape(-1,4800,2) if full else samples[None,:,:]
+    rms=np.sqrt(np.mean(blocks**2,axis=(1,2)))
+    active=rms[rms>10**(-42/20)]
+    if not len(active):
+        return 1.0
+    current=float(np.sqrt(np.mean(active**2)))
+    gain_db=min(max_gain_db,max(-12.0,target_db-20*np.log10(current)))
+    return float(10**(gain_db/20))
+
+
+def room_tone(track,total):
+    """Crossfade repetitions of an actual checked source interval; never generate sound."""
+    import numpy as np
+    if not len(track) or not np.any(track):
+        return np.zeros((total,2),dtype=np.float32)
+    fade=min(4800,len(track)//4)
+    step=len(track)-fade
+    mix=np.zeros((total+len(track),2),dtype=np.float32)
+    mask=np.ones((len(track),1),dtype=np.float32)
+    if fade:
+        w=np.linspace(0,1,fade,dtype=np.float32)[:,None]
+        mask[:fade]=w;mask[-fade:]=w[::-1]
+    for offset in range(0,total,step):
+        mix[offset:offset+len(track)]+=track*mask
+    return mix[:total]
+
+
+def compose_owner_audio(shots,boundaries,media,ambience=None,music=None):
+    """One frame-aligned sound timeline. A J/L cut uses only validated source handles.
+
+    The clip sound stays in sync with its picture. A lead starts the incoming clip's sound
+    over the outgoing picture; a tail extends the outgoing sound under the incoming picture.
+    No duplicate source phrase, time compression, or shortening of the picture timeline.
+    """
+    import numpy as np
+    lengths=[round(snap(s['dur'])*48000) for s in shots]
+    edges=np.cumsum([0]+lengths)
+    bed=np.zeros((int(edges[-1]),2),dtype=np.float32)
+    sources=[audio_source(s,media) for s in shots]
+    gains=[]
+    # Short fades prevent clicks at unbridged cuts, without erasing meaningful speech/breaths.
+    for i,(shot,src) in enumerate(zip(shots,sources)):
+        a=get_samples(src,shot.get('at',0),snap(shot['dur']))
+        gain=audio_gain(a)
+        gains.append(gain)
+        a*=gain
+        n=min(960,len(a)//2)
+        if n:
+            fade=np.linspace(0,1,n,dtype=np.float32)[:,None]
+            if i==0 or boundaries[i-1]['sound']!='lead':
+                a[:n]*=fade
+            if i==len(shots)-1 or boundaries[i]['sound']!='tail':
+                a[-n:]*=fade[::-1]
+        bed[edges[i]:edges[i+1]]=a
+    for i,join in enumerate(boundaries):
+        mode=join['sound']
+        if mode=='cut':
+            continue
+        frames=join['frames']
+        n=round(frames*48000/FPS)
+        if mode not in ('lead','tail') or type(frames) is not int or not 3<=frames<=30:
+            raise ValueError('Invalid planned audio handle')
+        idx=i+1 if mode=='lead' else i
+        if sources[idx] is None:
+            # No audio stream: do not pretend a bridge was rendered.
+            raise ValueError('Planned audio bridge has no usable source audio')
+        cut=int(edges[i+1])
+        at=shots[idx].get('at',0)
+        if mode=='lead':
+            start,end=cut-n,cut
+            if start<edges[i] or at<n/48000:
+                raise ValueError('Invalid audio lead range')
+            handle=get_samples(sources[idx],at-n/48000,n/48000)
+            weight=np.linspace(0,1,n,dtype=np.float32)[:,None]
+        else:
+            start,end=cut,cut+n
+            if end>edges[i+2]:
+                raise ValueError('Invalid audio tail range')
+            handle=get_samples(sources[idx],at+snap(shots[idx]['dur']),n/48000)
+            weight=np.linspace(1,0,n,dtype=np.float32)[:,None]
+        # Constant-duration linear crossfade; unvoiced/silent picture audio is naturally replaced.
+        bed[start:end]=bed[start:end]*(1-weight)+handle*gains[idx]*weight
+    if ambience:
+        src=audio_source(ambience,media)
+        if src is None:
+            raise ValueError('Planned original room-tone source has no usable audio')
+        original=get_samples(src,ambience.get('at',0),ambience['dur'])
+        original*=audio_gain(original,target_db=-26.0,max_gain_db=6.0)
+        tone=room_tone(original,len(bed))
+        # Duck the bed underneath active original audio. Smooth the gain, not speech timing.
+        blocks=np.array([np.sqrt(np.mean(bed[i:i+4800]**2)) for i in range(0,len(bed),4800)])
+        gains=np.interp(np.arange(len(bed)),np.arange(len(blocks))*4800+2400,
+                        np.where(blocks>10**(-36/20),0.24,1.0))
+        bed+=tone*gains[:,None]
+    if music:
+        from pathlib import Path
+        import hashlib
+        path=Path(media)/music['src']
+        with path.open('rb') as f:
+            if hashlib.file_digest(f,'sha256').hexdigest()!=music['sha256']:
+                raise ValueError('Approved music bytes changed')
+        track=get_samples(str(path),music.get('at',0),len(bed)/48000)
+        if not np.any(track):
+            raise ValueError('Approved music decoded no sound')
+        track*=audio_gain(track,target_db=-20,max_gain_db=6.0)
+        blocks=np.array([np.sqrt(np.mean(bed[i:i+4800]**2)) for i in range(0,len(bed),4800)])
+        duck=np.interp(np.arange(len(bed)),np.arange(len(blocks))*4800+2400,
+                       np.where(blocks>10**(-36/20),0.22,0.85))
+        fade=min(24000,len(track)//2)
+        if fade:
+            track[:fade]*=np.linspace(0,1,fade,dtype=np.float32)[:,None]
+            track[-fade:]*=np.linspace(1,0,fade,dtype=np.float32)[:,None]
+        bed+=track*duck[:,None]
+    peak=float(np.max(np.abs(bed))) if bed.size else 0
+    if peak>0.95:
+        bed*=0.95/peak
+    return bed
+
+
+def mix_continuity_audio(shots,boundaries,media,video,out,tmp,ambience=None,music=None):
+    import wave
+    import numpy as np
+    if len(boundaries)!=len(shots)-1:
+        raise ValueError('Expected one audio decision per cut')
+    samples=compose_owner_audio(shots,boundaries,media,ambience,music)
+    path=os.path.join(tmp,'continuous.wav')
+    with wave.open(path,'wb') as f:
+        f.setnchannels(2);f.setsampwidth(2);f.setframerate(48000)
+        f.writeframes((np.clip(samples,-1,1)*32767).astype('<i2').tobytes())
+    subprocess.run(['ffmpeg','-v','error','-y','-i',video,'-i',path,'-map','0:v:0','-map','1:a:0',
+                    '-c:v','copy','-c:a','aac','-b:a','160k','-movflags','+faststart',out],check=True)
+
+
 def mix_owner_audio(shots,media,video,out,tmp):
     """Deterministic source sound for owner-only drafts, using the Director's exact cut."""
     paths=[]
@@ -752,7 +915,10 @@ def render(plan, media, out):
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst,
                         '-c', 'copy', '-movflags', '+faststart', silent], check=True)
         if plan.get('owner_original_audio') is True:
-            mix_owner_audio(shots,media,silent,out,tmp)
+            if 'boundaries' in plan:
+                mix_continuity_audio(shots,plan['boundaries'],media,silent,out,tmp,plan.get('audio_bed'),plan.get('music'))
+            else:
+                mix_owner_audio(shots,media,silent,out,tmp)
     return out
 
 

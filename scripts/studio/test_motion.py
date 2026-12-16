@@ -183,7 +183,11 @@ class TestMotionAuthority(unittest.TestCase):
         import direct
         from video_api import Hold
         shots = [dict(piece='hook', dur=2.5, lines=['a.'])]
-        sources = [dict(kind='video', src=f'clip{i}.mov', digest=str(i)*64) for i in (1, 2)]
+        sources = [dict(kind='video', src=f'clip{i}.mov', digest=str(i)*64, seconds=4,
+                        capture_order=i,has_audio=False,moments=[],
+                        policy=dict(subject='object',use='inspection',item_specific=False,
+                                    windows=[dict(start=0,end=4,use='inspection',evergreen=False)],
+                                    sensitive_seconds=[])) for i in (1, 2)]
         seen = []
         with tempfile.TemporaryDirectory() as out, chdir(out), \
                 mock.patch.dict(os.environ, {'TF_OWNER_BUNDLE': 'test' if owner else '',
@@ -191,7 +195,8 @@ class TestMotionAuthority(unittest.TestCase):
                                              'TF_DRAFT_PLAN': ''}), \
                 mock.patch.object(direct, 'survey', return_value=(sources, [], [], {})), \
                 mock.patch.object(direct, 'studio_labels', return_value={}), \
-                mock.patch.object(direct, 'plan_until_valid', return_value=dict(shots=shots, **proposed)) as plan, \
+                mock.patch.object(direct, 'direct_owner_episode' if owner else 'plan_until_valid', return_value=dict(shots=shots, story=dict(series='The_Hunt',profile='Story_Cut'), **proposed)) as plan, \
+                mock.patch('workspace.stage_owner_music', return_value=None), \
                 mock.patch.object(direct, 'shot_ends', return_value='sheet.jpg'), \
                 mock.patch.object(direct, 'img_part', return_value={}), \
                 mock.patch.object(direct, 'ai', return_value=dict(score=5, revisions=['x'])) as review, \
