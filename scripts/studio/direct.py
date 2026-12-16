@@ -158,9 +158,85 @@ def source_policy(row,kind):
         return None
     # Seconds with a readable phone/account number or address (Jay 2026-12-15) never reach
     # a shot, whatever ranges an older label allows.
-    return dict(subject=row['subject'],use=row['use'],windows=row.get('windows'),
+    return dict(subject=row['subject'],use=row['use'],windows=row.get('selection_windows',row.get('windows')),
+                 selected_story=bool(row.get('selection_windows')),
                 item_specific=bool(row.get('confirmed_unit')) and not row.get('windows'),
                 sensitive_seconds=sorted(set(cut)))
+
+
+def detail_sheets(path,name,work,windows,duration,sharp):
+    """Fixed coverage + endpoints, supplemented by change and stable detail.
+    No motion/silence cut; only the already permitted windows can supply frames."""
+    from PIL import Image, ImageDraw
+    import numpy as np
+    import math
+    grid=[]
+    for w in windows:
+        a=math.ceil((w['start']+.04)*1000)/1000
+        b=min(w['end']-.05,duration-.05)
+        if a>b: continue
+        grid.extend([a,b]+[float(t) for t in range(math.ceil(a),math.floor(b)+1)])
+    fixed=sorted(set(round(t,3) for t in grid))
+    if not fixed: return [],[]
+    # Bound payload while keeping from each interval both ends. Short legitimate windows
+    # retain 1fps samples. Longer ranges are evenly thinned, not motion-filtered.
+    if len(fixed)>12:
+        fixed=[fixed[i] for i in sorted(set(round(j*(len(fixed)-1)/11) for j in range(12)))]
+    import cv2
+    cap=cv2.VideoCapture(str(path))
+    if not cap.isOpened(): raise ValueError('Could not survey source')
+    def at(t):
+        cap.set(cv2.CAP_PROP_POS_MSEC,t*1000)
+        ok,frame=cap.read()
+        return frame if ok else None
+    candidates=[]
+    previous=None
+    for w in windows:
+        a,b=w['start']+.075,min(w['end']-.075,duration-.075)
+        if a>b: continue
+        for t in np.linspace(a,b,min(24,max(2,int((b-a)*2)+1))):
+            frame=at(float(t))
+            if frame is None: continue
+            gray=cv2.resize(cv2.cvtColor(frame,cv2.COLOR_BGR2GRAY),(96,96))
+            if previous is not None:
+                change=float(cv2.absdiff(gray,previous).mean())
+                stable=float(cv2.Laplacian(gray,cv2.CV_64F).var())
+                candidates.append((change,stable,round(float(t),3)))
+            previous=gray
+    times=list(fixed)
+    for key in (0,1):
+        for entry in sorted(candidates,key=lambda v:-v[key]):
+            t=entry[2]
+            if all(abs(t-x)>=.28 for x in times):
+                times.append(t)
+                break
+    records=[]; pictures=[]
+    try:
+        for t in sorted(times):
+            # The requested frame is interior to an already eligible window.
+            w=next((w for w in windows if w['start']<=t<w['end']),None)
+            if w is None: continue
+            frame=at(t)
+            if frame is None: continue
+            img=Image.fromarray(cv2.cvtColor(frame,cv2.COLOR_BGR2RGB))
+            img.thumbnail((720,960))
+            ident=f'{name}@{int(round(t*1000))}'
+            records.append(dict(id=ident,at_ms=int(round(t*1000)),use=w['use'],
+                                illustrative_only=bool(w.get('evergreen'))))
+            pictures.append((ident,img))
+    finally:
+        cap.release()
+    sheets=[]
+    for j in range(0,len(pictures),4):
+        group=pictures[j:j+4]
+        sheet=Image.new('RGB',(1440,2000),(12,12,12)); draw=ImageDraw.Draw(sheet)
+        for i,(ident,img) in enumerate(group):
+            x=(i%2)*720; y=(i//2)*1000
+            sheet.paste(img,(x+(720-img.width)//2,y+30))
+            draw.text((x+8,y+8),ident,fill='white')
+        target=os.path.join(work,name+f'.detail-{j//4}.jpg')
+        sheet.save(target,quality=91); sheets.append(target)
+    return records,sheets
 
 
 def survey(media, work, labels):
@@ -194,14 +270,31 @@ def survey(media, work, labels):
                 if len(moments) >= 12:
                     break
             blurry = [round(i / 2, 1) for i in range(len(v)) if v[i] < 0.45 * med]
-            sources.append(dict(src=name, kind='video', digest=digest, policy=policy, seconds=round(d, 2), sharpest_moments=sorted(moments),
-                                blurry_seconds=blurry[:60]))
-            step = max(0.5, d / 48)
-            sheet = os.path.join(work, name + '.sheet.jpg')
-            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', p, '-vf',
-                            f"fps=1/{step},scale=240:-1,drawtext=text='{name} %{{pts\\:hms}}':x=4:y=4:fontsize=14:fontcolor=yellow:box=1:boxcolor=black,tile=8x6",
-                            '-frames:v', '1', sheet], check=True)
-            sheets.append(sheet)
+            source=dict(src=name,kind='video',digest=digest,policy=policy,seconds=round(d,2),
+                        sharpest_moments=sorted(moments),blurry_seconds=blurry[:60])
+            row=labels[digest]
+            source['description']=row.get('description','')
+            source['objects']=row.get('objects',[])[:6]
+            if policy.get('selected_story'):
+                frames,details=detail_sheets(p,name,work,policy['windows'],d,v)
+                source['detail_frames']=frames
+                source['story_role']='context only' if all(w.get('evergreen') for w in policy['windows']) else 'linked item'
+                # Existing reviewed label notes are context, not transaction authorization.
+                source['moments']=[dict(start_ms=m['start_ms'],end_ms=m['end_ms'],use=m['use'],
+                    basis=m.get('basis','')[:350]) for m in row.get('moments',[])
+                    if isinstance(m,dict) and type(m.get('start_ms')) is int and type(m.get('end_ms')) is int
+                    and isinstance(m.get('use'),str) and isinstance(m.get('basis',''),str)
+                    and any(w['start']*1000<=m['start_ms']<m['end_ms']<=w['end']*1000 for w in policy['windows'])]
+                if not frames: continue
+                sheets.extend(details)
+            else:
+                step = max(0.5, d / 48)
+                sheet = os.path.join(work, name + '.sheet.jpg')
+                subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', p, '-vf',
+                                f"fps=1/{step},scale=240:-1,drawtext=text='{name} %{{pts\\:hms}}':x=4:y=4:fontsize=14:fontcolor=yellow:box=1:boxcolor=black,tile=8x6",
+                                '-frames:v', '1', sheet], check=True)
+                sheets.append(sheet)
+            sources.append(source)
             tp = os.path.splitext(p)[0] + '.transcript.json'
             if os.path.exists(tp):
                 for s in json.load(open(tp)):
@@ -288,6 +381,9 @@ def validate(plan, sources, facts, sharp, *, activity_only=False):
     used = []  # (src, start, end) windows already on screen
     bench = {part.strip().lower().rstrip('.') for l in re.findall(r'"([^"]{8,})"', VOICE) for part in l.split(' / ')}
     footage = sum(x.get('seconds', 0) for x in sources if x['kind'] == 'video')
+    selected=any(x.get('policy',{}).get('selected_story') for x in sources)
+    if selected:
+        footage=sum(w['end']-w['start'] for x in sources for w in x['policy'].get('windows',[]))
     floor = 15 if footage >= 20 else 10  # thin footage: a shorter reel beats a padded one
     shots = plan.get('shots', [])
     if not 4 <= len(shots) <= 14:
@@ -318,6 +414,10 @@ def validate(plan, sources, facts, sharp, *, activity_only=False):
                 probs.append(f"shot {i}: missing item evidence")
             if not policy['windows'] and s.get('source_use')!=policy['use']:
                 probs.append(f"shot {i}: wrong source use")
+        if selected and (not src or s['piece'] not in ('hook','callout','gag_card','sticker','signoff')):
+            probs.append(f'shot {i}: auto story needs a source-bound activity piece')
+        if selected and src and src.get('story_role')=='context only' and s['piece'] not in ('hook','callout'):
+            probs.append(f'shot {i}: context cannot establish item payoff')
         if src and src['kind'] == 'video':
             s['at'] = max(0.0, min(float(s.get('at', 0)), max(src['seconds'] - s['dur'], 0)))
             if s['dur'] > src['seconds']:
@@ -326,7 +426,7 @@ def validate(plan, sources, facts, sharp, *, activity_only=False):
                     w['use']==s.get('source_use') and w['start']<=s['at']
                     and s['at']+s['dur']<=w['end']
                     and (w['evergreen'] or policy['item_specific'] or
-                         (activity_only and s['piece'] in ('hook','footage','callout','gag_card','sticker','signoff')))
+                         ((activity_only or policy.get('selected_story')) and s['piece'] in ('hook','footage','callout','gag_card','sticker','signoff')))
                     for w in policy['windows']):
                 probs.append(f"shot {i}: outside labeled range")
             if policy and any(s['at']<c+1 and s['at']+s['dur']>c for c in policy.get('sensitive_seconds') or []):
@@ -520,32 +620,44 @@ def main(media, out, notes, motion=None):
     if sum(src['kind']=='video' for src in sources)<2:
         raise SystemExit('Waiting for distinct labeled footage')
     facts = notes + '\n' + '\n'.join(words)
+    selected=any(src['policy'].get('selected_story') for src in sources)
+    sight = (
+        'The existing story index selected these exact related sources before you ran. '
+        'Do not speculate about ownership or sales. Context-only pictures are illustrative, not item evidence. '
+        'Read actual high-resolution details. Return observations as a list of source, frame_ms, visible_mark, description; '
+        'use source equal to exact src filename and frame_ms equal to supplied at_ms, copy readable item text verbatim, leave uncertain marks empty. '
+        'Use a clearly readable mark in the hook or evidence beat if present, without making claims about price or sale. '
+        'Use only hook, callout, gag_card, sticker and signoff pieces, and keep all shots inside the selected ranges. '
+        'At least four shots; runtime may be 10-30 seconds when eligible intervals are short. '
+        'Each shot uses original pictures exactly once, with one clear payoff. '
+        'Reviewed moment notes are context, not authority for numbers: only approved transcript or owner notes support amounts.'
+    ) if selected else ''
     user = [dict(type='text', text=f"Jay's notes: {notes or '(none)'}\nSources: {json.dumps(sources)}\n"
                  "Transcript:\n" + ('\n'.join(words) or '(no speech)') +
-                 "\nImages: stamped contact sheets for each video, then stills/screenshots.")]
+                 "\nImages: stamped contact sheets for each video, then stills/screenshots." + ("\n"+sight if selected else ""))]
     sheets.sort(key=lambda p: not p.endswith('.sheet.jpg'))
-    user += [img_part(p) for p in sheets[:10]]
+    user += [img_part(p) for p in (sheets[:16] if selected else sheets[:10])]
     original=os.environ.get('TF_DRAFT_PLAN')
     if original:
         base=json.loads(Path(original).read_text())
         user.append(dict(type='text',text='Alternate of this rules cut. Keep its story and evidence. '+
                          json.dumps(base,ensure_ascii=False)))
     msgs = [dict(role='system', content=SYSTEM), dict(role='user', content=user)]
-    plan = plan_until_valid(msgs, sources, facts, sharp)
+    plan = plan_until_valid(msgs, sources, facts, sharp, tries=2 if selected else 4)
     if not plan:
         raise SystemExit('director could not produce a valid plan')
     plan = apply_motion(plan, motion)
     reel = os.path.join(out, 'reel.mp4')
     render_plan(plan, media, reel)
     reviews = []
-    for rnd in range(2):
+    for rnd in range(1 if selected else 2):
         sheet = shot_ends(reel, plan, work)
         review = ai([dict(role='system', content=REVIEW),
                      dict(role='user', content=[dict(type='text', text='Plan: ' + json.dumps(plan['shots'])),
                                                 img_part(sheet)] + [img_part(b, 'low') for b in BENCH_SHEETS])])
         print('review round', rnd, review)
         reviews.append(review)
-        if review.get('score', 0) >= 9 or not review.get('revisions'):
+        if review.get('score', 0) >= 9 or not review.get('revisions') or selected or rnd==1:
             break
         msgs.append(dict(role='user', content='Reviewer (score %s/10) requests: ' % review.get('score') +
                          '; '.join(map(str, review['revisions'])) + '. Return the whole revised plan, same rules.'))
@@ -554,6 +666,18 @@ def main(media, out, notes, motion=None):
             break
         plan = apply_motion(revised, motion)
         render_plan(plan, media, reel)
+    if selected:
+        plan['sight_frames']={src['src']:src.get('detail_frames',[]) for src in sources}
+        valid={(src['src'],f['at_ms']) for src in sources for f in src.get('detail_frames',[])}
+        observations=plan.get('observations',[])
+        if not isinstance(observations,list):
+            observations=[]
+        plan['observations']=[o for o in observations if isinstance(o,dict)
+            and isinstance(o.get('source'),str) and type(o.get('frame_ms')) is int
+            and (o['source'],o['frame_ms']) in valid and isinstance(o.get('visible_mark'),str)
+            and isinstance(o.get('description'),str)][:30]
+        plan['sight_test']=dict(source_count=len(sources),selected_by_story=True,
+                               readable_mark_count=sum(bool(o['visible_mark'].strip()) for o in plan['observations']))
     json.dump(plan, open(os.path.join(out, 'plan.json'), 'w'), indent=1)
     json.dump(dict(model=MODEL, reviews=reviews), open(os.path.join(out, 'review.json'), 'w'), indent=1)
     print('done', reel, 'model', MODEL)
@@ -561,3 +685,4 @@ def main(media, out, notes, motion=None):
 
 if __name__ == '__main__':
     main(sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else '')
+
