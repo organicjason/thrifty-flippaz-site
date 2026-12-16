@@ -65,7 +65,7 @@ export async function approveBatch(env,input){
       need(media.length && new Set(media.map(x=>x.sha256)).size===media.length &&
         media.every(m=>validHash(m.sha256)&&(video||safePhoto(m.id))),"Wait for all selected media to load.");
       const purpose=kinds[q.kind]+(slot==="feed"?"":"_"+slot);
-      const receipt={subject:id,purpose,channel,media,approved_by:"Jay",approved_on:new Date().toISOString().slice(0,10),
+      const receipt={subject:id,purpose,channel,media,approved_by:"Jay",approved_on:new Date(Date.now()).toISOString().slice(0,10),
         id:[purpose,id,channel].join(":"),caption:slot==="story"?"":q.caption};
       receipt.digest=await hash(receiptBody(receipt));
       jobs.push({minute,channel,slot,receipt,state:"scheduled",revisionHash:row.revision,

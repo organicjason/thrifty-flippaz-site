@@ -99,3 +99,10 @@ test("owner preview byte ranges are bound to staged hashes",async()=>{
  const r=await movie(env,v,"bytes=1-2");assert.equal(r.status,206);assert.equal(await r.text(),"bc");
  assert.equal((await movie(env,v,"bytes=9-10")).status,416);
 });
+test("the timer still runs the automatic generic poster alongside approved videos",async()=>{
+ const {env}=fixture();
+ Date.now=()=>Date.parse("2026-12-16T08:00:00Z");   // midnight Pacific: the generic poster reports its hours
+ const logs=[],log=console.log;console.log=(...a)=>logs.push(a.join(" "));
+ try{await worker.scheduled({},env,{});}finally{console.log=log;}
+ assert.match(logs.join("\n"),/outside posting hours/);
+});
