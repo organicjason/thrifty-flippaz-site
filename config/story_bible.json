@@ -239,12 +239,28 @@
       ]
     },
     "Morning_Grind": {
-      "seconds": [15, 15],
+      "seconds": [
+        15,
+        15
+      ],
       "content_type": "behind_the_scenes",
       "plot_id": "coming_back",
-      "profiles": ["Story_Cut"],
+      "profiles": [
+        "Story_Cut"
+      ],
       "studio_recipe": "morning_grind",
-      "beats": [[0, 3, "travel"], [3, 15, "morning"]]
+      "beats": [
+        [
+          0,
+          3,
+          "travel"
+        ],
+        [
+          3,
+          15,
+          "morning"
+        ]
+      ]
     },
     "The_Hunt": {
       "studio_recipe": "sourcing_run",
@@ -270,6 +286,290 @@
         ]
       ],
       "note": "Use verified visual evidence in capture order. Caption only verified owner speech intervals. An outing alone establishes no transaction."
+    },
+    "Still_On_The_Hunt": {
+      "title": "Still on the Hunt",
+      "seconds": [
+        15,
+        30
+      ],
+      "content_type": "photography_vintage_soul",
+      "plot_id": "what_jason_saw",
+      "profiles": [
+        "Proof_Cut"
+      ],
+      "editorial_threads": [
+        "archive_hunt"
+      ],
+      "repeatable": true,
+      "beats": [
+        [
+          0,
+          5,
+          "three_slow_archive_heroes"
+        ],
+        [
+          5,
+          20,
+          "accelerating_distinct_photo_or_find_montage"
+        ],
+        [
+          20,
+          22.5,
+          "thousands_of_finds_still_on_the_hunt"
+        ]
+      ],
+      "note": "Visual music montage, no sales pitch. Review photo assembly with house renderer; optional counter represents shown archive subjects only. Do not dispatch paid labeling for catalog photos."
+    },
+    "Unreasonable_Ambition": {
+      "title": "Unreasonable Ambition",
+      "seconds": [
+        20,
+        30
+      ],
+      "content_type": "behind_the_scenes",
+      "plot_id": "coming_back",
+      "profiles": [
+        "Story_Cut"
+      ],
+      "editorial_threads": [
+        "ambition"
+      ],
+      "repeatable": true,
+      "beats": [
+        [
+          0,
+          5,
+          "catch_up_intro"
+        ],
+        [
+          5,
+          22.5,
+          "actual_lifestyle_and_archive_montage"
+        ],
+        [
+          22.5,
+          30,
+          "questionable_shopping_habits_unreasonable_ambition"
+        ]
+      ],
+      "note": "Approved intro in running jokes catch_up; record owner VO or use approved source narration. Potential pinned intro, no forced CTA."
+    },
+    "Lowered_Expectations": {
+      "title": "Lowered Expectations",
+      "seconds": [
+        15,
+        25
+      ],
+      "content_type": "results_followups",
+      "plot_id": "whatever_happened",
+      "profiles": [
+        "Proof_Cut"
+      ],
+      "editorial_threads": [
+        "lowered_expectations"
+      ],
+      "repeatable": true,
+      "beats": [
+        [
+          0,
+          3,
+          "actual_find"
+        ],
+        [
+          3,
+          7.5,
+          "real_research_initial_optimism"
+        ],
+        [
+          7.5,
+          12.5,
+          "actual_initial_listing_and_elapsed_days"
+        ],
+        [
+          12.5,
+          22.5,
+          "real_markdown_ladder_to_verified_sale"
+        ],
+        [
+          22.5,
+          25,
+          "punchline"
+        ]
+      ],
+      "note": "Reuse existing price ladder, days ticker and sold reveal. No hypothetical values or invented price changes. Cleared audio only; hold when complete evidence missing."
+    },
+    "Marketing_Genius": {
+      "title": "Marketing Genius",
+      "seconds": [
+        15,
+        30
+      ],
+      "content_type": "results_followups",
+      "plot_id": "whatever_happened",
+      "profiles": [
+        "Proof_Cut"
+      ],
+      "editorial_threads": [
+        "marketing_cycle"
+      ],
+      "repeatable": true,
+      "beats": [
+        [
+          0,
+          5,
+          "actual_good_week_or_slump"
+        ],
+        [
+          5,
+          18.75,
+          "source_sales_report_reversal"
+        ],
+        [
+          18.75,
+          25,
+          "owner_reaction"
+        ]
+      ],
+      "note": "Dated real periods and real reaction; no invented sales figures."
+    },
+    "Finance_Department": {
+      "title": "The Finance Department",
+      "seconds": [
+        15,
+        30
+      ],
+      "content_type": "behind_the_scenes",
+      "plot_id": "where_money_goes",
+      "profiles": [
+        "Story_Cut"
+      ],
+      "editorial_threads": [
+        "finance_department",
+        "runway"
+      ],
+      "repeatable": true,
+      "beats": [
+        [
+          0,
+          5,
+          "real_paid_work_context"
+        ],
+        [
+          5,
+          15,
+          "paid_work_or_hunt"
+        ],
+        [
+          15,
+          25,
+          "shopping_habits_callback"
+        ]
+      ],
+      "note": "Comedy about rationalization, not theft. Never imply a work payment or purchase not evidenced."
+    },
+    "Forgot_I_Bought_That": {
+      "title": "Forgot I Bought That",
+      "seconds": [
+        15,
+        30
+      ],
+      "content_type": "behind_the_scenes",
+      "plot_id": "shop_vs_hunt",
+      "profiles": [
+        "Story_Cut"
+      ],
+      "editorial_threads": [
+        "backlog_savings",
+        "warehouse"
+      ],
+      "repeatable": true,
+      "beats": [
+        [
+          0,
+          5,
+          "real_backlog_reveal"
+        ],
+        [
+          5,
+          18.75,
+          "rediscovered_object_and_original_record"
+        ],
+        [
+          18.75,
+          25,
+          "actual_next_step"
+        ]
+      ],
+      "note": "No fabricated estimates of forgotten inventory value; separate research from actual proceeds."
+    },
+    "Procrastination_Dividend": {
+      "title": "Procrastination Dividend",
+      "seconds": [
+        15,
+        30
+      ],
+      "content_type": "behind_the_scenes",
+      "plot_id": "shop_vs_hunt",
+      "profiles": [
+        "Story_Cut"
+      ],
+      "editorial_threads": [
+        "backlog_savings"
+      ],
+      "repeatable": true,
+      "beats": [
+        [
+          0,
+          5,
+          "unlisted_pile"
+        ],
+        [
+          5,
+          17.5,
+          "verified_listing_drop"
+        ],
+        [
+          17.5,
+          25,
+          "dated_real_sales_followup"
+        ]
+      ],
+      "note": "May be serialized: setup can be a real pile; payoff requires real listing/sales records. No causal claim or recommendation to defer work."
+    },
+    "Twenty_Dollar_Come_Up": {
+      "title": "The $20 Come Up",
+      "seconds": [
+        15,
+        30
+      ],
+      "content_type": "the_hunt",
+      "plot_id": "where_money_goes",
+      "profiles": [
+        "Story_Cut"
+      ],
+      "editorial_threads": [
+        "twenty_come_up"
+      ],
+      "repeatable": true,
+      "beats": [
+        [
+          0,
+          5,
+          "verified_20_start"
+        ],
+        [
+          5,
+          20,
+          "real_hunt_and_purchase_if_confirmed"
+        ],
+        [
+          20,
+          25,
+          "verified_sale_or_honest_cliffhanger"
+        ]
+      ],
+      "note": "Show actual challenge bankroll and gross proceeds, not promised returns; Buck knife to copper plate stays a find unless purchase confirmed."
     }
   },
   "effects_registry": {
