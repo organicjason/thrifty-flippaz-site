@@ -2,17 +2,18 @@ name: Video music (free, licensed for business use)
 # Jay 2026-12-13: real royalty-free music in the videos, no generic MIDI. See scripts/music_pull.py.
 #   pull     -> candidates in Drive 03_GOLDEN_SNAPSHOTS/music_candidates (listen, pick numbers)
 #   auto     -> on merge: pull once if no candidates yet, then apply config/music_approved.json picks
+#   uploads  -> add Jay's own dropped MP3s (config/music_uploads.json, matched by hash) to the rotation
 on:
   workflow_dispatch:
     inputs:
       mode:
         description: pull new candidates, or approve the picks in config/music_approved.json
         type: choice
-        options: [pull, approve]
+        options: [pull, approve, uploads]
         default: pull
   push:
     branches: [production/cloudflare]
-    paths: [config/music_approved.json, scripts/music_pull.py]
+    paths: [config/music_approved.json, config/music_uploads.json, scripts/music_pull.py]
 
 permissions:
   contents: read
