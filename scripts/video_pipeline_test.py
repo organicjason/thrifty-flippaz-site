@@ -1181,7 +1181,15 @@ class Budget(unittest.TestCase):
         day=datetime.datetime.now(datetime.timezone.utc).date().isoformat()
         one=ob.upper_charge('gpt-4o-mini',3000,600)
         a.known[f'{ingest.WORK}/spend/openai/{day}/{2000000-one}-{"a"*16}.json']={}
-        b.rc=lambda *args: json.dumps([dict(Path=k[len(ingest.WORK)+1:]) for k in a.known])
+        def list_day(action, directory, *args):
+            self.assertEqual(action, 'lsjson')
+            self.assertIn(directory, (f'{ingest.WORK}/{ob.PREFIX}{day}',
+                                      f'{ingest.WORK}/{ob.SETTLED}{day}'))
+            self.assertIn('--files-only', args)
+            return json.dumps([dict(Path=k[len(directory)+1:]) for k in a.known
+                               if k.startswith(directory+'/')])
+        b.rc=list_day
+        self.assertFalse(b.known)  # independently started process; must read remote authorizations
         ob.reserve(a,ingest.WORK,'gpt-4o-mini',3000,600,'label')
         with self.assertRaisesRegex(Hold,'deferred: openai budget'):
             ob.reserve(b,ingest.WORK,'gpt-4o-mini',3000,600,'label')
@@ -1481,3 +1489,4 @@ class ReviewOnly(unittest.TestCase):
 
 if __name__=='__main__':
     unittest.main(verbosity=2)
+
