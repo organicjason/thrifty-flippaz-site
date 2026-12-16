@@ -3,8 +3,8 @@
 name: Studio
 on:
   push:
-    branches: [joint/315-studio-sight]
-    paths: [.github/workflows/studio.yml]
+    branches: [production/cloudflare]
+    paths: [config/studio-request.txt]
   workflow_dispatch:
     inputs:
       private_request:
@@ -18,7 +18,6 @@ concurrency:
   cancel-in-progress: false
 jobs:
   reel:
-    if: github.ref == 'refs/heads/joint/315-studio-sight' && github.event_name == 'push' && github.run_attempt == 1 && contains(github.event.head_commit.message, '[studio-slot-315]')
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -64,23 +63,10 @@ jobs:
           rclone copyto tf:02_INDEXED_VAULT/_pipeline/studio-request.txt "$RUNNER_TEMP/request.txt" --drive-skip-shortcuts
           test -s "$RUNNER_TEMP/request.txt"
           cp "$RUNNER_TEMP/request.txt" config/studio-request.txt
-      - name: Select a real story from the existing private moment index
-        run: |
-          umask 077
-          printf '%s\n' 'auto_story: yes' 'motion: b' 'notes: Find a compelling actual item detail with the existing story evidence. No unverified price or sale claims. No manual source selection.' > config/studio-request.txt
       - name: Stage each Drive original separately
         env:
           RCLONE_CONFIG: ${{ runner.temp }}/rclone.conf
-        run: |
-          if ! python3 scripts/studio/workspace.py stage > "$RUNNER_TEMP/stage.log" 2>&1; then
-            if grep -q 'No story has two eligible' "$RUNNER_TEMP/stage.log"; then echo 'No currently eligible coherent story after source validation'; else echo 'Private source staging failed'; fi
-            exit 1
-          fi
-          python3 - <<'PY'
-          import json
-          s=json.load(open('studio-selection.json'))
-          print('Auto-selected',s['source_count'],'sources; eligible capacity',s['capacity']*1.25,'seconds')
-          PY
+        run: python3 scripts/studio/workspace.py stage
       - name: Transcribe verified owner intervals only
         env:
           RCLONE_CONFIG: ${{ runner.temp }}/rclone.conf
@@ -99,14 +85,7 @@ jobs:
           echo "motion: ${STUDIO_MOTION:-a}" | tee -a "$GITHUB_STEP_SUMMARY"
           if test -f studio-base.json; then export TF_DRAFT_PLAN=studio-base.json; fi
           export TF_MEDIA_LABELS=studio-labels.json
-          if ! python3 scripts/studio/direct.py media out "$notes" > "$RUNNER_TEMP/direct.log" 2>&1; then
-            if test -s out/validation.json; then
-              name="studio-$(date -u +%Y%m%d)-${{ github.run_id }}.validation.json"
-              rclone copyto out/validation.json "tf:02_INDEXED_VAULT/_pipeline/review/$name" --immutable --checksum --log-level ERROR
-            fi
-            if grep -qi 'deferred: openai budget' "$RUNNER_TEMP/direct.log"; then echo 'Shared OpenAI daily budget deferred'; elif grep -Eq 'Insufficient sharp linked-source edit slots|No legal runtime from sharp selected-source intervals|Too many short edit slots for Studio' "$RUNNER_TEMP/direct.log"; then echo 'No feasible selected story edit slots (before paid planning)'; elif grep -q 'director could not produce a valid plan' "$RUNNER_TEMP/direct.log"; then echo 'Director failed validated editing plan; private diagnostics saved'; else echo 'Private director/render failed'; fi
-            exit 1
-          fi
+          python3 scripts/studio/direct.py media out "$notes" > "$RUNNER_TEMP/direct.log" 2>&1
           /usr/bin/python3 scripts/studio/workspace.py seal
       - name: Save to Drive 02_INDEXED_VAULT/_pipeline/previews
         run: |
@@ -120,5 +99,4 @@ jobs:
           save out/reel.mp4 "previews/$name.mp4"
           save out/plan.json "previews/$name.plan.json"
           save out/receipt.json "review/$name.json"
-          save out/review.json "review/$name.sight.json"
           echo "Verified one private Studio draft and source receipt" >> "$GITHUB_STEP_SUMMARY"
