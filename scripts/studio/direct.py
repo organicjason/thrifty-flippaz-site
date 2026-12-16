@@ -153,8 +153,14 @@ def studio_labels():
 def source_policy(row,kind):
     if audit_row(row) or row['private'] or row['kind']!=kind or row.get('candidate_unit'):
         return None
+    cut=row.get('sensitive_seconds') or []
+    if not isinstance(cut,list) or not all(type(c) is int and c>=0 for c in cut):
+        return None
+    # Seconds with a readable phone/account number or address (Jay 2026-12-15) never reach
+    # a shot, whatever ranges an older label allows.
     return dict(subject=row['subject'],use=row['use'],windows=row.get('windows'),
-                item_specific=bool(row.get('confirmed_unit')) and not row.get('windows'))
+                item_specific=bool(row.get('confirmed_unit')) and not row.get('windows'),
+                sensitive_seconds=sorted(set(cut)))
 
 
 def survey(media, work, labels):
@@ -323,6 +329,8 @@ def validate(plan, sources, facts, sharp, *, activity_only=False):
                          (activity_only and s['piece'] in ('hook','footage','callout','gag_card','sticker','signoff')))
                     for w in policy['windows']):
                 probs.append(f"shot {i}: outside labeled range")
+            if policy and any(s['at']<c+1 and s['at']+s['dur']>c for c in policy.get('sensitive_seconds') or []):
+                probs.append(f"shot {i}: covers a cut second")
             v = sharp.get(s['src']) or []
             if v:
                 med = sorted(v)[len(v) // 2]

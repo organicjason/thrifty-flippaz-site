@@ -825,6 +825,26 @@ class Video(unittest.TestCase):
         self.assertTrue(problems(1.25,'tag'))
 
 
+    def test_director_rejects_a_shot_over_a_cut_second(self):
+        from studio.direct import source_policy, validate
+        older=[dict(start=0,end=4,use='search',illustrative_only=True,evergreen=True)]
+        for windows in (older,None):
+            row=dict(kind='video',subject='rack',description='Rack',use='browsing',private=False,
+                     duration=4,sensitive_seconds=[1])
+            if windows:
+                row['windows']=windows
+            src=dict(src='rack.mov',kind='video',seconds=4,policy=source_policy(row,'video'))
+            self.assertEqual(src['policy']['sensitive_seconds'],[1])
+            def errs(at,dur):
+                shot=dict(piece='hook',src='rack.mov',dur=dur,at=at,source_use='search' if windows else 'browsing')
+                return [e for e in validate(dict(shots=[shot]),[src],'',{}) if 'cut second' in e or 'outside' in e]
+            self.assertTrue(errs(0,2.5))          # the 0-2.5s hook crosses second 1
+            self.assertFalse(errs(2,1.25))        # 2-3.25s is clear
+            self.assertTrue(errs(0.5,1))          # shots snap to >=1.25s, so 0.5s+ crosses second 1
+            from video_labels import allowed_frames
+            self.assertEqual(allowed_frames(row,96,24,'What_Sold' if not windows else 'The_Hunt'),[(0,24),(48,96)])
+        self.assertIsNone(source_policy(dict(row,sensitive_seconds='1'),'video'))
+
     def test_reference_drives_cut(self):
         import cv2
         import numpy as np
@@ -1204,23 +1224,28 @@ class StructuredLabels(unittest.TestCase):
         self.assertEqual(ingest.relabel(d,None,h,{},{}),'excluded: test footage')
         self.assertIn(h,d.denied)
         for subject,use in [('road','travel'),('coffee','morning')]:
-            row=dict(privacy='clear',subject=subject,confidence='high',description='Morning.',
+            row=dict(sensitive=[],subject=subject,confidence='high',description='Morning.',
                      objects=[],windows=[dict(start=0,end=8,use=use)])
-            for flag in ['private','clear']:
-                label=checked_label(dict(row,privacy=flag),7.5)
+            for subj in ['screen',subject]:
+                label=checked_label(dict(row,subject=subj),7.5)
                 x=dict(label=label,seconds=7.5,captured=1)
                 self.assertFalse(story_ranges(x))
                 label['editorial_purpose']='morning_open'
-                self.assertEqual(bool(story_ranges(x)),flag=='clear')
+                self.assertEqual(bool(story_ranges(x)),subj==subject)
 
     def test_checked_windows(self):
         import video_rules as vr
-        answer=dict(privacy='clear',subject='rack',confidence='high',description='Rack of jackets',
+        answer=dict(sensitive=[],subject='rack',confidence='high',description='Rack of jackets',
                     objects=['jacket'],windows=[dict(start=0,end=3,use='search')])
         out=vr.checked_label(answer,2.9)
         self.assertEqual(out['use'],'browsing')
         self.assertEqual(out['windows'],[dict(start=0,end=2.9,use='search',evergreen=False)])
-        for invalid in [dict(privacy='uncertain'),dict(privacy='private'),dict(confidence='low'),
+        # Jay 2026-12-15: a readable phone/account number trims that second, never the clip.
+        cut=vr.checked_label(dict(answer,sensitive=[1]),2.9)
+        self.assertFalse(cut['private'])
+        self.assertEqual(cut['windows'],[dict(start=0,end=1,use='search',evergreen=False),
+                                         dict(start=2,end=2.9,use='search',evergreen=False)])
+        for invalid in [dict(sensitive=None),dict(sensitive=[9]),dict(confidence='low'),
                         dict(subject='screen'),dict(windows=answer['windows']*2),dict(windows=[]),
                         dict(windows=[dict(start=0,end=4,use='search')])]:
             held=vr.checked_label(dict(answer,**invalid),2.9)
@@ -1229,6 +1254,156 @@ class StructuredLabels(unittest.TestCase):
         self.assertTrue(obj['strict'])
         self.assertEqual(set(obj['schema']['required']),set(answer))
         self.assertFalse(obj['schema']['additionalProperties'])
+
+    def test_privacy_recheck_runs_once_and_only_for_people_holds(self):
+        from unittest.mock import Mock
+        from types import SimpleNamespace
+        from video_labels import unknown
+        from video_rules import label_hold
+        held=dict(label_hold('privacy'),privacy_status='private')
+        screen=dict(label_hold('privacy'),privacy_status='screen')
+        self.assertTrue(ingest.privacy_hold(held))
+        self.assertFalse(ingest.privacy_hold(screen) or ingest.privacy_hold(label_hold('low confidence')))
+        a,b,c='a'*64,'b'*64,'c'*64
+        store={'labels/v2/'+a+'.json':dict(label=held),'labels/v2/'+b+'.json':dict(label=screen)}
+        meta=dict(Path='x.MOV')
+        d=SimpleNamespace(known={},intents={},denied=set(),phone_labels={},put_json=Mock(),
+            read_json=lambda k:store.get(k),
+            unclassified={a:(meta,dict(label=unknown())),b:(meta,dict(label=unknown())),c:(meta,dict(label=held))})
+        ai=SimpleNamespace(story_mode=True,labels={})
+        # The auto-merge starts the job by workflow_dispatch; the workflow sets the flag only on the tagged merge.
+        env=dict(TF_PRIVACY_RECHECK_296='1',GITHUB_REF='refs/heads/production/cloudflare',GITHUB_EVENT_NAME='workflow_dispatch',
+                 GITHUB_RUN_ATTEMPT='1',OPENAI_API_KEY='k',GITHUB_RUN_ID='9',GITHUB_SHA='f'*40)
+        with patch.dict(os.environ,env):
+            self.assertEqual(ingest.privacy_recheck_batch(d,ai),{a,c})
+            d.put_json.assert_called_once()
+            self.assertEqual(d.put_json.call_args[0][1]['commit'],'f'*40)
+            with patch.dict(os.environ,GITHUB_EVENT_NAME='schedule'):
+                self.assertFalse(ingest.privacy_recheck_batch(SimpleNamespace(**dict(vars(d),known={})),ai))
+            big=SimpleNamespace(**dict(vars(d),known={},unclassified={'%064x'%i:(meta,dict(label=held)) for i in range(22)}))
+            with self.assertRaises(ingest.Hold):
+                ingest.privacy_recheck_batch(big,ai)
+            for k,v in [('GITHUB_RUN_ATTEMPT','2'),('TF_PRIVACY_RECHECK_296','0'),('GITHUB_REF','refs/heads/main')]:
+                with patch.dict(os.environ,{k:v}):
+                    self.assertFalse(ingest.privacy_recheck_batch(d,ai))
+            d.known[ingest.WORK+'/'+ingest.PRIVACY_BATCH]={}
+            self.assertFalse(ingest.privacy_recheck_batch(d,ai))
+        # An interrupted attempt never calls the model again; a receipt is reused without a call.
+        x=dict(sheet_sha256='s'*64,seconds=5,label=held)
+        d2=SimpleNamespace(known={ingest.WORK+'/labels/attempt-v4/'+a+'.json':{}},read_json=lambda k:None,privacy_recheck={a})
+        with patch('video_rules.ai_label',side_effect=AssertionError):
+            self.assertEqual(ingest.privacy_recheck(d2,None,a,x,'k',held),'waiting: interrupted privacy re-check')
+            clear=dict(subject='rack',private=False)
+            receipt=dict(version=4,source=a,sheet=x['sheet_sha256'],parent=ingest.fingerprint(held),label=clear)
+            d3=SimpleNamespace(known={},read_json=lambda k:receipt if k=='labels/v4/'+a+'.json' else None)
+            self.assertEqual(ingest.privacy_recheck(d3,None,a,x,'k',held),clear)
+            d4=SimpleNamespace(known={},read_json=lambda k:None,privacy_recheck=set())
+            self.assertEqual(ingest.privacy_recheck(d4,None,a,x,'k',held),held)
+
+    def test_one_recheck_validation_in_intake_studio_and_history(self):
+        import json
+        from types import SimpleNamespace
+        from video_rules import label_hold
+        from video_api import fingerprint
+        from studio.workspace import resolve_rechecks
+        from story_history.history import drive_scan
+        h,sheet,md5='a'*64,'c'*64,'b'*32
+        held=dict(label_hold('privacy'),privacy_status='private')
+        clear=dict(subject='rack',use='browsing',private=False,description='Rack',duration=4,
+                   windows=[dict(start=0,end=1,use='search',evergreen=False),dict(start=2,end=4,use='search',evergreen=False)],
+                   sensitive_seconds=[1])
+        v2=dict(version=2,source=h,label=held)
+        pending=dict(sha256=h,md5=md5,sheet_sha256=sheet,label=held,media='vault/source.MOV',
+                     routing=dict(series='B_Roll',private=True))
+        def receipt(parent): return dict(version=4,source=h,sheet=sheet,parent=parent,label=clear)
+        x=dict(sheet_sha256=sheet,seconds=4,label=held)
+        for parent,ok in [(fingerprint(held),True),('0'*64,False)]:
+            v4=receipt(parent)
+            # intake
+            d=SimpleNamespace(known={},read_json=lambda k,v4=v4:v4 if k=='labels/v4/'+h+'.json' else None)
+            if ok:
+                self.assertEqual(ingest.privacy_recheck(d,None,h,x,'k',held),clear)
+            else:
+                with self.assertRaises(Exception):
+                    ingest.privacy_recheck(d,None,h,x,'k',held)
+            # Studio
+            files={'labels/v2/'+h+'.json':v2,'labels/v4/'+h+'.json':v4,'pending/'+md5+'.json':pending}
+            labels,blocked={},set()
+            cleared=resolve_rechecks(set(files),files.get,labels,blocked)
+            self.assertEqual((h in cleared,h in blocked),(ok,not ok))
+            if ok:
+                self.assertEqual(labels[h]['windows'],clear['windows'])
+            # history
+            work='02_INDEXED_VAULT/_pipeline/'
+            docs={work+'labels/v2/'+h+'.json':v2,work+'labels/v4/'+h+'.json':v4,'vault/_index.json':pending}
+            class Drive:
+                root='tf:'
+                def inventory(inner):
+                    inner.known={k:{'Size':10} for k in docs}
+                    inner.known['vault/source.MOV']={'ID':'orig','Hashes':{'md5':md5}}
+                def remote(inner,path): return path
+                def rc(inner,cmd,*args): return json.dumps(docs[args[0]] if cmd=='cat' else [])
+            scan=drive_scan(Drive())
+            self.assertEqual(h in scan['denied'],not ok)
+            if ok:
+                self.assertFalse(scan['indexes'][0]['routing']['private'])
+                self.assertEqual(scan['indexes'][0]['label']['sensitive_seconds'],[1])
+        # An independent exclusion stays in force after a valid re-check.
+        files={'labels/v2/'+h+'.json':v2,'labels/v4/'+h+'.json':receipt(fingerprint(held)),'pending/'+md5+'.json':pending}
+        blocked={h}
+        resolve_rechecks(set(files),files.get,{},blocked)
+        self.assertIn(h,blocked)
+
+    def test_recheck_cut_survives_an_older_full_label_in_studio(self):
+        from video_rules import label_hold
+        from video_api import fingerprint
+        from video_labels import allowed_frames
+        from studio.workspace import resolve_rechecks
+        h,sheet,md5='a'*64,'c'*64,'b'*32
+        held=dict(label_hold('privacy'),privacy_status='private')
+        v4=dict(subject='rack',use='browsing',private=False,description='Rack',duration=4,sensitive_seconds=[1],
+                windows=[dict(start=0,end=1,use='search',evergreen=False),dict(start=2,end=4,use='search',evergreen=False)])
+        files={'labels/v2/'+h+'.json':dict(version=2,source=h,label=held),
+               'labels/v4/'+h+'.json':dict(version=4,source=h,sheet=sheet,parent=fingerprint(held),label=v4),
+               'pending/'+md5+'.json':dict(sha256=h,md5=md5,sheet_sha256=sheet,label=held)}
+        older=dict(subject='rack',use='browsing',private=False,description='Rack',duration=4,kind='video',ids=['x'],
+                   windows=[dict(start=0,end=4,use='search',evergreen=False)])
+        for start in ({}, {h:older}):
+            labels=dict(start)
+            resolve_rechecks(set(files),files.get,labels,set())
+            frames=allowed_frames(labels[h],96,24,'The_Hunt')
+            self.assertFalse(any(a<48 and b>24 for a,b in frames), frames)
+            self.assertEqual(sum(b-a for a,b in frames),72)
+
+    def test_recheck_trigger_binds_to_the_309_merge_commit(self):
+        import subprocess, tempfile, yaml
+        from pathlib import Path
+        wf=yaml.safe_load((Path(__file__).parent.parent/'.github/workflows/video-pipeline.yml').read_text())
+        step=next(st for job in wf['jobs'].values() for st in job.get('steps',[]) if st.get('id')=='recheck')
+        merge='9'*40
+        def run(sha,event='workflow_dispatch',attempt='1',merged=True):
+            with tempfile.TemporaryDirectory() as t:
+                (Path(t)/'git').write_text('#!/bin/sh\necho %s\n'%sha)
+                (Path(t)/'gh').write_text('#!/bin/sh\necho %s\n'%(merge if merged else ''))
+                for f in ('git','gh'):
+                    (Path(t)/f).chmod(0o755)
+                out=Path(t)/'out'
+                env=dict(os.environ,PATH=t+':'+os.environ['PATH'],GITHUB_RUN_ATTEMPT=attempt,GITHUB_EVENT_NAME=event,
+                         GITHUB_REF='refs/heads/production/cloudflare',GITHUB_SHA=sha,GITHUB_OUTPUT=str(out),
+                         GITHUB_REPOSITORY='o/r')
+                subprocess.run(['bash','-e','-c',step['run']],env=env,check=True)
+                return out.read_text().strip()
+        self.assertEqual(run(merge),'on=1')
+        self.assertEqual(run(merge,event='push'),'on=1')
+        self.assertEqual(run('1'*40),'on=0')            # unrelated commit, even one mentioning the tag
+        self.assertEqual(run(merge,attempt='2'),'on=0')
+        self.assertEqual(run(merge,event='schedule'),'on=0')
+        self.assertEqual(run(merge,merged=False),'on=0')
+
+    def test_sensitive_seconds_trim_frames_not_clips(self):
+        from video_labels import allowed_frames
+        self.assertEqual(allowed_frames(dict(sensitive_seconds=[1]),90,30,'What_Sold'),[(0,30),(60,90)])
+        self.assertEqual(allowed_frames({},90,30,'What_Sold'),[(0,90)])
 
     def test_incomplete_attempt_and_unclassified_alias_never_call_the_model(self):
         from types import SimpleNamespace
