@@ -1,0 +1,17 @@
+{
+ "_how": "Jay's own music picks (2026-12-16, uploaded in chat). Pixabay Content License: free for commercial and social use, no attribution required, never redistributed as standalone files, so the MP3s live only in private Drive. Jay drops them into Drive 03_GOLDEN_SNAPSHOTS/ (any file name). scripts/music_pull.py finds each one by its exact MD5 and SHA-256, converts it to AAC and adds it to the rotation as <Style>__NN_<title>.m4a, which video_intake.music_bed and Studio read. Remove a track by deleting its entry and its .m4a files.",
+ "tracks": [
+  {"number": 21, "title": "Soul Music", "artist": "StudioKolomna", "pixabay_id": 632670, "seconds": 158.0,
+   "md5": "a56390d546194c18434bbb57ede46a75", "sha256": "1627a527e5c0fdb7ddd0fb579838e4664735704d099727bc6687dd5f69f9887e",
+   "styles": ["Story_Cut", "Proof_Cut"]},
+  {"number": 22, "title": "Funky Music Instrumental", "artist": "sub_clair", "pixabay_id": 630680, "seconds": 128.9,
+   "md5": "35ce93f39e8ee4f41cf98c39224abbdd", "sha256": "bfe682e59592e5f95bf5af359d6fb2388ace7d7841423763b0dc05bdb0897e60",
+   "styles": ["Story_Cut", "Proof_Cut"]},
+  {"number": 23, "title": "Upbeat Funk", "artist": "kulakovka", "pixabay_id": 614901, "seconds": 103.4,
+   "md5": "8b4ccefd5629223e276cbba58c5939bf", "sha256": "977b92d74b77a857a7bfa58cb4f7121b3f1ecaf1dc7e6541c017fab6d8f9f2ce",
+   "styles": ["Story_Cut", "Proof_Cut"]},
+  {"number": 24, "title": "Quirky Funky", "artist": "StudioKolomna", "pixabay_id": 632658, "seconds": 91.2,
+   "md5": "3ae6738a1584c895e9e57f92c61ddc00", "sha256": "398f45a9b4f47736f37c0bb0052d0a18b439a755a83cc04ee9815a59bde0b35e",
+   "styles": ["Story_Cut", "Proof_Cut"]}
+ ]
+}
