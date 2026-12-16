@@ -47,6 +47,50 @@ class StoryContinuityTest(unittest.TestCase):
         self.assertNotIn('screen_crop',plan['shots'][0])
         self.assertNotIn('lines',plan['shots'][0])
 
+    def test_story_then_editor_uses_locked_bible_and_legal_handles(self):
+        import creative_brief as cb
+        sources=[source('a.mp4'),source('b.mp4')]
+        sources[1]['capture_order']=2
+        slots,aliases,view=direct.owner_slot_catalog(sources,{})
+        arc=dict(series='The_Hunt',recipe='sourcing_run',setup='A hunt',turn='Inspection',
+                 payoff='Decision',journey='Another hunt',ending='Still looking',caption='On the hunt',
+                 beats=[dict(beat='hunt_opening',purpose='Open the hunt',source='s01'),
+                        dict(beat='hunt_moment',purpose='Inspect it',source='s02')],callback=None)
+        a=next(k for k,v in slots.items() if v['src']=='a.mp4' and v['at']==0 and v['dur']==2.5)
+        b=next(k for k,v in slots.items() if v['src']=='b.mp4' and v['at']==0 and v['dur']==2.5)
+        raw=dict(shots=[dict(slot=a,beat='hunt_opening',piece='hook',lines=['A hunt']),
+                        dict(slot=b,beat='hunt_moment',piece='gag_card',lines=['Inspection'])],
+                 boundaries=[dict(picture='cut',why='Continue the hunt',sound='lead',frames=20)],ambience_slot=None)
+        def complete(msgs,schema):
+            if 'story' in schema['properties']:
+                self.assertNotIn('shots',schema['properties'])
+                return dict(story=arc,sources_seen={'s01':'Opening','s02':'Inspection'})
+            self.assertNotIn('story',schema['properties'])
+            self.assertIn('LOCKED STORY',msgs[1]['content'][-1]['text'])
+            return raw
+        with patch.object(direct,'ai',side_effect=complete) as ai, patch.object(direct,'validate',return_value=[]):
+            plan=direct.direct_owner_episode([{},dict(content=[])],sources,'',{},(slots,aliases))
+        self.assertEqual(ai.call_count,2)
+        self.assertEqual(plan['story']['profile'],cb.brief_for('The_Hunt')['profile']['name'])
+        self.assertEqual(plan['story']['shot_roles'],['Open the hunt','Inspect it'])
+        self.assertEqual(plan['boundaries'][0]['sound'],'cut')
+
+    def test_approved_music_is_mixed_and_tampered_track_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            music=Path(tmp)/'test.wav'
+            subprocess.run(['ffmpeg','-v','error','-y','-f','lavfi','-i',
+                'sine=frequency=440:sample_rate=48000','-t','4',str(music)],check=True)
+            bed=dict(src=music.name,sha256=hashlib.sha256(music.read_bytes()).hexdigest())
+            shots=copy.deepcopy(self.plan['shots'])
+            for shot in shots: shot['owner_audio_mute']=True
+            cuts=[dict(sound='cut',frames=0)]
+            mixed=render.compose_owner_audio(shots,cuts,tmp,music=bed)
+            self.assertEqual(mixed.shape,(120000,2))
+            self.assertGreater(float(np.max(np.abs(mixed[30000:90000]))),.01)
+            bed['sha256']='0'*64
+            with self.assertRaisesRegex(ValueError,'checksum|bytes changed'):
+                render.compose_owner_audio(shots,cuts,tmp,music=bed)
+
     def test_story_and_valid_handle(self):
         self.assertEqual(direct.story_problems(self.plan,self.sources),[])
 
@@ -189,3 +233,4 @@ class StoryContinuityTest(unittest.TestCase):
 
 if __name__=='__main__':
     unittest.main()
+
