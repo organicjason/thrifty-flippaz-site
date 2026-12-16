@@ -56,6 +56,48 @@ export function report(batch) {
     label:j.label,minute:j.minute,slot:j.slot,channel:j.channel,state:j.state,reason:j.reason,remote:j.remote,link:j.link
   }))};
 }
+// Both publisher paths reserve one subject group in the SAME transaction.
+export const PACES={A:[55,75],B:[45,60]};
+export function postingPace(t=Date.now()){
+  const hour=Math.floor(clock(t).minute/60);
+  const day=Math.floor((t/1000-8*3600)/86400);
+  return (day+(hour>=19||hour<7?1:0))%2===0?"B":"A";
+}
+const rand=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+export function previousPace(meta,posted){
+  const last=Math.max(meta?.last_post_at||0,...Object.values(posted||{}).map(r=>Math.max(r.at||0,r.fb_published_at||0,r.at_last_repost||0)));
+  const gap=meta?.next_gap_min;
+  return (last+(Number.isFinite(gap)&&gap>=45&&gap<=75?gap:45)*60)*1000;
+}
+async function groupState(tx,prior){
+  const group=await tx.get("groupPace")||{next:Number.isFinite(prior)?prior:0};
+  if(group.token&&group.busyUntil<=Date.now()){
+    // A crashed/ambiguous writer could have published just before its lease
+    // expired. Conservatively wait the full gap from that latest possible time.
+    return {subject:group.subject,next:group.check?group.next:Math.max(group.next,group.busyUntil+group.gap)};
+  }
+  return group;
+}
+function canStart(group,subject,at,check=false){
+  return !(group.busyUntil>at) && (check || group.subject===subject || !(group.next>at));
+}
+async function groupStart(tx,group,subject,at,token,check=false){
+  if(!canStart(group,subject,at,check))return null;
+  const companion=group.subject===subject&&group.next>at;
+  const delay=check||companion?0:rand(0,540);
+  if(!check && clock(at+delay*1000).minute>=1380)return null;
+  const gap=check?0:rand(...PACES[postingPace(at+delay*1000)])*60000;
+  await tx.put("groupPace",{...group, ...(check?{}:{subject,next:Math.max(group.next||0,at+delay*1000+gap)}),
+    token,busyUntil:at+delay*1000+15*60000,gap,check});
+  return {token,delay,gap};
+}
+async function groupRelease(tx,token,at){
+  const group=await tx.get("groupPace");
+  if(!group||group.token!==token)return false;
+  // Reserve the full original randomized gap after even an ambiguous attempt.
+  await tx.put("groupPace",{subject:group.subject,next:group.check?group.next:Math.max(group.next,at+group.gap)});
+  return true;
+}
 const reply=(data,status=200)=>Response.json(data??null,{status});
 const eligible=(b,j,now)=> b && j && !b.stopped && b.date===now.date && now.minute>=j.minute && now.minute<1380;
 export class DayBook {
@@ -76,6 +118,21 @@ export class DayBook {
         for(const key of sentKeys(job))await tx.put(key,{at:Date.now()});
         return reply(true);
       }
+      if(op==="paceRelease")return reply(await groupRelease(tx,data.token,Date.now()));
+      if(op==="paceGuard"){
+        const group=await tx.get("groupPace"), at=Date.now(), now=clock(at);
+        return reply(!!(group?.token===data.token&&group.busyUntil>at&&now.minute>=420&&now.minute<1380));
+      }
+      if(op==="legacyStart"){
+        const at=Date.now(), now=clock(at), subject=typeof data.subject==="string"?subjectKey(data.subject):null;
+        if(!subject||now.minute<420||now.minute>=1380)return reply(null);
+        // An existing DayBook approval still owns its subject, even tomorrow.
+        for(const date of [now.date,clock(at+86400000).date]){
+          const b=await tx.get("day:"+date);
+          if(b&&!b.stopped&&b.jobs.some(j=>j.state!=="held"&&subjectKey(j.receipt.subject)===subject))return reply(null);
+        }
+        return reply(await groupStart(tx,await groupState(tx,data.prior),subject,at,crypto.randomUUID()));
+      }
       const now=clock(), key="day:"+data.date;
       const batch=await tx.get(key);
       if(op==="view") return reply(report(batch));
@@ -89,6 +146,9 @@ export class DayBook {
         const other=await tx.get("day:"+(data.date===now.date?clock(Date.now()+86400000).date:now.date));
         if(other&&!other.stopped&&other.jobs.some(x=>x.state!=="held"&&data.jobs.some(j=>subjectKey(j.receipt.subject)===subjectKey(x.receipt.subject))))
           return reply({error:"Already scheduled. Refresh to select different content."},409);
+        const group=await tx.get("groupPace");
+        if(group?.busyUntil>Date.now()&&data.jobs.some(j=>subjectKey(j.receipt.subject)===group.subject))
+          return reply({error:"This item is already being delivered. Refresh."},409);
         const next={...data,created:Date.now()};
         if(batch) await tx.put("archive:"+batch.revision,batch);
         await tx.put(key,next);
@@ -112,22 +172,26 @@ export class DayBook {
         }
         // A missed response after a publish call can never authorize a second publish.
         const throttled=await tx.get("pace")||{};
+        const group=await groupState(tx,data.prior);
         const due=
           batch.jobs.find(j=>eligible(batch,j,now) && ["scheduled","processing"].includes(j.state)
-            && (j.next||0)<=at && (throttled[j.channel]||0)<=at &&
+            && (j.next||0)<=at && (throttled[j.channel]||0)<=at && canStart(group,subjectKey(j.receipt.subject),at) &&
             (j.slot==="story" || (throttled[j.channel+"Next"]||0)<=at)) ||
-          batch.jobs.find(j=>j.state==="confirming" && (j.checks||0)<6);
+          batch.jobs.find(j=>j.state==="confirming" && (j.checks||0)<6 && canStart(group,subjectKey(j.receipt.subject),at,true));
         if(!due){await tx.put(key,batch);return reply(null);}
         if(due.state!=="confirming" && await sentBefore(tx,due)) {
           due.state="held"; due.reason="Already attempted";
           await tx.put(key,batch);return reply(null);
         }
+        const token=crypto.randomUUID();
+        const reservation=await groupStart(tx,group,subjectKey(due.receipt.subject),at,token,due.state==="confirming");
+        if(!reservation)return reply(null);
         due.state=due.state==="confirming"?"checking":"preparing";
-        due.started=at; due.claim=crypto.randomUUID();
+        due.started=at; due.claim=token;
         if(due.video && !due.grant){due.grant=crypto.randomUUID();due.granted=at;}
         due.tries=(due.tries||0)+1;
         await tx.put(key,batch);
-        return reply({...due,date:batch.date,revision:batch.revision});
+        return reply({...due,date:batch.date,revision:batch.revision,delay:reservation.delay,gap:reservation.gap});
       }
       if(data.revision!==batch.revision) return reply(null);
       const j=batch.jobs.find(x=>op==="media"?x.grant&&x.grant===data.claim:x.claim && x.claim===data.claim);
@@ -135,7 +199,8 @@ export class DayBook {
       if(op==="media") return reply(!!(j.video && j.video.sha===data.sha && j.granted>Date.now()-3600000 &&
         ["preparing","processing","sending","confirming","checking","published"].includes(j.state) && !batch.stopped));
       if(op==="guard" || op==="send"){
-        if(!eligible(batch,j,now)||j.state!=="preparing") return reply(false);
+        const group=await tx.get("groupPace");
+        if(!eligible(batch,j,now)||j.state!=="preparing"||group?.token!==j.claim||group.busyUntil<=Date.now()) return reply(false);
         if(op==="send"){
           if(await sentBefore(tx,j)) return reply(false);
           for(const sent of sentKeys(j))await tx.put(sent,{revision:batch.revision,at:Date.now()});
@@ -181,3 +246,4 @@ export async function book(env,op,data) {
   if(!res.ok) throw new Error(result.error);
   return result;
 }
+
