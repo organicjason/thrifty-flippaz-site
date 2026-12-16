@@ -38,6 +38,7 @@ The Studio director picks techniques by the effect a beat needs, from this map o
 - Continuous inspection progress line (not built yet)
 - Price ladder with strikes (built (Studio B))
 - Comparison bars that grow (built (Studio B))
+- Cropped original message (built (Studio B))
 - Location / date chip (built (Reel template))
 
 **Payoff**: Satisfying resolution: the number, the sale, the reveal.
@@ -69,7 +70,7 @@ The Studio director picks techniques by the effect a beat needs, from this map o
 **Momentum**: Energy and pace; time feels like it moves fast.
 
 - Punch-in (instant zoom) (built (hunt reels))
-- Hard cut on the grid (built (Studio B))
+- Hard cut on the musical accent (built (Studio B))
 - Jump cut (built (hunt reels))
 - Continuous inspection progress line (not built yet)
 - Three-strip rack opener (not built yet)
@@ -82,7 +83,7 @@ The Studio director picks techniques by the effect a beat needs, from this map o
 
 - L-cut (built (Studio B))
 - Approved music timed to picture (built (Studio B))
-- House color grade (tf-warm LUT) (built (video tools cleanup))
+- Consistent house color grade (built (Studio B))
 
 **Time compression**: A day or a week shown in seconds.
 
@@ -105,7 +106,7 @@ The Studio director picks techniques by the effect a beat needs, from this map o
 **Continuity**: Smooth, invisible editing that keeps the viewer in the story.
 
 - Slow push-in (built (Studio B))
-- Hard cut on the grid (built (Studio B))
+- Hard cut on the musical accent (built (Studio B))
 - Match cut (built (Studio B))
 - Cutaway / insert detail (built (Studio B))
 - Continuous inspection progress line (not built yet)
@@ -115,7 +116,7 @@ The Studio director picks techniques by the effect a beat needs, from this map o
 - L-cut (built (Studio B))
 - Approved music timed to picture (built (Studio B))
 - Word-by-word captions of Jay's voice (built (hunt reels))
-- House color grade (tf-warm LUT) (built (video tools cleanup))
+- Consistent house color grade (built (Studio B))
 - Published story flashback (built (Studio B))
 
 **Emphasis**: One line, number or detail is made unmissable.
@@ -196,13 +197,13 @@ The Studio director picks techniques by the effect a beat needs, from this map o
 - **How we do it:** FFmpeg on the source clip: scale + crop step at the key frame, e.g. crop=iw/1.1:ih/1.1 from t, with tmix=frames=3 for 3-frame blur (hunt_reels fx.zoom_blur does this).
 - **Source:** https://pixflow.net/blog/?p=93140
 
-### Hard cut on the grid
+### Hard cut on the musical accent
 
 *cut · built (Studio B) · effects: momentum, continuity*
 
 - **What:** Straight cut, timed to the 1.25 s grid / music beat.
 - **Why it works:** Rhythm (Murch's third criterion): cuts that land on the pulse feel 'right'.
-- **Rule:** Cut points snap to multiples of 30 frames.
+- **Rule:** Base slot grid is 30 frames; the compiler may resolve safe cuts to measured attacks in the approved recording.
 - **Avoid:** Cutting mid-word in a caption read.
 - **How we do it:** Studio boundary sync_anchor attack resolves bounded timing shifts against actual approved music attack frames for nonspeech footage; graphic sync_anchor attack shifts existing emphasis entrance when safe. Null/grid retains old timing.
 - **Benchmark:** Patina cuts every 2.5 s
@@ -342,7 +343,7 @@ The Studio director picks techniques by the effect a beat needs, from this map o
 
 ### Cropped original message
 
-*footage · built (Studio B) · effects: place, continuity, deadpan_comedy*
+*footage · built (Studio B) · effects: evidence, place, continuity, deadpan_comedy*
 
 - **What:** A crop of the original message screen recording or screenshot, framed on the message text.
 - **Why it works:** Moves the story forward in time with real evidence instead of a reconstruction.
@@ -458,8 +459,8 @@ The Studio director picks techniques by the effect a beat needs, from this map o
 
 *sound · built (Studio B) · effects: momentum, continuity, calm_ritual*
 
-- **What:** Instrumental track whose beat matches the cut grid.
-- **Why it works:** 15 frames per beat makes every grid cut land on the beat.
+- **What:** Approved instrumental with measured attacks used to shape picture and emphasis.
+- **Why it works:** The cut and emphasis landing on actual pulses create continuity and momentum.
 - **Rule:** Use the exact approved recording and measured attack cues before cutting; 96 BPM is the reference grid, not an assumed tempo of every track.
 - **Avoid:** Tracks that fight the cuts.
 - **How we do it:** Studio stages approved MP3 before edit; measured audio attack frames guide cut/graphic choice and selectable music start; render.compose_owner_audio reuses that track and offset.
@@ -501,15 +502,15 @@ The Studio director picks techniques by the effect a beat needs, from this map o
 - **Benchmark:** Patina 'SANTA CRUZ, CA / AUG 01'
 - **Source:** docs/VIDEO_BENCHMARKS.md, Drive: Video Style References / 00-Claude-Video-Reference-Logic.txt
 
-### House color grade (tf-warm LUT)
+### Consistent house color grade
 
-*color · built (video tools cleanup) · effects: continuity, calm_ritual*
+*color · built (Studio B) · effects: continuity, calm_ritual*
 
-- **What:** One warm color look applied to every clip before editing.
+- **What:** One consistent profile grade across photographic layers.
 - **Why it works:** Mixed phone footage reads as one production; consistency is most of 'polish'.
-- **Rule:** Apply the same LUT to every source clip; no per-shot grading.
+- **Rule:** Use the selected Story_Cut or Proof_Cut profile contrast and color. No added grain, no grade on screen evidence or graphics.
 - **Avoid:** Stacking filters or Instagram filters on top.
-- **How we do it:** FFmpeg lut3d=scripts/video_tools/tf-warm.cube in scripts/video_tools/clean.py (the cleanup pass before rendering).
+- **How we do it:** Studio B applies the chosen profile contrast/red/blue to the source picture before the measured graphics; legacy video cleanup has its own LUT.
 - **Source:** AGENTS.md, Jay, 2026-12-14 chat (series voice, glossary, running jokes)
 
 ### Published story flashback
@@ -525,11 +526,11 @@ The Studio director picks techniques by the effect a beat needs, from this map o
 
 ## Episode recipes
 
-- **Morning grind:** House color grade (tf-warm LUT) → Smash cut → Corporate title vs reality → Two-line hook, gold line delayed → Cropped original message → Comparison bars that grow → End on the open question → Tilted sticker with pop
-- **Sourcing run:** House color grade (tf-warm LUT) → Three-strip rack opener → Cold open on the item → Speed ramp → Cutaway / insert detail → Detail callout with gold dash underline → Comparison bars that grow → Hold on the punchline → Tilted sticker with pop
-- **Product doc:** House color grade (tf-warm LUT) → Cold open on the item → Slow push-in → Cutaway / insert detail → Continuous inspection progress line → Pull-back reveal → Sold reveal with a hold → Hold on the punchline
-- **Sale reveal:** House color grade (tf-warm LUT) → Cold open on the item → Price ladder with strikes → Sold reveal with a hold → Comparison bars that grow → Tilted sticker with pop
-- **Weekly haul:** House color grade (tf-warm LUT) → Montage → Corporate title vs reality → Cutaway / insert detail → Comparison bars that grow → Hold on the punchline → Tilted sticker with pop
+- **Morning grind:** Consistent house color grade → Smash cut → Corporate title vs reality → Two-line hook, gold line delayed → Cropped original message → Comparison bars that grow → End on the open question → Tilted sticker with pop
+- **Sourcing run:** Consistent house color grade → Three-strip rack opener → Cold open on the item → Speed ramp → Cutaway / insert detail → Detail callout with gold dash underline → Comparison bars that grow → Hold on the punchline → Tilted sticker with pop
+- **Product doc:** Consistent house color grade → Cold open on the item → Slow push-in → Cutaway / insert detail → Continuous inspection progress line → Pull-back reveal → Sold reveal with a hold → Hold on the punchline
+- **Sale reveal:** Consistent house color grade → Cold open on the item → Price ladder with strikes → Sold reveal with a hold → Comparison bars that grow → Tilted sticker with pop
+- **Weekly haul:** Consistent house color grade → Montage → Corporate title vs reality → Cutaway / insert detail → Comparison bars that grow → Hold on the punchline → Tilted sticker with pop
 
 ## Build queue (not built, most-used first)
 

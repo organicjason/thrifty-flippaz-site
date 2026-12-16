@@ -28,7 +28,7 @@ def frames(s):
     return round(float(s['dur'])*FPS)
 
 def source_frames(s):
-    return round(float(s.get('source_dur',s['dur']))*FPS)
+    return round(float(s.get('source_dur',s.get('dur',0)))*FPS)
 
 def ramp_positions(n,m,preset):
     """Monotonic source positions inside exactly m decoded frames; endpoint-preserving."""
@@ -55,9 +55,143 @@ def nearest(target, music, lo, hi, radius=11):
     return min(candidates,key=lambda a:(abs(a-target),-strengths.get(a+offset,0),a)) if candidates else None
 
 def eligible(s,src):
-    return bool(src and src.get('policy',{}).get('subject')!='screen'
-        and not src.get('unattributed_speech_context') and not src.get('speech_cues') and not src.get('verified_speech')
-        and not s.get('captions'))
+    """Techniques are eligible for the chosen interval, not an entire talky clip."""
+    if not src or src.get('policy',{}).get('subject')=='screen' or s.get('captions'):
+        return False
+    start=float(s.get('at',0))
+    end=start+float(s.get('source_dur',s['dur']))
+    for key in ('unattributed_speech_context','speech_cues','verified_speech'):
+        for cue in src.get(key) or []:
+            if not isinstance(cue,dict):
+                return False
+            lo,hi=cue.get('start_ms'),cue.get('end_ms')
+            if isinstance(lo,(int,float)) and isinstance(hi,(int,float)):
+                lo,hi=lo/1000,hi/1000
+            else:
+                lo,hi=cue.get('start'),cue.get('end')
+            if not isinstance(lo,(int,float)) or not isinstance(hi,(int,float)) or lo<end and hi>start:
+                return False
+    return True
+
+
+# Executable bindings for the existing library, not a second library of creative rules.
+# A technique that isn't implemented by Studio is never advertised as a slot choice.
+SHOT_PIECES={
+    'cold_open_on_item':('hook',), 'staggered_two_line_hook':('hook',),
+    'slow_push_in':('footage','hook','tag','callout','reveal'),
+    'pull_back_reveal':('footage','reveal','gag_card'),
+    'cutaway_insert':('tag','callout'), 'detail_callout_underline':('callout',),
+    'price_ladder_strike':('ladder',), 'sold_reveal_hold':('reveal',),
+    'stat_bars_grow':('stat',), 'message_crop':('footage',),
+    'glam_label_vs_reality':('gag_card',), 'sticker_pop_ending':('sticker',),
+    'cliffhanger_question':('sticker','signoff'), 'hold_on_punchline':('sticker','signoff'),
+    'speed_ramp':('footage',), 'montage':('footage',),
+    'published_story_callback':('footage',),
+}
+BOUNDARY_TECHNIQUES={
+    'hard_cut_on_beat','smash_cut','match_cut','whip_pan_transition','j_cut','l_cut',
+}
+
+def slot_techniques(slot,src):
+    pieces=set(slot.get('allowed_pieces',[]))
+    result={name:sorted(pieces.intersection(options)) for name,options in SHOT_PIECES.items()
+            if pieces.intersection(options)}
+    screen=src.get('policy',{}).get('subject')=='screen'
+    if screen:
+        return {'message_crop':['footage']} if 'footage' in pieces else {}
+    result.pop('message_crop',None)
+    if not eligible(slot,src):
+        for key in ('speed_ramp','montage','published_story_callback'):
+            result.pop(key,None)
+    if src['kind']!='video':
+        result.pop('speed_ramp',None)
+    if frames(slot)!=30:
+        result.pop('montage',None)
+    if frames(slot)<60:
+        result.pop('published_story_callback',None)
+    return result
+
+
+def shot_uses(s,src):
+    """Resolved visual decisions, including defaults already drawn by render.py."""
+    p=s['piece']; used=[]
+    if p=='footage' and src.get('policy',{}).get('subject')=='screen':
+        return ['message_crop']
+    if p=='hook':
+        used.append('staggered_two_line_hook' if len(s.get('lines') or [])>=2 else 'cold_open_on_item')
+    if p in ('tag','callout'): used.append('cutaway_insert')
+    if p=='callout':used.append('detail_callout_underline')
+    if p=='ladder':used.append('price_ladder_strike')
+    if p=='reveal':used.append('sold_reveal_hold')
+    if p=='stat':used.append('stat_bars_grow')
+    if p=='gag_card':used.append('glam_label_vs_reality')
+    if p=='sticker' and s.get('tag'):used.append('sticker_pop_ending')
+    if p in ('signoff','sticker'):
+        used.append('hold_on_punchline')
+        if '?' in ' '.join((s.get('lines') or [])+[s.get('tag') or s.get('foot') or '']):
+            used.append('cliffhanger_question')
+    if s.get('profile_grade'):used.append('house_grade')
+    if s.get('camera')=='push':used.append('slow_push_in')
+    if s.get('camera')=='pull':used.append('pull_back_reveal')
+    if s.get('speed_ramp') not in (None,'none'):used.append('speed_ramp')
+    if s.get('montage_curve'):used.append('montage')
+    if s.get('callback_flashback'):used.append('published_story_callback')
+    return used
+
+
+def editorial_intent(plan,sources,brief,music=None):
+    """Apply the existing viewer-effect/technique relationship to the actual cut.
+    Keep director's copy, evidence and chronology. No AI, synthetic facts or new cuts."""
+    p=deepcopy(plan)
+    by_name={s['src']:s for s in sources}
+    story=p['story']; beats={b['beat']:b for b in story['beats']}
+    library={t['id']:t for t in brief['techniques'] if t['renderable']}
+    settings=brief['profile'].get('parameters',{})
+    trace=[]
+    for i,s in enumerate(p['shots']):
+        src=by_name[s['src']]
+        beat=beats.get(s.get('beat'),{})
+        effect=beat.get('effect') or ('stop_scroll' if i==0 else 'ending' if i==len(p['shots'])-1 else 'continuity')
+        requested=s.get('technique')
+        offered=slot_techniques(dict(s,allowed_pieces=[s['piece']]),src)
+        if requested in offered:
+            if requested=='slow_push_in':s['camera']='push'
+            if requested=='pull_back_reveal':s['camera']='pull'
+            if requested=='speed_ramp' and s.get('speed_ramp') in (None,'none') and all(p['boundaries'][k].get('sound')=='cut' for k in (i-1,i) if 0<=k<len(p['boundaries'])):
+                # Explicit choice of the already implemented technique, not a
+                # generic speed effect imposed on unrelated footage.
+                s['speed_ramp']='hero_slowmo' if effect in ('payoff','emphasis') else 'snap_in'
+        # Never invent a crop for the user, but use subject motion when the chosen
+        # beat/preset expresses a real inspected object and a focal point is supplied.
+        if 'camera' not in s and s.get('focal') and effect in ('emphasis','open_loop','evidence','payoff'):
+            s['camera']='push' if effect!='payoff' else 'pull'
+        if music and graphic_anchor(s) is not None and effect in ('emphasis','payoff','momentum','ending','open_loop'):
+            # The old default grid is not a creative veto. An expressly chosen grid
+            # stays respected for new plans; null/auto asks the compiler for a real hit.
+            if s.get('sync_anchor') in (None,'auto'):
+                s['sync_anchor']='attack'
+        if settings.get('grade') and src.get('policy',{}).get('subject')!='screen':
+            s['profile_grade']={k:settings['grade'][k] for k in ('contrast','red','blue') if k in settings['grade']}
+        used=shot_uses(s,src)
+        trace.append(dict(shot=i,beat=s.get('beat'),effect=effect,
+            requested=requested,selected=used,
+            requested_resolved=requested in used if requested else None,
+            matched=[t for t in used if effect in library.get(t,{}).get('effects',[])],
+            source=s['src'],at=s['at'],duration=s['dur']))
+    for i,j in enumerate(p['boundaries']):
+        left,right=p['shots'][i:i+2]
+        effect=trace[i+1]['effect']
+        ok=eligible(left,by_name[left['src']]) and eligible(right,by_name[right['src']])
+        # Apply the active profile's continuity default only when the Director requests
+        # automatic continuity, and never animate a message or speech boundary.
+        if j.get('picture')=='auto':
+            j['picture']='cross_dissolve' if ok and settings.get('transition')=='dissolve' and not left.get('montage_curve') and not right.get('montage_curve') and effect in ('continuity','calm_ritual') else 'cut'
+        if j.get('sync_anchor') in (None,'auto'):
+            j['sync_anchor']='attack' if music and ok and effect in ('momentum','emphasis','continuity') else 'grid'
+        if j.get('picture') not in PICTURE: raise ValueError('Unknown selected picture technique')
+    p['editorial_decisions']=dict(profile=brief['profile']['name'],shots=trace,
+        profile_parameters=settings,beat_effects={b['beat']:b.get('effect') for b in story['beats']})
+    return p
 
 def graphic_anchor(s):
     piece=s['piece']
@@ -156,6 +290,22 @@ def compile_plan(plan,sources,music=None):
         if hit is not None and hit!=edge:
             resize(i,left+hit-edge,'cut_attack');resize(i+1,right-hit+edge,'cut_attack')
             b['resolved_attack_frame']=hit
+    if 'editorial_decisions' in p:
+        audit=p['editorial_decisions']
+        for i,row in enumerate(audit['shots']):
+            s=shots[i]
+            row.update(resolved_at=s['at'],resolved_frames=frames(s),
+                       graphic_attack_frame=s.get('graphic_attack_frame'),
+                       sync_anchor=s.get('sync_anchor','grid'))
+        audit['boundaries']=[dict(boundary=i,picture=b['picture'],sound=b['sound'],
+            sync_anchor=b.get('sync_anchor','grid'),resolved_attack_frame=b.get('resolved_attack_frame'),
+            why=b.get('why'),
+            techniques=(['match_cut'] if b['picture']=='match_cut' else ['whip_pan_transition'] if b['picture']=='whip_pan' else [])+
+                       (['hard_cut_on_beat'] if b.get('resolved_attack_frame') is not None else [])+
+                       (['j_cut'] if b['sound']=='lead' else ['l_cut'] if b['sound']=='tail' else []))
+            for i,b in enumerate(joins)]
+        if music:audit['music']=dict(applied=True,source=music.get('src'),offset=music.get('at'),profile_gain_db=music.get('profile_gain_db'))
+        audit['unmatched_shots']=[r['shot'] for r in audit['shots'] if not r['matched'] and r.get('requested_resolved') is not True]
     if changes:p['compiled_edits']=changes
     if not 0<sum(frames(s) for s in shots)<=30*FPS:problems.append('Compiled timeline outside 30-second limit')
     return p,problems
