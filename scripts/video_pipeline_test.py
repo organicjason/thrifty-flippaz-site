@@ -825,6 +825,26 @@ class Video(unittest.TestCase):
         self.assertTrue(problems(1.25,'tag'))
 
 
+    def test_director_rejects_a_shot_over_a_cut_second(self):
+        from studio.direct import source_policy, validate
+        older=[dict(start=0,end=4,use='search',illustrative_only=True,evergreen=True)]
+        for windows in (older,None):
+            row=dict(kind='video',subject='rack',description='Rack',use='browsing',private=False,
+                     duration=4,sensitive_seconds=[1])
+            if windows:
+                row['windows']=windows
+            src=dict(src='rack.mov',kind='video',seconds=4,policy=source_policy(row,'video'))
+            self.assertEqual(src['policy']['sensitive_seconds'],[1])
+            def errs(at,dur):
+                shot=dict(piece='hook',src='rack.mov',dur=dur,at=at,source_use='search' if windows else 'browsing')
+                return [e for e in validate(dict(shots=[shot]),[src],'',{}) if 'cut second' in e or 'outside' in e]
+            self.assertTrue(errs(0,2.5))          # the 0-2.5s hook crosses second 1
+            self.assertFalse(errs(2,1.25))        # 2-3.25s is clear
+            self.assertTrue(errs(0.5,1))          # shots snap to >=1.25s, so 0.5s+ crosses second 1
+            from video_labels import allowed_frames
+            self.assertEqual(allowed_frames(row,96,24,'What_Sold' if not windows else 'The_Hunt'),[(0,24),(48,96)])
+        self.assertIsNone(source_policy(dict(row,sensitive_seconds='1'),'video'))
+
     def test_reference_drives_cut(self):
         import cv2
         import numpy as np
