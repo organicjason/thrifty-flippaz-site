@@ -427,11 +427,14 @@ def transcribe_staged():
                 summary['caption_failed']+=1
                 note_error('verified_caption',exc)
     if owner:
-        # A failed speech-context provider does not destroy the visual story or replace original audio.
-        # No fabricated captions; the receipt makes any missing transcription visible.
+        # A failed recognizer must not spend money on a plan missing requested speech evidence.
+        # No fabricated captions; retain the per-source diagnostics for repair.
         Path('studio-transcription-summary.json').write_text(json.dumps(summary))
         print('Studio speech summary: '+json.dumps(summary,sort_keys=True),flush=True)
+        if summary['context_failed'] or summary['caption_failed']:
+            raise Hold('owner speech recognition incomplete')
 
 
 if __name__=='__main__' and sys.argv[1:]==['--verified-stage']:
     transcribe_staged()
+

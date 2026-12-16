@@ -10,7 +10,7 @@ import datetime
 from decimal import Decimal
 import uuid
 import json
-import subprocess
+from contextlib import contextmanager
 import tempfile
 from pathlib import Path
 from threading import Lock
@@ -21,6 +21,7 @@ from video_api import Hold
 
 CAP_USD = Decimal('2.00')
 PREFIX = 'spend/openai/'
+SETTLED = 'spend/openai-settled/'
 # USD per million tokens (input, output). Upper bounds; unknown models are refused.
 RATES = {'gpt-4o-mini': (Decimal('0.15'), Decimal('0.60')),
          'gpt-4o': (Decimal('2.50'), Decimal('10.00'))}
@@ -40,35 +41,93 @@ def upper_charge(model, max_input_tokens, max_output_tokens):
     return int(usd * 1_000_000) + 1
 
 
-def spent_today(known, work, day):
-    folder = f'{work}/{PREFIX}{day}/'
-    total = 0
+def ledger(known, work, day):
+    """Legacy receipts remain reservations. Only a confirmed settlement releases capacity."""
+    reserved, settled = {}, {}
     for key in known:
-        if key.startswith(folder):
-            m = re.fullmatch(r'(\d+)-[0-9a-f]{16}\.json', key[len(folder):])
-            if m:
-                total += int(m[1])
-    return total
+        for prefix, table, pattern in (
+            (PREFIX, reserved, r'(\d+)-([0-9a-f]{16})\.json'),
+            (SETTLED, settled, r'(\d+)-([0-9a-f]{16})\.json'),
+        ):
+            folder = f'{work}/{prefix}{day}/'
+            if not key.startswith(folder):
+                continue
+            m = re.fullmatch(pattern, key[len(folder):])
+            if not m or m[2] in table or int(m[1]) <= 0:
+                raise Hold('invalid or duplicate spend receipt')
+            table[m[2]] = int(m[1])
+    if any(i not in reserved or charge > reserved[i] for i, charge in settled.items()):
+        raise Hold('invalid spend settlement')
+    return reserved, settled
+
+
+def spent_today(known, work, day):
+    reserved, settled = ledger(known, work, day)
+    return sum(settled.get(i, charge) for i, charge in reserved.items())
 
 
 def refresh_spend(drive, work, day):
-    """Both Actions jobs hold the same repository concurrency group, including this read/write."""
+    """Both Actions jobs hold the same repository concurrency group."""
     if not hasattr(drive,'rc'):
         raise Hold('shared spending ledger unavailable')
     if os.getenv('GITHUB_ACTIONS') != 'true' or os.getenv('TF_SERIAL_VIDEO_BUDGET') != '1':
         raise Hold('unserialized OpenAI caller')
-    prefix = PREFIX + day + '/'
-    rows = json.loads(drive.rc('lsjson',drive.remote(work),'-R','--files-only',
-                               '--include','/'+prefix+'*.json','--drive-skip-shortcuts'))
-    paths = set()
-    for row in rows:
-        path = row['Path']
-        if not (path.startswith(prefix) and re.fullmatch(r'[0-9]+-[0-9a-f]{16}\.json',path[len(prefix):])):
-            raise Hold('invalid spend receipt')
-        if path in paths:
-            raise Hold('duplicate spend receipt')
-        paths.add(path)
-        drive.known[work+'/'+path] = row
+    for prefix in (PREFIX, SETTLED):
+        directory = f'{work}/{prefix}{day}'
+        try:
+            rows = json.loads(drive.rc('lsjson', drive.remote(directory),
+                                       '--files-only', '--drive-skip-shortcuts'))
+        except Hold as exc:
+            if str(exc) not in ('drive directory not found', 'drive object not found'):
+                raise
+            drive.rc('mkdir',drive.remote(directory))
+            rows = json.loads(drive.rc('lsjson', drive.remote(directory),
+                                       '--files-only', '--drive-skip-shortcuts'))
+        paths = set()
+        for row in rows:
+            path = row['Path']
+            if not re.fullmatch(r'[0-9]+-[0-9a-f]{16}\.json',path) or path in paths:
+                raise Hold('invalid or duplicate spend receipt')
+            paths.add(path)
+            drive.known[directory+'/'+path] = row
+
+
+class Reservation(int):
+    """Int-compatible charge plus the one immutable settlement for this exact call."""
+    def __new__(cls, charge, drive, work, day, ident, model):
+        obj = int.__new__(cls, charge)
+        obj.drive, obj.work, obj.day, obj.ident, obj.model = drive, work, day, ident, model
+        return obj
+
+    def settle(self, usage):
+        if not isinstance(usage, dict):
+            return False
+        inputs, outputs = usage.get('prompt_tokens'), usage.get('completion_tokens')
+        if any(type(n) is not int or n < 0 for n in (inputs, outputs)):
+            return False
+        if usage.get('total_tokens', inputs+outputs) != inputs+outputs:
+            return False
+        charge = upper_charge(self.model, inputs, outputs)
+        if charge > int(self):
+            print('OpenAI settlement exceeds reservation; retaining reservation', flush=True)
+            return False
+        try:
+            with _LOCK:
+                refresh_spend(self.drive, self.work, self.day)
+                reserved, settled = ledger(self.drive.known, self.work, self.day)
+                if reserved.get(self.ident) != int(self):
+                    raise Hold('missing spend reservation')
+                if self.ident in settled:
+                    return settled[self.ident] == charge
+                self.drive.put_json(f'{SETTLED}{self.day}/{charge}-{self.ident}.json',
+                    dict(model=self.model, reservation=int(self), charge=charge,
+                         prompt_tokens=inputs, completion_tokens=outputs))
+            print(f'OpenAI settlement: reserved {int(self)} actual {charge} microdollars', flush=True)
+            return True
+        except Exception as exc:
+            # Never issue a second paid request because its ledger reconciliation failed.
+            print('OpenAI settlement unconfirmed: '+type(exc).__name__, flush=True)
+            return False
 
 
 def reserve(drive, work, model, max_input_tokens, max_output_tokens, purpose):
@@ -86,9 +145,10 @@ def reserve(drive, work, model, max_input_tokens, max_output_tokens, purpose):
                        dict(model=model,purpose=purpose,charge=charge))
         if datetime.datetime.now(datetime.timezone.utc).date().isoformat() != day:
             raise Hold('deferred: budget day changed')
-        return charge
+        return Reservation(charge, drive, work, day, ident, model)
 
 
+@contextmanager
 def reserve_studio(model):
     """Bound text and all images together by the model context. No unpriced fallback."""
     from video_intake import Drive, WORK
@@ -97,4 +157,5 @@ def reserve_studio(model):
     with tempfile.TemporaryDirectory() as tmp:
         d = Drive(Path(tmp),Path(tmp))
         d.root, d.config = 'tf:', Path(os.environ['RCLONE_CONFIG'])
-        return reserve(d, WORK, model, 128000, 4096, 'studio')
+        yield reserve(d, WORK, model, 128000, 4096, 'studio')
+

@@ -11,7 +11,7 @@ Needs OPENAI_API_KEY. STUDIO_MODEL forces a model; otherwise the best available 
 """
 import hashlib
 from pathlib import Path
-import base64, json, os, re, subprocess, sys, urllib.request
+import base64, json, os, re, subprocess, sys, urllib.request, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import render
 
@@ -55,7 +55,6 @@ Bad (never write like this): "Great deal!", "Scored big.", "Worth every penny.",
 
 def call(model, messages, json_out=True):
     from openai_budget import reserve_studio
-    reserve_studio(model)
     body = dict(model=model, messages=messages, max_tokens=4096)
     if not model.startswith(('gpt-5', 'o')):
         body['temperature'] = 0.5
@@ -64,7 +63,12 @@ def call(model, messages, json_out=True):
     req = urllib.request.Request(API + 'chat/completions', json.dumps(body).encode(),
                                  {'Authorization': 'Bearer ' + os.environ['OPENAI_API_KEY'],
                                   'Content-Type': 'application/json'})
-    r = json.load(urllib.request.urlopen(req, timeout=300))
+    clock = time.monotonic()
+    with reserve_studio(model) as reservation:
+        print('Director model request started', flush=True)
+        r = json.load(urllib.request.urlopen(req, timeout=150))
+        reservation.settle(r.get('usage'))
+    print(f'Director model request completed in {time.monotonic()-clock:.1f}s', flush=True)
     print('AI', model, 'usage:', r.get('usage', {}).get('total_tokens'))
     txt = r['choices'][0]['message']['content']
     return json.loads(txt) if json_out else txt
@@ -86,17 +90,21 @@ def pick_model():
 
 def ai(messages, json_out=True):
     global MODEL
-    for m in ([MODEL] if MODEL else pick_model()):
-        try:
-            out = call(m, messages, json_out)
-            MODEL = m
-            return out
-        except Exception as e:
-            from video_api import Hold
-            if isinstance(e, Hold):
-                raise
-            print('model', m, 'failed:', type(e).__name__)
-    raise SystemExit('no model answered')
+    # A transport timeout may still have been billed. Never fan out or retry it.
+    from openai_budget import RATES
+    from video_api import Hold
+    model = MODEL or next((m for m in pick_model() if m in RATES), None)
+    if model not in RATES:
+        raise Hold('unpriced Studio model')
+    try:
+        result = call(model, messages, json_out)
+    except Hold:
+        raise
+    except Exception as exc:
+        print('Director model failure: '+type(exc).__name__, flush=True)
+        raise Hold('Studio model request failed') from None
+    MODEL = model
+    return result
 
 
 def img_part(path, detail='high'):
@@ -522,7 +530,7 @@ def shot_ends(video, plan, work):
     return sheet
 
 
-def plan_until_valid(msgs, sources, facts, sharp, tries=4):
+def plan_until_valid(msgs, sources, facts, sharp, tries=2):
     for attempt in range(tries):
         plan = ai(msgs)
         alternate=bool(os.environ.get('TF_DRAFT_PLAN'))
@@ -535,7 +543,7 @@ def plan_until_valid(msgs, sources, facts, sharp, tries=4):
                 probs.append('Keep activity-only pieces on original video and leave speech to verified cues.')
             if not 15<=sum(s.get('dur',0) for s in shots)<=30:
                 probs.append('Keep the alternate within the house runtime.')
-        print('plan attempt', attempt, 'problems:', probs)
+        print(f'Director plan attempt {attempt+1}: {len(probs)} validation problems', flush=True)
         msgs.append(dict(role='assistant', content=json.dumps(plan)))
         if not probs:
             return plan
@@ -566,7 +574,9 @@ def main(media, out, notes, motion=None):
     """motion: 'b' renders with the #248 frame-drawn motion (V4 timings); anything else keeps A."""
     motion = (motion if motion is not None else os.environ.get('STUDIO_MOTION', '')).strip().lower()
     work = os.path.join(out, 'work')
+    clock = time.monotonic()
     sources, sheets, words, sharp = survey(media, work, studio_labels())
+    print(f'Director survey completed in {time.monotonic()-clock:.1f}s', flush=True)
     if sum(src['kind']=='video' for src in sources)<2:
         raise SystemExit('Waiting for distinct labeled footage')
     owner_bundle=bool(os.environ.get('TF_OWNER_BUNDLE'))
@@ -600,28 +610,33 @@ def main(media, out, notes, motion=None):
         raise SystemExit('director could not produce a valid plan')
     plan = apply_motion(plan, motion)
     reel = os.path.join(out, 'reel.mp4')
-    render_plan(plan, media, reel)
-    reviews = []
-    for rnd in range(2):
-        sheet = shot_ends(reel, plan, work)
-        review = ai([dict(role='system', content=REVIEW),
-                     dict(role='user', content=[dict(type='text', text='Plan: ' + json.dumps(plan['shots'])),
-                                                img_part(sheet)] + [img_part(b, 'low') for b in BENCH_SHEETS])])
-        print('review round', rnd, review)
-        reviews.append(review)
-        if review.get('score', 0) >= 9 or not review.get('revisions'):
-            break
-        msgs.append(dict(role='user', content='Reviewer (score %s/10) requests: ' % review.get('score') +
-                         '; '.join(map(str, review['revisions'])) + '. Return the whole revised plan, same rules.'))
-        revised = plan_until_valid(msgs, sources, facts, sharp, tries=3)
-        if not revised:
-            break
-        plan = apply_motion(revised, motion)
-        render_plan(plan, media, reel)
+    # Preserve the first valid plan. Owner review is the actual delivered MP4,
+    # not another paid review/rewrite loop which can discard a successful render.
     json.dump(plan, open(os.path.join(out, 'plan.json'), 'w'), indent=1)
-    json.dump(dict(model=MODEL, reviews=reviews), open(os.path.join(out, 'review.json'), 'w'), indent=1)
+    clock = time.monotonic()
+    render_plan(plan, media, reel)
+    print(f'Director render completed in {time.monotonic()-clock:.1f}s', flush=True)
+    reviews = []
+    # Legacy non-bundle requests may receive one advisory benchmark review, never a paid rewrite.
+    if not owner_bundle:
+        try:
+            sheet = shot_ends(reel, plan, work)
+            reviews.append(ai([dict(role='system', content=REVIEW),
+                dict(role='user', content=[dict(type='text', text='Plan: '+json.dumps(plan['shots'])),
+                    img_part(sheet)] + [img_part(b,'low') for b in BENCH_SHEETS])]))
+        except Exception as exc:
+            print('Director advisory review deferred: '+type(exc).__name__, flush=True)
+    json.dump(dict(model=MODEL, reviews=reviews, status='awaiting_owner_review'),
+              open(os.path.join(out, 'review.json'), 'w'), indent=1)
     print('done', reel, 'model', MODEL)
 
 
 if __name__ == '__main__':
-    main(sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else '')
+    from video_api import Hold
+    try:
+        main(sys.argv[1], sys.argv[2], sys.argv[3] if len(sys.argv) > 3 else '')
+    except Hold as exc:
+        category = str(exc) if str(exc) in ('deferred: openai budget', 'Studio model request failed', 'unpriced Studio model') else 'pipeline hold'
+        print('Director hold: '+category, flush=True)
+        sys.exit(1)
+

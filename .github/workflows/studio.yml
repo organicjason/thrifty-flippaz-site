@@ -137,6 +137,7 @@ jobs:
           python3 -u scripts/studio/direct.py media out "$notes" > "$RUNNER_TEMP/direct.log" 2>&1
           status=$?
           set -e
+          grep -E '^(Director (model request started|model request completed in [0-9.]+s|model failure: [A-Za-z_]+|plan attempt [0-9]+: [0-9]+ validation problems|survey completed in [0-9.]+s|render completed in [0-9.]+s|hold: [A-Za-z :]+)|OpenAI settlement: reserved [0-9]+ actual [0-9]+ microdollars|OpenAI settlement unconfirmed: [A-Za-z_]+)$' "$RUNNER_TEMP/direct.log" || true
           if [ "$status" -ne 0 ]; then
             tail -n 1 "$RUNNER_TEMP/direct.log" | sed -n 's/^\([A-Za-z_][A-Za-z0-9_]*\):.*/Director failed: \1/p'
             grep -Fx -e 'director could not produce a valid plan' -e 'no model answered' -e 'Selected source could not be surveyed; hold the entire story' "$RUNNER_TEMP/direct.log" || true
@@ -163,3 +164,4 @@ jobs:
           save out/plan.json "previews/$name.plan.json"
           save out/receipt.json "review/$name.json"
           echo "Verified one private Studio draft and source receipt" >> "$GITHUB_STEP_SUMMARY"
+
