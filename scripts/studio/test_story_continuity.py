@@ -135,5 +135,42 @@ class StoryContinuityTest(unittest.TestCase):
         self.assertIsNone(review_path_set(paths-{f'review/{name}.json'},'bundle-'+bundle,bundle))
         self.assertIsNone(review_path_set(paths,'bundle-'+'b'*64,bundle))
 
+    def test_original_room_tone_only_from_catalogued_nonspeech(self):
+        src=source('a.mp4')
+        src['policy']['subject']='road'
+        src['unattributed_speech_context']=[dict(start_ms=0,end_ms=2500,text='speech')]
+        slots,aliases,view=direct.owner_slot_catalog([src],{})
+        eligible=[(k,v) for k,v in slots.items() if v.get('ambience')]
+        self.assertTrue(eligible)
+        self.assertTrue(all(v['at']>=2.5 for _,v in eligible))
+        bed,selected=eligible[0]
+        bound,problems=direct.bind_owner_slots(dict(shots=[],ambience_slot=bed),slots,aliases)
+        self.assertFalse(problems)
+        self.assertEqual(bound['audio_bed']['src'],'a.mp4')
+        src['unattributed_speech_context']=[dict(start_ms=0,end_ms=6000,text='speech')]
+        slots,aliases,view=direct.owner_slot_catalog([src],{})
+        self.assertFalse(any(v.get('ambience') for v in slots.values()))
+        _,errors=direct.bind_owner_slots(dict(shots=[],ambience_slot=bed),slots,aliases)
+        self.assertTrue(errors)
+
+    def test_bounded_loudness_matching_and_bed_under_muted_picture(self):
+        quiet=np.full((48000,2),0.04,dtype=np.float32)
+        loud=np.full((48000,2),0.16,dtype=np.float32)
+        self.assertAlmostEqual(float(np.mean(quiet*render.audio_gain(quiet))),
+                               float(np.mean(loud*render.audio_gain(loud))),places=2)
+        self.assertEqual(render.audio_gain(np.zeros((48000,2),dtype=np.float32)),1.0)
+        shots=copy.deepcopy(self.plan['shots'])
+        shots[1]['owner_audio_mute']=True
+        ambience=dict(src='b.mp4',at=2,dur=1.25)
+        def fake_source(s,media):
+            return None if s.get('owner_audio_mute') else s['src']
+        def fake_samples(src,at,dur):
+            return np.full((round(dur*48000),2),0.12 if src else 0,dtype=np.float32)
+        with patch.object(render,'audio_source',fake_source),patch.object(render,'get_samples',fake_samples):
+            audio=render.compose_owner_audio(shots,[dict(sound='cut',frames=0)],'',ambience)
+        self.assertEqual(audio.shape,(120000,2))
+        self.assertGreater(float(np.mean(np.abs(audio[75000:105000]))),0.01)
+        self.assertLess(float(np.max(np.abs(audio))),0.95)
+
 if __name__=='__main__':
     unittest.main()
