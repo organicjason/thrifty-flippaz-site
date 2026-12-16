@@ -613,6 +613,15 @@ def owner_slot_catalog(sources, sharp):
         for n,(at,dur,use) in enumerate(sorted(set(options)),1):
             ident=f'{alias}w{n:02d}'
             slots[ident]=dict(src=src['src'],at=at,dur=dur,source_use=use)
+            # Only actual non-screen source audio with an examined speech context and
+            # no detected speech in this chosen interval is a room-tone candidate.
+            ambient=(not screen and src.get('has_audio') is True and dur>=1.25
+                     and policy.get('subject') in ('road','coffee','carry','storefront','approach','entry','rack','fresh_rack','storage','work')
+                     and isinstance(src.get('unattributed_speech_context'),list)
+                     and not any(isinstance(z,dict) and type(z.get('start_ms')) is int
+                                 and type(z.get('end_ms')) is int and z['start_ms']/1000<at+dur
+                                 and z['end_ms']/1000>at for z in speech))
+            slots[ident]['ambience']=ambient
             cut_seconds=policy.get('sensitive_seconds') or []
             def handle_frames(side):
                 if screen or not src.get('has_audio'):
@@ -626,7 +635,7 @@ def owner_slot_catalog(sources, sharp):
                 return 0
             row['slots'].append(dict(id=ident,at=at,dur=dur,use=use,
                                      audio_before_frames=handle_frames('before'),
-                                     audio_after_frames=handle_frames('after'),
+                                     audio_after_frames=handle_frames('after'),ambience_candidate=ambient,
                                      moments=[i for i,m in enumerate(src.get('moments',[]))
                                               if isinstance(m,dict) and isinstance(m.get('start'),(int,float))
                                               and isinstance(m.get('end'),(int,float))
@@ -661,6 +670,13 @@ def bind_owner_slots(raw, slots, aliases):
             s.update({k:v for k,v in slots[ident].items() if k in ('src','at','dur','source_use')})
         result.append(s)
     plan['shots']=result
+    plan.pop('audio_bed',None)
+    bed=raw.get('ambience_slot')
+    if bed is not None:
+        if not isinstance(bed,str) or not slots.get(bed,{}).get('ambience'):
+            problems.append('ambience_slot must be a catalog slot explicitly marked ambience_candidate, or null')
+        else:
+            plan['audio_bed']={k:v for k,v in slots[bed].items() if k in ('src','at','dur','source_use')}
     return plan,problems
 
 
@@ -777,6 +793,9 @@ with unrelated clips. Use an intentional hard cut or match cut, not arbitrary ef
 Return boundaries (one per cut in order): [{picture:"cut"|"match_cut",why:"why outgoing and incoming
 pictures connect",sound:"cut"|"lead"|"tail",frames:0 or 3-30}].
 The slot catalog lists audio_before_frames and audio_after_frames. Never exceed them.
+Set top-level ambience_slot to one marked ambience_candidate for quiet natural background sound under the
+episode if appropriate, especially during screen evidence; otherwise null. No generated dialogue or commercial
+music. The renderer will keep source speech in sync and duck the bed beneath active original sound.
 Lead means using the incoming source's approved audio immediately BEFORE its picture; tail means continuing
 the outgoing source's approved audio AFTER its picture. Handles must be inside the same labeled source-use
 window and outside sensitive seconds (never bridge from a screen). Their length cannot exceed the neighboring
@@ -893,7 +912,7 @@ def main(media, out, notes, motion=None):
         user.append(dict(type='text',text='Use the short IDs in sources_seen and slot IDs for every shot; exact coordinates come from the catalog.'))
         from creative_brief import full,as_prompt
         brief=full()
-        system=system.replace(VOICE,"Follow the supplied shared creative brief for voice, direction and examples.")
+        system+="\nThe shared brief governs current identity and treatment; the benchmark voice lines above are reference examples only, never reusable copy."
         user.append(dict(type='text',text=as_prompt(brief)))
     msgs = [dict(role='system', content=system), dict(role='user', content=user)]
     plan = plan_until_valid(msgs, sources, facts, sharp, owner_choices=owner_choices, brief=brief)
