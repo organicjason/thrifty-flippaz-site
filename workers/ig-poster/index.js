@@ -1,5 +1,6 @@
 import {review} from "./review.js";
 import {dispatch} from "./delivery.js";
+import {book,calendarWeek,calendarPrior} from "./day.js";
 export {DayBook} from "./day.js";
 export {sha,guardFor,postInstagram,postFacebook,stories,call};
 
@@ -80,6 +81,7 @@ function receiptFor(rows, q, channel, slot) {
   if (age >= 0 && age < 7*86400000) return r;
 }
 async function guardFor(env,q,channel,slot,read=approvedQueue) {
+  if(calendarWeek(q.id)&&(slot==="repost"||calendarPrior(await env.STATE.get("posted","json"),q.id,channel,slot,true)))return null;
   const receipt = receiptFor(await read(env),q,channel,slot);
   if (!receipt) return null;
   const urls = slot === "story" ? [q.story_url || q.image_url] :
@@ -102,6 +104,8 @@ async function guardFor(env,q,channel,slot,read=approvedQueue) {
   // and the live queue after all long operations, including the container wait.
   if (!await bytesMatch()) return null;
   return async (final = false) => {
+    if(calendarWeek(q.id)&&calendarPrior(await env.STATE.get("posted","json"),q.id,channel,slot,true))
+      throw Error("Already posted");
     if (final && !await bytesMatch()) throw Error("media changed");
     const sold = q.kind === "sold_card";
     const [rows,ids,item] = await Promise.all([read(env),
@@ -113,6 +117,8 @@ async function guardFor(env,q,channel,slot,read=approvedQueue) {
       Array.isArray(ids) && ids.includes(q.id) && JSON.stringify(item)===JSON.stringify(q);
     if (!current || !latest || latest.digest!==receipt.digest || canonical(latest)!==canonical(receipt))
       throw Error("approval or stock changed");
+    if(final && read===approvedQueue && calendarWeek(q.id) &&
+      !await book(env,"calendarSend",{receipt}))throw Error("Already posted");
   };
 }
 
@@ -244,8 +250,8 @@ async function run(env, force = false) {
     const recent = (t) => !!t && now - t < 86400;
     const done = (id) => {
       const r = posted[id] || {};
-      const igDone = !!r.media_id || igBlocked || recent(r.attempt_at);
-      const fbDone = !!r.fb_id || fbBlocked || recent(r.fb_attempt_at);
+      const igDone = !!r.media_id || igBlocked || recent(r.attempt_at) || calendarPrior(posted,id,"instagram");
+      const fbDone = !!r.fb_id || fbBlocked || recent(r.fb_attempt_at) || calendarPrior(posted,id,"facebook");
       return igDone && fbDone;
     };
     const reposts = JSON.parse((await env.STATE.get("reposts")) || "[]");
@@ -255,12 +261,12 @@ async function run(env, force = false) {
       const age = Date.now() - Date.parse(r.approved_on+"T00:00:00Z");
       return r.subject===id && !r.revoked && age>=0 && age<7*86400000 &&
         !/_(story|repost)$/.test(r.purpose) && (r.channel==="instagram"
-        ? !rec.media_id && !igBlocked && !recent(rec.attempt_at)
-        : r.channel==="facebook" && !rec.fb_id && !fbBlocked && !recent(rec.fb_attempt_at));
+        ? !rec.media_id && !igBlocked && !recent(rec.attempt_at) && !calendarPrior(posted,id,"instagram")
+        : r.channel==="facebook" && !rec.fb_id && !fbBlocked && !recent(rec.fb_attempt_at) && !calendarPrior(posted,id,"facebook"));
     };
     let qid = ids.find(id => !done(id) && rows.some(r=>actionable(r,id)));
     let repost = false;
-    const rid = reposts.find(id => ids.includes(id) && posted[id] && rows.some(r=>r.subject===id && r.purpose.endsWith("_repost")));   // still for sale
+    const rid = reposts.find(id => !calendarWeek(id) && ids.includes(id) && posted[id] && rows.some(r=>r.subject===id && r.purpose.endsWith("_repost")));   // still for sale
     if (rid && !igBlocked && !fbBlocked && (!qid || nPosts % REPOST_EVERY === REPOST_EVERY - 1)) { qid = rid; repost = true; }
     if (!qid) return [igBlocked ? "Instagram paused; nothing left for Facebook" : "no due approved revision"];
     if (igBlocked) log.push(`Instagram paused by Meta until ${new Date(meta.blocked_until * 1000).toISOString()}: Facebook only`);
@@ -297,8 +303,8 @@ async function run(env, force = false) {
       return log;
     }
     const rec = posted[q.id] || {};
-    const igCheck = !rec.media_id && !igBlocked && !recent(rec.attempt_at) && await guardFor(env,q,"instagram","feed");
-    const fbCheck = !rec.fb_id && rec.format!=="reel" && !fbBlocked && !recent(rec.fb_attempt_at) && await guardFor(env,q,"facebook","feed");
+    const igCheck = !rec.media_id && !igBlocked && !recent(rec.attempt_at) && !calendarPrior(posted,q.id,"instagram") && await guardFor(env,q,"instagram","feed");
+    const fbCheck = !rec.fb_id && rec.format!=="reel" && !fbBlocked && !recent(rec.fb_attempt_at) && !calendarPrior(posted,q.id,"facebook") && await guardFor(env,q,"facebook","feed");
     if (!igCheck && !fbCheck) return ["held: no approved feed revision"];
     log.push(`item: ${q.id} ($${q.price})`);
     const head = caption.split("\n")[0].slice(0, 60);

@@ -1,4 +1,4 @@
-import {clock,hash,IG,PAGE,BASE,book,requireThat as need} from "./day.js";
+import {clock,hash,IG,PAGE,BASE,book,calendarPrior,requireThat as need} from "./day.js";
 import {freshJSON,receiptBody} from "./review.js";
 
 const GRAPH="https://graph.facebook.com/v24.0";
@@ -83,7 +83,7 @@ async function attempt(env,j,tools){
   const posted=await env.STATE.get("posted","json");need(posted);
   const prior=posted[r.subject]||{},ig=j.channel==="instagram";
   const id=j.slot==="story"?(ig?prior.story_id:prior.fb_story_id):(ig?prior.media_id:prior.fb_id);
-  if((id&&id!=="off")||await duplicates(j,page,tok))return {reason:"Already posted"};
+  if((id&&id!=="off")||calendarPrior(posted,r.subject,j.channel,j.slot)||await duplicates(j,page,tok))return {reason:"Already posted"};
   let result;
   if(j.video){
     const guard=async final=>{
@@ -103,6 +103,7 @@ async function attempt(env,j,tools){
     const gate=await guardFor(env,q,j.channel,j.slot,async()=>{await match(env,j);return [r]});
     need(gate,"Media or approval changed");
     const guard=async final=>{
+      if(calendarPrior(await env.STATE.get("posted","json"),r.subject,j.channel,j.slot))throw Error("Already posted");
       if(final)await gate(true);
       await match(env,j,final);
     };
@@ -153,7 +154,7 @@ export async function dispatch(env,tools){
   let result;
   try{result=await attempt(env,j,tools);}
   catch(e){
-    const reason=["No current approval","Check linked Meta account","Video changed or expired","Post changed","Media or approval changed","approval or stock changed","media changed"].includes(e.message)?e.message:null;
+    const reason=["Already posted","No current approval","Check linked Meta account","Video changed or expired","Post changed","Media or approval changed","approval or stock changed","media changed"].includes(e.message)?e.message:null;
     result={reason:reason||"Check interrupted",retry:!reason};
   }
   await book(env,"finish",{...context(j),result});

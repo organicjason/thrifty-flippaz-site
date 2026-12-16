@@ -24,7 +24,7 @@ footer button{background:#FFC72C;color:#0B3D24;width:100%}footer>div{padding:10p
 <p><b id="code"></b></p><a class="primary" href="#" target="_blank" rel="noreferrer" id="pair">Pair with GitHub</a>
 <p>Come back here after submitting. Pairing does not publish anything. Close the pairing issue to revoke access.</p>
 <button id="check">Check connection</button><p class="warn" id="loginmsg"></p></section>
-<div hidden id="app"><nav><div class="buttons"><button id="today">Today</button><button id="tomorrow">Tomorrow</button></div><button id="refresh">Refresh</button></nav>
+<div hidden id="app"><p><a href="/day/studio">Group camera-roll media</a></p><nav><div class="buttons"><button id="today">Today</button><button id="tomorrow">Tomorrow</button></div><button id="refresh">Refresh</button></nav>
 <p id="date"></p><p id="intro"></p><div id="list"></div></div>
 </main><footer hidden><div><div id="message" role="status"></div><button id="action"></button></div></footer>
 <script>
@@ -123,3 +123,4 @@ action.onclick=async()=>{
 };
 load();
 </script></body></html>`;
+

@@ -1,4 +1,5 @@
-import {BASE,clock,book,hash,validHash,requireThat as need} from "./day.js";
+import {studioBundleReview} from "./studio-bundles.js";
+import {BASE,clock,book,hash,validHash,calendarPrior,calendarWeek,requireThat as need} from "./day.js";
 import {html} from "./screen.js";
 const headers={"Cache-Control":"private,no-store","Referrer-Policy":"no-referrer","X-Robots-Tag":"noindex",
   "X-Content-Type-Options":"nosniff","Content-Security-Policy":"default-src 'none'; img-src 'self' blob:; media-src 'self' blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self'; frame-ancestors 'none'; base-uri 'none'; form-action 'self'"};
@@ -60,7 +61,7 @@ export async function approveBatch(env,input){
       const old=posted[id]||{};
       const prior=slot==="story"?(channel==="instagram"?old.story_id:old.fb_story_id):
         (channel==="instagram"?old.media_id:old.fb_id);
-      need(!prior||prior==="off","Already posted. Refresh the day.");
+      need((!prior||prior==="off")&&!calendarPrior(posted,id,channel,slot),"Already posted. Refresh the day.");
       const media=video?[{id:q.id,sha256:q.sha}]:photos(q,slot).map(url=>({id:url,sha256:row.media[url]}));
       need(media.length && new Set(media.map(x=>x.sha256)).size===media.length &&
         media.every(m=>validHash(m.sha256)&&(video||safePhoto(m.id))),"Wait for all selected media to load.");
@@ -101,6 +102,7 @@ export async function movie(env,v,range,head){
 export async function review(req,env) {
   const u=new URL(req.url), path=u.pathname, post=req.method==="POST";
   if(u.origin!==BASE) return json({},403);
+  if(path==="/day/studio"||path.startsWith("/day/studio/"))return studioBundleReview(req,env);
   if(path==="/day" && req.method==="GET") return new Response(html,{headers:{...headers,"Content-Type":"text/html; charset=utf-8"}});
   if(post && (req.headers.get("Origin")!==BASE || req.headers.get("Content-Type")!=="application/json" ||
      Number(req.headers.get("Content-Length"))>100000))return json({},403);
@@ -154,10 +156,13 @@ export async function review(req,env) {
     need(posted && Array.isArray(ids),"Posting history unavailable");
     const other=date===now.date?clock(Date.now()+86400000).date:now.date;
     const reserved=new Set(await book(env,"reserved",{date:other}));
-    const eligible=id=>!reserved.has(id)&&!posted[id]?.media_id&&!posted[id]?.fb_id&&!posted[id]?.attempt_at&&!posted[id]?.fb_attempt_at;
+    const weeks=new Set([...reserved].map(calendarWeek).filter(Boolean));
+    const eligible=id=>!reserved.has(id)&&!weeks.has(calendarWeek(id))&&!posted[id]?.media_id&&!posted[id]?.fb_id&&!posted[id]?.attempt_at&&!posted[id]?.fb_attempt_at&&
+      !calendarPrior(posted,id,"instagram")&&!calendarPrior(posted,id,"facebook");
     const pool=ids.filter(eligible);
     for(const f of films.filter(f=>eligible(f.id)).slice(0,3).reverse())pool.unshift(f.id);
     return json({date,batch,first:date===now.date?Math.max(420,Math.ceil((now.minute+10)/10)*10):420,ids:pool.slice(0,20)});
   }
   return json({},404);
 }
+

@@ -1,0 +1,169 @@
+"""Private camera-roll bundles: capture order, owner context, existing Studio bridge.
+
+No publication, file movement, identity promotion, model call, or source clearance.
+The owner UI reads an immutable sheet; the next importer rebuilds current history
+before creating a Studio request. Original screenshots can inform a brief but
+never become cleared video by membership in a bundle.
+"""
+import argparse
+import hashlib
+import json
+import math
+import re
+from datetime import date, datetime
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+PT = ZoneInfo("America/Los_Angeles")
+SHA = re.compile(r"^[a-f0-9]{64}$")
+ID = re.compile(r"^[A-Za-z0-9_-]{20,}$")
+KINDS = {"video", "photo", "screenshot"}
+
+
+def digest(value):
+    # The browser and importer use this exact array encoding for receipts.
+    return hashlib.sha256(json.dumps(value, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
+
+
+def capture_order(row):
+    """Chronological camera capture time; known camera sequence breaks a tie.
+    Never use Drive creation/import/modified times. Unknown sequence stays visible.
+    """
+    name = row.get("source_name") or ""
+    match = re.fullmatch(r"(?:IMG|DSC)[_-]?(\d+)(?:\.[A-Za-z0-9]+)?", name, re.I)
+    sequence = row.get("camera_order")
+    if type(sequence) is not int:
+        sequence = int(match.group(1)) if match else None
+    return (row["captured"], sequence is None, sequence if sequence is not None else 0, row["sha"])
+
+
+def make_sheet(timeline, memory, day, live_ids=None, filenames=None):
+    """Use the existing capture-timeline, not an upload-based folder listing.
+
+    The day-memory can add library captures unavailable in the last intake
+    timeline. Only a known live alias is eligible for a tile. Unlabeled media
+    remains on the owner's grid; clearance is an independent later decision.
+    """
+    date.fromisoformat(day)
+    labels = memory.get("labels", {})
+    rows, undated = {}, set()
+
+    def add(key, sha, capture, kind, basis, camera_order=None):
+        if not isinstance(key, str) or not ID.fullmatch(key) or not isinstance(sha,str) or not SHA.fullmatch(sha):
+            return
+        if live_ids is not None and key not in live_ids:
+            return
+        if kind not in KINDS:
+            return
+        if (type(capture) not in (int,float) or not math.isfinite(capture)
+                or capture <= 0 or basis in ("undated", "upload_time", "modified_time")):
+            undated.add(sha)
+            return
+        if datetime.fromtimestamp(capture,PT).date().isoformat() != day:
+            return
+        label = labels.get(sha, {})
+        source_name = label.get("source_name") or (filenames or {}).get(key)
+        record = dict(sha=sha, id=key, captured=capture, kind=kind,
+                      basis=basis or "capture", source_name=source_name if isinstance(source_name,str) else "",
+                      camera_order=camera_order if type(camera_order) is int else None)
+        prior=rows.get(sha)
+        if prior is None:
+            rows[sha]=record
+        elif prior["captured"] != capture:
+            # A conflicting alias cannot reorder the camera roll. Primary timeline wins;
+            # surface ambiguity instead of pretending both timestamps are reliable.
+            prior["capture_conflict"]=True
+
+    for key,r in timeline.get("files",{}).items():
+        add(key,r.get("sha256"),r.get("captured"),r.get("kind"),r.get("basis"),r.get("camera_order"))
+    for sha,row in labels.items():
+        if sha in rows:
+            continue
+        for key in row.get("ids",[]):
+            add(key,sha,row.get("captured"),row.get("kind"),row.get("time_basis"),row.get("camera_order"))
+    ordered=sorted(rows.values(),key=capture_order)
+    for i,row in enumerate(ordered):
+        row["number"]=i+1
+        row["time"]=datetime.fromtimestamp(row["captured"],PT).strftime("%-I:%M:%S %p")
+        same=[x for x in ordered if x["captured"]==row["captured"]]
+        # Distinguish exact sequence from a timestamp tie lacking device order.
+        row["order_uncertain"]=(bool(row.get("capture_conflict")) or row["basis"]=="export" or
+            (len(same)>1 and (any(capture_order(x)[1] for x in same) or
+             len({capture_order(x)[2] for x in same})!=len(same))))
+    revision=digest([day,[[r["sha"],r["id"],r["captured"],r["kind"],r["number"]] for r in ordered]])
+    return dict(version=1,date=day,revision=revision,rows=ordered,undated=len(undated-set(rows)))
+
+
+def confirm(sheet, selected, note):
+    """Canonical owner receipt; selected order in the sheet, not tap order."""
+    if not isinstance(selected,list) or not selected or not all(isinstance(s,str) and SHA.fullmatch(s) for s in selected):
+        raise ValueError("Select original media")
+    if len(set(selected))!=len(selected):
+        raise ValueError("Duplicate original")
+    if not isinstance(note,str) or not 0<len(note.strip())<=2000:
+        raise ValueError("Add a short story note")
+    note=note.strip()
+    rows=[r for r in sheet["rows"] if r["sha"] in set(selected)]
+    if len(rows)!=len(selected):
+        raise ValueError("Refresh the camera roll")
+    ordered=[r["sha"] for r in rows]
+    data=[sheet["date"],sheet["revision"],ordered,note]
+    return dict(version=1,id=digest(data),date=sheet["date"],revision=sheet["revision"],selected=ordered,note=note)
+
+
+def event_batch(sheet, receipt, live_ids):
+    """Revalidate exact selection and live originals before a private event write.
+
+    No units, prices, purchases, sales, route, approval or inferred facts are
+    created. Selected screenshots remain recorded in the context but normal
+    history clearance decides whether any asset may be staged.
+    """
+    expected=confirm(sheet,receipt.get("selected"),receipt.get("note"))
+    if expected!=receipt:
+        raise ValueError("Bundle receipt changed")
+    rows=[r for r in sheet["rows"] if r["sha"] in set(receipt["selected"])]
+    if any(r["id"] not in live_ids for r in rows):
+        raise ValueError("Source no longer in current library")
+    key="bundle-"+receipt["id"]
+    event=dict(id=key,story=key,arc="owner-bundle",date=receipt["date"],summary=receipt["note"],
+               evidence="Owner confirmed media grouping and story note",
+               media=[dict(id=r["id"],role="context") for r in rows])
+    # Positive examples are chronological, source-bound, and support future
+    # suggestions. They are memory, not automatic identity or permission.
+    example=dict(id=receipt["id"],sequence=[r["kind"] for r in rows],
+                 gaps=[round(b["captured"]-a["captured"],3) for a,b in zip(rows,rows[1:])],
+                 sources=[r["sha"] for r in rows],note=receipt["note"])
+    return dict(events=[event],bundle=receipt,pattern=example)
+
+
+def prepare_request(history, event):
+    """Use the existing Story History → Studio bridge. Never dispatch it."""
+    from studio_request import request
+    key=event["id"]
+    if history.get("events",{}).get(key)!=event:
+        raise ValueError("Rebuild history with the confirmed event first")
+    output=dict(subject=key,format="Reel",stage="review",
+                sources=[m["id"] for m in event["media"]])
+    return request(history,output)
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--timeline",type=Path,required=True)
+    p.add_argument("--memory",type=Path,required=True)
+    p.add_argument("--date",required=True)
+    p.add_argument("--live-ids",type=Path,required=True,help="Current private library ID list")
+    p.add_argument("--out",type=Path,required=True,help="Private sheet destination outside the repository")
+    a=p.parse_args()
+    root=Path(__file__).resolve().parents[2]
+    if a.out.resolve().is_relative_to(root):
+        p.error("Keep source IDs and media outside the repository")
+    sheet=make_sheet(json.loads(a.timeline.read_text()),json.loads(a.memory.read_text()),
+                     a.date,set(json.loads(a.live_ids.read_text())))
+    import os
+    with os.fdopen(os.open(a.out,os.O_WRONLY|os.O_CREAT|os.O_EXCL,0o600),"w") as f:
+        json.dump(sheet,f,separators=(",",":"))
+    print(json.dumps(dict(date=sheet["date"],captures=len(sheet["rows"]),
+                          uncertain_order=sum(r["order_uncertain"] for r in sheet["rows"]))))
+if __name__=="__main__":
+    main()
