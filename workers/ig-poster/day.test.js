@@ -191,6 +191,30 @@ test("routine feed posts during posting hours with empty owner queue, preserving
  assert.equal(data.get("approved_queue"),undefined);
  assert.ok(calls.some(([p])=>p.endsWith("/media_publish")));
 });
+test("old shared preclaim recovers the Facebook companion exactly once",async()=>{
+ const {env,calls,data}=fixture();
+ const old=Math.floor(Date.now()/1000)-600;
+ data.set("posted",{shirt:{attempt_at:old,fb_attempt_at:old,media_id:"ig-existing",
+   permalink:"https://instagram.test/existing",story_id:"story-existing"}});
+ const log=await tools.run(env,async()=>{});
+ const rec=data.get("posted").shirt;
+ assert.equal(rec.media_id,"ig-existing");
+ assert.equal(rec.fb_id,"401",log.join(" "));
+ assert.equal(rec.fb_story_id,"off");
+ assert.ok(rec.fb_attempt_at>old);
+ assert.equal(calls.filter(([p])=>p.endsWith("/photos")).length,1);
+ assert.equal(calls.filter(([p])=>p.endsWith("/media_publish")).length,0);
+});
+test("a genuine recent Facebook attempt keeps the anti-hammer hold",async()=>{
+ const {env,calls,data}=fixture();
+ const now=Math.floor(Date.now()/1000);
+ data.set("posted",{shirt:{attempt_at:now-1200,fb_attempt_at:now-600,media_id:"ig-existing",
+   permalink:"https://instagram.test/existing",story_id:"story-existing"}});
+ const log=await tools.run(env,async()=>{});
+ assert.match(log.join(" "),/no due routine revision/);
+ assert.equal(data.get("posted").shirt.fb_id,undefined);
+ assert.equal(calls.filter(([p])=>p.endsWith("/photos")).length,0);
+});
 test("future DayBook receipt cannot authorize or be consumed as routine content",async()=>{
  const {env,calls,row,data}=fixture();
  await approveBatch(env,{date:clock(Date.now()+86400000).date,rows:[await row()]});
