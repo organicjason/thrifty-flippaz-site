@@ -1,0 +1,89 @@
+"""Offline structural and audio continuity tests. No paid calls or private media."""
+import copy
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import numpy as np
+
+import direct
+import render
+
+
+def source(name, *, screen=False, audio=True):
+    return dict(src=name,kind='video',seconds=6,capture_order=1,has_audio=audio,
+                policy=dict(subject='screen' if screen else 'object',use='inspection',
+                    item_specific=False,windows=[dict(start=0,end=6,use='inspection',evergreen=False)],
+                    sensitive_seconds=[]),moments=[dict(start=2,end=3,description='meaningful gesture')])
+
+
+class StoryContinuityTest(unittest.TestCase):
+    def setUp(self):
+        self.sources=[source('a.mp4'),source('b.mp4')]
+        self.plan=dict(story=dict(series='The_Hunt',recipe='sourcing_run',profile='Story_Cut',
+            setup='A find',turn='The inspection',payoff='A decision',journey='Another hunt',
+            caption='Still on the hunt.',shot_roles=['Discovery','Decision']),
+            shots=[dict(src='a.mp4',at=2,dur=1.25,source_use='inspection'),
+                   dict(src='b.mp4',at=2,dur=1.25,source_use='inspection')],
+            boundaries=[dict(picture='match_cut',why='Follow the visible action',sound='lead',frames=12)])
+
+    def test_story_and_valid_handle(self):
+        self.assertEqual(direct.story_problems(self.plan,self.sources),[])
+
+    def test_boundary_required_and_caption_has_evidence(self):
+        bad=copy.deepcopy(self.plan);bad['boundaries']=[]
+        self.assertTrue(direct.story_problems(bad,self.sources))
+        bad=copy.deepcopy(self.plan);bad['story']['caption']='Sold for $140'
+        self.assertTrue(direct.story_problems(bad,self.sources,'Bought for $20'))
+        self.assertFalse(direct.story_problems(bad,self.sources,'Sold for $140'))
+
+    def test_reject_screen_or_sensitive_or_out_of_range_audio(self):
+        bad=copy.deepcopy(self.sources);bad[1]['policy']['subject']='screen'
+        self.assertTrue(direct.story_problems(self.plan,bad))
+        bad=copy.deepcopy(self.sources);bad[1]['policy']['sensitive_seconds']=[1]
+        self.assertTrue(direct.story_problems(self.plan,bad))
+        bad=copy.deepcopy(self.plan);bad['shots'][1]['at']=0
+        self.assertTrue(direct.story_problems(bad,self.sources))
+        bad=copy.deepcopy(self.sources);bad[1]['has_audio']=False
+        self.assertTrue(direct.story_problems(self.plan,bad))
+
+    def test_slots_include_evidence_and_legal_audio_handles(self):
+        slots,aliases,view=direct.owner_slot_catalog(self.sources,{'a.mp4':[10]*12,'b.mp4':[10]*12})
+        self.assertTrue(slots)
+        self.assertEqual(set(aliases.values()),{'a.mp4','b.mp4'})
+        self.assertTrue(any(x['moments'] for x in view[0]['slots']))
+        self.assertTrue(any(x['audio_before_frames']>0 for x in view[1]['slots']))
+        for row in view:
+            for slot in row['slots']:
+                self.assertGreaterEqual(slot['at']-slot['audio_before_frames']/24,-1e-6)
+                self.assertLessEqual(slot['at']+slot['dur']+slot['audio_after_frames']/24,6+1e-6)
+        bad=copy.deepcopy(self.sources);bad[1]['policy']['subject']='screen'
+        _,_,view=direct.owner_slot_catalog(bad,{})
+        self.assertTrue(all(x['audio_before_frames']==x['audio_after_frames']==0 for x in view[1]['slots']))
+
+    def test_audio_lead_and_tail_keep_picture_duration(self):
+        # Real decoded PCM from generated, non-user audiovisual fixture files.
+        with tempfile.TemporaryDirectory() as tmp:
+            for name,freq in [('a.mp4',330),('b.mp4',660)]:
+                subprocess.run(['ffmpeg','-v','error','-y','-f','lavfi','-i','color=black:s=64x64:r=24',
+                    '-f','lavfi','-i',f'sine=frequency={freq}:sample_rate=48000','-t','6',
+                    '-c:v','libx264','-c:a','aac',str(Path(tmp)/name)],check=True)
+            shots=copy.deepcopy(self.plan['shots'])
+            shots[0]['owner_audio_mute']=True
+            lead=render.compose_owner_audio(shots,self.plan['boundaries'],tmp)
+            self.assertEqual(lead.shape,(120000,2))
+            self.assertEqual(float(np.max(np.abs(lead[:35000]))),0)
+            self.assertGreater(float(np.max(np.abs(lead[40000:60000]))),0.01)
+            shots[0]['owner_audio_mute']=False
+            shots[1]['owner_audio_mute']=True
+            tail=render.compose_owner_audio(shots,[dict(sound='tail',frames=12)],tmp)
+            self.assertEqual(tail.shape,(120000,2))
+            self.assertGreater(float(np.max(np.abs(tail[60000:80000]))),0.01)
+            self.assertEqual(float(np.max(np.abs(tail[90000:]))),0)
+            cut=render.compose_owner_audio(shots,[dict(sound='cut',frames=0)],tmp)
+            self.assertEqual(float(np.max(np.abs(cut[60000:]))),0)
+
+if __name__=='__main__':
+    unittest.main()
