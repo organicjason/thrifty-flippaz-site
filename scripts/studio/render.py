@@ -727,7 +727,40 @@ def get_samples(src,at,seconds):
     return out
 
 
-def compose_owner_audio(shots,boundaries,media):
+def audio_gain(samples,target_db=-20.0,max_gain_db=8.0):
+    """Match audible source levels by active RMS. Do not amplify digital silence."""
+    import numpy as np
+    if not len(samples):
+        return 1.0
+    full=len(samples)//4800*4800
+    blocks=samples[:full].reshape(-1,4800,2) if full else samples[None,:,:]
+    rms=np.sqrt(np.mean(blocks**2,axis=(1,2)))
+    active=rms[rms>10**(-42/20)]
+    if not len(active):
+        return 1.0
+    current=float(np.sqrt(np.mean(active**2)))
+    gain_db=min(max_gain_db,max(-12.0,target_db-20*np.log10(current)))
+    return float(10**(gain_db/20))
+
+
+def room_tone(track,total):
+    """Crossfade repetitions of an actual checked source interval; never generate sound."""
+    import numpy as np
+    if not len(track) or not np.any(track):
+        return np.zeros((total,2),dtype=np.float32)
+    fade=min(4800,len(track)//4)
+    step=len(track)-fade
+    mix=np.zeros((total+len(track),2),dtype=np.float32)
+    mask=np.ones((len(track),1),dtype=np.float32)
+    if fade:
+        w=np.linspace(0,1,fade,dtype=np.float32)[:,None]
+        mask[:fade]=w;mask[-fade:]=w[::-1]
+    for offset in range(0,total,step):
+        mix[offset:offset+len(track)]+=track*mask
+    return mix[:total]
+
+
+def compose_owner_audio(shots,boundaries,media,ambience=None):
     """One frame-aligned sound timeline. A J/L cut uses only validated source handles.
 
     The clip sound stays in sync with its picture. A lead starts the incoming clip's sound
@@ -739,9 +772,13 @@ def compose_owner_audio(shots,boundaries,media):
     edges=np.cumsum([0]+lengths)
     bed=np.zeros((int(edges[-1]),2),dtype=np.float32)
     sources=[audio_source(s,media) for s in shots]
+    gains=[]
     # Short fades prevent clicks at unbridged cuts, without erasing meaningful speech/breaths.
     for i,(shot,src) in enumerate(zip(shots,sources)):
         a=get_samples(src,shot.get('at',0),snap(shot['dur']))
+        gain=audio_gain(a)
+        gains.append(gain)
+        a*=gain
         n=min(960,len(a)//2)
         if n:
             fade=np.linspace(0,1,n,dtype=np.float32)[:,None]
@@ -777,19 +814,31 @@ def compose_owner_audio(shots,boundaries,media):
             handle=get_samples(sources[idx],at+snap(shots[idx]['dur']),n/48000)
             weight=np.linspace(1,0,n,dtype=np.float32)[:,None]
         # Constant-duration linear crossfade; unvoiced/silent picture audio is naturally replaced.
-        bed[start:end]=bed[start:end]*(1-weight)+handle*weight
+        bed[start:end]=bed[start:end]*(1-weight)+handle*gains[idx]*weight
+    if ambience:
+        src=audio_source(ambience,media)
+        if src is None:
+            raise ValueError('Planned original room-tone source has no usable audio')
+        original=get_samples(src,ambience.get('at',0),ambience['dur'])
+        original*=audio_gain(original,target_db=-26.0,max_gain_db=6.0)
+        tone=room_tone(original,len(bed))
+        # Duck the bed underneath active original audio. Smooth the gain, not speech timing.
+        blocks=np.array([np.sqrt(np.mean(bed[i:i+4800]**2)) for i in range(0,len(bed),4800)])
+        gains=np.interp(np.arange(len(bed)),np.arange(len(blocks))*4800+2400,
+                        np.where(blocks>10**(-36/20),0.24,1.0))
+        bed+=tone*gains[:,None]
     peak=float(np.max(np.abs(bed))) if bed.size else 0
     if peak>0.95:
         bed*=0.95/peak
     return bed
 
 
-def mix_continuity_audio(shots,boundaries,media,video,out,tmp):
+def mix_continuity_audio(shots,boundaries,media,video,out,tmp,ambience=None):
     import wave
     import numpy as np
     if len(boundaries)!=len(shots)-1:
         raise ValueError('Expected one audio decision per cut')
-    samples=compose_owner_audio(shots,boundaries,media)
+    samples=compose_owner_audio(shots,boundaries,media,ambience)
     path=os.path.join(tmp,'continuous.wav')
     with wave.open(path,'wb') as f:
         f.setnchannels(2);f.setsampwidth(2);f.setframerate(48000)
@@ -848,7 +897,7 @@ def render(plan, media, out):
                         '-c', 'copy', '-movflags', '+faststart', silent], check=True)
         if plan.get('owner_original_audio') is True:
             if 'boundaries' in plan:
-                mix_continuity_audio(shots,plan['boundaries'],media,silent,out,tmp)
+                mix_continuity_audio(shots,plan['boundaries'],media,silent,out,tmp,plan.get('audio_bed'))
             else:
                 mix_owner_audio(shots,media,silent,out,tmp)
     return out
