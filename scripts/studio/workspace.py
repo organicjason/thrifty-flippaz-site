@@ -252,6 +252,8 @@ def stage(ids, media, transfers=1):
 
 def names(plan):
     used = {s['src'] for s in plan['shots'] if s.get('src')}
+    if isinstance(plan.get('audio_bed'),dict) and plan['audio_bed'].get('src'):
+        used.add(plan['audio_bed']['src'])
     for name in used:
         if Path(name).name != name or name in {'.', '..'} or '\\' in name:
             raise ValueError('Expected a media filename')
