@@ -4299,5 +4299,83 @@
   "category": null,
   "price": null,
   "tags": []
+ },
+ "sold-editorial-major-score-fur-2026-11": {
+  "attempt_at": 1797444033,
+  "fb_attempt_at": 1797444033,
+  "media_id": "17884397691554643",
+  "permalink": "https://www.instagram.com/p/DhBNCDmjTT_/",
+  "at": 1797444238,
+  "hour_pt": 10,
+  "weekday": "Wed",
+  "category": "sold",
+  "price": 375,
+  "tags": [
+   "#goodwillfinds",
+   "#thriftflip",
+   "#santacruzvintage",
+   "#bayareavintage",
+   "#thriftyflippaz"
+  ],
+  "photos": 3,
+  "pace": "A",
+  "format": "carousel",
+  "tagset": "#goodwillfinds #thriftflip #santacruzvintage #bayareavintage #thriftyflippaz",
+  "via": "cloudflare",
+  "story_id": "18115945493578439",
+  "fb_id": "1445882415278612_122110410999573411",
+  "fb_published_at": 1797444254,
+  "fb_story_id": "off"
+ },
+ "sold-editorial-estate-bin-fats-domino-2026-12-04": {
+  "attempt_at": 1797448832,
+  "fb_attempt_at": 1797448832,
+  "media_id": "17868228807697031",
+  "permalink": "https://www.instagram.com/p/DhBW0zuoxnu/",
+  "at": 1797449374,
+  "hour_pt": 11,
+  "weekday": "Wed",
+  "category": "sold",
+  "price": 125,
+  "tags": [
+   "#estatesalefinds",
+   "#thriftflip",
+   "#santacruzvintage",
+   "#bayareavintage",
+   "#thriftyflippaz"
+  ],
+  "photos": 3,
+  "pace": "A",
+  "format": "carousel",
+  "tagset": "#estatesalefinds #thriftflip #santacruzvintage #bayareavintage #thriftyflippaz",
+  "via": "cloudflare",
+  "story_id": "17960038440337417",
+  "fb_id": "1445882415278612_122110444929573411",
+  "fb_published_at": 1797449399,
+  "fb_story_id": "off"
+ },
+ "thrift-smarter-vintage-tees": {
+  "attempt_at": 1797454233,
+  "fb_attempt_at": 1797454233,
+  "media_id": "17917920384484546",
+  "permalink": "https://www.instagram.com/p/DhBhEnfI1K2/",
+  "at": 1797454748,
+  "hour_pt": 12,
+  "weekday": "Wed",
+  "category": "guide",
+  "price": null,
+  "tags": [
+   "#thriftingtips",
+   "#vintagetshirts",
+   "#santacruzvintage",
+   "#bayareavintage",
+   "#thriftyflippaz"
+  ],
+  "photos": 5,
+  "pace": "A",
+  "format": "carousel",
+  "tagset": "#thriftingtips #vintagetshirts #santacruzvintage #bayareavintage #thriftyflippaz",
+  "via": "cloudflare",
+  "story_id": "17873751189658024"
  }
 }
