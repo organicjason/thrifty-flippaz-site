@@ -89,6 +89,14 @@ class TestBundles(unittest.TestCase):
         h["assets"][K]["sha256"]=D
         self.assertEqual(m.next_request(h,set()),(None,1))
 
+    def test_project_real_report_uses_only_selected_bound_moments(self):
+        mem=dict(labels={A:dict(private=False,description="walking with an item",objects=["knife"]), B:dict(private=True,description="screen")},moment_index=dict(by={"source":{A:["one","two","bad"]}},moments={"one":dict(source=A,start_ms=0,end_ms=1200,use="travel",scope="review",evidence="vision"),"two":dict(source=A,start_ms=1200,end_ms=2000,use="speech_cue",scope="context_only"),"bad":dict(source=B,start_ms=0,end_ms=100,use="search",scope="review")}))
+        report=m.project_report(mem,[A])
+        self.assertEqual(set(report),{A})
+        self.assertEqual(report[A]["moments"],[dict(start_ms=0,end_ms=1200,use="travel",scope="review",evidence="vision")])
+        with self.assertRaises(ValueError): m.project_report(mem,[B])
+        with self.assertRaises(ValueError): m.project_report(mem,[C])
+
     def test_library_capture_and_unavailable_original(self):
         self.memory["labels"][D]=dict(ids=[M],kind="video",captured=T-10,time_basis="exif")
         sheet=m.make_sheet(self.timeline,self.memory,DAY,self.ids-{K})

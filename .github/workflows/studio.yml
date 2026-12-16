@@ -99,6 +99,7 @@ jobs:
         env:
           RCLONE_CONFIG: ${{ runner.temp }}/rclone.conf
           TF_VERIFIED_STAGE: '1'
+          TF_OWNER_CONTEXT: ${{ runner.temp }}/owner-request.context.json
           TF_SERIAL_VIDEO_BUDGET: '1'
           OPENAI_DAILY_BUDGET_USD: '2.00'
           STUDIO_MODEL: gpt-4o

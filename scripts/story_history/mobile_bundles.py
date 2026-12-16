@@ -147,6 +147,34 @@ def prepare_request(history, event):
     return request(history,output)
 
 
+def project_report(memory, digests):
+    """Project the actual existing moment-index report onto the exact selected originals.
+
+    Untied reference leads, unverified speech and private source pixels are not facts.
+    This is editorial context only; Studio still validates every chosen window.
+    """
+    idx=memory.get("moment_index",{})
+    nodes=idx.get("moments",{})
+    index=idx.get("by",{}).get("source",{})
+    labels=memory.get("labels",{})
+    report={}
+    for sha in digests:
+        row=labels.get(sha,{})
+        if not row or row.get("private") is not False or not isinstance(row.get("description"),str):
+            raise ValueError("Selected original awaits its analyzed report")
+        moments=[]
+        for key in index.get(sha,[]):
+            node=nodes.get(key,{})
+            if node.get("source")!=sha or node.get("scope")=="context_only":
+                continue
+            moments.append({k:node[k] for k in ("start_ms","end_ms","use","scope","evidence") if k in node})
+        if not moments:
+            raise ValueError("Selected original awaits its moment index")
+        report[sha]=dict(description=row["description"],objects=row.get("objects",[]),
+                         moments=sorted(moments,key=lambda n:(n["start_ms"],n.get("end_ms") or 0,n["use"])))
+    return report
+
+
 def next_request(history, paths):
     """Consume confirmed events, oldest first. A complete or interrupted delivery is never re-rendered automatically."""
     held=0

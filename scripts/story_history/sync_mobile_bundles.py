@@ -19,7 +19,7 @@ from urllib.request import Request, urlopen
 
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/"scripts"))
-from mobile_bundles import make_sheet,event_batch,next_request,PT,SHA
+from mobile_bundles import make_sheet,event_batch,next_request,project_report,PT,SHA
 WORK='02_INDEXED_VAULT/_pipeline'
 
 
@@ -205,8 +205,22 @@ def prepare_next(d,out):
     paths={p[len(WORK)+1:] for p in view.known if p.startswith(WORK+"/")}
     request,held=next_request(history,paths)
     if request:
+        # Feed the real report, not just the metadata label or a manually written brief.
+        prefix=WORK+"/day-memory/"
+        keys=[k for k in view.known if re.fullmatch(re.escape(prefix)+r"[a-f0-9]{64}\.json",k)]
+        if not keys:
+            print("Owner Studio held: moment report has not landed")
+            return
+        memory=d.record(max(keys,key=lambda k:view.known[k]["ModTime"]))
+        ids=[line for line in request.splitlines() if line in assets]
+        try:
+            report=project_report(memory,[assets[i]["sha256"] for i in ids])
+        except ValueError:
+            print("Owner Studio held: selected moment report incomplete")
+            return
         if out.resolve().is_relative_to(ROOT):
             raise ValueError("Keep owner requests outside the repository")
+        with out.with_suffix(".context.json").open("x",encoding="utf8") as f: json.dump(report,f)
         with out.open("x",encoding="utf8") as f: f.write(request)
     print(f"Owner Studio request ready: {int(bool(request))}; held: {held}")
 

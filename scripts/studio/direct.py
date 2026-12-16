@@ -541,6 +541,11 @@ def main(media, out, notes, motion=None):
         expected=list(json.loads(Path('studio-inputs.json').read_text()))
         if [s['src'] for s in sources]!=expected:
             raise SystemExit('Selected source could not be surveyed; hold the entire story')
+        report=json.loads(Path(os.environ['TF_OWNER_CONTEXT']).read_text())
+        if set(report)!={src['digest'] for src in sources}:
+            raise SystemExit('Selected source report does not match staged originals')
+        for src in sources:
+            src['analyzed_report']=report[src['digest']]
     facts = notes + '\n' + '\n'.join(words)
     user = [dict(type='text', text=f"Jay's notes: {notes or '(none)'}\nSources: {json.dumps(sources)}\n"
                  "Transcript:\n" + ('\n'.join(words) or '(no speech)') +
