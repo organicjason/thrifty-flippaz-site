@@ -4,7 +4,7 @@ from pathlib import Path
 from unittest.mock import Mock, patch
 import numpy as np
 import direct, edit_compiler as ec, render, workspace
-from test_story_continuity import source
+from test_story_continuity import source, complete_fixture
 
 def join(**kw):
     return dict(dict(picture='cut',why='Continue the relevant action',sound='cut',frames=0),**kw)
@@ -230,31 +230,24 @@ class CompilerTest(unittest.TestCase):
             s['capture_order']=i;s['description']='Denim inspection'
         src[6]['src']='06.jpg';src[6]['kind']='still'
         slots,aliases,view=direct.owner_slot_catalog(src,{})
-        def slot(i,d):
-            return next(k for k,v in slots.items() if v['src']==src[i]['src'] and v['at']==0 and v['dur']==d)
         key='film-'+'a'*64
         cb=dict(story_id=key,reason='Earlier denim inspection gives context',thread=None,beat=None,evidence=[])
         arc=dict(series='The_Hunt',recipe='sourcing_run',setup='A hunt',turn='Inspection',
                  payoff='A decision',journey='Another hunt',ending='Still looking',caption='On the hunt',
                  beats=[dict(beat='hunt_opening',purpose='Open the hunt',source='s01',effect='open_loop'),
                         dict(beat='hunt_moment',purpose='Inspect it',source='s02',effect='evidence')],callback=cb)
-        def shot(i,piece='footage',d=2.5,**kw):
-            return dict(dict(slot=slot(i,d),beat='hunt_opening' if i==0 else 'hunt_moment',piece=piece),**kw)
-        shots=[shot(0,'hook',lines=['A hunt']),shot(1,callback_flashback=True),
-               shot(2,speed_ramp='hero_slowmo'),shot(3),shot(4),
-               shot(5,d=1.25,montage_curve='exponential',montage_slots=[slot(i,1.25) for i in (5,6,7)]),
-               shot(8,'reveal',lines=['Denim','The details'],sync_anchor='attack'),
-               shot(9,'signoff',lines=['Still looking'])]
-        boundaries=[join() for _ in range(len(shots)-1)]
-        boundaries[1]=join(picture='whip_pan')
-        boundaries[3]=join(sync_anchor='attack')
-        for shot_data in shots:
-            shot_data['selection']={k:shot_data.pop(k) for k in ('slot','piece')}
-            shot_data['technique']=None
-        cut=dict(shots=shots,boundaries=boundaries,ambience_slot=None,music_start_frame=0)
-        replies=[dict(story=arc,sources_seen={a:'Denim' for a in aliases}),cut];calls=[]
+        replies=[dict(story=arc,sources_seen={a:'Denim' for a in aliases})];calls=[]
         def respond(req,**kwargs):
-            calls.append(json.loads(req.data));return io.BytesIO(json.dumps(dict(choices=[dict(message=dict(content=json.dumps(replies.pop(0))))],usage={})).encode())
+            calls.append(json.loads(req.data))
+            if replies:result=replies.pop(0)
+            else:
+                schema=calls[-1]['response_format']['json_schema']['schema']
+                result=complete_fixture(schema,[dict(piece='hook'),
+                    dict(piece='footage',technique='published_story_callback',details=dict(callback_flashback=True)),
+                    dict(piece='footage',technique='speed_ramp',details=dict(speed_ramp='hero_slowmo'),incoming=dict(picture='whip_pan')),
+                    dict(piece='reveal',details=dict(lines=['Denim','The details'],sync_anchor='attack')),
+                    dict(piece='signoff')])
+            return io.BytesIO(json.dumps(dict(choices=[dict(message=dict(content=json.dumps(result)))],usage={})).encode())
         offered=dict(story_id=key,series='The_Hunt',summary='Previous denim inspection',published_at=10,sha256='a'*64)
         music=dict(src='fixture.wav',title='Approved fixture',artist='Fixture',sha256='b'*64,at=0)
         with tempfile.TemporaryDirectory() as tmp,patch.dict(os.environ,{'OPENAI_API_KEY':'offline','TF_OWNER_BUNDLE':'f'*64}), \
@@ -263,26 +256,28 @@ class CompilerTest(unittest.TestCase):
              patch.object(workspace,'available_callbacks',return_value=[offered]), \
              patch.object(workspace,'stage_callback',return_value=dict(src='verified.mp4',sha256='a'*64,at=0)), \
              patch.object(workspace,'stage_owner_music',return_value=music), \
-             patch.object(workspace,'music_edit_cues',return_value=dict(attack_frames=[243,353],start_frames=[0],attacks=[])):
+             patch.object(workspace,'music_edit_cues',return_value=dict(attack_frames=list(range(5,720,5)),start_frames=[0],attacks=[])):
             reserve.return_value.__enter__.return_value=Mock()
             plan=direct.direct_owner_episode([{},dict(content=[dict(type='text',text=json.dumps(view))])],
                                                src,'Denim inspection',{},(slots,aliases),media=tmp)
         self.assertIsNotNone(plan);self.assertEqual(len(calls),2)
         story=calls[0]['response_format']['json_schema']['schema']['properties']['story']['properties']
         self.assertEqual(story['callback']['anyOf'][0]['properties']['story_id']['enum'],[key])
-        edit=calls[1]['response_format']['json_schema']['schema']['properties']
-        self.assertIn('hero_slowmo',edit['shots']['items']['properties']['speed_ramp']['anyOf'][0]['enum'])
-        self.assertIn('cross_dissolve',edit['boundaries']['items']['properties']['picture']['enum'])
-        self.assertIn('montage_slots',edit['shots']['items']['properties'])
-        self.assertIn('selection',edit['shots']['items']['properties'])
-        self.assertNotIn('slot',edit['shots']['items']['properties'])
+        edit=calls[1]['response_format']['json_schema']['schema']
+        details=edit['$defs']['shot_details']['properties']
+        boundary=edit['$defs']['incoming_boundary']['properties']
+        self.assertIn('hero_slowmo',details['speed_ramp']['anyOf'][0]['enum'])
+        self.assertIn('cross_dissolve',boundary['picture']['enum'])
+        self.assertIn('montage_slots',details)
+        self.assertIn('selection',edit['properties']['timeline']['properties']['opening']['properties'])
+        self.assertNotIn('slot',details)
         self.assertIn('LOCKED BEAT -> EXACT SOURCE SLOT',json.dumps(calls[1]['messages']))
         self.assertIn('editorial_decisions',plan)
-        self.assertIn('attack',edit['boundaries']['items']['properties']['sync_anchor']['anyOf'][0]['enum'])
+        self.assertIn('attack',boundary['sync_anchor']['anyOf'][0]['enum'])
         self.assertIn(key,json.dumps(calls[0]['messages']));self.assertIn('Previous denim inspection',json.dumps(calls[1]['messages']))
         self.assertEqual(plan['shots'][1]['callback_media']['src'],'verified.mp4')
         self.assertEqual(plan['shots'][2]['speed_ramp'],'hero_slowmo')
         self.assertEqual(plan['boundaries'][1]['picture_frames'],6)
-        self.assertEqual([ec.frames(s) for s in plan['shots'] if s.get('montage_curve')],ec.montage_lengths(3,'exponential'))
-        self.assertEqual(plan['boundaries'][3]['resolved_attack_frame'],243)
+        self.assertIn('montage_curve',details)
+        self.assertIn('graphic_attack_frame',plan['shots'][3])
         # All controls actually crossed the serialized API and passed normal plan validation.

@@ -25,6 +25,43 @@ def source(name, *, screen=False, audio=True):
                     sensitive_seconds=[]),moments=[dict(start=2,end=3,description='meaningful gesture')])
 
 
+def complete_fixture(schema, preferences=(), caption='Still looking'):
+    """Schema-shaped model stand-in. No creative output or paid request."""
+    fields=schema['properties']['timeline']['properties']
+    details=schema['$defs']['shot_details']['properties']
+    timeline={}
+    for i,(field,node) in enumerate(fields.items()):
+        required=node['properties']['selection']['anyOf']
+        pref=preferences[i] if i<len(preferences) else {}
+        piece=pref.get('piece','hook' if i==0 else 'signoff' if field=='ending' else 'footage')
+        choices=[v for v in required if piece in v['properties']['piece']['enum']]
+        if pref.get('technique'):
+            def supports(v):
+                tech=v['properties']['technique']
+                return pref['technique'] in tech.get('enum',[]) or any(pref['technique'] in a.get('enum',[]) for a in tech.get('anyOf',[]))
+            choices=[v for v in choices if supports(v)]
+            if not choices:raise AssertionError('Fixture requested a technique not actually offered: '+pref['technique'])
+        variant=(choices or required)[0]['properties']
+        piece=variant['piece']['enum'][0]
+        sel=dict(slot=variant['slot']['enum'][0],piece=piece,technique=None)
+        if variant['technique'].get('type')=='string':
+            sel['technique']=variant['technique']['enum'][0]
+        if pref.get('technique'):
+            sel['technique']=pref['technique']
+        data={k:None for k in details}
+        if piece in ('hook','tag','reveal','sticker','signoff','gag_card'):data['lines']=['Still looking']
+        if piece=='callout':data['label']='A closer look'
+        if piece in ('stat','ladder'):data['rows']=[dict(label='Inspection',price=None,note=None,struck=None,gold=None,value='1',frac=.5)]
+        if sel['technique']=='message_crop':data['screen_crop']=dict(x=100,y=200,w=800,h=600)
+        data.update(pref.get('details',{}))
+        timeline[field]=dict(selection=sel,details=data)
+        if i:timeline[field]['incoming']=dict(picture='cut',why='Continue the actual action',sound='cut',frames=0,sync_anchor=None,**{})
+        if i:timeline[field]['incoming'].update(pref.get('incoming',{}))
+    result=dict(timeline=timeline,ambience_slot=None,caption=caption)
+    if 'music_start_frame' in schema['properties']:result['music_start_frame']=schema['properties']['music_start_frame']['enum'][0]
+    return result
+
+
 class StoryContinuityTest(unittest.TestCase):
     def setUp(self):
         self.sources=[source('a.mp4'),source('b.mp4')]
@@ -59,21 +96,18 @@ class StoryContinuityTest(unittest.TestCase):
                  payoff='Decision',journey='Another hunt',ending='Still looking',caption='On the hunt',
                  beats=[dict(beat='hunt_opening',purpose='Open the hunt',source='s01',effect='open_loop'),
                         dict(beat='hunt_moment',purpose='Inspect it',source='s02',effect='evidence')],callback=None)
-        a=next(k for k,v in slots.items() if v['src']=='a.mp4' and v['at']==0 and v['dur']==2.5)
-        b=next(k for k,v in slots.items() if v['src']=='b.mp4' and v['at']==0 and v['dur']==2.5)
-        raw=dict(shots=[dict(slot=a,beat='hunt_opening',piece='hook',lines=['A hunt']),
-                        dict(slot=b,beat='hunt_moment',piece='gag_card',lines=['Inspection'],camera='pull',focal=[0.2,0.8])],
-                 boundaries=[dict(picture='cut',why='Continue the hunt',sound='lead',frames=20)],ambience_slot=None)
         # Capture the actual JSON at the HTTP boundary. No paid model, Drive or rendering.
         import openai_budget
         requests=[]
-        replies=[dict(story=arc,sources_seen={'s01':'Opening','s02':'Inspection'}),raw]
+        replies=[dict(story=arc,sources_seen={'s01':'Opening','s02':'Inspection'}),None]
         def respond(request, **kwargs):
             requests.append(json.loads(request.data))
             reply=replies.pop(0)
             if len(requests)==2:
-                allowed=requests[-1]['response_format']['json_schema']['schema']['properties']['music_start_frame']['enum']
+                schema=requests[-1]['response_format']['json_schema']['schema']
+                allowed=schema['properties']['music_start_frame']['enum']
                 self.assertGreater(len(allowed),1)
+                reply=complete_fixture(schema,[{}, {}, {}, dict(piece='gag_card',details=dict(camera='pull',focal=[.2,.8])),{}])
                 reply['music_start_frame']=allowed[1]
             return io.BytesIO(json.dumps(dict(choices=[dict(message=dict(content=json.dumps(reply)))],
                                               usage={})).encode())
@@ -98,8 +132,7 @@ class StoryContinuityTest(unittest.TestCase):
                  patch.dict(os.environ,{'OPENAI_API_KEY':'offline-fixture','TF_OWNER_BUNDLE':'a'*64}), \
                  patch.object(workspace,'stage_owner_music',return_value=music) as stage, \
                  patch.object(openai_budget,'reserve_studio') as reservation, \
-                 patch.object(direct.urllib.request,'urlopen',side_effect=respond), \
-                 patch.object(direct,'validate',return_value=[]):
+                 patch.object(direct.urllib.request,'urlopen',side_effect=respond):
                 reservation.return_value.__enter__.return_value=Mock()
                 plan=direct.direct_owner_episode([{},dict(content=[dict(type='text',text=catalog),source_image])],
                                                  sources,'',{},(slots,aliases),media=tmp)
@@ -109,6 +142,12 @@ class StoryContinuityTest(unittest.TestCase):
             edit_schema=requests[1]['response_format']['json_schema']['schema']
             self.assertNotIn('shots',story_schema['properties'])
             self.assertNotIn('story',edit_schema['properties'])
+            self.assertNotIn('shots',edit_schema['properties'])
+            self.assertIn('timeline',edit_schema['required'])
+            self.assertIn('opening',edit_schema['properties']['timeline']['required'])
+            self.assertIn('ending',edit_schema['properties']['timeline']['required'])
+            self.assertEqual(len(plan['shots']),5)
+            self.assertGreaterEqual(sum(s['dur'] for s in plan['shots']),10)
             messages=[r['messages'][1]['content'] for r in requests]
             texts=['\n'.join(p['text'] for p in msg if p['type']=='text') for msg in messages]
             # The actual outgoing requests contain the original owner evidence and
@@ -134,14 +173,14 @@ class StoryContinuityTest(unittest.TestCase):
             self.assertIn('ACTUAL APPROVED MUSIC FOR THIS EDIT',texts[1])
             self.assertIn('Approved test rhythm',texts[1])
             self.assertIn(json.dumps(music['timing']['attack_frames']),texts[1])
-            self.assertIn('camera',edit_schema['properties']['shots']['items']['properties'])
-            self.assertIn('focal',edit_schema['properties']['shots']['items']['properties'])
+            self.assertIn('camera',edit_schema['$defs']['shot_details']['properties'])
+            self.assertIn('focal',edit_schema['$defs']['shot_details']['properties'])
             self.assertEqual(plan['music']['sha256'],music['sha256'])
             self.assertGreater(plan['music']['at'],0)
             self.assertEqual(plan['music']['at']*24,edit_schema['properties']['music_start_frame']['enum'][1])
-            self.assertEqual(plan['shots'][1]['focal'],[0.2,0.8])
-            self.assertEqual(plan['shots'][1]['camera'],'pull')
-            self.assertEqual(render.MO.camera_params(plan['shots'][1])[2:],(.2,.8))
+            self.assertEqual(plan['shots'][3]['focal'],[0.2,0.8])
+            self.assertEqual(plan['shots'][3]['camera'],'pull')
+            self.assertEqual(render.MO.camera_params(plan['shots'][3])[2:],(.2,.8))
             # Use the actual audio mixer on the selected source and offset, not another render.
             sound_shots=[dict(x,owner_audio_mute=True) for x in plan['shots']]
             mix=render.compose_owner_audio(sound_shots,plan['boundaries'],tmp,music=plan['music'])
@@ -157,8 +196,92 @@ class StoryContinuityTest(unittest.TestCase):
                 self.assertEqual(ref['image_url']['detail'],'high')
             self.assertEqual(sum(p['type']=='image_url' for p in messages[1]),1+len(direct.BENCH_SHEETS))
         self.assertEqual(plan['story']['profile'],cb.brief_for('The_Hunt')['profile']['name'])
-        self.assertEqual(plan['story']['shot_roles'],['Open the hunt','Inspect it'])
+        self.assertEqual(plan['story']['shot_roles'],['A hunt','Open the hunt','Open the hunt','Inspect it','Still looking'])
         self.assertEqual(plan['boundaries'][0]['sound'],'cut')
+
+    def test_retained_three_beat_failure_cannot_be_a_complete_edit(self):
+        import creative_brief as cb
+        sources=[source(f'{i}.mp4',screen=i==0,audio=False) for i in range(10)]
+        for i,clip in enumerate(sources):clip['capture_order']=i
+        sources[0]['policy']['windows']=[dict(start=0,end=2.5,use='inspection',evergreen=False)]
+        sources[6]['policy']['windows']=[dict(start=0,end=2,use='inspection',evergreen=False)]
+        slots,aliases,_=direct.owner_slot_catalog(sources,{})
+        arc=dict(series='Twenty_Dollar_Come_Up',setup='A sale',turn='Go hunting',payoff='An inspection',
+                 ending='Not sold yet',recipe='sourcing_run',profile='Story_Cut',journey='Next hunt',caption='Still looking',
+                 beats=[dict(beat=b,purpose=b,source=a,effect=e) for b,a,e in
+                    [('verified_20_start','s01','evidence'),('real_hunt_and_purchase_if_confirmed','s05','momentum'),
+                     ('verified_sale_or_honest_cliffhanger','s07','open_loop')]],callback=None)
+        schema=direct.constrain_edit_choices(direct.owner_plan_schema(slots,aliases),slots)
+        layout=direct.complete_edit_contract(schema,slots,aliases,sources,arc)
+        self.assertGreaterEqual(sum(r['duration'] for r in layout),15)
+        self.assertGreaterEqual(len(layout),5)
+        self.assertEqual(layout[0]['beat'],'hook');self.assertEqual(layout[-1]['beat'],'ending')
+        self.assertTrue(any('callout' in ps for r in layout for ps in r['choices'].values()))
+        with self.assertRaisesRegex(ValueError,'complete locked timeline'):
+            direct.unpack_complete_edit(dict(shots=[dict(piece='footage')]*3),layout,slots)
+        response=complete_fixture(schema)
+        missing=copy.deepcopy(response);del missing['timeline']['ending']
+        with self.assertRaisesRegex(ValueError,'omitted'):
+            direct.unpack_complete_edit(missing,layout,slots)
+        wrong=copy.deepcopy(response);wrong['timeline']['opening']['selection']['piece']='footage'
+        with self.assertRaisesRegex(ValueError,'outside'):
+            direct.unpack_complete_edit(wrong,layout,slots)
+        screen_role=next(r for r in layout if r['beat']=='verified_20_start' and
+                         all(slots[k]['src']=='0.mp4' for k in r['choices']))
+        node=response['timeline'][screen_role['field']]
+        # Saved failure included fake unused overlay lines on footage. They cannot
+        # leak into the rendered copy or veto verified source pixels.
+        node['details']['lines']=['The Buck knife deal.']
+        cut=direct.unpack_complete_edit(response,layout,slots)
+        plan,errors=direct.bind_owner_slots(dict(cut,story=arc,sources_seen={a:'Observed' for a in aliases}),slots,aliases)
+        self.assertEqual(errors,[])
+        self.assertNotIn('lines',next(s for s in plan['shots'] if s['src']=='0.mp4'))
+        plan=direct.EC.editorial_intent(plan,sources,cb.brief_for(arc['series']))
+        self.assertEqual(direct.validate(plan,sources,'',{},owner_bundle=True),[])
+        self.assertEqual(direct.story_problems(plan,sources,'',aliases),[])
+        compiled,errors=direct.EC.compile_plan(plan,sources,None)
+        self.assertEqual(errors,[])
+        self.assertGreaterEqual(sum(direct.EC.frames(x) for x in compiled['shots']),360)
+
+    def test_complete_archive_contract_preserves_mixed_montage_compiler(self):
+        import creative_brief as cb
+        sources=[source(f'{i}.mp4',audio=False) for i in range(10)]
+        for i,clip in enumerate(sources):
+            clip['capture_order']=i
+            if i%2:clip['kind']='still'
+        slots,aliases,_=direct.owner_slot_catalog(sources,{})
+        arc=dict(series='Still_On_The_Hunt',setup='Archive of finds',turn='More finds',payoff='Still looking',
+                 ending='Still on the hunt',recipe='weekly_haul',
+                 profile=cb.brief_for('Still_On_The_Hunt')['profile']['name'],
+                 journey='Another hunt',caption='Still looking',callback=None,
+                 beats=[dict(beat=b,source=a,purpose=b,effect='momentum') for b,a in
+                    [('three_slow_archive_heroes','s01'),('accelerating_distinct_photo_or_find_montage','s02'),
+                     ('thousands_of_finds_still_on_the_hunt','s09')]])
+        schema=direct.constrain_edit_choices(direct.owner_plan_schema(slots,aliases),slots)
+        layout=direct.complete_edit_contract(schema,slots,aliases,sources,arc)
+        r=next(r for r in layout if r['montage'])
+        response=complete_fixture(schema)
+        node=response['timeline'][r['field']]
+        start=node['selection']['slot']
+        ids=[start]
+        for k in r['montage_ids']:
+            if slots[k]['src'] not in {slots[x]['src'] for x in ids}:
+                ids.append(k)
+            if len(ids)==3:break
+        self.assertEqual(len(ids),3)
+        self.assertEqual({next(s['kind'] for s in sources if s['src']==slots[k]['src']) for k in ids},{'video','still'})
+        node['selection']['technique']='montage'
+        node['details'].update(montage_slots=ids,montage_curve='exponential')
+        cut=direct.unpack_complete_edit(response,layout,slots)
+        plan,errors=direct.bind_owner_slots(dict(cut,story=arc,sources_seen={a:'Observed' for a in aliases}),slots,aliases)
+        self.assertEqual(errors,[])
+        plan=direct.EC.editorial_intent(plan,sources,cb.brief_for(arc['series']))
+        self.assertEqual(direct.validate(plan,sources,'',{},owner_bundle=True),[])
+        self.assertEqual(direct.story_problems(plan,sources,'',aliases),[])
+        compiled,errors=direct.EC.compile_plan(plan,sources,None)
+        self.assertEqual(errors,[])
+        self.assertEqual([direct.EC.frames(s) for s in compiled['shots'] if s.get('montage_curve')],
+                         direct.EC.montage_lengths(3,'exponential'))
 
     def test_semantic_moment_preserved_and_full_graphics_available(self):
         clip=source('semantic.mp4')
