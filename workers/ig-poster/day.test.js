@@ -3,7 +3,8 @@ import assert from "node:assert/strict";
 import worker,* as tools from "./index.js";
 import {clock,hash,book,BASE,IG,PAGE,DayBook,calendarPrior,calendarWeek} from "./day.js";
 import {approveBatch,review,movie} from "./review.js";
-import {dispatch} from "./delivery.js";
+import {dispatch as dispatchReal} from "./delivery.js";
+const dispatch=(env,tools)=>dispatchReal(env,tools,async()=>{});
 const realTime=Date.now, network=globalThis.fetch;
 const start=Date.parse("2026-12-15T16:00:00Z");
 const item={kind:"item",id:"shirt",caption:"Tag and dimensions",image_url:"https://thriftyflippaz.com/a.jpg",
@@ -11,15 +12,19 @@ const item={kind:"item",id:"shirt",caption:"Tag and dimensions",image_url:"https
 function fixture(){
  let now=start; Date.now=()=>now;
  const data=new Map([["posted",{}]]),db=new Map();
- const obj=new DayBook({storage:{transaction:async fn=>fn({get:k=>structuredClone(db.get(k)),put:(k,v)=>db.set(k,structuredClone(v))})}});
+ let chain=Promise.resolve();
+ const obj=new DayBook({storage:{transaction:fn=>{
+   const result=chain.then(()=>fn({get:k=>structuredClone(db.get(k)),put:(k,v)=>db.set(k,structuredClone(v))}));
+   chain=result.catch(()=>{});return result;
+ }}});
  const env={SITE:"https://local.test",IG_TOKEN:"invalid",DAY:{idFromName:()=>1,get:()=>({fetch:(url,opts)=>obj.fetch(new Request(url,opts))})},
-   STATE:{get:async k=>structuredClone(data.get(k)),put:async(k,v)=>data.set(k,JSON.parse(v)),delete:async k=>data.delete(k)}};
- const calls=[],active={stock:true,changed:false,ambiguous:false,item};
+   STATE:{get:async(k,type)=>{const v=structuredClone(data.get(k));return type||v===undefined?v:JSON.stringify(v)},put:async(k,v)=>data.set(k,JSON.parse(v)),delete:async k=>data.delete(k)}};
+ const calls=[],active={stock:true,changed:false,ambiguous:false,item,photo:"picture"};
  globalThis.fetch=async(url,opts={})=>{
     const u=new URL(url),args=Object.fromEntries(opts.body||[]);calls.push([u.pathname,args]);
     if(url.endsWith("ig-ids.json"))return Response.json(active.stock?[active.item.id]:[]);
     if(url.includes("/feeds/ig/"))return Response.json(active.changed?{...active.item,caption:"edited"}:active.item);
-    if(url.endsWith(".jpg"))return new Response("picture",{headers:{"content-type":"image/jpeg"}});
+    if(url.endsWith(".jpg"))return new Response(active.photo,{headers:{"content-type":"image/jpeg"}});
     if(u.pathname.endsWith("/me/accounts"))return Response.json({data:[{id:PAGE,instagram_business_account:{id:IG},access_token:"invalid"}]});
     if(u.hostname==="rupload.facebook.com")return Response.json({success:true});
     if(u.pathname.endsWith("/media_publish")&&active.ambiguous)throw Error("lost response");
@@ -37,7 +42,7 @@ function fixture(){
  const row=async(q=item,targets=["instagram:feed"])=>({id:q.id,revision:await hash(JSON.stringify(q)),minute:480,targets,
     media:{[item.image_url]:await hash("picture"),[item.story_url]:await hash("picture")}});
  const approve=async(q,targets)=>approveBatch(env,{date:clock().date,rows:[await row(q,targets)]});
- return {env,calls,active,data,view,approve,row,advance:()=>now+=600000};
+ return {env,calls,active,data,db,view,approve,row,advance:(minutes=10)=>now+=minutes*60000};
 }
 test.afterEach(()=>{Date.now=realTime;globalThis.fetch=network});
 test("no public access to approval, previews or API, no approval from a GET",async()=>{
@@ -141,11 +146,10 @@ test("legacy timer skips both previously posted calendar destinations during pos
  const q={...item,id:newCalendar,kind:"sales"};active.item=q;
  await approve(q,["instagram:feed","facebook:feed"]);
  data.set("posted",{[oldCalendar]:{media_id:"ig-old",fb_id:"fb-old"}});
- const get=env.STATE.get;
- env.STATE.get=async(k,type)=>{const v=await get(k);return type||v===undefined?v:JSON.stringify(v)};
+
  const logs=[],log=console.log;console.log=(...a)=>logs.push(a.join(" "));
- try{await worker.scheduled({},env,{});}finally{console.log=log;}
- assert.match(logs.join("\n"),/no due approved revision/);
+ try{await dispatch(env,tools);logs.push(...await tools.run(env,async()=>{}));}finally{console.log=log;}
+ assert.match(logs.join("\n"),/no due routine revision/);
  assert.equal(calls.filter(([p])=>p.endsWith("/media_publish")).length,0);
  assert.deepEqual(data.get("posted"),{[oldCalendar]:{media_id:"ig-old",fb_id:"fb-old"}});
 });
@@ -174,4 +178,82 @@ test("legacy claim and scheduled claim share a weekly lock without changing othe
  assert.equal((await view()).rows[0].state,"held");
  assert.equal(calls.filter(([p])=>p.endsWith("/media_publish")).length,0);
  assert.equal(await book(env,"calendarSend",{receipt:{...receipt,channel:"facebook",id:"sales:"+oldCalendar+":facebook"}}),true);
+});
+
+
+test("routine feed posts during posting hours with empty owner queue, preserving companion destinations",async()=>{
+ const {env,calls,data}=fixture();
+ const log=await tools.run(env,async()=>{});
+ assert.ok(data.get("posted").shirt.media_id,log.join(" "));
+ assert.ok(data.get("posted").shirt.fb_id);
+ assert.ok(data.get("posted").shirt.story_id);
+ assert.equal(data.get("posted").shirt.fb_story_id,"off");
+ assert.equal(data.get("approved_queue"),undefined);
+ assert.ok(calls.some(([p])=>p.endsWith("/media_publish")));
+});
+test("future DayBook receipt cannot authorize or be consumed as routine content",async()=>{
+ const {env,calls,row,data}=fixture();
+ await approveBatch(env,{date:clock(Date.now()+86400000).date,rows:[await row()]});
+ const log=await tools.run(env,async()=>{});
+ assert.match(log.join(" "),/no due routine revision/);
+ assert.equal(calls.filter(([p])=>p.endsWith("/media_publish")).length,0);
+ assert.deepEqual(data.get("posted"),{});
+});
+test("both paths share the subject lock and randomized group gap; same-item companions allowed",async()=>{
+ const {env,data,view,approve,advance,db,calls}=fixture();
+ const q={id:"film-"+"c".repeat(64),sha:"c".repeat(64),caption:"Hunt",kind:"film",size:3,expires:start+7*86400000};
+ data.set("day:films",[q]);await approve(q,["instagram:reel","instagram:story"]);
+ const a=await book(env,"legacyStart",{subject:"shirt",prior:0});
+ assert.ok(a.delay>=0&&a.delay<=540);assert.ok(a.gap>=45*60000&&a.gap<=75*60000);
+ assert.equal(await book(env,"legacyStart",{subject:"other",prior:0}),null);
+ await dispatch(env,tools);assert.equal((await view()).rows[0].state,"scheduled");
+ await book(env,"paceRelease",{token:a.token});
+ const before=db.get("groupPace").next;
+ await dispatch(env,tools);assert.equal((await view()).rows[0].state,"scheduled");
+ Date.now=()=>before-1;assert.equal(await book(env,"legacyStart",{subject:"other",prior:0}),null);
+ Date.now=()=>before+1;await dispatch(env,tools);
+ assert.equal((await view()).rows[0].state,"published");
+ assert.equal(await book(env,"legacyStart",{subject:"shirt",prior:0}),null);
+ Date.now=()=>before+600000;await dispatch(env,tools);
+ assert.equal((await view()).rows[1].state,"published");
+ assert.equal(await book(env,"legacyStart",{subject:"other",prior:0}),null);
+});
+test("overlapping legacy starts serialize atomically and last pre-deploy post seeds gap",async()=>{
+ const {env}=fixture();
+ const prior=Date.now()+45*60000;
+ assert.equal(await book(env,"legacyStart",{subject:"shirt",prior}),null);
+ Date.now=()=>prior;
+ const starts=await Promise.all([book(env,"legacyStart",{subject:"shirt",prior}),book(env,"legacyStart",{subject:"other",prior})]);
+ assert.equal(starts.filter(Boolean).length,1);
+});
+test("routine gate rejects private video, stale stock and replaced image bytes",async()=>{
+ const {env,active}=fixture();
+ assert.equal(await tools.routineGuard(env,{...item,kind:"film"},"instagram","feed"),null);
+ const guard=await tools.routineGuard(env,item,"instagram","feed");
+ assert.ok(guard);
+ active.stock=false;await assert.rejects(guard(true),/stock changed/);
+ active.stock=true;active.photo="changed";await assert.rejects(guard(true),/media changed/);
+ assert.equal(await tools.routineGuard(env,item,"facebook","story"),null);
+});
+
+test("normal routine run then approved video cannot start until prior group gap, and vice versa",async()=>{
+ const {env,data,approve,view,db}=fixture();
+ const q={id:"film-"+"d".repeat(64),sha:"d".repeat(64),caption:"Hunt",kind:"film",size:3,expires:start+7*86400000};
+ data.set("day:films",[q]);await approve(q,["instagram:reel"]);
+ await tools.run(env,async()=>{});
+ assert.ok(data.get("posted").shirt.media_id);
+ await dispatch(env,tools);assert.equal((await view()).rows[0].state,"scheduled");
+ const next=db.get("groupPace").next;
+ Date.now=()=>next+1;
+ await dispatch(env,tools);assert.equal((await view()).rows[0].state,"published");
+ assert.equal(await book(env,"legacyStart",{subject:"third",prior:0}),null);
+});
+test("interrupted writer holds through a full gap after lease expiration",async()=>{
+ const {env,db}=fixture();
+ const a=await book(env,"legacyStart",{subject:"shirt",prior:0});
+ const group=db.get("groupPace");
+ Date.now=()=>group.busyUntil+1;
+ assert.equal(await book(env,"legacyStart",{subject:"other",prior:0}),null);
+ Date.now=()=>group.busyUntil+a.gap+1;
+ assert.ok(await book(env,"legacyStart",{subject:"other",prior:0}));
 });

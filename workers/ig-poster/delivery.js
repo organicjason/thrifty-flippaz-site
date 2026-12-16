@@ -1,4 +1,4 @@
-import {clock,hash,IG,PAGE,BASE,book,calendarPrior,requireThat as need} from "./day.js";
+import {clock,hash,IG,PAGE,BASE,book,calendarPrior,previousPace,requireThat as need} from "./day.js";
 import {freshJSON,receiptBody} from "./review.js";
 
 const GRAPH="https://graph.facebook.com/v24.0";
@@ -145,19 +145,23 @@ async function record(env,j,result){
   await env.STATE.put("posted",JSON.stringify(posted));
   if(j.slot!=="story"){
     const meta=await env.STATE.get("meta","json")||{};
-    await env.STATE.put("meta",JSON.stringify({...meta,last_post_at:now,last_run:{at:now,log:[j.channel+" "+j.slot+" · "+(result.verified?"verified":"awaiting confirmation")]}}));
+    await env.STATE.put("meta",JSON.stringify({...meta,next_gap_min:j.gap?j.gap/60000:meta.next_gap_min,last_post_at:now,last_run:{at:now,log:[j.channel+" "+j.slot+" · "+(result.verified?"verified":"awaiting confirmation")]}}));
   }
 }
-export async function dispatch(env,tools){
-  const j=await book(env,"claim",{date:clock().date});
+export async function dispatch(env,tools,wait=ms=>new Promise(r=>setTimeout(r,ms))){
+  const [meta,posted]=await Promise.all([env.STATE.get("meta","json"),env.STATE.get("posted","json")]);
+  const j=await book(env,"claim",{date:clock().date,prior:previousPace(meta,posted)});
   if(!j)return ["No due approved delivery"];
   let result;
-  try{result=await attempt(env,j,tools);}
+  try{if(j.delay)await wait(j.delay*1000);result=await attempt(env,j,tools);}
   catch(e){
     const reason=["Already posted","No current approval","Check linked Meta account","Video changed or expired","Post changed","Media or approval changed","approval or stock changed","media changed"].includes(e.message)?e.message:null;
     result={reason:reason||"Check interrupted",retry:!reason};
   }
-  await book(env,"finish",{...context(j),result});
-  if(result.remote||j.remote)await record(env,j,result);
+  try{
+    await book(env,"finish",{...context(j),result});
+    if(result.remote||j.remote)await record(env,j,result);
+  }finally{await book(env,"paceRelease",{token:j.claim});}
   return [j.channel+" "+j.slot+" · "+(result.verified?"verified":result.reason||"confirming")];
 }
+
