@@ -130,6 +130,17 @@ class Reservation(int):
             return False
 
 
+# Scoped, unmerged owner-authorized test branch. The normal production cap is unchanged.
+def owner_preview_override(purpose):
+    return (purpose == 'studio'
+            and os.getenv('GITHUB_ACTIONS') == 'true'
+            and os.getenv('GITHUB_EVENT_NAME') == 'workflow_dispatch'
+            and os.getenv('GITHUB_REF_NAME') == 'joint/315-owner-preview-budget'
+            and os.getenv('GITHUB_RUN_ATTEMPT') == '1'
+            and bool(re.fullmatch(r'\d+', os.getenv('GITHUB_RUN_ID', '')))
+            and os.getenv('TF_OWNER_BUNDLE') == 'a27a910c6997e716203fb8edac876e8e697c08a8933214d5b258e2f487294adc')
+
+
 def reserve(drive, work, model, max_input_tokens, max_output_tokens, purpose):
     """Count the full authorization, even when the remote response times out."""
     if min(max_input_tokens,max_output_tokens) <= 0:
@@ -138,11 +149,13 @@ def reserve(drive, work, model, max_input_tokens, max_output_tokens, purpose):
         day = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
         charge = upper_charge(model, max_input_tokens, max_output_tokens)
         refresh_spend(drive, work, day)
-        if spent_today(drive.known, work, day) + charge > cap_microdollars():
+        override = owner_preview_override(purpose)
+        if spent_today(drive.known, work, day) + charge > cap_microdollars() and not override:
             raise Hold('deferred: openai budget')
         ident = uuid.uuid4().hex[:16]
         drive.put_json(f'{PREFIX}{day}/{charge}-{ident}.json',
-                       dict(model=model,purpose=purpose,charge=charge))
+                       dict(model=model,purpose=purpose,charge=charge,
+                            **({'owner_override_run': os.environ['GITHUB_RUN_ID']} if override else {})))
         if datetime.datetime.now(datetime.timezone.utc).date().isoformat() != day:
             raise Hold('deferred: budget day changed')
         return Reservation(charge, drive, work, day, ident, model)
@@ -152,6 +165,8 @@ def reserve(drive, work, model, max_input_tokens, max_output_tokens, purpose):
 def reserve_studio(model):
     """Bound text and all images together by the model context. No unpriced fallback."""
     from video_intake import Drive, WORK
+    if os.getenv('GITHUB_REF_NAME') == 'joint/315-owner-preview-budget' and not owner_preview_override('studio'):
+        raise Hold('wrong bundle or unauthorized test attempt')
     if not os.getenv('RCLONE_CONFIG') or not os.getenv('TF_SERIAL_VIDEO_BUDGET'):
         raise Hold('Studio requires the shared spending ledger')
     with tempfile.TemporaryDirectory() as tmp:
