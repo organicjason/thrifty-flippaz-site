@@ -15,7 +15,7 @@
   },
   {
    "id": "house_grid",
-   "rule": "Cuts land on the 1.25 s grid (30 frames); the benchmarks' music is 96 BPM, 15 frames per beat.",
+   "rule": "The reference edits use a 1.25 s grid (30 frames); direct each new cut at the frame that serves the story and actual soundtrack. The grid is a reference, not a requirement.",
    "source": "benchmarks"
   },
   {
@@ -146,9 +146,9 @@
     "momentum",
     "continuity"
    ],
-   "what": "Straight cut, timed to the 1.25 s grid / music beat.",
+   "what": "Straight cut timed to the musical accent or picture action.",
    "why": "Rhythm (Murch's third criterion): cuts that land on the pulse feel 'right'.",
-   "rule": "Base slot grid is 30 frames; the compiler may resolve safe cuts to measured attacks in the approved recording.",
+   "rule": "Choose actual picture timing in frames; the compiler resolves requested safe cuts to measured attacks in the approved recording.",
    "avoid": "Cutting mid-word in a caption read.",
    "source": "murch",
    "benchmark": "Patina cuts every 2.5 s",

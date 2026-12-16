@@ -243,10 +243,10 @@ class CompilerTest(unittest.TestCase):
             else:
                 schema=calls[-1]['response_format']['json_schema']['schema']
                 result=complete_fixture(schema,[dict(piece='hook'),
-                    dict(piece='footage',technique='published_story_callback',details=dict(callback_flashback=True)),
-                    dict(piece='footage',technique='speed_ramp',details=dict(speed_ramp='hero_slowmo'),incoming=dict(picture='whip_pan')),
-                    dict(piece='reveal',details=dict(lines=['Denim','The details'],sync_anchor='attack')),
-                    dict(piece='signoff')])
+                    dict(piece='footage',source='s02',technique='speed_ramp',details=dict(speed_ramp='hero_slowmo')),
+                    dict(piece='footage',source='s03',technique='published_story_callback',details=dict(callback_flashback=True),incoming=dict(picture='whip_pan')),
+                    dict(piece='reveal',source='s04',beat='hunt_moment',details=dict(lines=['Denim','The details'],sync_anchor='attack')),
+                    dict(piece='footage',source='s05'),dict(piece='signoff',source='s06')])
             return io.BytesIO(json.dumps(dict(choices=[dict(message=dict(content=json.dumps(result)))],usage={})).encode())
         offered=dict(story_id=key,series='The_Hunt',summary='Previous denim inspection',published_at=10,sha256='a'*64)
         music=dict(src='fixture.wav',title='Approved fixture',artist='Fixture',sha256='b'*64,at=0)
@@ -264,19 +264,19 @@ class CompilerTest(unittest.TestCase):
         story=calls[0]['response_format']['json_schema']['schema']['properties']['story']['properties']
         self.assertEqual(story['callback']['anyOf'][0]['properties']['story_id']['enum'],[key])
         edit=calls[1]['response_format']['json_schema']['schema']
-        details=edit['$defs']['shot_details']['properties']
-        boundary=edit['$defs']['incoming_boundary']['properties']
+        details=edit['properties']['shots']['items']['properties']
+        boundary=edit['properties']['boundaries']['items']['properties']
         self.assertIn('hero_slowmo',details['speed_ramp']['anyOf'][0]['enum'])
         self.assertIn('cross_dissolve',boundary['picture']['enum'])
         self.assertIn('montage_slots',details)
-        self.assertIn('selection',edit['properties']['timeline']['properties']['opening']['properties'])
+        self.assertIn('selection',details)
         self.assertNotIn('slot',details)
-        self.assertIn('LOCKED BEAT -> EXACT SOURCE SLOT',json.dumps(calls[1]['messages']))
+        self.assertIn('YOU decide shot count',json.dumps(calls[1]['messages']))
         self.assertIn('editorial_decisions',plan)
         self.assertIn('attack',boundary['sync_anchor']['anyOf'][0]['enum'])
         self.assertIn(key,json.dumps(calls[0]['messages']));self.assertIn('Previous denim inspection',json.dumps(calls[1]['messages']))
-        self.assertEqual(plan['shots'][1]['callback_media']['src'],'verified.mp4')
-        self.assertEqual(plan['shots'][2]['speed_ramp'],'hero_slowmo')
+        self.assertEqual(plan['shots'][2]['callback_media']['src'],'verified.mp4')
+        self.assertEqual(plan['shots'][1]['speed_ramp'],'hero_slowmo')
         self.assertEqual(plan['boundaries'][1]['picture_frames'],6)
         self.assertIn('montage_curve',details)
         self.assertIn('graphic_attack_frame',plan['shots'][3])
