@@ -553,7 +553,7 @@ def owner_slot_catalog(sources, sharp):
             row['allowed_pieces']=[p for p in pieces if p!='title_card']
             for n,dur in enumerate((1.25,2.5,3.75),1):
                 ident=f'{alias}w{n:02d}'
-                slots[ident]=dict(src=src['src'],at=0,dur=dur,source_use=policy['use'])
+                slots[ident]=dict(src=src['src'],at=0,dur=dur,source_use=policy['use'],allowed_pieces=row['allowed_pieces'],audio_before_frames=0,audio_after_frames=0)
                 row['slots'].append(dict(id=ident,at=0,dur=dur,use=policy['use'],
                                          audio_before_frames=0,audio_after_frames=0))
             view.append(row)
@@ -635,6 +635,7 @@ def owner_slot_catalog(sources, sharp):
                     ) and not any(lo<c+1 and hi>c for c in cut_seconds):
                         return n
                 return 0
+            slots[ident].update(audio_before_frames=handle_frames('before'),audio_after_frames=handle_frames('after'),allowed_pieces=pieces)
             row['slots'].append(dict(id=ident,at=at,dur=dur,use=use,
                                      audio_before_frames=handle_frames('before'),
                                      audio_after_frames=handle_frames('after'),ambience_candidate=ambient,
@@ -662,6 +663,8 @@ def bind_owner_slots(raw, slots, aliases):
         plan['shots']=[]
         return plan,['Return a shots array of objects']
     result, problems=[],[]
+    chosen=[]
+    adjustments=[]
     for i,shot in enumerate(shots):
         # Structured output uses null for unused piece fields; omit them for the existing renderer.
         s={k:v for k,v in shot.items() if v is not None}
@@ -671,10 +674,60 @@ def bind_owner_slots(raw, slots, aliases):
         if not isinstance(ident,str) or ident not in slots:
             problems.append(f'shot {i}: pick an existing slot ID from the catalog')
         else:
-            # Only coordinates are resolved; the model's editorial piece, copy and crop stay intact.
+            slot=slots[ident]
+            # Preserve the chosen source, duration, use and evidence. A conflicting window
+            # remains an editorial error; never substitute a different source.
+            overlap=lambda option: any(u['src']==option['src'] and
+                option['at']<u['at']+u['dur']-.25 and option['at']+option['dur']>u['at']+.25 for u in chosen)
+            if overlap(slot):
+                # Shortening within the same chosen start preserves the selected action.
+                alternatives=[(k,v) for k,v in slots.items() if v['src']==slot['src']
+                    and v['source_use']==slot['source_use'] and abs(v['at']-slot['at'])<.01
+                    and v['dur']<slot['dur'] and not overlap(v)]
+                if alternatives:
+                    new,slot=max(alternatives,key=lambda x:x[1]['dur'])
+                    adjustments.append(dict(shot=i,from_slot=ident,to_slot=new,reason='shorten overlapping selected moment'))
+                    ident=new
+            if s.get('piece') not in slot.get('allowed_pieces',[s.get('piece')]):
+                if s.get('piece') in ('tag','reveal') and 'callout' in slot.get('allowed_pieces',[]):
+                    # Same picture and copy, generic callout rather than unsupported item-specific graphic.
+                    adjustments.append(dict(shot=i,reason='use callout for non-item-specific evidence'))
+                    s['piece']='callout'
+                    s['label']=s.get('label') or ' '.join(s.get('lines') or [])
+                    if not s['label'] or len(s['label'])>42:
+                        problems.append(f'shot {i}: generic callout needs concise existing copy')
+                else:
+                    problems.append(f'shot {i}: piece is not available for this slot')
+            chosen.append(slot)
+            # Strip only optional literal benchmark tags rather than lose the episode.
+            banned={part.strip().lower().rstrip('.') for l in re.findall(r'"([^"]{8,})"',VOICE) for part in l.split(' / ')}
+            if s.get('tag','').strip().lower().rstrip('.') in banned:
+                s.pop('tag')
+                adjustments.append(dict(shot=i,reason='remove copied optional benchmark tag'))
             s.update({k:v for k,v in slots[ident].items() if k in ('src','at','dur','source_use')})
         result.append(s)
     plan['shots']=result
+    # The story roles follow selected beats, not a second independent model-generated array.
+    if isinstance(plan.get('story'),dict):
+        story=plan['story']
+        purposes={b['beat']:b['purpose'] for b in story.get('beats',[]) if isinstance(b,dict)}
+        story['shot_roles']=[purposes.get(x.get('beat'),story.get('setup') if x.get('beat')=='hook' else story.get('ending')) for x in result]
+    joins=plan.get('boundaries')
+    if isinstance(joins,list) and len(chosen)==len(result) and len(joins)==len(result)-1:
+        for i,j in enumerate(joins):
+            if not isinstance(j,dict): continue
+            mode=j.get('sound')
+            available=chosen[i+1].get('audio_before_frames',0) if mode=='lead' else chosen[i].get('audio_after_frames',0) if mode=='tail' else 0
+            limit=min(available,round(result[i if mode=='lead' else i+1]['dur']*render.FPS))
+            if mode in ('lead','tail') and type(j.get('frames')) is int:
+                n=min(j['frames'],limit,30)
+                if n<3: n=0
+                if n!=j['frames']:
+                    adjustments.append(dict(boundary=i,reason='limit to legal original audio handle'))
+                j.update(sound=mode if n else 'cut',frames=n)
+            elif mode=='cut':
+                j['frames']=0
+    if adjustments: plan['mechanical_adjustments']=adjustments
     plan.pop('audio_bed',None)
     bed=raw.get('ambience_slot')
     if bed is not None:
@@ -854,6 +907,73 @@ def owner_plan_schema(slots, aliases):
                 'shots':arr(shot),'boundaries':arr(boundary),'ambience_slot':nullable(string)})
 
 
+def direct_owner_episode(msgs, sources, facts, sharp, owner_choices):
+    """Exactly two model decisions: story/evidence first, then the actual cut. Reuse the
+    present Bible, recipe and validated slot catalog; no new queue or template. """
+    import creative_brief as cb
+    slots,aliases=owner_choices
+    full_schema=owner_plan_schema(slots,aliases)
+    story=full_schema['properties']['story']
+    story['properties'].pop('shot_roles')
+    story['required'].remove('shot_roles')
+    story['properties']['series']={'type':'string','enum':list(cb.BIBLE['series'])}
+    story['properties']['recipe']={'type':'string','enum':list(cb.LIBRARY['episode_recipes'])}
+    # The series establishes its profile. Do not ask the model to guess this metadata.
+    story['properties'].pop('profile');story['required'].remove('profile')
+    first_schema=dict(type='object',additionalProperties=False,required=['story','sources_seen'],
+                      properties={'story':story,'sources_seen':full_schema['properties']['sources_seen']})
+    story_prompt=[
+        dict(role='system',content='You are the story Director. Decide ONE episode, not a shot list. '
+             'Use the owner note and observed footage as truth. Choose the most specific series whose complete beats are evidenced. '
+             'Never switch a verified dollar amount to fit a different series; if the note describes an exact $20 sale reinvested in a hunt, '
+             'Twenty_Dollar_Come_Up fits, not Forty_Dollars_Entered_Chat. An unfinished flip is an honest cliffhanger. '
+             'Plan every prescribed series beat in order with the exact evidence alias and purpose. Never invent transactions or past posts. '
+             'Use the source catalog, including the original screen evidence, to tell one continuous story. '
+             'Write original dry copy; no recycled benchmark phrasing.'),
+        dict(role='user',content=msgs[1]['content']+[dict(type='text',text=cb.as_prompt(cb.menu()))])]
+    # The original user content includes the full creative brief, catalog, and images.
+    raw=ai(story_prompt,schema=first_schema)
+    locked=raw['story']
+    selected=cb.brief_for(locked['series'])
+    locked['profile']=selected['profile']['name']
+    if selected['series']['recipe']:
+        locked['recipe']=selected['series']['recipe']
+    errors=cb.check_story(locked,selected)
+    if locked['series']=='Forty_Dollars_Entered_Chat' and '40' not in numbers(facts):
+        errors.append('The forty-dollar series requires evidence of forty dollars')
+    if errors:
+        retain_owner_diagnostics([dict(attempt=1,raw=raw,errors=errors)])
+        print('Director story rejected before editing: '+str(len(errors))+' problems',flush=True)
+        return None
+    edit_schema=owner_plan_schema(slots,aliases)
+    for key in ('story','sources_seen'):
+        edit_schema['properties'].pop(key);edit_schema['required'].remove(key)
+    edit_schema['properties']['shots']['items']['properties']['beat']={'type':'string','enum':['hook']+[b['beat'] for b in locked['beats']]+['ending']}
+    # Exact same evidence, now interpreted with a fixed arc and selected series guidance.
+    second=[dict(role='system',content=owner_system().replace(STORY_CONTRACT,'').replace(
+        'Return only the owner episode schema: story, sources_seen, shots, boundaries, ambience_slot. No legacy treatment/why or raw src/at/dur fields.','Return only shots, boundaries, ambience_slot; no raw src/at/dur fields.')+
+        '\nEDIT STEP: The story is locked. Return ONLY shots, boundaries and ambience_slot. '
+        'Use at least 15 seconds and preferably 7–12 connected shots. Make the causal progression legible: '
+        'real messages, action and payoff connect to each other. Each locked beat must use its named source. '
+        'Every intentional screen source must appear after the house hook. Use each selected interval once. '
+        'Use allowed_pieces and valid crops exactly; favor distinct action and natural sound over repeated angles. '
+        'Do not copy benchmark text. For the ending use fresh language. One boundary per adjacent pair, based on the actual visual or sound connection.'),
+        dict(role='user',content=msgs[1]['content']+[dict(type='text',text='LOCKED STORY (do not rewrite): '+json.dumps(locked,ensure_ascii=False)+'\n'+cb.as_prompt(selected))])]
+    cut=ai(second,schema=edit_schema)
+    combined=dict(cut,story=locked,sources_seen=raw['sources_seen'])
+    plan,problems=bind_owner_slots(combined,slots,aliases)
+    soft={tuple(s[k] for k in ('src','at','dur','source_use')) for s in slots.values() if s.get('soft')}
+    if not problems:
+        problems=validate(plan,sources,facts,sharp,owner_bundle=True,owner_soft_slots=soft)
+        problems+=story_problems(plan,sources,facts,aliases)
+    print(f'Director locked story and cut: {len(problems)} validation problems',flush=True)
+    if problems:
+        retain_owner_diagnostics([dict(attempt=1,raw=raw),dict(attempt=2,raw=combined,validated=plan,errors=problems)])
+        return None
+    plan['quality_review']=[x['src'] for x in plan['shots'] if tuple(x[k] for k in ('src','at','dur','source_use')) in soft]
+    return plan
+
+
 def plan_until_valid(msgs, sources, facts, sharp, tries=2, owner_choices=None, brief=None):
     soft={tuple(s[k] for k in ('src','at','dur','source_use')) for s in owner_choices[0].values()
           if s.get('soft')} if owner_choices else set()
@@ -960,20 +1080,31 @@ def main(media, out, notes, motion=None):
     system=SYSTEM
     if owner_choices:
         system=owner_system()
-        user.append(dict(type='text',text='Use short aliases in sources_seen, a real slot ID on EVERY shot, a named story beat on EVERY shot, and one boundary for EVERY adjacent pair. All piece fields that are unused must be null. A complete story object is mandatory; do not return a treatment-only plan. Exact coordinates come from the catalog.'))
+
         from creative_brief import full,as_prompt
         brief=full()
         system+="\nThe shared brief governs current identity and treatment; the benchmark voice lines above are reference examples only, never reusable copy."
-        user.append(dict(type='text',text=as_prompt(brief)))
+        
     msgs = [dict(role='system', content=system), dict(role='user', content=user)]
-    plan = plan_until_valid(msgs, sources, facts, sharp, owner_choices=owner_choices, brief=brief)
+    plan = direct_owner_episode(msgs,sources,facts,sharp,owner_choices) if owner_choices else plan_until_valid(msgs,sources,facts,sharp)
     if not plan:
         raise SystemExit('director could not produce a valid plan')
     plan = apply_motion(plan, motion)
     if brief is not None:
+        from creative_brief import brief_for
+        brief=brief_for(plan['story']['series'])
         # Private sealed plan records precisely which shared direction was supplied.
         plan['creative_brief']=brief
         plan['creative_brief_sha256']=hashlib.sha256(json.dumps(brief,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+    if owner_bundle:
+        from workspace import stage_owner_music
+        music=stage_owner_music(media,plan['story']['profile'],os.environ['TF_OWNER_BUNDLE'])
+        if music:
+            plan['music']=music
+            plan['music_status']='approved source verified'
+            plan.pop('audio_bed',None)
+        else:
+            plan['music_status']='approved music unavailable; original sound only'
     reel = os.path.join(out, 'reel.mp4')
     # Preserve the first valid plan. Owner review is the actual delivered MP4,
     # not another paid review/rewrite loop which can discard a successful render.
@@ -1004,4 +1135,5 @@ if __name__ == '__main__':
         category = str(exc) if str(exc) in ('deferred: openai budget', 'Studio model request failed', 'unpriced Studio model') else 'pipeline hold'
         print('Director hold: '+category, flush=True)
         sys.exit(1)
+
 
