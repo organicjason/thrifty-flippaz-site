@@ -53,12 +53,14 @@ Bad (never write like this): "Great deal!", "Scored big.", "Worth every penny.",
 "See you next hunt.", any exclamation mark, any claim about condition, quality or authenticity you did not read on a tag."""
 
 
-def call(model, messages, json_out=True):
+def call(model, messages, json_out=True, schema=None):
     from openai_budget import reserve_studio
     body = dict(model=model, messages=messages, max_tokens=4096)
     if not model.startswith(('gpt-5', 'o')):
         body['temperature'] = 0.5
-    if json_out:
+    if schema is not None:
+        body['response_format'] = {'type':'json_schema','json_schema':{'name':'owner_episode','strict':True,'schema':schema}}
+    elif json_out:
         body['response_format'] = {'type': 'json_object'}
     req = urllib.request.Request(API + 'chat/completions', json.dumps(body).encode(),
                                  {'Authorization': 'Bearer ' + os.environ['OPENAI_API_KEY'],
@@ -88,7 +90,7 @@ def pick_model():
         return ['gpt-4o']
 
 
-def ai(messages, json_out=True):
+def ai(messages, json_out=True, schema=None):
     global MODEL
     # A transport timeout may still have been billed. Never fan out or retry it.
     from openai_budget import RATES
@@ -97,7 +99,7 @@ def ai(messages, json_out=True):
     if model not in RATES:
         raise Hold('unpriced Studio model')
     try:
-        result = call(model, messages, json_out)
+        result = call(model, messages, json_out, schema)
     except Hold:
         raise
     except Exception as exc:
@@ -661,7 +663,10 @@ def bind_owner_slots(raw, slots, aliases):
         return plan,['Return a shots array of objects']
     result, problems=[],[]
     for i,shot in enumerate(shots):
-        s=dict(shot)
+        # Structured output uses null for unused piece fields; omit them for the existing renderer.
+        s={k:v for k,v in shot.items() if v is not None}
+        if isinstance(s.get('rows'),list):
+            s['rows']=[{k:v for k,v in row.items() if v is not None} for row in s['rows']]
         ident=s.pop('slot',None)
         if not isinstance(ident,str) or ident not in slots:
             problems.append(f'shot {i}: pick an existing slot ID from the catalog')
@@ -804,13 +809,59 @@ phrases natural; favor audio continuity over padding. No requirement to force an
 """
 
 
+
+def owner_system():
+    """One owner contract: remove the conflicting legacy coordinates and example."""
+    system=SYSTEM.replace(
+        '2. Pick ONE treatment that fits what is actually there (hunt, product doc, sale reveal, comedy, BTS...).\n3. Write the plan.',
+        '2. Choose the series and its full story arc first; name the source for each beat.\n3. Direct the shots in chronological order after the hook.')
+    system=system.replace("pick 'at' from sharpest_moments and avoid blurry_seconds.",'pick a catalog slot based on the action and quality.')
+    system=system.replace('Set shot source_use to the exact visible use. If windows are supplied use one matching window, entirely within its times.',
+                          'Each shot selects exactly one legal slot; its source use, start and duration are already bound.')
+    legacy='Return JSON: {"sources_seen": {...}, "treatment": "...", "why": "...", "shots": [ {"piece": "...", "src": "...",\n"at": 0, "dur": 2.5, ...piece fields} ]}'
+    if legacy not in system:
+        raise ValueError('Legacy Director output example changed')
+    return STORY_CONTRACT+'\n'+system.replace(legacy,'Return only the owner episode schema: story, sources_seen, shots, boundaries, ambience_slot. No legacy treatment/why or raw src/at/dur fields.')
+
+
+def owner_plan_schema(slots, aliases):
+    """Constrain required structural fields at the model boundary, not editorial judgment."""
+    def obj(fields):
+        return dict(type='object',properties=fields,required=list(fields),additionalProperties=False)
+    def arr(items):
+        return dict(type='array',items=items)
+    def enum(values):
+        return dict(type='string',enum=list(values))
+    def nullable(kind):
+        return dict(anyOf=[kind,dict(type='null')])
+    string=dict(type='string')
+    integer=dict(type='integer')
+    number=dict(type='number')
+    boolean=dict(type='boolean')
+    story=obj({**{k:string for k in ('series','recipe','profile','setup','turn','payoff','journey','ending','caption')},
+               'beats':arr(obj({'beat':string,'purpose':string,'source':enum(aliases)})),
+               'shot_roles':arr(string),'callback':dict(type='null')})
+    row=obj({k:nullable(v) for k,v in dict(label=string,price=string,note=string,
+                  struck=boolean,gold=boolean,value=string,frac=number).items()})
+    crop=obj({k:integer for k in ('x','y','w','h')})
+    shot=obj({'slot':enum(slots),'beat':string,
+              'piece':enum([k for k in render.PIECES if k!='chat']+['footage']),
+              **{k:nullable(string) for k in ('kicker','pos','label','caption','header','foot','tag')},
+              'lines':nullable(arr(string)), 'rows':nullable(arr(row)), 'screen_crop':nullable(crop)})
+    boundary=obj({'picture':enum(['cut','match_cut']),'why':string,
+                  'sound':enum(['cut','lead','tail']),'frames':integer})
+    return obj({'story':story,'sources_seen':obj({k:string for k in aliases}),
+                'shots':arr(shot),'boundaries':arr(boundary),'ambience_slot':nullable(string)})
+
+
 def plan_until_valid(msgs, sources, facts, sharp, tries=2, owner_choices=None, brief=None):
     soft={tuple(s[k] for k in ('src','at','dur','source_use')) for s in owner_choices[0].values()
           if s.get('soft')} if owner_choices else set()
     diagnostics=[]
+    schema=owner_plan_schema(*owner_choices) if owner_choices else None
     for attempt in range(tries):
         try:
-            raw = ai(msgs)
+            raw = ai(msgs,schema=schema) if schema else ai(msgs)
         except Exception:
             retain_owner_diagnostics(diagnostics)
             raise
@@ -897,7 +948,7 @@ def main(media, out, notes, motion=None):
                  "Transcript:\n" + ('\n'.join(words) or '(no speech)') +
                  "\nImages: stamped contact sheets for each video, then stills/screenshots.")]
     if owner_bundle:
-        user.append(dict(type='text',text='OWNER-CONFIRMED STORY: The note and the ordered selection define one intentional narrative. The sources above are in camera capture order and the images below correspond exactly to that order. Give every source a literal account in sources_seen keyed by its filename. Start with a distinct Thrifty Flippaz branded hook establishing the situation, then follow the source chronology through the setup, dialogue/action, turn and payoff. Use the actual original visual evidence and verified source speech. Unattributed speech context helps identify where talking happens but is not a verified claim or caption; preserve natural complete spoken phrases where they fit; never replace the story with generic shopping footage. Apply the benchmark motion graphics as editorial beats (not decorative fillers). Choose the recipe that fits the whole narrative. Use the footage piece for focused POV: cut to real message bubbles and typing or relevant sales figures using screen_crop inside the permitted window after the opening. Crop away unrelated UI and sensitive identifiers. Every uploaded source is eligible editorial material; source review is only a display boundary, not a privacy classification or requested cut. Do not open on a chat screen or invent dialogue or transactions.'))
+        user.append(dict(type='text',text='OWNER-CONFIRMED STORY: The note and the ordered selection define one intentional narrative. The sources above are in camera capture order and the images below correspond exactly to that order. Give every source a literal account in sources_seen keyed by its short source alias. Start with one distinctive Thrifty Flippaz branded hook establishing the situation; from shot 2 through the ending, source aliases must be nondecreasing in capture order. The signoff cannot jump back to an earlier clip. Use a later source for the ending even if the hook previews the payoff. Follow setup, dialogue/action, turn and payoff. Use the actual original visual evidence and verified source speech. Unattributed speech context helps identify where talking happens but is not a verified claim or caption; preserve natural complete spoken phrases where they fit; never replace the story with generic shopping footage. Apply the benchmark motion graphics as editorial beats (not decorative fillers). Choose the recipe that fits the whole narrative. Use the footage piece for focused POV: cut to real message bubbles and typing or relevant sales figures using screen_crop inside the permitted window after the opening. Crop away unrelated UI and sensitive identifiers. Every uploaded source is eligible editorial material; source review is only a display boundary, not a privacy classification or requested cut. Do not open on a chat screen or invent dialogue or transactions.'))
     else:
         sheets.sort(key=lambda p: not p.endswith('.sheet.jpg'))
     user += [img_part(p) for p in (sheets if owner_bundle else sheets[:10])]
@@ -908,8 +959,8 @@ def main(media, out, notes, motion=None):
                          json.dumps(base,ensure_ascii=False)))
     system=SYSTEM
     if owner_choices:
-        system+=STORY_CONTRACT
-        user.append(dict(type='text',text='Use the short IDs in sources_seen and slot IDs for every shot; exact coordinates come from the catalog.'))
+        system=owner_system()
+        user.append(dict(type='text',text='Use short aliases in sources_seen, a real slot ID on EVERY shot, a named story beat on EVERY shot, and one boundary for EVERY adjacent pair. All piece fields that are unused must be null. A complete story object is mandatory; do not return a treatment-only plan. Exact coordinates come from the catalog.'))
         from creative_brief import full,as_prompt
         brief=full()
         system+="\nThe shared brief governs current identity and treatment; the benchmark voice lines above are reference examples only, never reusable copy."
