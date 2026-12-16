@@ -173,7 +173,7 @@ class CompilerTest(unittest.TestCase):
         name='studio-bundle-'+'c'*64
         raw=json.dumps({'shots':[{'piece':'hook','dur':2.5},{'piece':'reveal','dur':2.5}]}).encode()
         review=dict(sha256=sha,md5=md5,plan_sha256=hashlib.sha256(raw).hexdigest(),
-                    creative=dict(series='The_Hunt',caption='Denim inspection'),qa=dict(technical_checks=True))
+                    creative=dict(series='The_Hunt',caption='Denim inspection',bundle='fixture',thread=dict(beat='shopping/bet')),qa=dict(technical_checks=True))
         posted={'film-'+sha:dict(media_id='remote',film_confirmed=dict(sha256=sha,remote='remote',at=10))}
         def rclone(args,**kw):
             if args[1:3]==['lsjson','tf:02_INDEXED_VAULT/_pipeline/review']:
@@ -187,10 +187,15 @@ class CompilerTest(unittest.TestCase):
             self.assertEqual(ident,'fixture-drive-id')
             p=folder/'prior.mp4';p.write_bytes(data);return p
         with tempfile.TemporaryDirectory() as tmp,patch.dict(os.environ,{'RCLONE_CONFIG':'fixture'}), \
-             patch('urllib.request.urlopen',return_value=io.BytesIO(json.dumps(posted).encode())), \
+             patch('urllib.request.urlopen',side_effect=lambda *a,**kw:io.BytesIO(json.dumps(posted).encode())), \
              patch.object(workspace.subprocess,'check_output',side_effect=rclone),patch.object(workspace,'fetch',side_effect=fetch):
-            records=workspace.available_callbacks('Denim inspection')
+            history=[]
+            records=workspace.available_callbacks('Denim inspection',history_out=history)
             self.assertEqual(len(records),1)
+            self.assertEqual(history[0]['receipt']['creative']['thread']['beat'],'shopping/bet')
+            history=[]
+            self.assertEqual(workspace.available_callbacks('unrelated-word',history_out=history),[])
+            self.assertEqual(history[0]['destination_id'],'remote')
             cwd=os.getcwd()
             try:
                 os.chdir(tmp)

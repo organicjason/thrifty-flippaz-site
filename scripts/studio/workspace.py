@@ -351,7 +351,7 @@ def callback_candidates(posted, reviews, query):
     return sorted(matches,key=lambda r:(-r['score'],-r['published_at'],r['story_id']))[:2]
 
 
-def available_callbacks(query):
+def available_callbacks(query, history_out=None):
     """Read the live existing posting log and private review receipts; failure is explicit no candidate.
     No complete archive download, no new database or write."""
     if not os.getenv('RCLONE_CONFIG'):return []
@@ -371,6 +371,17 @@ def available_callbacks(query):
             row=json.loads(rc('cat',root+'review/'+name))
             if 'film-'+str(row.get('sha256','')) in confirmed_films(posted):
                 row['_archive_name']=name[:-5];rows.append(row)
+        if history_out is not None:
+            # All confirmed creative receipts already read for the bounded archive
+            # scan feed continuity, not just the two keyword-matched flashbacks.
+            known=confirmed_films(posted)
+            for r in rows:
+                key='film-'+str(r.get('sha256',''));proof=known[key]
+                creative=r.get('creative') or {}
+                if r.get('qa',{}).get('technical_checks') is True and (creative.get('thread') or {}).get('beat'):
+                    history_out.append(dict(story_id=key,published_at=proof['at'],
+                        destination_id=proof['remote'],receipt=dict(creative=creative)))
+            history_out.sort(key=lambda x:x['published_at'])
         return callback_candidates(posted,rows,query)
     except (OSError,ValueError,KeyError,TypeError,subprocess.SubprocessError):
         print('Published callback history unavailable; no historical claim offered',flush=True)

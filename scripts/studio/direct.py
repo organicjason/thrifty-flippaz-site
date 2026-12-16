@@ -1002,7 +1002,7 @@ phrases natural; favor audio continuity over padding. No requirement to force an
 
 def owner_system():
     """One owner contract: remove the conflicting legacy coordinates and example."""
-    system=SYSTEM.replace(
+    system=SYSTEM.replace(VOICE,'').replace(
         '2. Pick ONE treatment that fits what is actually there (hunt, product doc, sale reveal, comedy, BTS...).\n3. Write the plan.',
         '2. Choose the series and its full story arc first; name the source for each beat.\n3. Direct the shots in chronological order after the hook.')
     system=system.replace("pick 'at' from sharpest_moments and avoid blurry_seconds.",'pick a catalog slot based on the action and quality.')
@@ -1089,11 +1089,11 @@ def direct_owner_episode(msgs, sources, facts, sharp, owner_choices, media=None)
     present Bible, recipe and validated slot catalog; no new queue or template. """
     import creative_brief as cb
     slots,aliases=owner_choices
-    callbacks=[]
+    callbacks=[];history=[]
     if media is not None and os.environ.get('TF_OWNER_BUNDLE'):
         from workspace import available_callbacks
         query=facts+' '+ ' '.join(str(x.get('description',''))+' '+str(x.get('objects',[])) for x in sources)
-        callbacks=available_callbacks(query)
+        callbacks=available_callbacks(query,history_out=history)
     offered={c['story_id']:c for c in callbacks}
     history_part=dict(type='text',text='CONFIRMED PUBLISHED CALLBACKS (no drafts): '+json.dumps([
         {k:c.get(k) for k in ('story_id','series','summary','published_at','beats')} for c in callbacks])+
@@ -1105,6 +1105,9 @@ def direct_owner_episode(msgs, sources, facts, sharp, owner_choices, media=None)
         if any(t!='message_crop' for t in matches):
             matches+=list(EC.BOUNDARY_TECHNIQUES)+['music_bed_96bpm','house_grade']
         source_effects[alias]=sorted({e for t in matches for e in techniques.get(t,[])})
+    thread_history=[dict(beat=c.get('receipt',{}).get('creative',{}).get('thread',{}).get('beat'),
+                         published_at=c.get('published_at')) for c in history]
+    history_part['text']+=' Published running-thread beats from the same verified receipt scan: '+json.dumps(thread_history)
     capability_part=dict(type='text',text=EC.GUIDANCE+'\nEXECUTABLE VIEWER EFFECTS BY SOURCE: '+json.dumps(source_effects)+
         '. The selected beat effect must be achievable by the named source; use continuity for connected plain footage. '
         'For editing, choose selection.slot and selection.piece together and the corresponding offered technique; use null only for plain connective footage. '
@@ -1175,7 +1178,7 @@ def direct_owner_episode(msgs, sources, facts, sharp, owner_choices, media=None)
         retain_owner_diagnostics([dict(attempt=1,raw=raw,errors=errors)])
         print('Director story rejected before editing: '+str(len(errors))+' problems',flush=True)
         return None
-    locked['thread_direction']=cb.resolve_thread(locked,facts,sources,aliases,os.environ.get('TF_OWNER_BUNDLE'),callbacks)
+    locked['thread_direction']=cb.resolve_thread(locked,facts,sources,aliases,os.environ.get('TF_OWNER_BUNDLE'),history or callbacks)
     edit_schema=owner_plan_schema(slots,aliases,offered)
     for key in ('story','sources_seen'):
         edit_schema['properties'].pop(key);edit_schema['required'].remove(key)
@@ -1229,7 +1232,9 @@ def direct_owner_episode(msgs, sources, facts, sharp, owner_choices, media=None)
         for ident,slot in slots.items():
             if slot['src']!=aliases.get(b['source']):continue
             usable=[t for t in slot.get('techniques',{}) if b['effect'] in techniques.get(t,[])]
-            if usable:options[ident]=usable
+            if usable:
+                rhythm=selected['profile']['preferred_cut_seconds']
+                options[ident]=dict(techniques=usable,preferred_length=rhythm['min']<=slot['dur']<=rhythm['max'])
         beat_options[b['beat']]=options
     second[1]['content'].append(dict(type='text',text='LOCKED BEAT -> EXACT SOURCE SLOT -> EXECUTABLE EFFECT TECHNIQUE: '+json.dumps(beat_options)+
         '. These are the matching choices for each named evidence beat, not extra story requirements. '
