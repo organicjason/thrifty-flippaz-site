@@ -32,6 +32,21 @@ class StoryContinuityTest(unittest.TestCase):
                    dict(src='b.mp4',at=2,dur=1.25,source_use='inspection')],
             boundaries=[dict(picture='match_cut',why='Follow the visible action',sound='lead',frames=12)])
 
+    def test_owner_has_one_schema_not_legacy_format(self):
+        system=direct.owner_system()
+        self.assertNotIn('Return JSON: {"sources_seen"',system)
+        self.assertNotIn('pick \'at\' from sharpest_moments',system)
+        self.assertIn('story, sources_seen, shots, boundaries, ambience_slot',system)
+        slots={'s01w01':{'src':'a.mp4','at':0,'dur':1.25,'source_use':'inspection'}}
+        aliases={'s01':'a.mp4'}
+        schema=direct.owner_plan_schema(slots,aliases)
+        self.assertEqual(schema['required'],['story','sources_seen','shots','boundaries','ambience_slot'])
+        self.assertEqual(schema['properties']['shots']['items']['properties']['slot']['enum'],['s01w01'])
+        plan,problems=direct.bind_owner_slots({'shots':[{'slot':'s01w01','beat':'hook','piece':'hook','lines':None,'screen_crop':None}]},slots,aliases)
+        self.assertEqual(problems,[])
+        self.assertNotIn('screen_crop',plan['shots'][0])
+        self.assertNotIn('lines',plan['shots'][0])
+
     def test_story_and_valid_handle(self):
         self.assertEqual(direct.story_problems(self.plan,self.sources),[])
 
