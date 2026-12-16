@@ -10,6 +10,61 @@ def join(**kw):
     return dict(dict(picture='cut',why='Continue the relevant action',sound='cut',frames=0),**kw)
 
 class CompilerTest(unittest.TestCase):
+    def test_short_approved_ending_catalog_schema_and_saved_replay(self):
+        # The production run failed after choosing a 1.25s sticker in a
+        # two-second reviewed window. Reproduce the exact constraint, no private media.
+        clip=source('ending.mp4')
+        clip['seconds']=10
+        clip['policy']['windows']=[dict(start=8,end=10,use='inspection',evergreen=False)]
+        slots,aliases,view=direct.owner_slot_catalog([clip],{})
+        key=next(k for k,v in slots.items() if v['at']==8 and v['dur']==1.25)
+        self.assertNotIn('sticker',slots[key]['allowed_pieces'])
+        self.assertNotIn('sticker_pop_ending',slots[key]['techniques'])
+        schema=direct.constrain_edit_choices(direct.owner_plan_schema(slots,aliases),slots)
+        groups=schema['properties']['shots']['items']['properties']['selection']['anyOf']
+        legal=next(g for g in groups if key in g['properties']['slot']['enum'])
+        self.assertNotIn('sticker',legal['properties']['piece']['enum'])
+        raw=dict(shots=[dict(slot=key,piece='sticker',beat='ending',lines=['Still looking'],tag='Next stop')],boundaries=[])
+        plan,errors=direct.bind_owner_slots(raw,slots,aliases)
+        self.assertEqual(errors,[])
+        shot=plan['shots'][0]
+        self.assertEqual((shot['src'],shot['at'],shot['dur']),('ending.mp4',8,1.25))
+        self.assertEqual((shot['piece'],shot['lines'],shot['foot']),('signoff',['Still looking'],'Next stop'))
+        # New model submissions use the bound schema rather than independent enums.
+        new=dict(shots=[dict(selection=dict(slot=key,piece='signoff'),beat='ending',lines=['Still looking'])],boundaries=[])
+        self.assertEqual(direct.bind_owner_slots(new,slots,aliases)[1],[])
+        for slot in slots.values():
+            for piece,count in slot['graphic_rows'].items():
+                self.assertLessEqual(render.piece_min_frames(piece,rows=count),round(slot['dur']*24))
+
+    def test_effect_and_profile_reach_actual_pixels_and_music(self):
+        import creative_brief as cb
+        clip=source('a.jpg');clip['kind']='still'
+        brief=cb.brief_for('The_Hunt')
+        plan=dict(story=dict(beats=[dict(beat='detail',effect='emphasis')]),
+                  shots=[dict(src='a.jpg',at=0,dur=2.5,piece='callout',beat='detail',
+                              label='Detail',technique='detail_callout_underline')],
+                  boundaries=[])
+        music=dict(src='fixture.wav',at=0,timing=dict(attack_frames=[8],attacks=[]))
+        bound=ec.editorial_intent(plan,[clip],brief,music)
+        p,err=ec.compile_plan(bound,[clip],music)
+        self.assertEqual(err,[])
+        self.assertEqual(p['shots'][0]['graphic_attack_frame'],8)
+        self.assertIn('detail_callout_underline',p['editorial_decisions']['shots'][0]['matched'])
+        self.assertEqual(p['shots'][0]['profile_grade'],brief['profile']['parameters']['grade'])
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as tmp:
+            Image.new('RGB',(108,192),(80,120,160)).save(Path(tmp)/'a.jpg')
+            active=next(render.shot_frames_b(p['shots'][0],tmp))
+            control=dict(p['shots'][0]);control.pop('profile_grade')
+            original=next(render.shot_frames_b(control,tmp))
+            self.assertFalse(np.array_equal(active[:400],original[:400]))
+        # Actual speech elsewhere must not block the selected silent moment.
+        clip=source('talk.mp4')
+        clip['unattributed_speech_context']=[dict(start_ms=0,end_ms=500)]
+        self.assertTrue(ec.eligible(dict(at=2,dur=1.25),clip))
+        self.assertFalse(ec.eligible(dict(at=0,dur=1.25),clip))
+
     def test_music_boundaries_and_graphic_entrance(self):
         src=[source('a.mp4'),source('b.mp4'),source('c.mp4')]
         shots=[dict(src=s['src'],at=0,dur=2.5,piece='footage',beat='a') for s in src]
@@ -170,6 +225,9 @@ class CompilerTest(unittest.TestCase):
         boundaries=[join() for _ in range(len(shots)-1)]
         boundaries[1]=join(picture='whip_pan')
         boundaries[3]=join(sync_anchor='attack')
+        for shot_data in shots:
+            shot_data['selection']={k:shot_data.pop(k) for k in ('slot','piece')}
+            shot_data['technique']=None
         cut=dict(shots=shots,boundaries=boundaries,ambience_slot=None,music_start_frame=0)
         replies=[dict(story=arc,sources_seen={a:'Denim' for a in aliases}),cut];calls=[]
         def respond(req,**kwargs):
@@ -193,6 +251,10 @@ class CompilerTest(unittest.TestCase):
         self.assertIn('hero_slowmo',edit['shots']['items']['properties']['speed_ramp']['anyOf'][0]['enum'])
         self.assertIn('cross_dissolve',edit['boundaries']['items']['properties']['picture']['enum'])
         self.assertIn('montage_slots',edit['shots']['items']['properties'])
+        self.assertIn('selection',edit['shots']['items']['properties'])
+        self.assertNotIn('slot',edit['shots']['items']['properties'])
+        self.assertIn('LOCKED BEAT -> EXACT SOURCE SLOT',json.dumps(calls[1]['messages']))
+        self.assertIn('editorial_decisions',plan)
         self.assertIn('attack',edit['boundaries']['items']['properties']['sync_anchor']['anyOf'][0]['enum'])
         self.assertIn(key,json.dumps(calls[0]['messages']));self.assertIn('Previous denim inspection',json.dumps(calls[1]['messages']))
         self.assertEqual(plan['shots'][1]['callback_media']['src'],'verified.mp4')

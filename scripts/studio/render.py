@@ -40,6 +40,27 @@ def snap(d):
     return max(GRID, round(float(d) / GRID) * GRID)
 
 
+def piece_min_frames(piece, *, rows=1, tag=False):
+    """The same animation/readability limits at catalog, validator and renderer."""
+    if piece == 'sticker' and tag:
+        return 60  # measured entrance at F45, then settle/read
+    if piece == 'ladder':
+        return MO.ladder_min_frames(rows)
+    if piece == 'stat':
+        return math.ceil((max(1, rows)-1)*MO.STAT_ROW_STEP_F +
+                         MO.STAT_BAR_GROW_F[min(max(1, rows)-1,1)] + 6)
+    if piece == 'reveal':
+        return 60  # existing sold/reveal hold, not a flash of unreadable text
+    return 30
+
+
+def graphic_capacity(piece, frames):
+    if piece in ('ladder','stat'):
+        return max([0]+[n for n in range(1,6 if piece=='ladder' else 4)
+                        if piece_min_frames(piece, rows=n)<=frames])
+    return None
+
+
 def shot_duration(s):
     if 'output_frames' in s:
         n=s['output_frames']
@@ -598,11 +619,13 @@ def shot_frames_b(shot, media):
     dur = shot_duration(shot)
     shot = dict(shot, dur=dur)
     n = int(round(dur * FPS))
-    if shot['piece'] == 'ladder':
-        need = MO.ladder_min_frames(len(shot.get('rows', [])[:5]))
+    if shot['piece'] in ('ladder','stat','sticker','reveal'):
+        need=piece_min_frames(shot['piece'], rows=len(shot.get('rows') or []),
+                              tag=bool(shot.get('tag')))
+        if n < need and shot['piece']=='ladder':
+            raise ValueError(f"ladder with {len(shot.get('rows') or [])} rows needs at least {need} frames ({need / FPS:.2f} s); shot dur is {dur} s")
         if n < need:
-            raise ValueError(f"ladder with {len(shot.get('rows', [])[:5])} rows needs at least {need} frames "
-                             f"({need / FPS:.2f} s); shot dur is {dur} s")
+            raise ValueError(f"{shot['piece']} needs at least {need} readable frames; got {n}")
     if shot['piece']=='footage':
         fh, base, layers = H, None, []
     elif shot['piece'] in B_PIECES:
@@ -650,6 +673,15 @@ def shot_frames_b(shot, media):
     for f, src in enumerate(_source_frames(shot, media, fh, n)):
         frame = np.zeros((H, W, 3), np.uint8)
         frame[:fh] = MO.photo(src, W, fh, 1 if shot.get('owner_screen') is True else MO.zoom_at(shot, f, n), 0.5 if shot.get('owner_screen') is True else fx, 0.5 if shot.get('owner_screen') is True else fy)
+        # Existing profile grades the photographic layer only. Brand typography
+        # and the measured animation timings remain the benchmark's fixed tokens.
+        grade=shot.get('profile_grade')
+        if grade and not shot.get('owner_screen') and shot.get('src'):
+            picture=frame[:fh].astype(np.float32)/255
+            picture=(picture-.5)*float(grade.get('contrast',1))+.5
+            picture[:,:,0]+=float(grade.get('red',0))
+            picture[:,:,2]+=float(grade.get('blue',0))
+            frame[:fh]=(np.clip(picture,0,1)*255+.5).astype(np.uint8)
         if B:
             _over(frame, B)
         for arr, l in Ls:
@@ -918,7 +950,7 @@ def compose_owner_audio(shots,boundaries,media,ambience=None,music=None):
         track=get_samples(str(path),music.get('at',0),len(bed)/48000)
         if not np.any(track):
             raise ValueError('Approved music decoded no sound')
-        track*=audio_gain(track,target_db=-20,max_gain_db=6.0)
+        track*=audio_gain(track,target_db=-20,max_gain_db=6.0)*10**(float(music.get('profile_gain_db',0))/20)
         blocks=np.array([np.sqrt(np.mean(bed[i:i+4800]**2)) for i in range(0,len(bed),4800)])
         duck=np.interp(np.arange(len(bed)),np.arange(len(blocks))*4800+2400,
                        np.where(blocks>10**(-36/20),0.22,0.85))
@@ -981,7 +1013,7 @@ def render(plan, media, out):
             incoming=(prior,joins[i-1]['picture']) if i and joins and joins[i-1].get('picture_frames')==6 else None
             outgoing=[] if i<len(joins) and joins[i].get('picture_frames')==6 else None
             if (plan.get('motion') == 'b' or s.get('owner_screen') is True or incoming or outgoing is not None
-                    or any(k in s for k in ('output_frames','graphic_attack_frame','callback_media'))):
+                    or any(k in s for k in ('output_frames','graphic_attack_frame','callback_media','profile_grade'))):
                 target=os.path.join(tmp, f'shot{i:02d}.mp4')
                 files.append(render_shot_b(s,media,target,incoming,outgoing) if incoming or outgoing is not None else render_shot_b(s,media,target))
                 prior=outgoing or []

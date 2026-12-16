@@ -19,6 +19,8 @@ Use the [running jokes and business milestones](RUNNING_JOKES.md) alongside the 
 
 ## Studio
 
+- 2026-12-16 · [#315 decision-chain repair](https://github.com/organicjason/thrifty-flippaz-site/issues/315): the live owner Director binds story effects to actual source-slot technique and frame capacity, resolves current thread direction from quoted source evidence and confirmed prior film receipts, passes the same direction to edit/caption, and compiles approved music, grade and boundaries into the existing Studio renderer. The saved plan includes the final render preparation and decision trace. Run #17's rejected short ending is reproducible offline; the new catalog cannot offer that illegal sticker. This is integration verification, not owner-approved creative quality. Next milestone: one separately authorized autonomous MP4 against Major Score / Patina. No new scheduler, paid review, render request or publishing permission.
+
 - 2026-12-14 · [Manual haul renderer](HAUL.md) uses the saved Goodwill timing. Private 980-frame review tested on joint/262-haul. Select by hand. No publishing.
 
 - 2026-12-14 · [Manual editing examples](EDIT_EXAMPLES.md) on joint/263-edit-examples use three measured references. Review a new episode before considering category defaults.

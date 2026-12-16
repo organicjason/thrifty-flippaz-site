@@ -15,6 +15,8 @@ Read-only. It adds no rules, templates or claims of its own. It joins the follow
 A story plan names its series, recipe, ordered beats with a purpose and the source each uses,
 optionally one thread beat (callback) with the evidence present for it, and the ending.
 """
+import hashlib
+import sys
 import json
 from pathlib import Path
 
@@ -61,6 +63,15 @@ def _technique(tid):
                 how=t.get('how', ''), benchmark=t.get('benchmark', ''))
 
 
+def profile_parameters(profile):
+    """Only active, benchmark-compatible controls from the existing profile.
+    24fps and house type stay measured Studio constants, not legacy Remotion values."""
+    raw=_load(BIBLE['profiles'][profile])
+    return dict(fps=24, cut_rhythm_sec=raw['cut_rhythm_sec'], transition=raw['transition'],
+                grade={k:raw['grade'][k] for k in ('contrast','red','blue')},
+                quiet_bed_db=raw['quiet_bed_db'])
+
+
 def brief_for(series):
     if series not in BIBLE['series']:
         raise ValueError('Unknown series: ' + str(series))
@@ -72,7 +83,7 @@ def brief_for(series):
                     bridge=t.get('bridge', ''), beats=[dict(id=b['id'], stage=b['stage'], trigger=b['trigger'],
                                                             requires=b['requires'], example=b['example'])
                                                        for b in t['beats']])
-               for t in JOKES['threads'] if t['id'] in surface['threads']]
+               for t in JOKES['threads'] if t['id'] in s.get('editorial_threads',surface['threads'])]
     examples = _examples()
     return dict(
         identity=identity(),
@@ -81,7 +92,8 @@ def brief_for(series):
                     beats=[dict(id=b[2], start=b[0], end=b[1]) for b in s['beats']], note=s.get('note', ''),
                     recipe=s.get('studio_recipe')),
         profile=dict(name=profile, look=JOKES['visual_language'][profile],
-                     preferred_cut_seconds=_load(BIBLE['profiles'][profile])['cut_rhythm_sec']),
+                     preferred_cut_seconds=_load(BIBLE['profiles'][profile])['cut_rhythm_sec'],
+                     parameters=profile_parameters(profile)),
         effects=LIBRARY['effects'], techniques=[_technique(tid) for tid in TECHNIQUES],
         recipes={name: [_technique(t) for t in ids] for name, ids in LIBRARY['episode_recipes'].items()},
         principles=[p['rule'] for p in LIBRARY['principles']],
@@ -94,6 +106,40 @@ def brief_for(series):
                                    requires=st['requires'], optional=st.get('optional'),
                                    repeat=st.get('repeat', 1), retime=st.get('retime', False)) for st in e['steps']])
                   for key, e in sorted(examples.items(), key=lambda kv: kv[1]['category'] != content)])
+
+
+def resolve_thread(story, facts, sources, aliases, bundle, callbacks):
+    """Join the existing thread chooser to source-bound evidence and confirmed
+    receipt history. Model-suggested quotes must exist verbatim in the actual
+    owner notes/transcript or indexed source. Missing evidence stays missing."""
+    sys.path.insert(0,str(ROOT/'scripts'))
+    from editorial.continuity import brief as continuity_brief
+    here=brief_for(story['series'])
+    permitted={key for thread in here['threads'] for beat in thread['beats'] for key in beat['requires']}
+    source_by_name={s['src']:s for s in sources}
+    def norm(v):return ' '.join(str(v).casefold().split())
+    evidence={}
+    for row in story.get('thread_evidence') or []:
+        if not isinstance(row,dict) or row.get('key') not in permitted:continue
+        quote=norm(row.get('quote',''))
+        alias=row.get('source')
+        if alias=='owner_notes':
+            actual=norm(facts)
+        elif alias in aliases:
+            src=source_by_name[aliases[alias]]
+            actual=norm(json.dumps({k:src.get(k) for k in ('description','objects','moments','analyzed_report')},ensure_ascii=False))
+        else:continue
+        if len(quote)>=6 and quote in actual:
+            evidence[row['key']]=str(alias)+':'+hashlib.sha256(quote.encode()).hexdigest()[:16]
+    receipts=[]
+    for c in callbacks:
+        record=c.get('receipt',{}).get('creative',{})
+        thread=record.get('thread') or {}
+        if c.get('published_at') and c.get('destination_id') and thread.get('beat'):
+            receipts.append(dict(destination_id=c['destination_id'],creative_id=c['story_id'],
+                                 story=record.get('bundle'),beat=thread['beat']))
+    return continuity_brief(dict(story=bundle or story['series'],series=story['series'],stage='review',
+                                 sources=list(aliases),evidence=evidence),receipts).get('callback')
 
 
 def full():
