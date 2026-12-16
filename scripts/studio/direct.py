@@ -14,6 +14,7 @@ from pathlib import Path
 import base64, json, math, os, re, subprocess, sys, urllib.request, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import render
+import edit_compiler as EC
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0,os.path.join(ROOT,'scripts'))
@@ -240,6 +241,7 @@ def survey(media, work, labels):
                 for s in json.load(open(tp)):
                     if s.get('sha256')==digest and type(s.get('start_ms')) is int and type(s.get('end_ms')) is int and 0<=s['start_ms']<s['end_ms']<=d*1000+50:
                         words.append(f"{name} {s['start_ms']/1000:.1f}-{s['end_ms']/1000:.1f}s: {s['text']}")
+                        sources[-1].setdefault('verified_speech',[]).append(dict(start_ms=s['start_ms'],end_ms=s['end_ms']))
         elif name.lower().endswith(('.jpg', '.jpeg', '.png')):
             from PIL import Image
             w, h = Image.open(p).size
@@ -296,7 +298,7 @@ def numbers(text):
     return set(re.findall(r'\d+(?:\.\d+)?', text.replace(',', '')))
 
 
-SKIP = ('source_use','piece', 'src', 'at', 'dur', 'frac', 'gold', 'struck', 'me', 'pos', 'beat', 'camera', 'focal')
+SKIP = ('source_use','piece', 'src', 'at', 'dur', 'frac', 'gold', 'struck', 'me', 'pos', 'beat', 'camera', 'focal','speed_ramp','sync_anchor','montage_curve','montage_slots','callback_flashback','moment_center')
 
 
 def strings(shot):
@@ -322,6 +324,7 @@ def validate(plan, sources, facts, sharp, *, activity_only=False, owner_bundle=F
     used = []  # (src, start, end) windows already on screen
     bench = {part.strip().lower().rstrip('.') for l in re.findall(r'"([^"]{8,})"', VOICE) for part in l.split(' / ')}
     footage = sum(x.get('seconds', 0) for x in sources if x['kind'] == 'video')
+    archive_montage=owner_bundle and plan.get('story',{}).get('series')=='Still_On_The_Hunt' and any(x.get('montage_curve') for x in plan.get('shots',[]))
     floor = 15 if footage >= 20 else 10  # thin footage: a shorter reel beats a padded one
     shots = plan.get('shots', [])
     if owner_bundle:
@@ -336,7 +339,7 @@ def validate(plan, sources, facts, sharp, *, activity_only=False, owner_bundle=F
         for src in sources:
             if src['policy'].get('subject')=='screen' and not any(s.get('src')==src['src'] for s in shots[1:]):
                 probs.append('Retain the intentional reviewed screen evidence beat after the opener')
-    if not 4 <= len(shots) <= 14:
+    if not 4 <= len(shots) <= (48 if archive_montage else 14):
         probs.append(f'{len(shots)} shots; use 5-12')
     for i, s in enumerate(shots):
         if not activity_only and 'captions' in s:
@@ -426,9 +429,22 @@ def validate(plan, sources, facts, sharp, *, activity_only=False, owner_bundle=F
         lengths[key] = lengths.get(key,0) + end-start
     if video and (len(lengths)<2 or max(lengths.values()) > video*.6 + .001):
         probs.append('Need more distinct source footage. No original may fill over 60% of video time.')
+    if archive_montage:
+        # Validate source windows on their full original slots, but judge length on the
+        # actual compiled archive rhythm, not on forty uncompressed one-and-a-quarter-second slots.
+        k=0
+        while k<len(shots):
+            curve=shots[k].get('montage_curve')
+            if not curve:k+=1;continue
+            j=k+1
+            while j<len(shots) and shots[j].get('montage_curve')==curve and shots[j].get('beat')==shots[k].get('beat'):j+=1
+            if 3<=j-k<=40 and curve in EC.CURVES:
+                total+=sum(EC.montage_lengths(j-k,curve))/render.FPS-sum(x['dur'] for x in shots[k:j])
+            k=j
+        floor=6
     if not floor <= total <= 30:
         probs.append(f'total length {total}s; must be {floor}-30 s')
-    elif video < 0.7 * total:
+    elif video < 0.7 * total and not archive_montage:
         probs.append(f'only {video}s of {total}s is video; at least 70% must be video')
     if shots:
         if shots[0].get('piece') not in ('hook','title_card'):
@@ -441,7 +457,7 @@ def validate(plan, sources, facts, sharp, *, activity_only=False, owner_bundle=F
                    or owner_bundle and x.get('piece')=='footage'
                    and known.get(x.get('src'),{}).get('policy',{}).get('subject')=='screen'
                    and render.valid_screen_crop(x.get('screen_crop'))
-                   for x in shots[1:-1]):
+                   for x in shots[1:-1]) and not archive_montage:
             probs.append('Need a visible evidence beat')
     return probs
 
@@ -513,7 +529,7 @@ def render_plan(plan,media,reel):
         from video_story import shot_caption
         for s in plan['shots']:
             s.pop('captions',None)
-            if not s.get('src') or not render.is_video(s['src']):
+            if s.get('owner_audio_mute') or not s.get('src') or not render.is_video(s['src']):
                 continue
             source=Path(media)/s['src']
             sidecar=source.with_suffix('.transcript.json')
@@ -526,8 +542,8 @@ def render_plan(plan,media,reel):
         plan['owner_original_audio']=True
         mapping=json.loads(Path('studio-inputs.json').read_text())
         for shot in plan['shots']:
-            shot['owner_audio_mute']=mapping.get(shot.get('src'),{}).get('owner_review',{}).get('use') in ('buyer_message','account_check')
-            shot['owner_screen']=shot['owner_audio_mute']
+            shot['owner_screen']=mapping.get(shot.get('src'),{}).get('owner_review',{}).get('use') in ('buyer_message','account_check')
+            shot['owner_audio_mute']=bool(shot.get('owner_audio_mute') or shot['owner_screen'])
             # No private dialogue is invented or attributed; actual audio stays in this review draft.
     else:
         plan.pop('owner_original_audio',None)
@@ -734,6 +750,28 @@ def bind_owner_slots(raw, slots, aliases):
     if not isinstance(shots,list) or not all(isinstance(s,dict) for s in shots):
         plan['shots']=[]
         return plan,['Return a shots array of objects']
+    # A compact block can select many archive photos without many duplicated
+    # model JSON fields. Expand only the Director's explicit ordered IDs.
+    if any(s.get('montage_slots') for s in shots):
+        raw=dict(raw);expanded=[];expanded_joins=[];original_joins=raw.get('boundaries')
+        if not isinstance(original_joins,list) or len(original_joins)!=len(shots)-1:
+            return plan,['Montage needs one boundary for each adjacent node']
+        for i,shot in enumerate(shots):
+            ids=shot.get('montage_slots')
+            if i:expanded_joins.append(original_joins[i-1])
+            if ids:
+                if (not isinstance(ids,list) or not 3<=len(ids)<=40 or ids[0]!=shot.get('slot')
+                    or len(set(ids))!=len(ids) or shot.get('piece')!='footage' or shot.get('montage_curve') not in EC.CURVES
+                    or any(k not in slots or slots[k]['dur']!=1.25 for k in ids)):
+                    return plan,['Montage block requires 3–40 distinct selected 1.25-second slots, first matches slot']
+                for j,ident in enumerate(ids):
+                    if j:expanded_joins.append(dict(picture='cut',why='One continuous accelerating montage',sound='cut',frames=0))
+                    child=dict(shot,slot=ident);child.pop('montage_slots',None)
+                    if j:
+                        for k in ('camera','focal','callback_flashback','speed_ramp','sync_anchor'):child.pop(k,None)
+                    expanded.append(child)
+            else:expanded.append(shot)
+        raw.update(shots=expanded,boundaries=expanded_joins);shots=expanded;plan.update(shots=expanded,boundaries=expanded_joins)
     result, problems=[],[]
     chosen=[]
     adjustments=[]
@@ -834,7 +872,7 @@ def _nonempty(value):
     return isinstance(value,str) and bool(value.strip())
 
 
-def story_problems(plan, sources, facts="", aliases=None):
+def story_problems(plan, sources, facts="", aliases=None, verified_callbacks=()):
     """Validate the episode contract and the adjacent-cut contract against exact source intervals."""
     problems=[]
     story=plan.get('story')
@@ -866,12 +904,10 @@ def story_problems(plan, sources, facts="", aliases=None):
             if isinstance(beat,dict) and beat.get('source') in aliases:
                 if not any(x.get('beat')==beat.get('beat') and x.get('src')==aliases[beat['source']] for x in shots):
                     problems.append('Story beat '+str(beat.get('beat'))+' does not use its named evidence source')
-        if story.get('callback'):
-            # No structured transaction/publication evidence is wired to this owner entry yet.
-            # Never treat AI-asserted evidence key names as actual evidence or invent what was published.
+        if story.get('callback') and story['callback'].get('story_id') not in verified_callbacks:
             problems.append('No verified callback evidence references supplied; use the series premise and voice without claiming a specific callback')
     for i,join in enumerate(boundaries):
-        if not isinstance(join,dict) or not _nonempty(join.get('why')) or join.get('picture') not in ('cut','match_cut'):
+        if not isinstance(join,dict) or not _nonempty(join.get('why')) or join.get('picture') not in EC.PICTURE:
             problems.append(f'Boundary {i+1}: give a cut or match_cut and why the actual pictures connect')
             continue
         sound=join.get('sound')
@@ -910,10 +946,10 @@ STORY_CONTRACT = """
 Direct the WHOLE episode before deciding shot slots. Return a story object first, then shot list, then boundaries.
 story: {series, recipe, profile, setup, turn, payoff, journey, ending, caption,
         beats:[{beat:"exact series beat ID",purpose:"why it matters",source:"source alias",effect:"intended viewer effect"}],
-        shot_roles:[one reason per shot], callback:null}.
+        shot_roles:[one reason per shot], callback:verified historical reference or null}.
 Every shot names its story beat using beat:"exact beat ID" (hook first / ending last also allowed).
 Use the actual ordered beats for the chosen series; choose a series whose full set fits the source material.
-Each named beat must use its actual evidence source. No specific callback without verified evidence references;
+Each named beat must use its actual evidence source. No specific callback without confirmed published reference;
 the premise and ongoing journey can still guide the story and humor.
 Use the real series and recipe for this material, not a forced joke. The journey is the larger business-story
 connection; each shot must make the setup, turn or payoff clearer. Keep the actual user's meaning.
@@ -954,7 +990,7 @@ def owner_system():
     return STORY_CONTRACT+'\n'+system.replace(legacy,'Return only the owner episode schema: story, sources_seen, shots, boundaries, ambience_slot. No legacy treatment/why or raw src/at/dur fields.')
 
 
-def owner_plan_schema(slots, aliases):
+def owner_plan_schema(slots, aliases, callback_ids=()):
     """Constrain required structural fields at the model boundary, not editorial judgment."""
     def obj(fields):
         return dict(type='object',properties=fields,required=list(fields),additionalProperties=False)
@@ -971,7 +1007,9 @@ def owner_plan_schema(slots, aliases):
     story=obj({**{k:string for k in ('series','recipe','profile','setup','turn','payoff','journey','ending','caption')},
                'beats':arr(obj({'beat':string,'purpose':string,'source':enum(aliases),
                                 'effect':enum(LIBRARY['effects'])})),
-               'shot_roles':arr(string),'callback':dict(type='null')})
+               'shot_roles':arr(string),'callback':nullable(obj({
+                   'story_id':enum(callback_ids),'reason':string,'thread':nullable(string),
+                   'beat':nullable(string),'evidence':arr(string)})) if callback_ids else dict(type='null')})
     row=obj({k:nullable(v) for k,v in dict(label=string,price=string,note=string,
                   struck=boolean,gold=boolean,value=string,frac=number).items()})
     crop=obj({k:integer for k in ('x','y','w','h')})
@@ -979,8 +1017,10 @@ def owner_plan_schema(slots, aliases):
               'piece':enum([k for k in render.PIECES if k!='chat']+['footage']),
               **{k:nullable(string) for k in ('kicker','pos','label','caption','header','foot','tag')},
               'lines':nullable(arr(string)), 'rows':nullable(arr(row)), 'screen_crop':nullable(crop),
-              'camera':nullable(enum(['push','pull'])), 'focal':nullable(arr(number))})
-    boundary=obj({'picture':enum(['cut','match_cut']),'why':string,
+              'camera':nullable(enum(['push','pull'])), 'focal':nullable(arr(number)),
+              'speed_ramp':nullable(enum(EC.RAMPS)), 'sync_anchor':nullable(enum(EC.ANCHORS)),
+              'montage_curve':nullable(enum(EC.CURVES)), 'montage_slots':nullable(arr(string)), 'callback_flashback':nullable(boolean)})
+    boundary=obj({'picture':enum(EC.PICTURE),'why':string,'sync_anchor':nullable(enum(EC.ANCHORS)),
                   'sound':enum(['cut','lead','tail']),'frames':integer})
     return obj({'story':story,'sources_seen':obj({k:string for k in aliases}),
                 'shots':arr(shot),'boundaries':arr(boundary),'ambience_slot':nullable(string)})
@@ -991,7 +1031,17 @@ def direct_owner_episode(msgs, sources, facts, sharp, owner_choices, media=None)
     present Bible, recipe and validated slot catalog; no new queue or template. """
     import creative_brief as cb
     slots,aliases=owner_choices
-    full_schema=owner_plan_schema(slots,aliases)
+    callbacks=[]
+    if media is not None and os.environ.get('TF_OWNER_BUNDLE'):
+        from workspace import available_callbacks
+        query=facts+' '+ ' '.join(str(x.get('description',''))+' '+str(x.get('objects',[])) for x in sources)
+        callbacks=available_callbacks(query)
+    offered={c['story_id']:c for c in callbacks}
+    history_part=dict(type='text',text='CONFIRMED PUBLISHED CALLBACKS (no drafts): '+json.dumps([
+        {k:c[k] for k in ('story_id','series','summary','published_at')} for c in callbacks])+
+        '. Optional historical callback: use only offered story_id, explain genuine connection; thread may name an offered running thread; beat/evidence must be null/empty unless actual current evidence establishes them. Never assert past prices from memory.')
+    capability_part=dict(type='text',text=EC.GUIDANCE)
+    full_schema=owner_plan_schema(slots,aliases,offered)
     story=full_schema['properties']['story']
     story['properties'].pop('shot_roles')
     story['required'].remove('shot_roles')
@@ -1009,7 +1059,7 @@ def direct_owner_episode(msgs, sources, facts, sharp, owner_choices, media=None)
              'Plan every prescribed series beat in order with the exact evidence alias, purpose and primary viewer effect from the shared effect map. Never invent transactions or past posts. '
              'Use the source catalog, including the original screen evidence, to tell one continuous story. '
              'Write original dry copy; no recycled benchmark phrasing.'),
-        dict(role='user',content=msgs[1]['content']+[dict(type='text',text=cb.as_prompt(cb.full()))])]
+        dict(role='user',content=msgs[1]['content']+[dict(type='text',text=cb.as_prompt(cb.full())),history_part,capability_part])]
     # The first call sees the real source catalog/frames and the whole creative brief.
     raw=ai(story_prompt,schema=first_schema)
     locked=raw['story']
@@ -1018,16 +1068,25 @@ def direct_owner_episode(msgs, sources, facts, sharp, owner_choices, media=None)
     if selected['series']['recipe']:
         locked['recipe']=selected['series']['recipe']
     errors=cb.check_story(locked,selected)
+    callback=locked.get('callback')
+    if callback and (not isinstance(callback,dict) or callback.get('story_id') not in offered
+                     or not str(callback.get('reason','')).strip()):
+        errors.append('Use only a confirmed published callback with a real narrative reason')
+    if callback and any(callback.get(k) for k in ('beat','evidence')):
+        # Prior receipt verifies prior publication, not newly asserted current joke evidence.
+        errors.append('Historical callback cannot supply unverified beat evidence; use null/empty')
     for b in locked['beats']:
         if b.get('effect') not in LIBRARY['effects']:
             errors.append('Every locked story beat must name one existing viewer effect')
     if locked['series']=='Forty_Dollars_Entered_Chat' and '40' not in numbers(facts):
         errors.append('The forty-dollar series requires evidence of forty dollars')
+    if sum(x['kind']=='video' for x in sources)<2 and locked['series']!='Still_On_The_Hunt':
+        errors.append('Photo-led story requires archive montage series')
     if errors:
         retain_owner_diagnostics([dict(attempt=1,raw=raw,errors=errors)])
         print('Director story rejected before editing: '+str(len(errors))+' problems',flush=True)
         return None
-    edit_schema=owner_plan_schema(slots,aliases)
+    edit_schema=owner_plan_schema(slots,aliases,offered)
     for key in ('story','sources_seen'):
         edit_schema['properties'].pop(key);edit_schema['required'].remove(key)
     edit_schema['properties']['shots']['items']['properties']['beat']={'type':'string','enum':['hook']+[b['beat'] for b in locked['beats']]+['ending']}
@@ -1067,7 +1126,7 @@ def direct_owner_episode(msgs, sources, facts, sharp, owner_choices, media=None)
         'Choose meaningful moments from the source frames; do not pad with pavement or incidental transit. '
         'Reference images demonstrate composition, type hierarchy and visual sequencing; they are never source footage. '
         'Do not copy benchmark text. For the ending use fresh language. One boundary per adjacent pair, based on the actual visual or sound connection.'),
-        dict(role='user',content=msgs[1]['content']+visual_references+music_parts+[dict(type='text',text='LOCKED STORY (do not rewrite): '+json.dumps(locked,ensure_ascii=False)+'\n'+cb.as_prompt(selected))])]
+        dict(role='user',content=msgs[1]['content']+visual_references+music_parts+[history_part,capability_part]+[dict(type='text',text='LOCKED STORY (do not rewrite): '+json.dumps(locked,ensure_ascii=False)+'\n'+cb.as_prompt(selected))])]
     cut=ai(second,schema=edit_schema)
     if music:
         offset=cut.get('music_start_frame')
@@ -1080,12 +1139,35 @@ def direct_owner_episode(msgs, sources, facts, sharp, owner_choices, media=None)
     soft={tuple(s[k] for k in ('src','at','dur','source_use')) for s in slots.values() if s.get('soft')}
     if not problems:
         problems=validate(plan,sources,facts,sharp,owner_bundle=True,owner_soft_slots=soft)
-        problems+=story_problems(plan,sources,facts,aliases)
+        problems+=story_problems(plan,sources,facts,aliases,offered)
+    if not problems:
+        soft_original=[x['src'] for x in plan['shots'] if tuple(x[k] for k in ('src','at','dur','source_use')) in soft]
+        by_name={x['src']:x for x in sources}
+        for shot in plan['shots']:
+            if shot.get('montage_curve'):
+                moments=[m for m in source_moments(by_name[shot['src']]) if m['start']<shot['at']+shot['dur'] and m['end']>shot['at']]
+                if moments:
+                    m=max(moments,key=lambda m:min(m['end'],shot['at']+shot['dur'])-max(m['start'],shot['at']))
+                    shot['moment_center']=(max(m['start'],shot['at'])+min(m['end'],shot['at']+shot['dur']))/2
+        plan,problems=EC.compile_plan(plan,sources,music)
+        selected_flashbacks=[s for s in plan['shots'] if s.get('callback_flashback')]
+        if callback:
+            if len(selected_flashbacks)!=1 or selected_flashbacks[0]['piece']!='footage' or selected_flashbacks[0]['dur']<2.5 or not EC.eligible(selected_flashbacks[0],by_name.get(selected_flashbacks[0]['src'])):
+                problems.append('Historical callback needs one eligible footage shot of at least 2.5 seconds')
+            elif not problems:
+                try:
+                    from workspace import stage_callback
+                    selected_flashbacks[0]['callback_media']=stage_callback(offered[callback['story_id']],media)
+                except (OSError,ValueError,KeyError,subprocess.SubprocessError):
+                    # Missing original after selection: no fabricated historical assertion.
+                    selected_flashbacks[0].pop('callback_flashback',None)
+                    plan['callback_status']='confirmed publication; original unavailable, standard cut'
+        elif selected_flashbacks:problems.append('No selected confirmed historical callback')
     print(f'Director locked story and cut: {len(problems)} validation problems',flush=True)
     if problems:
         retain_owner_diagnostics([dict(attempt=1,raw=raw),dict(attempt=2,raw=combined,validated=plan,errors=problems)])
         return None
-    plan['quality_review']=[x['src'] for x in plan['shots'] if tuple(x[k] for k in ('src','at','dur','source_use')) in soft]
+    plan['quality_review']=soft_original
     if music:
         plan['music']=music
         plan['music_status']='approved source verified; timing supplied before edit'
@@ -1166,9 +1248,9 @@ def main(media, out, notes, motion=None):
     clock = time.monotonic()
     sources, sheets, words, sharp = survey(media, work, studio_labels())
     print(f'Director survey completed in {time.monotonic()-clock:.1f}s', flush=True)
-    if sum(src['kind']=='video' for src in sources)<2:
-        raise SystemExit('Waiting for distinct labeled footage')
     owner_bundle=bool(os.environ.get('TF_OWNER_BUNDLE'))
+    if sum(src['kind']=='video' for src in sources)<2 and not (owner_bundle and len(sources)>=4):
+        raise SystemExit('Waiting for distinct labeled footage')
     if owner_bundle:
         expected=list(json.loads(Path('studio-inputs.json').read_text()))
         if [s['src'] for s in sources]!=expected:

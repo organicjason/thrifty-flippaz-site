@@ -199,7 +199,10 @@ def check_story(story, brief):
             problems.append('every beat needs a purpose and a source')
             break
     callback = story.get('callback')
-    if callback:
+    if callback and callback.get('story_id') and not any(callback.get(k) for k in ('beat','evidence')):
+        if callback.get('thread') and callback['thread'] not in {t['id'] for t in brief['threads']}:
+            problems.append('Historical callback thread must be offered for this series')
+    elif callback:
         thread = next((t for t in brief['threads'] if t['id'] == callback.get('thread')), None)
         beat = thread and next((b for b in thread['beats'] if b['id'] == callback.get('beat')), None)
         if not beat:

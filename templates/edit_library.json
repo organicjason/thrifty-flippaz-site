@@ -153,7 +153,7 @@
    "source": "murch",
    "benchmark": "Patina cuts every 2.5 s",
    "status": "studio_b",
-   "how": "Studio render.snap(): every shot length rounds to 1.25 s; concat with -c copy."
+   "how": "Studio boundary sync_anchor attack resolves bounded timing shifts against actual approved music attack frames for nonspeech footage; graphic sync_anchor attack shifts existing emphasis entrance when safe. Null/grid retains old timing."
   },
   {
    "id": "smash_cut",
@@ -432,12 +432,12 @@
    ],
    "what": "Fast blurred move bridges two shots.",
    "why": "Energy; signals a jump in place or time.",
-   "rule": "6-8 frames with directional blur, on a beat.",
+   "rule": "Six-frame bridge on selected nonscreen, nonspeech action; optionally anchor to measured music attack.",
    "avoid": "Calm ritual and evidence shots.",
    "source": "retention",
    "benchmark": "",
-   "status": "hunt_fx",
-   "how": "FFmpeg xfade between shots: transition=smoothleft (or slideleft) duration 0.25 (6 frames), then tmix=frames=3 over the join for blur (hunt_reels fx writer does a whip)."
+   "status": "studio_b",
+   "how": "Studio boundary picture whip_pan, flash_cut, zoom_punch or cross_dissolve; renderer composites existing outgoing tail and incoming head without extending source windows or changing total duration."
   },
   {
    "id": "speed_ramp",
@@ -449,12 +449,12 @@
    ],
    "what": "Footage speeds up then eases into real time at the key moment.",
    "why": "Compresses the boring part, lands on the moment.",
-   "rule": "Ease into 1x on the find; ramp only real video, never stills.",
+   "rule": "Use only on meaningful nonspeech video, with cut sound; preserve selected source bounds.",
    "avoid": "Faces and speech.",
    "source": "retention",
    "benchmark": "",
-   "status": "not_built",
-   "how": "FFmpeg on real video only: split the clip, run the lead-in with setpts=0.5*PTS (2x), the moment at setpts=PTS, eased by stepping 0.5 -> 0.75 -> 1.0 over ~8 frames; concat."
+   "status": "studio_b",
+   "how": "Studio shot speed_ramp snap_in, hero_slowmo or ramp_out maps source frames through a monotonic curve and blends adjacent decoded frames; sound muted to avoid distorted speech."
   },
   {
    "id": "montage",
@@ -467,12 +467,12 @@
    ],
    "what": "Series of short shots that summarize a process (a week of sourcing).",
    "why": "Many events in seconds; rhythm carries it.",
-   "rule": "Shots 0.6-1.25 s on the grid; one idea per montage.",
+   "rule": "3–40 selected photo/video footage slots in a single beat; accelerate from 1.2 to 0.18 seconds, never montage screen or speech evidence.",
    "avoid": "Mixing montage with evidence beats.",
    "source": "cut_types",
    "benchmark": "",
-   "status": "not_built",
-   "how": "Studio plan: several 0.625-1.25 s \"hook\"/plain shots in a row (needs a no-text shot piece; small build)."
+   "status": "studio_b",
+   "how": "Studio montage_slots and montage_curve compile an ordered selected block into exact 24 fps cuts; trim each video around its indexed moment, optionally align within bounded measured attacks."
   },
   {
    "id": "j_cut",
@@ -611,6 +611,24 @@
    "benchmark": "",
    "status": "video_tools",
    "how": "FFmpeg lut3d=scripts/video_tools/tf-warm.cube in scripts/video_tools/clean.py (the cleanup pass before rendering)."
+  },
+  {
+   "id": "published_story_callback",
+   "kind": "structure",
+   "name": "Published story flashback",
+   "effects": [
+    "continuity",
+    "deadpan_comedy",
+    "payoff"
+   ],
+   "what": "Show a brief inset from an actually published past episode.",
+   "why": "Connect the current episode to the ongoing journey or recurring joke.",
+   "rule": "Only a hash-matched confirmed publication. One 1.5s silent inset over a suitable current footage shot.",
+   "avoid": "Unpublished drafts, unconfirmed transactions, invented prices or unrelated callbacks.",
+   "source": "house",
+   "benchmark": "",
+   "status": "studio_b",
+   "how": "Director structured callback story_id from confirmed candidates plus reason; callback_flashback on one eligible shot. Existing renderer uses verified archive MP4; missing original omits the inset."
   }
  ],
  "episode_recipes": {

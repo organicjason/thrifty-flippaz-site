@@ -8,7 +8,7 @@ footage = same video. The AI director only writes the plan; every pixel comes fr
 Pieces (the capability library): title_card, hook, tag, callout, reveal, gag_card, chat,
 ladder, stat, sticker, signoff. See PIECES below for each piece's fields.
 """
-import json, os, subprocess, sys, tempfile
+import json, math, os, subprocess, sys, tempfile
 from PIL import Image, ImageDraw, ImageFilter
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'hunt_reels'))
@@ -38,6 +38,15 @@ PIECES = {
 
 def snap(d):
     return max(GRID, round(float(d) / GRID) * GRID)
+
+
+def shot_duration(s):
+    if 'output_frames' in s:
+        n=s['output_frames']
+        if type(n) is not int or n<4 or abs(n/FPS-s['dur'])>1e-7:
+            raise ValueError('Invalid compiled shot duration')
+        return n/FPS
+    return snap(s['dur'])
 
 
 def canvas():
@@ -544,7 +553,6 @@ def _source_frames(shot, media, fh, n):
         focal=shot.get('focal')
         crop=f'crop={pw}:{ph}'
         if focal is not None and shot.get('owner_screen') is not True:
-            import math
             if not isinstance(focal,list) or len(focal)!=2 or any(
                     type(v) not in (int,float) or not math.isfinite(v) or not 0<=v<=1 for v in focal):
                 raise ValueError('Invalid normalized source focal')
@@ -552,21 +560,30 @@ def _source_frames(shot, media, fh, n):
         vf = (f'{tm}fps={FPS},{screen_crop_filter(shot)}scale={pw}:{ph}:force_original_aspect_ratio=decrease,pad={pw}:{ph}:(ow-iw)/2:(oh-ih)/2,format=rgb24'
               if shot.get('owner_screen') is True else
               f'{tm}fps={FPS},scale={pw}:{ph}:force_original_aspect_ratio=increase,{crop},format=rgb24')
-        p = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', str(float(shot.get('at', 0))), '-t', str(n / FPS + 0.2),
+        from edit_compiler import ramp_positions
+        m=round(shot.get('source_dur',n/FPS)*FPS)
+        positions=(list(range(n)) if m==n and shot.get('speed_ramp') in (None,'none') else ramp_positions(n,m,shot.get('speed_ramp') or 'none'))
+        p = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', str(float(shot.get('at', 0))), '-t', str(m/FPS+(0 if 'source_dur' in shot else .2)),
                               '-i', src, '-vf', vf, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'],
                              stdout=subprocess.PIPE, stderr=subprocess.PIPE)
-        buf = p.stdout.read(pw * ph * 3)
-        if len(buf) != pw * ph * 3:
-            p.stdout.close(); err = p.stderr.read().decode(errors='replace').strip(); p.stderr.close(); p.wait()
-            raise RuntimeError(f"shot source decoded no frames: {shot['src']}: {err[-300:]}")
-        last = np.frombuffer(buf, np.uint8).reshape(ph, pw, 3)
-        for i in range(n):
-            if i:
-                buf = p.stdout.read(pw * ph * 3)
-                if len(buf) == pw * ph * 3:
-                    last = np.frombuffer(buf, np.uint8).reshape(ph, pw, 3)
-            yield last     # a clip shorter than the shot holds its last real frame
-        p.stdout.close(); p.stderr.close(); p.wait()
+        def read():
+            buf=p.stdout.read(pw*ph*3)
+            return np.frombuffer(buf,np.uint8).reshape(ph,pw,3) if len(buf)==pw*ph*3 else None
+        try:
+            prior=read()
+            if prior is None:raise RuntimeError('shot source decoded no frames: '+shot['src'])
+            current=prior; index=0
+            for pos in positions:
+                while index<min(m-1,math.ceil(pos)):
+                    prior=current
+                    frame=read()
+                    if frame is not None:current=frame
+                    index+=1
+                frac=pos-math.floor(pos)
+                yield ((prior.astype(np.float32)*(1-frac)+current*frac+.5).astype(np.uint8)
+                       if frac>1e-6 else current)
+        finally:
+            p.stdout.close();p.stderr.close();p.wait()
     else:
         if src:
             still = MO.prescale(np.asarray(Image.open(src).convert('RGB')), W, fh)
@@ -578,7 +595,7 @@ def _source_frames(shot, media, fh, n):
 
 def shot_frames_b(shot, media):
     """Every frame of one shot, B motion. Yields HxWx3 uint8."""
-    dur = snap(shot['dur'])
+    dur = shot_duration(shot)
     shot = dict(shot, dur=dur)
     n = int(round(dur * FPS))
     if shot['piece'] == 'ladder':
@@ -593,6 +610,15 @@ def shot_frames_b(shot, media):
     else:
         fh, base, raw = BUILD[shot['piece']](shot)
         layers = [dict(img=L, start_f=int(round(st * FPS)), lift=MO.TEXT_LIFT if st > 0 else 0) for L, st in raw]
+    if 'graphic_attack_frame' in shot:
+        from edit_compiler import graphic_anchor
+        cue=graphic_anchor(shot)
+        if cue is not None:
+            shift=shot['graphic_attack_frame']-cue
+            # Move the actual emphasis layer (and related later layers) as a group.
+            for l in layers:
+                if l['start_f']>=cue-1:
+                    l['start_f']=max(1,round(l['start_f']+shift))
     caption_layers=[]
     for cue in shot.get('captions',[]):
         tile=canvas()
@@ -609,6 +635,18 @@ def shot_frames_b(shot, media):
     B = _arr(base) if base is not None else None
     Ls = [(_arr(l['img']) if 'img' in l else None, l) for l in layers]
     _, _, fx, fy = MO.camera_params(shot)
+    callback=shot.get('callback_media')
+    inset=None
+    if callback:
+        from pathlib import Path
+        import hashlib
+        path=Path(media)/callback['src']
+        if hashlib.sha256(path.read_bytes()).hexdigest()!=callback['sha256']:
+            raise ValueError('Published callback source changed')
+        raw=subprocess.check_output(['ffmpeg','-v','error','-ss',str(callback['at']),'-i',str(path),
+             '-t','1.5','-vf','fps=24,scale=324:576','-f','rawvideo','-pix_fmt','rgb24','-'])
+        inset=np.frombuffer(raw,np.uint8).reshape(-1,576,324,3)
+        if len(inset)!=36:raise ValueError('Published callback needs 36 actual frames')
     for f, src in enumerate(_source_frames(shot, media, fh, n)):
         frame = np.zeros((H, W, 3), np.uint8)
         frame[:fh] = MO.photo(src, W, fh, 1 if shot.get('owner_screen') is True else MO.zoom_at(shot, f, n), 0.5 if shot.get('owner_screen') is True else fx, 0.5 if shot.get('owner_screen') is True else fy)
@@ -637,15 +675,48 @@ def shot_frames_b(shot, media):
         for start,end,tile in caption_layers:
             if start<=f<end:
                 _over(frame,tile)
+        if inset is not None and 6<=f<42:
+            x,y=W-400,260
+            frame[y-8:y+584,x-8:x+332]=GOLD
+            frame[y:y+576,x:x+324]=inset[f-6]
+            label=Image.fromarray(frame);ImageDraw.Draw(label).text((x,y-55),'PREVIOUSLY',font=M(30),fill=GOLD)
+            frame=np.asarray(label).copy()
         yield frame
 
 
-def render_shot_b(shot, media, out):
+def transition_frame(old,new,kind,i,n,focal=None):
+    """Six-frame transition over existing outgoing tail and incoming head; no extra source reads."""
+    t=(i+1)/n
+    if kind=='cross_dissolve':
+        return (old.astype(np.float32)*(1-t)+new*t+.5).astype(np.uint8)
+    if kind=='flash_cut':
+        alpha=.72*math.sin(math.pi*t)
+        return (new.astype(np.float32)*(1-alpha)+255*alpha+.5).astype(np.uint8)
+    if kind=='whip_pan':
+        # Push both moving pictures with a blurred seam, not a blank screen.
+        x=round(new.shape[1]*t)
+        img=np.concatenate((old[:,x:],new[:,:x]),axis=1)
+        from PIL import ImageFilter
+        return np.asarray(Image.fromarray(img).filter(ImageFilter.GaussianBlur(8*math.sin(math.pi*t))))
+    if kind=='zoom_punch':
+        z=1+.18*(1-t);h,w=new.shape[:2]; fx,fy=focal or [.5,.5]
+        cw,ch=round(w/z),round(h/z);x,y=round((w-cw)*fx),round((h-ch)*fy)
+        return np.asarray(Image.fromarray(new[y:y+ch,x:x+cw]).resize((w,h),Image.BILINEAR))
+    return new
+
+
+def render_shot_b(shot, media, out, incoming=None, tail=None):
     enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}',
                             '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17',
                             '-pix_fmt', 'yuv420p', '-an', out], stdin=subprocess.PIPE)
-    for fr in shot_frames_b(shot, media):
+    from collections import deque
+    keep=deque(maxlen=6)
+    for i,fr in enumerate(shot_frames_b(shot, media)):
+        if incoming and i<6:
+            fr=transition_frame(incoming[0][i],fr,incoming[1],i,6,shot.get('focal'))
         enc.stdin.write(fr.tobytes())
+        if tail is not None:keep.append(fr.copy())
+    if tail is not None:tail.extend(keep)
     enc.stdin.close()
     if enc.wait():
         raise RuntimeError('encode failed: ' + out)
@@ -670,7 +741,7 @@ TONEMAP = ('zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=habl
 
 def shot_cmd(shot, media, tmp, idx):
     piece = shot['piece']
-    dur = snap(shot['dur'])
+    dur = shot_duration(shot)
     shot = dict(shot, dur=dur)
     fh, base, layers = BUILD[piece](shot)
     paths = []
@@ -715,7 +786,7 @@ def shot_cmd(shot, media, tmp, idx):
 
 def audio_source(shot,media):
     src=os.path.join(media,shot.get('src') or '')
-    if shot.get('owner_audio_mute') or not is_video(src) or not os.path.isfile(src):
+    if shot.get('owner_audio_mute') or shot.get('source_dur') is not None or not is_video(src) or not os.path.isfile(src):
         return None
     stream=subprocess.check_output(['ffprobe','-v','error','-select_streams','a:0',
                                     '-show_entries','stream=index','-of','csv=p=0',src])
@@ -778,14 +849,14 @@ def compose_owner_audio(shots,boundaries,media,ambience=None,music=None):
     No duplicate source phrase, time compression, or shortening of the picture timeline.
     """
     import numpy as np
-    lengths=[round(snap(s['dur'])*48000) for s in shots]
+    lengths=[round(shot_duration(s)*48000) for s in shots]
     edges=np.cumsum([0]+lengths)
     bed=np.zeros((int(edges[-1]),2),dtype=np.float32)
     sources=[audio_source(s,media) for s in shots]
     gains=[]
     # Short fades prevent clicks at unbridged cuts, without erasing meaningful speech/breaths.
     for i,(shot,src) in enumerate(zip(shots,sources)):
-        a=get_samples(src,shot.get('at',0),snap(shot['dur']))
+        a=get_samples(src,shot.get('at',0),shot_duration(shot))
         gain=audio_gain(a)
         gains.append(gain)
         a*=gain
@@ -821,7 +892,7 @@ def compose_owner_audio(shots,boundaries,media,ambience=None,music=None):
             start,end=cut,cut+n
             if end>edges[i+2]:
                 raise ValueError('Invalid audio tail range')
-            handle=get_samples(sources[idx],at+snap(shots[idx]['dur']),n/48000)
+            handle=get_samples(sources[idx],at+shot_duration(shots[idx]),n/48000)
             weight=np.linspace(1,0,n,dtype=np.float32)[:,None]
         # Constant-duration linear crossfade; unvoiced/silent picture audio is naturally replaced.
         bed[start:end]=bed[start:end]*(1-weight)+handle*gains[idx]*weight
@@ -880,7 +951,7 @@ def mix_owner_audio(shots,media,video,out,tmp):
     """Deterministic source sound for owner-only drafts, using the Director's exact cut."""
     paths=[]
     for i,shot in enumerate(shots):
-        duration=snap(shot['dur'])
+        duration=shot_duration(shot)
         src=os.path.join(media,shot.get('src') or '')
         audio=False
         if not shot.get('owner_audio_mute') and is_video(src) and os.path.isfile(src):
@@ -904,9 +975,16 @@ def render(plan, media, out):
     with tempfile.TemporaryDirectory() as tmp:
         files = []
         global TONEMAP
+        joins=plan.get('boundaries',[])
+        prior=[]
         for i, s in enumerate(shots):
-            if plan.get('motion') == 'b' or s.get('owner_screen') is True:
-                files.append(render_shot_b(s, media, os.path.join(tmp, f'shot{i:02d}.mp4')))
+            incoming=(prior,joins[i-1]['picture']) if i and joins and joins[i-1].get('picture_frames')==6 else None
+            outgoing=[] if i<len(joins) and joins[i].get('picture_frames')==6 else None
+            if (plan.get('motion') == 'b' or s.get('owner_screen') is True or incoming or outgoing is not None
+                    or any(k in s for k in ('output_frames','graphic_attack_frame','callback_media'))):
+                target=os.path.join(tmp, f'shot{i:02d}.mp4')
+                files.append(render_shot_b(s,media,target,incoming,outgoing) if incoming or outgoing is not None else render_shot_b(s,media,target))
+                prior=outgoing or []
                 continue
             cmd, f = shot_cmd(s, media, tmp, i)
             try:
