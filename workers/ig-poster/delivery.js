@@ -131,7 +131,13 @@ async function attempt(env,j,tools){
   try{proof=await verify(j,page,tok,remote);}catch{/* Next tick verifies the ID without publishing again. */}
   return {remote,link:result.link,...proof};
 }
-async function record(env,j,result){
+export function confirmedFilmProof(j,result,remote,now){
+  const id=j.receipt?.subject||"",sha=j.receipt?.media?.[0]?.sha256;
+  if(result.verified!==true||j.slot!=="reel"||!j.video||!/^film-[a-f0-9]{64}$/.test(id)||
+     sha!==id.slice(5)||j.video.sha!==sha||typeof remote!=="string"||!remote)return null;
+  return {sha256:sha,remote,at:now};
+}
+export async function record(env,j,result){
   const posted=await env.STATE.get("posted","json");need(posted);
   const id=j.receipt.subject,rec=posted[id]||{},now=Math.floor(Date.now()/1000);
   const remote=result.remote||j.remote;
@@ -141,6 +147,8 @@ async function record(env,j,result){
     Object.assign(rec,{media_id:remote,at:rec.at||now,permalink:result.link||rec.permalink||"",
       format:j.video?"reel":j.receipt.media.length>1?"carousel":"photo",via:"cloudflare"});
   }else Object.assign(rec,{fb_id:remote,fb_published_at:rec.fb_published_at||now});
+  const proof=confirmedFilmProof(j,result,remote,now);
+  if(proof)rec.film_confirmed=proof;
   posted[id]=rec;
   await env.STATE.put("posted",JSON.stringify(posted));
   if(j.slot!=="story"){
