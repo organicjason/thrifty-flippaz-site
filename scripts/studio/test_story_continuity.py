@@ -75,6 +75,35 @@ class StoryContinuityTest(unittest.TestCase):
         self.assertEqual(plan['story']['shot_roles'],['Open the hunt','Inspect it'])
         self.assertEqual(plan['boundaries'][0]['sound'],'cut')
 
+    def test_music_candidates_reads_originals_without_moving_or_copying_drive_files(self):
+        import os
+        import workspace
+        from contextlib import chdir
+        audio=b'fixture approved audio'
+        sha=hashlib.sha256(audio).hexdigest()
+        md5=hashlib.md5(audio).hexdigest()
+        with tempfile.TemporaryDirectory() as tmp, chdir(tmp):
+            root=Path(tmp)
+            (root/'config').mkdir(); (root/'media').mkdir()
+            (root/'config/music_uploads.json').write_text(json.dumps(dict(tracks=[
+                dict(styles=['Story_Cut'],title='Approved',artist='Fixture',sha256=sha,md5=md5)])))
+            def ls(args, **kwargs):
+                rows=[] if args[2].endswith('03_GOLDEN_SNAPSHOTS') else [
+                    {'Name':'approved.mp3','ID':'approved-source','Hashes':{'md5':md5}},
+                    {'Name':'approved 2.mp3','ID':'duplicate-source','Hashes':{'md5':md5}},
+                    {'Name':'other.mp3','ID':'unapproved-source','Hashes':{'md5':'0'*32}}]
+                return json.dumps(rows)
+            def fetch(ident,folder):
+                self.assertIn(ident,('approved-source','duplicate-source'))
+                p=folder/'original.mp3';p.write_bytes(audio);return p
+            with patch.object(workspace,'ROOT',root),patch.dict(os.environ,{'RCLONE_CONFIG':'fixture'}), \
+                    patch.object(workspace.subprocess,'check_output',side_effect=ls),patch.object(workspace,'fetch',side_effect=fetch) as copy:
+                bed=workspace.stage_owner_music(root/'media','Story_Cut','a'*64)
+            self.assertEqual(copy.call_count,1)
+            self.assertEqual(bed['sha256'],sha)
+            self.assertEqual((root/'media'/bed['src']).read_bytes(),audio)
+            self.assertEqual(len(json.loads(Path('studio-music.json').read_text())),1)
+
     def test_approved_music_is_mixed_and_tampered_track_rejected(self):
         with tempfile.TemporaryDirectory() as tmp:
             music=Path(tmp)/'test.wav'
