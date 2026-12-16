@@ -183,7 +183,11 @@ class TestMotionAuthority(unittest.TestCase):
         import direct
         from video_api import Hold
         shots = [dict(piece='hook', dur=2.5, lines=['a.'])]
-        sources = [dict(kind='video', src=f'clip{i}.mov', digest=str(i)*64) for i in (1, 2)]
+        sources = [dict(kind='video', src=f'clip{i}.mov', digest=str(i)*64, seconds=4,
+                        capture_order=i,has_audio=False,moments=[],
+                        policy=dict(subject='object',use='inspection',item_specific=False,
+                                    windows=[dict(start=0,end=4,use='inspection',evergreen=False)],
+                                    sensitive_seconds=[])) for i in (1, 2)]
         seen = []
         with tempfile.TemporaryDirectory() as out, chdir(out), \
                 mock.patch.dict(os.environ, {'TF_OWNER_BUNDLE': 'test' if owner else '',
