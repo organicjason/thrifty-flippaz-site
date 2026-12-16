@@ -28,7 +28,7 @@ const card = (id: string) => `${SITE}/assets/tf/posts/${id}.jpg`;
 
 type EditorialCarousel = { slides: string[]; caption: string; altText: string; saleDate?: string; salePrice?: number; story?: string };
 type EditorialSale = { title: string; date: string; price: number; paid?: number; image: string; story: string; members?: string[] };
-type EditorialEntry = { id: string; series: string; status: string; format: string; source?: string; ownerConfirmed?: boolean; sale?: EditorialSale };
+type EditorialEntry = { id: string; series: string; status: string; format: string; source?: string; ownerConfirmed?: boolean; sale?: EditorialSale; content?: { title: string; summary: string } };
 const editorialPlan = (cfg as unknown as { editorialPlan?: EditorialEntry[] }).editorialPlan ?? [];
 const heldSubjects = (cfg as { heldEditorialSubjects?: Record<string, string> }).heldEditorialSubjects ?? {};
 const carousels = (cfg as { carousels?: Record<string, EditorialCarousel> }).carousels ?? {};
@@ -233,7 +233,22 @@ function editorialPosts(): QueueItem[] {
   return editorialPlan.flatMap(entry => {
     const x = entry.sale;
     const c = carousels[entry.id];
-    if (entry.status !== 'ready' || entry.format !== 'carousel+story' || !x || !c || !c.story || !entry.source || !/^sold-editorial-[a-z0-9-]+$/.test(entry.id)) return [];
+    if (entry.status !== 'ready' || entry.format !== 'carousel+story' || !c || !c.story || !entry.source) return [];
+    // Educational/editorial photo stories use the existing guide destination and
+    // receipt path, not a pretend sale, an inventory listing, or a second queue.
+    if (!x) {
+      const content = entry.content;
+      if (!entry.ownerConfirmed || !content?.title.trim() || !content.summary.trim() ||
+          !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(entry.id) || /^(sold|guide|sales)-/.test(entry.id) ||
+          c.slides.length < 3 || c.slides.includes(c.story)) return [];
+      return [{
+        id: entry.id, kind: 'guide' as const, category: 'guide', price: null,
+        image_url: card(entry.id), images: [card(entry.id)],
+        caption: content.title, alt_text: content.title,
+        card: { title: content.title, snippet: content.summary },
+      }];
+    }
+    if (!/^sold-editorial-[a-z0-9-]+$/.test(entry.id)) return [];
     if (!Number.isFinite(x.price) || x.price <= 0 || x.date !== c.saleDate || x.price !== c.salePrice) return [];
     if (x.members?.length) {
       if (new Set(x.members).size !== x.members.length) return [];
@@ -318,7 +333,9 @@ export async function postQueue(): Promise<QueueItem[]> {
   // just-sold posts go out next, while the news is fresh (the poster skips any already posted)
   const justSold = content.filter((c) => c.kind === 'sold');
   const comps = content.filter((c) => c.kind === 'comps');
-  const guides = content.filter((c) => c.kind === 'guide');
+  const editorialGuideIds = new Set(editorialPlan.filter(e => e.content && e.status === 'ready').map(e => e.id));
+  const editorialGuides = content.filter(c => c.kind === 'guide' && editorialGuideIds.has(c.id));
+  const guides = content.filter(c => c.kind === 'guide' && !editorialGuideIds.has(c.id));
   // the sold-prices card replaces that item's regular post
   const replaced = new Set(comps.map((c) => c.id.replace(/^sold-prices-/, '')));
   const all = products.filter((p) => !replaced.has(p.data.slug)).map(itemPost).concat(comps, guides);
@@ -328,7 +345,13 @@ export async function postQueue(): Promise<QueueItem[]> {
   // "first" (src/data/social-posts.json): new finds post next, right after the sales post
   const first = ((cfg as { first?: string[] }).first ?? []).map((id) => all.find((q) => q.id === id && !wasPosted(q.id))).filter((q): q is QueueItem => !!q);
   const rest = all.filter((q) => !first.includes(q));
+  // Give one completed editorial story first consideration among the general
+  // rotation; additional stories are mixed with the ordinary feed rather than
+  // creating a second cadence. Keep one-destination receipts for reconciliation.
+  const pendingEditorial = editorialGuides.filter(q => !postedBoth(q.id));
   const queue = [...sales, ...justSold.filter((q) => !postedBoth(q.id)), ...first,
-    ...rest.filter((q) => wasPosted(q.id)), ...byQuality(rest.filter((q) => !wasPosted(q.id)))];
+    ...pendingEditorial.slice(0, 1),
+    ...rest.filter((q) => wasPosted(q.id)),
+    ...byQuality([...rest.filter((q) => !wasPosted(q.id)), ...pendingEditorial.slice(1)])];
   return queue.filter(q => !heldSubjects[q.id]).map((q) => ({ ...q, story_url: q.story_url ?? `${SITE}/assets/tf/stories/${q.id}.jpg` }));
 }
