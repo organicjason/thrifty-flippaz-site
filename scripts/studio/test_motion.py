@@ -195,7 +195,8 @@ class TestMotionAuthority(unittest.TestCase):
                                              'TF_DRAFT_PLAN': ''}), \
                 mock.patch.object(direct, 'survey', return_value=(sources, [], [], {})), \
                 mock.patch.object(direct, 'studio_labels', return_value={}), \
-                mock.patch.object(direct, 'plan_until_valid', return_value=dict(shots=shots, **proposed)) as plan, \
+                mock.patch.object(direct, 'direct_owner_episode' if owner else 'plan_until_valid', return_value=dict(shots=shots, story=dict(series='The_Hunt',profile='Story_Cut'), **proposed)) as plan, \
+                mock.patch('workspace.stage_owner_music', return_value=None), \
                 mock.patch.object(direct, 'shot_ends', return_value='sheet.jpg'), \
                 mock.patch.object(direct, 'img_part', return_value={}), \
                 mock.patch.object(direct, 'ai', return_value=dict(score=5, revisions=['x'])) as review, \
