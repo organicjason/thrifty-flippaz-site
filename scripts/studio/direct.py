@@ -18,6 +18,7 @@ import render
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0,os.path.join(ROOT,'scripts'))
 from video_labels import normalize_rows, audit_row
+from workspace import story_edit_slots, bind_story_slots
 
 with open(os.path.join(ROOT, 'docs', 'VIDEO_BENCHMARKS.md')) as reference:
     BENCH = reference.read()
@@ -394,7 +395,7 @@ def validate(plan, sources, facts, sharp, *, activity_only=False):
         if s.get('piece') == 'chat' or 'bubbles' in s:
             probs.append('Use the original message crop only')
             continue
-        if s.get('piece') not in render.PIECES and not (activity_only and s.get('piece')=='footage'):
+        if s.get('piece') not in render.PIECES and not ((activity_only or selected) and s.get('piece')=='footage'):
             probs.append(f"shot {i}: unknown piece {s.get('piece')}"); continue
         src = known.get(s.get('src'))
         if s.get('src') and not src:
@@ -414,9 +415,9 @@ def validate(plan, sources, facts, sharp, *, activity_only=False):
                 probs.append(f"shot {i}: missing item evidence")
             if not policy['windows'] and s.get('source_use')!=policy['use']:
                 probs.append(f"shot {i}: wrong source use")
-        if selected and (not src or s['piece'] not in ('hook','callout','gag_card','sticker','signoff')):
+        if selected and (not src or s['piece'] not in ('hook','footage','callout','gag_card','sticker','signoff')):
             probs.append(f'shot {i}: auto story needs a source-bound activity piece')
-        if selected and src and src.get('story_role')=='context only' and s['piece'] not in ('hook','callout'):
+        if selected and src and src.get('story_role')=='context only' and s['piece'] not in ('hook','footage','callout'):
             probs.append(f'shot {i}: context cannot establish item payoff')
         if src and src['kind'] == 'video':
             s['at'] = max(0.0, min(float(s.get('at', 0)), max(src['seconds'] - s['dur'], 0)))
@@ -472,6 +473,7 @@ def validate(plan, sources, facts, sharp, *, activity_only=False):
         if shots[-1].get('piece') not in ('signoff','sticker'):
             probs.append('Finish on a punchline')
         if not any(x.get('piece') in ('callout','tag','reveal','gag_card','stat','ladder')
+                   and (not selected or known.get(x.get('src'),{}).get('story_role')=='linked item')
                    for x in shots[1:-1]):
             probs.append('Need a visible evidence beat')
     return probs
@@ -572,11 +574,14 @@ def shot_ends(video, plan, work):
     return sheet
 
 
-def plan_until_valid(msgs, sources, facts, sharp, tries=4):
+def plan_until_valid(msgs, sources, facts, sharp, tries=4, slots=None, diagnostics=None):
     for attempt in range(tries):
         plan = ai(msgs)
+        returned=json.dumps(plan)
         alternate=bool(os.environ.get('TF_DRAFT_PLAN'))
-        probs = validate(plan, sources, facts, sharp, activity_only=alternate)
+        probs = bind_story_slots(plan,slots) if slots else []
+        if not probs:
+            probs = validate(plan, sources, facts, sharp, activity_only=alternate)
         if alternate:
             shots=plan.get('shots',[])
             if any('captions' in s or s.get('piece') not in
@@ -586,7 +591,9 @@ def plan_until_valid(msgs, sources, facts, sharp, tries=4):
             if not 15<=sum(s.get('dur',0) for s in shots)<=30:
                 probs.append('Keep the alternate within the house runtime.')
         print('plan attempt', attempt, 'problems:', probs)
-        msgs.append(dict(role='assistant', content=json.dumps(plan)))
+        if diagnostics is not None:
+            diagnostics.append(dict(attempt=attempt,problems=probs))
+        msgs.append(dict(role='assistant', content=returned))
         if not probs:
             return plan
         msgs.append(dict(role='user', content='Fix these problems and return the whole plan again: ' + '; '.join(probs)))
@@ -621,20 +628,24 @@ def main(media, out, notes, motion=None):
         raise SystemExit('Waiting for distinct labeled footage')
     facts = notes + '\n' + '\n'.join(words)
     selected=any(src['policy'].get('selected_story') for src in sources)
+    slots=story_edit_slots(sources,sharp,render.FPS,render.GRID) if selected else None
     sight = (
         'The existing story index selected these exact related sources before you ran. '
         'Do not speculate about ownership or sales. Context-only pictures are illustrative, not item evidence. '
         'Read actual high-resolution details. Return observations as a list of source, frame_ms, visible_mark, description; '
         'use source equal to exact src filename and frame_ms equal to supplied at_ms, copy readable item text verbatim, leave uncertain marks empty. '
         'Use a clearly readable mark in the hook or evidence beat if present, without making claims about price or sale. '
-        'Use only hook, callout, gag_card, sticker and signoff pieces, and keep all shots inside the selected ranges. '
-        'At least four shots; runtime may be 10-30 seconds when eligible intervals are short. '
+        'Use only hook, footage, callout, gag_card, sticker and signoff pieces. '
+        'IMPORTANT: use all supplied edit slots exactly once (shot field slot = S1 etc). Do not specify src, at, dur or source_use: code binds them. '
+        'Slots replace the system sharpest_moments instruction; legal timing and original diversity are already resolved. '
+        'A context-only slot may be background or hook, never the visible evidence beat or signoff. '
+        'Do not use numerals in graphics unless present in the owner notes or verified transcript. '
         'Each shot uses original pictures exactly once, with one clear payoff. '
         'Reviewed moment notes are context, not authority for numbers: only approved transcript or owner notes support amounts.'
     ) if selected else ''
     user = [dict(type='text', text=f"Jay's notes: {notes or '(none)'}\nSources: {json.dumps(sources)}\n"
                  "Transcript:\n" + ('\n'.join(words) or '(no speech)') +
-                 "\nImages: stamped contact sheets for each video, then stills/screenshots." + ("\n"+sight if selected else ""))]
+                 "\nImages: stamped contact sheets for each video, then stills/screenshots." + ("\n"+sight+"\nExact edit slots: "+json.dumps(slots) if selected else ""))]
     sheets.sort(key=lambda p: not p.endswith('.sheet.jpg'))
     user += [img_part(p) for p in (sheets[:16] if selected else sheets[:10])]
     original=os.environ.get('TF_DRAFT_PLAN')
@@ -643,8 +654,11 @@ def main(media, out, notes, motion=None):
         user.append(dict(type='text',text='Alternate of this rules cut. Keep its story and evidence. '+
                          json.dumps(base,ensure_ascii=False)))
     msgs = [dict(role='system', content=SYSTEM), dict(role='user', content=user)]
-    plan = plan_until_valid(msgs, sources, facts, sharp, tries=2 if selected else 4)
+    diagnostics=[] if selected else None
+    plan = plan_until_valid(msgs, sources, facts, sharp, tries=1 if selected else 4,slots=slots,diagnostics=diagnostics)
     if not plan:
+        if selected:
+            Path(out,'validation.json').write_text(json.dumps(dict(slots=slots,attempts=diagnostics),indent=1))
         raise SystemExit('director could not produce a valid plan')
     plan = apply_motion(plan, motion)
     reel = os.path.join(out, 'reel.mp4')
@@ -667,6 +681,7 @@ def main(media, out, notes, motion=None):
         plan = apply_motion(revised, motion)
         render_plan(plan, media, reel)
     if selected:
+        plan['edit_slots']=slots
         plan['sight_frames']={src['src']:src.get('detail_frames',[]) for src in sources}
         valid={(src['src'],f['at_ms']) for src in sources for f in src.get('detail_frames',[])}
         observations=plan.get('observations',[])
