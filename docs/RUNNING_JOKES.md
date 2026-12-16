@@ -1,10 +1,10 @@
 # Professional treasure hunter. Empire under construction.
 
-Jay is building a resale business from scratch in Santa Cruz. Some days he has to earn the money for the hunt that morning. The departments have impressive names. The same guy runs all of them. The part that keeps surprising him is how much work gets done while he’s busy sharing the hunt.
+Jay is building a resale business from scratch in Santa Cruz. Some days he has to earn the money for the hunt that morning. The departments have impressive names. The same guy runs all of them. The part that keeps surprising him is how much work gets done while he’s busy sharing the hunt. The buying is consistent, the selling isn't, and the same guy oscillates between marketing genius and wondering how he will make the next week work. The audience is in on that joke.
 
 ## Catch someone up in one post
 
-> For anybody just getting here, I’m a professional treasure hunter. My office is a coffee shop. My photo studio’s the hood of my car. Shipping and receiving? Walk around to the back. We just got a storage unit. That’s our second location.
+> If you're just tuning in, let me catch you up. If you've ever dreamed of quitting your nine-to-five and spending your days wandering through thrift stores, yard sales and estate sales looking for treasures, you're in the right place. Join me as I make the irresponsible decisions most people only dream of making. The journey is every bit as ridiculous as it sounds. The budget is microscopic. The vision is enormous. There may never have been a greater mismatch between ambition and available funds. And yet, here we are. Welcome to Thrifty Flippaz.
 
 ## The week
 
@@ -12,6 +12,7 @@ Jay is building a resale business from scratch in Santa Cruz. Some days he has t
 - The Hunt shows the decision. Get close enough to see what stopped Jay. Give the viewer time to make their own call.
 - The follow-up shows what changed. An inquiry, a listing, a sale and money clearing are different events.
 - The weekly recap compares one documented starting point with one current result. Bring a newcomer up to speed in one line. Leave one honest question open.
+- Interleave personality comedy and archive-only music montages when the footage or records support them. Not every video needs a sales pitch or a lesson.
 
 ## The running jokes
 
@@ -158,6 +159,142 @@ The work predates the tracking. Let an ordinary milestone show the scale of the 
 | Callback | The same measure shows documented progress over a week | I was going to tell you I got nothing done this week. Unfortunately, I kept records. |
 | Advance | A completed milestone frees up time for another hunt | Finally got caught up. So I went out and found more work. |
 
+### Still on the Hunt
+
+Pure entertainment with real finds: start slow and accelerate until the scale becomes the joke. Jay has bought and sold thousands of items over his lifetime; exact lifetime count is not audited.
+
+**Origin**  Jay, Dec 16: photo overload, found-footage montage, and find-to-flip variation.
+
+**Where we are**  Photo-first archive episode can be assembled without new shooting.
+
+**What to watch for**  Rotate distinct archive subjects and use actual find or completed-sale evidence for each variation.
+
+**Catch-up line**  “Thousands of finds. Still on the hunt.”
+
+**Visual cue**  Hold the first few objects, then subdivide the beat grid inside the montage; the counter counts only distinct objects or catalog subjects shown, never a fictional lifetime number.
+
+| Stage | What happened | Possible line |
+| --- | --- | --- |
+| Setup | Reviewed distinct catalog photos selected for a historical montage | I've found a few things. Thousands of finds. Still on the hunt. |
+| Callback | Actual finding footage is selected for a later montage | Still on the hunt. |
+| Advance | Completed sales are selected and matched to the actual finds | Thousands of flips. Still hunting. |
+
+### Unreasonable ambition
+
+The vision dwarfs the resources; the adventure is the point, not pretending the operation is conventional.
+
+**Origin**  Jay approved the catch-up/channel intro on Dec 16.
+
+**Where we are**  Use the existing introduction script and actual-life footage; voiceover needs owner narration or recorded approval.
+
+**What to watch for**  Return to measured milestones; never turn a temporary cash-flow problem into a permanent hardship claim.
+
+**Catch-up line**  “The budget is microscopic. The vision is enormous.”
+
+**Visual cue**  Coffee, roadside finds, actual sales, car studio, and warehouse; the real logistics carry the contrast.
+
+| Stage | What happened | Possible line |
+| --- | --- | --- |
+| Setup | Actual archive assembled with Jay's approved introduction | The journey is every bit as ridiculous as it sounds. And yet, here we are. |
+| Callback | A documented milestone shows the mismatch between resources and scale | Questionable shopping habits. Unreasonable ambition. |
+
+### Marketing Genius
+
+The reseller's confidence follows his actual sales: a slump makes him question everything, a few genuine sales make him a genius again.
+
+**Origin**  Jay described the repeating roller coaster on Dec 16.
+
+**Where we are**  Use dated actual sales periods, not invented dashboards or a false financial catastrophe.
+
+**What to watch for**  Find a real slump and a rebound in the same recorded measure, then cut the reaction to that change.
+
+**Catch-up line**  “I'm a marketing genius. Until further notice.”
+
+**Visual cue**  Use source-derived sales report crops with each date interval legible and measured consistently; let the reversal be the punchline.
+
+| Stage | What happened | Possible line |
+| --- | --- | --- |
+| Setup | A documented good sales period and owner's upbeat reaction | That's it. I'm a marketing genius. |
+| Reversal | A documented slowdown and owner's actual contrary reaction | I'm no longer a marketing genius. |
+| Advance | Observed rebound following a verified slump | Turns out I'm a genius again. |
+
+### Procrastination Dividend / Forgot I Bought That
+
+Jay buys, researches, puts finds aside, keeps selling previous inventory, rediscovers forgotten stock, then makes a big drop. Procrastination is his joke savings account, not financial advice.
+
+**Origin**  Jay, Dec 16: car front and back seats full of unlisted stock, sometimes left for months; massive later listing drops.
+
+**Where we are**  Use real trunk, backlog, rediscovery and listing-session footage. No assumed profit or causal cash-flow claims.
+
+**What to watch for**  Track one actual backlog rediscovery, then listing count and actual gross sales over dated comparable periods.
+
+**Catch-up line**  “My procrastination is basically a savings account.”
+
+**Visual cue**  Repeat trunk angle or pile reveal, original object and date, research, genuine listing session; distinguish expected value, asking and sold prices.
+
+| Stage | What happened | Possible line |
+| --- | --- | --- |
+| Setup | A real unlisted item is rediscovered and linked to the earlier find | Forgot I bought that. That's almost like finding it twice. |
+| Callback | An actual backlog/haul is documented before listing | I've been making deposits into my procrastination account. |
+| Advance | A real listing drop from the backlog with distinct item count | Procrastination finally paying off. I actually listed it. |
+| Advance | Actual completed sales after the drop are linked to that stock | My procrastination is basically a savings account. |
+
+### Lowered Expectations
+
+Reseller internet optimism versus the actual completed sale. Jay is the joke, not the buyer or seller.
+
+**Origin**  Jay, Dec 16: found footage, real research, overoptimistic expectation, day counter and price strike-through timed to a comedic audio cue.
+
+**Where we are**  The example $140 to $50–60 is hypothetical; find a genuine transaction with recorded history.
+
+**What to watch for**  Only render a completed episode from actual item footage, research, listing dates, documented markdowns and a confirmed sale.
+
+**Catch-up line**  “I was pretty optimistic about this one.”
+
+**Visual cue**  Open like Major Score; score falls away, days tick, historical prices strike out over the approved comedic cue. End on the actual gross sale, no explanation.
+
+| Stage | What happened | Possible line |
+| --- | --- | --- |
+| Setup | Historical find, research, original optimism, listing/markdown history, elapsed time and sale all match | Lowered expectations. |
+
+### The Finance Department
+
+Occasional paid work funds the gap between living costs and the hunt; the joke is the excessive rationalization, never stealing or deceiving anybody.
+
+**Origin**  Jay, Dec 16: sometimes needs a side hustle or job while buying continues.
+
+**Where we are**  Keep the finance department gag inside real paid work, cash received and sourcing decisions.
+
+**What to watch for**  Use footage of paid work then Goodwill or the actual subsequent purchase; no invented wages, balances or implications of theft.
+
+**Catch-up line**  “Occasionally I have to go get a job to support my questionable shopping habits.”
+
+**Visual cue**  The morning coffee, actual work session, paid-work receipt if available, then the hunt.
+
+| Stage | What happened | Possible line |
+| --- | --- | --- |
+| Setup | Owner describes a real side hustle to fund living costs and sourcing | The finance department has a second job. |
+| Callback | Actual compensated work and subsequent purchasing decision are documented | The finance department got off work. Anyway, back to Goodwill. |
+
+### The $20 Come Up
+
+Occasional challenge: a genuine $20 sale or clearly stated $20 starting bankroll, then find and flip within $20. No promised profit.
+
+**Origin**  Jay, Dec 16: questioned shopping habits now have a budget; normal purchases carry on elsewhere.
+
+**Where we are**  Buck knife $20 completed sale, Goodwill and copper plate discovery; plate purchase/sale unconfirmed.
+
+**What to watch for**  Show approved footage in order; continue with actual costs and proceeds when documented.
+
+**Catch-up line**  “Questionable shopping habits, now with a budget.”
+
+**Visual cue**  Real sale or initial bankroll, actual hunt, purchase evidence, real listing and completed sale. Don't invent the ending.
+
+| Stage | What happened | Possible line |
+| --- | --- | --- |
+| Setup | A verified $20 sale or confirmed $20 bankroll and later hunt | Questionable shopping habits, now with a budget. |
+| Advance | Verified next challenge purchase and actual completed sale | Don't worry. We're still spending recklessly on thrifted items elsewhere. |
+
 ## The same voice across the business
 
 | Content | Viewer payoff | Direction |
@@ -187,6 +324,9 @@ The work predates the tracking. Let an ordinary milestone show the scale of the 
 - A lead is a lead. A message is a message. Use an approved crop of the original exchange. A social preview cannot change a marketplace status.
 - An old rack shot can establish the rhythm of a hunt. Show the actual object for the reveal. Keep a helpful guide, a price, a calendar date or a maker’s work easy to see.
 - Track the whole audience across channels. Editing an asset does not mean anyone saw it. A receipt records delivery. When context is unclear, leave the joke out.
+- Rationalization is the joke, not an endorsement or implication of theft, deception, or irresponsible financial advice. Use actual work, sale, listing, and purchase evidence.
+- For Lowered Expectations, distinguish research/asking from sold prices and use only accurate elapsed time and real markdown history. Audio requires the existing approval and platform clearance.
+- An archive counter counts the distinct photos or catalog subjects on screen; 'thousands' is Jay's rough lifetime statement, not an exact ledger total. Sold historical finds are not current offers.
 
 ## How Claude and Codex carry a joke forward
 

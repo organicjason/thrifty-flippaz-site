@@ -53,11 +53,14 @@ def brief(request, receipts):
         if r.get("creative_id") and r.get("beat") in BEATS and r["creative_id"] not in seen:
             seen.add(r["creative_id"])
             prior.append(r)
-    used = {r["beat"] for r in prior}
+    # Reusable owner series may repeat the gag in a different verified episode,
+    # but a receipt from the same story (or an older receipt lacking story identity) still suppresses it.
+    episode_prior = [r for r in prior if not route.get("repeatable") or not r.get("story") or r["story"] == request["story"]]
+    used = {r["beat"] for r in episode_prior}
     passed = {name:max((i for i,b in enumerate(t["beats"]) if name+"/"+b["id"] in used),
                        default=-1) for name,t in THREADS.items()}
     previous = prior[-1]["beat"].split("/")[0] if prior else None
-    options = BOOK["modes"].get(kind,surface["threads"])
+    options = route.get("editorial_threads", BOOK["modes"].get(kind,surface["threads"]))
     choices = []
     for index,name in enumerate(options):
         thread = THREADS[name]
@@ -82,7 +85,7 @@ def brief(request, receipts):
         return result
     _,name,key,beat,refs = max(choices,key=lambda x:x[0])
     thread = THREADS[name]
-    last = next((r for r in reversed(prior) if r["beat"].startswith(name+"/")),None)
+    last = next((r for r in reversed(episode_prior) if r["beat"].startswith(name+"/")),None)
     result["callback"] = dict(beat=key,stage=beat["stage"],evidence=refs,
         bridge=thread["bridge"], visual=thread["visual"], sample_only=beat["example"],
         last_used=last["beat"] if last else None,

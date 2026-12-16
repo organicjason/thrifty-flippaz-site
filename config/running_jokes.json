@@ -1,14 +1,15 @@
 {
   "version": 1,
   "title": "Professional treasure hunter. Empire under construction.",
-  "premise": "Jay is building a resale business from scratch in Santa Cruz. Some days he has to earn the money for the hunt that morning. The departments have impressive names. The same guy runs all of them. The part that keeps surprising him is how much work gets done while he’s busy sharing the hunt.",
+  "premise": "Jay is building a resale business from scratch in Santa Cruz. Some days he has to earn the money for the hunt that morning. The departments have impressive names. The same guy runs all of them. The part that keeps surprising him is how much work gets done while he’s busy sharing the hunt. The buying is consistent, the selling isn't, and the same guy oscillates between marketing genius and wondering how he will make the next week work. The audience is in on that joke.",
   "voice": "First person. Dry, specific and in on the joke. Give the audience one detail they can see. Let Jay be the punchline. Keep the people he buys from, works for and sells to out of the line of fire.",
-  "catch_up": "For anybody just getting here, I’m a professional treasure hunter. My office is a coffee shop. My photo studio’s the hood of my car. Shipping and receiving? Walk around to the back. We just got a storage unit. That’s our second location.",
+  "catch_up": "If you're just tuning in, let me catch you up. If you've ever dreamed of quitting your nine-to-five and spending your days wandering through thrift stores, yard sales and estate sales looking for treasures, you're in the right place. Join me as I make the irresponsible decisions most people only dream of making. The journey is every bit as ridiculous as it sounds. The budget is microscopic. The vision is enormous. There may never have been a greater mismatch between ambition and available funds. And yet, here we are. Welcome to Thrifty Flippaz.",
   "rhythm": [
     "Morning Grind opens with what today depends on. Let a real sound, the cup or the first message start the day.",
     "The Hunt shows the decision. Get close enough to see what stopped Jay. Give the viewer time to make their own call.",
     "The follow-up shows what changed. An inquiry, a listing, a sale and money clearing are different events.",
-    "The weekly recap compares one documented starting point with one current result. Bring a newcomer up to speed in one line. Leave one honest question open."
+    "The weekly recap compares one documented starting point with one current result. Bring a newcomer up to speed in one line. Leave one honest question open.",
+    "Interleave personality comedy and archive-only music montages when the footage or records support them. Not every video needs a sales pitch or a lesson."
   ],
   "rules": [
     "One running joke is enough. Sometimes the only callback is the cup, the hood or the trunk latch.",
@@ -16,7 +17,10 @@
     "Use real evidence for any amount, clock time, scarcity, offer, location, item, purchase, availability or outcome. Never turn a rough morning into a permanent hardship claim.",
     "A lead is a lead. A message is a message. Use an approved crop of the original exchange. A social preview cannot change a marketplace status.",
     "An old rack shot can establish the rhythm of a hunt. Show the actual object for the reveal. Keep a helpful guide, a price, a calendar date or a maker’s work easy to see.",
-    "Track the whole audience across channels. Editing an asset does not mean anyone saw it. A receipt records delivery. When context is unclear, leave the joke out."
+    "Track the whole audience across channels. Editing an asset does not mean anyone saw it. A receipt records delivery. When context is unclear, leave the joke out.",
+    "Rationalization is the joke, not an endorsement or implication of theft, deception, or irresponsible financial advice. Use actual work, sale, listing, and purchase evidence.",
+    "For Lowered Expectations, distinguish research/asking from sold prices and use only accurate elapsed time and real markdown history. Audio requires the existing approval and platform clearance.",
+    "An archive counter counts the distinct photos or catalog subjects on screen; 'thousands' is Jay's rough lifetime statement, not an exact ledger total. Sold historical finds are not current offers."
   ],
   "threads": [
     {
@@ -316,6 +320,260 @@
       "bridge": "I’ve been building this thing for a while. We just started keeping score.",
       "origin": "Jay was already working on the business when tracking began.",
       "next_step": "Compare two dated observations of the same measure. Count the work that got finished, including the work done by sharing the hunt."
+    },
+    {
+      "id": "archive_hunt",
+      "title": "Still on the Hunt",
+      "premise": "Pure entertainment with real finds: start slow and accelerate until the scale becomes the joke. Jay has bought and sold thousands of items over his lifetime; exact lifetime count is not audited.",
+      "origin": "Jay, Dec 16: photo overload, found-footage montage, and find-to-flip variation.",
+      "status": "Photo-first archive episode can be assembled without new shooting.",
+      "next_step": "Rotate distinct archive subjects and use actual find or completed-sale evidence for each variation.",
+      "bridge": "Thousands of finds. Still on the hunt.",
+      "visual": "Hold the first few objects, then subdivide the beat grid inside the montage; the counter counts only distinct objects or catalog subjects shown, never a fictional lifetime number.",
+      "beats": [
+        {
+          "id": "archive",
+          "trigger": "Reviewed distinct catalog photos selected for a historical montage",
+          "requires": [
+            "distinct_archive_selection",
+            "owner_lifetime_thousands"
+          ],
+          "example": "I've found a few things. Thousands of finds. Still on the hunt.",
+          "stage": "setup"
+        },
+        {
+          "id": "hunt",
+          "trigger": "Actual finding footage is selected for a later montage",
+          "requires": [
+            "observed_find_montage"
+          ],
+          "example": "Still on the hunt.",
+          "stage": "callback"
+        },
+        {
+          "id": "flips",
+          "trigger": "Completed sales are selected and matched to the actual finds",
+          "requires": [
+            "verified_find_to_flip_montage"
+          ],
+          "example": "Thousands of flips. Still hunting.",
+          "stage": "advance"
+        }
+      ]
+    },
+    {
+      "id": "ambition",
+      "title": "Unreasonable ambition",
+      "premise": "The vision dwarfs the resources; the adventure is the point, not pretending the operation is conventional.",
+      "origin": "Jay approved the catch-up/channel intro on Dec 16.",
+      "status": "Use the existing introduction script and actual-life footage; voiceover needs owner narration or recorded approval.",
+      "next_step": "Return to measured milestones; never turn a temporary cash-flow problem into a permanent hardship claim.",
+      "bridge": "The budget is microscopic. The vision is enormous.",
+      "visual": "Coffee, roadside finds, actual sales, car studio, and warehouse; the real logistics carry the contrast.",
+      "beats": [
+        {
+          "id": "intro",
+          "trigger": "Actual archive assembled with Jay's approved introduction",
+          "requires": [
+            "approved_intro_script",
+            "real_life_archive"
+          ],
+          "example": "The journey is every bit as ridiculous as it sounds. And yet, here we are.",
+          "stage": "setup"
+        },
+        {
+          "id": "mismatch",
+          "trigger": "A documented milestone shows the mismatch between resources and scale",
+          "requires": [
+            "resource_milestone"
+          ],
+          "example": "Questionable shopping habits. Unreasonable ambition.",
+          "stage": "callback"
+        }
+      ]
+    },
+    {
+      "id": "marketing_cycle",
+      "title": "Marketing Genius",
+      "premise": "The reseller's confidence follows his actual sales: a slump makes him question everything, a few genuine sales make him a genius again.",
+      "origin": "Jay described the repeating roller coaster on Dec 16.",
+      "status": "Use dated actual sales periods, not invented dashboards or a false financial catastrophe.",
+      "next_step": "Find a real slump and a rebound in the same recorded measure, then cut the reaction to that change.",
+      "bridge": "I'm a marketing genius. Until further notice.",
+      "visual": "Use source-derived sales report crops with each date interval legible and measured consistently; let the reversal be the punchline.",
+      "beats": [
+        {
+          "id": "optimism",
+          "trigger": "A documented good sales period and owner's upbeat reaction",
+          "requires": [
+            "strong_sales_period",
+            "owner_optimism"
+          ],
+          "example": "That's it. I'm a marketing genius.",
+          "stage": "setup"
+        },
+        {
+          "id": "reversal",
+          "trigger": "A documented slowdown and owner's actual contrary reaction",
+          "requires": [
+            "slow_sales_period",
+            "owner_doubt"
+          ],
+          "example": "I'm no longer a marketing genius.",
+          "stage": "reversal"
+        },
+        {
+          "id": "rebound",
+          "trigger": "Observed rebound following a verified slump",
+          "requires": [
+            "slump_and_rebound",
+            "owner_rebound_reaction"
+          ],
+          "example": "Turns out I'm a genius again.",
+          "stage": "advance"
+        }
+      ]
+    },
+    {
+      "id": "backlog_savings",
+      "title": "Procrastination Dividend / Forgot I Bought That",
+      "premise": "Jay buys, researches, puts finds aside, keeps selling previous inventory, rediscovers forgotten stock, then makes a big drop. Procrastination is his joke savings account, not financial advice.",
+      "origin": "Jay, Dec 16: car front and back seats full of unlisted stock, sometimes left for months; massive later listing drops.",
+      "status": "Use real trunk, backlog, rediscovery and listing-session footage. No assumed profit or causal cash-flow claims.",
+      "next_step": "Track one actual backlog rediscovery, then listing count and actual gross sales over dated comparable periods.",
+      "bridge": "My procrastination is basically a savings account.",
+      "visual": "Repeat trunk angle or pile reveal, original object and date, research, genuine listing session; distinguish expected value, asking and sold prices.",
+      "beats": [
+        {
+          "id": "forgot",
+          "trigger": "A real unlisted item is rediscovered and linked to the earlier find",
+          "requires": [
+            "rediscovered_backlog_item",
+            "original_find_record"
+          ],
+          "example": "Forgot I bought that. That's almost like finding it twice.",
+          "stage": "setup"
+        },
+        {
+          "id": "pile",
+          "trigger": "An actual backlog/haul is documented before listing",
+          "requires": [
+            "unlisted_backlog_footage"
+          ],
+          "example": "I've been making deposits into my procrastination account.",
+          "stage": "callback"
+        },
+        {
+          "id": "drop",
+          "trigger": "A real listing drop from the backlog with distinct item count",
+          "requires": [
+            "backlog_listing_drop",
+            "verified_listing_count"
+          ],
+          "example": "Procrastination finally paying off. I actually listed it.",
+          "stage": "advance"
+        },
+        {
+          "id": "dividend",
+          "trigger": "Actual completed sales after the drop are linked to that stock",
+          "requires": [
+            "backlog_sale_records",
+            "dated_listing_and_sales_comparison"
+          ],
+          "example": "My procrastination is basically a savings account.",
+          "stage": "advance"
+        }
+      ]
+    },
+    {
+      "id": "lowered_expectations",
+      "title": "Lowered Expectations",
+      "premise": "Reseller internet optimism versus the actual completed sale. Jay is the joke, not the buyer or seller.",
+      "origin": "Jay, Dec 16: found footage, real research, overoptimistic expectation, day counter and price strike-through timed to a comedic audio cue.",
+      "status": "The example $140 to $50–60 is hypothetical; find a genuine transaction with recorded history.",
+      "next_step": "Only render a completed episode from actual item footage, research, listing dates, documented markdowns and a confirmed sale.",
+      "bridge": "I was pretty optimistic about this one.",
+      "visual": "Open like Major Score; score falls away, days tick, historical prices strike out over the approved comedic cue. End on the actual gross sale, no explanation.",
+      "beats": [
+        {
+          "id": "sale",
+          "trigger": "Historical find, research, original optimism, listing/markdown history, elapsed time and sale all match",
+          "requires": [
+            "original_find_record",
+            "original_research_record",
+            "owner_initial_expectation",
+            "listing_markdown_history",
+            "elapsed_listed_time",
+            "completed_sale_record"
+          ],
+          "example": "Lowered expectations.",
+          "stage": "setup"
+        }
+      ]
+    },
+    {
+      "id": "finance_department",
+      "title": "The Finance Department",
+      "premise": "Occasional paid work funds the gap between living costs and the hunt; the joke is the excessive rationalization, never stealing or deceiving anybody.",
+      "origin": "Jay, Dec 16: sometimes needs a side hustle or job while buying continues.",
+      "status": "Keep the finance department gag inside real paid work, cash received and sourcing decisions.",
+      "next_step": "Use footage of paid work then Goodwill or the actual subsequent purchase; no invented wages, balances or implications of theft.",
+      "bridge": "Occasionally I have to go get a job to support my questionable shopping habits.",
+      "visual": "The morning coffee, actual work session, paid-work receipt if available, then the hunt.",
+      "beats": [
+        {
+          "id": "gap",
+          "trigger": "Owner describes a real side hustle to fund living costs and sourcing",
+          "requires": [
+            "owner_side_hustle_context",
+            "actual_paid_work_footage"
+          ],
+          "example": "The finance department has a second job.",
+          "stage": "setup"
+        },
+        {
+          "id": "reinvest",
+          "trigger": "Actual compensated work and subsequent purchasing decision are documented",
+          "requires": [
+            "verified_side_work_payment",
+            "documented_hunt_purchase"
+          ],
+          "example": "The finance department got off work. Anyway, back to Goodwill.",
+          "stage": "callback"
+        }
+      ]
+    },
+    {
+      "id": "twenty_come_up",
+      "title": "The $20 Come Up",
+      "premise": "Occasional challenge: a genuine $20 sale or clearly stated $20 starting bankroll, then find and flip within $20. No promised profit.",
+      "origin": "Jay, Dec 16: questioned shopping habits now have a budget; normal purchases carry on elsewhere.",
+      "status": "Buck knife $20 completed sale, Goodwill and copper plate discovery; plate purchase/sale unconfirmed.",
+      "next_step": "Show approved footage in order; continue with actual costs and proceeds when documented.",
+      "bridge": "Questionable shopping habits, now with a budget.",
+      "visual": "Real sale or initial bankroll, actual hunt, purchase evidence, real listing and completed sale. Don't invent the ending.",
+      "beats": [
+        {
+          "id": "start",
+          "trigger": "A verified $20 sale or confirmed $20 bankroll and later hunt",
+          "requires": [
+            "verified_twenty_start",
+            "actual_hunt_sequence"
+          ],
+          "example": "Questionable shopping habits, now with a budget.",
+          "stage": "setup"
+        },
+        {
+          "id": "advance",
+          "trigger": "Verified next challenge purchase and actual completed sale",
+          "requires": [
+            "twenty_challenge_purchase",
+            "twenty_challenge_sale"
+          ],
+          "example": "Don't worry. We're still spending recklessly on thrifted items elsewhere.",
+          "stage": "advance"
+        }
+      ]
     }
   ],
   "surfaces": {
@@ -323,7 +581,9 @@
       "goal": "Let viewers make the buy or pass call.",
       "threads": [
         "runway",
-        "shopping"
+        "shopping",
+        "finance_department",
+        "twenty_come_up"
       ],
       "treatment": "Show the deciding detail before the answer. End with the actual choice."
     },
@@ -331,7 +591,9 @@
       "goal": "Make the viewer curious about the find.",
       "threads": [
         "shopping",
-        "warehouse"
+        "warehouse",
+        "archive_hunt",
+        "backlog_savings"
       ],
       "treatment": "Open on the piece. Reveal the size of the pile only when the haul is the joke."
     },
@@ -367,7 +629,11 @@
         "warehouse",
         "studio",
         "progress",
-        "first_dibs"
+        "first_dibs",
+        "ambition",
+        "marketing_cycle",
+        "backlog_savings",
+        "finance_department"
       ],
       "treatment": "Morning Grind asks what needs to happen today. The weekly recap answers what changed."
     },
@@ -377,7 +643,11 @@
         "shopping",
         "first_dibs",
         "progress",
-        "runway"
+        "runway",
+        "marketing_cycle",
+        "lowered_expectations",
+        "backlog_savings",
+        "twenty_come_up"
       ],
       "treatment": "Return to the original decision. Show the receipt or elapsed time. Keep sale price, shipping and net distinct."
     },
@@ -393,7 +663,8 @@
       "goal": "Give a photograph room to tell the story.",
       "threads": [
         "studio",
-        "progress"
+        "progress",
+        "archive_hunt"
       ],
       "treatment": "Let the real image carry it. The hood reflection may be all the callback you need."
     },
@@ -421,12 +692,16 @@
       "office",
       "runway",
       "progress",
-      "first_dibs"
+      "first_dibs",
+      "finance_department",
+      "ambition"
     ],
     "weekly_recap": [
       "warehouse",
       "progress",
-      "shopping"
+      "shopping",
+      "marketing_cycle",
+      "backlog_savings"
     ],
     "first_look": [
       "first_dibs"
@@ -448,7 +723,10 @@
     "sold": [
       "shopping",
       "first_dibs",
-      "progress"
+      "progress",
+      "lowered_expectations",
+      "marketing_cycle",
+      "backlog_savings"
     ]
   },
   "visual_language": {
