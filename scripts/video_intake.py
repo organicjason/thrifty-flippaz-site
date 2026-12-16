@@ -15,7 +15,7 @@ import time
 from compile_scene_graph import BROLL, LIMIT, classify, compile_graph, select_profile, profile_for
 from render_video import deliver
 from video_timeline import blocks, memberships, refresh, video_time, screen_name
-from video_labels import VERSION, reviewed_labels, classify_shot, unknown, apply_label
+from video_labels import VERSION, reviewed_labels, classify_shot, unknown, apply_label, privacy_hold, recheck_state
 from video_api import BIBLE, Hold, file_hash, fingerprint, need
 
 RAW, VAULT, GOLD, READY = '01_RAW_INTAKE','02_INDEXED_VAULT','03_GOLDEN_SNAPSHOTS','04_READY_TO_POST'
@@ -315,6 +315,88 @@ def first_camera_label(d,ai,h,x,sheet_key,prior):
     return label
 
 
+PRIVACY_BATCH='labels/privacy-recheck-296.json'
+PRIVACY_MAX_SOURCES=21   # Jay approved about 21 clips, about $0.42
+
+
+def current_decision(d,h,x):
+    """The latest recorded decision for an original: v3 correction, else v2, else its index."""
+    for key in ('labels/v3/'+h+'.json','labels/v2/'+h+'.json'):
+        row=d.read_json(key)
+        if row is not None:
+            return row.get('label')
+    return x.get('label')
+
+
+def privacy_recheck_batch(d,ai):
+    """Jay 2026-12-15 approved one re-check of camera clips held only for privacy (about $0.42).
+    One serialized production push, first attempt only. The marker closes the batch for good."""
+    from openai_budget import upper_charge
+    from video_rules import LABEL_MAX_INPUT, LABEL_MAX_OUTPUT
+    # The auto-merge starts this job by workflow_dispatch (its merge push cannot trigger runs), so the
+    # workflow sets the flag only when the commit being run is the tagged #309 merge, push or dispatch.
+    if (os.getenv('TF_PRIVACY_RECHECK_296')!='1' or not getattr(ai,'story_mode',False)
+            or os.getenv('GITHUB_REF')!='refs/heads/production/cloudflare'
+            or os.getenv('GITHUB_EVENT_NAME') not in ('push','workflow_dispatch')
+            or os.getenv('GITHUB_RUN_ATTEMPT')!='1'
+            or not os.getenv('OPENAI_API_KEY','').strip() or WORK+'/'+PRIVACY_BATCH in d.known):
+        return set()
+    pending=[]
+    for h,(meta,x) in sorted(d.unclassified.items()):
+        if (x.get('sale_slug') or x.get('owner_audio') or d.intents.get(h)=='exclude_test'
+                or restricted(d,h,meta['Path'],ai.labels.get(h))
+                or any(WORK+'/labels/'+sub+'/'+h+'.json' in d.known for sub in ('v4','attempt-v4'))
+                or any(WORK+'/'+folder+'/'+h+'.json' in d.known for folder in ('delivered','story-drafts'))):
+            continue
+        if privacy_hold(current_decision(d,h,x)):
+            pending.append(h)
+    if not pending:
+        return set()
+    if len(pending)>PRIVACY_MAX_SOURCES:
+        raise Hold('privacy re-check larger than approved')
+    limit=upper_charge('gpt-4o-mini',LABEL_MAX_INPUT,LABEL_MAX_OUTPUT)*len(pending)
+    need(limit<=420000,'privacy re-check authorization exceeded')
+    d.put_json(PRIVACY_BATCH,dict(cohort=fingerprint(pending),count=len(pending),max_microdollars=limit,
+               run_id=os.environ['GITHUB_RUN_ID'],commit=os.environ.get('GITHUB_SHA')))
+    return set(pending)
+
+
+def privacy_recheck(d,ai,h,x,sheet_key,held):
+    """Return the re-checked label, the original hold, or a waiting status string."""
+    from video_rules import ai_label,label_hold,LABEL_MAX_INPUT,LABEL_MAX_OUTPUT
+    from openai_budget import upper_charge
+    token='labels/v4/'+h+'.json'
+    attempt='labels/attempt-v4/'+h+'.json'
+    done=d.read_json(token)
+    if done is not None:
+        need(recheck_state(h,done,held,x['sheet_sha256'])!='invalid','privacy re-check receipt changed')
+        return done['label']
+    if WORK+'/'+attempt in d.known or d.read_json(attempt) is not None:
+        return 'waiting: interrupted privacy re-check'
+    if h not in getattr(d,'privacy_recheck',set()):
+        return held
+    d.privacy_recheck.remove(h)
+    sheet=d.fetch(sheet_key,d.temp/(h+'.jpg'))
+    need(file_hash(sheet)==x['sheet_sha256'],'privacy re-check image changed')
+    record=dict(version=4,source=h,parent=fingerprint(held),sheet=x['sheet_sha256'],
+                run_id=os.environ['GITHUB_RUN_ID'],cohort='privacy-recheck-296')
+    def reserve(model,inputs,outputs,purpose):
+        need((model,inputs,outputs,purpose)==('gpt-4o-mini',LABEL_MAX_INPUT,LABEL_MAX_OUTPUT,'label')
+             and upper_charge(model,inputs,outputs)<=20000 and WORK+'/'+attempt not in d.known,
+             'invalid privacy re-check reservation')
+        d.put_json(attempt,record)
+        d.known[WORK+'/'+attempt]={}
+        ai.spend(model,inputs,outputs,purpose)
+    try:
+        label=ai_label(dict(duration=x['seconds']),sheet,budget=reserve)
+    except Hold as exc:
+        if not str(exc).startswith('label service unavailable:'):
+            raise
+        label=label_hold('service unavailable')
+    d.put_json(token,dict(record,label=label))
+    return label
+
+
 def relabel(d, ai, h, meta, x):
     """Bind a versioned label to an existing index. Never replace an earlier decision."""
     purpose=getattr(d,'intents',{}).get(h)
@@ -328,7 +410,8 @@ def relabel(d, ai, h, meta, x):
         d.denied.add(h)
         return 'conflicting labels'
     correction=correction or phone
-    if restricted(d,h,meta['Path'],correction) or x.get('label',{}).get('hold_reason'):
+    if restricted(d,h,meta['Path'],correction) or (x.get('label',{}).get('hold_reason')
+                                                   and not privacy_hold(x['label'])):
         d.denied.add(h)
         return 'private source'
     live_id=d.phone_ids.get(h) or d.library.get(x['media'],{}).get('ID')
@@ -374,6 +457,8 @@ def relabel(d, ai, h, meta, x):
         return 'waiting: interrupted first decision'
     elif first:
         label=first_camera_label(d,ai,h,x,sheet_key,correction)
+    elif privacy_hold(x['label']):
+        label=x['label']
     elif x['label']!=unknown():
         d.denied.add(h)
         return 'private source'
@@ -396,6 +481,11 @@ def relabel(d, ai, h, meta, x):
             return 'waiting: activity timing review'
     else:
         return 'waiting: unclassified original'
+    if privacy_hold(label):
+        label=privacy_recheck(d,ai,h,x,sheet_key,label)
+        if isinstance(label,str):
+            d.denied.add(h)
+            return label
     if correction and not label.get('private',True) and label.get('subject')!=correction.get('subject'):
         d.denied.add(h)
         return 'conflicting labels'
@@ -788,7 +878,8 @@ def sweep(d, mode, ai, now, budget=None):
             age = now-dt.datetime.fromisoformat(item['ModTime'].replace('Z','+00:00')).timestamp()
             if age<120:
                 return 'settling'
-            if os.getenv('TF_RECEIPTS_ONLY')=='1' or os.getenv('TF_FIRST_CAMERA_296')=='1':
+            if (os.getenv('TF_RECEIPTS_ONLY')=='1' or os.getenv('TF_FIRST_CAMERA_296')=='1'
+                    or os.getenv('TF_PRIVACY_RECHECK_296')=='1'):
                 return 'deferred: fresh footage awaits scheduled intake'
             outcome = ingest(d,key,ai,active,preserve=True)
             decision = d.read_json('pending/'+digest+'.json')
@@ -824,6 +915,7 @@ def sweep(d, mode, ai, now, budget=None):
         if getattr(d,'unclassified',{}):
             events['backlog'] = len(d.unclassified)
             d.first_camera=first_camera_batch(d,ai)
+            d.privacy_recheck=privacy_recheck_batch(d,ai)
         for h,(meta,prior) in sorted(getattr(d,'unclassified',{}).items()):
             if out_of_time():
                 events['deferred: time budget'] += 1

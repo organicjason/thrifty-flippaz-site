@@ -26,6 +26,7 @@ def drive_scan(d):
     work = "02_INDEXED_VAULT/_pipeline/"
     phone = {}
     denied = set()
+    decisions = {}
     cfg = work+"capture-source.json"
     if cfg in d.known:
         from video_source import intake_remote
@@ -62,7 +63,7 @@ def drive_scan(d):
             kind = "plans"
         elif path.startswith(work+"editorial-notes-"):
             kind = "notes"
-        elif path.startswith((work+"labels/v2/",work+"labels/v3/")):
+        elif path.startswith((work+"labels/v2/",work+"labels/v3/",work+"labels/v4/",work+"labels/attempt-v4/")):
             kind = "decisions"
         elif path.startswith("04_READY_TO_POST/") and path.endswith(".plan.json"):
             kind = "plans"
@@ -96,8 +97,7 @@ def drive_scan(d):
             denied.update(row.get("boundaries",{}).get("exclude",[]))
             continue
         if kind=="decisions":
-            if row.get("source")!=Path(path).stem or row.get("label",{}).get("private",True):
-                denied.add(Path(path).stem)
+            decisions.setdefault(Path(path).stem,{})[Path(path).parent.name]=row
             continue
         if kind == "indexes":
             original = d.known.get(row["media"], {})
@@ -129,6 +129,28 @@ def drive_scan(d):
             out[kind].extend(row["events"])
         else:
             out[kind][meta["ID"]] = row
+    # Jay 2026-12-15: a valid v4 re-check supersedes only the people/names hold it names
+    # (same validation as intake and Studio). Other exclusions above stay in force.
+    from video_labels import recheck_state
+    index={row["sha256"]:row for row in out["indexes"]}
+    cleared=set()
+    for h,rows in decisions.items():
+        if "v4" in rows or "attempt-v4" in rows:
+            earlier=(rows.get("v3") or rows.get("v2") or {}).get("label")
+            if earlier is None:
+                earlier=index.get(h,{}).get("label")
+            if recheck_state(h,rows.get("v4"),earlier,index.get(h,{}).get("sheet_sha256"))=="clear":
+                cleared.add(h)
+            else:
+                denied.add(h)
+            continue
+        for row in (rows.get("v2"),rows.get("v3")):
+            if row is not None and (row.get("source")!=h or row.get("label",{}).get("private",True)):
+                denied.add(h)
+    for i,row in enumerate(out["indexes"]):
+        if row["sha256"] in cleared and row["sha256"] not in denied:
+            out["indexes"][i]=dict(row,routing=dict(row["routing"],private=False),
+                                   label=decisions[row["sha256"]]["v4"]["label"])
     out["denied"]=sorted(denied)
     # Stills can move from raw intake to the library without changing Drive ID.
     folders = {"Library", "02 Products", "03 Past Finds", "04 Vault & Sold"}

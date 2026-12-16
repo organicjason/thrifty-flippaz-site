@@ -93,6 +93,21 @@ jobs:
         with:
           path: ~/.cache/huggingface
           key: whisper-base-en
+      - name: Is this run the approved privacy re-check merge (#309)?
+        id: recheck
+        # The auto-merge's own push cannot start workflows, so it dispatches this one on the
+        # branch. Claim only when the commit being run is #309's own merge commit, per GitHub,
+        # on the first attempt. Any other commit, even one that mentions the tag, claims nothing.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          on=0
+          if [ "$GITHUB_RUN_ATTEMPT" = 1 ] && { [ "$GITHUB_EVENT_NAME" = push ] || [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; } \
+             && [ "$GITHUB_REF" = refs/heads/production/cloudflare ] && [ "$(git rev-parse HEAD)" = "$GITHUB_SHA" ]; then
+            merged=$(gh api "repos/$GITHUB_REPOSITORY/pulls/309" --jq 'select(.merged and .base.ref=="production/cloudflare") | .merge_commit_sha' || true)
+            if [ -n "$merged" ] && [ "$merged" = "$GITHUB_SHA" ]; then on=1; fi
+          fi
+          echo "on=$on" >> "$GITHUB_OUTPUT"
       - name: Index the library and phone drop, then verify private delivery
         if: steps.config.outputs.drive == 'true'
         env:
@@ -101,8 +116,10 @@ jobs:
           G_ID: ${{ secrets.VIDEO_CLIENT_ID }}
           G_SECRET: ${{ secrets.VIDEO_CLIENT_SECRET }}
           G_TOKEN: ${{ secrets.VIDEO_REFRESH_TOKEN }}
-          INTAKE_BUDGET_MIN: ${{ github.event_name == 'push' && contains(github.event.head_commit.message, '[first-camera-296]') && 19 || 15 }}
+          INTAKE_BUDGET_MIN: ${{ ((github.event_name == 'push' && contains(github.event.head_commit.message, '[first-camera-296]')) || steps.recheck.outputs.on == '1') && 19 || 15 }}
           TF_FIRST_CAMERA_296: ${{ github.event_name == 'push' && github.run_attempt == 1 && contains(github.event.head_commit.message, '[first-camera-296]') && '1' || '0' }}
+          # Jay 2026-12-15: one re-check of camera clips held only for people/names (about $0.42, no retry).
+          TF_PRIVACY_RECHECK_296: ${{ steps.recheck.outputs.on == '1' && '1' || '0' }}
           VIDEO_EDITOR: script
           # AI labels what is in each clip; the rules still make every cut (Jay 2026-12-13 #233,
           # 2026-12-15 "rules + AI suggests"). Shared daily cap with Studio: $2 (openai_budget.py).

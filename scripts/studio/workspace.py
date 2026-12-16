@@ -47,6 +47,45 @@ def request_ids():
     return list(dict.fromkeys(re.findall(r'^[A-Za-z0-9_-]{20,}$', REQUEST.read_text(), re.M)))
 
 
+def resolve_rechecks(paths, cat, labels, blocked):
+    """Jay 2026-12-15: a valid v4 privacy re-check supersedes only the people/names hold it names.
+    Same validation as intake and history (video_labels.recheck_state); invalid or interrupted blocks."""
+    from video_labels import recheck_state
+    rechecks={Path(k).stem for k in paths if re.fullmatch(r'labels/(?:v4|attempt-v4)/[a-f0-9]{64}\.json',k)}
+    cleared=set()
+    if not rechecks:
+        return cleared
+    index={}
+    for key in sorted(paths):
+        if re.fullmatch(r'pending/[a-f0-9]{32}\.json',key):
+            row=cat(key)
+            if row.get('sha256') in rechecks:
+                index[row['sha256']]=row
+    for h in sorted(rechecks):
+        receipt=cat('labels/v4/'+h+'.json') if 'labels/v4/'+h+'.json' in paths else None
+        earlier=None
+        for sub in ('v3','v2'):
+            if 'labels/'+sub+'/'+h+'.json' in paths:
+                earlier=cat('labels/'+sub+'/'+h+'.json').get('label')
+                break
+        if earlier is None and h in index:
+            earlier=index[h].get('label')
+        if recheck_state(h,receipt,earlier,index.get(h,{}).get('sheet_sha256'))=='clear':
+            cleared.add(h)
+            v4=receipt['label']
+            cut=sorted(set(v4.get('sensitive_seconds') or []))
+            if h in labels:
+                # An older label (e.g. a library row) may cover more time. Keep its ranges but
+                # always carry the re-check's cut seconds, so allowed_frames drops them (#309).
+                prior=labels[h]
+                labels[h]=dict(prior,sensitive_seconds=sorted(set(prior.get('sensitive_seconds') or [])|set(cut)))
+            elif v4.get('windows'):
+                labels[h]=dict(v4,kind='video')
+        else:
+            blocked.add(h)
+    return cleared
+
+
 def intake_ids():
     """Check current membership before staging. Never stage outputs or working copies."""
     sys.path.insert(0, str(ROOT/'scripts'))
@@ -95,18 +134,23 @@ def intake_ids():
             if labels.setdefault(h,v)!=v or v.get('private',True) or v.get('candidate_unit'):
                 blocked.add(h)
     # Never resurrect held aliases or tests in a separate Studio request or A/B replay.
-    records=read('lsjson',work,'-R','--files-only','--include','labels/v[23]/*.json',
+    records=read('lsjson',work,'-R','--files-only','--include','labels/v[234]/*.json','--include','labels/attempt-v4/*.json',
                  '--include','editorial-notes-*.json','--include','labels/attempt-v3/*.json',
                  '--include','pending/*.json')
     paths={entry['Path'] for entry in records}
+    # Jay 2026-12-15: a valid v4 privacy re-check supersedes only the people/names hold it names.
+    # Same validation as intake (video_labels.recheck_state); an invalid or interrupted one blocks.
+    cleared=resolve_rechecks(paths,lambda key:read('cat',work+key),labels,blocked)
     for key in sorted(paths):
+        if key.startswith(('labels/v4/','labels/attempt-v4/')):
+            continue
         if re.fullmatch(r'editorial-notes-[0-9]{8}-[0-9]{2}\.json',key):
             doc=read('cat',work+key)
             blocked.update(h for h,n in doc.get('notes',{}).items() if n['purpose']=='exclude_test')
             blocked.update(doc.get('boundaries',{}).get('exclude',[]))
         elif re.fullmatch(r'labels/(?:v[23]|attempt-v3)/[a-f0-9]{64}\.json',key):
             h=Path(key).stem
-            if not key.startswith('labels/v3/') and 'labels/v3/'+h+'.json' in paths:
+            if h in cleared or (not key.startswith('labels/v3/') and 'labels/v3/'+h+'.json' in paths):
                 continue
             row=read('cat',work+key)
             if row.get('source')!=h or row.get('label',{}).get('private',True):
@@ -115,6 +159,8 @@ def intake_ids():
             row=read('cat',work+key)
             h=row['sha256']
             label=row.get('label',{})
+            if h in cleared:
+                continue
             if row['routing'].get('private',True) and (label.get('subject')!='unknown' or label.get('hold_reason')):
                 blocked.add(h)
             elif not row['routing'].get('private',True) and label.get('windows'):

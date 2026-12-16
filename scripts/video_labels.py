@@ -3,7 +3,7 @@ import math
 import json
 import re
 
-from video_api import BIBLE, need
+from video_api import BIBLE, fingerprint, need
 
 FALLBACK = BIBLE['fallback']
 HUNT = 'The_Hunt'
@@ -59,11 +59,28 @@ def hunt_ranges(label):
     return [(w['start'],w['end']) for w in label['windows'] if w['use'] in HUNT_RANGES]
 
 
+def without_seconds(ranges, cut, fps):
+    """Remove only the seconds with a readable phone/account number or address (Jay 2026-12-15)."""
+    out = []
+    for a, b in ranges:
+        for c in sorted(cut):
+            x, y = math.floor(c*fps), math.ceil((c+1)*fps)
+            if y <= a or x >= b:
+                continue
+            if x > a:
+                out.append((a, x))
+            a = max(a, y)
+        if a < b:
+            out.append((a, b))
+    return out
+
+
 def allowed_frames(label, frames, fps, series):
+    cut = label.get('sensitive_seconds') or []
     if series != HUNT:
-        return [(0,frames)] if not label.get('windows') else []
-    return [(math.ceil(start*fps),min(frames,math.floor(end*fps)))
-            for start,end in hunt_ranges(label) if math.ceil(start*fps)<min(frames,math.floor(end*fps))]
+        return without_seconds([(0,frames)], cut, fps) if not label.get('windows') else []
+    return without_seconds([(math.ceil(start*fps),min(frames,math.floor(end*fps)))
+            for start,end in hunt_ranges(label) if math.ceil(start*fps)<min(frames,math.floor(end*fps))], cut, fps)
 
 
 def crop_ok(row):
@@ -178,6 +195,9 @@ def classify_shot(answer, reviewed=False):
             for w in ranges:
                 w['evergreen'] = False
         label.update(windows=ranges, duration=answer['duration'])
+    cut = answer.get('sensitive_seconds')
+    if isinstance(cut, list) and cut and all(type(c) is int and c >= 0 for c in cut):
+        label['sensitive_seconds'] = sorted(set(cut))
     if reviewed:
         for k in ('use', 'thread', 'crop', 'candidate_unit', 'captured', 'ids', 'sequence', 'sale_slug'):
             if k in answer:
@@ -233,3 +253,19 @@ def apply_label(index, label, sale):
         label = unknown()
     return dict(index, label=label, label_version=VERSION,
                 routing=dict(route(label, old['clean'], sale), clear=old['clear']))
+
+
+def privacy_hold(label):
+    """A clip held only because people, faces or names were visible (rule removed by Jay 2026-12-15)."""
+    return (isinstance(label,dict) and label.get('hold_reason')=='privacy' and
+            label.get('privacy_status') in ('private','uncertain'))
+
+
+def recheck_state(h, receipt, earlier, sheet):
+    """One validation for intake, Studio and history. `earlier` is the label the re-check
+    replaces (v3, else v2, else the index label). Returns 'clear', 'held' or 'invalid'."""
+    if not (isinstance(receipt,dict) and receipt.get('version')==4 and receipt.get('source')==h
+            and receipt.get('sheet')==sheet and privacy_hold(earlier)
+            and receipt.get('parent')==fingerprint(earlier) and isinstance(receipt.get('label'),dict)):
+        return 'invalid'
+    return 'held' if receipt['label'].get('private',True) else 'clear'
