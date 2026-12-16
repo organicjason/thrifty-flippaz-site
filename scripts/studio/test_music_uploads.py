@@ -17,8 +17,21 @@ import music_pull as m  # noqa: E402
 class FakeDrive:
     def __init__(self, files):
         self.files = files            # Drive key -> local path
-        self.known = {k: {'Hashes': {'md5': hashlib.md5(p.read_bytes()).hexdigest()}} for k, p in files.items()}
+        self.known = {k: {'Hashes': {'md5': hashlib.md5(p.read_bytes()).hexdigest()}} for k, p in files.items()
+                      if k.count('/') == 1}
         self.puts = []
+
+    def remote(self, key):
+        return key
+
+    def rc(self, *args):
+        self.assert_candidate(args)
+        return json.dumps([{'Path':k.rsplit('/',1)[-1],'Hashes':{'md5':hashlib.md5(p.read_bytes()).hexdigest()}}
+                           for k,p in self.files.items() if k.startswith(m.CANDIDATES+'/')])
+
+    @staticmethod
+    def assert_candidate(args):
+        assert args[:2] == ('lsjson',m.CANDIDATES)
 
     def fetch(self, key, dest):
         shutil.copy(self.files[key], dest)
@@ -59,9 +72,16 @@ class TestMusicUploads(unittest.TestCase):
         other = self.dir / 'other.mp3'
         subprocess.run(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'sine=frequency=440:duration=1',
                         '-c:a', 'libmp3lame', str(other)], check=True)
-        drive = FakeDrive({m.GOLD + '/other.mp3': other, m.GOLD + '/music_candidates/x.mp3': self.mp3})
+        drive = FakeDrive({m.GOLD + '/other.mp3': other, m.CANDIDATES + '/x.mp3': other})
         self.run_uploads(drive)
         self.assertEqual(drive.puts, [])
+
+    def test_approved_upload_in_candidates_is_imported_once(self):
+        drive=FakeDrive({m.CANDIDATES+'/approved.mp3':self.mp3, m.CANDIDATES+'/approved 2.mp3':self.mp3})
+        self.run_uploads(drive)
+        self.assertEqual(len(drive.puts),2)
+        self.run_uploads(drive)
+        self.assertEqual(len(drive.puts),2)
 
     def test_shipped_config_is_valid(self):
         tracks = json.loads(m.UPLOADS.read_text())['tracks']
@@ -72,3 +92,4 @@ class TestMusicUploads(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
