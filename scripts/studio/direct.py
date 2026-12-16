@@ -425,7 +425,12 @@ def validate(plan, sources, facts, sharp, *, activity_only=False, owner_bundle=F
             probs.append('Open with a house hook or title')
         if shots[-1].get('piece') not in ('signoff','sticker'):
             probs.append('Finish on a punchline')
+        # In an owner story, an actual reviewed message/account crop is a visible
+        # evidence beat, not a reason to force an unrelated decorative graphic.
         if not any(x.get('piece') in ('callout','tag','reveal','gag_card','stat','ladder')
+                   or owner_bundle and x.get('piece')=='footage'
+                   and known.get(x.get('src'),{}).get('policy',{}).get('subject')=='screen'
+                   and render.valid_screen_crop(x.get('screen_crop'))
                    for x in shots[1:-1]):
             probs.append('Need a visible evidence beat')
     return probs
@@ -650,6 +655,14 @@ def owner_slot_catalog(sources, sharp):
     return slots,aliases,view
 
 
+def normalize_owner_caption(story, adjustments):
+    """House punctuation is deterministic; never discard an episode for this formatting alone."""
+    caption=story.get('caption')
+    if isinstance(caption,str) and '!' in caption:
+        story['caption']=re.sub(r'!+','.',caption)
+        adjustments.append(dict(reason='normalize caption punctuation'))
+
+
 def bind_owner_slots(raw, slots, aliases):
     """Resolve the Director's choices only; do not select, reorder, or rewrite shots."""
     if not isinstance(raw,dict):
@@ -710,6 +723,7 @@ def bind_owner_slots(raw, slots, aliases):
     # The story roles follow selected beats, not a second independent model-generated array.
     if isinstance(plan.get('story'),dict):
         story=plan['story']
+        normalize_owner_caption(story,adjustments)
         purposes={b['beat']:b['purpose'] for b in story.get('beats',[]) if isinstance(b,dict)}
         story['shot_roles']=[purposes.get(x.get('beat'),story.get('setup') if x.get('beat')=='hook' else story.get('ending')) for x in result]
     joins=plan.get('boundaries')
