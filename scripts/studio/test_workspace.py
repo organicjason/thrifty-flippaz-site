@@ -57,3 +57,39 @@ class TestWorkspace(unittest.TestCase):
             w.attach({'shots': [{'src': 'missing.mov'}]}, {}, self.root)
         with self.assertRaisesRegex(ValueError, 'filename'):
             w.names({'shots': [{'src': '../file'}]})
+
+
+class TestAutomaticStory(unittest.TestCase):
+    def setUp(self):
+        keys=['a'*64,'b'*64,'c'*64]
+        self.keys=keys
+        self.labels={h:dict(kind='video',private=False,ids=[h[:24]],use='inspection',
+            duration=10,captured=1000+i) for i,h in enumerate(keys)}
+        self.live={h[:24]:('library','md5',h) for h in keys}
+        moments={}
+        bystory={}
+        for h,unit in zip(keys,['same','same','other']):
+            mid='m'+h[:1]
+            moments[mid]=dict(source=h,start_ms=0,end_ms=10000,scope='review',retain='protect',
+                              tags={'unit':[unit]})
+            bystory.setdefault('story',[]).append(mid)
+        self.memory=dict(labels=self.labels,moment_index=dict(by={'story':bystory},moments=moments))
+
+    def test_exact_shared_unit_excludes_different_item_same_story(self):
+        result=w.story_choices(self.memory,self.labels,self.live,set())
+        self.assertEqual(set(result['selection']),set(self.keys[:2]))
+
+    def test_hold_prevents_group(self):
+        with self.assertRaisesRegex(ValueError,'No story'):
+            w.story_choices(self.memory,self.labels,self.live,{self.keys[0]})
+
+    def test_sensitive_seconds_removed(self):
+        self.labels[self.keys[0]]['sensitive_seconds']=[2]
+        result=w.story_choices(self.memory,self.labels,self.live,set())
+        for span in result['selection'][self.keys[0]]['windows']:
+            self.assertFalse(span['start']<3 and span['end']>2)
+
+    def test_unresolved_candidate_not_used(self):
+        self.labels[self.keys[1]]['candidate_unit']='guess'
+        with self.assertRaisesRegex(ValueError,'No story'):
+            w.story_choices(self.memory,self.labels,self.live,set())
