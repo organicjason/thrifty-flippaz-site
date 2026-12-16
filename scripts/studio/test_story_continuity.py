@@ -1,12 +1,15 @@
 """Offline structural and audio continuity tests. No paid calls or private media."""
+import base64
 import copy
+import io
+import os
 import hashlib
 import json
 from pathlib import Path
 import subprocess
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
 
 import numpy as np
 
@@ -54,26 +57,161 @@ class StoryContinuityTest(unittest.TestCase):
         slots,aliases,view=direct.owner_slot_catalog(sources,{})
         arc=dict(series='The_Hunt',recipe='sourcing_run',setup='A hunt',turn='Inspection',
                  payoff='Decision',journey='Another hunt',ending='Still looking',caption='On the hunt',
-                 beats=[dict(beat='hunt_opening',purpose='Open the hunt',source='s01'),
-                        dict(beat='hunt_moment',purpose='Inspect it',source='s02')],callback=None)
+                 beats=[dict(beat='hunt_opening',purpose='Open the hunt',source='s01',effect='open_loop'),
+                        dict(beat='hunt_moment',purpose='Inspect it',source='s02',effect='evidence')],callback=None)
         a=next(k for k,v in slots.items() if v['src']=='a.mp4' and v['at']==0 and v['dur']==2.5)
         b=next(k for k,v in slots.items() if v['src']=='b.mp4' and v['at']==0 and v['dur']==2.5)
         raw=dict(shots=[dict(slot=a,beat='hunt_opening',piece='hook',lines=['A hunt']),
-                        dict(slot=b,beat='hunt_moment',piece='gag_card',lines=['Inspection'])],
+                        dict(slot=b,beat='hunt_moment',piece='gag_card',lines=['Inspection'],camera='pull',focal=[0.2,0.8])],
                  boundaries=[dict(picture='cut',why='Continue the hunt',sound='lead',frames=20)],ambience_slot=None)
-        def complete(msgs,schema):
-            if 'story' in schema['properties']:
-                self.assertNotIn('shots',schema['properties'])
-                return dict(story=arc,sources_seen={'s01':'Opening','s02':'Inspection'})
-            self.assertNotIn('story',schema['properties'])
-            self.assertIn('LOCKED STORY',msgs[1]['content'][-1]['text'])
-            return raw
-        with patch.object(direct,'ai',side_effect=complete) as ai, patch.object(direct,'validate',return_value=[]):
-            plan=direct.direct_owner_episode([{},dict(content=[])],sources,'',{},(slots,aliases))
-        self.assertEqual(ai.call_count,2)
+        # Capture the actual JSON at the HTTP boundary. No paid model, Drive or rendering.
+        import openai_budget
+        requests=[]
+        replies=[dict(story=arc,sources_seen={'s01':'Opening','s02':'Inspection'}),raw]
+        def respond(request, **kwargs):
+            requests.append(json.loads(request.data))
+            reply=replies.pop(0)
+            if len(requests)==2:
+                allowed=requests[-1]['response_format']['json_schema']['schema']['properties']['music_start_frame']['enum']
+                self.assertGreater(len(allowed),1)
+                reply['music_start_frame']=allowed[1]
+            return io.BytesIO(json.dumps(dict(choices=[dict(message=dict(content=json.dumps(reply)))],
+                                              usage={})).encode())
+        with tempfile.TemporaryDirectory() as tmp:
+            from PIL import Image
+            fixture=Path(tmp)/'source.jpg'
+            Image.new('RGB',(100,100),(32,64,96)).save(fixture)
+            source_image=direct.img_part(fixture)
+            import wave
+            import workspace
+            track=Path(tmp)/'fixture.wav'
+            samples=np.zeros(34*8000,dtype=np.int16)
+            for start in range(4000,len(samples)-800,5000):
+                samples[start:start+800]=14000
+            with wave.open(str(track),'wb') as w:
+                w.setnchannels(1); w.setsampwidth(2); w.setframerate(8000); w.writeframes(samples.tobytes())
+            music=dict(src=track.name,title='Approved test rhythm',artist='Fixture',
+                        sha256=hashlib.sha256(track.read_bytes()).hexdigest(),at=0)
+            note="Jay's notes: A hunt followed by an inspection."
+            catalog=note+'\nSources: '+json.dumps(view)
+            with patch.object(direct,'MODEL','gpt-4o'), \
+                 patch.dict(os.environ,{'OPENAI_API_KEY':'offline-fixture','TF_OWNER_BUNDLE':'a'*64}), \
+                 patch.object(workspace,'stage_owner_music',return_value=music) as stage, \
+                 patch.object(openai_budget,'reserve_studio') as reservation, \
+                 patch.object(direct.urllib.request,'urlopen',side_effect=respond), \
+                 patch.object(direct,'validate',return_value=[]):
+                reservation.return_value.__enter__.return_value=Mock()
+                plan=direct.direct_owner_episode([{},dict(content=[dict(type='text',text=catalog),source_image])],
+                                                 sources,'',{},(slots,aliases),media=tmp)
+            stage.assert_called_once_with(tmp,'Story_Cut','a'*64)
+            self.assertEqual(len(requests),2)
+            story_schema=requests[0]['response_format']['json_schema']['schema']
+            edit_schema=requests[1]['response_format']['json_schema']['schema']
+            self.assertNotIn('shots',story_schema['properties'])
+            self.assertNotIn('story',edit_schema['properties'])
+            messages=[r['messages'][1]['content'] for r in requests]
+            texts=['\n'.join(p['text'] for p in msg if p['type']=='text') for msg in messages]
+            # The actual outgoing requests contain the original owner evidence and
+            # every example's measured timing, graphics mapping, and evidence needs.
+            for msg,text in zip(messages,texts):
+                self.assertIn(catalog,text)
+                self.assertIn(source_image,msg)
+                self.assertIn(cb.JOKES['voice'],text)
+                self.assertIn(cb.JOKES['catch_up'],text)
+                self.assertIn(cb.LIBRARY['principles'][0]['rule'],text)
+                for example in cb._examples().values():
+                    for step in example['steps']:
+                        self.assertIn(step['direction'],text)
+                        self.assertIn('Evidence required: '+', '.join(step['requires'])+'.',text)
+                        self.assertIn('Cue frames: '+json.dumps(step.get('cues',{}),sort_keys=True)+'.',text)
+                self.assertIn(cb.TECHNIQUES['detail_callout_underline']['how'],text)
+            self.assertIn(cb.as_prompt(cb.full()),texts[0])
+            self.assertIn(cb.as_prompt(cb.brief_for('The_Hunt')),texts[1])
+            self.assertIn('LOCKED STORY',texts[1])
+            self.assertIn('hunt_moment',texts[1])
+            self.assertIn('VIEWER EFFECT -> EXISTING TECHNIQUES',texts[0])
+            self.assertIn('evidence: '+cb.LIBRARY['effects']['evidence'],texts[1])
+            self.assertIn('ACTUAL APPROVED MUSIC FOR THIS EDIT',texts[1])
+            self.assertIn('Approved test rhythm',texts[1])
+            self.assertIn(json.dumps(music['timing']['attack_frames']),texts[1])
+            self.assertIn('camera',edit_schema['properties']['shots']['items']['properties'])
+            self.assertIn('focal',edit_schema['properties']['shots']['items']['properties'])
+            self.assertEqual(plan['music']['sha256'],music['sha256'])
+            self.assertGreater(plan['music']['at'],0)
+            self.assertEqual(plan['music']['at']*24,edit_schema['properties']['music_start_frame']['enum'][1])
+            self.assertEqual(plan['shots'][1]['focal'],[0.2,0.8])
+            self.assertEqual(plan['shots'][1]['camera'],'pull')
+            self.assertEqual(render.MO.camera_params(plan['shots'][1])[2:],(.2,.8))
+            # Use the actual audio mixer on the selected source and offset, not another render.
+            sound_shots=[dict(x,owner_audio_mute=True) for x in plan['shots']]
+            mix=render.compose_owner_audio(sound_shots,plan['boundaries'],tmp,music=plan['music'])
+            from_zero=render.compose_owner_audio(sound_shots,plan['boundaries'],tmp,music=dict(plan['music'],at=0))
+            self.assertFalse(np.array_equal(mix,from_zero))
+            # Reference JPEGs are the exact repo files, not their names or descriptions.
+            for path in direct.BENCH_SHEETS:
+                label='HOUSE VISUAL BENCHMARK (reference only, not source footage): '+Path(path).stem
+                self.assertIn(label,texts[1])
+                expected=Path(path).read_bytes()
+                ref=next(p for p in messages[1] if p['type']=='image_url' and
+                         base64.b64decode(p['image_url']['url'].split(',',1)[1])==expected)
+                self.assertEqual(ref['image_url']['detail'],'high')
+            self.assertEqual(sum(p['type']=='image_url' for p in messages[1]),1+len(direct.BENCH_SHEETS))
         self.assertEqual(plan['story']['profile'],cb.brief_for('The_Hunt')['profile']['name'])
         self.assertEqual(plan['story']['shot_roles'],['Open the hunt','Inspect it'])
         self.assertEqual(plan['boundaries'][0]['sound'],'cut')
+
+    def test_semantic_moment_preserved_and_full_graphics_available(self):
+        clip=source('semantic.mp4')
+        clip.update(seconds=30, moments=[dict(start=18,end=19,description='decisive detail')])
+        clip['policy']['windows']=[dict(start=0,end=30,use='inspection',evergreen=False)]
+        clip['policy']['owner_review']=True
+        slots,_,view=direct.owner_slot_catalog([clip],{'semantic.mp4':[100]*22+[10]*38})
+        self.assertTrue(any(x['at']<=18 and x['at']+x['dur']>=19 for x in slots.values()))
+        evidence=next(x for x in slots.values() if x['at']<=18 and x['at']+x['dur']>=19 and x['dur']==2.5)
+        self.assertIn('tag',evidence['allowed_pieces'])
+        self.assertIn('reveal',evidence['allowed_pieces'])
+        self.assertTrue(any(x['dur']==5 and 'ladder' in x['allowed_pieces'] for x in slots.values()))
+        self.assertTrue(any(x['dur']==6.25 and 'ladder' in x['allowed_pieces'] for x in slots.values()))
+        self.assertTrue(any('tag' in x['allowed_pieces'] for x in view[0]['slots']))
+        # A real visual tag/reveal is distinct from proving a sale; screen policy remains fixed.
+        screen=source('screen.mp4',screen=True)
+        _,_,screen_view=direct.owner_slot_catalog([screen],{})
+        self.assertEqual(screen_view[0]['allowed_pieces'],['footage'])
+        # Album/source history analysis may use millisecond timecodes.
+        clip['moments']=[]
+        clip['analyzed_report']={'moments':[dict(start_ms=22000,end_ms=23000,use='inspection')]}
+        options,_,_=direct.owner_slot_catalog([clip],{'semantic.mp4':[100]*22+[10]*38})
+        self.assertTrue(any(x['at']<=22 and x['at']+x['dur']>=23 for x in options.values()))
+
+    def test_camera_focal_reaches_actual_original_video_crop(self):
+        from PIL import Image
+        with tempfile.TemporaryDirectory() as tmp:
+            picture=Path(tmp)/'field.png'
+            arr=np.zeros((120,480,3),np.uint8)
+            arr[:,:240]=(255,0,0);arr[:,240:]=(0,0,255)
+            Image.fromarray(arr).save(picture)
+            subprocess.run(['ffmpeg','-v','error','-loop','1','-i',str(picture),'-t','0.15',
+                            '-pix_fmt','yuv420p','-c:v','libx264',str(Path(tmp)/'field.mp4')],check=True)
+            left=list(render._source_frames(dict(src='field.mp4',at=0,focal=[0,0.5]),tmp,render.H,1))[0]
+            right=list(render._source_frames(dict(src='field.mp4',at=0,focal=[1,0.5]),tmp,render.H,1))[0]
+            self.assertGreater(left[:,:,0].mean(),left[:,:,2].mean()+100)
+            self.assertGreater(right[:,:,2].mean(),right[:,:,0].mean()+100)
+
+    def test_existing_reviewed_moments_survive_display_review(self):
+        import sys
+        sys.path.insert(0,str(Path(direct.ROOT)/'scripts/story_history'))
+        from mobile_bundles import project_report
+        h='a'*64
+        memory={'moment_index':{'by':{'source':{h:['a','b']}},'moments':{
+            'a':dict(source=h,start_ms=1500,end_ms=3000,use='inspection',scope='visual',evidence='detail'),
+            'b':dict(source=h,start_ms=6000,end_ms=8000,use='inspection',scope='visual',evidence='outside')}},
+            'labels':{h:{'private':False,'description':'object','objects':['plate']}}}
+        review=dict(reviewed=True,scope='owner-private-preview',use='inspection',description='plate',
+                    windows=[dict(start=2,end=4,use='inspection',evergreen=False)])
+        report=project_report(memory,[h],{h:review})[h]
+        self.assertEqual(report['objects'],['plate'])
+        self.assertEqual(len(report['moments']),1)
+        self.assertEqual((report['moments'][0]['start_ms'],report['moments'][0]['end_ms']),(2000,3000))
 
     def test_music_candidates_reads_originals_without_moving_or_copying_drive_files(self):
         import os
@@ -119,6 +257,27 @@ class StoryContinuityTest(unittest.TestCase):
             bed['sha256']='0'*64
             with self.assertRaisesRegex(ValueError,'checksum|bytes changed'):
                 render.compose_owner_audio(shots,cuts,tmp,music=bed)
+
+    def test_real_message_crop_is_visible_evidence_without_forcing_graphic(self):
+        screen=source('screen.mp4',screen=True)
+        sources=[source('a.mp4'),screen,source('b.mp4')]
+        shots=[dict(src='a.mp4',piece='hook',at=0,dur=2.5,source_use='inspection'),
+               dict(src='screen.mp4',piece='footage',at=0,dur=2.5,source_use='inspection',
+                    screen_crop=dict(x=100,y=200,w=800,h=600)),
+               dict(src='b.mp4',piece='footage',at=0,dur=2.5,source_use='inspection'),
+               dict(src='b.mp4',piece='sticker',at=2.5,dur=2.5,source_use='inspection')]
+        plan=dict(shots=shots,sources_seen={s['src']:'evidence' for s in sources})
+        self.assertNotIn('Need a visible evidence beat',direct.validate(plan,sources,'',{},owner_bundle=True))
+        del shots[1]['screen_crop']
+        self.assertIn('Need a visible evidence beat',direct.validate(plan,sources,'',{},owner_bundle=True))
+
+    def test_caption_punctuation_is_mechanical_not_a_new_story(self):
+        story=dict(caption='Another $20! Still hunting!',series='Twenty_Dollar_Come_Up')
+        adjustments=[]
+        direct.normalize_owner_caption(story,adjustments)
+        self.assertEqual(story['caption'],'Another $20. Still hunting.')
+        self.assertEqual(story['series'],'Twenty_Dollar_Come_Up')
+        self.assertEqual(len(adjustments),1)
 
     def test_story_and_valid_handle(self):
         self.assertEqual(direct.story_problems(self.plan,self.sources),[])
