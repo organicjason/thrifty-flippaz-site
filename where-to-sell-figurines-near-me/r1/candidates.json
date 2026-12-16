@@ -1,0 +1,109 @@
+{
+ "slug": "where-to-sell-figurines-near-me",
+ "guide": "src/content/guides/where-to-sell-figurines-near-me.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "How do I find out who made my figurine",
+   "section": "How do I find out who made my figurine?",
+   "description": "How do I find out who made my figurine",
+   "alt": null,
+   "tag": null,
+   "anchor": "How do I find out who made my figurine",
+   "query": "How do I find out who made my figurine",
+   "candidates": []
+  },
+  {
+   "point": "What makes a figurine worth selling",
+   "section": "What makes a figurine worth selling?",
+   "description": "What makes a figurine worth selling",
+   "alt": null,
+   "tag": null,
+   "anchor": "What makes a figurine worth selling",
+   "query": "What makes a figurine worth selling",
+   "candidates": []
+  },
+  {
+   "point": "Retired or limited pieces",
+   "section": "What makes a figurine worth selling?",
+   "description": "Retired or limited pieces",
+   "alt": null,
+   "tag": null,
+   "anchor": "Retired or limited pieces",
+   "query": "Retired or limited pieces",
+   "candidates": []
+  },
+  {
+   "point": "Condition",
+   "section": "What makes a figurine worth selling?",
+   "description": "Condition",
+   "alt": null,
+   "tag": null,
+   "anchor": "Condition",
+   "query": "Condition",
+   "candidates": []
+  },
+  {
+   "point": "Original box and paperwork",
+   "section": "What makes a figurine worth selling?",
+   "description": "Original box and paperwork",
+   "alt": null,
+   "tag": null,
+   "anchor": "Original box and paperwork",
+   "query": "Original box and paperwork",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:EFTA00002338_-_Cluttered_office_storage_area_with_shelves_filled_with_supplies_boxes_and_equipment_featuring_a_desk_with_paperwork_and_an_office_chair_in_the_background.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/f/f1/EFTA00002338_-_Cluttered_office_storage_area_with_shelves_filled_with_supplies_boxes_and_equipment_featuring_a_desk_with_paperwork_and_an_office_chair_in_the_background.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Federal Bureau of Investigation",
+     "title": "EFTA00002338 - Cluttered office storage area with shelves filled with supplies boxes and equipment featuring a desk with paperwork and an office chair in the background.jpg",
+     "code": "1A"
+    }
+   ]
+  },
+  {
+   "point": "Size and complexity",
+   "section": "What makes a figurine worth selling?",
+   "description": "Size and complexity",
+   "alt": null,
+   "tag": null,
+   "anchor": "Size and complexity",
+   "query": "Size and complexity",
+   "candidates": [
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/29247413@N00/28220126892",
+     "image": "https://live.staticflickr.com/8687/28220126892_65ae6d94b9.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "gavincwye",
+     "title": "Screen size and complexity",
+     "code": "2A"
+    }
+   ]
+  },
+  {
+   "point": "How do I check for damage",
+   "section": "How do I check for damage?",
+   "description": "How do I check for damage",
+   "alt": null,
+   "tag": null,
+   "anchor": "How do I check for damage",
+   "query": "How do I check for damage",
+   "candidates": []
+  },
+  {
+   "point": "Where can I sell figurines near Santa Cruz",
+   "section": "Where can I sell figurines near Santa Cruz?",
+   "description": "Where can I sell figurines near Santa Cruz",
+   "alt": null,
+   "tag": null,
+   "anchor": "Where can I sell figurines near Santa Cruz",
+   "query": "Where can I sell figurines near Santa Cruz",
+   "candidates": []
+  }
+ ]
+}

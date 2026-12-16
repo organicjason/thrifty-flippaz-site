@@ -1,0 +1,181 @@
+{
+ "slug": "where-to-sell-vintage-toys-near-me",
+ "guide": "src/content/guides/where-to-sell-vintage-toys-near-me.md",
+ "round": 1,
+ "points": [
+  {
+   "point": "Who actually buys vintage toys locally",
+   "section": "Who actually buys vintage toys locally?",
+   "description": "Who actually buys vintage toys locally",
+   "alt": null,
+   "tag": null,
+   "anchor": "Who actually buys vintage toys locally",
+   "query": "Who actually buys vintage toys locally",
+   "candidates": []
+  },
+  {
+   "point": "Collectible and comic shops",
+   "section": "Who actually buys vintage toys locally?",
+   "description": "Collectible and comic shops",
+   "alt": null,
+   "tag": null,
+   "anchor": "Collectible and comic shops",
+   "query": "Collectible and comic shops",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:15_Pike_Place_Market_Golden_Age_Collectables_comic_book_store.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/15_Pike_Place_Market_Golden_Age_Collectables_comic_book_store.jpg/1280px-15_Pike_Place_Market_Golden_Age_Collectables_comic_book_store.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "creator": "Rootology",
+     "title": "15 Pike Place Market Golden Age Collectables comic book store.jpg",
+     "code": "1A"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/47823583@N03/4385119699",
+     "image": "https://live.staticflickr.com/4061/4385119699_82464de12f_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Enokson",
+     "title": "Comic Books Baskets",
+     "code": "1B"
+    }
+   ]
+  },
+  {
+   "point": "Antique malls and dealers",
+   "section": "Who actually buys vintage toys locally?",
+   "description": "Antique malls and dealers",
+   "alt": null,
+   "tag": null,
+   "anchor": "Antique malls and dealers",
+   "query": "Antique malls and dealers",
+   "candidates": []
+  },
+  {
+   "point": "Local Marketplace or Craigslist listings",
+   "section": "Who actually buys vintage toys locally?",
+   "description": "Local Marketplace or Craigslist listings",
+   "alt": null,
+   "tag": null,
+   "anchor": "Local Marketplace or Craigslist listings",
+   "query": "Local Marketplace or Craigslist listings",
+   "candidates": []
+  },
+  {
+   "point": "Toy and collectible shows",
+   "section": "Who actually buys vintage toys locally?",
+   "description": "Toy and collectible shows",
+   "alt": null,
+   "tag": null,
+   "anchor": "Toy and collectible shows",
+   "query": "Toy and collectible shows",
+   "candidates": [
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/70928775@N00/4457914004",
+     "image": "https://live.staticflickr.com/4048/4457914004_ea38231f54_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "insidious_plots",
+     "title": "Toy Story LaserDisc Box Set",
+     "code": "2A"
+    }
+   ]
+  },
+  {
+   "point": "Estate sale companies",
+   "section": "Who actually buys vintage toys locally?",
+   "description": "Estate sale companies",
+   "alt": null,
+   "tag": null,
+   "anchor": "Estate sale companies",
+   "query": "Estate sale companies",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox,_Hillegersberg,_Rotterdam_(2023)_01.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox%2C_Hillegersberg%2C_Rotterdam_%282023%29_01.jpg/1280px-De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox%2C_Hillegersberg%2C_Rotterdam_%282023%29_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Donald Trung Quoc Don (Ch\u1eef H\u00e1n: \u5fb5\u570b\u55ae) - Wikimedia Commons - \u00a9 CC BY-SA 4.0 Intern",
+     "title": "De Rotterdamsche Vastgoed Maatschappij \"for sale\" on a mailbox, Hillegersberg, Rotterdam (2023) 01.jpg",
+     "code": "3A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox,_Hillegersberg,_Rotterdam_(2023)_02.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox%2C_Hillegersberg%2C_Rotterdam_%282023%29_02.jpg/1280px-De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox%2C_Hillegersberg%2C_Rotterdam_%282023%29_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Donald Trung Quoc Don (Ch\u1eef H\u00e1n: \u5fb5\u570b\u55ae) - Wikimedia Commons - \u00a9 CC BY-SA 4.0 Intern",
+     "title": "De Rotterdamsche Vastgoed Maatschappij \"for sale\" on a mailbox, Hillegersberg, Rotterdam (2023) 02.jpg",
+     "code": "3B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Home_for_Sale_(1909)_(ADVERT_87).jpeg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Home_for_Sale_%281909%29_%28ADVERT_87%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Kelley Real Estate and Investment",
+     "title": "Home for Sale (1909) (ADVERT 87).jpeg",
+     "code": "3C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Homes_for_sale_in_Hollywoodland.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/4/41/Homes_for_sale_in_Hollywoodland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Hollywoodland Real Estate Company",
+     "title": "Homes for sale in Hollywoodland.jpg",
+     "code": "3D"
+    }
+   ]
+  },
+  {
+   "point": "When should I sell online instead of locally",
+   "section": "When should I sell online instead of locally?",
+   "description": "When should I sell online instead of locally",
+   "alt": null,
+   "tag": null,
+   "anchor": "When should I sell online instead of locally",
+   "query": "When should I sell online instead of locally",
+   "candidates": []
+  },
+  {
+   "point": "A maker's mark and date",
+   "section": "How do I know which of my toys are worth selling individually?",
+   "description": "A maker's mark and date",
+   "alt": null,
+   "tag": null,
+   "anchor": "A maker's mark and date",
+   "query": "A maker's mark and date",
+   "candidates": [
+    {
+     "source": "wikimedia",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=55383830",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/5/53/A_post_medieval_copper_alloy_sewing_ring_with_maker%27s_mark_probably_dating_AD1520-1620_%28FindID_573986%29.jpg",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+     "creator": "Museum of London, Kate Sumnall, 2014-01-06 12:49:59",
+     "title": "<div class='fn'> A post medieval copper alloy sewing ring with maker's mark prob",
+     "code": "4A"
+    },
+    {
+     "source": "wikimedia",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=14446000",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/b/b6/Greyfriars_Bridge%2C_maker%27s_mark_and_date_-_geograph.org.uk_-_1726769.jpg",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+     "creator": "ceridwen",
+     "title": "Greyfriars Bridge, maker's mark and date - geograph.org.uk - 1726769",
+     "code": "4B"
+    }
+   ]
+  }
+ ]
+}

@@ -2,7 +2,7 @@
  "slug": "how-to-identify-vintage-denim-beyond-levis-lee-wrangler-and-other-brands",
  "guide": "src/content/guide-data/how-to-identify-vintage-denim-beyond-levis-lee-wrangler-and-other-brands.json",
  "title": "How to identify vintage denim \u2014 beyond Levi's: Lee, Wrangler, and other brands",
- "round": 6,
+ "round": 7,
  "points": [
   {
    "point": "Read every label inside \u2014 Older",
@@ -100,11 +100,13 @@
    "tag": "Later",
    "anchor": "If it's a Wrangler, find \"Blue Bell\"",
    "tried": [
-    "Wrangler VF label"
+    "Wrangler VF label",
+    "Wrangler VF label label"
    ],
    "seen": [],
    "inconclusive": 4,
-   "dry": 1
+   "dry": 2,
+   "done": true
   },
   {
    "point": "Look at the zipper \u2014 Older",
@@ -177,5 +179,5 @@
    "done": true
   }
  ],
- "complete": false
+ "complete": true
 }

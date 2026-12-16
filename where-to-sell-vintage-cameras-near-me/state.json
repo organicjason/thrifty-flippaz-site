@@ -1,0 +1,123 @@
+{
+ "slug": "where-to-sell-vintage-cameras-near-me",
+ "guide": "src/content/guides/where-to-sell-vintage-cameras-near-me.md",
+ "title": "Where to sell vintage cameras near me",
+ "round": 1,
+ "points": [
+  {
+   "point": "Who buys vintage cameras locally",
+   "section": "Who buys vintage cameras locally?",
+   "query": "Who buys vintage cameras locally",
+   "description": "Who buys vintage cameras locally",
+   "alt": null,
+   "tag": null,
+   "anchor": "Who buys vintage cameras locally",
+   "tried": [],
+   "seen": [],
+   "inconclusive": 1
+  },
+  {
+   "point": "Camera shops that buy used gear",
+   "section": "Who buys vintage cameras locally?",
+   "query": "Camera shops that buy used gear",
+   "description": "Camera shops that buy used gear",
+   "alt": null,
+   "tag": null,
+   "anchor": "Camera shops that buy used gear",
+   "tried": [],
+   "seen": [],
+   "inconclusive": 1
+  },
+  {
+   "point": "Film photographers",
+   "section": "Who buys vintage cameras locally?",
+   "query": "Film photographers",
+   "description": "Film photographers",
+   "alt": null,
+   "tag": null,
+   "anchor": "Film photographers",
+   "tried": [
+    "Film photographers"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/23/George_clooney_and_photographers_on_the_red_carpet_in_Venice_Film_Festival_-34.jpg/1280px-George_clooney_and_photographers_on_the_red_carpet_in_Venice_Film_Festival_-34.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Poster_for_Quo_Vadis_%281913_silent_film%29_-_Lygia_Bound_to_the_Wild_Bull.jpg/1280px-Poster_for_Quo_Vadis_%281913_silent_film%29_-_Lygia_Bound_to_the_Wild_Bull.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Ensign_Midget_-_model_22_camera_in_comparison_to_a_type_135_film_roll.jpg/1280px-Ensign_Midget_-_model_22_camera_in_comparison_to_a_type_135_film_roll.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/5/5f/Paul_Yule_%28Film-maker_and_Photographer%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Antique and vintage shops",
+   "section": "Who buys vintage cameras locally?",
+   "query": "Antique and vintage shops",
+   "description": "Antique and vintage shops",
+   "alt": null,
+   "tag": null,
+   "anchor": "Antique and vintage shops",
+   "tried": [
+    "Antique and vintage shops"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Estate sale companies",
+   "section": "Who buys vintage cameras locally?",
+   "query": "Estate sale companies",
+   "description": "Estate sale companies",
+   "alt": null,
+   "tag": null,
+   "anchor": "Estate sale companies",
+   "tried": [
+    "Estate sale companies"
+   ],
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox%2C_Hillegersberg%2C_Rotterdam_%282023%29_02.jpg/1280px-De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox%2C_Hillegersberg%2C_Rotterdam_%282023%29_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/dc/De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox%2C_Hillegersberg%2C_Rotterdam_%282023%29_01.jpg/1280px-De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox%2C_Hillegersberg%2C_Rotterdam_%282023%29_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/4/41/Homes_for_sale_in_Hollywoodland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/a/ad/Home_for_Sale_%281909%29_%28ADVERT_87%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
+  },
+  {
+   "point": "Should I sell online instead",
+   "section": "Should I sell online instead?",
+   "query": "Should I sell online instead",
+   "description": "Should I sell online instead",
+   "alt": null,
+   "tag": null,
+   "anchor": "Should I sell online instead",
+   "tried": [],
+   "seen": [],
+   "inconclusive": 1
+  },
+  {
+   "point": "What decides what my camera sells for",
+   "section": "What decides what my camera sells for?",
+   "query": "What decides what my camera sells for",
+   "description": "What decides what my camera sells for",
+   "alt": null,
+   "tag": null,
+   "anchor": "What decides what my camera sells for",
+   "tried": [
+    "What decides what my camera sells for"
+   ],
+   "seen": [],
+   "dry": 1
+  },
+  {
+   "point": "Does the shutter fire",
+   "section": "What decides what my camera sells for?",
+   "query": "Does the shutter fire",
+   "description": "Does the shutter fire",
+   "alt": null,
+   "tag": null,
+   "anchor": "Does the shutter fire",
+   "tried": [],
+   "seen": [],
+   "inconclusive": 1
+  }
+ ],
+ "complete": false
+}

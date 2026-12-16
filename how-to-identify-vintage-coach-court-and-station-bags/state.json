@@ -2,7 +2,7 @@
  "slug": "how-to-identify-vintage-coach-court-and-station-bags",
  "guide": "src/content/guides/how-to-identify-vintage-coach-court-and-station-bags.md",
  "title": "How to identify a vintage Coach Court or Station bag",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "Front measurements",
@@ -22,7 +22,10 @@
     "vintage bag interior zippered pocket"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Open the flap and look at the inside pocket",
+   "description": "Inside pocket closure",
+   "inconclusive": 1
   },
   {
    "point": "Outside back pocket",
