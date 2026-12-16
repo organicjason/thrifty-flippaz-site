@@ -1,7 +1,7 @@
 import {test} from "node:test";
 import assert from "node:assert/strict";
 import worker,* as tools from "./index.js";
-import {clock,hash,book,BASE,IG,PAGE,DayBook} from "./day.js";
+import {clock,hash,book,BASE,IG,PAGE,DayBook,calendarPrior,calendarWeek} from "./day.js";
 import {approveBatch,review,movie} from "./review.js";
 import {dispatch} from "./delivery.js";
 const realTime=Date.now, network=globalThis.fetch;
@@ -14,11 +14,11 @@ function fixture(){
  const obj=new DayBook({storage:{transaction:async fn=>fn({get:k=>structuredClone(db.get(k)),put:(k,v)=>db.set(k,structuredClone(v))})}});
  const env={SITE:"https://local.test",IG_TOKEN:"invalid",DAY:{idFromName:()=>1,get:()=>({fetch:(url,opts)=>obj.fetch(new Request(url,opts))})},
    STATE:{get:async k=>structuredClone(data.get(k)),put:async(k,v)=>data.set(k,JSON.parse(v)),delete:async k=>data.delete(k)}};
- const calls=[],active={stock:true,changed:false,ambiguous:false};
+ const calls=[],active={stock:true,changed:false,ambiguous:false,item};
  globalThis.fetch=async(url,opts={})=>{
     const u=new URL(url),args=Object.fromEntries(opts.body||[]);calls.push([u.pathname,args]);
-    if(url.endsWith("ig-ids.json"))return Response.json(active.stock?[item.id]:[]);
-    if(url.includes("/feeds/ig/"))return Response.json(active.changed?{...item,caption:"edited"}:item);
+    if(url.endsWith("ig-ids.json"))return Response.json(active.stock?[active.item.id]:[]);
+    if(url.includes("/feeds/ig/"))return Response.json(active.changed?{...active.item,caption:"edited"}:active.item);
     if(url.endsWith(".jpg"))return new Response("picture",{headers:{"content-type":"image/jpeg"}});
     if(u.pathname.endsWith("/me/accounts"))return Response.json({data:[{id:PAGE,instagram_business_account:{id:IG},access_token:"invalid"}]});
     if(u.hostname==="rupload.facebook.com")return Response.json({success:true});
@@ -105,4 +105,73 @@ test("the timer still runs the automatic generic poster alongside approved video
  const logs=[],log=console.log;console.log=(...a)=>logs.push(a.join(" "));
  try{await worker.scheduled({},env,{});}finally{console.log=log;}
  assert.match(logs.join("\n"),/outside posting hours/);
+});
+
+const oldCalendar="sales-2026-12-14-to-2026-12-20";
+const newCalendar="sales-2026-12-15-to-2026-12-20";
+const nextCalendar="sales-2026-12-21-to-2026-12-27";
+test("calendar identity preserves prior destination IDs and permits next week",()=>{
+ const history={[oldCalendar]:{media_id:"123",story_id:"456",fb_story_id:"off"}};
+ assert.equal(calendarWeek(oldCalendar),calendarWeek(newCalendar));
+ assert.equal(calendarPrior(history,newCalendar,"instagram"),true);
+ assert.equal(calendarPrior(history,newCalendar,"instagram","story"),true);
+ assert.equal(calendarPrior(history,newCalendar,"facebook"),false);
+ assert.equal(calendarPrior(history,newCalendar,"facebook","story"),false);
+ assert.equal(calendarPrior(history,nextCalendar,"instagram"),false);
+ assert.equal(calendarPrior(history,"shirt","instagram"),false);
+ history[oldCalendar].fb_attempt_at=1;
+ assert.equal(calendarPrior(history,newCalendar,"facebook"),true);
+ assert.equal(calendarPrior(history,oldCalendar,"facebook","feed",true),false);
+});
+test("day approval and dispatch both reject a previously delivered calendar alias",async()=>{
+ const {env,active,approve,data,view,calls}=fixture();
+ const q={...item,id:newCalendar,kind:"sales"};active.item=q;
+ data.set("posted",{[oldCalendar]:{media_id:"old"}});
+ await assert.rejects(approve(q),/Already posted/);
+ data.set("posted",{});
+ await approve(q);
+ data.set("posted",{[oldCalendar]:{media_id:"old"}});
+ await dispatch(env,tools);
+ assert.equal((await view()).rows[0].state,"held");
+ assert.equal(calls.filter(([p])=>p.endsWith("/media_publish")).length,0);
+ assert.deepEqual(data.get("posted"),{[oldCalendar]:{media_id:"old"}});
+});
+test("legacy timer skips both previously posted calendar destinations during posting hours",async()=>{
+ const {env,active,approve,data,calls}=fixture();
+ const q={...item,id:newCalendar,kind:"sales"};active.item=q;
+ await approve(q,["instagram:feed","facebook:feed"]);
+ data.set("posted",{[oldCalendar]:{media_id:"ig-old",fb_id:"fb-old"}});
+ const get=env.STATE.get;
+ env.STATE.get=async(k,type)=>{const v=await get(k);return type||v===undefined?v:JSON.stringify(v)};
+ const logs=[],log=console.log;console.log=(...a)=>logs.push(a.join(" "));
+ try{await worker.scheduled({},env,{});}finally{console.log=log;}
+ assert.match(logs.join("\n"),/no due approved revision/);
+ assert.equal(calls.filter(([p])=>p.endsWith("/media_publish")).length,0);
+ assert.deepEqual(data.get("posted"),{[oldCalendar]:{media_id:"ig-old",fb_id:"fb-old"}});
+});
+
+test("ambiguous day send cannot reappear under tomorrow's calendar ID",async()=>{
+ const {env,active,approve,view,calls}=fixture();
+ let q={...item,id:oldCalendar,kind:"sales"};active.item=q;
+ await approve(q);active.ambiguous=true;
+ await dispatch(env,tools);
+ assert.equal((await view()).rows[0].state,"uncertain");
+ Date.now=()=>start+86400000;
+ q={...q,id:newCalendar};active.item=q;active.ambiguous=false;
+ await approve(q);await dispatch(env,tools);
+ assert.equal((await view()).rows[0].state,"held");
+ assert.equal(calls.filter(([p])=>p.endsWith("/media_publish")).length,1);
+});
+test("legacy claim and scheduled claim share a weekly lock without changing other destinations",async()=>{
+ const {env,active,approve,data,view,calls}=fixture();
+ const q={...item,id:newCalendar,kind:"sales"};active.item=q;
+ await approve(q);
+ const r=data.get("approved_queue").approvals[0];
+ const receipt={...r,subject:oldCalendar,id:"sales:"+oldCalendar+":instagram"};
+ assert.equal(await book(env,"calendarSend",{receipt}),true);
+ assert.equal(await book(env,"calendarSend",{receipt}),false);
+ await dispatch(env,tools);
+ assert.equal((await view()).rows[0].state,"held");
+ assert.equal(calls.filter(([p])=>p.endsWith("/media_publish")).length,0);
+ assert.equal(await book(env,"calendarSend",{receipt:{...receipt,channel:"facebook",id:"sales:"+oldCalendar+":facebook"}}),true);
 });
