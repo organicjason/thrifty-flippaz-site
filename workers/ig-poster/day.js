@@ -12,6 +12,42 @@ const pacific = new Intl.DateTimeFormat("en-US",{timeZone:ZONE,year:"numeric",mo
 function parts(t) {return Object.fromEntries(pacific.formatToParts(t).map(p=>[p.type,p.value]));}
 export const hash = async b => Array.from(new Uint8Array(await crypto.subtle.digest("SHA-256",
   typeof b==="string"?new TextEncoder().encode(b):b)),x=>x.toString(16).padStart(2,"0")).join("");
+// Calendar cards have a rolling start date, but represent the same Pacific week.
+// Keep the original subject and receipts intact; only the duplicate identity is stable.
+export function calendarWeek(id) {
+  const m=/^sales-\d{4}-\d{2}-\d{2}-to-(\d{4}-\d{2}-\d{2})$/.exec(id);
+  return m ? "sales-week-ending-"+m[1] : null;
+}
+const subjectKey=id=>calendarWeek(id)||id;
+export function calendarPrior(posted,id,channel,slot="feed",otherOnly=false) {
+  const week=calendarWeek(id);
+  if(!week)return false;
+  const ig=channel==="instagram",story=slot==="story";
+  return Object.entries(posted||{}).some(([key,r])=>{
+    if((otherOnly&&key===id)||calendarWeek(key)!==week||!r)return false;
+    const remote=r[story?(ig?"story_id":"fb_story_id"):(ig?"media_id":"fb_id")];
+    return !!(remote&&remote!=="off")||(!story&&!!r[ig?"attempt_at":"fb_attempt_at"]);
+  });
+}
+function sentKeys(j) {
+  const r=j.receipt,week=calendarWeek(r.subject);
+  const keys=["sent:"+r.id];
+  if(week)keys.push("sent:"+[r.purpose,week,r.channel].join(":"));
+  return keys;
+}
+async function sentBefore(tx,j) {
+  for(const key of sentKeys(j))if(await tx.get(key))return true;
+  // Also recognize pre-upgrade DayBook claims under any daily ID that week.
+  const r=j.receipt,week=calendarWeek(r.subject);
+  if(week){
+    const end=week.slice(-10),stamp=Date.parse(end+"T00:00:00Z");
+    if(Number.isFinite(stamp))for(let days=0;days<7;days++){
+      const from=new Date(stamp-days*86400000).toISOString().slice(0,10);
+      if(await tx.get("sent:"+[r.purpose,"sales-"+from+"-to-"+end,r.channel].join(":")))return true;
+    }
+  }
+  return false;
+}
 export const validHash = s=>typeof s==="string" && /^[a-f0-9]{64}$/.test(s);
 export function requireThat(ok,msg="Invalid selection") { if (!ok) throw new Error(msg); }
 export function report(batch) {
@@ -28,6 +64,18 @@ export class DayBook {
     const op=new URL(req.url).pathname.slice(1), data=await req.json();
     const store=this.ctx.storage;
     return store.transaction(async tx=>{
+      // The legacy loop has already checked the exact approved receipt, stock
+      // and bytes. Share the same atomic calendar send claim as the day queue.
+      if(op==="calendarSend"){
+        const r=data.receipt;
+        if(!r||!calendarWeek(r.subject)||!["sales","sales_story"].includes(r.purpose)||
+           !["instagram","facebook"].includes(r.channel)||
+           r.id!==[r.purpose,r.subject,r.channel].join(":"))return reply(false);
+        const job={receipt:r};
+        if(await sentBefore(tx,job))return reply(false);
+        for(const key of sentKeys(job))await tx.put(key,{at:Date.now()});
+        return reply(true);
+      }
       const now=clock(), key="day:"+data.date;
       const batch=await tx.get(key);
       if(op==="view") return reply(report(batch));
@@ -39,7 +87,7 @@ export class DayBook {
         if(!data.jobs.length || data.jobs.some(j=>j.minute<420||j.minute>=1380||
           (now.date===data.date && j.minute<now.minute))) return reply({error:"The first slot has passed. Reload the day."},409);
         const other=await tx.get("day:"+(data.date===now.date?clock(Date.now()+86400000).date:now.date));
-        if(other&&!other.stopped&&other.jobs.some(x=>x.state!=="held"&&data.jobs.some(j=>j.receipt.subject===x.receipt.subject)))
+        if(other&&!other.stopped&&other.jobs.some(x=>x.state!=="held"&&data.jobs.some(j=>subjectKey(j.receipt.subject)===subjectKey(x.receipt.subject))))
           return reply({error:"Already scheduled. Refresh to select different content."},409);
         const next={...data,created:Date.now()};
         if(batch) await tx.put("archive:"+batch.revision,batch);
@@ -70,7 +118,7 @@ export class DayBook {
             (j.slot==="story" || (throttled[j.channel+"Next"]||0)<=at)) ||
           batch.jobs.find(j=>j.state==="confirming" && (j.checks||0)<6);
         if(!due){await tx.put(key,batch);return reply(null);}
-        if(due.state!=="confirming" && await tx.get("sent:"+due.receipt.id)) {
+        if(due.state!=="confirming" && await sentBefore(tx,due)) {
           due.state="held"; due.reason="Already attempted";
           await tx.put(key,batch);return reply(null);
         }
@@ -89,9 +137,8 @@ export class DayBook {
       if(op==="guard" || op==="send"){
         if(!eligible(batch,j,now)||j.state!=="preparing") return reply(false);
         if(op==="send"){
-          const sent="sent:"+j.receipt.id;
-          if(await tx.get(sent)) return reply(false);
-          await tx.put(sent,{revision:batch.revision,at:Date.now()});
+          if(await sentBefore(tx,j)) return reply(false);
+          for(const sent of sentKeys(j))await tx.put(sent,{revision:batch.revision,at:Date.now()});
           if(j.slot!=="story"){
             const pace=await tx.get("pace")||{};
             pace[j.channel+"Next"]=Date.now()+45*60000;
