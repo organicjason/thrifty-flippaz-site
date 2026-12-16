@@ -137,7 +137,8 @@ def uploads(d, work):
     tracks = json.loads(UPLOADS.read_text())['tracks']
     by_md5 = {}
     for key, item in d.known.items():
-        if key.startswith(GOLD+'/') and key.count('/') == 1 and key.lower().endswith('.mp3'):
+        if (key.startswith(GOLD+'/') and key.count('/') == 1 or
+                key.startswith(CANDIDATES+'/') and key.count('/') == 2) and key.lower().endswith('.mp3'):
             by_md5.setdefault(item.get('Hashes', {}).get('md5'), key)
     done, missing = 0, []
     for t in tracks:
@@ -171,10 +172,12 @@ def auto(d, work):
         old = json.loads(d.rc('cat', d.remote(CANDIDATES+'/candidates.json')))
         have = isinstance(old, dict) and old.get('source') == SOURCE
     if not have:
-        try:
-            d.rc('purge', d.remote(CANDIDATES))  # replaced set goes to Drive trash
-        except Exception:
-            pass
+        # Replace only generated candidate audio; Jay also drops his approved
+        # original MP3s here. Never purge the folder and those originals.
+        for key in list(d.known):
+            if key.startswith(CANDIDATES+'/') and key.count('/') == 2 and re.fullmatch(
+                    r'(Story_Cut|Proof_Cut)__\d{2}_.+\.m4a', key.rsplit('/',1)[-1]):
+                d.rc('deletefile', d.remote(key))
         pull(d, work)
     if json.loads(APPROVED.read_text()):
         approve(d, work)
