@@ -23,6 +23,31 @@
     "are-my-old-stamps-worth-money"
   ],
   "first": [
+    "guide-how-to-identify-vintage-levis-the-tag-guide",
     "asolo-acadia-mid-lth-gtx-wide-mens-12"
-  ]
+  ],
+  "carousels": {
+    "guide-how-to-identify-vintage-levis-the-tag-guide": {
+      "slides": [
+        "/assets/tf/carousels/04-levis/04-levis-01.jpg",
+        "/assets/tf/carousels/04-levis/04-levis-02.jpg",
+        "/assets/tf/carousels/04-levis/04-levis-03.jpg",
+        "/assets/tf/carousels/04-levis/04-levis-04.jpg",
+        "/assets/tf/carousels/04-levis/04-levis-05.jpg"
+      ],
+      "caption": "Big E. Vintage, right? Not so fast — that first pair is from 2024. A red tab alone won’t date your jeans. Look at the care label, inner seams, cuff, hem, patch and buttons. Three clues that agree beat one good guess. Save this for your next hunt. Full guide: https://thriftyflippaz.com/guides/how-to-identify-vintage-levis-the-tag-guide/\nImages: Olgierd Rudak / Wikimedia Commons (CC0; detail crops) and A Continuous Lean / Wikimedia Commons (CC BY 2.0; cropped). Full source and license links below.\n\nPhoto credits and licenses:\nLevi’s guide\nhttps://thriftyflippaz.com/guides/how-to-identify-vintage-levis-the-tag-guide/\nLevi’s official vintage identification help\nhttps://levihelp.levi.com/hc/en-no/articles/17476069298705-Could-you-please-share-more-information-on-your-vintage-product\nBig E, 2024 pair — Olgierd Rudak (CC0; cropped)\nhttps://commons.wikimedia.org/wiki/File:Levi%27s_501_%27big_E%27_Red_Tab_(2025-12-30).jpg\nSmall e, 2012 pair — Olgierd Rudak (CC0; cropped)\nhttps://commons.wikimedia.org/wiki/File:Levi%27s_501_%27small_e%27_Red_Tab_(2025-12-29).jpg\n2012 patch — Olgierd Rudak (CC0; cropped)\nhttps://commons.wikimedia.org/wiki/File:Levi%27s_501_Two_Horses_patch_(2025-12-19)_5.jpg\nCC0 license\nhttps://creativecommons.org/publicdomain/zero/1.0/\nTellason cuff — A Continuous Lean (CC BY 2.0; cropped)\nhttps://commons.wikimedia.org/wiki/File:Tellason_jeans_cuff.jpg\nCC BY 2.0 license\nhttps://creativecommons.org/licenses/by/2.0/",
+      "altText": "Five illustrated checks for dating vintage Levi’s jeans. A modern Big E tab and a 2012 patch show why one detail is not enough."
+    },
+    "sold-collectible-sewing-thimbles-lot": {
+      "slides": [
+        "/assets/tf/carousels/06-thimbles/06-thimbles-01.jpg",
+        "/assets/tf/carousels/06-thimbles/06-thimbles-02.jpg",
+        "/assets/tf/carousels/06-thimbles/06-thimbles-03.jpg"
+      ],
+      "caption": "53 thimbles. One story. A gentleman had been collecting thimbles for his wife since the day they got married. These came to me in a mixed lot for pennies. All 53 sold for $30 cash Dec 4. Couldn’t help it. Not every score is about the money. Follow the hunt.",
+      "altText": "Three slides telling the story of a real collection of 53 thimbles, sold for $30 cash on December 4.",
+      "saleDate": "2026-12-04",
+      "salePrice": 30
+    }
+  }
 }

@@ -26,6 +26,9 @@ const DOW = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 const day = (iso: string) => { const d = new Date(iso + 'T12:00:00Z'); return `${DOW[d.getUTCDay()]} ${M[d.getUTCMonth()]} ${d.getUTCDate()}`; };
 const card = (id: string) => `${SITE}/assets/tf/posts/${id}.jpg`;
 
+type EditorialCarousel = { slides: string[]; caption: string; altText: string; saleDate?: string; salePrice?: number };
+const carousels = (cfg as { carousels?: Record<string, EditorialCarousel> }).carousels ?? {};
+
 export type QueueItem = {
   id: string; kind: 'item' | 'sales' | 'comps' | 'guide' | 'sold';
   image_url: string; story_url?: string; images: string[]; caption: string; alt_text: string;
@@ -128,6 +131,26 @@ function soldPosts(): QueueItem[] {
     });
 }
 
+// Reviewed editorial slides replace only the matching live source's generic feed card.
+// Keep the existing subject ID and original first caption line for legacy duplicate checks.
+// Stories still use the existing generated 1080x1920 card, not a cropped carousel.
+function withCarousel(q: QueueItem): QueueItem {
+  const c = carousels[q.id];
+  if (!c || (q.kind !== 'guide' && q.kind !== 'sold')) return q;
+  if (q.kind === 'sold' && (q.card?.date !== c.saleDate || q.price !== c.salePrice)) return q;
+  if (c.slides.length < 2 || c.slides.length > 8 || new Set(c.slides).size !== c.slides.length) {
+    throw new Error(`Invalid carousel slides: ${q.id}`);
+  }
+  for (const path of c.slides) {
+    if (!/^\/assets\/tf\/carousels\/[a-z0-9/-]+\.jpg$/.test(path)) throw new Error(`Invalid carousel path: ${path}`);
+    readFileSync('public' + path); // fail the build rather than expose a broken carousel
+  }
+  const images = c.slides.map(path => SITE + path);
+  const text = [q.caption.split('\n')[0], '', c.caption].join('\n');
+  if (text.length > 2200) throw new Error(`Carousel caption too long: ${q.id}`);
+  return { ...q, images, image_url: images[0], caption: text, alt_text: c.altText };
+}
+
 async function guidePosts(): Promise<QueueItem[]> {
   const all = await allGuides();
   return cfg.guides.flatMap((slug) => {
@@ -193,6 +216,7 @@ export function itemPost(p: Product): QueueItem {
 let POSTED: Record<string, { media_id?: string; fb_id?: string }> = {};
 try { POSTED = JSON.parse(readFileSync('src/data/posted.json', 'utf8')); } catch { POSTED = {}; }
 const wasPosted = (id: string) => !!(POSTED[id] && (POSTED[id].media_id || POSTED[id].fb_id));
+const postedBoth = (id: string) => !!(POSTED[id]?.media_id && POSTED[id]?.fb_id);
 
 /**
  * Jay 2026-12-03: one feed post per item, ever. An item with real sold comps gets the sold-prices
@@ -209,7 +233,7 @@ function compsFor(items: Product[]) {
 export async function contentPosts(): Promise<QueueItem[]> {
   const items = (await availableProducts()).filter((p) => p.data.image && !isRestricted(p));
   const s = salesPost();
-  return [...(s ? [s] : []), ...soldPosts(), ...compsFor(items), ...(await guidePosts())];
+  return [...(s ? [s] : []), ...soldPosts(), ...compsFor(items), ...(await guidePosts())].map(withCarousel);
 }
 
 /** Fair rotation through categories (one of each kind in turn, shop order kept within each), so the feed
@@ -265,7 +289,7 @@ export async function postQueue(): Promise<QueueItem[]> {
   // "first" (src/data/social-posts.json): new finds post next, right after the sales post
   const first = ((cfg as { first?: string[] }).first ?? []).map((id) => all.find((q) => q.id === id && !wasPosted(q.id))).filter((q): q is QueueItem => !!q);
   const rest = all.filter((q) => !first.includes(q));
-  const queue = [...sales, ...justSold.filter((q) => !wasPosted(q.id)), ...first,
+  const queue = [...sales, ...justSold.filter((q) => !postedBoth(q.id)), ...first,
     ...rest.filter((q) => wasPosted(q.id)), ...byQuality(rest.filter((q) => !wasPosted(q.id)))];
   return queue.map((q) => ({ ...q, story_url: `${SITE}/assets/tf/stories/${q.id}.jpg` }));
 }
