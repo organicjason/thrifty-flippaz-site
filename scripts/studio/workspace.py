@@ -202,6 +202,133 @@ def check_staged(mapping, media, live, labels, blocked):
         record['source_scope'] = origin
 
 
+def story_choices(memory, labels, live, blocked):
+    """Use the existing moment matrix, not filenames, proximity, or free-form visual guesses.
+
+    A story needs an explicitly shared unit on at least two eligible original videos.
+    Every proposed range is intersected with the current label's restrictions.
+    This is a review request only: a match never creates a purchase or sale.
+    """
+    from collections import defaultdict
+    import math
+    matrix=memory['moment_index']
+    moments=matrix['moments']
+    aliased=defaultdict(list)
+    for h,row in labels.items():
+        if h in blocked or row.get('kind')!='video' or row.get('private',True) or row.get('candidate_unit'):
+            continue
+        for i in sorted(set(row.get('ids',[])+memory.get('labels',{}).get(h,{}).get('ids',[]))):
+            if i in live and live[i][2] in (None,h):
+                aliased[h].append(i)
+    for i,entry in live.items():
+        h=entry[2]
+        if h in labels and h not in blocked and labels[h].get('kind')=='video' and not labels[h].get('private',True) and not labels[h].get('candidate_unit'):
+            aliased[h].append(i)
+
+    def windows(h,m, illustration=False):
+        row=labels[h]
+        a,b=m.get('start_ms'),m.get('end_ms')
+        if type(a) is not int or type(b) is not int or not 0<=a<b:
+            return []
+        duration=row.get('duration')
+        if not isinstance(duration,(int,float)) or not math.isfinite(duration) or duration<=0:
+            return []
+        a,b=a/1000,min(b/1000,duration)
+        allowed=row.get('windows') or [dict(start=0,end=duration,use=row['use'],evergreen=False)]
+        out=[]
+        for w in allowed:
+            if bool(w.get('evergreen'))!=illustration:
+                continue # illustration is never proof of this unit
+            pieces=[(max(a,w['start']),min(b,w['end']))]
+            for c in row.get('sensitive_seconds') or []:
+                pieces=[x for l,r in pieces for x in ((l,min(r,c)),(max(l,c+1),r)) if x[1]>x[0]] if any(l<c+1 and r>c for l,r in pieces) else pieces
+            for l,r in pieces:
+                if r-l>=.15:
+                    out.append((l,r,w['use']))
+        return out
+
+    candidates=[]
+    for story,ids in sorted(matrix['by']['story'].items()):
+        by_unit=defaultdict(lambda: defaultdict(list))
+        context=defaultdict(list)
+        for mid in ids:
+            m=moments[mid]
+            h=m['source']
+            if h not in aliased:
+                continue
+            if m.get('scope')=='illustration' and not m.get('tags',{}).get('unit') and m.get('use') in ('search','approach','location_only','interior','arrival'):
+                for a,b,use in windows(h,m,illustration=True):
+                    if b-a>=1.25: context[h].append(dict(start=a,end=b,use=use,evergreen=True,illustrative_only=True,moments=[mid]))
+                continue
+            if m.get('scope')!='review' or m.get('retain')!='protect':
+                continue
+            for unit in m.get('tags',{}).get('unit',[]):
+                for a,b,use in windows(h,m):
+                    by_unit[unit][h].append((a,b,use,mid))
+        # Multiple explicitly related units may share sources; rank each unit independently.
+        for unit,base_rows in by_unit.items():
+            rows={h:list(v) for h,v in base_rows.items()}
+            linked=[unit]
+            for other,related in by_unit.items():
+                if other!=unit and len(set(base_rows)&set(related))>=2:
+                    linked.append(other)
+                    for h,rs in related.items(): rows.setdefault(h,[]).extend(rs)
+            eligible={}
+            for h,rs in rows.items():
+                merged=[]
+                for a,b,use,mid in sorted(rs):
+                    if merged and a<=merged[-1]['end'] and use==merged[-1]['use']:
+                        merged[-1]['end']=max(b,merged[-1]['end'])
+                        merged[-1]['moments'].append(mid)
+                    elif not merged or a>=merged[-1]['end']:
+                        merged.append(dict(start=a,end=b,use=use,evergreen=False,moments=[mid]))
+                merged=[w for w in merged if w['end']-w['start']>=1.25]
+                capacity=sum(int((w['end']-w['start']+1e-8)//1.25) for w in merged)
+                if capacity:
+                    eligible[h]=(merged,capacity)
+            if len(eligible)<2:
+                continue
+            ranked=sorted(eligible,key=lambda h:(-eligible[h][1],-(labels[h].get('captured') or 0),h))[:3]
+            # At most one same-story context insert, never item evidence.
+            extra=[h for h in context if h not in eligible]
+            if extra:
+                h=max(extra,key=lambda h:(max(w['end']-w['start'] for w in context[h]),h))
+                w=max(context[h],key=lambda w:w['end']-w['start'])
+                eligible[h]=([w],min(2,int((w['end']-w['start'])//1.25)))
+                ranked.append(h)
+            capacities=[eligible[h][1] for h in ranked]
+            # The same existing 60% source cap and 1.25-second grid.
+            achievable=max((n for n in range(8,25) if sum(min(c,int(.6*n)) for c in capacities)>=n),default=0)
+            if not achievable:
+                continue
+            n=min(achievable,16)
+            selection={h:dict(id=sorted(aliased[h],key=lambda i:(live[i][2]!=h,i))[0],
+                              windows=eligible[h][0]) for h in ranked}
+            candidates.append(dict(story=story,unit=unit,linked_units=sorted(linked),source_count=len(selection),
+                                   capacity=n,selection=selection))
+    if not candidates:
+        raise ValueError('No story has two eligible exact-unit videos and enough evidence')
+    return max(candidates,key=lambda c:(c['capacity'],c['source_count'],c['story'],c['unit']))
+
+
+def auto_story_request(live,labels,blocked):
+    from video_api import fingerprint
+    root='tf:02_INDEXED_VAULT/_pipeline/day-memory/'
+    rows=json.loads(subprocess.run(['rclone','lsjson',root,'--files-only','--drive-skip-shortcuts'],
+                                   capture_output=True,check=True,timeout=120).stdout)
+    rows=[r for r in rows if re.fullmatch(r'[a-f0-9]{64}\.json',r['Path']) and 0<r['Size']<=8_000_000]
+    if not rows:
+        raise ValueError('No existing story memory')
+    key=max(rows,key=lambda r:(r['ModTime'],r['Path']))['Path']
+    mem=json.loads(subprocess.run(['rclone','cat',root+key,'--drive-skip-shortcuts'],
+                                  capture_output=True,check=True,timeout=120).stdout)
+    if fingerprint(mem)!=Path(key).stem:
+        raise ValueError('Story memory fingerprint mismatch')
+    picked=story_choices(mem,labels,live,blocked)
+    picked['memory']=Path(key).stem
+    return picked
+
+
 def stage(ids, media):
     """Separate each download. Vault originals frequently share the name source.MOV."""
     if not ids:
@@ -370,6 +497,13 @@ def main():
     if args.action == 'stage':
         ids = request_ids()
         live, labels, blocked = intake_ids()
+        auto=bool(re.search(r'^auto_story: *yes$',REQUEST.read_text(),re.M))
+        picked=None
+        if auto:
+            if ids or re.search(r'^alternate:',REQUEST.read_text(),re.M):
+                raise SystemExit('Auto story cannot be seeded with hand-picked media')
+            picked=auto_story_request(live,labels,blocked)
+            ids=[v['id'] for v in picked['selection'].values()]
         references=re.findall(r'^alternate:[ \t]*(.*)$',REQUEST.read_text(),re.M)
         if references:
             if len(references)!=1 or ids:
@@ -380,6 +514,15 @@ def main():
             raise SystemExit('Studio request contains media outside the business library')
         mapping = stage(ids, Path('media'))
         check_staged(mapping,Path('media'),live,labels,blocked)
+        if picked:
+            selected=picked['selection']
+            if {r['sha256'] for r in mapping.values()}!=set(selected) or any(
+                    selected[r['sha256']]['id']!=r['id'] for r in mapping.values()):
+                raise ValueError('Auto story source changed')
+            for h,record in selected.items():
+                labels[h]=dict(labels[h],selection_windows=record['windows'],
+                    selection_story=picked['story'],selection_unit=picked['unit'])
+            Path('studio-selection.json').write_text(json.dumps(picked))
         if references:
             name_by_hash={}
             for name,entry in mapping.items():
@@ -415,6 +558,10 @@ def main():
         plan = json.loads(path.read_text())
         reel=Path('out/reel.mp4')
         attach(plan, json.loads(Path('studio-inputs.json').read_text()), reel)
+        if Path('studio-selection.json').is_file():
+            selection=json.loads(Path('studio-selection.json').read_text())
+            plan['studio']['auto_story']={k:v for k,v in selection.items() if k!='selection'}
+            plan['studio']['auto_story']['selected_sources']=sorted(selection['selection'])
         if Path('studio-base.json').is_file():
             plan['studio']['alternate_of']=re.search(r'^alternate:[ \t]*([a-f0-9]{64})',REQUEST.read_text(),re.M)[1]
         count=frames(reel)
@@ -493,3 +640,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+
