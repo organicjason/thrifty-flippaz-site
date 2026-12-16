@@ -72,6 +72,18 @@
       "altText": "The real estate bin story and two signed Fats Domino drawings, sold together for $125 gross.",
       "saleDate": "2026-12-04",
       "salePrice": 125
+    },
+    "thrift-smarter-vintage-tees": {
+      "slides": [
+        "/assets/tf/carousels/11-vintage-tee-checks/vee-01.jpg",
+        "/assets/tf/carousels/11-vintage-tee-checks/vee-02.jpg",
+        "/assets/tf/carousels/11-vintage-tee-checks/vee-03.jpg",
+        "/assets/tf/carousels/11-vintage-tee-checks/vee-04.jpg",
+        "/assets/tf/carousels/11-vintage-tee-checks/vee-05.jpg"
+      ],
+      "story": "/assets/tf/carousels/11-vintage-tee-checks/story.jpg",
+      "caption": "Making sure I properly identify a vintage shirt is essential to my ongoing questionable spending. First the tag: this Double Bull is 45% cotton, 55% spun rayon, RN 25399. Then the sleeve and bottom hems — single stitch on this one. And that 49ers graphic says 1984, but so could a reprint. Tag, stitching, graphic. Three clues that agree. #thriftingtips #vintagetshirts #santacruzvintage #bayareavintage #thriftyflippaz",
+      "altText": "Five Thrift Smarter slides with Jay's questionable-shopping-habits hook, actual Double Bull tag and stitching closeups, a 1984 graphic caution, and the three-clue payoff. Separate vertical Story checklist."
     }
   },
   "heldEditorialSubjects": {
@@ -130,9 +142,15 @@
     {
       "id": "thrift-smarter-vintage-tees",
       "series": "Thrift Smarter",
-      "status": "waiting_media",
+      "status": "ready",
       "format": "carousel+story",
-      "brief": "Vintage tee tag, seam and single-stitch clues; verify dates and caveats, actual photos. No one-clue dating."
+      "brief": "Vintage tee tag, seam and single-stitch clues; verify dates and caveats, actual photos. No one-clue dating.",
+      "ownerConfirmed": true,
+      "source": "Actual Double Bull, Brasil and 49ers product photos and recorded Double Bull gallery tag, sleeve and bottom-hem closeups. Current eBay records checked Dec 16 (all three IN_STOCK); education only, no offer or repeated listing. The 1984 graphic is a clue, not a manufacturing date.",
+      "content": {
+        "title": "Questionable shopping habits? Yes.",
+        "summary": "Three clues before buying a vintage shirt: tag, stitching and graphic. The print date alone cannot establish the garment’s age."
+      }
     },
     {
       "id": "goodwill-42-haul",
@@ -175,6 +193,25 @@
       "status": "waiting_media",
       "format": "carousel+story",
       "brief": "Educational sculpture identification only. Held Walthour stock is not for sale; no pitch. Validate attribution and finish assets."
+    },
+    {
+      "id": "the-20-come-up-buck-knife-to-copper-plate",
+      "series": "The $20 Come Up",
+      "status": "waiting_media",
+      "format": "video",
+      "brief": "Real $20 Buck knife sale, chronological walk into Goodwill, copper plate find. Jay confirmed sale, not plate purchase or resale. Existing Studio gate: use original speech and story order, no rejected exports. For recurring episodes only actual $20-or-less challenge spend, verified sale, time-to-sale and realized proceeds; $50 and $200 are targets, not promised results. A hunt anywhere, not just Goodwill. Use the owner’s callback naturally: Questionable shopping habits, now with a budget. Don’t worry, we’re still spending recklessly on thrifted items elsewhere."
+    },
+    {
+      "id": "the-20-come-up-longhorn-footballs",
+      "series": "The $20 Come Up / From the Same Box",
+      "status": "waiting_media",
+      "format": "carousel+story",
+      "brief": "Jay recalls buying 12 footballs for $20 total at an estate sale, later finding collectible, autographed and historically relevant pieces. Obtain the actual photos and confirm provenance/outcomes; no invented sales or values."
     }
-  ]
+  ],
+  "editorialStandards": {
+    "voice": "Jay’s dry first-person reseller humor. Real receipts, local detail, a visual payoff and useful information first; no sterile sales slogans or forced repeated jokes. Use owner-established callbacks only with evidence.",
+    "format": "Use real source photos and varied, meaningful detail views. Carousels build a hook, evidence and payoff; identification usually 4–5 slides. Use a separately composed 1080×1920 Story. No duplicate frames, false sale/comp, or fake inventory claims.",
+    "delivery": "One existing automatic queue and stable subjects. Routine photos/carousels/Stories retain standing authorization; only finished creative videos enter daily owner review. No independent cadence, automatic music or Facebook Stories opt-in change."
+  }
 }
