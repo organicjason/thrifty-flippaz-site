@@ -28,7 +28,7 @@ Use [#296](https://github.com/organicjason/thrifty-flippaz-site/issues/296) for 
 | Finished video | The Hunt and the Morning Grind opening use Studio B at 24 fps on eligible windows. Other legacy templates still have their earlier timebases. | Verify the new private MP4 against §1. |
 | Labels | Intake indexes originals in place. The first paid pass held nine generic unknowns and excluded two screens. | Exclude tests first. Use notes as context, then check privacy and visible windows. Store B-roll trims without changing the original. |
 | Captions | Only approved sole-speaker intervals on the exact source can supply captions. Unknown speakers stay silent. | Verify complete caption cues on selected frames. |
-| Budget | Intake and Studio share one serialized $2 daily OpenAI reservation ledger. | Use private receipts for totals. |
+| Budget | Intake and Studio share one serialized $2 daily OpenAI reservation ledger. Owner-confirmed Studio bundles are counted in it but not deferred by the cap (Jay 2026-12-16); labelling and other routine callers stay capped. | Use private receipts for totals. |
 | Approvals | New Studio drafts go to private previews. The poster requires a private receipt for each channel and revision. | No public test post. Only Jay approves publication. |
 | Inventory | The worker checks fresh feed membership and media bytes again before publishing, including reposts and Facebook retries. | The deployed feed must reflect current stock. |
 
@@ -73,7 +73,7 @@ A bare cut with no graphics, captions or story **fails**, and is reported as a f
 
 ## 6. Paid AI and work
 
-- **Caps:** OpenAI $2/day, shared by labelling and Studio (`scripts/openai_budget.py`). DeepSeek $1.50/day (`scripts/deepseek_budget.py`). When the cap is hit, work waits for the next day. It never fails into a retry loop.
+- **Caps:** OpenAI $2/day, shared by labelling and Studio (`scripts/openai_budget.py`). DeepSeek $1.50/day (`scripts/deepseek_budget.py`). When the cap is hit, work waits for the next day. It never fails into a retry loop. Exception (Jay 2026-12-16, "no cap"): Director calls for an owner-confirmed bundle are not deferred by the cap. They are still reserved, settled and counted, with at most two plan calls per bundle.
 - **Who does what:** DeepSeek researches and gathers evidence ([#298](https://github.com/organicjason/thrifty-flippaz-site/issues/298)). Claude and Codex build, review and verify. One owner per task.
 - **No waste:** a task that fails the same way twice stops and gets diagnosed, never re-run blind. A weekly report compares spend against verified output.
 
