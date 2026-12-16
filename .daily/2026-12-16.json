@@ -1,11 +1,11 @@
 {
  "day": "2026-12-16",
- "run": "49790671163",
+ "run": null,
  "counts": {
   "guides": 124,
-  "searched": 105,
-  "with_candidates": 56,
-  "unique_sources": 223,
+  "searched": 123,
+  "with_candidates": 68,
+  "unique_sources": 274,
   "without_figures": 28
  },
  "guides": {
@@ -86,6 +86,42 @@
      "offset": 10,
      "response": "error",
      "matches": 0
+    },
+    {
+     "query": "Louis Vuitton bag",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "Louis Vuitton bag",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "Louis Vuitton bag",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "Louis Vuitton bag",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "Louis Vuitton bag",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "Louis Vuitton bag",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
     }
    ],
    "status": "provider error"
@@ -118,7 +154,26 @@
    "query": "polo shirt label",
    "offset": 10,
    "held": false,
-   "candidates": [],
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:DSC_7102_An_older_man_in_a_dark_polo_shirt_lifts_a_glass_of_red_wine_to_his_nose_inhaling_its_aroma_in_a_cozy_wine-bar_setting_with_bottles_on_the_wall_behind_him.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/DSC_7102_An_older_man_in_a_dark_polo_shirt_lifts_a_glass_of_red_wine_to_his_nose_inhaling_its_aroma_in_a_cozy_wine-bar_setting_with_bottles_on_the_wall_behind_him.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "PattayaPatrol",
+     "title": "DSC 7102 An older man in a dark polo shirt lifts a glass of red wine to his nose inhaling its aroma in a cozy wine-bar setting with bottles on the wall behind him.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:DSC_7211_An_older_man_in_a_blue_polo_shirt_reviews_a_menu_or_wine_list_at_a_candlelit_restaurant_table_set_with_wine_glasses_and_a_bottle.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/DSC_7211_An_older_man_in_a_blue_polo_shirt_reviews_a_menu_or_wine_list_at_a_candlelit_restaurant_table_set_with_wine_glasses_and_a_bottle.jpg/1280px-DSC_7211_An_older_man_in_a_blue_polo_shirt_reviews_a_menu_or_wine_list_at_a_candlelit_restaurant_table_set_with_wine_glasses_and_a_bottle.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "PattayaPatrol",
+     "title": "DSC 7211 An older man in a blue polo shirt reviews a menu or wine list at a candlelit restaurant table set with wine glasses and a bottle.jpg"
+    }
+   ],
    "title": "How to identify vintage Polo Ralph Lauren",
    "attempts": [
     {
@@ -138,9 +193,27 @@
      "offset": 10,
      "response": "error",
      "matches": 0
+    },
+    {
+     "query": "polo shirt label",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "polo shirt label",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "polo shirt label",
+     "offset": 10,
+     "response": "ok",
+     "matches": 2
     }
    ],
-   "status": "provider error"
+   "status": "review"
   },
   "how-to-tell-if-an-antique-is-valuable": {
    "photos": 0,
@@ -668,7 +741,44 @@
    "query": "vintage jeans",
    "offset": 10,
    "held": false,
-   "candidates": [],
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:A_woman_stands_with_a_vintage_camera,_dressed_in_a_denim_jacket_and_jeans.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/A_woman_stands_with_a_vintage_camera%2C_dressed_in_a_denim_jacket_and_jeans.jpg/1280px-A_woman_stands_with_a_vintage_camera%2C_dressed_in_a_denim_jacket_and_jeans.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "creator": "Shixart1985",
+     "title": "A woman stands with a vintage camera, dressed in a denim jacket and jeans.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Black_leather_belt_worn_with_high-waisted_jeans.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Black_leather_belt_worn_with_high-waisted_jeans.jpg/1280px-Black_leather_belt_worn_with_high-waisted_jeans.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "Pyelno",
+     "title": "Black leather belt worn with high-waisted jeans.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:James_jeans.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/James_jeans.jpg/1280px-James_jeans.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 4.0",
+     "license_url": "https://creativecommons.org/licenses/by/4.0",
+     "creator": "Kuvatusmedia",
+     "title": "James jeans.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Kurt_Cobain_Levi%27s_501_jeans_Amped_exhibition.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Kurt_Cobain_Levi%27s_501_jeans_Amped_exhibition.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Tom Coyne",
+     "title": "Kurt Cobain Levi's 501 jeans Amped exhibition.jpg"
+    }
+   ],
    "title": "Where can I sell my clothes for cash today?",
    "attempts": [
     {
@@ -688,9 +798,15 @@
      "offset": 10,
      "response": "error",
      "matches": 0
+    },
+    {
+     "query": "vintage jeans",
+     "offset": 10,
+     "response": "ok",
+     "matches": 4
     }
    ],
-   "status": "provider error"
+   "status": "review"
   },
   "where-to-sell-antique-furniture": {
    "photos": 0,
@@ -717,9 +833,27 @@
      "offset": 0,
      "response": "error",
      "matches": 0
+    },
+    {
+     "query": "antique cabinet back",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "antique cabinet back",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "antique cabinet back",
+     "offset": 0,
+     "response": "ok",
+     "matches": 0
     }
    ],
-   "status": "provider error"
+   "status": "no new match"
   },
   "where-to-sell-antique-jewelry-near-me-for-cash": {
    "photos": 0,
@@ -1017,9 +1151,15 @@
      "offset": 10,
      "response": "error",
      "matches": 0
+    },
+    {
+     "query": "Louis Vuitton monogram",
+     "offset": 10,
+     "response": "ok",
+     "matches": 0
     }
    ],
-   "status": "provider error"
+   "status": "no new match"
   },
   "how-to-find-out-what-a-vintage-item-is-worth": {
    "photos": 1,
@@ -1444,9 +1584,21 @@
      "offset": 10,
      "response": "error",
      "matches": 0
+    },
+    {
+     "query": "lion passant silver",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "lion passant silver",
+     "offset": 10,
+     "response": "ok",
+     "matches": 0
     }
    ],
-   "status": "provider error"
+   "status": "no new match"
   },
   "how-to-tell-if-its-vintage-clothing": {
    "photos": 1,
@@ -1476,7 +1628,26 @@
    "query": "selvedge jeans",
    "offset": 10,
    "held": true,
-   "candidates": [],
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Rivet_sur_toile_selvedge_13oz.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ee/Rivet_sur_toile_selvedge_13oz.jpg/1280px-Rivet_sur_toile_selvedge_13oz.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Anthony dubos",
+     "title": "Rivet sur toile selvedge 13oz.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Selvedge_denim_(4139624603).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Selvedge_denim_%284139624603%29.jpg/1280px-Selvedge_denim_%284139624603%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "creator": "stan abene",
+     "title": "Selvedge denim (4139624603).jpg"
+    }
+   ],
    "title": "How to tell if you have vintage Levi's",
    "attempts": [
     {
@@ -1496,9 +1667,39 @@
      "offset": 10,
      "response": "error",
      "matches": 0
+    },
+    {
+     "query": "selvedge jeans",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "selvedge jeans",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "selvedge jeans",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "selvedge jeans",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "selvedge jeans",
+     "offset": 10,
+     "response": "ok",
+     "matches": 2
     }
    ],
-   "status": "provider error"
+   "status": "review"
   },
   "is-my-old-gold-jewelry-worth-anything": {
    "photos": 1,
@@ -1789,7 +1990,53 @@
    "query": "antique furniture",
    "offset": 10,
    "held": false,
-   "candidates": [],
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Furniture,_modern_and_antique_-_geograph.org.uk_-_2737746.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/Furniture%2C_modern_and_antique_-_geograph.org.uk_-_2737746.jpg/1280px-Furniture%2C_modern_and_antique_-_geograph.org.uk_-_2737746.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "creator": "Peter Barr",
+     "title": "Furniture, modern and antique - geograph.org.uk - 2737746.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:HK_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E9%A6%99%E6%B8%AF%E6%9C%83%E5%B1%95_HKCEC_%E4%B8%AD%E5%9C%8B%E5%98%89%E5%BE%B7%E5%9C%8B%E9%9A%9B%E6%8B%8D%E8%B3%A3_China_Guardian_Autumn_Auction_%E5%8F%A4%E8%91%A3%E5%82%A2%E4%BF%B1_antique_furniture_October_2023_R12S_01.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/HK_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E9%A6%99%E6%B8%AF%E6%9C%83%E5%B1%95_HKCEC_%E4%B8%AD%E5%9C%8B%E5%98%89%E5%BE%B7%E5%9C%8B%E9%9A%9B%E6%8B%8D%E8%B3%A3_China_Guardian_Autumn_Auction_%E5%8F%A4%E8%91%A3%E5%82%A2%E4%BF%B1_antique_furniture_October_2023_R12S_01.jpg/1280px-HK_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E9%A6%99%E6%B8%AF%E6%9C%83%E5%B1%95_HKCEC_%E4%B8%AD%E5%9C%8B%E5%98%89%E5%BE%B7%E5%9C%8B%E9%9A%9B%E6%8B%8D%E8%B3%A3_China_Guardian_Autumn_Auction_%E5%8F%A4%E8%91%A3%E5%82%A2%E4%BF%B1_antique_furniture_October_2023_R12S_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Samsing Haui MAENMIN Haujng",
+     "title": "HK 灣仔北 Wan Chai North 香港會展 HKCEC 中國嘉德國際拍賣 China Guardian Autumn Auction 古董傢俱 antique furniture October 2023 R12S 01.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:HK_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E9%A6%99%E6%B8%AF%E6%9C%83%E5%B1%95_HKCEC_%E4%B8%AD%E5%9C%8B%E5%98%89%E5%BE%B7%E5%9C%8B%E9%9A%9B%E6%8B%8D%E8%B3%A3_China_Guardian_Autumn_Auction_%E5%8F%A4%E8%91%A3%E5%82%A2%E4%BF%B1_antique_furniture_October_2023_R12S_02.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/HK_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E9%A6%99%E6%B8%AF%E6%9C%83%E5%B1%95_HKCEC_%E4%B8%AD%E5%9C%8B%E5%98%89%E5%BE%B7%E5%9C%8B%E9%9A%9B%E6%8B%8D%E8%B3%A3_China_Guardian_Autumn_Auction_%E5%8F%A4%E8%91%A3%E5%82%A2%E4%BF%B1_antique_furniture_October_2023_R12S_02.jpg/1280px-HK_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E9%A6%99%E6%B8%AF%E6%9C%83%E5%B1%95_HKCEC_%E4%B8%AD%E5%9C%8B%E5%98%89%E5%BE%B7%E5%9C%8B%E9%9A%9B%E6%8B%8D%E8%B3%A3_China_Guardian_Autumn_Auction_%E5%8F%A4%E8%91%A3%E5%82%A2%E4%BF%B1_antique_furniture_October_2023_R12S_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Samsing Haui MAENMIN Haujng",
+     "title": "HK 灣仔北 Wan Chai North 香港會展 HKCEC 中國嘉德國際拍賣 China Guardian Autumn Auction 古董傢俱 antique furniture October 2023 R12S 02.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:HK_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E9%A6%99%E6%B8%AF%E6%9C%83%E5%B1%95_HKCEC_%E4%B8%AD%E5%9C%8B%E5%98%89%E5%BE%B7%E5%9C%8B%E9%9A%9B%E6%8B%8D%E8%B3%A3_China_Guardian_Autumn_Auction_%E5%8F%A4%E8%91%A3%E5%82%A2%E4%BF%B1_antique_furniture_October_2023_R12S_04.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cd/HK_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E9%A6%99%E6%B8%AF%E6%9C%83%E5%B1%95_HKCEC_%E4%B8%AD%E5%9C%8B%E5%98%89%E5%BE%B7%E5%9C%8B%E9%9A%9B%E6%8B%8D%E8%B3%A3_China_Guardian_Autumn_Auction_%E5%8F%A4%E8%91%A3%E5%82%A2%E4%BF%B1_antique_furniture_October_2023_R12S_04.jpg/1280px-HK_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E9%A6%99%E6%B8%AF%E6%9C%83%E5%B1%95_HKCEC_%E4%B8%AD%E5%9C%8B%E5%98%89%E5%BE%B7%E5%9C%8B%E9%9A%9B%E6%8B%8D%E8%B3%A3_China_Guardian_Autumn_Auction_%E5%8F%A4%E8%91%A3%E5%82%A2%E4%BF%B1_antique_furniture_October_2023_R12S_04.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Samsing Haui MAENMIN Haujng",
+     "title": "HK 灣仔北 Wan Chai North 香港會展 HKCEC 中國嘉德國際拍賣 China Guardian Autumn Auction 古董傢俱 antique furniture October 2023 R12S 04.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:HK_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E9%A6%99%E6%B8%AF%E6%9C%83%E5%B1%95_HKCEC_%E4%B8%AD%E5%9C%8B%E5%98%89%E5%BE%B7%E5%9C%8B%E9%9A%9B%E6%8B%8D%E8%B3%A3_China_Guardian_Autumn_Auction_%E5%8F%A4%E8%91%A3%E5%82%A2%E4%BF%B1_antique_furniture_October_2023_R12S_05.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/HK_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E9%A6%99%E6%B8%AF%E6%9C%83%E5%B1%95_HKCEC_%E4%B8%AD%E5%9C%8B%E5%98%89%E5%BE%B7%E5%9C%8B%E9%9A%9B%E6%8B%8D%E8%B3%A3_China_Guardian_Autumn_Auction_%E5%8F%A4%E8%91%A3%E5%82%A2%E4%BF%B1_antique_furniture_October_2023_R12S_05.jpg/1280px-HK_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E9%A6%99%E6%B8%AF%E6%9C%83%E5%B1%95_HKCEC_%E4%B8%AD%E5%9C%8B%E5%98%89%E5%BE%B7%E5%9C%8B%E9%9A%9B%E6%8B%8D%E8%B3%A3_China_Guardian_Autumn_Auction_%E5%8F%A4%E8%91%A3%E5%82%A2%E4%BF%B1_antique_furniture_October_2023_R12S_05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Samsing Haui MAENMIN Haujng",
+     "title": "HK 灣仔北 Wan Chai North 香港會展 HKCEC 中國嘉德國際拍賣 China Guardian Autumn Auction 古董傢俱 antique furniture October 2023 R12S 05.jpg"
+    }
+   ],
    "title": "Buying and selling antiques and collectibles in Santa Cruz",
    "attempts": [
     {
@@ -1809,9 +2056,39 @@
      "offset": 10,
      "response": "error",
      "matches": 0
+    },
+    {
+     "query": "antique furniture",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "antique furniture",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "antique furniture",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "antique furniture",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "antique furniture",
+     "offset": 10,
+     "response": "ok",
+     "matches": 5
     }
    ],
-   "status": "provider error"
+   "status": "review"
   },
   "do-antique-shops-buy-from-individuals": {
    "photos": 1,
@@ -2056,9 +2333,33 @@
      "offset": 10,
      "response": "error",
      "matches": 0
+    },
+    {
+     "query": "comic book grading",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "comic book grading",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "comic book grading",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "comic book grading",
+     "offset": 10,
+     "response": "ok",
+     "matches": 0
     }
    ],
-   "status": "provider error"
+   "status": "no new match"
   },
   "how-to-sell-autographs-and-signed-photos-in-santa-cruz": {
    "photos": 1,
@@ -2134,7 +2435,53 @@
    "query": "wool label",
    "offset": 10,
    "held": false,
-   "candidates": [],
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Queensland_State_Archives_1814_Card_method_of_wool_classing_December_1955.png",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/f/fd/Queensland_State_Archives_1814_Card_method_of_wool_classing_December_1955.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Agriculture And Stock Department, Information Branch, Photography Section",
+     "title": "Queensland State Archives 1814 Card method of wool classing December 1955.png"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Queensland_State_Archives_1815_Tins_containing_wool_samples_December_1955.png",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/1/1f/Queensland_State_Archives_1815_Tins_containing_wool_samples_December_1955.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Agriculture And Stock Department, Information Branch, Photography Section",
+     "title": "Queensland State Archives 1815 Tins containing wool samples December 1955.png"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Queensland_State_Archives_1816_Wool_sample_instruction_form_December_1955.png",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/0/06/Queensland_State_Archives_1816_Wool_sample_instruction_form_December_1955.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Agriculture And Stock Department, Information Branch, Photography Section",
+     "title": "Queensland State Archives 1816 Wool sample instruction form December 1955.png"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Queensland_State_Archives_2473_Bullock_dray_with_wool_from_Yandilla_1898.png",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/4/4a/Queensland_State_Archives_2473_Bullock_dray_with_wool_from_Yandilla_1898.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Lands Department, Survey of Lands Branch, Photographic Branch",
+     "title": "Queensland State Archives 2473 Bullock dray with wool from Yandilla 1898.png"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Queensland_State_Archives_5118_Mitchell_Maranoa_River_Merino_Wool_123_bales_12_tons_26_bullocks_c_1897.png",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Queensland_State_Archives_5118_Mitchell_Maranoa_River_Merino_Wool_123_bales_12_tons_26_bullocks_c_1897.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Lands Department, Survey of Lands Branch, Photographic Branch",
+     "title": "Queensland State Archives 5118 Mitchell Maranoa River Merino Wool 123 bales 12 tons 26 bullocks c 1897.png"
+    }
+   ],
    "title": "How to sell designer clothes in Santa Cruz",
    "attempts": [
     {
@@ -2154,9 +2501,21 @@
      "offset": 10,
      "response": "error",
      "matches": 0
+    },
+    {
+     "query": "wool label",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "wool label",
+     "offset": 10,
+     "response": "ok",
+     "matches": 5
     }
    ],
-   "status": "provider error"
+   "status": "review"
   },
   "how-to-sell-designer-handbags-in-santa-cruz": {
    "photos": 1,
@@ -2304,9 +2663,15 @@
      "offset": 10,
      "response": "error",
      "matches": 0
+    },
+    {
+     "query": "teacup saucer pattern",
+     "offset": 10,
+     "response": "ok",
+     "matches": 0
     }
    ],
-   "status": "provider error"
+   "status": "no new match"
   },
   "is-my-old-silverware-worth-anything": {
    "photos": 1,
@@ -2383,9 +2748,15 @@
      "offset": 10,
      "response": "error",
      "matches": 0
+    },
+    {
+     "query": "vintage brooch",
+     "offset": 10,
+     "response": "ok",
+     "matches": 0
     }
    ],
-   "status": "provider error"
+   "status": "no new match"
   },
   "what-is-an-estate-cleanout-and-how-much-does-it-cost": {
    "photos": 1,
@@ -2639,7 +3010,44 @@
    "query": "clock movement",
    "offset": 10,
    "held": false,
-   "candidates": [],
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Clock_(movement)_MET_268174.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Clock_%28movement%29_MET_268174.jpg/1280px-Clock_%28movement%29_MET_268174.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "Creator:Filippo Polvini",
+     "title": "Clock (movement) MET 268174.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Obelisk_clock_with_a_Franklin_movement_MET_DP-896-003.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Obelisk_clock_with_a_Franklin_movement_MET_DP-896-003.jpg/1280px-Obelisk_clock_with_a_Franklin_movement_MET_DP-896-003.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "David Roentgen",
+     "title": "Obelisk clock with a Franklin movement MET DP-896-003.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Obelisk_clock_with_a_Franklin_movement_MET_DP-896-005.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Obelisk_clock_with_a_Franklin_movement_MET_DP-896-005.jpg/1280px-Obelisk_clock_with_a_Franklin_movement_MET_DP-896-005.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "David Roentgen",
+     "title": "Obelisk clock with a Franklin movement MET DP-896-005.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Obelisk_clock_with_a_Franklin_movement_MET_DP-896-008.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Obelisk_clock_with_a_Franklin_movement_MET_DP-896-008.jpg/1280px-Obelisk_clock_with_a_Franklin_movement_MET_DP-896-008.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "David Roentgen",
+     "title": "Obelisk clock with a Franklin movement MET DP-896-008.jpg"
+    }
+   ],
    "title": "Where to sell antique clocks",
    "attempts": [
     {
@@ -2659,9 +3067,21 @@
      "offset": 10,
      "response": "error",
      "matches": 0
+    },
+    {
+     "query": "clock movement",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "clock movement",
+     "offset": 10,
+     "response": "ok",
+     "matches": 4
     }
    ],
-   "status": "provider error"
+   "status": "review"
   },
   "where-to-sell-antique-radios": {
    "photos": 1,
@@ -2760,7 +3180,53 @@
    "query": "pottery backstamp",
    "offset": 0,
    "held": false,
-   "candidates": [],
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Fulper_Pottery_Shape_No._501_with_backstamp.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Fulper_Pottery_Shape_No._501_with_backstamp.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "Y.paulsen",
+     "title": "Fulper Pottery Shape No. 501 with backstamp.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Fulper_Pottery_Shape_No._601_with_Backstamp.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Fulper_Pottery_Shape_No._601_with_Backstamp.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY 4.0",
+     "license_url": "https://creativecommons.org/licenses/by/4.0",
+     "creator": "Y.paulsen",
+     "title": "Fulper Pottery Shape No. 601 with Backstamp.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Fulper_Pottery_Shape_No._601_with_backstamp.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/5/5b/Fulper_Pottery_Shape_No._601_with_backstamp.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY 4.0",
+     "license_url": "https://creativecommons.org/licenses/by/4.0",
+     "creator": "Y.paulsen",
+     "title": "Fulper Pottery Shape No. 601 with backstamp.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Fulper_Pottery_Shape_Number_475_with_backstamp.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/c/c4/Fulper_Pottery_Shape_Number_475_with_backstamp.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY 4.0",
+     "license_url": "https://creativecommons.org/licenses/by/4.0",
+     "creator": "Y.paulsen",
+     "title": "Fulper Pottery Shape Number 475 with backstamp.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Selection_of_Fulper_Pottery_Backstamps.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/Selection_of_Fulper_Pottery_Backstamps.jpg/1280px-Selection_of_Fulper_Pottery_Backstamps.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 4.0",
+     "license_url": "https://creativecommons.org/licenses/by/4.0",
+     "creator": "Y.paulsen",
+     "title": "Selection of Fulper Pottery Backstamps.jpg"
+    }
+   ],
    "title": "Where to sell antiques and collectibles in Santa Cruz",
    "attempts": [
     {
@@ -2780,9 +3246,21 @@
      "offset": 0,
      "response": "error",
      "matches": 0
+    },
+    {
+     "query": "pottery backstamp",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "pottery backstamp",
+     "offset": 0,
+     "response": "ok",
+     "matches": 5
     }
    ],
-   "status": "provider error"
+   "status": "review"
   },
   "where-to-sell-antiques-near-me-for-cash": {
    "photos": 1,
@@ -2946,7 +3424,53 @@
    "query": "signed baseball",
    "offset": 10,
    "held": false,
-   "candidates": [],
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Baseball_signed_by_Wil_Nieves_May_18,_2014.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Baseball_signed_by_Wil_Nieves_May_18%2C_2014.jpg/1280px-Baseball_signed_by_Wil_Nieves_May_18%2C_2014.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "creator": "Miguelftorres",
+     "title": "Baseball signed by Wil Nieves May 18, 2014.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Dennis_Musgraves_signed_baseball_card.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/d/d0/Dennis_Musgraves_signed_baseball_card.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "ZImperator",
+     "title": "Dennis Musgraves signed baseball card.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Hsieh_Chang-heng%27s_signed_commemorative_baseball_20150912.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Hsieh_Chang-heng%27s_signed_commemorative_baseball_20150912.jpg/1280px-Hsieh_Chang-heng%27s_signed_commemorative_baseball_20150912.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Solomon203",
+     "title": "Hsieh Chang-heng's signed commemorative baseball 20150912.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Baseball_(2776388255).jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/b/be/Baseball_%282776388255%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "creator": "li  yong",
+     "title": "Baseball (2776388255).jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Baseball_F.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Baseball_F.jpg/1280px-Baseball_F.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "NWSPhoenix",
+     "title": "Baseball F.jpg"
+    }
+   ],
    "title": "Where to sell sports collectibles near me",
    "attempts": [
     {
@@ -2966,9 +3490,33 @@
      "offset": 10,
      "response": "error",
      "matches": 0
+    },
+    {
+     "query": "signed baseball",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "signed baseball",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "signed baseball",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "signed baseball",
+     "offset": 10,
+     "response": "ok",
+     "matches": 5
     }
    ],
-   "status": "provider error"
+   "status": "review"
   },
   "where-to-sell-vintage-and-old-designer-clothes": {
    "photos": 1,
@@ -3260,7 +3808,53 @@
    "query": "Betamax cassette",
    "offset": 10,
    "held": false,
-   "candidates": [],
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Betamax_cassette_of_a_gay_pornographic_film_donated_to_the_Centre_d%27Archives_LGBTQI%2B_Paris_%C3%8Ele-de-France.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/Betamax_cassette_of_a_gay_pornographic_film_donated_to_the_Centre_d%27Archives_LGBTQI%2B_Paris_%C3%8Ele-de-France.jpg/1280px-Betamax_cassette_of_a_gay_pornographic_film_donated_to_the_Centre_d%27Archives_LGBTQI%2B_Paris_%C3%8Ele-de-France.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Superraptor123",
+     "title": "Betamax cassette of a gay pornographic film donated to the Centre d'Archives LGBTQI+ Paris Île-de-France.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Betamax_Logo.png",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Betamax_Logo.png/1280px-Betamax_Logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "dr.marioli (Wikipedia Nutzernname)",
+     "title": "Betamax Logo.png"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Betamax_blank_top_(modified)_(tape_only).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Betamax_blank_top_%28modified%29_%28tape_only%29.jpg/1280px-Betamax_blank_top_%28modified%29_%28tape_only%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Jason Curtis for the Museum of Obsolete Media (\"Please attribute images to the ‘",
+     "title": "Betamax blank top (modified) (tape only).jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Sony-Betamax-Recorder.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Sony-Betamax-Recorder.jpg/1280px-Sony-Betamax-Recorder.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Bettenburg at de.wikipedia",
+     "title": "Sony-Betamax-Recorder.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Sony_BetaMax_Beta_HiFi_SL_2710_foto_by_andy_hemmer_cincinnati.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Sony_BetaMax_Beta_HiFi_SL_2710_foto_by_andy_hemmer_cincinnati.jpg/1280px-Sony_BetaMax_Beta_HiFi_SL_2710_foto_by_andy_hemmer_cincinnati.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "AndyHemmerCincinnati",
+     "title": "Sony BetaMax Beta HiFi SL 2710 foto by andy hemmer cincinnati.jpg"
+    }
+   ],
    "title": "Are old videos worth anything?",
    "attempts": [
     {
@@ -3280,16 +3874,68 @@
      "offset": 10,
      "response": "error",
      "matches": 0
+    },
+    {
+     "query": "Betamax cassette",
+     "offset": 10,
+     "response": "ok",
+     "matches": 5
     }
    ],
-   "status": "provider error"
+   "status": "review"
   },
   "how-much-are-vintage-levis-worth": {
    "photos": 2,
    "query": "selvedge denim",
    "offset": 10,
    "held": false,
-   "candidates": [],
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Broken_twill_denim_Wrangler_13MWZ_jeans_(2026-01-21).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Broken_twill_denim_Wrangler_13MWZ_jeans_%282026-01-21%29.jpg/1280px-Broken_twill_denim_Wrangler_13MWZ_jeans_%282026-01-21%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Olgierd Rudak",
+     "title": "Broken twill denim Wrangler 13MWZ jeans (2026-01-21).jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Close-Up_of_Denim_Jeans.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Close-Up_of_Denim_Jeans.jpg/1280px-Close-Up_of_Denim_Jeans.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Partonez",
+     "title": "Close-Up of Denim Jeans.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Double_Denim.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/1/19/Double_Denim.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "ChestnutHorse100",
+     "title": "Double Denim.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Full_Count_Selvedge_ID.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Full_Count_Selvedge_ID.jpg/1280px-Full_Count_Selvedge_ID.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Coldwrld",
+     "title": "Full Count Selvedge ID.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Naked_and_Famous_selvedge_jeans.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Naked_and_Famous_selvedge_jeans.jpg/1280px-Naked_and_Famous_selvedge_jeans.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "creator": "Jeff Nelson",
+     "title": "Naked and Famous selvedge jeans.jpg"
+    }
+   ],
    "title": "How much are vintage Levi's worth? Are my old Levi's worth anything?",
    "attempts": [
     {
@@ -3309,9 +3955,15 @@
      "offset": 10,
      "response": "error",
      "matches": 0
+    },
+    {
+     "query": "selvedge denim",
+     "offset": 10,
+     "response": "ok",
+     "matches": 5
     }
    ],
-   "status": "provider error"
+   "status": "review"
   },
   "how-to-identify-vintage-levis-the-tag-guide": {
    "photos": 2,
@@ -4619,7 +5271,53 @@
    "query": "postage stamp album",
    "offset": 10,
    "held": true,
-   "candidates": [],
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:French_postage_stamps_on_album_pages-2.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/c/c3/French_postage_stamps_on_album_pages-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "creator": "bomont57",
+     "title": "French postage stamps on album pages-2.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:French_postage_stamps_on_album_pages.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/8/8e/French_postage_stamps_on_album_pages.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "creator": "bomont57",
+     "title": "French postage stamps on album pages.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:German_postage_stamps_on_album_pages-2.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/c/c3/German_postage_stamps_on_album_pages-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "creator": "bomont57",
+     "title": "German postage stamps on album pages-2.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Page_from_Swedish_stamp_album_Facit_Sverige_Lyx_1855_to_1985_by_Swedish_company_Facit_Foerlags_AB.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/Page_from_Swedish_stamp_album_Facit_Sverige_Lyx_1855_to_1985_by_Swedish_company_Facit_Foerlags_AB.jpg/1280px-Page_from_Swedish_stamp_album_Facit_Sverige_Lyx_1855_to_1985_by_Swedish_company_Facit_Foerlags_AB.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 4.0",
+     "license_url": "https://creativecommons.org/licenses/by/4.0",
+     "creator": "R. Henrik Nilsson",
+     "title": "Page from Swedish stamp album Facit Sverige Lyx 1855 to 1985 by Swedish company Facit Foerlags AB.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Stamp_album_Facit_Sverige_Lyx_1855_to_1985_by_Swedish_company_Facit_Foerlags_AB_view_1.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Stamp_album_Facit_Sverige_Lyx_1855_to_1985_by_Swedish_company_Facit_Foerlags_AB_view_1.jpg/1280px-Stamp_album_Facit_Sverige_Lyx_1855_to_1985_by_Swedish_company_Facit_Foerlags_AB_view_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 4.0",
+     "license_url": "https://creativecommons.org/licenses/by/4.0",
+     "creator": "R. Henrik Nilsson",
+     "title": "Stamp album Facit Sverige Lyx 1855 to 1985 by Swedish company Facit Foerlags AB view 1.jpg"
+    }
+   ],
    "title": "How to sell a stamp collection",
    "attempts": [
     {
@@ -4639,9 +5337,15 @@
      "offset": 10,
      "response": "error",
      "matches": 0
+    },
+    {
+     "query": "postage stamp album",
+     "offset": 10,
+     "response": "ok",
+     "matches": 5
     }
    ],
-   "status": "provider error"
+   "status": "review"
   },
   "how-to-sell-an-inherited-vinyl-record-collection": {
    "photos": 3,
@@ -5044,7 +5748,53 @@
    "query": "coin album",
    "offset": 0,
    "held": false,
-   "candidates": [],
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Coin_!_Coin_!_-_album_%C3%A0_colorier_-_Gaston_Mar%C3%A9chaux_-_btv1b10509243w_(06_of_12).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Coin_%21_Coin_%21_-_album_%C3%A0_colorier_-_Gaston_Mar%C3%A9chaux_-_btv1b10509243w_%2806_of_12%29.jpg/1280px-Coin_%21_Coin_%21_-_album_%C3%A0_colorier_-_Gaston_Mar%C3%A9chaux_-_btv1b10509243w_%2806_of_12%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Maréchaux, Gaston. Illustrateur\n\nÉditions Capendu. Éditeur scientifique",
+     "title": "Coin ! Coin ! - album à colorier - Gaston Maréchaux - btv1b10509243w (06 of 12).jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Coin_!_Coin_!_-_album_%C3%A0_colorier_-_Gaston_Mar%C3%A9chaux_-_btv1b10509243w_(09_of_12).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/67/Coin_%21_Coin_%21_-_album_%C3%A0_colorier_-_Gaston_Mar%C3%A9chaux_-_btv1b10509243w_%2809_of_12%29.jpg/1280px-Coin_%21_Coin_%21_-_album_%C3%A0_colorier_-_Gaston_Mar%C3%A9chaux_-_btv1b10509243w_%2809_of_12%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Maréchaux, Gaston. Illustrateur\n\nÉditions Capendu. Éditeur scientifique",
+     "title": "Coin ! Coin ! - album à colorier - Gaston Maréchaux - btv1b10509243w (09 of 12).jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Coin_album_pages_full_of_antique_coins.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Coin_album_pages_full_of_antique_coins.jpg/1280px-Coin_album_pages_full_of_antique_coins.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Billjones94",
+     "title": "Coin album pages full of antique coins.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Page_of_a_coin_album_with_various_coins.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Page_of_a_coin_album_with_various_coins.jpg/1280px-Page_of_a_coin_album_with_various_coins.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Billjones94",
+     "title": "Page of a coin album with various coins.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Coin_collection.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Coin_collection.jpg/1280px-Coin_collection.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Anemonemma, Generalissima, 3df",
+     "title": "Coin collection.jpg"
+    }
+   ],
    "title": "Best way to sell an inherited coin collection",
    "attempts": [
     {
@@ -5064,9 +5814,15 @@
      "offset": 0,
      "response": "error",
      "matches": 0
+    },
+    {
+     "query": "coin album",
+     "offset": 0,
+     "response": "ok",
+     "matches": 5
     }
    ],
-   "status": "provider error"
+   "status": "review"
   }
  }
 }
