@@ -157,6 +157,41 @@ class Alerts(Base):
 
         self.assertEqual(qc.post_alerts(self.fails(), 5, {}, "o/r", api), [])
 
+    def fake_issue(self, existing):
+        posted = []
+
+        def api(args, stdin=None):
+            if stdin is None:
+                return json.dumps(existing)
+            body = json.loads(stdin)["body"]
+            posted.append(body)
+            existing.append(body)
+            return "{}"
+        return api, posted
+
+    def test_recovery_posted_once_then_realert(self):
+        existing = []
+        api, posted = self.fake_issue(existing)
+        fp = "MARKETPLACE-QC:tripod:duplicate_slug"
+        self.assertEqual(qc.sync_alerts(self.fails(), 5, {}, "o/r", api), ([fp], []))
+        self.assertEqual(qc.sync_alerts([], 5, {"syncRunId": "9"}, "o/r", api), ([], [fp]))
+        self.assertTrue(posted[-1].startswith("**Marketplace QC recovered** `" + fp + "`"))
+        self.assertIn("Sync run: 9", posted[-1])
+        self.assertEqual(qc.sync_alerts([], 5, {}, "o/r", api), ([], []))  # no repeat recovery
+        self.assertEqual(qc.sync_alerts(self.fails(), 5, {}, "o/r", api), ([fp], []))  # fails again: alerts again
+        self.assertEqual(len(posted), 3)
+
+    def test_summary_mention_never_triggers_recovery(self):
+        fp = "MARKETPLACE-QC:tripod:duplicate_slug"
+        existing = [f"Nightly: found `{fp}`"]
+        api, posted = self.fake_issue(existing)
+        self.assertEqual(qc.sync_alerts([], 5, {}, "o/r", api), ([], []))
+        self.assertEqual(qc.sync_alerts(self.fails(), 5, {}, "o/r", api), ([], []))  # already reported
+        existing.append(f"**Marketplace QC critical** `{fp}`\n- Item: tripod")
+        existing.append(f"Summary after the fix still names {fp}")
+        self.assertEqual(qc.sync_alerts([], 5, {}, "o/r", api), ([], [fp]))
+        self.assertEqual(posted, [existing[-1]])
+
 
 if __name__ == "__main__":
     unittest.main(verbosity=1)

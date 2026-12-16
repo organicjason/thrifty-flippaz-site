@@ -2,7 +2,7 @@
 
 **Read this first, every session.** It's where Jay is today and what comes first because of it. Where it disagrees with an older file, this one wins. Update it the same day anything changes: edit the sections, and add one line to the log at the bottom.
 
-Last updated: **December 15, 2026** (nightly run; situation unchanged since Jay's Dec 8 words).
+Last updated: **December 16, 2026** (nightly run; situation unchanged since Jay's Dec 8 words).
 
 ## Joint decisions
 
@@ -114,3 +114,5 @@ Music: none for now (merged #223); Jay adds music in Instagram.
 - 2026-12-15 · [#303](https://github.com/organicjason/thrifty-flippaz-site/pull/303) merged. The [production pass](https://github.com/organicjason/thrifty-flippaz-site/actions/runs/49613639956) held six camera sources and excluded three tests. No new story. [#304](https://github.com/organicjason/thrifty-flippaz-site/pull/304) covers shared Studio rendering. The separate #296 day integration uses the same private timeline for selection and owner corrections. A new private story remains unverified.
 
 - 2026-12-15 · [#304](https://github.com/organicjason/thrifty-flippaz-site/pull/304) and [#305](https://github.com/organicjason/thrifty-flippaz-site/pull/305) merged. Follow the integration record in [VIDEO_PIPELINE.md](VIDEO_PIPELINE.md) for remaining #296 handoffs and proof requirements. A day review is not a finished story.
+
+- 2026-12-16 · Nightly (Claude): Marketplace QC now posts one recovery comment when an alerted fingerprint clears (#164, PR #321). Nightly guide duties (§6.11 conversions, §6.12 BOLO list, #18) are held by the guide completion gate: every changed or new guide file needs a `review_ready` benchmark record (#136). No new comps (#33): only retail and asking prices came up. The eBay hold sync added the Post cereal tokens lot (257830520084) by itself.
