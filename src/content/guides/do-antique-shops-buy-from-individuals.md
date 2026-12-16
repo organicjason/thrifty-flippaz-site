@@ -17,6 +17,8 @@ seoDescription: "Yes. Antique shops buy from individuals at a wholesale price, s
 3. **Know the sold price.** Look up recent completed sales of the same piece, not asking prices.
 4. **Ask how they pay** and whether they'd take it on consignment instead.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/do-antique-shops-buy-from-individuals/r20261216-11A.webp" alt="Underside of a Denby plate with the Glyn Colledge painted signature" width="1080" height="1034" loading="lazy" /><figcaption>Send the underside too: a readable artist or pottery signature gives a shop something specific to identify before you visit.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Glyn_Colledge_signature_on_Denby_Pottery_plate.jpg" rel="noopener" target="_blank">Ning-ning</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license noopener" target="_blank">CC BY-SA 3.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 <figure class="tf-idfig"><img src="/assets/guide-photos/do-antique-shops-buy-from-individuals/r20261214-20A.webp" alt="Cornishware backstamp in a shield on the underside of a dish" width="1080" height="867" loading="lazy" /><figcaption>Photograph the entire shield and the lines above and below CORNISHWARE. That gives the shop more to match than a picture of the pattern alone.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Cornishware_backstamp_from_2012.jpg" rel="noopener" target="_blank">Libby norman</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license noopener" target="_blank">CC BY-SA 3.0</a>, via Wikimedia Commons</span></figcaption></figure>
 
 ## Why the offer is lower than the sold price

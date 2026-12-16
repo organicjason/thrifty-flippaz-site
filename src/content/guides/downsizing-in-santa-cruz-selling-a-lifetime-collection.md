@@ -61,6 +61,8 @@ Free · No obligation · One category, one photo set
 
 I’ll tell you what the same things actually sold for: what's worth selling properly, what it typically realises, and what route fits each tier — a working test of the whole system on the category you care about least, before you commit to anything.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/downsizing-in-santa-cruz-selling-a-lifetime-collection/r20261216-12A.webp" alt="Open 1913 stamp album showing mounted stamps and printed descriptions" width="1080" height="656" loading="lazy" /><figcaption>For an album, photograph complete pages in order so the stamps, mounts and written context stay together.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Church_Art_Stamp_Album_1913_pages_1-2.jpg" rel="noopener" target="_blank">Unknown authorUnknown author</a>, Public domain, via Wikimedia Commons</span></figcaption></figure>
+
 [Message on Facebook](https://m.me/thewaytogetaholdofme)
 
 [Email thriftyflippaz@gmail.com](mailto:thriftyflippaz@gmail.com)

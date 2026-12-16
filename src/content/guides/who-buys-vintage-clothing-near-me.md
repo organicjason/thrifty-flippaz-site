@@ -12,6 +12,8 @@ order: 37
 
 Yes, and for good money when it's the right piece. Collectors search by exact item: a single-stitch band tee, a '49er jacket, a big-E Levi's, a union-tag workshirt. The label, the era and the condition decide what it's worth, not the fact that it's old.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/who-buys-vintage-clothing-near-me/r20261216-7A.webp" alt="Close-up of an El Pico woven jeans label beside a selvedge seam" width="415" height="336" loading="lazy" /><figcaption>Photograph the sewn label and nearby construction together so a buyer can read the brand and inspect the era clues.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:El_Pico_Jeans,_eingen%C3%A4htes_Label.jpg" rel="noopener" target="_blank">Minderbinder</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 ## Who buys vintage clothing in Santa Cruz?
 
 * **Buy-sell-trade counters:** **Crossroads Trading**, 811 Pacific Ave, Santa Cruz. Buys gently used clothing for cash or trade. Open 11 AM–7 PM every day, with a drop-off selling option ([store page](https://crossroadstrading.com/location/santa-cruz-pacific-ave/)). They look for name-brand and designer clothing. **Freestyle Clothing Exchange**, 100-B Pacific Ave, Santa Cruz. Women-owned buy-sell-trade shop that takes clothes "for cash or trade", including vintage ([downtown listing](https://downtownsantacruz.com/go/freestyle-clothing-exchange)).

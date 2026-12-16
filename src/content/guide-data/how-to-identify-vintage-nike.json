@@ -138,6 +138,22 @@
           "see": "Shoe soles that crumble or are hard and cracked",
           "means": "Old foam and rubber break down with age, even on unworn pairs. These sell as display or collector pieces, at different prices."
         }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/how-to-identify-vintage-nike/r20261216-9A.webp",
+          "alt": "White and red Nike Air Jordan V sneaker shown from the side",
+          "caption": "On shoes, compare the panel construction, mesh window, midsole shape and outsole with a confirmed model.",
+          "width": 1080,
+          "height": 980,
+          "credit": {
+            "name": "2Pacalyp",
+            "url": "https://commons.wikimedia.org/wiki/File:Nike_Air_Jordan_V_.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "via": "Wikimedia Commons"
+          }
+        }
       ]
     }
   ],

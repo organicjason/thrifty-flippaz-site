@@ -25,6 +25,8 @@ Sports memorabilia is its own market. See [Where to sell sports collectibles nea
 
 Reproductions are the biggest value killer in this category, especially for posters, signs and autographs. Before you price anything:
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-memorabilia-near-me/r20261216-17A.webp" alt="Three autographed baseballs displayed at the Canadian Baseball Hall of Fame" width="1080" height="720" loading="lazy" /><figcaption>Capture each signature, the ball itself and any display or provenance label; a signature alone is not authentication.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Autographed_Baseballs,_Canadian_Baseball_Hall_of_Fame,_St._Marys_Ontario_2947_(4871970472).jpg" rel="noopener" target="_blank">Robert Taylor from Stirling, ON, Canada</a>, <a href="https://creativecommons.org/licenses/by/2.0/" rel="license noopener" target="_blank">CC BY 2.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 1. **Look for printer and studio information.** Original movie posters and concert posters often carry printing credits, dates or numbers in the margins. Check them against a known original online.
 2. **Check the size.** Reproductions are often printed at standard poster sizes that don't match the original.
 3. **Look at the printing up close.** A modern dot pattern on what should be an old lithograph or screen print is a warning sign.

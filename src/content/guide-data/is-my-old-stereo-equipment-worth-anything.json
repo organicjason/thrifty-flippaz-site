@@ -167,6 +167,22 @@
           "see": "Original box, manual or remote",
           "means": "Adds value."
         }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/is-my-old-stereo-equipment-worth-anything/r20261216-18A.webp",
+          "alt": "Atwater Kent Model L horn loudspeaker from about 1924",
+          "caption": "Identify speakers as separate components: this Atwater Kent horn is a loudspeaker, not a complete radio.",
+          "width": 873,
+          "height": 1080,
+          "credit": {
+            "name": "Joe Haupt from USA",
+            "url": "https://commons.wikimedia.org/wiki/File:Vintage_Atwater_Kent_Loudspeaker,_Model_L_(4645_L),_Made_In_USA,_Circa_1924_(32974433720).jpg",
+            "license": "CC BY-SA 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+            "via": "Wikimedia Commons"
+          }
+        }
       ]
     }
   ],
