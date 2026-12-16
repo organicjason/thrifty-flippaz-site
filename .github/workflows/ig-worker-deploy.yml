@@ -112,7 +112,9 @@ jobs:
             curl -s -X POST -H "$H" -H 'Content-Type: application/json' -d '{"enabled":true}' "$API/accounts/$A/workers/scripts/$NAME/subdomain" >/dev/null
             URL="https://$NAME.$SUB.workers.dev"
           fi
-          curl --retry 5 --retry-all-errors -fsS "https://tf-ig-poster.thriftyflippaz.workers.dev/day" | grep -q 'Daily review'
+          # Save first: grep -q exits on the first match, which made curl fail with (23) under pipefail.
+          curl --retry 5 --retry-all-errors -fsS -o /tmp/day.html "https://tf-ig-poster.thriftyflippaz.workers.dev/day"
+          grep -q 'Daily review' /tmp/day.html
           test "$(curl -sS -o /dev/null -w '%{http_code}' 'https://tf-ig-poster.thriftyflippaz.workers.dev/day/list')" = 401
           echo "live. status page: ${URL:-none}"
           jq -n --arg kid "$KID" --arg url "$URL" --arg at "$(date -u +%FT%TZ)" '{kv:$kid,url:$url,live_since:$at}' > /tmp/worker.json
