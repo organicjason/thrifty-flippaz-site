@@ -104,6 +104,8 @@ Not every railroad adopted the same rules, so meeting this list doesn't make a w
 | **Stem and crown** | At 12 o'clock | At 3 o'clock |
 | **Movement made for it** | Open-face movement | Hunting movement |
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-antique-pocket-watches/r20261216-22A.webp" alt="Open-face pocket watch with chain and crown at twelve o&#x27;clock" width="1080" height="778" loading="lazy" /><figcaption>An open-face watch has no protective lid over the dial; note the crown at 12 and photograph the movement separately.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Pocket_watch_with_chain.jpg" rel="noopener" target="_blank">No machine-readable author provided. Roger McLassus 1951 assumed (based on copyr</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license noopener" target="_blank">CC BY-SA 3.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 The Pocket Watch Database says the movement's configuration is set by where the stem sits relative to the fourth wheel, whatever the case or dial. A hunting movement fitted into an open-face case is called a "sidewinder". It's still a hunting movement, whatever the case, and should be described as one.
 
 * **Case and movement.** Cases and movements were usually made by different companies, so a case maker's name that differs from the movement's is normal. A movement that doesn't fit its case, or a sidewinder, should be described as what it is.

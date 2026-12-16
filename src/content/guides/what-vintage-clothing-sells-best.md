@@ -24,4 +24,6 @@ shop: ["coveralls", "redskins", "49ers shirt"]
 * **Size:** measured flat, because vintage sizes run differently.
 * **Sold history:** what the same piece actually sold for recently. Asking prices aren't sales.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/what-vintage-clothing-sells-best/r20261216-6A.webp" alt="Close view of a denim jacket cuff with metal snaps and contrast stitching" width="1080" height="717" loading="lazy" /><figcaption>Use close photos of construction—snaps, seams and stitching—to document the exact vintage garment.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Denim_jacket_cuff_closeup.jpg" rel="noopener" target="_blank">section215</a>, <a href="https://creativecommons.org/licenses/by/2.0/" rel="license noopener" target="_blank">CC BY 2.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 Related: [Who buys vintage clothing near me?](/guides/who-buys-vintage-clothing-near-me/) · [Where to sell vintage dresses near me](/guides/where-to-sell-vintage-dresses-near-me/) · [Where to sell vintage Y2K clothes](/guides/where-to-sell-vintage-y2k-clothes/) · [Are vintage ties worth anything?](/guides/are-vintage-ties-worth-anything/)

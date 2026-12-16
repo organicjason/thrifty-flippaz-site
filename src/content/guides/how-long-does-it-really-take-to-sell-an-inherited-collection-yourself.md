@@ -37,6 +37,8 @@ Real numbers
 
 Here's the math for 100 sellable items. The listing hours use the 25–30 minute range from the table above; the “with selling” line adds a conservative 30 minutes per sale for messages plus meetup or packing, assuming about 6 in 10 listed items sell.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/how-long-does-it-really-take-to-sell-an-inherited-collection-yourself/r20261216-5A.webp" alt="Large room lined with shelves of vinyl records and media" width="1080" height="810" loading="lazy" /><figcaption>A collection at this scale means every sleeve still needs its own identification, condition check and listing decision.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Awesome_Record_Collection_(26682960140).jpg" rel="noopener" target="_blank">Phil Dolby</a>, <a href="https://creativecommons.org/licenses/by/2.0/" rel="license noopener" target="_blank">CC BY 2.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 ### How many weekends is that?
 
 Estimate only — unusual items run long, familiar ones run short. The point is the order of magnitude, and it's bigger than anyone expects.

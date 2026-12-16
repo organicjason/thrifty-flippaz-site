@@ -59,6 +59,8 @@ Wikipedia's Catalin article adds that Catalin has no fillers, is "transparent, n
 
 The Philco Radio library defines the styles collectors use:
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-antique-radios/r20261216-15A.webp" alt="1951 Admiral tabletop radio-phonograph with its record-player lid open" width="1010" height="1080" loading="lazy" /><figcaption>Name the cabinet form and function together: this is a tabletop radio-phonograph, not a cathedral or console radio.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Vintage_Admiral_Radio_Phonograph,_Model_6M22_(Chassis_6M2_%26_Record_Changer_RC550),_AM_Radio,_6_Vacuum_Tubes,_Made_In_USA,_Circa_1951_(38498968312).jpg" rel="noopener" target="_blank">Joe Haupt from USA</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="license noopener" target="_blank">CC BY-SA 2.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 | Style | What it is |
 | --- | --- |
 | **Cathedral** | Arched-top table set; Philco sold them as "Baby Grand" models from about 1930 (some call them "beehives") |

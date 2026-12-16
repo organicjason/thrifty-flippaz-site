@@ -68,6 +68,8 @@ To check the batting without opening anything, hold the quilt up to strong light
 
 Style is the whole quilt's look; a pattern is the name of one block. Style is where an experienced eye starts dating, because it shows from across the room.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-antique-quilts/r20261216-23A.webp" alt="Close view of a Dresden Plate quilt block" width="1080" height="810" loading="lazy" /><figcaption>Name the block pattern, then inspect the fabrics and quilting stitches separately; an old pattern alone does not date the quilt.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Dresden_plate_motif_in_20th_century_quilt_1.jpg" rel="noopener" target="_blank">Downtowngal</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 | Style or pattern | Period it suggests |
 | --- | --- |
 | Wool whole-cloth quilts | 1750–1840 |
