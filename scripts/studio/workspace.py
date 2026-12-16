@@ -250,10 +250,40 @@ def stage(ids, media, transfers=1):
     return mapping
 
 
+def stage_owner_music(media, profile, bundle):
+    """Read the owner's existing hash-pinned music rotation; stage the exact approved source.
+    No candidate search, synthesized music, or extra AI calls. Missing audio stays explicit."""
+    uploads=ROOT/'config/music_uploads.json'
+    if not uploads.is_file() or not os.getenv('RCLONE_CONFIG'):
+        return None
+    tracks=[t for t in json.loads(uploads.read_text())['tracks'] if profile in t['styles']]
+    listing=json.loads(subprocess.check_output(['rclone','lsjson','tf:03_GOLDEN_SNAPSHOTS',
+        '--files-only','--hash','--hash-type','MD5'],text=True,timeout=60))
+    by_md5={x.get('Hashes',{}).get('md5',x.get('Hashes',{}).get('MD5')):x for x in listing
+            if x['Name'].lower().endswith('.mp3') and x.get('ID')}
+    available=[t for t in tracks if t['md5'] in by_md5]
+    if not available:
+        print('Owner music: approved source MP3s not yet in Drive',flush=True)
+        return None
+    t=available[int(bundle,16)%len(available)]
+    entry=by_md5[t['md5']]
+    name='approved-music-'+t['sha256'][:16]+'.mp3'
+    target=Path(media)/name
+    with tempfile.TemporaryDirectory(dir=media) as temp:
+        original=fetch(entry['ID'],Path(temp))
+        if digest(original)!=t['sha256']:
+            raise ValueError('Approved music checksum mismatch')
+        original.rename(target)
+    Path('studio-music.json').write_text(json.dumps({name:dict(id=entry['ID'],sha256=t['sha256'],source_scope='approved music')}))
+    return dict(src=name,sha256=t['sha256'],title=t['title'],artist=t['artist'],at=0)
+
+
 def names(plan):
     used = {s['src'] for s in plan['shots'] if s.get('src')}
     if isinstance(plan.get('audio_bed'),dict) and plan['audio_bed'].get('src'):
         used.add(plan['audio_bed']['src'])
+    if isinstance(plan.get('music'),dict) and plan['music'].get('src'):
+        used.add(plan['music']['src'])
     for name in used:
         if Path(name).name != name or name in {'.', '..'} or '\\' in name:
             raise ValueError('Expected a media filename')
@@ -480,7 +510,9 @@ def main():
         path = Path('out/plan.json')
         plan = json.loads(path.read_text())
         reel=Path('out/reel.mp4')
-        attach(plan, json.loads(Path('studio-inputs.json').read_text()), reel)
+        mapping=json.loads(Path('studio-inputs.json').read_text())
+        if Path('studio-music.json').is_file(): mapping.update(json.loads(Path('studio-music.json').read_text()))
+        attach(plan, mapping, reel)
         if Path('studio-base.json').is_file():
             plan['studio']['alternate_of']=re.search(r'^alternate:[ \t]*([a-f0-9]{64})',REQUEST.read_text(),re.M)[1]
         count=frames(reel)
@@ -499,6 +531,8 @@ def main():
                 receipt['md5']=hashlib.file_digest(f,'md5').hexdigest()
             receipt['creative']=dict(bundle=bundle,series=story['series'],caption=story['caption'],
                                      brief_sha256=plan['creative_brief_sha256'])
+            receipt['music']=plan.get('music')
+            receipt['music_status']=plan.get('music_status','not requested')
         speech=Path('studio-transcription-summary.json')
         if speech.is_file(): receipt['transcription']=json.loads(speech.read_text())
         Path('out/receipt.json').write_text(json.dumps(receipt,sort_keys=True))
@@ -527,6 +561,11 @@ def main():
                     live,labels,blocked=intake_ids()
                     for name in names(plan):
                         source=plan['studio']['sources'][name]
+                        if source.get('source_scope')=='approved music':
+                            tracks=json.loads((ROOT/'config/music_uploads.json').read_text())['tracks']
+                            if not any(t['sha256']==source['sha256'] for t in tracks):
+                                raise ValueError('Music no longer approved')
+                            continue
                         if (source['id'] not in live or source['sha256'] in blocked
                                 or source['sha256'] not in labels or labels[source['sha256']].get('private',True)):
                             raise ValueError('Current source policy blocks replay')
