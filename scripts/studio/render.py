@@ -760,7 +760,7 @@ def room_tone(track,total):
     return mix[:total]
 
 
-def compose_owner_audio(shots,boundaries,media,ambience=None):
+def compose_owner_audio(shots,boundaries,media,ambience=None,music=None):
     """One frame-aligned sound timeline. A J/L cut uses only validated source handles.
 
     The clip sound stays in sync with its picture. A lead starts the incoming clip's sound
@@ -827,18 +827,37 @@ def compose_owner_audio(shots,boundaries,media,ambience=None):
         gains=np.interp(np.arange(len(bed)),np.arange(len(blocks))*4800+2400,
                         np.where(blocks>10**(-36/20),0.24,1.0))
         bed+=tone*gains[:,None]
+    if music:
+        from pathlib import Path
+        import hashlib
+        path=Path(media)/music['src']
+        with path.open('rb') as f:
+            if hashlib.file_digest(f,'sha256').hexdigest()!=music['sha256']:
+                raise ValueError('Approved music bytes changed')
+        track=get_samples(str(path),music.get('at',0),len(bed)/48000)
+        if not np.any(track):
+            raise ValueError('Approved music decoded no sound')
+        track*=audio_gain(track,target_db=-20,max_gain_db=6.0)
+        blocks=np.array([np.sqrt(np.mean(bed[i:i+4800]**2)) for i in range(0,len(bed),4800)])
+        duck=np.interp(np.arange(len(bed)),np.arange(len(blocks))*4800+2400,
+                       np.where(blocks>10**(-36/20),0.22,0.85))
+        fade=min(24000,len(track)//2)
+        if fade:
+            track[:fade]*=np.linspace(0,1,fade,dtype=np.float32)[:,None]
+            track[-fade:]*=np.linspace(1,0,fade,dtype=np.float32)[:,None]
+        bed+=track*duck[:,None]
     peak=float(np.max(np.abs(bed))) if bed.size else 0
     if peak>0.95:
         bed*=0.95/peak
     return bed
 
 
-def mix_continuity_audio(shots,boundaries,media,video,out,tmp,ambience=None):
+def mix_continuity_audio(shots,boundaries,media,video,out,tmp,ambience=None,music=None):
     import wave
     import numpy as np
     if len(boundaries)!=len(shots)-1:
         raise ValueError('Expected one audio decision per cut')
-    samples=compose_owner_audio(shots,boundaries,media,ambience)
+    samples=compose_owner_audio(shots,boundaries,media,ambience,music)
     path=os.path.join(tmp,'continuous.wav')
     with wave.open(path,'wb') as f:
         f.setnchannels(2);f.setsampwidth(2);f.setframerate(48000)
@@ -897,7 +916,7 @@ def render(plan, media, out):
                         '-c', 'copy', '-movflags', '+faststart', silent], check=True)
         if plan.get('owner_original_audio') is True:
             if 'boundaries' in plan:
-                mix_continuity_audio(shots,plan['boundaries'],media,silent,out,tmp,plan.get('audio_bed'))
+                mix_continuity_audio(shots,plan['boundaries'],media,silent,out,tmp,plan.get('audio_bed'),plan.get('music'))
             else:
                 mix_owner_audio(shots,media,silent,out,tmp)
     return out
