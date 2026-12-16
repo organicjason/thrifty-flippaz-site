@@ -28,6 +28,9 @@ class TestCreativeBrief(unittest.TestCase):
             dict(key='verified_twenty_start',source='owner_notes',quote='sold the knife for $20'),
             dict(key='actual_hunt_sequence',source='s01',quote='walk through thrift store')])
         facts='I sold the knife for $20.'
+        punctuated=dict(story,thread_evidence=[dict(story['thread_evidence'][0],quote='sold the knife for $20.'),story['thread_evidence'][1]])
+        self.assertEqual(cb.resolve_thread(punctuated,'I sold the knife for $20, then went hunting.',[dict(src='a.mp4',description='walk through thrift store')],{'s01':'a.mp4'},'bundle',[])['beat'],'twenty_come_up/start')
+        self.assertIsNone(cb.resolve_thread(punctuated,'I sold the knife for $200, then went hunting.',[dict(src='a.mp4',description='walk through thrift store')],{'s01':'a.mp4'},'bundle',[]))
         src=[dict(src='a.mp4',description='walk through thrift store')]
         aliases={'s01':'a.mp4'}
         self.assertEqual(cb.resolve_thread(story,facts,src,aliases,'bundle',[])['beat'],'twenty_come_up/start')

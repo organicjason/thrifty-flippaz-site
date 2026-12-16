@@ -56,7 +56,8 @@ Bad (never write like this): "Great deal!", "Scored big.", "Worth every penny.",
 
 def call(model, messages, json_out=True, schema=None):
     from openai_budget import reserve_studio
-    body = dict(model=model, messages=messages, max_tokens=4096)
+    max_tokens = 8192 if schema and 'shots' in schema.get('properties',{}) and 'story' not in schema.get('properties',{}) else 4096
+    body = dict(model=model, messages=messages, max_tokens=max_tokens)
     if not model.startswith(('gpt-5', 'o')):
         body['temperature'] = 0.5
     if schema is not None:
@@ -67,7 +68,7 @@ def call(model, messages, json_out=True, schema=None):
                                  {'Authorization': 'Bearer ' + os.environ['OPENAI_API_KEY'],
                                   'Content-Type': 'application/json'})
     clock = time.monotonic()
-    with reserve_studio(model) as reservation:
+    with reserve_studio(model, output_tokens=max_tokens) as reservation:
         print('Director model request started', flush=True)
         r = json.load(urllib.request.urlopen(req, timeout=150))
         reservation.settle(r.get('usage'))
@@ -327,19 +328,20 @@ def validate(plan, sources, facts, sharp, *, activity_only=False, owner_bundle=F
     archive_montage=owner_bundle and plan.get('story',{}).get('series')=='Still_On_The_Hunt' and any(x.get('montage_curve') for x in plan.get('shots',[]))
     floor = 15 if footage >= 20 else 10  # thin footage: a shorter reel beats a padded one
     shots = plan.get('shots', [])
+    free=owner_bundle and plan.get('frame_authored') is True
     if owner_bundle:
         seen=plan.get('sources_seen')
         if not isinstance(seen,dict) or set(seen)!=set(known) or not all(isinstance(v,str) and v.strip() for v in seen.values()):
             probs.append('Describe every ordered source, even if not used on screen')
-        if shots and shots[0].get('piece') not in ('hook','title_card'):
+        if not free and shots and shots[0].get('piece') not in ('hook','title_card'):
             probs.append('Begin with the branded house hook, not raw footage or messages')
         order=[known[s['src']]['capture_order'] for s in shots[1:] if s.get('src') in known]
-        if order!=sorted(order):
+        if not free and order!=sorted(order):
             probs.append('Keep the owner chosen story in capture order after the hook')
         for src in sources:
-            if src['policy'].get('subject')=='screen' and not any(s.get('src')==src['src'] for s in shots[1:]):
+            if not free and src['policy'].get('subject')=='screen' and not any(s.get('src')==src['src'] for s in shots[1:]):
                 probs.append('Retain the intentional reviewed screen evidence beat after the opener')
-    if not 4 <= len(shots) <= (48 if archive_montage else 14):
+    if not free and not 4 <= len(shots) <= (48 if archive_montage else 14):
         probs.append(f'{len(shots)} shots; use 5-12')
     for i, s in enumerate(shots):
         if not activity_only and 'captions' in s:
@@ -356,8 +358,10 @@ def validate(plan, sources, facts, sharp, *, activity_only=False, owner_bundle=F
             probs.append(f"shot {i}: {s['src']} is a screenshot; use video instead")
         if s['piece'] == 'title_card' and not (src and src['kind'] == 'video'):
             probs.append(f'shot {i}: title_card needs a video src')
-        s['dur'] = render.snap(s.get('dur', 2.5))
-        if s['piece'] in ('sticker','ladder','stat','reveal'):
+        if not free:s['dur'] = render.snap(s.get('dur', 2.5))
+        elif type(s.get('output_frames')) is not int or s['output_frames']<4 or abs(s['dur']*render.FPS-s['output_frames'])>1e-6:
+            probs.append(f'Shot {i}: invalid authored frame duration')
+        if s['piece'] in ('sticker','ladder','stat','reveal') or free and s['piece']!='footage':
             need=render.piece_min_frames(s['piece'],rows=len(s.get('rows') or []),
                                          tag=bool(s.get('tag')))
             if round(s['dur']*render.FPS)<need and s['piece']=='ladder':
@@ -380,18 +384,19 @@ def validate(plan, sources, facts, sharp, *, activity_only=False, owner_bundle=F
                     probs.append(f'shot {i}: choose a tight valid screen_crop focused on the relevant bubbles, typing or figures')
             elif 'screen_crop' in s:
                 probs.append(f'shot {i}: screen_crop is only for reviewed screen evidence')
-            if s['piece'] in ('reveal','tag') and not (owner_item_picture(policy,s.get('source_use'))
+            if not free and s['piece'] in ('reveal','tag') and not (owner_item_picture(policy,s.get('source_use'))
                     if owner_bundle else policy['item_specific']):
                 probs.append(f"shot {i}: missing item evidence")
             if not policy['windows'] and s.get('source_use')!=policy['use']:
                 probs.append(f"shot {i}: wrong source use")
         if src and src['kind'] == 'video':
-            s['at'] = max(0.0, min(float(s.get('at', 0)), max(src['seconds'] - s['dur'], 0)))
+            if not free:s['at'] = max(0.0, min(float(s.get('at', 0)), max(src['seconds'] - s['dur'], 0)))
+            elif s['at']<0 or s['at']+s['dur']>src['seconds']+1e-7:probs.append(f'Shot {i}: source frames outside original')
             if s['dur'] > src['seconds']:
                 probs.append(f"shot {i}: source too short")
             if policy and policy['windows'] and not any(
-                    w['use']==s.get('source_use') and w['start']<=s['at']
-                    and s['at']+s['dur']<=w['end']
+                    w['use']==s.get('source_use') and w['start']<=s['at']+1e-7
+                    and s['at']+s['dur']<=w['end']+1e-7
                     and (owner_bundle or w['evergreen'] or policy['item_specific'] or
                          (activity_only and s['piece'] in ('hook','footage','callout','gag_card','sticker','signoff')))
                     for w in policy['windows']):
@@ -402,11 +407,11 @@ def validate(plan, sources, facts, sharp, *, activity_only=False, owner_bundle=F
             if v:
                 med = sorted(v)[len(v) // 2]
                 win = v[int(s['at'] * 2):int((s['at'] + s['dur']) * 2)] or [med]
-                if sum(win) / len(win) < 0.5 * med and not (owner_bundle and
+                if not free and sum(win) / len(win) < 0.5 * med and not (owner_bundle and
                         (s['src'],s['at'],s['dur'],s.get('source_use')) in owner_soft_slots):
                     probs.append(f"shot {i}: {s['src']} at {s['at']}s is blurry; pick a sharpest_moment")
             for (u, a, b) in used:
-                if u == s['src'] and s['at'] < b - 0.25 and s['at'] + s['dur'] > a + 0.25:
+                if not free and u == s['src'] and s['at'] < b - 0.25 and s['at'] + s['dur'] > a + 0.25:
                     probs.append(f"shot {i}: reuses {s['src']} {a}-{b}s already on screen; every moment once")
                     break
             used.append((s['src'], s['at'], s['at'] + s['dur']))
@@ -428,7 +433,7 @@ def validate(plan, sources, facts, sharp, *, activity_only=False, owner_bundle=F
     for name, start, end in used:
         key = known[name].get('digest',name)
         lengths[key] = lengths.get(key,0) + end-start
-    if video and (len(lengths)<2 or max(lengths.values()) > video*.6 + .001):
+    if not free and video and (len(lengths)<2 or max(lengths.values()) > video*.6 + .001):
         probs.append('Need more distinct source footage. No original may fill over 60% of video time.')
     if archive_montage:
         # Validate source windows on their full original slots, but judge length on the
@@ -439,15 +444,16 @@ def validate(plan, sources, facts, sharp, *, activity_only=False, owner_bundle=F
             if not curve:k+=1;continue
             j=k+1
             while j<len(shots) and shots[j].get('montage_curve')==curve and shots[j].get('beat')==shots[k].get('beat'):j+=1
-            if 3<=j-k<=40 and curve in EC.CURVES:
+            if j-k>=3 and (free or j-k<=40) and curve in EC.CURVES:
                 total+=sum(EC.montage_lengths(j-k,curve))/render.FPS-sum(x['dur'] for x in shots[k:j])
             k=j
         floor=6
-    if not floor <= total <= 30:
+    if free and total<=0:probs.append('Empty authored timeline')
+    if not free and not floor <= total <= 30:
         probs.append(f'total length {total}s; must be {floor}-30 s')
-    elif video < 0.7 * total and not archive_montage:
+    elif not free and video < 0.7 * total and not archive_montage:
         probs.append(f'only {video}s of {total}s is video; at least 70% must be video')
-    if shots:
+    if shots and not free:
         if shots[0].get('piece') not in ('hook','title_card'):
             probs.append('Open with a house hook or title')
         if shots[-1].get('piece') not in ('signoff','sticker'):
@@ -621,6 +627,13 @@ def owner_slot_catalog(sources, sharp):
         moments=source_moments(src)
         row = {k:v for k,v in src.items() if k not in ('src','digest','sharpest_moments','blurry_seconds')}
         row.update(src=alias, image_stamp=src['src'], moments=moments, allowed_pieces=[], slots=[])
+        if src['kind']=='video':
+            windows=policy.get('windows') or [dict(start=0,end=src['seconds'],use=policy['use'])]
+            row['editable_frame_ranges']=[dict(start_frame=math.ceil(w['start']*render.FPS-1e-7),
+                end_frame_exclusive=math.floor(min(w['end'],src['seconds'])*render.FPS+1e-7),use=w['use']) for w in windows]
+            row['moment_frame_ranges']=[dict(start_frame=math.ceil(m['start']*render.FPS-1e-7),
+                end_frame_exclusive=math.floor(m['end']*render.FPS+1e-7),description=m.get('description',m.get('use',''))) for m in moments]
+        else:row['editable_frame_ranges']=[dict(start_frame=0,use=policy['use'])]
         if src['kind'] != 'video':
             for n,dur in enumerate((1.25,2.5,3.75,5.0,6.25),1):
                 pieces=owner_pieces(policy,policy['use'],dur,src['kind'])
@@ -780,10 +793,10 @@ def bind_owner_slots(raw, slots, aliases):
             ids=shot.get('montage_slots')
             if i:expanded_joins.append(original_joins[i-1])
             if ids:
-                if (not isinstance(ids,list) or not 3<=len(ids)<=40 or ids[0]!=shot.get('slot')
-                    or len(set(ids))!=len(ids) or shot.get('piece')!='footage' or shot.get('montage_curve') not in EC.CURVES
+                if (not isinstance(ids,list) or len(ids)<3 or (not raw.get('frame_authored') and len(ids)>40) or ids[0]!=shot.get('slot')
+                    or (not raw.get('frame_authored') and len(set(ids))!=len(ids)) or shot.get('piece')!='footage' or shot.get('montage_curve') not in EC.CURVES
                     or any(k not in slots or slots[k]['dur']!=1.25 for k in ids)):
-                    return plan,['Montage block requires 3–40 distinct selected 1.25-second slots, first matches slot']
+                    return plan,['Montage block requires at least three selected archive slots, first matches slot']
                 for j,ident in enumerate(ids):
                     if j:expanded_joins.append(dict(picture='cut',why='One continuous accelerating montage',sound='cut',frames=0))
                     child=dict(shot,slot=ident);child.pop('montage_slots',None)
@@ -812,7 +825,7 @@ def bind_owner_slots(raw, slots, aliases):
             # remains an editorial error; never substitute a different source.
             overlap=lambda option: any(u['src']==option['src'] and
                 option['at']<u['at']+u['dur']-.25 and option['at']+option['dur']>u['at']+.25 for u in chosen)
-            if overlap(slot):
+            if not raw.get('frame_authored') and overlap(slot):
                 # Shortening within the same chosen start preserves the selected action.
                 alternatives=[(k,v) for k,v in slots.items() if v['src']==slot['src']
                     and v['source_use']==slot['source_use'] and abs(v['at']-slot['at'])<.01
@@ -822,7 +835,9 @@ def bind_owner_slots(raw, slots, aliases):
                     adjustments.append(dict(shot=i,from_slot=ident,to_slot=new,reason='shorten overlapping selected moment'))
                     ident=new
             if s.get('piece') not in slot.get('allowed_pieces',[s.get('piece')]):
-                if s.get('piece')=='sticker' and s.get('beat')=='ending' and 'signoff' in slot.get('allowed_pieces',[]):
+                if raw.get('frame_authored'):
+                    problems.append(f'Shot {i}: selected piece unavailable for that suggested slot; use an authored range')
+                elif s.get('piece')=='sticker' and s.get('beat')=='ending' and 'signoff' in slot.get('allowed_pieces',[]):
                     # Preserve the joke and the approved short window, not an
                     # impossible 45-frame tag entrance with no reading time.
                     adjustments.append(dict(shot=i,reason='short approved ending uses readable signoff instead of sticker'))
@@ -929,10 +944,13 @@ def story_problems(plan, sources, facts="", aliases=None, verified_callbacks=())
     known={s['src']:s for s in sources}
     if aliases is not None:
         import creative_brief as cb
-        problems+=cb.story_problems(plan,aliases.keys())
+        if not plan.get('frame_authored'):problems+=cb.story_problems(plan,aliases.keys())
+        else:
+            known_beats={b['beat'] for b in story['beats']}|{'hook','ending','screen_evidence'}
+            if any(x.get('beat') not in known_beats for x in shots):problems.append('Name the story beat each shot serves')
         # A named source in the beat plan must appear in an actual shot carrying it.
         for beat in story.get('beats',[]):
-            if isinstance(beat,dict) and beat.get('source') in aliases:
+            if not plan.get('frame_authored') and isinstance(beat,dict) and beat.get('source') in aliases:
                 if not any(x.get('beat')==beat.get('beat') and x.get('src')==aliases[beat['source']] for x in shots):
                     problems.append('Story beat '+str(beat.get('beat'))+' does not use its named evidence source')
         if story.get('callback') and story['callback'].get('story_id') not in verified_callbacks:
@@ -1087,275 +1105,76 @@ def constrain_edit_choices(schema,slots):
     return schema
 
 
-def complete_edit_contract(schema, slots, aliases, sources, story):
-    """Compile the locked arc into required edit positions using existing legal slots.
+def free_edit_choices(schema,slots,aliases):
+    """Existing shot list, not a precompiled scene layout. Suggested slots are
+    shortcuts; the same Director can choose any frame range in a real source."""
+    constrain_edit_choices(schema,slots)
+    selection=schema['properties']['shots']['items']['properties']['selection']
+    selection['anyOf'].append(dict(type='object',additionalProperties=False,
+        properties=dict(source=dict(type='string',enum=list(aliases)),
+                        start_frame=dict(type='integer'),duration_frames=dict(type='integer'),
+                        piece=dict(type='string',enum=[k for k in render.PIECES if k!='chat']+['footage'])),
+        required=['source','start_frame','duration_frames','piece']))
+    return schema
 
-    The witness is only a feasibility check. It is not a cut or model answer:
-    each position offers its legal selections and the Director chooses the moment,
-    technique, copy and incoming visual/audio boundary. No new AI call.
-    """
+
+def bind_frame_edit(raw,slots,aliases,sources):
+    """Resolve authored source frames into the *same* slot binder and renderer.
+    No duration grid, chronological layout, or automatic editorial substitute."""
     from copy import deepcopy
-    known={s['src']:s for s in sources}
-    order={s['src']:s['capture_order'] for s in sources}
-    screen={s['src'] for s in sources if s['policy'].get('subject')=='screen'}
-    graphics={'callout','tag','reveal','gag_card','stat','ladder'}
-    archive=story['series']=='Still_On_The_Hunt'
-    def choices(names, pieces):
-        return {k:tuple(p for p in s['allowed_pieces'] if p in pieces)
-                for k,s in slots.items() if s['src'] in names and
-                pieces.intersection(s['allowed_pieces'])}
-    def role(beat,names,pieces,label):
-        return dict(beat=beat,choices=choices(names,pieces),label=label)
-    physical=set(known)-screen
-    body=[]
-    for b in story['beats']:
-        name=aliases.get(b['source'])
-        if name not in known: raise ValueError('Locked beat has no catalogued source')
-        pieces={'footage'} if name in screen else graphics|{'footage'}
-        node=role(b['beat'],{name},pieces,b['purpose'])
-        if archive and b['beat']=='accelerating_distinct_photo_or_find_montage':
-            node['choices']={k:('footage',) for k,ps in node['choices'].items()
-                             if 'footage' in ps and 'montage' in slots[k].get('techniques',{})}
-            node['montage']=True
-        body.append((order[name],node))
-    if [o for o,_ in body]!=sorted(o for o,_ in body):
-        raise ValueError('Locked story sources are not in capture order')
-    for name in screen:
-        if not any(slots[k]['src']==name for _,r in body for k in r['choices']):
-            body.append((order[name],role('screen_evidence',{name},{'footage'},'Reviewed original screen evidence')))
-    body.sort(key=lambda x:x[0])
-    # The body must convey evidence as well as motion. A real screen is evidence,
-    # but when material permits, give the editor a distinct explanatory graphic.
-    # Connectors use only the actual chronological gap surrounding a locked beat.
-    last=body[-1][0]
-    ending=role('ending',{n for n in physical if order[n]>=last},{'signoff','sticker'},story['ending'])
-    opening=role('hook',physical,{'hook','title_card'},story['setup'])
-    if archive:
-        montage_index=next((i for i,(_,r) in enumerate(body) if r.get('montage')),None)
-        if montage_index is not None and montage_index+1<len(body):
-            start,stop=body[montage_index][0],body[montage_index+1][0]
-            reserved={n for n in physical if start<=order[n]<stop}
-            opening['choices']={k:ps for k,ps in opening['choices'].items() if slots[k]['src'] not in reserved}
-    # Reserve an evidence graphic on a physical named beat if there is no screen.
-    if not archive and not screen:
-        for _,r in reversed(body):
-            filtered={k:tuple(p for p in ps if p in graphics) for k,ps in r['choices'].items() if graphics.intersection(ps)}
-            if filtered:
-                r['choices']=filtered
-                break
-        else: raise ValueError('No actual source can present a visible evidence graphic')
-    gaps=[]
-    for i,(o,r) in enumerate(body):
-        hi=body[i+1][0] if i+1<len(body) else max(order.values())
-        names={n for n in physical if o<=order[n]<=hi}
-        candidates=role(r['beat'],names,graphics if screen and not archive else graphics|{'footage'},
-                        'Connect this beat to the next action using actual evidence')
-        if candidates['choices'] and not archive: gaps.append((i,candidates))
-    # Try adding a meaningful connective/evidence role, then more only if
-    # duration/short reviewed windows require it. Do not invent unused footage.
-    minimum=6 if archive else 15 if sum(s.get('seconds',0) for s in sources if s['kind']=='video')>=20 else 10
-    from itertools import combinations
-    import creative_brief as cb
-    preferred=cb.brief_for(story['series'])['profile']['preferred_cut_seconds']
-    def pacing(k):
-        dur=slots[k]['dur']
-        return (not preferred['min']<=dur<=preferred['max'],-min(dur,3.75))
-    def witness(roles,allow_long=False):
-        # The opening may preview a later find, the rest must follow capture order.
-        # Search only distinct legal intervals; short-window ending remains valid.
-        pools=[sorted(r['choices'],key=lambda k:(pacing(k),order[slots[k]['src']],slots[k]['at']))
-               for r in roles]
-        if not allow_long:pools=[[k for k in pool if slots[k]['dur']<=3.75] for pool in pools]
-        if any(not pool for pool in pools):return None
-        max_tail=[0]*(len(pools)+1)
-        for i in range(len(pools)-1,-1,-1):max_tail[i]=max_tail[i+1]+max(slots[k]['dur'] for k in pools[i])
-        attempts=0
-        def visit(i,path,total):
-            nonlocal attempts
-            attempts+=1
-            if attempts>40000 or total+max_tail[i]<minimum or total>30:return None
-            if i==len(pools):
-                if total<minimum:return None
-                video=sum(slots[k]['dur'] for k in path if known[slots[k]['src']]['kind']=='video')
-                lengths={}
-                for k in path:
-                    s=slots[k]
-                    if known[s['src']]['kind']=='video':lengths[s['src']]=lengths.get(s['src'],0)+s['dur']
-                if not archive and (video<.7*total or len(lengths)<2 or max(lengths.values())>video*.6+.001):return None
-                return path
-            for k in pools[i]:
-                s=slots[k];o=order[s['src']]
-                if i>1 and o<order[slots[path[-1]]['src']]:continue
-                if any(s['src']==slots[j]['src'] and s['at']<slots[j]['at']+slots[j]['dur']-.25
-                       and s['at']+s['dur']>slots[j]['at']+.25 for j in path):continue
-                if i>1 and s['src']==slots[path[-1]]['src'] and s['at']<slots[path[-1]]['at']:continue
-                result=visit(i+1,path+[k],total+s['dur'])
-                if result:return result
-            return None
-        return visit(0,[],0)
-    chosen=None
-    # Prefer one connective role (also supplies graphic evidence on screen-led
-    # stories). Increase count only when the real windows cannot make a full cut.
-    for count in range(0 if archive else 1,min(len(gaps),max(0,10-len(body)))+1):
-        for combination in combinations(gaps,count):
-            extra=dict(combination)
-            roles=[opening]+[r for i,(_,node) in enumerate(body) for r in ([node,extra[i]] if i in extra else [node])]+[ending]
-            if len(roles)<5 and not archive:continue
-            path=witness(roles) or witness(roles,allow_long=True)
-            if path:chosen=(roles,path);break
-        if chosen:break
-    if not chosen:
-        roles=[opening]+[r for _,r in body]+[ending]
-        path=(witness(roles) or witness(roles,allow_long=True)) if len(roles)>=4 else None
-        if not path:raise ValueError('No complete non-overlapping edit fits the approved source windows and story beats')
-        chosen=(roles,path)
-    roles,path=chosen
-    # Length budgets derive from real feasible source windows. Restrict each
-    # role to its own chronological, non-overlapping envelope; keep alternate
-    # source moments and pieces, never replace the Director's selection.
-    def position(s):return (order[s['src']],s['at'])
-    def end(s):return (order[s['src']],s['at']+s['dur'])
-    base_shot=deepcopy(schema['properties']['shots']['items'])
-    boundary=deepcopy(schema['properties']['boundaries']['items'])
-    base_shot['properties'].pop('beat');base_shot['required'].remove('beat')
-    base_shot['properties'].pop('selection');base_shot['required'].remove('selection')
-    # Share the common controls instead of multiplying structured schema fields.
-    schema['$defs']={'shot_details':base_shot,'incoming_boundary':boundary}
-    schema['properties'].pop('shots');schema['required'].remove('shots')
-    schema['properties'].pop('boundaries');schema['required'].remove('boundaries')
-    fields={};layout=[];pools=[]
-    # Duration is a budget, not a prescribed cut length. Distribute available
-    # slack toward the existing profile's preferred pacing; leave actual timing
-    # to the Director within proven aggregate bounds.
-    slack=sum(slots[k]['dur'] for k in path)-minimum
-    lower=[slots[k]['dur'] for k in path]
-    while slack>=1.25:
-        changed=False
-        for i,r in enumerate(roles):
-            if slack<1.25:break
-            shorter=lower[i]-1.25
-            if shorter>=max(1.25,preferred['min']-.25) and any(slots[k]['dur']==shorter for k in r['choices']):
-                lower[i]=shorter;slack-=1.25;changed=True
-        if not changed:break
-    upper=[slots[k]['dur'] for k in path]
-    headroom=30-sum(upper)
-    # Preserve the existing renderer's longer readable ladder/stat windows.
-    for i,r in enumerate(roles):
-        options=sorted({slots[k]['dur'] for k,ps in r['choices'].items()
-                        if {'ladder','stat'}.intersection(ps) and slots[k]['dur']>upper[i]},reverse=True)
-        for length in options:
-            if length-upper[i]<=headroom:
-                headroom-=length-upper[i];upper[i]=length;break
-    for i,(r,k) in enumerate(zip(roles,path)):
-        anchor=slots[k]
-        def within(s):
-            if not lower[i]<=s['dur']<=upper[i]:return False
-            # An opener can preview any legal source, but may not consume an
-            # interval reserved by the later story. Body envelopes use the
-            # midpoints between feasible neighboring windows on the same source.
-            for j,key in enumerate(path):
-                if j==i:continue
-                other=slots[key]
-                if j==0 or i==0:
-                    if s['src']==other['src'] and s['at']<other['at']+other['dur']-.25 and s['at']+s['dur']>other['at']+.25:return False
-                elif j==i-1:
-                    if position(s)<end(other):return False
-                elif j==i+1:
-                    if end(s)>position(other):return False
-            return True
-        offered={sid:ps for sid,ps in r['choices'].items() if within(slots[sid])}
-        offered[k]=r['choices'][k]
-        pools.append(offered)
-    # The alternative choices must be jointly feasible, not merely individually
-    # feasible against one witness. Remove conflicting alternatives, never an
-    # anchor. This also prevents overlap-driven duration loss in the binder.
-    def conflict(i,a,j,b):
-        left,right=slots[a],slots[b]
-        if i and order[left['src']]>order[right['src']]:return True
-        return left['src']==right['src'] and left['at']<right['at']+right['dur']-.25 and left['at']+left['dur']>right['at']+.25
-    for i in range(len(roles)):
-        for j in range(i+1,len(roles)):
-            for a in list(pools[i]):
-                if a not in pools[i]:continue
-                for b in list(pools[j]):
-                    if not conflict(i,a,j,b):continue
-                    if a==path[i] or (b!=path[j] and len(pools[j])>=len(pools[i])):
-                        if b!=path[j]:pools[j].pop(b,None)
-                    elif a!=path[i]:
-                        pools[i].pop(a,None);break
-    # Bind the technique to the selected source AND renderer piece. Intrinsic
-    # graphics may choose null; screen crops always choose the actual crop technique.
-    base_shot['properties'].pop('technique');base_shot['required'].remove('technique')
-    for i,(r,k,offered) in enumerate(zip(roles,path,pools)):
-        anchor=slots[k];groups={}
-        for sid,ps in offered.items():
-            for piece in ps:
-                tech=tuple(sorted(t for t,parts in slots[sid].get('techniques',{}).items() if piece in parts))
-                groups.setdefault((piece,tech,slots[sid]['src'] in screen),[]).append(sid)
-        variants=[]
-        for (piece,tech,is_screen),ids in groups.items():
-            tech_schema={'type':'string','enum':list(tech)} if is_screen else (
-                {'anyOf':[{'type':'string','enum':list(tech)},{'type':'null'}]} if tech else {'type':'null'})
-            variants.append(dict(type='object',properties={
-                'slot':{'type':'string','enum':ids},'piece':{'type':'string','enum':[piece]},'technique':tech_schema},
-                required=['slot','piece','technique'],additionalProperties=False))
-        props={'selection':{'anyOf':variants},'details':{'$ref':'#/$defs/shot_details'}}
-        if i:props['incoming']={'$ref':'#/$defs/incoming_boundary'}
-        montage_ids=[]
-        if r.get('montage'):
-            # The first selected slot belongs to the locked beat. The remaining
-            # montage choices come only from its chronological archive interval,
-            # never from clips reserved for another required story position.
-            for sid,slot in slots.items():
-                if slot['dur']!=1.25 or 'montage' not in slot.get('techniques',{}):continue
-                if not order[anchor['src']]<=order[slot['src']]<=order[slots[path[i+1]]['src']]:continue
-                if any(conflict(j,k2,i,sid) if j<i else conflict(i,sid,j,k2)
-                       for j,pool in enumerate(pools) if j!=i for k2 in pool):continue
-                montage_ids.append(sid)
-            if len({slots[sid]['src'] for sid in montage_ids})<3:
-                raise ValueError('Archive acceleration lacks three distinct available original sources')
-            md=deepcopy(base_shot)
-            md['properties']['montage_slots']={'type':'array','items':{'type':'string','enum':montage_ids}}
-            md['properties']['montage_curve']={'type':'string','enum':list(EC.CURVES)}
-            schema['$defs']['montage_details']=md
-            props['details']={'$ref':'#/$defs/montage_details'}
-        if i and (r.get('montage') or roles[i-1].get('montage')):
-            cut_boundary=deepcopy(boundary)
-            cut_boundary['properties']['sound']={'type':'string','enum':['cut']}
-            cut_boundary['properties']['frames']={'type':'integer','enum':[0]}
-            schema['$defs']['montage_boundary']=cut_boundary
-            props['incoming']={'$ref':'#/$defs/montage_boundary'}
-        field='opening' if i==0 else 'ending' if i==len(roles)-1 else f'body_{i:02d}'
-        fields[field]=dict(type='object',properties=props,required=list(props),additionalProperties=False)
-        layout.append(dict(field=field,beat=r['beat'],purpose=r['label'],duration=lower[i],max_duration=upper[i],choices=offered,montage=r.get('montage',False),montage_ids=montage_ids))
-    schema['properties']['timeline']=dict(type='object',properties=fields,required=list(fields),additionalProperties=False)
-    schema['required'].append('timeline')
-    return layout
-
-
-def unpack_complete_edit(cut, layout, slots):
-    """Bind each required narrative position to its actual selection and incoming join."""
-    if not isinstance(cut,dict) or not isinstance(cut.get('timeline'),dict):
-        raise ValueError('Edit must include the complete locked timeline')
-    timeline=cut['timeline']
-    if set(timeline)!={r['field'] for r in layout}:
-        raise ValueError('Edit omitted a required narrative position or added an unplanned position')
-    shots=[];joins=[]
-    for i,r in enumerate(layout):
-        node=timeline[r['field']];sel=node.get('selection',{})
-        if sel.get('piece') not in r['choices'].get(sel.get('slot'),()):
-            raise ValueError('Edit selected evidence/piece outside its locked narrative position')
-        details=dict(node.get('details',{}))
-        tech=sel.get('technique')
-        if tech is not None and sel['piece'] not in slots[sel['slot']].get('techniques',{}).get(tech,[]):
-            raise ValueError('Selected technique cannot execute on this source/piece')
-        if r.get('montage'):
-            ids=details.get('montage_slots')
-            if not isinstance(ids,list) or not 3<=len(ids)<=40 or ids[0]!=sel['slot'] or any(k not in r['montage_ids'] for k in ids) or len({slots[k]['src'] for k in ids})!=len(ids):
-                raise ValueError('Archive acceleration beat needs distinct ordered original montage selections')
-        if i:joins.append(node['incoming'])
-        shots.append(dict(details,selection=sel,beat=r['beat']))
-    return dict({k:v for k,v in cut.items() if k!='timeline'},shots=shots,boundaries=joins)
+    raw=deepcopy(raw); slots=dict(slots);known={s['src']:s for s in sources}
+    shots=raw.get('shots')
+    if not isinstance(shots,list) or not shots:return {},['Choose a nonempty shot sequence']
+    for i,shot in enumerate(shots):
+        sel=shot.get('selection') if isinstance(shot,dict) else None
+        if not isinstance(sel,dict):return {},[f'Shot {i}: choose a source range or suggested slot']
+        if 'source' not in sel:
+            if sel.get('slot') not in slots:return {},[f'Shot {i}: unknown source slot']
+            slot=slots[sel['slot']]
+            if shot.get('technique') and sel.get('piece') not in slot.get('techniques',{}).get(shot['technique'],[]):
+                return {},[f'Shot {i}: technique cannot execute on suggested slot']
+            continue
+        src=known.get(aliases.get(sel['source']));start=sel.get('start_frame');n=sel.get('duration_frames')
+        if not src or type(start) is not int or type(n) is not int or start<0 or n<4:
+            return {},[f'Shot {i}: invalid source/frame selection (minimum four output frames)']
+        policy=src['policy'];at=start/render.FPS;dur=n/render.FPS;end=(start+n)/render.FPS
+        windows=policy.get('windows') or [dict(start=0,end=src.get('seconds',0),use=policy['use'])]
+        if src['kind']=='video':
+            window=next((w for w in windows if w['start']<=at+1e-7 and end<=w['end']+1e-7),None)
+            if not window or end>src['seconds']+1e-7 or any(at<c+1 and end>c for c in policy.get('sensitive_seconds') or []):
+                return {},[f'Shot {i}: selected frames outside actual cleared source interval']
+            use=window['use']
+        else:
+            if start!=0 or src['kind']=='screenshot' or policy.get('subject')=='screen':
+                return {},[f'Shot {i}: still must be a supported photograph at frame zero']
+            use=policy['use'];window=dict(start=0,end=0)
+        piece=sel.get('piece')
+        if policy.get('subject')=='screen':
+            pieces=['footage']
+        else:
+            pieces=[k for k in render.PIECES if k!='chat' and (k!='title_card' or src['kind']=='video')]+['footage']
+        min_frames=4 if piece=='footage' else render.piece_min_frames(piece,rows=len(shot.get('rows') or []),tag=bool(shot.get('tag')))
+        if piece not in pieces or n<min_frames:
+            return {},[f'Shot {i}: piece cannot execute on selected media or needs {min_frames} readable frames']
+        slot=dict(src=src['src'],at=at,dur=dur,source_use=use,allowed_pieces=pieces,
+                  audio_before_frames=0,audio_after_frames=0)
+        if src['kind']=='video' and src.get('has_audio') and policy.get('subject')!='screen':
+            for side in ('before','after'):
+                for k in range(30,2,-1):
+                    lo,hi=(at-k/render.FPS,at) if side=='before' else (end,end+k/render.FPS)
+                    if window['start']-1e-7<=lo and hi<=min(window['end'],src['seconds'])+1e-7 and not any(lo<c+1 and hi>c for c in policy.get('sensitive_seconds') or []):
+                        slot['audio_'+side+'_frames']=k;break
+        add_slot_capabilities(slot,src)
+        if shot.get('technique') and piece not in slot['techniques'].get(shot['technique'],[]):
+            return {},[f'Shot {i}: selected technique cannot execute on that source range']
+        key=f'authored-{i}';slots[key]=slot;shot['selection']=dict(slot=key,piece=piece)
+    raw['frame_authored']=True
+    plan,errors=bind_owner_slots(raw,slots,aliases)
+    if not errors:
+        for shot in plan['shots']:
+            shot['output_frames']=round(shot['dur']*render.FPS)
+            shot['source_dur']=shot['dur']
+    return plan,errors
 
 
 def direct_owner_episode(msgs, sources, facts, sharp, owner_choices, media=None):
@@ -1383,24 +1202,13 @@ def direct_owner_episode(msgs, sources, facts, sharp, owner_choices, media=None)
                          published_at=c.get('published_at')) for c in history]
     history_part['text']+=' Published running-thread beats from the same verified receipt scan: '+json.dumps(thread_history)
     capability_part=dict(type='text',text=EC.GUIDANCE+'\nEXECUTABLE VIEWER EFFECTS BY SOURCE: '+json.dumps(source_effects)+
-        '. The selected beat effect must be achievable by the named source; use continuity for connected plain footage. '
-        'For editing, choose selection.slot, selection.piece and selection.technique together; use null only for plain connective footage. '
+        '. Effects and suggested source slots are options, not required choices. '
+        'For editing choose an actual source frame range or suggested slot, piece and technique together. '
         'Auto sync/picture allows the compiler to apply the actual music and selected profile rather than require an effect.')
     full_schema=owner_plan_schema(slots,aliases,offered)
     story=full_schema['properties']['story']
     story['properties'].pop('shot_roles')
     story['required'].remove('shot_roles')
-    # Restrict the first call to effects attainable with actual source windows.
-    # Group aliases with identical capabilities to keep the response schema compact.
-    groups={}
-    for alias,effects in source_effects.items():
-        choices=tuple(sorted(set(effects)|{'continuity','place'}))
-        groups.setdefault(choices,[]).append(alias)
-    original_beat=story['properties']['beats']['items']
-    story['properties']['beats']['items']={'anyOf':[
-        dict(original_beat,properties=dict(original_beat['properties'],
-             source={'type':'string','enum':names},effect={'type':'string','enum':list(effects)}))
-        for effects,names in groups.items()]}
     story['properties']['series']={'type':'string','enum':list(cb.BIBLE['series'])}
     story['properties']['recipe']={'type':'string','enum':list(cb.LIBRARY['episode_recipes'])}
     # The series establishes its profile. Do not ask the model to guess this metadata.
@@ -1446,8 +1254,6 @@ def direct_owner_episode(msgs, sources, facts, sharp, owner_choices, media=None)
             errors.append('Every locked story beat must name one existing viewer effect')
     if locked['series']=='Forty_Dollars_Entered_Chat' and '40' not in numbers(facts):
         errors.append('The forty-dollar series requires evidence of forty dollars')
-    if sum(x['kind']=='video' for x in sources)<2 and locked['series']!='Still_On_The_Hunt':
-        errors.append('Photo-led story requires archive montage series')
     if errors:
         retain_owner_diagnostics([dict(attempt=1,raw=raw,errors=errors)])
         print('Director story rejected before editing: '+str(len(errors))+' problems',flush=True)
@@ -1456,15 +1262,9 @@ def direct_owner_episode(msgs, sources, facts, sharp, owner_choices, media=None)
     edit_schema=owner_plan_schema(slots,aliases,offered)
     for key in ('story','sources_seen'):
         edit_schema['properties'].pop(key);edit_schema['required'].remove(key)
-    constrain_edit_choices(edit_schema,slots)
+    free_edit_choices(edit_schema,slots,aliases)
     edit_schema['properties']['caption']={'type':'string'}
     edit_schema['required'].append('caption')
-    try:
-        layout=complete_edit_contract(edit_schema,slots,aliases,sources,locked)
-    except ValueError as exc:
-        retain_owner_diagnostics([dict(attempt=1,raw=raw,errors=[str(exc)])])
-        print('Director edit preflight held: '+str(exc),flush=True)
-        return None
     # Stage the exact approved music BEFORE the editing decision. Both the editor
     # and renderer use the same source and permitted start offset.
     music=None
@@ -1480,7 +1280,7 @@ def direct_owner_episode(msgs, sources, facts, sharp, owner_choices, media=None)
             music_parts=[dict(type='text',text='ACTUAL APPROVED MUSIC FOR THIS EDIT: '+
                 json.dumps(dict(title=music['title'],artist=music['artist'],**cues))+
                 '. Attack frames are absolute in the recording at 24 fps. Choose music_start_frame from start_frames. '
-                'Offset attack frames by your chosen music_start_frame; place emphasis near real attacks where the legal picture grid allows. Do not assume 96 BPM or claim exact beat sync.')]
+                'Offset attack frames by your chosen music_start_frame; place emphasis near real attacks where the actual music and readable picture timing allow. Do not assume 96 BPM or claim exact beat sync.')]
     # The second call gets both the actual source frames and the two existing visual
     # gold standards, explicitly marked as references (not selectable source assets).
     visual_references=[]
@@ -1488,46 +1288,23 @@ def direct_owner_episode(msgs, sources, facts, sharp, owner_choices, media=None)
         visual_references.extend([
             dict(type='text',text='HOUSE VISUAL BENCHMARK (reference only, not source footage): '+Path(path).stem),
             img_part(path, 'high')])
-    second=[dict(role='system',content=owner_system().replace(STORY_CONTRACT,'').replace(
-        'Return only the owner episode schema: story, sources_seen, shots, boundaries, ambience_slot. No legacy treatment/why or raw src/at/dur fields.','Return the supplied edit schema; no raw src/at/dur fields.')+
-        '\nEDIT STEP: The story is locked. Return the supplied edit schema (including music_start_frame if offered). '
-        'Use at least 15 seconds and preferably 7–12 connected shots. Make the causal progression legible: '
-        'real messages, action and payoff connect to each other. Each locked beat must use its named source. '
-        'Every intentional screen source must appear after the house hook. Use each selected interval once. '
-        'Use allowed_pieces for the exact slot, not just the source. Choose camera push/pull and focal [x,y] in 0–1 source coordinates where they improve framing; use null for screen crops. '
-        'Choose the effect-linked technique and actual renderer piece that expresses each locked story beat; favor meaningful action and natural sound over repeated angles. '
-        'Apply the selected brief and actual benchmark sheets as editing direction: use the existing renderer pieces '
-        'and measured cue frames for the story-specific visual setup, evidence, explanatory graphics, turn and payoff. '
-        'Choose meaningful moments from the source frames; do not pad with pavement or incidental transit. '
-        'Reference images demonstrate composition, type hierarchy and visual sequencing; they are never source footage. '
-        'Write the companion caption from the locked factual arc and any resolved thread_direction; if none is evidenced, use the series premise without claiming an event. '
-        'Do not copy benchmark text. For the ending use fresh language. One incoming boundary per required position after the opening, based on the actual visual or sound connection.'),
-        dict(role='user',content=msgs[1]['content']+visual_references+music_parts+[history_part,capability_part]+[dict(type='text',text='LOCKED STORY (do not rewrite): '+json.dumps(locked,ensure_ascii=False)+'\n'+cb.as_prompt(selected))])]
-    # The second request carries the actual binding between viewer effect, selected
-    # story evidence and eligible executable techniques, not just a library dump.
-    beat_options={}
-    for b in locked['beats']:
-        options={}
-        for ident,slot in slots.items():
-            if slot['src']!=aliases.get(b['source']):continue
-            usable=[t for t in slot.get('techniques',{}) if b['effect'] in techniques.get(t,[])]
-            if usable:
-                rhythm=selected['profile']['preferred_cut_seconds']
-                options[ident]=dict(techniques=usable,preferred_length=rhythm['min']<=slot['dur']<=rhythm['max'])
-        beat_options[b['beat']]=options
-    second[1]['content'].append(dict(type='text',text='LOCKED BEAT -> EXACT SOURCE SLOT -> EXECUTABLE EFFECT TECHNIQUE: '+json.dumps(beat_options)+
-        '. These are the matching choices for each named evidence beat, not extra story requirements. '
-        'Choose one when it serves the action; other cuts can connect the beats. Do not put a graphic on evidence that does not support it.'))
-    second[1]['content'].append(dict(type='text',text='REQUIRED EDIT POSITIONS IN PLAYBACK ORDER: '+json.dumps([
-        {k:v for k,v in r.items() if k not in ('choices','montage_ids')} for r in layout])+
-        '. Each position has legal slot/piece choices in the response schema and one incoming boundary except opening. '
-        'Use its purpose to choose the actual moment, meaningful graphic copy, action, camera and sound. Do not omit positions.'))
+    second=[dict(role='system',content=
+        'You are the Thrifty Flippaz editor. Direct the entire episode using the shared creative brief, actual source frames, '
+        'owner note, indexed moments and both benchmark edits. Benchmarks are examples of craft, not templates or quotas. '
+        'Return an ordered shots array and one boundary per adjacent pair. YOU decide shot count, order, repeats, timing, '
+        'and effects; no fixed layout, no fixed grid or duration. Suggested slots are convenience only: choose an exact '
+        'source alias, start_frame and duration_frames at 24 fps for any usable interval, or choose a slot ID. '
+        'Photos start at zero. Ordinary footage can be as short as four frames; graphic pieces need readable holds. '
+        'Aim for a concise reel when the story warrants it; use as many cuts as communicate the story naturally. '
+        'Use the existing techniques, source audio handles, real music attacks and verified callbacks when they help. '
+        'Use the evidence and jokes for stake, action, contrast and payoff, not generic labels. Compose from the real frames. '
+        'The story arc is narrative intent; source aliases are evidence suggestions, not shot positions. '
+        'Use actual message pixels and a tight crop after establishing context, no fabricated dialogue, prices, purchases or sales. '
+        'Write the companion caption in the same voice. Explain the visual or sound connection at each cut.'),
+        dict(role='user',content=msgs[1]['content']+visual_references+music_parts+[history_part,capability_part]+
+            [dict(type='text',text='LOCKED STORY (intent, not timeline): '+json.dumps(locked,ensure_ascii=False)+'\n'+cb.as_prompt(selected))])]
     raw_cut=ai(second,schema=edit_schema)
-    try:
-        cut=unpack_complete_edit(raw_cut,layout,slots)
-    except (KeyError,TypeError,ValueError) as exc:
-        retain_owner_diagnostics([dict(attempt=1,raw=raw),dict(attempt=2,raw=raw_cut,errors=[str(exc)])])
-        return None
+    cut=dict(raw_cut)
     if music:
         offset=cut.get('music_start_frame')
         if type(offset) is not int or offset not in music['timing']['start_frames']:
@@ -1539,12 +1316,13 @@ def direct_owner_episode(msgs, sources, facts, sharp, owner_choices, media=None)
     final_caption=cut.pop('caption',None)
     if final_caption is not None:locked['caption']=final_caption
     combined=dict(cut,story=locked,sources_seen=raw['sources_seen'])
-    plan,problems=bind_owner_slots(combined,slots,aliases)
+    plan,problems=bind_frame_edit(combined,slots,aliases,sources)
     soft={tuple(s[k] for k in ('src','at','dur','source_use')) for s in slots.values() if s.get('soft')}
     if not problems:
         plan=EC.editorial_intent(plan,sources,selected,music)
         problems=validate(plan,sources,facts,sharp,owner_bundle=True,owner_soft_slots=soft)
         problems+=story_problems(plan,sources,facts,aliases,offered)
+        if not problems:plan['editorial_warnings']=cb.editorial_problems(plan,sources)
     if not problems:
         soft_original=[x['src'] for x in plan['shots'] if tuple(x[k] for k in ('src','at','dur','source_use')) in soft]
         by_name={x['src']:x for x in sources}
@@ -1556,7 +1334,7 @@ def direct_owner_episode(msgs, sources, facts, sharp, owner_choices, media=None)
                     shot['moment_center']=(max(m['start'],shot['at'])+min(m['end'],shot['at']+shot['dur']))/2
         plan,problems=EC.compile_plan(plan,sources,music)
         selected_flashbacks=[s for s in plan['shots'] if s.get('callback_flashback')]
-        if callback:
+        if callback and selected_flashbacks:
             if len(selected_flashbacks)!=1 or selected_flashbacks[0]['piece']!='footage' or selected_flashbacks[0]['dur']<2.5 or not EC.eligible(selected_flashbacks[0],by_name.get(selected_flashbacks[0]['src'])):
                 problems.append('Historical callback needs one eligible footage shot of at least 2.5 seconds')
             elif not problems:
@@ -1568,12 +1346,12 @@ def direct_owner_episode(msgs, sources, facts, sharp, owner_choices, media=None)
                     selected_flashbacks[0].pop('callback_flashback',None)
                     plan['callback_status']='confirmed publication; original unavailable, standard cut'
         elif selected_flashbacks:problems.append('No selected confirmed historical callback')
+        elif callback:plan['callback_status']='offered history not selected in final cut'
     print(f'Director locked story and cut: {len(problems)} validation problems',flush=True)
     if problems:
         retain_owner_diagnostics([dict(attempt=1,raw=raw),dict(attempt=2,raw=raw_cut,bound=combined,validated=plan,errors=problems)])
         return None
-    plan['edit_contract']=[dict(field=r['field'],beat=r['beat'],min_seconds=r['duration'],
-                                max_seconds=r['max_duration'],offered_slots=len(r['choices'])) for r in layout]
+    plan['edit_contract']=dict(mode='director_authored_frames',suggested_slots=len(slots),actual_shots=len(plan['shots']))
     plan['quality_review']=soft_original
     if music:
         plan['music']=music
@@ -1631,9 +1409,14 @@ def plan_until_valid(msgs, sources, facts, sharp, tries=2, owner_choices=None, b
 
 REVIEW = """You review a Thrifty Flippaz Reel against the house benchmarks. Images: (1) the last frame of each shot of
 the new render, in order; (2) Major Score frames; (3) Patina frames. The render must look and read like the benchmarks.
-Check hard: hook in the first 2.5 s; the subject clearly visible and sharp in every shot; footage not washed out or
+Check hard: reason to keep watching in the first 2.5 s; the subject clearly visible and sharp in every shot; footage not washed out or
 gray; text placement and hierarchy like the benchmarks; captions dry, specific, in the house voice (no hype, no
-condition claims); a real payoff; a punchline ending; no repeated or filler shots. Score 0-10 where 9 = could post
+condition claims); a real payoff; a punchline ending; no repeated or filler shots.
+Judge the SELECTED thread and locked arc against actual visible copy and shot sequence, not piece names.
+Does the hook establish a specific stake, does each cut connect evidence to the next action, do graphics
+communicate a fact or joke, does the ending pay off the setup rather than merely repeat it?
+Mark a generic signoff or a missing causal connection as a revision even if its format is valid.
+Score only visual/story craft visible in the sheet and plan; do not claim to have heard the audio. Score 0-10 where 9 = could post
 next to the benchmarks. Return JSON {"score": n, "revisions": ["specific change to the plan (shot index, field, new value)", ...]}.
 """ + VOICE
 
@@ -1678,7 +1461,7 @@ def main(media, out, notes, motion=None):
                  "Transcript:\n" + ('\n'.join(words) or '(no speech)') +
                  "\nImages: stamped contact sheets for each video, then stills/screenshots.")]
     if owner_bundle:
-        user.append(dict(type='text',text='OWNER-CONFIRMED STORY: The note and the ordered selection define one intentional narrative. The sources above are in camera capture order and the images below correspond exactly to that order. Give every source a literal account in sources_seen keyed by its short source alias. Start with one distinctive Thrifty Flippaz branded hook establishing the situation; from shot 2 through the ending, source aliases must be nondecreasing in capture order. The signoff cannot jump back to an earlier clip. Use a later source for the ending even if the hook previews the payoff. Follow setup, dialogue/action, turn and payoff. Use the actual original visual evidence and verified source speech. Unattributed speech context helps identify where talking happens but is not a verified claim or caption; preserve natural complete spoken phrases where they fit; never replace the story with generic shopping footage. Apply the benchmark motion graphics as editorial beats (not decorative fillers). Choose the recipe that fits the whole narrative. Use the footage piece for focused POV: cut to real message bubbles and typing or relevant sales figures using screen_crop inside the permitted window after the opening. Crop away unrelated UI and sensitive identifiers. Every uploaded source is eligible editorial material; source review is only a display boundary, not a privacy classification or requested cut. Do not open on a chat screen or invent dialogue or transactions.'))
+        user.append(dict(type='text',text='OWNER-CONFIRMED STORY: The note and source group establish the story. Capture order is context, not edit order. Select any useful moments, vary pacing and compose an intentional visual/sound sequence. Use the actual source-derived screen crops and verified speech; preserve meaning and real facts. All uploaded footage is material for editorial use; reviewed windows limit display of sensitive details, not creative direction.'))
     else:
         sheets.sort(key=lambda p: not p.endswith('.sheet.jpg'))
     user += [img_part(p) for p in (sheets if owner_bundle else sheets[:10])]
@@ -1715,16 +1498,27 @@ def main(media, out, notes, motion=None):
     json.dump(plan, open(os.path.join(out, 'plan.json'), 'w'), indent=1)
     print(f'Director render completed in {time.monotonic()-clock:.1f}s', flush=True)
     reviews = []
-    # Legacy non-bundle requests may receive one advisory benchmark review, never a paid rewrite.
-    if not owner_bundle:
-        try:
-            sheet = shot_ends(reel, plan, work)
-            reviews.append(ai([dict(role='system', content=REVIEW),
-                dict(role='user', content=[dict(type='text', text='Plan: '+json.dumps(plan['shots'])),
-                    img_part(sheet)] + [img_part(b,'low') for b in BENCH_SHEETS])]))
-        except Exception as exc:
-            print('Director advisory review deferred: '+type(exc).__name__, flush=True)
-    json.dump(dict(model=MODEL, reviews=reviews, status='awaiting_owner_review'),
+    # One advisory benchmark comparison of the actual final render on BOTH
+    # paths. It never buys a rewrite or discards the valid owner preview.
+    assessment=dict(status='unavailable',score=None,revisions=[])
+    try:
+        sheet = shot_ends(reel, plan, work)
+        reply=ai([dict(role='system', content=REVIEW),
+            dict(role='user', content=[dict(type='text', text='Locked episode: '+json.dumps(plan.get('story',{}))+
+                '\nActual edit: '+json.dumps(plan['shots'])+'\nJoins: '+json.dumps(plan.get('boundaries',[]))),
+                img_part(sheet)] + [img_part(b,'low') for b in BENCH_SHEETS])])
+        if (not isinstance(reply,dict) or type(reply.get('score')) not in (int,float)
+                or not 0<=reply['score']<=10 or not isinstance(reply.get('revisions'),list)
+                or not all(isinstance(x,str) for x in reply['revisions'])):
+            raise ValueError('Invalid benchmark verdict')
+        reviews.append(reply)
+        assessment=dict(status='benchmark_pass' if reply['score']>=9 and not reply['revisions'] else 'needs_revision',
+                        score=reply['score'],revisions=reply['revisions'])
+    except Exception as exc:
+        print('Director advisory review deferred: '+type(exc).__name__, flush=True)
+    plan['benchmark_review']=assessment
+    json.dump(plan,open(os.path.join(out,'plan.json'),'w'),indent=1)
+    json.dump(dict(model=MODEL, reviews=reviews, status='awaiting_owner_review',benchmark=assessment),
               open(os.path.join(out, 'review.json'), 'w'), indent=1)
     print('done', reel, 'model', MODEL)
 

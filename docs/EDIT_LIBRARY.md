@@ -8,7 +8,7 @@ The Studio director picks techniques by the effect a beat needs, from this map o
 
 - A cut is judged in this order: emotion, story, rhythm, eye-trace, 2D plane, 3D space. Sacrifice from the bottom up; never give up emotion or story for rhythm.
 - Decide the hook before cutting: the first 0-2.5 s must give a reason to stay (curiosity, a number, a contradiction).
-- Cuts land on the 1.25 s grid (30 frames); the benchmarks' music is 96 BPM, 15 frames per beat.
+- The reference edits use a 1.25 s grid (30 frames); direct each new cut at the frame that serves the story and actual soundtrack. The grid is a reference, not a requirement.
 - Background keeps moving while text sits still; each new fact enters separately.
 - Every number on screen comes from Jay or a record; label estimates as estimates.
 - Dry, understated captions; the cut or the picture lands the joke, not an explanation.
@@ -201,9 +201,9 @@ The Studio director picks techniques by the effect a beat needs, from this map o
 
 *cut · built (Studio B) · effects: momentum, continuity*
 
-- **What:** Straight cut, timed to the 1.25 s grid / music beat.
+- **What:** Straight cut timed to the musical accent or picture action.
 - **Why it works:** Rhythm (Murch's third criterion): cuts that land on the pulse feel 'right'.
-- **Rule:** Base slot grid is 30 frames; the compiler may resolve safe cuts to measured attacks in the approved recording.
+- **Rule:** Choose actual picture timing in frames; the compiler resolves requested safe cuts to measured attacks in the approved recording.
 - **Avoid:** Cutting mid-word in a caption read.
 - **How we do it:** Studio boundary sync_anchor attack resolves bounded timing shifts against actual approved music attack frames for nonspeech footage; graphic sync_anchor attack shifts existing emphasis entrance when safe. Null/grid retains old timing.
 - **Benchmark:** Patina cuts every 2.5 s

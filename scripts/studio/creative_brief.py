@@ -16,6 +16,7 @@ A story plan names its series, recipe, ordered beats with a purpose and the sour
 optionally one thread beat (callback) with the evidence present for it, and the ending.
 """
 import hashlib
+import re
 import sys
 import json
 from pathlib import Path
@@ -129,8 +130,12 @@ def resolve_thread(story, facts, sources, aliases, bundle, callbacks):
             src=source_by_name[aliases[alias]]
             actual=norm(json.dumps({k:src.get(k) for k in ('description','objects','moments','analyzed_report')},ensure_ascii=False))
         else:continue
-        if len(quote)>=6 and quote in actual:
-            evidence[row['key']]=str(alias)+':'+hashlib.sha256(quote.encode()).hexdigest()[:16]
+        # Accept sentence-end punctuation differences, not changed words or
+        # partial numbers ($20 must not match $200 or $20.50).
+        phrase=quote.rstrip('.!?')
+        match=re.search(r'(?<![\w$])'+re.escape(phrase)+r'(?=$|\s|[,;:!?](?!\d)|\.(?!\d)|["}\]])',actual) if len(phrase)>=6 else None
+        if match:
+            evidence[row['key']]=str(alias)+':'+hashlib.sha256(match.group().encode()).hexdigest()[:16]
     receipts=[]
     for c in callbacks:
         record=c.get('receipt',{}).get('creative',{})
@@ -288,6 +293,51 @@ def check_shots(story, shots, sources=()):
     for beat in beats:
         if beat not in named:
             problems.append(f'story beat {beat} has no shot')
+    return problems
+
+
+# These are evidence/connection checks, not an automated humor score. The
+# actual visual benchmark reviewer still decides whether the story lands.
+def editorial_problems(plan, sources):
+    story=plan.get('story',{});shots=plan.get('shots',[])
+    if not shots:return ['Editorial: no visual sequence']
+    common=set('a an the and or of to for from in on by as is are was were be been it its with at this that these those my i me you your he she we our they them his her their then now next here there some something stuff thing things great nice good ready more another into over just really very today tomorrow yesterday again actual real really look looking see show shot frame clip footage action cut transition continue story beat view viewer picture source evidence moment details detail found find going went get got take taking'.split())
+    def terms(text):
+        return {w.rstrip('s') for w in re.findall(r'\$?\d+(?:\.\d+)?|[a-z]{3,}',str(text).casefold())
+                if w not in common}
+    def copy(s):
+        # Count only text that the selected renderer piece actually draws.
+        keys={'hook':('lines',),'tag':('lines',),'callout':('label',),'reveal':('lines',),
+              'gag_card':('caption','lines'),'signoff':('lines','foot'),'sticker':('lines','tag'),
+              'ladder':('lines','rows'),'stat':('lines','rows')}.get(s.get('piece'),())
+        return ' '.join(str(s.get(k) or '') for k in keys)
+    arc=terms(' '.join(str(story.get(k,'')) for k in ('setup','turn','payoff','journey')))
+    beats={b['beat']:b for b in story.get('beats',[])}
+    visible=[copy(s) for s in shots]
+    on_screen=terms(' '.join(visible)); problems=[]
+    # Do not count a generic brand kicker or the poster caption as visible stakes.
+    if arc and not terms(visible[0]) & arc and shots[0].get('piece')!='title_card':
+        problems.append('Editorial: hook copy must establish a specific stake from the locked arc')
+    if arc and not on_screen & arc:
+        problems.append('Editorial: visible copy never communicates the locked story')
+    # A resolved running beat is no longer optional metadata. Use its cue in
+    # fresh visible copy (or the supplied bridge); no claim of an invented event.
+    thread=story.get('thread_direction')
+    if thread:
+        cue=terms(str(thread.get('bridge',''))+' '+str(thread.get('sample_only') or ''))
+        if cue and not on_screen & cue:
+            problems.append('Editorial: resolved '+str(thread['beat'])+' never reaches visible copy; use its bridge or a specific fresh line')
+    known={s['src']:s for s in sources}
+    def context(shot):
+        src=known.get(shot.get('src'),{})
+        return terms(str(src.get('description',''))+' '+str(src.get('objects',[]))+' '+
+                     str(beats.get(shot.get('beat'),{}).get('purpose',''))+' '+copy(shot))
+    for i,j in enumerate(plan.get('boundaries',[])):
+        why=str(j.get('why',''))
+        if len(why.split())<4 or not terms(why)&(context(shots[i])|context(shots[i+1])|arc):
+            # Montage internals are mechanically compiled from the real sequence.
+            if not (shots[i].get('montage_curve') and shots[i+1].get('montage_curve')):
+                problems.append(f'Editorial: boundary {i+1} lacks a specific connection to its adjacent action or story')
     return problems
 
 

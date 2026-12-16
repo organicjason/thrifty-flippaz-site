@@ -658,7 +658,8 @@ def main():
         path.write_text(json.dumps(plan, indent=1))
         receipt=dict(version=1,run_id=os.environ.get('GITHUB_RUN_ID'),review_only=True,
                      sha256=digest(reel),plan_sha256=digest(path),sources=plan['studio']['sources'],
-                     qa=dict(frames=count,technical_checks=True,editorial_approval=None))
+                     qa=dict(frames=count,technical_checks=True,editorial_approval=None,
+                             benchmark=plan.get('benchmark_review',{'status':'unavailable'})))
         bundle=os.getenv('TF_OWNER_BUNDLE','')
         story=plan.get('story',{})
         if (re.fullmatch(r'[a-f0-9]{64}',bundle) and plan.get('creative_brief_sha256')

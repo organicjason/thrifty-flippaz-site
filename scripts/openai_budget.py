@@ -156,7 +156,7 @@ def reserve(drive, work, model, max_input_tokens, max_output_tokens, purpose):
 
 
 @contextmanager
-def reserve_studio(model):
+def reserve_studio(model, output_tokens=4096):
     """Bound text and all images together by the model context. No unpriced fallback."""
     from video_intake import Drive, WORK
     if not os.getenv('RCLONE_CONFIG') or not os.getenv('TF_SERIAL_VIDEO_BUDGET'):
@@ -164,5 +164,6 @@ def reserve_studio(model):
     with tempfile.TemporaryDirectory() as tmp:
         d = Drive(Path(tmp),Path(tmp))
         d.root, d.config = 'tf:', Path(os.environ['RCLONE_CONFIG'])
-        yield reserve(d, WORK, model, 128000, 4096, 'studio')
+        yield reserve(d, WORK, model, 128000, output_tokens, 'studio')
+
 
