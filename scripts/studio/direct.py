@@ -294,7 +294,7 @@ def numbers(text):
     return set(re.findall(r'\d+(?:\.\d+)?', text.replace(',', '')))
 
 
-SKIP = ('source_use','piece', 'src', 'at', 'dur', 'frac', 'gold', 'struck', 'me', 'pos')
+SKIP = ('source_use','piece', 'src', 'at', 'dur', 'frac', 'gold', 'struck', 'me', 'pos', 'beat')
 
 
 def strings(shot):
@@ -687,7 +687,7 @@ def _nonempty(value):
     return isinstance(value,str) and bool(value.strip())
 
 
-def story_problems(plan, sources, facts=""):
+def story_problems(plan, sources, facts="", aliases=None):
     """Validate the episode contract and the adjacent-cut contract against exact source intervals."""
     problems=[]
     story=plan.get('story')
@@ -711,6 +711,18 @@ def story_problems(plan, sources, facts=""):
     if not isinstance(boundaries,list) or len(boundaries)!=max(0,len(shots)-1):
         return problems+['One ordered boundary is required for every adjacent shot pair']
     known={s['src']:s for s in sources}
+    if aliases is not None:
+        import creative_brief as cb
+        problems+=cb.story_problems(plan,aliases.keys())
+        # A named source in the beat plan must appear in an actual shot carrying it.
+        for beat in story.get('beats',[]):
+            if isinstance(beat,dict) and beat.get('source') in aliases:
+                if not any(x.get('beat')==beat.get('beat') and x.get('src')==aliases[beat['source']] for x in shots):
+                    problems.append('Story beat '+str(beat.get('beat'))+' does not use its named evidence source')
+        if story.get('callback'):
+            # No structured transaction/publication evidence is wired to this owner entry yet.
+            # Never treat AI-asserted evidence key names as actual evidence or invent what was published.
+            problems.append('No verified callback evidence references supplied; use the series premise and voice without claiming a specific callback')
     for i,join in enumerate(boundaries):
         if not isinstance(join,dict) or not _nonempty(join.get('why')) or join.get('picture') not in ('cut','match_cut'):
             problems.append(f'Boundary {i+1}: give a cut or match_cut and why the actual pictures connect')
@@ -749,7 +761,13 @@ def story_problems(plan, sources, facts=""):
 
 STORY_CONTRACT = """
 Direct the WHOLE episode before deciding shot slots. Return a story object first, then shot list, then boundaries.
-story: {series, recipe, profile, setup, turn, payoff, journey, caption, shot_roles:[one reason per shot]}.
+story: {series, recipe, profile, setup, turn, payoff, journey, ending, caption,
+        beats:[{beat:"exact series beat ID",purpose:"why it matters",source:"source alias"}],
+        shot_roles:[one reason per shot], callback:null}.
+Every shot names its story beat using beat:"exact beat ID" (hook first / ending last also allowed).
+Use the actual ordered beats for the chosen series; choose a series whose full set fits the source material.
+Each named beat must use its actual evidence source. No specific callback without verified evidence references;
+the premise and ongoing journey can still guide the story and humor.
 Use the real series and recipe for this material, not a forced joke. The journey is the larger business-story
 connection; each shot must make the setup, turn or payoff clearer. Keep the actual user's meaning.
 The caption is the companion social copy from this same story, grounded only in owner notes and evidence.
@@ -784,10 +802,7 @@ def plan_until_valid(msgs, sources, facts, sharp, tries=2, owner_choices=None, b
                 probs=validate(plan,sources,facts,sharp,activity_only=alternate,
                                owner_bundle=bool(os.environ.get('TF_OWNER_BUNDLE')),owner_soft_slots=soft)
                 if owner_choices:
-                    probs+=story_problems(plan,sources,facts)
-                    if brief is not None:
-                        from creative_brief import check_story
-                        probs+=check_story(plan.get('story',{}),brief)
+                    probs+=story_problems(plan,sources,facts,aliases=owner_choices[1])
             except (TypeError,ValueError,KeyError,AttributeError) as exc:
                 if not owner_choices:
                     raise
@@ -876,16 +891,19 @@ def main(media, out, notes, motion=None):
     if owner_choices:
         system+=STORY_CONTRACT
         user.append(dict(type='text',text='Use the short IDs in sources_seen and slot IDs for every shot; exact coordinates come from the catalog.'))
-        # Fail closed while the shared brief adapter is awaiting the joint integration.
-        # No paid model call until the current guidance is available through the one adapter.
-        from creative_brief import brief_for, as_prompt
-        brief=brief_for()
+        from creative_brief import full,as_prompt
+        brief=full()
+        system=system.replace(VOICE,"Follow the supplied shared creative brief for voice, direction and examples.")
         user.append(dict(type='text',text=as_prompt(brief)))
     msgs = [dict(role='system', content=system), dict(role='user', content=user)]
     plan = plan_until_valid(msgs, sources, facts, sharp, owner_choices=owner_choices, brief=brief)
     if not plan:
         raise SystemExit('director could not produce a valid plan')
     plan = apply_motion(plan, motion)
+    if brief is not None:
+        # Private sealed plan records precisely which shared direction was supplied.
+        plan['creative_brief']=brief
+        plan['creative_brief_sha256']=hashlib.sha256(json.dumps(brief,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
     reel = os.path.join(out, 'reel.mp4')
     # Preserve the first valid plan. Owner review is the actual delivered MP4,
     # not another paid review/rewrite loop which can discard a successful render.
