@@ -58,11 +58,16 @@ def comments(issue):
 
 
 def review_state(number, pr, thread, sha, owner):
-    """Allow only the specified #296 handoffs, each with its own revision-bound record."""
+    """Allow only specified owner handoffs, each requiring a revision-bound record."""
     entries = list(thread)
     states = assess(entries, sha, owner)
     branch = pr['head']['ref']
-    if issue_for(pr) != '296' or pr.get('base', {}).get('ref') != 'production/cloudflare':
+    issue = issue_for(pr)
+    # Jay explicitly delegated the pending #317 merge while Claude is unavailable.
+    # Limit this to the exact PR/branch/target; the authorization comment pins the head.
+    studio = (issue == '315' and str(number) == '317' and
+              branch == 'joint/315-studio-sight')
+    if (issue != '296' and not studio) or pr.get('base', {}).get('ref') != 'production/cloudflare':
         return states
     labels = branch == 'joint/296-labels' and (str(number) == '301' or
         (str(number) == '303' and 'Follow-up to #301. Structured labels for #296.' in (pr.get('body') or '')))
@@ -76,7 +81,7 @@ def review_state(number, pr, thread, sha, owner):
     # One owner-approved #296 follow-up, with a separate SHA-bound record.
     first = (str(number)=='307' and branch=='joint/296-first-classification' and
              'One initial camera pass only. Maximum $0.24.' in (pr.get('body') or ''))
-    if not (labels or renderer or day or repair or first) or states['Claude'] == 'object':
+    if not (labels or renderer or day or repair or first or studio) or states['Claude'] == 'object':
         return states
     # This records the owner's explicit delegation, never a vote attributed to Claude.
     approval = 'pending'
@@ -123,3 +128,4 @@ def main():
 
 if __name__ == '__main__':
     main()
+

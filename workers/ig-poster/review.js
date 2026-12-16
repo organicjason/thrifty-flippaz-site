@@ -1,3 +1,4 @@
+import {studioBundleReview} from "./studio-bundles.js";
 import {BASE,clock,book,hash,validHash,calendarPrior,calendarWeek,requireThat as need} from "./day.js";
 import {html} from "./screen.js";
 const headers={"Cache-Control":"private,no-store","Referrer-Policy":"no-referrer","X-Robots-Tag":"noindex",
@@ -101,6 +102,7 @@ export async function movie(env,v,range,head){
 export async function review(req,env) {
   const u=new URL(req.url), path=u.pathname, post=req.method==="POST";
   if(u.origin!==BASE) return json({},403);
+  if(path==="/day/studio"||path.startsWith("/day/studio/"))return studioBundleReview(req,env);
   if(path==="/day" && req.method==="GET") return new Response(html,{headers:{...headers,"Content-Type":"text/html; charset=utf-8"}});
   if(post && (req.headers.get("Origin")!==BASE || req.headers.get("Content-Type")!=="application/json" ||
      Number(req.headers.get("Content-Length"))>100000))return json({},403);
@@ -163,3 +165,4 @@ export async function review(req,env) {
   }
   return json({},404);
 }
+

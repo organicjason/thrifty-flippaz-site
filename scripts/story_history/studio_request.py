@@ -59,11 +59,20 @@ def request(history, output):
     for field in ("subject", "series", "plot_id", "content_type"):
         if any(c in str(output.get(field) or "") for c in "\r\n"):
             return None, "unsafe field"
+    owner = output.get("owner_bundle") is True
+    refs = {m["id"]:m for e in events_for(history,output) for m in e.get("media",[])} if owner else {}
     ids, digests = [], set()
     for k in dict.fromkeys(output["sources"]):
         a = assets.get(k, {})
+        ref = refs.get(k,{})
+        if owner and ref.get("kind")=="screenshot":
+            continue  # context only, never stage a raw screen
+        if owner and ref.get("sha256") and ref["sha256"]!=a.get("sha256"):
+            return None, "selected source changed or is not indexed"
         # positive clearance only: an explicit index decision or a digest-matched public label (history.catalog)
         if not (ID.fullmatch(k) and a.get("cleared") is True and not a.get("private") and a.get("sha256")):
+            if owner:
+                return None, "selected source awaits review; do not drop story beats"
             continue
         if a["sha256"] in digests:
             continue                                  # an alias of footage already listed
@@ -81,7 +90,7 @@ def request(history, output):
     for k in videos:
         plans = by_digest.get(assets[k]["sha256"], set())
         covered = plans if covered is None else covered & plans
-    if covered:
+    if covered and not owner:
         return None, "already rendered in " + sorted(covered)[0]
     text = notes(history, output, ids)
     if not text:
@@ -89,7 +98,8 @@ def request(history, output):
     head = (f"# Studio request from story history (#270): {output['subject']} "
             f"({output.get('series') or output.get('content_type')}, {output.get('plot_id')}). Edit by hand or regenerate.\n"
             "# Lines: \"motion: b\", \"notes: ...\" (recorded facts only) and Drive file IDs (videos and stills).\n")
-    body = head + "motion: b\nnotes: " + text + "\n" + "".join(k + "\n" for k in ids)
+    bundle = "bundle: "+output["subject"][7:]+"\n" if owner else ""
+    body = head + bundle + "motion: b\nnotes: " + text + "\n" + "".join(k + "\n" for k in ids)
     if list(dict.fromkeys(re.findall(r"^[A-Za-z0-9_-]{20,}$", body, re.M))) != ids:
         return None, "request parse mismatch"        # what workspace.request_ids() would stage
     return body, None

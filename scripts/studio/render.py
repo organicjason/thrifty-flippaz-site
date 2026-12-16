@@ -511,6 +511,24 @@ def _over(frame, L, alpha=1.0, dy=0.0, wipe=None, f=0, start_f=0, grow_f=None):
     frame[cy0:cy1, x0:x1] = (reg * (1 - a) + rgb * a + 0.5).astype(np.uint8)
 
 
+def valid_screen_crop(crop):
+    """A bounded focus region on a 0–1000 source-relative grid, never a whole-screen insert."""
+    if not isinstance(crop,dict) or set(crop)!={'x','y','w','h'} or any(type(v) is not int for v in crop.values()):
+        return False
+    x,y,w,h=(crop[k] for k in ('x','y','w','h'))
+    return 0<=x and 0<=y and 100<=w and 100<=h and x+w<=1000 and y+h<=1000 and w*h<=850000
+
+
+def screen_crop_filter(shot):
+    crop=shot.get('screen_crop')
+    if not shot.get('owner_screen') or not valid_screen_crop(crop):
+        raise ValueError('Reviewed screen footage needs a bounded focus crop')
+    x,y,w,h=(crop[k] for k in ('x','y','w','h'))
+    # Round inwards to even pixels before scaling, so no pixels outside the selected region are shown.
+    return (f'crop=w=2*floor(iw*{w}/2000)-2:h=2*floor(ih*{h}/2000)-2:'
+            f'x=2*ceil(iw*{x}/2000):y=2*ceil(ih*{y}/2000),')
+
+
 def _source_frames(shot, media, fh, n):
     """Yield n prescaled RGB frames (video decoded at 24 fps, still repeated, or green when the
     shot has no src). A named source that is missing or decodes to no frames is an error, never
@@ -521,7 +539,9 @@ def _source_frames(shot, media, fh, n):
     pw, ph = int(W * MO.PRESCALE) // 2 * 2, int(fh * MO.PRESCALE) // 2 * 2
     if src and is_video(src):
         tm = TONEMAP if hdr(src) else ''
-        vf = f'{tm}fps={FPS},scale={pw}:{ph}:force_original_aspect_ratio=increase,crop={pw}:{ph},format=rgb24'
+        vf = (f'{tm}fps={FPS},{screen_crop_filter(shot)}scale={pw}:{ph}:force_original_aspect_ratio=decrease,pad={pw}:{ph}:(ow-iw)/2:(oh-ih)/2,format=rgb24'
+              if shot.get('owner_screen') is True else
+              f'{tm}fps={FPS},scale={pw}:{ph}:force_original_aspect_ratio=increase,crop={pw}:{ph},format=rgb24')
         p = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', str(float(shot.get('at', 0))), '-t', str(n / FPS + 0.2),
                               '-i', src, '-vf', vf, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'],
                              stdout=subprocess.PIPE, stderr=subprocess.PIPE)
@@ -581,7 +601,7 @@ def shot_frames_b(shot, media):
     _, _, fx, fy = MO.camera_params(shot)
     for f, src in enumerate(_source_frames(shot, media, fh, n)):
         frame = np.zeros((H, W, 3), np.uint8)
-        frame[:fh] = MO.photo(src, W, fh, MO.zoom_at(shot, f, n), fx, fy)
+        frame[:fh] = MO.photo(src, W, fh, 1 if shot.get('owner_screen') is True else MO.zoom_at(shot, f, n), 0.5 if shot.get('owner_screen') is True else fx, 0.5 if shot.get('owner_screen') is True else fy)
         if B:
             _over(frame, B)
         for arr, l in Ls:
@@ -683,13 +703,36 @@ def shot_cmd(shot, media, tmp, idx):
     return args, out
 
 
+def mix_owner_audio(shots,media,video,out,tmp):
+    """Deterministic source sound for owner-only drafts, using the Director's exact cut."""
+    paths=[]
+    for i,shot in enumerate(shots):
+        duration=snap(shot['dur'])
+        src=os.path.join(media,shot.get('src') or '')
+        audio=False
+        if not shot.get('owner_audio_mute') and is_video(src) and os.path.isfile(src):
+            stream=subprocess.check_output(['ffprobe','-v','error','-select_streams','a:0','-show_entries','stream=index','-of','csv=p=0',src])
+            audio=bool(stream.strip())
+        path=os.path.join(tmp,f'audio{i:02d}.wav')
+        args=(['-ss',str(shot.get('at',0)),'-i',src,'-map','0:a:0'] if audio else
+              ['-f','lavfi','-i','anullsrc=r=48000:cl=stereo'])
+        subprocess.run(['ffmpeg','-v','error','-y',*args,'-vn','-af','apad',
+                        '-t',str(duration),'-ar','48000','-ac','2','-c:a','pcm_s16le',path],check=True)
+        paths.append(path)
+    lst=os.path.join(tmp,'audio-list.txt')
+    with open(lst,'w') as f: f.write(''.join(f"file '{p}'\n" for p in paths))
+    subprocess.run(['ffmpeg','-v','error','-y','-i',video,'-f','concat','-safe','0','-i',lst,
+                    '-map','0:v:0','-map','1:a:0','-c:v','copy','-c:a','aac','-b:a','160k',
+                    '-movflags','+faststart',out],check=True)
+
+
 def render(plan, media, out):
     shots = plan['shots']
     with tempfile.TemporaryDirectory() as tmp:
         files = []
         global TONEMAP
         for i, s in enumerate(shots):
-            if plan.get('motion') == 'b':
+            if plan.get('motion') == 'b' or s.get('owner_screen') is True:
                 files.append(render_shot_b(s, media, os.path.join(tmp, f'shot{i:02d}.mp4')))
                 continue
             cmd, f = shot_cmd(s, media, tmp, i)
@@ -705,8 +748,11 @@ def render(plan, media, out):
             files.append(f)
         lst = os.path.join(tmp, 'list.txt')
         open(lst, 'w').write(''.join(f"file '{f}'\n" for f in files))
+        silent=os.path.join(tmp,'silent.mp4') if plan.get('owner_original_audio') is True else out
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst,
-                        '-c', 'copy', '-movflags', '+faststart', out], check=True)
+                        '-c', 'copy', '-movflags', '+faststart', silent], check=True)
+        if plan.get('owner_original_audio') is True:
+            mix_owner_audio(shots,media,silent,out,tmp)
     return out
 
 

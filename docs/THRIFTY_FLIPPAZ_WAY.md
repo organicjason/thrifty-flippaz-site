@@ -64,10 +64,11 @@ A job is finished only when the result is checked at its destination against thi
 
 A bare cut with no graphics, captions or story **fails**, and is reported as a failure.
 
-## 5. Privacy
+## 5. Editorial use of screen footage (Jay, 2026-12-16)
 
-- No private details on screen: phone numbers, emails, addresses, card, account and order numbers, last names, large photos of other people. First names and small avatars may stay ([#294](https://github.com/organicjason/thrifty-flippaz-site/issues/294)).
-- Screens are POV footage only once the redaction above has been applied. If a frame can't be read clearly, it isn't used.
+- All footage Jay intentionally uploads is source material for content. Do not classify whole videos as private because they show people, messages, names, or a sales/account screen. Use each source according to its editorial purpose; the normal final-cut approval still applies.
+- Real buyer conversations and sales reports are POV evidence: isolate the relevant message bubbles, typing, or sales figures with tight, source-derived crops and timed editorial cuts. Never invent or recreate a conversation. Do not open on a chat page; establish the story with the Thrifty Flippaz opener first.
+- Exclude only information irrelevant to the viewer or genuinely sensitive (phone numbers, home addresses, account/card numbers, passwords, credentials and similar identifiers). Crop, obscure, or omit the affected region/seconds; retain the useful footage. A restricted display window is not a classification of the original video.
 - A shelf item never proves a purchase. A screen never proves a sale.
 
 ## 6. Paid AI and work

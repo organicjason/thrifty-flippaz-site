@@ -175,35 +175,55 @@ class TestDirectorGuards(unittest.TestCase):
 class TestMotionAuthority(unittest.TestCase):
     """Codex regressions on b2d8fd1: the request alone decides motion, for every render and the saved plan."""
 
-    def run_director(self, motion, proposed):
+    def run_director(self, motion, proposed, *, owner=False, deferred=False):
         import json, tempfile
+        from contextlib import chdir
+        from pathlib import Path
         from unittest import mock
         import direct
+        from video_api import Hold
         shots = [dict(piece='hook', dur=2.5, lines=['a.'])]
+        sources = [dict(kind='video', src=f'clip{i}.mov', digest=str(i)*64) for i in (1, 2)]
         seen = []
-        plans = iter([dict(shots=shots, **proposed) for _ in range(3)])
-        reviews = iter([dict(score=5, revisions=['x']), dict(score=5, revisions=['y'])])
-        with tempfile.TemporaryDirectory() as out, \
-                mock.patch.object(direct, 'survey', return_value=([dict(kind='video')] * 2, [], [], {})), \
+        with tempfile.TemporaryDirectory() as out, chdir(out), \
+                mock.patch.dict(os.environ, {'TF_OWNER_BUNDLE': 'test' if owner else '',
+                                             'TF_OWNER_CONTEXT': str(Path(out, 'context.json')),
+                                             'TF_DRAFT_PLAN': ''}), \
+                mock.patch.object(direct, 'survey', return_value=(sources, [], [], {})), \
                 mock.patch.object(direct, 'studio_labels', return_value={}), \
-                mock.patch.object(direct, 'plan_until_valid', side_effect=lambda *a, **k: next(plans, None)), \
+                mock.patch.object(direct, 'plan_until_valid', return_value=dict(shots=shots, **proposed)) as plan, \
                 mock.patch.object(direct, 'shot_ends', return_value='sheet.jpg'), \
                 mock.patch.object(direct, 'img_part', return_value={}), \
-                mock.patch.object(direct, 'ai', side_effect=lambda *a, **k: next(reviews)), \
+                mock.patch.object(direct, 'ai', return_value=dict(score=5, revisions=['x'])) as review, \
                 mock.patch.object(direct.render, 'render', side_effect=lambda p, m, o: seen.append(p.get('motion', 'a'))):
+            Path('studio-inputs.json').write_text(json.dumps({s['src']: {} for s in sources}))
+            Path('context.json').write_text(json.dumps({s['digest']: {} for s in sources}))
+            if deferred:
+                review.side_effect = Hold('deferred: openai budget')
             direct.main('media', out, 'notes', motion)
-            saved = json.load(open(os.path.join(out, 'plan.json'))).get('motion', 'a')
+            saved = json.loads(Path(out, 'plan.json').read_text()).get('motion', 'a')
+            receipt = json.loads(Path(out, 'review.json').read_text())
+            self.assertEqual(receipt['status'], 'awaiting_owner_review')
+            self.assertEqual(len(receipt['reviews']), 0 if owner or deferred else 1)
+            self.assertEqual(plan.call_count, 1)
+            self.assertEqual(review.call_count, 0 if owner else 1)
         return seen, saved
 
     def test_b_request_gives_b_everywhere(self):
-        self.assertEqual(self.run_director('b', {}), (['b', 'b', 'b'], 'b'))
+        self.assertEqual(self.run_director('b', {}), (['b'], 'b'))
 
     def test_a_or_empty_request_overrides_model_b(self):
         for motion in ('a', ''):
-            self.assertEqual(self.run_director(motion, dict(motion='b')), (['a', 'a', 'a'], 'a'))
+            self.assertEqual(self.run_director(motion, dict(motion='b')), (['a'], 'a'))
 
     def test_default_without_proposal_is_a(self):
-        self.assertEqual(self.run_director('', {}), (['a', 'a', 'a'], 'a'))
+        self.assertEqual(self.run_director('', {}), (['a'], 'a'))
+
+    def test_owner_bundle_skips_paid_advisory_review(self):
+        self.assertEqual(self.run_director('b', {}, owner=True), (['b'], 'b'))
+
+    def test_budget_deferred_advisory_review_preserves_first_valid_plan(self):
+        self.assertEqual(self.run_director('b', {}, deferred=True), (['b'], 'b'))
 
 
 def recorded(plan, media):
@@ -303,3 +323,4 @@ class TestOfflineCompare(unittest.TestCase):
             r, out = self.cli(dict(shots=[dict(piece='hook', src='still.jpg', dur=1.25, lines=['A coat.', 'Fur.'])]), d)
             self.assertEqual(r.returncode, 0, r.stderr)
             self.assertTrue(Path(out, 'A.mp4').stat().st_size and Path(out, 'B.mp4').stat().st_size)
+
