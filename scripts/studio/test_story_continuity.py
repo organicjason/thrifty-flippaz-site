@@ -121,5 +121,19 @@ class StoryContinuityTest(unittest.TestCase):
             self.assertIsNone(publisher_films.stage(bad,video,0,write,plan_path))
             self.assertFalse(writes)
 
+    def test_explicit_review_preserves_prior_immutable_delivery(self):
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'story_history'))
+        from sync_mobile_bundles import review_path_set
+        bundle='a'*64
+        name='studio-bundle-'+bundle
+        paths={f'previews/{name}.mp4',f'previews/{name}.plan.json',f'review/{name}.json','unrelated'}
+        copy_paths=paths.copy()
+        self.assertIsNone(review_path_set(paths,'bundle-'+bundle))
+        self.assertEqual(review_path_set(paths,'bundle-'+bundle,bundle),{'unrelated'})
+        self.assertEqual(paths,copy_paths)
+        self.assertIsNone(review_path_set(paths-{f'review/{name}.json'},'bundle-'+bundle,bundle))
+        self.assertIsNone(review_path_set(paths,'bundle-'+'b'*64,bundle))
+
 if __name__=='__main__':
     unittest.main()
