@@ -451,6 +451,7 @@ jobs:
     permissions:
       contents: read
       pull-requests: read
+      issues: read    # pr-check.yml asks for it since c30aacf (Dec 14); without it the whole run fails to start
     uses: ./.github/workflows/pr-check.yml
     with:
       candidate: ${{ needs.open-candidate.outputs.head }}
