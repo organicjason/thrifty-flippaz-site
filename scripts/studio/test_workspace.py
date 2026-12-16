@@ -93,3 +93,40 @@ class TestAutomaticStory(unittest.TestCase):
         self.labels[self.keys[1]]['candidate_unit']='guess'
         with self.assertRaisesRegex(ValueError,'No story'):
             w.story_choices(self.memory,self.labels,self.live,set())
+
+
+class TestStorySlots(unittest.TestCase):
+    def sources(self):
+        return [
+            dict(src='carry.MOV',kind='video',seconds=20,story_role='linked item',
+                 policy=dict(selected_story=True,sensitive_seconds=[],windows=[dict(start=4.27,end=14.7,use='transition')])),
+            dict(src='trunk.MOV',kind='video',seconds=10,story_role='linked item',
+                 policy=dict(selected_story=True,sensitive_seconds=[],windows=[dict(start=1.81,end=5.92,use='processing')])),
+            dict(src='racks.MOV',kind='video',seconds=4,story_role='context only',
+                 policy=dict(selected_story=True,sensitive_seconds=[],windows=[dict(start=.56,end=2.06,use='search')]))]
+
+    def test_exact_windows_and_original_diversity(self):
+        sources=self.sources()
+        slots=w.story_edit_slots(sources,{s['src']:[1]*40 for s in sources},24,1.25)
+        self.assertEqual(sum(s['dur'] for s in slots),12.5)
+        for src in sources:
+            used=[s for s in slots if s['src']==src['src']]
+            self.assertLessEqual(sum(s['dur'] for s in used),7.5)
+            for slot in used:
+                self.assertTrue(any(win['start']<=slot['at'] and slot['at']+slot['dur']<=win['end']
+                                    for win in src['policy']['windows']))
+        plan={'shots':[dict(slot=s['id'],src='wrong.mov',at=-100,dur=999) for s in slots]}
+        self.assertEqual(w.bind_story_slots(plan,slots),[])
+        self.assertEqual([s['src'] for s in plan['shots']],[s['src'] for s in slots])
+        self.assertEqual([s['at'] for s in plan['shots']],[s['at'] for s in slots])
+
+    def test_reject_unknown_or_reused_slots(self):
+        slots=w.story_edit_slots(self.sources(),{},24,1.25)
+        for ids in (['invalid'],[slots[0]['id'],slots[0]['id']],[slots[0]['id']]):
+            self.assertTrue(w.bind_story_slots({'shots':[dict(slot=i) for i in ids]},slots))
+
+    def test_no_context_substitute_for_linked_source(self):
+        sources=self.sources()
+        sources[1]['policy']['sensitive_seconds']=[1,2,3,4,5]
+        with self.assertRaisesRegex(ValueError,'linked-source'):
+            w.story_edit_slots(sources,{},24,1.25)
