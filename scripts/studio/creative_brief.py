@@ -1,0 +1,232 @@
+"""One creative brief for the Director, assembled from the guidance that already exists (Jay 2026-12-16, #315).
+
+Read-only. It adds no rules, templates or claims of its own. It joins the following sources:
+  config/story_bible.json           the story, the series and their beats, plots, profiles
+  config/running_jokes.json         personality, catch-up line, rhythm, rules, threads and beats
+  templates/edit_library.json       cut principles, techniques (what/why/rule/avoid) and episode recipes
+  templates/edit_examples/*.json    the measured hand-made examples (Major Score, Patina, Goodwill haul)
+  src/data/social-posts.json        Jay's editorialStandards (voice, format, delivery)
+
+    menu()                      every series the story step may choose from, one line each
+    brief_for(series=...)       the full brief for the chosen series
+    as_prompt(brief_or_menu)    the same, as text for a model prompt
+    check_story(story, brief)   problems with a story-step plan; [] means it follows the brief
+
+A story plan names its series, recipe, ordered beats with a purpose and the source each uses,
+optionally one thread beat (callback) with the evidence present for it, and the ending.
+"""
+import json
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def _load(path):
+    return json.loads((ROOT / path).read_text())
+
+
+BIBLE = _load('config/story_bible.json')
+JOKES = _load('config/running_jokes.json')
+LIBRARY = _load('templates/edit_library.json')
+STANDARDS = _load('src/data/social-posts.json').get('editorialStandards') or {}
+TECHNIQUES = {t['id']: t for t in LIBRARY['techniques']}
+RENDERABLE = {'studio_b'}  # what the Studio renderer can draw today; others are described, not promised
+
+
+def _examples():
+    from edit_examples import catalog
+    return {key: example for group in catalog().values() for key, example in group.items()}
+
+
+def identity():
+    return dict(title=JOKES['title'], premise=JOKES['premise'], voice=JOKES['voice'],
+                catch_up=JOKES['catch_up'], rhythm=JOKES['rhythm'], rules=JOKES['rules'],
+                story=BIBLE['story'], standards=STANDARDS)
+
+
+def menu():
+    """The choices for the story step: pick the series that the footage actually supports."""
+    return dict(identity=identity(), series={
+        name: dict(content_type=s['content_type'], goal=JOKES['surfaces'][s['content_type']]['goal'],
+                   plot=BIBLE['plots'].get(s.get('plot_id'), ''), beats=[b[2] for b in s['beats']],
+                   seconds=s.get('seconds'), note=s.get('note', ''))
+        for name, s in BIBLE['series'].items()},
+        recipes=sorted(LIBRARY['episode_recipes']))
+
+
+def _technique(tid):
+    t = TECHNIQUES[tid]
+    return dict(id=tid, name=t['name'], what=t['what'], why=t['why'], rule=t['rule'], avoid=t['avoid'],
+                renderable=t['status'] in RENDERABLE and t.get('eligible', True))
+
+
+def brief_for(series):
+    if series not in BIBLE['series']:
+        raise ValueError('Unknown series: ' + str(series))
+    s = BIBLE['series'][series]
+    content = s['content_type']
+    surface = JOKES['surfaces'][content]
+    profile = s['profiles'][0]
+    threads = [dict(id=t['id'], title=t['title'], premise=t['premise'], visual=t.get('visual', ''),
+                    bridge=t.get('bridge', ''), beats=[dict(id=b['id'], stage=b['stage'], trigger=b['trigger'],
+                                                            requires=b['requires'], example=b['example'])
+                                                       for b in t['beats']])
+               for t in JOKES['threads'] if t['id'] in surface['threads']]
+    examples = _examples()
+    return dict(
+        identity=identity(),
+        series=dict(name=series, content_type=content, goal=surface['goal'], treatment=surface['treatment'],
+                    plot=BIBLE['plots'].get(s.get('plot_id'), ''), seconds=s.get('seconds'),
+                    beats=[dict(id=b[2], start=b[0], end=b[1]) for b in s['beats']], note=s.get('note', ''),
+                    recipe=s.get('studio_recipe')),
+        profile=dict(name=profile, look=JOKES['visual_language'][profile]),
+        recipes={name: [_technique(t) for t in ids] for name, ids in LIBRARY['episode_recipes'].items()},
+        principles=[p['rule'] for p in LIBRARY['principles']],
+        threads=threads,
+        examples=[dict(id=key, treatment=e['treatment'], category=e['category'], matches=e['category'] == content,
+                       use_when=e['use_when'], avoid_when=e['avoid_when'],
+                       steps=[dict(id=st['id'], technique=st['technique'], seconds=round(st['frames'] / e['fps'], 2),
+                                   direction=st.get('direction', '')) for st in e['steps']])
+                  for key, e in sorted(examples.items(), key=lambda kv: kv[1]['category'] != content)])
+
+
+def full():
+    """Everything a story step needs before it has chosen a series: the series menu plus the
+    series-independent craft (recipes, principles, every thread, every measured example)."""
+    any_series = next(iter(BIBLE['series']))
+    craft = brief_for(any_series)
+    threads = [dict(id=t['id'], title=t['title'], premise=t['premise'], visual=t.get('visual', ''),
+                    bridge=t.get('bridge', ''), beats=[dict(id=b['id'], stage=b['stage'], trigger=b['trigger'],
+                                                            requires=b['requires'], example=b['example'])
+                                                       for b in t['beats']]) for t in JOKES['threads']]
+    return dict(menu(), recipes=craft['recipes'], principles=craft['principles'], threads=threads,
+                examples=[dict(e, matches=False) for e in craft['examples']], looks=JOKES['visual_language'])
+
+
+def as_prompt(brief):
+    """Plain text for a model. Same content as the dict, nothing added."""
+    i = brief['identity']
+    out = ['WHO THIS IS', i['title'], i['premise'], 'Voice: ' + i['voice'], 'Catch-up line: ' + i['catch_up'],
+           'Story: ' + i['story']]
+    if i['standards']:
+        out += ['Jay\'s editorial standards:'] + [f'- {k}: {v}' for k, v in i['standards'].items()]
+    out += ['Rhythm:'] + ['- ' + r for r in i['rhythm']] + ['Rules:'] + ['- ' + r for r in i['rules']]
+    if 'series' in brief and isinstance(brief['series'], dict) and 'name' not in brief['series']:
+        out += ['', 'CHOOSE ONE SERIES THE FOOTAGE ACTUALLY SUPPORTS']
+        for name, s in brief['series'].items():
+            out.append(f"- {name} ({s['content_type']}): {s['goal']} Beats: {' > '.join(s['beats'])}. {s['plot']} {s['note']}".strip())
+        if not isinstance(brief['recipes'], dict):
+            out.append('Recipes: ' + ', '.join(brief['recipes']))
+            return '\n'.join(out)
+        out += ['Looks:'] + [f'- {k}: {v}' for k, v in brief['looks'].items()] + ['', 'HOW A CUT IS JUDGED']
+    else:
+        s = brief['series']
+        out += ['', f"SERIES {s['name']}: {s['goal']} {s['treatment']}", 'Plot: ' + s['plot'],
+                'Beats in order: ' + ' > '.join(b['id'] for b in s['beats']), 'Note: ' + s['note'],
+                f"Look ({brief['profile']['name']}): {brief['profile']['look']}", '', 'HOW A CUT IS JUDGED']
+    out += ['- ' + p for p in brief['principles']]
+    out += ['', 'RECIPES (technique: what / why / rule / avoid; [not renderable yet] means describe the intent only)']
+    for name, techniques in brief['recipes'].items():
+        out.append(name + ':')
+        out += [f"  - {t['id']}{'' if t['renderable'] else ' [not renderable yet]'}: {t['what']} Why: {t['why']} "
+                f"Rule: {t['rule']} Avoid: {t['avoid']}" for t in techniques]
+    out += ['', 'RUNNING THREADS (use at most one callback, only when its evidence is present)']
+    for t in brief['threads']:
+        out.append(f"- {t['id']} ({t['title']}): {t['premise']} {t['visual']}".strip())
+        out += [f"    {b['id']} [{b['stage']}] when: {b['trigger']}; needs: {', '.join(b['requires'])}; e.g. \"{b['example']}\""
+                for b in t['beats']]
+    out += ['', 'MEASURED EXAMPLES THAT WORKED (copy the timing and purpose, never the story)']
+    for e in brief['examples']:
+        out.append(f"- {e['id']} ({e['treatment']}{', same kind of story' if e['matches'] else ''}): use when {e['use_when']} "
+                   f"Avoid when {e['avoid_when']}")
+        out += [f"    {st['id']} {st['seconds']}s {st['technique']}: {st['direction']}" for st in e['steps']]
+    return '\n'.join(out)
+
+
+def check_story(story, brief):
+    """Problems with a story-step plan against the brief. The Director revises until this is empty."""
+    problems = []
+    if not isinstance(story, dict):
+        return ['story plan must be an object']
+    s = brief['series']
+    if story.get('series') != s['name']:
+        problems.append(f"series must be {s['name']}")
+    recipe = story.get('recipe')
+    if recipe not in brief['recipes']:
+        problems.append('recipe must be one of ' + ', '.join(brief['recipes']))
+    elif s['recipe'] and recipe != s['recipe']:
+        problems.append(f"{s['name']} uses the {s['recipe']} recipe")
+    order = [b['id'] for b in s['beats']]
+    beats = story.get('beats')
+    if not isinstance(beats, list) or not beats:
+        problems.append('beats must list the story in order')
+        beats = []
+    seen = [b.get('beat') for b in beats if isinstance(b, dict)]
+    unknown = [b for b in seen if b not in order]
+    if unknown:
+        problems.append('unknown beats: ' + ', '.join(map(str, unknown)))
+    known = [b for b in seen if b in order]
+    if known != sorted(known, key=order.index):
+        problems.append('beats are out of series order')
+    for missing in [b for b in order if b not in seen]:
+        problems.append('missing beat: ' + missing)
+    for b in beats:
+        if not isinstance(b, dict) or not str(b.get('purpose', '')).strip() or not str(b.get('source', '')).strip():
+            problems.append('every beat needs a purpose and a source')
+            break
+    callback = story.get('callback')
+    if callback:
+        thread = next((t for t in brief['threads'] if t['id'] == callback.get('thread')), None)
+        beat = thread and next((b for b in thread['beats'] if b['id'] == callback.get('beat')), None)
+        if not beat:
+            problems.append('callback must name a thread beat offered for this series')
+        else:
+            present = set(callback.get('evidence') or [])
+            lacking = [r for r in beat['requires'] if r not in present]
+            if lacking:
+                problems.append(f"callback {thread['id']}/{beat['id']} lacks evidence: " + ', '.join(lacking))
+    if not str(story.get('ending', '')).strip():
+        problems.append('name the ending: the dry last beat or payoff')
+    return problems
+
+
+def check_shots(story, shots, sources=()):
+    """Shots must carry the story: each names its beat ("hook" first, "ending" last allowed),
+    beats appear in story order, and every story beat gets at least one shot.
+    sources: the valid source aliases a story beat may name."""
+    beats = [b.get('beat') for b in story.get('beats') or [] if isinstance(b, dict)]
+    problems = []
+    if sources:
+        bad = [b.get('source') for b in story.get('beats') or []
+               if isinstance(b, dict) and b.get('source') not in sources]
+        if bad:
+            problems.append('story beat sources must be source aliases: ' + ', '.join(map(str, bad)))
+    named = []
+    for i, shot in enumerate(shots):
+        beat = shot.get('beat')
+        if beat == 'hook' and i == 0 or beat == 'ending' and i == len(shots) - 1:
+            continue
+        if beat not in beats:
+            problems.append(f'shot {i}: name the story beat it serves ({", ".join(beats)})')
+            continue
+        named.append(beat)
+    if named != sorted(named, key=beats.index):
+        problems.append('shots must follow the story beat order')
+    for beat in beats:
+        if beat not in named:
+            problems.append(f'story beat {beat} has no shot')
+    return problems
+
+
+def story_problems(plan, sources=()):
+    """Full story check for a Director plan: the story plan itself, then its shots."""
+    story = plan.get('story')
+    if not isinstance(story, dict) or story.get('series') not in BIBLE['series']:
+        return ['Start with "story": choose a series from the menu, then its recipe, beats, ending']
+    return check_story(story, brief_for(story['series'])) + check_shots(story, plan.get('shots') or [], sources)
+
+
+if __name__ == '__main__':
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    print(as_prompt(brief_for(sys.argv[1]) if len(sys.argv) > 1 else menu()))

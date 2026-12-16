@@ -1,0 +1,236 @@
+"""Offline structural and audio continuity tests. No paid calls or private media."""
+import copy
+import hashlib
+import json
+from pathlib import Path
+import subprocess
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import numpy as np
+
+import direct
+import render
+import publisher_films
+
+
+def source(name, *, screen=False, audio=True):
+    return dict(src=name,kind='video',seconds=6,capture_order=1,has_audio=audio,
+                policy=dict(subject='screen' if screen else 'object',use='inspection',
+                    item_specific=False,windows=[dict(start=0,end=6,use='inspection',evergreen=False)],
+                    sensitive_seconds=[]),moments=[dict(start=2,end=3,description='meaningful gesture')])
+
+
+class StoryContinuityTest(unittest.TestCase):
+    def setUp(self):
+        self.sources=[source('a.mp4'),source('b.mp4')]
+        self.plan=dict(story=dict(series='The_Hunt',recipe='sourcing_run',profile='Story_Cut',
+            setup='A find',turn='The inspection',payoff='A decision',journey='Another hunt',
+            caption='Still on the hunt.',shot_roles=['Discovery','Decision']),
+            shots=[dict(src='a.mp4',at=2,dur=1.25,source_use='inspection'),
+                   dict(src='b.mp4',at=2,dur=1.25,source_use='inspection')],
+            boundaries=[dict(picture='match_cut',why='Follow the visible action',sound='lead',frames=12)])
+
+    def test_owner_has_one_schema_not_legacy_format(self):
+        system=direct.owner_system()
+        self.assertNotIn('Return JSON: {"sources_seen"',system)
+        self.assertNotIn('pick \'at\' from sharpest_moments',system)
+        self.assertIn('story, sources_seen, shots, boundaries, ambience_slot',system)
+        slots={'s01w01':{'src':'a.mp4','at':0,'dur':1.25,'source_use':'inspection'}}
+        aliases={'s01':'a.mp4'}
+        schema=direct.owner_plan_schema(slots,aliases)
+        self.assertEqual(schema['required'],['story','sources_seen','shots','boundaries','ambience_slot'])
+        self.assertEqual(schema['properties']['shots']['items']['properties']['slot']['enum'],['s01w01'])
+        plan,problems=direct.bind_owner_slots({'shots':[{'slot':'s01w01','beat':'hook','piece':'hook','lines':None,'screen_crop':None}]},slots,aliases)
+        self.assertEqual(problems,[])
+        self.assertNotIn('screen_crop',plan['shots'][0])
+        self.assertNotIn('lines',plan['shots'][0])
+
+    def test_story_then_editor_uses_locked_bible_and_legal_handles(self):
+        import creative_brief as cb
+        sources=[source('a.mp4'),source('b.mp4')]
+        sources[1]['capture_order']=2
+        slots,aliases,view=direct.owner_slot_catalog(sources,{})
+        arc=dict(series='The_Hunt',recipe='sourcing_run',setup='A hunt',turn='Inspection',
+                 payoff='Decision',journey='Another hunt',ending='Still looking',caption='On the hunt',
+                 beats=[dict(beat='hunt_opening',purpose='Open the hunt',source='s01'),
+                        dict(beat='hunt_moment',purpose='Inspect it',source='s02')],callback=None)
+        a=next(k for k,v in slots.items() if v['src']=='a.mp4' and v['at']==0 and v['dur']==2.5)
+        b=next(k for k,v in slots.items() if v['src']=='b.mp4' and v['at']==0 and v['dur']==2.5)
+        raw=dict(shots=[dict(slot=a,beat='hunt_opening',piece='hook',lines=['A hunt']),
+                        dict(slot=b,beat='hunt_moment',piece='gag_card',lines=['Inspection'])],
+                 boundaries=[dict(picture='cut',why='Continue the hunt',sound='lead',frames=20)],ambience_slot=None)
+        def complete(msgs,schema):
+            if 'story' in schema['properties']:
+                self.assertNotIn('shots',schema['properties'])
+                return dict(story=arc,sources_seen={'s01':'Opening','s02':'Inspection'})
+            self.assertNotIn('story',schema['properties'])
+            self.assertIn('LOCKED STORY',msgs[1]['content'][-1]['text'])
+            return raw
+        with patch.object(direct,'ai',side_effect=complete) as ai, patch.object(direct,'validate',return_value=[]):
+            plan=direct.direct_owner_episode([{},dict(content=[])],sources,'',{},(slots,aliases))
+        self.assertEqual(ai.call_count,2)
+        self.assertEqual(plan['story']['profile'],cb.brief_for('The_Hunt')['profile']['name'])
+        self.assertEqual(plan['story']['shot_roles'],['Open the hunt','Inspect it'])
+        self.assertEqual(plan['boundaries'][0]['sound'],'cut')
+
+    def test_approved_music_is_mixed_and_tampered_track_rejected(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            music=Path(tmp)/'test.wav'
+            subprocess.run(['ffmpeg','-v','error','-y','-f','lavfi','-i',
+                'sine=frequency=440:sample_rate=48000','-t','4',str(music)],check=True)
+            bed=dict(src=music.name,sha256=hashlib.sha256(music.read_bytes()).hexdigest())
+            shots=copy.deepcopy(self.plan['shots'])
+            for shot in shots: shot['owner_audio_mute']=True
+            cuts=[dict(sound='cut',frames=0)]
+            mixed=render.compose_owner_audio(shots,cuts,tmp,music=bed)
+            self.assertEqual(mixed.shape,(120000,2))
+            self.assertGreater(float(np.max(np.abs(mixed[30000:90000]))),.01)
+            bed['sha256']='0'*64
+            with self.assertRaisesRegex(ValueError,'checksum|bytes changed'):
+                render.compose_owner_audio(shots,cuts,tmp,music=bed)
+
+    def test_story_and_valid_handle(self):
+        self.assertEqual(direct.story_problems(self.plan,self.sources),[])
+
+    def test_boundary_required_and_caption_has_evidence(self):
+        bad=copy.deepcopy(self.plan);bad['boundaries']=[]
+        self.assertTrue(direct.story_problems(bad,self.sources))
+        bad=copy.deepcopy(self.plan);bad['story']['caption']='Sold for $140'
+        self.assertTrue(direct.story_problems(bad,self.sources,'Bought for $20'))
+        self.assertFalse(direct.story_problems(bad,self.sources,'Sold for $140'))
+
+    def test_reject_screen_or_sensitive_or_out_of_range_audio(self):
+        bad=copy.deepcopy(self.sources);bad[1]['policy']['subject']='screen'
+        self.assertTrue(direct.story_problems(self.plan,bad))
+        bad=copy.deepcopy(self.sources);bad[1]['policy']['sensitive_seconds']=[1]
+        self.assertTrue(direct.story_problems(self.plan,bad))
+        bad=copy.deepcopy(self.plan);bad['shots'][1]['at']=0
+        self.assertTrue(direct.story_problems(bad,self.sources))
+        bad=copy.deepcopy(self.sources);bad[1]['has_audio']=False
+        self.assertTrue(direct.story_problems(self.plan,bad))
+
+    def test_slots_include_evidence_and_legal_audio_handles(self):
+        slots,aliases,view=direct.owner_slot_catalog(self.sources,{'a.mp4':[10]*12,'b.mp4':[10]*12})
+        self.assertTrue(slots)
+        self.assertEqual(set(aliases.values()),{'a.mp4','b.mp4'})
+        self.assertTrue(any(x['moments'] for x in view[0]['slots']))
+        self.assertTrue(any(x['audio_before_frames']>0 for x in view[1]['slots']))
+        for row in view:
+            for slot in row['slots']:
+                self.assertGreaterEqual(slot['at']-slot['audio_before_frames']/24,-1e-6)
+                self.assertLessEqual(slot['at']+slot['dur']+slot['audio_after_frames']/24,6+1e-6)
+        bad=copy.deepcopy(self.sources);bad[1]['policy']['subject']='screen'
+        _,_,view=direct.owner_slot_catalog(bad,{})
+        self.assertTrue(all(x['audio_before_frames']==x['audio_after_frames']==0 for x in view[1]['slots']))
+
+    def test_audio_lead_and_tail_keep_picture_duration(self):
+        # Real decoded PCM from generated, non-user audiovisual fixture files.
+        with tempfile.TemporaryDirectory() as tmp:
+            for name,freq in [('a.mp4',330),('b.mp4',660)]:
+                subprocess.run(['ffmpeg','-v','error','-y','-f','lavfi','-i','color=black:s=64x64:r=24',
+                    '-f','lavfi','-i',f'sine=frequency={freq}:sample_rate=48000','-t','6',
+                    '-c:v','libx264','-c:a','aac',str(Path(tmp)/name)],check=True)
+            shots=copy.deepcopy(self.plan['shots'])
+            shots[0]['owner_audio_mute']=True
+            lead=render.compose_owner_audio(shots,self.plan['boundaries'],tmp)
+            self.assertEqual(lead.shape,(120000,2))
+            self.assertEqual(float(np.max(np.abs(lead[:35000]))),0)
+            self.assertGreater(float(np.max(np.abs(lead[40000:60000]))),0.01)
+            shots[0]['owner_audio_mute']=False
+            shots[1]['owner_audio_mute']=True
+            tail=render.compose_owner_audio(shots,[dict(sound='tail',frames=12)],tmp)
+            self.assertEqual(tail.shape,(120000,2))
+            self.assertGreater(float(np.max(np.abs(tail[60000:80000]))),0.01)
+            self.assertEqual(float(np.max(np.abs(tail[90000:]))),0)
+            cut=render.compose_owner_audio(shots,[dict(sound='cut',frames=0)],tmp)
+            self.assertEqual(float(np.max(np.abs(cut[60000:]))),0)
+
+    def test_owner_caption_and_audio_preview_require_matching_private_plan(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            video=Path(tmp)/'owner.mp4'
+            subprocess.run(['ffmpeg','-v','error','-y','-f','lavfi','-i','color=black:s=1080x1920:r=24',
+                '-f','lavfi','-i','sine=frequency=330:sample_rate=48000','-t','0.5',
+                '-c:v','libx264','-threads','2','-preset','ultrafast','-c:a','aac',str(video)],check=True)
+            sha=hashlib.sha256(video.read_bytes()).hexdigest()
+            brief=dict(voice='dry',source='existing Bible')
+            brief_sha=hashlib.sha256(json.dumps(brief,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+            plan=copy.deepcopy(self.plan)
+            plan.update(creative_brief=brief,creative_brief_sha256=brief_sha,
+                        studio=dict(reel=sha,sources={'a.mp4':{'sha256':'a'*64}}))
+            plan_path=Path(tmp)/'owner.plan.json'
+            plan_path.write_text(json.dumps(plan))
+            receipt=dict(review_only=True,qa=dict(technical_checks=True,editorial_approval=None),sha256=sha,
+                plan_sha256=hashlib.sha256(plan_path.read_bytes()).hexdigest(),sources=plan['studio']['sources'],
+                creative=dict(bundle='b'*64,series=plan['story']['series'],caption=plan['story']['caption'],
+                              brief_sha256=brief_sha))
+            writes={}
+            def write(key,value): writes[key]=value
+            result=publisher_films.stage(receipt,video,0,write,plan_path)
+            self.assertEqual(result['caption'],plan['story']['caption'])
+            self.assertEqual(result['sha'],sha)
+            self.assertTrue(writes)
+            bad=copy.deepcopy(receipt);bad['creative']['caption']='Different caption'
+            writes.clear()
+            self.assertIsNone(publisher_films.stage(bad,video,0,write,plan_path))
+            self.assertFalse(writes)
+            self.assertIsNone(publisher_films.stage(receipt,video,0,write,None))
+            bad=copy.deepcopy(receipt);bad['plan_sha256']='0'*64
+            self.assertIsNone(publisher_films.stage(bad,video,0,write,plan_path))
+            self.assertFalse(writes)
+
+    def test_explicit_review_preserves_prior_immutable_delivery(self):
+        import sys
+        sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'story_history'))
+        from sync_mobile_bundles import review_path_set
+        bundle='a'*64
+        name='studio-bundle-'+bundle
+        paths={f'previews/{name}.mp4',f'previews/{name}.plan.json',f'review/{name}.json','unrelated'}
+        copy_paths=paths.copy()
+        self.assertIsNone(review_path_set(paths,'bundle-'+bundle))
+        self.assertEqual(review_path_set(paths,'bundle-'+bundle,bundle),{'unrelated'})
+        self.assertEqual(paths,copy_paths)
+        self.assertIsNone(review_path_set(paths-{f'review/{name}.json'},'bundle-'+bundle,bundle))
+        self.assertIsNone(review_path_set(paths,'bundle-'+'b'*64,bundle))
+
+    def test_original_room_tone_only_from_catalogued_nonspeech(self):
+        src=source('a.mp4')
+        src['policy']['subject']='road'
+        src['unattributed_speech_context']=[dict(start_ms=0,end_ms=2500,text='speech')]
+        slots,aliases,view=direct.owner_slot_catalog([src],{})
+        eligible=[(k,v) for k,v in slots.items() if v.get('ambience')]
+        self.assertTrue(eligible)
+        self.assertTrue(all(v['at']>=2.5 for _,v in eligible))
+        bed,selected=eligible[0]
+        bound,problems=direct.bind_owner_slots(dict(shots=[],ambience_slot=bed),slots,aliases)
+        self.assertFalse(problems)
+        self.assertEqual(bound['audio_bed']['src'],'a.mp4')
+        src['unattributed_speech_context']=[dict(start_ms=0,end_ms=6000,text='speech')]
+        slots,aliases,view=direct.owner_slot_catalog([src],{})
+        self.assertFalse(any(v.get('ambience') for v in slots.values()))
+        _,errors=direct.bind_owner_slots(dict(shots=[],ambience_slot=bed),slots,aliases)
+        self.assertTrue(errors)
+
+    def test_bounded_loudness_matching_and_bed_under_muted_picture(self):
+        quiet=np.full((48000,2),0.04,dtype=np.float32)
+        loud=np.full((48000,2),0.16,dtype=np.float32)
+        self.assertAlmostEqual(float(np.mean(quiet*render.audio_gain(quiet))),
+                               float(np.mean(loud*render.audio_gain(loud))),places=2)
+        self.assertEqual(render.audio_gain(np.zeros((48000,2),dtype=np.float32)),1.0)
+        shots=copy.deepcopy(self.plan['shots'])
+        shots[1]['owner_audio_mute']=True
+        ambience=dict(src='b.mp4',at=2,dur=1.25)
+        def fake_source(s,media):
+            return None if s.get('owner_audio_mute') else s['src']
+        def fake_samples(src,at,dur):
+            return np.full((round(dur*48000),2),0.12 if src else 0,dtype=np.float32)
+        with patch.object(render,'audio_source',fake_source),patch.object(render,'get_samples',fake_samples):
+            audio=render.compose_owner_audio(shots,[dict(sound='cut',frames=0)],'',ambience)
+        self.assertEqual(audio.shape,(120000,2))
+        self.assertGreater(float(np.mean(np.abs(audio[75000:105000]))),0.01)
+        self.assertLess(float(np.max(np.abs(audio))),0.95)
+
+if __name__=='__main__':
+    unittest.main()
+

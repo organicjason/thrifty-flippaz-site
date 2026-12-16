@@ -20,6 +20,10 @@ on:
         description: Read the explicit request from the private pipeline folder
         type: boolean
         default: true
+      review_bundle:
+        description: Optional exact previously completed owner bundle ID for a new private review on a joint branch
+        type: string
+        default: ''
 permissions:
   contents: read
 concurrency:
@@ -64,6 +68,12 @@ jobs:
           p.write_text('[g]\n' + base + '\n[tf]\n' + base + 'root_folder_id = 1swhlbQDTxVyrIR1T5yRi1SF0ACphTkTp\n')
           p.chmod(0o600)
           PY
+      - name: Validate explicit review request
+        if: inputs.review_bundle != ''
+        env:
+          TF_REVIEW_BUNDLE: ${{ inputs.review_bundle }}
+        run: |
+          [[ "$GITHUB_EVENT_NAME" == workflow_dispatch && "$GITHUB_REF_NAME" == joint/* && "$TF_REVIEW_BUNDLE" =~ ^[a-f0-9]{64}$ ]] || exit 1
       - name: Read a private request without exposing source IDs to GitHub
         if: github.event_name == 'workflow_dispatch' && inputs.private_request && !inputs.owner_bundle && !startsWith(github.ref_name, 'joint/')
         env:
@@ -81,9 +91,16 @@ jobs:
           G_ID: ${{ secrets.VIDEO_CLIENT_ID }}
           G_SECRET: ${{ secrets.VIDEO_CLIENT_SECRET }}
           G_TOKEN: ${{ secrets.VIDEO_REFRESH_TOKEN }}
+          TF_REVIEW_BUNDLE: ${{ inputs.review_bundle }}
         run: |
           umask 077
-          python3 scripts/story_history/sync_mobile_bundles.py --next-request "$RUNNER_TEMP/owner-request.txt"
+          args=(--next-request "$RUNNER_TEMP/owner-request.txt")
+          if [[ -n "$TF_REVIEW_BUNDLE" ]]; then args+=(--review-bundle "$TF_REVIEW_BUNDLE"); fi
+          python3 scripts/story_history/sync_mobile_bundles.py "${args[@]}"
+          if [[ -n "$TF_REVIEW_BUNDLE" ]] && ! test -s "$RUNNER_TEMP/owner-request.txt"; then
+            echo "::error::Exact previous review bundle unavailable; no render requested"
+            exit 1
+          fi
           if test -s "$RUNNER_TEMP/owner-request.txt"; then
             cp "$RUNNER_TEMP/owner-request.txt" config/studio-request.txt
             echo 'ready=true' >> "$GITHUB_OUTPUT"
@@ -147,12 +164,18 @@ jobs:
           /usr/bin/python3 scripts/studio/workspace.py seal
       - name: Save to Drive 02_INDEXED_VAULT/_pipeline/previews
         if: ${{ (!inputs.owner_bundle && !(github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'joint/'))) || steps.owner.outputs.ready == 'true' }}
+        env:
+          TF_REVIEW_BUNDLE: ${{ inputs.review_bundle }}
         run: |
           name="studio-$(date -u +%Y%m%d)-${{ github.run_id }}"
           if [ '${{ steps.owner.outputs.ready }}' = true ]; then
             bundle=$(sed -n 's/^bundle: *//p' config/studio-request.txt)
             [[ "$bundle" =~ ^[a-f0-9]{64}$ ]] || exit 1
             name="studio-bundle-$bundle"
+            if [[ -n "$TF_REVIEW_BUNDLE" ]]; then
+              [[ "$bundle" == "$TF_REVIEW_BUNDLE" ]] || exit 1
+              name="$name-review-$GITHUB_RUN_ID"
+            fi
           fi
           export RCLONE_CONFIG="$RUNNER_TEMP/rclone.conf"
           store="tf:02_INDEXED_VAULT/_pipeline"
