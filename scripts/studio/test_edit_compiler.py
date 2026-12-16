@@ -65,6 +65,24 @@ class CompilerTest(unittest.TestCase):
         self.assertTrue(ec.eligible(dict(at=2,dur=1.25),clip))
         self.assertFalse(ec.eligible(dict(at=0,dur=1.25),clip))
 
+    def test_all_shot_auto_sync_choices_resolve_before_compilation(self):
+        import creative_brief as cb
+        clip=source('a.mp4')
+        brief=cb.brief_for('The_Hunt')
+        music=dict(at=0,timing=dict(attack_frames=[8],attacks=[]))
+        for piece,effect in [('footage','continuity'),('callout','emphasis')]:
+            for track in (None,music):
+                for anchor in (None,'auto','grid'):
+                    with self.subTest(piece=piece,music=bool(track),anchor=anchor):
+                        plan=dict(story=dict(beats=[dict(beat='detail',effect=effect)]),
+                            shots=[dict(src='a.mp4',at=0,dur=2.5,piece=piece,beat='detail',label='Detail',sync_anchor=anchor)],
+                            boundaries=[])
+                        resolved=ec.editorial_intent(plan,[clip],brief,track)
+                        result,errors=ec.compile_plan(resolved,[clip],track)
+                        self.assertEqual(errors,[])
+                        expected='attack' if piece=='callout' and track and anchor!='grid' else 'grid'
+                        self.assertEqual(result['shots'][0].get('sync_anchor') or 'grid',expected)
+
     def test_music_boundaries_and_graphic_entrance(self):
         src=[source('a.mp4'),source('b.mp4'),source('c.mp4')]
         shots=[dict(src=s['src'],at=0,dur=2.5,piece='footage',beat='a') for s in src]
