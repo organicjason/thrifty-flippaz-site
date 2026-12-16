@@ -1,5 +1,7 @@
 """Offline structural and audio continuity tests. No paid calls or private media."""
 import copy
+import hashlib
+import json
 from pathlib import Path
 import subprocess
 import tempfile
@@ -10,6 +12,7 @@ import numpy as np
 
 import direct
 import render
+import publisher_films
 
 
 def source(name, *, screen=False, audio=True):
@@ -84,6 +87,39 @@ class StoryContinuityTest(unittest.TestCase):
             self.assertEqual(float(np.max(np.abs(tail[90000:]))),0)
             cut=render.compose_owner_audio(shots,[dict(sound='cut',frames=0)],tmp)
             self.assertEqual(float(np.max(np.abs(cut[60000:]))),0)
+
+    def test_owner_caption_and_audio_preview_require_matching_private_plan(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            video=Path(tmp)/'owner.mp4'
+            subprocess.run(['ffmpeg','-v','error','-y','-f','lavfi','-i','color=black:s=1080x1920:r=24',
+                '-f','lavfi','-i','sine=frequency=330:sample_rate=48000','-t','0.5',
+                '-c:v','libx264','-threads','2','-preset','ultrafast','-c:a','aac',str(video)],check=True)
+            sha=hashlib.sha256(video.read_bytes()).hexdigest()
+            brief=dict(voice='dry',source='existing Bible')
+            brief_sha=hashlib.sha256(json.dumps(brief,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+            plan=copy.deepcopy(self.plan)
+            plan.update(creative_brief=brief,creative_brief_sha256=brief_sha,
+                        studio=dict(reel=sha,sources={'a.mp4':{'sha256':'a'*64}}))
+            plan_path=Path(tmp)/'owner.plan.json'
+            plan_path.write_text(json.dumps(plan))
+            receipt=dict(review_only=True,qa=dict(technical_checks=True,editorial_approval=None),sha256=sha,
+                plan_sha256=hashlib.sha256(plan_path.read_bytes()).hexdigest(),sources=plan['studio']['sources'],
+                creative=dict(bundle='b'*64,series=plan['story']['series'],caption=plan['story']['caption'],
+                              brief_sha256=brief_sha))
+            writes={}
+            def write(key,value): writes[key]=value
+            result=publisher_films.stage(receipt,video,0,write,plan_path)
+            self.assertEqual(result['caption'],plan['story']['caption'])
+            self.assertEqual(result['sha'],sha)
+            self.assertTrue(writes)
+            bad=copy.deepcopy(receipt);bad['creative']['caption']='Different caption'
+            writes.clear()
+            self.assertIsNone(publisher_films.stage(bad,video,0,write,plan_path))
+            self.assertFalse(writes)
+            self.assertIsNone(publisher_films.stage(receipt,video,0,write,None))
+            bad=copy.deepcopy(receipt);bad['plan_sha256']='0'*64
+            self.assertIsNone(publisher_films.stage(bad,video,0,write,plan_path))
+            self.assertFalse(writes)
 
 if __name__=='__main__':
     unittest.main()
