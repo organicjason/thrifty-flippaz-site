@@ -141,14 +141,14 @@
   {
    "id": "hard_cut_on_beat",
    "kind": "cut",
-   "name": "Hard cut on the grid",
+   "name": "Hard cut on the musical accent",
    "effects": [
     "momentum",
     "continuity"
    ],
    "what": "Straight cut, timed to the 1.25 s grid / music beat.",
    "why": "Rhythm (Murch's third criterion): cuts that land on the pulse feel 'right'.",
-   "rule": "Cut points snap to multiples of 30 frames.",
+   "rule": "Base slot grid is 30 frames; the compiler may resolve safe cuts to measured attacks in the approved recording.",
    "avoid": "Cutting mid-word in a caption read.",
    "source": "murch",
    "benchmark": "Patina cuts every 2.5 s",
@@ -357,6 +357,7 @@
    "kind": "footage",
    "name": "Cropped original message",
    "effects": [
+    "evidence",
     "place",
     "continuity",
     "deadpan_comedy"
@@ -535,8 +536,8 @@
     "continuity",
     "calm_ritual"
    ],
-   "what": "Instrumental track whose beat matches the cut grid.",
-   "why": "15 frames per beat makes every grid cut land on the beat.",
+   "what": "Approved instrumental with measured attacks used to shape picture and emphasis.",
+   "why": "The cut and emphasis landing on actual pulses create continuity and momentum.",
    "rule": "Use the exact approved recording and measured attack cues before cutting; 96 BPM is the reference grid, not an assumed tempo of every track.",
    "avoid": "Tracks that fight the cuts.",
    "source": "benchmarks",
@@ -598,19 +599,19 @@
   {
    "id": "house_grade",
    "kind": "color",
-   "name": "House color grade (tf-warm LUT)",
+   "name": "Consistent house color grade",
    "effects": [
     "continuity",
     "calm_ritual"
    ],
-   "what": "One warm color look applied to every clip before editing.",
+   "what": "One consistent profile grade across photographic layers.",
    "why": "Mixed phone footage reads as one production; consistency is most of 'polish'.",
-   "rule": "Apply the same LUT to every source clip; no per-shot grading.",
+   "rule": "Use the selected Story_Cut or Proof_Cut profile contrast and color. No added grain, no grade on screen evidence or graphics.",
    "avoid": "Stacking filters or Instagram filters on top.",
    "source": "house",
    "benchmark": "",
-   "status": "video_tools",
-   "how": "FFmpeg lut3d=scripts/video_tools/tf-warm.cube in scripts/video_tools/clean.py (the cleanup pass before rendering)."
+   "status": "studio_b",
+   "how": "Studio B applies the chosen profile contrast/red/blue to the source picture before the measured graphics; legacy video cleanup has its own LUT."
   },
   {
    "id": "published_story_callback",
