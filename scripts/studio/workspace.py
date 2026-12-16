@@ -311,6 +311,79 @@ def story_choices(memory, labels, live, blocked):
     return max(candidates,key=lambda c:(c['capacity'],c['source_count'],c['story'],c['unit']))
 
 
+def story_edit_slots(sources, sharp, fps, grid):
+    """Pack valid frame-aligned intervals before the Director writes the edit.
+    No new source, range, privacy or sharpness exception is introduced."""
+    import math
+    unit=int(grid*fps)
+    choices={}
+    for src in sources:
+        if src['kind']!='video' or not src['policy'].get('selected_story'):
+            continue
+        name=src['src']; frames=[]; v=sharp.get(name) or []
+        med=sorted(v)[len(v)//2] if v else 0
+        for w in sorted(src['policy']['windows'],key=lambda m:m['start']):
+            a=math.ceil(w['start']*fps)
+            b=math.floor(min(w['end'],src['seconds'])*fps)
+            if frames: a=max(a,frames[-1]['frame']+unit)
+            while a+unit<=b:
+                t, end=a/fps,(a+unit)/fps
+                win=v[int(t*2):int(end*2)] or [med]
+                if (w['start']<=t and t+unit/fps<=w['end'] and
+                    not any(t<c+1 and end>c for c in src['policy'].get('sensitive_seconds',[])) and
+                    sum(win)/len(win)>=.5*med):
+                    frames.append(dict(frame=a,use=w['use'],role=src['story_role']))
+                    a+=unit
+                else:
+                    a+=1
+        if frames: choices[name]=frames[:1] if src['story_role']=='context only' else frames
+    linked=[n for n,fs in choices.items() if fs[0]['role']=='linked item']
+    if len(linked)<2:
+        raise ValueError('Insufficient sharp linked-source edit slots')
+    seconds=sum(w['end']-w['start'] for src in sources for w in src['policy'].get('windows',[]))
+    floor=12 if seconds>=20 else 8
+    for n in range(min(16,sum(map(len,choices.values()))),floor-1,-1):
+        cap=int(.6*n); alloc={k:1 for k in linked}
+        if len(alloc)>n: continue
+        while sum(alloc.values())<n:
+            candidates=[k for k,fs in choices.items() if alloc.get(k,0)<min(cap,len(fs))]
+            if not candidates: break
+            k=max(candidates,key=lambda k:(len(choices[k])-alloc.get(k,0),k))
+            alloc[k]=alloc.get(k,0)+1
+        if sum(alloc.values())==n: break
+    else:
+        raise ValueError('No legal runtime from sharp selected-source intervals')
+    slots=[]
+    for name,fs in choices.items():
+        for f in fs[:alloc.get(name,0)]:
+            if (slots and slots[-1]['src']==name and slots[-1]['source_use']==f['use']
+                and slots[-1]['frame']+slots[-1]['frames']==f['frame'] and slots[-1]['frames']<unit*2):
+                slots[-1]['frames']+=unit
+            else:
+                slots.append(dict(src=name,source_use=f['use'],story_role=f['role'],frame=f['frame'],frames=unit))
+    while len(slots)<4:
+        i=next(i for i,s in enumerate(slots) if s['frames']>unit)
+        slot=slots[i]; slots[i:i+1]=[dict(slot,frames=unit),dict(slot,frame=slot['frame']+unit,frames=slot['frames']-unit)]
+    if len(slots)>14:
+        raise ValueError('Too many short edit slots for Studio')
+    return [dict(id=f'S{i+1}',src=s['src'],source_use=s['source_use'],story_role=s['story_role'],
+                 at=s['frame']/fps,dur=s['frames']/fps) for i,s in enumerate(slots)]
+
+
+def bind_story_slots(plan, slots):
+    """Bind the model-authored story and graphics to exact source intervals."""
+    by_id={s['id']:s for s in slots}; used=set()
+    for shot in plan.get('shots',[]):
+        key=shot.pop('slot',None)
+        if not isinstance(key,str) or key not in by_id or key in used:
+            return ['Every shot must use one unique supplied slot ID']
+        used.add(key)
+        shot.update({k:by_id[key][k] for k in ('src','at','dur','source_use')})
+    if used!=set(by_id):
+        return ['Use all supplied slots exactly once']
+    return []
+
+
 def auto_story_request(live,labels,blocked):
     from video_api import fingerprint
     root='tf:02_INDEXED_VAULT/_pipeline/day-memory/'
