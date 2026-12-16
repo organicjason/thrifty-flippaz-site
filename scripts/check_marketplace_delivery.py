@@ -22,8 +22,10 @@ warning = a skipped row or public feed proof unavailable. Exit 1 on any critical
 --receipt writes one machine-readable receipt (version 1) with every check.
 --alerts writes one Markdown block per failing fingerprint MARKETPLACE-QC:<id-or-slug>:<code>,
 for the workflow to post once on issue #5 (it skips fingerprints already posted there).
+--post-issue also posts one "recovered" comment when an alerted fingerprint stops failing;
+if it fails again later, it alerts again.
 """
-import argparse, copy, json, os, subprocess, sys
+import argparse, copy, json, os, re, subprocess, sys
 from datetime import datetime, timezone
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -141,24 +143,68 @@ def gh_api(args, stdin=None):
     return out.stdout
 
 
-def post_alerts(fails, issue, context, repo, api=gh_api):
-    """One comment per new fingerprint on the issue; fingerprints already in a comment are skipped."""
-    seen, page = "", 1
+FP_RE = re.compile(r"MARKETPLACE-QC:[^\s`]+")
+RECOVERED = "**Marketplace QC recovered**"
+
+
+ALERT_RE = re.compile(r"^\*\*Marketplace QC (warning|critical)\*\* `(MARKETPLACE-QC:[^`]+)`")
+
+
+def alert_states(bodies):
+    """From issue comments, oldest first: (latest posted state per fingerprint, every fingerprint mentioned).
+    Only this script's own comments set a state ('alert' or 'recovered'); a summary that merely
+    names a fingerprint never triggers a recovery, but still counts as already reported."""
+    state, mentioned = {}, set()
+    for b in bodies:
+        b = b or ""
+        mentioned.update(FP_RE.findall(b))
+        m = ALERT_RE.match(b)
+        if m:
+            state[m.group(2)] = "alert"
+        elif b.startswith(RECOVERED):
+            for fp in FP_RE.findall(b.splitlines()[0]):
+                state[fp] = "recovered"
+    return state, mentioned
+
+
+def recovery_text(fp, context):
+    lines = [f"{RECOVERED} `{fp}`",
+             "- This check passes again on the latest sync; the alert above is resolved."]
+    if context.get("syncRunId"):
+        lines.append(f"- Sync run: {context['syncRunId']} · commit {context.get('sourceCommit') or 'n/a'}")
+    return "\n".join(lines)
+
+
+def sync_alerts(fails, issue, context, repo, api=gh_api):
+    """Alert once when a fingerprint starts failing; post one recovery when an alerted one stops.
+    A fingerprint that fails again after a recovery alerts again. Returns (alerted, recovered)."""
+    bodies, page = [], 1
     while True:
         body = api([f"repos/{repo}/issues/{issue}/comments?per_page=100&page={page}", "--jq", "[.[].body]"])
-        bodies = json.loads(body or "[]")
-        seen += "\n".join(b or "" for b in bodies)
-        if len(bodies) < 100:
+        batch = json.loads(body or "[]")
+        bodies += batch
+        if len(batch) < 100:
             break
         page += 1
-    posted = []
+    state, mentioned = alert_states(bodies)
+    post = lambda text: api([f"repos/{repo}/issues/{issue}/comments", "-X", "POST", "--input", "-"],
+                            json.dumps({"body": text}))
+    failing = {fp for fp, _ in fails}
+    alerted, recovered = [], []
     for fp, c in fails:
-        if fp in seen:
+        if state.get(fp) == "alert" or (fp not in state and fp in mentioned):
             continue
-        text = alert_text(fp, c, context) + "\n\n_Posted once per fingerprint by sync-from-main.yml (Marketplace QC, #164)._"
-        api([f"repos/{repo}/issues/{issue}/comments", "-X", "POST", "--input", "-"], json.dumps({"body": text}))
-        posted.append(fp)
-    return posted
+        post(alert_text(fp, c, context) + "\n\n_Posted once per fingerprint by sync-from-main.yml (Marketplace QC, #164)._")
+        alerted.append(fp)
+    for fp in sorted(fp for fp, s in state.items() if s == "alert" and fp not in failing):
+        post(recovery_text(fp, context) + "\n\n_Posted once per recovery by sync-from-main.yml (Marketplace QC, #164)._")
+        recovered.append(fp)
+    return alerted, recovered
+
+
+def post_alerts(fails, issue, context, repo, api=gh_api):
+    """Alerts only (kept for callers): fingerprints newly posted."""
+    return sync_alerts(fails, issue, context, repo, api)[0]
 
 
 def load_feed(dist):
@@ -204,11 +250,12 @@ def main(argv=None):
         with open(a.alerts, "w", encoding="utf-8") as f:
             for fp, c in fails:
                 f.write(fp + "\n" + alert_text(fp, c, context) + "\n\n---\n")
-    if a.post_issue and fails:
+    if a.post_issue:
         repo = os.environ.get("GITHUB_REPOSITORY", "organicjason/thrifty-flippaz-site")
         try:
-            new = post_alerts(fails, a.post_issue, context, repo)
-            print(f"Alerts: {len(new)} new comment(s) on #{a.post_issue}, {len(fails) - len(new)} already posted")
+            new, cleared = sync_alerts(fails, a.post_issue, context, repo)
+            print(f"Alerts: {len(new)} new comment(s) on #{a.post_issue}, {len(fails) - len(new)} already posted, "
+                  f"{len(cleared)} recovered")
         except (subprocess.CalledProcessError, FileNotFoundError, ValueError) as e:
             print(f"! could not post alerts on #{a.post_issue}: {type(e).__name__}; the QC result above still stands")
     return 1 if worst == "critical" else 0
