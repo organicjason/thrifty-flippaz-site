@@ -84,6 +84,18 @@
       "story": "/assets/tf/carousels/11-vintage-tee-checks/story.jpg",
       "caption": "Making sure I properly identify a vintage shirt is essential to my ongoing questionable spending. First the tag: this Double Bull is 45% cotton, 55% spun rayon, RN 25399. Then the sleeve and bottom hems — single stitch on this one. And that 49ers graphic says 1984, but so could a reprint. Tag, stitching, graphic. Three clues that agree. #thriftingtips #vintagetshirts #santacruzvintage #bayareavintage #thriftyflippaz",
       "altText": "Five Thrift Smarter slides with Jay's questionable-shopping-habits hook, actual Double Bull tag and stitching closeups, a 1984 graphic caution, and the three-clue payoff. Separate vertical Story checklist."
+    },
+    "walthour-educational": {
+      "slides": [
+        "/assets/tf/carousels/12-walthour-checks/walthour-01.jpg",
+        "/assets/tf/carousels/12-walthour-checks/walthour-02.jpg",
+        "/assets/tf/carousels/12-walthour-checks/walthour-03.jpg",
+        "/assets/tf/carousels/12-walthour-checks/walthour-04.jpg",
+        "/assets/tf/carousels/12-walthour-checks/walthour-05.jpg"
+      ],
+      "story": "/assets/tf/carousels/12-walthour-checks/story.jpg",
+      "caption": "Thirteen pounds, a Walthour mark and a green finish. Plenty to research. Not enough to start inventing. I check the signature, surface, construction, base and condition; the Art Deco style gives me a search direction, not a date. The casting material is still unconfirmed. My arms did not authenticate it. They just filed a complaint. #thriftingtips #vintagesculpture #santacruzvintage #bayareavintage #thriftyflippaz",
+      "altText": "Five educational slides using the actual Walthour-marked sculpture: full view, signature, green surface finish, side profiles, marble base and a reminder that weight and style do not authenticate material or age."
     }
   },
   "heldEditorialSubjects": {
@@ -190,9 +202,15 @@
     {
       "id": "walthour-educational",
       "series": "Thrift Smarter",
-      "status": "waiting_media",
+      "status": "ready",
       "format": "carousel+story",
-      "brief": "Educational sculpture identification only. Held Walthour stock is not for sale; no pitch. Validate attribution and finish assets."
+      "brief": "Educational sculpture identification only. Held Walthour stock is not for sale; no pitch. Validate attribution and finish assets.",
+      "ownerConfirmed": true,
+      "source": "Actual current gallery photos show the Walthour mark and copyright symbol, green verdigris-style finish, stylized faces and marble base. Owner-recorded weight is approximately 13 lb including the base. Exact age and casting material are unconfirmed; no certificate of authenticity is included. Education only, no offer or repeated listing.",
+      "content": {
+        "title": "13 pounds. Still not proof.",
+        "summary": "Start with the visible mark, finish, construction, base and condition. Weight, green color and Art Deco style do not establish casting material or age."
+      }
     },
     {
       "id": "the-20-come-up-buck-knife-to-copper-plate",
