@@ -53,6 +53,8 @@ See also [Where to sell antique jewelry near me for cash](/guides/where-to-sell-
 * **Don't clean, polish or repair** antique pieces. It can remove patina and damage stones.
 * **Note the value around the date of death** for tax records. See [Is selling inherited items taxable?](/guides/is-selling-inherited-items-taxable/)
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/how-to-sell-inherited-jewelry/r20261217-14A.webp" alt="Pearl necklace shown with its clasp open and separated" width="1080" height="810" loading="lazy" /><figcaption>Photograph a clasp both closed and open. Construction, wear and tiny marks can be hidden when the necklace is fastened.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Clasp_of_a_necklace_01.jpg" rel="noopener" target="_blank">Kritzolina</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 Photos of the pieces and their stamps can be texted to 707-560-3071 to find out whether Thrifty Flippaz will take them on consignment. Meetups at 17th & Brommer (People's Coffee, Live Oak) are an option for looking at pieces in person.
 
 Related: [How to tell if vintage jewelry is valuable](/guides/how-to-tell-if-vintage-jewelry-is-valuable/) · [How to identify gold jewelry marks and karat stamps](/guides/how-to-identify-gold-jewelry-marks-and-karat-stamps/) · [What to do with inherited stuff, and how to sell inherited items](/guides/what-to-do-with-inherited-stuff-and-how-to-sell-it/)

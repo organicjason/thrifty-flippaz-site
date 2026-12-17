@@ -26,6 +26,22 @@
           "see": "No mark at all",
           "means": "Value has to come from the material, the construction and the condition. Go on to check 2."
         }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/how-to-tell-if-an-antique-is-valuable/r20261217-5A.webp",
+          "alt": "Close-up of adjacent stamped marks on a silver object attributed to Karl Fabergé",
+          "caption": "Photograph every adjacent punch in one frame before zooming in; maker and assay marks can answer different identification questions.",
+          "width": 1080,
+          "height": 720,
+          "credit": {
+            "name": "Charles J. Sharp",
+            "url": "https://commons.wikimedia.org/wiki/File:Karl_Faberg%C3%A9_silver_hallmark_2.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "via": "Wikimedia Commons"
+          }
+        }
       ]
     },
     {

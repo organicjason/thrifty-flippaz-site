@@ -134,6 +134,8 @@ No. antiqueradio.org says capacitors "will deteriorate with age" even when a rad
 * Every crack, chip or missing piece
 * A tape measure against a console
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-antique-radios/r20261217-23A.webp" alt="Blue Seminole Model 900 nine-transistor radio shown from the front" width="1080" height="670" loading="lazy" /><figcaption>The full front view records the cabinet shape, dial scale and Seminole 900 badge together. Add the back label to confirm the model and power requirements.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Vintage_%22Seminole%22_9-Transistor_Radio,_Model_900_(8324568691).jpg" rel="noopener" target="_blank">Joe Haupt from USA</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="license noopener" target="_blank">CC BY-SA 2.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 ## Questions people ask next
 
 ### Is a radio that doesn't work worth selling?

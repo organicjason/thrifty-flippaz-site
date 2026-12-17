@@ -101,6 +101,8 @@ PSA's own advice is to check eBay sold listings for the card at the grade you ex
 * **Condition.** Sharp corners and clean surfaces on cards; bold, unsmudged ink on signatures; no sun fading on pennants and programs. Keep figures and bobbleheads in their boxes.
 * **Who and what event.** Hall of Fame players, championships and milestone games draw the most interest. Sotheby's names athletes such as Michael Jordan, Kobe Bryant and LeBron James as particularly desirable.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-sports-collectibles-near-me/r20261217-25A.webp" alt="Vintage Buchner Gold Coin baseball card picturing St. Louis player Arlie Latham" width="625" height="1080" loading="lazy" /><figcaption>Do not compare two old baseball cards by age alone. Match the player, team, publisher or issue, front design and reverse before using another sale as a comparable.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Buchner_Gold_Coin_baseball_card_for_St._Louis_Brown%27s_third_baseman_Latham.jpg" rel="noopener" target="_blank">Julius Bein and Co. Lithograph, New York</a>, Public domain, via Wikimedia Commons</span></figcaption></figure>
+
 ## Where to sell sports collectibles, compared
 
 | Route | Terms (as the route publishes them) | Best for |
