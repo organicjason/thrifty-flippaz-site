@@ -20,6 +20,50 @@
   },
   "topOrganicResults": [
     {
+      "rank": 1,
+      "title": "How To Tell If Wranglers Are Vintage – LootFam",
+      "url": "https://www.youtube.com/watch?v=fV096hmudOg",
+      "observedDate": "2026-12-17",
+      "searchIntentMatch": "Exact dating question; a specialist walks through label eras and corroborating clues for Wrangler denim, with explicit uncertainty. The ranked YouTube transcript was opened and read from 0:00 through 18:59; visual demonstrations themselves were not independently inspected.",
+      "firstScreenAnswer": "Video title asks the exact question; description warns that date ranges have exceptions. Viewer must play or open chaptered instructions to obtain the answer.",
+      "requiredSections": [
+        "Early original-era labels and trademark presentation",
+        "Care-text and fly-tag format transitions",
+        "Later code position and brand-line changes",
+        "Unverified code-decoding hypothesis distinguished from a date"
+      ],
+      "decisionMethod": "Start with maker and label layout, cross-check label care text, placement relative to fly, hardware, country, line and period-specific marketing details. At 15:46–18:35 the presenter tests a possible year-ending digit, explicitly as a hypothesis rather than a verified code scheme.",
+      "evidence": [
+        "Chapter and full caption-transcript review: early label clues 2:47–5:59; tag orientation transition 6:23–8:08; late label position 12:23–13:10; code hypothesis 15:46–18:35.",
+        "Presenter distinguishes gradual transitions and exceptions (1:59–2:30).",
+        "Current manufacturer heritage product documentation in the guide independently confirms reissue risk."
+      ],
+      "visualInstruction": [
+        "Photograph the entire fly tag in relation to the zipper, including the maker line, care text and position of sideways number characters. The presenter describes comparing multiple label forms; the video frames were not licensed or republished."
+      ],
+      "failureModes": [
+        "Treating a gradual manufacturing transition as an exact cutoff",
+        "Treating experimental number patterns as verified dates",
+        "Ignoring other factories, markets, or modern heritage reissues"
+      ],
+      "freshness": "Video published about four years earlier as displayed Dec 17, 2026; transcript opened Dec 17, 2026; modern collection checks are separately sourced.",
+      "usability": "Chaptered expert walkthrough; readers can compare several details but must watch a lengthy video rather than use a quick diagnostic table.",
+      "commercialPressure": "Video has ordinary platform ads, channel subscription and a product mention; its instructions are accessible without buying an item.",
+      "strengths": [
+        "Specific clues about the physical layout of labels, not just typeface or color",
+        "Explicit caveat about exceptions and a clearly labeled experimental code hypothesis"
+      ],
+      "requirements": [
+        "Provide a side-by-side visual guide to original and later fly tags, including orientation relative to the zipper and position of smaller code characters",
+        "Teach corroboration rather than a date from one string",
+        "Make label decision steps usable without watching a long video"
+      ],
+      "weaknesses": [
+        "A number-string theory is not established manufacturer documentation",
+        "An approximate date range cannot replace matching documented examples from the same product line and market"
+      ]
+    },
+    {
       "rank": 2,
       "title": "Can you help me date these Wrangler jeans",
       "url": "https://www.reddit.com/r/VintageClothing/comments/1mcmkaa/can_you_help_me_date_these_wrangler_jeans/",
@@ -109,6 +153,7 @@
       "id": "R1",
       "requirement": "Answer the exact Wrangler dating question before the first scroll with a usable decision path.",
       "sourceRanks": [
+        1,
         2,
         3
       ],
@@ -118,30 +163,33 @@
     },
     {
       "id": "R2",
-      "requirement": "Compare major Wrangler label formats with actual, readable close-up photos; cite the supplemental rank-4 label gallery as estimates, not factory dates.",
+      "requirement": "Compare major Wrangler label formats with actual, readable close-up photos; cite the supplemental rank-4 label gallery as estimates, not factory dates. Include label orientation and small-code placement relative to the zipper.",
       "sourceRanks": [
+        1,
         2,
         3
       ],
-      "acceptance": "At mobile width the reader can compare original Blue Bell, No-Fault, later label and heritage/reissue clues, with a documented code scheme before decoding date digits.",
+      "acceptance": "At mobile width the reader can compare original Blue Bell, No-Fault, later label and heritage/reissue clues, with a documented code scheme before decoding date digits. Include a readable full fly-tag photograph with zipper context and distinguish an estimate from proven date-code decoding.",
       "status": "open",
-      "evidence": "Draft includes No-Fault and black/gold label clues and an explicit refusal to guess a four-digit date; no licensed label pair obtained."
+      "evidence": "Draft includes No-Fault and black/gold label clues and an explicit refusal to guess a four-digit date; no licensed label pair obtained. Rank-1 full transcript now reviewed and tag layout comparison added; physical comparison pair still missing."
     },
     {
       "id": "R3",
       "requirement": "Distinguish identifying clues, corroboration, and proof while resolving common false positives.",
       "sourceRanks": [
+        1,
         2,
         3
       ],
       "acceptance": "13MWZ/W stitching, RN/WPL, Made in USA, broken twill, care labels, replacements, and reproductions each say exactly what they support and what they do not prove.",
       "status": "open",
-      "evidence": "Draft cites official current 13MWZ and Blue Bell heritage catalog to correct early-date false positives; RN and care text limitations clarified."
+      "evidence": "Draft cites official current 13MWZ and Blue Bell heritage catalog to correct early-date false positives; RN and care text limitations clarified. Rank-1 experimental code hypothesis explicitly labeled unverified."
     },
     {
       "id": "R4",
       "requirement": "Give the reader the exact photographs needed for a defensible result.",
       "sourceRanks": [
+        1,
         2,
         3
       ],
@@ -205,17 +253,17 @@
       "title": "If it's a Wrangler, find \"Blue Bell\"",
       "requiredPhotos": 2,
       "comparisonRequired": true,
-      "acceptance": "Readable original-era Blue Bell maker line versus a later or current heritage label; establish provenance, interpret brand name separately from manufacturer, and explicitly show the W stitch is non-dating.",
+      "acceptance": "Readable original-era Blue Bell maker line versus a later or current heritage label; establish provenance, interpret brand name separately from manufacturer, and explicitly show the W stitch is non-dating. Include fly-tag direction relative to zipper and readable code placement.",
       "photoTargets": [
         {
           "query": "Wrangler Blue Bell label",
-          "description": "The Blue Bell name on the inside maker label of an older Wrangler pair.",
+          "description": "The Blue Bell name on the inside maker label of an older Wrangler pair. Include tag orientation relative to the fly zipper if visible.",
           "anchor": "If it's a Wrangler, find \"Blue Bell\"",
           "tag": "Older"
         },
         {
           "query": "Wrangler current Blue Bell heritage jeans inside manufacturer care label",
-          "description": "A documented later Wrangler or current Blue Bell heritage label with clear manufacturer and care information.",
+          "description": "A documented later Wrangler or current Blue Bell heritage label with clear manufacturer and care information. Include the entire later fly-tag layout and code position.",
           "anchor": "If it's a Wrangler, find \"Blue Bell\"",
           "tag": "Later"
         }
@@ -274,10 +322,10 @@
   },
   "openItems": [
     "Automatic guide pipeline run 50110989247 skipped generation: missing GSC OAuth secrets, rank-search provider, enabled generation and generation authorization. Signed-in GSC data was collected interactively; this is not zero-manual-step proof.",
-    "Complete rank-1 video review; only result and description were checked. Do not use a partial review as a passing rank record.",
     "Acquire a licensed readable original Blue Bell label and later/current heritage label, and both care-label examples. Do not republish unlicensed competitor photographs.",
     "Add corroborated comparison mates to the Lee, zipper and cuff figures. The present section targets remain unmet; three real images added in draft, not a complete set.",
-    "Independent copy/evidence audit and 390/1280 visual proof. Preserve automatic pipeline and deployment gates."
+    "Independent copy/evidence audit and 390/1280 visual proof. Preserve automatic pipeline and deployment gates.",
+    "Rank-1 full transcript reviewed on Dec 17, including complete chapter sequence. The video frames were not inspected or licensed; obtain actual rights-cleared independent fly-tag comparison photos. No automatic research receipt claimed."
   ],
   "rankingObservation": {
     "date": "2026-12-17",

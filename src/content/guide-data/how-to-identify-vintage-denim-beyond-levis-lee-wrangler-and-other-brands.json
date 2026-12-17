@@ -128,6 +128,14 @@
           "means": "Compare the complete label with a dated example. Blue Bell launched Wrangler jeans in 1947 and merged with VF in 1986. An original maker label can support that era, but check the line and the country."
         },
         {
+          "see": "Fly label runs across the zipper, without care instructions",
+          "means": "Compare the label orientation with the examples in [LootFam’s Wrangler dating guide](https://www.youtube.com/watch?v=fV096hmudOg) (around 7:05). Across-the-fly tags without Blue Bell or care text are estimated as late 1960s to early 1970s; older maker labels, removed tags and different factories can change the conclusion."
+        },
+        {
+          "see": "Fly label runs along the zipper; tiny numbers printed sideways at the far right",
+          "means": "A specialist comparison places along-the-fly labels from the 1970s onward, and the sideways right-edge code format around the mid-1990s. Compare actual dated examples in the same line and market; orientation alone does not give a year."
+        },
+        {
           "see": "No-Fault wording, cream or yellow waistband tag",
           "means": "Dealer label references associate these formats with overlapping periods beginning in the 1970s. Compare all the text and the model code; a color or No-Fault wording alone is not a precise year."
         },
@@ -144,15 +152,15 @@
           "means": "On Wrangler's current product catalog, 0013MWZ identifies rigid indigo Cowboy Cut; 34 x 32 is the labeled waist and inseam. These are product and size information, not a year."
         },
         {
-          "see": "Four digits or a separate small number near the care text",
-          "means": "Record the digits with their position, punctuation and label format. Do not convert them into a month/year without a documented code scheme for that label and production line."
+          "see": "A separate alphanumeric production string near the care text",
+          "means": "The specialist video (15:46–18:35) proposes that the first digit of one late-1970s–1990s code format may be a year-ending digit. The presenter proposes this as a hypothesis; no factory decoder confirms it. Record the whole string and establish the label era independently before considering it."
         },
         {
           "see": "No Blue Bell maker line",
           "means": "No conclusion from that absence alone. Check actual label photographs, company line, product codes and construction; not every older tag names Blue Bell."
         }
       ],
-      "note": "Worked comparison: a pair marked 13MWZ with W stitching could match [the current rigid Cowboy Cut](https://www.wrangler.com/shop/rigid-wrangler-cowboy-cut-original-fit-jean-13MWZR.html). An older-looking Blue Bell patch needs corroboration because [Wrangler still uses Blue Bell branding](https://www.wrangler.com/shop/featured-collections-blue-bell). Neither example resolves manufacture year without the original inside tags.",
+      "note": "Worked comparison: 13MWZ with W stitching could match [the current rigid Cowboy Cut](https://www.wrangler.com/shop/rigid-wrangler-cowboy-cut-original-fit-jean-13MWZR.html). Older-looking Blue Bell patches need corroboration: [Wrangler still uses Blue Bell branding](https://www.wrangler.com/shop/featured-collections-blue-bell). Neither resolves manufacture year without inside tags. Flatten the fly tag: read its direction relative to the zipper and the location of any sideways number string. Those details support an estimated period, not a precise date.",
       "callout": {
         "kind": "flag",
         "text": "A matching style code is not authentication or a date. Avoid listing an exact year when the maker text, region, label format or hardware disagrees."
@@ -252,7 +260,7 @@
   ],
   "photosToTake": [
     "The back patch, close up and in focus.",
-    "Every inside label, both sides, including maker, care instructions, style/SKU, RN and country; include its attachment seam.",
+    "Both sides of each inside tag: maker, care, style, RN, country. Include zipper and attachment seam in the fly-tag photo to show direction and code position.",
     "Both back pockets, showing the stitching and any rivets or tacks.",
     "The zipper pull, front and back, and the top button.",
     "A cuff turned up, showing the outseam and hem.",
@@ -266,7 +274,7 @@
     },
     {
       "q": "How do I date Wrangler jeans?",
-      "a": "With Wrangler, look at the waistband and front pocket bag for the maker and full label. Match the style code separately, then compare the label with dated examples. Original Blue Bell maker labels can support a pre-1986 era; modern reissues also use Blue Bell. The 13MWZ model and W stitching are still used, so neither tells you the production year."
+      "a": "Check the waistband and front pocket bag for the original labels. Compare the style and label with dated examples. Original Blue Bell labels can support a pre-1986 era, but modern reissues also use Blue Bell. The 13MWZ model and W stitching are still used. Neither dates the pair. Photograph whether the fly tag runs across or along the zipper and where small production characters appear."
     },
     {
       "q": "My pair has a care label. Is it still vintage?",
@@ -369,6 +377,10 @@
     {
       "title": "FlipperTools: Wrangler label gallery (estimated ranges, checked Dec 17, 2026)",
       "url": "https://flippertools.com/vintage-tags/wrangler"
+    },
+    {
+      "title": "LootFam: How To Tell If Wranglers Are Vintage (full transcript reviewed Dec 17, 2026; approximate era comparisons and proposed code hypothesis)",
+      "url": "https://www.youtube.com/watch?v=fV096hmudOg"
     }
   ],
   "related": [
