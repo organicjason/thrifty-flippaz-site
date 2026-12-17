@@ -150,6 +150,10 @@ def choose(sources):
     selected = [s for s, _ in available if any(t["src"] == s["src"] for t in shots)]
     if len(shots) * GRID < target:
         return dict(**counts, hold="insufficient reviewed video time", target=target)
+    # This is still a video-only timing probe, but it must exercise the same
+    # opening and closing piece rules as the current director validator.
+    shots[0]["piece"] = "title_card"
+    shots[-1]["piece"] = "sticker"
     if direct.validate({"shots": shots}, selected, "", {}):
         return dict(**counts, hold="director rejected timing or balance", target=target)
     return dict(**counts, hold=None, target=target, timing=shots)
