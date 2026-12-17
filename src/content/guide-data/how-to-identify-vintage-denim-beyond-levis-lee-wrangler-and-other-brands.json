@@ -5,55 +5,51 @@
   "category": "Identification",
   "order": 30,
   "seoTitle": "How to Date Vintage Lee and Wrangler Jeans (Beyond Levi's)",
-  "seoDescription": "Five checks to date Lee and Wrangler jeans: labels, Lee patch and pockets, Wrangler label, zipper, selvedge. Then what your pair is and what to do.",
+  "seoDescription": "Identify and date Wrangler and Lee jeans with actual labels, style codes, patch details, zipper and cuff clues. Avoid reissues and unsupported dates.",
   "shop": [
     "wrangler"
   ],
-  "answer": "Read the labels inside first: no care label points to before 1971 (except on Wrangler), a VF logo on a Lee means 1969 or later, and Blue Bell on a Wrangler means before 1986. If the old signs agree, don't wash it and get it checked.",
-  "intro": "Levi's rules don't work on other brands: a Big E tab means nothing on a Lee, and a Wrangler never had a red tab. For Levi's, use [the Levi's tag guide](/guides/how-to-identify-vintage-levis-the-tag-guide/).",
+  "answer": "Date Wrangler jeans from the maker name, style code and complete inside label—not the W stitch. An original Blue Bell maker label can support a pre-1986 date; modern Blue Bell reissues exist. For Lee, compare the patch, pocket construction and care label. When clues conflict, keep the date broad.",
+  "intro": "Start inside the waistband, then turn out the front pocket bags: the label often tells you more than the outside of the jeans. Match the model separately from the era, and use at least two independent details before assigning a decade. For Levi's, use [the Levi's tag guide](/guides/how-to-identify-vintage-levis-the-tag-guide/).",
   "itemWord": "pair",
   "checks": [
     {
       "title": "Read every label inside",
-      "lead": "Turn the pair inside out. The labels date it better than anything else on the pair.",
+      "lead": "Turn the jeans inside out. Inspect both sides of the waistband tags and the front pocket bags. Record the full maker line, care instructions, model code and country instead of just the logo.",
       "rows": [
         {
-          "see": "No care label at all",
-          "means": "Before 1971, when the FTC care-labeling rule began. **Not on a Wrangler:** Wrangler's 1947 jeans already had care instructions, so skip this row for Wrangler."
+          "see": "No instructions and no sign a tag was removed",
+          "means": "A clue to an early pair, not a cutoff. The U.S. care-label rule was adopted in 1971; some makers printed care instructions earlier and tags can be lost."
         },
         {
-          "see": "Care instructions in words only",
-          "means": "1971 or later."
+          "see": "Care instructions written in words",
+          "means": "Consistent with older and newer U.S. labels. Words alone cannot identify a decade."
         },
         {
-          "see": "Care symbols with words",
-          "means": "1996 or later."
+          "see": "Care symbols with or without words",
+          "means": "The FTC allowed specified symbols in place of words from July 1, 1997. Symbols on foreign-market or imported garments follow different histories; do not use one symbol as an exact manufacture date."
         },
         {
-          "see": "Care symbols only, no words",
-          "means": "After 1998."
+          "see": "VF maker information on a Lee label",
+          "means": "Consistent with VF ownership from 1969; check the exact logo and other wording against a dated reference."
         },
         {
-          "see": "VF logo on a Lee label",
-          "means": "1969 or later (VF bought Lee in 1969)."
+          "see": "Blue Bell named as the Wrangler maker",
+          "means": "Consistent with the maker before the 1986 VF merger, if the label is original. Modern heritage collections reuse the Blue Bell name."
         },
         {
-          "see": "\"Blue Bell\" on a Wrangler label",
-          "means": "Before 1986 (Blue Bell owned Wrangler from 1943 until it merged with VF in 1986)."
+          "see": "Union Made plus a union label or logo",
+          "means": "Read the actual union name and label design. A generic union reference is not a year code."
         },
         {
-          "see": "\"Union Made\" label",
-          "means": "Points to 1934–1976."
-        },
-        {
-          "see": "\"Made in U.S.A.\"",
-          "means": "Older than most current pairs: by 1995 Lee had moved much of its production to China. Narrows the date, doesn't pin it."
+          "see": "Made in U.S.A. or another country",
+          "means": "A useful comparison clue against the same model and market; no single end date applies to all Wrangler or Lee lines."
         }
       ],
-      "note": "The RN number on the label tells you which company made it (look it up in the [FTC's RN database](https://ftc.gov/business-guidance/industry/registered-identification-number-database)), not when the pair was made: Lee and Wrangler kept the same RN for decades.",
+      "note": "Look up the RN in the [FTC database](https://ftc.gov/business-guidance/industry/registered-identification-number-database) to identify the registered business, not the production year. On Wrangler, copy the characters above the printed size; [Wrangler's own lookup](https://www.wrangler.com/find-product.html) explains how to search current style and SKU codes.",
       "callout": {
         "kind": "flag",
-        "text": "A label can be cut out. A missing care label counts only when the rest of the pair agrees."
+        "text": "Look for torn stitching, a remaining label stub or newer thread at the seam. A missing or replaced label cannot establish a pre-1971 date."
       }
     },
     {
@@ -62,7 +58,7 @@
       "rows": [
         {
           "see": "Hair-on-hide patch (cowhide with the hair still on)",
-          "means": "Lee made it only from 1936 to 1943, **or** it's a modern reproduction. Check 1 decides which: a care label or VF logo means reproduction."
+          "means": "An early Lee design that was used from 1936 to 1943 and has also been reproduced. Use the complete tag, original construction and documented comparison before dating it."
         },
         {
           "see": "Leather patch with the \"twitch\" logo",
@@ -78,23 +74,39 @@
         },
         {
           "see": "Button fly",
-          "means": "Early 101s and Riders. A \"Z\" in the model (101Z) means a zip fly."
+          "means": "Some early Lee models use buttons, but button flies still exist. 101Z denotes a zip-fly model; find the label before assuming a decade."
         }
       ],
       "note": "**Lee Storm Rider jacket?** The label and lining date it: \"Union Made in U.S.A.\" is about 1971–1975 and plain \"Made in U.S.A.\" is after 1975. Red stripes in the blanket lining are about 1960–1965; vertical-stripe acrylic linings are probably after 1975. Hand-warmer pockets mean after 1986, and those jackets are less valuable.",
       "callout": {
         "kind": "flag",
-        "text": "A hair-on-hide patch with a care label, a VF logo or a nylon zipper is a reproduction, whatever the patch looks like."
-      }
+        "text": "A hair-on-hide patch is not sufficient evidence of a 1930s or 1940s original. A later maker or care label points away from an original early pair."
+      },
+      "figures": [
+        {
+          "src": "/assets/guide-photos/how-to-identify-vintage-denim-beyond-levis-lee-wrangler-and-other-brands/depth-lee-patch.webp",
+          "alt": "Lee waistband patch and black-and-gold Lee pocket tab",
+          "caption": "Locate the large Lee lettering on the waistband patch, then the small woven tab on the pocket seam. Photographed in 2010; the manufacture date is not established by this photo. Resized.",
+          "width": 810,
+          "height": 1080,
+          "credit": {
+            "name": "Jamiecat *",
+            "url": "https://commons.wikimedia.org/wiki/File:Lee_jeans.jpg",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "via": "Wikimedia Commons"
+          }
+        }
+      ]
     },
     {
       "title": "If it's a Wrangler, find \"Blue Bell\"",
-      "lead": "The model number and the W stitching tell you it's Wrangler's classic western jean. They don't date it, because they're still made today. The maker's name on the label does.",
+      "lead": "First identify the style, then compare label formats. Read the manufacturer wording, not just the Blue Bell name or a W on the pocket. A modern 13MWZ can have the same familiar features as an older pair.",
       "figures": [
         {
           "src": "/assets/guide-photos/how-to-identify-vintage-denim-beyond-levis-lee-wrangler-and-other-brands/r1-2A.webp",
           "alt": "Back pocket of Wrangler 13MWZ jeans with W-shaped stitching and a Wrangler patch",
-          "caption": "Wrangler 13MWZ back pocket: the W stitch and the leather Wrangler patch.",
+          "caption": "Look at the angular W stitching and the small Wrangler patch on the pocket. These locate the brand clues; the photograph was taken in 2026 and neither feature dates the jeans.",
           "width": 900,
           "height": 1200,
           "credit": {
@@ -108,36 +120,77 @@
       ],
       "rows": [
         {
-          "see": "11MWZ or 13MWZ on the label, W stitching on the back pockets",
-          "means": "Wrangler's classic jean, made since 1947. Identifies the model, doesn't date it."
+          "see": "13MWZ on the tag; W stitching and patch on the pocket",
+          "means": "Compare Wrangler's current rigid Cowboy Cut, which still has broken twill, a patch and W stitching. The model dates back to 1947; the individual pair does not."
         },
         {
-          "see": "\"Blue Bell\" named as the maker",
-          "means": "Before 1986. **This is the one that dates a Wrangler.**"
+          "see": "Blue Bell maker line above Wrangler; older script and plain instructions",
+          "means": "Compare the complete label with a dated example. Blue Bell launched Wrangler jeans in 1947 and merged with VF in 1986. An original maker label can support that era, but check the line and the country."
         },
         {
-          "see": "No Blue Bell",
-          "means": "1986 or later."
+          "see": "No-Fault wording, cream or yellow waistband tag",
+          "means": "Dealer label references associate these formats with overlapping periods beginning in the 1970s. Compare all the text and the model code; a color or No-Fault wording alone is not a precise year."
+        },
+        {
+          "see": "Black label with gold Wrangler lettering",
+          "means": "Several examples in the [FlipperTools label gallery](https://flippertools.com/vintage-tags/wrangler) are estimated from the mid-1970s into the 1990s. Match the full design, not just black and gold."
+        },
+        {
+          "see": "Blue Bell on a modern care label or a heritage collection label",
+          "means": "Wrangler still sells a Blue Bell heritage collection including 13MWZ-inspired designs. Treat historic branding as a style clue; look for modern product data before calling it vintage."
+        },
+        {
+          "see": "Style 0013MWZ or 13MWZ and size 34 x 32",
+          "means": "On Wrangler's current product catalog, 0013MWZ identifies rigid indigo Cowboy Cut; 34 x 32 is the labeled waist and inseam. These are product and size information, not a year."
+        },
+        {
+          "see": "Four digits or a separate small number near the care text",
+          "means": "Record the digits with their position, punctuation and label format. Do not convert them into a month/year without a documented code scheme for that label and production line."
+        },
+        {
+          "see": "No Blue Bell maker line",
+          "means": "No conclusion from that absence alone. Check actual label photographs, company line, product codes and construction; not every older tag names Blue Bell."
         }
-      ]
+      ],
+      "note": "Worked comparison: a pair marked 13MWZ with W stitching could match [the current rigid Cowboy Cut](https://www.wrangler.com/shop/rigid-wrangler-cowboy-cut-original-fit-jean-13MWZR.html). An older-looking Blue Bell patch needs corroboration because [Wrangler still uses Blue Bell branding](https://www.wrangler.com/shop/featured-collections-blue-bell). Neither example resolves manufacture year without the original inside tags.",
+      "callout": {
+        "kind": "flag",
+        "text": "A matching style code is not authentication or a date. Avoid listing an exact year when the maker text, region, label format or hardware disagrees."
+      }
     },
     {
       "title": "Look at the zipper",
-      "lead": "Look at the teeth and the name on the pull.",
+      "lead": "Open the fly and examine the slider face, the teeth and the stitching that secures the zipper tape. Identify material and maker separately.",
       "rows": [
         {
           "see": "Metal teeth, Talon or Crown on the pull",
-          "means": "Older. Talon launched its nylon coil zipper in 1960."
+          "means": "Metal teeth and a Talon or Crown stamp can support an older construction match, but new metal zippers and replacements exist. Look at the actual stamp and attachment."
         },
         {
           "see": "Nylon coil teeth",
-          "means": "1960 or later."
+          "means": "A continuous coil interlocks differently from individual metal teeth. A later clue, not a year, unless a dated matching zipper and the garment's original construction agree."
         }
       ],
       "callout": {
         "kind": "flag",
         "text": "Zippers break and get replaced. If the stitching around the zipper doesn't match the rest of the pair, ignore the zipper."
-      }
+      },
+      "figures": [
+        {
+          "src": "/assets/guide-photos/how-to-identify-vintage-denim-beyond-levis-lee-wrangler-and-other-brands/depth-ykk-metal.webp",
+          "alt": "YKK-stamped metal pull and separate metal zipper teeth on black jeans",
+          "caption": "Look at YKK on the slider, each individual metal tooth, and the surrounding fly seam. This 2023 photograph shows why metal zipper teeth alone cannot establish age. Resized.",
+          "width": 960,
+          "height": 720,
+          "credit": {
+            "name": "Jkg52-wiki",
+            "url": "https://commons.wikimedia.org/wiki/File:Rei%C3%9Fverschluss.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "via": "Wikimedia Commons"
+          }
+        }
+      ]
     },
     {
       "title": "Turn up a cuff",
@@ -145,11 +198,27 @@
       "rows": [
         {
           "see": "Selvedge edge",
-          "means": "Supports an older date when the labels agree. Modern reissues use selvedge too: Lee's 101 reissues are made in Japan from selvedge denim."
+          "means": "The clean woven edge is a construction detail, not a date. Modern heritage denim uses it too, so compare with original labels."
         },
         {
           "see": "Cut, overlocked edge",
-          "means": "What most later mass-market pairs have."
+          "means": "Look for loops of finishing thread wrapped around a cut edge. This seam occurs on mass-produced denim across decades and does not establish a year."
+        }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/how-to-identify-vintage-denim-beyond-levis-lee-wrangler-and-other-brands/depth-selvedge-cuff.webp",
+          "alt": "Turned Tellason denim cuff with contrasting white woven selvedge edges",
+          "caption": "The two white woven edges are visible at the outseam inside the cuff. This 2011 Tellason photograph shows modern selvedge, not proof of an early vintage pair. Resized.",
+          "width": 960,
+          "height": 640,
+          "credit": {
+            "name": "A Continuous Lean",
+            "url": "https://commons.wikimedia.org/wiki/File:Tellason_jeans_cuff.jpg",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "via": "Wikimedia Commons"
+          }
         }
       ]
     }
@@ -157,33 +226,33 @@
   "results": [
     {
       "title": "An early pair, likely before the 1970s",
-      "shows": "old signs that agree and nothing modern. No care label (not on a Wrangler), or \"Blue Bell\" on a Wrangler, or no VF logo on a Lee; plus a union label, a metal Talon or Crown zip, or a hair-on-hide patch.",
+      "shows": "An original label and corroborating garment construction matching a dated reference, with no contradictory modern features. Blue Bell alone covers too broad an era to prove a pre-1970s date.",
       "do": "don't wash, hem or cut anything. Take the photos listed below and get it checked before you price it. This is what collectors look for."
     },
     {
       "title": "1970s–80s vintage",
-      "shows": "a care label in words only, \"Made in U.S.A.\", maybe a VF logo or a union label.",
-      "do": "sell it as vintage. Price it from **sold** listings for the same brand and model, at the waist and inseam you measure flat. Vintage denim shrinks, so don't go by the tag size."
+      "shows": "Maker and label details matching a dated 1970s or 1980s reference, plus at least one corroborating garment detail. Country or a words-only label does not suffice by itself.",
+      "do": "Describe the supported era and model; compare sold listings of the same cut, condition and measured size. Measure flat because vintage denim can shrink."
     },
     {
-      "title": "1996 or later",
-      "shows": "care symbols, made outside the U.S., no Blue Bell.",
-      "do": "price it as a used pair of that model, from sold listings."
+      "title": "Later or current production",
+      "shows": "A current style or SKU match, modern maker information or later care-label design consistent with the same market and garment. A single clue does not establish an exact year.",
+      "do": "List the model, measured size and supported date range. If the era is unclear, leave it out and compare matching sold listings."
     },
     {
       "title": "A reissue or reproduction",
-      "shows": "\"early\" features (hair-on-hide patch, selvedge, button fly) together with a modern care label, a VF logo or a nylon zip.",
-      "do": "sell it as a reproduction, never as vintage. Good reproductions have their own buyers."
+      "shows": "Vintage-style design combined with current collection information or a modern label that rules out the claimed early period.",
+      "do": "Describe the documented reissue or heritage line when confirmed; otherwise report the visible features without assigning an original era."
     },
     {
       "title": "Can't tell yet",
-      "shows": "signs that point different ways and don't fit a result above.",
-      "do": "take the photos below and get a second opinion."
+      "shows": "Missing maker information or clues from different periods, including a replaced zip, altered seam or unreadable tag.",
+      "do": "Photograph the full tag and its seam, model code, country, pockets and hardware. Match a dated reference rather than narrowing the date by guesswork."
     }
   ],
   "photosToTake": [
     "The back patch, close up and in focus.",
-    "Every label inside, front and back, including the RN number.",
+    "Every inside label, both sides, including maker, care instructions, style/SKU, RN and country; include its attachment seam.",
     "Both back pockets, showing the stitching and any rivets or tacks.",
     "The zipper pull, front and back, and the top button.",
     "A cuff turned up, showing the outseam and hem.",
@@ -197,11 +266,11 @@
     },
     {
       "q": "How do I date Wrangler jeans?",
-      "a": "Read the labels for \"Blue Bell\". Blue Bell owned Wrangler from 1943 until it merged with VF in 1986, so a label naming Blue Bell as the maker means before 1986, and no Blue Bell means 1986 or later. 11MWZ or 13MWZ and the W stitching on the back pockets identify the classic model, made since 1947, but don't date it. Skip the care-label test on a Wrangler: its 1947 jeans already had care instructions."
+      "a": "With Wrangler, look at the waistband and front pocket bag for the maker and full label. Match the style code separately, then compare the label with dated examples. Original Blue Bell maker labels can support a pre-1986 era; modern reissues also use Blue Bell. The 13MWZ model and W stitching are still used, so neither tells you the production year."
     },
     {
       "q": "My pair has a care label. Is it still vintage?",
-      "a": "Yes. A care label means 1971 or later (and on a Wrangler it can be earlier), and a 1970s or 1980s pair is vintage. It just isn't one of the early pairs."
+      "a": "Yes. Care instructions were used before the U.S. care-label rule, and written instructions remain in use. The FTC allowed specified symbols instead of words in July 1997. Consider the country, label format and maker details together rather than using care text as a date."
     },
     {
       "q": "Should I wash it before selling?",
@@ -280,6 +349,26 @@
     {
       "title": "Vintage Fashion Guild forum: Zipper dating",
       "url": "https://forums.vintagefashionguild.org/threads/zipper-dating.75586/"
+    },
+    {
+      "title": "Wrangler: official current style/SKU lookup (checked Dec 17, 2026)",
+      "url": "https://www.wrangler.com/find-product.html"
+    },
+    {
+      "title": "Wrangler: current Blue Bell heritage collection (checked Dec 17, 2026)",
+      "url": "https://www.wrangler.com/shop/featured-collections-blue-bell"
+    },
+    {
+      "title": "Wrangler: current rigid Cowboy Cut 13MWZ (checked Dec 17, 2026)",
+      "url": "https://www.wrangler.com/shop/rigid-wrangler-cowboy-cut-original-fit-jean-13MWZR.html"
+    },
+    {
+      "title": "FTC: care-symbol exemption effective July 1, 1997",
+      "url": "https://search.ftc.gov/news-events/news/press-releases/1996/12/rules-clothing-care-label-instructions-change"
+    },
+    {
+      "title": "FlipperTools: Wrangler label gallery (estimated ranges, checked Dec 17, 2026)",
+      "url": "https://flippertools.com/vintage-tags/wrangler"
     }
   ],
   "related": [
