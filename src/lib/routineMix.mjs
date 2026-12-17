@@ -15,11 +15,16 @@ export function routineMix(queue, posted = {}) {
   const categories = new Map(queue.map(q => [q.id, q.category]));
   const categoryFor = (id, rec) => rec?.category || categories.get(id);
   const history = [];
+  let unorderedSmallDelivery = false;
   for (const [id, rec] of Object.entries(posted)) {
     if (!delivered(rec)) continue;
     const category = categoryFor(id, rec);
     const at = Math.max(stamp(rec.media_id && rec.at), stamp(rec.fb_id && (rec.fb_published_at || rec.at)));
     if (at) history.push({ id, category, at });
+    // A Facebook-only recovery can initially arrive without an orderable
+    // timestamp. Keep its companion ID in the queue, but fail closed for any
+    // later small subject until the receipt can be placed in delivery history.
+    if (!at && (!category || isSmall(category))) unorderedSmallDelivery = true;
     for (const repost of rec.reposts || []) {
       if (delivered(repost) && stamp(repost.at)) history.push({ id, category, at: stamp(repost.at) });
     }
@@ -41,7 +46,7 @@ export function routineMix(queue, posted = {}) {
   // Only actual completed posts earn a slot. A static queue cannot promise
   // that a scheduled subject will publish: a runtime skip must not unlock
   // a second coin or sticker. Admit at most one small subject per snapshot.
-  let canAdmitSmall = gap >= OTHER_SUBJECTS_BETWEEN;
+  let canAdmitSmall = !unorderedSmallDelivery && gap >= OTHER_SUBJECTS_BETWEEN;
   for (const q of queue) {
     if (seen.has(q.id)) continue;
     seen.add(q.id);
