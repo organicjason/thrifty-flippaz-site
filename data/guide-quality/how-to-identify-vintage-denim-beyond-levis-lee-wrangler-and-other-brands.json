@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "guideSlug": "how-to-identify-vintage-denim-beyond-levis-lee-wrangler-and-other-brands",
   "status": "draft",
-  "exactQuery": "how to date Wrangler jeans",
+  "exactQuery": "how to date wrangler jeans",
   "searchIntent": "Identify and date Wrangler jeans from labels and construction details.",
   "searcherQuestion": "How can I date a pair of Wrangler jeans from details I can see and photograph?",
   "readerCan": "Identify a Wrangler style separately from its age, compare actual tag and construction details, detect a modern Blue Bell heritage label, and state a defensible date range or the precise missing evidence.",
@@ -16,7 +16,7 @@
     "impressions": 4,
     "ctr": 25,
     "averagePosition": 12.3,
-    "evidence": "Signed-in Search Console Web report inspected Dec 17, 2026 with exact query and page filters both active; chart spans Nov 25–Dec 15. The figure is rounded as displayed. https://search.google.com/search-console/performance/search-analytics?resource_id=sc-domain%3Athriftyflippaz.com&query=!how%20to%20date%20wrangler%20jeans&breakdown=query&page=!https%3A%2F%2Fthriftyflippaz.com%2Fguides%2Fhow-to-identify-vintage-denim-beyond-levis-lee-wrangler-and-other-brands%2F"
+    "evidence": "Signed-in Search Console Web report inspected Dec 17, 2026 with exact query and page filters both active; chart spans Nov 25–Dec 15. The figure is rounded as displayed. The day breakdown confirms all 4 impressions and 1 click occurred on December 3–4, inside the original baseline window; the actual source query row is lowercase. https://search.google.com/search-console/performance/search-analytics?resource_id=sc-domain%3Athriftyflippaz.com&query=!how%20to%20date%20wrangler%20jeans&breakdown=query&page=!https%3A%2F%2Fthriftyflippaz.com%2Fguides%2Fhow-to-identify-vintage-denim-beyond-levis-lee-wrangler-and-other-brands%2F"
   },
   "topOrganicResults": [
     {
@@ -329,7 +329,7 @@
   ],
   "rankingObservation": {
     "date": "2026-12-17",
-    "query": "how to date Wrangler jeans",
+    "query": "how to date wrangler jeans",
     "url": "https://www.google.com/search?q=how+to+date+wrangler+jeans",
     "method": "Signed-in Google web search, Live Oak, California as displayed; first three distinct main organic results, excluding AI Overview, image blocks and related links. Mixed formats; not an unpersonalized national ranking.",
     "results": [
