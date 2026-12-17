@@ -23,6 +23,24 @@ test('retain prior receipts for companion delivery; they do not unlock new subje
   const posted = { coin: {category:'coins',media_id:'1',at:1}, coat:{category:'clothes',media_id:'2',at:2} };
   assert.deepEqual(ids([c,a,s,b],posted), ['coin','coat','desk']);
 });
+test('an unordered Facebook-only small receipt blocks the next small subject', () => {
+  const token = item('token','coins');
+  const posted = {
+    x:{category:'guide',media_id:'1',at:1},
+    y:{category:'clothes',fb_id:'2',fb_published_at:2},
+    z:{category:'sold',media_id:'3',at:3},
+    sticker:{category:'stickers',fb_id:'4'},
+  };
+  assert.deepEqual(ids([s,token],posted), ['sticker']);
+  posted.sticker.fb_published_at = 4;
+  assert.deepEqual(ids([s,token],posted), ['sticker']);
+  Object.assign(posted, {
+    laterGuide:{category:'guide',media_id:'5',at:5},
+    laterCoat:{category:'clothes',media_id:'6',at:6},
+    laterSale:{category:'sold',media_id:'7',at:7},
+  });
+  assert.deepEqual(ids([s,token],posted), ['sticker','token']);
+});
 test('unknown latest category and successful small reposts block credit', () => {
   const posted = { x:{category:'guide',media_id:'1',at:1}, y:{category:'clothes',fb_id:'2',fb_published_at:2}, z:{category:'sold',media_id:'3',at:3}, w:{fb_id:'4',fb_published_at:4} };
   assert.deepEqual(ids([c],posted), []);
