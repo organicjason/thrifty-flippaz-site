@@ -3,10 +3,11 @@ import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
 import { selectGuide } from "./guide_select.mjs";
-import { collectGsc } from "./guide_research.mjs";
+import { collectGsc, configuredGscProvider } from "./guide_research.mjs";
 
 export async function inspectInputs(record, env, fetchFn = fetch) {
-  const missing = ["GSC_CLIENT_ID", "GSC_CLIENT_SECRET", "GSC_REFRESH_TOKEN"]
+  const provider = configuredGscProvider(env);
+  const missing = provider ? [] : ["GSC_CLIENT_ID", "GSC_CLIENT_SECRET", "GSC_REFRESH_TOKEN"]
     .filter(name => !env[name]?.trim());
   const search = env.HAS_SERPER === "true" ? "Serper" : env.HAS_CSE === "true" ? "Google CSE" : null;
   const result = {
@@ -15,7 +16,7 @@ export async function inspectInputs(record, env, fetchFn = fetch) {
     scheduledGenerationEnabled: env.GUIDE_AUTOMATION_ENABLED === "true",
     openaiAuthorized: env.GUIDE_OPENAI_PAID_AUTHORIZED === "true",
     deepseekAuthorized: env.GUIDE_DEEPSEEK_PAID_AUTHORIZED === "true",
-    configuredSearchProvider: search,
+    configuredSearchProvider: search, configuredGscProvider: provider,
     searchRequestMade: false, missingGscSecrets: missing,
     baseline: null, gscStatus: "no eligible guide"
   };
@@ -46,7 +47,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const report = await inspectInputs(record, process.env);
   if (process.env.GITHUB_STEP_SUMMARY) {
     const messages = [
-      ...report.missingGscSecrets,
+      report.missingGscSecrets.length > 0 && `GSC OAuth (${report.missingGscSecrets.join(", ")}) or existing Windsor connection (WINDSOR_API_KEY)`,
       !report.configuredSearchProvider && "SERPER_API_KEY or Google CSE configuration",
       !report.scheduledGenerationEnabled && "GUIDE_AUTOMATION_ENABLED",
       !report.openaiAuthorized && !report.deepseekAuthorized && "guide generation authorization",
@@ -55,7 +56,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     ].filter(Boolean);
     fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, [
       "### Guide research readiness", "Page: " + (report.slug || "none"),
-      "Search Console: " + report.gscStatus,
+      "Search Console: " + report.gscStatus + (report.configuredGscProvider ? ` (${report.configuredGscProvider})` : ""),
       messages.length ? "Blocked by: " + messages.join(", ") : "Inputs present. Delivery still requires production verification.",
       "This diagnostic does not write or publish a guide.", ""
     ].join("\n\n"));
