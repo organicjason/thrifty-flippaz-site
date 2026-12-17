@@ -109,7 +109,53 @@ async function googleAccessToken(env, fetchFn) {
   return data.access_token;
 }
 
+// Existing Windsor Search Console connection is read-only. Select a single
+// configured provider up front, not a retry to another provider on error.
+export function configuredGscProvider(env) {
+  if (hasText(env.GSC_ACCESS_TOKEN) || ["GSC_CLIENT_ID", "GSC_CLIENT_SECRET", "GSC_REFRESH_TOKEN"].every(k => hasText(env[k]))) return "Google Search Console";
+  if (hasText(env.WINDSOR_API_KEY)) return "Windsor Search Console";
+  return null;
+}
+
+export function normalizeWindsorGsc(data, record, site = SITE) {
+  if (!Array.isArray(data?.data)) throw new Error("Invalid Windsor Search Console response");
+  const type = String(record.searchConsoleBaseline.searchType || "web").toLowerCase();
+  const rows = data.data.filter(row => row.site === site && row.page === record.productionUrl &&
+    row.search_type === type && hasText(row.query) && (!hasText(record.exactQuery) || row.query === record.exactQuery));
+  // No averaging duplicate aggregates, mixing properties or guessing CTR units.
+  if (new Set(rows.map(row => row.query)).size !== rows.length) throw new Error("Ambiguous Windsor Search Console page/query metrics");
+  for (const row of rows) {
+    if (!Number.isSafeInteger(row.clicks) || !Number.isSafeInteger(row.impressions) ||
+        row.clicks < 0 || row.impressions <= 0 || row.clicks > row.impressions ||
+        !Number.isFinite(row.position) || row.position < 1) throw new Error("Invalid Windsor Search Console page/query metrics");
+  }
+  return normalizeGsc({ rows: rows.map(row => ({ keys: [row.query, row.page], clicks: row.clicks,
+    impressions: row.impressions, ctr: row.clicks / row.impressions, position: row.position })) }, record);
+}
+
+async function collectWindsorGsc(record, env, fetchFn) {
+  const site = env.GSC_SITE_URL || SITE;
+  const searchType = String(record.searchConsoleBaseline.searchType || "web").toLowerCase();
+  const filters = [["site", "eq", site], "and", ["page", "eq", record.productionUrl], "and", ["search_type", "eq", searchType]];
+  if (hasText(record.exactQuery)) filters.push("and", ["query", "eq", record.exactQuery]);
+  const url = new URL("https://connectors.windsor.ai/searchconsole");
+  const params = { api_key: env.WINDSOR_API_KEY.trim(), fields: "site,page,query,search_type,clicks,impressions,position",
+    date_from: record.searchConsoleBaseline.startDate, date_to: record.searchConsoleBaseline.endDate,
+    filter: JSON.stringify(filters), _renderer: "json" };
+  for (const [k,v] of Object.entries(params)) url.searchParams.set(k,v);
+  let data;
+  try {
+    // Windsor only accepts keys in the query. Never log this URL; forbid redirects.
+    data = await jsonRequest(url, { redirect: "error", signal: AbortSignal.timeout(30000) }, fetchFn);
+  } catch (error) {
+    if (/^Research provider returned HTTP \d{3}$/.test(error?.message)) throw new Error(error.message);
+    throw new Error("Windsor Search Console request failed");
+  }
+  return normalizeWindsorGsc(data, record, site);
+}
+
 export async function collectGsc(record, env, fetchFn) {
+  if (configuredGscProvider(env) === "Windsor Search Console") return collectWindsorGsc(record, env, fetchFn);
   const token = await googleAccessToken(env, fetchFn);
   const filters = [{ dimension: "page", operator: "equals", expression: record.productionUrl }];
   if (hasText(record.exactQuery)) filters.unshift({ dimension: "query", operator: "equals", expression: record.exactQuery });
@@ -220,6 +266,7 @@ export async function collectGuideResearch(record, options = {}) {
     exactQuery,
     productionUrl: record.productionUrl,
     searchConsole: gsc,
+    searchConsoleProvider: configuredGscProvider(env),
     searchProvider: serp.provider,
     organicResults
   };
