@@ -54,4 +54,6 @@ Keep a piece signed by several people intact. For a box of separate photos, rese
 
 Send the front, the back, the size and a close-up of the writing. If you have several pieces, add one photo of the whole group and say whether you want to sell them together. Text them to 707-560-3071 to find out whether it's something Thrifty Flippaz will take on consignment.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/how-to-sell-autographs-and-signed-photos-in-santa-cruz/r20261217-13A.webp" alt="Signed portrait photograph of Brigadier General George A. Custer" width="260" height="414" loading="lazy" /><figcaption>Show the entire photograph and where the writing sits, then add close-ups of the signature and the back. A signed image is not authenticated by appearance alone.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:A_signed_photograph_of_Brigadier_General_George_A._Custer.png" rel="noopener" target="_blank">M.J. Powers</a>, Public domain, via Wikimedia Commons</span></figcaption></figure>
+
 Related: [Where to sell memorabilia near me](/guides/where-to-sell-memorabilia-near-me/) · [Is my item worth anything? Send a photo and find out](/guides/is-my-item-worth-anything-send-a-photo-and-find-out/)

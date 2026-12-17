@@ -100,6 +100,8 @@ An asking price is a wish. A sold price is a fact. Every number in this guide �
 * **The sold range, not the top sale:** priced from the middle of recent sold results, with a private floor below which it doesn't sell.
 * **What you actually keep:** fees, shipping, and pickup are taken out before anyone calls an item “worth it.”
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/how-to-sell-an-inherited-collection-in-santa-cruz-county/r20261217-6A.webp" alt="Close view of the brass gears and plates in a fusee pocket-watch movement" width="696" height="380" loading="lazy" /><figcaption>Open-mechanism photos can reveal the movement construction and engraved identifiers that a closed watch case hides. Do not remove the movement just for a photo.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Lindquist_Fusee_Pocket_Watch_Movement.jpg" rel="noopener" target="_blank">Gervald Frykman User:G N Frykman</a>, Public domain, via Wikimedia Commons</span></figcaption></figure>
+
 **A warning about price-guide sites**
 
 Some popular price-guide sites inflate and exaggerate values — a family sees a guide number, expects it, and is disappointed by every real offer afterward. If a site can't show you the actual completed sale behind its number, don't plan around it. Ask whoever prices your collection one question: *“Show me where this sold, for that, recently.”* If they can't, the number isn't real.

@@ -32,4 +32,6 @@ It depends on what's in the bag.
 * Bring what's in season. Shops buy for the rack they're filling now.
 * Pull out anything old with a distinctive tag before you go, and photograph the tag. That's the stuff worth a second opinion.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-clothes-in-santa-cruz/r20261217-7A.webp" alt="Edinburgh Woollen Mill label beside a Pure New Wool fiber tag" width="810" height="1080" loading="lazy" /><figcaption>Photograph the brand and fiber tags in the same frame when possible; this view ties the maker to the 100% pure-new-wool content.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Pure_new_wool_label_on_secondhand_coat.jpg" rel="noopener" target="_blank">MAKY.OREL</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener" target="_blank">CC0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 Related: [Where to sell vintage clothes for cash in person](/guides/where-to-sell-vintage-clothes-for-cash-in-person/) · [Who buys vintage clothing near me?](/guides/who-buys-vintage-clothing-near-me/) · [Where to sell used clothes in San Jose](/guides/where-to-sell-used-clothes-in-san-jose/) · [Best thrift stores in Santa Cruz](/guides/best-thrift-stores-in-santa-cruz/)

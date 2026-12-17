@@ -55,6 +55,8 @@ Reproductions are the biggest value killer in this category, especially for post
 * Damage, honestly.
 * Any paperwork or provenance.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-memorabilia-near-me/r20261217-24A.webp" alt="Signed 1952 Jake LaMotta portrait postcard" width="534" height="897" loading="lazy" /><figcaption>Show the complete portrait with the signature in place, then add a tight signature photo and the entire back for printing, publisher and provenance clues.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Jake_LaMotta_signed_photo_postcard_1952.JPG" rel="noopener" target="_blank">None indicated on front or back of card.</a>, Public domain, via Wikimedia Commons</span></figcaption></figure>
+
 Text those photos to 707-560-3071 to find out whether it's something Thrifty Flippaz will take on consignment.
 
 Related: [Where to sell collectibles near me for cash](/guides/where-to-sell-collectibles-near-me-for-cash/) · [Is my item worth anything? Send a photo and find out](/guides/is-my-item-worth-anything-send-a-photo-and-find-out/) · [What are old porcelain signs worth?](/guides/what-are-old-porcelain-signs-worth/) · [How to sell autographs and signed photos in Santa Cruz](/guides/how-to-sell-autographs-and-signed-photos-in-santa-cruz/)

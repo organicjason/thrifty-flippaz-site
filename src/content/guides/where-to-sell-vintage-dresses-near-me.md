@@ -43,6 +43,8 @@ The quick signs, covered in more depth in our guide to [telling if it's vintage 
 * Alterations that change the original cut.
 * Odor from storage.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-vintage-dresses-near-me/r20261217-18A.webp" alt="Close-up of a Riri metal zipper slider and interlocking teeth" width="1080" height="721" loading="lazy" /><figcaption>Photograph the slider, pull and several inches of teeth. A named metal zipper is a construction clue, while missing teeth or a stuck slider are condition problems.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:RIRI_-_METAL_ZIPPER.jpg" rel="noopener" target="_blank">Valeriatobia</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 Most of these don't stop a sale. They change who buys it and for what. Show each one in a photo rather than leaving it out.
 
 ## How do I get a dress ready to sell?
