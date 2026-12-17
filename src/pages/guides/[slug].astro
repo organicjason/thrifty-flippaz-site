@@ -3,7 +3,6 @@ import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import OfferBox from '../../components/OfferBox.astro';
-import PageHero from '../../components/PageHero.astro';
 import { allGuides, type Guide } from '../../lib/guides';
 import { renderGuideBody } from '../../lib/markdown';
 import ProductCard from '../../components/ProductCard.astro';
@@ -94,21 +93,16 @@ const ld = {
     },
   ],
 };
-// Hero headline: the part after a colon is the accent ("…Levi's: the tag guide"); otherwise the last two words.
-const [tHead, ...tRest] = guide.data.title.split(/:\s+/);
-const heroTitle = tRest.length ? `${tHead}:` : guide.data.title.split(' ').slice(0, -2).join(' ');
-const heroAccent = tRest.length ? tRest.join(': ') : guide.data.title.split(' ').slice(-2).join(' ');
+
 ---
 
 <BaseLayout title={guide.data.seoTitle ?? guide.data.title} current="guides" description={desc}>
-  <PageHero compact title={heroTitle} accent={heroAccent}>
-    <p slot="top" class="tf-hero__crumb"><a href="/guides">← All guides</a> · {guide.data.category}</p>
-    <div class="tf-byline">
-      <span class="tf-byline__badge" aria-hidden="true">TF</span>
-      <span class="tf-byline__text"><strong>Thrifty Flippaz</strong><span>Vintage and antique buyers, Santa Cruz, CA · {readMin} min read</span></span>
-    </div>
-  </PageHero>
-  <div class="wrap-narrow" data-guide-slug={guide.data.slug} data-guide-sha256={guideSha256} data-shop-match={shopItems.length > 0 ? "yes" : "no"}>
+  <div class="wrap-narrow guide-article" data-guide-slug={guide.data.slug} data-guide-sha256={guideSha256} data-shop-match={shopItems.length > 0 ? "yes" : "no"}>
+    <header class="guide-heading">
+      <p class="guide-breadcrumb"><a href="/guides/">← All guides</a> · {guide.data.category}</p>
+      <h1>{guide.data.title}</h1>
+      <p class="guide-author">By Thrifty Flippaz · {readMin} min read</p>
+    </header>
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
 
     <div class="snippet-box">
