@@ -60,6 +60,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      pull-requests: read
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
@@ -73,6 +74,7 @@ jobs:
         run: node --test scripts/guide_readiness.test.mjs scripts/guide_select.test.mjs
       - name: Select the next unclaimed guide and check its research inputs
         env:
+          GH_TOKEN: ${{ github.token }}
           GSC_CLIENT_ID: ${{ secrets.GSC_CLIENT_ID }}
           GSC_CLIENT_SECRET: ${{ secrets.GSC_CLIENT_SECRET }}
           GSC_REFRESH_TOKEN: ${{ secrets.GSC_REFRESH_TOKEN }}
