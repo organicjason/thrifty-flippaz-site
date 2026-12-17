@@ -19,6 +19,12 @@ def git(*args):
 
 
 class GuideClaimsTest(unittest.TestCase):
+    def setUp(self):
+        # Temporary repositories must never consult the real Actions repository.
+        self.enterContext(patch.dict(os.environ, {
+            'GITHUB_ACTIONS': 'false', 'GITHUB_REPOSITORY': '', 'GH_TOKEN': '',
+        }))
+
     def test_open_pr_claims_across_manual_branch_names(self):
         def fake_api(command, **kwargs):
             self.assertEqual(command[:3], ['gh', 'api', '--paginate'])
