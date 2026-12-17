@@ -1,30 +1,3 @@
-
-.cursorrules
-.github/
-.gitignore
-AGENTS.md
-CLAUDE.md
-GEMINI.md
-README.md
-astro.config.mjs
-automation/
-build/
-config/
-data/
-docs/
-functions/
-ops/
-package-lock.json
-package.json
-public/
-reels/
-scripts/
-site-health.md
-src/
-templates/
-tracker-internal.md
-tsconfig.json
-workers/
 """Private, offline Studio footage selection. No provider, uploads or request writes."""
 
 import argparse
