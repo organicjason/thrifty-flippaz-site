@@ -15,7 +15,7 @@
   },
   {
    "id": "house_grid",
-   "rule": "Cuts land on the 1.25 s grid (30 frames); the benchmarks' music is 96 BPM, 15 frames per beat.",
+   "rule": "The reference edits use a 1.25 s grid (30 frames); direct each new cut at the frame that serves the story and actual soundtrack. The grid is a reference, not a requirement.",
    "source": "benchmarks"
   },
   {
@@ -141,19 +141,19 @@
   {
    "id": "hard_cut_on_beat",
    "kind": "cut",
-   "name": "Hard cut on the grid",
+   "name": "Hard cut on the musical accent",
    "effects": [
     "momentum",
     "continuity"
    ],
-   "what": "Straight cut, timed to the 1.25 s grid / music beat.",
+   "what": "Straight cut timed to the musical accent or picture action.",
    "why": "Rhythm (Murch's third criterion): cuts that land on the pulse feel 'right'.",
-   "rule": "Cut points snap to multiples of 30 frames.",
+   "rule": "Choose actual picture timing in frames; the compiler resolves requested safe cuts to measured attacks in the approved recording.",
    "avoid": "Cutting mid-word in a caption read.",
    "source": "murch",
    "benchmark": "Patina cuts every 2.5 s",
    "status": "studio_b",
-   "how": "Studio render.snap(): every shot length rounds to 1.25 s; concat with -c copy."
+   "how": "Studio boundary sync_anchor attack resolves bounded timing shifts against actual approved music attack frames for nonspeech footage; graphic sync_anchor attack shifts existing emphasis entrance when safe. Null/grid retains old timing."
   },
   {
    "id": "smash_cut",
@@ -188,8 +188,8 @@
    "avoid": "When framing can't match.",
    "source": "cut_types",
    "benchmark": "",
-   "status": "not_built",
-   "how": "Studio plan: choose two shots whose subject sits at the same focal point; set both shots' \"focal\" equal so the subject keeps its screen position."
+   "status": "studio_b",
+   "how": "Choose visually aligned outgoing and incoming action, each with camera/focal if needed; picture=match_cut records the intentional hard join. Not a generated transition."
   },
   {
    "id": "jump_cut",
@@ -357,18 +357,19 @@
    "kind": "footage",
    "name": "Cropped original message",
    "effects": [
+    "evidence",
     "place",
     "continuity",
     "deadpan_comedy"
    ],
    "what": "A crop of the original message screen recording or screenshot, framed on the message text.",
    "why": "Moves the story forward in time with real evidence instead of a reconstruction.",
-   "rule": "Crop so names, avatars, numbers, payment details and faces sit outside the frame; a common first name and a tiny generic icon may stay. If no crop hides the identifying details, skip the beat. Reply beat lands ~20 frames after the first.",
+   "rule": "Select a reviewed screen slot after the branded opener. Crop to the relevant real bubbles, typing or figures; exclude irrelevant or genuinely sensitive pixels. Choose the moment from the original, not invented timing.",
    "avoid": "Redrawn or retyped bubbles; blur boxes inside the frame; invented messages.",
    "source": "house",
    "benchmark": "Patina F490/511 (beat timing only)",
-   "status": "not_built",
-   "how": "Not built: Studio needs a reviewed source-region crop (FFmpeg crop=w:h:x:y on the original clip, coordinates checked per clip) before the footage piece. Today Studio only scale-fills whole clips (scripts/studio/render.py:369)."
+   "status": "studio_b",
+   "how": "Studio plan piece footage plus normalized screen_crop {x,y,w,h} on the reviewed screen; renderer uses the real original-region pixels."
   },
   {
    "id": "glam_label_vs_reality",
@@ -432,12 +433,12 @@
    ],
    "what": "Fast blurred move bridges two shots.",
    "why": "Energy; signals a jump in place or time.",
-   "rule": "6-8 frames with directional blur, on a beat.",
+   "rule": "Six-frame bridge on selected nonscreen, nonspeech action; optionally anchor to measured music attack.",
    "avoid": "Calm ritual and evidence shots.",
    "source": "retention",
    "benchmark": "",
-   "status": "hunt_fx",
-   "how": "FFmpeg xfade between shots: transition=smoothleft (or slideleft) duration 0.25 (6 frames), then tmix=frames=3 over the join for blur (hunt_reels fx writer does a whip)."
+   "status": "studio_b",
+   "how": "Studio boundary picture whip_pan, flash_cut, zoom_punch or cross_dissolve; renderer composites existing outgoing tail and incoming head without extending source windows or changing total duration."
   },
   {
    "id": "speed_ramp",
@@ -449,12 +450,12 @@
    ],
    "what": "Footage speeds up then eases into real time at the key moment.",
    "why": "Compresses the boring part, lands on the moment.",
-   "rule": "Ease into 1x on the find; ramp only real video, never stills.",
+   "rule": "Use only on meaningful nonspeech video, with cut sound; preserve selected source bounds.",
    "avoid": "Faces and speech.",
    "source": "retention",
    "benchmark": "",
-   "status": "not_built",
-   "how": "FFmpeg on real video only: split the clip, run the lead-in with setpts=0.5*PTS (2x), the moment at setpts=PTS, eased by stepping 0.5 -> 0.75 -> 1.0 over ~8 frames; concat."
+   "status": "studio_b",
+   "how": "Studio shot speed_ramp snap_in, hero_slowmo or ramp_out maps source frames through a monotonic curve and blends adjacent decoded frames; sound muted to avoid distorted speech."
   },
   {
    "id": "montage",
@@ -467,12 +468,12 @@
    ],
    "what": "Series of short shots that summarize a process (a week of sourcing).",
    "why": "Many events in seconds; rhythm carries it.",
-   "rule": "Shots 0.6-1.25 s on the grid; one idea per montage.",
+   "rule": "3–40 selected photo/video footage slots in a single beat; accelerate from 1.2 to 0.18 seconds, never montage screen or speech evidence.",
    "avoid": "Mixing montage with evidence beats.",
    "source": "cut_types",
    "benchmark": "",
-   "status": "not_built",
-   "how": "Studio plan: several 0.625-1.25 s \"hook\"/plain shots in a row (needs a no-text shot piece; small build)."
+   "status": "studio_b",
+   "how": "Studio montage_slots and montage_curve compile an ordered selected block into exact 24 fps cuts; trim each video around its indexed moment, optionally align within bounded measured attacks."
   },
   {
    "id": "j_cut",
@@ -488,8 +489,8 @@
    "avoid": "Silent exports (no effect).",
    "source": "jl_cuts",
    "benchmark": "",
-   "status": "not_built",
-   "how": "FFmpeg audio: next shot audio starts early, adelay negative = trim the next clip's audio to begin 6-12 frames (0.25-0.5 s) before its picture; amix with the outgoing audio."
+   "status": "studio_b",
+   "how": "Studio boundary sound=lead, frames=6–12 where an approved incoming audio handle exists; compose_owner_audio blends the real incoming source."
   },
   {
    "id": "l_cut",
@@ -506,8 +507,8 @@
    "avoid": "Silent exports.",
    "source": "jl_cuts",
    "benchmark": "",
-   "status": "not_built",
-   "how": "FFmpeg audio: keep the outgoing clip's audio 0.5-1.0 s past the cut, afade out, amix under the new shot."
+   "status": "studio_b",
+   "how": "Studio boundary sound=tail, frames=12–24 where an approved outgoing audio handle exists; compose_owner_audio blends the real outgoing source."
   },
   {
    "id": "sfx_on_cut",
@@ -529,20 +530,20 @@
   {
    "id": "music_bed_96bpm",
    "kind": "sound",
-   "name": "Music at ~96 BPM",
+   "name": "Approved music timed to picture",
    "effects": [
     "momentum",
     "continuity",
     "calm_ritual"
    ],
-   "what": "Instrumental track whose beat matches the cut grid.",
-   "why": "15 frames per beat makes every grid cut land on the beat.",
-   "rule": "Pick tracks near 96 BPM (or 48/192).",
+   "what": "Approved instrumental with measured attacks used to shape picture and emphasis.",
+   "why": "The cut and emphasis landing on actual pulses create continuity and momentum.",
+   "rule": "Use the exact approved recording and measured attack cues before cutting; 96 BPM is the reference grid, not an assumed tempo of every track.",
    "avoid": "Tracks that fight the cuts.",
    "source": "benchmarks",
    "benchmark": "Major Score fox.wav 96 BPM",
-   "status": "manual",
-   "how": "Manual now (Jay adds in Instagram). Pipeline option later: amix a licensed track, afade in/out, loudnorm to -14 LUFS with headroom."
+   "status": "studio_b",
+   "how": "Studio stages approved MP3 before edit; measured audio attack frames guide cut/graphic choice and selectable music start; render.compose_owner_audio reuses that track and offset."
   },
   {
    "id": "word_captions",
@@ -598,19 +599,37 @@
   {
    "id": "house_grade",
    "kind": "color",
-   "name": "House color grade (tf-warm LUT)",
+   "name": "Consistent house color grade",
    "effects": [
     "continuity",
     "calm_ritual"
    ],
-   "what": "One warm color look applied to every clip before editing.",
+   "what": "One consistent profile grade across photographic layers.",
    "why": "Mixed phone footage reads as one production; consistency is most of 'polish'.",
-   "rule": "Apply the same LUT to every source clip; no per-shot grading.",
+   "rule": "Use the selected Story_Cut or Proof_Cut profile contrast and color. No added grain, no grade on screen evidence or graphics.",
    "avoid": "Stacking filters or Instagram filters on top.",
    "source": "house",
    "benchmark": "",
-   "status": "video_tools",
-   "how": "FFmpeg lut3d=scripts/video_tools/tf-warm.cube in scripts/video_tools/clean.py (the cleanup pass before rendering)."
+   "status": "studio_b",
+   "how": "Studio B applies the chosen profile contrast/red/blue to the source picture before the measured graphics; legacy video cleanup has its own LUT."
+  },
+  {
+   "id": "published_story_callback",
+   "kind": "structure",
+   "name": "Published story flashback",
+   "effects": [
+    "continuity",
+    "deadpan_comedy",
+    "payoff"
+   ],
+   "what": "Show a brief inset from an actually published past episode.",
+   "why": "Connect the current episode to the ongoing journey or recurring joke.",
+   "rule": "Only a hash-matched confirmed publication. One 1.5s silent inset over a suitable current footage shot.",
+   "avoid": "Unpublished drafts, unconfirmed transactions, invented prices or unrelated callbacks.",
+   "source": "house",
+   "benchmark": "",
+   "status": "studio_b",
+   "how": "Director structured callback story_id from confirmed candidates plus reason; callback_flashback on one eligible shot. Existing renderer uses verified archive MP4; missing original omits the inset."
   }
  ],
  "episode_recipes": {

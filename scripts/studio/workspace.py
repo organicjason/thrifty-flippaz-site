@@ -12,7 +12,7 @@ import tempfile
 ROOT = Path(__file__).resolve().parents[2]
 REQUEST = ROOT / 'config/studio-request.txt'
 BENCH = ROOT / 'docs/VIDEO_BENCHMARKS.md'
-INPUTS = ('scripts/studio/render.py', 'scripts/studio/motion.py',
+INPUTS = ('scripts/studio/render.py', 'scripts/studio/motion.py', 'scripts/studio/edit_compiler.py',
           'scripts/hunt_reels/tf_style.py',
           'reels/public/fonts/jakarta-800.woff2', 'reels/public/fonts/mono-700.woff2',
           'reels/public/logo.png')
@@ -290,8 +290,132 @@ def stage_owner_music(media, profile, bundle):
     return dict(src=name,sha256=t['sha256'],title=t['title'],artist=t['artist'],at=0)
 
 
+
+def music_edit_cues(path):
+    """Read the approved recording locally; report measured audio attacks, not guessed BPM.
+    45 seconds gives the Director possible start offsets and actual emphasis inside the
+    30-second maximum reel. No paid analysis, source modification or new storage."""
+    import numpy as np
+    raw=subprocess.check_output(['ffmpeg','-v','error','-i',str(path),'-t','45',
+                                 '-ac','1','-ar','8000','-f','f32le','-'])
+    samples=np.frombuffer(raw,dtype='<f4')
+    # 20ms RMS energy and positive change; prominent attack candidates, not a beat tracker.
+    n=len(samples)//160
+    if n<2:
+        return dict(analysis='no reliable audio attacks',attack_frames=[],start_frames=[0])
+    energy=np.sqrt(np.mean(samples[:n*160].reshape(n,160)**2,axis=1))
+    delta=np.maximum(np.diff(energy,prepend=energy[0]),0)
+    threshold=max(float(np.quantile(delta,.90)),float(np.max(delta))*.12,1e-5)
+    peaks=[i for i in range(1,n-1) if delta[i]>=threshold and
+           delta[i]>=delta[i-1] and delta[i]>=delta[i+1]]
+    chosen=[]
+    for i in sorted(peaks,key=lambda i:(-delta[i],i)):
+        if all(abs(i-k)>=6 for k in chosen): chosen.append(i)
+        if len(chosen)>=160: break
+    attacks=sorted(set(round(i*24/50) for i in chosen))
+    # At most five actual onset candidates in the intro, and zero. A complete reel
+    # can start here only if the decoded track extends at least another 30 seconds.
+    starts=[0]+[f for f in attacks if 0<f<=120 and f+720<=n*24/50][:5]
+    return dict(analysis='estimated prominent audio attacks from actual recording; not BPM/downbeat proof',
+                fps=24,attack_frames=attacks,attacks=[dict(frame=f,strength=round(float(delta[i]/max(np.max(delta),1e-5)),4)) for i in chosen for f in [round(i*24/50)]],start_frames=starts)
+
+def confirmed_films(posted):
+    """Existing poster ledger, not draft or attempted remote IDs."""
+    out={}
+    for key,r in posted.items():
+        if not isinstance(r,dict) or not re.fullmatch('film-[a-f0-9]{64}',key):continue
+        proof=r.get('film_confirmed')
+        if (not isinstance(proof,dict) or proof.get('sha256')!=key[5:]
+                or proof.get('remote') not in (r.get('media_id'),r.get('fb_id'))
+                or not isinstance(proof.get('remote'),str) or not proof['remote']
+                or type(proof.get('at')) is not int or proof['at']<=0):continue
+        out[key]=proof
+    return out
+
+
+def callback_candidates(posted, reviews, query):
+    """Match up to two confirmed, hash-bound archive films; no AI or inferred sales."""
+    known=confirmed_films(posted)
+    words=lambda t:set(re.findall(r'[a-z]{4,}',t.lower()))-{'that','this','with','from','have','just','then','some','there','thrifty','flippaz','still','hunt','looking'}
+    q=words(query)
+    matches=[]
+    for r in reviews:
+        if not isinstance(r,dict):continue
+        key='film-'+str(r.get('sha256',''));proof=known.get(key)
+        creative=r.get('creative') or {}
+        if not proof or r.get('qa',{}).get('technical_checks') is not True or not creative.get('series') or not creative.get('caption'):continue
+        score=len(q & words(creative['caption']+' '+creative['series'].replace('_',' ')))
+        if score:
+            matches.append(dict(story_id=key,series=creative['series'],summary=creative['caption'][:360],beats=creative.get('beats',[]),
+                                published_at=proof['at'],destination_id=proof['remote'],sha256=r['sha256'],receipt=r,score=score))
+    return sorted(matches,key=lambda r:(-r['score'],-r['published_at'],r['story_id']))[:2]
+
+
+def available_callbacks(query, history_out=None):
+    """Read the live existing posting log and private review receipts; failure is explicit no candidate.
+    No complete archive download, no new database or write."""
+    if not os.getenv('RCLONE_CONFIG'):return []
+    import urllib.request
+    root='tf:02_INDEXED_VAULT/_pipeline/'
+    try:
+        with urllib.request.urlopen('https://tf-ig-poster.thriftyflippaz.workers.dev/posted.json',timeout=15) as response:
+            posted=json.load(response)
+        if not confirmed_films(posted):return []
+        def rc(*args):return subprocess.check_output(['rclone',*args,'--drive-skip-shortcuts'],stderr=subprocess.DEVNULL,timeout=25)
+        index=json.loads(rc('lsjson',root+'review','--files-only'))
+        # Read only a bounded recent set. No draft is eligible unless a verified publication hash matches.
+        rows=[]
+        for item in sorted(index,key=lambda x:x.get('ModTime',''),reverse=True)[:40]:
+            name=item.get('Name','')
+            if not re.fullmatch(r'studio-bundle-[a-f0-9]{64}(?:-review-\d+)?\.json',name):continue
+            row=json.loads(rc('cat',root+'review/'+name))
+            if 'film-'+str(row.get('sha256','')) in confirmed_films(posted):
+                row['_archive_name']=name[:-5];rows.append(row)
+        if history_out is not None:
+            # All confirmed creative receipts already read for the bounded archive
+            # scan feed continuity, not just the two keyword-matched flashbacks.
+            known=confirmed_films(posted)
+            for r in rows:
+                key='film-'+str(r.get('sha256',''));proof=known[key]
+                creative=r.get('creative') or {}
+                if r.get('qa',{}).get('technical_checks') is True and (creative.get('thread') or {}).get('beat'):
+                    history_out.append(dict(story_id=key,published_at=proof['at'],
+                        destination_id=proof['remote'],receipt=dict(creative=creative)))
+            history_out.sort(key=lambda x:x['published_at'])
+        return callback_candidates(posted,rows,query)
+    except (OSError,ValueError,KeyError,TypeError,subprocess.SubprocessError):
+        print('Published callback history unavailable; no historical claim offered',flush=True)
+        return []
+
+
+def stage_callback(candidate, media):
+    """Stage the exact previously published MP4 by its verified hash, never a re-render."""
+    root='tf:02_INDEXED_VAULT/_pipeline/'
+    rec=candidate['receipt'];name=rec['_archive_name']
+    if not re.fullmatch(r'studio-bundle-[a-f0-9]{64}(?:-review-\d+)?',name):raise ValueError('Unsafe archive path')
+    path=root+'previews/'+name+'.mp4'
+    stat=json.loads(subprocess.check_output(['rclone','lsjson',path,'--stat','--hash-type','md5','--drive-skip-shortcuts'],timeout=30))
+    if not rec.get('md5') or stat.get('Hashes',{}).get('md5')!=rec['md5']:raise ValueError('Callback receipt mismatch')
+    # Use the source plan to find a meaningful reveal, otherwise use the verified opening.
+    plan_raw=subprocess.check_output(['rclone','cat',root+'previews/'+name+'.plan.json','--drive-skip-shortcuts'],timeout=30)
+    if hashlib.sha256(plan_raw).hexdigest()!=rec.get('plan_sha256'):raise ValueError('Callback plan mismatch')
+    plan=json.loads(plan_raw);start=0;at=0
+    for shot in plan.get('shots',[]):
+        if shot['piece'] in ('tag','reveal','footage','ladder') and shot['dur']>=1.5 and not shot.get('owner_screen') and not shot.get('screen_crop'):
+            at=start;break
+        start+=shot['dur']
+    filename='published-'+candidate['sha256'][:24]+'.mp4'
+    target=Path(media)/filename
+    with tempfile.TemporaryDirectory(dir=media) as tmp:
+        src=fetch(stat['ID'],Path(tmp))
+        if digest(src)!=candidate['sha256']:raise ValueError('Published callback bytes changed')
+        src.rename(target)
+    Path('studio-callback.json').write_text(json.dumps({filename:dict(id=stat['ID'],sha256=candidate['sha256'],source_scope='confirmed published film')}))
+    return dict(src=filename,sha256=candidate['sha256'],at=at)
+
 def names(plan):
     used = {s['src'] for s in plan['shots'] if s.get('src')}
+    used.update(s['callback_media']['src'] for s in plan['shots'] if s.get('callback_media'))
     if isinstance(plan.get('audio_bed'),dict) and plan['audio_bed'].get('src'):
         used.add(plan['audio_bed']['src'])
     if isinstance(plan.get('music'),dict) and plan['music'].get('src'):
@@ -524,6 +648,7 @@ def main():
         reel=Path('out/reel.mp4')
         mapping=json.loads(Path('studio-inputs.json').read_text())
         if Path('studio-music.json').is_file(): mapping.update(json.loads(Path('studio-music.json').read_text()))
+        if Path('studio-callback.json').is_file(): mapping.update(json.loads(Path('studio-callback.json').read_text()))
         attach(plan, mapping, reel)
         if Path('studio-base.json').is_file():
             plan['studio']['alternate_of']=re.search(r'^alternate:[ \t]*([a-f0-9]{64})',REQUEST.read_text(),re.M)[1]
@@ -533,7 +658,8 @@ def main():
         path.write_text(json.dumps(plan, indent=1))
         receipt=dict(version=1,run_id=os.environ.get('GITHUB_RUN_ID'),review_only=True,
                      sha256=digest(reel),plan_sha256=digest(path),sources=plan['studio']['sources'],
-                     qa=dict(frames=count,technical_checks=True,editorial_approval=None))
+                     qa=dict(frames=count,technical_checks=True,editorial_approval=None,
+                             benchmark=plan.get('benchmark_review',{'status':'unavailable'})))
         bundle=os.getenv('TF_OWNER_BUNDLE','')
         story=plan.get('story',{})
         if (re.fullmatch(r'[a-f0-9]{64}',bundle) and plan.get('creative_brief_sha256')
@@ -542,7 +668,13 @@ def main():
             with reel.open('rb') as f:
                 receipt['md5']=hashlib.file_digest(f,'md5').hexdigest()
             receipt['creative']=dict(bundle=bundle,series=story['series'],caption=story['caption'],
-                                     brief_sha256=plan['creative_brief_sha256'])
+                                     brief_sha256=plan['creative_brief_sha256'],
+                                     thread=story.get('thread_direction'),
+                                     beats=[dict(beat=b['beat'],effect=b.get('effect'),purpose=b.get('purpose'))
+                                            for b in story.get('beats',[])],
+                                     arc={k:story.get(k) for k in ('setup','turn','payoff','journey')},
+                                     techniques=sorted({tech for shot in plan.get('editorial_decisions',{}).get('shots',[])
+                                                        for tech in shot['selected']}))
             receipt['music']=plan.get('music')
             receipt['music_status']=plan.get('music_status','not requested')
         speech=Path('studio-transcription-summary.json')

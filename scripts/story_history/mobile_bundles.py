@@ -176,19 +176,33 @@ def project_report(memory, digests, reviews=None):
     report={}
     for sha in digests:
         review=(reviews or {}).get(sha)
-        if review is not None:
-            review=checked_review(review)
-            report[sha]=dict(description=review["description"],objects=[],moments=[],owner_review=review,analysis_state="Director survey required; approved source windows only")
-            continue
         row=labels.get(sha,{})
-        if not row or row.get("private") is not False or not isinstance(row.get("description"),str):
-            raise ValueError("Selected original awaits its analyzed report")
         moments=[]
         for key in index.get(sha,[]):
             node=nodes.get(key,{})
             if node.get("source")!=sha or node.get("scope")=="context_only":
                 continue
             moments.append({k:node[k] for k in ("start_ms","end_ms","use","scope","evidence") if k in node})
+        if review is not None:
+            review=checked_review(review)
+            # Keep existing semantic moments inside the exact approved display windows.
+            # A display review does not erase the footage's analyzed content.
+            safe=[]
+            for m in moments:
+                if type(m.get("start_ms")) not in (int,float) or type(m.get("end_ms")) not in (int,float):
+                    continue
+                for w in review["windows"]:
+                    a=max(m["start_ms"],round(w["start"]*1000))
+                    b=min(m["end_ms"],round(w["end"]*1000))
+                    if a<b:
+                        safe.append(dict(m,start_ms=a,end_ms=b,use=w["use"],indexed_use=m["use"]))
+            report[sha]=dict(description=review["description"],
+                objects=row.get("objects",[]) if row.get("private") is False else [],
+                moments=sorted(safe,key=lambda m:m["start_ms"]),owner_review=review,
+                analysis_state="Approved source windows; existing indexed moments retained when available")
+            continue
+        if not row or row.get("private") is not False or not isinstance(row.get("description"),str):
+            raise ValueError("Selected original awaits its analyzed report")
         if not moments:
             raise ValueError("Selected original awaits its moment index")
         report[sha]=dict(description=row["description"],objects=row.get("objects",[]),

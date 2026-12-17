@@ -23,6 +23,24 @@ class TestCreativeBrief(unittest.TestCase):
         technique = brief['recipes']['sale_reveal'][0]
         self.assertTrue(technique['why'] and technique['avoid'])
 
+    def test_current_thread_requires_real_evidence_and_confirmed_receipt(self):
+        story=dict(series='Twenty_Dollar_Come_Up',thread_evidence=[
+            dict(key='verified_twenty_start',source='owner_notes',quote='sold the knife for $20'),
+            dict(key='actual_hunt_sequence',source='s01',quote='walk through thrift store')])
+        facts='I sold the knife for $20.'
+        punctuated=dict(story,thread_evidence=[dict(story['thread_evidence'][0],quote='sold the knife for $20.'),story['thread_evidence'][1]])
+        self.assertEqual(cb.resolve_thread(punctuated,'I sold the knife for $20, then went hunting.',[dict(src='a.mp4',description='walk through thrift store')],{'s01':'a.mp4'},'bundle',[])['beat'],'twenty_come_up/start')
+        self.assertIsNone(cb.resolve_thread(punctuated,'I sold the knife for $200, then went hunting.',[dict(src='a.mp4',description='walk through thrift store')],{'s01':'a.mp4'},'bundle',[]))
+        src=[dict(src='a.mp4',description='walk through thrift store')]
+        aliases={'s01':'a.mp4'}
+        self.assertEqual(cb.resolve_thread(story,facts,src,aliases,'bundle',[])['beat'],'twenty_come_up/start')
+        self.assertIsNone(cb.resolve_thread(story,'No verified sale',src,aliases,'bundle',[]))
+        received=dict(story_id='film-receipt',published_at=1,destination_id='confirmed',
+                      receipt=dict(creative=dict(bundle='bundle',thread=dict(beat='twenty_come_up/start'))))
+        self.assertIsNone(cb.resolve_thread(story,facts,src,aliases,'bundle',[received]))
+        received.pop('destination_id')
+        self.assertEqual(cb.resolve_thread(story,facts,src,aliases,'bundle',[received])['beat'],'twenty_come_up/start')
+
     def test_menu_offers_every_series(self):
         text = cb.as_prompt(cb.menu())
         for name in cb.BIBLE['series']:

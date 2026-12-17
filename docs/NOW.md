@@ -19,6 +19,8 @@ Use the [running jokes and business milestones](RUNNING_JOKES.md) alongside the 
 
 ## Studio
 
+- 2026-12-16 · [#315 decision-chain repair](https://github.com/organicjason/thrifty-flippaz-site/issues/315): the live owner Director binds story effects to actual source-slot technique and frame capacity, resolves current thread direction from quoted source evidence and confirmed prior film receipts, passes the same direction to edit/caption, and compiles approved music, grade and boundaries into the existing Studio renderer. The saved plan includes the final render preparation and decision trace. Run #17's rejected short ending is reproducible offline; the new catalog cannot offer that illegal sticker. This is integration verification, not owner-approved creative quality. Next milestone: one separately authorized autonomous MP4 against Major Score / Patina. No new scheduler, paid review, render request or publishing permission.
+
 - 2026-12-14 · [Manual haul renderer](HAUL.md) uses the saved Goodwill timing. Private 980-frame review tested on joint/262-haul. Select by hand. No publishing.
 
 - 2026-12-14 · [Manual editing examples](EDIT_EXAMPLES.md) on joint/263-edit-examples use three measured references. Review a new episode before considering category defaults.
@@ -122,3 +124,5 @@ Music: none for now (merged #223); Jay adds music in Instagram.
 - 2026-12-16 · **No cap for Jay's own videos (Jay: "Fix the hold… no cap").** A confirmed owner bundle's Director calls are no longer deferred by the $2 daily cap; they are still reserved, settled and counted, max two plan calls per bundle. Labelling and other routine callers stay capped. [#329](https://github.com/organicjason/thrifty-flippaz-site/pull/329).
 - 2026-12-16 · Nightly (Claude): Marketplace QC now posts one recovery comment when an alerted fingerprint clears (#164, PR #321). Nightly guide duties (§6.11 conversions, §6.12 BOLO list, #18) are held by the guide completion gate: every changed or new guide file needs a `review_ready` benchmark record (#136). No new comps (#33): only retail and asking prices came up. The eBay hold sync added the Post cereal tokens lot (257830520084) by itself.
 
+
+- 2026-12-16 · #315 Director freedom: removed the minimum-feasible fixed edit contract from owner direction. The existing editable shot array accepts exact 24fps source ranges and optional suggested slots; the compiler honors the chosen order, repeats, duration and count, and applies existing music/graphics/callback controls. Source boundaries and readability remain hard checks. Running-thread evidence tolerates punctuation differences; editorial warnings and actual benchmark review travel with the private preview, not an automatic rerender or publish. Offline exact-source regression and suite evidence on the PR; no paid Studio dispatch.

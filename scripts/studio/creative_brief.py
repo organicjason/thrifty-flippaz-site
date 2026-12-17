@@ -15,6 +15,9 @@ Read-only. It adds no rules, templates or claims of its own. It joins the follow
 A story plan names its series, recipe, ordered beats with a purpose and the source each uses,
 optionally one thread beat (callback) with the evidence present for it, and the ending.
 """
+import hashlib
+import re
+import sys
 import json
 from pathlib import Path
 
@@ -56,9 +59,18 @@ def menu():
 
 def _technique(tid):
     t = TECHNIQUES[tid]
-    return dict(id=tid, name=t['name'], what=t['what'], why=t['why'], rule=t['rule'], avoid=t['avoid'],
+    return dict(id=tid, name=t['name'], kind=t['kind'], effects=t['effects'], what=t['what'], why=t['why'], rule=t['rule'], avoid=t['avoid'],
                 renderable=t['status'] in RENDERABLE and t.get('eligible', True),
                 how=t.get('how', ''), benchmark=t.get('benchmark', ''))
+
+
+def profile_parameters(profile):
+    """Only active, benchmark-compatible controls from the existing profile.
+    24fps and house type stay measured Studio constants, not legacy Remotion values."""
+    raw=_load(BIBLE['profiles'][profile])
+    return dict(fps=24, cut_rhythm_sec=raw['cut_rhythm_sec'], transition=raw['transition'],
+                grade={k:raw['grade'][k] for k in ('contrast','red','blue')},
+                quiet_bed_db=raw['quiet_bed_db'])
 
 
 def brief_for(series):
@@ -72,7 +84,7 @@ def brief_for(series):
                     bridge=t.get('bridge', ''), beats=[dict(id=b['id'], stage=b['stage'], trigger=b['trigger'],
                                                             requires=b['requires'], example=b['example'])
                                                        for b in t['beats']])
-               for t in JOKES['threads'] if t['id'] in surface['threads']]
+               for t in JOKES['threads'] if t['id'] in s.get('editorial_threads',surface['threads'])]
     examples = _examples()
     return dict(
         identity=identity(),
@@ -80,7 +92,10 @@ def brief_for(series):
                     plot=BIBLE['plots'].get(s.get('plot_id'), ''), seconds=s.get('seconds'),
                     beats=[dict(id=b[2], start=b[0], end=b[1]) for b in s['beats']], note=s.get('note', ''),
                     recipe=s.get('studio_recipe')),
-        profile=dict(name=profile, look=JOKES['visual_language'][profile]),
+        profile=dict(name=profile, look=JOKES['visual_language'][profile],
+                     preferred_cut_seconds=_load(BIBLE['profiles'][profile])['cut_rhythm_sec'],
+                     parameters=profile_parameters(profile)),
+        effects=LIBRARY['effects'], techniques=[_technique(tid) for tid in TECHNIQUES],
         recipes={name: [_technique(t) for t in ids] for name, ids in LIBRARY['episode_recipes'].items()},
         principles=[p['rule'] for p in LIBRARY['principles']],
         threads=threads,
@@ -94,6 +109,44 @@ def brief_for(series):
                   for key, e in sorted(examples.items(), key=lambda kv: kv[1]['category'] != content)])
 
 
+def resolve_thread(story, facts, sources, aliases, bundle, callbacks):
+    """Join the existing thread chooser to source-bound evidence and confirmed
+    receipt history. Model-suggested quotes must exist verbatim in the actual
+    owner notes/transcript or indexed source. Missing evidence stays missing."""
+    sys.path.insert(0,str(ROOT/'scripts'))
+    from editorial.continuity import brief as continuity_brief
+    here=brief_for(story['series'])
+    permitted={key for thread in here['threads'] for beat in thread['beats'] for key in beat['requires']}
+    source_by_name={s['src']:s for s in sources}
+    def norm(v):return ' '.join(str(v).casefold().split())
+    evidence={}
+    for row in story.get('thread_evidence') or []:
+        if not isinstance(row,dict) or row.get('key') not in permitted:continue
+        quote=norm(row.get('quote',''))
+        alias=row.get('source')
+        if alias=='owner_notes':
+            actual=norm(facts)
+        elif alias in aliases:
+            src=source_by_name[aliases[alias]]
+            actual=norm(json.dumps({k:src.get(k) for k in ('description','objects','moments','analyzed_report')},ensure_ascii=False))
+        else:continue
+        # Accept sentence-end punctuation differences, not changed words or
+        # partial numbers ($20 must not match $200 or $20.50).
+        phrase=quote.rstrip('.!?')
+        match=re.search(r'(?<![\w$])'+re.escape(phrase)+r'(?=$|\s|[,;:!?](?!\d)|\.(?!\d)|["}\]])',actual) if len(phrase)>=6 else None
+        if match:
+            evidence[row['key']]=str(alias)+':'+hashlib.sha256(match.group().encode()).hexdigest()[:16]
+    receipts=[]
+    for c in callbacks:
+        record=c.get('receipt',{}).get('creative',{})
+        thread=record.get('thread') or {}
+        if c.get('published_at') and c.get('destination_id') and thread.get('beat'):
+            receipts.append(dict(destination_id=c['destination_id'],creative_id=c['story_id'],
+                                 story=record.get('bundle'),beat=thread['beat']))
+    return continuity_brief(dict(story=bundle or story['series'],series=story['series'],stage='review',
+                                 sources=list(aliases),evidence=evidence),receipts).get('callback')
+
+
 def full():
     """Everything a story step needs before it has chosen a series: the series menu plus the
     series-independent craft (recipes, principles, every thread, every measured example)."""
@@ -104,6 +157,7 @@ def full():
                                                             requires=b['requires'], example=b['example'])
                                                        for b in t['beats']]) for t in JOKES['threads']]
     return dict(menu(), recipes=craft['recipes'], principles=craft['principles'], threads=threads,
+                effects=craft['effects'], techniques=craft['techniques'],
                 examples=[dict(e, matches=False) for e in craft['examples']], looks=JOKES['visual_language'])
 
 
@@ -127,15 +181,23 @@ def as_prompt(brief):
         s = brief['series']
         out += ['', f"SERIES {s['name']}: {s['goal']} {s['treatment']}", 'Plot: ' + s['plot'],
                 'Beats in order: ' + ' > '.join(b['id'] for b in s['beats']), 'Note: ' + s['note'],
-                f"Look ({brief['profile']['name']}): {brief['profile']['look']}", '', 'HOW A CUT IS JUDGED']
+                'Reference beat ranges (not a fixed script): '+json.dumps(s['beats']),
+                f"Look ({brief['profile']['name']}): {brief['profile']['look']}",
+                'Preferred rhythm in seconds (adapt to the current legal 24fps slots): '+json.dumps(brief['profile']['preferred_cut_seconds']), '', 'HOW A CUT IS JUDGED']
     out += ['- ' + p for p in brief['principles']]
-    out += ['', 'RECIPES (technique: what / why / rule / avoid; [not renderable yet] means describe the intent only)']
+    out += ['', 'VIEWER EFFECT -> EXISTING TECHNIQUES (choose the effect for each story beat first)']
+    for effect,meaning in brief['effects'].items():
+        usable=[t['id'] for t in brief['techniques'] if effect in t['effects'] and t['renderable']]
+        out.append(f"- {effect}: {meaning}. Available Studio techniques: {', '.join(usable) or '(none)'}.")
+    out += ['', 'RECIPES (suggested techniques, not fixed templates)']
     for name, techniques in brief['recipes'].items():
-        out.append(name + ':')
-        out += [f"  - {t['id']}{'' if t['renderable'] else ' [not renderable yet]'}: {t['what']} Why: {t['why']} "
-                f"Rule: {t['rule']} Avoid: {t['avoid']}" +
-                (f" Render using: {t['how']}" if t['renderable'] and t['how'] else '')
-                for t in techniques]
+        out.append(name + ': '+', '.join(t['id'] for t in techniques))
+    out += ['', 'FULL TECHNIQUE LIBRARY (what / why / rule / avoid; do not request unavailable effects)']
+    for t in brief['techniques']:
+        out.append(f"  - {t['id']}{'' if t['renderable'] else ' [not renderable yet]'} "
+                   f"({t['kind']}; effects: {', '.join(t['effects'])}): {t['what']} Why: {t['why']} "
+                   f"Rule: {t['rule']} Avoid: {t['avoid']}"+
+                   (f" Render using: {t['how']}" if t['renderable'] and t['how'] else ''))
     out += ['', 'RUNNING THREADS (use at most one callback, only when its evidence is present)']
     for t in brief['threads']:
         out.append(f"- {t['id']} ({t['title']}): {t['premise']} {t['visual']}".strip())
@@ -188,7 +250,10 @@ def check_story(story, brief):
             problems.append('every beat needs a purpose and a source')
             break
     callback = story.get('callback')
-    if callback:
+    if callback and callback.get('story_id') and not any(callback.get(k) for k in ('beat','evidence')):
+        if callback.get('thread') and callback['thread'] not in {t['id'] for t in brief['threads']}:
+            problems.append('Historical callback thread must be offered for this series')
+    elif callback:
         thread = next((t for t in brief['threads'] if t['id'] == callback.get('thread')), None)
         beat = thread and next((b for b in thread['beats'] if b['id'] == callback.get('beat')), None)
         if not beat:
@@ -228,6 +293,51 @@ def check_shots(story, shots, sources=()):
     for beat in beats:
         if beat not in named:
             problems.append(f'story beat {beat} has no shot')
+    return problems
+
+
+# These are evidence/connection checks, not an automated humor score. The
+# actual visual benchmark reviewer still decides whether the story lands.
+def editorial_problems(plan, sources):
+    story=plan.get('story',{});shots=plan.get('shots',[])
+    if not shots:return ['Editorial: no visual sequence']
+    common=set('a an the and or of to for from in on by as is are was were be been it its with at this that these those my i me you your he she we our they them his her their then now next here there some something stuff thing things great nice good ready more another into over just really very today tomorrow yesterday again actual real really look looking see show shot frame clip footage action cut transition continue story beat view viewer picture source evidence moment details detail found find going went get got take taking'.split())
+    def terms(text):
+        return {w.rstrip('s') for w in re.findall(r'\$?\d+(?:\.\d+)?|[a-z]{3,}',str(text).casefold())
+                if w not in common}
+    def copy(s):
+        # Count only text that the selected renderer piece actually draws.
+        keys={'hook':('lines',),'tag':('lines',),'callout':('label',),'reveal':('lines',),
+              'gag_card':('caption','lines'),'signoff':('lines','foot'),'sticker':('lines','tag'),
+              'ladder':('lines','rows'),'stat':('lines','rows')}.get(s.get('piece'),())
+        return ' '.join(str(s.get(k) or '') for k in keys)
+    arc=terms(' '.join(str(story.get(k,'')) for k in ('setup','turn','payoff','journey')))
+    beats={b['beat']:b for b in story.get('beats',[])}
+    visible=[copy(s) for s in shots]
+    on_screen=terms(' '.join(visible)); problems=[]
+    # Do not count a generic brand kicker or the poster caption as visible stakes.
+    if arc and not terms(visible[0]) & arc and shots[0].get('piece')!='title_card':
+        problems.append('Editorial: hook copy must establish a specific stake from the locked arc')
+    if arc and not on_screen & arc:
+        problems.append('Editorial: visible copy never communicates the locked story')
+    # A resolved running beat is no longer optional metadata. Use its cue in
+    # fresh visible copy (or the supplied bridge); no claim of an invented event.
+    thread=story.get('thread_direction')
+    if thread:
+        cue=terms(str(thread.get('bridge',''))+' '+str(thread.get('sample_only') or ''))
+        if cue and not on_screen & cue:
+            problems.append('Editorial: resolved '+str(thread['beat'])+' never reaches visible copy; use its bridge or a specific fresh line')
+    known={s['src']:s for s in sources}
+    def context(shot):
+        src=known.get(shot.get('src'),{})
+        return terms(str(src.get('description',''))+' '+str(src.get('objects',[]))+' '+
+                     str(beats.get(shot.get('beat'),{}).get('purpose',''))+' '+copy(shot))
+    for i,j in enumerate(plan.get('boundaries',[])):
+        why=str(j.get('why',''))
+        if len(why.split())<4 or not terms(why)&(context(shots[i])|context(shots[i+1])|arc):
+            # Montage internals are mechanically compiled from the real sequence.
+            if not (shots[i].get('montage_curve') and shots[i+1].get('montage_curve')):
+                problems.append(f'Editorial: boundary {i+1} lacks a specific connection to its adjacent action or story')
     return problems
 
 
