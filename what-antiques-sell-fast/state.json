@@ -2,13 +2,13 @@
  "slug": "what-antiques-sell-fast",
  "guide": "src/content/guides/what-antiques-sell-fast.md",
  "title": "What antiques sell fast?",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "What do fast-selling antiques have in common",
-   "section": null,
+   "section": "What do fast-selling antiques have in common?",
    "query": "What do fast-selling antiques have in common",
-   "description": null,
+   "description": "What do fast-selling antiques have in common",
    "alt": null,
    "tag": null,
    "anchor": "What do fast-selling antiques have in common",
@@ -16,13 +16,14 @@
     "What do fast-selling antiques have in common"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "A name buyers search for",
-   "section": null,
+   "section": "What do fast-selling antiques have in common?",
    "query": "A name buyers search for",
-   "description": null,
+   "description": "A name buyers search for",
    "alt": null,
    "tag": null,
    "anchor": "A name buyers search for",
@@ -32,32 +33,38 @@
    "seen": [
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/SLNSW_31881_Wool_classing_for_Newcastle_auctions_buyers_appraising_pieces_in_a_Wickham_store.jpg/1280px-SLNSW_31881_Wool_classing_for_Newcastle_auctions_buyers_appraising_pieces_in_a_Wickham_store.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "A clear mark",
-   "section": null,
+   "section": "What do fast-selling antiques have in common?",
    "query": "A clear mark",
-   "description": null,
+   "description": "A clear mark",
    "alt": null,
    "tag": null,
    "anchor": "A clear mark",
    "tried": [
-    "A clear mark"
+    "A clear mark",
+    "A clear mark label"
    ],
    "seen": [
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Clear_lake_hitch_by_USGS.jpg/1280px-Clear_lake_hitch_by_USGS.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Dance_at_a_Subterranean_Roundhouse_at_clear_Lake%2C_California%2C_Jules_Tavernier.jpg/1280px-Dance_at_a_Subterranean_Roundhouse_at_clear_Lake%2C_California%2C_Jules_Tavernier.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/57/Red_Fuji_southern_wind_clear_morning.jpg/1280px-Red_Fuji_southern_wind_clear_morning.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/A_clear_cut_mark_-_geograph.org.uk_-_5490008.jpg/1280px-A_clear_cut_mark_-_geograph.org.uk_-_5490008.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6f/Katsushika_Hokusai%2C_published_by_Nishimuraya_Yohachi_%28Eijud%C5%8D%29_-_Fine_Wind%2C_Clear_Weather_%28Gaif%C5%AB_kaisei%29%2C_also_known_as_Red_Fuji%2C_from_the_series_Thirty-six_Views_o..._-_Google_Art_Project_-_Cropped.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Full-page_portrait_of_Mark_in_gold_frame_on_purple_background_%28NYPL_b12455533%29.jpg/1280px-Full-page_portrait_of_Mark_in_gold_frame_on_purple_background_%28NYPL_b12455533%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Clear_Air_-_Wassily_Kandinsky%2C_GAC.jpg/1280px-Clear_Air_-_Wassily_Kandinsky%2C_GAC.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://upload.wikimedia.org/wikipedia/commons/a/a6/Bench_Mark_On_-The_Gate_St_Clears_-_geograph.org.uk_-_7100557.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
    "dry": 0
   },
   {
    "point": "Use or display today",
-   "section": null,
+   "section": "What do fast-selling antiques have in common?",
    "query": "Use or display today",
-   "description": null,
+   "description": "Use or display today",
    "alt": null,
    "tag": null,
    "anchor": "Use or display today",
@@ -70,13 +77,14 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6e/Pupils_of_the_Kiryat_Ono_High_School_performed_a_beautiful_display_today_of_rappelling_from_a_high_water_tower_%28FL63068163%29.jpg/1280px-Pupils_of_the_Kiryat_Ono_High_School_performed_a_beautiful_display_today_of_rappelling_from_a_high_water_tower_%28FL63068163%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://upload.wikimedia.org/wikipedia/commons/9/92/Not_many_pay_and_display_parkers_today_-_geograph.org.uk_-_4179797.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Easy to ship",
-   "section": null,
+   "section": "What do fast-selling antiques have in common?",
    "query": "Easy to ship",
-   "description": null,
+   "description": "Easy to ship",
    "alt": null,
    "tag": null,
    "anchor": "Easy to ship",
@@ -89,22 +97,25 @@
     "https://upload.wikimedia.org/wikipedia/commons/a/a8/An_English_ship_under_easy_sail_RMG_PW6882.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/f/f3/Ship_to_ship_oil_transfer_jetty_four_Sullom_Voe_-_geograph.org.uk_-_1477964.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "A value floor",
-   "section": null,
+   "section": "What do fast-selling antiques have in common?",
    "query": "A value floor",
-   "description": null,
+   "description": "A value floor",
    "alt": null,
    "tag": null,
    "anchor": "A value floor",
    "tried": [
-    "A value floor"
+    "A value floor",
+    "A value floor label"
    ],
    "seen": [
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Paris_View_from_the_Eiffel_Tower_third_floor_Ile_aux_Cygnes.jpg/1280px-Paris_View_from_the_Eiffel_Tower_third_floor_Ile_aux_Cygnes.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Athabasca_Glacier_from_the_valley_floor%2C_Jasper_National_Park%2C_Alberta%2C_Canada.jpg/1280px-Athabasca_Glacier_from_the_valley_floor%2C_Jasper_National_Park%2C_Alberta%2C_Canada.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Gustave_Caillebotte_-_The_Floor_Planers_-_Google_Art_Project.jpg/1280px-Gustave_Caillebotte_-_The_Floor_Planers_-_Google_Art_Project.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Groud_floor_of_the_jesuit_church_and_the_Ath%C3%A9n%C3%A9e_de_Luxembourg.jpg/1280px-Groud_floor_of_the_jesuit_church_and_the_Ath%C3%A9n%C3%A9e_de_Luxembourg.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/First_floor%2C_Alma_de_Cuba_1.jpg/1280px-First_floor%2C_Alma_de_Cuba_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
    ],
@@ -112,9 +123,9 @@
   },
   {
    "point": "Which antiques usually move quickly",
-   "section": null,
+   "section": "Which antiques usually move quickly?",
    "query": "Which antiques usually move quickly",
-   "description": null,
+   "description": "Which antiques usually move quickly",
    "alt": null,
    "tag": null,
    "anchor": "Which antiques usually move quickly",
@@ -122,13 +133,14 @@
     "Which antiques usually move quickly"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Sterling silver and gold jewelry",
-   "section": null,
+   "section": "Which antiques usually move quickly?",
    "query": "Sterling silver and gold jewelry",
-   "description": null,
+   "description": "Sterling silver and gold jewelry",
    "alt": null,
    "tag": null,
    "anchor": "Sterling silver and gold jewelry",
@@ -141,7 +153,8 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Silver_and_gold_bracelet_on_lemon_by_ASQ.jpg/1280px-Silver_and_gold_bracelet_on_lemon_by_ASQ.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Silver_and_gold_cufflinks_with_lychee_by_ASQ.jpg/1280px-Silver_and_gold_cufflinks_with_lychee_by_ASQ.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   }
  ],
  "complete": false

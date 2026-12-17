@@ -2,7 +2,7 @@
  "slug": "are-pogs-worth-anything",
  "guide": "src/content/guides/are-pogs-worth-anything.md",
  "title": "Are pogs worth anything?",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "Metal slammers",
@@ -42,7 +42,10 @@
     "pogs printed series caps"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Group the printed series",
+   "description": "Printed series grouping",
+   "inconclusive": 1
   },
   {
    "point": "Glossy modern printing",

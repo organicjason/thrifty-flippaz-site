@@ -2,7 +2,7 @@
  "slug": "how-to-sell-vintage-pendleton-in-santa-cruz",
  "guide": "src/content/guides/how-to-sell-vintage-pendleton-in-santa-cruz.md",
  "title": "How to sell vintage Pendleton in Santa Cruz",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "City on the label",
@@ -12,7 +12,10 @@
     "Pendleton Oregon vintage clothing label"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "How a Pendleton piece gets identified, label first",
+   "description": "City on the label",
+   "inconclusive": 1
   },
   {
    "point": "Wool wording",
@@ -32,7 +35,10 @@
     "Pendleton made in USA label"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "How a Pendleton piece gets identified, label first",
+   "description": "Made in country",
+   "inconclusive": 1
   },
   {
    "point": "Woolmark symbol",
@@ -42,7 +48,10 @@
     "Woolmark symbol clothing label"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "How a Pendleton piece gets identified, label first",
+   "description": "Woolmark symbol",
+   "inconclusive": 1
   },
   {
    "point": "Since 1863 phrase",
@@ -52,7 +61,10 @@
     "Pendleton since 1863 label"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "How a Pendleton piece gets identified, label first",
+   "description": "Since 1863 phrase",
+   "inconclusive": 1
   },
   {
    "point": "RN 29685 number",
@@ -62,7 +74,10 @@
     "Pendleton RN 29685 tag"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "How a Pendleton piece gets identified, label first",
+   "description": "RN 29685 number",
+   "inconclusive": 1
   },
   {
    "point": "Care tag",
@@ -75,7 +90,10 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/07/Naval_Hospital_at_Marine_Corps_Base_Camp_Pendleton_121018-N-PB383-337.jpg/1280px-Naval_Hospital_at_Marine_Corps_Base_Camp_Pendleton_121018-N-PB383-337.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8a/Naval_Hospital_Camp_Pendleton_activity_160119-N-LK819-006.jpg/1280px-Naval_Hospital_Camp_Pendleton_activity_160119-N-LK819-006.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "How a Pendleton piece gets identified, label first",
+   "description": "Care tag",
+   "inconclusive": 1
   }
  ],
  "complete": false
