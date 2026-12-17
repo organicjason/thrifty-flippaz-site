@@ -133,6 +133,7 @@ get built, tested against the benchmarks, then added.
 
 - No image/video crop, transition mask, animated clipping path, or overflow container may slice through a visible glyph or hide a text line. Text and picture masks must be independent layers.
 - Animate complete text using opacity, translation, or whole-word/line entrances on the beat. A wipe may reveal complete words but must never expose a partial letter. Photo motion and mask transitions remain available.
+- Center centered-layout sign-off lines, including Santa Cruz, CA, by the actual rendered text width against the logo and canvas center; never position a centered line by an estimated left offset.
 - Validate text bounds and platform-safe margins with the actual selected font. Review the actual render at 0%, 25%, 50%, 75%, and 100% of every entrance, including transitions and final holds; a clipped glyph fails review even if the final card is clean.
 - For mask-only revisions preserve wording, photo selection/crops, all other graphics and animation, scene timing, cuts, music and mix. Keep the original and verify the revised export before replacing an approved review file. Use the established Remotion renderer, not a Pillow fallback.
 
