@@ -31,6 +31,22 @@ const browser = await chromium.launch(process.env.CHROMIUM_PATH
   ? { executablePath: process.env.CHROMIUM_PATH }
   : {});
 const page = await browser.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 1 });
+// Catch the exact kind of layout failure that shows up only when Meta crops a
+// portrait into a square, or when a long product title collides with its photo.
+async function assertItemLayout(card, story = false) {
+  const ok = await card.evaluate((node, story) => {
+    if (!node.classList.contains('item')) return true;
+    const rect = selector => node.querySelector(selector).getBoundingClientRect();
+    const top = story ? 250 : 135, bottom = story ? 1670 : 1215;
+    const header = rect('.item-header'), title = rect('.item-title');
+    const photo = rect('.item-photo'), price = rect('.item-price'), foot = rect('.foot');
+    return header.top >= top && header.bottom <= title.top &&
+      title.bottom <= photo.top && photo.bottom <= price.top &&
+      price.bottom <= foot.top && foot.bottom <= bottom &&
+      getComputedStyle(node.querySelector('.item-photo img')).imageOrientation === 'from-image';
+  }, story);
+  if (!ok) throw new Error('item title/photo/price/footer outside safe composition');
+}
 const failed = [];
 for (const id of content) {
   try {
@@ -39,10 +55,12 @@ for (const id of content) {
     const ok = await page.evaluate(() => [...document.images].every((i) => i.complete && i.naturalWidth > 0));
     if (!ok) throw new Error('image did not load');
     const card = page.locator('#card');
+    await assertItemLayout(card);
     await card.screenshot({ path: join(dist, 'assets/tf/posts', `${id}.jpg`), type: 'jpeg', quality: 90 });
     await card.evaluate((node) => node.classList.add('story'));
     const size = await card.evaluate((node) => ({ width: node.offsetWidth, height: node.offsetHeight }));
     if (size.width !== 1080 || size.height !== 1920) throw new Error(`bad story canvas ${size.width}x${size.height}`);
+    await assertItemLayout(card, true);
     await card.screenshot({ path: join(dist, 'assets/tf/stories', `${id}.jpg`), type: 'jpeg', quality: 90 });
   } catch (e) { failed.push(id); console.log(`card failed: ${id}: ${e.message}`); }
 }
