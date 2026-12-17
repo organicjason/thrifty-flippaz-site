@@ -91,6 +91,8 @@ In clock collecting, a marriage is a clock assembled from parts of different clo
 * **Running and completeness.** Howard Miller's support page says a clock's current value is determined by its age and condition. A clock that runs and strikes, with its pendulum, key and weights, is easier to sell than one that's stopped or incomplete.
 * **Case.** Original finish, intact glass and all its feet and mouldings. Damage and missing pieces get disclosed and discounted.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-antique-clocks/r20261217-16A.webp" alt="Ornate French mantel clock with its full case, dial and figures visible" width="810" height="1080" loading="lazy" /><figcaption>A full straight-on view records the dial, hands, case material and decorative figures together; add the movement and inside labels as separate photos.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Mantel_Clock,_Jacques_Nicolas_Pierre_Francois_Dubuc,_Paris,_1815-1819,_ormolu,_iron,_glass,_silvered_dial_-_National_Gallery_of_Art,_Washington_-_DSC08776.JPG" rel="noopener" target="_blank">Daderot</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener" target="_blank">CC0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 > **Red flag:** Never wind a weight-driven clock with the weights off. Howard Miller's moving instructions say never to wind it without the weights installed.
 
 ## Where to sell an antique clock, compared

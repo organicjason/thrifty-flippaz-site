@@ -19,6 +19,8 @@ Full answer, step by step
 1. 4 Set the family-claims dateEveryone who gets to claim keepsakes gets the same list, the same deadline, and the same rule for conflicts (the will decides; where it's silent, the executor decides, in writing). Sentimental items are claimed on sentiment — pricing has no vote in this step.
 1. 5 Have the remainder looked at before it movesOnce claims are marked, the rest gets sorted into three piles ([our guide to selling an inherited collection](/guides/how-to-sell-an-inherited-collection-in-santa-cruz-county)): collectibles worth selling properly, household goods for an estate sale, and the honest remainder. Only after this step does anything get sold, donated, or hauled ([the estate-cleanout guide](/guides/estate-cleanout-in-santa-cruz-county-what-to-do-with-a-house-full-of-stuff) is the full sequence).
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/i-inherited-a-house-full-of-stuff-what-do-i-do-first/r20261217-8A.webp" alt="Close-up of a row of Queen Anne-period silver hallmarks" width="1080" height="720" loading="lazy" /><figcaption>After the room-wide inventory photos, capture small marks before anything is moved or grouped. Keep the whole row visible so no punch loses its context.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Queen_Anne_silver_hallmark.jpg" rel="noopener" target="_blank">Charles J. Sharp</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 Real numbers
 
 ## The early decisions, and what each one costs

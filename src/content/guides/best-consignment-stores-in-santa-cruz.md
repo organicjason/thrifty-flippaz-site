@@ -47,6 +47,8 @@ A local shop sells to whoever walks in. We list online, where collectors search 
 * **Furniture, décor and estate pieces:** an estate consignment shop.
 * **Vintage clothes, old denim, band tees, collectibles and anything a collector searches for by name:** online consignment.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/best-consignment-stores-in-santa-cruz/r20261217-2A.webp" alt="Zara garment label with size, country and fiber-content tags" width="1080" height="810" loading="lazy" /><figcaption>Read all of the sewn tags together: this view records the brand, size, country of manufacture and 100% silk fiber content before the piece is routed to a clothing consigner.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:HK_clothing_brand_label_ZARA_August_2021_SS2.jpg" rel="noopener" target="_blank">Faiywng Hoaidms</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 Related: [What kind of clothes do consignment shops take?](/guides/what-kind-of-clothes-do-consignment-shops-take/) · [How to sell designer clothes in Santa Cruz](/guides/how-to-sell-designer-clothes-in-santa-cruz/) · [Where to sell antiques and collectibles in Santa Cruz](/guides/where-to-sell-antiques-and-collectibles-in-santa-cruz/)
 
 ## Sources

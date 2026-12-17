@@ -62,6 +62,8 @@ What not to do
 * × **Throwing away boxes, cards, and loose accessories.** The empty box, the backing card, the tiny plastic weapon in the carpet — each one completes a piece, and completeness is where the money is. Bag small parts with their figure.
 * × **Splitting sets and lines across different buyers.** A LEGO set missing its minifigures, or a figure line sold piecemeal to whoever asked first, totals less than the same pieces sent to the right buyers. Sort first, sell second.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/how-to-sell-an-inherited-toy-collection/r20261217-22A.webp" alt="Vintage tin-toy box with its illustrated lid beside the open base" width="1080" height="688" loading="lazy" /><figcaption>Keep an original box with its toy even when empty or worn. Photograph the lid art, side printing and any model number before flattening or storing it.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Box,_toy_(AM_1996.165.382).jpg" rel="noopener" target="_blank">Fun Ho! Toy Company</a>, <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener" target="_blank">CC BY 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 The offer, plainly
 
 ## Looking at a wall of toys? Start with one photo

@@ -22,6 +22,8 @@ Buyers search for it two ways: by **brand** (a designer or mall label from that 
 * **Sportswear and streetwear:** track jackets, jerseys, and early-2000s sneakers and skate brands.
 * **Accessories:** small shoulder bags, belts, trucker hats and tinted sunglasses.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-vintage-y2k-clothes/r20261217-19A.webp" alt="White faux-fur Juicy Couture handbag with chain and logo lettering" width="1080" height="813" loading="lazy" /><figcaption>For a logo accessory, show the complete silhouette, logo placement, straps and hardware together before adding close-ups of the interior label.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Fur_bag,_Juicy_Couture,_Schuhhaus_Prange,_D%C3%BCsseldorf,_August_2025.jpg" rel="noopener" target="_blank">Kürschner (talk) 16:08, 10 August 2025 (UTC)</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener" target="_blank">CC0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 Generic fast-fashion pieces from the era without a recognizable label sell slowly, if at all.
 
 ## Where can I sell Y2K clothes?
