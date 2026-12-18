@@ -1121,6 +1121,7 @@ main > .wrap .route-sendoff .route-sendoff__small { font-size: 14px; }
 .cal-zone { min-height: 42px; padding: 8px 34px 8px 13px; border: 2px solid var(--tf-green); border-radius: 999px; background: var(--tf-cream); color: var(--tf-green); font: 700 14px var(--font-ui); }
 .cal-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 21px; }
 .cal-card { margin: 0 !important; display: flex; flex-direction: column; }
+.cal-card[hidden] { display: none; }
 .cal-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 13px; }
 .cal-card-head h3 { margin-top: 0; }
 .cal-tag { flex: 0 0 auto; }

@@ -53,6 +53,14 @@ def source_for(raw: bytes, sources: list[dict]) -> str:
     if subject.startswith("[tf sale submission]"):
         return "direct-submission"
     sender_domain = sender.rsplit("@", 1)[-1]
+    if sender_domain == "craigslist.org" or sender_domain.endswith(".craigslist.org"):
+        ids = {source["id"] for source in sources}
+        if "monterey" in subject or "salinas" in subject:
+            return "craigslist-monterey" if "craigslist-monterey" in ids else "craigslist-santa-cruz"
+        if "south bay" in subject or "san jose" in subject:
+            return "craigslist-south-bay" if "craigslist-south-bay" in ids else "craigslist-santa-cruz"
+        if "craigslist-santa-cruz" in ids:
+            return "craigslist-santa-cruz"
     for source in sources:
         host = urlparse(source.get("url", "")).hostname or ""
         host = host.removeprefix("www.").lower()
@@ -74,18 +82,28 @@ def main() -> int:
     sources = json.loads(Path(args.sources).read_text())["sources"]
     token = access_token()
     query = urllib.parse.quote(args.query)
-    listing = request_json(f"https://gmail.googleapis.com/gmail/v1/users/me/messages?q={query}&maxResults={min(args.limit, 500)}", token=token)
+    messages = []
+    page_token = ""
+    while len(messages) < args.limit:
+        url = f"https://gmail.googleapis.com/gmail/v1/users/me/messages?q={query}&maxResults={min(args.limit - len(messages), 500)}"
+        if page_token:
+            url += "&pageToken=" + urllib.parse.quote(page_token)
+        listing = request_json(url, token=token)
+        messages.extend(listing.get("messages", []))
+        page_token = listing.get("nextPageToken", "")
+        if not page_token:
+            break
     output = Path(args.output)
     output.mkdir(parents=True, exist_ok=True)
     matched = unmatched = 0
-    for item in listing.get("messages", []):
+    for item in messages[:args.limit]:
         message = request_json(f"https://gmail.googleapis.com/gmail/v1/users/me/messages/{item['id']}?format=raw", token=token)
         raw = base64.urlsafe_b64decode(message["raw"] + "=" * (-len(message["raw"]) % 4))
         source_id = source_for(raw, sources)
         (output / f"{source_id}-{item['id']}.eml").write_bytes(raw)
         matched += source_id != "unmatched"
         unmatched += source_id == "unmatched"
-    print(f"downloaded={matched + unmatched} matched={matched} unmatched={unmatched}")
+    print(f"downloaded={matched + unmatched} matched={matched} unmatched={unmatched} truncated={bool(page_token)}")
     return 0
 
 
