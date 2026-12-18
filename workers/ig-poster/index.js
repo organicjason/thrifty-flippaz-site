@@ -313,29 +313,33 @@ async function run(env, wait=sleep) {
       other !== id && !!r.media_id && r.at > after);
     const recoveryNeedsInstagram = (id, r) => legacyFbPreclaim(r) &&
       !!r.fb_recovery_needs_ig_after && !laterInstagramDelivery(id,r.fb_recovery_needs_ig_after);
+    const needsInstagram = (id) => {
+      const r=posted[id] || {};
+      return !r.media_id && !igBlocked && !recent(r.attempt_at) && !calendarPrior(posted,id,"instagram");
+    };
+    const instagramQid = ids.find(needsInstagram);
+    // Keep the release barrier in posting history, not only in the current
+    // feed. A temporarily removed failed item must not let another legacy
+    // recovery jump ahead of unrelated Instagram work.
+    const waitingForInstagram = Object.entries(posted).some(([id,r]) => recoveryNeedsInstagram(id,r));
     const done = (id) => {
       const r = posted[id] || {};
       const igDone = !!r.media_id || igBlocked || recent(r.attempt_at) || calendarPrior(posted,id,"instagram");
-      // New recovery holds are released by a distinct Instagram delivery, not
-      // by a wall-clock timeout. Honor the older time-only marker if one is
-      // already in production, but never let a retry outage consume every slot.
-      const recoveryDeferred = recoveryNeedsInstagram(id,r) ||
-        (legacyFbPreclaim(r) && !r.fb_recovery_needs_ig_after && r.fb_recovery_after > now);
+      // A failed recovery waits for its backoff. After that it still yields to
+      // due Instagram work, but can retry when no Instagram delivery is due.
+      // This avoids both starvation and stranding the final companion forever.
+      const recoveryDeferred = legacyFbPreclaim(r) &&
+        (r.fb_recovery_after > now || (recoveryNeedsInstagram(id,r) && !!instagramQid));
       const fbDone = !!r.fb_id || fbBlocked || recoveryDeferred || (!legacyFbPreclaim(r) && recent(r.fb_attempt_at)) || calendarPrior(posted,id,"facebook");
       return igDone && fbDone;
     };
     const reposts = JSON.parse((await env.STATE.get("reposts")) || "[]");
     const nPosts = Object.values(posted).filter((r) => r.media_id).length;
     const due = ids.filter(id => !done(id));
-    const waitingForInstagram = ids.some(id => recoveryNeedsInstagram(id,posted[id] || {}));
-    const needsInstagram = (id) => {
-      const r=posted[id] || {};
-      return !r.media_id && !igBlocked && !recent(r.attempt_at) && !calendarPrior(posted,id,"instagram");
-    };
     // Once any recovery lookup fails, the next unrelated Instagram subject
     // wins over every legacy Facebook recovery (including one that has not
     // failed yet). Its real delivery is the release receipt for later retries.
-    let qid = waitingForInstagram ? due.find(needsInstagram) || due[0] : due[0];
+    let qid = waitingForInstagram && instagramQid ? instagramQid : due[0];
     let repost = false;
     const rid = reposts.find(id => !calendarWeek(id) && ids.includes(id) && posted[id] && rows.some(r=>r.subject===id && r.purpose.endsWith("_repost")));   // still for sale
     if (rid && !igBlocked && !fbBlocked && (!qid || nPosts % REPOST_EVERY === REPOST_EVERY - 1)) { qid = rid; repost = true; }
