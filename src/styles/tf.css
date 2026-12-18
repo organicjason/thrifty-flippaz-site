@@ -901,7 +901,7 @@ details.accordion .accordion-body p:last-child {
 .tf-shop__empty { text-align: center; font-size: 16px; color: var(--tf-ink); margin: 55px 0; }
 .tf-shop__more { text-align: center; margin-top: 55px; }
 .tf-shop.is-filtering .tf-band { display: none; }
-.tf-card[hidden], .tf-band[hidden] { display: none; }
+.tf-card[hidden], .tf-band[hidden], #tf-more[hidden] { display: none; }
 @media (max-width: 1000px) { .tf-grid { grid-template-columns: repeat(3, 1fr); } .tf-shop__head { display: block; } .tf-search { margin-top: 21px; width: 100%; } }
 @media (max-width: 760px) {
   .tf-shop { padding: 34px 0; }
