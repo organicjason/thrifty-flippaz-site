@@ -51,3 +51,59 @@ test('unknown latest category and successful small reposts block credit', () => 
 test('duplicate queued subjects cannot earn more credit', () => {
   assert.deepEqual(ids([c,a,a,b,b,s]), ['coat','desk']);
 });
+
+const guides = ['guide-ties','guide-levis','guide-autographs','guide-porcelain'].map(id => item(id,'guide'));
+const editorial = item('thrift-smarter-vintage-tees','guide');
+const diverseReceipts = {
+  coat:{category:'clothes',media_id:'coat-ig',at:10},
+  desk:{category:'antiques',fb_id:'desk-fb',fb_published_at:20},
+  sale:{category:'sold',media_id:'sale-ig',at:30},
+  local:{category:'sales',media_id:'local-ig',at:40},
+  'thrift-smarter-vintage-tees':{category:'guide',media_id:'tee-ig',at:50},
+};
+test('exhausted guide backlog idles rather than becoming the entire queue', () => {
+  const posted = Object.fromEntries(Array.from({length:9}, (_,i) => ['guide-old-'+i,{category:'guide',media_id:'ig-'+i,at:100+i}]));
+  assert.deepEqual(ids(guides,posted), []);
+  assert.deepEqual(ids([...guides,f,editorial],posted), ['local','thrift-smarter-vintage-tees']);
+});
+test('five verified distinct diverse deliveries unlock exactly one generic guide per snapshot', () => {
+  assert.deepEqual(ids(guides,diverseReceipts), ['guide-ties']);
+  assert.deepEqual(ids(guides,diverseReceipts), ['guide-ties']); // a rebuild does not consume or recreate credit
+  const after = {...diverseReceipts, 'guide-ties':{category:'guide',media_id:'ties-ig',at:60}};
+  assert.deepEqual(ids(guides,after), ['guide-ties']); // companion only, never a second new guide
+  assert.deepEqual(ids(guides.slice(1),after), []); // removed subject still blocks another
+});
+test('queued, skipped and attempted diverse subjects cannot unlock a guide', () => {
+  const posted = {...diverseReceipts};
+  delete posted['thrift-smarter-vintage-tees'];
+  posted['attempt-only'] = {category:'clothes',attempt_at:55};
+  assert.deepEqual(ids([...guides,editorial,g],posted), ['thrift-smarter-vintage-tees','jacket']);
+});
+test('generic guides, small merchandise and unknown receipts do not count as diverse credits', () => {
+  for (const [id,category] of [['guide-old','guide'],['unknown',''],['small','coins'],['small','stickers']]) {
+    const posted = {...diverseReceipts,[id]:{category,media_id:'late-ig',at:45}};
+    assert.deepEqual(ids(guides,posted), []);
+  }
+});
+test('unordered guide receipt retains companion but holds all new guide cards', () => {
+  const posted = {...diverseReceipts,'guide-ties':{category:'guide',fb_id:'ties-fb'}};
+  assert.deepEqual(ids(guides,posted), ['guide-ties']);
+  posted['guide-ties'].fb_published_at = 1;
+  assert.deepEqual(ids(guides,posted), ['guide-ties','guide-levis']);
+});
+test('duplicate subject and duplicate destination timestamps cannot earn five guide credits', () => {
+  const posted = {...diverseReceipts};
+  delete posted.desk;
+  posted.coat = {...posted.coat,fb_id:'coat-fb',fb_published_at:52,reposts:[{media_id:'repost-ig',at:55}]};
+  assert.deepEqual(ids(guides,posted), []);
+});
+test('complete five more diverse subjects after a guide restores one guide slot', () => {
+  const after = {...diverseReceipts,'guide-ties':{category:'guide',media_id:'ties-ig',at:60}};
+  for (let i=1;i<=5;i++) after['new-'+i] = {category:'clothes',media_id:'new-ig-'+i,at:60+i};
+  assert.deepEqual(ids(guides,after), ['guide-ties','guide-levis']);
+});
+
+test('one snapshot cannot spend both the small-item and generic-guide budgets', () => {
+  assert.deepEqual(ids([...guides,c,s],diverseReceipts), ['guide-ties']);
+  assert.deepEqual(ids([c,s,...guides],diverseReceipts), ['coin']);
+});
