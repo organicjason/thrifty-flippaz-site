@@ -302,10 +302,18 @@ async function run(env, wait=sleep) {
     const ids=live.filter(id=>typeof id==="string"&&!reserved.has(subjectKey(id)));
     // done = posted on both; also skip a post attempted in the last 24 h that didn't finish (never hammer one post)
     const recent = (t) => !!t && now - t < 86400;
+    // Before companion claims were destination-local, the timer stamped both
+    // attempts before starting Instagram. A long carousel/Story could then
+    // end the invocation before Facebook was reached, while the shared stamp
+    // suppressed Facebook for 24 hours. Recover that old shape once; a real
+    // Facebook retry gets its own later stamp and retains the anti-hammer hold.
+    const legacyFbPreclaim = (r) => !!r.media_id && !r.fb_id && !r.fb_claim &&
+      !!r.attempt_at && r.fb_attempt_at === r.attempt_at;
     const done = (id) => {
       const r = posted[id] || {};
       const igDone = !!r.media_id || igBlocked || recent(r.attempt_at) || calendarPrior(posted,id,"instagram");
-      const fbDone = !!r.fb_id || fbBlocked || recent(r.fb_attempt_at) || calendarPrior(posted,id,"facebook");
+      const recoveryDeferred = legacyFbPreclaim(r) && r.fb_recovery_after > now;
+      const fbDone = !!r.fb_id || fbBlocked || recoveryDeferred || (!legacyFbPreclaim(r) && recent(r.fb_attempt_at)) || calendarPrior(posted,id,"facebook");
       return igDone && fbDone;
     };
     const reposts = JSON.parse((await env.STATE.get("reposts")) || "[]");
@@ -354,8 +362,9 @@ async function run(env, wait=sleep) {
       return log;
     }
     const rec = posted[q.id] || {};
+    const recoverFbPreclaim = legacyFbPreclaim(rec);
     const igCheck = !rec.media_id && !igBlocked && !recent(rec.attempt_at) && !calendarPrior(posted,q.id,"instagram") && await routineGuard(env,q,"instagram","feed",reservation.token);
-    const fbCheck = !rec.fb_id && rec.format!=="reel" && !fbBlocked && !recent(rec.fb_attempt_at) && !calendarPrior(posted,q.id,"facebook") && await routineGuard(env,q,"facebook","feed",reservation.token);
+    let fbCheck = !rec.fb_id && rec.format!=="reel" && !fbBlocked && (recoverFbPreclaim || !recent(rec.fb_attempt_at)) && !calendarPrior(posted,q.id,"facebook") && await routineGuard(env,q,"facebook","feed",reservation.token);
     if (!igCheck && !fbCheck) return ["held: no current routine feed revision"];
     log.push(`item: ${q.id} ($${q.price})`);
     const head = caption.split("\n")[0].slice(0, 60);
@@ -369,12 +378,23 @@ async function run(env, wait=sleep) {
     if (!rec.fb_id && fbCheck) {
       const fbHead = caption.split("\n")[0].slice(0, 60);
       const recentFb = await call(`${FB}/${page.id}/posts?fields=id,message&limit=15&access_token=${page.access_token}`);
-      const fhit = (recentFb.data || []).find((m) => (m.message || "").startsWith(fbHead));
-      if (fhit) { rec.fb_id = fhit.id; rec.fb_story_id = rec.fb_story_id || "skipped (found live)"; log.push(`facebook: already live, not posting again: ${fhit.id}`); }
+      if (recoverFbPreclaim && !Array.isArray(recentFb.data)) {
+        fbCheck = null;
+        // A fail-closed lookup must not pin this legacy item at the front of
+        // every later queue window. Defer only this companion long enough for
+        // another subject to advance, then require the same lookup again.
+        rec.fb_recovery_after = now + 2 * 3600;
+        posted[q.id] = rec;
+        await env.STATE.put("posted", JSON.stringify(posted));
+        log.push("facebook recovery held: recent post lookup unavailable");
+      } else {
+        const fhit = Array.isArray(recentFb.data) && recentFb.data.find((m) => (m.message || "").startsWith(fbHead));
+        delete rec.fb_recovery_after;
+        if (fhit) { rec.fb_id = fhit.id; rec.fb_story_id = rec.fb_story_id || "skipped (found live)"; log.push(`facebook: already live, not posting again: ${fhit.id}`); }
+      }
     }
-    if ((!rec.media_id && igCheck) || (!rec.fb_id && fbCheck)) {
-      if (!rec.media_id && igCheck) rec.attempt_at = now;
-      if (!rec.fb_id && fbCheck) rec.fb_attempt_at = now;
+    if (!rec.media_id && igCheck) {
+      rec.attempt_at = now;
       posted[q.id] = rec;
       await env.STATE.put("posted", JSON.stringify(posted));   // saved before posting, so a crash can't cause a repeat
     }
@@ -402,6 +422,13 @@ async function run(env, wait=sleep) {
       }
     }
     if (!rec.fb_id && fbCheck) {
+      // Claim Facebook immediately before its own irreversible write. This
+      // keeps crash safety without pre-claiming it during Instagram work.
+      delete rec.fb_recovery_after;
+      rec.fb_attempt_at = Math.floor(Date.now() / 1000);
+      rec.fb_claim = "local";
+      posted[q.id] = rec;
+      await env.STATE.put("posted", JSON.stringify(posted));
       const r = await postFacebook(q,page,fbCheck);
       if (r.post_id || r.id) { rec.fb_id = r.post_id || r.id; rec.fb_published_at = Math.floor(Date.now() / 1000); log.push(`facebook: https://www.facebook.com/${rec.fb_id}`); posted[q.id] = rec; await env.STATE.put("posted", JSON.stringify(posted)); }
       else log.push(`facebook failed: ${JSON.stringify(r.error).slice(0, 200)}`);
