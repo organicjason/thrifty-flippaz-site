@@ -156,7 +156,23 @@
       "callout": {
         "kind": "flag",
         "text": "Don't wipe the glass with a shirt, tissue or household cleaner: coatings scratch, and cleaning marks are a permanent discount. A blower for loose dust, nothing more."
-      }
+      },
+      "figures": [
+        {
+          "src": "/assets/guide-photos/how-to-identify-vintage-cameras/r20261218-25A.webp",
+          "alt": "Front view of a Rolleiflex Baby twin-lens reflex camera with two stacked lenses",
+          "caption": "A twin-lens reflex has separate viewing and taking lenses, so inspect both. Shine a light through each optical path and look from several angles for haze, fungus, separation and scratches.",
+          "width": 720,
+          "height": 1080,
+          "credit": {
+            "name": "Eusebius",
+            "url": "https://commons.wikimedia.org/wiki/File:Rolleiflex_Baby_de_face.jpg",
+            "license": "CC BY 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/3.0/",
+            "via": "Wikimedia Commons"
+          }
+        }
+      ]
     },
     {
       "title": "Fire the shutter and work the controls",

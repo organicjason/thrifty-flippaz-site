@@ -49,6 +49,8 @@ Piecing (sewing the top together) is a separate question. A machine-pieced, hand
 
 Fabric is how collectors narrow a date, and it's hard to read from a distance. Close up, in daylight:
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-antique-quilts/r20261218-24A.webp" alt="Double Wedding Ring quilt made from many small printed fabric pieces" width="1080" height="810" loading="lazy" /><figcaption>Use a close overall photo to compare the many prints, solid fabrics and quilting stitches. Then photograph the back and one worn edge so buyers can judge batting and color change instead of guessing from the pattern.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Quilt_Double_Wedding_Ring_2.jpg" rel="noopener" target="_blank">Downtowngal</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 | Clue | What it points to |
 | --- | --- |
 | **Wool whole-cloth quilts** | Popular in the US between 1750 and 1840 |

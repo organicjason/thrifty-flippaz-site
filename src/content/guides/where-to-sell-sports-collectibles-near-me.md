@@ -126,6 +126,8 @@ PSA's own advice is to check eBay sold listings for the card at the grade you ex
 * **Age.** An old ball can carry a recent signature, and old jerseys get reproduced.
 * **A raw card that "looks mint."** Until it's graded, its condition is your opinion, and buyers will judge it from your photos.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-sports-collectibles-near-me/r20261218-18A.webp" alt="Close view of a white Canterbury logo embroidered on black jersey fabric" width="1080" height="810" loading="lazy" /><figcaption>An embroidered maker logo can identify who produced a jersey, but it does not show who wore it or whether it was used in a game. Photograph player identifiers, tags and provenance separately.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Jersey,_football_(AM_2001.28.1-10).jpg" rel="noopener" target="_blank">CANTERBURY (NZ)</a>, <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener" target="_blank">CC BY 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 ## The checklist before you sell
 
 1. Separate cards from everything else.

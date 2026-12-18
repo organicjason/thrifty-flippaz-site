@@ -54,6 +54,8 @@ Most of these don't stop a sale. They change who buys it and for what. Show each
 3. **Photograph it in daylight:** front, back, the zipper, labels, fabric close-up and every flaw. Use a hanger or a dress form if you have one.
 4. **Keep any matching belt, slip or jacket with it.** A complete outfit sells better.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-vintage-dresses-near-me/r20261218-8A.webp" alt="Close view of a blue metal zipper with its teeth, slider and stop visible" width="1080" height="810" loading="lazy" /><figcaption>Photograph the zipper closed and in close-up, then note missing teeth, corrosion, fabric tears and whether the slider travels smoothly. A metal zipper can be a clue, but it does not date a dress by itself.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Zipper_-_metal_-_blue_04.jpg" rel="noopener" target="_blank">Oto Zapletal</a>, <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener" target="_blank">CC BY 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 Those photos are enough for us, or any buyer, to tell you whether to sell locally or online.
 
 Related: [Who buys vintage clothing near me?](/guides/who-buys-vintage-clothing-near-me/) · [Best vintage stores in Santa Cruz](/guides/best-vintage-stores-in-santa-cruz/) · [What vintage clothing sells best](/guides/what-vintage-clothing-sells-best/)
