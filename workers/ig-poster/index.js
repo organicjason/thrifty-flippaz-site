@@ -309,16 +309,33 @@ async function run(env, wait=sleep) {
     // Facebook retry gets its own later stamp and retains the anti-hammer hold.
     const legacyFbPreclaim = (r) => !!r.media_id && !r.fb_id && !r.fb_claim &&
       !!r.attempt_at && r.fb_attempt_at === r.attempt_at;
+    const laterInstagramDelivery = (id, after) => Object.entries(posted).some(([other,r]) =>
+      other !== id && !!r.media_id && r.at > after);
+    const recoveryNeedsInstagram = (id, r) => legacyFbPreclaim(r) &&
+      !!r.fb_recovery_needs_ig_after && !laterInstagramDelivery(id,r.fb_recovery_needs_ig_after);
     const done = (id) => {
       const r = posted[id] || {};
       const igDone = !!r.media_id || igBlocked || recent(r.attempt_at) || calendarPrior(posted,id,"instagram");
-      const recoveryDeferred = legacyFbPreclaim(r) && r.fb_recovery_after > now;
+      // New recovery holds are released by a distinct Instagram delivery, not
+      // by a wall-clock timeout. Honor the older time-only marker if one is
+      // already in production, but never let a retry outage consume every slot.
+      const recoveryDeferred = recoveryNeedsInstagram(id,r) ||
+        (legacyFbPreclaim(r) && !r.fb_recovery_needs_ig_after && r.fb_recovery_after > now);
       const fbDone = !!r.fb_id || fbBlocked || recoveryDeferred || (!legacyFbPreclaim(r) && recent(r.fb_attempt_at)) || calendarPrior(posted,id,"facebook");
       return igDone && fbDone;
     };
     const reposts = JSON.parse((await env.STATE.get("reposts")) || "[]");
     const nPosts = Object.values(posted).filter((r) => r.media_id).length;
-    let qid = ids.find(id => !done(id));
+    const due = ids.filter(id => !done(id));
+    const waitingForInstagram = ids.some(id => recoveryNeedsInstagram(id,posted[id] || {}));
+    const needsInstagram = (id) => {
+      const r=posted[id] || {};
+      return !r.media_id && !igBlocked && !recent(r.attempt_at) && !calendarPrior(posted,id,"instagram");
+    };
+    // Once any recovery lookup fails, the next unrelated Instagram subject
+    // wins over every legacy Facebook recovery (including one that has not
+    // failed yet). Its real delivery is the release receipt for later retries.
+    let qid = waitingForInstagram ? due.find(needsInstagram) || due[0] : due[0];
     let repost = false;
     const rid = reposts.find(id => !calendarWeek(id) && ids.includes(id) && posted[id] && rows.some(r=>r.subject===id && r.purpose.endsWith("_repost")));   // still for sale
     if (rid && !igBlocked && !fbBlocked && (!qid || nPosts % REPOST_EVERY === REPOST_EVERY - 1)) { qid = rid; repost = true; }
@@ -381,15 +398,17 @@ async function run(env, wait=sleep) {
       if (recoverFbPreclaim && !Array.isArray(recentFb.data)) {
         fbCheck = null;
         // A fail-closed lookup must not pin this legacy item at the front of
-        // every later queue window. Defer only this companion long enough for
-        // another subject to advance, then require the same lookup again.
+        // every later queue window. Defer only this companion until another
+        // subject actually delivers on Instagram, then require the lookup again.
         rec.fb_recovery_after = now + 2 * 3600;
+        rec.fb_recovery_needs_ig_after = now;
         posted[q.id] = rec;
         await env.STATE.put("posted", JSON.stringify(posted));
         log.push("facebook recovery held: recent post lookup unavailable");
       } else {
         const fhit = Array.isArray(recentFb.data) && recentFb.data.find((m) => (m.message || "").startsWith(fbHead));
         delete rec.fb_recovery_after;
+        delete rec.fb_recovery_needs_ig_after;
         if (fhit) { rec.fb_id = fhit.id; rec.fb_story_id = rec.fb_story_id || "skipped (found live)"; log.push(`facebook: already live, not posting again: ${fhit.id}`); }
       }
     }
@@ -425,6 +444,7 @@ async function run(env, wait=sleep) {
       // Claim Facebook immediately before its own irreversible write. This
       // keeps crash safety without pre-claiming it during Instagram work.
       delete rec.fb_recovery_after;
+      delete rec.fb_recovery_needs_ig_after;
       rec.fb_attempt_at = Math.floor(Date.now() / 1000);
       rec.fb_claim = "local";
       posted[q.id] = rec;
