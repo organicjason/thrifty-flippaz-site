@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { routineMix } from '../src/lib/routineMix.mjs';
+import { routineMix, guideGapAvailable } from '../src/lib/routineMix.mjs';
 const item = (id, category) => ({ id, category });
 const ids = (q, posted) => routineMix(q, posted).map(x => x.id);
 const c = item('coin','coins'), s = item('sticker','stickers');
@@ -114,4 +114,40 @@ test('complete five more diverse subjects after a guide restores one guide slot'
 test('one snapshot cannot spend both the small-item and generic-guide budgets', () => {
   assert.deepEqual(ids([...guides,c,s],diverseReceipts), ['guide-ties']);
   assert.deepEqual(ids([c,s,...guides],diverseReceipts), ['coin']);
+});
+
+
+test('a destination never spends the other destination’s guide credit', () => {
+  const posted = Object.fromEntries(Array.from({length:5}, (_,i) => ['different-'+i,{category:'clothes',media_id:'ig-'+i,at:10+i}]));
+  assert.equal(guideGapAvailable(posted,'instagram'),true);
+  assert.equal(guideGapAvailable(posted,'facebook'),false);
+  for (const rec of Object.values(posted)) { rec.fb_id = rec.media_id+'-fb'; rec.fb_published_at=rec.at; }
+  assert.equal(guideGapAvailable(posted,'facebook'),true);
+  posted['guide-fresh']={category:'guide',media_id:'new-guide',at:30};
+  assert.equal(guideGapAvailable(posted,'instagram'),false);
+  assert.equal(guideGapAvailable(posted,'facebook'),true);
+  posted['guide-fresh'].fb_id='new-guide-fb';posted['guide-fresh'].fb_published_at=30;
+  assert.equal(guideGapAvailable(posted,'facebook'),false);
+});
+test('nine historical cards and an educational carousel do not unlock more text cards', () => {
+  const posted = Object.fromEntries(Array.from({length:9}, (_,i) => ['guide-old-'+i,{category:'guide',media_id:'ig-'+i,fb_id:'fb-'+i,at:10+i}]));
+  posted['walthour-educational']={category:'guide',media_id:'walthour',at:30};
+  assert.equal(guideGapAvailable(posted,'instagram'),false);
+  assert.equal(guideGapAvailable(posted,'facebook'),false);
+});
+test('unordered destination guide and missing ledger never open a slot', () => {
+  const posted = Object.fromEntries(Array.from({length:5}, (_,i) => ['different-'+i,{category:'clothes',fb_id:'fb-'+i,fb_published_at:10+i}]));
+  posted['guide-old']={fb_id:'receipt-without-time'};
+  assert.equal(guideGapAvailable(posted,'facebook'),false);
+  assert.equal(guideGapAvailable(null,'instagram'),false);
+});
+test('known old sale and comps IDs without timestamps earn no credit but cannot poison every future guide slot', () => {
+  const posted = {
+    'sold-prices-collectible-sewing-thimbles-lot': {fb_id:'old-comp'},
+    'sold-collectible-sewing-thimbles-lot': {fb_id:'old-sale'},
+  };
+  assert.equal(guideGapAvailable(posted,'facebook'),false);
+  for(let i=0;i<5;i++) posted['diverse-'+i]={category:'clothes',fb_id:'new-'+i,fb_published_at:100+i};
+  assert.equal(guideGapAvailable(posted,'facebook'),true);
+  assert.deepEqual(ids(guides,posted),['guide-ties']);
 });
