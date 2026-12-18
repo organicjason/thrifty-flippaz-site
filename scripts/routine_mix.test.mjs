@@ -91,6 +91,14 @@ test('unordered guide receipt retains companion but holds all new guide cards', 
   posted['guide-ties'].fb_published_at = 1;
   assert.deepEqual(ids(guides,posted), ['guide-ties','guide-levis']);
 });
+test('unordered Facebook-only small receipt retains companion and holds generic guides', () => {
+  for (const low of [item('coin','coins'),item('sticker','stickers')]) {
+    const posted = {...diverseReceipts,[low.id]:{category:low.category,fb_id:low.id+'-fb'}};
+    assert.deepEqual(ids([low,...guides],posted), [low.id]);
+    posted[low.id].fb_published_at = 1;
+    assert.deepEqual(ids([low,...guides],posted), [low.id,'guide-ties']);
+  }
+});
 test('duplicate subject and duplicate destination timestamps cannot earn five guide credits', () => {
   const posted = {...diverseReceipts};
   delete posted.desk;

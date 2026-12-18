@@ -32,7 +32,10 @@ export function routineMix(queue, posted = {}) {
     // timestamp. Keep its companion ID in the queue, but fail closed for any
     // later small subject until the receipt can be placed in delivery history.
     if (!at && (!category || isSmall(category))) unorderedSmallDelivery = true;
-    if (!at && (!category || isGenericGuide(id))) unorderedGuideDelivery = true;
+    // The same unordered low-tier receipt must also hold generic guides. If it
+    // only held the small-item lane, the worker could keep the companion and
+    // immediately replace a coin/sticker flood with a guide-card flood.
+    if (!at && (!category || isSmall(category) || isGenericGuide(id))) unorderedGuideDelivery = true;
     for (const repost of rec.reposts || []) {
       if (delivered(repost) && stamp(repost.at)) history.push({ id, category, at: stamp(repost.at) });
     }
