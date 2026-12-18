@@ -240,6 +240,24 @@ test("old shared preclaim holds when Facebook lookup cannot confirm a miss",asyn
  assert.equal(data.get("posted").shirt.fb_recovery_needs_ig_after,Math.floor(Date.now()/1000));
  assert.equal(calls.filter(([p,a])=>p.endsWith("/photos")&&a.access_token).length,0);
 });
+test("a lone failed recovery retries after backoff and adopts a live match without writing",async()=>{
+ const {env,calls,data,active,advance}=fixture();
+ const old=Math.floor(Date.now()/1000)-600;
+ data.set("posted",{shirt:{attempt_at:old,fb_attempt_at:old,media_id:"ig-existing",
+   permalink:"https://instagram.test/existing",story_id:"story-existing"}});
+ active.fbPostsError=true;
+
+ let log=await tools.run(env,async()=>{});
+ assert.match(log.join(" "),/facebook recovery held/);
+
+ active.fbPostsError=false;
+ active.fbPosts=[{id:"fb-existing",message:item.caption+"\n\nAlready live"}];
+ advance(130);
+ log=await tools.run(env,async()=>{});
+ assert.equal(data.get("posted").shirt.fb_id,"fb-existing",log.join(" "));
+ assert.equal(data.get("posted").shirt.fb_story_id,"skipped (found live)");
+ assert.equal(calls.filter(([p,a])=>p.endsWith("/photos")&&a.access_token).length,0);
+});
 test("an unavailable legacy Facebook lookup defers that item so the next subject advances",async()=>{
  const {env,calls,data,active,advance}=fixture();
  const old=Math.floor(Date.now()/1000)-600;
@@ -288,6 +306,9 @@ test("a failed recovery prioritizes unrelated Instagram over every legacy retry 
  assert.match(log.join(" "),/facebook recovery held/);
  const failedAt=data.get("posted").shirt.fb_recovery_needs_ig_after;
 
+ // The failed item can disappear from the live feed; its persisted marker must
+ // still put unrelated Instagram work ahead of every remaining recovery.
+ active.ids=["hat","boots"];
  advance(120);
  log=await tools.run(env,async()=>{});
  assert.match(log.join(" "),/item: boots/);
@@ -296,6 +317,7 @@ test("a failed recovery prioritizes unrelated Instagram over every legacy retry 
  assert.equal(data.get("posted").hat.fb_recovery_needs_ig_after,undefined);
  assert.equal(calls.filter(([p,a])=>p.endsWith("/photos")&&a.access_token).length,0);
 
+ active.ids=["shirt","hat","boots"];
  advance(120);
  log=await tools.run(env,async()=>{});
  assert.match(log.join(" "),/item: shirt/);
