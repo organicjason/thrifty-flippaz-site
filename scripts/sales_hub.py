@@ -19,8 +19,10 @@ import xml.etree.ElementTree as ET
 from collections import Counter
 from dataclasses import dataclass
 from datetime import date, datetime, timedelta, timezone
+from zoneinfo import ZoneInfo
 from difflib import SequenceMatcher
 from email import policy
+from email.utils import parsedate_to_datetime
 from pathlib import Path
 from typing import Any, Iterable
 
@@ -60,15 +62,17 @@ HIGH_VALUE_TAGS = {
     "antiques", "architectural", "art", "books", "cameras", "coins", "collectibles",
     "designer", "estate", "furniture", "jewelry", "mid-century", "mcm", "records",
     "sterling", "tools", "toys", "trading cards", "vintage clothing", "watches", "vinyl",
+    "clothing", "electronics", "lighting", "glassware", "pottery", "sewing", "clocks", "holiday decor",
 }
 
 SALE_TYPES = {
     "yard", "garage", "moving", "rummage", "church", "multi-family", "neighborhood",
-    "estate", "flea", "antique-market", "auction", "community",
+    "estate", "flea", "antique-market", "auction", "community", "liquidation", "thrift-event",
 }
 
 TYPE_WORDS = {
     "estate": "estate", "auction": "auction", "rummage": "rummage", "church": "church",
+    "liquidation": "liquidation", "fill-a-bag": "thrift-event",
     "moving": "moving", "multi family": "multi-family", "multi-family": "multi-family",
     "neighborhood": "neighborhood", "flea": "flea", "antique faire": "antique-market",
     "antique fair": "antique-market", "garage": "garage", "yard": "yard",
@@ -85,7 +89,9 @@ def slug(value: str) -> str:
 
 
 def normalized_words(value: str) -> str:
-    value = value.lower().replace("street", "st").replace("avenue", "ave").replace("road", "rd")
+    value = value.lower()
+    for long, short in {"street":"st","avenue":"ave","road":"rd","drive":"dr","circle":"cir","lane":"ln","court":"ct","boulevard":"blvd","highway":"hwy","place":"pl","parkway":"pkwy","terrace":"ter"}.items():
+        value = re.sub(r"\b" + long + r"\b", short, value)
     return re.sub(r"[^a-z0-9]+", " ", value).strip()
 
 
@@ -132,7 +138,7 @@ def zone_for(text: str) -> tuple[str, str]:
     haystack = normalized_words(text)
     for layer, zones in (("core", CORE_ZONES), ("south-bay", SOUTH_BAY_ZONES), ("overflow", OVERFLOW_ZONES)):
         for zone, needles in zones.items():
-            if any(normalized_words(n) in haystack for n in needles):
+            if any(re.search(r"\b" + re.escape(normalized_words(n)) + r"\b", haystack) for n in needles):
                 return zone, layer
     return "unknown", "unknown"
 
@@ -152,7 +158,7 @@ def tags_for(record: dict[str, Any]) -> list[str]:
     tags = {clean(v).lower() for v in record.get("tags", []) if clean(v)}
     text = f"{record.get('title', '')} {record.get('blurb', '')}".lower()
     for tag in HIGH_VALUE_TAGS:
-        if tag in text:
+        if re.search(r"\b" + re.escape(tag) + r"\b", text):
             tags.add(tag)
     return sorted(tags)
 
@@ -163,7 +169,7 @@ def south_bay_score(record: dict[str, Any], vetted: set[str]) -> int:
     if organizer and organizer in vetted:
         score += 5
     kind = sale_type(record)
-    if kind in {"estate", "auction", "neighborhood", "community", "flea", "antique-market", "multi-family"}:
+    if kind in {"estate", "auction", "neighborhood", "community", "flea", "antique-market", "multi-family", "liquidation", "thrift-event"}:
         score += 3
     score += min(3, len(set(tags_for(record)) & HIGH_VALUE_TAGS))
     photos = int(record.get("photoCount") or record.get("photo_count") or 0)
@@ -205,7 +211,7 @@ def adapt_legacy(record: dict[str, Any]) -> dict[str, Any]:
     original = item.get("source") or {}
     item["sources"] = item.get("sources") or ([original] if original.get("url") else [])
     item["sourceListed"] = bool(item.get("sourceListed", True))
-    item["detailsComplete"] = bool(item.get("detailsComplete", item.get("when") and item.get("where") and not re.search(r"pending|in the listing|released", clean(item.get("where")), re.I)))
+    item["detailsComplete"] = bool(item.get("detailsComplete", details_complete(item)))
     item["rechecked"] = bool(item.get("rechecked", item.get("status") == "confirmed"))
     item["changed"] = bool(item.get("changed", False))
     item["canceled"] = bool(item.get("canceled", False))
@@ -226,16 +232,18 @@ def normalize(record: dict[str, Any], source: dict[str, Any] | None = None) -> d
     item["organizer"] = clean(item.get("organizer"))
     item["blurb"] = clean(item.get("blurb"))
     if source:
-        src = {"id": source["id"], "label": source["name"], "url": clean(record.get("url") or source.get("url"))}
+        src = {"id": source["id"], "label": source["name"], "url": clean(record.get("url"))}
         item["source"] = src
         item["sources"] = [src]
         also = clean(record.get("alsoUrl"))
         if also and also != src["url"]:
             item["sources"].append({"id": source["id"], "label": source["name"], "url": also})
     first = item["days"][0] if item["days"] else "undated"
-    item["id"] = clean(item.get("id")) or slug(f"{item['title']}-{item['town'] or item['where']}-{first}")
+    item["id"] = clean(item.get("id")) or (slug(f"{item['title']}-{item['town'] or item['where']}-{first}") + "-" + hashlib.sha256(clean(item.get("source", {}).get("url")).encode()).hexdigest()[:8])
+    item["duplicateCount"] = len(item.get("sources", []))
     item["sourceHash"] = source_hash(item)
     item["mapQuery"] = clean(item.get("mapQuery") or item.get("address") or item.get("where"))
+    item["routeReady"] = route_ready(item)
     return item
 
 
@@ -244,38 +252,59 @@ def title_similarity(left: dict[str, Any], right: dict[str, Any]) -> float:
 
 
 def street_part(value: str) -> str:
-    """The street address after "Town ·", only when it has a house number."""
-    part = clean(value).split("·")[-1]
-    return normalized_words(part) if re.search(r"\b\d{2,6}\s+\w", part) else ""
+    """Reject area-only, ZIP-only, cross-street and embargoed locations."""
+    value = clean(value)
+    if re.search(r"pending|not posted|released|in the listing|cross street|online.only|address withheld", value, re.I):
+        return ""
+    match = re.search(r"\b(\d{1,6}\s+[A-Za-z][A-Za-z0-9 .'-]*?\s+(?:street|st|avenue|ave|road|rd|drive|dr|circle|cir|lane|ln|court|ct|way|boulevard|blvd|highway|hwy|place|pl|parkway|pkwy|terrace|ter))\b", value, re.I)
+    return normalized_words(match.group(1)) if match else ""
+
+
+def street_key(record: dict[str, Any]) -> str:
+    return street_part(clean(record.get("address") or record.get("mapQuery") or record.get("where")))
+
+
+def route_ready(record: dict[str, Any]) -> bool:
+    return bool(street_key(record)) and not bool(record.get("onlineOnly"))
+
+
+def details_complete(record: dict[str, Any]) -> bool:
+    when = clean(record.get("when"))
+    return bool(street_key(record) and re.search(r"\b(?:am|pm)\b", when, re.I)
+                and not re.search(r"pending|unknown|not listed|check source|see source|close not", when, re.I))
 
 
 def source_urls(record: dict[str, Any]) -> set[str]:
-    urls = {clean(src.get("url")).rstrip("/").lower() for src in record.get("sources", []) if clean(src.get("url"))}
-    return {url for url in urls if url}
+    # A town-wide index is not a unique sale identity.
+    return {clean(src.get("url")).rstrip("/").lower() for src in record.get("sources", [])
+            if clean(src.get("url")) and not src.get("index")}
 
 
 def same_sale(left: dict[str, Any], right: dict[str, Any]) -> bool:
     if not set(left.get("days", [])) & set(right.get("days", [])):
         return False
+    ls, rs = street_key(left), street_key(right)
+    lzone = zone_for(clean(left.get("town")) + " " + clean(left.get("where")))[0]
+    rzone = zone_for(clean(right.get("town")) + " " + clean(right.get("where")))[0]
+    if ls and rs:
+        if ls != rs:
+            return False
+        if lzone != "unknown" and rzone != "unknown" and lzone != rzone:
+            return False
+        return True
+    if left.get("id") and left["id"] == right.get("id"):
+        return True
     if source_urls(left) & source_urls(right):
         return True
-    ls, rs = street_part(left.get("where", "")), street_part(right.get("where", ""))
-    if ls and ls == rs:
-        return True
-    la = normalized_words(clean(left.get("address") or left.get("mapQuery") or left.get("where")))
-    ra = normalized_words(clean(right.get("address") or right.get("mapQuery") or right.get("where")))
-    if la and ra and la == ra:
-        return True
     lo, ro = normalized_words(left.get("organizer", "")), normalized_words(right.get("organizer", ""))
-    ltown, rtown = normalized_words(left.get("town", "")), normalized_words(right.get("town", ""))
-    lplace = ltown or normalized_words(left.get("zone", ""))
-    rplace = rtown or normalized_words(right.get("zone", ""))
-    if lo and lo == ro and lplace and (lplace == rplace or normalized_words(left.get("zone", "")) == normalized_words(right.get("zone", "")) != "") and set(left.get("days", [])) == set(right.get("days", [])):
-        return True
-    return bool(lo and lo == ro and ltown == rtown and title_similarity(left, right) >= 0.62)
+    return bool(lo and lo == ro and lzone != "unknown" and lzone == rzone
+                and title_similarity(left, right) >= 0.62)
 
 
 def merge_sale(primary: dict[str, Any], other: dict[str, Any]) -> dict[str, Any]:
+    # An actual later observation wins over an older carried-forward record.
+    if (clean(other.get("lastSeen")), bool(other.get("rechecked"))) > (clean(primary.get("lastSeen")), bool(primary.get("rechecked"))):
+        primary, other = other, primary
     merged = dict(primary)
     sources: list[dict[str, Any]] = []
     seen = set()
@@ -291,8 +320,15 @@ def merge_sale(primary: dict[str, Any], other: dict[str, Any]) -> dict[str, Any]
         if not clean(merged.get(key)) and clean(other.get(key)):
             merged[key] = other[key]
     merged["tags"] = sorted(set(primary.get("tags", [])) | set(other.get("tags", [])))
-    merged["detailsComplete"] = bool(primary.get("detailsComplete") or other.get("detailsComplete"))
-    merged["rechecked"] = bool(primary.get("rechecked") or other.get("rechecked"))
+    if not route_ready(merged) and route_ready(other) and not merged.get("canceled"):
+        for key in ("where", "address", "mapQuery"):
+            if clean(other.get(key)):
+                merged[key] = other[key]
+    merged["routeReady"] = route_ready(merged)
+    merged["detailsComplete"] = bool(primary.get("detailsComplete") or (other.get("detailsComplete") and details_complete(merged)))
+    merged["rechecked"] = bool(primary.get("rechecked"))
+    merged["firstSeen"] = min((clean(x.get("firstSeen")) for x in (primary, other) if x.get("firstSeen")), default="")
+
     merged["stale"] = bool(primary.get("stale") and other.get("stale"))
     merged["duplicateCount"] = len(sources)
     merged["sourceHash"] = source_hash(merged)
@@ -350,6 +386,10 @@ def parse_alert_email(path: Path, source: dict[str, Any]) -> list[dict[str, Any]
     start = fields.get("start date")
     end = fields.get("end date")
     submitted_days = [day for day in (parse_iso_day(start or ""), parse_iso_day(end or "")) if day]
+    if len(submitted_days) == 2:
+        first, last = map(date.fromisoformat, submitted_days)
+        if 0 <= (last - first).days <= 14:
+            submitted_days = [(first + timedelta(days=offset)).isoformat() for offset in range((last - first).days + 1)]
     record = {
         "title": fields.get("event title") or subject,
         "days": sorted(set(submitted_days or days)),
@@ -358,11 +398,16 @@ def parse_alert_email(path: Path, source: dict[str, Any]) -> list[dict[str, Any]
         "town": town,
         "organizer": fields.get("organizer", ""),
         "type": fields.get("event type", ""),
-        "blurb": fields.get("inventory highlights") or clean(body)[:500],
-        "url": fields.get("original source url") or (urls[0] if urls else source.get("url", "")),
+        "blurb": fields.get("inventory highlights") or "",
+        "url": fields.get("original source url") or (urls[0] if urls else ""),
         "status": "source-listed",
     }
-    return [record]
+    try:
+        sent = parsedate_to_datetime(str(message.get("Date") or ""))
+        record["firstSeen"] = record["lastSeen"] = sent.astimezone(ZoneInfo("America/Los_Angeles")).date().isoformat()
+    except (TypeError, ValueError):
+        pass
+    return [record] if record["url"] else []
 
 
 def parse_rss(content: bytes, source: dict[str, Any]) -> list[dict[str, Any]]:
@@ -370,7 +415,9 @@ def parse_rss(content: bytes, source: dict[str, Any]) -> list[dict[str, Any]]:
     records = []
     for entry in root.findall(".//item") + root.findall(".//{*}entry"):
         def value(name: str) -> str:
-            node = entry.find(name) or entry.find(f"{{*}}{name}")
+            node = entry.find(name)
+            if node is None:
+                node = entry.find(f"{{*}}{name}")
             return clean(node.text if node is not None else "")
         title, link = value("title"), value("link")
         if not link:
@@ -390,15 +437,19 @@ def load_inputs(inbox: Path, sources: list[dict[str, Any]], fetch: bool = False)
         source_id = source["id"]
         before = len(records)
         error = None
+        attempted = False
         try:
             for path in sorted(inbox.glob(f"{source_id}*.json")):
+                attempted = True
                 payload = json.loads(path.read_text())
-                for raw in payload.get("sales", payload if isinstance(payload, list) else []):
+                for raw in (payload if isinstance(payload, list) else payload.get("sales", [])):
                     records.append(normalize(raw, source))
             for path in sorted(inbox.glob(f"{source_id}*.eml")):
+                attempted = True
                 for raw in parse_alert_email(path, source):
                     records.append(normalize(raw, source))
             if fetch and source.get("automationPermitted") and source.get("adapter") in {"rss", "json"}:
+                attempted = True
                 request = urllib.request.Request(source["url"], headers={"User-Agent": "ThriftyFlippazSalesHub/1.0 (+https://thriftyflippaz.com)"})
                 with urllib.request.urlopen(request, timeout=20) as response:
                     content = response.read()
@@ -412,11 +463,27 @@ def load_inputs(inbox: Path, sources: list[dict[str, Any]], fetch: bool = False)
             "name": source["name"],
             "adapter": source.get("adapter", "manual"),
             "automationPermitted": bool(source.get("automationPermitted")),
-            "status": "failed" if error else ("succeeded" if count else "no-input"),
+            "status": "failed" if error else ("succeeded" if count else "zero-input-results" if attempted else "not-searched"),
             "records": count,
             "error": error,
         })
     return records, attempts
+
+
+def load_discovery(inbox: Path, today: str) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Read dated human/source-review receipts, not an automated scrape adapter."""
+    records, searches = [], []
+    for path in sorted(inbox.glob("discovery-*.json")):
+        payload = json.loads(path.read_text())
+        day = parse_iso_day(payload.get("searchedOn", ""))
+        if not day or day > today:
+            continue
+        for raw in payload.get("sales", []):
+            item = normalize({**raw, "firstSeen": raw.get("firstSeen", day), "lastSeen": day})
+            records.append(item)
+        if day == today:
+            searches.extend(payload.get("searches", []))
+    return records, searches
 
 
 def display_status(item: dict[str, Any]) -> str:
@@ -434,34 +501,64 @@ def build(args: argparse.Namespace) -> int:
     sources = config["sources"]
     vetted = {clean(name).lower() for name in config.get("vettedOrganizers", [])}
     calendar = json.loads(Path(args.calendar).read_text())
-    base_records = [normalize({**record, "curated": True}) for record in calendar.get("sales", [])]
+    today = date.fromisoformat(args.today) if args.today else datetime.now(ZoneInfo("America/Los_Angeles")).date()
+    end = today + timedelta(days=14)
+    base_records = [normalize(record) for record in calendar.get("sales", [])]
     inbox_records, attempts = load_inputs(Path(args.inbox), sources, fetch=args.fetch)
+    discovered, searches = load_discovery(Path(args.inbox), today.isoformat())
+    inbox_records.extend(discovered)
+    for attempt in attempts:
+        matches = [row for row in searches if attempt["id"] == row.get("sourceId")]
+        if matches:
+            attempt["manualSearches"] = matches
+    # Hold canceled observations until after dedupe so they can suppress older copies.
+    candidates, duplicate_count = dedupe(base_records + inbox_records)
     eligible_records: list[dict[str, Any]] = []
     rejected = Counter()
-    for record in base_records + inbox_records:
+    for record in candidates:
         keep, reason = eligible(record, vetted)
         if keep:
             record["status"] = display_status(record)
             eligible_records.append(record)
         else:
             rejected[reason] += 1
-    active, duplicate_count = dedupe(eligible_records)
+    active = []
+    for item in eligible_records:
+        item["days"] = [day for day in item["days"] if today.isoformat() <= day <= end.isoformat()]
+        if not item["days"]:
+            continue
+        # A carried lead is not a freshly rechecked sale.
+        if (item.get("lastSeen") or calendar.get("updated", "")) < today.isoformat():
+            item["stale"] = True
+            item["rechecked"] = False
+        item["status"] = display_status(item)
+        item["sourceHash"] = source_hash(item)
+        active.append(item)
     active.sort(key=lambda item: (item["days"][0], item.get("zone", ""), item["title"].lower()))
-    today = date.fromisoformat(args.today) if args.today else date.today()
-    end = today + timedelta(days=14)
-    active = [item for item in active if item["days"][-1] >= today.isoformat() and item["days"][0] <= end.isoformat()]
+    all_zones = [*CORE_ZONES, *SOUTH_BAY_ZONES, *OVERFLOW_ZONES]
+    zone_counts = Counter(item.get("zone", "unknown") for item in active)
+    searched_zones = set(zone for row in searches if row.get("status") in {"results", "zero-results"}
+                         for zone in row.get("zones", [])) & set(all_zones)
+    coverage = {"searchedOn": today.isoformat() if searches else None,
+                "zonesTotal": len(all_zones), "zonesSearched": len(searched_zones),
+                "zonesWithSales": sum(bool(zone_counts[z]) for z in all_zones),
+                "zones": [{"zone": z, "count": zone_counts[z], "searched": z in searched_zones} for z in all_zones],
+                "manualSearches": len(searches),
+                "automatedSourcesWithInput": sum(a["status"] == "succeeded" for a in attempts),
+                "registeredSources": len(attempts)}
     output = {
         "_how": "Generated by scripts/sales_hub.py. Source-backed leads remain visible when details are pending.",
         "from": today.isoformat(),
         "to": end.isoformat(),
-        "updated": today.isoformat(),
+        "updated": today.isoformat() if searches or any(a["status"] == "succeeded" for a in attempts) else calendar.get("updated", today.isoformat()),
+        "coverage": coverage,
         "note": "",
         "sales": active,
     }
     Path(args.output).parent.mkdir(parents=True, exist_ok=True)
     Path(args.output).write_text(json.dumps(output, indent=2, ensure_ascii=False) + "\n")
     zone_counts = Counter(item.get("zone", "unknown") for item in active)
-    source_counts = Counter(src.get("id") or src.get("label") for item in active for src in item.get("sources", []))
+    source_counts = Counter(key for item in active for key in {src.get("id") or src.get("label") for src in item.get("sources", [])})
     type_counts = Counter(item.get("type", "unknown") for item in active)
     zero_zones = sorted(zone for zone in CORE_ZONES if not zone_counts[zone])
     report = {
@@ -476,7 +573,12 @@ def build(args: argparse.Namespace) -> int:
         "countsBySource": dict(sorted((str(k), v) for k, v in source_counts.items() if k)),
         "zeroResultCoreZones": zero_zones,
         "sources": attempts,
-        "coverageAlarm": bool(zero_zones or sum(a["status"] == "failed" for a in attempts)),
+        "manualSearches": searches,
+        "coverage": coverage,
+        "unsearchedZones": [z for z in all_zones if z not in searched_zones],
+        "coverageAlarm": bool(zero_zones or len(searched_zones) < len(all_zones)
+                              or sum(a["status"] == "failed" for a in attempts)
+                              or len(active) < 50),
     }
     Path(args.report).parent.mkdir(parents=True, exist_ok=True)
     Path(args.report).write_text(json.dumps(report, indent=2, ensure_ascii=False) + "\n")

@@ -95,15 +95,16 @@ const clip = (s: string, n: number) => {
     {q.kind === 'sales' && (
       <>
         <p class="eyebrow">Local sales · {dd(c.from)}–{dd(c.to)}</p>
-        <h1 class="h">Estate &amp; yard sales near Santa Cruz</h1>
+        <h1 class="h">{c.total || c.sales.length} regional sales this weekend</h1>
         <div style="margin-top:34px">
-          {c.sales.slice(0, 5).map((s: any) => (
+          {c.sales.slice(0, 3).map((s: any) => (
             <div class="sale">
-              <b>{s.title}<span class:list={['tag', { 'tag--no': s.status !== 'confirmed' }]} style="display:inline-block">{s.status === 'confirmed' ? 'Confirmed' : 'Not confirmed'}</span></b>
+              <b>{s.title}<span class:list={['tag', { 'tag--no': !['confirmed', 'rechecked'].includes(s.status) }]} style="display:inline-block">{s.label || 'Source listed'}</span></b>
               <span>{s.when}</span>
               <span>{s.where}</span>
             </div>
           ))}
+          {(c.total || c.sales.length) > 3 && <p class="p">+ {(c.total || c.sales.length) - 3} more on the full calendar</p>}
         </div>
       </>
     )}

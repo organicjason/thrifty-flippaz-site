@@ -31,6 +31,13 @@
     {"id":"anderson","name":"Anderson Estate Liquidators","class":"direct-organizer","url":"https://www.andersonestateliquidators.com/","adapter":"email","automationPermitted":true,"notes":"Newsletter/submission intake."},
     {"id":"norcal-salvage","name":"Northern California Antique Salvage","class":"direct-organizer","url":"https://norcalsalvage.com/","adapter":"email","automationPermitted":true,"notes":"Newsletter/submission intake."},
     {"id":"blue-moon","name":"Blue Moon Estate Sales San Mateo & San Jose","class":"direct-organizer","url":"https://www.bluemoonestatesales.com/san-mateo-san-jose/","adapter":"email","automationPermitted":true,"notes":"Newsletter/submission intake."},
-    {"id":"dgw","name":"DGW Auctioneers","class":"direct-organizer","url":"https://www.dgwauctioneers.com/","adapter":"email","automationPermitted":true,"notes":"Newsletter/submission intake."}
+    {"id":"dgw","name":"DGW Auctioneers","class":"direct-organizer","url":"https://www.dgwauctioneers.com/","adapter":"email","automationPermitted":true,"notes":"Newsletter/submission intake."},
+    {"id":"public-web-review","name":"Public web discovery review","url":"https://thriftyflippaz.com/sales-calendar/","adapter":"manual","automationPermitted":false,"notes":"Manual source review receipts; not a fetch adapter or evidence of email delivery.","class":"discovery-aggregator"},
+    {"id":"at-garage-sale","name":"At Garage Sale","url":"https://www.atgaragesale.com/","adapter":"manual","automationPermitted":false,"notes":"Public discovery only; no scheduled scraping.","class":"discovery-aggregator"},
+    {"id":"yard-sale-search","name":"Yard Sale Search","url":"https://www.yardsalesearch.com/","adapter":"manual","automationPermitted":false,"notes":"Public discovery only; prefer original organizer listing.","class":"discovery-aggregator"},
+    {"id":"haggle-map","name":"Haggle Map","url":"https://www.hagglemap.com/","adapter":"manual","automationPermitted":false,"notes":"Public discovery only; mirrored Craigslist results not independent.","class":"discovery-aggregator"},
+    {"id":"berryessa-flea-market","name":"Berryessa Flea Market official calendar","url":"https://sjfm.com/generalinfo/","adapter":"manual","automationPermitted":false,"notes":"Published schedule; holiday exceptions require a fresh check.","class":"discovery-aggregator"},
+    {"id":"craigslist-south-bay","name":"Craigslist South Bay sale alerts","url":"https://sfbay.craigslist.org/search/sby/gms","adapter":"email","automationPermitted":true,"notes":"Use official saved-search email only for scheduled intake.","class":"informal-listings"},
+    {"id":"craigslist-monterey","name":"Craigslist Monterey sale alerts","url":"https://monterey.craigslist.org/search/gms","adapter":"email","automationPermitted":true,"notes":"Use official saved-search email only for scheduled intake.","class":"informal-listings"}
   ]
 }
