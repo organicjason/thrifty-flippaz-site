@@ -237,6 +237,7 @@ test("old shared preclaim holds when Facebook lookup cannot confirm a miss",asyn
  assert.match(log.join(" "),/recovery held/);
  assert.equal(data.get("posted").shirt.fb_id,undefined);
  assert.equal(data.get("posted").shirt.fb_recovery_after,Math.floor(Date.now()/1000)+2*3600);
+ assert.equal(data.get("posted").shirt.fb_recovery_needs_ig_after,Math.floor(Date.now()/1000));
  assert.equal(calls.filter(([p,a])=>p.endsWith("/photos")&&a.access_token).length,0);
 });
 test("an unavailable legacy Facebook lookup defers that item so the next subject advances",async()=>{
@@ -267,6 +268,41 @@ test("an unavailable legacy Facebook lookup defers that item so the next subject
  assert.match(log.join(" "),/facebook recovery held/);
  assert.equal(data.get("posted").shirt.fb_id,undefined);
  assert.equal(calls.filter(([p,a])=>p.endsWith("/photos")&&a.access_token).length,1);
+});
+test("a failed recovery prioritizes unrelated Instagram over every legacy retry even after two hours",async()=>{
+ const {env,calls,data,active,advance}=fixture();
+ const old=Math.floor(Date.now()/1000)-600;
+ const hat={...item,id:"hat",caption:"Hat and dimensions"};
+ const boots={...item,id:"boots",caption:"Boots and dimensions"};
+ active.ids=["shirt","hat","boots"];
+ active.items={shirt:item,hat,boots};
+ active.fbPostsError=true;
+ data.set("posted",{
+   shirt:{attempt_at:old,fb_attempt_at:old,media_id:"ig-shirt",story_id:"story-shirt"},
+   hat:{attempt_at:old,fb_attempt_at:old,media_id:"ig-hat",story_id:"story-hat"},
+   boots:{fb_id:"fb-boots",fb_story_id:"off"},
+ });
+
+ let log=await tools.run(env,async()=>{});
+ assert.match(log.join(" "),/item: shirt/);
+ assert.match(log.join(" "),/facebook recovery held/);
+ const failedAt=data.get("posted").shirt.fb_recovery_needs_ig_after;
+
+ advance(120);
+ log=await tools.run(env,async()=>{});
+ assert.match(log.join(" "),/item: boots/);
+ assert.ok(data.get("posted").boots.media_id,log.join(" "));
+ assert.ok(data.get("posted").boots.at>failedAt);
+ assert.equal(data.get("posted").hat.fb_recovery_needs_ig_after,undefined);
+ assert.equal(calls.filter(([p,a])=>p.endsWith("/photos")&&a.access_token).length,0);
+
+ advance(120);
+ log=await tools.run(env,async()=>{});
+ assert.match(log.join(" "),/item: shirt/);
+ assert.match(log.join(" "),/facebook recovery held/);
+ assert.equal(data.get("posted").shirt.fb_id,undefined);
+ assert.equal(data.get("posted").hat.fb_id,undefined);
+ assert.equal(calls.filter(([p,a])=>p.endsWith("/photos")&&a.access_token).length,0);
 });
 test("a fresh failed Facebook claim cannot masquerade as an old shared preclaim",async()=>{
  const {env,calls,data,active,advance}=fixture();
