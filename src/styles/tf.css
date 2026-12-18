@@ -901,7 +901,7 @@ details.accordion .accordion-body p:last-child {
 .tf-shop__empty { text-align: center; font-size: 16px; color: var(--tf-ink); margin: 55px 0; }
 .tf-shop__more { text-align: center; margin-top: 55px; }
 .tf-shop.is-filtering .tf-band { display: none; }
-.tf-card[hidden], .tf-band[hidden] { display: none; }
+.tf-card[hidden], .tf-band[hidden], #tf-more[hidden] { display: none; }
 @media (max-width: 1000px) { .tf-grid { grid-template-columns: repeat(3, 1fr); } .tf-shop__head { display: block; } .tf-search { margin-top: 21px; width: 100%; } }
 @media (max-width: 760px) {
   .tf-shop { padding: 34px 0; }
@@ -1121,6 +1121,7 @@ main > .wrap .route-sendoff .route-sendoff__small { font-size: 14px; }
 .cal-zone { min-height: 42px; padding: 8px 34px 8px 13px; border: 2px solid var(--tf-green); border-radius: 999px; background: var(--tf-cream); color: var(--tf-green); font: 700 14px var(--font-ui); }
 .cal-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 21px; }
 .cal-card { margin: 0 !important; display: flex; flex-direction: column; }
+.cal-card[hidden] { display: none; }
 .cal-card-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 13px; }
 .cal-card-head h3 { margin-top: 0; }
 .cal-tag { flex: 0 0 auto; }
@@ -1332,4 +1333,18 @@ main > .wrap .route-sendoff .route-sendoff__small { font-size: 14px; }
   .tf-hero__actions { margin-top: 21px; }
   .tf-hero__shade { background: linear-gradient(180deg, rgba(var(--tf-glass),.35) 0%, rgba(var(--tf-glass),.92) 62%); }
   .tf-hero--compact .tf-hero__h { font-size: 34px; }
+}
+
+/* Articles are answers, not landing pages. Keep the common masthead and
+   navigation, but do not repeat their scale in a second full-width hero. */
+main > .wrap-narrow.guide-article { padding-top: 26px; }
+.guide-article .guide-heading { border-bottom: 3px solid var(--tf-gold); padding-bottom: 13px; }
+.guide-article .guide-heading .guide-breadcrumb { font-family: var(--font-mono); font-size: 12px; line-height: 1.4; margin: 0 0 12px; }
+.guide-article .guide-heading h1 { font-size: clamp(28px, 4vw, 42px); line-height: 1.08; margin: 0 0 12px; overflow-wrap: anywhere; }
+.guide-article .guide-heading .guide-author { font-size: 14px; line-height: 1.4; margin: 0; }
+.guide-article .snippet-box { margin: 16px 0 24px !important; padding: 20px 22px !important; }
+@media (max-width: 600px) {
+  main > .wrap-narrow.guide-article { padding-top: 18px; }
+  .guide-article .guide-heading h1 { font-size: 28px; }
+  .guide-article .snippet-box { padding: 16px 18px !important; }
 }

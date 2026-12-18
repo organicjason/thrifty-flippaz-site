@@ -89,6 +89,8 @@ Thrifty Flippaz in Santa Cruz takes vintage clothes and designer fashion on cons
 
 Crossroads says its buyers weigh condition, season and style against current stock and sales. Specifically:
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/how-much-do-you-get-in-cash-for-clothes/r20261217-12A.webp" alt="Vintage garment brand label sewn inside a dark piece of clothing" width="810" height="1080" loading="lazy" /><figcaption>A clear label photo gives the buyer a searchable maker before the condition review; include the full garment and any care or fiber tags separately.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Vintage_1970s_dress_label.jpg" rel="noopener" target="_blank">Smirkybec</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 * **Condition:** missing buttons, small tears and broken zippers get turned down. Stains, odors and extreme wear too.
 * **Season:** shops buy for the rack they're filling now.
 * **Overstock:** a buyer may pass on a style they already have plenty of.

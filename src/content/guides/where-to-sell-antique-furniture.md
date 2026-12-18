@@ -13,6 +13,8 @@ Where a piece of furniture should go depends on what it is. A common old dresser
 
 Work down the list. The first three tell you most of what a buyer will ask; the rest confirm age and condition.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-antique-furniture/r20261217-3A.webp" alt="Tall painted Burgundian cabinet shown straight on with its doors and hardware visible" width="720" height="1080" loading="lazy" /><figcaption>Start with a straight full-front view so the cabinet form, doors, drawers and hardware stay together; then add separate photos of the back, joints and labels.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Burgundian_cabinet_Ministers_Island.jpg" rel="noopener" target="_blank">Quiet kiai</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" rel="license noopener" target="_blank">CC BY-SA 3.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 | Rank | Check | Points to older or better | Points to later or lesser | Alone, it tells you |
 | --- | --- | --- | --- | --- |
 | 1 | **Maker's mark or label** | Brand, paper or metal label, stamp, signature | None, or a modern sticker | A known maker sets the market. Marks can be added, so the construction has to agree. |

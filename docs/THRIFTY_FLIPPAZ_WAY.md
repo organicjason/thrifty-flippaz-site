@@ -15,7 +15,7 @@ This is the one standard for everything Thrifty Flippaz *creates*: videos, posts
   - Jay's own words as captions when he speaks;
   - one payoff;
   - a punchline ending, never a call-to-action slide.
-- **Format:** 1080×1920 vertical, **24 fps**, cuts on the 1.25 s grid (30 frames), 15–30 s. Music: until a better option is chosen, use royalty-free tracks in the house genre (funk, soul, lo-fi) that Jay has approved. Candidates already land in `03_GOLDEN_SNAPSHOTS/music_candidates`, and the approved ones rotate per style. With no approved track, the export is silent and Jay adds music in Instagram. A better music source is a later project, not a blocker.
+- **Format:** 1080×1920 vertical, **24 fps**, frame-authored cuts (the reference 1.25 s grid is optional), generally 15–30 s when the story warrants it. The Director chooses the sequence, shot count, timing and techniques; source/audio safety and graphic readability constrain execution, not storytelling. Music: until a better option is chosen, use royalty-free tracks in the house genre (funk, soul, lo-fi) that Jay has approved. Candidates already land in `03_GOLDEN_SNAPSHOTS/music_candidates`, and the approved ones rotate per style. With no approved track, the export is silent and Jay adds music in Instagram. A better music source is a later project, not a blocker.
 - **Voice:** first person, dry, specific, in on the joke. Jay is the punchline. The people he buys from, works for and sells to are never the target ([running jokes](../config/running_jokes.json)).
 - **Real numbers only:** every price, date and total comes from a record (a purchase note or receipt, a sale record, a verified comp). If the record is missing, the beat is cut. It is never guessed and never left out silently.
 
@@ -28,7 +28,7 @@ Use [#296](https://github.com/organicjason/thrifty-flippaz-site/issues/296) for 
 | Finished video | The Hunt and the Morning Grind opening use Studio B at 24 fps on eligible windows. Other legacy templates still have their earlier timebases. | Verify the new private MP4 against §1. |
 | Labels | Intake indexes originals in place. The first paid pass held nine generic unknowns and excluded two screens. | Exclude tests first. Use notes as context, then check privacy and visible windows. Store B-roll trims without changing the original. |
 | Captions | Only approved sole-speaker intervals on the exact source can supply captions. Unknown speakers stay silent. | Verify complete caption cues on selected frames. |
-| Budget | Intake and Studio share one serialized $2 daily OpenAI reservation ledger. | Use private receipts for totals. |
+| Budget | Intake and Studio share one serialized $2 daily OpenAI reservation ledger. Owner-confirmed Studio bundles are counted in it but not deferred by the cap (Jay 2026-12-16); labelling and other routine callers stay capped. | Use private receipts for totals. |
 | Approvals | New Studio drafts go to private previews. The poster requires a private receipt for each channel and revision. | No public test post. Only Jay approves publication. |
 | Inventory | The worker checks fresh feed membership and media bytes again before publishing, including reposts and Facebook retries. | The deployed feed must reflect current stock. |
 
@@ -47,7 +47,7 @@ Use [#296](https://github.com/organicjason/thrifty-flippaz-site/issues/296) for 
 ## 3. One system
 
 - **One intake:** TF Intake is the phone drop. The Thrifty Flippaz library is the base. Clips are labelled and indexed in place. Timestamped notes in TF Intake give chapter context ([#289](https://github.com/organicjason/thrifty-flippaz-site/issues/289)).
-- **One engine:** every format comes from the same plan and the same pieces: reels, cards, carousels and captions. The rules pick the recipe and make every cut. AI labels what is in each clip and may suggest an alternate cut on request ("rules + AI suggests", Jay 2026-12-15).
+- **One engine:** every format comes from the same plan and the same pieces: reels, cards, carousels and captions. Shared creative intelligence guides the Director; the Director makes the owner-confirmed edit, and the same deterministic renderer executes it. No predetermined scene count, capture-order lock, or fixed timing grid. The automatic rules-based path remains for routine activity previews.
 - **One approval queue:** every output is a private draft until Jay approves it. Publishers (the IG worker, Marketplace, the site) only publish from that queue and never create or rewrite content.
 - **Nothing is stranded:** no existing piece is retired until the engine reproduces its output from the same inputs. Status lives in the #296 ledger.
 
@@ -73,7 +73,7 @@ A bare cut with no graphics, captions or story **fails**, and is reported as a f
 
 ## 6. Paid AI and work
 
-- **Caps:** OpenAI $2/day, shared by labelling and Studio (`scripts/openai_budget.py`). DeepSeek $1.50/day (`scripts/deepseek_budget.py`). When the cap is hit, work waits for the next day. It never fails into a retry loop.
+- **Caps:** OpenAI $2/day, shared by labelling and Studio (`scripts/openai_budget.py`). DeepSeek $1.50/day (`scripts/deepseek_budget.py`). When the cap is hit, work waits for the next day. It never fails into a retry loop. Exception (Jay 2026-12-16, "no cap"): Director calls for an owner-confirmed bundle are not deferred by the cap. They are still reserved, settled and counted, with at most two plan calls per bundle, with one advisory comparison of the actual output to the visual benchmarks; no automatic paid rewrite.
 - **Who does what:** DeepSeek researches and gathers evidence ([#298](https://github.com/organicjason/thrifty-flippaz-site/issues/298)). Claude and Codex build, review and verify. One owner per task.
 - **No waste:** a task that fails the same way twice stops and gets diagnosed, never re-run blind. A weekly report compares spend against verified output.
 

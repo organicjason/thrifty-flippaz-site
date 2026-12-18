@@ -57,6 +57,8 @@ For a pile of lower-value pieces, the time cost can be bigger than the profit. B
 * Honest condition notes. Surprises lead to returns.
 * Selling sets together, and the parts of a set that people are missing.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/how-to-price-collectibles-to-sell/r20261218-17A.webp" alt="Silver coin in a PCGS slab labeled PR69 First Strike with a certification number" width="811" height="1080" loading="lazy" /><figcaption>A grading label supplies the exact issue, grade, designation and certification number needed for close sold comparisons. Verify the number with the grading service; a plastic holder alone does not prove the grade.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:PCGS_graded_coin_slab.jpg" rel="noopener" target="_blank">Viiticus</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 If you'd rather not do the research, Thrifty Flippaz sells collectibles for you online, to buyers all over the country, and keeps 35% when they sell. If they don't sell, you owe nothing. Free local pickup across Santa Cruz County by arrangement.
 
 Related: [What collectibles are worth money?](/guides/what-collectibles-are-worth-money/) · [Where to sell collectibles near me for cash](/guides/where-to-sell-collectibles-near-me-for-cash/) · [How long does it really take to sell an inherited collection yourself?](/guides/how-long-does-it-really-take-to-sell-an-inherited-collection-yourself/)

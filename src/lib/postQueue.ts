@@ -15,6 +15,7 @@ import cfg from '../data/social-posts.json';
 import { allGuides } from './guides';
 import recent from '../data/recent-sales.json';
 import { readFileSync } from 'node:fs';
+import { routineMix } from './routineMix.mjs';
 
 export const RESTRICTED = /cannabis|marijuana|weed|\b420\b|mushroom|shroom|psychedel|third.eye|nude|naked|topless|bong|pot leaf|hemp/i;
 export const isRestricted = (p: Product) => RESTRICTED.test(caption(p).split('\n')[0]) || RESTRICTED.test(p.data.title);
@@ -59,22 +60,30 @@ function salesPost(): QueueItem | null {
   const { from, to, sales } = weekendSales();
   if (sales.length < 2) return null;
   const id = `sales-${from}-to-${to}`;
-  const lines = sales.map((s) => {
-    const town = (s.where || '').split(' · ')[0];
-    return `• ${s.title} (${s.status === 'confirmed' ? 'confirmed' : 'not confirmed'}): ${s.when}. ${town}.`;
-  });
+  const statusLabel = (status: string) => status === 'rechecked' || status === 'confirmed'
+    ? 'Listing rechecked' : status === 'details-pending' ? 'Details pending' : status === 'stale' ? 'Check current listing' : 'Source listed';
+  // A social card is a teaser, not the master list. Keep local leads first and
+  // cap the caption without silently claiming the five samples are the full list.
+  const ranked = [...sales].sort((a, b) =>
+    Number(b.routeReady) - Number(a.routeReady) ||
+    Number(b.layer === 'core') - Number(a.layer === 'core') ||
+    Number(b.status === 'rechecked') - Number(a.status === 'rechecked'));
+  const examples = ranked.slice(0, 5);
+  const lines = examples.map(s => `• ${s.title} (${statusLabel(s.status)}): ${s.when}. ${s.town || s.where}.`);
+  const footer = ['Hours and addresses change; check the original listing before you go.',
+    'Full calendar with links: thriftyflippaz.com/sales-calendar (link in bio)', '', `#estatesale #yardsale ${PLACE}`].join('\n');
+  const header = `${sales.length} regional sales found (${day(from)}–${day(to)})\n\n`;
+  let body = lines.join('\n');
+  while (header.length + body.length + footer.length + 100 > 2200 && lines.length) {
+    lines.pop(); body = lines.join('\n');
+  }
+  const more = sales.length - lines.length;
   return {
     id, kind: 'sales', price: null, category: 'sales',
     image_url: card(id), images: [card(id)],
-    alt_text: `Estate and yard sales near Santa Cruz, ${day(from)} to ${day(to)}`,
-    caption: [
-      `Estate and yard sales near Santa Cruz this week (${day(from)}–${day(to)})`, '',
-      ...lines, '',
-      'Hours and addresses change; check the organizer listing before you go.',
-      'Full calendar with links: thriftyflippaz.com/sales-calendar (link in bio)', '',
-      `#estatesale #yardsale ${PLACE}`,
-    ].join('\n'),
-    card: { from, to, sales: sales.map((s) => ({ title: s.title, when: s.when, where: (s.where || '').split(' · ')[0], status: s.status, type: s.type })) },
+    alt_text: `${sales.length} regional sourcing events; examples and link to full calendar`,
+    caption: [header.trimEnd(), '', body, ...(more ? ['', `Plus ${more} more on the full calendar.`] : []), '', footer].join('\n'),
+    card: { from, to, total: sales.length, sales: examples.map(s => ({ title: s.title, when: s.when, where: s.town || s.where, status: s.status, type: s.type, label: statusLabel(s.status) })) },
   };
 }
 
@@ -183,6 +192,17 @@ async function guidePosts(): Promise<QueueItem[]> {
 let EBAY: Record<string, { images?: string[] }> = {};
 try { EBAY = JSON.parse(readFileSync('src/data/ebay-items.json', 'utf8')); } catch { EBAY = {}; }
 
+// Keep a product noun on sticker covers: dimensions and condition remain in the caption.
+function itemCardTitle(p: Product): string {
+  const d = p.data;
+  if (d.category !== 'stickers') return shortTitle(d.title, 54);
+  const cleaned = d.title.split(' — ')[0]
+    .replace(/\b\d+(?:\.\d+)?\s*(?:[x×]\s*\d+(?:\.\d+)?\s*)?in(?:ches)?\b/gi, '')
+    .replace(/\b(?:window|NOS)\b/gi, '').replace(/\s+/g, ' ').trim();
+  if (cleaned.length <= 54) return cleaned;
+  if (/\bsticker\b/i.test(cleaned)) return shortTitle(cleaned.replace(/\bsticker\b/gi, '').trim(), 46) + ' sticker';
+  return shortTitle(cleaned, 54);
+}
 export function itemPost(p: Product): QueueItem {
   const d = p.data;
   const ebay_id = (d.ebayUrl || '').match(/itm\/(\d+)/)?.[1] ?? null;
@@ -201,12 +221,12 @@ export function itemPost(p: Product): QueueItem {
     // A subtle branded cover gives the grid continuity; the real item photos remain the carousel.
     images: [cover, ...photos].slice(0, 8),
     card: {
-      image: photos[0],
-      title: d.title.split(' — ')[0],
+      image: d.image, // Canonical catalog photo; not a potentially different eBay gallery frame.
+      title: itemCardTitle(p),
       detail: [
         d.maker && !/unknown|unbranded|unmarked|not stated|assorted/i.test(d.maker) ? d.maker.split(/[,;(]/)[0].trim() : null,
         d.era && !/unknown|not stated/i.test(d.era) ? d.era : null,
-        d.condition ? d.condition.split(/\s[—-]\s/)[0].trim() : null,
+        d.condition && !/not specified|unknown|not stated/i.test(d.condition) ? d.condition.split(/\s[—-]\s/)[0].trim() : null,
       ].filter(Boolean).slice(0, 2).join(' · ') || null,
     },
     reel: {
@@ -354,4 +374,9 @@ export async function postQueue(): Promise<QueueItem[]> {
     ...rest.filter((q) => wasPosted(q.id)),
     ...byQuality([...rest.filter((q) => !wasPosted(q.id)), ...pendingEditorial.slice(1)])];
   return queue.filter(q => !heldSubjects[q.id]).map((q) => ({ ...q, story_url: q.story_url ?? `${SITE}/assets/tf/stories/${q.id}.jpg` }));
+}
+
+/** Publish only the admitted routine IDs; retain all full detail/card routes. */
+export async function routinePostQueue(): Promise<QueueItem[]> {
+  return routineMix(await postQueue(), POSTED);
 }

@@ -79,6 +79,23 @@ class TestContinuity(unittest.TestCase):
         self.assertIsNone(brief(dict(sold,unit="b"),prior)["callback"])
         self.assertIsNone(brief(req("item",evidence={"first_look_ready":"old"}),[])["callback"])
 
+    def test_owner_recurring_series_uses_own_evidence_and_distinct_episode(self):
+        req1=req(None,series="Lowered_Expectations",evidence={
+            k:"verified-source" for k in BEATS["lowered_expectations/sale"]["requires"]})
+        self.assertEqual(brief(req1,[])["callback"]["beat"],"lowered_expectations/sale")
+        receipt=sent("lowered_expectations/sale",story="example")
+        self.assertIsNone(brief(req1,[receipt])["callback"])
+        self.assertEqual(brief(dict(req1,story="next-real-episode"),[receipt])["callback"]["beat"],
+                         "lowered_expectations/sale")
+        self.assertIsNone(brief(req1,[sent("lowered_expectations/sale")])["callback"])
+        incomplete=dict(req1,evidence={k:v for k,v in req1["evidence"].items() if k!="completed_sale_record"})
+        self.assertIsNone(brief(incomplete,[])["callback"])
+        self.assertFalse(brief(req1,[])["publish"])
+        for s in ("Still_On_The_Hunt","Unreasonable_Ambition","Lowered_Expectations","Marketing_Genius",
+                  "Finance_Department","Forgot_I_Bought_That","Procrastination_Dividend","Twenty_Dollar_Come_Up"):
+            self.assertTrue(BIBLE["series"][s]["repeatable"])
+            self.assertTrue(set(BIBLE["series"][s]["editorial_threads"])<=THREADS.keys())
+
     def test_hold_and_disagreement(self):
         self.assertEqual(brief(dict(req(),stage="hold"),[])["status"],"hold")
         with self.assertRaises(ValueError):

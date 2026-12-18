@@ -49,6 +49,8 @@ A light wipe and dry storage are fine. Leave restoration to the buyer.
 5. Search sold listings for each marked tool by maker and model number.
 6. Sell the good singles to collectors or users; sell the lots locally.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-antique-tools/r20261218-12A.webp" alt="Stanley 45 combination plane and attachments on a workbench with wood shavings" width="1080" height="499" loading="lazy" /><figcaption>Group a combination plane with its fence, rods, cutters and other attachments before photographing it. A complete, identifiable set is easier to research than separated metal parts.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Stanley_45_Combination_Plane.jpg" rel="noopener" target="_blank">The Patriot Woodworker</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener" target="_blank">CC0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 ## Can I sell tools in Santa Cruz without doing all that?
 
 Yes. Thrifty Flippaz takes antiques and collectibles on consignment and sells them online to buyers all over the country. Text a photo of the bench or toolbox, with the makers' marks visible, to 707-560-3071. Thrifty Flippaz sells it for you and keeps 35% when it sells. If it doesn't sell, you owe nothing. For a full garage or workshop, pickup is free across Santa Cruz County by arrangement. For clearing a whole house, see [Estate cleanout in Santa Cruz County](/guides/estate-cleanout-in-santa-cruz-county-what-to-do-with-a-house-full-of-stuff/).

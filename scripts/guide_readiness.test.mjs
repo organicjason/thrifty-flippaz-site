@@ -37,3 +37,19 @@ test("provider rejection and network failure expose no secret", async () => {
   assert.equal(broken.gscStatus, "request failed");
   assert.doesNotMatch(JSON.stringify(broken), /fixture_secret/);
 });
+
+
+test("existing Windsor connection can satisfy readiness without Google OAuth or any search credit", async () => {
+  const out = await inspectInputs(record,{WINDSOR_API_KEY:"fixture_secret",HAS_SERPER:"true"},async url => {
+    assert.equal(new URL(url).hostname,"connectors.windsor.ai");
+    return Response.json({data:[{site:"sc-domain:thriftyflippaz.com",page:record.productionUrl,query:record.exactQuery,
+      search_type:"web",clicks:1,impressions:4,position:12.3}]});
+  });
+  assert.equal(out.gscStatus,"exact page and query returned");
+  assert.equal(out.configuredGscProvider,"Windsor Search Console");
+  assert.deepEqual(out.missingGscSecrets,[]);
+  assert.equal(out.baseline.averagePosition,12.3);
+  assert.equal(out.searchRequestMade,false);
+  assert.equal(out.scheduledGenerationEnabled,false);
+  assert.doesNotMatch(JSON.stringify(out),/fixture_secret/);
+});

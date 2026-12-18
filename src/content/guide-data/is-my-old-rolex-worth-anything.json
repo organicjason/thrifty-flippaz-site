@@ -134,6 +134,22 @@
           "see": "Runs, with a known last service",
           "means": "Counts in the price. Let the buyer decide whether to service it."
         }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/is-my-old-rolex-worth-anything/r20261218-9A.webp",
+          "alt": "Two-tone Rolex Datejust displayed inside a green branded watch box",
+          "caption": "Photograph the watch, box and every paper separately, then match reference and serial information across them. A branded box adds context but does not prove that it originally belonged with the watch.",
+          "width": 1080,
+          "height": 1080,
+          "credit": {
+            "name": "Jonathan Mauer",
+            "url": "https://commons.wikimedia.org/wiki/File:Rolex_watch_ladies_Datejust_1987.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "via": "Wikimedia Commons"
+          }
+        }
       ]
     }
   ],

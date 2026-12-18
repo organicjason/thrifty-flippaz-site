@@ -36,6 +36,8 @@ Crossroads only takes "clean, unstained, odor-free items in excellent condition"
 4. Use drop-off if you can't wait. At Crossroads you come back in 48–72 hours for your payout.
 5. Pull out anything vintage or designer and photograph its label first. A counter pays a shop price for it.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-used-clothes-in-san-jose/r20261218-2A.webp" alt="Shopper examining boots beside tightly packed racks of vintage clothing" width="1080" height="720" loading="lazy" /><figcaption>A dense resale floor shows why pre-sorting matters: separate shoes, outerwear and higher-value vintage pieces before the trip so a buyer can assess each group quickly. This example shop is not in San Jose.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Digging_through_vintage_clothing_(3148383882).jpg" rel="noopener" target="_blank">Rex Roof from Ann Arbor, MI, USA</a>, <a href="https://creativecommons.org/licenses/by/2.0/" rel="license noopener" target="_blank">CC BY 2.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 ## What about vintage pieces?
 
 A resale counter buys for its rack, at a rack price. A 1970s jacket, a single-stitch band tee or an old pair of Levi's usually brings more from a collector searching online for that exact item.

@@ -101,6 +101,8 @@ PSA's own advice is to check eBay sold listings for the card at the grade you ex
 * **Condition.** Sharp corners and clean surfaces on cards; bold, unsmudged ink on signatures; no sun fading on pennants and programs. Keep figures and bobbleheads in their boxes.
 * **Who and what event.** Hall of Fame players, championships and milestone games draw the most interest. Sotheby's names athletes such as Michael Jordan, Kobe Bryant and LeBron James as particularly desirable.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-sports-collectibles-near-me/r20261217-25A.webp" alt="Vintage Buchner Gold Coin baseball card picturing St. Louis player Arlie Latham" width="625" height="1080" loading="lazy" /><figcaption>Do not compare two old baseball cards by age alone. Match the player, team, publisher or issue, front design and reverse before using another sale as a comparable.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Buchner_Gold_Coin_baseball_card_for_St._Louis_Brown%27s_third_baseman_Latham.jpg" rel="noopener" target="_blank">Julius Bein and Co. Lithograph, New York</a>, Public domain, via Wikimedia Commons</span></figcaption></figure>
+
 ## Where to sell sports collectibles, compared
 
 | Route | Terms (as the route publishes them) | Best for |
@@ -123,6 +125,8 @@ PSA's own advice is to check eBay sold listings for the card at the grade you ex
 * **A famous name.** The player sets demand, not whether the signature is real.
 * **Age.** An old ball can carry a recent signature, and old jerseys get reproduced.
 * **A raw card that "looks mint."** Until it's graded, its condition is your opinion, and buyers will judge it from your photos.
+
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-sports-collectibles-near-me/r20261218-18A.webp" alt="Close view of a white Canterbury logo embroidered on black jersey fabric" width="1080" height="810" loading="lazy" /><figcaption>An embroidered maker logo can identify who produced a jersey, but it does not show who wore it or whether it was used in a game. Photograph player identifiers, tags and provenance separately.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Jersey,_football_(AM_2001.28.1-10).jpg" rel="noopener" target="_blank">CANTERBURY (NZ)</a>, <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener" target="_blank">CC BY 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
 
 ## The checklist before you sell
 

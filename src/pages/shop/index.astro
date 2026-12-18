@@ -54,7 +54,8 @@ const BAND_AFTER = 8;
     </div>
   </section>
 
-  <script is:inline>
+  <!-- ClientRouter swaps in new controls; bind them again on every visit. -->
+  <script is:inline data-astro-rerun>
     (function () {
       var root = document.getElementById('tf-shop');
       var grid = document.getElementById('tf-grid');
@@ -69,7 +70,8 @@ const BAND_AFTER = 8;
       var filter = 'all';
       var limit = PAGE;
       var params = new URLSearchParams(location.search);
-      var cat = params.get('category') || params.get('c'); if (cat && root.querySelector('.tf-pill[data-filter="' + cat + '"]')) filter = cat;
+      var cat = params.get('category') || params.get('c');
+      if (cat && Array.prototype.some.call(pills, function (b) { return b.getAttribute('data-filter') === cat; })) filter = cat;
       if (params.get('q') && input) input.value = params.get('q');
       function apply() {
         var q = input ? input.value.trim().toLowerCase() : '';

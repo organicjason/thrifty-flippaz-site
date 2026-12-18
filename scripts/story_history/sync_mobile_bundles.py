@@ -187,8 +187,21 @@ def sync(d,days):
     print(f"Confirmed owner bundles imported: {imported}; held: {held}. No publishing or model calls.")
 
 
-def prepare_next(d,out):
+def review_path_set(paths, event_id, review_bundle=None):
+    """Explicit review of a complete existing bundle, not automatic retry/deletion."""
+    name="studio-"+event_id
+    artifacts={f"previews/{name}.mp4",f"previews/{name}.plan.json",f"review/{name}.json"}
+    if review_bundle:
+        if not SHA.fullmatch(review_bundle) or event_id!="bundle-"+review_bundle or not artifacts<=paths:
+            return None
+        return paths-artifacts
+    return None if artifacts&paths else paths
+
+
+def prepare_next(d,out,review_bundle=None):
     """Consume the imported owner receipt and already analyzed sources; never scan the whole story history."""
+    if review_bundle and not SHA.fullmatch(review_bundle):
+        raise ValueError('Expected exact confirmed bundle ID for review')
     from mobile_bundles import digest
     sys.path.insert(0,str(ROOT/'scripts/studio'))
     from workspace import intake_ids
@@ -224,8 +237,10 @@ def prepare_next(d,out):
     for event in sorted(events.values(),key=lambda e:(e["date"],e["id"])):
         name="studio-"+event["id"]
         artifacts={f"previews/{name}.mp4",f"previews/{name}.plan.json",f"review/{name}.json"}
-        if artifacts & paths:
-            held+=int(not artifacts<=paths); continue
+        selected_paths=review_path_set(paths,event["id"],review_bundle)
+        if selected_paths is None:
+            held+=int(bool(artifacts & paths) and not artifacts<=paths)
+            continue
         refs=event.get("media",[])
         reviewed=event.get("source_reviews",{})
         candidate=dict(assets={},events={event["id"]:event},units={})
@@ -272,7 +287,7 @@ def prepare_next(d,out):
             print(f'Targeted decision check: {len(selection)} selected sources in {time.monotonic()-started_check:.1f}s',flush=True)
         except (ValueError,KeyError,TypeError):
             held+=1; continue
-        request,n=next_request(candidate,paths)
+        request,n=next_request(candidate,selected_paths)
         held+=n
         if not request: continue
         ids=[line for line in request.splitlines() if line in candidate["assets"]]
@@ -291,7 +306,10 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("--date",action="append",help="Capture day in Pacific time; default today")
     p.add_argument("--next-request",type=Path,help="Prepare the next confirmed bundle for the existing Studio workflow")
+    p.add_argument("--review-bundle",help="Explicitly review one previously completed owner bundle, never overwrite its artifacts")
     a=p.parse_args()
+    if a.review_bundle and not a.next_request:
+        p.error("--review-bundle requires --next-request")
     if not os.environ.get("VIDEO_DRIVE_JSON"):
         os.environ["VIDEO_DRIVE_JSON"]=json.dumps(dict(client_id=os.environ["G_ID"].strip(),
             client_secret=os.environ["G_SECRET"].strip(),refresh_token=os.environ["G_TOKEN"].strip()))
@@ -299,5 +317,5 @@ if __name__=="__main__":
     from video_source import business_drive
     with tempfile.TemporaryDirectory() as tmp:
         d=business_drive()(Path(tmp))
-        if a.next_request: prepare_next(d,a.next_request)
+        if a.next_request: prepare_next(d,a.next_request,a.review_bundle)
         else: sync(d,a.date or [datetime.now(PT).date().isoformat()])

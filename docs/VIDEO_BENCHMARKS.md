@@ -34,7 +34,7 @@ Only Studio renders new production drafts. An unsupported or incomplete sequence
 These hold for every video, whatever the treatment.
 
 - **Format:** 1080x1920 vertical, 24 fps.
-- **Cut grid:** every cut lands on a 1.25 s grid (30 frames at 24 fps).
+- **Reference timing:** the two example edits land on a 1.25 s grid (30 frames at 24 fps). New Director cuts may land on any executable frame.
   Patina cuts exactly every 2.5 s (12 shots). Major Score cuts at
   1.25, 2.5, 5, 10, 12.5, 16.25 s. Measured with ffmpeg scene detection.
 - **Headline:** heavy sans (Plus Jakarta Sans 800), 1-2 short lines, line 1
@@ -125,13 +125,12 @@ get built, tested against the benchmarks, then added.
   packing BTS, building automation, ID mini-doc).
 - Every claim on screen must trace to footage, transcript or records. If a fact
   is missing, cut the beat; don't guess.
-- Cuts snap to the 1.25 s grid. Length 15-30 s.
+- The Director chooses any executable frame range, order and number of cuts. Aim for 15–30 s when appropriate; no prescribed scene layout.
 - One open hook, one payoff, one punchline ending.
 
 ## Review rules
 
 The reviewer compares contact sheets of the render with these benchmarks and
-checks: cut grid, type hierarchy (kicker / white line / gold line), logo
+checks: purposeful rhythm and connected evidence, type hierarchy (kicker / white line / gold line), logo
 placement, safe margins, text legible over footage, every number backed by a
-record, a clear hook in the first 2.5 s, a payoff, and an ending beat. It returns
-specific revision requests to the director; capped rounds, then hold for Jay.
+record, a clear hook in the first 2.5 s, a payoff, and an ending beat. It records its score and specific revision requests on the private preview receipt; no automatic paid rerender.

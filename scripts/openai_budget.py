@@ -130,6 +130,13 @@ class Reservation(int):
             return False
 
 
+def owner_render(purpose):
+    """Jay 2026-12-16: "no cap" for his own videos. A confirmed owner bundle's Director calls are
+    never deferred by the daily cap; each bundle renders once with at most two plan calls, and
+    every call is still reserved, settled and counted. Scheduled callers (labels, research) keep the cap."""
+    return purpose == 'studio' and bool(re.fullmatch(r'[0-9a-f]{64}', os.getenv('TF_OWNER_BUNDLE', '')))
+
+
 def reserve(drive, work, model, max_input_tokens, max_output_tokens, purpose):
     """Count the full authorization, even when the remote response times out."""
     if min(max_input_tokens,max_output_tokens) <= 0:
@@ -138,7 +145,7 @@ def reserve(drive, work, model, max_input_tokens, max_output_tokens, purpose):
         day = datetime.datetime.now(datetime.timezone.utc).date().isoformat()
         charge = upper_charge(model, max_input_tokens, max_output_tokens)
         refresh_spend(drive, work, day)
-        if spent_today(drive.known, work, day) + charge > cap_microdollars():
+        if spent_today(drive.known, work, day) + charge > cap_microdollars() and not owner_render(purpose):
             raise Hold('deferred: openai budget')
         ident = uuid.uuid4().hex[:16]
         drive.put_json(f'{PREFIX}{day}/{charge}-{ident}.json',
@@ -149,7 +156,7 @@ def reserve(drive, work, model, max_input_tokens, max_output_tokens, purpose):
 
 
 @contextmanager
-def reserve_studio(model):
+def reserve_studio(model, output_tokens=4096):
     """Bound text and all images together by the model context. No unpriced fallback."""
     from video_intake import Drive, WORK
     if not os.getenv('RCLONE_CONFIG') or not os.getenv('TF_SERIAL_VIDEO_BUDGET'):
@@ -157,5 +164,6 @@ def reserve_studio(model):
     with tempfile.TemporaryDirectory() as tmp:
         d = Drive(Path(tmp),Path(tmp))
         d.root, d.config = 'tf:', Path(os.environ['RCLONE_CONFIG'])
-        yield reserve(d, WORK, model, 128000, 4096, 'studio')
+        yield reserve(d, WORK, model, 128000, output_tokens, 'studio')
+
 

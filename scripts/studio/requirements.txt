@@ -4,3 +4,5 @@ Pillow
 fonttools
 brotli
 opencv-python-headless
+PyYAML>=6,<7
+jsonschema

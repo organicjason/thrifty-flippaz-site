@@ -119,8 +119,18 @@ jobs:
           name: ops-dashboard-preview-${{ github.run_id }}
           path: ops-preview-*.png
           if-no-files-found: warn
+      - name: Shop filters survive item navigation at phone and desktop widths
+        run: node scripts/shop-filter-check.mjs
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'pull_request'
+        with:
+          name: shop-filter-previews-${{ github.run_id }}
+          path: shop-filter-previews/*.png
+          if-no-files-found: warn
       - name: Independent crosslisting queues stay isolated
         run: node --experimental-strip-types scripts/platform-ledger-check.mjs
+      - name: Routine category admission does not drain coins and stickers
+        run: node --test scripts/routine_mix.test.mjs
       - name: Every queued social card renders without losing inventory
         run: |
           node scripts/social_cards.mjs dist

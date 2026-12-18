@@ -91,6 +91,8 @@ antiqueradio.org says "the set should be in complete and original condition," an
 
 No. antiqueradio.org says capacitors "will deteriorate with age" even when a radio sits unused, and "if the radio has a short circuit or defective component, turning it on could further damage the set or even start a fire." Restorers bring a set up slowly on a variac or dim-bulb tester after checking it. The Philco Radio library says never to plug in an old, unrestored radio until it's been checked, warning that shorted electrolytic capacitors can make the power transformer fail.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-antique-radios/r20261218-21A.webp" alt="Open underside of a 1947 RCA tube-radio chassis showing old wiring and components" width="1080" height="720" loading="lazy" /><figcaption>Old wiring and components can fail even when a radio looks complete. Photograph the chassis and cord without powering it; leave electrical testing to someone equipped to bring it up safely.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:RCA_66-X-11Tube_Radio_Chassis_(1947).jpg" rel="noopener" target="_blank">Decoflair</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 > **Red flag:** Selling "untested" is normal and honest for an old tube radio. Powering it up to prove it works is how cabinets and transformers get ruined.
 
 ## Where to sell an antique radio, compared
@@ -133,6 +135,8 @@ No. antiqueradio.org says capacitors "will deteriorate with age" even when a rad
 * The dial and the knobs close up
 * Every crack, chip or missing piece
 * A tape measure against a console
+
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-antique-radios/r20261217-23A.webp" alt="Blue Seminole Model 900 nine-transistor radio shown from the front" width="1080" height="670" loading="lazy" /><figcaption>The full front view records the cabinet shape, dial scale and Seminole 900 badge together. Add the back label to confirm the model and power requirements.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Vintage_%22Seminole%22_9-Transistor_Radio,_Model_900_(8324568691).jpg" rel="noopener" target="_blank">Joe Haupt from USA</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="license noopener" target="_blank">CC BY-SA 2.0</a>, via Wikimedia Commons</span></figcaption></figure>
 
 ## Questions people ask next
 

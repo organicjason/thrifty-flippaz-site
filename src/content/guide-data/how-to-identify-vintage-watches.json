@@ -72,7 +72,23 @@
       "callout": {
         "kind": "flag",
         "text": "Don't open the case back or force the crown of a long-dead watch. One slipped tool scars the case or damages the movement, and an unopened watch loses nothing."
-      }
+      },
+      "figures": [
+        {
+          "src": "/assets/guide-photos/how-to-identify-vintage-watches/r20261218-15A.webp",
+          "alt": "Ornate gold-colored cylinder watch movement with engraved names and numbers",
+          "caption": "On an exposed movement, record every engraved name and number exactly as shown, including the visible 50096. Search those markings together; decoration and gold color are not enough to identify the watch.",
+          "width": 1080,
+          "height": 720,
+          "credit": {
+            "name": "Auckland Museum Collections from Auckland, Aotearoa New Zealand",
+            "url": "https://commons.wikimedia.org/wiki/File:Cylinder_Watch_Movement_(48709170233).jpg",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "via": "Wikimedia Commons"
+          }
+        }
+      ]
     },
     {
       "title": "Look closely at the dial",
@@ -99,7 +115,23 @@
           "means": "Relumed or replaced parts. Old tritium lume glows weakly and has turned yellowish or brownish."
         }
       ],
-      "note": "Don't wipe or clean the dial and don't polish the case: touching a dial can ruin it, and polishing rounds off the case lines collectors pay for."
+      "note": "Don't wipe or clean the dial and don't polish the case: touching a dial can ruin it, and polishing rounds off the case lines collectors pay for.",
+      "figures": [
+        {
+          "src": "/assets/guide-photos/how-to-identify-vintage-watches/r20261218-22A.webp",
+          "alt": "Worn metal watch dial with several subdials, faded numerals and missing hands",
+          "caption": "Inspect the dial for missing hands, faded numerals, scratches, corrosion and uneven aging. This exposed example makes those losses obvious; on a complete watch, check through the crystal from several angles.",
+          "width": 720,
+          "height": 1080,
+          "credit": {
+            "name": "Auckland Museum Collections from Auckland, Aotearoa New Zealand",
+            "url": "https://commons.wikimedia.org/wiki/File:Watch,_Movement_(48708927298).jpg",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "via": "Wikimedia Commons"
+          }
+        }
+      ]
     },
     {
       "title": "Check that every part agrees",
@@ -124,6 +156,22 @@
         {
           "see": "A pocket-watch movement in a wristwatch case",
           "means": "A conversion. Legitimate when it's described as one, misrepresented when it isn't."
+        }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/how-to-identify-vintage-watches/r20261217-10A.webp",
+          "alt": "Gold-tone Bulova Accutron wristwatch shown from the front",
+          "caption": "Compare the dial, case shape, crown and bracelet or strap as a group, then add a separate case-back photo for reference numbers and date codes.",
+          "width": 736,
+          "height": 1080,
+          "credit": {
+            "name": "Joe Haupt from USA",
+            "url": "https://commons.wikimedia.org/wiki/File:Vintage_Bulova_Accutron_218_Men%27s_Electric_Watch,_Yellow_Gold_Case_With_Rolled_Gold_Back,_N4_Date_Code_On_Back_For_1974_Production_(14717949892).jpg",
+            "license": "CC BY-SA 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+            "via": "Wikimedia Commons"
+          }
         }
       ]
     },

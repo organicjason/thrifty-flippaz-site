@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { buildResearchAnalysisPrompt, collectGuideResearch, htmlToText, normalizeCse, normalizeGsc, normalizeSerper } from "./guide_research.mjs";
+import { buildResearchAnalysisPrompt, collectGuideResearch, collectGsc, configuredGscProvider, normalizeWindsorGsc, htmlToText, normalizeCse, normalizeGsc, normalizeSerper } from "./guide_research.mjs";
 
 const record = {
   guideSlug: "example-guide",
@@ -147,4 +147,62 @@ test("two ranks redirecting to one page do not pass and redirect metadata is dis
   await assert.rejects(simulate({open:() => redirected("https://same.test/")}).research, /rank 2/);
   const packet = await simulate({open:host => redirected("https://" + host + "/?private=fixture")}).research;
   assert.doesNotMatch(JSON.stringify(packet), /private=fixture/);
+});
+
+const windsorRow = {site:"sc-domain:thriftyflippaz.com", page:record.productionUrl, query:record.exactQuery,
+  search_type:"web", clicks:1, impressions:4, position:12.3};
+
+test("Windsor reads the existing property and exact page/query in one read-only request", async () => {
+  const calls = [];
+  const result = await collectGsc(record,{WINDSOR_API_KEY:"secret_fixture"},async (url, opts) => {
+    const u = new URL(url); calls.push(u.hostname);
+    assert.equal(u.pathname,"/searchconsole");
+    assert.equal(u.searchParams.get("date_from"), record.searchConsoleBaseline.startDate);
+    assert.equal(u.searchParams.get("date_to"), record.searchConsoleBaseline.endDate);
+    assert.deepEqual(JSON.parse(u.searchParams.get("filter")), [["site","eq",windsorRow.site],"and",["page","eq",record.productionUrl],"and",["search_type","eq","web"],"and",["query","eq",record.exactQuery]]);
+    assert.equal(opts.redirect,"error");
+    return Response.json({data:[windsorRow,{...windsorRow,page:"https://wrong.example/",impressions:1000}]});
+  });
+  assert.deepEqual(calls,["connectors.windsor.ai"]);
+  assert.deepEqual(result, normalizeGsc({rows:[{...baseline,position:12.3}]},record));
+  assert.doesNotMatch(JSON.stringify(result), /secret_fixture/);
+});
+
+test("Windsor refuses wrong properties, types, exact pages, duplicate aggregates and invalid metrics", () => {
+  for (const change of [{site:"sc-domain:wrong.example"},{search_type:"image"},{page:record.productionUrl+"other"},{query:"unrelated"}])
+    assert.throws(()=>normalizeWindsorGsc({data:[{...windsorRow,...change}]},record), /no query/);
+  assert.throws(()=>normalizeWindsorGsc({data:[windsorRow,windsorRow]},record), /Ambiguous/);
+  for (const change of [{impressions:0},{impressions:null},{clicks:5},{position:0},{clicks:"1"}])
+    assert.throws(()=>normalizeWindsorGsc({data:[{...windsorRow,...change}]},record), /Invalid/);
+  assert.throws(()=>normalizeWindsorGsc({error:"secret_fixture"},record), /Invalid Windsor/);
+});
+
+test("fresh guide takes highest-impression matching Windsor query only", () => {
+  const fresh = {...record,exactQuery:""};
+  const result = normalizeWindsorGsc({data:[windsorRow,{...windsorRow,query:"higher",clicks:0,impressions:100},{...windsorRow,query:"wrong",site:"sc-domain:wrong.example",impressions:500}]},fresh);
+  assert.equal(result.exactQuery,"higher"); assert.equal(result.ctr,0);
+});
+
+test("Windsor does not replace a configured OAuth provider or leak the query URL on error", async () => {
+  const key = "secret_fixture";
+  assert.equal(configuredGscProvider({GSC_ACCESS_TOKEN:"token",WINDSOR_API_KEY:key}),"Google Search Console");
+  assert.equal(configuredGscProvider({GSC_CLIENT_ID:"partial",WINDSOR_API_KEY:key}),"Windsor Search Console");
+  const hosts = [];
+  await assert.rejects(collectGsc(record,{GSC_ACCESS_TOKEN:"token",WINDSOR_API_KEY:key},async url=>{ hosts.push(new URL(url).hostname);return new Response(null,{status:403}); }),/HTTP 403/);
+  assert.deepEqual(hosts,["searchconsole.googleapis.com"]);
+  await assert.rejects(collectGsc(record,{WINDSOR_API_KEY:key},async url=>{throw new Error(String(url))}),{message:"Windsor Search Console request failed"});
+});
+
+test("Windsor research still opens exactly the actual top three; no change to completion requirements", async () => {
+  const hosts=[];
+  const r=await collectGuideResearch(record,{env:{WINDSOR_API_KEY:"secret_fixture",SERPER_API_KEY:"fixture"},fetchFn:async url=>{
+    const host=new URL(url).hostname; hosts.push(host);
+    if(host==="connectors.windsor.ai") return Response.json({data:[windsorRow]});
+    if(host==="google.serper.dev") return Response.json({organic});
+    return evidence();
+  }});
+  assert.equal(r.searchConsoleProvider,"Windsor Search Console");
+  assert.deepEqual(hosts,["connectors.windsor.ai","google.serper.dev","result1.test","result2.test","result3.test"]);
+  assert.equal(r.organicResults.length,3); assert.ok(r.organicResults.every(x=>x.fetched));
+  assert.doesNotMatch(JSON.stringify(r), /secret_fixture/);
 });

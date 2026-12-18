@@ -21,10 +21,11 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parent))
 from video_intake import GOLD, Drive  # noqa: E402
-from video_api import ROOT, need  # noqa: E402
+from video_api import ROOT, file_hash, need  # noqa: E402
 
 CANDIDATES = GOLD+'/music_candidates'
 APPROVED = ROOT/'config/music_approved.json'
+UPLOADS = ROOT/'config/music_uploads.json'
 SEARCHES = {
     # Jay 2026-12-13: funk, soul, hip-hop, lo-fi; only what listeners rank highest. Story_Cut warm, Proof_Cut punchy.
     'Story_Cut': ['soul', 'funk', 'lofi', 'jazz'],
@@ -126,6 +127,52 @@ def approve(d, work):
     print(json.dumps({'in_rotation': done}))
 
 
+def upload_name(style, track):
+    return f"{style}__{int(track['number']):02d}_{safe(track['title'])}.m4a"
+
+
+def candidate_inventory(d):
+    """The business inventory intentionally lists only the GOLD root."""
+    try:
+        rows=json.loads(d.rc('lsjson',d.remote(CANDIDATES),'--files-only','--hash-type','md5'))
+    except Exception:
+        return
+    for row in rows:
+        d.known[CANDIDATES+'/'+row['Path']]=row
+
+
+def uploads(d, work):
+    """Jay's own picks (config/music_uploads.json): find each dropped MP3 in 03_GOLDEN_SNAPSHOTS by its
+    pinned MD5 (Drive) and SHA-256 (local), convert to AAC once and add it to the rotation. Any other file is ignored."""
+    tracks = json.loads(UPLOADS.read_text())['tracks']
+    candidate_inventory(d)
+    by_md5 = {}
+    for key, item in d.known.items():
+        if (key.startswith(GOLD+'/') and key.count('/') == 1 or
+                key.startswith(CANDIDATES+'/') and key.count('/') == 2) and key.lower().endswith('.mp3'):
+            by_md5.setdefault(item.get('Hashes', {}).get('md5'), key)
+    done, missing = 0, []
+    for t in tracks:
+        names = [upload_name(style, t) for style in t['styles']]
+        need(all(style in SEARCHES for style in t['styles']) and len(set(names)) == len(names), 'bad upload entry')
+        if all(GOLD+'/'+n in d.known for n in names):
+            done += 1
+            continue
+        key = by_md5.get(t['md5'])
+        if not key:
+            missing.append(t['title'])
+            continue
+        mp3 = d.fetch(key, work/(t['md5']+'.mp3'))
+        need(file_hash(mp3) == t['sha256'], 'uploaded track changed')
+        m4a = work/(t['md5']+'.m4a')
+        subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', str(mp3), '-vn', '-c:a', 'aac', '-b:a', '192k',
+                        '-ar', '48000', str(m4a)], check=True, timeout=300)
+        for n in names:
+            d.put(GOLD+'/'+n, m4a)
+        done += 1
+    print(json.dumps({'uploads_in_rotation': done, 'waiting_for_drive_drop': missing}))
+
+
 def auto(d, work):
     """On merge: fetch candidates the first time, then apply whatever Jay has picked so far."""
     try:
@@ -136,20 +183,25 @@ def auto(d, work):
         old = json.loads(d.rc('cat', d.remote(CANDIDATES+'/candidates.json')))
         have = isinstance(old, dict) and old.get('source') == SOURCE
     if not have:
-        try:
-            d.rc('purge', d.remote(CANDIDATES))  # replaced set goes to Drive trash
-        except Exception:
-            pass
+        # Replace only generated candidate audio; Jay also drops his approved
+        # original MP3s here. Never purge the folder and those originals.
+        candidate_inventory(d)
+        for key in list(d.known):
+            if key.startswith(CANDIDATES+'/') and key.count('/') == 2 and re.fullmatch(
+                    r'(Story_Cut|Proof_Cut)__\d{2}_.+\.m4a', key.rsplit('/',1)[-1]):
+                d.rc('deletefile', d.remote(key))
+                d.known.pop(key,None)
         pull(d, work)
     if json.loads(APPROVED.read_text()):
         approve(d, work)
+    uploads(d, work)
 
 
 if __name__ == '__main__':
     mode = sys.argv[1]
-    need(mode in ('pull', 'approve', 'auto'), 'bad mode')
+    need(mode in ('pull', 'approve', 'auto', 'uploads'), 'bad mode')
     with tempfile.TemporaryDirectory() as folder:
         d = Drive(Path(folder))
         d.inventory()
-        dict(pull=pull, approve=approve, auto=auto)[mode](d, Path(folder))
+        dict(pull=pull, approve=approve, auto=auto, uploads=uploads)[mode](d, Path(folder))
 # First live pull started 2026-12-13; retried after Jay freed Drive space (merge of this line runs music.yml).
