@@ -91,6 +91,8 @@ antiqueradio.org says "the set should be in complete and original condition," an
 
 No. antiqueradio.org says capacitors "will deteriorate with age" even when a radio sits unused, and "if the radio has a short circuit or defective component, turning it on could further damage the set or even start a fire." Restorers bring a set up slowly on a variac or dim-bulb tester after checking it. The Philco Radio library says never to plug in an old, unrestored radio until it's been checked, warning that shorted electrolytic capacitors can make the power transformer fail.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-antique-radios/r20261218-21A.webp" alt="Open underside of a 1947 RCA tube-radio chassis showing old wiring and components" width="1080" height="720" loading="lazy" /><figcaption>Old wiring and components can fail even when a radio looks complete. Photograph the chassis and cord without powering it; leave electrical testing to someone equipped to bring it up safely.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:RCA_66-X-11Tube_Radio_Chassis_(1947).jpg" rel="noopener" target="_blank">Decoflair</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 > **Red flag:** Selling "untested" is normal and honest for an old tube radio. Powering it up to prove it works is how cabinets and transformers get ruined.
 
 ## Where to sell an antique radio, compared
