@@ -19,12 +19,16 @@ function fixture(){
  }}});
  const env={SITE:"https://local.test",IG_TOKEN:"invalid",DAY:{idFromName:()=>1,get:()=>({fetch:(url,opts)=>obj.fetch(new Request(url,opts))})},
    STATE:{get:async(k,type)=>{const v=structuredClone(data.get(k));return type||v===undefined?v:JSON.stringify(v)},put:async(k,v)=>data.set(k,JSON.parse(v)),delete:async k=>data.delete(k)}};
- const calls=[],active={stock:true,changed:false,ambiguous:false,item,photo:"picture",
+ const calls=[],active={stock:true,changed:false,ambiguous:false,item,items:null,ids:null,photo:"picture",
    fbPosts:[],fbPostsError:false,fbPhotoError:false};
  globalThis.fetch=async(url,opts={})=>{
     const u=new URL(url),args=Object.fromEntries(opts.body||[]);calls.push([u.pathname,args]);
-    if(url.endsWith("ig-ids.json"))return Response.json(active.stock?[active.item.id]:[]);
-    if(url.includes("/feeds/ig/"))return Response.json(active.changed?{...active.item,caption:"edited"}:active.item);
+    if(url.endsWith("ig-ids.json"))return Response.json(active.stock?(active.ids||[active.item.id]):[]);
+    if(url.includes("/feeds/ig/")){
+      const id=u.pathname.split("/").pop().replace(/\.json$/,"");
+      const q=active.items?.[id]||active.item;
+      return Response.json(active.changed?{...q,caption:"edited"}:q);
+    }
     if(url.endsWith(".jpg"))return new Response(active.photo,{headers:{"content-type":"image/jpeg"}});
     if(u.pathname.endsWith("/me/accounts"))return Response.json({data:[{id:PAGE,instagram_business_account:{id:IG},access_token:"invalid"}]});
     if(u.hostname==="rupload.facebook.com")return Response.json({success:true});
@@ -232,7 +236,37 @@ test("old shared preclaim holds when Facebook lookup cannot confirm a miss",asyn
  const log=await tools.run(env,async()=>{});
  assert.match(log.join(" "),/recovery held/);
  assert.equal(data.get("posted").shirt.fb_id,undefined);
+ assert.equal(data.get("posted").shirt.fb_recovery_after,Math.floor(Date.now()/1000)+2*3600);
  assert.equal(calls.filter(([p,a])=>p.endsWith("/photos")&&a.access_token).length,0);
+});
+test("an unavailable legacy Facebook lookup defers that item so the next subject advances",async()=>{
+ const {env,calls,data,active,advance}=fixture();
+ const old=Math.floor(Date.now()/1000)-600;
+ const boots={...item,id:"boots",caption:"Boots and dimensions"};
+ active.ids=["shirt","boots"];
+ active.items={shirt:item,boots};
+ active.fbPostsError=true;
+ data.set("posted",{shirt:{attempt_at:old,fb_attempt_at:old,media_id:"ig-existing",
+   permalink:"https://instagram.test/existing",story_id:"story-existing"}});
+
+ let log=await tools.run(env,async()=>{});
+ assert.match(log.join(" "),/facebook recovery held/);
+ assert.equal(data.get("posted").boots,undefined);
+ const retryAt=data.get("posted").shirt.fb_recovery_after;
+
+ advance(80);
+ log=await tools.run(env,async()=>{});
+ assert.match(log.join(" "),/item: boots/);
+ assert.ok(data.get("posted").boots.media_id,log.join(" "));
+ assert.equal(data.get("posted").shirt.fb_id,undefined);
+
+ advance(80);
+ log=await tools.run(env,async()=>{});
+ assert.ok(Math.floor(Date.now()/1000)>retryAt);
+ assert.match(log.join(" "),/item: shirt/);
+ assert.match(log.join(" "),/facebook recovery held/);
+ assert.equal(data.get("posted").shirt.fb_id,undefined);
+ assert.equal(calls.filter(([p,a])=>p.endsWith("/photos")&&a.access_token).length,1);
 });
 test("a fresh failed Facebook claim cannot masquerade as an old shared preclaim",async()=>{
  const {env,calls,data,active,advance}=fixture();
