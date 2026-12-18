@@ -42,6 +42,8 @@ Avoid selling the whole lot to the first person who offers a single price for ev
 * What the items were worth around the date of death. That matters for taxes; see [Is selling inherited items taxable?](/guides/is-selling-inherited-items-taxable/)
 * Whether anything needs a specialist: fine art, firearms, vehicles and real estate all have their own rules and buyers.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/what-to-do-with-inherited-stuff-and-how-to-sell-it/r20261218-11A.webp" alt="Three open coin albums holding individually labeled coins from different countries" width="1080" height="810" loading="lazy" /><figcaption>Before separating a collection, photograph the albums and the handwritten labels that preserve country, date or denomination clues. Those notes may be more useful than a loose pile of coins.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Coins_from_various_countries_within_coin_albums_at_an_exhibition_in_Ballygunge,_Kolkata.jpg" rel="noopener" target="_blank">Billjones94</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 ## How does Thrifty Flippaz help in Santa Cruz County?
 
 Thrifty Flippaz sells antiques, collectibles, vintage clothes and designer fashion for you online, to buyers all over the country, and keeps 35% when something sells. If it doesn't sell, you owe nothing. Free local pickup across Santa Cruz County can be arranged. Text photos to 707-560-3071 to find out what they'll take.
