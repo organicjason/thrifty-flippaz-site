@@ -24,15 +24,16 @@ const stamp = value => {
 
 function routineCredits(queue, posted = {}) {
   const categories = new Map(queue.map(q => [q.id, q.category]));
-  const categoryFor = (id, rec) => rec?.category || categories.get(id) || fixedCategory(id);
+  const categoryFor = (id, rec) => rec?.category || categories.get(id);
   const history = [];
   let unorderedSmallDelivery = false;
   let unorderedGuideDelivery = false;
   for (const [id, rec] of Object.entries(posted)) {
     if (!delivered(rec)) continue;
     const category = categoryFor(id, rec);
+    const guideCategory = category || fixedCategory(id);
     const at = Math.max(stamp(rec.media_id && rec.at), stamp(rec.fb_id && (rec.fb_published_at || rec.at)));
-    if (at) history.push({ id, category, at });
+    if (at) history.push({ id, category, guideCategory, at });
     // A Facebook-only recovery can initially arrive without an orderable
     // timestamp. Keep its companion ID in the queue, but fail closed for any
     // later small subject until the receipt can be placed in delivery history.
@@ -40,9 +41,9 @@ function routineCredits(queue, posted = {}) {
     // The same unordered low-tier receipt must also hold generic guides. If it
     // only held the small-item lane, the worker could keep the companion and
     // immediately replace a coin/sticker flood with a guide-card flood.
-    if (!at && (!category || isSmall(category) || isGenericGuide(id))) unorderedGuideDelivery = true;
+    if (!at && (!guideCategory || isSmall(guideCategory) || isGenericGuide(id))) unorderedGuideDelivery = true;
     for (const repost of rec.reposts || []) {
-      if (delivered(repost) && stamp(repost.at)) history.push({ id, category, at: stamp(repost.at) });
+      if (delivered(repost) && stamp(repost.at)) history.push({ id, category, guideCategory, at: stamp(repost.at) });
     }
   }
   // Do not grant credit for unknown categories, attempts, duplicate subjects,
@@ -64,7 +65,7 @@ function routineCredits(queue, posted = {}) {
   let guideGap = 0;
   const diverse = new Set();
   for (const event of history) {
-    if (!event.category || isGenericGuide(event.id) || isSmall(event.category)) break;
+    if (!event.guideCategory || isGenericGuide(event.id) || isSmall(event.guideCategory)) break;
     if (!diverse.has(event.id)) {
       diverse.add(event.id);
       if (++guideGap >= DIVERSE_SUBJECTS_BETWEEN_GUIDES) break;

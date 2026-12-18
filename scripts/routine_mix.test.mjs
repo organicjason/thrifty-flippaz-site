@@ -151,3 +151,8 @@ test('known old sale and comps IDs without timestamps earn no credit but cannot 
   assert.equal(guideGapAvailable(posted,'facebook'),true);
   assert.deepEqual(ids(guides,posted),['guide-ties']);
 });
+
+test('known historical sold receipt repairs only the guide budget, not the existing small-item gate',()=>{
+ const posted={...diverseReceipts,'sold-old':{fb_id:'unordered-before'}};
+ assert.deepEqual(ids([c,...guides],posted),['guide-ties']);
+});
