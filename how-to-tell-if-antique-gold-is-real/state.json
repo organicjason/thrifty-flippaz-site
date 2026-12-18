@@ -2,7 +2,7 @@
  "slug": "how-to-tell-if-antique-gold-is-real",
  "guide": "src/content/guides/how-to-tell-if-antique-gold-is-real.md",
  "title": "How to tell if antique gold is real",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "Karat stamp",
@@ -72,7 +72,10 @@
     "peeling gold plated jewelry"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Look at the surface and colour",
+   "description": "Colour and flaking",
+   "inconclusive": 1
   },
   {
    "point": "Acid test stone",

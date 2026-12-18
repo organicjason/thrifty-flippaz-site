@@ -2,7 +2,7 @@
  "slug": "how-to-find-out-what-a-vintage-item-is-worth",
  "guide": "src/content/guides/how-to-find-out-what-a-vintage-item-is-worth.md",
  "title": "How to find out what a vintage item is worth",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "Maker's marks and stamps",
@@ -29,7 +29,10 @@
    "seen": [
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/98/Life_in_the_Old_World_-_Vol._I.djvu/page1-1280px-Life_in_the_Old_World_-_Vol._I.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "Find every mark, label and number",
+   "description": "Labels and tags",
+   "inconclusive": 1
   },
   {
    "point": "Model and serial numbers",
@@ -81,7 +84,10 @@
    "seen": [
     "https://upload.wikimedia.org/wikipedia/commons/7/7b/Caixa_%28De_Queijo%29_-_Embalagem_%281-07-04-000-07584-00-00-01%29%2C_Acervo_do_Museu_Paulista_da_USP.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "Match condition and completeness",
+   "description": "Original box and paperwork",
+   "inconclusive": 1
   }
  ],
  "complete": false
