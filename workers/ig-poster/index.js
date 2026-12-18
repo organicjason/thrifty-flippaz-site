@@ -550,7 +550,7 @@ async function replies(env) {
   return log;
 }
 
-const PAUSED = false; // Jay 2026-12-03: resume after the duplicate fix, with a test post
+const PAUSED = true; // Jay 2026-12-18: stop all social posting until explicit resumption
 
 export default {
   // Await the run directly: scheduled() may run up to 15 min, but ctx.waitUntil() work is cut
