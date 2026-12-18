@@ -312,7 +312,8 @@ async function run(env, wait=sleep) {
     const done = (id) => {
       const r = posted[id] || {};
       const igDone = !!r.media_id || igBlocked || recent(r.attempt_at) || calendarPrior(posted,id,"instagram");
-      const fbDone = !!r.fb_id || fbBlocked || (!legacyFbPreclaim(r) && recent(r.fb_attempt_at)) || calendarPrior(posted,id,"facebook");
+      const recoveryDeferred = legacyFbPreclaim(r) && r.fb_recovery_after > now;
+      const fbDone = !!r.fb_id || fbBlocked || recoveryDeferred || (!legacyFbPreclaim(r) && recent(r.fb_attempt_at)) || calendarPrior(posted,id,"facebook");
       return igDone && fbDone;
     };
     const reposts = JSON.parse((await env.STATE.get("reposts")) || "[]");
@@ -379,9 +380,16 @@ async function run(env, wait=sleep) {
       const recentFb = await call(`${FB}/${page.id}/posts?fields=id,message&limit=15&access_token=${page.access_token}`);
       if (recoverFbPreclaim && !Array.isArray(recentFb.data)) {
         fbCheck = null;
+        // A fail-closed lookup must not pin this legacy item at the front of
+        // every later queue window. Defer only this companion long enough for
+        // another subject to advance, then require the same lookup again.
+        rec.fb_recovery_after = now + 2 * 3600;
+        posted[q.id] = rec;
+        await env.STATE.put("posted", JSON.stringify(posted));
         log.push("facebook recovery held: recent post lookup unavailable");
       } else {
         const fhit = Array.isArray(recentFb.data) && recentFb.data.find((m) => (m.message || "").startsWith(fbHead));
+        delete rec.fb_recovery_after;
         if (fhit) { rec.fb_id = fhit.id; rec.fb_story_id = rec.fb_story_id || "skipped (found live)"; log.push(`facebook: already live, not posting again: ${fhit.id}`); }
       }
     }
@@ -416,6 +424,7 @@ async function run(env, wait=sleep) {
     if (!rec.fb_id && fbCheck) {
       // Claim Facebook immediately before its own irreversible write. This
       // keeps crash safety without pre-claiming it during Instagram work.
+      delete rec.fb_recovery_after;
       rec.fb_attempt_at = Math.floor(Date.now() / 1000);
       rec.fb_claim = "local";
       posted[q.id] = rec;
