@@ -186,7 +186,7 @@ jobs:
           report=json.load(open('build/sales-coverage.json'))
           def material(d):
               return sorted((s['id'], s.get('sourceHash'), tuple(s['days']), s.get('status')) for s in d['sales'])
-          if report['coverage']['automatedSourcesWithInput'] and material(old)!=material(new):
+          if report['coverage']['automatedSourcesWithFreshInput'] and material(old)!=material(new):
               open('/tmp/sales-stage','w').write('yes')
           PY
           if [ ! -f /tmp/sales-stage ]; then

@@ -115,6 +115,10 @@ class SalesHubTests(unittest.TestCase):
             records, attempts = hub.load_inputs(p,[source])
             self.assertEqual(1, len(records))
             self.assertEqual("succeeded", attempts[0]["status"])
+            self.assertEqual(0, attempts[0]["freshRecords"])
+            (p/"x-1.json").write_text(json.dumps([{**row, "lastSeen":"2026-12-12"}]))
+            self.assertEqual(0, hub.load_inputs(p,[source],today="2026-12-13")[1][0]["freshRecords"])
+            self.assertEqual(1, hub.load_inputs(p,[source],today="2026-12-12")[1][0]["freshRecords"])
             (p/"x-1.json").unlink()
             self.assertEqual("not-searched", hub.load_inputs(p,[source])[1][0]["status"])
 
