@@ -55,12 +55,72 @@ class SalesHubTests(unittest.TestCase):
         b = record("Flea market (weekend)", town="San Jose (95133)", where="San Jose (95133) · 1590 Berryessa Road", source="two", type="flea")
         self.assertTrue(hub.same_sale(a, b))
 
-    def test_same_organizer_zone_and_dates_merges_when_town_missing(self):
+    def test_same_organizer_zone_and_dates_needs_more_evidence(self):
         a = record("Aptos Estate Sale", town="", where="Aptos · address emailed the evening before", source="one", organizer="Pacific Liquidators", zone="aptos")
         b = record("Christmas Treasure Hunt", town="Aptos", source="two", organizer="Pacific Liquidators", zone="aptos")
-        self.assertTrue(hub.same_sale(a, b))
+        self.assertFalse(hub.same_sale(a, b))
         c = record("Other Pacific sale", town="Aptos", day="2026-12-13", source="three", organizer="Pacific Liquidators", zone="aptos")
         self.assertFalse(hub.same_sale(b, c))
+
+    def test_pending_city_only_records_do_not_merge(self):
+        a = record("Costume jewelry sale", town="Aptos", where="Aptos · address pending", source="a")
+        b = record("Sewing supplies sale", town="Aptos", where="Aptos · address pending", source="b")
+        self.assertFalse(hub.same_sale(a, b))
+        self.assertFalse(a["routeReady"])
+
+    def test_shared_index_not_identity(self):
+        a = record("First sale", source="a")
+        b = record("Second sale", source="b")
+        a["sources"] = b["sources"] = [{"id": "index", "url": "https://example.test/county", "index": True}]
+        self.assertFalse(hub.same_sale(a, b))
+
+    def test_same_receipt_id_rebuild_does_not_repeat_index_lead(self):
+        a = record("Capitola garage sale", town="Capitola", id="capitola-dec19")
+        a["sources"] = [{"id":"index", "url":"https://example.test/county","index":True}]
+        b = dict(a)
+        self.assertEqual(1, len(hub.dedupe([a,b])[0]))
+
+    def test_organizer_distinct_addresses_never_merge(self):
+        a = record("Estate sale", where="Aptos · 100 Main St", town="Aptos", organizer="Pacific Liquidators", source="a")
+        b = record("Estate sale", where="Aptos · 300 Main St", town="Aptos", organizer="Pacific Liquidators", source="b")
+        self.assertFalse(hub.same_sale(a, b))
+
+    def test_zip_or_online_only_is_not_route_ready(self):
+        self.assertFalse(record("Auction", where="Santa Cruz 95060 · online only")["routeReady"])
+        self.assertFalse(record("Pending sale", where="Aptos 95003")["routeReady"])
+
+    def test_dated_discovery_distinguishes_old_receipt_from_fresh_search(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d)
+            sale = record("Sale with jewelry", town="Aptos")
+            receipt = {"searchedOn": "2026-12-12", "sales": [sale], "searches": [{"sourceId":"public-web-review","zones":["aptos"],"status":"results"}]}
+            (p/"discovery-2026-12-12.json").write_text(json.dumps(receipt))
+            rows, search = hub.load_discovery(p, "2026-12-12")
+            self.assertEqual((1,1), (len(rows), len(search)))
+            self.assertEqual([], hub.load_discovery(p, "2026-12-13")[1])
+
+    def test_fresh_cancellation_replaces_prior_record(self):
+        a = record("Estate sale", where="Aptos · 100 Main St", town="Aptos", source="a", lastSeen="2026-12-11")
+        b = record("Estate sale", where="Aptos · 100 Main St", town="Aptos", source="a", lastSeen="2026-12-12", canceled=True)
+        rows, _ = hub.dedupe([a,b])
+        self.assertEqual(1, len(rows))
+        self.assertEqual((False, "canceled"), hub.eligible(rows[0], set()))
+
+    def test_raw_list_input_and_empty_queries(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d)
+            source = {"id":"x","name":"X","url":"https://example.test","adapter":"manual"}
+            row = {"title":"Yard sale","days":["2026-12-12"],"town":"Aptos","url":"https://example.test/sale"}
+            (p/"x-1.json").write_text(json.dumps([row]))
+            records, attempts = hub.load_inputs(p,[source])
+            self.assertEqual(1, len(records))
+            self.assertEqual("succeeded", attempts[0]["status"])
+            self.assertEqual(0, attempts[0]["freshRecords"])
+            (p/"x-1.json").write_text(json.dumps([{**row, "lastSeen":"2026-12-12"}]))
+            self.assertEqual(0, hub.load_inputs(p,[source],today="2026-12-13")[1][0]["freshRecords"])
+            self.assertEqual(1, hub.load_inputs(p,[source],today="2026-12-12")[1][0]["freshRecords"])
+            (p/"x-1.json").unlink()
+            self.assertEqual("not-searched", hub.load_inputs(p,[source])[1][0]["status"])
 
     def test_also_url_becomes_second_source(self):
         item = hub.normalize({"title": "Flea", "days": ["2026-12-12"], "town": "San Jose", "url": "https://a.test/x", "alsoUrl": "https://b.test/y"}, {"id": "s", "name": "S", "url": "https://a.test"})
@@ -141,6 +201,12 @@ class SalesHubTests(unittest.TestCase):
         raw = b"From: alerts@estatesales.org\nSubject: New sales\n\nBody"
         sources = [{"id": "estatesales-org", "name": "EstateSales.org alerts", "url": "https://estatesales.org/email-signup"}]
         self.assertEqual("estatesales-org", gmail.source_for(raw, sources))
+
+    def test_craigslist_root_sender_routes_to_regional_alert(self):
+        sources = [{"id":"craigslist-santa-cruz","name":"Craigslist Santa Cruz","url":"https://sfbay.craigslist.org/search/scz/gms"},
+                   {"id":"craigslist-south-bay","name":"Craigslist South Bay","url":"https://sfbay.craigslist.org/search/sby/gms"}]
+        raw = b"From: alerts@craigslist.org\nSubject: South Bay saved search\n\nBody"
+        self.assertEqual("craigslist-south-bay", gmail.source_for(raw,sources))
 
     def test_direct_submission_subject_routes_to_submission_source(self):
         raw = b"From: organizer@example.test\nSubject: [TF SALE SUBMISSION] Aptos sale\n\nBody"

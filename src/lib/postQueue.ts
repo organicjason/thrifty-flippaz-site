@@ -60,22 +60,30 @@ function salesPost(): QueueItem | null {
   const { from, to, sales } = weekendSales();
   if (sales.length < 2) return null;
   const id = `sales-${from}-to-${to}`;
-  const lines = sales.map((s) => {
-    const town = (s.where || '').split(' · ')[0];
-    return `• ${s.title} (${s.status === 'confirmed' ? 'confirmed' : 'not confirmed'}): ${s.when}. ${town}.`;
-  });
+  const statusLabel = (status: string) => status === 'rechecked' || status === 'confirmed'
+    ? 'Listing rechecked' : status === 'details-pending' ? 'Details pending' : status === 'stale' ? 'Check current listing' : 'Source listed';
+  // A social card is a teaser, not the master list. Keep local leads first and
+  // cap the caption without silently claiming the five samples are the full list.
+  const ranked = [...sales].sort((a, b) =>
+    Number(b.routeReady) - Number(a.routeReady) ||
+    Number(b.layer === 'core') - Number(a.layer === 'core') ||
+    Number(b.status === 'rechecked') - Number(a.status === 'rechecked'));
+  const examples = ranked.slice(0, 5);
+  const lines = examples.map(s => `• ${s.title} (${statusLabel(s.status)}): ${s.when}. ${s.town || s.where}.`);
+  const footer = ['Hours and addresses change; check the original listing before you go.',
+    'Full calendar with links: thriftyflippaz.com/sales-calendar (link in bio)', '', `#estatesale #yardsale ${PLACE}`].join('\n');
+  const header = `${sales.length} regional sales found (${day(from)}–${day(to)})\n\n`;
+  let body = lines.join('\n');
+  while (header.length + body.length + footer.length + 100 > 2200 && lines.length) {
+    lines.pop(); body = lines.join('\n');
+  }
+  const more = sales.length - lines.length;
   return {
     id, kind: 'sales', price: null, category: 'sales',
     image_url: card(id), images: [card(id)],
-    alt_text: `Estate and yard sales near Santa Cruz, ${day(from)} to ${day(to)}`,
-    caption: [
-      `Estate and yard sales near Santa Cruz this week (${day(from)}–${day(to)})`, '',
-      ...lines, '',
-      'Hours and addresses change; check the organizer listing before you go.',
-      'Full calendar with links: thriftyflippaz.com/sales-calendar (link in bio)', '',
-      `#estatesale #yardsale ${PLACE}`,
-    ].join('\n'),
-    card: { from, to, sales: sales.map((s) => ({ title: s.title, when: s.when, where: (s.where || '').split(' · ')[0], status: s.status, type: s.type })) },
+    alt_text: `${sales.length} regional sourcing events; examples and link to full calendar`,
+    caption: [header.trimEnd(), '', body, ...(more ? ['', `Plus ${more} more on the full calendar.`] : []), '', footer].join('\n'),
+    card: { from, to, total: sales.length, sales: examples.map(s => ({ title: s.title, when: s.when, where: s.town || s.where, status: s.status, type: s.type, label: statusLabel(s.status) })) },
   };
 }
 

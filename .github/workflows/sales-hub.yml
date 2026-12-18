@@ -16,6 +16,8 @@ on:
       - 'src/pages/sales-calendar.astro'
       - 'src/pages/submit-sale.astro'
       - 'src/styles/tf.css'
+      - 'src/lib/postQueue.ts'
+      - 'src/pages/post-card/[id].astro'
   workflow_dispatch:
     inputs:
       recovery_slot:
@@ -38,8 +40,9 @@ on:
       timezone: 'America/Los_Angeles'
 
 permissions:
-  contents: read
+  contents: write
   issues: write
+  pull-requests: write
 
 concurrency:
   group: sales-hub-preview
@@ -49,6 +52,9 @@ jobs:
   preview:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    outputs:
+      candidate: ${{ steps.stage.outputs.candidate }}
+      base: ${{ steps.stage.outputs.base }}
     steps:
       - uses: actions/checkout@v4
         with:
@@ -62,6 +68,7 @@ jobs:
         run: python -m unittest scripts.tests.test_sales_hub -v
 
       - name: Download authorized Gmail alerts when configured
+        if: github.event_name != 'pull_request'
         env:
           SALES_GMAIL_CLIENT_ID: ${{ secrets.SALES_GMAIL_CLIENT_ID }}
           SALES_GMAIL_CLIENT_SECRET: ${{ secrets.SALES_GMAIL_CLIENT_SECRET }}
@@ -137,7 +144,7 @@ jobs:
             build/sales-calendar.preview.json
             build/sales-coverage.json
             build/sales-hub-mobile.png
-            build/sales-hub-route-open-mobile.png
+            build/sales-hub-social.png
             build/sales-hub-desktop.png
           retention-days: 14
 
@@ -154,14 +161,56 @@ jobs:
               f"- Details complete: {report['detailsComplete']}",
               f"- Duplicates collapsed: {report['duplicatesCollapsed']}",
               f"- Zero-result core zones: {', '.join(report['zeroResultCoreZones']) or 'none'}",
+              f"- Areas searched in dated receipt: {report['coverage']['zonesSearched']}/{report['coverage']['zonesTotal']}",
+              f"- Sources delivering input: {report['coverage']['automatedSourcesWithInput']}/{report['coverage']['registeredSources']}",
               f"- Coverage alarm: {report['coverageAlarm']}",
               '',
-              'Preview only. This workflow does not publish or modify production data.',
+              'Preview and candidate only. Release requires Site check, screenshot review and normal production PR merge.',
           ]
           with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as handle:
               handle.write('\n'.join(lines) + '\n')
           PY
           fi
+
+      - name: Stage changed source intake for the normal site PR process
+        id: stage
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # No new data or a coverage-only counter change must not create a release.
+          python - <<'PY'
+          import json, subprocess
+          old=json.loads(subprocess.check_output(['git','show','HEAD:src/data/sales-calendar.json']))
+          new=json.load(open('build/sales-calendar.preview.json'))
+          report=json.load(open('build/sales-coverage.json'))
+          def material(d):
+              return sorted((s['id'], s.get('sourceHash'), tuple(s['days']), s.get('status')) for s in d['sales'])
+          if report['coverage']['automatedSourcesWithFreshInput'] and material(old)!=material(new):
+              open('/tmp/sales-stage','w').write('yes')
+          PY
+          if [ ! -f /tmp/sales-stage ]; then
+            echo 'No fresh automated inputs with material calendar changes.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          # Never overlap another agent's calendar change.
+          for n in $(gh pr list --state open --base production/cloudflare --limit 100 --json number --jq '.[].number'); do
+            if gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$n/files" --jq '.[].filename' | grep -Fxq 'src/data/sales-calendar.json'; then
+              echo "Calendar already claimed by PR #$n; review the preview artifact instead." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+          done
+          base=$(git rev-parse HEAD)
+          branch="codex/sales-hub-refresh-$GITHUB_RUN_ID"
+          git switch -c "$branch"
+          git config user.name "tf-sales-hub"
+          git config user.email "tf-sales-hub@users.noreply.github.com"
+          git add src/data/sales-calendar.json
+          git commit -m "Sales hub: fresh authorized source intake"
+          git push origin "$branch"
+          gh pr create --base production/cloudflare --head "$branch"             --title "Sales hub: updated source-backed calendar"             --body "Run $GITHUB_RUN_ID produced a changed calendar. Review the 390/1280 screenshots and coverage artifact; merge only after Site check."
+          echo "candidate=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "base=$base" >> "$GITHUB_OUTPUT"
 
       - name: Open or update one coverage alert
         if: always() && (github.event_name == 'schedule' || (inputs.recovery_slot != '' && inputs.fetch_permitted_sources))
@@ -183,6 +232,8 @@ jobs:
               f"Details complete: {report['detailsComplete']}",
               f"Zero-result core zones: {', '.join(report['zeroResultCoreZones']) or 'none'}",
               f"Failed sources: {', '.join(failed) or 'none'}",
+              f"Areas not searched in today's dated receipt: {', '.join(report['unsearchedZones']) or 'none'}",
+              f"Sources with no delivered input: {', '.join(s['name'] for s in report['sources'] if s['status']=='not-searched') or 'none'}",
               '',
               'This is one deduplicated operational alert. Review the workflow artifact and source-attempt report; do not invent replacement events.',
           ]
@@ -204,3 +255,16 @@ jobs:
           github-token: ${{ github.token }}
           stage: run
           status: ${{ job.status }}
+
+
+  check-candidate:
+    needs: preview
+    if: needs.preview.outputs.candidate != ''
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: read
+    uses: ./.github/workflows/pr-check.yml
+    with:
+      candidate: ${{ needs.preview.outputs.candidate }}
+      base: ${{ needs.preview.outputs.base }}
