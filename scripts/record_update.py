@@ -30,6 +30,7 @@ What it writes (all deterministic; nothing is guessed):
 Prints the follow-ups only Jay can do (end the eBay listing, mark Marketplace sold).
 """
 import csv, json, os, re, sys
+from ledger_adapter import LEDGER, atomic_json, ledger_lock, read_json, result
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(ROOT, *a)
@@ -46,9 +47,7 @@ def save(path, data, dry):
     if dry:
         return
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    with open(path, "w", encoding="utf-8") as f:
-        json.dump(data, f, indent=2, ensure_ascii=False)
-        f.write("\n")
+    atomic_json(path, data)
 
 
 def product(slug):
@@ -69,6 +68,11 @@ def short(title):
 
 
 def main():
+    with ledger_lock(ROOT):
+        apply_update()
+
+
+def apply_update():
     if len(sys.argv) < 2:
         sys.exit(__doc__)
     dry = "--dry" in sys.argv
@@ -79,10 +83,16 @@ def main():
     ov = load(P("src/data/sold-overrides.json"), {"version": 1, "items": {}})
     rs = load(P("src/data/recent-sales.json"), {"sales": []})
     ledger_path = P("data/sales/ledger.csv")
+    sku_ledger = read_json(P(str(LEDGER))) if up.get("sold") else None
+    if sku_ledger is not None and (sku_ledger.get("version") != 1 or not isinstance(sku_ledger.get("items"), dict)):
+        raise ValueError("Unsupported existing platform ledger")
     rows = []
     for s in up.get("sold", []):
         pr = product(s["slug"])
         key = pr["ebay"] or pr["slug"]
+        sku_row = sku_ledger["items"].setdefault(pr["slug"], {})
+        if sku_row.get("pipeline_state") != "SOLD":
+            result(sku_row, state="SOLD", observed=True)
         ov["items"][key] = {"soldAt": date, "source": "local" if s.get("where") != "eBay" else "manual", "qty": 1,
                             "order": f"LOCAL-{date}-{pr['slug']}",
                             "note": f"Sold {s.get('where', '')} {date} for ${s['price']} {s.get('payment', '')}; reported by Jay".replace("  ", " ")}
@@ -123,13 +133,31 @@ def main():
     save(P("data/sales/offers.json"), offers, dry)
     save(P("data/sales/costs.json"), costs, dry)
     if rows and not dry:
+        def sale_key(row):
+            return tuple(str(row[i]) if row[i] is not None else "" for i in (0, 1, 3, 4))
         new = not os.path.exists(ledger_path)
+        existing = set()
+        if not new:
+            with open(ledger_path, newline="", encoding="utf-8") as f:
+                for rec in csv.DictReader(f):
+                    existing.add(tuple(rec.get(k, "") for k in ("date", "slug", "where", "price")))
+        unique = []
+        for row in rows:
+            key = sale_key(row)
+            if key not in existing:
+                unique.append(row)
+                existing.add(key)
         os.makedirs(os.path.dirname(ledger_path), exist_ok=True)
         with open(ledger_path, "a", newline="", encoding="utf-8") as f:
             w = csv.writer(f)
             if new:
                 w.writerow(["date", "slug", "title", "where", "price", "payment", "paid", "paid_note", "jay_said"])
-            w.writerows(rows)
+            w.writerows(unique)
+    if rows and not dry:
+        sku_ledger["items"] = dict(sorted(sku_ledger["items"].items()))
+        if sku_ledger != read_json(P(str(LEDGER))):
+            atomic_json(P(str(LEDGER)), sku_ledger)
+        print("COMPLETED ledger: verified sale state")
     print(("DRY RUN\n" if dry else "") + "\n".join(done))
     if todo:
         print("\nOnly Jay can do:\n- " + "\n- ".join(todo))

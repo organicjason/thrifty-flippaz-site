@@ -20,6 +20,8 @@ Unknown slugs or rows with no Marketplace listing id are skipped and printed. Sa
 """
 import json, os, re, sys
 from datetime import datetime, timezone
+from pathlib import Path
+from ledger_adapter import atomic_json, ledger_lock, result, sold_products
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 P = lambda *a: os.path.join(ROOT, *a)
@@ -47,12 +49,14 @@ def listing_id(row):
     return m.group(1) if m else None
 
 
-def apply(src, ledger, mapping, now):
+def apply(src, ledger, mapping, now, sold=None):
     products = {n[:-3] for n in os.listdir(P("src/content/products")) if n.endswith(".md")}
     changed, skipped = [], []
     # The last row for a slug wins (posted rows first, then ended), decided before writing, so a slug
     # listed twice (e.g. posted under two listing ids) can't rewrite the ledger on every run.
     final = {}
+    invalid = set()
+    sold = set(sold or ())
     for status, rows in (("posted", src.get("posted", [])), ("ended", src.get("ended", []))):
         for row in rows:
             slug, lid = str(row.get("slug") or "").strip(), listing_id(row)
@@ -61,12 +65,21 @@ def apply(src, ledger, mapping, now):
                 continue
             if not lid:
                 skipped.append(f"{status}: {slug} has no Marketplace listing id or /marketplace/item/ link")
+                invalid.add(slug)
                 continue
             if status == "posted" and mapping["map"].get(lid) != slug:
                 mapping["map"][lid] = slug
                 changed.append(f"map: {lid} -> {slug}")
             final.pop(slug, None)
             final[slug] = (status, row, lid)
+    for slug in sorted(invalid - set(final)):
+        sku = ledger["items"].setdefault(slug, {})
+        before = dict(sku)
+        if slug in sold:
+            result(sku, state="SOLD", observed=True)
+        result(sku, error="listing:INVALID_RECEIPT")
+        if before != sku:
+            changed.append(f"failed: {slug} (invalid listing receipt)")
     for slug, (status, row, lid) in final.items():
         old = ledger["items"].get(slug, {}).get("facebook_marketplace", {})
         rec = {
@@ -83,6 +96,23 @@ def apply(src, ledger, mapping, now):
         if not same:
             ledger["items"].setdefault(slug, {})["facebook_marketplace"] = rec
             changed.append(f"{status}: {slug} ({lid})")
+        sku = ledger["items"].setdefault(slug, {})
+        before = dict(sku)
+        if slug in sold:
+            if sku.get("pipeline_state") != "SOLD":
+                result(sku, state="SOLD", observed=True)
+            if sku.get("last_error", "").startswith("listing:"):
+                sku["last_error"] = ""
+        elif status == "posted":
+            result(sku, state="LISTED", observed=True)
+        elif sku.get("last_error", "").startswith("listing:"):
+            # A successful ended receipt clears the receipt error, but cannot
+            # infer a new global lifecycle state or reopen an item.
+            if sku.get("pipeline_state") == "FAILED":
+                sku.pop("pipeline_state", None)
+            sku["last_error"] = ""
+        if before != sku:
+            changed.append(f"pipeline: {slug}")
     return changed, skipped
 
 
@@ -90,21 +120,24 @@ def main():
     dry = "--dry" in sys.argv
     src = load(P("data/marketplace/marketplace-posted.json"), None)
     if not src:
-        print("No data/marketplace/marketplace-posted.json: nothing to do.")
+        print("COMPLETED listing receipts: no input")
         return
-    ledger = load(P("src/data/platform-listings.json"), {"version": 1, "items": {}})
-    mapping = load(P("data/sales/marketplace-map.json"), {"map": {}})
-    now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
-    changed, skipped = apply(src, ledger, mapping, now)
-    for line in changed:
-        print("  +", line)
-    for line in skipped:
-        print("  ! skipped", line)
-    print(f"{len(changed)} ledger change(s), {len(skipped)} skipped")
-    if changed and not dry:
-        ledger["items"] = dict(sorted(ledger["items"].items()))
-        save(P("src/data/platform-listings.json"), ledger)
-        save(P("data/sales/marketplace-map.json"), mapping)
+    with ledger_lock(ROOT):
+        ledger = load(P("src/data/platform-listings.json"), {"version": 1, "items": {}})
+        mapping = load(P("data/sales/marketplace-map.json"), {"map": {}})
+        now = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+        changed, skipped = apply(src, ledger, mapping, now, sold_products(Path(ROOT)))
+        for line in changed:
+            print("  +", line)
+        for line in skipped:
+            print("  ! skipped", line)
+        print(f"{len(changed)} ledger change(s), {len(skipped)} skipped")
+        if changed and not dry:
+            ledger["items"] = dict(sorted(ledger["items"].items()))
+            atomic_json(P("src/data/platform-listings.json"), ledger)
+            atomic_json(P("data/sales/marketplace-map.json"), mapping)
+        print("FAILED listing receipt(s)" if skipped else "COMPLETED listing receipts")
+
 
 
 if __name__ == "__main__":
