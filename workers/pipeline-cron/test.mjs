@@ -26,6 +26,8 @@ globalThis.fetch = async (url, init = {}) => {
     if (mode === "rate") return new Response(null, { status: 403 });
     return new Response(JSON.stringify({total_count: mode === "busy" ? 1 : 0}));
   }
+  if (mode === "new-api") return new Response(JSON.stringify({workflow_run_id:12345}), {status:200});
+  if (mode === "invalid-receipt") return new Response(JSON.stringify({}), {status:200});
   return new Response(null, {status: mode === "dispatch-error" ? 503 : 204});
 };
 const fresh = () => {
@@ -49,6 +51,8 @@ for (const [m, expected] of [["busy","INTAKE_ALREADY_RUNNING"],["rate","RUN_CHEC
 }
 console.log("inventory clock: one dispatch, no unrelated jobs, duplicate/stale/busy/API-error rejection");
 
+mode = "new-api"; assert.deepEqual(await intakeTick(event, fresh(), slots), {slot:"2026-12-19T18:33:00.000Z",state:"COMPLETED",error:"",run_id:12345});
+mode = "invalid-receipt"; assert.equal((await intakeTick(event, fresh(), slots)).error,"DISPATCH_RECEIPT_INVALID");
 mode = "ok"; const dispatches = seen.length;
 const savedNow = Date.now; Date.now = () => slots + 1000;
 try {

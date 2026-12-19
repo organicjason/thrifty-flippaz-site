@@ -60,8 +60,8 @@ export async function intakeTick(event, env, now = Date.now()) {
   if (previous && JSON.parse(previous).slot >= slot) {
     return { state: "FAILED", error: "SLOT_ALREADY_CONSUMED", slot };
   }
-  const save = async (state, error = "") => {
-    const receipt = { slot, state, error };
+  const save = async (state, error = "", run_id = null) => {
+    const receipt = { slot, state, error, ...(run_id === null ? {} : { run_id }) };
     await env.STATE.put(INTAKE_RECEIPT, JSON.stringify(receipt));
     return receipt;
   };
@@ -82,7 +82,13 @@ export async function intakeTick(event, env, now = Date.now()) {
     });
     // No retry even on timeout or ambiguous result. The actual job owns its
     // COMPLETED/FAILED ledger receipt and uses non-forced Git compare-and-swap.
-    return r.status === 204 ? await save("COMPLETED") : await save("FAILED", "DISPATCH_" + r.status);
+    if (r.status === 204) return await save("COMPLETED");
+    // Newer GitHub API versions return a 200 with the exact workflow-run ID.
+    if (r.status === 200) {
+      const id = (await r.json()).workflow_run_id;
+      return Number.isSafeInteger(id) && id > 0 ? await save("COMPLETED", "", id) : await save("FAILED", "DISPATCH_RECEIPT_INVALID");
+    }
+    return await save("FAILED", "DISPATCH_" + r.status);
   } catch {
     return await save("FAILED", "DISPATCH_IO");
   }
