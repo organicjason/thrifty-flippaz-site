@@ -58,6 +58,21 @@ jobs:
           python3 scripts/fetch_item_photos.py || echo '::warning::item photos unavailable; pages show the main photo only'
       - name: Pull what the poster already published (one feed post per item)
         run: curl -fsS --max-time 20 -A "Mozilla/5.0 (compatible; tf-deploy)" https://tf-ig-poster.thriftyflippaz.workers.dev/posted.json -o src/data/posted.json || echo '{}' > src/data/posted.json
+      - uses: actions/cache@v4
+        id: meditative-media
+        with:
+          path: .cache/meditative-sounds
+          key: meditative-sounds-v1-${{ hashFiles('src/data/meditative-sounds.json', 'scripts/prepare_meditative_sounds.py') }}
+      - name: Install media staging tools
+        if: steps.meditative-media.outputs.cache-hit != 'true'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone
+      - name: Stage owner-approved Meditative Sounds videos
+        env:
+          VIDEO_DRIVE_JSON: ${{ secrets.VIDEO_DRIVE_JSON }}
+          G_ID: ${{ secrets.VIDEO_CLIENT_ID }}
+          G_SECRET: ${{ secrets.VIDEO_CLIENT_SECRET }}
+          G_TOKEN: ${{ secrets.VIDEO_REFRESH_TOKEN }}
+        run: python3 scripts/prepare_meditative_sounds.py
       - run: npm run build
       - name: Render post cards (weekend sales, sold prices, guides) for the one post queue
         # scripts/social_cards.mjs: a card that fails to render is dropped from /feeds/ig-ids.json, never posted blank
@@ -68,7 +83,7 @@ jobs:
           test -s dist/feeds/ig-ids.json
       - name: Check production output
         run: |
-          for page in index.html shop/index.html sell/index.html sales-calendar/index.html archive/index.html guides/index.html; do
+          for page in index.html shop/index.html sell/index.html sales-calendar/index.html archive/index.html guides/index.html meditative-sounds/index.html; do
             test -s "dist/$page"
           done
           test -s dist/sitemap-index.xml
@@ -97,8 +112,12 @@ jobs:
             if [ "$attempt" = 12 ]; then exit 1; fi
             sleep 5
           done
-          for path in / /shop/ /sell/ /sales-calendar/ /archive/ /guides/ /sitemap-index.xml; do
+          for path in / /shop/ /sell/ /sales-calendar/ /archive/ /guides/ /meditative-sounds/ /sitemap-index.xml; do
             curl -fsSL --max-time 15 -o /dev/null "$SITE_URL$path"
+          done
+          for slug in guitar twin bowl drum forest break; do
+            status=$(curl -fsSL --max-time 30 --range 0-63 -o /dev/null -w '%{http_code}' "$SITE_URL/assets/tf/meditative-sounds/$slug.mp4")
+            test "$status" = 206 -o "$status" = 200
           done
           test "$(curl -sSL --max-time 15 -o /dev/null -w '%{http_code}' "$SITE_URL/hosting-check-missing-page/")" = 404
       - name: Record deploy verified release to production
@@ -133,8 +152,12 @@ jobs:
               if [ "$attempt" = 12 ]; then exit 1; fi
               sleep 5
             done
-            for path in / /shop/ /sell/ /sales-calendar/ /archive/ /guides/ /sitemap-index.xml; do
+            for path in / /shop/ /sell/ /sales-calendar/ /archive/ /guides/ /meditative-sounds/ /sitemap-index.xml; do
               curl -fsSL --max-time 15 -o /dev/null "$host$path"
+            done
+            for slug in guitar twin bowl drum forest break; do
+              status=$(curl -fsSL --max-time 30 --range 0-63 -o /dev/null -w '%{http_code}' "$host/assets/tf/meditative-sounds/$slug.mp4")
+              test "$status" = 206 -o "$status" = 200
             done
             test "$(curl -sSL --max-time 15 -o /dev/null -w '%{http_code}' "$host/hosting-check-missing-page/")" = 404
           done
@@ -174,3 +197,4 @@ jobs:
           git diff --quiet HEAD origin/production/cloudflare || { echo "::error::main still differs from production"; exit 1; }
           git push origin HEAD:main
           echo "main synced to production ${{ github.sha }}" >> "$GITHUB_STEP_SUMMARY"
+
