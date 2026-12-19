@@ -18,7 +18,7 @@ For a new item:
    **TF Intake** in the Thrifty Flippaz Drive account. Wait until Drive confirms
    the upload. Send each physical item once. Do not upload individual photos/note
    separately in this mode.
-3. Every 30 minutes GitHub lists submitted folders and exact
+3. At :03 and :33 UTC the existing Cloudflare pipeline clock starts GitHub intake once (no duplicate GitHub cron). GitHub lists submitted folders and exact
    `TFI-<64-character SHA-256>.zip` names. An archive must have one `note.txt`
    and one to 24 supported image files at the archive root, no subdirectories.
    The archive's actual SHA-256 must equal its name. Uploading that exact archive
@@ -118,6 +118,8 @@ format used by the ZIP: no new inventory state.
   after checking Drive if an upload did not finish; do not remake a ZIP to repair
   a completed submission. Owner-authorized corrected records are not automatic.
   A source outage or stale Git push fails once with no staged work left over.
+
+Automatic runs have a UTC `clock_slot` in the run title and summary. The existing clock KV records a terminal dispatch receipt; the intake job still must produce the actual RAW/FAILED ledger receipt. A failed/busy/consumed dispatch slot is never retried.
 
 Read-only support check: GitHub Actions → Inventory intake (phone photos to RAW)
 → Run workflow → leave dry checked. A zero-item result is not proof of admission.
