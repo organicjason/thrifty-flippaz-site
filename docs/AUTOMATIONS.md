@@ -102,8 +102,8 @@ After building with the eBay audit, run `node --experimental-strip-types scripts
 | **eBay out of stock → hold on the site** | nightly eBay audit | `ebay-nightly.yml` → `scripts/ebay_hold_sync.py`: every site item still available whose eBay listing reports OUT_OF_STOCK goes into `src/data/availability-holds.json` on `main` ("Temporarily unavailable", no buy/offer buttons, out of for-sale/social/sold feeds), then the job starts `sync-from-main.yml` (which now copies holds too). **Never marks sold** (Jay via #137, 2026-12-06): a sale is recorded only from a completed order or Jay's word (`record_update.py`). Holds are never auto-removed; `audit.md` lists held items reporting in stock for review | GitHub | nightly | LIVE (2026-12-07, replaced the 2026-12-06 auto-sold sync) | a held item that really sold needs Jay's word (Sales update issue) to become sold |
 | Sold sync to other channels | on any sale | — | GitHub + laptop browser | — | TODO | end eBay listing (needs token), mark Marketplace sold (daily job) |
 | Price drops (30-day turnover) | nightly | — | GitHub | −10% after 14 days | TODO | — |
-| Intake: photos → item page | photos dropped in Drive | — | cloud | — | TODO | — |
-| Photo prep (collages, 24-cap, folders) | on intake | — (one-off scripts existed) | cloud | — | TODO | fold into intake |
+| Inventory intake: photos → RAW | every 30m; explicit grouped note uploaded last | `intake.yml` → `scripts/intake/prepare.py` → existing `ledger_adapter.py` | GitHub + private TF Intake | $0 AI | #108 | One terminal RAW/FAILED receipt; no product page or publishing |
+| Photo prep (24-cap, folders, HEIC and EXIF) | within inventory intake | `scripts/intake/prepare.py` | GitHub, temporary only | $0 AI | #108 | Reject entire submitted group if any photo fails; originals stay private |
 | Comps research | nightly | — | GitHub (DeepSeek) | 5 items/night | TODO | — |
 | eBay bulk CSV from site | on demand | — | anywhere | — | TODO | photos hosted on site |
 
