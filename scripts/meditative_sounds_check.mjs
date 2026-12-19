@@ -44,6 +44,8 @@ try {
     assert.equal(await page.locator('.portal-poster').count(), sessions.length);
     assert.equal(await page.locator('.tf-banner__nav [aria-current="page"]').textContent(), 'Take a Minute');
     assert.equal(await page.locator('video').getAttribute('src'), null);
+    // Capture the settled destination, not the two pages composited by Astro's view transition.
+    await page.goto(origin + '/meditative-sounds/', { waitUntil: 'load' });
     await page.evaluate(async () => {
       const images = [...document.querySelectorAll('.portal-poster img')];
       images.forEach(img => img.loading = 'eager');
@@ -51,7 +53,7 @@ try {
       await document.fonts.ready;
     });
     assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), 'horizontal page overflow');
-    await page.screenshot({ path: `meditative-sounds-previews/${width}.png`, fullPage: true });
+    await page.screenshot({ path: `meditative-sounds-previews/${width}.png`, fullPage: true, animations: 'disabled' });
     for (const session of sessions) {
       const href = '/assets/tf/meditative-sounds/' + session.slug + '.mp4';
       const link = page.locator('.portal-poster[href="' + href + '"]');
