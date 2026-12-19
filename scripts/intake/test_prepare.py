@@ -13,7 +13,9 @@ import io
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from prepare import sku_for
+from prepare import IntakeError, parse_listing_facts, sku_for
+
+COMPLETE = "cost: 10.50\nbin: A1\nprice: 40\nitem: lamp\ncategory: lighting\ncondition: intact shade; scuff at base"
 
 class IntakeTests(unittest.TestCase):
     def setUp(self):
@@ -38,7 +40,7 @@ class IntakeTests(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
-    def group(self, name, note="cost: 10.50\nbin: A1", corrupt=False):
+    def group(self, name, note=COMPLETE, corrupt=False):
         f = self.source / name
         f.mkdir()
         if note is not None:
@@ -64,18 +66,18 @@ class IntakeTests(unittest.TestCase):
         original = self.ledger.read_bytes()
         dry = self.run_intake("--dry")
         self.assertEqual(dry.returncode, 0, dry.stdout + dry.stderr)
-        self.assertIn("raw=1", dry.stdout)
+        self.assertIn("ready=1", dry.stdout)
         self.assertEqual(self.ledger.read_bytes(), original)
         run = self.run_intake()
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
-        self.assertIn("COMPLETED intake: raw=1", run.stdout)
-        self.assertEqual(self.rows()[sku_for("local:lamp")], {"pipeline_state":"RAW","last_error":""})
+        self.assertIn("COMPLETED intake: ready=1", run.stdout)
+        self.assertEqual(self.rows()[sku_for("local:lamp")], {"pipeline_state":"READY_TO_LIST","last_error":""})
         self.assertEqual(self.rows()["existing-sold"], self.original["items"]["existing-sold"])
         after = self.ledger.read_bytes()
         Image.new("RGB", (200, 100), "blue").save(self.source / "lamp/1.jpg")
         repeat = self.run_intake()
         self.assertEqual(repeat.returncode, 0, repeat.stdout)
-        self.assertIn("raw=0", repeat.stdout)
+        self.assertIn("ready=0", repeat.stdout)
         self.assertEqual(self.ledger.read_bytes(), after)
         self.assertEqual([p.relative_to(self.root).as_posix() for p in self.root.rglob("*")
                           if p.is_file() and ".git" not in p.parts], ["src/data/platform-listings.json"])
@@ -88,7 +90,7 @@ class IntakeTests(unittest.TestCase):
         self.group("valid")
         outcome = self.run_intake()
         self.assertEqual(outcome.returncode, 1, outcome.stdout + outcome.stderr)
-        self.assertIn("raw=1 failed=3", outcome.stdout)
+        self.assertIn("ready=1 failed=3", outcome.stdout)
         for name, error in (("broken","PHOTO_INVALID"),
                             ("no-cost","MISSING_OR_INVALID_COST"), ("no-bin","MISSING_OR_INVALID_BIN")):
             self.assertEqual(self.rows()[sku_for("local:"+name)],
@@ -99,14 +101,59 @@ class IntakeTests(unittest.TestCase):
         Image.new("RGB", (10,10)).save(self.source/"broken/2.jpg")
         repeat = self.run_intake()
         self.assertEqual(repeat.returncode, 0, repeat.stdout)
-        self.assertIn("raw=0 failed=0 skipped=4", repeat.stdout)
+        self.assertIn("ready=0 failed=0 skipped=4", repeat.stdout)
         self.assertEqual(self.ledger.read_bytes(), after)
+
+    def test_owner_prices_exact_no_inferred_floor_or_research(self):
+        facts = parse_listing_facts(COMPLETE)
+        self.assertEqual(facts, {"cost_cents": 1050, "bin": "A1",
+            "asking_price_cents": 4000, "floor_price_cents": None,
+            "item": "lamp", "category": "lighting", "condition": "intact shade; scuff at base"})
+        note = COMPLETE.replace("price: 40", "asking price: $12.01") + "\nfloor: 10.99"
+        facts = parse_listing_facts(note)
+        self.assertEqual((facts["asking_price_cents"], facts["floor_price_cents"]), (1201, 1099))
+        # A price explicitly chosen by the owner is not an appraisal or an automatic margin calculation.
+        self.assertEqual(parse_listing_facts(COMPLETE.replace("price: 40", "price: 3"))["asking_price_cents"], 300)
+        self.assertIsNone(parse_listing_facts(COMPLETE + "\nfloor:")["floor_price_cents"])
+        extra = parse_listing_facts((COMPLETE + "\nmaker/mark: Example label\nmeasurements: 12 in").replace("\n", "\r\n"))
+        self.assertEqual((extra["maker"], extra["measurements"]), ("Example label", "12 in"))
+
+    def test_unpriced_or_incomplete_submission_fails_once(self):
+        cases = [
+            ("missing-price", COMPLETE.replace("price: 40\n", ""), "MISSING_OR_INVALID_PRICE"),
+            ("bad-price", COMPLETE.replace("price: 40", "price: 0"), "MISSING_OR_INVALID_PRICE"),
+            ("fraction", COMPLETE.replace("price: 40", "price: 40.001"), "MISSING_OR_INVALID_PRICE"),
+            ("duplicate", COMPLETE + "\nasking_price: 55", "MISSING_OR_INVALID_PRICE"),
+            ("floor-high", COMPLETE + "\nfloor: 41", "FLOOR_ABOVE_PRICE"),
+            ("floor-invalid", COMPLETE + "\nfloor: -1", "INVALID_FLOOR"),
+            ("item", COMPLETE.replace("item: lamp\n", ""), "MISSING_OR_INVALID_ITEM"),
+            ("category", COMPLETE.replace("category: lighting", "category: unknown"), "MISSING_OR_INVALID_CATEGORY"),
+            ("condition", COMPLETE.replace("condition: intact shade; scuff at base", "condition: unknown"), "MISSING_OR_INVALID_CONDITION"),
+        ]
+        for name, note, code in cases:
+            with self.subTest(name=name):
+                self.group(name, note=note)
+                with self.assertRaisesRegex(IntakeError, code):
+                    parse_listing_facts(note)
+        _, zip_sku = self.packet(note=COMPLETE + "\nfloor: 99")
+        result = self.run_intake()
+        self.assertEqual(result.returncode, 1, result.stdout + result.stderr)
+        self.assertIn("ready=0 failed=10", result.stdout)
+        for name, _, code in cases:
+            self.assertEqual(self.rows()[sku_for("local:"+name)], {"pipeline_state":"FAILED","last_error":"intake:"+code})
+        self.assertEqual(self.rows()[zip_sku], {"pipeline_state":"FAILED","last_error":"intake:FLOOR_ABOVE_PRICE"})
+        before = self.ledger.read_bytes()
+        (self.source / "missing-price/note.txt").write_text(COMPLETE)
+        repeat = self.run_intake()
+        self.assertEqual(repeat.returncode, 0, repeat.stdout)
+        self.assertIn("ready=0 failed=0 skipped=10", repeat.stdout)
+        self.assertEqual(self.ledger.read_bytes(), before)
 
     def test_empty_and_source_failure(self):
         before = self.ledger.read_bytes()
         empty = self.run_intake()
         self.assertEqual(empty.returncode, 0, empty.stdout)
-        self.assertIn("raw=0 failed=0", empty.stdout)
+        self.assertIn("ready=0 failed=0", empty.stdout)
         self.source.rename(self.base/"missing")
         fail = self.run_intake()
         self.assertEqual(fail.returncode, 1)
@@ -121,7 +168,7 @@ class IntakeTests(unittest.TestCase):
         self.assertEqual(self.run_intake().returncode, 0)
         self.assertNotIn(sku_for("local:existing"), self.rows())
 
-    def packet(self, note="cost: 10.50\nbin: A1\nitem: lamp", bad=None):
+    def packet(self, note=COMPLETE, bad=None):
         draft = self.source / "draft.zip"
         with zipfile.ZipFile(draft, "w", compression=zipfile.ZIP_DEFLATED) as z:
             z.writestr("note.txt", note)
@@ -149,14 +196,14 @@ class IntakeTests(unittest.TestCase):
         self.assertNotIn(sku, self.rows())
         run = self.run_intake()
         self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
-        self.assertIn("raw=1", run.stdout)
-        self.assertEqual(self.rows()[sku], {"pipeline_state":"RAW","last_error":""})
+        self.assertIn("ready=1", run.stdout)
+        self.assertEqual(self.rows()[sku], {"pipeline_state":"READY_TO_LIST","last_error":""})
         before = self.ledger.read_bytes()
         # Re-upload with the same content address, even if filename case changes.
         (self.source / ("TFI-" + path.stem[4:].upper() + ".zip")).write_bytes(path.read_bytes())
         again = self.run_intake()
         self.assertEqual(again.returncode, 0, again.stdout)
-        self.assertIn("raw=0 failed=0 skipped=1", again.stdout)
+        self.assertIn("ready=0 failed=0 skipped=1", again.stdout)
         self.assertEqual(self.ledger.read_bytes(), before)
 
     def test_mobile_packet_rejects_bad_archives(self):
@@ -193,15 +240,15 @@ class IntakeTests(unittest.TestCase):
         pillow_heif.from_pillow(img).save(f/"phone.heic")
         draft = self.source / "heic-draft.zip"
         with zipfile.ZipFile(draft, "w") as z:
-            z.writestr("note.txt", "cost: 12.50\nbin: A1")
+            z.writestr("note.txt", COMPLETE)
             z.write(f/"phone.heic", "phone.heic")
             z.write(f/"rotated.jpg", "rotated.jpg")
         digest = hashlib.sha256(draft.read_bytes()).hexdigest()
         draft.rename(self.source / ("TFI-" + digest + ".zip"))
         run = self.run_intake()
         self.assertEqual(run.returncode, 0, run.stdout+run.stderr)
-        self.assertEqual(self.rows()[sku_for("local:heic")]["pipeline_state"], "RAW")
-        self.assertEqual(self.rows()[sku_for("zip:"+digest)]["pipeline_state"], "RAW")
+        self.assertEqual(self.rows()[sku_for("local:heic")]["pipeline_state"], "READY_TO_LIST")
+        self.assertEqual(self.rows()[sku_for("zip:"+digest)]["pipeline_state"], "READY_TO_LIST")
 
 if __name__ == "__main__":
     unittest.main()

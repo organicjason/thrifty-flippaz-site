@@ -53,6 +53,19 @@ class Transitions(unittest.TestCase):
         self.assertEqual(result({}, state="LISTED", observed=True), "COMPLETED")
         self.assertEqual(result({}, state="SOLD", observed=True), "COMPLETED")
 
+    def test_owner_priced_intake_can_bypass_research_only_from_raw(self):
+        row = {}
+        result(row, state="RAW")
+        with self.assertRaises(ValueError):
+            result(row, state="READY_TO_LIST")
+        self.assertEqual(result(row, state="READY_TO_LIST", owner_priced=True), "COMPLETED")
+        self.assertEqual(row, {"pipeline_state":"READY_TO_LIST","last_error":""})
+        for prior in ({}, {"pipeline_state":"FAILED"}, {"pipeline_state":"SOLD"}):
+            with self.assertRaises(ValueError):
+                result(prior, state="READY_TO_LIST", owner_priced=True)
+        with self.assertRaises(ValueError):
+            result({"pipeline_state":"RAW"}, state="LISTED", owner_priced=True)
+
     def test_duplicate_storage_guard_rejects_new_parallel_files(self):
         reject_parallel_stores(["src/data/platform-listings.json", "data/sales/ledger.csv", "src/lib/inventory.ts"])
         for path in ("inventory.json", "data/parallel_inventory.json", "ops/ledger.csv", "state/cache.sqlite"):

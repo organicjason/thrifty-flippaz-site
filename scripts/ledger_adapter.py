@@ -36,10 +36,12 @@ def inferred_state(row):
     return state
 
 
-def result(row, *, state=None, error=None, observed=False):
+def result(row, *, state=None, error=None, observed=False, owner_priced=False):
     """One terminal outcome; mutate only optional SKU metadata.
 
-    Normal adapters advance one stage. Imported, verified listing/sale receipts
+    Normal adapters advance one stage. Intake may bypass research only after
+    validating the owner's explicit asking price and listing facts. Imported,
+    verified listing/sale receipts
     may establish LISTED/SOLD directly without inventing the earlier stages.
     For FAILED retain proven LISTED/SOLD so operational errors never hide sales.
     Error values are stable machine codes, never raw provider/buyer text.
@@ -62,7 +64,9 @@ def result(row, *, state=None, error=None, observed=False):
             return "COMPLETED"
         raise ValueError("SOLD is terminal")
     if not (state == prior or (prior is None and state == "RAW") or
-            NEXT.get(prior) == state or (observed and state in ("LISTED", "SOLD"))):
+            NEXT.get(prior) == state or
+            (owner_priced and prior == "RAW" and state == "READY_TO_LIST") or
+            (observed and state in ("LISTED", "SOLD"))):
         raise ValueError("Pipeline transition lacks evidence")
     row["pipeline_state"] = state
     row["last_error"] = ""
