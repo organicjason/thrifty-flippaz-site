@@ -3,7 +3,12 @@ import assert from 'node:assert/strict';
 import { mkdirSync, readFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
 import { join } from 'node:path';
-import { ebayRecord, listingRecord, marketplaceRecord, platforms, readMarketplaceRegistry } from '../src/lib/platform-listings.ts';
+import { ebayRecord, listingRecord, marketplaceRecord, platforms, readMarketplaceRegistry, trackedPlatformRecords } from '../src/lib/platform-listings.ts';
+// New lifecycle/error keys must never enter the public platform map.
+assert.deepEqual(trackedPlatformRecords({
+  pipeline_state: 'LISTED', last_error: 'listing:INVALID_RECEIPT',
+  facebook_marketplace: listingRecord('posted', ['fixture']), unknown_channel: {status:'posted'}
+}), {facebook_marketplace: listingRecord('posted', ['fixture'])});
 
 const active = { estimatedAvailabilities: [{ estimatedAvailabilityStatus: 'IN_STOCK' }] };
 const audited = ebayRecord('1', active, '2026-12-06T17:53:21Z');

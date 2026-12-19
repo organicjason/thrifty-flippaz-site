@@ -98,6 +98,20 @@ Newer words from Jay win over this list; record them here the same day.
 - All ten operational modules are thin adapters around the existing central inventory/platform ledger, approved media and Studio/Remotion/FFmpeg contracts, never parallel databases or replacement renderers. The common execution contract is fixed clock or explicit owner invocation → zero-AI eligibility and exact-input collection → deterministic processor (or one tightly bounded model response per necessary stage) → deterministic gate and atomic write or discard → binary COMPLETED/FAILED. Only non-AI deployment/receipt handoffs may be event-driven.
 - Preserve the existing business lifecycle and platform-specific posting states. A failed automation does not mean a positively verified LISTED item has ceased to be listed. Where the canonical ledger supports it, store the terminal error on that record; serialize writes using the existing atomic lock/version mechanism, not by treating an enum as a lock. Never introduce a second inventory.json. An optional model receives verified facts only; no guesses. Guides use schema-bound, targeted changes, real gap signals, deterministic source/price/link/section checks, and no unattended rewrites. Monitoring reports evidence, not self-created work.
 
+The shared SKU adapter uses the existing `src/data/platform-listings.json` item
+row's optional **pipeline_state** and **last_error**. The canonical lifecycle is
+RAW → RESEARCHED → READY_TO_LIST → LISTED → SOLD; FAILED records a failed
+unproven stage. Confirmed listing/sale receipts can establish LISTED/SOLD
+without inventing earlier stages. A failed adapter cannot reverse a verified
+LISTED/SOLD state; use a sanitized last_error and the binary run result instead.
+Legacy product availability, sold/hold overrides, prices and channel records
+remain authoritative. Never expose the operational error field publicly.
+`scripts/ledger_adapter.py` is the shared transition/atomic-write helper;
+the existing sale and listing receipt path uses it. Local checkout access
+is nonblocking locked; the existing non-forced production Git push is the
+cross-checkout compare-and-swap, never a retry. State is not a mutex.
+No new store, schema version, workflow, queue, paid call, or renderer.
+
 ## 1. One source for the live site
 
 - **`production/cloudflare` is the website.** Every merge into it publishes

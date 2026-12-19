@@ -51,6 +51,9 @@ jobs:
             python3 scripts/apply_marketplace_posted.py
             git add -A data/marketplace/marketplace-posted.json src/data/platform-listings.json data/sales/marketplace-map.json
           fi
+          # Reconcile only verified listing/sale lifecycle metadata in the same SKU ledger.
+          python3 scripts/ledger_adapter.py
+          git add src/data/platform-listings.json
           # Facebook category names Dash confirmed with facebook-cli (picks only post verified names).
           git checkout origin/main -- data/marketplace/fb-categories.json 2>/dev/null || true
           if git diff --cached --quiet; then
