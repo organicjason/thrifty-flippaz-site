@@ -238,6 +238,27 @@ class SalesHubTests(unittest.TestCase):
         self.assertIn("live-oak", report["zeroResultCoreZones"])
         self.assertTrue(report["coverageAlarm"])
 
+    def test_same_day_corrected_receipt_wins_and_remains_pending(self):
+        a = record("Warehouse", where="100 Main St, Soquel", town="Soquel", source="old", lastSeen="2026-12-18", detailsComplete=True, rechecked=True)
+        b = record("Warehouse", where="100 Main St, Soquel", town="Soquel", source="new", lastSeen="2026-12-18", observedAt="2026-12-19T04:15:00Z", when="10 AM; close not confirmed", detailsComplete=False, rechecked=False)
+        result, _ = hub.dedupe([a, b])
+        self.assertEqual("10 AM; close not confirmed", result[0]["when"])
+        self.assertFalse(result[0]["detailsComplete"])
+        self.assertEqual(2, len(result[0]["sources"]))
+        self.assertEqual(result, hub.dedupe(result + [b])[0])
+
+    def test_default_gmail_query_includes_authorized_domains_only(self):
+        sources = [
+            {"id":"craigslist-santa-cruz","url":"https://sfbay.craigslist.org/search","adapter":"email","automationPermitted":True},
+            {"id":"estate","url":"https://www.estatesales.org/alerts","adapter":"email","automationPermitted":True},
+            {"id":"manual","url":"https://manual.test/","adapter":"manual","automationPermitted":False},
+        ]
+        query = gmail.default_query(sources)
+        self.assertIn("from:craigslist.org", query)
+        self.assertIn("from:estatesales.org", query)
+        self.assertIn("label:tf-sales-sources", query)
+        self.assertNotIn("manual.test", query)
+
     def test_large_fixture_keeps_all_eligible_sales(self):
         rows = [record(f"Santa Cruz garage sale {index}", where=f"{100 + index} Test Ave, Santa Cruz", source=f"s{index}") for index in range(65)]
         kept = [item for item in rows if hub.eligible(item, set())[0]]

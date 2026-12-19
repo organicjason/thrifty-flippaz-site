@@ -7,7 +7,7 @@
     "searchedOn": "2026-12-18",
     "zonesTotal": 22,
     "zonesSearched": 22,
-    "zonesWithSales": 13,
+    "zonesWithSales": 15,
     "zones": [
       {
         "zone": "santa-cruz-westside",
@@ -21,7 +21,7 @@
       },
       {
         "zone": "live-oak",
-        "count": 0,
+        "count": 1,
         "searched": true
       },
       {
@@ -46,7 +46,7 @@
       },
       {
         "zone": "watsonville",
-        "count": 3,
+        "count": 4,
         "searched": true
       },
       {
@@ -66,12 +66,12 @@
       },
       {
         "zone": "santa-cruz-other",
-        "count": 2,
+        "count": 4,
         "searched": true
       },
       {
         "zone": "san-jose",
-        "count": 5,
+        "count": 6,
         "searched": true
       },
       {
@@ -96,7 +96,7 @@
       },
       {
         "zone": "morgan-hill",
-        "count": 0,
+        "count": 1,
         "searched": true
       },
       {
@@ -120,9 +120,11 @@
         "searched": true
       }
     ],
-    "manualSearches": 38,
+    "manualSearches": 48,
     "automatedSourcesWithInput": 0,
     "automatedSourcesWithFreshInput": 0,
+    "automatedSourcesEligible": 15,
+    "manualSources": 11,
     "registeredSources": 26
   },
   "note": "",
@@ -183,7 +185,7 @@
         "2026-12-19",
         "2026-12-20"
       ],
-      "when": "Fri–Sun Dec 18–20 · hours need confirmation",
+      "when": "Fri–Sun Dec 18–20 · 6 AM–noon (source listed)",
       "type": "garage",
       "blurb": "Public listing names a weekend sale; inventory and exact location are pending.",
       "source": {
@@ -206,10 +208,11 @@
       "rechecked": false,
       "firstSeen": "2026-12-18",
       "lastSeen": "2026-12-18",
+      "observedAt": "2026-12-19T04:31:32Z",
       "changed": false,
       "canceled": false,
       "stale": false,
-      "sourceHash": "1d02484bcfb560dc",
+      "sourceHash": "55c119ef2bce217c",
       "organizer": "",
       "duplicateCount": 1,
       "mapQuery": "Capitola · address pending",
@@ -495,7 +498,7 @@
       "days": [
         "2026-12-18"
       ],
-      "when": "Fri Dec 18 · hours pending",
+      "when": "Fri Dec 18 · 6 AM–noon (source listed)",
       "type": "yard",
       "blurb": "Men’s and women’s clothing and household goods.",
       "source": {
@@ -520,21 +523,22 @@
         "clothing"
       ],
       "sourceListed": true,
-      "detailsComplete": false,
+      "detailsComplete": true,
       "rechecked": false,
       "firstSeen": "2026-12-18",
       "lastSeen": "2026-12-18",
+      "observedAt": "2026-12-19T04:31:32Z",
       "changed": false,
       "canceled": false,
       "stale": false,
-      "sourceHash": "e3deaf700cde53cd",
+      "sourceHash": "af96d9a50afcef80",
       "organizer": "",
       "duplicateCount": 2,
       "mapQuery": "610 East Lake Ave, Watsonville",
       "routeReady": true,
       "zone": "watsonville",
       "layer": "core",
-      "status": "details-pending"
+      "status": "source-listed"
     },
     {
       "id": "watsonville-spruce-estate-dec18",
@@ -687,6 +691,58 @@
       "status": "source-listed"
     },
     {
+      "id": "live-oak-comics-dec19",
+      "title": "Comics, graphic novels and tabletop games sale",
+      "town": "Live Oak, Santa Cruz",
+      "where": "1240 Thompson Ave, Santa Cruz, CA 95062",
+      "days": [
+        "2026-12-19"
+      ],
+      "when": "Sat Dec 19 · 9 AM–noon",
+      "type": "yard",
+      "blurb": "Marvel, DC and independent comics, first issues, D&D games and Santa Cruz history books. Seller lists many single books at $1–2.",
+      "source": {
+        "id": "at-garage-sale",
+        "label": "At Garage Sale",
+        "url": "https://www.atgaragesale.com/yard-sale/1929813"
+      },
+      "sources": [
+        {
+          "id": "at-garage-sale",
+          "label": "At Garage Sale",
+          "url": "https://www.atgaragesale.com/yard-sale/1929813"
+        },
+        {
+          "id": "official-community-calendars",
+          "label": "Venue address confirmation",
+          "url": "https://autocollisionsantacruz.com/contact-us/"
+        }
+      ],
+      "tags": [
+        "books",
+        "collectibles",
+        "comics"
+      ],
+      "sourceListed": true,
+      "detailsComplete": true,
+      "rechecked": false,
+      "firstSeen": "2026-12-18",
+      "lastSeen": "2026-12-18",
+      "observedAt": "2026-12-19T04:31:32Z",
+      "strategy": "Look for clean first issues and complete RPG books; cash requested. Address is in front of AA Auto Collision.",
+      "changed": false,
+      "canceled": false,
+      "stale": false,
+      "sourceHash": "060dfe38f03ea922",
+      "organizer": "",
+      "duplicateCount": 2,
+      "mapQuery": "1240 Thompson Ave, Santa Cruz, CA 95062",
+      "routeReady": true,
+      "zone": "live-oak",
+      "layer": "core",
+      "status": "source-listed"
+    },
+    {
       "id": "los-gatos-happy-dragon-dec19",
       "title": "Happy Dragon thrift fill-a-bag sale",
       "town": "Los Gatos",
@@ -733,6 +789,56 @@
       "layer": "south-bay",
       "qualityScore": 6,
       "status": "source-listed"
+    },
+    {
+      "id": "morgan-hill-aarf-dec19",
+      "title": "AARF charity thrift and sidewalk sale",
+      "town": "Morgan Hill",
+      "where": "16375 Monterey Rd, Morgan Hill, CA 95037",
+      "days": [
+        "2026-12-19"
+      ],
+      "when": "Sat Dec 19 · noon–4 PM",
+      "type": "thrift-event",
+      "blurb": "Organizer advertises cashmere, wool, silk, designer clothing, leather bags, jewelry, home goods and dollar racks.",
+      "source": {
+        "id": "official-community-calendars",
+        "label": "All Animal Rescue & Friends",
+        "url": "https://www.aarflove.org/new-events/2026-1-wkbg6"
+      },
+      "sources": [
+        {
+          "id": "official-community-calendars",
+          "label": "All Animal Rescue & Friends",
+          "url": "https://www.aarflove.org/new-events/2026-1-wkbg6"
+        }
+      ],
+      "tags": [
+        "clothing",
+        "designer",
+        "housewares",
+        "jewelry",
+        "vintage clothing"
+      ],
+      "sourceListed": true,
+      "detailsComplete": true,
+      "rechecked": true,
+      "firstSeen": "2026-12-18",
+      "lastSeen": "2026-12-18",
+      "observedAt": "2026-12-19T04:31:32Z",
+      "strategy": "Check fabric and brand labels, leather condition and jewelry marks; organizer advertises $1 racks.",
+      "changed": false,
+      "canceled": false,
+      "stale": false,
+      "sourceHash": "68adfd7e65141a0c",
+      "organizer": "",
+      "duplicateCount": 1,
+      "mapQuery": "16375 Monterey Rd, Morgan Hill, CA 95037",
+      "routeReady": true,
+      "zone": "morgan-hill",
+      "layer": "south-bay",
+      "qualityScore": 7,
+      "status": "rechecked"
     },
     {
       "id": "san-jose-almaden-dec19",
@@ -826,6 +932,57 @@
       "routeReady": true,
       "zone": "san-jose",
       "layer": "south-bay",
+      "status": "source-listed"
+    },
+    {
+      "id": "san-jose-hull-yard-dec19",
+      "title": "Hull Avenue vintage and household yard sale",
+      "town": "San Jose",
+      "where": "326 Hull Ave, San Jose",
+      "days": [
+        "2026-12-19",
+        "2026-12-20"
+      ],
+      "when": "Sat–Sun Dec 19–20 · 9 AM–3 PM, weather permitting",
+      "type": "yard",
+      "blurb": "Vintage household goods, glassware, tools, picture frames and clothing advertised.",
+      "source": {
+        "id": "at-garage-sale",
+        "label": "At Garage Sale",
+        "url": "https://atgaragesale.com/yard-sale/1929432"
+      },
+      "sources": [
+        {
+          "id": "at-garage-sale",
+          "label": "At Garage Sale",
+          "url": "https://atgaragesale.com/yard-sale/1929432"
+        }
+      ],
+      "tags": [
+        "art",
+        "clothing",
+        "collectibles",
+        "glassware",
+        "tools"
+      ],
+      "sourceListed": true,
+      "detailsComplete": true,
+      "rechecked": false,
+      "firstSeen": "2026-12-18",
+      "lastSeen": "2026-12-18",
+      "observedAt": "2026-12-19T04:31:32Z",
+      "strategy": "Check tool condition and vintage glass for chips; check weather and source before going.",
+      "changed": false,
+      "canceled": false,
+      "stale": false,
+      "sourceHash": "e8c406d9420ce627",
+      "organizer": "",
+      "duplicateCount": 1,
+      "mapQuery": "326 Hull Ave, San Jose",
+      "routeReady": true,
+      "zone": "san-jose",
+      "layer": "south-bay",
+      "qualityScore": 3,
       "status": "source-listed"
     },
     {
@@ -977,6 +1134,52 @@
       "status": "details-pending"
     },
     {
+      "id": "santa-cruz-callahans-jewelry-dec19",
+      "title": "Callahan’s vintage jewelry sale",
+      "town": "Santa Cruz",
+      "where": "507 Water St, Santa Cruz",
+      "days": [
+        "2026-12-19"
+      ],
+      "when": "Sat Dec 19 · 3 PM start; close not listed",
+      "type": "community",
+      "blurb": "Seller advertises vintage rings, necklaces, earrings and bracelets; 21+ venue.",
+      "source": {
+        "id": "at-garage-sale",
+        "label": "At Garage Sale",
+        "url": "https://www.atgaragesale.com/yard-sale/1927240"
+      },
+      "sources": [
+        {
+          "id": "at-garage-sale",
+          "label": "At Garage Sale",
+          "url": "https://www.atgaragesale.com/yard-sale/1927240"
+        }
+      ],
+      "tags": [
+        "collectibles",
+        "jewelry"
+      ],
+      "sourceListed": true,
+      "detailsComplete": false,
+      "rechecked": false,
+      "firstSeen": "2026-12-18",
+      "lastSeen": "2026-12-18",
+      "observedAt": "2026-12-19T04:31:32Z",
+      "strategy": "Inspect clasps, hallmarks and stone settings. Confirm event and closing time; 21+ venue.",
+      "changed": false,
+      "canceled": false,
+      "stale": false,
+      "sourceHash": "b21c4391df3747bb",
+      "organizer": "",
+      "duplicateCount": 1,
+      "mapQuery": "507 Water St, Santa Cruz",
+      "routeReady": true,
+      "zone": "santa-cruz-other",
+      "layer": "core",
+      "status": "details-pending"
+    },
+    {
       "id": "santa-cruz-lighting-dec19",
       "title": "European vintage lighting liquidation",
       "town": "Santa Cruz",
@@ -1026,6 +1229,52 @@
       "zone": "santa-cruz-other",
       "layer": "core",
       "status": "rechecked"
+    },
+    {
+      "id": "santa-cruz-branciforte-dec19",
+      "title": "North Branciforte collectibles and tools yard sale",
+      "town": "Santa Cruz",
+      "where": "1226 N Branciforte Ave, Santa Cruz, CA 95062",
+      "days": [
+        "2026-12-19"
+      ],
+      "when": "Sat Dec 19 · hours not listed",
+      "type": "yard",
+      "blurb": "Mixed inventory including collectibles and tools; seller reports additional items beyond the listing photos.",
+      "source": {
+        "id": "at-garage-sale",
+        "label": "At Garage Sale",
+        "url": "https://www.atgaragesale.com/yard-sale/1929812"
+      },
+      "sources": [
+        {
+          "id": "at-garage-sale",
+          "label": "At Garage Sale",
+          "url": "https://www.atgaragesale.com/yard-sale/1929812"
+        }
+      ],
+      "tags": [
+        "collectibles",
+        "tools"
+      ],
+      "sourceListed": true,
+      "detailsComplete": false,
+      "rechecked": false,
+      "firstSeen": "2026-12-18",
+      "lastSeen": "2026-12-18",
+      "observedAt": "2026-12-19T04:31:32Z",
+      "strategy": "Check the listing for opening hours before driving; look for maker marks and tool condition.",
+      "changed": false,
+      "canceled": false,
+      "stale": false,
+      "sourceHash": "c33b5b15b7849b6b",
+      "organizer": "",
+      "duplicateCount": 1,
+      "mapQuery": "1226 N Branciforte Ave, Santa Cruz, CA 95062",
+      "routeReady": true,
+      "zone": "santa-cruz-other",
+      "layer": "core",
+      "status": "details-pending"
     },
     {
       "id": "santa-cruz-bike-dec19",
@@ -1125,12 +1374,12 @@
       "id": "soquel-warehouse-tillie-dec19",
       "title": "Auntie Tillie’s antiques warehouse weekend",
       "town": "Soquel",
-      "where": "South Rodeo Gulch near Caldwell, Soquel · exact address pending",
+      "where": "2800 S Rodeo Gulch Rd #F, Soquel",
       "days": [
         "2026-12-19",
         "2026-12-20"
       ],
-      "when": "Sat–Sun Dec 19–20 · confirm hours and exact entrance",
+      "when": "Sat–Sun Dec 19–20 · 10 AM opening in seller series; close not confirmed",
       "type": "antique-market",
       "blurb": "Multi-vendor warehouse with vintage furniture, books, sewing and craft materials, baskets and rustic decorations.",
       "source": {
@@ -1149,6 +1398,11 @@
           "label": "Craigslist Santa Cruz",
           "url": "https://www.craigslist.org/search/subarea/scz?cat=gms&query=santa+cruz",
           "index": true
+        },
+        {
+          "id": "official-community-calendars",
+          "label": "Auntie Tillie’s warehouse address",
+          "url": "https://auntietilliesantiques.com/"
         }
       ],
       "tags": [
@@ -1163,15 +1417,16 @@
       "rechecked": false,
       "firstSeen": "2026-12-18",
       "lastSeen": "2026-12-18",
-      "strategy": "The source advertises three December weekends; check the organizer before visiting the last one.",
+      "strategy": "Organizer lists warehouse unit F; usual schedule is first and third weekends. Confirm closing time directly before travel.",
+      "observedAt": "2026-12-19T04:31:32Z",
       "changed": false,
       "canceled": false,
       "stale": false,
-      "sourceHash": "74befbee334d459f",
+      "sourceHash": "74337244f6207029",
       "organizer": "",
-      "duplicateCount": 2,
-      "mapQuery": "South Rodeo Gulch near Caldwell, Soquel · exact address pending",
-      "routeReady": false,
+      "duplicateCount": 3,
+      "mapQuery": "2800 S Rodeo Gulch Rd #F, Soquel",
+      "routeReady": true,
       "zone": "soquel",
       "layer": "core",
       "status": "details-pending"
@@ -1286,6 +1541,56 @@
       "layer": "south-bay",
       "qualityScore": 6,
       "status": "source-listed"
+    },
+    {
+      "id": "watsonville-fairgrounds-flea-dec20",
+      "title": "El Mercado Popular flea market",
+      "town": "Watsonville",
+      "where": "2601 East Lake Ave, Watsonville, CA 95076",
+      "days": [
+        "2026-12-20"
+      ],
+      "when": "Sun Dec 20 · flea market 9 AM–4 PM (published recurring hours)",
+      "type": "flea",
+      "blurb": "Sunday flea market alongside the fairgrounds farmers market. Vendor inventory varies; no individual items guaranteed.",
+      "source": {
+        "id": "official-community-calendars",
+        "label": "Santa Cruz County Fairgrounds",
+        "url": "https://www.santacruzfair.com/santa-cruz-county-fairgrounds-events/626-parking-lot-farmers-market-12-20-2026"
+      },
+      "sources": [
+        {
+          "id": "official-community-calendars",
+          "label": "Santa Cruz County Fairgrounds",
+          "url": "https://www.santacruzfair.com/santa-cruz-county-fairgrounds-events/626-parking-lot-farmers-market-12-20-2026"
+        },
+        {
+          "id": "official-community-calendars",
+          "label": "Visit Santa Cruz County flea-market hours",
+          "url": "https://www.santacruz.org/listings/santa-cruz-county-fairgrounds-certified-farmers-market/"
+        }
+      ],
+      "tags": [
+        "flea market"
+      ],
+      "sourceListed": true,
+      "detailsComplete": true,
+      "rechecked": true,
+      "firstSeen": "2026-12-18",
+      "lastSeen": "2026-12-18",
+      "observedAt": "2026-12-19T04:31:32Z",
+      "strategy": "Go to the flea market sellers rather than the produce stalls; verify current hours before departure.",
+      "changed": false,
+      "canceled": false,
+      "stale": false,
+      "sourceHash": "6e5c8357d4fea292",
+      "organizer": "",
+      "duplicateCount": 2,
+      "mapQuery": "2601 East Lake Ave, Watsonville, CA 95076",
+      "routeReady": true,
+      "zone": "watsonville",
+      "layer": "core",
+      "status": "rechecked"
     }
   ]
 }
