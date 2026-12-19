@@ -114,6 +114,31 @@ def budgets(ledger):
     actual_openai=settled/scale if settled is not None else None
     return {"openai":{"combined":combined,"held":combined-actual_openai if actual_openai is not None else None,"actual":actual_openai},
             "deepseek":{"combined":held+actual,"held":held,"actual":actual}}
+def analytics_query(query):
+    addr="https://api.cloudflare.com/client/v4/accounts/"+os.environ["CF_ACCOUNT_ID"]+"/analytics_engine/sql"
+    req=urllib.request.Request(addr,data=query.encode(),headers={"Authorization":"Bearer "+os.environ["OPS_CF_TOKEN"].strip()})
+    with urllib.request.urlopen(req,timeout=10) as r: return json.load(r)["data"]
+
+def website_analytics(sample):
+    """Only v2 observations; no reconstruction of earlier activity or visitor IDs."""
+    if os.getenv("OPS_ANALYTICS_ENABLED")!="true":
+        return {"status":"disabled"}
+    counts="sum(_sample_interval) AS d28, sumIf(_sample_interval,timestamp >= NOW() - INTERVAL '7' DAY) AS d7"
+    base=" FROM tf_guide_events WHERE blob8='v2' AND timestamp >= NOW() - INTERVAL '28' DAY "
+    specs={
+        "actions":("blob5 AS action","", "blob5",50),
+        "sources":("blob7 AS source","AND blob5='page_view' ","blob7",20),
+        "pages":("blob4 AS page, blob5 AS action","AND blob5 IN ('page_view','engaged') ","blob4, blob5",200),
+        "links":("blob4 AS page, blob5 AS action, blob6 AS target","AND blob5 NOT IN ('page_view','engaged') ","blob4, blob5, blob6",100),
+    }
+    data={}
+    for name,(columns,filters,group,limit) in specs.items():
+        sql=f"SELECT {columns}, {counts}{base}{filters}GROUP BY {group} ORDER BY d28 DESC LIMIT {limit} FORMAT JSON"
+        rows=sample("Website "+name,lambda:analytics_query(sql))
+        data[name]=None if rows is None else [{**row,"d7":int(row["d7"]),"d28":int(row["d28"])} for row in rows]
+    data["status"]="unavailable" if data["actions"] is None else "collecting" if not data["actions"] else "partial" if any(v is None for v in data.values()) else "available"
+    return data
+
 def snapshot():
     errors=[]
     def sample(label,fn):
@@ -169,12 +194,8 @@ def snapshot():
         query="""SELECT blob1 AS slug, sumIf(_sample_interval,blob2='view') AS views,
           sumIf(_sample_interval,blob2='view' AND blob3='yes') AS matches,
           sumIf(_sample_interval,blob2='product') AS products, sumIf(_sample_interval,blob2='seller_cta') AS seller
-          FROM tf_guide_events WHERE timestamp >= NOW() - INTERVAL '28' DAY GROUP BY blob1 ORDER BY views DESC LIMIT 150 FORMAT JSON"""
-        def conversions():
-            addr="https://api.cloudflare.com/client/v4/accounts/"+os.environ["CF_ACCOUNT_ID"]+"/analytics_engine/sql"
-            req=urllib.request.Request(addr,data=query.encode(),headers={"Authorization":"Bearer "+os.environ["OPS_CF_TOKEN"].strip()})
-            with urllib.request.urlopen(req,timeout=10) as r: return json.load(r)["data"]
-        for item in sample("Guide attribution",conversions) or []:
+          FROM tf_guide_events WHERE timestamp >= NOW() - INTERVAL '28' DAY AND blob2 IN ('view','product','seller_cta') GROUP BY blob1 ORDER BY views DESC LIMIT 150 FORMAT JSON"""
+        for item in sample("Guide attribution",lambda:analytics_query(query)) or []:
             slug=item["slug"]; views=int(item["views"])
             guides.setdefault(slug,{"slug":slug}).update(views=views,shopMatchRate=(str(round(100*int(item["matches"])/views,1))+"%") if views else None,
                 productClicks=int(item["products"]),sellerClicks=int(item["seller"]))
@@ -228,7 +249,7 @@ def snapshot():
         resumed=len(recovered) if daily is not None and complete and daily.get("total_count",101)<=100 else None, asOf=stamp(),budgetDay=DATE.date().isoformat(),pacificDay=today,budgets=budgets(ledger),readiness=readiness,
         recovery=recovery,liveStatus=live.get("status"),active=active,guides=list(guides.values()),clocks=due,
         coverage={k:coverage.get(k) for k in ("activeSales","detailsComplete","zeroResultCoreZones","generatedAt")},
-        channels=counts,attention=pending,sourceErrors=errors)
+        channels=counts,attention=pending,websiteAnalytics=website_analytics(sample),sourceErrors=errors)
     # The deployed worker records its pause switch and a timestamp at its own timer cadence.
     for provider in ("openai","deepseek"):
         value=os.getenv(provider.upper()+"_AVAILABLE_BALANCE_USD")

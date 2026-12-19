@@ -139,9 +139,9 @@ const specs: [string, string][] = [
           {available ? (
             <>
               <div class="tf-item__buy">
-                <a class="tf-btn tf-btn--gold" href={buyText}>Text to buy direct · {money(d.price)}</a>
-                {d.ebayUrl && <a class="tf-btn tf-btn--green" href={d.ebayUrl} target="_blank" rel="noopener">Buy on eBay</a>}
-                {d.marketplaceUrl && <a class="tf-btn tf-btn--line" href={d.marketplaceUrl} target="_blank" rel="noopener">Marketplace</a>}
+                <a class="tf-btn tf-btn--gold" data-tf-action="buy_sms" href={buyText}>Text to buy direct · {money(d.price)}</a>
+                {d.ebayUrl && <a class="tf-btn tf-btn--green" data-tf-action="buy_ebay" href={d.ebayUrl} target="_blank" rel="noopener">Buy on eBay</a>}
+                {d.marketplaceUrl && <a class="tf-btn tf-btn--line" data-tf-action="buy_marketplace" href={d.marketplaceUrl} target="_blank" rel="noopener">Marketplace</a>}
               </div>
               <p class="tf-item__note">
                 <strong>Buy direct:</strong> pay the asking price, no fees on top. Venmo @organicjason. Free local pickup, or we ship it to you or straight to a friend as a gift.
@@ -149,8 +149,8 @@ const specs: [string, string][] = [
                 {d.marketplaceUrl && <> <strong>Marketplace</strong> is cheapest if you're local: no shipping, cash in hand.</>}
               </p>
               <div class="tf-item__share">
-                <a href={askText}>Ask a question</a>
-                <button type="button" class="tf-share" data-url={pageUrl} data-title={d.title}>Share this find</button>
+                <a data-tf-action="product_question" href={askText}>Ask a question</a>
+                <button type="button" class="tf-share" data-tf-action="share_intent" data-url={pageUrl} data-title={d.title}>Share this find</button>
               </div>
             </>
           ) : sold ? (
