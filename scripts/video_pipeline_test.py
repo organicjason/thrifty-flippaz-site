@@ -340,12 +340,26 @@ class Video(unittest.TestCase):
         self.assertFalse(self.ai.calls)
 
     def test_routes(self):
-        self.assertEqual([len(BIBLE[k]) for k in ('series','plots','content_types')],[9,6,10])
+        # The approved Story Bible expanded from nine to seventeen series.
+        # Require the existing series without making valid future additions fail.
+        required = {
+            'Treasure_Acquired','What_Sold','Record_Breaking_Non_Movement',
+            'Inside_The_Storage_Unit','Forty_Dollars_Entered_Chat','Empty_Handed',
+            'From_The_Same_Box','Morning_Grind','The_Hunt','Still_On_The_Hunt',
+            'Unreasonable_Ambition','Lowered_Expectations','Marketing_Genius',
+            'Finance_Department','Forgot_I_Bought_That','Procrastination_Dividend',
+            'Twenty_Dollar_Come_Up',
+        }
+        self.assertTrue(required <= BIBLE['series'].keys(), required-BIBLE['series'].keys())
+        self.assertEqual([len(BIBLE[k]) for k in ('plots','content_types')],[6,10])
         for route in BIBLE['series'].values():
             for name in route['profiles']:
                 timeline=slots(route,profile_for(name))
                 self.assertGreaterEqual(timeline[0]['frames'],45)
-                self.assertEqual(sum(x['frames'] for x in timeline),route['beats'][-1][1]*30)
+                self.assertEqual(sum(x['frames'] for x in timeline),round(route['beats'][-1][1]*30))
+                self.assertTrue(all(type(x['frames']) is int and type(x['at']) is int for x in timeline))
+                self.assertEqual(timeline[0]['at'],0)
+                self.assertTrue(all(a['at']+a['frames']==b['at'] for a,b in zip(timeline,timeline[1:])))
         for text in ['123 Main Street','Sold for 75','Contact x@example.com']:
             with self.assertRaises(Hold):
                 safe_text(text)
