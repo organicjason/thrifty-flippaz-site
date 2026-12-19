@@ -50,11 +50,8 @@ def reserve(key, context, current, limit):
     def change(state):
         old = state['stages'].get(key)
         if old:
-            if old.get('retryable') and old['context'] == context and old['original'] == current:
-                del old['retryable']
-                return None, True
             if old.get('output') is None or old['context'] != context:
-                raise ValueError('Existing reservation requires reconciliation')
+                raise ValueError('Prior stage terminal or uncertain; never retry')
             if current not in (old['original'],digest(old['output'])):
                 raise ValueError('Saved output conflicts with current input')
             return old, False
@@ -70,7 +67,7 @@ def reserve(key, context, current, limit):
 
 def finish(key, output, evidence):
     def change(state):
-        state['stages'][key].update(output=output,evidence=evidence)
+        state['stages'][key].update(output=output,evidence=evidence,status="completed")
         return None, True
     transaction(change)
 
@@ -96,8 +93,8 @@ def adjust_spend(day, delta, ceiling, settled=0):
     transaction(change)
 
 
-def retryable_stage(key):
+def fail(key, code):
     def change(state):
-        state['stages'][key]['retryable'] = True
+        state['stages'][key].update(status='failed', error=code)
         return None, True
     transaction(change)

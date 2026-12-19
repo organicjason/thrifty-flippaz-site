@@ -20,6 +20,10 @@ on:
     - cron: '8,38 * * * *'
   workflow_dispatch:
     inputs:
+      authorize_ai:
+        description: Explicit owner authorization for one model pass; never set by automation
+        type: boolean
+        default: false
       mode:
         description: Check setup, refresh the private timeline, prepare sidecars, or process footage
         type: choice
@@ -125,7 +129,7 @@ jobs:
           # AI labels what is in each clip; the rules still make every cut (Jay 2026-12-13 #233,
           # 2026-12-15 "rules + AI suggests"). Shared daily cap with Studio: $2 (openai_budget.py).
           # Explicitly scoped repair pushes consume only existing receipts.
-          OPENAI_API_KEY: ${{ !contains(github.event.head_commit.message, '[receipt-only]') && secrets.CHATGBTAPI || '' }}
+          OPENAI_API_KEY: ${{ github.event_name == 'workflow_dispatch' && inputs.authorize_ai == true && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && github.run_attempt == 1 && github.ref_name == 'production/cloudflare' && secrets.CHATGBTAPI || '' }}
           TF_RECEIPTS_ONLY: ${{ contains(github.event.head_commit.message, '[receipt-only]') && '1' || '0' }}
           TF_SERIAL_VIDEO_BUDGET: '1'
           OPENAI_DAILY_BUDGET_USD: '2.00'
@@ -136,3 +140,4 @@ jobs:
           fi
           unset G_ID G_SECRET G_TOKEN
           /usr/bin/python3 scripts/video_source.py ${{ steps.config.outputs.mode }}
+

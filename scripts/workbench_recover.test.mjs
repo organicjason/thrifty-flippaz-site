@@ -16,8 +16,8 @@ test("retry survives a restarted controller and dispatches only the failed run",
     if (path.includes("/jobs")) return {jobs:[{name:"build-guide",conclusion:"failure"}]};
     return { state: "active" };
   };
-  assert.deepEqual(await reconcile("guide-improve.yml", { api, now, env:{GUIDE_AUTOMATION_ENABLED:"true",GUIDE_PAID_RETRIES_AUTHORIZED:"true"} }), { action: "retry", runId: 71 });
-  assert.deepEqual(calls.at(-1), ["/actions/runs/71/rerun-failed-jobs", "POST"]);
+  assert.equal((await reconcile("guide-improve.yml", { api, now, env:{GUIDE_AUTOMATION_ENABLED:"true",GUIDE_PAID_RETRIES_AUTHORIZED:"true"} })).action, "terminal");
+  assert.deepEqual(calls, []);
 });
 
 test("a newer success, active run, recent retry or explicit cancellation suppresses retries", () => {
@@ -664,3 +664,4 @@ test("a failed Site check cannot bypass gates, changes or untrusted receipts", a
     assert.deepEqual(f.writes,[],String(change));
   }
 });
+

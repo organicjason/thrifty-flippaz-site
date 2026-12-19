@@ -117,10 +117,16 @@ export function configuredGscProvider(env) {
   return null;
 }
 
+// Windsor selects the Search Console property by its source ID, but reports the
+// domain property's site as the bare domain. Keep these identities separate.
+function windsorSite(property) {
+  return property.startsWith("sc-domain:") ? property.slice("sc-domain:".length) : property;
+}
+
 export function normalizeWindsorGsc(data, record, site = SITE) {
   if (!Array.isArray(data?.data)) throw new Error("Invalid Windsor Search Console response");
   const type = String(record.searchConsoleBaseline.searchType || "web").toLowerCase();
-  const rows = data.data.filter(row => row.site === site && row.page === record.productionUrl &&
+  const rows = data.data.filter(row => row.site === windsorSite(site) && row.page === record.productionUrl &&
     row.search_type === type && hasText(row.query) && (!hasText(record.exactQuery) || row.query === record.exactQuery));
   // No averaging duplicate aggregates, mixing properties or guessing CTR units.
   if (new Set(rows.map(row => row.query)).size !== rows.length) throw new Error("Ambiguous Windsor Search Console page/query metrics");
@@ -136,12 +142,12 @@ export function normalizeWindsorGsc(data, record, site = SITE) {
 async function collectWindsorGsc(record, env, fetchFn) {
   const site = env.GSC_SITE_URL || SITE;
   const searchType = String(record.searchConsoleBaseline.searchType || "web").toLowerCase();
-  const filters = [["site", "eq", site], "and", ["page", "eq", record.productionUrl], "and", ["search_type", "eq", searchType]];
+  const filters = [["page", "eq", record.productionUrl], "and", ["search_type", "eq", searchType]];
   if (hasText(record.exactQuery)) filters.push("and", ["query", "eq", record.exactQuery]);
   const url = new URL("https://connectors.windsor.ai/searchconsole");
   const params = { api_key: env.WINDSOR_API_KEY.trim(), fields: "site,page,query,search_type,clicks,impressions,position",
     date_from: record.searchConsoleBaseline.startDate, date_to: record.searchConsoleBaseline.endDate,
-    filter: JSON.stringify(filters), _renderer: "json" };
+    select_accounts: site, filter: JSON.stringify(filters), _renderer: "json" };
   for (const [k,v] of Object.entries(params)) url.searchParams.set(k,v);
   let data;
   try {

@@ -209,11 +209,11 @@ class TestMotionAuthority(unittest.TestCase):
             saved = json.loads(Path(out, 'plan.json').read_text()).get('motion', 'a')
             receipt = json.loads(Path(out, 'review.json').read_text())
             self.assertEqual(receipt['status'], 'awaiting_owner_review')
-            self.assertEqual(len(receipt['reviews']), 0 if deferred else 1)
-            self.assertEqual(receipt['benchmark']['status'],'unavailable' if deferred else 'needs_revision')
+            self.assertEqual(receipt['reviews'], [])
+            self.assertEqual(receipt['benchmark']['status'],'not_requested')
             self.assertEqual(json.loads(Path(out,'plan.json').read_text())['benchmark_review'],receipt['benchmark'])
             self.assertEqual(plan.call_count, 1)
-            self.assertEqual(review.call_count, 1)
+            review.assert_not_called()
         return seen, saved
 
     def test_b_request_gives_b_everywhere(self):
@@ -226,10 +226,10 @@ class TestMotionAuthority(unittest.TestCase):
     def test_default_without_proposal_is_a(self):
         self.assertEqual(self.run_director('', {}), (['a'], 'a'))
 
-    def test_owner_bundle_invokes_existing_benchmark_review(self):
+    def test_owner_bundle_does_not_invoke_paid_advisory_review(self):
         self.assertEqual(self.run_director('b', {}, owner=True), (['b'], 'b'))
 
-    def test_budget_deferred_advisory_review_preserves_first_valid_plan(self):
+    def test_render_without_advisory_preserves_first_valid_plan(self):
         self.assertEqual(self.run_director('b', {}, deferred=True), (['b'], 'b'))
 
 
