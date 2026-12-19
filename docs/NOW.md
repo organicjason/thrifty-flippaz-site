@@ -126,3 +126,5 @@ Music: none for now (merged #223); Jay adds music in Instagram.
 
 
 - 2026-12-16 · #315 Director freedom: removed the minimum-feasible fixed edit contract from owner direction. The existing editable shot array accepts exact 24fps source ranges and optional suggested slots; the compiler honors the chosen order, repeats, duration and count, and applies existing music/graphics/callback controls. Source boundaries and readability remain hard checks. Running-thread evidence tolerates punctuation differences; editorial warnings and actual benchmark review travel with the private preview, not an automatic rerender or publish. Offline exact-source regression and suite evidence on the PR; no paid Studio dispatch.
+
+- 2026-12-19 · Jay chooses the asking price during phone intake. Valid owner-priced item facts and photos advance the existing ledger from RAW to READY_TO_LIST in one atomic commit without automated comps. Actual run evidence belongs on workbench #5; no listing or publishing from intake.
