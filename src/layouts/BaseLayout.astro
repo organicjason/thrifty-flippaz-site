@@ -9,7 +9,7 @@ interface Props {
   /** Full <title> as written, without the " | Thrifty Flippaz" suffix being added. */
   fullTitle?: string;
   description?: string;
-  current?: 'shop' | 'sell' | 'archive' | 'guides' | 'home' | 'old-store-stock' | 'sales-calendar';
+  current?: 'shop' | 'sell' | 'archive' | 'guides' | 'home' | 'old-store-stock' | 'sales-calendar' | 'meditative-moments';
   /** Share image (path or URL). Defaults to the branded card. */
   image?: string;
   type?: 'website' | 'product' | 'article';
@@ -108,3 +108,4 @@ const ld = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
     </script>
   </body>
 </html>
+
