@@ -1,4 +1,4 @@
-# Inventory intake — one phone submission to RAW
+# Inventory intake — one phone submission to READY_TO_LIST
 
 The existing private **TF Intake** folder is the only source. The inventory collector
 does not touch loose camera photos or clips, the Studio renderer, content approvals,
@@ -13,8 +13,8 @@ No extra upload service, paid model, new ledger, or Google permission is require
 For a new item:
 1. Photograph the item (whole front/back, sides, labels/marks, size, measurements and
    any defects). Select only this item's pictures in Photos; up to 24.
-2. Share → Send Inventory. Enter acquisition cost, actual storage bin/location,
-   and dictate the short facts prompt below. Share the resulting single ZIP to
+2. Share → Send Inventory. Enter acquisition cost, your asking price, actual storage bin/location,
+   and dictate the short facts prompt below. Optional minimum price goes in the note. Share the resulting single ZIP to
    **TF Intake** in the Thrifty Flippaz Drive account. Wait until Drive confirms
    the upload. Send each physical item once. Do not upload individual photos/note
    separately in this mode.
@@ -40,13 +40,14 @@ rather than relying on the last action's output.
 | 5 | Ask for Input | Number: What did you pay for this item in dollars? Save result as Cost. |
 | 6 | Ask for Input | Text: Where is the item now? Enter real bin/location. Save result as Bin. |
 | 7 | Ask for Input | Text: Dictate item facts using checklist below. Save result as Facts. |
-| 8 | Text | `cost: [Cost]` newline `bin: [Bin]` newline `[Facts]` (insert Magic Variables; brackets are not literal). |
-| 9 | Set Name | Text from step 8 → `note.txt` (include extension). |
-| 10 | Add to Variable | Named note → Packet |
-| 11 | Make Archive | Packet, ZIP. |
-| 12 | Generate Hash | Archive from step 11, SHA256. |
-| 13 | Set Name | Archive from step 11 (not the hash as input); name `TFI-[Hash].zip` (insert SHA256 variable; exactly one ZIP extension). |
-| 14 | Share | Renamed ZIP from step 13 → choose Drive → TF Intake → Upload. |
+| 8 | Ask for Input | Number: What is your asking price in dollars? Save result as Price. |
+| 9 | Text | `cost: [Cost]` newline `bin: [Bin]` newline `price: [Price]` newline `[Facts]` (insert Magic Variables; brackets are not literal). |
+| 10 | Set Name | Text from step 9 → `note.txt` (include extension). |
+| 11 | Add to Variable | Named note → Packet |
+| 12 | Make Archive | Packet, ZIP. |
+| 13 | Generate Hash | Archive from step 12, SHA256. |
+| 14 | Set Name | Archive from step 12 (not the hash as input); name `TFI-[Hash].zip` (insert SHA256 variable; exactly one ZIP extension). |
+| 15 | Share | Renamed ZIP from step 14 → choose Drive → TF Intake → Upload. |
 
 At setup, inspect one created ZIP in Files before a real upload: the name must
 start TFI- followed by 64 hex characters and exactly .zip, and the archive must
@@ -63,11 +64,14 @@ Required:
   only if actually free. For a bulk buy record an actual owner-approved allocation;
   don't claim an invented cost. If the item is consignment, include the actual
   agreed terms in the facts note, not an invented acquisition cost.
+- **Asking price**: your explicit positive USD amount, e.g. 65.00. This is an asking price, not a verified sold comp or estimated value. No automated markup or research.
+- **Optional floor**: enter `floor: 50.00` in the facts note if you have a minimum; leave absent/blank otherwise. A floor must be positive and no higher than your asking price. A deliberately low asking price is allowed if you choose it.
+- **Item, category and condition**: give a specific item name, category, and observed condition; these are the listing-readiness fields.
 - **Bin/location**: label the physical spot, e.g. B03, SHOE-01, DESK-D2, or a
   designated physical intake tray INBOX. Don't use a made-up bin.
 - **Photos**: at least one, ideally 5–10 sharp item-only images including all evidence.
 
-Dictate or type factual observations (unknown is fine):
+Dictate or type factual observations. Required labels are item, category and condition; unknown optional details may be omitted. Do not use an unknown condition or category to mark an item ready.
 ```
 item: Pendleton navy jacket
 maker/mark: Pendleton, size S on tag
@@ -92,7 +96,11 @@ and upload `note.txt` last:
 ```
 cost: 12.50
 bin: B03
+price: 65.00
+floor: 50.00
 item: Pendleton navy jacket
+category: clothing
+condition: intact zipper, small scuff on cuff
 Optional factual observations as above.
 ```
 A folder without note.txt is not submitted. This is the same collector and note
@@ -104,13 +112,19 @@ format used by the ZIP: no new inventory state.
   IDs map to stable SKUs; ZIPs map to stable SKUs from their verified archive hash.
   Direct folders and packaged items must not be submitted twice in different modes.
 - Check source size, MD5, archive SHA-256 (ZIP), member count, safe non-nested
-  filenames, note shape (one cost and bin), and every photo's actual decoded,
+  filenames, note shape (cost, bin, explicit asking price, item, category, condition, optional valid floor), and every photo's actual decoded,
   EXIF-rotated JPEG including HEIC. Reject path traversal, duplicates, encryption,
   corrupt and oversized archives; no extraction outside temporary scratch. Original
   folder/ZIP stays in private Drive. Derived photos are temporary.
 - Recheck the submitted source snapshot. Write only the existing central
   `src/data/platform-listings.json` row's optional lifecycle fields via
-  `ledger_adapter.py`: RAW, empty last_error, or FAILED with one error code.
+  `ledger_adapter.py`: READY_TO_LIST, empty last_error, or FAILED with one error code. A successful
+  item moves through RAW in memory, then bypasses automated research using
+  the validated owner price; the commit includes only the final state. Previously
+  recorded RAW/FAILED or other SKU rows remain untouched.
+  The original note remains the sole private price/facts source; `parse_listing_facts`
+  extracts integer cents and the required title/category/condition for subsequent
+  adapters. No private cost/price or notes are echoed into public files or logs.
   No public photo, title/price invention, product page, listing, publication,
   agent job, draft, or parallel state. Downstream adapters re-derive the SKU
   from the original folder ID or exact original ZIP hash in the filename.
@@ -119,13 +133,13 @@ format used by the ZIP: no new inventory state.
   a completed submission. Owner-authorized corrected records are not automatic.
   A source outage or stale Git push fails once with no staged work left over.
 
-Automatic runs have a UTC `clock_slot` in the run title and summary. The existing clock KV records a terminal dispatch receipt; the intake job still must produce the actual RAW/FAILED ledger receipt. A failed/busy/consumed dispatch slot is never retried.
+Automatic runs have a UTC `clock_slot` in the run title and summary. The existing clock KV records a terminal dispatch receipt; the intake job still must produce the actual READY_TO_LIST/FAILED ledger receipt. A failed/busy/consumed dispatch slot is never retried.
 
-Read-only support check: GitHub Actions → Inventory intake (phone photos to RAW)
+Read-only support check: GitHub Actions → Inventory intake (phone photos to READY_TO_LIST)
 → Run workflow → leave dry checked. A zero-item result is not proof of admission.
 Disposable local tests:
 ```sh
 python scripts/intake/prepare.py --local /path/to/fixture --root /path/to/disposable/repo --dry
 python scripts/intake/test_prepare.py
 ```
-Only inventory intake is in scope. Product research and publishing are not invoked.
+Only inventory intake is in scope. New incomplete submissions fail once; no research or publishing is invoked. Optional comp research is owner-requested only. READY_TO_LIST is a validated private handoff, not a marketplace listing.
