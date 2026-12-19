@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import sessions from '../data/meditative-sounds.json';
+
+const [featured, ...collection] = sessions;
+const base = '/assets/tf/meditative-sounds/';
+---
+<BaseLayout title="Meditative Sounds" current="meditative-sounds" image={base + 'guitar.jpg'}
+  description="Stress from the dig got you down? Take a minute with Thrifty Flippaz: original meditative music sessions with guitar, flutes, singing bowl and steel tongue drum.">
+  <PageHero title="Meditative" accent="Sounds." eyebrow="TF RADIO PRESENTS" image={base + 'hero-field.jpg'} position="center 39%">
+    <strong>Stress from the dig got you down?</strong>
+    <p>Shopping not making the cut? Realign your chakras, cleanse your aura of Marketplace interactions, and release your attachment to material possessions. <b>Unless they’re mid-century modern.</b></p>
+    <a slot="actions" href="#sessions" class="portal-hero__tag"><span>TAKE A MINUTE</span><span>$0.00</span></a>
+    <div slot="aside" class="portal-feature">
+      <a class="portal-poster" href={base + featured.slug + '.mp4'} data-astro-reload data-session={featured.title} aria-label={`Watch ${featured.title} (${featured.duration})`}>
+        <img src={base + featured.slug + '.jpg'} width="540" height="960" alt="Guitar performance in the woods wearing a straw hat" />
+        <span class="portal-play" aria-hidden="true">▶</span><span class="portal-duration">{featured.duration}</span>
+      </a>
+      <div class="portal-feature__copy">
+        <span class="tf-eyebrow tf-eyebrow--gold">FEATURED / GUITAR</span>
+        <h2 class="tf-h tf-h--light">The Branch<br /><em>Office.</em></h2>
+        <p>{featured.description}</p>
+        <a href={base + featured.slug + '.mp4'} data-astro-reload data-session={featured.title} class="tf-btn tf-btn--gold">Watch session →</a>
+      </div>
+    </div>
+  </PageHero>
+  <section class="portal-sessions" id="sessions">
+    <div class="tf-wrap">
+      <div class="portal-sessions__head">
+        <h2 class="tf-h">Choose your <em>frequency.</em></h2>
+        <p>Transcend the physical realm without leaving the thrift store parking lot.</p>
+      </div>
+      <div class="portal-session-grid">
+        {collection.map(session => (
+          <article class="portal-session">
+            <a class="portal-poster" href={base + session.slug + '.mp4'} data-astro-reload data-session={session.title} aria-label={`Watch ${session.title} (${session.duration})`}>
+              <img src={base + session.slug + '.jpg'} width="540" height="960" loading="lazy" alt={`Actual ${session.instrument} performance`} />
+              <span class="portal-play" aria-hidden="true">▶</span><span class="portal-duration">{session.duration}</span>
+            </a>
+            <a class="portal-session-copy" href={base + session.slug + '.mp4'} data-astro-reload data-session={session.title}>
+              <span class="tf-eyebrow">{session.instrument}</span>
+              <h3 class="tf-h">{session.title}</h3>
+              <p>{session.description}</p>
+            </a>
+          </article>
+        ))}
+      </div>
+      <div class="portal-sendoff"><p>Enlightenment is free. The inventory isn’t.</p><a href="/shop/">Back to the dig →</a></div>
+    </div>
+  </section>
+  <dialog class="portal-player" aria-labelledby="portal-player-title">
+    <div class="portal-player__head"><h2 id="portal-player-title">Meditative Sounds</h2><button type="button" class="portal-player__close">Close</button></div>
+    <video controls playsinline preload="none" aria-label="Meditative Sounds session"></video>
+    <a class="portal-player__file" data-astro-reload href={base + featured.slug + '.mp4'}>Open video directly</a>
+  </dialog>
+</BaseLayout>
+<script>
+  function closePlayer(dialog: HTMLDialogElement) {
+    const video = dialog.querySelector('video');
+    if (video) {
+      video.pause();
+      video.removeAttribute('src');
+      video.load();
+    }
+    if (dialog.open) dialog.close();
+  }
+  document.addEventListener('click', event => {
+    if (!(event.target instanceof Element)) return;
+    const link = event.target.closest<HTMLAnchorElement>('a[data-session]');
+    const dialog = document.querySelector<HTMLDialogElement>('.portal-player');
+    if (!dialog) return;
+    if (event.target === dialog || event.target.closest('.portal-player__close')) {
+      closePlayer(dialog);
+      return;
+    }
+    if (!link || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0 || typeof dialog.showModal !== 'function') return;
+    const video = dialog.querySelector('video');
+    const title = dialog.querySelector('h2');
+    const direct = dialog.querySelector<HTMLAnchorElement>('.portal-player__file');
+    if (!video || !title || !direct) return;
+    event.preventDefault();
+    // The session's original audio should not compete with TF Radio.
+    document.querySelector<HTMLButtonElement>('#tf-radio.is-playing .tf-dial__play')?.click();
+    title.textContent = link.dataset.session ?? 'Meditative Sounds';
+    direct.href = link.href;
+    video.src = link.href;
+    dialog.showModal();
+    video.play().catch(() => {}); // Native controls still allow user-initiated playback.
+  });
+  document.addEventListener('close', event => {
+    if (event.target instanceof HTMLDialogElement && event.target.matches('.portal-player')) closePlayer(event.target);
+  }, true);
+  document.addEventListener('astro:before-swap', () => {
+    const dialog = document.querySelector<HTMLDialogElement>('.portal-player');
+    if (dialog?.open) closePlayer(dialog);
+  });
+</script>
