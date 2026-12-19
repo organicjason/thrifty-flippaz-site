@@ -6,6 +6,8 @@ on:
   workflow_run:
     workflows: ["Automatic guide pipeline", "Verify live automatic guides", "Workbench recovery", "Regional sales hub preview", "Hunt watch (TF Hunts Drive folder -> prepared hunt)", "Guide ID photos (nightly)", "Deploy Cloudflare Pages production", "eBay nightly audit", "Instagram stats (what hits)"]
     types: [in_progress, completed]
+  schedule:
+    - cron: '11 */6 * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -40,7 +42,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
           OPS_CF_TOKEN: ${{ secrets.CLOUDFLARE }}
           CF_ACCOUNT_ID: a55044847801a4b899ac92ef999a9364
-          OPS_ANALYTICS_ENABLED: ${{ vars.OPS_ANALYTICS_ENABLED }}
+          OPS_ANALYTICS_ENABLED: ${{ vars.OPS_ANALYTICS_ENABLED || 'true' }}
           OPENAI_AVAILABLE_BALANCE_USD: ${{ vars.OPENAI_AVAILABLE_BALANCE_USD }}
           DEEPSEEK_AVAILABLE_BALANCE_USD: ${{ vars.DEEPSEEK_AVAILABLE_BALANCE_USD }}
         run: python3 scripts/ops_feed.py snapshot

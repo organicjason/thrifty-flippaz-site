@@ -42,3 +42,34 @@ test("anonymous guide telemetry records view and match but never counts a CTA as
  assert.equal((await send("view","https://unrelated.example")).status,403);
  assert.deepEqual(records.map(r=>r.blobs),[["denim","view","no"],["denim","seller_cta","no"]]);
 });
+
+test("v2 captures page and marketplace intent without query strings or contacts",async()=>{
+ const {onRequest}=await import("../functions/api/guide-event.js");
+ const {destination,channelFor,publicPath}=await import("../public/guide-events.js");
+ const origin="https://thriftyflippaz.com", records=[];
+ const env={GUIDE_EVENTS:{writeDataPoint:r=>records.push(r)}};
+ const send=(patch={},headers={},scope=env)=> {
+  const body=new URLSearchParams({v:"2",page:"/shop/coat/",action:"buy_ebay",dest:"ebay.com/itm/123456789012",channel:"facebook",matched:"no",...patch});
+  return onRequest({env:scope,request:new Request(origin+"/api/guide-event",{method:"POST",headers:{Origin:origin,Referer:origin+"/shop/coat/?private=secret","Content-Type":"application/x-www-form-urlencoded",...headers},body})});
+ };
+ assert.equal((await send()).status,204);
+ assert.deepEqual(records[0].blobs,["","buy_ebay","no","/shop/coat/","buy_ebay","ebay.com/itm/123456789012","facebook","v2"]);
+ assert.equal((await send({action:"page_view",dest:""})).status,204);
+ assert.equal((await send({action:"buy_sms",dest:"sms"})).status,204);
+ assert.equal((await send({action:"buy_sms",dest:"sms:+15551234567?body=secret"})).status,400);
+ assert.equal((await send({dest:"ebay.com/itm/123456789012?secret=1"})).status,400);
+ assert.equal((await send({page:"/other/"})).status,400);
+ assert.equal((await send({action:"sale"})).status,400);
+ assert.equal((await send({},{"Sec-GPC":"1"})).status,204);
+ assert.equal((await send({},{"DNT":"1"})).status,204);
+ assert.equal((await send({}, {},{})).status,503);
+ assert.equal(records.length,3);
+ assert.equal(publicPath("/ops/private"),null);
+ assert.equal(publicPath("/shop/coat"),"/shop/coat/");
+ assert.deepEqual(destination("sms:+15551234567?body=secret",origin),["contact_sms","sms"]);
+ assert.deepEqual(destination("https://www.ebay.com/itm/title/123456789012?secret=1",origin),["external_other","ebay.com/itm/123456789012"]);
+ assert.deepEqual(destination("https://other.example/private?secret=x#x",origin),["external_other","other.example"]);
+ assert.deepEqual(destination("/shop/coat/?category=secret",origin),["internal_shop","/shop/coat/"]);
+ assert.equal(channelFor("https://l.facebook.com/x",null,"thriftyflippaz.com"),"facebook");
+ assert.equal(channelFor("", "secret-value","thriftyflippaz.com"),"direct");
+});

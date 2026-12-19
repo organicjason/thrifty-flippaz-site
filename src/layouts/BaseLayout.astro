@@ -61,6 +61,7 @@ const ld = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
     <link rel="icon" type="image/jpeg" href="/assets/thrifty-flippaz-logo.jpg" />
     <meta name="theme-color" content="#0B3D24" />
     <ClientRouter />
+    <script is:inline type="module" src="/guide-events.js"></script>
   </head>
   <body>
     <SiteHeader current={current} />
@@ -71,7 +72,7 @@ const ld = jsonld ? (Array.isArray(jsonld) ? jsonld : [jsonld]) : [];
 
     <SiteFooter />
 
-    <button class="contact-fab" id="contact-fab" type="button" aria-haspopup="dialog">Contact</button>
+    <button class="contact-fab" data-tf-action="contact_open" id="contact-fab" type="button" aria-haspopup="dialog">Contact</button>
       <dialog class="contact-sheet" id="contact-sheet" aria-label="Contact Thrifty Flippaz">
       <p class="sheet-title">Get in touch</p>
       <a class="btn" href="sms:+17075603071">Text a photo</a>
