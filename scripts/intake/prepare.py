@@ -157,18 +157,65 @@ def clean(src, dst):
         raise IntakeError("PHOTO_INVALID") from None
 
 
+def parse_listing_facts(note):
+    """Only explicit owner-entered facts; the private source note is authoritative.
+
+    Return exact integer cents, never a floating-point estimate or invented floor.
+    The listing adapter can re-read the same content-addressed ZIP/folder by SKU.
+    No owner notes, costs, or prices are printed or copied to the public ledger.
+    """
+    def fields(*names):
+        keys = {name.casefold() for name in names}
+        return [value.strip() for line in note.splitlines()
+                for key, sep, value in [line.partition(":")]
+                if sep and key.strip().casefold() in keys]
+
+    def money(values, code, *, zero=False, optional=False):
+        if optional and (not values or values == [""]):
+            return None
+        need(len(values) == 1 and re.fullmatch(r"\$?[0-9]{1,8}(?:\.[0-9]{1,2})?", values[0]), code)
+        whole, _, fraction = values[0].lstrip("$").partition(".")
+        cents = int(whole) * 100 + int(fraction.ljust(2, "0") or "0")
+        need(zero or cents > 0, code)
+        return cents
+
+    def required(names, code, limit):
+        values = fields(*names)
+        need(len(values) == 1 and 0 < len(values[0]) <= limit and
+             values[0].casefold() not in {"unknown", "n/a", "na", "not sure", "none", "?", "-"}, code)
+        return values[0]
+
+    cost = money(fields("cost"), "MISSING_OR_INVALID_COST", zero=True)
+    bin_name = required(("bin",), "MISSING_OR_INVALID_BIN", 80)
+    price = money(fields("price", "asking price", "asking_price"), "MISSING_OR_INVALID_PRICE")
+    floor = money(fields("floor", "minimum price", "minimum_price"), "INVALID_FLOOR", optional=True)
+    need(floor is None or floor <= price, "FLOOR_ABOVE_PRICE")
+    facts = {
+        "cost_cents": cost, "bin": bin_name, "asking_price_cents": price,
+        "floor_price_cents": floor,
+        "item": required(("item", "title"), "MISSING_OR_INVALID_ITEM", 200),
+        "category": required(("category",), "MISSING_OR_INVALID_CATEGORY", 100),
+        "condition": required(("condition",), "MISSING_OR_INVALID_CONDITION", 2000),
+    }
+    for key, names in (("maker", ("maker/mark", "maker", "brand")), ("model", ("model",)),
+                       ("measurements", ("measurements",)), ("material", ("material",)),
+                       ("included", ("included",)), ("source", ("source/date",)), ("notes", ("notes",))):
+        values = fields(*names)
+        need(len(values) <= 1 and (not values or len(values[0]) <= 2000), "INVALID_OPTIONAL_FACT")
+        if values and values[0]:
+            facts[key] = values[0]
+    return facts
+
+
 def validate_payload(note_path, photos, temp):
     try:
         note = note_path.read_text(encoding="utf-8-sig")
     except (UnicodeError, OSError):
         raise IntakeError("INVALID_NOTE") from None
-    costs = re.findall(r"(?im)^cost:[ \t]*([^\r\n]*)$", note)
-    bins = re.findall(r"(?im)^bin:[ \t]*([^\r\n]*)$", note)
-    need(len(costs) == 1 and re.fullmatch(r"\$?[0-9]{1,8}(?:\.[0-9]{1,2})?", costs[0].strip()),
-         "MISSING_OR_INVALID_COST")
-    need(len(bins) == 1 and 0 < len(bins[0].strip()) <= 80, "MISSING_OR_INVALID_BIN")
+    facts = parse_listing_facts(note)
     for i, photo in enumerate(photos):
         clean(photo, temp / (str(i) + ".jpg"))
+    return facts
 
 def validate(source, remote, temp):
     rows = source.files(remote)
@@ -186,13 +233,13 @@ def validate(source, remote, temp):
     need(0 < len(photos) <= MAX_PHOTOS, "PHOTO_COUNT")
     need(notes[0]["Size"] <= 16384, "NOTE_TOO_LARGE")
     dest = source.fetch(remote, photos + notes, temp)
-    validate_payload(dest / notes[0]["Path"], [dest / r["Path"] for r in photos], temp)
+    facts = validate_payload(dest / notes[0]["Path"], [dest / r["Path"] for r in photos], temp)
     # Re-list after download: no receipt for a group changed during validation.
     check = source.files(remote)
     signature = lambda rr: sorted((r["Path"], r["IsDir"], r["Size"],
                                    r.get("Hashes", {}).get("md5", "")) for r in rr)
     need(signature(rows) == signature(check), "SOURCE_CHANGED")
-    return True
+    return facts
 
 
 def validate_packet(source, archive_hash, group, temp):
@@ -237,13 +284,13 @@ def validate_packet(source, archive_hash, group, temp):
                         out.write(data)
                         remaining -= len(data)
                     need(not src.read(1), "SIZE_LIMIT")
-            validate_payload(unpack / notes[0].filename,
+            facts = validate_payload(unpack / notes[0].filename,
                              [unpack / m.filename for m in sorted(photos, key=lambda m: m.filename)], temp)
     except (zipfile.BadZipFile, RuntimeError, NotImplementedError, OSError, ValueError):
         raise IntakeError("PACKET_INVALID") from None
     current = dict(source.packets()).get(archive_hash, [])
     need(signature(group) == signature(current), "SOURCE_CHANGED")
-    return True
+    return facts
 
 
 def intake(root, local=None, dry=False):
@@ -272,7 +319,10 @@ def intake(root, local=None, dry=False):
                         ignored += 1
                         continue
                 row = {}
+                # Both transitions happen in this single atomic commit. No research
+                # request, interim RAW receipt, queue, listing, or product is created.
                 result(row, state="RAW")
+                result(row, state="READY_TO_LIST", owner_priced=True)
                 completed += 1
             except IntakeError as err:
                 # A transport/read timeout is a run-level outage, not a false
@@ -288,7 +338,7 @@ def intake(root, local=None, dry=False):
             atomic_json(root / LEDGER, ledger)
     status = "FAILED" if failures else "COMPLETED"
     codes = ",".join(f"{code}={n}" for code, n in sorted(failures.items())) or "none"
-    print(f"{status} intake: raw={completed} failed={sum(failures.values())} skipped={skipped} ignored={ignored} errors={codes}" +
+    print(f"{status} intake: ready={completed} failed={sum(failures.values())} skipped={skipped} ignored={ignored} errors={codes}" +
           (" dry-run" if dry else ""), flush=True)
     return int(bool(failures))
 

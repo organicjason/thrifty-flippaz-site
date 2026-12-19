@@ -101,7 +101,10 @@ Newer words from Jay win over this list; record them here the same day.
 The shared SKU adapter uses the existing `src/data/platform-listings.json` item
 row's optional **pipeline_state** and **last_error**. The canonical lifecycle is
 RAW → RESEARCHED → READY_TO_LIST → LISTED → SOLD; FAILED records a failed
-unproven stage. Confirmed listing/sale receipts can establish LISTED/SOLD
+unproven stage. Owner decision (2026-12-19): when intake validates an explicit owner
+asking price and listing facts, RAW → READY_TO_LIST is allowed in the same atomic
+commit, without a research call or a fabricated RESEARCHED receipt. Paid or automated
+market-wide comps are not required; on-demand verified comps stay optional. Confirmed listing/sale receipts can establish LISTED/SOLD
 without inventing earlier stages. A failed adapter cannot reverse a verified
 LISTED/SOLD state; use a sanitized last_error and the binary run result instead.
 Legacy product availability, sold/hold overrides, prices and channel records
