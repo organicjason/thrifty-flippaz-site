@@ -42,9 +42,60 @@ export async function tick(env) {
   return log;
 }
 
+// Inventory has its own fixed half-hour tick on this same clock. No other job is
+// dispatched on this trigger, and the existing 20-minute tick is unchanged.
+export const INTAKE_CRON = "3,33 * * * *";
+const INTAKE_RECEIPT = "intake-last";
+export async function intakeTick(event, env, now = Date.now()) {
+  const when = event.scheduledTime;
+  if (event.cron !== INTAKE_CRON || !Number.isFinite(when) ||
+      when > now || now - when >= 30 * 60_000 ||
+      when % 60_000 !== 0 || ![3, 33].includes(new Date(when).getUTCMinutes())) {
+    return { state: "FAILED", error: "INVALID_OR_STALE_SLOT" };
+  }
+  const slot = new Date(when).toISOString();
+  // Reuse the existing clock KV, not an inventory queue. Claim a slot once with
+  // a final failure default; interruption cannot create a retry or pending task.
+  const previous = await env.STATE.get(INTAKE_RECEIPT);
+  if (previous && JSON.parse(previous).slot >= slot) {
+    return { state: "FAILED", error: "SLOT_ALREADY_CONSUMED", slot };
+  }
+  const save = async (state, error = "") => {
+    const receipt = { slot, state, error };
+    await env.STATE.put(INTAKE_RECEIPT, JSON.stringify(receipt));
+    return receipt;
+  };
+  await save("FAILED", "INTERRUPTED_BEFORE_RECEIPT");
+  try {
+    // Fail closed on every API/read error. Never enqueue behind an active run.
+    for (const status of ["queued", "in_progress", "waiting", "requested", "pending"]) {
+      const r = await gh(env, `actions/workflows/intake.yml/runs?status=${status}&per_page=1`,
+        { signal: AbortSignal.timeout(10_000) });
+      if (!r.ok) return await save("FAILED", "RUN_CHECK_" + r.status);
+      const count = (await r.json()).total_count;
+      if (!Number.isSafeInteger(count) || count < 0) return await save("FAILED", "RUN_CHECK_INVALID");
+      if (count > 0) return await save("FAILED", "INTAKE_ALREADY_RUNNING");
+    }
+    const r = await gh(env, "actions/workflows/intake.yml/dispatches", {
+      method: "POST", signal: AbortSignal.timeout(10_000),
+      body: JSON.stringify({ ref: REF, inputs: { dry: false, clock_slot: slot } }),
+    });
+    // No retry even on timeout or ambiguous result. The actual job owns its
+    // COMPLETED/FAILED ledger receipt and uses non-forced Git compare-and-swap.
+    return r.status === 204 ? await save("COMPLETED") : await save("FAILED", "DISPATCH_" + r.status);
+  } catch {
+    return await save("FAILED", "DISPATCH_IO");
+  }
+}
+
 export default {
-  async scheduled(event, env) { await tick(env); },
+  async scheduled(event, env) {
+    if (event.cron === INTAKE_CRON) await intakeTick(event, env);
+    else if (event.cron === "*/20 * * * *") await tick(env);
+  },
   async fetch(request, env) {   // read-only status: last tick and what it did; no secrets
-    return new Response((await env.STATE.get("last")) || "{}", { headers: { "Content-Type": "application/json" } });
+    const last = JSON.parse((await env.STATE.get("last")) || "{}");
+    const intake = JSON.parse((await env.STATE.get(INTAKE_RECEIPT)) || "null");
+    return new Response(JSON.stringify({ ...last, intake }), { headers: { "Content-Type": "application/json" } });
   },
 };

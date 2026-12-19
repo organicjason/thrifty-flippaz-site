@@ -46,6 +46,7 @@ jobs:
           /usr/bin/python3 scripts/one_shot_finalize_test.py
           /usr/bin/python3 scripts/guide_openai_test.py
           node --test scripts/one_shot_recovery.test.mjs
+          node workers/pipeline-cron/test.mjs
       - name: Install ffmpeg for Studio decode tests
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone
       - name: Test shared Studio handoff and review logic
