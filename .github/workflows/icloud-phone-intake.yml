@@ -1,0 +1,85 @@
+name: iCloud selected phone intake
+# A transport-only entry point. No schedule until the phone-lock pilot passes.
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        type: choice
+        options: [check, transfer]
+        default: check
+        description: Read-only check, or deliver at most ten selected clips for the real pilot
+  pull_request:
+    branches: [production/cloudflare]
+    paths:
+      - .github/workflows/icloud-phone-intake.yml
+      - scripts/icloud_phone_bridge.py
+      - scripts/icloud_phone_bridge_test.py
+
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.event_name == 'pull_request' && format('icloud-pr-{0}', github.event.pull_request.number) || 'video-pipeline-production' }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: python3 scripts/icloud_phone_bridge_test.py
+  intake:
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/production/cloudflare'
+    needs: test
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    environment: icloud-intake
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Install supported Rclone and existing Drive runtime
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq python3-pil python3-fonttools python3-brotli python3-numpy python3-opencv ffmpeg unzip
+          cd "$RUNNER_TEMP"
+          v=v1.76.1
+          a="rclone-$v-linux-amd64"
+          curl -fsSLo "$a.zip" "https://downloads.rclone.org/$v/$a.zip"
+          curl -fsSLo SHA256SUMS "https://downloads.rclone.org/$v/SHA256SUMS"
+          grep -E "[[:space:]](\\*|)$a\\.zip$" SHA256SUMS | sha256sum -c -
+          unzip -q "$a.zip"
+          sudo install -m 0755 "$a/rclone" /usr/local/bin/rclone
+          rclone version | head -1
+      - name: Read approved album or deliver pilot
+        env:
+          TF_ICLOUD_CONFIG_CONTENT: ${{ secrets.TF_ICLOUD_RCLONE_CONF }}
+          TF_ICLOUD_CONFIG_PASS: ${{ secrets.TF_ICLOUD_RCLONE_PASS }}
+          VIDEO_DRIVE_JSON: ${{ secrets.VIDEO_DRIVE_JSON }}
+          G_ID: ${{ secrets.VIDEO_CLIENT_ID }}
+          G_SECRET: ${{ secrets.VIDEO_CLIENT_SECRET }}
+          G_TOKEN: ${{ secrets.VIDEO_REFRESH_TOKEN }}
+          MODE: ${{ inputs.mode }}
+        run: |
+          set -eu
+          umask 077
+          test -n "$TF_ICLOUD_CONFIG_CONTENT" && test -n "$TF_ICLOUD_CONFIG_PASS" || { echo "Blocked: owner must configure encrypted iCloud remote in icloud-intake environment."; exit 1; }
+          TF_ICLOUD_CONFIG_PATH=$(mktemp)
+          export TF_ICLOUD_CONFIG_PATH
+          trap 'rm -f "$TF_ICLOUD_CONFIG_PATH"' EXIT
+          printf '%s' "$TF_ICLOUD_CONFIG_CONTENT" > "$TF_ICLOUD_CONFIG_PATH"
+          # An unencrypted Rclone config may contain a recoverable Apple password.
+          grep -q '^RCLONE_ENCRYPT_V0:' "$TF_ICLOUD_CONFIG_PATH" || { echo 'Blocked: encrypted config required.'; exit 1; }
+          unset TF_ICLOUD_CONFIG_CONTENT
+          if [ -z "$VIDEO_DRIVE_JSON" ]; then
+            VIDEO_DRIVE_JSON=$(/usr/bin/python3 -c 'import json,os; c=lambda k: os.environ[k].strip().strip(chr(34)).strip(); print(json.dumps(dict(client_id=c("G_ID"),client_secret=c("G_SECRET"),refresh_token=c("G_TOKEN"))))')
+            export VIDEO_DRIVE_JSON
+          fi
+          unset G_ID G_SECRET G_TOKEN
+          if [ "$MODE" = check ]; then
+            /usr/bin/python3 scripts/icloud_phone_bridge.py --check
+          else
+            /usr/bin/python3 scripts/icloud_phone_bridge.py --limit 10
+          fi
