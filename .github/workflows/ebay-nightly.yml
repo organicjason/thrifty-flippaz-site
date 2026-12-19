@@ -3,8 +3,6 @@ on:
   schedule:
     - cron: '17 9 * * *'   # 1:17 AM Pacific
   workflow_dispatch:
-env:
-  DEEPSEEK_DAILY_BUDGET_USD: ${{ vars.DEEPSEEK_DAILY_BUDGET_USD || '1.50' }}
 permissions:
   contents: write
   actions: write
@@ -52,14 +50,9 @@ jobs:
             # pushes made with GITHUB_TOKEN don't start other workflows, so start the sync by hand
             gh workflow run sync-from-main.yml --ref main
           fi
-      - name: DeepSeek text cleanup (review queue only)
-        continue-on-error: true
-        env:
-          DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEKAPI2 }}
-          REWRITE_LIMIT: '20'
+      - name: Preserve existing rewrite history without generating proposals
         run: |
           git fetch origin ebay-data && git show FETCH_HEAD:data/ebay/rewrites.json > data/ebay/rewrites.json 2>/dev/null || true
-          python3 scripts/deepseek_rewrite.py
       - name: Preserve telemetry helper across the data branch checkout
         run: cp scripts/ops_feed.py "$RUNNER_TEMP/ebay-ops-feed.py"
       - name: Save results to the ebay-data branch
@@ -79,3 +72,4 @@ jobs:
           OPS_CF_TOKEN: ${{ secrets.CLOUDFLARE }}
           CF_ACCOUNT_ID: a55044847801a4b899ac92ef999a9364
         run: python3 "$RUNNER_TEMP/ebay-ops-feed.py" pulse run "${{ job.status }}"
+

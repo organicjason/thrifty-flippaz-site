@@ -9,7 +9,7 @@ import unittest
 from contextlib import chdir
 from unittest.mock import patch
 
-from guide_claims import claimed_slugs
+from guide_claims import claimed_slugs, open_pr_claims
 
 SCRIPTS = Path(__file__).resolve().parent
 
@@ -19,6 +19,35 @@ def git(*args):
 
 
 class GuideClaimsTest(unittest.TestCase):
+    def setUp(self):
+        # Temporary repositories must never consult the real Actions repository.
+        self.enterContext(patch.dict(os.environ, {
+            'GITHUB_ACTIONS': 'false', 'GITHUB_REPOSITORY': '', 'GH_TOKEN': '',
+        }))
+
+    def test_open_pr_claims_across_manual_branch_names(self):
+        def fake_api(command, **kwargs):
+            self.assertEqual(command[:3], ['gh', 'api', '--paginate'])
+            endpoint = command[3]
+            if 'state=open' in endpoint:
+                self.assertIn('base=production%2Fcloudflare', endpoint)
+                return '346\n349\n'
+            if '/346/files?' in endpoint:
+                return 'src/content/guide-data/denim.json\ndata/guide-quality/denim.json\n'
+            if '/349/files?' in endpoint:
+                return 'data/guide-quality/vases.json\nsrc/content/guides/boots.md\npublic/other.jpg\n'
+            self.fail(endpoint)
+        with patch.dict(os.environ, {'GITHUB_REPOSITORY': 'owner/site', 'GH_TOKEN': 'fixture'}), patch(
+            'guide_claims.subprocess.check_output', side_effect=fake_api
+        ):
+            self.assertEqual(open_pr_claims(), {'denim', 'vases', 'boots'})
+
+    def test_actions_claims_fail_closed_without_token(self):
+        with patch.dict(os.environ, {'GITHUB_ACTIONS': 'true', 'GITHUB_REPOSITORY': 'owner/site', 'GH_TOKEN': ''}):
+            with self.assertRaisesRegex(RuntimeError, 'require GITHUB_REPOSITORY and GH_TOKEN'):
+                open_pr_claims()
+
+
     def test_unmerged_branches_queue_and_resume(self):
         with tempfile.TemporaryDirectory() as tmp, chdir(tmp):
             git('init', '--bare', 'upstream')

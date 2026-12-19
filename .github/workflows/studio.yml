@@ -2,16 +2,12 @@
 # Edit config/studio-request.txt (notes + Drive file IDs) -> one Reel in Drive 02_INDEXED_VAULT/_pipeline/previews.
 name: Studio
 on:
-  push:
-    branches: [production/cloudflare]
-    paths: [config/studio-request.txt]
-  workflow_call:
-    inputs:
-      owner_bundle:
-        type: boolean
-        default: true
   workflow_dispatch:
     inputs:
+      authorize_ai:
+        description: Explicit owner authorization for one model pass; never set by automation
+        type: boolean
+        default: false
       owner_bundle:
         type: boolean
         description: Render the next owner-confirmed private bundle
@@ -31,6 +27,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   reel:
+    if: github.event_name == 'workflow_dispatch' && inputs.authorize_ai == true && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && github.run_attempt == 1 && github.ref_name == 'production/cloudflare'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -101,6 +98,7 @@ jobs:
             echo "::error::Exact previous review bundle unavailable; no render requested"
             exit 1
           fi
+          test -s "$RUNNER_TEMP/owner-request.txt" || { echo "::error::No exact owner-confirmed bundle"; exit 1; }
           if test -s "$RUNNER_TEMP/owner-request.txt"; then
             cp "$RUNNER_TEMP/owner-request.txt" config/studio-request.txt
             echo 'ready=true' >> "$GITHUB_OUTPUT"
@@ -142,7 +140,7 @@ jobs:
           TF_SERIAL_VIDEO_BUDGET: '1'
           OPENAI_DAILY_BUDGET_USD: '2.00'
           STUDIO_MODEL: gpt-4o
-          OPENAI_API_KEY: ${{ secrets.CHATGBTAPI }}
+          OPENAI_API_KEY: ${{ github.event_name == 'workflow_dispatch' && inputs.authorize_ai == true && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && github.run_attempt == 1 && github.ref_name == 'production/cloudflare' && secrets.CHATGBTAPI || '' }}
         run: |
           notes=$(sed -n 's/^notes: *//p' config/studio-request.txt)
           export TF_OWNER_BUNDLE=$(sed -n 's/^bundle: *//p' config/studio-request.txt)
@@ -187,4 +185,5 @@ jobs:
           save out/plan.json "previews/$name.plan.json"
           save out/receipt.json "review/$name.json"
           echo "Verified one private Studio draft and source receipt" >> "$GITHUB_STEP_SUMMARY"
+
 

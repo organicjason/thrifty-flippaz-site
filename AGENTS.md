@@ -47,7 +47,7 @@ Newer words from Jay win over this list; record them here the same day.
 4. **Posting is approved and live** (Instagram + Facebook Page, 2026-11-29). All inventory
    goes to Marketplace too, except restricted imagery (drug-related/nude designs are eBay-only).
 5. **Cheap first:** scripts and GitHub Actions (free) → DeepSeek worker `tf-deepseek`
-   (label an issue `deepseek`; see docs/AUTOMATIONS.md) → Claude only to plan, review, judge. Don't burn credits on work a script can do.
+   (only the explicitly authorized one-shot model path; issue/comment agent retired). Do not burn credits on work a script can do.
    **Script the mundane as you go** (Jay 2026-12-14): when you repeat a lookup or read a long log by hand, turn it into a
    script that prints only what matters (e.g. `scripts/joint_status.py`, `scripts/ci_failure.py <run or job id>`), and use it.
 6. **Don't hand problems back to Jay.** Solve blockers; when only Jay can act, give the one
@@ -88,6 +88,15 @@ Newer words from Jay win over this list; record them here the same day.
 - **Van mentions:** README says "no vans/cars mentions"; the Google Business Profile plan
   (issue #5) uses a video of the van with the logo.
 - **Stickers:** 62 single listings on the site vs 7 eBay variation listings planned.
+
+### Repository-wide one-shot rule (2026-12-19)
+- No autonomous agent scheduling, issue/comment-triggered coding, agent-written queue updates, or agent-created follow-up work. No retries, continuations, alternate paid providers, or recursive AI triggers. Do not dispatch or re-run paid workflows on an agent's behalf.
+- A model is a narrowly scoped function, not a task manager. The owner explicitly authorizes one input and one execution; each distinct required stage gets one response. An incomplete response, failure, invalid schema or failed check terminates it. No model-written next-step, task, TODO, or refinement queues.
+- Deterministic scripts own discovery, validation, saving, and publication. Successful candidates merge only after the exact-head Site check and base check; the run closes/discards its own failed candidate and deletes only its unchanged staging ref. No automated retries for model-capable workflows.
+- Existing deterministic fixed-clock operations continue without model credentials. Site check must run the repository-wide one-shot policy and its offline negative tests. Do not weaken the gate, grant model jobs new write permissions, or add an alternate paid credential path.
+- Terminal receipts are evidence, not tickets. Owner approval of finished creative content is not authority to enqueue AI follow-ups.
+- All ten operational modules are thin adapters around the existing central inventory/platform ledger, approved media and Studio/Remotion/FFmpeg contracts, never parallel databases or replacement renderers. The common execution contract is fixed clock or explicit owner invocation → zero-AI eligibility and exact-input collection → deterministic processor (or one tightly bounded model response per necessary stage) → deterministic gate and atomic write or discard → binary COMPLETED/FAILED. Only non-AI deployment/receipt handoffs may be event-driven.
+- Preserve the existing business lifecycle and platform-specific posting states. A failed automation does not mean a positively verified LISTED item has ceased to be listed. Where the canonical ledger supports it, store the terminal error on that record; serialize writes using the existing atomic lock/version mechanism, not by treating an enum as a lock. Never introduce a second inventory.json. An optional model receives verified facts only; no guesses. Guides use schema-bound, targeted changes, real gap signals, deterministic source/price/link/section checks, and no unattended rewrites. Monitoring reports evidence, not self-created work.
 
 ## 1. One source for the live site
 
@@ -356,3 +365,4 @@ No reply from Jay means pending, never approval.
 
 **Waking up:** neither assistant runs unless a session is open. Each keeps a scheduled check-in that reads open joint reviews,
 answers only when there is something new, and stops otherwise (Claude and Codex: four quiet check-ins a day each).
+

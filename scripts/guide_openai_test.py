@@ -25,21 +25,17 @@ class GuideWorker(unittest.TestCase):
             subprocess.run(['git','remote','add','origin','remote.git'],check=True)
             payload = dict(model='gpt-4.1-mini',max_output_tokens=8192)
             success = dict(usage=dict(input_tokens=500,output_tokens=100))
-            send = Mock(side_effect=[worker.RateLimited(),worker.RateLimited(),success])
-            with patch.object(worker.time,'sleep') as sleep:
+            send = Mock(side_effect=worker.RateLimited())
+            with self.assertRaises(worker.RateLimited):
                 worker.budgeted_send(send,ENV,'fixture',payload)
-                self.assertEqual([c.args[0] for c in sleep.call_args_list],[20,40])
-            send.reset_mock()
+            send.assert_called_once()
+            success_send = Mock(return_value=success)
+            worker.budgeted_send(success_send,ENV,'fixture',payload)
+            success_send.assert_called_once()
             with self.assertRaises(worker.BudgetPaused):
                 worker.budgeted_send(send,dict(ENV,DAILY_BUDGET_USD='0.40'),'fixture',payload)
-            send.assert_not_called()
-            exhausted = Mock(side_effect=worker.RateLimited())
-            with patch.object(worker.time,'sleep'), self.assertRaises(worker.RateLimited):
-                worker.budgeted_send(exhausted,ENV,'fixture',payload)
-            self.assertEqual(exhausted.call_count,3)
-            from guide_worker_ledger import reserve, retryable_stage
-            self.assertIsNone(reserve('stage','context','input',1))
-            retryable_stage('stage')
+            self.assertEqual(send.call_count,1)
+            from guide_worker_ledger import reserve
             self.assertIsNone(reserve('stage','context','input',1))
             with self.assertRaises(ValueError):
                 reserve('stage','context','input',1)
@@ -59,20 +55,25 @@ class GuideWorker(unittest.TestCase):
                 worker.generate('revision', [], {**ENV,key:''}, send)
         send.assert_not_called()
 
-    def test_continues_after_cutoff(self):
+    def test_cutoff_is_terminal(self):
         send = Mock(side_effect=[response('{"answer":"part', True),response(' two"}')])
-        result, calls = worker.generate('revision', [], ENV, send)
-        self.assertEqual(result['answer'],'part two')
-        self.assertEqual(len(calls),2)
-        self.assertEqual(send.call_args.args[1]['input'][1]['content'],'{"answer":"part')
+        with self.assertRaises(ValueError):
+            worker.generate('revision', [], ENV, send)
+        send.assert_called_once()
         self.assertFalse(send.call_args.args[1]['store'])
+
+    def test_self_assigned_tasks_are_rejected(self):
+        send=Mock(return_value=response('{"result":{"next_steps":["new work"]}}'))
+        with self.assertRaises(ValueError):
+            worker.generate('revision', [], ENV, send)
+        send.assert_called_once()
 
     def test_empty_stalled_and_exhausted(self):
         for chunks in [[''],['foo','foo'],['a','b','c']]:
             send = Mock(side_effect=[response(c,True) for c in chunks])
             with self.assertRaises(ValueError):
                 worker.generate('research', [], ENV, send)
-            self.assertLessEqual(send.call_count,3)
+            self.assertEqual(send.call_count,1)
 
     def test_original_proof_is_locked(self):
         locked = {'competitorRequirements':[dict(id='r1',acceptance='show two labels')]}
@@ -144,3 +145,4 @@ class GuideWorker(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
