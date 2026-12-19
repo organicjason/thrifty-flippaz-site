@@ -133,9 +133,10 @@ class TestDirectorStoryFirst(unittest.TestCase):
             msgs = []
             plan = direct.plan_until_valid(msgs, [], '', {}, owner_choices=(slots, aliases))
         self.assertTrue(all(schema and 'story' in schema['required'] for schema in schemas))
-        self.assertEqual(plan['story']['series'], 'Forty_Dollars_Entered_Chat')
-        self.assertIn('Return story with series', msgs[1]['content'])
-        self.assertEqual([s['src'] for s in plan['shots']][1:4], ['v1.MOV', 'v2.MOV', 'v3.MOV'])
+        self.assertIsNone(plan)
+        self.assertEqual(len(schemas), 1)
+        self.assertEqual(len(replies), 1)
+        self.assertTrue(seen and seen[0][0]['errors'])
 
 
 if __name__ == '__main__':

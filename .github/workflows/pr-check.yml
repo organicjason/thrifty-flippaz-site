@@ -36,6 +36,13 @@ jobs:
           git fetch --no-tags origin production/cloudflare
           test "$(git rev-parse FETCH_HEAD)" = "$GUIDE_BASE_SHA"
           git -c user.name=site-check -c user.email=site-check@users.noreply.github.com merge --no-commit --no-ff "$GUIDE_BASE_SHA"
+      - name: Repository-wide one-shot policy (offline, mandatory)
+        run: |
+          /usr/bin/python3 scripts/one_shot_policy.py
+          /usr/bin/python3 scripts/one_shot_policy_test.py
+          /usr/bin/python3 scripts/one_shot_finalize_test.py
+          /usr/bin/python3 scripts/guide_openai_test.py
+          node --test scripts/one_shot_recovery.test.mjs
       - name: Install ffmpeg for Studio decode tests
         run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: Test shared Studio handoff and review logic
@@ -175,4 +182,5 @@ jobs:
         run: node scripts/copy_guard.mjs
       - name: No broken internal links, images or missing titles/descriptions
         run: python3 scripts/site_health.py --dist dist --all --out site-health.md || { cat site-health.md >> "$GITHUB_STEP_SUMMARY"; exit 1; }
+
 

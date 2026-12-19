@@ -46,7 +46,13 @@ function latestSalesSlot(now) {
   throw new Error("Missing Sales Hub schedule slot");
 }
 
-export const reconcile = resume;
+// The production entry point denies ALL recovery of model-capable workflows.
+export async function resumeOneShot(workflow, options) {
+  const deterministic = new Set(["guide-verify-live.yml", "guide-images.yml", "hunt-watch.yml", "sales-hub.yml"]);
+  if (!deterministic.has(workflow)) return {action:"terminal", reason:"One-shot: no redispatch, rerun, or follow-up"};
+  return resume(workflow, options);
+}
+export const reconcile = resumeOneShot;
 
 async function main() {
   const { GH_TOKEN, GITHUB_API_URL, GITHUB_REPOSITORY } = process.env;
@@ -63,7 +69,7 @@ async function main() {
   };
   const decisions = [];
   const results = await Promise.allSettled(process.argv.slice(2).map(async (workflow) => {
-    const decision = await resume(workflow, { api, env: process.env });
+    const decision = await resumeOneShot(workflow, { api, env: process.env });
     if (decision.action === "repair") process.exitCode = 1;
     decisions.push({workflow,...decision});
     console.log(JSON.stringify({ workflow, ...decision }));
@@ -459,3 +465,4 @@ async function resumeCurrent(workflow,{api,env,now,verify,path,runs,visibleRuns,
   await api("/actions/runs/"+latest.id+"/rerun-failed-jobs","POST");
   return decision;
 }
+

@@ -149,7 +149,7 @@ test("two ranks redirecting to one page do not pass and redirect metadata is dis
   assert.doesNotMatch(JSON.stringify(packet), /private=fixture/);
 });
 
-const windsorRow = {site:"sc-domain:thriftyflippaz.com", page:record.productionUrl, query:record.exactQuery,
+const windsorRow = {site:"thriftyflippaz.com", page:record.productionUrl, query:record.exactQuery,
   search_type:"web", clicks:1, impressions:4, position:12.3};
 
 test("Windsor reads the existing property and exact page/query in one read-only request", async () => {
@@ -159,7 +159,8 @@ test("Windsor reads the existing property and exact page/query in one read-only 
     assert.equal(u.pathname,"/searchconsole");
     assert.equal(u.searchParams.get("date_from"), record.searchConsoleBaseline.startDate);
     assert.equal(u.searchParams.get("date_to"), record.searchConsoleBaseline.endDate);
-    assert.deepEqual(JSON.parse(u.searchParams.get("filter")), [["site","eq",windsorRow.site],"and",["page","eq",record.productionUrl],"and",["search_type","eq","web"],"and",["query","eq",record.exactQuery]]);
+    assert.equal(u.searchParams.get("select_accounts"),"sc-domain:thriftyflippaz.com");
+    assert.deepEqual(JSON.parse(u.searchParams.get("filter")), [["page","eq",record.productionUrl],"and",["search_type","eq","web"],"and",["query","eq",record.exactQuery]]);
     assert.equal(opts.redirect,"error");
     return Response.json({data:[windsorRow,{...windsorRow,page:"https://wrong.example/",impressions:1000}]});
   });
@@ -169,7 +170,7 @@ test("Windsor reads the existing property and exact page/query in one read-only 
 });
 
 test("Windsor refuses wrong properties, types, exact pages, duplicate aggregates and invalid metrics", () => {
-  for (const change of [{site:"sc-domain:wrong.example"},{search_type:"image"},{page:record.productionUrl+"other"},{query:"unrelated"}])
+  for (const change of [{site:"wrong.example"}, {site:"sc-domain:thriftyflippaz.com"},{search_type:"image"},{page:record.productionUrl+"other"},{query:"unrelated"}])
     assert.throws(()=>normalizeWindsorGsc({data:[{...windsorRow,...change}]},record), /no query/);
   assert.throws(()=>normalizeWindsorGsc({data:[windsorRow,windsorRow]},record), /Ambiguous/);
   for (const change of [{impressions:0},{impressions:null},{clicks:5},{position:0},{clicks:"1"}])
@@ -179,7 +180,7 @@ test("Windsor refuses wrong properties, types, exact pages, duplicate aggregates
 
 test("fresh guide takes highest-impression matching Windsor query only", () => {
   const fresh = {...record,exactQuery:""};
-  const result = normalizeWindsorGsc({data:[windsorRow,{...windsorRow,query:"higher",clicks:0,impressions:100},{...windsorRow,query:"wrong",site:"sc-domain:wrong.example",impressions:500}]},fresh);
+  const result = normalizeWindsorGsc({data:[windsorRow,{...windsorRow,query:"higher",clicks:0,impressions:100},{...windsorRow,query:"wrong",site:"wrong.example",impressions:500}]},fresh);
   assert.equal(result.exactQuery,"higher"); assert.equal(result.ctr,0);
 });
 

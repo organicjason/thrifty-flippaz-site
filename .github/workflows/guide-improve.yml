@@ -5,61 +5,37 @@ run-name: ${{ github.event_name == 'workflow_dispatch' && inputs.readiness_slot 
 # switch; no recurring evidence entry, photo review, screenshot, or approval step
 # belongs to Jason.
 on:
-  push:
-    branches: [production/cloudflare]
-    paths: ['scripts/guide_openai.py', 'scripts/guide_readiness*.mjs', '.github/workflows/guide-improve.yml']
   schedule:
     - cron: '17 11 * * *'
   workflow_dispatch:
     inputs:
+      authorize_ai:
+        description: Explicit owner authorization for one model pass; never set by automation
+        type: boolean
+        default: false
       readiness_slot:
         description: UTC schedule slot for a research-input check only
         type: string
         default: ''
-      pilot:
-        description: Run one authorized OpenAI pilot with scheduled generation disabled
-        type: boolean
-        default: false
       slug:
-        description: Optional exact guide slug for a diagnostic run
+        description: Exact guide slug (required for an authorized writer)
         required: false
         type: string
 
-env:
-  AIDER_BUDGET_REVIEW_MODEL: ${{ vars.DEEPSEEK_REVIEW_MODEL || vars.DEEPSEEK_MODEL || 'deepseek-v4-pro' }}
-  AIDER_BUDGET_MODEL: ${{ vars.DEEPSEEK_MODEL || 'deepseek-flash' }}
-  DEEPSEEK_DAILY_BUDGET_USD: ${{ vars.DEEPSEEK_DAILY_BUDGET_USD || '1.50' }}
 permissions:
-  contents: write
-  pull-requests: write
-  actions: write
+  contents: read
 
 concurrency:
-  group: automatic-guide-pipeline-${{ github.event_name == 'push' && 'probe' || 'writer' }}
+  group: automatic-guide-pipeline-writer
   cancel-in-progress: false
-  queue: max
 
 jobs:
-  connection:
-    if: github.event_name == 'push'
-    runs-on: ubuntu-latest
-    permissions:
-      contents: read
-    timeout-minutes: 4
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          persist-credentials: false
-      - name: Read OpenAI model catalog without generation
-        env:
-          OPENAI_API_KEY: ${{ secrets.CHATGBTAPI }}
-        run: python3 scripts/guide_openai.py probe
-
   research-readiness:
-    if: github.event_name == 'push' || github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.readiness_slot != '')
+    if: github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.readiness_slot != '')
     runs-on: ubuntu-latest
     permissions:
       contents: read
+      pull-requests: read
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v4
@@ -73,6 +49,7 @@ jobs:
         run: node --test scripts/guide_readiness.test.mjs scripts/guide_select.test.mjs
       - name: Select the next unclaimed guide and check its research inputs
         env:
+          GH_TOKEN: ${{ github.token }}
           GSC_CLIENT_ID: ${{ secrets.GSC_CLIENT_ID }}
           GSC_CLIENT_SECRET: ${{ secrets.GSC_CLIENT_SECRET }}
           GSC_REFRESH_TOKEN: ${{ secrets.GSC_REFRESH_TOKEN }}
@@ -95,11 +72,10 @@ jobs:
 
   build-guide:
     if: >-
-      ((github.event_name == 'schedule' && github.ref_name == github.event.repository.default_branch &&
-        vars.GUIDE_AUTOMATION_ENABLED == 'true') ||
-       (github.event_name == 'workflow_dispatch' && inputs.readiness_slot == '' && github.ref == 'refs/heads/production/cloudflare' &&
-        (vars.GUIDE_AUTOMATION_ENABLED == 'true' || (inputs.pilot && vars.GUIDE_OPENAI_PAID_AUTHORIZED == 'true')))) &&
-      (vars.GUIDE_OPENAI_PAID_AUTHORIZED == 'true' || vars.GUIDE_DEEPSEEK_PAID_AUTHORIZED == 'true')
+      github.event_name == 'workflow_dispatch' && inputs.authorize_ai == true && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && github.run_attempt == 1 && github.ref_name == 'production/cloudflare' && inputs.slug != '' && inputs.readiness_slot == '' && vars.GUIDE_OPENAI_PAID_AUTHORIZED == 'true'
+    permissions:
+      contents: write
+      pull-requests: read
     runs-on: ubuntu-latest
     timeout-minutes: 90
     outputs:
@@ -178,10 +154,6 @@ jobs:
           npm run guide:research:test
           npm run guide:research -- --slug "$SLUG" --out "/tmp/$SLUG.research.json" --prompt-out /tmp/guide-research-task.md
 
-      - name: Install bounded DeepSeek worker after research succeeds
-        if: env.GUIDE_OPENAI_PAID_AUTHORIZED != 'true'
-        run: pip install -q aider-chat
-
       - name: Report research progress
         if: success()
         continue-on-error: true
@@ -195,16 +167,10 @@ jobs:
 
       - name: Compile the machine research into the benchmark
         env:
-          OPENAI_API_KEY: ${{ vars.GUIDE_OPENAI_PAID_AUTHORIZED == 'true' && secrets.CHATGBTAPI || '' }}
-          DEEPSEEK_API_KEY: ${{ vars.GUIDE_OPENAI_PAID_AUTHORIZED != 'true' && vars.GUIDE_DEEPSEEK_PAID_AUTHORIZED == 'true' && secrets.DEEPSEEKAPI2 || '' }}
+          OPENAI_API_KEY: ${{ github.event_name == 'workflow_dispatch' && inputs.authorize_ai == true && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && github.run_attempt == 1 && github.ref_name == 'production/cloudflare' && secrets.CHATGBTAPI || '' }}
         run: |
           set -o pipefail
-          if [ "$GUIDE_OPENAI_PAID_AUTHORIZED" = true ]; then
-            python3 scripts/guide_openai.py research
-          else
-            set -o pipefail
-            python3 scripts/budgeted_aider.py             --yes-always --no-pretty --no-stream --no-auto-commits             --no-check-update --no-show-model-warnings --no-gitignore             --read CLAUDE.md --read AGENTS.md --read docs/AUTOMATIONS.md             --read "src/content/guide-data/$SLUG.json" --message "Use /tmp/guide-research-task.md as instructions. Fill searchIntent, searcherQuestion and readerCan for fresh records. Keep check titles unchanged." --read /tmp/guide-research-task.md             "data/guide-quality/$SLUG.json" 2>&1 | tail -200 | tee /tmp/research-aider.log
-          fi
+          python3 scripts/guide_openai.py research
           npm run guide:receipt -- --slug "$SLUG" --stage research --run-id "$GITHUB_RUN_ID"             --checked-at "$(date -u +%FT%TZ)" --artifact "$SLUG.research.json"
           npm run guide:improve -- --slug "$SLUG" --out /tmp/guide-task.md --require-revision-ready
 
@@ -222,16 +188,10 @@ jobs:
 
       - name: Create the bounded revision
         env:
-          OPENAI_API_KEY: ${{ vars.GUIDE_OPENAI_PAID_AUTHORIZED == 'true' && secrets.CHATGBTAPI || '' }}
-          DEEPSEEK_API_KEY: ${{ vars.GUIDE_OPENAI_PAID_AUTHORIZED != 'true' && vars.GUIDE_DEEPSEEK_PAID_AUTHORIZED == 'true' && secrets.DEEPSEEKAPI2 || '' }}
+          OPENAI_API_KEY: ${{ github.event_name == 'workflow_dispatch' && inputs.authorize_ai == true && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && github.run_attempt == 1 && github.ref_name == 'production/cloudflare' && secrets.CHATGBTAPI || '' }}
         run: |
           set -o pipefail
-          if [ "$GUIDE_OPENAI_PAID_AUTHORIZED" = true ]; then
-            python3 scripts/guide_openai.py revision
-          else
-            set -o pipefail
-            python3 scripts/budgeted_aider.py             --yes-always --no-pretty --no-stream --no-auto-commits             --no-check-update --no-show-model-warnings --no-gitignore             --read CLAUDE.md --read AGENTS.md --read docs/AUTOMATIONS.md             --message-file /tmp/guide-task.md             "src/content/guide-data/$SLUG.json" 2>&1 | tail -200 | tee /tmp/revision-aider.log
-          fi
+          python3 scripts/guide_openai.py revision
           git diff --quiet -- "src/content/guide-data/$SLUG.json" && { echo "::error::worker made no guide revision"; exit 1; }
           OUTSIDE="$(git diff --name-only | grep -v -E "^(src/content/guide-data/$SLUG.json|data/guide-quality/$SLUG.json)$" || true)"
           test -z "$OUTSIDE" || { echo "::error::scope drift: $OUTSIDE"; exit 1; }
@@ -331,8 +291,7 @@ jobs:
 
       - name: Run a separate adversarial evidence review
         env:
-          OPENAI_API_KEY: ${{ vars.GUIDE_OPENAI_PAID_AUTHORIZED == 'true' && secrets.CHATGBTAPI || '' }}
-          DEEPSEEK_API_KEY: ${{ vars.GUIDE_OPENAI_PAID_AUTHORIZED != 'true' && vars.GUIDE_DEEPSEEK_PAID_AUTHORIZED == 'true' && secrets.DEEPSEEKAPI2 || '' }}
+          OPENAI_API_KEY: ${{ github.event_name == 'workflow_dispatch' && inputs.authorize_ai == true && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && github.run_attempt == 1 && github.ref_name == 'production/cloudflare' && secrets.CHATGBTAPI || '' }}
         run: |
           cat > /tmp/guide-review-task.md <<EOF
           Independently audit src/content/guide-data/$SLUG.json against data/guide-quality/$SLUG.json.
@@ -344,14 +303,8 @@ jobs:
           Keep status draft. Never invent evidence.
           EOF
           set -o pipefail
-          if [ "$GUIDE_OPENAI_PAID_AUTHORIZED" = true ]; then
-            python3 scripts/guide_openai.py review
-          else
-            set -o pipefail
-            AIDER_BUDGET_MODEL="$AIDER_BUDGET_REVIEW_MODEL" python3 scripts/budgeted_aider.py             --yes-always --no-pretty --no-stream --no-auto-commits             --no-check-update --no-show-model-warnings --no-gitignore             --read "src/content/guide-data/$SLUG.json" --read CLAUDE.md --read AGENTS.md             --message-file /tmp/guide-review-task.md             "data/guide-quality/$SLUG.json" 2>&1 | tail -200 | tee /tmp/review-aider.log
-          fi
-          REVIEW=/tmp/review-aider.log
-          if [ "$GUIDE_OPENAI_PAID_AUTHORIZED" = true ]; then REVIEW=/tmp/guide-openai-review.json; fi
+          python3 scripts/guide_openai.py review
+          REVIEW=/tmp/guide-openai-review.json
           test -s "$REVIEW"
           npm run guide:receipt -- --slug "$SLUG" --stage independentReview --run-id "$GITHUB_RUN_ID"             --checked-at "$(date -u +%FT%TZ)" --artifact "$REVIEW"
           npm run guide:finalize -- --slug "$SLUG"
@@ -374,9 +327,9 @@ jobs:
         run: |
           git add "src/content/guide-data/$SLUG.json" "data/guide-quality/$SLUG.json"             data/guide-quality/screenshots/ public/assets/guide-photos/
           git commit -m "Automatic guide candidate: $SLUG"
-          git push origin "$BRANCH"
           git rev-parse HEAD > /tmp/guide-candidate-head.txt
           echo "head=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          git push origin "$BRANCH"
 
 
       - uses: actions/upload-artifact@v4
@@ -412,6 +365,9 @@ jobs:
 
 
   open-candidate:
+    permissions:
+      contents: read
+      pull-requests: write
     needs: build-guide
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -460,6 +416,10 @@ jobs:
       base: ${{ needs.open-candidate.outputs.base }}
 
   promote-candidate:
+    permissions:
+      contents: write
+      pull-requests: write
+      actions: write
     needs: [open-candidate, check-candidate]
     if: ${{ !cancelled() && needs.open-candidate.result == 'success' && (needs.check-candidate.result == 'success' || needs.open-candidate.outputs.merged == 'true') }}
     runs-on: ubuntu-latest
@@ -480,3 +440,24 @@ jobs:
             test "$(gh pr view "$NUMBER" --json state --jq .state)" = MERGED
           fi
           gh workflow run cloudflare-pages.yml --ref main
+
+  finalize-candidate:
+    needs: [build-guide, open-candidate, check-candidate, promote-candidate]
+    if: ${{ always() && needs.build-guide.result != 'skipped' }}
+    permissions:
+      contents: write
+      pull-requests: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      SLUG: ${{ needs.build-guide.outputs.slug }}
+      SAVED_HEAD: ${{ needs.build-guide.outputs.head }}
+      PROMOTED: ${{ needs.promote-candidate.result }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: production/cloudflare
+      - name: Close or discard this exact run candidate
+        run: bash scripts/one_shot_finalize.sh

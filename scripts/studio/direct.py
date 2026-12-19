@@ -102,6 +102,15 @@ def ai(messages, json_out=True, schema=None):
         raise Hold('unpriced Studio model')
     try:
         result = call(model, messages, json_out, schema)
+        def no_tasks(value):
+            if isinstance(value, dict):
+                for key, child in value.items():
+                    if re.sub(r'[^a-z]', '', key.lower()) in {'nextsteps','followup','followups','tasks','todo','todos','remainingwork','queue'}:
+                        raise ValueError('Forbidden self-assigned task field')
+                    no_tasks(child)
+            elif isinstance(value, list):
+                for child in value: no_tasks(child)
+        no_tasks(result)
     except Hold:
         raise
     except Exception as exc:
@@ -265,6 +274,7 @@ How to work:
 3. Write the plan.
 
 Hard rules:
+- Output only the specified plan schema, no next steps, tasks, TODOs, follow-ups or revision recommendations.
 - Every fact on screen (prices, brands, dates, places, counts) must come from Jay's notes or the transcript,
   or be clearly readable on a tag in the footage (then name the tag in "sources_seen"). Never invent.
 - Never describe condition, quality, value or authenticity. No hype words. No exclamation marks.
@@ -1362,12 +1372,12 @@ def direct_owner_episode(msgs, sources, facts, sharp, owner_choices, media=None)
     return plan
 
 
-def plan_until_valid(msgs, sources, facts, sharp, tries=2, owner_choices=None, brief=None):
+def plan_until_valid(msgs, sources, facts, sharp, tries=1, owner_choices=None, brief=None):
     soft={tuple(s[k] for k in ('src','at','dur','source_use')) for s in owner_choices[0].values()
           if s.get('soft')} if owner_choices else set()
     diagnostics=[]
     schema=owner_plan_schema(*owner_choices) if owner_choices else None
-    for attempt in range(tries):
+    for attempt in range(1):
         try:
             raw = ai(msgs,schema=schema) if schema else ai(msgs)
         except Exception:
@@ -1402,7 +1412,6 @@ def plan_until_valid(msgs, sources, facts, sharp, tries=2, owner_choices=None, b
             return plan
         if owner_choices:
             diagnostics.append(dict(attempt=attempt+1,raw=raw,validated=plan,errors=probs))
-        msgs.append(dict(role='user', content='Fix these problems and return the whole plan again: ' + '; '.join(probs)))
     retain_owner_diagnostics(diagnostics)
     return None
 
@@ -1497,28 +1506,10 @@ def main(media, out, notes, motion=None):
     # Seal the same plan that was sent to the renderer, never the pre-render draft.
     json.dump(plan, open(os.path.join(out, 'plan.json'), 'w'), indent=1)
     print(f'Director render completed in {time.monotonic()-clock:.1f}s', flush=True)
-    reviews = []
-    # One advisory benchmark comparison of the actual final render on BOTH
-    # paths. It never buys a rewrite or discards the valid owner preview.
-    assessment=dict(status='unavailable',score=None,revisions=[])
-    try:
-        sheet = shot_ends(reel, plan, work)
-        reply=ai([dict(role='system', content=REVIEW),
-            dict(role='user', content=[dict(type='text', text='Locked episode: '+json.dumps(plan.get('story',{}))+
-                '\nActual edit: '+json.dumps(plan['shots'])+'\nJoins: '+json.dumps(plan.get('boundaries',[]))),
-                img_part(sheet)] + [img_part(b,'low') for b in BENCH_SHEETS])])
-        if (not isinstance(reply,dict) or type(reply.get('score')) not in (int,float)
-                or not 0<=reply['score']<=10 or not isinstance(reply.get('revisions'),list)
-                or not all(isinstance(x,str) for x in reply['revisions'])):
-            raise ValueError('Invalid benchmark verdict')
-        reviews.append(reply)
-        assessment=dict(status='benchmark_pass' if reply['score']>=9 and not reply['revisions'] else 'needs_revision',
-                        score=reply['score'],revisions=reply['revisions'])
-    except Exception as exc:
-        print('Director advisory review deferred: '+type(exc).__name__, flush=True)
+    assessment=dict(status='not_requested',score=None,revisions=[])
     plan['benchmark_review']=assessment
     json.dump(plan,open(os.path.join(out,'plan.json'),'w'),indent=1)
-    json.dump(dict(model=MODEL, reviews=reviews, status='awaiting_owner_review',benchmark=assessment),
+    json.dump(dict(model=MODEL, reviews=[], status='awaiting_owner_review',benchmark=assessment),
               open(os.path.join(out, 'review.json'), 'w'), indent=1)
     print('done', reel, 'model', MODEL)
 
@@ -1531,5 +1522,6 @@ if __name__ == '__main__':
         category = str(exc) if str(exc) in ('deferred: openai budget', 'Studio model request failed', 'unpriced Studio model') else 'pipeline hold'
         print('Director hold: '+category, flush=True)
         sys.exit(1)
+
 
 
