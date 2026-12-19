@@ -1,6 +1,6 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { getEbayItemId } from '../../lib/inventory';
-import { ebayRecord, listingRecord, marketplaceRecord, platforms, readMarketplaceRegistry, type EbayAuditItem, type ListingRecord } from '../../lib/platform-listings';
+import { ebayRecord, listingRecord, marketplaceRecord, platforms, readMarketplaceRegistry, trackedPlatformRecords, type EbayAuditItem, type ListingRecord } from '../../lib/platform-listings';
 import ledger from '../../data/platform-listings.json';
 import { availableProducts } from '../../lib/shop';
 import { isRestricted, RESTRICTED } from '../../lib/postQueue';
@@ -27,7 +27,7 @@ export async function GET() {
   const timePath = 'src/data/ebay-audit-time.txt';
   const audit: Record<string, EbayAuditItem> = existsSync(auditPath) ? JSON.parse(readFileSync(auditPath, 'utf8')) : {};
   const verifiedAt = existsSync(timePath) ? readFileSync(timePath, 'utf8').trim() || null : null;
-  const tracked = ledger.items as Record<string, Record<string, ListingRecord>>;
+  const tracked = ledger.items as Record<string, Record<string, unknown>>;
   const items = (await availableProducts()).flatMap((product) => {
     const d = product.data;
     const id = getEbayItemId(d);
@@ -63,7 +63,7 @@ export async function GET() {
     ].map(plain).filter(Boolean);
     const records: Record<string, ListingRecord> = Object.fromEntries(Object.keys(platforms).map((platform) =>
       [platform, listingRecord('unknown', ['No confirmed repository record'])]));
-    Object.assign(records, tracked[d.slug], { ebay });
+    Object.assign(records, trackedPlatformRecords(tracked[d.slug]), { ebay });
     const marketplace = marketplaceRecord(d.slug, d.marketplaceUrl, listed);
     if (marketplace && (!tracked[d.slug]?.facebook_marketplace || records.facebook_marketplace.status === 'unknown')) {
       records.facebook_marketplace = marketplace;

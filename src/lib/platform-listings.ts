@@ -53,3 +53,14 @@ export function ebayRecord(id: string | null, audit: EbayAuditItem | undefined, 
   if (availability === 'IN_STOCK' || availability === 'LIMITED_STOCK') return listingRecord('posted', evidence, details);
   return listingRecord('unknown', evidence, { ...details, note: availability || 'Stock unverified' });
 }
+
+
+// Operational SKU metadata is not a channel record. Never expose last_error
+// or pipeline_state through the public crosslisting feed's platforms map.
+export function trackedPlatformRecords(row: Record<string, unknown> | undefined): Record<string, ListingRecord> {
+  return Object.fromEntries(Object.keys(platforms).flatMap(platform => {
+    const record = row?.[platform];
+    return record && typeof record === 'object' && 'status' in record
+      ? [[platform, record as ListingRecord]] : [];
+  }));
+}

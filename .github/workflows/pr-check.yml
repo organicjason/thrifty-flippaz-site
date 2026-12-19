@@ -40,6 +40,9 @@ jobs:
         run: |
           /usr/bin/python3 scripts/one_shot_policy.py
           /usr/bin/python3 scripts/one_shot_policy_test.py
+          /usr/bin/python3 scripts/ledger_adapter_test.py
+          /usr/bin/python3 scripts/test_check_marketplace_delivery.py
+          /usr/bin/python3 scripts/ledger_adapter.py --dry
           /usr/bin/python3 scripts/one_shot_finalize_test.py
           /usr/bin/python3 scripts/guide_openai_test.py
           node --test scripts/one_shot_recovery.test.mjs
