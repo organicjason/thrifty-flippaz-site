@@ -106,21 +106,6 @@ jobs:
           python3 -m pip install -q pillow
           python3 scripts/guide_claims_test.py
           python3 scripts/fetch_item_photos.py || echo '::warning::item photos unavailable; pages show the main photo only'
-      - uses: actions/cache@v4
-        id: meditative-media
-        with:
-          path: .cache/meditative-sounds
-          key: meditative-sounds-v1-${{ hashFiles('src/data/meditative-sounds.json', 'scripts/prepare_meditative_sounds.py') }}
-      - name: Install media staging tools
-        if: steps.meditative-media.outputs.cache-hit != 'true'
-        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone
-      - name: Stage owner-approved Meditative Sounds videos
-        env:
-          VIDEO_DRIVE_JSON: ${{ secrets.VIDEO_DRIVE_JSON }}
-          G_ID: ${{ secrets.VIDEO_CLIENT_ID }}
-          G_SECRET: ${{ secrets.VIDEO_CLIENT_SECRET }}
-          G_TOKEN: ${{ secrets.VIDEO_REFRESH_TOKEN }}
-        run: python3 scripts/prepare_meditative_sounds.py
       - run: npm run build
       - name: Install the browser used by crosslisting and social-card checks
         run: |
@@ -142,14 +127,6 @@ jobs:
           name: shop-filter-previews-${{ github.run_id }}
           path: shop-filter-previews/*.png
           if-no-files-found: warn
-      - name: Meditative Sounds header, layout and complete-video playback
-        run: node scripts/meditative_sounds_check.mjs
-      - uses: actions/upload-artifact@v4
-        if: github.event_name == 'pull_request'
-        with:
-          name: meditative-sounds-previews-${{ github.run_id }}
-          path: meditative-sounds-previews/*.png
-          if-no-files-found: error
       - name: Independent crosslisting queues stay isolated
         run: node --experimental-strip-types scripts/platform-ledger-check.mjs
       - name: Routine category admission does not drain coins and stickers
@@ -160,7 +137,7 @@ jobs:
           test -s dist/feeds/ig-ids.json
       - name: Key pages exist
         run: |
-          for page in index.html shop/index.html sell/index.html sales-calendar/index.html archive/index.html guides/index.html studio/index.html meditative-sounds/index.html 404.html; do
+          for page in index.html shop/index.html sell/index.html sales-calendar/index.html archive/index.html guides/index.html studio/index.html 404.html; do
             test -s "dist/$page" || { echo "::error::missing dist/$page"; exit 1; }
           done
           grep -q 'tf-banner' dist/index.html || { echo "::error::banner missing from home"; exit 1; }
@@ -175,4 +152,3 @@ jobs:
         run: node scripts/copy_guard.mjs
       - name: No broken internal links, images or missing titles/descriptions
         run: python3 scripts/site_health.py --dist dist --all --out site-health.md || { cat site-health.md >> "$GITHUB_STEP_SUMMARY"; exit 1; }
-

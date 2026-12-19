@@ -12,20 +12,15 @@ interface Props {
   compact?: boolean;   // shorter band (articles, small pages)
 }
 const { title, accent, eyebrow, image, position = 'center', compact = false } = Astro.props;
-const split = Astro.slots.has('aside');
 const src = image ? (image.startsWith('/') ? image : `/images/past-finds/${image}`) : null;
 ---
-<section class:list={['tf-hero', { 'tf-hero--photo': src, 'tf-hero--compact': compact, 'portal-hero': split }]} style={src ? `--hero: url("${src}"); --hero-pos: ${position};` : undefined}>
+<section class:list={['tf-hero', { 'tf-hero--photo': src, 'tf-hero--compact': compact }]} style={src ? `--hero: url("${src}"); --hero-pos: ${position};` : undefined}>
   {src && <div class="tf-hero__shade" aria-hidden="true"></div>}
-  <div class:list={['tf-wrap tf-hero__inner', { 'portal-hero__layout': split }]}>
-    <div class={split ? 'portal-hero__copy' : undefined}>
+  <div class="tf-wrap tf-hero__inner">
     <slot name="top" />
     {eyebrow && <span class="tf-eyebrow tf-eyebrow--gold">{eyebrow}</span>}
     <h1 class="tf-h tf-h--light tf-hero__h">{title}{accent && <> <em>{accent}</em></>}</h1>
     {Astro.slots.has('default') && <div class="tf-hero__sub"><slot /></div>}
     {Astro.slots.has('actions') && <div class="tf-hero__actions"><slot name="actions" /></div>}
-    </div>
-    {split && <slot name="aside" />}
   </div>
 </section>
-
