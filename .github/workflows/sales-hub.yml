@@ -162,7 +162,7 @@ jobs:
               f"- Duplicates collapsed: {report['duplicatesCollapsed']}",
               f"- Zero-result core zones: {', '.join(report['zeroResultCoreZones']) or 'none'}",
               f"- Areas searched in dated receipt: {report['coverage']['zonesSearched']}/{report['coverage']['zonesTotal']}",
-              f"- Sources delivering input: {report['coverage']['automatedSourcesWithInput']}/{report['coverage']['registeredSources']}",
+              f"- Sources delivering input: {report['coverage']['automatedSourcesWithInput']}/{report['coverage']['automatedSourcesEligible']} (automation-eligible; {report['coverage']['manualSources']} manual-only)",
               f"- Coverage alarm: {report['coverageAlarm']}",
               '',
               'Preview and candidate only. Release requires Site check, screenshot review and normal production PR merge.',
@@ -233,7 +233,7 @@ jobs:
               f"Zero-result core zones: {', '.join(report['zeroResultCoreZones']) or 'none'}",
               f"Failed sources: {', '.join(failed) or 'none'}",
               f"Areas not searched in today's dated receipt: {', '.join(report['unsearchedZones']) or 'none'}",
-              f"Sources with no delivered input: {', '.join(s['name'] for s in report['sources'] if s['status']=='not-searched') or 'none'}",
+              f"Sources with no delivered input: {', '.join(s['name'] for s in report['sources'] if s['status'] in ('not-searched', 'zero-input-results') and s['automationPermitted']) or 'none'}",
               '',
               'This is one deduplicated operational alert. Review the workflow artifact and source-attempt report; do not invent replacement events.',
           ]
