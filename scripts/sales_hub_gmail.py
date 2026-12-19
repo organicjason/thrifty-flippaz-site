@@ -72,16 +72,30 @@ def source_for(raw: bytes, sources: list[dict]) -> str:
     return "unmatched"
 
 
+def default_query(sources: list[dict]) -> str:
+    """Find authorized source senders even when a Gmail filter failed to label them."""
+    domains = set()
+    for source in sources:
+        if not source.get("automationPermitted") or source.get("adapter") != "email" or source["id"] == "direct-submission":
+            continue
+        host = (urlparse(source.get("url", "")).hostname or "").removeprefix("www.")
+        if host.endswith(".craigslist.org"):
+            host = "craigslist.org"
+        if host:
+            domains.add(host)
+    return 'newer_than:21d {label:tf-sales-sources subject:"[TF SALE SUBMISSION]" ' + " ".join("from:" + domain for domain in sorted(domains)) + "}"
+
+
 def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("--sources", default="data/sales/sources.json")
     parser.add_argument("--output", default="build/sales-email-inbox")
-    parser.add_argument("--query", default=os.environ.get("SALES_GMAIL_QUERY", "newer_than:21d {label:tf-sales-sources subject:\"[TF SALE SUBMISSION]\"}"))
+    parser.add_argument("--query", default=os.environ.get("SALES_GMAIL_QUERY"))
     parser.add_argument("--limit", type=int, default=200)
     args = parser.parse_args()
     sources = json.loads(Path(args.sources).read_text())["sources"]
     token = access_token()
-    query = urllib.parse.quote(args.query)
+    query = urllib.parse.quote(args.query or default_query(sources))
     messages = []
     page_token = ""
     while len(messages) < args.limit:
@@ -99,7 +113,7 @@ def main() -> int:
     for item in messages[:args.limit]:
         message = request_json(f"https://gmail.googleapis.com/gmail/v1/users/me/messages/{item['id']}?format=raw", token=token)
         raw = base64.urlsafe_b64decode(message["raw"] + "=" * (-len(message["raw"]) % 4))
-        source_id = source_for(raw, sources)
+        source_id = source_for(raw, [source for source in sources if source.get("automationPermitted") and source.get("adapter") == "email"])
         (output / f"{source_id}-{item['id']}.eml").write_bytes(raw)
         matched += source_id != "unmatched"
         unmatched += source_id == "unmatched"
