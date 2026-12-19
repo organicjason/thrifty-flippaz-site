@@ -5056,5 +5056,30 @@
   "fb_id": "1445882415278612_122111339883573411",
   "fb_published_at": 1797616154,
   "fb_story_id": "off"
+ },
+ "walthour-educational": {
+  "attempt_at": 1797625832,
+  "media_id": "18114411518307937",
+  "permalink": "https://www.instagram.com/p/DhGnoTso5UO/",
+  "at": 1797625963,
+  "hour_pt": 12,
+  "weekday": "Fri",
+  "category": "guide",
+  "price": null,
+  "tags": [
+   "#thriftingtips",
+   "#vintagesculpture",
+   "#santacruzvintage",
+   "#bayareavintage",
+   "#thriftyflippaz"
+  ],
+  "photos": 5,
+  "pace": "A",
+  "format": "carousel",
+  "tagset": "#thriftingtips #vintagesculpture #santacruzvintage #bayareavintage #thriftyflippaz",
+  "via": "cloudflare",
+  "story_id": "18114835364243346",
+  "fb_attempt_at": 1797625979,
+  "fb_claim": "local"
  }
 }
