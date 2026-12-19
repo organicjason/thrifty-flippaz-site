@@ -204,10 +204,6 @@
           "data/marketplace/marketplace-posted.json (Dash)"
         ]
       }
-    },
-    "tf-e4a3b816b49a079daae47cce": {
-      "pipeline_state": "READY_TO_LIST",
-      "last_error": ""
     }
   }
 }
