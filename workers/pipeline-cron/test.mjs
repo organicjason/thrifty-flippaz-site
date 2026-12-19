@@ -58,8 +58,14 @@ const savedNow = Date.now; Date.now = () => slots + 1000;
 try {
   await clock.scheduled({cron:"unknown",scheduledTime:slots}, fresh());
   assert.equal(seen.length,dispatches);
-  const live = fresh(); await clock.scheduled(event,live);
+  // Actual cron history shows a :03 invocation delivered 23 seconds into its minute.
+  Date.now = () => slots + 24_000;
+  const live = fresh(); await clock.scheduled({...event,scheduledTime:slots+23_456},live);
   assert.equal(JSON.parse(live.kv["intake-last"]).state,"COMPLETED");
   assert.equal(seen.slice(dispatches).filter(x=>x.method==="POST").length,1);
+  assert.equal(JSON.parse(live.kv["intake-last"]).slot, "2026-12-19T18:33:00.000Z");
+  assert.equal((await intakeTick({...event,scheduledTime:slots+24_000},live,slots+25_000)).error,"SLOT_ALREADY_CONSUMED");
+  assert.equal(seen.slice(dispatches).filter(x=>x.method==="POST").length,1);
+  assert.equal((await intakeTick({...event,scheduledTime:slots+60_000},fresh(),slots+60_000)).error,"INVALID_OR_STALE_SLOT");
 } finally { Date.now = savedNow; }
 console.log("scheduled handler dispatches only the isolated fixed trigger");

@@ -50,10 +50,12 @@ export async function intakeTick(event, env, now = Date.now()) {
   const when = event.scheduledTime;
   if (event.cron !== INTAKE_CRON || !Number.isFinite(when) ||
       when > now || now - when >= 30 * 60_000 ||
-      when % 60_000 !== 0 || ![3, 33].includes(new Date(when).getUTCMinutes())) {
+      ![3, 33].includes(new Date(when).getUTCMinutes())) {
     return { state: "FAILED", error: "INVALID_OR_STALE_SLOT" };
   }
-  const slot = new Date(when).toISOString();
+  // Cloudflare records trigger delivery with seconds/milliseconds (19:03:23).
+  // Canonicalize the scheduled minute for deduplication and the intake input.
+  const slot = new Date(Math.floor(when / 60_000) * 60_000).toISOString();
   // Reuse the existing clock KV, not an inventory queue. Claim a slot once with
   // a final failure default; interruption cannot create a retry or pending task.
   const previous = await env.STATE.get(INTAKE_RECEIPT);
@@ -96,7 +98,10 @@ export async function intakeTick(event, env, now = Date.now()) {
 
 export default {
   async scheduled(event, env) {
-    if (event.cron === INTAKE_CRON) await intakeTick(event, env);
+    if (event.cron === INTAKE_CRON) {
+      const receipt = await intakeTick(event, env);
+      if (receipt.state === "FAILED") console.warn("FAILED intake clock: " + receipt.error);
+    }
     else if (event.cron === "*/20 * * * *") await tick(env);
   },
   async fetch(request, env) {   // read-only status: last tick and what it did; no secrets
