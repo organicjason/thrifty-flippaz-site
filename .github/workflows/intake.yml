@@ -1,0 +1,63 @@
+name: Intake (phone photos -> listings)
+# Jay drops photos in the "TF Intake" Drive folder: one subfolder per item (repo variable INTAKE_FOLDER
+# holds the folder link; shared "Anyone with the link", Viewer). Nightly loop:
+#  1. publish: drafts Jay approved -> item pages (src/content/products + public/assets)
+#     on branch intake/<date> off production/cloudflare + PR (the nightly agent merges, AGENTS.md §2/§4).
+#  2. prepare: new item folders -> cleaned photos + numbered contact sheet on branch intake-data,
+#     items/<id>/. The 1:17 AM Claude run identifies, comps and drafts each (draft.json, AGENTS.md §6.10)
+#     and lists its questions for Jay on the "Intake review" issue.
+# Never posts anything: the Instagram/Facebook poster is separate and stays paused until Jay says go.
+on:
+  schedule:
+    - cron: '47 8 * * *'   # 12:47 AM Pacific, before the 1:17 AM nightly agent
+  workflow_dispatch:
+    inputs:
+      folder:
+        description: Drive folder link (optional; defaults to repo variable INTAKE_FOLDER)
+        required: false
+permissions:
+  contents: write
+  pull-requests: write
+concurrency: intake
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+      FOLDER: ${{ inputs.folder || vars.INTAKE_FOLDER || 'https://drive.google.com/drive/folders/13lOakVlfcNvp6nNapP0kbHmAIBV-KJ9G' }}  # TF Intake (thriftyflippaz@gmail.com)
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup
+        run: |
+          pip install -q pillow pillow-heif gdown
+          git config user.name "tf-intake"; git config user.email "tf-intake@users.noreply.github.com"
+          if git ls-remote --exit-code --heads origin intake-data >/dev/null; then
+            git fetch -q --depth=1 origin intake-data:refs/remotes/origin/intake-data
+            git worktree add -q -B intake-data data origin/intake-data
+          else
+            git worktree add -q --orphan -b intake-data data
+            mkdir -p data/items && echo "Intake photos, sheets and drafts. See .github/workflows/intake.yml" > data/README.md
+          fi
+          git fetch -q --depth=1 origin production/cloudflare:refs/remotes/origin/production/cloudflare
+      - name: Publish approved drafts -> intake branch + PR
+        run: |
+          ls data/items/*/draft.json >/dev/null 2>&1 || { echo "no drafts yet"; exit 0; }
+          BR="intake/$(date -u +%Y-%m-%d)-${GITHUB_RUN_ID}"
+          git worktree add -q -b "$BR" site origin/production/cloudflare
+          (cd site && python3 scripts/intake/publish.py --data ../data | tee ../publish.log)
+          N=$(grep -oP '^\K\d+(?= published)' publish.log || echo 0)
+          if [ "$N" -gt 0 ]; then
+            cd site && git add -A src/content/products public/assets && git commit -qm "Shop: $N new item(s) from intake" && git push -q origin "$BR" && cd ..
+            gh pr create --base production/cloudflare --head "$BR" --title "Shop: $N new item(s) from intake" \
+              --body "Items Jay approved on the Intake review issue. $(grep 'published /shop' publish.log | sed 's/^/ /')  Check 390px + 1280px, then merge (AGENTS.md §2)." \
+              || echo "::notice::branch $BR pushed; the nightly agent opens the PR"
+          fi
+          { echo "### Publish"; sed 's/^/- /' publish.log; } >> "$GITHUB_STEP_SUMMARY"
+          cd data && git add -A && (git commit -qm "published $N" && git push -q origin intake-data || true)
+      - name: Prepare new item folders
+        run: |
+          [ -n "$FOLDER" ] || { echo "::notice::No INTAKE_FOLDER set yet. Nothing to pull."; exit 0; }
+          python3 scripts/intake/prepare.py --folder "$FOLDER" --data data | tee prepare.log
+          cd data && git add -A && (git commit -qm "intake $(date -u +%F)" && git push -q origin intake-data || echo "nothing new")
+          { echo "### New items"; sed 's/^/- /' ../prepare.log; } >> "$GITHUB_STEP_SUMMARY"
