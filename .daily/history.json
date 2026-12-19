@@ -1,6 +1,6 @@
 {
  "are-my-old-coins-worth-anything": {
-  "next": 8,
+  "next": 9,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:1879S_Morgan_Dollar_NGC_MS67plus_Obverse.png",
    "https://commons.wikimedia.org/wiki/File:1879S_Morgan_Dollar_NGC_MS67plus_Reverse.png",
@@ -13,6 +13,7 @@
    "https://commons.wikimedia.org/wiki/File:2009-lincoln-cent-penny-birth-childhood-kentucky-uncirculated-reverse-768x768.jpg",
    "https://commons.wikimedia.org/wiki/File:2018-S_proof_Lincoln_cent_obverse_(reverse_cameo).jpg",
    "https://commons.wikimedia.org/wiki/File:2021-morgan-dollar-anniversary-coin-uncirculated-reverse-cc-privy-mark.png",
+   "https://commons.wikimedia.org/wiki/File:A_silver_proof_state_quarter_of_USA,_graded_by_ICG_(Independent_Coin_Grading).jpg",
    "https://commons.wikimedia.org/wiki/File:Black_Toned_Lincoln_Cent_1928_(reverse)_(3301766983).jpg",
    "https://commons.wikimedia.org/wiki/File:GASPARRO,_Frank_design_artwork_for_reverse_of_US_Lincoln_cent_(Lincoln_Memorial).jpg",
    "https://commons.wikimedia.org/wiki/File:GASPARRO,_Frank_design_artwork_for_reverse_of_US_Lincoln_cent_(Shield).jpg",
@@ -24,7 +25,7 @@
   ]
  },
  "are-my-old-dolls-worth-anything": {
-  "next": 7,
+  "next": 9,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:Anna_by_J._D._Kestner,_Germany,_and_baby_doll,_bisque_heads_circa_1900_-_Fairbanks_Museum_and_Planetarium_-_DSC04293.JPG",
    "https://commons.wikimedia.org/wiki/File:Balljointed_bisque_head_doll.jpg",
@@ -39,7 +40,7 @@
   ]
  },
  "are-my-old-legos-worth-anything": {
-  "next": 10,
+  "next": 12,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:Batman_lego_minifigure_1.jpg",
    "https://commons.wikimedia.org/wiki/File:Batman_lego_minifigure_2.jpg",
@@ -71,14 +72,16 @@
   ]
  },
  "are-my-old-stamps-worth-money": {
-  "next": 8,
+  "next": 9,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:%E2%80%9CWORLD%E2%80%99S_PANAMA-PACIFIC_EXPOSITION_IN_SAN_FRANCISCO_1915%E2%80%9D_cancellation_ink_stamp_and_postmark_-_1914_Postcard_Back_KAMENS3_(cropped).jpg",
    "https://commons.wikimedia.org/wiki/File:One_cent_cordials,_wines,_etc._revenue_stamp,_perforated_10,_USIR_watermark_(1914).jpg",
    "https://commons.wikimedia.org/wiki/File:One_cent_cordials,_wines,_etc._revenue_stamp,_perforated_10,_USPS_watermark_(1914).jpg",
    "https://commons.wikimedia.org/wiki/File:One_half-cent_cordials,_wines,_etc._revenue_stamp,_perforated_10,_USPS_watermark_(1914).jpg",
+   "https://commons.wikimedia.org/wiki/File:Pen-cancellation-full.jpg",
    "https://commons.wikimedia.org/wiki/File:Postage_Stamp,_Belgian_Congo,_15c.jpg",
    "https://commons.wikimedia.org/wiki/File:Special-cancellation_stamp-ramvilas-gajanand-sharma.jpg",
+   "https://commons.wikimedia.org/wiki/File:Stamp_cancellation_machine.jpg",
    "https://commons.wikimedia.org/wiki/File:Stamp_cancellation_of_Esino_Lario_A04.jpg",
    "https://commons.wikimedia.org/wiki/File:Stamp_cancellation_of_Esino_Lario_A05.jpg",
    "https://commons.wikimedia.org/wiki/File:Two_cents_cordials,_wines,_etc._revenue_stamp,_perforated_10,_USIR_watermark_(1914).jpg",
@@ -93,7 +96,7 @@
   ]
  },
  "are-old-sports-medals-worth-anything": {
-  "next": 8,
+  "next": 10,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:1950_European_Athletics_Championships_Gold_Medal_for_the_200m.jpg",
    "https://commons.wikimedia.org/wiki/File:1992_Olympic_Baseball_Player-Proof_Dollar_(reverse).jpg",
@@ -114,7 +117,7 @@
   ]
  },
  "are-old-videos-worth-anything": {
-  "next": 7,
+  "next": 8,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:2023_Kaseta_VHS,_magnetofonowa_i_minikaseta.jpg",
    "https://commons.wikimedia.org/wiki/File:2023_Kaseta_VHS_(1).jpg",
@@ -127,9 +130,12 @@
    "https://commons.wikimedia.org/wiki/File:Betamax_blank_top_(modified)_(tape_only).jpg",
    "https://commons.wikimedia.org/wiki/File:Betamax_cassette_of_a_gay_pornographic_film_donated_to_the_Centre_d%27Archives_LGBTQI%2B_Paris_%C3%8Ele-de-France.jpg",
    "https://commons.wikimedia.org/wiki/File:Betamax_cassettes_on_display.jpg",
+   "https://commons.wikimedia.org/wiki/File:Blockbuster_VHS_Tape.jpg",
    "https://commons.wikimedia.org/wiki/File:Circa_1981_SCENE_E_180_VHS_video_cassette_view_1.jpg",
    "https://commons.wikimedia.org/wiki/File:Circa_1981_SCENE_E_180_VHS_video_cassette_view_2.jpg",
    "https://commons.wikimedia.org/wiki/File:Circa_1981_SCENE_E_180_VHS_video_cassette_view_3.jpg",
+   "https://commons.wikimedia.org/wiki/File:Frontside_of_a_VHS_Tape.jpg",
+   "https://commons.wikimedia.org/wiki/File:Sanyo_VHS_tape_made_by_Funai_Electric_20100828.jpg",
    "https://commons.wikimedia.org/wiki/File:Sony-Betamax-Recorder.jpg",
    "https://commons.wikimedia.org/wiki/File:Sony_BetaMax_Beta_HiFi_SL_2710_foto_by_andy_hemmer_cincinnati.jpg",
    "https://commons.wikimedia.org/wiki/File:Sony_betamax_cassette_L-750_SD_195min_recordingtime.png",
@@ -138,12 +144,14 @@
    "https://commons.wikimedia.org/wiki/File:VHS_Video_Head_Cleaner_cassette.jpg",
    "https://commons.wikimedia.org/wiki/File:VHS_cassette.png",
    "https://commons.wikimedia.org/wiki/File:VHS_cassette_with_ruler.jpg",
+   "https://commons.wikimedia.org/wiki/File:VHS_tape_with_time_scale.jpg",
    "https://commons.wikimedia.org/wiki/File:VHS_videocassette_-_back.jpg",
-   "https://commons.wikimedia.org/wiki/File:VHS_videocassette_-_front.jpg"
+   "https://commons.wikimedia.org/wiki/File:VHS_videocassette_-_front.jpg",
+   "https://commons.wikimedia.org/wiki/File:Vhs_tape_label_001.jpg"
   ]
  },
  "are-pogs-worth-anything": {
-  "next": 8,
+  "next": 10,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:1930_-_Milk_Bottle_Top_-_Freemans_Dairy_-_Allentown_PA.jpg",
    "https://commons.wikimedia.org/wiki/File:1931_-_Freemans_Milk_Bottle_Lid_-_Allentown_PA.jpg",
@@ -156,7 +164,7 @@
   ]
  },
  "are-vintage-ties-worth-anything": {
-  "next": 9,
+  "next": 11,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:Burgess_of_Guild,_Aberdeen_tie.jpg",
    "https://commons.wikimedia.org/wiki/File:Mr._Rothenberg_stitching_neckties_in_small_inner_bed-room._See_photo_and_label_2877._LOC_nclc.04197.jpg",
@@ -166,7 +174,7 @@
   ]
  },
  "best-antique-stores-in-santa-cruz": {
-  "next": 9,
+  "next": 11,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:20241018_Grey_Pottery_Ding_with_Basket_Mark,_Guchengzhai_Site.jpg",
    "https://commons.wikimedia.org/wiki/File:20241018_Grey_Pottery_Ding_with_Cord_Mark,_Xishicun_Site.jpg",
@@ -180,8 +188,11 @@
   ]
  },
  "best-consignment-stores-in-santa-cruz": {
-  "next": 6,
+  "next": 8,
   "seen": [
+   "https://commons.wikimedia.org/wiki/File:1935-45_Prada_handbag,_tooled_and_gilded_leather_01.jpg",
+   "https://commons.wikimedia.org/wiki/File:1935-45_Prada_handbag,_tooled_and_gilded_leather_02.jpg",
+   "https://commons.wikimedia.org/wiki/File:1935-45_Prada_handbag,_tooled_and_gilded_leather_03.jpg",
    "https://commons.wikimedia.org/wiki/File:Antique_%27Star%27_model_barber_chair.jpg",
    "https://commons.wikimedia.org/wiki/File:Antique_Chair_In_Empress_Garden_Pune.jpg",
    "https://commons.wikimedia.org/wiki/File:Antique_Italian_nestle_chair_(46058694224).jpg",
@@ -194,18 +205,24 @@
    "https://commons.wikimedia.org/wiki/File:HK_clothing_brand_label_August_2021_SS2_02.jpg",
    "https://commons.wikimedia.org/wiki/File:HK_clothing_brand_label_ZARA_August_2021_SS2.jpg",
    "https://commons.wikimedia.org/wiki/File:HK_clothing_brand_label_ZARA_August_2021_SS2_02.jpg",
+   "https://commons.wikimedia.org/wiki/File:Leather_handbag_by_Les_cuirs_d%27Agathe_(DSC07738).jpg",
    "https://commons.wikimedia.org/wiki/File:Meico_Fell_-_fur_clothing_label.jpg",
-   "https://commons.wikimedia.org/wiki/File:Pelzwaren_Paul_Wernicke,_Bitterfeld,_clothing_labels.jpg"
+   "https://commons.wikimedia.org/wiki/File:Pelzwaren_Paul_Wernicke,_Bitterfeld,_clothing_labels.jpg",
+   "https://commons.wikimedia.org/wiki/File:Tooled_leather_handbag_by_N._Raddi,_late_1930s-early_1940s_01.jpg"
   ]
  },
  "best-place-to-sell-coins-for-cash": {
-  "next": 8,
+  "next": 9,
   "seen": [
+   "https://commons.wikimedia.org/wiki/File:02021_Hoard_from_Cichob%C3%B3rz,_imitation_of_the_Roman_silver_coins.jpg",
+   "https://commons.wikimedia.org/wiki/File:02021_Hoard_of_Roman_silver_coins_from_Cichob%C3%B3rz.jpg",
    "https://commons.wikimedia.org/wiki/File:Aksu_mint_%22Red_Cash%22_mint_marks_%E1%A0%A0%E1%A1%B4%E1%A0%B0%E1%A1%A0_%26_%D8%A6%D8%A7%D9%82%D8%B3%DB%87.png",
    "https://commons.wikimedia.org/wiki/File:American-Gold-Eagle.jpg",
    "https://commons.wikimedia.org/wiki/File:American-Gold-Eagle_fut.jpg",
    "https://commons.wikimedia.org/wiki/File:American-Gold-Eagle_rv.jpg",
    "https://commons.wikimedia.org/wiki/File:Chandori_Rupee,_Mint_Marks.jpg",
+   "https://commons.wikimedia.org/wiki/File:Coin_hoard_(1292_coins)_Silver_Amba_Ghat,_Vadnagar_11th-_13th_century_CE,_Vadnagar_Museum_Gujarat.jpg",
+   "https://commons.wikimedia.org/wiki/File:Coins_of_the_Italian_Republic_(500_Lire)_silver_(Caravels).png",
    "https://commons.wikimedia.org/wiki/File:Foreign_Mint_marks_on_Indian_Coins.jpg",
    "https://commons.wikimedia.org/wiki/File:Kang_Hsi_T%27ung_Pao_poem_coin_(Chekiang_mint)_-_John_Ferguson.jpg",
    "https://commons.wikimedia.org/wiki/File:Kang_Hsi_T%27ung_Pao_poem_coin_(Fukien_mint)_-_John_Ferguson.jpg",
@@ -219,11 +236,12 @@
    "https://commons.wikimedia.org/wiki/File:Silver_Coin_of_Sher_Shah_Suri,_Shergarh_Mint,_circa_950_AH,_INHCRF_Coin_Museum,_Nashik,_Maharashtra.jpg",
    "https://commons.wikimedia.org/wiki/File:Silver_Ilahi_coin_of_Akbar_(1556-1605_CE);_Patna_Mint;_Indian_Museum_Kolkata.jpg",
    "https://commons.wikimedia.org/wiki/File:Silver_Rupee_of_Mughal_Emperor_Akbar_,_Heberden_Coin_Room,_Ashmolean_Museum,_Oxford.jpg",
-   "https://commons.wikimedia.org/wiki/File:Silver_coin_of_Augustus,_27_BCE-14_CE,_Fitzwilliam_Museum_Cambridge.jpg"
+   "https://commons.wikimedia.org/wiki/File:Silver_coin_of_Augustus,_27_BCE-14_CE,_Fitzwilliam_Museum_Cambridge.jpg",
+   "https://commons.wikimedia.org/wiki/File:Silver_coins,_Bank_check,_Rostov-on-Don,_Russia.jpg"
   ]
  },
  "best-thrift-stores-in-santa-cruz": {
-  "next": 7,
+  "next": 9,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:Levi%27s_501_%27150th_Birhday%27_Red_Tab_(2025-12-28).jpg",
    "https://commons.wikimedia.org/wiki/File:Levi%27s_501_%27Plant_Based%27_Red_Tab_(2026-01-24).jpg",
@@ -239,7 +257,7 @@
   ]
  },
  "best-vintage-stores-in-santa-cruz": {
-  "next": 9,
+  "next": 11,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:Denim_jacket_cuff_closeup.jpg",
    "https://commons.wikimedia.org/wiki/File:Denim_jacket_details.jpg",
@@ -254,9 +272,14 @@
   ]
  },
  "best-way-to-sell-an-inherited-coin-collection": {
-  "next": 8,
+  "next": 11,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:1983_Prestige_Proof_Set_Back.jpg",
+   "https://commons.wikimedia.org/wiki/File:1983_Prestige_Proof_Set_Front.jpg",
+   "https://commons.wikimedia.org/wiki/File:1984_Prestige_Proof_Set_Back.jpg",
+   "https://commons.wikimedia.org/wiki/File:1984_Prestige_Proof_Set_Front.jpg",
+   "https://commons.wikimedia.org/wiki/File:1986_Prestige_Proof_Set_Back.jpg",
+   "https://commons.wikimedia.org/wiki/File:1987_Prestige_Proof_Set_Back.jpg",
    "https://commons.wikimedia.org/wiki/File:1988_Prestige_Proof_Set_Back.jpg",
    "https://commons.wikimedia.org/wiki/File:1993_Prestige_Proof_Set_Back.jpg",
    "https://commons.wikimedia.org/wiki/File:1994_Prestige_Proof_Set_Back.jpg",
@@ -283,10 +306,11 @@
   ]
  },
  "bolo-hits-2026-12-05": {
-  "next": 8,
+  "next": 9,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:2024.10.07_Charles_Ahrenfeldt_Limoges_Porcelain_Mark.jpg",
    "https://commons.wikimedia.org/wiki/File:Attendant_wearing_sharbush_headgear._Ceramic,_glaze,_overglaze_enamel_-_Tokyo_National_Museum_-_Tokyo,_Japan.jpg",
+   "https://commons.wikimedia.org/wiki/File:Glaze_Spraying_di_Kilang_Claytan.png",
    "https://commons.wikimedia.org/wiki/File:Mezhyhirya_porcelain_mark.png",
    "https://commons.wikimedia.org/wiki/File:Mezhyhirya_porcelain_marks_01.png",
    "https://commons.wikimedia.org/wiki/File:Mezhyhirya_porcelain_marks_02.png",
@@ -295,16 +319,19 @@
    "https://commons.wikimedia.org/wiki/File:Pot,_crackle_glaze_ceramic_-_15th-16th_century_AD_-_Vietnam_National_Museum_of_Fine_Arts_-_Hanoi,_Vietnam_-_DSC05339.JPG",
    "https://commons.wikimedia.org/wiki/File:Pot,_crackle_glaze_ceramic_-_15th-16th_century_AD_-_Vietnam_National_Museum_of_Fine_Arts_-_Hanoi,_Vietnam_-_DSC05340.JPG",
    "https://commons.wikimedia.org/wiki/File:Pyrex_and_PYREX.jpg",
+   "https://commons.wikimedia.org/wiki/File:Red_ceramic_glaze.jpg",
+   "https://commons.wikimedia.org/wiki/File:Slat_glaze_ceramic_jug_-_DPLA_-_a960a6bd0872d092b6cd3bbb77ac4a24.jpg",
    "https://commons.wikimedia.org/wiki/File:Vintage_PYREX_1400-F_Smoked_Amber_Fireside_Glass_Mug.jpg"
   ]
  },
  "bolo-hits-2026-12-06": {
-  "next": 7,
+  "next": 8,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:Dr._Martens_1461_%26_Levi%27s_501_(2025-12-18).jpg",
    "https://commons.wikimedia.org/wiki/File:Kurt_Cobain_Levi%27s_501_jeans_Amped_exhibition.jpg",
    "https://commons.wikimedia.org/wiki/File:Kurt_Cobain_Levi%27s_501_jeans_back_view.jpg",
    "https://commons.wikimedia.org/wiki/File:Kurt_Cobain_Levi%27s_501_jeans_display.jpg",
+   "https://commons.wikimedia.org/wiki/File:Lee_jeans.jpg",
    "https://commons.wikimedia.org/wiki/File:Levi%27s_501.jpg",
    "https://commons.wikimedia.org/wiki/File:Levi%27s_501_%27150th_Birhday%27_Red_Tab_(2025-12-28).jpg",
    "https://commons.wikimedia.org/wiki/File:Levi%27s_501_%27Plant_Based%27_Red_Tab_(2026-01-24).jpg",
@@ -321,11 +348,13 @@
    "https://commons.wikimedia.org/wiki/File:Levi%27s_501_raw_jeans.jpg",
    "https://commons.wikimedia.org/wiki/File:Levi%27s_Blank_Tab,_Levi%27s_501_(2025-12-19)_1.jpg",
    "https://commons.wikimedia.org/wiki/File:Levi%27s_Blank_Tab,_Levi%27s_501_(2025-12-19)_2.jpg",
-   "https://commons.wikimedia.org/wiki/File:Photo_%C3%A9tiquette_Levi%27s_501.jpg"
+   "https://commons.wikimedia.org/wiki/File:Photo_%C3%A9tiquette_Levi%27s_501.jpg",
+   "https://commons.wikimedia.org/wiki/File:Wrangler_13MWZ_jeans_back_detail_(2026-01-27)_2.jpg",
+   "https://commons.wikimedia.org/wiki/File:Wrangler_jeans_back_detail_(2026-01-27).jpg"
   ]
  },
  "bolo-hits-2026-12-07": {
-  "next": 7,
+  "next": 10,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:Griswold-Cast-Iron-Dutch-Oven.png",
    "https://commons.wikimedia.org/wiki/File:Griswold-Erie-Cast-Iron-Skillet.png",
@@ -342,7 +371,7 @@
   ]
  },
  "bolo-hits-2026-12-08": {
-  "next": 9,
+  "next": 11,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:Counterfeit_Game_Boy_cartridge.jpg",
    "https://commons.wikimedia.org/wiki/File:Game_Boy_Advance_Game_Pak_Board.jpg",
@@ -371,8 +400,10 @@
   ]
  },
  "buying-and-selling-antiques-collectibles-in-santa-cruz": {
-  "next": 5,
+  "next": 6,
   "seen": [
+   "https://commons.wikimedia.org/wiki/File:-Coins_-copper_-old_coins_-value.jpg",
+   "https://commons.wikimedia.org/wiki/File:3_Strings_of_copper(-alloy)_cash_coins_-_Illustrations_of_ancient_tales_-_Collect-a-thon.jpg",
    "https://commons.wikimedia.org/wiki/File:Antique_furniture.jpg",
    "https://commons.wikimedia.org/wiki/File:Antique_furniture_at_Antixx_Unique_furniture.jpg",
    "https://commons.wikimedia.org/wiki/File:Arthur_%26_Bond_sterling_silver_wood_tray_mark.png",
@@ -391,12 +422,13 @@
    "https://commons.wikimedia.org/wiki/File:HK_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E9%A6%99%E6%B8%AF%E6%9C%83%E5%B1%95_HKCEC_%E4%B8%AD%E5%9C%8B%E5%98%89%E5%BE%B7%E5%9C%8B%E9%9A%9B%E6%8B%8D%E8%B3%A3_China_Guardian_Autumn_Auction_%E5%8F%A4%E8%91%A3%E5%82%A2%E4%BF%B1_antique_furniture_October_2023_R12S_08.jpg",
    "https://commons.wikimedia.org/wiki/File:HK_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E9%A6%99%E6%B8%AF%E6%9C%83%E5%B1%95_HKCEC_%E4%B8%AD%E5%9C%8B%E5%98%89%E5%BE%B7%E5%9C%8B%E9%9A%9B%E6%8B%8D%E8%B3%A3_China_Guardian_Autumn_Auction_%E5%8F%A4%E8%91%A3%E5%82%A2%E4%BF%B1_antique_furniture_October_2023_R12S_09.jpg",
    "https://commons.wikimedia.org/wiki/File:HK_%E7%81%A3%E4%BB%94%E5%8C%97_Wan_Chai_North_%E9%A6%99%E6%B8%AF%E6%9C%83%E5%B1%95_HKCEC_%E4%B8%AD%E5%9C%8B%E5%98%89%E5%BE%B7%E5%9C%8B%E9%9A%9B%E6%8B%8D%E8%B3%A3_China_Guardian_Autumn_Auction_%E5%8F%A4%E8%91%A3%E5%82%A2%E4%BF%B1_antique_furniture_October_2023_R12S_10.jpg",
+   "https://commons.wikimedia.org/wiki/File:Indonesian_bulk_strings_of_cash_coins_-_Scott_Semans.jpg",
    "https://commons.wikimedia.org/wiki/File:Silver_Spoon,_Birmingham_(edit,_maker%27s_marks).jpg",
    "https://commons.wikimedia.org/wiki/File:Silver_maker%27s_mark_for_Alexander_Crichton.jpg"
   ]
  },
  "do-antique-shops-buy-from-individuals": {
-  "next": 8,
+  "next": 11,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:Backstamp_di_bawah_mangkuk_seramik.jpg",
    "https://commons.wikimedia.org/wiki/File:Cassells_Carpentry.182_Dovetail_Lap_Joint.png",
@@ -410,9 +442,11 @@
    "https://commons.wikimedia.org/wiki/File:Hines_Bros_Opaque_Porcelaine_Manufacturers_backstamp_1886-1907.jpg",
    "https://commons.wikimedia.org/wiki/File:Iroquois-china_backstamp.jpg",
    "https://commons.wikimedia.org/wiki/File:Legend_Backstamp_Di_Atas_Seramik.png",
+   "https://commons.wikimedia.org/wiki/File:Meteora_DoveTail.jpg",
    "https://commons.wikimedia.org/wiki/File:Signature_Amasis_Louvre_F30.jpg",
    "https://commons.wikimedia.org/wiki/File:Signature_Lusiades_MBA_Lyon_E387.jpg",
    "https://commons.wikimedia.org/wiki/File:Signature_Nikosthenes_F102.jpg",
+   "https://commons.wikimedia.org/wiki/File:Tom_Bensari_workshop_dovetail_joint_2026.jpg",
    "https://commons.wikimedia.org/wiki/File:White_Cloud_Farms_Pottery_apple_pottery_mark.jpg"
   ]
  },
@@ -434,17 +468,22 @@
   ]
  },
  "estate-cleanout-in-santa-cruz-county-what-to-do-with-a-house-full-of-stuff": {
-  "next": 8,
+  "next": 9,
   "seen": [
+   "https://commons.wikimedia.org/wiki/File:2024.11.03_Palesse_Pottery_in_Museum_Belarusian_Folk_Art.jpg",
    "https://commons.wikimedia.org/wiki/File:Agfa-box-45_Vintage_analog_film_camera_Nemat_Zadeh_Mohammad_14.jpg",
    "https://commons.wikimedia.org/wiki/File:Agfa-box-45_Vintage_analog_film_camera_Nemat_Zadeh_Mohammad_21.jpg",
    "https://commons.wikimedia.org/wiki/File:Ansco_Vintage_camera_-_1903.jpg",
+   "https://commons.wikimedia.org/wiki/File:Art_deco,pottery,vase,Pitcher.jpg",
+   "https://commons.wikimedia.org/wiki/File:Bretby_Art_Pottery_sign.jpg",
+   "https://commons.wikimedia.org/wiki/File:Bretby_art_pottery,_vaso_clanta_ware,_UK_1895_ca.jpg",
    "https://commons.wikimedia.org/wiki/File:Child_interacting_with_a_vintage_camera_on_a_wooden_table.jpg",
    "https://commons.wikimedia.org/wiki/File:Clix_De_Luxe_Camera.jpg",
    "https://commons.wikimedia.org/wiki/File:Facade_of_the_Vintage_Camera_Museum_20170819.jpg",
    "https://commons.wikimedia.org/wiki/File:Facade_of_the_Vintage_Camera_Museum_20170820.jpg",
    "https://commons.wikimedia.org/wiki/File:Group_of_Vintage_Minature_Novelty_Cameras-_HIT_Camera,_Minetta_Camera_%26_Kent_Camera_(8453592003).jpg",
    "https://commons.wikimedia.org/wiki/File:OH!_Look_its_6_30,_Time_for_a_Vintage_Camera_(51952884425).jpg",
+   "https://commons.wikimedia.org/wiki/File:Pottery_art_of_Bangladesh.jpg",
    "https://commons.wikimedia.org/wiki/File:Sterling_silver_ring_(AM_1993.1-10).jpg",
    "https://commons.wikimedia.org/wiki/File:Sterling_silver_ring_(AM_1993.1-11).jpg",
    "https://commons.wikimedia.org/wiki/File:Sterling_silver_ring_(AM_1993.1-12).jpg",
@@ -508,7 +547,7 @@
   ]
  },
  "how-much-do-you-get-in-cash-for-clothes": {
-  "next": 9,
+  "next": 11,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:%27Cremation_of_Care%27_by_Jules_Tavernier,_1881.jpg",
    "https://commons.wikimedia.org/wiki/File:Blauwe_denim-achtige_pantalon,_objectnr_73055.JPG",
@@ -527,16 +566,20 @@
   ]
  },
  "how-much-is-my-vintage-louis-vuitton-worth": {
-  "next": 8,
+  "next": 9,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:1880_trunk_-_Louis_Vuitton.jpg",
    "https://commons.wikimedia.org/wiki/File:1920s_Louis_Vuitton_Shoe_Trunk_(5774633834).jpg",
+   "https://commons.wikimedia.org/wiki/File:Hacking_bandouliere_sac_Louis_Vuitton_noe_Toile_monogram_avant_apres.jpg",
+   "https://commons.wikimedia.org/wiki/File:Louis_Vuitton_-_P.C._Hooftstraat.jpg",
+   "https://commons.wikimedia.org/wiki/File:Louis_Vuitton_1,_Rue_du_Pont-Neuf,_Paris_April_2010.jpg",
    "https://commons.wikimedia.org/wiki/File:Louis_Vuitton_Trunk_-_NYC_Restoration_(55282695557).jpg",
+   "https://commons.wikimedia.org/wiki/File:Louis_Vuitton_flagship_store_at_Avenue_des_Champs-%C3%89lys%C3%A9es_(22288053650).jpg",
    "https://commons.wikimedia.org/wiki/File:Tienda_Louis_Vuitton_Par%C3%ADs.jpg"
   ]
  },
  "how-much-is-my-vintage-singer-sewing-machine-worth": {
-  "next": 5,
+  "next": 7,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:1930s_SINGER_treadle_table_restored_by_3FTERS.jpg",
    "https://commons.wikimedia.org/wiki/File:2015._M%C3%A1quina_de_coser_Singer._Sewing_machine._Galiza_MC1.jpg",
@@ -560,15 +603,20 @@
   ]
  },
  "how-to-find-out-what-a-vintage-item-is-worth": {
-  "next": 7,
+  "next": 10,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:20241018_Grey_Pottery_Ding_with_Basket_Mark,_Guchengzhai_Site.jpg",
    "https://commons.wikimedia.org/wiki/File:20241018_Grey_Pottery_Ding_with_Cord_Mark,_Xishicun_Site.jpg",
+   "https://commons.wikimedia.org/wiki/File:20241018_Grey_Pottery_Jia_with_Cord_Mark.jpg",
    "https://commons.wikimedia.org/wiki/File:20241018_Grey_Pottery_Yan_with_Cord_Mark,_Dianjuntai_Site.jpg",
    "https://commons.wikimedia.org/wiki/File:A_Hallmark_on_a_Chinese_Silver_Covered_Pottery.jpg",
+   "https://commons.wikimedia.org/wiki/File:Bench_mark,_Pottery_Methodist_Chapel,_Belper_-_geograph.org.uk_-_5435543.jpg",
    "https://commons.wikimedia.org/wiki/File:Bis_Hallmark_Certificate_Aabi_Jewels.png",
    "https://commons.wikimedia.org/wiki/File:Closeup_view_of_the_hallmarks_in_an_antique_silver_spoon_from_Colonial_era,_photographed_in_West_Bengal,_India,_December_7,_2023.jpg",
+   "https://commons.wikimedia.org/wiki/File:Cut_Bench_Mark,_Gailey_Pottery_-_geograph.org.uk_-_3341258.jpg",
    "https://commons.wikimedia.org/wiki/File:Fulper_Pottery_Impressed_Rafco_Mark.jpg",
+   "https://commons.wikimedia.org/wiki/File:Fulper_Pottery_Matte_Blue_glaze_showing_Oval_Incised_Mark.jpg",
+   "https://commons.wikimedia.org/wiki/File:Fulper_Pottery_Matte_Blue_glaze_showing_Oval_Ink_Mark.jpg",
    "https://commons.wikimedia.org/wiki/File:Hopf_maker%27s_mark.jpg",
    "https://commons.wikimedia.org/wiki/File:Karl_Faberg%C3%A9_silver_hallmark_1.jpg",
    "https://commons.wikimedia.org/wiki/File:Karl_Faberg%C3%A9_silver_hallmark_2.jpg",
@@ -581,7 +629,7 @@
   ]
  },
  "how-to-identify-gold-jewelry-marks-and-karat-stamps": {
-  "next": 9,
+  "next": 11,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:Aabi_jewels_gold_bis_hallmark_certificate_3.jpg",
    "https://commons.wikimedia.org/wiki/File:Aabi_jewels_gold_bis_hallmark_two.jpg",
@@ -598,7 +646,7 @@
   ]
  },
  "how-to-identify-vintage-band-t-shirts": {
-  "next": 10,
+  "next": 12,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:Blue_Textured_T-shirt_with_Green_Scalloped_Hem_Shorts_(17189365317).jpg",
    "https://commons.wikimedia.org/wiki/File:Jenith_wearing_WIkipedia_user_page_screen_printed_T-Shirt.jpg",
@@ -606,9 +654,14 @@
   ]
  },
  "how-to-identify-vintage-cameras": {
-  "next": 7,
+  "next": 9,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:Argus_(camera_company)_and_Rolleiflex_antique_cameras_in_Madrid.JPG",
+   "https://commons.wikimedia.org/wiki/File:Arriflex_-_35mm_Cine_Camera_-_Kolkata_2012-09-27_1144.JPG",
+   "https://commons.wikimedia.org/wiki/File:Arriflex_-_35mm_Movie_Camera_-_Kolkata_2012-10-09_1590.JPG",
+   "https://commons.wikimedia.org/wiki/File:Arriflex_-_35mm_Movie_Camera_-_Kolkata_2012-10-09_1591.JPG",
+   "https://commons.wikimedia.org/wiki/File:Arriflex_-_35mm_Movie_Camera_-_Kolkata_2012-10-09_1595.JPG",
+   "https://commons.wikimedia.org/wiki/File:Bell_%26_Howell_-_35mm_Cine_Camera_-_Kolkata_2012-09-27_1174.JPG",
    "https://commons.wikimedia.org/wiki/File:C%C3%A2mera_Rolleiflex,_MISTAU.jpg",
    "https://commons.wikimedia.org/wiki/File:Hilding_Mickelsson_Rolleiflex.jpg",
    "https://commons.wikimedia.org/wiki/File:LEI0320_189_Leica_IIIc_chrome_-_Sn._384761_1941-M39_Front_view_-_ext._3mm_collapsed_Lens-Bearbeitet.jpg",
@@ -634,13 +687,13 @@
   ]
  },
  "how-to-identify-vintage-coach-court-and-station-bags": {
-  "next": 9,
+  "next": 12,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:Coach_-_The_Borough_Bag_in_Retro_Glove_Tan_Leather.JPG"
   ]
  },
  "how-to-identify-vintage-denim-beyond-levis-lee-wrangler-and-other-brands": {
-  "next": 8,
+  "next": 10,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:Historic_Trademarks_-_Lee_Mercantile_Company.jpg",
    "https://commons.wikimedia.org/wiki/File:Lichtblauwe_spijkerbroek,_%E2%80%9CLee%E2%80%9D,_objectnr_73061(1).JPG",
@@ -649,7 +702,7 @@
   ]
  },
  "how-to-identify-vintage-designer-handbags": {
-  "next": 7,
+  "next": 8,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:Big_Chanel_Bag_and_Jeans_(1324748053).jpg",
    "https://commons.wikimedia.org/wiki/File:Big_White_Chanel_Bag,_Holt_Renfrew_(1332744119).jpg",
@@ -658,16 +711,19 @@
    "https://commons.wikimedia.org/wiki/File:Chanel_bag_sizes_and_dimensions_-_classic_flap.webp",
    "https://commons.wikimedia.org/wiki/File:HK_Central_Prince%27s_Building_shop_Chanel_bag_shoes.JPG",
    "https://commons.wikimedia.org/wiki/File:Hacking_bandouliere_sac_Louis_Vuitton_noe_Toile_monogram_avant_apres.jpg",
+   "https://commons.wikimedia.org/wiki/File:LVMH_-_Louis_Vuitton_(12505028203).jpg",
+   "https://commons.wikimedia.org/wiki/File:Louis_Vuitton_(33192405680).jpg",
    "https://commons.wikimedia.org/wiki/File:Louis_Vuitton_Bag_(2523153428).jpg",
    "https://commons.wikimedia.org/wiki/File:Louis_Vuitton_Bucket_GM_Large_Shoulder_Bag_%E2%80%93_Preowned4u.jpg",
    "https://commons.wikimedia.org/wiki/File:Louis_Vuitton_Louise_Bag.jpg",
    "https://commons.wikimedia.org/wiki/File:Op_Gemini_-_Louis_Vuitton_bag_(12517670914).jpg",
    "https://commons.wikimedia.org/wiki/File:Velenjak_2019_Tehran_Chanel_Bag_with_RICH_TEXTURES.jpg",
-   "https://commons.wikimedia.org/wiki/File:Velenjak_2019_Tehran_Chanel_Bag_with_RICH_TEXTURES_2.jpg"
+   "https://commons.wikimedia.org/wiki/File:Velenjak_2019_Tehran_Chanel_Bag_with_RICH_TEXTURES_2.jpg",
+   "https://commons.wikimedia.org/wiki/File:Vuitton_Bag_(1187331740).jpg"
   ]
  },
  "how-to-identify-vintage-levis-the-tag-guide": {
-  "next": 9,
+  "next": 11,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:Kurt_Cobain_Levi%27s_501_jeans_back_view.jpg",
    "https://commons.wikimedia.org/wiki/File:Kurt_Cobain_Levi%27s_501_jeans_display.jpg",
@@ -704,7 +760,7 @@
   ]
  },
  "how-to-identify-vintage-pokemon-cards": {
-  "next": 10,
+  "next": 12,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:Pokemon_collection.jpg",
    "https://commons.wikimedia.org/wiki/File:Pyrkon_2022_Pokemon_Trading_Card_Game.jpg",
@@ -729,7 +785,7 @@
   ]
  },
  "how-to-identify-vintage-pyrex": {
-  "next": 10,
+  "next": 13,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:Cocoa_Butter_Mochi_in_a_9-inch_by_13-inch_glass_Pyrex_pan.png",
    "https://commons.wikimedia.org/wiki/File:Glass_Pyrex_Dishes_on_Stove.JPG",
@@ -740,7 +796,7 @@
   ]
  },
  "how-to-identify-vintage-sneakers": {
-  "next": 6,
+  "next": 9,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:La_Nike_Air_Max_720_%22Northern_Lights%22_Night.jpg",
    "https://commons.wikimedia.org/wiki/File:Nike_Air_Max_(94994097).jpg",
@@ -751,22 +807,28 @@
    "https://commons.wikimedia.org/wiki/File:Nike_Air_Max_90_Junior.jpg",
    "https://commons.wikimedia.org/wiki/File:Nike_Air_Max_90_women_-_white.jpg",
    "https://commons.wikimedia.org/wiki/File:Nike_Air_Max_90_x_360_Hybrid.jpg",
-   "https://commons.wikimedia.org/wiki/File:Nike_Air_Max_95_and_Vapormax_95.jpg"
+   "https://commons.wikimedia.org/wiki/File:Nike_Air_Max_95_and_Vapormax_95.jpg",
+   "https://commons.wikimedia.org/wiki/File:Rick_Owens_Cargo_Basket_Sneaker_Boots.jpg"
   ]
  },
  "how-to-identify-vintage-vinyl-records": {
-  "next": 7,
+  "next": 8,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:Catalog_number_12QUEEN_7_on_the_1986_vinyl_Maxi_single_A_Kind_Of_Magic_by_Queen.jpg",
+   "https://commons.wikimedia.org/wiki/File:Matrix_number_on_LP_album_with_James_Bond_007_Diamonds_are_forever_soundtrack.jpg",
+   "https://commons.wikimedia.org/wiki/File:Matrix_number_on_LP_album_with_James_Bond_007_Diamonds_are_forever_soundtrack_-_cropped.jpg",
+   "https://commons.wikimedia.org/wiki/File:Matrix_number_on_LP_album_with_Star_Wars,_Return_of_the_Jedi_soundtrack.jpg",
    "https://commons.wikimedia.org/wiki/File:Matrix_number_on_the_1970_vinyl_LP_album_Music_Inspired_by_Lord_of_the_Rings_by_Bo_Hansson.jpg",
    "https://commons.wikimedia.org/wiki/File:Matrix_number_on_the_1973_vinyl_LP_album_Goodbye_Yellow_Brick_Road_by_Elton_John.jpg",
    "https://commons.wikimedia.org/wiki/File:Matrix_number_on_the_1986_vinyl_Maxi_single_A_Kind_Of_Magic_by_Queen.jpg",
    "https://commons.wikimedia.org/wiki/File:Matrix_number_on_the_1988_vinyl_LP_album_Traveling_Wilburys_-_Volume_One.jpg",
-   "https://commons.wikimedia.org/wiki/File:Matrix_number_on_the_1988_vinyl_LP_album_Traveling_Wilburys_-_Volume_One_-_cropped.jpg"
+   "https://commons.wikimedia.org/wiki/File:Matrix_number_on_the_1988_vinyl_LP_album_Traveling_Wilburys_-_Volume_One_-_cropped.jpg",
+   "https://commons.wikimedia.org/wiki/File:Matrix_number_on_the_1992_vinyl_LP_album_Diva_by_Annie_Lennox.jpg",
+   "https://commons.wikimedia.org/wiki/File:Vinyl_record_matrix_number.jpg"
   ]
  },
  "how-to-identify-vintage-watches": {
-  "next": 6,
+  "next": 9,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:Bulova_Accutron_%22Amerigo%22_Men%27s_Watch,_Swiss-Made_Mechanical_Automatic_(Self_Winding)_Movement_with_Exhibition_Back_%26_Sapphire_Crystal,_25_Jewels,_NIB_(8498081605).jpg",
    "https://commons.wikimedia.org/wiki/File:Counterfeit_Casio_F-91W_digital_watch.jpg",
@@ -789,14 +851,19 @@
    "https://commons.wikimedia.org/wiki/File:Vintage_Muhammad_Ali_Character_Watch_By_Bradley_Time,_Swiss_Made_1-Jewel_Mechanical_Wind-Up_Movement,_Circa_1980s_(39031672921).jpg",
    "https://commons.wikimedia.org/wiki/File:Vintage_Star_Wars_Character_Watch_By_Bradley,_Features_R2D2_And_C3PO,_Swiss_Made_Mechanical_Wind-Up_Movement,_Copyright_1977_(26410770464).jpg",
    "https://commons.wikimedia.org/wiki/File:Vintage_Waltham_Men%27s_Wrist_Watch,_21_Jewels,_UTC_2291_Mechanical_Movement,_Circa_1960s_(27821440415).jpg",
+   "https://commons.wikimedia.org/wiki/File:Watch,_Gold_(48708080673).jpg",
    "https://commons.wikimedia.org/wiki/File:Watch,_Gold_(48708083238).jpg",
    "https://commons.wikimedia.org/wiki/File:Watch,_Gold_(48708158563).jpg",
+   "https://commons.wikimedia.org/wiki/File:Watch,_Gold_(48708161258).jpg",
    "https://commons.wikimedia.org/wiki/File:Watch,_Gold_(48708661002).jpg",
-   "https://commons.wikimedia.org/wiki/File:Watch,_Movement_(48708927298).jpg"
+   "https://commons.wikimedia.org/wiki/File:Watch,_Movement_(48708927298).jpg",
+   "https://commons.wikimedia.org/wiki/File:Watch,_Movement_(48709415567).jpg",
+   "https://commons.wikimedia.org/wiki/File:Watch_(Hunting_Case_Pocket_Watch)_(48708450236).jpg",
+   "https://commons.wikimedia.org/wiki/File:Watch_(Hunting_Case_Pocket_Watch)_(48708453986).jpg"
   ]
  },
  "how-to-price-collectibles-to-sell": {
-  "next": 8,
+  "next": 10,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:1873-CC-Without-Arrows-Dime-PCGS-MS-65-Rarest-CC-Coin-The-Confident-Carson-City-Coin-Collector.jpg",
    "https://commons.wikimedia.org/wiki/File:1873-CC-Without-Arrows-Dime-PCGS-MS-65-Rarest-CC-Coin-The-Confident-Carson-City-Coin-Collector.png",
@@ -813,7 +880,7 @@
   ]
  },
  "how-to-sell-a-comic-book-collection": {
-  "next": 6,
+  "next": 8,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:Antonio_Negri_Illustrated_comic_book_cover_art.jpeg",
    "https://commons.wikimedia.org/wiki/File:Bus_Ryder_comic_book_(cover)_promoting_the_new_Orange_County_Transit_District,_1976.jpg",
@@ -823,7 +890,7 @@
   ]
  },
  "how-to-sell-a-sports-card-collection": {
-  "next": 7,
+  "next": 10,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:1909_Ramly_Cigarettes_baseball_card_reverse.JPG",
    "https://commons.wikimedia.org/wiki/File:1909_T206_Honus_Wagner_Baseball_Card_-_%27The_Jumbo%27.jpg",
@@ -840,12 +907,16 @@
   ]
  },
  "how-to-sell-a-stamp-collection": {
-  "next": 9,
+  "next": 11,
   "seen": [
+   "https://commons.wikimedia.org/wiki/File:100_years._The_First_Russian_Olympiad._Kyiv_1913_-_First_day_cover.jpg",
    "https://commons.wikimedia.org/wiki/File:Canadian_postage_stamps_on_album_pages.jpg",
    "https://commons.wikimedia.org/wiki/File:Chinese_postage_stamps_on_album_pages.jpg",
+   "https://commons.wikimedia.org/wiki/File:Christmas_seal,_first_day_cover,_1946.jpg",
+   "https://commons.wikimedia.org/wiki/File:First_Day_Cover_SXC.jpg",
    "https://commons.wikimedia.org/wiki/File:French_postage_stamps_on_album_pages-2.jpg",
    "https://commons.wikimedia.org/wiki/File:French_postage_stamps_on_album_pages.jpg",
+   "https://commons.wikimedia.org/wiki/File:Galagany_-_First_day_cover_in_Kyiv.jpg",
    "https://commons.wikimedia.org/wiki/File:German_postage_stamps_on_album_pages-2.jpg",
    "https://commons.wikimedia.org/wiki/File:Indonesian_Postage_Stamp_Albums.jpg",
    "https://commons.wikimedia.org/wiki/File:Page_from_Swedish_stamp_album_Facit_Sverige_Lyx_1855_to_1985_by_Swedish_company_Facit_Foerlags_AB.jpg",
@@ -854,13 +925,14 @@
    "https://commons.wikimedia.org/wiki/File:Scott_Postage_Stamp_Album_1946.jpg",
    "https://commons.wikimedia.org/wiki/File:Scott_Postage_Stamp_Album_1946_frontispiece.jpg",
    "https://commons.wikimedia.org/wiki/File:Stamp_album_Facit_Sverige_Lyx_1855_to_1985_by_Swedish_company_Facit_Foerlags_AB_view_1.jpg",
+   "https://commons.wikimedia.org/wiki/File:The_1025th_Anniversary_of_Christening_of_the_Kyivan_Rus_-_First_day_cover.jpg",
    "https://commons.wikimedia.org/wiki/File:The_Soviet_Union_1988_CPA_5903_stamp_(70th_anniversary_of_first_Soviet_postage_stamps._The_lower_stamp_depicted_is_the_35k._in_blue)_small_resolution.jpg",
    "https://commons.wikimedia.org/wiki/File:The_Soviet_Union_1988_CPA_5904_stamp_(70th_anniversary_of_first_Soviet_postage_stamps._The_lower_stamp_depicted_is_the_70k._in_brown)_small_resolution.jpg",
    "https://commons.wikimedia.org/wiki/File:Wonderland_Postage-Stamp_Case_inside.jpg"
   ]
  },
  "how-to-sell-a-vintage-fur-coat-in-california": {
-  "next": 6,
+  "next": 8,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:008_Faux_fur_-_jacket_hood_hemmed_with_faux_fur.jpg",
    "https://commons.wikimedia.org/wiki/File:020231210_145717_fur_jacket.jpg",
@@ -885,9 +957,10 @@
   ]
  },
  "how-to-sell-an-inherited-collection-in-santa-cruz-county": {
-  "next": 8,
+  "next": 9,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:An_account_of_a_large_silver_plate,_of_antique_basso_relievo,_Roman_workmanship,_found_in_Derbyshire,_1729_Fleuron_T110160-2.png",
+   "https://commons.wikimedia.org/wiki/File:Doxa_Pocket_Watch_with_Railway_Motif_03.jpg",
    "https://commons.wikimedia.org/wiki/File:Elizabeth_I_bell_salt,_maker%27s_mark_NR_conjoined,_London,_1591-1592,_silver,_gilt_-_Portland_Art_Museum_-_Portland,_Oregon_-_DSC08861.jpg",
    "https://commons.wikimedia.org/wiki/File:Leon_l_gallet_pocket_watch_movement_1879.jpg",
    "https://commons.wikimedia.org/wiki/File:Lindquist_Fusee_Pocket_Watch_Movement.jpg",
@@ -896,49 +969,62 @@
    "https://commons.wikimedia.org/wiki/File:Offa,_King_of_Mercia,_silver_penny;_(obverse).png",
    "https://commons.wikimedia.org/wiki/File:Pocket_watch_movement_(AM_2004.51.45-1).jpg",
    "https://commons.wikimedia.org/wiki/File:Pocket_watch_movement_(AM_2004.51.45-2).jpg",
+   "https://commons.wikimedia.org/wiki/File:Pocket_watch_movement_(AM_2004.51.45-3).jpg",
    "https://commons.wikimedia.org/wiki/File:Roman_silver_plate_from_Azerbaijan.jpg",
+   "https://commons.wikimedia.org/wiki/File:Signed_Pocket_Watch_Movement_by_Le_Roi_%26_Fils.jpg",
    "https://commons.wikimedia.org/wiki/File:Vintage_Elgin_National_Watch_Company_Open_Face_(Sidewinder)_Pocket_Watch,_Size_18s,_11_Jewels,_Grade_10,_Pendant_Wind,_Lever_Set,_Recased_Movement_(Originally_A_Hunter_Case),_Circa_1884_(14096431019).jpg",
    "https://commons.wikimedia.org/wiki/File:Vintage_Elgin_National_Watch_Company_Open_Face_(Sidewinder)_Pocket_Watch,_Size_18s,_11_Jewels,_Grade_10,_Pendant_Wind,_Lever_Set,_Recased_Movement_(Originally_A_Hunter_Case),_Circa_1884_(14283951755).jpg",
    "https://commons.wikimedia.org/wiki/File:Vintage_Elgin_Open_Face_Pocket_Watch,_15_Jewels,_Size_18s,_Movement_Swings_Out_From_The_Case,_218_Grade,_Pendant_Wind_%26_Set,_Circa_1903_(14091735387).jpg",
    "https://commons.wikimedia.org/wiki/File:Vintage_Elgin_Open_Face_Pocket_Watch,_15_Jewels,_Size_18s,_Movement_Swings_Out_From_The_Front_Of_The_Case,_218_Grade,_Pendant_Wind_%26_Set,_Circa_1903_(14276713134).jpg",
+   "https://commons.wikimedia.org/wiki/File:Vintage_Pocket_Watch,_Pin_Set,_Only_Marking_on_the_Movement_is_Brevete_S.G.D.G._(French_Patent_Term)_(11688580983).jpg",
    "https://commons.wikimedia.org/wiki/File:Westbury_Hill_Fair_silver_tankard.jpeg"
   ]
  },
  "how-to-sell-an-inherited-toy-collection": {
-  "next": 6,
+  "next": 7,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:Box,_toy_(AM_1996.165.382).jpg",
+   "https://commons.wikimedia.org/wiki/File:KDF-wagen_tinplate_toy.JPG",
    "https://commons.wikimedia.org/wiki/File:Made_in_Germany_Tin_clockwork_toy_train_from_around_1900_pic-001_4608x3456.JPG",
    "https://commons.wikimedia.org/wiki/File:Masudaya_Battery_Powered_Army_Tank_M-99_Tin_Toy_Box_Art.jpg",
    "https://commons.wikimedia.org/wiki/File:Mechanical_Tin_Toy_Locomotive,_1900.png",
+   "https://commons.wikimedia.org/wiki/File:Tin_Butterfly_Push_Toy_of_Ralph_Pumphrey.jpg",
    "https://commons.wikimedia.org/wiki/File:Tin_Toy_Steam_Pumper.jpg",
    "https://commons.wikimedia.org/wiki/File:Tin_toy_clown_on_motorcycle,_Mus%C3%A9e_du_jouet_de_Colmar.JPG",
    "https://commons.wikimedia.org/wiki/File:Tin_toy_tank.jpg",
+   "https://commons.wikimedia.org/wiki/File:Tinplate_toys_in_1920s_Japan.jpg",
    "https://commons.wikimedia.org/wiki/File:Toy_guns_caps,_klappertjes,_pic1.JPG",
    "https://commons.wikimedia.org/wiki/File:Toy_guns_caps,_klappertjes,_pic2.JPG"
   ]
  },
  "how-to-sell-an-inherited-vinyl-record-collection": {
-  "next": 10,
+  "next": 12,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:12in-LP-Vinyl-Record-Macro-Grooves.jpg",
    "https://commons.wikimedia.org/wiki/File:Eddie_%C3%B3_Neil_Record_Sleeve_APR_7_1945.jpg",
    "https://commons.wikimedia.org/wiki/File:Imperial_Records_sleeve.jpg",
+   "https://commons.wikimedia.org/wiki/File:Jaani_Babu_Qawwal_record_sleeve._Amarjit_Chandan_collection._(2).jpg",
+   "https://commons.wikimedia.org/wiki/File:Jaani_Babu_Qawwal_record_sleeve._Amarjit_Chandan_collection.jpg",
    "https://commons.wikimedia.org/wiki/File:LP_Sleeve.jpg",
    "https://commons.wikimedia.org/wiki/File:Lewis%27s_record_sleeve_-_2023-05-26_-_Andy_Mabbett_-_01.jpg",
    "https://commons.wikimedia.org/wiki/File:Lewis%27s_record_sleeve_-_2023-05-26_-_Andy_Mabbett_-_02.jpg",
    "https://commons.wikimedia.org/wiki/File:Lewis%27s_record_sleeve_-_2023-05-26_-_Andy_Mabbett_-_03.jpg",
+   "https://commons.wikimedia.org/wiki/File:Like_a_record_sleeve_(6877517048).jpg",
    "https://commons.wikimedia.org/wiki/File:Louisa_Tounsia_record_sleeve_Ala_Bab_Darek,_1945.jpg",
+   "https://commons.wikimedia.org/wiki/File:Record_Sleeve_(Obverse)_for_7_inch_CAMEO-KID.JPG",
+   "https://commons.wikimedia.org/wiki/File:Record_Sleeve_(Reverse)_for_7_inch_CAMEO-KID.JPG",
    "https://commons.wikimedia.org/wiki/File:Record_sleeve_Baidaphon_Record_1.png",
    "https://commons.wikimedia.org/wiki/File:Record_sleeve_Baidaphon_Record_2.png",
    "https://commons.wikimedia.org/wiki/File:SEM_vinyl_record.jpg"
   ]
  },
  "how-to-sell-autographs-and-signed-photos-in-santa-cruz": {
-  "next": 8,
+  "next": 9,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:A_signed_photograph_of_Brigadier_General_George_A._Custer.png",
    "https://commons.wikimedia.org/wiki/File:Australian_Baseball_Ribbon.png",
+   "https://commons.wikimedia.org/wiki/File:Autograph_letter_signed_%22Castelmary%22_to_an_unidentified_female_correspondent.jpg",
+   "https://commons.wikimedia.org/wiki/File:Autographed_Letter_of_Tudor_Arghezi.jpg",
    "https://commons.wikimedia.org/wiki/File:Balle_de_baseball.png",
    "https://commons.wikimedia.org/wiki/File:Baseball_(13983714094).jpg",
    "https://commons.wikimedia.org/wiki/File:Baseball_(4814545139).jpg",
@@ -955,13 +1041,15 @@
    "https://commons.wikimedia.org/wiki/File:Lucretia_Mott,_signed_photo,_by_F._Gutekunst.jpg",
    "https://commons.wikimedia.org/wiki/File:MADISON,_James_(signed_check).jpg",
    "https://commons.wikimedia.org/wiki/File:Nike_baseball_details.jpg",
+   "https://commons.wikimedia.org/wiki/File:Pius_IX_-_autograph_letter,_27_November_1848_(1).jpg",
+   "https://commons.wikimedia.org/wiki/File:Pius_IX_-_autograph_letter,_27_November_1848_(2).jpg",
    "https://commons.wikimedia.org/wiki/File:Portrait_of_Mary_Pickford,_signed_(CHS-2292)_digital_restoration.jpg",
    "https://commons.wikimedia.org/wiki/File:STANFORD,_Leland_(signed_check).jpg",
    "https://commons.wikimedia.org/wiki/File:Signed_Photograph_of_Adolf_Hitler_and_His_Best_Wishes_for_Reza_Shah_Pahlavi_-_Sahebgharanie_Palace_-_Niavaran_Palace.JPG"
   ]
  },
  "how-to-sell-designer-clothes-in-santa-cruz": {
-  "next": 8,
+  "next": 10,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:Dr_Batson_in_faquir_dress_after_Delhi_Massacre,_India,_Indian_Rebellion,_Mutiny_views,_Sepoy_Mutiny,_old_vintage_1800s_steel_engraving.jpg",
    "https://commons.wikimedia.org/wiki/File:Pure_new_wool_label_on_secondhand_coat.jpg",
@@ -980,7 +1068,7 @@
   ]
  },
  "how-to-sell-designer-handbags-in-santa-cruz": {
-  "next": 8,
+  "next": 9,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:2008_Taiwan_Designers_Week_Easy_Bag.jpg",
    "https://commons.wikimedia.org/wiki/File:BAG_woonplaatsen_-_Gemeente_Ferwerderadiel.png",
@@ -996,7 +1084,8 @@
    "https://commons.wikimedia.org/wiki/File:Handbag,_woman%27s_(AM_8693-8).jpg",
    "https://commons.wikimedia.org/wiki/File:Handbag_(48708932902).jpg",
    "https://commons.wikimedia.org/wiki/File:Handbag_(Purses)_(48709629907).jpg",
-   "https://commons.wikimedia.org/wiki/File:India_-_Varanasi_paper_bag_maker_-_0078.jpg"
+   "https://commons.wikimedia.org/wiki/File:India_-_Varanasi_paper_bag_maker_-_0078.jpg",
+   "https://commons.wikimedia.org/wiki/File:Norma_Kamali_%22Sleeping_Bag%22_coat,_1980-1985.jpg"
   ]
  },
  "how-to-sell-inherited-jewelry": {
@@ -1019,7 +1108,7 @@
   ]
  },
  "how-to-sell-pokemon-cards-in-santa-cruz": {
-  "next": 9,
+  "next": 11,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:Noah_and_Kaden_at_Table_1_-_Pokemon_National_Championships_2014_(14622028341).jpg",
    "https://commons.wikimedia.org/wiki/File:POKEMON_card_battle.jpg",
@@ -1033,7 +1122,7 @@
   ]
  },
  "how-to-sell-vintage-jackets-in-santa-cruz": {
-  "next": 8,
+  "next": 10,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:001_Sundback_zipper_1917_patent.jpg",
    "https://commons.wikimedia.org/wiki/File:Lewis_Leathers_Bronx_Aviakit_Jacket.jpg",
@@ -1044,7 +1133,7 @@
   ]
  },
  "how-to-sell-vintage-pendleton-in-santa-cruz": {
-  "next": 10,
+  "next": 12,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:Camp_Pendleton_Marines_donate_to_save_lives_DVIDS542073.jpg",
    "https://commons.wikimedia.org/wiki/File:Iwo_Jima_veteran_honored_by_2nd_Bn.,_5th_Marines,_tours_Camp_Pendleton_120926-M-OM885-016.jpg",
@@ -1054,7 +1143,7 @@
   ]
  },
  "how-to-tell-if-an-antique-book-is-a-first-edition": {
-  "next": 8,
+  "next": 9,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:Alice_Lorraine_first_edition_title_page.jpg",
    "https://commons.wikimedia.org/wiki/File:Copyright_application_for_Father_Goose-_His_Book,_1899.jpg",
@@ -1067,13 +1156,18 @@
    "https://commons.wikimedia.org/wiki/File:Four_feathers_first_UK_edition_title_page.jpg",
    "https://commons.wikimedia.org/wiki/File:IOM_D010_Copyright_page.jpg",
    "https://commons.wikimedia.org/wiki/File:La_Galatea_First_Edition_Title_Page.jpg",
+   "https://commons.wikimedia.org/wiki/File:Nancy%27s_Mysterious_Letter_(1932)_dust_jacket,_1952_printing.jpg",
+   "https://commons.wikimedia.org/wiki/File:Nancy%27s_Mysterious_Letter_(1932)_dust_jacket,_1954_printing_(part_1_of_2).jpg",
    "https://commons.wikimedia.org/wiki/File:On_Liberty_(first_edition_title_page_via_facsimile).jpg",
    "https://commons.wikimedia.org/wiki/File:Prince_Otto_(first_edition)_(title_page).jpg",
-   "https://commons.wikimedia.org/wiki/File:TAST_D014_Copyright_page.png"
+   "https://commons.wikimedia.org/wiki/File:TAST_D014_Copyright_page.png",
+   "https://commons.wikimedia.org/wiki/File:The_Clue_in_the_Diary_(1932)_dust_jacket,_1950B-44_printing.jpg",
+   "https://commons.wikimedia.org/wiki/File:The_Clue_in_the_Diary_(1932)_dust_jacket,_1956_printing.jpg",
+   "https://commons.wikimedia.org/wiki/File:The_Clue_of_the_Broken_Locket_(1934)_dust_jacket,_1961_printing.jpg"
   ]
  },
  "how-to-tell-if-an-antique-is-valuable": {
-  "next": 8,
+  "next": 11,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:A_Hallmark_on_a_Chinese_Silver_Covered_Pottery.jpg",
    "https://commons.wikimedia.org/wiki/File:Bis_Hallmark_Certificate_Aabi_Jewels.png",
@@ -1089,7 +1183,7 @@
   ]
  },
  "how-to-tell-if-antique-furniture-is-valuable": {
-  "next": 9,
+  "next": 11,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:Cassells_Carpentry.182_Dovetail_Lap_Joint.png",
    "https://commons.wikimedia.org/wiki/File:Dovetail.JPG",
@@ -1110,7 +1204,7 @@
   ]
  },
  "how-to-tell-if-antique-glass-is-valuable": {
-  "next": 9,
+  "next": 11,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:2025.04.09_Pressed_Glass_Saucer_Maltsov%60s_Pattern_%22Hearts%22_01.jpg",
    "https://commons.wikimedia.org/wiki/File:2025.04.09_Pressed_Glass_Saucer_Maltsov%60s_Pattern_%22Hearts%22_02.jpg",
@@ -1135,7 +1229,7 @@
   ]
  },
  "how-to-tell-if-antique-gold-is-real": {
-  "next": 8,
+  "next": 11,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:Aabi_jewels_gold_bis_hallmark_certificate_3.jpg",
    "https://commons.wikimedia.org/wiki/File:Aabi_jewels_gold_bis_hallmark_two.jpg",
@@ -1147,12 +1241,14 @@
   ]
  },
  "how-to-tell-if-antique-is-silver": {
-  "next": 8,
+  "next": 11,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:A_Hallmark_on_a_Chinese_Silver_Covered_Pottery.jpg",
    "https://commons.wikimedia.org/wiki/File:Closeup_view_of_the_hallmarks_in_an_antique_silver_spoon_from_Colonial_era,_photographed_in_West_Bengal,_India,_December_7,_2023.jpg",
    "https://commons.wikimedia.org/wiki/File:Coat_of_Arms_of_Smolensk_(1675,_silver_plate).png",
    "https://commons.wikimedia.org/wiki/File:Detail_of_16-Pound_Silver_Bar_-_Probably_from_Mines_of_Potosi_-_16th_Century_-_Museo_del_Canal_Oceanico_-_Casco_Viejo_(Old_City)_-_Panama_City_-_Panama_(11427366846).jpg",
+   "https://commons.wikimedia.org/wiki/File:Figure_of_Vladislovas_Varnietis_(Vladislovas_III)_on_a_17th_century_silver_plate_in_the_Krasi%C5%84ski_Palace_in_Warsaw,_1855-1858.jpg",
+   "https://commons.wikimedia.org/wiki/File:Francisco_de_Zurbar%C3%A1n_-_Cup_of_Water_and_a_Rose_on_a_Silver_Plate_-_WGA26060.jpg",
    "https://commons.wikimedia.org/wiki/File:Fruit_plate,_Gorham_Manufacturing_Company,_Providence,_Rhode_Island,_1881,_silver,_gilt_silver,_copper_-_Dallas_Museum_of_Art_-_DSC04859.jpg",
    "https://commons.wikimedia.org/wiki/File:Gilded_silver_plate_depicting_a_royal_hunting_scene,_Sasanian_period,_LACMA_AC1999.130.1.jpg",
    "https://commons.wikimedia.org/wiki/File:Gilded_silver_plate_depicting_the_Persian_Sasanian_emperor_Hormizd_II_hunting_ostriches.jpg",
@@ -1167,15 +1263,20 @@
   ]
  },
  "how-to-tell-if-its-vintage-clothing": {
-  "next": 11,
+  "next": 12,
   "seen": [
+   "https://commons.wikimedia.org/wiki/File:Foot_Care_Dry_%26_Inspect_Feet.png",
+   "https://commons.wikimedia.org/wiki/File:Foot_Care_Foot_Massage.png",
+   "https://commons.wikimedia.org/wiki/File:Hair_Care_Combing_Hair.png",
+   "https://commons.wikimedia.org/wiki/File:Home_Care_Bed_Back-lying_Position.png",
+   "https://commons.wikimedia.org/wiki/File:Home_Care_Cup_Types.png",
    "https://commons.wikimedia.org/wiki/File:MasterSeal_zipper.png",
    "https://commons.wikimedia.org/wiki/File:Zipper_-_panoramio_(1).jpg",
    "https://commons.wikimedia.org/wiki/File:Zipper_by_David_Ring.jpg"
   ]
  },
  "how-to-tell-if-something-is-antique": {
-  "next": 9,
+  "next": 11,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:2024.10.07_Charles_Ahrenfeldt_Limoges_Porcelain_Mark.jpg",
    "https://commons.wikimedia.org/wiki/File:2025.05.03_Minsk_flea_market_Porcelain_Carafe_Irkutsk_Khayta_Mark.jpg",
@@ -1185,14 +1286,14 @@
   ]
  },
  "how-to-tell-if-vintage-corningware-is-valuable": {
-  "next": 9,
+  "next": 11,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:Corningware.jpg",
    "https://commons.wikimedia.org/wiki/File:Corningware_casserole_dishes.jpg"
   ]
  },
  "how-to-tell-if-vintage-jewelry-is-valuable": {
-  "next": 9,
+  "next": 11,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:Brooklyn_Museum_-_Girl_Adorned_in_Silver_Jewelry_-_Antoin_Sevruguin.jpg",
    "https://commons.wikimedia.org/wiki/File:Clasp-reliquary_with_Saint_Wencaslaus_eagle.jpg",
@@ -1204,11 +1305,12 @@
    "https://commons.wikimedia.org/wiki/File:Hopi_maiden_wearing_rich_silver_jewelry_and_wampum,_Arizona,_1898_(CHS-4603).jpg",
    "https://commons.wikimedia.org/wiki/File:Mardi_Gras_wigs_and_costume_jewelry_in_store_window_in_New_Orleans_Louisiana_in_1940s.jpg",
    "https://commons.wikimedia.org/wiki/File:Pictish_symbol_silver_jewelry_hoard_norries_law.JPG",
-   "https://commons.wikimedia.org/wiki/File:Star_and_crescent_costume_jewelry.jpg"
+   "https://commons.wikimedia.org/wiki/File:Star_and_crescent_costume_jewelry.jpg",
+   "https://commons.wikimedia.org/wiki/File:US_Navy_070420-N-3038W-077_Sailors_look_at_silver_and_gold_jewelry_from_vendors_on_the_aft_mess_decks_aboard_the_Nimitz-class_aircraft_carrier_USS_John_C._Stennis_(CVN_74).jpg"
   ]
  },
  "how-to-tell-if-you-have-vintage-levis": {
-  "next": 7,
+  "next": 9,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:Jeans_and_Boots,_a_perfect_pair.jpg",
    "https://commons.wikimedia.org/wiki/File:Jeans_en_Toile_de_N%C3%AEmes_selvedge_.jpg",
@@ -1224,11 +1326,16 @@
    "https://commons.wikimedia.org/wiki/File:Rivet_sur_toile_selvedge_13oz.jpg",
    "https://commons.wikimedia.org/wiki/File:Selvedge_denim_(4139624603).jpg",
    "https://commons.wikimedia.org/wiki/File:Tellason_jeans,_button_fly.jpg",
-   "https://commons.wikimedia.org/wiki/File:Tellason_jeans,_front.jpg"
+   "https://commons.wikimedia.org/wiki/File:Tellason_jeans,_front.jpg",
+   "https://commons.wikimedia.org/wiki/File:Tellason_jeans,_top_front.jpg",
+   "https://commons.wikimedia.org/wiki/File:Tellason_jeans_back_pocket.jpg",
+   "https://commons.wikimedia.org/wiki/File:Tellason_jeans_cuff.jpg",
+   "https://commons.wikimedia.org/wiki/File:Tellason_jeans_logo.jpg",
+   "https://commons.wikimedia.org/wiki/File:Tellason_jeans_side.jpg"
   ]
  },
  "i-inherited-a-house-full-of-stuff-what-do-i-do-first": {
-  "next": 8,
+  "next": 9,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:925CCM_Silver.png",
    "https://commons.wikimedia.org/wiki/File:A_Hallmark_on_a_Chinese_Silver_Covered_Pottery.jpg",
@@ -1248,6 +1355,7 @@
    "https://commons.wikimedia.org/wiki/File:OH!_Look_its_6_30,_Time_for_a_Vintage_Camera_(51952884425).jpg",
    "https://commons.wikimedia.org/wiki/File:Page_from_Swedish_stamp_album_Facit_Sverige_Lyx_1855_to_1985_by_Swedish_company_Facit_Foerlags_AB.jpg",
    "https://commons.wikimedia.org/wiki/File:Queen_Anne_silver_hallmark.jpg",
+   "https://commons.wikimedia.org/wiki/File:Reproduction_of_the_ancient_Swiss_official_hallmarks_since_1880.png",
    "https://commons.wikimedia.org/wiki/File:U.K._(English)_silver_hallmarks_(with_Tally_Mark).jpg",
    "https://commons.wikimedia.org/wiki/File:Vintage_Camera_(Unsplash).jpg",
    "https://commons.wikimedia.org/wiki/File:Vintage_Cameras_at_the_Camera_Museum,_London_W1_-_geograph.org.uk_-_7696424.jpg",
@@ -1256,12 +1364,14 @@
   ]
  },
  "is-my-item-worth-anything-send-a-photo-and-find-out": {
-  "next": 7,
+  "next": 8,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:Base_Stone_of_a_Pottery_Wheel_at_Tantadi_village_01.jpg",
    "https://commons.wikimedia.org/wiki/File:Base_Stone_of_a_Pottery_Wheel_at_Tantadi_village_02.jpg",
    "https://commons.wikimedia.org/wiki/File:Base_of_a_muffle_kiln,_former_pottery_-_geograph.org.uk_-_3273896.jpg",
    "https://commons.wikimedia.org/wiki/File:Base_part_of_a_green_glazed_pottery,_terracotta.jpg",
+   "https://commons.wikimedia.org/wiki/File:COXWOLD_POTTERY_%27Eastern_Themed%27_Bowl.jpg",
+   "https://commons.wikimedia.org/wiki/File:Lima.-_Vicus_pottery_in_Musum_Larco_(ML031834).jpg",
    "https://commons.wikimedia.org/wiki/File:Maker%27s_Mark.jpg",
    "https://commons.wikimedia.org/wiki/File:Maker%27s_mark_Delehanty_Kilkenny.jpg",
    "https://commons.wikimedia.org/wiki/File:Maker%27s_mark_Gibbons.jpg",
@@ -1279,7 +1389,7 @@
   ]
  },
  "is-my-old-book-worth-anything": {
-  "next": 9,
+  "next": 11,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:Allies_Fairy_Book-145.jpg",
    "https://commons.wikimedia.org/wiki/File:Carrie_(1974)_dust_jacket,_first_edition.jpg",
@@ -1297,10 +1407,15 @@
   ]
  },
  "is-my-old-china-worth-anything": {
-  "next": 7,
+  "next": 8,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:2024.10.07_Charles_Ahrenfeldt_Limoges_Porcelain_Mark.jpg",
    "https://commons.wikimedia.org/wiki/File:2025.05.03_Minsk_flea_market_Porcelain_Carafe_Irkutsk_Khayta_Mark.jpg",
+   "https://commons.wikimedia.org/wiki/File:Iroquois-china_1955_backstamp.jpg",
+   "https://commons.wikimedia.org/wiki/File:Iroquois-china_1960s_backstamp.jpg",
+   "https://commons.wikimedia.org/wiki/File:Iroquois-china_1970_backstamp.jpg",
+   "https://commons.wikimedia.org/wiki/File:Iroquois-china_backstamp.jpg",
+   "https://commons.wikimedia.org/wiki/File:Lefton_china_backstamp.png",
    "https://commons.wikimedia.org/wiki/File:Mezhyhirya_porcelain_mark.png",
    "https://commons.wikimedia.org/wiki/File:Mezhyhirya_porcelain_marks_01.png",
    "https://commons.wikimedia.org/wiki/File:Mezhyhirya_porcelain_marks_02.png",
@@ -1308,7 +1423,7 @@
   ]
  },
  "is-my-old-gold-jewelry-worth-anything": {
-  "next": 9,
+  "next": 11,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:Aabi_jewels_gold_bis_hallmark_certificate_3.jpg",
    "https://commons.wikimedia.org/wiki/File:Aabi_jewels_gold_bis_hallmark_two.jpg",
@@ -1321,7 +1436,7 @@
   ]
  },
  "is-my-old-newspaper-worth-anything": {
-  "next": 6,
+  "next": 8,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:1st_of_the_Worst_Masthead.jpg",
    "https://commons.wikimedia.org/wiki/File:A_newspaper_stand.jpg",
@@ -1350,7 +1465,7 @@
   ]
  },
  "is-my-old-rolex-worth-anything": {
-  "next": 7,
+  "next": 9,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:138-Rolex-Precision-white-dial-circa-1957-mostra-store-aix.png",
    "https://commons.wikimedia.org/wiki/File:BWG9_lume_on_a_Rolex_Submariner_Date_style_Steeldive_homage_watch.jpg",
@@ -1370,24 +1485,32 @@
   ]
  },
  "is-my-old-silverware-worth-anything": {
-  "next": 7,
+  "next": 8,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:Closeup_view_of_the_hallmarks_in_an_antique_silver_spoon_from_Colonial_era,_photographed_in_West_Bengal,_India,_December_7,_2023.jpg",
+   "https://commons.wikimedia.org/wiki/File:Coffee_and_tea_service,_Paul_Follot_designer,_Christofle_%26_Cie,_c._1903-1904,_silverplate_-_Dallas_Museum_of_Art_-_DSC05142.jpg",
+   "https://commons.wikimedia.org/wiki/File:Coffeepots,_Reed_%26_Barton,_in_Britannia_metal_and_silverplate_-_Old_Colony_History_Museum_-_Taunton,_Massachusetts_-_DSC03781.jpg",
+   "https://commons.wikimedia.org/wiki/File:Covered_tureen,_designed_by_Christopher_Dresser,_made_by_Hukin_%26_Heath,_Birmingham,_1880,_silverplate_and_wood_-_Br%C3%B6han_Museum,_Berlin_-_DSC03928.JPG",
+   "https://commons.wikimedia.org/wiki/File:Holmes,_Booth_%26_Haydens,_New_York_(silverplate_and_plated_metals);_Scovill_Manufacturing_Company,_New_York_(metal_products_and_(IA_dr_holmes-booth-haydens-new-york-silverplate-and-plated-metals-scovill-5479018).jpg",
    "https://commons.wikimedia.org/wiki/File:Silver_Spoon,_Birmingham.jpg",
    "https://commons.wikimedia.org/wiki/File:Silver_Spoon,_Birmingham3.jpg",
    "https://commons.wikimedia.org/wiki/File:Silver_Spoon,_Birmingham_(edit).jpg",
    "https://commons.wikimedia.org/wiki/File:Silver_Spoon,_Birmingham_(edit,_maker%27s_marks).jpg",
-   "https://commons.wikimedia.org/wiki/File:Silver_Spoon,_Birmingham_(maker%27s_marks).jpg"
+   "https://commons.wikimedia.org/wiki/File:Silver_Spoon,_Birmingham_(maker%27s_marks).jpg",
+   "https://commons.wikimedia.org/wiki/File:Tete-a-tete_tea_set,_James_W._Tufts_Co.,_Boston,_Massachusetts,_c._1885,_silverplate,_ivory_-_Dallas_Museum_of_Art_-_DSC04862.jpg"
   ]
  },
  "is-my-old-stereo-equipment-worth-anything": {
-  "next": 5,
+  "next": 7,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:Denon_AVR-4520_AV_Receiver_with_9.2_(2013),_left_part_of_rear_panel.jpg",
    "https://commons.wikimedia.org/wiki/File:Detailed_view_on_rear_of_AV_receiver_Pioneer_VSX-1020-K_with_component_video,_composite_video,_HDMI,_and_RCA_analog_stereo_connectors.jpg",
    "https://commons.wikimedia.org/wiki/File:Front_and_rear_panel_of_Yamaha_RX-A2020_AV_receiver.jpg",
    "https://commons.wikimedia.org/wiki/File:Harman_Kardon_AVR_370_AV_receiver_(2013).jpg",
    "https://commons.wikimedia.org/wiki/File:Harman_Kardon_AVR_370_AV_receiver_(2013)_front_top_view,_switched_on,_with_remote_control.jpg",
+   "https://commons.wikimedia.org/wiki/File:Pioneer_VSX-1020-K_AV_receiver,_oblique_view_on_rear_side.jpg",
+   "https://commons.wikimedia.org/wiki/File:Pioneer_VSX-1020-K_AV_receiver,_top_view_from_rear_side.jpg",
+   "https://commons.wikimedia.org/wiki/File:Pioneer_VSX-1020-K_AV_receiver_(2010)_rear_view.jpg",
    "https://commons.wikimedia.org/wiki/File:RCA_connectors_(cinch)_for_analog_input_and_output_on_Pioneer_VSX-1020-K_AV_receiver.jpg",
    "https://commons.wikimedia.org/wiki/File:Rear_panel_of_AV-Receiver_Denon_AVR_3808_from_2007.jpg",
    "https://commons.wikimedia.org/wiki/File:Rear_panel_of_Sonos_Connect_-_Internet_music_player_Generation_2_from_2017.jpg",
@@ -1420,7 +1543,7 @@
   ]
  },
  "selling-an-inherited-jewelry-box-one-lot-or-piece-by-piece": {
-  "next": 6,
+  "next": 8,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:2025.07.27_Vintage_costume_jewellery_Flea_Market_Minsk_Cameo_Brooch.jpg",
    "https://commons.wikimedia.org/wiki/File:2025.07.27_Vintage_costume_jewellery_Flea_Market_Minsk_Chekh_Brooch.jpg",
@@ -1428,6 +1551,7 @@
    "https://commons.wikimedia.org/wiki/File:2025.07.27_Vintage_costume_jewellery_Flea_Market_Minsk_Green_Brooch.jpg",
    "https://commons.wikimedia.org/wiki/File:Aabi_jewels_gold_bis_hallmark_certificate_3.jpg",
    "https://commons.wikimedia.org/wiki/File:Aabi_jewels_gold_bis_hallmark_two.jpg",
+   "https://commons.wikimedia.org/wiki/File:Clasp_on_18K_curb_chain.jpg",
    "https://commons.wikimedia.org/wiki/File:EFTA00000523_-_Vintage_ornate_metal_brooch_adorned_with_dark_gemstones_rests_on_a_cream-colored_textured_fabric.jpg",
    "https://commons.wikimedia.org/wiki/File:Jewelry_hallmark_.png",
    "https://commons.wikimedia.org/wiki/File:Some_symbols_used_by_Indians_in_decorating_silverware,_pottery,_jewelry,_rugs,_etc._An_Indian_silversmith.jpg"
@@ -1442,7 +1566,7 @@
   ]
  },
  "what-are-old-porcelain-signs-worth": {
-  "next": 12,
+  "next": 14,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:Access_only_permitted_upon_request_-_Arched_enamel_sign_;_Frosting-style_font_;_Presumably_Weimar_Republic_around_1920;_Official_sign_-_Presumably_from_an_employment_office;.jpg",
    "https://commons.wikimedia.org/wiki/File:Enamel_advertising_sign,_Foster%27s.JPG",
@@ -1457,8 +1581,11 @@
   ]
  },
  "what-collectibles-are-worth-money": {
-  "next": 8,
+  "next": 9,
   "seen": [
+   "https://commons.wikimedia.org/wiki/File:10_Kopeck,_Russian_Federation,_2007,_Rare_coin.png",
+   "https://commons.wikimedia.org/wiki/File:10_Mun_(%E5%8D%81%E6%96%87)_-_Kingdom_of_Joseon_(%E5%A4%A7%E6%9C%9D%E9%AE%AE%E5%9C%8B)_Stephen_Album_Rare_Coins_(%E9%96%8B%E5%9C%8B%E5%9B%9B%E7%99%BE%E4%B9%9D%E5%8D%81%E4%B8%83%E5%B9%B4)_Reverse.jpg",
+   "https://commons.wikimedia.org/wiki/File:5_Rupees_Coin_reverse.jpg",
    "https://commons.wikimedia.org/wiki/File:Coins_of_the_Marquisate_of_Ceva,_Coin_2,_obverse_and_reverse.png",
    "https://commons.wikimedia.org/wiki/File:Gold_coin_of_Khosrow_II_with_Anahita_on_reverse.jpg",
    "https://commons.wikimedia.org/wiki/File:John_Malangone_Graded_baseball_card,_New_York_Yankees_minor_league_affiliate_team,_Three_Rivers_Quebec_Canada.jpg",
@@ -1466,6 +1593,8 @@
    "https://commons.wikimedia.org/wiki/File:Liberty_Eagle_$10_gold_coin_(1883)_(reverse)_1.jpg",
    "https://commons.wikimedia.org/wiki/File:Liberty_Eagle_$10_gold_coin_(1883)_(reverse)_2.jpg",
    "https://commons.wikimedia.org/wiki/File:REVERSE_GEORGE_IV,_laureate_head,_gold_half_sovereign,_with_ornate_garnished_crowned_shield,_1821._Good_extremely_fine_-_extremely_fine,_with_proof-like_field,_very_rare.jpg",
+   "https://commons.wikimedia.org/wiki/File:REVERSE_QUEEN_VICTORIA,_first_type,_1856,_with_filletted_head_of_Victoria_left_by_James_Wyon._Good_extremely_fine_or_nearly_uncirculated_and_rare_in_this_condition.jpg",
+   "https://commons.wikimedia.org/wiki/File:REVERSE_WILLIAM_IV,_half_sovereign,_1835._Nearly_uncirculated_-_uncirculated_and_rare_in_this_condition.jpg",
    "https://commons.wikimedia.org/wiki/File:Trading_Card_Collector%27s_Field_Guide_%26_Grading_Checklist.jpg",
    "https://commons.wikimedia.org/wiki/File:Vintage_American_Waltham_Open_Face_Pocket_Watch_with_Chain,_Size_18,_Case_Engraved_Illinois_Watch_Case_Co.,_Nickel_Elgin,_U.S.A._(10424537644).jpg",
    "https://commons.wikimedia.org/wiki/File:Vintage_Elgin_National_Watch_Co._Open_Face_Pocket_Watch,_Size_12s,_7_Jewels,_Circa_1921_(14289673853).jpg",
@@ -1480,7 +1609,7 @@
   ]
  },
  "what-is-an-estate-cleanout-and-how-much-does-it-cost": {
-  "next": 6,
+  "next": 8,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:1904_Burglars_Tools_PHO_28182_MOHIST.jpg",
    "https://commons.wikimedia.org/wiki/File:Antique_Mechanical_Hand_Tools.jpg",
@@ -1489,14 +1618,19 @@
    "https://commons.wikimedia.org/wiki/File:Antique_blacksmith%27s_tools_(43738382800).jpg",
    "https://commons.wikimedia.org/wiki/File:Antique_carpentry_tools_(11493333156).jpg",
    "https://commons.wikimedia.org/wiki/File:Antique_farm_tools_(30965424248).jpg",
+   "https://commons.wikimedia.org/wiki/File:Antique_glassblowing_tools_(22394572660).jpg",
+   "https://commons.wikimedia.org/wiki/File:Antique_tools_-_geograph.org.uk_-_6792356.jpg",
+   "https://commons.wikimedia.org/wiki/File:Antique_veterinary_tools_(44155653601).jpg",
    "https://commons.wikimedia.org/wiki/File:Audience_-_Edible_Cutlery_Demonstration_Programme_-_CRTL_Silver_Jubilee_Celebration_-_NCSM_-_Kolkata_2018-05-11_0450.JPG",
    "https://commons.wikimedia.org/wiki/File:Bonanza_Sale_Now_On%5E_banner_in_Court_Road_Industrial_Estate,_Cwmbran_-_geograph.org.uk_-_8031704.jpg",
    "https://commons.wikimedia.org/wiki/File:Broadside_announcing_the_auction_sale_of_furniture,_household_goods,_horses,_cows,_carriages,_and_the_personal_property_belonging_to_the_estate_of_late_James_Clemens,_Jr.,_on_the_north_side_of_Cass_Avenue_between_20th_and_21st_Streets,.jpg",
    "https://commons.wikimedia.org/wiki/File:Cutlery_of_Sigismund_Casimir_Vasa.jpg",
    "https://commons.wikimedia.org/wiki/File:Fishing_tools,_Nauhon,_Sebaste.jpg",
+   "https://commons.wikimedia.org/wiki/File:Fishing_tools_in_Antique,_Philippines.jpg",
    "https://commons.wikimedia.org/wiki/File:K%C3%B6nigsberg_Cutlery_of_Isabella_Clara_Eugenia.jpg",
    "https://commons.wikimedia.org/wiki/File:Kington_21_-_antique_garden_tools.JPG",
    "https://commons.wikimedia.org/wiki/File:Kitchen_drawers_cutlery_and_steak_knives_cabin_14_Douthat_State_Park_Virginia_(27694791494).jpg",
+   "https://commons.wikimedia.org/wiki/File:Oddball_antique_tools_(48749448981).jpg",
    "https://commons.wikimedia.org/wiki/File:Old_tools.jpg",
    "https://commons.wikimedia.org/wiki/File:Silver_teapot_and_spoons_(28015407534).jpg",
    "https://commons.wikimedia.org/wiki/File:Vintage-tools-01.jpg",
@@ -1504,7 +1638,7 @@
   ]
  },
  "what-is-my-vintage-barbie-worth": {
-  "next": 11,
+  "next": 13,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:Barbie_Doll_Display_at_Barbie_Expo_Les_Cours_Mont-Royal.jpg",
    "https://commons.wikimedia.org/wiki/File:Barbie_Kite_Cape_Cod.jpg",
@@ -1514,18 +1648,23 @@
   ]
  },
  "what-is-my-vintage-coach-bag-worth": {
-  "next": 11,
+  "next": 12,
   "seen": [
+   "https://commons.wikimedia.org/wiki/File:20070509_Coach.JPG",
    "https://commons.wikimedia.org/wiki/File:A_Coach_store_in_an_outlet_mall.jpg",
    "https://commons.wikimedia.org/wiki/File:Black_coach_purse.JPG",
    "https://commons.wikimedia.org/wiki/File:Brown_coach_purse.JPG",
    "https://commons.wikimedia.org/wiki/File:Brown_coach_purse_2.JPG",
+   "https://commons.wikimedia.org/wiki/File:COACH_Shibuya_store.JPG",
    "https://commons.wikimedia.org/wiki/File:Coach_-_The_Borough_Bag_in_Retro_Glove_Tan_Leather.JPG",
-   "https://commons.wikimedia.org/wiki/File:Coach_purse.jpg"
+   "https://commons.wikimedia.org/wiki/File:Coach_Bleecker_Street,_372-374_Bleecker_street,_New_York,_NY_10014,_USA_-_Jan_2013_C.JPG",
+   "https://commons.wikimedia.org/wiki/File:Coach_Factory_Outlet_Store_(14771281579).jpg",
+   "https://commons.wikimedia.org/wiki/File:Coach_purse.jpg",
+   "https://commons.wikimedia.org/wiki/File:Remodeled_Coach_Store_Dadeland_Mall.jpg"
   ]
  },
  "what-is-my-vintage-pyrex-worth": {
-  "next": 7,
+  "next": 9,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:Glass_Pyrex_Dishes_on_Stove.JPG",
    "https://commons.wikimedia.org/wiki/File:Mixing_Bowl.jpg",
@@ -1534,8 +1673,9 @@
   ]
  },
  "what-is-my-vintage-watch-worth": {
-  "next": 6,
+  "next": 7,
   "seen": [
+   "https://commons.wikimedia.org/wiki/File:Doxa_Pocket_Watch_with_Railway_Motif_03.jpg",
    "https://commons.wikimedia.org/wiki/File:Leon_l_gallet_pocket_watch_movement_1879.jpg",
    "https://commons.wikimedia.org/wiki/File:Lindquist_Fusee_Pocket_Watch_Movement.jpg",
    "https://commons.wikimedia.org/wiki/File:Movement_of_a_Pocket_Watch_by_E_D_Johnson.jpg",
@@ -1545,11 +1685,14 @@
    "https://commons.wikimedia.org/wiki/File:Pocket_watch_(48709167638).jpg",
    "https://commons.wikimedia.org/wiki/File:Pocket_watch_movement_(AM_2004.51.45-1).jpg",
    "https://commons.wikimedia.org/wiki/File:Pocket_watch_movement_(AM_2004.51.45-2).jpg",
+   "https://commons.wikimedia.org/wiki/File:Pocket_watch_movement_(AM_2004.51.45-3).jpg",
    "https://commons.wikimedia.org/wiki/File:Reproduction_of_the_ancient_Swiss_official_hallmarks_since_1880.png",
+   "https://commons.wikimedia.org/wiki/File:Signed_Pocket_Watch_Movement_by_Le_Roi_%26_Fils.jpg",
    "https://commons.wikimedia.org/wiki/File:Vintage_Elgin_National_Watch_Company_Open_Face_(Sidewinder)_Pocket_Watch,_Size_18s,_11_Jewels,_Grade_10,_Pendant_Wind,_Lever_Set,_Recased_Movement_(Originally_A_Hunter_Case),_Circa_1884_(14096431019).jpg",
    "https://commons.wikimedia.org/wiki/File:Vintage_Elgin_National_Watch_Company_Open_Face_(Sidewinder)_Pocket_Watch,_Size_18s,_11_Jewels,_Grade_10,_Pendant_Wind,_Lever_Set,_Recased_Movement_(Originally_A_Hunter_Case),_Circa_1884_(14283951755).jpg",
    "https://commons.wikimedia.org/wiki/File:Vintage_Elgin_Open_Face_Pocket_Watch,_15_Jewels,_Size_18s,_Movement_Swings_Out_From_The_Case,_218_Grade,_Pendant_Wind_%26_Set,_Circa_1903_(14091735387).jpg",
    "https://commons.wikimedia.org/wiki/File:Vintage_Elgin_Open_Face_Pocket_Watch,_15_Jewels,_Size_18s,_Movement_Swings_Out_From_The_Front_Of_The_Case,_218_Grade,_Pendant_Wind_%26_Set,_Circa_1903_(14276713134).jpg",
+   "https://commons.wikimedia.org/wiki/File:Vintage_Pocket_Watch,_Pin_Set,_Only_Marking_on_the_Movement_is_Brevete_S.G.D.G._(French_Patent_Term)_(11688580983).jpg",
    "https://commons.wikimedia.org/wiki/File:Watch,_Movement_(48709257156).jpg",
    "https://commons.wikimedia.org/wiki/File:Watch,_Movement_(48709415567).jpg",
    "https://commons.wikimedia.org/wiki/File:Watch,_Movement_(48709465341).jpg",
@@ -1558,18 +1701,22 @@
   ]
  },
  "what-is-this-old-ice-crusher-a-1950s-rival-ice-o-mat-and-this-one-is-for-sale-in-santa-cruz": {
-  "next": 9,
+  "next": 10,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:%27Ice_Crusher%27_for_producing_ice_flakes..JPG",
+   "https://commons.wikimedia.org/wiki/File:A_glass_of_Halo-Halo_(shaved_or_crushed_ice_dessert_in_the_Philippines).jpg",
    "https://commons.wikimedia.org/wiki/File:FMIB_48866_Ice-Crusher-_Ice-Crushing_Machine.jpeg",
    "https://commons.wikimedia.org/wiki/File:FMIB_48867_Ice-Crusher_-_Patent_Rollers.jpeg",
    "https://commons.wikimedia.org/wiki/File:FMIB_48868_Ice-Crusher-_Roller_of_Old_Type_of_Machine.jpeg",
+   "https://commons.wikimedia.org/wiki/File:ICE_Crushed_March_for_Democracy_DC_2026-02-28_13-01-50_1.jpg",
    "https://commons.wikimedia.org/wiki/File:Ice-crusher-plastic.jpg",
-   "https://commons.wikimedia.org/wiki/File:Mat_Bodie_21901637189_o_(50573297262).jpg"
+   "https://commons.wikimedia.org/wiki/File:Mat_Bodie_21901637189_o_(50573297262).jpg",
+   "https://commons.wikimedia.org/wiki/File:Merchant_Marine_-_Well-Known_Vessels_-_Big_ice_crusher_keeps_St._Mary%27s_River_open_-_NARA_-_45500259.jpg",
+   "https://commons.wikimedia.org/wiki/File:Wind-blown_ice_crush_on_the_shore_of_Loch_Ba_on_Rannoch_Moor_-_geograph.org.uk_-_2789631.jpg"
   ]
  },
  "what-kind-of-clothes-do-consignment-shops-take": {
-  "next": 6,
+  "next": 9,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:1920_woman%27s_coat_in_boteh_patterned_wool_with_fur_collar.jpg",
    "https://commons.wikimedia.org/wiki/File:1920_woman%27s_coat_in_boteh_patterned_wool_with_fur_collar_1.jpg",
@@ -1581,24 +1728,33 @@
    "https://commons.wikimedia.org/wiki/File:CARE_LABEL.jpg",
    "https://commons.wikimedia.org/wiki/File:Church_of_the_Holy_Rood,_Wool,_coat_of_arms_-_geograph.org.uk_-_3256003.jpg",
    "https://commons.wikimedia.org/wiki/File:Pierre_Balmain,_Swing_Coat_(1954-56)_01.jpg",
-   "https://commons.wikimedia.org/wiki/File:Pleats_with_seam.jpg"
+   "https://commons.wikimedia.org/wiki/File:Pleats_with_seam.jpg",
+   "https://commons.wikimedia.org/wiki/File:Red_Coat_in_Wool_designed_by_Sybil_Connolly_-_Full_Lenght_Back.jpg",
+   "https://commons.wikimedia.org/wiki/File:Red_Coat_in_Wool_designed_by_Sybil_Connolly_-_Full_Lenght_Front.jpg",
+   "https://commons.wikimedia.org/wiki/File:Royal_Winter_Fair_Wool_2.jpg",
+   "https://commons.wikimedia.org/wiki/File:Woman%27s_wool_coat,_sold_by_J.S._Graham_in_Seattle_c._1890.jpg"
   ]
  },
  "what-sells-best-at-estate-sales": {
-  "next": 9,
+  "next": 10,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:19th_century_cast_iron_spider.jpg",
    "https://commons.wikimedia.org/wiki/File:Cast-Iron-Pan.jpg",
+   "https://commons.wikimedia.org/wiki/File:Cast_Iron_Gathering_(19189749844).jpg",
+   "https://commons.wikimedia.org/wiki/File:Cast_Iron_Gathering_(19190147114).jpg",
+   "https://commons.wikimedia.org/wiki/File:Cast_Iron_Gathering_(19191622593).jpg",
+   "https://commons.wikimedia.org/wiki/File:Cast_Iron_Gathering_(19624221418).jpg",
    "https://commons.wikimedia.org/wiki/File:Cornbread_in_cast_iron_pan.jpg",
    "https://commons.wikimedia.org/wiki/File:Cousances_Enamel_Cast_Iron_Cookware2.jpg",
    "https://commons.wikimedia.org/wiki/File:PR_SV_FABR_cast_iron_pan.jpg",
+   "https://commons.wikimedia.org/wiki/File:Pizza,_Uncooked,_in_a_Cast_Iron_Pan.jpg",
    "https://commons.wikimedia.org/wiki/File:Trimming_Tools_(219483271).jpeg",
    "https://commons.wikimedia.org/wiki/File:Vintage-tools-01.jpg",
    "https://commons.wikimedia.org/wiki/File:Vintage-tools-02.jpg"
   ]
  },
  "what-to-do-with-inherited-stuff-and-how-to-sell-it": {
-  "next": 9,
+  "next": 11,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:A_coin_album_page.jpg",
    "https://commons.wikimedia.org/wiki/File:A_coin_album_page_with_silver_coins.jpg",
@@ -1615,7 +1771,7 @@
   ]
  },
  "what-to-do-with-leftover-estate-sale-items": {
-  "next": 6,
+  "next": 7,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:Bonanza_Sale_Now_On%5E_banner_in_Court_Road_Industrial_Estate,_Cwmbran_-_geograph.org.uk_-_8031704.jpg",
    "https://commons.wikimedia.org/wiki/File:Closeup_view_of_the_hallmarks_in_an_antique_silver_spoon_from_Colonial_era,_photographed_in_West_Bengal,_India,_December_7,_2023.jpg",
@@ -1626,6 +1782,7 @@
    "https://commons.wikimedia.org/wiki/File:Sale_at_Nick_Archdale%27s_Dulas_Estate_(1534691).jpg",
    "https://commons.wikimedia.org/wiki/File:Sale_at_Nick_Archdale%27s_Dulas_Estate_(1534693).jpg",
    "https://commons.wikimedia.org/wiki/File:Sale_at_Nick_Archdale%27s_Dulas_Estate_(1534698).jpg",
+   "https://commons.wikimedia.org/wiki/File:Sale_at_Nick_Archdale%27s_Dulas_Estate_(1534711).jpg",
    "https://commons.wikimedia.org/wiki/File:Sale_at_Nick_Archdale%27s_Dulas_Estate_(1534727).jpg",
    "https://commons.wikimedia.org/wiki/File:Sale_of_Estates,_Pictures_and_Slaves_in_the_Rotunda_at_New_Orleans.jpg",
    "https://commons.wikimedia.org/wiki/File:Trimming_Tools_(219483271).jpeg",
@@ -1656,17 +1813,22 @@
   ]
  },
  "where-can-i-sell-my-clothes-for-cash-today": {
-  "next": 7,
+  "next": 8,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:A_woman_stands_with_a_vintage_camera,_dressed_in_a_denim_jacket_and_jeans.jpg",
    "https://commons.wikimedia.org/wiki/File:Black_leather_belt_worn_with_high-waisted_jeans.jpg",
    "https://commons.wikimedia.org/wiki/File:Clothing_tag_on_Navy_Issued_Jacket,_Cold_Weather,_Permeable_built_by_the_Vanderbilt_Shirt_Company.jpg",
    "https://commons.wikimedia.org/wiki/File:Denim_jacket_cuff_closeup.jpg",
+   "https://commons.wikimedia.org/wiki/File:Former_VINTAGE_Gloria_Jeans;_York_Galleria;_York_PA.jpg",
    "https://commons.wikimedia.org/wiki/File:Generation_III_Extended_Cold_Weather_Clothing_System.jpg",
    "https://commons.wikimedia.org/wiki/File:Ink_tag_on_clothing_-01-_(50871744908).png",
    "https://commons.wikimedia.org/wiki/File:James_jeans.jpg",
+   "https://commons.wikimedia.org/wiki/File:Ka-6E_and_Astir_Jeans_at_Vintage_Glider_Rally,_Camphill,_Derbyshire_UK,_24_June_2011.jpg",
    "https://commons.wikimedia.org/wiki/File:Kurt_Cobain_Levi%27s_501_jeans_Amped_exhibition.jpg",
+   "https://commons.wikimedia.org/wiki/File:Kurt_Cobain_Levi%27s_501_jeans_back_view.jpg",
    "https://commons.wikimedia.org/wiki/File:Person_in_winter_clothing_in_Quebec_City.jpg",
+   "https://commons.wikimedia.org/wiki/File:Rack_of_used_jeans_at_2nd_ave_thrift_superstore_in_Union,_NJ_01.jpg",
+   "https://commons.wikimedia.org/wiki/File:Rack_of_used_jeans_at_2nd_ave_thrift_superstore_in_Union,_NJ_02.jpg",
    "https://commons.wikimedia.org/wiki/File:Uniqlo_logo_on_an_XS_clothing_tag,_Hillegersberg,_Rotterdam_(2021)_01.jpg",
    "https://commons.wikimedia.org/wiki/File:Uniqlo_logo_on_an_XS_clothing_tag,_Hillegersberg,_Rotterdam_(2021)_04.jpg",
    "https://commons.wikimedia.org/wiki/File:Uniqlo_logo_on_an_XS_clothing_tag,_Hillegersberg,_Rotterdam_(2021)_05.jpg",
@@ -1674,14 +1836,19 @@
   ]
  },
  "where-to-sell-antique-clocks": {
-  "next": 8,
+  "next": 9,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:Clock_(movement)_MET_268174.jpg",
    "https://commons.wikimedia.org/wiki/File:French_Empire_mantel_clock.jpg",
    "https://commons.wikimedia.org/wiki/File:Mantel_Clock,_Jacques_Nicolas_Pierre_Francois_Dubuc,_Paris,_1815-1819,_ormolu,_iron,_glass,_silvered_dial_-_National_Gallery_of_Art,_Washington_-_DSC08776.JPG",
+   "https://commons.wikimedia.org/wiki/File:Mantel_Clock_with_Orpheus,_dial_signed_Le_Roy_br._de_Madame_A_Paris_-_Stockholm,_Sweden_-_DSC00740.JPG",
+   "https://commons.wikimedia.org/wiki/File:Mantel_clock_(%22Pendule_Clio%22)_MET_115253.jpg",
+   "https://commons.wikimedia.org/wiki/File:Mantel_clock_(%22Pendule_Uranie%22)_MET_DP109793.jpg",
+   "https://commons.wikimedia.org/wiki/File:Mantel_clock_(%22Pendule_Uranie%22)_MET_DP109794.jpg",
    "https://commons.wikimedia.org/wiki/File:Mantel_clock_(pendule)_MET_192366.jpg",
    "https://commons.wikimedia.org/wiki/File:Mantel_clock_(pendule_de_chemin%C3%A9e)_MET_DP210727.jpg",
    "https://commons.wikimedia.org/wiki/File:Mantel_clock_(pendule_de_chimin%C3%A9e)_MET_DT6546.jpg",
+   "https://commons.wikimedia.org/wiki/File:Mantel_clock_with_Cupid_offering_dove_to_a_languishing_woman,_7_day_movement,_dial_marked_Paris_-_Stockholm,_Sweden_-_DSC00739.JPG",
    "https://commons.wikimedia.org/wiki/File:Obelisk_clock_with_a_Franklin_movement_MET_DP-896-003.jpg",
    "https://commons.wikimedia.org/wiki/File:Obelisk_clock_with_a_Franklin_movement_MET_DP-896-005.jpg",
    "https://commons.wikimedia.org/wiki/File:Obelisk_clock_with_a_Franklin_movement_MET_DP-896-008.jpg",
@@ -1690,7 +1857,7 @@
   ]
  },
  "where-to-sell-antique-furniture": {
-  "next": 9,
+  "next": 11,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:Antique_Haviland_Limoges_France_Hand_Painted_Blackberries_9%E2%80%99%E2%80%99Cabinet_Plate_Back_Side.jpg",
    "https://commons.wikimedia.org/wiki/File:Burgundian_cabinet_Ministers_Island.jpg",
@@ -1723,7 +1890,7 @@
   ]
  },
  "where-to-sell-antique-lamps": {
-  "next": 7,
+  "next": 9,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:Dolphin_lamp_post_base,_South_Bank,_London.jpg",
    "https://commons.wikimedia.org/wiki/File:Drawing,_Design_for_the_Base_of_an_Oil_Lamp,_ca._1855_(CH_18397495).jpg",
@@ -1745,12 +1912,15 @@
   ]
  },
  "where-to-sell-antique-paintings": {
-  "next": 4,
+  "next": 5,
   "seen": [
+   "https://commons.wikimedia.org/wiki/File:An_Interlude_of_Birds_(painting,_verso;_text,_recto),_folio_307_from_a_manuscript_of_the_Divan_of_Anvari.jpg",
    "https://commons.wikimedia.org/wiki/File:Augusto_Ferrer-Dalmau_signature_on_painting_(cropped).jpg",
    "https://commons.wikimedia.org/wiki/File:Bernard_Mulrenin_painting_signature.png",
    "https://commons.wikimedia.org/wiki/File:Francesco_Bosso_signature_from_painting_c_1922-1933.jpg",
+   "https://commons.wikimedia.org/wiki/File:In_Praise_of_the_Simple_Life_(painting,_verso;_text,_recto),_folio_316_from_a_Divan_of_Anvari.jpg",
    "https://commons.wikimedia.org/wiki/File:Light_stretcher_bars_assembled_disassembled_051907.jpg",
+   "https://commons.wikimedia.org/wiki/File:Malikshah%27s_Double_Gift_(painting,_verso;_text,_recto),_folio_258_from_a_manuscript_of_the_Divan_of_Anvari.jpg",
    "https://commons.wikimedia.org/wiki/File:Oval_portrait_miniature_of_girl_oil_painting_by_Valentine_Manchon_Duchesne_-_with_scale.jpg",
    "https://commons.wikimedia.org/wiki/File:Pollice_Verso--pamphlet--Paris--1879.jpg",
    "https://commons.wikimedia.org/wiki/File:Self-portrait_as_the_Allegory_of_Painting_(La_Pittura)_-_Artemisia_GentileschiFXD.jpg",
@@ -1758,14 +1928,16 @@
    "https://commons.wikimedia.org/wiki/File:Signature_of_Paul_Signac_on_the_painting_%22Moulin_d%27Edam%22.jpg",
    "https://commons.wikimedia.org/wiki/File:Signature_of_Pierre_Bonnard_on_the_painting_%22Still_life%22.jpg",
    "https://commons.wikimedia.org/wiki/File:Signatures_on_back_of_%22The_Chick%22_painting,_2026.jpg",
+   "https://commons.wikimedia.org/wiki/File:Sketches_for_%27Home-Spun%27_(verso),_Top_of_painting_at_right,_by_Thomas_Eakins.jpg",
    "https://commons.wikimedia.org/wiki/File:Stretcher_bar_corner_showing_tightening_slot_051907.jpg",
    "https://commons.wikimedia.org/wiki/File:Stretcher_bar_corner_with_keys.jpg",
    "https://commons.wikimedia.org/wiki/File:Stretcher_bar_corners_051907.jpg",
-   "https://commons.wikimedia.org/wiki/File:Stretcher_bars.jpg"
+   "https://commons.wikimedia.org/wiki/File:Stretcher_bars.jpg",
+   "https://commons.wikimedia.org/wiki/File:The_Poet%27s_Journey_(painting,_recto;_text,_verso),_folio_198_from_a_manuscript_of_the_Divan_of_Anvari.jpg"
   ]
  },
  "where-to-sell-antique-pocket-watches": {
-  "next": 6,
+  "next": 7,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:Case_for_pocket_watch,_1700s_-_Museu_Nacional_de_Soares_dos_Reis_-_Porto,_Portugal_-_DSC00618.jpg",
    "https://commons.wikimedia.org/wiki/File:Case_for_pocket_watch,_1800s_-_Museu_Nacional_de_Soares_dos_Reis_-_Porto,_Portugal_-_DSC00621.jpg",
@@ -1774,6 +1946,7 @@
    "https://commons.wikimedia.org/wiki/File:Detailed_view_of_dial_of_chronograph_watch.jpg",
    "https://commons.wikimedia.org/wiki/File:Detailed_view_of_dial_of_chronograph_watch_(cropped).jpg",
    "https://commons.wikimedia.org/wiki/File:Dial_detail_of_chronograph_watch_%22Guinand_60.50%22_with_automatic_movement_type_Valjoux_7750_(cropped).jpg",
+   "https://commons.wikimedia.org/wiki/File:Doxa_Pocket_Watch_with_Railway_Motif_03.jpg",
    "https://commons.wikimedia.org/wiki/File:Leon_l_gallet_pocket_watch_movement_1879.jpg",
    "https://commons.wikimedia.org/wiki/File:Lindquist_Fusee_Pocket_Watch_Movement.jpg",
    "https://commons.wikimedia.org/wiki/File:Movement_of_a_Pocket_Watch_by_E_D_Johnson.jpg",
@@ -1783,11 +1956,14 @@
    "https://commons.wikimedia.org/wiki/File:Pocket_watch_and_case_by_Fleetwood,_London_-_Museu_Nacional_de_Soares_dos_Reis_-_Porto,_Portugal_-_DSC00623.jpg",
    "https://commons.wikimedia.org/wiki/File:Pocket_watch_movement_(AM_2004.51.45-1).jpg",
    "https://commons.wikimedia.org/wiki/File:Pocket_watch_movement_(AM_2004.51.45-2).jpg",
+   "https://commons.wikimedia.org/wiki/File:Pocket_watch_movement_(AM_2004.51.45-3).jpg",
    "https://commons.wikimedia.org/wiki/File:Pocket_watch_with_chain.jpg",
+   "https://commons.wikimedia.org/wiki/File:Signed_Pocket_Watch_Movement_by_Le_Roi_%26_Fils.jpg",
    "https://commons.wikimedia.org/wiki/File:Vintage_Elgin_National_Watch_Company_Open_Face_(Sidewinder)_Pocket_Watch,_Size_18s,_11_Jewels,_Grade_10,_Pendant_Wind,_Lever_Set,_Recased_Movement_(Originally_A_Hunter_Case),_Circa_1884_(14096431019).jpg",
    "https://commons.wikimedia.org/wiki/File:Vintage_Elgin_National_Watch_Company_Open_Face_(Sidewinder)_Pocket_Watch,_Size_18s,_11_Jewels,_Grade_10,_Pendant_Wind,_Lever_Set,_Recased_Movement_(Originally_A_Hunter_Case),_Circa_1884_(14283951755).jpg",
    "https://commons.wikimedia.org/wiki/File:Vintage_Elgin_Open_Face_Pocket_Watch,_15_Jewels,_Size_18s,_Movement_Swings_Out_From_The_Case,_218_Grade,_Pendant_Wind_%26_Set,_Circa_1903_(14091735387).jpg",
    "https://commons.wikimedia.org/wiki/File:Vintage_Elgin_Open_Face_Pocket_Watch,_15_Jewels,_Size_18s,_Movement_Swings_Out_From_The_Front_Of_The_Case,_218_Grade,_Pendant_Wind_%26_Set,_Circa_1903_(14276713134).jpg",
+   "https://commons.wikimedia.org/wiki/File:Vintage_Pocket_Watch,_Pin_Set,_Only_Marking_on_the_Movement_is_Brevete_S.G.D.G._(French_Patent_Term)_(11688580983).jpg",
    "https://commons.wikimedia.org/wiki/File:Watch,_Gold_(48708080673).jpg",
    "https://commons.wikimedia.org/wiki/File:Watch,_Gold_(48708083238).jpg",
    "https://commons.wikimedia.org/wiki/File:Watch,_Gold_(48708158563).jpg",
@@ -1795,7 +1971,7 @@
   ]
  },
  "where-to-sell-antique-quilts": {
-  "next": 8,
+  "next": 10,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:A_Dear_Jane_quilt,_inspired_by_the_1863_Jane_Stickle_quilt.jpg",
    "https://commons.wikimedia.org/wiki/File:Columbus_Modern_Quilt_Guild_February_Meeting.jpg",
@@ -1807,6 +1983,7 @@
    "https://commons.wikimedia.org/wiki/File:Florence_Hastings,_Hand_Made_Quilt,_c._1938,_NGA_12543.jpg",
    "https://commons.wikimedia.org/wiki/File:Green_patchwork_quilt_sewn_by_hand.jpg",
    "https://commons.wikimedia.org/wiki/File:Late_19th_century_quilt_from_Nicodemus,_Kansas.jpg",
+   "https://commons.wikimedia.org/wiki/File:Navy_Mom_Donates_Hand_Sewn_Quilts_to_Djibouti_Orphanage_DVIDS62965.jpg",
    "https://commons.wikimedia.org/wiki/File:Patchwork_Quilt_Top_(USA),_1825%E2%80%931850_(CH_18683031-3).jpg",
    "https://commons.wikimedia.org/wiki/File:Quilt,_patchwork_(AM_1964.140-3).jpg",
    "https://commons.wikimedia.org/wiki/File:Quilt_Double_Wedding_Ring_1.jpg",
@@ -1845,7 +2022,7 @@
   ]
  },
  "where-to-sell-antique-tools": {
-  "next": 10,
+  "next": 12,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:Stanley_45_Combination_Plane.jpg",
    "https://commons.wikimedia.org/wiki/File:Stanley_55_01.jpg",
@@ -1861,7 +2038,7 @@
   ]
  },
  "where-to-sell-antiques-and-collectibles-in-santa-cruz": {
-  "next": 8,
+  "next": 9,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:-2021-12-30_Backstamp,_Vintage_Toni_Raymond_Studio_Pottery_hand_painted_face_pickle_Jar,_Trimingham,_Norfolk.JPG",
    "https://commons.wikimedia.org/wiki/File:Charles_II_salver_(formerly_a_tazza),_makers_mark_TD,_London,_1688-1689,_silver_-_Portland_Art_Museum_-_Portland,_Oregon_-_DSC08807.jpg",
@@ -1878,6 +2055,7 @@
    "https://commons.wikimedia.org/wiki/File:Fulper_Pottery_Shape_Number_657.jpg",
    "https://commons.wikimedia.org/wiki/File:Fulper_Shape_No._26_with_backstamp.jpg",
    "https://commons.wikimedia.org/wiki/File:Fulper_Shape_No._563_with_backstamp.jpg",
+   "https://commons.wikimedia.org/wiki/File:Mantel_clock_with_Cupid_offering_dove_to_a_languishing_woman,_7_day_movement,_dial_marked_Paris_-_Stockholm,_Sweden_-_DSC00739.JPG",
    "https://commons.wikimedia.org/wiki/File:Selection_of_Fulper_Pottery_Backstamps.jpg",
    "https://commons.wikimedia.org/wiki/File:Silver_Spoon,_Birmingham_(edit,_maker%27s_marks).jpg",
    "https://commons.wikimedia.org/wiki/File:Silver_Spoon,_Birmingham_(maker%27s_marks).jpg",
@@ -1900,7 +2078,7 @@
   ]
  },
  "where-to-sell-antiques-on-consignment": {
-  "next": 9,
+  "next": 11,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:Ceramic_mark-_Sydney_works.jpg",
    "https://commons.wikimedia.org/wiki/File:Chorzow_Sienkiewicza_2_ceramic_mark.jpg",
@@ -1915,7 +2093,7 @@
   ]
  },
  "where-to-sell-clothes-in-santa-cruz": {
-  "next": 6,
+  "next": 9,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:A_woman_stands_with_a_vintage_camera,_dressed_in_a_denim_jacket_and_jeans.jpg",
    "https://commons.wikimedia.org/wiki/File:Crown-Prince-Gustaf-Adolf-in-scout-clothes-142340848928.jpg",
@@ -1935,14 +2113,16 @@
   ]
  },
  "where-to-sell-collectibles-near-me-for-cash": {
-  "next": 7,
+  "next": 8,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:$uccessor_(DED004)_LP_vinyl_side_B_label_2016.png",
+   "https://commons.wikimedia.org/wiki/File:%22Mbube%22_vinyl_record.jpg",
    "https://commons.wikimedia.org/wiki/File:1920_Zeenut_Baseball_Card_-_Slim_Love.jpg",
    "https://commons.wikimedia.org/wiki/File:Allegheny%27s_The_Baseball_Card_Game.jpg",
    "https://commons.wikimedia.org/wiki/File:Baseball_trade_card,_%E2%80%9CTaking_things_as_they_come%E2%80%9D.jpg",
    "https://commons.wikimedia.org/wiki/File:Bill_Bergen_baseball_card_1909.jpg",
    "https://commons.wikimedia.org/wiki/File:Charles_%27Silver%27_King_(baseball_card).jpg",
+   "https://commons.wikimedia.org/wiki/File:Come_and_Get_Your_Love_by_Redbone_US_vinyl_Side-A.png",
    "https://commons.wikimedia.org/wiki/File:Day_Dreaming_by_Aretha_Franklin_Side-A_US_vinyl_single.png",
    "https://commons.wikimedia.org/wiki/File:Deacon_White_baseball_card_mislabeled_as_McGreachery,_Manager.jpg",
    "https://commons.wikimedia.org/wiki/File:Dirty_Water_by_The_Standells_US_vinyl_single.png",
@@ -1950,7 +2130,10 @@
    "https://commons.wikimedia.org/wiki/File:Drivin%27_My_Life_Away_by_Eddie_Rabbitt_US_vinyl_Side-A.png",
    "https://commons.wikimedia.org/wiki/File:Fakin%27_It_by_Simon_%26_Garfunkel_US_vinyl_side-A.png",
    "https://commons.wikimedia.org/wiki/File:Geo._T._Stovall-James_Austin,_St._Louis_Browns,_baseball_card_portrait_LCCN2008678479.jpg",
+   "https://commons.wikimedia.org/wiki/File:Give_Me_Some_Truth_vinyl_single.png",
+   "https://commons.wikimedia.org/wiki/File:Helter_Skelter_by_The_Beatles_B-side_label_US_vinyl_(copy_1).png",
    "https://commons.wikimedia.org/wiki/File:Hensling,_Vernon_Team,_baseball_card_portrait_LCCN2008677350.jpg",
+   "https://commons.wikimedia.org/wiki/File:Hot_Line_by_The_Sylvers_US_vinyl_Side-A.png",
    "https://commons.wikimedia.org/wiki/File:John_Malangone_Graded_baseball_card,_New_York_Yankees_minor_league_affiliate_team,_Three_Rivers_Quebec_Canada.jpg",
    "https://commons.wikimedia.org/wiki/File:John_Malangone_baseball_card,_New_York_Yankees_minor_league_affiliate_team,_Three_Rivers_Quebec_Canada.jpg",
    "https://commons.wikimedia.org/wiki/File:Otto_Miller_(1912_baseball_card).jpg",
@@ -1958,14 +2141,19 @@
   ]
  },
  "where-to-sell-figurines-near-me": {
-  "next": 8,
+  "next": 9,
   "seen": [
+   "https://commons.wikimedia.org/wiki/File:20241025_Porcelain_Base,_Longquan_Kiln,_Ming_Dynasty.jpg",
    "https://commons.wikimedia.org/wiki/File:2026.03.28_Figurine_%22Malachite_Casket%22_of_Minsk_Porcelain_Factory_Mark.jpg",
    "https://commons.wikimedia.org/wiki/File:A_porcelain_plate_from_a_military_service,_Imperial_Porcelain_Manufactury,1829_(Officier_Sup%C3%A9rieur_et_Subalterne_du_R%C3%A9gt._des_Hussards_de_la_Garde).jpg",
+   "https://commons.wikimedia.org/wiki/File:A_porcelain_plate_from_a_military_service,_Imperial_Porcelain_Manufactury,_1878_(Grodno_Life-Guards_Hussar_regiment).jpg",
    "https://commons.wikimedia.org/wiki/File:Detail_of_Meissen_Porcelain_Urn.jpg",
+   "https://commons.wikimedia.org/wiki/File:Duke_Carl_W._F._of_Brunswick-Luneberg,_Furstenerg,_c._1772,_biscuit_porcelain_with_parcel-gilt_porcelain_base_-_Germanisches_Nationalmuseum_-_Nuremberg,_Germany_-_DSC02670.jpg",
    "https://commons.wikimedia.org/wiki/File:Figurine_of_a_Polish_Nobleman.jpg",
    "https://commons.wikimedia.org/wiki/File:Figurine_of_a_Polish_noblewoman.jpg",
    "https://commons.wikimedia.org/wiki/File:Figurines_from_the_Meissen_Monkey_Band.jpg",
+   "https://commons.wikimedia.org/wiki/File:Incline_Geyser_(pale_blue_pool_at_right_-_at_base_of_gray_slope)_%26_Lambchop_Geyser_erupting_(right)_%26_Porcelain_Springs_(6_August_2013)_1.jpg",
+   "https://commons.wikimedia.org/wiki/File:Incline_Geyser_(pale_blue_pool_at_right_-_base_of_grayish_slope)_%26_Lambchop_Geyser_erupting_(center_right)_%26_Porcelain_Springs_(6_August_2013).jpg",
    "https://commons.wikimedia.org/wiki/File:Laughing_Buddha_(nodder,_Meissen_Porcelain).jpg",
    "https://commons.wikimedia.org/wiki/File:Liavonikha_Porcelain_Figurine_from_Minsk_Faience_Factory_1952.jpg",
    "https://commons.wikimedia.org/wiki/File:Manifattura_di_meissen,_figurine,_1750_ca.jpg",
@@ -1982,7 +2170,7 @@
   ]
  },
  "where-to-sell-memorabilia-near-me": {
-  "next": 7,
+  "next": 8,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:197A2027_Alfredo_Escalera_Baseball_Prospect_08.JPG",
    "https://commons.wikimedia.org/wiki/File:197A2027_Alfredo_Escalera_Baseball_Prospect_09.JPG",
@@ -1992,10 +2180,12 @@
    "https://commons.wikimedia.org/wiki/File:Baseball_autographed_by_Andy_Phillips.jpg",
    "https://commons.wikimedia.org/wiki/File:Baseball_with_autograph.jpg",
    "https://commons.wikimedia.org/wiki/File:Bobby_Cox_signs_autograph_CROPPED.jpg",
+   "https://commons.wikimedia.org/wiki/File:Broke,_baby_sick,_and_car_trouble!_-_Dorothea_Langes_photo_of_a_Missouri_family_of_five_in_the_vicinity_of_Tracy,_California.jpg",
    "https://commons.wikimedia.org/wiki/File:Craig_Gentry_Autograph_(39591936350).jpg",
    "https://commons.wikimedia.org/wiki/File:Cristian_Vasile_photo_signed_1937.jpg",
    "https://commons.wikimedia.org/wiki/File:Drew_Waters_(baseball),_May_30,_2018.jpg",
    "https://commons.wikimedia.org/wiki/File:Eric_Kandel_autographed_baseball_SfN_2009.jpg",
+   "https://commons.wikimedia.org/wiki/File:Farida_Arriany,_c._1960_(signed).jpg",
    "https://commons.wikimedia.org/wiki/File:George_Herriman_signed_portrait_photo_1930s.jpg",
    "https://commons.wikimedia.org/wiki/File:Ivan_Pavlov_signed_photo_(tondado).jpg",
    "https://commons.wikimedia.org/wiki/File:Jake_LaMotta_signed_photo_postcard_1952.JPG",
@@ -2056,7 +2246,7 @@
   ]
  },
  "where-to-sell-vintage-and-old-designer-clothes": {
-  "next": 9,
+  "next": 12,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:Conor_Simpson_(director_of_photography)_%26_Tamarra_Younis_(set_designer)_-_Com_Truise,_Room_205,_2012-11-05.jpg",
    "https://commons.wikimedia.org/wiki/File:Mr._Goodwrench_%22Designer_Label.%22_Ad.jpg",
@@ -2098,7 +2288,7 @@
   ]
  },
  "where-to-sell-vintage-clothes-for-cash-in-person": {
-  "next": 11,
+  "next": 13,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:Clothing_and_Jewellery_safety_label.jpg",
    "https://commons.wikimedia.org/wiki/File:Groninger_flag_clothing_label,_Heiligerlee_(2019).jpg",
@@ -2132,7 +2322,7 @@
   ]
  },
  "where-to-sell-vintage-hawaiian-shirts": {
-  "next": 7,
+  "next": 9,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:A_Tyakasha_Blue_Earth_and_Black_Cloud_Aloha_Shirt_from_Vans.jpg",
    "https://commons.wikimedia.org/wiki/File:Aloha_shirt_station_staff_in_Shirahama_Station.jpg",
@@ -2152,25 +2342,32 @@
   ]
  },
  "where-to-sell-vintage-mens-clothes": {
-  "next": 8,
+  "next": 9,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:A_woman_stands_with_a_vintage_camera,_dressed_in_a_denim_jacket_and_jeans.jpg",
    "https://commons.wikimedia.org/wiki/File:Hospitality,_restaurant,_restaurant,_label,_man,_suit_Fortepan_12446.jpg",
+   "https://commons.wikimedia.org/wiki/File:Japanese-market_-pointerbrand_wool_band-collar_jacket_(9598148489).jpg",
    "https://commons.wikimedia.org/wiki/File:Suit_MET_1979.59.13b_label.jpg",
    "https://commons.wikimedia.org/wiki/File:Suit_MET_1979.59.13c_label.jpg",
    "https://commons.wikimedia.org/wiki/File:Vintage_Pic-Denim.png",
+   "https://commons.wikimedia.org/wiki/File:Winding_handspun_wool_from_a_spindle_to_a_swift_in_Nepal_1.jpg",
+   "https://commons.wikimedia.org/wiki/File:Winding_of_the_wool_in_Nepal.jpg",
    "https://commons.wikimedia.org/wiki/File:Woman_in_a_leather_jacket_leans_against_a_vintage_car_at_sunset_during_a_carefree_outdoor_gathering.jpg"
   ]
  },
  "where-to-sell-vintage-records-near-me": {
-  "next": 11,
+  "next": 13,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:%22Mbube%22_vinyl_record.jpg",
    "https://commons.wikimedia.org/wiki/File:A_1997_record_pressed_on_Bruno_Blum%27s_Jamaican_label_Human_Race_Records.jpg",
    "https://commons.wikimedia.org/wiki/File:Blackberry_Way_by_The_Move_French_vinyl_single.png",
+   "https://commons.wikimedia.org/wiki/File:Come_and_Get_Your_Love_by_Redbone_US_vinyl_Side-A.png",
+   "https://commons.wikimedia.org/wiki/File:Helter_Skelter_by_The_Beatles_B-side_label_US_vinyl_(copy_1).png",
+   "https://commons.wikimedia.org/wiki/File:Hot_Line_by_The_Sylvers_US_vinyl_Side-A.png",
    "https://commons.wikimedia.org/wiki/File:The_Beatles_-_Blue_Jay_Way_-_Vinyl_Record.png",
    "https://commons.wikimedia.org/wiki/File:Vinyl_record_orange.png",
-   "https://commons.wikimedia.org/wiki/File:White_Album_Gatefold.jpg"
+   "https://commons.wikimedia.org/wiki/File:White_Album_Gatefold.jpg",
+   "https://commons.wikimedia.org/wiki/File:You_Are_the_Woman_by_Firefall_US_vinyl_A-side.png"
   ]
  },
  "where-to-sell-vintage-shirts": {
@@ -2182,7 +2379,7 @@
   ]
  },
  "where-to-sell-vintage-toys-near-me": {
-  "next": 9,
+  "next": 11,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:Big_Bang_Cannon_-_1920s_toy_cannon_with_box.jpg",
    "https://commons.wikimedia.org/wiki/File:Old_tin_car_toy_photo_1.jpg",
@@ -2204,7 +2401,7 @@
   ]
  },
  "where-to-sell-vintage-y2k-clothes": {
-  "next": 8,
+  "next": 9,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:2001_Low-rise_jeans_and_thong_whale_tail.jpg",
    "https://commons.wikimedia.org/wiki/File:Fur_bag,_Juicy_Couture,_Schuhhaus_Prange,_D%C3%BCsseldorf,_August_2025.jpg",
@@ -2218,8 +2415,12 @@
    "https://commons.wikimedia.org/wiki/File:Juicy_Couture-Perfume.jpg",
    "https://commons.wikimedia.org/wiki/File:Juicy_Couture_1_(1476903024).jpg",
    "https://commons.wikimedia.org/wiki/File:Juicy_Couture_Inside.jpg",
+   "https://commons.wikimedia.org/wiki/File:Juicy_Couture_Outside.jpg",
    "https://commons.wikimedia.org/wiki/File:Juicy_Couture_Shop_(Via_della_Spiga_-_Milan)_02.jpg",
+   "https://commons.wikimedia.org/wiki/File:Juicy_Couture_Stair.jpg",
    "https://commons.wikimedia.org/wiki/File:Juicy_Couture_Store.jpg",
+   "https://commons.wikimedia.org/wiki/File:Juicy_Couture_charm_bracelet_close_up.jpg",
+   "https://commons.wikimedia.org/wiki/File:Juicy_couture_display.jpg",
    "https://commons.wikimedia.org/wiki/File:Low-rise_jeans_in_the_mid-2000s.jpg",
    "https://commons.wikimedia.org/wiki/File:Low_rise_jeans.jpg",
    "https://commons.wikimedia.org/wiki/File:Low_rise_jeans_girl,_California.jpg",
@@ -2231,7 +2432,7 @@
   ]
  },
  "who-buys-vintage-clothing-near-me": {
-  "next": 8,
+  "next": 9,
   "seen": [
    "https://commons.wikimedia.org/wiki/File:Armani_Jeans_Hiking_Boot.jpg",
    "https://commons.wikimedia.org/wiki/File:Blauwe_jeans_met_wijde_pijpen,_%E2%80%9CMiss_Levi%E2%80%99s%E2%80%9D,_objectnr_75483.JPG",
@@ -2251,10 +2452,15 @@
    "https://commons.wikimedia.org/wiki/File:Horsegirl_at_Paper_Dress_Vintage_(52158602160).jpg",
    "https://commons.wikimedia.org/wiki/File:Jeans-Label_Shanty.jpg",
    "https://commons.wikimedia.org/wiki/File:Jeans_MET_1978.175.1_label.jpg",
+   "https://commons.wikimedia.org/wiki/File:Jeans_MET_1978.175.2_label.jpg",
    "https://commons.wikimedia.org/wiki/File:Levi%27s_501_%27big_E%27_Red_Tab_(2025-12-30).jpg",
    "https://commons.wikimedia.org/wiki/File:Levi%27s_501_%27small_e%27_Red_Tab_(2025-12-29).jpg",
+   "https://commons.wikimedia.org/wiki/File:Lucky_Brand_Jeans_Back_Leather_Label.jpg",
+   "https://commons.wikimedia.org/wiki/File:Lucky_Brand_Jeans_Inside_Label.jpg",
    "https://commons.wikimedia.org/wiki/File:Vintage_1970s_dress_label.jpg",
-   "https://commons.wikimedia.org/wiki/File:Vintage_Betty_Barclay_dress_label.jpg"
+   "https://commons.wikimedia.org/wiki/File:Vintage_Betty_Barclay_dress_label.jpg",
+   "https://commons.wikimedia.org/wiki/File:Wisent_Blue_Jeans_(1).jpg",
+   "https://commons.wikimedia.org/wiki/File:Wisent_Blue_Jeans_(2).jpg"
   ]
  }
 }

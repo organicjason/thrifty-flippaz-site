@@ -1,0 +1,10 @@
+run=chatgpt-automation-2026-12-19
+revision=2e395ab935997361a54dc24aaab9c20fcd53f822
+status=searched
+full_sweep=124
+returned=106
+provider_errors=18
+guides_with_candidates=56
+distinct_candidate_files=194
+held_guides=10
+
