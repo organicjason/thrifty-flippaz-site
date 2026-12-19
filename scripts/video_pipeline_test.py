@@ -189,6 +189,53 @@ class Video(unittest.TestCase):
         self.assertEqual(scan().get('duplicate_kept'),1)
         self.assertEqual(self.ai.calls,['classify'])
 
+    def test_long_phone_clip_does_not_block_others_or_repeat_download(self):
+        # Real synthetic videos and the local rclone path; no provider or private Drive.
+        phone = self.drive/'TF Intake'
+        phone.mkdir()
+        long = phone/'IMG_0001.MOV'
+        short = phone/'IMG_0002.MOV'
+        render_video.ff('-f','lavfi','-i','color=c=red:s=64x96:r=1:d=181','-c:v','libx264',str(long))
+        render_video.ff('-f','lavfi','-i','testsrc2=s=180x320:r=30:d=2','-c:v','libx264',str(short))
+        hashes = {path.name:file_hash(path,'md5') for path in (long,short)}
+        fetched = []
+        class InPlace(ingest.Drive):
+            def inventory(self):
+                super().inventory()
+                self.in_place=True
+                self.phone_queue={}
+                for path in (long,short):
+                    key = 'TF Intake/'+path.name
+                    self.known[key] = json.loads(self.rc('lsjson',self.remote(key),'--stat','--hash-type','md5'))
+                    self.phone_queue[key]=self.known[key]
+            def fetch(self,key,dest):
+                if key.startswith('TF Intake/'):
+                    fetched.append(key)
+                return super().fetch(key,dest)
+        def scan():
+            with tempfile.TemporaryDirectory() as tmp:
+                return ingest.sweep(InPlace(Path(tmp),self.drive),'process',self.ai,time.time()+200)
+        first=scan()
+        self.assertEqual(first.get(ingest.LONG_CLIP),1,first)
+        self.assertEqual(first.get('indexed'),1,first)
+        self.assertFalse([k for k in first if k.startswith('held:')],first)
+        cache=self.drive/ingest.WORK/'clips'/hashes[long.name]/'duration-hold-180-v1.json'
+        self.assertTrue(cache.exists())
+        receipt=json.loads(cache.read_text())
+        self.assertEqual(receipt['sha256'],file_hash(long))
+        self.assertGreater(receipt['seconds'],180)
+        self.assertFalse((self.drive/ingest.WORK/'indexed'/(hashes[long.name]+'.json')).exists())
+        self.assertTrue((self.drive/ingest.WORK/'indexed'/(hashes[short.name]+'.json')).exists())
+        self.assertTrue(long.exists() and short.exists())
+        prior=list(fetched)
+        second=scan()
+        self.assertEqual(second.get(ingest.LONG_CLIP),1,second)
+        self.assertEqual(fetched,prior)  # no second download or extraction
+        self.assertEqual(self.ai.calls,['classify'])
+        receipt['md5']='0'*32
+        cache.write_text(json.dumps(receipt))
+        self.assertEqual(scan().get('held: invalid duration deferral receipt'),1)
+
     def test_first_sweep_screen_is_denied_before_review(self):
         # Codex on ec3b691: a screen indexed in this sweep must be denied before the review
         # selectors run, and a screen-named alias restricts its digest.
@@ -1489,4 +1536,5 @@ class ReviewOnly(unittest.TestCase):
 
 if __name__=='__main__':
     unittest.main(verbosity=2)
+
 
