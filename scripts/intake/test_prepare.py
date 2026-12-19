@@ -7,6 +7,9 @@ import subprocess
 import sys
 import tempfile
 import unittest
+import hashlib
+import zipfile
+import io
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
@@ -118,6 +121,65 @@ class IntakeTests(unittest.TestCase):
         self.assertEqual(self.run_intake().returncode, 0)
         self.assertNotIn(sku_for("local:existing"), self.rows())
 
+    def packet(self, note="cost: 10.50\nbin: A1\nitem: lamp", bad=None):
+        draft = self.source / "draft.zip"
+        with zipfile.ZipFile(draft, "w", compression=zipfile.ZIP_DEFLATED) as z:
+            z.writestr("note.txt", note)
+            im = io.BytesIO()
+            Image.new("RGB", (80, 40), "red").save(im, format="JPEG")
+            z.writestr("front.jpg", im.getvalue())
+            if bad == "traversal":
+                z.writestr("../escape.jpg", im.getvalue())
+            elif bad == "corrupt":
+                z.writestr("other.jpg", b"not a real photo")
+            elif bad == "duplicate":
+                z.writestr("FRONT.JPG", im.getvalue())
+            elif bad == "nonphoto":
+                z.writestr("clip.mov", b"not an image")
+        digest = hashlib.sha256(draft.read_bytes()).hexdigest()
+        name = self.source / ("TFI-" + digest + ".zip")
+        draft.rename(name)
+        return name, sku_for("zip:" + digest)
+
+    def test_mobile_packet_real_transport(self):
+        path, sku = self.packet()
+        (self.source / "regular.zip").write_bytes(b"unrelated")
+        dry = self.run_intake("--dry")
+        self.assertEqual(dry.returncode, 0, dry.stdout + dry.stderr)
+        self.assertNotIn(sku, self.rows())
+        run = self.run_intake()
+        self.assertEqual(run.returncode, 0, run.stdout + run.stderr)
+        self.assertIn("raw=1", run.stdout)
+        self.assertEqual(self.rows()[sku], {"pipeline_state":"RAW","last_error":""})
+        before = self.ledger.read_bytes()
+        # Re-upload with the same content address, even if filename case changes.
+        (self.source / ("TFI-" + path.stem[4:].upper() + ".zip")).write_bytes(path.read_bytes())
+        again = self.run_intake()
+        self.assertEqual(again.returncode, 0, again.stdout)
+        self.assertIn("raw=0 failed=0 skipped=1", again.stdout)
+        self.assertEqual(self.ledger.read_bytes(), before)
+
+    def test_mobile_packet_rejects_bad_archives(self):
+        for case, code in (("traversal","UNSAFE_FILENAME"),("corrupt","PHOTO_INVALID"),
+                           ("duplicate","DUPLICATE_FILENAME"),("nonphoto","PACKET_CONTENTS")):
+            _, sku = self.packet(bad=case)
+            run = self.run_intake()
+            self.assertEqual(run.returncode, 1, run.stdout + run.stderr)
+            self.assertEqual(self.rows()[sku], {"pipeline_state":"FAILED",
+                                                "last_error":"intake:"+code})
+        _, sku = self.packet(note="bin: A1")
+        run = self.run_intake()
+        self.assertEqual(run.returncode, 1, run.stdout)
+        self.assertEqual(self.rows()[sku]["last_error"],"intake:MISSING_OR_INVALID_COST")
+        fake = self.source / ("TFI-" + "a"*64 + ".zip")
+        fake.write_bytes(b"wrong hash")
+        run = self.run_intake()
+        self.assertEqual(run.returncode, 1, run.stdout)
+        self.assertEqual(self.rows()[sku_for("zip:"+"a"*64)]["last_error"],
+                         "intake:PACKET_HASH_MISMATCH")
+        self.assertEqual(self.run_intake().returncode, 0)
+        self.assertFalse((self.base/"escape.jpg").exists())
+
     def test_heic_and_exif(self):
         try:
             import pillow_heif
@@ -129,9 +191,17 @@ class IntakeTests(unittest.TestCase):
         exif[274] = 6
         img.save(f/"rotated.jpg", exif=exif)
         pillow_heif.from_pillow(img).save(f/"phone.heic")
+        draft = self.source / "heic-draft.zip"
+        with zipfile.ZipFile(draft, "w") as z:
+            z.writestr("note.txt", "cost: 12.50\nbin: A1")
+            z.write(f/"phone.heic", "phone.heic")
+            z.write(f/"rotated.jpg", "rotated.jpg")
+        digest = hashlib.sha256(draft.read_bytes()).hexdigest()
+        draft.rename(self.source / ("TFI-" + digest + ".zip"))
         run = self.run_intake()
         self.assertEqual(run.returncode, 0, run.stdout+run.stderr)
         self.assertEqual(self.rows()[sku_for("local:heic")]["pipeline_state"], "RAW")
+        self.assertEqual(self.rows()[sku_for("zip:"+digest)]["pipeline_state"], "RAW")
 
 if __name__ == "__main__":
     unittest.main()

@@ -11,6 +11,8 @@ import subprocess
 import sys
 import tempfile
 import time
+import zipfile
+import stat
 
 from PIL import Image, ImageOps
 try:
@@ -27,6 +29,7 @@ MAX_PHOTOS = 24
 MAX_BYTES = 150_000_000
 MAX_ITEMS = 10
 LONG = 1600
+PACKET = re.compile(r'^TFI-([a-fA-F0-9]{64})\.zip$')
 
 
 class IntakeError(Exception):
@@ -105,12 +108,22 @@ class Source:
     def files(self, remote):
         return json.loads(self.run("lsjson", remote, "--hash-type", "md5", "--max-depth", "1"))
 
-    def fetch(self, remote, files, temp):
+    def packets(self):
+        """Only explicitly named, content-addressed phone archives; ignore loose media."""
+        groups = {}
+        for row in json.loads(self.run("lsjson", self.root, "--files-only", "--include", "TFI-*.zip",
+                                           "--hash-type", "md5", "--max-depth", "1")):
+            match = PACKET.fullmatch(row["Path"])
+            if not row["IsDir"] and match:
+                groups.setdefault(match.group(1).lower(), []).append(row)
+        return sorted(groups.items())
+
+    def fetch(self, remote, files, temp, max_file=30_000_000):
         names = [f["Path"] for f in files]
         need(len(set(names)) == len(names), "DUPLICATE_FILENAME")
         need(all(n not in ("", ".", "..") and not any(c in n for c in "/\\\r\n\x00")
                  and not n.startswith("#") for n in names), "UNSAFE_FILENAME")
-        need(all(isinstance(f.get("Size"), int) and 0 < f["Size"] <= 30_000_000
+        need(all(isinstance(f.get("Size"), int) and 0 < f["Size"] <= max_file
                  and re.fullmatch(r"[a-f0-9]{32}", f.get("Hashes", {}).get("md5", ""))
                  for f in files), "INVALID_SOURCE_METADATA")
         need(sum(f["Size"] for f in files) <= MAX_BYTES, "SIZE_LIMIT")
@@ -144,6 +157,19 @@ def clean(src, dst):
         raise IntakeError("PHOTO_INVALID") from None
 
 
+def validate_payload(note_path, photos, temp):
+    try:
+        note = note_path.read_text(encoding="utf-8-sig")
+    except (UnicodeError, OSError):
+        raise IntakeError("INVALID_NOTE") from None
+    costs = re.findall(r"(?im)^cost:[ \t]*([^\r\n]*)$", note)
+    bins = re.findall(r"(?im)^bin:[ \t]*([^\r\n]*)$", note)
+    need(len(costs) == 1 and re.fullmatch(r"\$?[0-9]{1,8}(?:\.[0-9]{1,2})?", costs[0].strip()),
+         "MISSING_OR_INVALID_COST")
+    need(len(bins) == 1 and 0 < len(bins[0].strip()) <= 80, "MISSING_OR_INVALID_BIN")
+    for i, photo in enumerate(photos):
+        clean(photo, temp / (str(i) + ".jpg"))
+
 def validate(source, remote, temp):
     rows = source.files(remote)
     files = [r for r in rows if not r["IsDir"]]
@@ -160,22 +186,63 @@ def validate(source, remote, temp):
     need(0 < len(photos) <= MAX_PHOTOS, "PHOTO_COUNT")
     need(notes[0]["Size"] <= 16384, "NOTE_TOO_LARGE")
     dest = source.fetch(remote, photos + notes, temp)
-    try:
-        note = (dest / notes[0]["Path"]).read_text(encoding="utf-8-sig")
-    except (UnicodeError, OSError):
-        raise IntakeError("INVALID_NOTE") from None
-    costs = re.findall(r"(?im)^cost:[ \t]*([^\r\n]*)$", note)
-    bins = re.findall(r"(?im)^bin:[ \t]*([^\r\n]*)$", note)
-    need(len(costs) == 1 and re.fullmatch(r"\$?[0-9]{1,8}(?:\.[0-9]{1,2})?", costs[0].strip()),
-         "MISSING_OR_INVALID_COST")
-    need(len(bins) == 1 and 0 < len(bins[0].strip()) <= 80, "MISSING_OR_INVALID_BIN")
-    for i, row in enumerate(photos):
-        clean(dest / row["Path"], temp / (str(i) + ".jpg"))
+    validate_payload(dest / notes[0]["Path"], [dest / r["Path"] for r in photos], temp)
     # Re-list after download: no receipt for a group changed during validation.
     check = source.files(remote)
     signature = lambda rr: sorted((r["Path"], r["IsDir"], r["Size"],
                                    r.get("Hashes", {}).get("md5", "")) for r in rr)
     need(signature(rows) == signature(check), "SOURCE_CHANGED")
+    return True
+
+
+def validate_packet(source, archive_hash, group, temp):
+    # A repeated upload of precisely the same archive is a single submission.
+    # Conflicting files claiming the same content address fail closed.
+    signature = lambda rows: {(r["Size"], r.get("Hashes", {}).get("md5", "")) for r in rows}
+    need(len(signature(group)) == 1,
+         "DUPLICATE_PACKET")
+    row = sorted(group, key=lambda r: (r["Path"], r.get("ID", "")))[0]
+    dest = source.fetch(source.root, [row], temp, max_file=MAX_BYTES)
+    archive = dest / row["Path"]
+    with archive.open("rb") as f:
+        need(hashlib.file_digest(f, "sha256").hexdigest() == archive_hash, "PACKET_HASH_MISMATCH")
+    unpack = temp / "unpacked"
+    unpack.mkdir()
+    try:
+        with zipfile.ZipFile(archive) as bundle:
+            members = bundle.infolist()
+            need(2 <= len(members) <= MAX_PHOTOS + 1, "PHOTO_COUNT")
+            names = [r.filename for r in members]
+            need(len(set(n.casefold() for n in names)) == len(names), "DUPLICATE_FILENAME")
+            need(all(n not in ("", ".", "..") and not any(c in n for c in "/\\\r\n\x00")
+                     and not n.startswith(("#", ".")) for n in names), "UNSAFE_FILENAME")
+            need(all(not m.is_dir() and not (m.flag_bits & 1) and
+                     stat.S_IFMT(m.external_attr >> 16) in (0, stat.S_IFREG)
+                     for m in members), "UNSAFE_ARCHIVE_MEMBER")
+            notes = [m for m in members if m.filename.lower() == "note.txt"]
+            photos = [m for m in members if m.filename.lower().endswith(IMAGE_EXT)]
+            need(len(notes) == 1 and len(photos) == len(members) - 1, "PACKET_CONTENTS")
+            need(0 < len(photos) <= MAX_PHOTOS, "PHOTO_COUNT")
+            need(0 < notes[0].file_size <= 16384, "NOTE_TOO_LARGE")
+            need(all(0 < m.file_size <= 30_000_000 for m in photos) and
+                 sum(m.file_size for m in members) <= MAX_BYTES, "SIZE_LIMIT")
+            # Never extract arbitrary paths or trust archive metadata for disk usage.
+            for member in members:
+                target = unpack / member.filename
+                with bundle.open(member) as src, target.open("xb") as out:
+                    remaining = member.file_size
+                    while remaining:
+                        data = src.read(min(1024 * 1024, remaining))
+                        need(bool(data), "PACKET_INVALID")
+                        out.write(data)
+                        remaining -= len(data)
+                    need(not src.read(1), "SIZE_LIMIT")
+            validate_payload(unpack / notes[0].filename,
+                             [unpack / m.filename for m in sorted(photos, key=lambda m: m.filename)], temp)
+    except (zipfile.BadZipFile, RuntimeError, NotImplementedError, OSError, ValueError):
+        raise IntakeError("PACKET_INVALID") from None
+    current = dict(source.packets()).get(archive_hash, [])
+    need(signature(group) == signature(current), "SOURCE_CHANGED")
     return True
 
 
@@ -189,7 +256,9 @@ def intake(root, local=None, dry=False):
              "LEDGER_SCHEMA")
         items = ledger["items"]
         existing_products = {p.stem for p in (root / "src/content/products").glob("*.md")}
-        for sku, remote in source.folders():
+        candidates = [(sku, 'folder', remote) for sku, remote in source.folders()]
+        candidates += [(sku_for('zip:'+h), 'zip', (h, rows)) for h, rows in source.packets()]
+        for sku, kind, target in candidates:
             if sku in items or sku in existing_products:
                 skipped += 1
                 continue  # RAW, FAILED or later: no replay, no duplicate, no overwrite
@@ -197,7 +266,9 @@ def intake(root, local=None, dry=False):
                 break  # fixed-clock collector only; no queued follow-up is created
             try:
                 with tempfile.TemporaryDirectory(dir=scratch) as t:
-                    if not validate(source, remote, Path(t)):
+                    accepted = (validate(source, target, Path(t)) if kind == 'folder' else
+                                validate_packet(source, *target, Path(t)))
+                    if not accepted:
                         ignored += 1
                         continue
                 row = {}
