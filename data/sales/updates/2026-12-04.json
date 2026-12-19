@@ -1,0 +1,56 @@
+{
+  "date": "2026-12-04",
+  "said": "couple things going on this morning we're selling the thimble collection for 30 bucks cash off of marketplace to a nice old fella cause he wants some for his wife. They're a cute old couple he's been collecting for since they've been married. I couldn't help myself. Give me a great deal. I got another guy is interested in the Fats Domino signed hand drawings. He offered me 100 for the pair plus shipping. I told him 125 that's have to be confirmed sold sold the Vintage polo rugby shirt for 60 Facebook marketplace confirmed cashed out pick that up for 799. I got the symbols for pennies with a bunch of other stuff and the fat Domino's pictures are part of an estate hall and those I paid 200 bucks for an entire bin of autographed stuff and I've made a ton of money on it",
+  "sold": [
+    {
+      "slug": "collectible-sewing-thimbles-lot",
+      "price": 30,
+      "where": "Marketplace",
+      "payment": "cash",
+      "paidNote": "came in a mixed lot, for pennies",
+      "showPaid": true,
+      "story": "This thimble collection went to a gentleman who's been collecting thimbles for his wife since the day they got married. Couldn't help it: he got a great deal, $30 cash. It came to us in a mixed lot for pennies, and now it's going home to a real collection.",
+      "title": "Vintage thimble collection, 53 porcelain and metal thimbles"
+    },
+    {
+      "slug": "polo-ralph-lauren-rugby-shirt-90s",
+      "price": 60,
+      "where": "Marketplace",
+      "payment": "cash",
+      "paid": 7.99,
+      "showPaid": true,
+      "story": "90s Polo Ralph Lauren rugby, size XL, 1/4 zip. Picked it up for $7.99, sold it on Marketplace for $60 cash.",
+      "title": "Vintage 90s Polo Ralph Lauren rugby shirt"
+    }
+  ],
+  "offers": [
+    {
+      "slugs": [
+        "fats-domino-blue-monday-sketch",
+        "fats-domino-piano-self-portrait-sketch"
+      ],
+      "offer": 100,
+      "plusShipping": true,
+      "counter": 125,
+      "status": "pending",
+      "note": "Buyer offered $100 for the pair plus shipping; Jay countered $125. Not sold until Jay confirms."
+    }
+  ],
+  "costs": [
+    {
+      "slugs": [
+        "fats-domino-blue-monday-sketch",
+        "fats-domino-piano-self-portrait-sketch"
+      ],
+      "paid": 200,
+      "note": "Part of an estate haul: $200 for an entire bin of autographed items (Jay: 'made a ton of money on it')"
+    },
+    {
+      "slugs": [
+        "collectible-sewing-thimbles-lot"
+      ],
+      "paid": null,
+      "note": "Came in a mixed lot with a bunch of other stuff, for pennies"
+    }
+  ]
+}

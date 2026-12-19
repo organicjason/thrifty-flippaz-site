@@ -6,25 +6,41 @@
   },
   "dropCount": 5,
   "findOfWeek": {
-    "slug": "walthour-art-deco-bust",
-    "cutout": "/assets/tf/cutouts/walthour-art-deco-bust.webp",
-    "watermark": "ART DECO",
-    "headline": "She’s been waiting",
-    "headlineAccent": "for the right shelf.",
-    "blurb": "Heavy, signed, and turning heads from across the room.",
+    "slug": "signed-ceramic-portrait-mask-sculpture",
+    "cutout": "/assets/tf/cutouts/signed-ceramic-portrait-mask-sculpture.webp",
+    "watermark": "CERAMIC",
+    "headline": "Eyes closed,",
+    "headlineAccent": "signed on the back.",
+    "blurb": "A hand-textured ceramic face in ochre, red-brown and charcoal. Incised signature and a 2003 date on the reverse, with a hanging wire ready for a wall.",
     "specs": [
-      ["MAKER", "Signed Walthour"],
-      ["ERA", "Art Deco style"],
-      ["FINISH", "Verdigris on marble base"],
-      ["WEIGHT", "13 lb"]
+      [
+        "MATERIAL",
+        "Ceramic"
+      ],
+      [
+        "SIGNED",
+        "Incised, dated 2003"
+      ],
+      [
+        "ARTIST",
+        "Unidentified"
+      ],
+      [
+        "HANGS",
+        "Wire on the back"
+      ]
     ]
   },
   "gallery": {
     "slug": "vintage-hartmann-tweed-suitcase",
-    "eyebrow": "New in · found in Santa Cruz",
-    "headline": "Packed for",
-    "headlineEnd": "somewhere good.",
-    "label": "Hartmann tweed suitcase, vintage"
+    "eyebrow": "Vintage Hartmann · tweed + leather",
+    "headline": "Tweed outside.",
+    "headlineEnd": "Paisley inside.",
+    "label": "Hartmann suitcase, tweed with leather trim"
   },
-  "reviews": ["011butterfly", "409", "rickcreating"]
+  "reviews": [
+    "011butterfly",
+    "409",
+    "rickcreating"
+  ]
 }

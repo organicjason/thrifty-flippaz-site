@@ -1,67 +1,137 @@
 name: Guide ID photos (nightly)
-# Every guide should be rich with identification photos (Jay, 2026-12-02). Loop:
-#  1. apply: reviewed picks (picks.json) go into the guides as licensed photos with credit lines
-#     -> branch guide-photos/<date> off production/cloudflare (the nightly agent opens/merges the PR).
-#  2. find: next guides (never searched first, then unfinished ones) get one more search round on
-#     Wikimedia Commons + Openverse, commercial-reuse licenses only (CC0, public domain, CC BY, CC BY-SA)
-#     -> review sheets on branch guide-images-data, <slug>/r<N>/sheet.jpg + candidates.json.
-#  Review (nightly Claude agent, AGENTS.md §6): look at each sheet, write r<N>/picks.json.
-#  A point is complete after 2 searches in a row find nothing new; a guide when all its points are.
+run-name: ${{ inputs.recovery_slot && format('Guide photo catch-up {0}', inputs.recovery_slot) || 'Guide ID photos (nightly)' }}
+# Sweep every published guide, then deepen the smaller research queue.
+# Photo editors use the dated outputs. Discovery never publishes by itself.
 on:
+  push:
+    branches: [production/cloudflare]
+    paths: ['.github/workflows/guide-images.yml', 'scripts/guide_images/**']
   schedule:
     - cron: '33 10 * * *'   # 2:33 AM Pacific, after the 1:17 AM nightly agent has reviewed
   workflow_dispatch:
     inputs:
+      recovery_slot:
+        description: UTC slot for a no-provider catch-up from workbench recovery
+        type: string
+        required: false
       count:
-        description: guides to search this run
+        description: additional deep-search guides after the all-guide sweep
         default: '10'
       slug:
         description: only this guide (optional)
         required: false
+env:
+  DEEPSEEK_DAILY_BUDGET_USD: ${{ vars.DEEPSEEK_DAILY_BUDGET_USD || '1.50' }}
 permissions:
+  actions: read
   contents: write
-  pull-requests: write
-concurrency: guide-images
+  pull-requests: read
+concurrency:
+  group: automatic-guide-pipeline-writer
+  cancel-in-progress: false
+  queue: max
 jobs:
   run:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     env:
       GH_TOKEN: ${{ github.token }}
-      DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEKAPI2 }}
-      COUNT: ${{ inputs.count || '10' }}
+      RECOVERY_SLOT: ${{ inputs.recovery_slot }}
+      COUNT: ${{ github.event_name == 'push' && '1' || inputs.count || '10' }}
       ONE: ${{ inputs.slug }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: production/cloudflare
+          fetch-depth: 0
       - name: Setup
         run: |
-          pip install -q pillow
+          pip install -q pillow torch transformers
+          python3 -m unittest discover -s scripts/guide_images -p 'test_*.py'
           git config user.name "tf-guide-photos"; git config user.email "tf-guide-photos@users.noreply.github.com"
-          if git ls-remote --exit-code --heads origin guide-images-data >/dev/null; then
-            git fetch -q --depth=1 origin guide-images-data:refs/remotes/origin/guide-images-data
+          # Full checkout already fetched all heads. Keep history for guide_claims.
+          if git show-ref --verify --quiet refs/remotes/origin/guide-images-data; then
             git worktree add -q -B guide-images-data gi origin/guide-images-data
           else
             git worktree add -q --orphan -b guide-images-data gi
             echo "Guide ID photo review sheets. See .github/workflows/guide-images.yml" > gi/README.md
           fi
-          git fetch -q --depth=1 origin production/cloudflare:refs/remotes/origin/production/cloudflare
-      - name: Apply reviewed picks -> guide-photos branch
+      - name: Reconcile nightly slot against guide-images-data under the writer lock
+        id: slot
+        if: github.event_name == 'schedule' || inputs.recovery_slot != ''
         run: |
-          ls gi/*/r*/picks.json >/dev/null 2>&1 || { echo "no picks yet"; exit 0; }
-          BR="guide-photos/$(date -u +%Y-%m-%d)-${GITHUB_RUN_ID}"
-          git worktree add -q -b "$BR" site origin/production/cloudflare
-          (cd site && python3 scripts/guide_images/apply.py --data ../gi ${ONE:+--slug "$ONE"} | tee ../apply.log)
-          N=$(grep -oP 'total photos added: \K\d+' apply.log || echo 0)
-          if [ "$N" -gt 0 ]; then
-            cd site && git add -A src/content/guides public/assets/guide-photos && git commit -qm "Guides: $N identification photos (licensed, credited)" && git push -q origin "$BR" && cd ..
-            gh pr create --base production/cloudflare --head "$BR" --title "Guides: $N identification photos" \
-              --body "Licensed identification photos (CC0 / public domain / CC BY / CC BY-SA), each with a credit line, from reviewed sheets on guide-images-data. Check 390px + 1280px, then merge (AGENTS.md §2)." \
-              || echo "::notice::branch $BR pushed; the nightly agent opens the PR"
-            echo "### $N photos -> branch $BR" >> "$GITHUB_STEP_SUMMARY"
+          created=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID" --jq .created_at)
+          day=$(date -u -d "$created" +%F)
+          if (( $(date -u -d "$created" +%s) < $(date -u -d "$day 10:33" +%s) )); then
+            day=$(date -u -d "$day -1 day" +%F)
           fi
-          cd gi && git add -A && git commit -qm "applied picks ($N photos)" && git push -q origin guide-images-data || true
-      - name: Find the next round of candidates
+          due="${day}T10:33:00.000Z"
+          if [[ -n "$RECOVERY_SLOT" && "$RECOVERY_SLOT" != "$due" ]]; then
+            echo "::error::Unexpected recovery slot"; exit 1
+          fi
+          receipt=".nightly/$day"
+          if [[ -f gi/$receipt ]]; then
+            cat "gi/$receipt"
+            grep -qx 'status=searched' "gi/$receipt" || exit 1
+            echo "duplicate=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "PHOTO_RECEIPT=$receipt" >> "$GITHUB_ENV"
+          fi
+      - name: Protect active branches and include the next unclaimed draft in research
+        if: steps.slot.outputs.duplicate != 'true'
         run: |
-          python3 scripts/guide_images/find.py --out gi --count "$COUNT" ${ONE:+--slug "$ONE"} | tee find.log
-          cd gi && git add -A && (git commit -qm "review sheets $(date -u +%F)" && git push -q origin guide-images-data || echo "nothing new")
-          { echo "### Search round"; sed 's/^/- /' ../find.log; } >> "$GITHUB_STEP_SUMMARY"
+          ACTIVE="$(python3 scripts/guide_claims.py)"
+          echo "GUIDE_PHOTO_EXCLUDE=$ACTIVE" >> "$GITHUB_ENV"
+          if [[ "$GITHUB_EVENT_NAME" == push ]]; then
+            if packet="$(node scripts/guide_select.mjs --peek --skip "$ACTIVE")"; then
+              next="$(node -e 'console.log(JSON.parse(process.argv[1]).slug)' "$packet")"
+              echo "ONE=$next" >> "$GITHUB_ENV"
+            elif [[ $? != 3 ]]; then exit 1; fi
+          fi
+      - name: Reserve the slot before any photo writes
+        if: env.PHOTO_RECEIPT != ''
+        run: |
+          mkdir -p gi/.nightly
+          printf 'run=%s\nrevision=%s\nstatus=started\n' "$GITHUB_RUN_ID" "$(git rev-parse HEAD)" > "gi/$PHOTO_RECEIPT"
+          git -C gi add "$PHOTO_RECEIPT"
+          git -C gi commit -qm "Reserve photo round $GITHUB_RUN_ID"
+          git -C gi push -q origin guide-images-data
+      - name: Search the full guide inventory and save one row per guide
+        if: steps.slot.outputs.duplicate != 'true' && (github.event_name != 'workflow_dispatch' || inputs.slug == '')
+        run: |
+          day="${PHOTO_RECEIPT##*/}"
+          day="${day:-$(date -u +%F)}"
+          python3 scripts/guide_images/daily.py --data gi --day "$day"
+          git -C gi add .daily
+          if ! git -C gi diff --cached --quiet; then
+            git -C gi commit -qm "Daily guide photo coverage $day run $GITHUB_RUN_ID"
+            git -C gi push -q origin guide-images-data
+          fi
+          echo "[Every guide and its photo sources](https://github.com/$GITHUB_REPOSITORY/blob/guide-images-data/.daily/latest.md)" >> "$GITHUB_STEP_SUMMARY"
+      - name: Catalogue previous rounds for re-scoring during guide production
+        if: steps.slot.outputs.duplicate != 'true'
+        env:
+          PHOTO_DISCOVERY_ONLY: 'true'
+        run: |
+          python3 scripts/guide_images/auto_pick.py --data gi ${ONE:+--slug "$ONE"}
+      - name: Deepen the next research briefs without limiting daily coverage
+        if: steps.slot.outputs.duplicate != 'true'
+        env:
+          PHOTO_DISCOVERY_ONLY: 'true'
+        run: |
+          set -o pipefail
+          unset DEEPSEEK_API_KEY
+          python3 scripts/guide_images/find_unclaimed.py --out gi --count "$COUNT" ${ONE:+--slug "$ONE"} | tee find.log
+          python3 scripts/guide_images/auto_pick.py --data gi ${ONE:+--slug "$ONE"}
+          python3 scripts/guide_images/catalogue.py gi ${ONE:+--slug "$ONE"}
+          if [[ -n "$PHOTO_RECEIPT" ]]; then
+            test -s "gi/.daily/${PHOTO_RECEIPT##*/}.json"
+            sed -i 's/^status=started$/status=searched/' "gi/$PHOTO_RECEIPT"
+            grep -E '^[a-z0-9-]+: round [0-9]+,' find.log >> "gi/$PHOTO_RECEIPT" || test "$?" = 1
+          fi
+          git -C gi add -A
+          if ! git -C gi diff --cached --quiet; then
+            git -C gi commit -qm "review sheets $(date -u +%F) run $GITHUB_RUN_ID"
+            git -C gi push -q origin guide-images-data
+          fi
+          { echo "### Photo research only (no guide publication)"; sed 's/^/- /' find.log; } >> "$GITHUB_STEP_SUMMARY"

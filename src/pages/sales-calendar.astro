@@ -1,11 +1,50 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
 import cal from '../data/sales-calendar.json';
+import { allGuides } from '../lib/guides';
 
-// Everything below is built from src/data/sales-calendar.json (issue #15).
-type Sale = (typeof cal.sales)[number] & { blurb?: string; organizer?: string };
+type Source = { id?: string; label: string; url: string };
+type Sale = {
+  id: string;
+  title: string;
+  type: string;
+  status: string;
+  days: string[];
+  when: string;
+  where: string;
+  town?: string;
+  zone?: string;
+  organizer?: string;
+  blurb?: string;
+  tags?: string[];
+  mapQuery?: string;
+  rechecked?: boolean;
+  changed?: boolean;
+  stale?: boolean;
+  detailsComplete?: boolean;
+  routeReady?: boolean;
+  strategy?: string;
+  onlineOnly?: boolean;
+  source: Source;
+  sources?: Source[];
+};
+
 const sales = cal.sales as Sale[];
-
+const coverage = (cal as typeof cal & {coverage?: {searchedOn: string | null; zonesTotal: number; zonesSearched: number; zonesWithSales: number; zones: {zone: string; count: number; searched: boolean}[]}}).coverage;
+const tags = [...new Set(sales.flatMap(sale => sale.tags || []))].sort();
+const guideMap: Record<string, string> = {
+  cameras: 'how-to-identify-vintage-cameras', jewelry: 'how-to-tell-if-vintage-jewelry-is-valuable',
+  sterling: 'how-to-tell-if-antique-is-silver', glassware: 'how-to-tell-if-antique-glass-is-valuable',
+  clothing: 'how-to-tell-if-its-vintage-clothing', 'vintage clothing': 'how-to-tell-if-its-vintage-clothing',
+  furniture: 'how-to-tell-if-antique-furniture-is-valuable', books: 'how-to-tell-if-an-antique-book-is-a-first-edition',
+  vinyl: 'how-to-identify-vintage-vinyl-records', records: 'how-to-identify-vintage-vinyl-records',
+  watches: 'how-to-identify-vintage-watches',
+};
+const all = await allGuides();
+const guideIndex = new Map(all.map(g => [g.data.slug, g.data.title]));
+const guidesFor = (sale: Sale) => [...new Set((sale.tags || []).map(tag => guideMap[tag]).filter(slug => slug && guideIndex.has(slug)))].slice(0, 3);
+const latestBolo = all.filter(g => g.data.category === 'BOLO').sort((a,b) => b.data.slug.localeCompare(a.data.slug))[0];
 const iso = (d: Date) => d.toISOString().slice(0, 10);
 const parse = (s: string) => new Date(`${s}T12:00:00Z`);
 const days: string[] = [];
@@ -19,20 +58,63 @@ const range = month(cal.from) === month(cal.to)
   : `${month(cal.from)} ${dayNum(cal.from)}–${month(cal.to)} ${dayNum(cal.to)}`;
 const year = parse(cal.to).getUTCFullYear();
 const dows = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+const zones = [...new Set(sales.map((sale) => sale.zone).filter(Boolean))].sort();
+const zoneLabel = (zone: string) => zone.split('-').map((word) => word === 'slv' ? 'SLV' : `${word[0].toUpperCase()}${word.slice(1)}`).join(' ');
+const sourcesFor = (sale: Sale) => sale.sources?.length ? sale.sources : [sale.source];
+const statusFor = (sale: Sale) => {
+  if (sale.stale || sale.status === 'stale') return ['Might be outdated: check the listing', 'cal-tag-unconfirmed'];
+  if (sale.changed) return ['Details changed: check the listing', 'cal-tag-unconfirmed'];
+  if (sale.detailsComplete === false || sale.status === 'details-pending') return ['Details pending', 'cal-tag-unconfirmed'];
+  if (sale.rechecked || sale.status === 'confirmed' || sale.status === 'rechecked') return ['Listing rechecked', 'cal-tag-confirmed'];
+  return ['Listed online', 'cal-tag-source'];
+};
+const mapQueryFor = (sale: Sale) => sale.mapQuery || sale.where;
+const routeReady = (sale: Sale) => {
+  return sale.routeReady === true && !sale.onlineOnly;
+};
 ---
-<BaseLayout title={'Sales Calendar'} current="sales-calendar" description="Upcoming estate sales, yard sales, and garage sales around Santa Cruz.">
+<BaseLayout title="Regional Sales Map" current="sales-calendar" description="Find yard, estate, thrift, flea market and auction listings around Santa Cruz County and selected regional events.">
+<PageHero title="Regional Sales" accent="Map" eyebrow={`Yard · estate · auction · ${range}`} image="6049-weathered-wood-crate.webp">
+  <p><strong>Your treasure hunt starts here.</strong> Find yard sales, estate sales, antique markets and other sourcing events around Santa Cruz County and the wider region. Look for the goods that interest you, then build your route.</p>
+  <p><strong>1.</strong> Tick the sales you want. <strong>2.</strong> Hit Map my route. <strong>3.</strong> Go. One tap opens the whole run in Google Maps. Easy peasy.</p>
+  <Fragment slot="actions">
+    <a class="tf-btn tf-btn--gold" href="#route-builder">Map my route →</a>
+    <a class="tf-btn tf-btn--line-light" href="#cal-list">Browse the sales</a>
+  </Fragment>
+</PageHero>
 <div class="wrap">
-  <h1>Sales Calendar</h1>
-  <p>
-    Estate sales, yard sales, and garage sales in the Santa Cruz area — plus a
-    few worth the drive over the hill. San Jose and Campbell sit past the
-    25-mile line; everything else is in the usual circle: Santa Cruz, Live Oak,
-    Soquel, Capitola, Watsonville, and Corralitos.
-  </p>
-  <p class="cal-fresh">
-    Calendar for {range}, {year}. Check the organizer’s listing before heading out.
-  </p>
+  <p class="cal-fresh">Calendar for {range}, {year}. Last checked {cal.updated}. Plans change, so peek at the original listing before you head out.</p>
   {cal.note && <p class="cal-note" set:html={cal.note} />}
+  {coverage && <section aria-label="Search coverage" class="offer-box">
+    <h2>What we found</h2>
+    <p><strong id="cal-total">{sales.length}</strong> listings · {coverage.zonesWithSales}/{coverage.zonesTotal} areas with leads · {coverage.zonesSearched}/{coverage.zonesTotal} areas searched {coverage.searchedOn ? `on ${coverage.searchedOn}` : 'in this refresh'}.</p>
+    <p>Public search coverage is not a census of every sale. Listings may change, and some sources are unavailable.</p>
+    <details><summary>See areas with no listings or no search</summary>
+      <ul>{coverage.zones.filter(z => !z.count || !z.searched).map(z => <li>{zoneLabel(z.zone)} — {z.searched ? 'No qualifying listings found' : 'Not searched in this refresh'}</li>)}</ul>
+    </details>
+    {latestBolo && <p><a href={`/guides/${latestBolo.data.slug}/`}>Latest BOLOs — what to look for</a></p>}
+  </section>}
+
+  <section class="route-builder" id="route-builder" aria-labelledby="route-title">
+    <div>
+      <p class="eyebrow">Weekend route</p>
+      <h2 id="route-title">Map your route</h2>
+      <p>Tick the sales you want below, put them in order, then open the whole route in Google Maps.</p>
+    </div>
+    <p class="route-summary"><strong id="route-count">0</strong> stops selected</p>
+    <ol id="route-stops" class="route-stops" aria-live="polite"></ol>
+    <div class="offer-actions">
+      <button type="button" class="btn" id="route-open" disabled>Open route in Google Maps</button>
+      <button type="button" class="btn btn-secondary" id="route-clear" disabled>Clear route</button>
+    </div>
+    <div class="route-sendoff" id="route-sendoff" role="status" hidden>
+      <p class="route-sendoff__h">Good luck on your treasure hunt! 🗺️</p>
+      <p>May the boxes be full, the prices be low, and the coffee hot. Your route opened in Google Maps. If it didn't, <a id="route-link" href="#" target="_blank" rel="noopener">tap here to open it</a>.</p>
+      <p class="route-sendoff__small">Find something you can't figure out? <a href="sms:+17075603071">Text us a photo</a>.</p>
+    </div>
+    <p class="route-help">Some sales hold back the address until the day before. Those can join your route once it’s out.</p>
+  </section>
+
   <div class="cal-grid" role="group" aria-label="Pick a day to filter the sales">
     {dows.map((d) => <span class="cal-dow" aria-hidden="true">{d}</span>)}
     {Array.from({ length: lead }).map(() => <span class="cal-blank" aria-hidden="true"></span>)}
@@ -41,58 +123,86 @@ const dows = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
       return (
         <button type="button" class:list={['cal-day', { 'has-sales': n > 0 }]} data-date={day} aria-pressed="false">
           <span class="cal-num">{dayNum(day)}</span>
-          {n > 0 && (
-            <span class="cal-dots" aria-label={`${n} sale${n === 1 ? '' : 's'}`}>
-              {Array.from({ length: n }).map(() => <span class="cal-dot"></span>)}
-            </span>
-          )}
+          {n > 0 && <span class="cal-dots" aria-label={`${n} sale${n === 1 ? '' : 's'}`}>{Array.from({ length: Math.min(n, 6) }).map(() => <span class="cal-dot"></span>)}</span>}
         </button>
       );
     })}
   </div>
-  <p class="cal-reset" id="cal-reset" hidden>
-    <button type="button" id="cal-show-all">Show all days →</button>
-  </p>
-  <nav class="jump-pills cal-filters" aria-label="Filter sales">
-    <button type="button" data-filter="all" aria-pressed="true">All</button>
-    <button type="button" data-filter="estate" aria-pressed="false">Estate sales</button>
-    <button type="button" data-filter="yard" aria-pressed="false">Yard &amp; garage sales</button>
-    <button type="button" data-filter="confirmed" aria-pressed="false">Confirmed only</button>
-  </nav>
-  <div id="cal-list">
-    {sales.map((s) => (
-      <article class="cal-card" id={s.id} data-type={s.type} data-status={s.status} data-days={s.days.join(',')} data-end={s.days[s.days.length - 1]}>
-        <div class="cal-card-head">
-          <h3>{s.title}</h3>
-          {s.status === 'confirmed'
-            ? <span class="cal-tag cal-tag-confirmed">Confirmed</span>
-            : <span class="cal-tag cal-tag-unconfirmed">Not confirmed yet</span>}
-        </div>
-        <p class="meta">{s.when}</p>
-        <p class="meta">{s.where}</p>
-        {s.organizer && <p class="meta">{s.organizer}</p>}
-        {s.blurb && <p>{s.blurb}</p>}
-        <p class="meta">Source: <a href={s.source.url} target="_blank" rel="noopener">{s.source.label} ↗</a></p>
-      </article>
-    ))}
+  <p class="cal-reset" id="cal-reset" hidden><button type="button" id="cal-show-all">Show all days →</button></p>
+
+  <div class="cal-filter-row">
+    <nav class="jump-pills cal-filters" aria-label="Filter sales">
+      <button type="button" data-filter="all" aria-pressed="true">All</button>
+      <button type="button" data-filter="estate" aria-pressed="false">Estate</button>
+      <button type="button" data-filter="yard" aria-pressed="false">Yard &amp; garage</button>
+      <button type="button" data-filter="auction" aria-pressed="false">Auctions</button>
+      <button type="button" data-filter="market" aria-pressed="false">Markets &amp; thrift events</button>
+      <button type="button" data-filter="pending" aria-pressed="false">Details coming</button>
+    </nav>
+    <label class="cal-zone-label" for="cal-zone">Area</label>
+    <select id="cal-zone" class="cal-zone">
+      <option value="all">All areas</option>
+      {zones.map((zone) => <option value={zone}>{zoneLabel(zone!)}</option>)}
+    </select>
+    <label class="cal-zone-label" for="cal-interest">Look for</label>
+    <select id="cal-interest" class="cal-zone">
+      <option value="all">All merchandise</option>
+      {tags.map(tag => <option value={tag}>{tag}</option>)}
+    </select>
   </div>
-  <p class="no-results" id="cal-no-results" hidden>Nothing matches — try another day or filter.</p>
+
+  <p class="meta" id="cal-visible" aria-live="polite">{sales.length} listings</p>
+  <div id="cal-list" class="cal-list">
+    {sales.map((sale) => {
+      const [statusLabel, statusClass] = statusFor(sale);
+      const canRoute = routeReady(sale);
+      const mapQuery = mapQueryFor(sale);
+      return (
+        <article class="cal-card" id={sale.id} data-type={sale.type} data-status={sale.status} data-zone={sale.zone || 'unknown'} data-days={sale.days.join(',')} data-end={sale.days[sale.days.length - 1]} data-map={canRoute ? mapQuery : ''} data-title={sale.title} data-tags={(sale.tags || []).join("|")}>
+          <div class="cal-card-head">
+            <div>
+              <p class="eyebrow">{sale.zone ? zoneLabel(sale.zone) : sale.town || 'Regional'}</p>
+              <h3>{sale.title}</h3>
+            </div>
+            <span class:list={['cal-tag', statusClass]}>{statusLabel}</span>
+          </div>
+          <p class="meta">{sale.when}</p>
+          <p class="meta">{sale.where}</p>
+          {sale.organizer && <p class="meta">Organizer: {sale.organizer}</p>}
+          {sale.blurb && <p><strong>Advertised finds:</strong> {sale.blurb}</p>}
+          {sale.strategy && <p><strong>Hunt tip:</strong> {sale.strategy}</p>}
+          {guidesFor(sale).length > 0 && <p class="meta">Before you go: {guidesFor(sale).map((slug, i) => <>{i > 0 && ' · '}<a href={`/guides/${slug}/`}>{guideIndex.get(slug)}</a></>)}</p>}
+          {(sale.tags?.length ?? 0) > 0 && <p class="cal-tags">{sale.tags!.map((tag) => <span>{tag}</span>)}</p>}
+          <p class="meta cal-sources">Where we found it: {sourcesFor(sale).map((source, index) => <><a href={source.url} target="_blank" rel="noopener">{source.label} ↗</a>{index < sourcesFor(sale).length - 1 ? ' · ' : ''}</>)}</p>
+          <div class="cal-card-actions">
+            <label class:list={['route-check', { 'is-disabled': !canRoute }]}>
+              <input class="route-pick" type="checkbox" value={sale.id} disabled={!canRoute} />
+              {canRoute ? 'Add to route' : sale.onlineOnly ? 'Online only' : 'Exact address unavailable'}
+            </label>
+            {canRoute && <a class="cal-directions" href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(mapQuery)}`} target="_blank" rel="noopener">Directions ↗</a>}
+          </div>
+        </article>
+      );
+    })}
+  </div>
+  <p class="no-results" id="cal-no-results" hidden>Nothing matches — try another day, area, or filter.</p>
+
   <section class="offer-box" aria-label="Submit a sale">
-    <h2>Spotted a sale? Send it in</h2>
-    <p>Running an estate sale, yard sale, or garage sale in the area? Send the date, time, and address and we&rsquo;ll add it to the calendar.</p>
+    <h2>Submit a sale or auction — free</h2>
+    <p>Send us the link, the dates and times, where it is (or when the address comes out), and the good stuff people should know about. Changes and cancellations are welcome too.</p>
     <div class="offer-actions">
-      <a class="btn" href="mailto:thriftyflippaz@gmail.com">Email a Sale</a>
+      <a class="btn" href="/submit-sale/">Submit a Sale</a>
       <a class="btn btn-secondary" href="https://m.me/thewaytogetaholdofme">Messenger</a>
     </div>
   </section>
 </div>
 </BaseLayout>
+
 <script is:inline type="module">
   const today = new Intl.DateTimeFormat('sv-SE', { timeZone: 'America/Los_Angeles' }).format(new Date());
-  // Past sales drop off on their own between refreshes.
-  for (const card of document.querySelectorAll('.cal-card[data-end]')) {
-    if (card.dataset.end < today) card.remove();
-  }
+  const cards = Array.from(document.querySelectorAll('.cal-card'));
+  for (const card of cards) if (card.dataset.end < today) card.remove();
+  const liveCards = cards.filter((card) => card.isConnected);
   const currentDay = document.querySelector(`.cal-day[data-date="${today}"]`);
   if (currentDay) {
     currentDay.classList.add('is-today');
@@ -102,4 +212,107 @@ const dows = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
     label.textContent = 'Today';
     currentDay.append(label);
   }
-const d=Array.from(document.querySelectorAll(".cal-day")),c=Array.from(document.querySelectorAll(".cal-filters button")),i=Array.from(document.querySelectorAll(".cal-card")),u=document.getElementById("cal-no-results"),f=document.getElementById("cal-reset"),y=document.getElementById("cal-show-all");let s=null,a="all";function l(){let e=0;for(const t of i){const n=a==="all"||(a==="confirmed"?t.dataset.status==="confirmed":t.dataset.type===a),r=!s||(t.dataset.days||"").split(",").includes(s),o=n&&r;t.hidden=!o,o&&e++}u.hidden=e!==0,f.hidden=!s;for(const t of d)t.setAttribute("aria-pressed",t.dataset.date===s?"true":"false"),t.classList.toggle("is-selected",t.dataset.date===s)}for(const e of d)e.addEventListener("click",()=>{s=e.dataset.date===s?null:e.dataset.date,l()});for(const e of c)e.addEventListener("click",()=>{a=e.dataset.filter;for(const t of c)t.setAttribute("aria-pressed",t===e?"true":"false");l()});y.addEventListener("click",()=>{s=null,l()});</script>
+
+  const dayButtons = Array.from(document.querySelectorAll('.cal-day'));
+  const filterButtons = Array.from(document.querySelectorAll('.cal-filters button'));
+  const empty = document.getElementById('cal-no-results');
+  const reset = document.getElementById('cal-reset');
+  const showAll = document.getElementById('cal-show-all');
+  const zone = document.getElementById('cal-zone');
+  const interest = document.getElementById('cal-interest');
+  const visibleCount = document.getElementById('cal-visible');
+  const typeGroups = {yard: ['yard', 'garage', 'moving', 'rummage', 'church', 'multi-family', 'neighborhood', 'community'], market: ['flea', 'antique-market', 'thrift-event', 'liquidation'], estate: ['estate'], auction: ['auction']};
+  let selectedDay = null;
+  let filter = 'all';
+
+  function applyFilters() {
+    let visible = 0;
+    for (const card of liveCards) {
+      const matchesType = filter === 'all' || (filter === 'pending' ? ['details-pending', 'unconfirmed', 'stale'].includes(card.dataset.status) : (typeGroups[filter] || []).includes(card.dataset.type));
+      const matchesDay = !selectedDay || (card.dataset.days || '').split(',').includes(selectedDay);
+      const matchesZone = zone.value === 'all' || card.dataset.zone === zone.value;
+      const matchesInterest = interest.value === "all" || (card.dataset.tags || "").split("|").includes(interest.value);
+      card.hidden = !(matchesType && matchesDay && matchesZone && matchesInterest);
+      if (!card.hidden) visible++;
+    }
+    empty.hidden = visible !== 0;
+    visibleCount.textContent = `${visible} listing${visible === 1 ? "" : "s"}`;
+    reset.hidden = !selectedDay;
+    for (const button of dayButtons) {
+      button.setAttribute('aria-pressed', button.dataset.date === selectedDay ? 'true' : 'false');
+      button.classList.toggle('is-selected', button.dataset.date === selectedDay);
+    }
+  }
+  for (const button of dayButtons) button.addEventListener('click', () => { selectedDay = button.dataset.date === selectedDay ? null : button.dataset.date; applyFilters(); });
+  for (const button of filterButtons) button.addEventListener('click', () => {
+    filter = button.dataset.filter;
+    for (const candidate of filterButtons) candidate.setAttribute('aria-pressed', candidate === button ? 'true' : 'false');
+    applyFilters();
+  });
+  zone.addEventListener('change', applyFilters);
+  interest.addEventListener('change', applyFilters);
+  applyFilters();
+  showAll.addEventListener('click', () => { selectedDay = null; applyFilters(); });
+
+  const selected = [];
+  const picks = Array.from(document.querySelectorAll('.route-pick'));
+  const stopList = document.getElementById('route-stops');
+  const routeCount = document.getElementById('route-count');
+  const routeOpen = document.getElementById('route-open');
+  const routeClear = document.getElementById('route-clear');
+
+  function renderRoute() {
+    stopList.replaceChildren();
+    selected.forEach((id, index) => {
+      const card = document.getElementById(id);
+      const item = document.createElement('li');
+      const title = document.createElement('span');
+      title.textContent = card.dataset.title;
+      const controls = document.createElement('span');
+      controls.className = 'route-order';
+      for (const [label, delta] of [['↑', -1], ['↓', 1]]) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.textContent = label;
+        button.setAttribute('aria-label', `${label === '↑' ? 'Move' : 'Move'} ${card.dataset.title} ${delta < 0 ? 'earlier' : 'later'}`);
+        button.disabled = index + delta < 0 || index + delta >= selected.length;
+        button.addEventListener('click', () => {
+          const target = index + delta;
+          [selected[index], selected[target]] = [selected[target], selected[index]];
+          renderRoute();
+        });
+        controls.append(button);
+      }
+      item.append(title, controls);
+      stopList.append(item);
+    });
+    routeCount.textContent = String(selected.length);
+    routeOpen.disabled = selected.length === 0;
+    routeClear.disabled = selected.length === 0;
+  }
+
+  for (const pick of picks) pick.addEventListener('change', () => {
+    if (pick.checked && !selected.includes(pick.value)) selected.push(pick.value);
+    if (!pick.checked) selected.splice(selected.indexOf(pick.value), 1);
+    renderRoute();
+  });
+  routeClear.addEventListener('click', () => {
+    document.getElementById('route-sendoff').hidden = true;
+    selected.splice(0);
+    for (const pick of picks) pick.checked = false;
+    renderRoute();
+  });
+  routeOpen.addEventListener('click', () => {
+    const stops = selected.map((id) => document.getElementById(id)?.dataset.map).filter(Boolean);
+    if (!stops.length) return;
+    const params = new URLSearchParams({ api: '1', travelmode: 'driving', destination: stops.at(-1) });
+    if (stops.length > 1) params.set('waypoints', stops.slice(0, -1).join('|'));
+    const url = `https://www.google.com/maps/dir/?${params.toString()}`;
+    const sendoff = document.getElementById('route-sendoff');
+    document.getElementById('route-link').href = url;
+    sendoff.hidden = false;
+    sendoff.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    window.open(url, '_blank', 'noopener');
+  });
+  renderRoute();
+</script>

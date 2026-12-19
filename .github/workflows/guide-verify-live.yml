@@ -1,0 +1,45 @@
+name: Verify live automatic guides
+
+on:
+  schedule:
+    - cron: '53 16 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  actions: read
+  pull-requests: read
+
+concurrency:
+  group: verify-live-automatic-guides
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    if: ${{ vars.GUIDE_AUTOMATION_ENABLED == 'true' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: production/cloudflare
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Verify deployed revision and collect fresh Search Console evidence
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GSC_CLIENT_ID: ${{ secrets.GSC_CLIENT_ID }}
+          GSC_CLIENT_SECRET: ${{ secrets.GSC_CLIENT_SECRET }}
+          GSC_REFRESH_TOKEN: ${{ secrets.GSC_REFRESH_TOKEN }}
+          WINDSOR_API_KEY: ${{ secrets.WINDSOR_API_KEY }}
+          GSC_SITE_URL: ${{ vars.GSC_SITE_URL }}
+        run: node scripts/guide_verify_live.mjs
+      - name: Preserve live verification and open gaps
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: guide-live-verification-${{ github.run_id }}
+          path: guide-live-verification.json
+          if-no-files-found: error

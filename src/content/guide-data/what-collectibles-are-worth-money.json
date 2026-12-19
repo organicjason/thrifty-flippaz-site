@@ -1,0 +1,213 @@
+{
+  "type": "identification",
+  "slug": "what-collectibles-are-worth-money",
+  "title": "What collectibles are worth money?",
+  "category": "Identification",
+  "order": 74,
+  "seoTitle": "What Collectibles Are Worth Money? How to Check Yours",
+  "seoDescription": "Collectibles are worth money when many people want them and few good examples survive. Four checks, then whether yours sells and what to do.",
+  "shop": [
+    "pokémon",
+    "kenner",
+    "ninja turtles",
+    "vinyl"
+  ],
+  "answer": "Collectibles are worth money when a lot of people want them and few good examples survive: early or short-run items, things that were used and thrown away, and pieces kept complete and original. Things sold as collectible and stored carefully by millions, like limited-edition plates and figurines, mostly aren't.",
+  "intro": "The things people were told would be valuable are the ones everyone saved, so supply outruns demand. These checks sort what you have into what collectors search for and what they don't.",
+  "itemWord": "piece",
+  "checks": [
+    {
+      "title": "Find the identifier",
+      "lead": "Collectors search by name and number. Find the mark or number that names exactly what you have before anything else.",
+      "rows": [
+        {
+          "see": "A maker's mark, model number or catalogue number",
+          "means": "Names the item. Search it in sold listings."
+        },
+        {
+          "see": "A set number, issue number or record pressing code",
+          "means": "Names the exact version, which is what sets the price."
+        },
+        {
+          "see": "No mark or number at all",
+          "means": "Harder to price. Photograph it from every side and get a second opinion."
+        }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/what-collectibles-are-worth-money/r1-5A.webp",
+          "alt": "Laurie Records 45 label with record number LR-3464",
+          "caption": "A catalogue number on a record label: \"Record No. LR-3464\" on Dion's Abraham, Martin and John (Laurie Records).",
+          "width": 865,
+          "height": 866,
+          "credit": {
+            "name": "Laurie Records",
+            "url": "https://commons.wikimedia.org/wiki/File:Abraham,_Martin_and_John_by_Dion_US_vinyl_side-A.png",
+            "license": "Public domain",
+            "licenseUrl": "https://commons.wikimedia.org/wiki/File:Abraham,_Martin_and_John_by_Dion_US_vinyl_side-A.png",
+            "via": "Wikimedia Commons"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Ask: was it made to be collected?",
+      "lead": "When something is made and sold as a collectible, almost every example survives in mint condition, so there are more than collectors want.",
+      "rows": [
+        {
+          "see": "Limited-edition collector plates, bells or thimbles",
+          "means": "Most plates sell for much less than their original price; plates made after 1980 have almost no money value unless the edition was tiny. Exceptions: noted makers' old Christmas plates (Bing & Grondahl, Royal Copenhagen)."
+        },
+        {
+          "see": "Mass-produced figurines or plush sold as collectible, kept in tag protectors",
+          "means": "Made in huge numbers, so they sell for little."
+        },
+        {
+          "see": "Mail-order commemorative coins or medals",
+          "means": "Worth their melt value if they contain silver or gold, and little more."
+        },
+        {
+          "see": "1990s comics, or baseball cards from after the 1980s, printed in huge runs",
+          "means": "Most sell for little. Older comics with first appearances, and early, rookie or graded cards, are the ones that sell."
+        }
+      ]
+    },
+    {
+      "title": "Is it in a category collectors search?",
+      "lead": "These categories have active buyers who search by name and number.",
+      "rows": [
+        {
+          "see": "Trading cards: early sets, rookie cards, graded cards",
+          "means": "Deep markets for Pokémon, baseball, basketball and football."
+        },
+        {
+          "see": "Comic books with first appearances of characters",
+          "means": "Wanted, especially older issues."
+        },
+        {
+          "see": "Toys from the 1950s to 1990s with their boxes",
+          "means": "Action figures, die-cast cars, robots, Lego sets and early video games all sell."
+        },
+        {
+          "see": "Original pressings of in-demand records",
+          "means": "Wanted in good condition."
+        },
+        {
+          "see": "Patterned Pyrex, cast-iron pans by known makers",
+          "means": "Wanted vintage kitchenware."
+        },
+        {
+          "see": "Porcelain or tin signs, gas station items, store displays",
+          "means": "Wanted advertising pieces."
+        },
+        {
+          "see": "Cameras, watches and pens by known makers",
+          "means": "Wanted, especially working ones."
+        },
+        {
+          "see": "Silver coins, sterling silver, gold",
+          "means": "Always have a melt-value floor under the price."
+        },
+        {
+          "see": "Band and tour shirts, older denim, workwear, designer pieces",
+          "means": "Wanted vintage clothing."
+        }
+      ]
+    },
+    {
+      "title": "Check condition, completeness and originality",
+      "lead": "Two examples of the same thing can sell far apart. This is what separates them.",
+      "rows": [
+        {
+          "see": "Clean, undamaged, unfaded",
+          "means": "Collectors pay far more for it."
+        },
+        {
+          "see": "Box, accessories, instructions, lids, the full set",
+          "means": "Complete: adds to the price."
+        },
+        {
+          "see": "Repainted, restored, cleaned or replaced parts",
+          "means": "Lowers the value. Don't clean or fix it before selling."
+        },
+        {
+          "see": "A first edition, early production, error version or short-run colour",
+          "means": "The exact variant that collectors pay most for."
+        },
+        {
+          "see": "A grading slab, a signature with provenance, a maker's mark",
+          "means": "Proof of authenticity that adds to the price."
+        }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/what-collectibles-are-worth-money/r1-6C.webp",
+          "alt": "Illustrated lid of a Little Orphan Annie board game box",
+          "caption": "The box lid of a 1927 Little Orphan Annie Game: boxes like this are part of what collectors pay for.",
+          "width": 1024,
+          "height": 544,
+          "credit": {
+            "name": "crackdog",
+            "url": "https://www.flickr.com/photos/88645472@N00/4434733036",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "via": "flickr"
+          }
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "title": "A wanted collectible",
+      "shows": "an identifier, a category collectors search, and good condition, complete and original.",
+      "do": "price it from **sold** results for that identifier (on eBay, filter to sold items), comparing only examples in the same condition and completeness. Sell it where collectors of that category search."
+    },
+    {
+      "title": "Precious metal",
+      "shows": "silver coins, sterling or gold, or a commemorative piece made of them.",
+      "do": "treat the metal value as the floor, then check sold results in case it's worth more as a collectible."
+    },
+    {
+      "title": "Made to be collected",
+      "shows": "limited-edition plates, bells, thimbles, mass-produced figurines or plush, or a huge-run comic or card.",
+      "do": "don't expect the original price back. Check sold results once, then sell it in a lot or donate it."
+    },
+    {
+      "title": "Can't tell yet",
+      "shows": "no identifier you can find, or a piece that doesn't fit the categories above.",
+      "do": "take the photos below and get a second opinion before you sell or donate it."
+    }
+  ],
+  "photosToTake": [
+    "The whole piece, front and back.",
+    "Every maker's mark, number or code, close up and readable.",
+    "The box, accessories and paperwork.",
+    "Any damage, repair or fading, close up."
+  ],
+  "faqs": [
+    {
+      "q": "Where should I start in a room full of collectibles?",
+      "a": "With the boxes nobody opened for decades: they tend to hold the original, complete pieces. Find the identifier on each before you search anything."
+    },
+    {
+      "q": "Should I clean a collectible before selling it?",
+      "a": "No. Cleaning, repainting and replacing parts lower the value. Photograph it as found and describe any damage."
+    }
+  ],
+  "sources": [
+    {
+      "title": "LoveToKnow: Collector plates value",
+      "url": "https://www.lovetoknow.com/home/antiques-collectibles/collector-plates-value"
+    },
+    {
+      "title": "NBC News: Eight collectibles you won't make any money on",
+      "url": "https://www.nbcnews.com/id/wbna40111624"
+    }
+  ],
+  "related": [
+    "how-to-price-collectibles-to-sell",
+    "where-to-sell-collectibles-near-me-for-cash",
+    "is-my-item-worth-anything-send-a-photo-and-find-out"
+  ]
+}

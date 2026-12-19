@@ -1,0 +1,223 @@
+{
+  "type": "identification",
+  "slug": "how-to-identify-vintage-nike",
+  "title": "How to identify vintage Nike",
+  "category": "Identification",
+  "order": 12,
+  "seoTitle": "How to Identify Vintage Nike: Tags, Origin and Style Number",
+  "seoDescription": "Date vintage Nike from the neck tag (orange, blue, grey, black), country of origin, style and season codes, swoosh and stitching. Then what to do.",
+  "answer": "Read the neck tag first: an orange or pinwheel tag points to 1978–1983, a blue tag to 1984–1987, a grey tag to 1987–1994. Then check the origin, the style number and season code, the swoosh and the hem. When they all agree, don't wash it hot and get it checked.",
+  "intro": "Nike has made clothing and shoes for over fifty years, and the swoosh is on all of it, so the swoosh alone dates nothing. The tag, the origin and the style number do.",
+  "itemWord": "piece",
+  "checks": [
+    {
+      "title": "Read the neck tag",
+      "lead": "The neck tag is the fastest way to date Nike clothing: Nike redesigned it across the decades, and collectors bracket a piece's era by it.",
+      "rows": [
+        {
+          "see": "Pinwheel logo: a repeated circular swoosh with a hand-drawn-style font",
+          "means": "1978–1982."
+        },
+        {
+          "see": "Orange label: blue and orange, chiselled letters, \"TM\" beside the E above the swoosh",
+          "means": "1978–1983."
+        },
+        {
+          "see": "Blue tag",
+          "means": "1984–1987. Many tees of this era are polyester, cotton and rayon blends."
+        },
+        {
+          "see": "Grey tag: a red logo inside a grey box",
+          "means": "1987–1992 if printed, 1987–1994 if woven."
+        },
+        {
+          "see": "Black label",
+          "means": "1994."
+        },
+        {
+          "see": "Varied colours and styles, more fabric information, no \"Nike\" copyright wording",
+          "means": "Late 1990s–2000s."
+        },
+        {
+          "see": "Tag printed straight onto the garment, care text in many languages",
+          "means": "2010s or later."
+        }
+      ],
+      "callout": {
+        "kind": "flag",
+        "text": "Don't cut out an itchy tag: it's the identification and part of the value. A tagless vintage piece is a harder sell at a lower price."
+      }
+    },
+    {
+      "title": "Read where it was made",
+      "lead": "Look for the country of origin on the tags (on shoes, on the size label inside). Production moved over time, so origin backs up the tag era.",
+      "rows": [
+        {
+          "see": "\"Made in USA\", \"Made in Korea\" or \"Made in Taiwan\"",
+          "means": "These origins appear on older pieces. They support an older tag; they don't date a piece alone."
+        },
+        {
+          "see": "\"Made in (country) of U.S. components\"",
+          "means": "Late 1990s–2000s wording."
+        },
+        {
+          "see": "A modern tag made in China, Vietnam or another country",
+          "means": "Fits a later piece: Nike production now spans many countries."
+        }
+      ]
+    },
+    {
+      "title": "Find the style number and season code",
+      "lead": "The style number names the exact product. The serial code label, under the wash tag, gives a season and year.",
+      "rows": [
+        {
+          "see": "A style number on the tag (on shoes, on the size label inside)",
+          "means": "Identifies the exact product. Search sold listings by it to price the real item, not a lookalike."
+        },
+        {
+          "see": "Season letters SP, SU, FA or HO (or S, U, F, H) with one year digit",
+          "means": "An older tag: the digit gives the year but not the decade, so take the decade from the neck tag."
+        },
+        {
+          "see": "A season code with two year digits (SP20 = Spring 2020)",
+          "means": "Late 2000s or later. The four digits after the year are the production date (0408 = 8 April)."
+        },
+        {
+          "see": "RN 56323 or CA 05553",
+          "means": "Nike's registration numbers. They don't help date the piece."
+        }
+      ]
+    },
+    {
+      "title": "Look at the swoosh and the graphic",
+      "lead": "The swoosh was designed in 1971 and first used in 1972, and it has changed only slightly since. Use it as a consistency check against the tag, not as a date.",
+      "figures": [
+        {
+          "src": "/assets/guide-photos/how-to-identify-vintage-nike/r1-1D.webp",
+          "alt": "Pair of red, white, yellow and blue Nike sneakers seen from the side",
+          "caption": "Nike sneakers worn by Big Boi of Outkast: the swoosh alone on the side panel, with no NIKE wordmark beside it.",
+          "width": 1200,
+          "height": 757,
+          "credit": {
+            "name": "Nike Inc., American, founded 1971",
+            "url": "https://nmaahc.si.edu/object/nmaahc_2016.121.4ab",
+            "license": "CC0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "via": "smithsonian_african_american_history_museum"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "see": "Swoosh alone, or swoosh with the NIKE wordmark; embroidered or printed",
+          "means": "Logo treatments changed across eras. It must agree with the tag; it can't date the piece alone."
+        },
+        {
+          "see": "Off-register printing or a swoosh with the wrong proportions",
+          "means": "A bootleg. Nike graphics are heavily bootlegged, old and new."
+        },
+        {
+          "see": "An old-looking graphic on a modern tag",
+          "means": "A reissue or a bootleg on a modern blank, not an original."
+        }
+      ]
+    },
+    {
+      "title": "Check the hem and the build",
+      "lead": "The construction has to match the era the tag claims. On shoes, check the sole too.",
+      "rows": [
+        {
+          "see": "Single-stitch hems on a tee",
+          "means": "Points older (see [the band-tee guide](/guides/how-to-identify-vintage-band-t-shirts/)). It has to agree with the tag."
+        },
+        {
+          "see": "A tag whose era doesn't match the construction or care label",
+          "means": "Red flag: a tag swap or a mismatch. Trust the agreement of all the markers, not the tag alone."
+        },
+        {
+          "see": "Shoe soles that crumble or are hard and cracked",
+          "means": "Old foam and rubber break down with age, even on unworn pairs. These sell as display or collector pieces, at different prices."
+        }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/how-to-identify-vintage-nike/r20261216-9A.webp",
+          "alt": "White and red Nike Air Jordan V sneaker shown from the side",
+          "caption": "On shoes, compare the panel construction, mesh window, midsole shape and outsole with a confirmed model.",
+          "width": 1080,
+          "height": 980,
+          "credit": {
+            "name": "2Pacalyp",
+            "url": "https://commons.wikimedia.org/wiki/File:Nike_Air_Jordan_V_.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "via": "Wikimedia Commons"
+          }
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "title": "An early piece, before 1987",
+      "shows": "a pinwheel, orange or blue tag, an older origin, and construction that matches.",
+      "do": "don't wash it hot or cut the tag. Take the photos below and get it checked, then price it from **sold** listings for the same style number and tag era."
+    },
+    {
+      "title": "Late 1980s to mid-1990s vintage",
+      "shows": "a grey tag or a black label, with matching origin and construction.",
+      "do": "sell it as vintage, priced from sold listings for the same style number, era and size. Condition separates prices sharply: note any cracked print or stains."
+    },
+    {
+      "title": "Late 1990s or later",
+      "shows": "a later tag style, a two-digit season code, or a modern origin.",
+      "do": "price it as a used piece of that style number, from sold listings."
+    },
+    {
+      "title": "A reissue or a bootleg",
+      "shows": "an old-looking graphic or retro shoe with a modern tag, or off-register printing and a wrong swoosh.",
+      "do": "sell a reissue as a reissue, priced as one. Don't list a bootleg as Nike vintage."
+    },
+    {
+      "title": "Can't tell yet",
+      "shows": "a faded tag, or markers that point different ways.",
+      "do": "take the photos below and get a second opinion. The swoosh, stitching and garment can still bracket the era."
+    }
+  ],
+  "photosToTake": [
+    "The neck tag, close up and in focus.",
+    "The full inner tag, including the style number and the season code label.",
+    "The swoosh or graphic.",
+    "The hem.",
+    "On shoes: the size label inside, and the soles."
+  ],
+  "faqs": [
+    {
+      "q": "Where is the style number on Nike shoes?",
+      "a": "On the size label inside the shoe, with the size and the origin. Photograph the whole label: it carries the style number, the origin and the production codes in one shot."
+    },
+    {
+      "q": "The tag is faded and unreadable. Can it still be identified?",
+      "a": "In part: the swoosh, the stitching, the construction and the garment itself still bracket the era. A fully verified identification may not be possible without a readable tag."
+    },
+    {
+      "q": "Are vintage Nike shoes wearable?",
+      "a": "Some are, many aren't: old sole materials break down with age even on unworn pairs. Sell them with the sole condition stated."
+    }
+  ],
+  "sources": [
+    {
+      "title": "ThriftCon: Is my Nike T-shirt vintage?",
+      "url": "https://thriftcon.co/blogs/education/is-my-nike-t-shirt-vintage"
+    },
+    {
+      "title": "Truss Archive: How to identify and date Nike clothing",
+      "url": "https://www.trussarchive.com/guides/how-to-identify-nike-clothing"
+    }
+  ],
+  "related": [
+    "how-to-identify-vintage-sneakers",
+    "how-to-identify-vintage-band-t-shirts",
+    "how-to-tell-if-its-vintage-clothing"
+  ]
+}

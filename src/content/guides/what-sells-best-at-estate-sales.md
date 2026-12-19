@@ -10,6 +10,8 @@ order: 117
 
 Estate sales draw two kinds of buyer: dealers and collectors who arrive early looking for specific things, and local shoppers furnishing a home. The categories that usually move fastest:
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/what-sells-best-at-estate-sales/r20261214-56A.webp" alt="Hand saws, clamps and other tools laid out in groups" width="1080" height="810" loading="lazy" /><figcaption>Separate saws from clamps and lay the tools out with their handles visible. Add close-ups of any cast or stamped names.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Vintage-tools-02.jpg" rel="noopener" target="_blank">Ctsu</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 * **Tools.** Hand tools, power tools, workshop equipment, garden tools.
 * **Furniture with style or quality.** Mid-century modern pieces, solid wood, well-made smaller pieces that fit modern homes.
 * **Jewelry**, both fine and costume.
@@ -48,6 +50,6 @@ Many families pull those pieces out before the sale. [How to sell an inherited c
 
 ## Can Thrifty Flippaz help before an estate sale in Santa Cruz County?
 
-Yes. Thrifty Flippaz buys antiques, collectibles, vintage clothes and designer fashion, or sells them on consignment to national buyers (35% of the gross sale, eBay fees from proceeds, 90-day selling window, monthly itemised statement, no sale no cost). Free local pickup across Santa Cruz County can be arranged. Text photos to 707-560-3071 before the sale to find out what's worth pulling.
+Yes. Thrifty Flippaz sells antiques, collectibles, vintage clothes and designer fashion for you online, to buyers all over the country, and keeps 35% when something sells. If it doesn't sell, you owe nothing. Free local pickup across Santa Cruz County can be arranged. Text photos to 707-560-3071 before the sale to find out what's worth pulling.
 
-Related: [Estate cleanout in Santa Cruz County](/guides/estate-cleanout-in-santa-cruz-county-what-to-do-with-a-house-full-of-stuff/) · [What vintage clothing sells best](/guides/what-vintage-clothing-sells-best/) · [Where to sell antique furniture](/guides/where-to-sell-antique-furniture/)
+Related: [Estate cleanout in Santa Cruz County](/guides/estate-cleanout-in-santa-cruz-county-what-to-do-with-a-house-full-of-stuff/) · [What vintage clothing sells best](/guides/what-vintage-clothing-sells-best/) · [Where to sell antique furniture](/guides/where-to-sell-antique-furniture/) · [Where to sell antique tools](/guides/where-to-sell-antique-tools/)

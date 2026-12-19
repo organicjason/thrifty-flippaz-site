@@ -1,0 +1,78 @@
+# #248 joint review: render the Major Score V4 story with Studio B motion and compare each
+# cue's onset frame with the archived V4 master. Runs on every push to the joint branch and
+# posts the table on #248, so Claude and Codex review the same evidence. No publishing.
+name: Motion compare (#248)
+on:
+  push:
+    branches: [joint/248-motion]
+    paths: ['scripts/studio/**', '.github/workflows/motion-compare.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  issues: write
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone unzip python3-pil python3-fonttools python3-brotli python3-numpy && /usr/bin/python3 -m pip install -q --break-system-packages opencv-python-headless
+      - name: Drive sign-in (same as studio.yml)
+        env:
+          VIDEO_DRIVE_JSON: ${{ secrets.VIDEO_DRIVE_JSON }}
+          G_ID: ${{ secrets.VIDEO_CLIENT_ID }}
+          G_SECRET: ${{ secrets.VIDEO_CLIENT_SECRET }}
+          G_TOKEN: ${{ secrets.VIDEO_REFRESH_TOKEN }}
+        run: |
+          /usr/bin/python3 - <<'PY'
+          import json, os, pathlib
+          raw = os.environ.get('VIDEO_DRIVE_JSON') or ''
+          c = lambda k: os.environ.get(k, '').strip().strip('"').strip()
+          cred = json.loads(raw) if raw.strip() else dict(client_id=c('G_ID'), client_secret=c('G_SECRET'), refresh_token=c('G_TOKEN'))
+          if cred.get('provider') == 'rclone':
+              cred.update(client_id='', client_secret='')
+          tok = json.dumps(dict(access_token='expired', refresh_token=cred['refresh_token'], token_type='Bearer', expiry='2000-01-01T00:00:00Z'))
+          p = pathlib.Path(os.environ['RUNNER_TEMP']) / 'rclone.conf'
+          p.write_text('[g]\ntype = drive\nscope = drive\nclient_id = %s\nclient_secret = %s\ntoken = %s\n' % (cred.get('client_id', ''), cred.get('client_secret', ''), tok))
+          p.chmod(0o600)
+          PY
+      - name: Get V4 assets (Codex ZIP) and the archived V4 master
+        run: |
+          mkdir -p ref media
+          rclone --config "$RUNNER_TEMP/rclone.conf" backend copyid g: 1yPvl1eTCHGo5RPsje3rvjsMNhdHv7v75 ref/
+          rclone --config "$RUNNER_TEMP/rclone.conf" backend copyid g: 1a08CutLnhLd1e6E5_l5zbsYrYf8Kg4IK ref/
+          cd ref && unzip -q -o ./*.zip && (find . -name SHA256SUMS -execdir sha256sum -c --quiet SHA256SUMS \; || true) && cd ..
+          for f in rack.jpeg tag.jpeg 01_fox_jacket.jpg 02_fox_jacket.jpg; do cp "$(find ref -name "$f" | head -1)" media/; done
+          ls -la media ref/*.mp4
+      - name: Render B and compare cue onsets
+        run: |
+          python3 scripts/studio/render.py scripts/studio/fixtures/major_score_v4_b.json media out_b.mp4
+          python3 scripts/studio/compare_cues.py ref/02-Major-Score-V4-Visual.mp4 out_b.mp4 cues.json | tee cues.txt
+          python3 -c "import json;d=json.load(open('scripts/studio/fixtures/major_score_v4_b.json'));[r.pop('note',None) for s in d['shots'] if s['piece']=='ladder' for r in s['rows']];json.dump(d,open('nonotes.json','w'))"
+          python3 scripts/studio/render.py nonotes.json media out_control.mp4
+          python3 scripts/studio/compare_cues.py --control out_control.mp4 control.json | tee -a cues.txt || true
+          for v in ref/02-Major-Score-V4-Visual.mp4 out_b.mp4; do
+            ffmpeg -v error -y -i "$v" -vf "select='eq(n\,30)+eq(n\,135)+eq(n\,155)+eq(n\,239)+eq(n\,255)+eq(n\,350)+eq(n\,470)',scale=216:-1,tile=7x1" -vsync 0 -frames:v 1 "sheet_$(basename "$v" .mp4).png"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: motion-compare-${{ github.sha }}
+          path: |
+            out_b.mp4
+            cues.json
+            cues.txt
+            control.json
+            sheet_*.png
+      - name: Post the table on #248
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          {
+            echo "**Motion compare run** • commit \`${GITHUB_SHA:0:7}\` • [run + artifacts]($GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID)"
+            echo
+            echo "Onset frame of each cue (lettering-colored pixels, within-shot baseline), archived V4 master vs Studio B. Pass = within one frame. Last line: negative control with every price-row note removed (no joke may be detected)."
+            echo '```'; cat cues.txt; echo '```'
+          } > body.md
+          gh api "repos/$GITHUB_REPOSITORY/issues/248/comments" -F body=@body.md --jq .html_url

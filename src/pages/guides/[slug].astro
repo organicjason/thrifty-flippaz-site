@@ -1,12 +1,15 @@
 ---
+import { createHash } from 'node:crypto';
+import { readFileSync } from 'node:fs';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import OfferBox from '../../components/OfferBox.astro';
-import { getCollection } from 'astro:content';
-import type { CollectionEntry } from 'astro:content';
+import { allGuides, type Guide } from '../../lib/guides';
 import { renderGuideBody } from '../../lib/markdown';
+import ProductCard from '../../components/ProductCard.astro';
+import { availableProducts } from '../../lib/shop';
 
 export async function getStaticPaths() {
-  const guides = await getCollection('guides');
+  const guides = await allGuides();
   return guides.map((guide) => ({
     params: { slug: guide.data.slug },
     props: { guide },
@@ -14,22 +17,44 @@ export async function getStaticPaths() {
 }
 
 interface Props {
-  guide: CollectionEntry<'guides'>;
+  guide: Guide;
 }
 
 const { guide } = Astro.props;
-const rendered = renderGuideBody(guide.body);
-const { faq, sections } = rendered;
+const guideSha256 = guide.source === 'json'
+  ? createHash('sha256').update(readFileSync('src/content/guide-data/' + guide.data.slug + '.json')).digest('hex')
+  : undefined;
+const rendered = renderGuideBody(guide.body ?? '', guide.data.title);
+const { faq, sections, tail } = rendered;
+// Related guides as cards (title + read time), like the best guide sites' "Related guides" grid.
+const everyGuide = await allGuides();
+const minsOf = (g: Guide) => Math.max(1, Math.round((g.body ?? '').split(/\s+/).filter(Boolean).length / 220));
+const relatedCards = rendered.related
+  .map((r) => {
+    const g = everyGuide.find((x) => r.href.replace(/\/$/, '').endsWith('/' + x.data.slug));
+    return g ? { href: `/guides/${g.data.slug}/`, title: g.data.title, category: g.data.category, mins: minsOf(g) } : null;
+  })
+  .filter(Boolean) as { href: string; title: string; category: string; mins: number }[];
 // The "In short" box already shows the snippet; drop the body's repeat of it.
 const main = rendered.main.replace(/<blockquote>\s*<p>\s*<strong>The short answer:?<\/strong>[\s\S]*?<\/blockquote>/i, '');
 // Search-result description: the snippet, cut at a sentence end near 160 characters.
-const desc = (() => {
+const desc = guide.data.seoDescription ?? (() => {
   const t = guide.data.snippet.replace(/\s+/g, ' ').trim();
   if (t.length <= 160) return t;
   const cut = t.slice(0, 160);
   const end = Math.max(cut.lastIndexOf('. '), cut.lastIndexOf('? '));
   return end > 80 ? cut.slice(0, end + 1) : cut.slice(0, cut.lastIndexOf(' ')) + '…';
 })();
+
+// Available shop items whose titles contain one of the guide's `shop` words (max 4).
+const shopWords = (guide.data.shop ?? []).map((w) => w.toLowerCase());
+const shopItems = shopWords.length
+  ? (await availableProducts()).filter((p) => shopWords.some((w) => p.data.title.toLowerCase().includes(w))).slice(0, 4)
+  : [];
+
+// "In this guide": every section, plus the FAQ, when there are 4+ (replaces the jump pills then).
+const toc = [...sections, ...(faq ? [{ id: 'faq', text: 'Questions people ask next' }] : [])];
+const readMin = Math.max(1, Math.round((guide.body ?? '').split(/\s+/).filter(Boolean).length / 220));
 
 // Jump pills point at headings that actually exist on this page.
 // Only pills with a real target are rendered.
@@ -68,13 +93,16 @@ const ld = {
     },
   ],
 };
+
 ---
 
-<BaseLayout title={guide.data.title} current="guides" description={desc}>
-  <div class="wrap-narrow">
-    <p><a href="/guides">← All Guides</a> · {guide.data.category}</p>
-    <h1>{guide.data.title}</h1>
-    <p class="meta">By Thrifty Flippaz, vintage and antique buyers in Santa Cruz, CA</p>
+<BaseLayout title={guide.data.seoTitle ?? guide.data.title} current="guides" description={desc}>
+  <div class="wrap-narrow guide-article" data-guide-slug={guide.data.slug} data-guide-sha256={guideSha256} data-shop-match={shopItems.length > 0 ? "yes" : "no"}>
+    <header class="guide-heading">
+      <p class="guide-breadcrumb"><a href="/guides/">← All guides</a> · {guide.data.category}</p>
+      <h1>{guide.data.title}</h1>
+      <p class="guide-author">By Thrifty Flippaz · {readMin} min read</p>
+    </header>
     <script type="application/ld+json" set:html={JSON.stringify(ld)} />
 
     <div class="snippet-box">
@@ -86,7 +114,12 @@ const ld = {
       <img src={guide.data.image} alt={guide.data.title} class="guide-hero" loading="lazy" />
     ) : null}
 
-    {guide.data.jumpPills !== false && jumpLinks.length > 0 ? (
+    {toc.length >= 4 ? (
+      <nav class="guide-toc" aria-label="In this guide">
+        <p class="tf-eyebrow">In this guide</p>
+        <ol>{toc.map((s) => <li><a href={`#${s.id}`}>{s.text}</a></li>)}</ol>
+      </nav>
+    ) : guide.data.jumpPills !== false && jumpLinks.length > 0 ? (
       <nav class="jump-pills" aria-label="Jump to section">
         {jumpLinks.map((l) => (
           <a href={l.href}>{l.label}</a>
@@ -103,6 +136,33 @@ const ld = {
       </section>
     ) : null}
 
+    {tail ? <div class="guide-body guide-tail" set:html={tail} /> : null}
+
+    {relatedCards.length > 0 ? (
+      <section class="tf-related" aria-label="Related guides">
+        <h2>Related guides</h2>
+        <div class="tf-related__grid">
+          {relatedCards.map((c) => (
+            <a class="tf-related__card" href={c.href}>
+              <span class="tf-eyebrow">{c.category}</span>
+              <strong>{c.title}</strong>
+              <span class="tf-related__meta">{c.mins} min read →</span>
+            </a>
+          ))}
+        </div>
+      </section>
+    ) : null}
+
     <OfferBox topic={guide.data.title} />
   </div>
+
+  {shopItems.length > 0 && (
+    <section class="tf-more" aria-label="From the shop">
+      <div class="tf-wrap">
+        <div class="tf-more__head"><h2 class="tf-h tf-h--light" style="font-size:34px">From <em>the shop.</em></h2><a href="/shop/">See all →</a></div>
+        <div class="tf-more__grid">{shopItems.map((p) => <ProductCard product={p} dark />)}</div>
+      </div>
+    </section>
+  )}
+  <script is:inline type="module" src="/guide-events.js"></script>
 </BaseLayout>

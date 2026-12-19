@@ -3,6 +3,8 @@ name: Deploy Cloudflare Pages production
 on:
   push:
     branches: [production/cloudflare]
+  schedule:
+    - cron: '7 12 * * *' # 4:07 AM PT daily: puts the day's shop and home-page rotation live (src/lib/rotation.ts)
   workflow_dispatch:
 
 permissions:
@@ -10,32 +12,83 @@ permissions:
 
 concurrency:
   group: cloudflare-pages-production
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   deploy:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 20
     env:
       CLOUDFLARE_ACCOUNT_ID: a55044847801a4b899ac92ef999a9364
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: production/cloudflare # the daily schedule starts from main; always build the live branch
+      - name: Record revision being deployed
+        if: github.event_name != 'pull_request'
+        continue-on-error: true
+        uses: ./.github/actions/ops-pulse
+        with:
+          token: ${{ secrets.CLOUDFLARE }}
+          github-token: ${{ github.token }}
+          stage: Revision being deployed
+      - name: Revision being deployed
+        run: echo "REV=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
       - run: npm ci
       - name: Pull eBay listing photos for the post feed
-        run: git fetch -q origin ebay-data && git show FETCH_HEAD:data/ebay/items.json > src/data/ebay-items.json || echo '{}' > src/data/ebay-items.json
+        run: |
+          if git fetch -q --depth 1 origin ebay-data && git show FETCH_HEAD:data/ebay/items.json > src/data/ebay-items.json; then
+            git show -s --format=%cI FETCH_HEAD > src/data/ebay-audit-time.txt
+          else
+            echo '{}' > src/data/ebay-items.json
+            echo '::warning::eBay audit unavailable; the crosslisting queue is empty for this build.'
+          fi
+      - uses: actions/cache@v4
+        with:
+          path: public/assets/items
+          key: item-photos-${{ github.run_id }}
+          restore-keys: item-photos-
+      - name: Every item photo on our own domain (gallery + Google Images)
+        run: |
+          python3 -m pip install -q pillow
+          python3 scripts/fetch_item_photos.py || echo '::warning::item photos unavailable; pages show the main photo only'
+      - name: Pull what the poster already published (one feed post per item)
+        run: curl -fsS --max-time 20 -A "Mozilla/5.0 (compatible; tf-deploy)" https://tf-ig-poster.thriftyflippaz.workers.dev/posted.json -o src/data/posted.json || echo '{}' > src/data/posted.json
+      - uses: actions/cache@v4
+        id: meditative-media
+        with:
+          path: .cache/meditative-sounds
+          key: meditative-sounds-v1-${{ hashFiles('src/data/meditative-sounds.json', 'scripts/prepare_meditative_sounds.py') }}
+      - name: Install media staging tools
+        if: steps.meditative-media.outputs.cache-hit != 'true'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone
+      - name: Stage owner-approved Meditative Moments videos
+        env:
+          VIDEO_DRIVE_JSON: ${{ secrets.VIDEO_DRIVE_JSON }}
+          G_ID: ${{ secrets.VIDEO_CLIENT_ID }}
+          G_SECRET: ${{ secrets.VIDEO_CLIENT_SECRET }}
+          G_TOKEN: ${{ secrets.VIDEO_REFRESH_TOKEN }}
+        run: python3 scripts/prepare_meditative_sounds.py
       - run: npm run build
+      - name: Render post cards (weekend sales, sold prices, guides) for the one post queue
+        # scripts/social_cards.mjs: a card that fails to render is dropped from /feeds/ig-ids.json, never posted blank
+        run: |
+          npm install --prefix "$RUNNER_TEMP/pw" --no-save --no-package-lock playwright@1.63.0
+          "$RUNNER_TEMP/pw/node_modules/.bin/playwright" install --with-deps chromium
+          NODE_PATH="$RUNNER_TEMP/pw/node_modules" node scripts/social_cards.mjs dist
+          test -s dist/feeds/ig-ids.json
       - name: Check production output
         run: |
-          for page in index.html shop/index.html sell/index.html sales-calendar/index.html archive/index.html guides/index.html; do
+          for page in index.html shop/index.html sell/index.html sales-calendar/index.html archive/index.html guides/index.html meditative-moments/index.html; do
             test -s "dist/$page"
           done
           test -s dist/sitemap-index.xml
           test -s dist/404.html
-          printf '%s\n' "$GITHUB_SHA" > dist/hosting-revision.txt
+          printf '%s\n' "$REV" > dist/hosting-revision.txt
       - name: Install the pinned deploy CLI
         run: npm install --prefix "$RUNNER_TEMP/pages-deploy" --no-save --no-package-lock wrangler@4.169.0
       - name: Deploy hosting verification preview
@@ -53,34 +106,95 @@ jobs:
           SITE_URL: https://hosting-verification.thrifty-flippaz.pages.dev
         run: |
           for attempt in {1..12}; do
-            if [ "$(curl -fsS --max-time 8 "$SITE_URL/hosting-revision.txt?sha=$GITHUB_SHA" || true)" = "$GITHUB_SHA" ]; then
+            if [ "$(curl -fsS --max-time 8 "$SITE_URL/hosting-revision.txt?sha=$REV" || true)" = "$REV" ]; then
               break
             fi
             if [ "$attempt" = 12 ]; then exit 1; fi
             sleep 5
           done
-          for path in / /shop/ /sell/ /sales-calendar/ /archive/ /guides/ /sitemap-index.xml; do
+          for path in / /shop/ /sell/ /sales-calendar/ /archive/ /guides/ /meditative-moments/ /sitemap-index.xml; do
             curl -fsSL --max-time 15 -o /dev/null "$SITE_URL$path"
           done
+          for slug in guitar twin bowl drum forest break; do
+            status=$(curl -fsSL --max-time 30 --range 0-63 -o /dev/null -w '%{http_code}' "$SITE_URL/assets/tf/meditative-sounds/$slug.mp4")
+            test "$status" = 206 -o "$status" = 200
+          done
           test "$(curl -sSL --max-time 15 -o /dev/null -w '%{http_code}' "$SITE_URL/hosting-check-missing-page/")" = 404
+      - name: Record deploy verified release to production
+        if: github.event_name != 'pull_request'
+        continue-on-error: true
+        uses: ./.github/actions/ops-pulse
+        with:
+          token: ${{ secrets.CLOUDFLARE }}
+          github-token: ${{ github.token }}
+          stage: Deploy verified release to production
       - name: Deploy verified release to production
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_PAGES_API_TOKEN || secrets.CLOUDFLARE }}
         run: |
           export CLOUDFLARE_API_TOKEN="$(printf '%s' "$CLOUDFLARE_API_TOKEN" | tr -d '[:space:]')"
           "$RUNNER_TEMP/pages-deploy/node_modules/.bin/wrangler" pages deploy dist --project-name=thrifty-flippaz --branch=main
+      - name: Record verify live release on both addresses
+        if: github.event_name != 'pull_request'
+        continue-on-error: true
+        uses: ./.github/actions/ops-pulse
+        with:
+          token: ${{ secrets.CLOUDFLARE }}
+          github-token: ${{ github.token }}
+          stage: Verify live release on both addresses
       - name: Verify live release on both addresses
         run: |
           for host in https://thriftyflippaz.com https://www.thriftyflippaz.com; do
             for attempt in {1..12}; do
-              if [ "$(curl -fsSL --max-time 8 "$host/hosting-revision.txt?sha=$GITHUB_SHA" || true)" = "$GITHUB_SHA" ]; then
+              if [ "$(curl -fsSL --max-time 8 "$host/hosting-revision.txt?sha=$REV" || true)" = "$REV" ]; then
                 break
               fi
               if [ "$attempt" = 12 ]; then exit 1; fi
               sleep 5
             done
-            for path in / /shop/ /sell/ /sales-calendar/ /archive/ /guides/ /sitemap-index.xml; do
+            for path in / /shop/ /sell/ /sales-calendar/ /archive/ /guides/ /meditative-moments/ /sitemap-index.xml; do
               curl -fsSL --max-time 15 -o /dev/null "$host$path"
+            done
+            for slug in guitar twin bowl drum forest break; do
+              status=$(curl -fsSL --max-time 30 --range 0-63 -o /dev/null -w '%{http_code}' "$host/assets/tf/meditative-sounds/$slug.mp4")
+              test "$status" = 206 -o "$status" = 200
             done
             test "$(curl -sSL --max-time 15 -o /dev/null -w '%{http_code}' "$host/hosting-check-missing-page/")" = 404
           done
+      - name: Record outcome
+        if: always() && github.event_name != 'pull_request'
+        continue-on-error: true
+        uses: ./.github/actions/ops-pulse
+        with:
+          token: ${{ secrets.CLOUDFLARE }}
+          github-token: ${{ github.token }}
+          stage: run
+          status: ${{ job.status }}
+
+  # A deploy started by the joint auto-merge (workflow_dispatch with GITHUB_TOKEN) does not fire
+  # sync-main.yml's workflow_run trigger, so it syncs main itself after a successful deploy (AGENTS.md §3).
+  sync-main:
+    needs: deploy
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/production/cloudflare'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: sync-main
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Merge production into main
+        run: |
+          git config user.name "tf-sync"; git config user.email "tf-sync@users.noreply.github.com"
+          git fetch origin production/cloudflare
+          if git diff --quiet HEAD origin/production/cloudflare; then echo "main already matches production" >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          git merge --no-ff -X theirs origin/production/cloudflare -m "Sync main with production/cloudflare (${{ github.sha }})"
+          git checkout origin/production/cloudflare -- . && git diff --cached --quiet || git commit -qm "Match production files exactly"
+          git diff --quiet HEAD origin/production/cloudflare || { echo "::error::main still differs from production"; exit 1; }
+          git push origin HEAD:main
+          echo "main synced to production ${{ github.sha }}" >> "$GITHUB_STEP_SUMMARY"
+

@@ -1,0 +1,249 @@
+{
+  "type": "identification",
+  "slug": "what-is-my-vintage-watch-worth",
+  "title": "What is my vintage watch worth?",
+  "category": "Identification",
+  "order": 91,
+  "seoTitle": "What Is My Vintage Watch Worth? Six Checks Before You Price",
+  "seoDescription": "A vintage watch is worth what the same reference in the same condition sold for. Six checks: dial, numbers, metal, case, movement, extras. Then what to do.",
+  "answer": "A vintage watch is worth what the same brand and reference, in the same condition, has recently sold for. Find the brand on the dial and the reference number on the case, then check originality: an untouched dial and unpolished case beat a refinished one, and mechanical watches from collected makers lead.",
+  "intro": "Price comes after identification. For the full marker-by-marker process, see [how to identify vintage watches](/guides/how-to-identify-vintage-watches/); for a Rolex, [is my old Rolex worth anything?](/guides/is-my-old-rolex-worth-anything/). Don't open the case back yourself: that is a watchmaker's job.",
+  "itemWord": "watch",
+  "checks": [
+    {
+      "title": "Read the dial",
+      "lead": "Hold the watch in daylight, then look again with a loupe or a phone zoom. The dial names the maker, and it is where refinishing shows first.",
+      "rows": [
+        {
+          "see": "A maker's name on the dial from a long-established Swiss, German, Japanese or American maker",
+          "means": "A watch that has collectors. Many fashion-brand watches don't, whatever they cost new."
+        },
+        {
+          "see": "Crisp printing in even fonts and spacing, all applied at the same time",
+          "means": "Consistent with an original dial."
+        },
+        {
+          "see": "Uneven fonts or spacing, fuzzy minute track, or SWISS / SWISS MADE missing at 6 o'clock on a Swiss watch",
+          "means": "Signs of a refinished dial, which lowers value."
+        },
+        {
+          "see": "Bright glowing lume on a watch more than 20 to 30 years old",
+          "means": "Points to replaced lume or a replaced dial. Old tritium lume is yellowish or brownish and glows faintly."
+        },
+        {
+          "see": "A like-new dial in a worn case",
+          "means": "A warning sign: something has been replaced."
+        },
+        {
+          "see": "Extra subdials and pushers (chronograph), or a moonphase",
+          "means": "Complications, which add interest."
+        },
+        {
+          "see": "Rust, flaking or water marks on the dial",
+          "means": "Damage, not patina. It lowers value."
+        }
+      ],
+      "callout": {
+        "kind": "flag",
+        "text": "Don't clean the dial. Original dials are fragile, and water or cleaner can ruin one in seconds."
+      },
+      "figures": [
+        {
+          "src": "/assets/guide-photos/what-is-my-vintage-watch-worth/r1-1A.webp",
+          "alt": "Elgin pocket watch with white dial and black numerals",
+          "caption": "The maker's name, Elgin, printed on the dial of a pocket watch, with a small seconds subdial at 6.",
+          "width": 858,
+          "height": 1024,
+          "credit": {
+            "name": "France1978",
+            "url": "https://www.flickr.com/photos/51764518@N02/13928707372",
+            "license": "CC BY-SA 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+            "via": "flickr"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Find the reference number",
+      "lead": "The reference (model) number is what you search sold listings by. It is engraved on the case, on the case back or between the lugs.",
+      "rows": [
+        {
+          "see": "A reference number on the case back or between the lugs",
+          "means": "Search the brand plus this number. It identifies the exact model."
+        },
+        {
+          "see": "No number you can find",
+          "means": "You haven't identified it closely enough to price it yet. The movement behind the case back helps, and a watchmaker can open it."
+        },
+        {
+          "see": "A movement that doesn't match the model, once a watchmaker opens it",
+          "means": "Parts from different watches. The movement calibre should match the model."
+        }
+      ]
+    },
+    {
+      "title": "Read the metal marks",
+      "lead": "Look at the case back and inside it for hallmarks or wording about the metal.",
+      "rows": [
+        {
+          "see": "9K, 14K or 18K hallmark",
+          "means": "A solid gold case (yellow, rose or white). The gold sets a floor value."
+        },
+        {
+          "see": "\"Gold filled\" or \"gold plated\"",
+          "means": "Not solid gold. No gold floor value: price it as a watch only."
+        },
+        {
+          "see": "Stainless steel",
+          "means": "Look for the original factory brushing on the lugs and case back."
+        }
+      ]
+    },
+    {
+      "title": "Look at the case edges",
+      "lead": "Polishing removes metal. Look at the lugs from the side: they are the giveaway.",
+      "rows": [
+        {
+          "see": "Sharp lug edges and crisp bevels, original brushing",
+          "means": "An unpolished or lightly polished case. Collectors pay more for it."
+        },
+        {
+          "see": "Rounded, soft lugs and blurred bevels",
+          "means": "A heavily polished case. It lowers value."
+        },
+        {
+          "see": "Shallow or missing hallmarks on a gold case",
+          "means": "Heavy polishing has worn them. A bad sign."
+        },
+        {
+          "see": "Scratched screw heads or tool marks on the case back",
+          "means": "Careless servicing or opening. Show it in the photos."
+        }
+      ]
+    },
+    {
+      "title": "Watch the seconds hand",
+      "lead": "Most collector demand is for mechanical watches (hand-wound or automatic). The seconds hand tells you which kind you have.",
+      "rows": [
+        {
+          "see": "The seconds hand jumps once a second",
+          "means": "Quartz. Most quartz watches have little collector demand; early or notable quartz watches are the exception."
+        },
+        {
+          "see": "The seconds hand sweeps smoothly",
+          "means": "Mechanical. Watch it for a while: a few quartz watches sweep and a few mechanical ones jump."
+        },
+        {
+          "see": "No seconds hand, or a tiny one in a subdial",
+          "means": "This check is harder. A watchmaker opening the back settles it."
+        },
+        {
+          "see": "It runs and keeps reasonable time",
+          "means": "Worth more than one that needs service."
+        },
+        {
+          "see": "It doesn't run",
+          "means": "Don't pay for a service before you ask a buyer: some prefer it as found."
+        }
+      ]
+    },
+    {
+      "title": "Gather what came with it",
+      "lead": "The extras that came with the watch add value, especially on better brands.",
+      "rows": [
+        {
+          "see": "Original box, receipt, warranty papers or service records",
+          "means": "Add value. Keep them with the watch."
+        },
+        {
+          "see": "The original bracelet, crown and crystal",
+          "means": "Keep them on. Sold listings with and without the original bracelet sell differently."
+        },
+        {
+          "see": "A replaced crystal, crown or strap, original not kept",
+          "means": "Lowers value when the part doesn't match the model."
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "title": "An original mechanical watch from a collected maker",
+      "shows": "a collected maker, a reference number, an original dial, sharp case edges, a mechanical movement.",
+      "do": "sell it as found: don't polish, clean or service it first. Price it from **sold** listings for the same reference and condition, where most of them cluster, not the highest."
+    },
+    {
+      "title": "A solid gold watch",
+      "shows": "a 9K, 14K or 18K hallmark on the case.",
+      "do": "price it from sold listings for the same reference first. The gold weight sets the lowest it should go, never the asking price."
+    },
+    {
+      "title": "A restored or altered watch",
+      "shows": "a refinished dial, replaced lume, a heavily polished case or mismatched parts.",
+      "do": "sell it with every change disclosed, priced from sold listings of watches in the same restored state, not untouched ones."
+    },
+    {
+      "title": "A fashion-brand or everyday quartz watch",
+      "shows": "a fashion brand on the dial, or a jumping seconds hand on an ordinary quartz model.",
+      "do": "sell it as a used watch, priced from sold listings for the same model, and sell it locally if those prices are low."
+    },
+    {
+      "title": "A possible fake or frankenwatch",
+      "shows": "a dial, case and movement that don't belong together, or a calibre that doesn't match the model.",
+      "do": "don't sell it as genuine. Take the photos below and get it checked."
+    },
+    {
+      "title": "Can't identify it yet",
+      "shows": "no reference number you can find, or signs that point different ways.",
+      "do": "take the photos below and get a second opinion."
+    }
+  ],
+  "photosToTake": [
+    "The dial, straight on, in daylight.",
+    "The case back, outside.",
+    "Both sides of the case, and any numbers between the lugs.",
+    "The watch on its side, showing the crown.",
+    "The lugs from the side, showing the edges.",
+    "A short video of the seconds hand moving.",
+    "The box, papers, receipts and service records."
+  ],
+  "faqs": [
+    {
+      "q": "Should I get my old watch serviced before selling it?",
+      "a": "Not before you ask a buyer. A running watch is worth more than one that needs service, but some buyers prefer a watch as found. Get the sold prices for your reference first."
+    },
+    {
+      "q": "Is a gold-filled watch worth its weight in gold?",
+      "a": "No. Gold filled and gold plated cases are not solid gold, so they have no gold floor value. Only a 9K, 14K or 18K hallmark means a solid gold case."
+    },
+    {
+      "q": "Where do I check what my watch sold for?",
+      "a": "Search eBay for the brand plus the reference number and filter to **sold** items. Match running condition, dial and bracelet, and look where most results cluster. Auction archives help for high-end pieces."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Sotheby's: How to assess a watch's condition",
+      "url": "https://www.sothebys.com/en/articles/collectors-guide-to-watch-condition"
+    },
+    {
+      "title": "SwissWatchExpo: How to spot a refinished dial",
+      "url": "https://www.swisswatchexpo.com/TheWatchClub/how-to-spot-a-restored-dial/"
+    },
+    {
+      "title": "Heritage Auctions: Collector's guide to watches and pocket watches",
+      "url": "https://www.ha.com/information/collectors-guide-to-watches-and-pocket-watches.s"
+    },
+    {
+      "title": "Gear Patrol: Mechanical or quartz watch? The seconds hand",
+      "url": "https://www.gearpatrol.com/watches/further-details-quartz-mechanical-watch-seconds-hand/"
+    }
+  ],
+  "related": [
+    "how-to-identify-vintage-watches",
+    "is-my-old-rolex-worth-anything",
+    "where-to-sell-antique-pocket-watches",
+    "how-to-identify-gold-jewelry-marks-and-karat-stamps"
+  ]
+}

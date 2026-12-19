@@ -1,0 +1,235 @@
+{
+  "_how": "Content posts mixed into the one Instagram + Facebook queue (src/lib/postQueue.ts, Jay 2026-12-03). Cards are rendered to JPEG on every deploy by scripts/social_cards.mjs. Add guide slugs here to feature them; sold-price cards come automatically from items with real comps; the weekend-sales post comes from src/data/sales-calendar.json. \"first\": item slugs that post next, right after the weekend-sales post (new finds).",
+  "everyNth": 4,
+  "guides": [
+    "bolo-hits-2026-12-08",
+    "how-to-identify-vintage-levis-the-tag-guide",
+    "is-my-old-newspaper-worth-anything",
+    "how-much-do-you-get-in-cash-for-clothes",
+    "where-to-sell-antique-quilts",
+    "where-to-sell-antique-clocks",
+    "are-pogs-worth-anything",
+    "are-old-sports-medals-worth-anything",
+    "selling-an-inherited-jewelry-box-one-lot-or-piece-by-piece",
+    "how-to-identify-vintage-pyrex",
+    "how-to-identify-vintage-coach-court-and-station-bags",
+    "how-to-sell-vintage-pendleton-in-santa-cruz",
+    "what-are-old-porcelain-signs-worth",
+    "how-to-sell-autographs-and-signed-photos-in-santa-cruz",
+    "how-much-are-vintage-levis-worth",
+    "are-vintage-ties-worth-anything",
+    "are-my-old-records-worth-anything",
+    "are-my-old-coins-worth-anything",
+    "are-my-old-stamps-worth-money"
+  ],
+  "first": [
+    "guide-how-to-identify-vintage-levis-the-tag-guide",
+    "asolo-acadia-mid-lth-gtx-wide-mens-12"
+  ],
+  "carousels": {
+    "guide-how-to-identify-vintage-levis-the-tag-guide": {
+      "slides": [
+        "/assets/tf/carousels/04-levis/04-levis-01.jpg",
+        "/assets/tf/carousels/04-levis/04-levis-02.jpg",
+        "/assets/tf/carousels/04-levis/04-levis-03.jpg",
+        "/assets/tf/carousels/04-levis/04-levis-04.jpg",
+        "/assets/tf/carousels/04-levis/04-levis-05.jpg"
+      ],
+      "caption": "Big E. Vintage, right? Not so fast — that first pair is from 2024. A red tab alone won’t date your jeans. Look at the care label, inner seams, cuff, hem, patch and buttons. Three clues that agree beat one good guess. Save this for your next hunt. Full guide: https://thriftyflippaz.com/guides/how-to-identify-vintage-levis-the-tag-guide/\nImages: Olgierd Rudak / Wikimedia Commons (CC0; detail crops) and A Continuous Lean / Wikimedia Commons (CC BY 2.0; cropped). Full source and license links below.\n\nPhoto credits and licenses:\nLevi’s guide\nhttps://thriftyflippaz.com/guides/how-to-identify-vintage-levis-the-tag-guide/\nLevi’s official vintage identification help\nhttps://levihelp.levi.com/hc/en-no/articles/17476069298705-Could-you-please-share-more-information-on-your-vintage-product\nBig E, 2024 pair — Olgierd Rudak (CC0; cropped)\nhttps://commons.wikimedia.org/wiki/File:Levi%27s_501_%27big_E%27_Red_Tab_(2025-12-30).jpg\nSmall e, 2012 pair — Olgierd Rudak (CC0; cropped)\nhttps://commons.wikimedia.org/wiki/File:Levi%27s_501_%27small_e%27_Red_Tab_(2025-12-29).jpg\n2012 patch — Olgierd Rudak (CC0; cropped)\nhttps://commons.wikimedia.org/wiki/File:Levi%27s_501_Two_Horses_patch_(2025-12-19)_5.jpg\nCC0 license\nhttps://creativecommons.org/publicdomain/zero/1.0/\nTellason cuff — A Continuous Lean (CC BY 2.0; cropped)\nhttps://commons.wikimedia.org/wiki/File:Tellason_jeans_cuff.jpg\nCC BY 2.0 license\nhttps://creativecommons.org/licenses/by/2.0/",
+      "altText": "Five illustrated checks for dating vintage Levi’s jeans. A modern Big E tab and a 2012 patch show why one detail is not enough."
+    },
+    "sold-collectible-sewing-thimbles-lot": {
+      "slides": [
+        "/assets/tf/carousels/06-thimbles/06-thimbles-01.jpg",
+        "/assets/tf/carousels/06-thimbles/06-thimbles-02.jpg",
+        "/assets/tf/carousels/06-thimbles/06-thimbles-03.jpg"
+      ],
+      "caption": "53 thimbles. One story. A gentleman had been collecting thimbles for his wife since the day they got married. These came to me in a mixed lot for pennies. All 53 sold for $30 cash Dec 4. Couldn’t help it. Not every score is about the money. Follow the hunt.",
+      "altText": "Three slides telling the story of a real collection of 53 thimbles, sold for $30 cash on December 4.",
+      "saleDate": "2026-12-04",
+      "salePrice": 30
+    },
+    "sold-editorial-major-score-fur-2026-11": {
+      "slides": [
+        "/assets/tf/carousels/10-major-score-fur/10-major-score-fur-01.jpg",
+        "/assets/tf/carousels/10-major-score-fur/10-major-score-fur-02.jpg",
+        "/assets/tf/carousels/10-major-score-fur/10-major-score-fur-03.jpg"
+      ],
+      "story": "/assets/tf/carousels/10-major-score-fur/story.jpg",
+      "caption": "Found this coat for $29 at Goodwill. Look at the label, do the research, then let the numbers talk. Eight days later it sold for $375 gross before fees. Questionable shopping habits strike again. Follow the hunt. #goodwillfinds #thriftflip #santacruzvintage #bayareavintage #thriftyflippaz",
+      "altText": "Actual Goodwill coat and label, $29 purchase, $375 gross sale eight days later.",
+      "saleDate": "2026-11-17",
+      "salePrice": 375
+    },
+    "sold-editorial-estate-bin-fats-domino-2026-12-04": {
+      "slides": [
+        "/assets/tf/carousels/07-estate-bin/07-estate-bin-01.jpg",
+        "/assets/tf/carousels/07-estate-bin/07-estate-bin-02.jpg",
+        "/assets/tf/carousels/07-estate-bin/07-estate-bin-03.jpg"
+      ],
+      "story": "/assets/tf/carousels/07-estate-bin/story.jpg",
+      "caption": "I paid $250 for one estate-sale bin. Roughly 166 marketable items came out of it, including these two signed Fats Domino drawings. Blue Monday and the piano self-portrait went together to a San Francisco collector for $125 on Dec 4. That's the gross sale for the pair, not profit or the total from the bin. Turns out the bin had better taste than I do. #estatesalefinds #thriftflip #santacruzvintage #bayareavintage #thriftyflippaz",
+      "altText": "The real estate bin story and two signed Fats Domino drawings, sold together for $125 gross.",
+      "saleDate": "2026-12-04",
+      "salePrice": 125
+    },
+    "thrift-smarter-vintage-tees": {
+      "slides": [
+        "/assets/tf/carousels/11-vintage-tee-checks/vee-01.jpg",
+        "/assets/tf/carousels/11-vintage-tee-checks/vee-02.jpg",
+        "/assets/tf/carousels/11-vintage-tee-checks/vee-03.jpg",
+        "/assets/tf/carousels/11-vintage-tee-checks/vee-04.jpg",
+        "/assets/tf/carousels/11-vintage-tee-checks/vee-05.jpg"
+      ],
+      "story": "/assets/tf/carousels/11-vintage-tee-checks/story.jpg",
+      "caption": "Making sure I properly identify a vintage shirt is essential to my ongoing questionable spending. First the tag: this Double Bull is 45% cotton, 55% spun rayon, RN 25399. Then the sleeve and bottom hems — single stitch on this one. And that 49ers graphic says 1984, but so could a reprint. Tag, stitching, graphic. Three clues that agree. #thriftingtips #vintagetshirts #santacruzvintage #bayareavintage #thriftyflippaz",
+      "altText": "Five Thrift Smarter slides with Jay's questionable-shopping-habits hook, actual Double Bull tag and stitching closeups, a 1984 graphic caution, and the three-clue payoff. Separate vertical Story checklist."
+    },
+    "walthour-educational": {
+      "slides": [
+        "/assets/tf/carousels/12-walthour-checks/walthour-01.jpg",
+        "/assets/tf/carousels/12-walthour-checks/walthour-02.jpg",
+        "/assets/tf/carousels/12-walthour-checks/walthour-03.jpg",
+        "/assets/tf/carousels/12-walthour-checks/walthour-04.jpg",
+        "/assets/tf/carousels/12-walthour-checks/walthour-05.jpg"
+      ],
+      "story": "/assets/tf/carousels/12-walthour-checks/story.jpg",
+      "caption": "I started with what I could actually prove: a Walthour mark, green finish, Art Deco style, marble base and about 13 pounds including the base. That gives me a useful research direction. It does not settle the maker, date, casting material or authenticity. My arms confirmed the weight. That is the full extent of their expertise. #thriftingtips #vintagesculpture #santacruzvintage #bayareavintage #thriftyflippaz",
+      "altText": "Five educational slides use the actual sculpture to move from a research question through its visible Walthour mark, green finish and Art Deco style to an honest result: the marble-based piece weighs about 13 pounds, while its maker, date, casting material and authenticity remain unconfirmed."
+    }
+  },
+  "heldEditorialSubjects": {
+    "guide-how-to-identify-vintage-levis-the-tag-guide": "Unresolved previous platform attempt; reconcile actual destination receipt before release.",
+    "sold-collectible-sewing-thimbles-lot": "Facebook delivered; unresolved Instagram attempt. Reconcile IG destination before release."
+  },
+  "editorialPlan": [
+    {
+      "id": "sold-editorial-major-score-fur-2026-11",
+      "series": "Major Score / Find→Flip",
+      "status": "ready",
+      "format": "carousel+story",
+      "source": "Owner confirmed $29 purchase / $375 gross sale eight days later; actual coat and label from Major Score V4 reference (November 17 sale shown).",
+      "ownerConfirmed": true,
+      "sale": {
+        "title": "The $29 Goodwill fur coat",
+        "date": "2026-11-17",
+        "price": 375,
+        "paid": 29,
+        "image": "/assets/tf/carousels/10-major-score-fur/coat.jpg",
+        "story": "Eight days after a $29 Goodwill purchase, the coat sold for $375 gross, before fees."
+      }
+    },
+    {
+      "id": "sold-editorial-estate-bin-fats-domino-2026-12-04",
+      "series": "From the Same Box / Find→Flip",
+      "status": "ready",
+      "format": "carousel+story",
+      "source": "Owner's estate bin story and two recorded Dec 4 sales; actual item photos.",
+      "sale": {
+        "title": "Two signed Fats Domino drawings",
+        "date": "2026-12-04",
+        "price": 125,
+        "image": "/assets/fats-domino-blue-monday-sketch-front.jpg",
+        "story": "One $250 estate bin contained roughly 166 marketable items. Two signed Fats Domino drawings sold together for $125 gross to a San Francisco collector.",
+        "members": [
+          "fats-domino-blue-monday-sketch",
+          "fats-domino-piano-self-portrait-sketch"
+        ]
+      }
+    },
+    {
+      "id": "morning-grind-coffee-to-goodwill",
+      "series": "Morning Grind",
+      "status": "waiting_media",
+      "format": "video",
+      "brief": "Coffee, messages, $140 side work, Goodwill. Use actual chronological footage; no generic substitute. Existing Studio approval gate."
+    },
+    {
+      "id": "questionable-shopping-habits-desk",
+      "series": "Questionable Shopping Habits",
+      "status": "waiting_media",
+      "format": "carousel+story",
+      "brief": "$14.99 desk purchased before having space. Use photo of actual desk."
+    },
+    {
+      "id": "thrift-smarter-vintage-tees",
+      "series": "Thrift Smarter",
+      "status": "ready",
+      "format": "carousel+story",
+      "brief": "Vintage tee tag, seam and single-stitch clues; verify dates and caveats, actual photos. No one-clue dating.",
+      "ownerConfirmed": true,
+      "source": "Actual Double Bull, Brasil and 49ers product photos and recorded Double Bull gallery tag, sleeve and bottom-hem closeups. Current eBay records checked Dec 16 (all three IN_STOCK); education only, no offer or repeated listing. The 1984 graphic is a clue, not a manufacturing date.",
+      "content": {
+        "title": "Questionable shopping habits? Yes.",
+        "summary": "Three clues before buying a vintage shirt: tag, stitching and graphic. The print date alone cannot establish the garment’s age."
+      }
+    },
+    {
+      "id": "goodwill-42-haul",
+      "series": "Treasure Acquired",
+      "status": "waiting_media",
+      "format": "carousel+story",
+      "brief": "$42 total downtown Goodwill haul with Ralph Lauren and two Ray-Bans; no implied unsold status or invented values. Do not republish standalone Polo listing."
+    },
+    {
+      "id": "roadside-jurassic-park-jeep",
+      "series": "Treasure Acquired",
+      "status": "waiting_media",
+      "format": "carousel+story",
+      "brief": "Free roadside Jurassic Park toy Jeep, missing battery cover. No made-up comp, model or sale."
+    },
+    {
+      "id": "inside-the-storage-unit",
+      "series": "Inside the Storage Unit",
+      "status": "waiting_media",
+      "format": "video",
+      "brief": "Actual photo station and organization progress; no invented before/after. Studio approval gate."
+    },
+    {
+      "id": "community-wednesdays-lighthouse",
+      "series": "Community Wednesdays",
+      "status": "waiting_media",
+      "format": "video",
+      "brief": "Santa Cruz Lighthouse sunset music, Jake Pidor / Flat Sun Society. Confirm footage and current occurrence; Studio approval gate."
+    },
+    {
+      "id": "origin-flea-market",
+      "series": "The Reseller Life",
+      "status": "waiting_media",
+      "format": "carousel+story",
+      "brief": "Mother sold handmade jewelry at the Santa Cruz flea market; learned buying and selling from her. Distinct origin story, not prior Mother's Day/inventory content; use owner photos."
+    },
+    {
+      "id": "walthour-educational",
+      "series": "Thrift Smarter",
+      "status": "ready",
+      "format": "carousel+story",
+      "brief": "Educational sculpture identification only. Held Walthour stock is not for sale; no pitch. Validate attribution and finish assets.",
+      "ownerConfirmed": true,
+      "source": "Actual current gallery photos show the Walthour mark and copyright symbol, green verdigris-style finish, stylized faces and marble base. Owner-recorded weight is approximately 13 lb including the base. Exact age and casting material are unconfirmed; no certificate of authenticity is included. Education only, no offer or repeated listing.",
+      "content": {
+        "title": "13 pounds. What can I prove?",
+        "summary": "The visible Walthour mark, green finish, Art Deco style, marble base and owner-recorded weight are established. Maker identity, date, casting material and authenticity remain unconfirmed."
+      }
+    },
+    {
+      "id": "the-20-come-up-buck-knife-to-copper-plate",
+      "series": "The $20 Come Up",
+      "status": "waiting_media",
+      "format": "video",
+      "brief": "Real $20 Buck knife sale, chronological walk into Goodwill, copper plate find. Jay confirmed sale, not plate purchase or resale. Existing Studio gate: use original speech and story order, no rejected exports. For recurring episodes only actual $20-or-less challenge spend, verified sale, time-to-sale and realized proceeds; $50 and $200 are targets, not promised results. A hunt anywhere, not just Goodwill. Use the owner’s callback naturally: Questionable shopping habits, now with a budget. Don’t worry, we’re still spending recklessly on thrifted items elsewhere."
+    },
+    {
+      "id": "the-20-come-up-longhorn-footballs",
+      "series": "The $20 Come Up / From the Same Box",
+      "status": "waiting_media",
+      "format": "carousel+story",
+      "brief": "Jay recalls buying 12 footballs for $20 total at an estate sale, later finding collectible, autographed and historically relevant pieces. Obtain the actual photos and confirm provenance/outcomes; no invented sales or values."
+    }
+  ],
+  "editorialStandards": {
+    "voice": "Jay’s dry first-person reseller humor. Real receipts, local detail, a visual payoff and useful information first; no sterile sales slogans or forced repeated jokes. Use owner-established callbacks only with evidence.",
+    "format": "Use real source photos and varied, meaningful detail views. Carousels build a hook, evidence and payoff; identification usually 4–5 slides. Use a separately composed 1080×1920 Story. No duplicate frames, false sale/comp, or fake inventory claims.",
+    "delivery": "One existing automatic queue and stable subjects. Routine photos/carousels/Stories retain standing authorization; only finished creative videos enter daily owner review. No independent cadence, automatic music or Facebook Stories opt-in change."
+  }
+}

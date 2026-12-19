@@ -5,6 +5,7 @@ category: "Selling"
 snippet: "Near you, sell vintage records to a used record store for a quick sale, at a record fair or swap meet, or through a local listing for a bulk lot. For valuable pressings, selling online to collectors on Discogs or eBay, or through a consigner who does that for you, usually brings more because you reach every buyer looking for that exact pressing."
 jumpPills: false
 order: 81
+shop: ["vinyl"]
 ---
 ## What are my options for selling records locally?
 
@@ -26,6 +27,8 @@ The catch is the work: grading every record honestly, photographing labels and c
 
 Sort the collection into three piles:
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-vintage-records-near-me/r20261214-74A.webp" alt="Black Parlophone label with a large 45 and small catalog lettering" width="499" height="500" loading="lazy" /><figcaption>Read the small print around the center hole. Record the label name, speed and catalog number before looking for a sold match.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:The_Beatles_-_Blue_Jay_Way_-_Vinyl_Record.png" rel="noopener" target="_blank">Parlophone Records</a>, Public domain, via Wikimedia Commons</span></figcaption></figure>
+
 1. **Keepers for online sale.** Original pressings of in-demand albums in good condition, rare small-label pressings, records with valuable extras.
 2. **Store or fair pile.** Good records of moderate value that a store will happily buy.
 3. **Bulk lot.** Common titles and worn copies, sold together locally.
@@ -45,9 +48,9 @@ Get more than one offer for a big collection.
 
 Call any record store before you haul crates in: not every shop buys used vinyl, and those that do may only buy at certain times. The monthly Santa Cruz Antique Faire downtown and the twice-yearly Goat Hill Fair in Watsonville are worth a walk-through to meet vintage dealers.
 
-Thrifty Flippaz buys collectibles, including records, and sells the better pressings on consignment to national buyers: 35% commission of the gross sale, eBay fees out of the proceeds, a 90-day selling window, a monthly itemised statement, and no sale, no cost. Free local pickup across Santa Cruz County by arrangement, or meet at 17th & Brommer (People's Coffee) in Live Oak. Text a photo to 707-560-3071 to find out if they'll buy it.
+Thrifty Flippaz sells collectibles, including the better record pressings, for you online, to buyers all over the country, and keeps 35% when they sell. If they don't sell, you owe nothing. Free local pickup across Santa Cruz County by arrangement, or meet at 17th & Brommer (People's Coffee) in Live Oak. Text a photo to 707-560-3071 to find out if they'll take it on consignment.
 
-Related: [Are my old records worth anything?](/guides/are-my-old-records-worth-anything/) · [How to sell an inherited vinyl record collection](/guides/how-to-sell-an-inherited-vinyl-record-collection/) · [How to identify vintage vinyl records](/guides/how-to-identify-vintage-vinyl-records/)
+Related: [Are my old records worth anything?](/guides/are-my-old-records-worth-anything/) · [How to sell an inherited vinyl record collection](/guides/how-to-sell-an-inherited-vinyl-record-collection/) · [How to identify vintage vinyl records](/guides/how-to-identify-vintage-vinyl-records/) · [Is my old stereo equipment worth anything?](/guides/is-my-old-stereo-equipment-worth-anything/)
 
 ## Sources
 

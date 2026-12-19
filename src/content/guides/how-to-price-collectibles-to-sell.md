@@ -18,6 +18,10 @@ Ignore active listings. Anyone can ask any price, and the unsold ones sitting th
 
 A comp only counts if it's the same thing in the same state. Check:
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/how-to-price-collectibles-to-sell/r20261216-13A.webp" alt="Obverse and reverse of an 1873-CC Seated Liberty dime" width="1075" height="600" loading="lazy" /><figcaption>A valid coin comparison must match the date, CC mint mark, design variant and condition—not merely the denomination.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:1873-CC-Without-Arrows-Dime-PCGS-MS-65-Rarest-CC-Coin-The-Confident-Carson-City-Coin-Collector.jpg" rel="noopener" target="_blank">WikiCoinPerson</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
+<figure class="tf-idfig"><img src="/assets/guide-photos/how-to-price-collectibles-to-sell/r20261214-30A.webp" alt="Pottery mark with IOLANTHE above a diamond-shaped stamp" width="810" height="1080" loading="lazy" /><figcaption>Copy the lettering and sketch the diamond mark. Compare both with the underside in the sold listing before treating it as a match.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Antique_c1881-1898_Emblem_in_toilet_Dublin,_Ireland_Pottery_on_toliet_wall.jpg" rel="noopener" target="_blank">Derekmb1</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 1. **Exact identity.** Maker, model, pattern, edition, size, colour, year. Search the number or mark, not a description.
 2. **Condition.** Chips, fading, missing parts, wear, odour. Compare yours with the photos, not the title.
 3. **Completeness.** Box, lid, instructions, accessories, paperwork.
@@ -31,7 +35,7 @@ If only a few have sold, look at a slightly wider net (the same piece in a diffe
 That depends on what matters more to you.
 
 * **Price to sell** near the middle or lower end of recent sold results if you want it gone within weeks.
-* **Price at the top** only if yours is better than the comps: cleaner, complete, boxed, or a rarer variant. Then say why in the listing.
+* **Price at the top** only if yours is better than the ones that sold: cleaner, complete, boxed, or a rarer variant. Then say why in the listing.
 * **Add room for offers** on platforms where buyers expect to negotiate.
 * **Re-check after a few weeks.** No views means a search problem (title, photos). Views with no sale means a price problem.
 
@@ -53,6 +57,8 @@ For a pile of lower-value pieces, the time cost can be bigger than the profit. B
 * Honest condition notes. Surprises lead to returns.
 * Selling sets together, and the parts of a set that people are missing.
 
-If you'd rather not do the research, Thrifty Flippaz sells collectibles on consignment to national buyers: 35% commission of the gross sale, eBay fees out of the proceeds, a 90-day selling window, and no sale, no cost. Free local pickup across Santa Cruz County by arrangement.
+<figure class="tf-idfig"><img src="/assets/guide-photos/how-to-price-collectibles-to-sell/r20261218-17A.webp" alt="Silver coin in a PCGS slab labeled PR69 First Strike with a certification number" width="811" height="1080" loading="lazy" /><figcaption>A grading label supplies the exact issue, grade, designation and certification number needed for close sold comparisons. Verify the number with the grading service; a plastic holder alone does not prove the grade.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:PCGS_graded_coin_slab.jpg" rel="noopener" target="_blank">Viiticus</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
+If you'd rather not do the research, Thrifty Flippaz sells collectibles for you online, to buyers all over the country, and keeps 35% when they sell. If they don't sell, you owe nothing. Free local pickup across Santa Cruz County by arrangement.
 
 Related: [What collectibles are worth money?](/guides/what-collectibles-are-worth-money/) · [Where to sell collectibles near me for cash](/guides/where-to-sell-collectibles-near-me-for-cash/) · [How long does it really take to sell an inherited collection yourself?](/guides/how-long-does-it-really-take-to-sell-an-inherited-collection-yourself/)

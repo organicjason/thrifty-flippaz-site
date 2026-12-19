@@ -19,13 +19,19 @@ Full answer, step by step
 1. **Grade condition honestly.** Centering, corners, edges, surface — the grading companies' four checks. Vintage is graded on a curve (a 60-year-old card is not expected to be pack-fresh); modern cards are not.
 1. **Decide: grade, sell raw, or bulk.** Grading pays on clean, genuinely valuable cards. Solid mid-tier sells raw. Junk-wax commons are bulk — priced by the box, honestly.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/how-to-sell-a-sports-card-collection/r20261216-19A.webp" alt="Vintage Miller Huggins Cincinnati baseball card" width="584" height="1024" loading="lazy" /><figcaption>Pull prewar cards into the vintage group first, then identify the player and inspect the corners, edges and surface.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Miller_Huggins,_Cincinnati_Reds,_baseball_card_portrait.jpg" rel="noopener" target="_blank">American Tobacco Company</a>, Public domain, via Wikimedia Commons</span></figcaption></figure>
+
+<figure class="tf-idfig"><img src="/assets/guide-photos/how-to-sell-a-sports-card-collection/r20261214-32A.webp" alt="Ramly Turkish Cigarettes advertisement on a baseball card back" width="854" height="1080" loading="lazy" /><figcaption>Flip the card over. The Ramly advertisement is a clue to the series, even though the player is on the other side.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:1909_Ramly_Cigarettes_baseball_card_reverse.JPG" rel="noopener" target="_blank">American Tobacco Company</a>, Public domain, via Wikimedia Commons</span></figcaption></figure>
+
+<figure class="tf-idfig"><img src="/assets/guide-photos/how-to-sell-a-sports-card-collection/r20261214-33A.webp" alt="Piedmont card back with a framed Baseball Series heading" width="595" height="1080" loading="lazy" /><figcaption>Compare the brand and the small factory line at the bottom. Two cards with similar fronts can have different advertising backs.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:White_Borders_baseball_card_reverse.JPG" rel="noopener" target="_blank">American Tobacco Company</a>, Public domain, via Wikimedia Commons</span></figcaption></figure>
+
 Real numbers
 
 ## What sports cards actually sell for — the shape of it
 
 | Card group | Typical sold picture | What moves it |
 | --- | --- | --- |
-| **Vintage stars & rookies** (pre-1980) | The collection's money — priced card by card from sold comps at the honest grade, graded copies commanding the strongest prices | Player, condition, and graded population — how many copies exist at that grade or better. |
+| **Vintage stars & rookies** (pre-1980) | The collection's money — priced card by card from recent sold prices at the honest grade, graded copies commanding the strongest prices | Player, condition, and graded population — how many copies exist at that grade or better. |
 | **Vintage commons in high grade** | Modest raw; genuinely interesting graded, where set-builders chase high-grade commons | Grade scarcity. A common player in an uncommon grade is the exception that proves the sort matters. |
 | **Junk-wax era** (roughly 1987–1994) | Mostly bulk — even star cards were printed in the millions; a short list of graded-perfect rookies and errors escapes the tier | Almost nothing rescues a common junk-wax card. Sealed wax boxes from the era sell as nostalgia, at nostalgia prices. |
 | **Modern chase cards** (low-numbered parallels, autos, patches) | A wide, fast-moving range — priced from this month's sold listings, never last year's memory | Print run (the serial number on the card), player form, and current demand. Volatility is the price of admission. |
@@ -39,7 +45,7 @@ The local angle
 
 * **Local card & game shops:** fast cash at roughly 50–70% of market on the cards they want. Best for a handful of known, priced cards when speed matters. They won't sort your shoeboxes, and shouldn't be expected to.
 * **DIY on eBay:** full market on the right cards — and grading judgement, protected shipping, and condition disputes are yours, card by card.
-* **Consignment with me:** the box gets sorted by era and player, the valuable tier is priced from current sold listings and sold properly, the junk-wax bulk is priced as bulk — 35% of gross, monthly itemised statement, terms in [the inherited-collection guide](/guides/how-to-sell-an-inherited-collection-in-santa-cruz-county).
+* **Consignment with me:** the box gets sorted by era and player, the valuable tier is priced from current sold listings and sold properly, the junk-wax bulk is priced as bulk. I keep 35% when it sells. If it doesn't sell, you owe nothing.
 
 Meetups across Santa Cruz County; the regular spot is **17th & Brommer at People's Coffee** in Live Oak. Bring cards in boxes, sleeved — never loose, never rubber-banded.
 
@@ -72,7 +78,7 @@ I’ll check current **sold** listings and tell you which cards carry the value,
 
 ## Or hand over the whole collection
 
-Consignment covers the era sort, sold-comp pricing, grading decisions where they pay, listing, protected shipping, and the bulk handled honestly as bulk — you keep the [the inherited-collection guide](/guides/how-to-sell-an-inherited-collection-in-santa-cruz-county) split on what sells, with a one-page agreement before pickup and a monthly itemised statement.
+Consignment covers the era sort, pricing from recent sold prices, grading decisions where they pay, listing, protected shipping, and the bulk handled honestly as bulk. I sell it for you and keep 35% when it sells. If it doesn't sell, you owe nothing.
 
 [Message on Facebook](https://m.me/thewaytogetaholdofme)
 
@@ -102,7 +108,7 @@ Authenticated autographs (with certification from a recognised authenticator) ca
 
 ### Do you handle other sports — hockey, basketball, football, soccer?
 
-Yes — the method is identical: era, player, condition, sold comps. Baseball dominates inherited collections locally, but the sort doesn't care which sport is on the card.
+Yes — the method is identical: era, player, condition, recent sold prices. Baseball dominates inherited collections locally, but the sort doesn't care which sport is on the card.
 
 ### Is there a case study for sports cards?
 

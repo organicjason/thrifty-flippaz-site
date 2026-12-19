@@ -1,8 +1,37 @@
-# Handoff for any Claude working with Jay on Thrifty Flippaz
+# Thrifty Flippaz handoff for Claude and Codex
 
-Read this whole file first, then AGENTS.md. It is the shared memory between the
-cloud Claude (claude.ai) and the desktop Claude on Jay's Windows computer, which
-do not share chat history. Last updated 2026-11-29 by the cloud session.
+Start with [AGENTS.md](../AGENTS.md) and [current work](NOW.md). The shared project history lives in GitHub. Each session reads the open threads, so switching tools does not depend on private chat history.
+
+## Joint decisions
+
+1. For a design question that needs both perspectives, open or reuse one issue titled `[Joint review] <question>`. Link it from [workbench #5](https://github.com/organicjason/thrifty-flippaz-site/issues/5). Record the goal, alternative approaches, constraints, common test and the decision that needs evidence. Run `python3 scripts/joint_review.py` to list open threads. A session must be active to respond.
+2. Each assistant reads the proposal and responds in the same thread with its own recommendation, strongest objection, tradeoffs and test. Keep useful parts of either approach. Compare on identical inputs. Record what changed after testing, the remaining disagreement and the reason for the combined choice. If the evidence is inconclusive, try a more discriminating test. Jay decides unresolved preferences.
+3. Use one PR into `production/cloudflare` for the chosen change. Prefer a branch named `joint/248-motion` for issue 248, substituting the real issue number and topic. For an existing branch put `Joint review: #248` on a line by itself in the PR description. Ordinary work stays on its existing path.
+4. For a linked PR, each assistant posts its own comment on the issue with the actual 40-character PR head SHA. Use the three lines below, changing Codex to Claude where appropriate. Use `object` in place of `support` for a blocking concern.
+
+```text
+Codex support <full head SHA>
+Reason: <which approach won and why>
+Test: <observed comparison with a result or evidence link>
+```
+
+5. Run `python3 scripts/joint_review.py <PR-number>` immediately before merge. The latest qualifying position per role for that exact revision controls. A changed head needs fresh reviews. GitHub Site check reads the issue on linked PR runs. Comments alone do not restart CI. After resolving an objection the reviewing agent reruns the check on the same head. Link the final PR and evidence in the decision issue and close it when verified.
+
+Only the repository owner's comments count in this shared account setup. Role labels are self-reported. The script checks the recorded positions and presence of evidence fields. It cannot independently authenticate an AI, judge the evidence, start another session or enforce branch protection. Keep private material out of public threads.
+
+## Resume a Studio edit
+
+Use [the existing Studio workspace](NOW.md#studio). New Studio plans have a `studio` block containing the revision, hashes of the request, director, benchmark, renderer and brand assets, the Drive file ID and SHA-256 for each input, the run and the output checksum. Files with matching names download separately. Do not commit plans or footage. The private plan remains paired with its MP4.
+
+From the repository checkout, with Python, Pillow, fontTools, Brotli and FFmpeg installed, run:
+
+```sh
+python3 scripts/studio/workspace.py resume /private/edit.plan.json /private/preview.mp4 --media /private/media
+```
+
+Use a fresh output path. With a matching local media directory the replay works offline. Otherwise configure the existing authenticated rclone Drive remote `g:` and omit `--media` to fetch just the used originals by ID. Changed source bytes or a different renderer stop replay. Check out the recorded revision for an exact comparison. Different FFmpeg or font library versions can still change the export checksum. Older plans have no hashes and still use `python3 scripts/studio/render.py PLAN MEDIA OUTPUT` with their original named files.
+
+For workflow maintenance, `stage` and `seal` run in the existing Studio job around the director and renderer. Reopening a plan uses only the renderer. It does not start a paid review, upload a preview or publish a Reel.
 
 ## Who and what
 
@@ -34,7 +63,7 @@ do not share chat history. Last updated 2026-11-29 by the cloud session.
 | Google | The **organicjason** Gmail is the anchor for logins and recovery on every account. The **thriftyflippaz** Gmail also exists (the cloud Claude's Gmail connector is on that one). |
 | GitHub | `organicjason` · repo `organicjason/thrifty-flippaz-site` (private) |
 | Chrome profile | **organicjason** (the old "Blake Blake" profile is retired) |
-| Facebook | Personal profile **Jay Sunshine**. Business Page **Thriftyflippaz** (id 1445882415278612, new-Pages profile id 61597202333236), linked to Instagram. A duplicate Page "Thriftyflippaz " (id 1406530982550778) exists — **parked, Jay said leave it**. |
+| Facebook | Personal profile **Jay Sunshine**. Business Page **Thriftyflippaz** (id 1445882415278612, link https://www.facebook.com/1445882415278612; its post permalinks use profile id 122095751415573411; the old note "61597202333236" did not resolve through the Graph API on 2026-12-03), linked to Instagram. **Checked 2026-12-03: 0 followers / 0 likes, and the Page still lists 346-406-8995**; posts are published and public but reach almost no one until the Page has followers. A duplicate Page "Thriftyflippaz " (id 1406530982550778) exists — **parked, Jay said leave it**. |
 | Instagram | **@thriftyflippaz** (business, id 17841462711395491) |
 | Meta app | "Thriftyflippaz publisher" App ID 2936518273389631, contact email = the organicjason Gmail. Unused 2nd app "Thriftyflippaz publisher 1" (2650197232150767). |
 | Hosting | Cloudflare Pages (DNS on Cloudflare: elijah/ullis.ns.cloudflare.com). Netlify is retired. |
@@ -74,6 +103,16 @@ pickup/shipping line, **5 hashtags max** (IG cap since Dec 2025): 2 specific +
 `#santacruzvintage #bayareavintage #thriftyflippaz`.
 
 ## What happened recently (newest first)
+
+- **2026-12-03 (cloud session):** Posting back on through one queue (#111). Instagram answered
+  "Application request limit reached / we restrict certain activity" (code 4, subcode 2207051) **but
+  published anyway**; the old poster retried every 10 min → duplicate Instagram posts (Jay deleted them).
+  Fixed (#117–#119): check live posts before posting, one attempt per 24 h, a limit pauses only that
+  channel. Facebook posts were live and public all along; the Page has **0 followers**, so they reach no one.
+  Google: Search Console showed 132 pages "Page with redirect" → internal links had no trailing slash (fixed #112);
+  business schema (#113). Windsor.ai connected to Search Console (free plan = 1 account). DeepSeek worker
+  proven (#115/#116); it can't open PRs until the repo setting "Allow GitHub Actions to create and approve
+  pull requests" is on (Jay). main now syncs itself after each deploy (`sync-main.yml`).
 
 - **2026-11-29 (desktop session):** Laptop open items closed out: `ipconfig /flushdns`
   + `nslookup` both default and via 1.1.1.1 now match the correct IPs (104.21.60.95 /

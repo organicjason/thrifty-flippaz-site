@@ -1,0 +1,172 @@
+{
+  "type": "identification",
+  "slug": "is-my-old-gold-jewelry-worth-anything",
+  "title": "Is my old gold jewelry worth anything?",
+  "category": "Identification",
+  "order": 76,
+  "seoTitle": "Is My Old Gold Jewelry Worth Anything? Karat, Weight, Marks",
+  "seoDescription": "Find the karat stamp, rule out gold filled and plated, pull out pieces worth more than scrap, weigh each karat. Then what your gold is and what to do.",
+  "answer": "Yes, if it's solid gold: even broken or out-of-style pieces are worth their gold content, which depends on the karat and the weight. Gold-filled and gold-plated jewelry contains very little gold and is worth far less. Signed, antique or well-made pieces can be worth more as jewelry than as scrap.",
+  "intro": "Sort the pile on a table with your phone camera and a kitchen scale. Keep broken pieces: a broken chain is still gold. For every mark in detail, use [the gold marks guide](/guides/how-to-identify-gold-jewelry-marks-and-karat-stamps/).",
+  "itemWord": "jewelry",
+  "checks": [
+    {
+      "title": "Find the karat stamp",
+      "lead": "Look inside a ring band, on the clasp, or on the tag near the clasp. Zoom in with your phone camera.",
+      "rows": [
+        {
+          "see": "10K, 14K, 18K or 22K",
+          "means": "Solid gold. Karat is parts of gold out of 24: 10K is under half gold, 14K a little over half, 18K three-quarters."
+        },
+        {
+          "see": "A number such as 417, 585 or 750",
+          "means": "The same karats written as parts per thousand: 417 is 10K, 585 is 14K, 750 is 18K."
+        },
+        {
+          "see": "No stamp at all",
+          "means": "Put it in its own unmarked pile. Don't sell it as gold or as junk until it's tested (Result 4)."
+        }
+      ]
+    },
+    {
+      "title": "Look for letters that mean it isn't solid",
+      "lead": "Read the whole stamp. Some letters mean the piece has only a thin layer of gold.",
+      "rows": [
+        {
+          "see": "GF or \"gold filled\", often with a fraction such as 1/20",
+          "means": "Gold filled. Under the FTC Jewelry Guides, the gold only needs to be 1/20th of the metal's weight. Too little for most scrap gold buyers."
+        },
+        {
+          "see": "RGP or \"rolled gold plate\"",
+          "means": "Rolled gold plate: not solid gold."
+        },
+        {
+          "see": "GP, GEP, HGE, \"gold plate\" or \"electroplate\"",
+          "means": "Plated: a layer of gold measured in microns. Not solid gold."
+        }
+      ]
+    },
+    {
+      "title": "Pull out anything worth more than its gold",
+      "lead": "Melt value is the floor. Some pieces are worth more as jewelry, so set these aside before anything goes to a scrap buyer.",
+      "rows": [
+        {
+          "see": "A name on the clasp or the back",
+          "means": "A signed designer or maker piece. Check it before it's sold for weight."
+        },
+        {
+          "see": "Victorian, Art Deco or Retro style with good workmanship",
+          "means": "Antique or period jewelry. Collectors pay for the piece, not the gold."
+        },
+        {
+          "see": "Real gemstones, especially diamonds, sapphires, rubies or emeralds",
+          "means": "Worth more than the gold weight."
+        },
+        {
+          "see": "A vintage watch in a gold case by a known maker",
+          "means": "Sells as a watch, not as scrap."
+        },
+        {
+          "see": "A charm bracelet with many solid gold charms",
+          "means": "Can sell to collectors by the charm."
+        }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/is-my-old-gold-jewelry-worth-anything/r1-2A.webp",
+          "alt": "Close-up of a faceted diamond in a prong setting",
+          "caption": "A faceted diamond held in a four-prong setting, close up.",
+          "width": 493,
+          "height": 500,
+          "credit": {
+            "name": "James St. John",
+            "url": "https://www.flickr.com/photos/47445767@N05/17839798109",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "via": "flickr"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Weigh each karat group",
+      "lead": "Scrap value comes from two numbers, purity and weight, at that day's gold price. Weigh each karat group on a kitchen scale in grams so you know roughly what you have.",
+      "rows": [
+        {
+          "see": "A weight in grams",
+          "means": "What a kitchen scale shows, and one of the two units buyers use."
+        },
+        {
+          "see": "A weight or rate in pennyweight (dwt)",
+          "means": "The other unit buyers use. One pennyweight is about 1.555 grams."
+        },
+        {
+          "see": "An offer for the lot",
+          "means": "A buyer pays a share of the melt value, not all of it, and gold trades daily, so the value moves with it."
+        },
+        {
+          "see": "A buyer who weighs all the karats together",
+          "means": "Don't accept it. Ask them to weigh each karat separately in front of you and give the rate per gram or pennyweight for each."
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "title": "Solid gold to sell for its gold",
+      "shows": "karat stamps with no GF, RGP or plate letters, and nothing signed, antique or set with stones. Broken chains, single earrings and out-of-style pieces belong here.",
+      "do": "sell it by weight to a jeweler, a coin and bullion dealer or a pawn shop. Weigh each karat separately, ask for the rate per gram or pennyweight for each, and get more than one offer."
+    },
+    {
+      "title": "Gold worth more as jewelry",
+      "shows": "a maker's name, antique or period workmanship, real gemstones, a gold watch by a known maker, or a bracelet of solid gold charms.",
+      "do": "don't send it to melt. Take the photos below and sell it to a jewelry buyer or online to collectors. Thrifty Flippaz takes jewelry worth more than its gold weight on consignment."
+    },
+    {
+      "title": "Gold filled or plated",
+      "shows": "GF, a fraction such as 1/20, RGP, GP, GEP or HGE in the stamp.",
+      "do": "keep it out of the scrap gold pile: there's too little gold for most scrap buyers. A signed or antique piece still goes through Check 3."
+    },
+    {
+      "title": "Unmarked",
+      "shows": "no karat stamp and no letters anywhere.",
+      "do": "keep it separate and have it tested before anyone prices it. See [how to tell if antique gold is real](/guides/how-to-tell-if-antique-gold-is-real/)."
+    }
+  ],
+  "photosToTake": [
+    "Every stamp, close up, zoomed in with your phone camera.",
+    "Each karat group laid out, with its weight in grams.",
+    "Any maker's name on a clasp or back.",
+    "Stones, close up.",
+    "Watches and charm bracelets, front and back."
+  ],
+  "faqs": [
+    {
+      "q": "Is broken gold jewelry worth anything?",
+      "a": "Yes, if it's solid gold. A broken chain, a single earring or an out-of-style ring is worth its gold content, set by its karat and weight."
+    },
+    {
+      "q": "How much of the melt value will a buyer pay?",
+      "a": "A share of it, not all of it. Ask each buyer to weigh every karat separately in front of you and tell you the rate per gram or pennyweight for each, and compare more than one offer."
+    },
+    {
+      "q": "Where can I sell old gold jewelry in Santa Cruz?",
+      "a": "Jewelers, coin and bullion dealers and pawn shops buy scrap gold. For signed, antique or collectible pieces, a jewelry buyer or online collectors usually beat melt. Thrifty Flippaz takes jewelry worth more than its gold weight on consignment: text a photo of the pieces and their marks to 707-560-3071. Meetups in Live Oak at 17th & Brommer (People's Coffee) or free local pickup by arrangement."
+    }
+  ],
+  "sources": [
+    {
+      "title": "16 CFR § 23.3, Misrepresentation as to gold content (FTC Jewelry Guides, via Cornell LII)",
+      "url": "https://www.law.cornell.edu/cfr/text/16/23.3"
+    },
+    {
+      "title": "16 CFR Part 23, FTC Jewelry Guides (eCFR, full text)",
+      "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-23"
+    }
+  ],
+  "related": [
+    "how-to-identify-gold-jewelry-marks-and-karat-stamps",
+    "how-to-tell-if-antique-gold-is-real",
+    "where-to-sell-antique-jewelry-near-me-for-cash"
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "type": "identification",
+  "slug": "how-to-tell-if-antique-gold-is-real",
+  "title": "How to tell if antique gold is real",
+  "category": "Identification",
+  "order": 77,
+  "seoTitle": "How to Tell if Antique Gold Is Real: 5 Home Checks",
+  "seoDescription": "Read the karat and plating marks, check the wear spots, use a magnet and look at the surface. Then what your piece is, and which test settles it.",
+  "answer": "Look for a karat mark, then for plating letters like GF, RGP or HGE. Check the worn spots for a different metal underneath and try a magnet: gold isn't magnetic. Old pieces are often unmarked and marks can be faked, so a jeweler's acid or XRF test gives the real answer.",
+  "intro": "Antique gold is harder to judge than modern gold: marks wear off old rings and clasps, some makers didn't stamp everything, and repairs can remove the stamp. Old jewelry also includes a lot of gold-filled and rolled gold pieces, which look solid until they wear.",
+  "itemWord": "piece",
+  "checks": [
+    {
+      "title": "Look for a karat mark",
+      "lead": "Use a magnifier or a zoomed phone camera. Look inside bands, on clasps, on the backs of brooches and lockets, and on the bail of pendants. The [gold marks guide](/guides/how-to-identify-gold-jewelry-marks-and-karat-stamps/) explains each stamp.",
+      "rows": [
+        {
+          "see": "A karat mark (10K, 14K, 18K) or a fineness number (417, 585, 750)",
+          "means": "A claim of solid gold at that karat. Go on to Check 2: letters next to it change the meaning."
+        },
+        {
+          "see": "No mark anywhere",
+          "means": "Not proof of a fake. Old pieces were often unmarked or the stamp wore off; the home checks and a test decide."
+        }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/how-to-tell-if-antique-gold-is-real/r20261215-3A.webp",
+          "alt": "Close view of a small gold hallmark beside engraved lines",
+          "caption": "Photograph the whole punch sharply enough to compare its number, outline and nearby marks.",
+          "width": 512,
+          "height": 512,
+          "credit": {
+            "name": "Mykhal",
+            "url": "https://commons.wikimedia.org/wiki/File:Hallmark_CZ_Au_1.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "via": "Wikimedia Commons"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Read the letters and fractions",
+      "lead": "Read the whole stamp. Plating marks sit right next to the karat and are easy to miss.",
+      "rows": [
+        {
+          "see": "GF, or a fraction like 1/20 before the karat",
+          "means": "Gold filled: a layer of at least 10K gold making up at least 1/20 of the metal's weight, over base metal. Not solid gold."
+        },
+        {
+          "see": "RGP, or a fraction like 1/40 with \"Rolled Gold Plate\"",
+          "means": "Rolled gold plate: a smaller share of gold than gold filled. Not solid gold."
+        },
+        {
+          "see": "GP, GEP or HGE",
+          "means": "Gold plated or gold electroplated (HGE = heavy gold electroplate): a thin gold layer over base metal."
+        },
+        {
+          "see": "Only a karat mark, no letters",
+          "means": "Stated as solid. Checks 3 to 5 test that claim, because plain marks can be faked."
+        }
+      ]
+    },
+    {
+      "title": "Check the high-wear spots",
+      "lead": "Look where the piece rubs: ring shanks, clasp edges, chain links and the corners of lockets.",
+      "rows": [
+        {
+          "see": "Coppery, grey or silver-coloured metal under the gold",
+          "means": "Plated or filled, whatever the stamp says."
+        },
+        {
+          "see": "Worn, but the same gold colour all the way through",
+          "means": "Consistent with solid gold."
+        }
+      ]
+    },
+    {
+      "title": "Hold a strong magnet to it",
+      "lead": "Gold isn't magnetic. Test the body of the piece: clasps and springs can contain steel.",
+      "rows": [
+        {
+          "see": "The body of the piece jumps to the magnet",
+          "means": "Mostly base metal, not gold."
+        },
+        {
+          "see": "Only the clasp or spring pulls",
+          "means": "Normal: those small parts can be steel. Judge the piece by its body."
+        },
+        {
+          "see": "No pull at all",
+          "means": "Doesn't prove gold: brass and copper aren't magnetic either."
+        }
+      ]
+    },
+    {
+      "title": "Look at the surface and colour",
+      "lead": "Solid gold doesn't flake, peel or turn green.",
+      "rows": [
+        {
+          "see": "Peeling or flaking surface, green marks, or it turns skin green",
+          "means": "Base metal under a coating."
+        },
+        {
+          "see": "Even colour, no flaking",
+          "means": "Consistent with gold. Only a test confirms it."
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "title": "Marked solid gold that passes the home checks",
+      "shows": "a karat mark with no plating letters, no other metal at the worn spots, no pull from a magnet, and no flaking.",
+      "do": "have it tested before you sell it as gold, and ask for the test to be done where you can see it, on more than one part: clasps and findings are often replacements in a different karat."
+    },
+    {
+      "title": "Gold filled or rolled gold plate",
+      "shows": "GF, RGP or a fraction such as 1/20 or 1/40 in the stamp.",
+      "do": "sell it as jewelry, not as scrap. Well-made, signed or popular-style pieces (lockets, bangles, watch chains, cameo settings) sell to vintage jewelry buyers; price them from sold listings."
+    },
+    {
+      "title": "Plated or base metal",
+      "shows": "GP, GEP or HGE, or other metal at the worn spots, a magnet that grabs the body, or a peeling or green surface.",
+      "do": "sell it as costume jewelry for its design, priced from sold listings. It has no gold value."
+    },
+    {
+      "title": "Unmarked, but nothing points to plate",
+      "shows": "no marks, no other metal at the worn spots, no pull from a magnet.",
+      "do": "get an acid or XRF test before anyone prices it as gold. Until then, price and describe it as unknown metal."
+    },
+    {
+      "title": "Can't tell yet",
+      "shows": "a mark you can't read, or signs that point different ways.",
+      "do": "take the photos below and get a second opinion."
+    }
+  ],
+  "photosToTake": [
+    "Every mark, close up, with the light from the side.",
+    "The whole piece, front and back, in daylight.",
+    "The most worn spots: ring shank, clasp edges, chain links, locket corners.",
+    "The clasp and any findings, close up."
+  ],
+  "faqs": [
+    {
+      "q": "Does an acid test damage antique gold?",
+      "a": "Very little. The jeweler rubs a thin streak from a hidden spot, away from solder joints, onto a test stone and tests the streak; GIA calls it relatively nondestructive. If base metal is suspected, a small notch may be cut in a hidden place. XRF reads the metal without touching it."
+    },
+    {
+      "q": "Is gold-filled antique jewelry worth anything?",
+      "a": "Yes, as jewelry. The gold layer is real but thin, so it sells for its design, maker and style, not its gold weight. Well-made, signed and popular-style pieces sell to vintage jewelry buyers."
+    },
+    {
+      "q": "Can I trust an electronic gold tester?",
+      "a": "It reads only the surface, and its accuracy is low. An acid test on more than one part, or an XRF reading, is the answer to rely on."
+    }
+  ],
+  "sources": [
+    {
+      "title": "16 CFR § 23.3, Misrepresentation as to gold content (FTC Jewelry Guides, via Cornell LII)",
+      "url": "https://www.law.cornell.edu/cfr/text/16/23.3"
+    },
+    {
+      "title": "GIA: Bench tip, use the touchstone method for testing purity of karat gold",
+      "url": "https://www.gia.edu/articles/bench-tip-use-the-touchstone-method-for-testing-purity-karat-gold"
+    },
+    {
+      "title": "Thermo Fisher Scientific: 5 precious metals analysis methods",
+      "url": "https://www.thermofisher.com/blog/metals/5-precious-metals-analysis-methods"
+    }
+  ],
+  "related": [
+    "how-to-identify-gold-jewelry-marks-and-karat-stamps",
+    "is-my-old-gold-jewelry-worth-anything",
+    "how-to-tell-if-vintage-jewelry-is-valuable",
+    "how-to-tell-if-antique-is-silver"
+  ]
+}

@@ -1,0 +1,713 @@
+{
+ "version": 1,
+ "issue": 258,
+ "note": "Effects Jay wants mapped to the techniques that produce them. Source of truth for the Studio director; docs/EDIT_LIBRARY.md is generated from this file (python3 scripts/studio/edit_library_md.py). Frames are at 24 fps. status: studio_b = in the Studio B renderer (joint/248-motion), hunt_fx = scripts/hunt_reels/fx.py, remotion = reels/src/Reel.jsx, manual = Jay does it (e.g. music in Instagram), not_built = build queue. \"how\" = the concrete move in our toolchain (Studio plan field, Studio B piece, or FFmpeg 6.1 filter: xfade, tmix, setpts, adelay, amix, afade, lut3d).",
+ "principles": [
+  {
+   "id": "murch_rule_of_six",
+   "rule": "A cut is judged in this order: emotion, story, rhythm, eye-trace, 2D plane, 3D space. Sacrifice from the bottom up; never give up emotion or story for rhythm.",
+   "source": "murch"
+  },
+  {
+   "id": "hook_3s",
+   "rule": "Decide the hook before cutting: the first 0-2.5 s must give a reason to stay (curiosity, a number, a contradiction).",
+   "source": "hook_research"
+  },
+  {
+   "id": "house_grid",
+   "rule": "The reference edits use a 1.25 s grid (30 frames); direct each new cut at the frame that serves the story and actual soundtrack. The grid is a reference, not a requirement.",
+   "source": "benchmarks"
+  },
+  {
+   "id": "text_still_photo_moves",
+   "rule": "Background keeps moving while text sits still; each new fact enters separately.",
+   "source": "benchmarks"
+  },
+  {
+   "id": "real_numbers_only",
+   "rule": "Every number on screen comes from Jay or a record; label estimates as estimates.",
+   "source": "house"
+  },
+  {
+   "id": "never_explain_the_joke",
+   "rule": "Dry, understated captions; the cut or the picture lands the joke, not an explanation.",
+   "source": "house"
+  }
+ ],
+ "effects": {
+  "stop_scroll": "Viewer stops in the first 0-2.5 s",
+  "open_loop": "Viewer wants to know what happens next (curiosity, cliffhanger)",
+  "evidence": "Viewer believes the find is real (tags, labels, receipts)",
+  "payoff": "Satisfying resolution: the number, the sale, the reveal",
+  "deadpan_comedy": "The joke lands through contrast or timing, unexplained",
+  "momentum": "Energy and pace; time feels like it moves fast",
+  "calm_ritual": "Slower, atmospheric, human (coffee, morning)",
+  "time_compression": "A day or a week shown in seconds",
+  "place": "Where are we? (Goodwill, the office, the unit)",
+  "continuity": "Smooth, invisible editing that keeps the viewer in the story",
+  "emphasis": "One line, number or detail is made unmissable",
+  "ending": "The video closes on a beat that makes people rewatch, comment or follow"
+ },
+ "techniques": [
+  {
+   "id": "cold_open_on_item",
+   "kind": "structure",
+   "name": "Cold open on the item",
+   "effects": [
+    "stop_scroll",
+    "open_loop"
+   ],
+   "what": "First frame is the find itself with a short hook line, before any setup.",
+   "why": "No warm-up to scroll past; the object plus a question is the hook.",
+   "rule": "Hook line visible by F12; item fills the frame; kicker PLACE / DATE.",
+   "avoid": "When the setup is the joke (then open on the setup).",
+   "source": "benchmarks",
+   "benchmark": "Major Score 0-2.5 s: 'This $29 coat / is a problem.'",
+   "status": "studio_b",
+   "how": "Studio plan: first shot piece \"hook\" on the item photo/clip, kicker PLACE / DATE."
+  },
+  {
+   "id": "staggered_two_line_hook",
+   "kind": "text",
+   "name": "Two-line hook, gold line delayed",
+   "effects": [
+    "stop_scroll",
+    "emphasis",
+    "deadpan_comedy"
+   ],
+   "what": "Line 1 (white) is there; line 2 (gold) rises in ~12 frames later.",
+   "why": "The pause creates a setup/turn inside one shot; the eye reads the turn last.",
+   "rule": "Line 2 at +11.25 frames, 62 px lift, ease-out quart.",
+   "avoid": "Three or more lines; long line 1.",
+   "source": "benchmarks",
+   "benchmark": "Major Score hook F12",
+   "status": "studio_b",
+   "how": "Studio B p_hook_b: lines[0] static, lines[1] at motion.HOOK_LINE2_F."
+  },
+  {
+   "id": "slow_push_in",
+   "kind": "camera",
+   "name": "Slow push-in",
+   "effects": [
+    "emphasis",
+    "continuity",
+    "open_loop"
+   ],
+   "what": "The photo scales up 4-7% across the shot around a focal point.",
+   "why": "Draws attention inward and gives stills life without a cut.",
+   "rule": "Hooks/details +4.2-7.1% over the shot; focal on the subject, never on the caption area.",
+   "avoid": "Text over the focal point.",
+   "source": "benchmarks",
+   "benchmark": "Patina inspection shots +4.1-4.7%",
+   "status": "studio_b",
+   "how": "Studio B camera: motion.CAMERA per piece; plan sets \"focal\" [x, y] and \"camera\": \"push\"."
+  },
+  {
+   "id": "pull_back_reveal",
+   "kind": "camera",
+   "name": "Pull-back reveal",
+   "effects": [
+    "payoff",
+    "place",
+    "deadpan_comedy"
+   ],
+   "what": "Start tight, pull back to reveal the context.",
+   "why": "The reveal of where we are is the punchline (glamorous label, humble reality).",
+   "rule": "Fast version: ~14% over 25 frames after a cream flash; slow version 1.12 -> 1.03 over the shot.",
+   "avoid": "When the context adds nothing.",
+   "source": "benchmarks",
+   "benchmark": "Patina 'My photo studio.' F425-450",
+   "status": "studio_b",
+   "how": "Studio B camera: \"camera\": \"pull\" (gag_card uses the fast 25-frame pullback)."
+  },
+  {
+   "id": "punch_in_zoom",
+   "kind": "camera",
+   "name": "Punch-in (instant zoom)",
+   "effects": [
+    "emphasis",
+    "momentum",
+    "stop_scroll"
+   ],
+   "what": "A sudden ~10% scale jump on the same shot, often on a key word.",
+   "why": "Acts as a cut without new footage; re-engages attention.",
+   "rule": "~10% jump with 3-frame motion blur, on a beat or a key word.",
+   "avoid": "More than once per 5 s.",
+   "source": "retention",
+   "benchmark": "",
+   "status": "hunt_fx",
+   "how": "FFmpeg on the source clip: scale + crop step at the key frame, e.g. crop=iw/1.1:ih/1.1 from t, with tmix=frames=3 for 3-frame blur (hunt_reels fx.zoom_blur does this)."
+  },
+  {
+   "id": "hard_cut_on_beat",
+   "kind": "cut",
+   "name": "Hard cut on the musical accent",
+   "effects": [
+    "momentum",
+    "continuity"
+   ],
+   "what": "Straight cut timed to the musical accent or picture action.",
+   "why": "Rhythm (Murch's third criterion): cuts that land on the pulse feel 'right'.",
+   "rule": "Choose actual picture timing in frames; the compiler resolves requested safe cuts to measured attacks in the approved recording.",
+   "avoid": "Cutting mid-word in a caption read.",
+   "source": "murch",
+   "benchmark": "Patina cuts every 2.5 s",
+   "status": "studio_b",
+   "how": "Studio boundary sync_anchor attack resolves bounded timing shifts against actual approved music attack frames for nonspeech footage; graphic sync_anchor attack shifts existing emphasis entrance when safe. Null/grid retains old timing."
+  },
+  {
+   "id": "smash_cut",
+   "kind": "cut",
+   "name": "Smash cut",
+   "effects": [
+    "deadpan_comedy",
+    "stop_scroll",
+    "payoff"
+   ],
+   "what": "Abrupt cut from one tone to its opposite.",
+   "why": "Maximizes contrast; the gap between the two shots is the joke or the shock.",
+   "rule": "No transition, no fade; the contrasting shot holds long enough to read (>= 1.25 s).",
+   "avoid": "Inside a calm ritual sequence.",
+   "source": "cut_types",
+   "benchmark": "'Heading to the office.' -> coffee shop",
+   "status": "studio_b",
+   "how": "Studio plan: two adjacent shots with opposite tone, no transition (default hard cut)."
+  },
+  {
+   "id": "match_cut",
+   "kind": "cut",
+   "name": "Match cut",
+   "effects": [
+    "continuity",
+    "time_compression",
+    "deadpan_comedy"
+   ],
+   "what": "Cut between two shots that share a shape, position or motion.",
+   "why": "The eye carries across the cut, linking two times or places.",
+   "rule": "Subject in the same screen position on both sides of the cut (eye-trace).",
+   "avoid": "When framing can't match.",
+   "source": "cut_types",
+   "benchmark": "",
+   "status": "studio_b",
+   "how": "Choose visually aligned outgoing and incoming action, each with camera/focal if needed; picture=match_cut records the intentional hard join. Not a generated transition."
+  },
+  {
+   "id": "jump_cut",
+   "kind": "cut",
+   "name": "Jump cut",
+   "effects": [
+    "time_compression",
+    "momentum",
+    "deadpan_comedy"
+   ],
+   "what": "Cuts within the same framing to skip time.",
+   "why": "Compresses time; in vlogs it reads as honest and fast.",
+   "rule": "Same angle, 0.6-1.25 s pieces; remove pauses.",
+   "avoid": "Product detail shots (looks like an error).",
+   "source": "cut_types",
+   "benchmark": "",
+   "status": "hunt_fx",
+   "how": "Studio plan: same \"src\", consecutive \"at\" values with gaps removed; 0.625-1.25 s shots."
+  },
+  {
+   "id": "cutaway_insert",
+   "kind": "cut",
+   "name": "Cutaway / insert detail",
+   "effects": [
+    "evidence",
+    "continuity"
+   ],
+   "what": "Cut to a detail (tag, label, zipper) and back.",
+   "why": "Shows proof without breaking the story.",
+   "rule": "Hold a readable label the full 2.5 s (60 frames); caption away from the label.",
+   "avoid": "Flashing details for 15 frames (Patina v1 failed this).",
+   "source": "benchmarks",
+   "benchmark": "Patina tag shots 7.5-17.5 s",
+   "status": "studio_b",
+   "how": "Studio piece \"tag\" or \"callout\" on the detail photo, dur 2.5 (60 frames)."
+  },
+  {
+   "id": "detail_callout_underline",
+   "kind": "text",
+   "name": "Detail callout with gold dash underline",
+   "effects": [
+    "evidence",
+    "emphasis"
+   ],
+   "what": "Short label ('YKK zippers') with a dashed gold underline.",
+   "why": "Names what the viewer is looking at; turns a close-up into proof.",
+   "rule": "Label <= 3 words; underline enters after the label.",
+   "avoid": "Claims the tag doesn't show.",
+   "source": "benchmarks",
+   "benchmark": "Patina 'Leather Gold', 'YKK zippers'",
+   "status": "studio_b",
+   "how": "Studio piece \"callout\" (label + gold dash underline)."
+  },
+  {
+   "id": "inspection_progress_line",
+   "kind": "text",
+   "name": "Continuous inspection progress line",
+   "effects": [
+    "evidence",
+    "continuity",
+    "momentum"
+   ],
+   "what": "One thin gold line fills across consecutive detail shots.",
+   "why": "Ties separate cuts into one inspection; shows progress.",
+   "rule": "clamp((f - start) / span) across the contiguous inspection group; resets on interruption.",
+   "avoid": "Single detail shots.",
+   "source": "benchmarks",
+   "benchmark": "Patina F180-420",
+   "status": "not_built",
+   "how": "To build: Studio B layer whose width = clamp((f - group_start) / group_frames) across consecutive \"tag\"/\"callout\" shots."
+  },
+  {
+   "id": "rack_strip_opener",
+   "kind": "camera",
+   "name": "Three-strip rack opener",
+   "effects": [
+    "place",
+    "stop_scroll",
+    "momentum"
+   ],
+   "what": "Three horizontal crops of one photo slide in, panning in opposite directions.",
+   "why": "Turns one still into an energetic establishing shot.",
+   "rule": "Strips enter at F0/12/24; alternate pan directions, ease to stop.",
+   "avoid": "Busy photos with no clear subject.",
+   "source": "benchmarks",
+   "benchmark": "Patina 0-2.5 s",
+   "status": "not_built",
+   "how": "To build: Studio B piece drawing three crops of one photo (motion.photo with different focal y), entering at F0/12/24, alternate pan direction."
+  },
+  {
+   "id": "price_ladder_strike",
+   "kind": "graphic",
+   "name": "Price ladder with strikes",
+   "effects": [
+    "payoff",
+    "deadpan_comedy",
+    "evidence"
+   ],
+   "what": "Asks stack row by row; superseded asks get struck; the sale row turns gold.",
+   "why": "Tells a negotiation in 5 s; the jokes ride each step.",
+   "rule": "Rows every 30 frames, joke +2.85, strike at next row +1 growing ~7 frames; only superseded asks struck.",
+   "avoid": "Inventing steps; counteroffers shown as sales.",
+   "source": "benchmarks",
+   "benchmark": "Major Score 5-10 s (14/14 cues matched)",
+   "status": "studio_b",
+   "how": "Studio B p_ladder_b (V4 timing, validated 14/14 against the master)."
+  },
+  {
+   "id": "sold_reveal_hold",
+   "kind": "text",
+   "name": "Sold reveal with a hold",
+   "effects": [
+    "payoff",
+    "emphasis"
+   ],
+   "what": "Setup line, then the big gold number rises ~6 frames later and holds.",
+   "why": "The beat between setup and number is the payoff.",
+   "rule": "Payoff line +5.25 frames, 108-124 px gold; hold >= 1.25 s.",
+   "avoid": "Unverified sale amounts.",
+   "source": "benchmarks",
+   "benchmark": "Major Score F246",
+   "status": "studio_b",
+   "how": "Studio B p_reveal_b: payoff line at motion.REVEAL_LINE2_F; give the shot >= 2.5 s."
+  },
+  {
+   "id": "stat_bars_grow",
+   "kind": "graphic",
+   "name": "Comparison bars that grow",
+   "effects": [
+    "payoff",
+    "evidence",
+    "deadpan_comedy"
+   ],
+   "what": "Two totals with bars drawn to scale, the second arriving later.",
+   "why": "Makes a comparison instant and physical (month of spending vs one sale).",
+   "rule": "Row 2 at +30 frames; bars ease over ~21-24 frames; label gross vs net honestly.",
+   "avoid": "Comparisons where one number is unverified.",
+   "source": "benchmarks",
+   "benchmark": "Major Score 12.5-16.25 s",
+   "status": "studio_b",
+   "how": "Studio B p_stat_b: rows every 30 frames, bars wipe-grow."
+  },
+  {
+   "id": "chat_bubbles",
+   "kind": "graphic",
+   "name": "Redrawn message bubbles (retired)",
+   "effects": [
+    "place",
+    "continuity",
+    "deadpan_comedy"
+   ],
+   "what": "Real message text in bubbles, incoming then reply.",
+   "why": "Moves the story forward in time without new footage.",
+   "rule": "Reply lands ~20 frames after the first; buyer names, faces and Venmo never shown.",
+   "avoid": "Any private detail; invented messages.",
+   "source": "benchmarks",
+   "benchmark": "Patina F490/511",
+   "status": "studio_b",
+   "how": "Legacy Studio piece \"chat\" (p_chat) redraws bubbles. Never selected; kept only so old plans are recognised and rejected.",
+   "eligible": false,
+   "ineligible": "Jay 2026-12-14: no reconstructed chat, even when the words are real. Use message_crop, or skip the beat."
+  },
+  {
+   "id": "message_crop",
+   "kind": "footage",
+   "name": "Cropped original message",
+   "effects": [
+    "evidence",
+    "place",
+    "continuity",
+    "deadpan_comedy"
+   ],
+   "what": "A crop of the original message screen recording or screenshot, framed on the message text.",
+   "why": "Moves the story forward in time with real evidence instead of a reconstruction.",
+   "rule": "Select a reviewed screen slot after the branded opener. Crop to the relevant real bubbles, typing or figures; exclude irrelevant or genuinely sensitive pixels. Choose the moment from the original, not invented timing.",
+   "avoid": "Redrawn or retyped bubbles; blur boxes inside the frame; invented messages.",
+   "source": "house",
+   "benchmark": "Patina F490/511 (beat timing only)",
+   "status": "studio_b",
+   "how": "Studio plan piece footage plus normalized screen_crop {x,y,w,h} on the reviewed screen; renderer uses the real original-region pixels."
+  },
+  {
+   "id": "glam_label_vs_reality",
+   "kind": "structure",
+   "name": "Corporate title vs reality",
+   "effects": [
+    "deadpan_comedy",
+    "place"
+   ],
+   "what": "A professional title ('Sales office') then the humble reality (coffee shop).",
+   "why": "Contrast humor that reinforces the shoestring story.",
+   "rule": "Title first, reality revealed by a cut or a second line; one per episode.",
+   "avoid": "Overuse (more than one per video).",
+   "source": "house",
+   "benchmark": "Patina 'My photo studio. / Goodwill parking lot.'",
+   "status": "studio_b",
+   "how": "Studio plan: \"gag_card\" (caption = title, lines = reality) or a hook followed by a smash cut."
+  },
+  {
+   "id": "sticker_pop_ending",
+   "kind": "graphic",
+   "name": "Tilted sticker with pop",
+   "effects": [
+    "ending",
+    "deadpan_comedy"
+   ],
+   "what": "A tilted gold tag pops in with overshoot after the punchline.",
+   "why": "A second, smaller joke that rewards watching to the end.",
+   "rule": "Tag at +45 frames, pop overshoot settles in ~6 frames, holds to the end.",
+   "avoid": "A call-to-action as the sticker text.",
+   "source": "benchmarks",
+   "benchmark": "Major Score F436",
+   "status": "studio_b",
+   "how": "Studio B p_sticker_b: tag at motion.STICKER_TAG_F with motion.pop()."
+  },
+  {
+   "id": "cliffhanger_question",
+   "kind": "structure",
+   "name": "End on the open question",
+   "effects": [
+    "open_loop",
+    "ending"
+   ],
+   "what": "The episode ends on a real undecided decision ('Sell it or keep it?').",
+   "why": "Comments and return viewing; the next episode pays it off.",
+   "rule": "Only when a real decision is pending; otherwise end on the punchline.",
+   "avoid": "Fake dilemmas.",
+   "source": "house",
+   "benchmark": "",
+   "status": "studio_b",
+   "how": "Studio plan: last shot \"sticker\" whose tag is the real question."
+  },
+  {
+   "id": "whip_pan_transition",
+   "kind": "transition",
+   "name": "Whip pan / motion-blur transition",
+   "effects": [
+    "momentum",
+    "time_compression",
+    "place"
+   ],
+   "what": "Fast blurred move bridges two shots.",
+   "why": "Energy; signals a jump in place or time.",
+   "rule": "Six-frame bridge on selected nonscreen, nonspeech action; optionally anchor to measured music attack.",
+   "avoid": "Calm ritual and evidence shots.",
+   "source": "retention",
+   "benchmark": "",
+   "status": "studio_b",
+   "how": "Studio boundary picture whip_pan, flash_cut, zoom_punch or cross_dissolve; renderer composites existing outgoing tail and incoming head without extending source windows or changing total duration."
+  },
+  {
+   "id": "speed_ramp",
+   "kind": "camera",
+   "name": "Speed ramp",
+   "effects": [
+    "momentum",
+    "emphasis"
+   ],
+   "what": "Footage speeds up then eases into real time at the key moment.",
+   "why": "Compresses the boring part, lands on the moment.",
+   "rule": "Use only on meaningful nonspeech video, with cut sound; preserve selected source bounds.",
+   "avoid": "Faces and speech.",
+   "source": "retention",
+   "benchmark": "",
+   "status": "studio_b",
+   "how": "Studio shot speed_ramp snap_in, hero_slowmo or ramp_out maps source frames through a monotonic curve and blends adjacent decoded frames; sound muted to avoid distorted speech."
+  },
+  {
+   "id": "montage",
+   "kind": "structure",
+   "name": "Montage",
+   "effects": [
+    "time_compression",
+    "momentum",
+    "place"
+   ],
+   "what": "Series of short shots that summarize a process (a week of sourcing).",
+   "why": "Many events in seconds; rhythm carries it.",
+   "rule": "3–40 selected photo/video footage slots in a single beat; accelerate from 1.2 to 0.18 seconds, never montage screen or speech evidence.",
+   "avoid": "Mixing montage with evidence beats.",
+   "source": "cut_types",
+   "benchmark": "",
+   "status": "studio_b",
+   "how": "Studio montage_slots and montage_curve compile an ordered selected block into exact 24 fps cuts; trim each video around its indexed moment, optionally align within bounded measured attacks."
+  },
+  {
+   "id": "j_cut",
+   "kind": "sound",
+   "name": "J-cut",
+   "effects": [
+    "continuity",
+    "open_loop"
+   ],
+   "what": "Next scene's audio starts before its picture.",
+   "why": "Builds anticipation for the incoming shot.",
+   "rule": "Audio leads by 6-12 frames.",
+   "avoid": "Silent exports (no effect).",
+   "source": "jl_cuts",
+   "benchmark": "",
+   "status": "studio_b",
+   "how": "Studio boundary sound=lead, frames=6–12 where an approved incoming audio handle exists; compose_owner_audio blends the real incoming source."
+  },
+  {
+   "id": "l_cut",
+   "kind": "sound",
+   "name": "L-cut",
+   "effects": [
+    "continuity",
+    "calm_ritual",
+    "ending"
+   ],
+   "what": "Previous scene's audio carries over the new picture.",
+   "why": "Holds the emotional beat while moving on; good for endings.",
+   "rule": "Audio trails by 12-24 frames.",
+   "avoid": "Silent exports.",
+   "source": "jl_cuts",
+   "benchmark": "",
+   "status": "studio_b",
+   "how": "Studio boundary sound=tail, frames=12–24 where an approved outgoing audio handle exists; compose_owner_audio blends the real outgoing source."
+  },
+  {
+   "id": "sfx_on_cut",
+   "kind": "sound",
+   "name": "Sound hit on the reveal",
+   "effects": [
+    "payoff",
+    "emphasis"
+   ],
+   "what": "A short sound (cha-ching) on the exact frame of the reveal.",
+   "why": "Audio + visual together double the impact.",
+   "rule": "On the reveal frame; one per video.",
+   "avoid": "Stacking effects.",
+   "source": "retention",
+   "benchmark": "Jay's spec: cha-ching on the find",
+   "status": "not_built",
+   "how": "FFmpeg audio: adelay=<reveal_ms>|<reveal_ms> on a short licensed/CC0 sound, amix=normalize=0 with the music bed."
+  },
+  {
+   "id": "music_bed_96bpm",
+   "kind": "sound",
+   "name": "Approved music timed to picture",
+   "effects": [
+    "momentum",
+    "continuity",
+    "calm_ritual"
+   ],
+   "what": "Approved instrumental with measured attacks used to shape picture and emphasis.",
+   "why": "The cut and emphasis landing on actual pulses create continuity and momentum.",
+   "rule": "Use the exact approved recording and measured attack cues before cutting; 96 BPM is the reference grid, not an assumed tempo of every track.",
+   "avoid": "Tracks that fight the cuts.",
+   "source": "benchmarks",
+   "benchmark": "Major Score fox.wav 96 BPM",
+   "status": "studio_b",
+   "how": "Studio stages approved MP3 before edit; measured audio attack frames guide cut/graphic choice and selectable music start; render.compose_owner_audio reuses that track and offset."
+  },
+  {
+   "id": "word_captions",
+   "kind": "text",
+   "name": "Word-by-word captions of Jay's voice",
+   "effects": [
+    "stop_scroll",
+    "continuity"
+   ],
+   "what": "Jay's spoken words, 1-3 at a time, current word gold.",
+   "why": "Most feeds play muted; captions carry the voice.",
+   "rule": "Only words the transcript heard; max 3 per group.",
+   "avoid": "Paraphrasing what he said.",
+   "source": "retention",
+   "benchmark": "",
+   "status": "hunt_fx",
+   "how": "hunt_reels fx.caption_layer from the faster-whisper transcript."
+  },
+  {
+   "id": "hold_on_punchline",
+   "kind": "pacing",
+   "name": "Hold on the punchline",
+   "effects": [
+    "deadpan_comedy",
+    "ending"
+   ],
+   "what": "The joke frame holds still, longer than feels necessary.",
+   "why": "Deadpan needs silence; the hold is the timing.",
+   "rule": ">= 1.5 s with no new element except the sticker.",
+   "avoid": "Cutting away early.",
+   "source": "house",
+   "benchmark": "Major Score final 3.75 s",
+   "status": "studio_b",
+   "how": "Studio plan: final \"sticker\" shot dur 3.75 s, nothing else enters except the tag."
+  },
+  {
+   "id": "location_chip",
+   "kind": "text",
+   "name": "Location / date chip",
+   "effects": [
+    "place",
+    "evidence"
+   ],
+   "what": "Green pill with mono PLACE / DATE.",
+   "why": "Grounds the story in a real place and day.",
+   "rule": "Kicker format PLACE / DATE or SOURCE / PRICE.",
+   "avoid": "Exact addresses of private people.",
+   "source": "benchmarks",
+   "benchmark": "Patina 'SANTA CRUZ, CA / AUG 01'",
+   "status": "remotion",
+   "how": "Reel template chip / Studio kicker \"PLACE / DATE\"."
+  },
+  {
+   "id": "house_grade",
+   "kind": "color",
+   "name": "Consistent house color grade",
+   "effects": [
+    "continuity",
+    "calm_ritual"
+   ],
+   "what": "One consistent profile grade across photographic layers.",
+   "why": "Mixed phone footage reads as one production; consistency is most of 'polish'.",
+   "rule": "Use the selected Story_Cut or Proof_Cut profile contrast and color. No added grain, no grade on screen evidence or graphics.",
+   "avoid": "Stacking filters or Instagram filters on top.",
+   "source": "house",
+   "benchmark": "",
+   "status": "studio_b",
+   "how": "Studio B applies the chosen profile contrast/red/blue to the source picture before the measured graphics; legacy video cleanup has its own LUT."
+  },
+  {
+   "id": "published_story_callback",
+   "kind": "structure",
+   "name": "Published story flashback",
+   "effects": [
+    "continuity",
+    "deadpan_comedy",
+    "payoff"
+   ],
+   "what": "Show a brief inset from an actually published past episode.",
+   "why": "Connect the current episode to the ongoing journey or recurring joke.",
+   "rule": "Only a hash-matched confirmed publication. One 1.5s silent inset over a suitable current footage shot.",
+   "avoid": "Unpublished drafts, unconfirmed transactions, invented prices or unrelated callbacks.",
+   "source": "house",
+   "benchmark": "",
+   "status": "studio_b",
+   "how": "Director structured callback story_id from confirmed candidates plus reason; callback_flashback on one eligible shot. Existing renderer uses verified archive MP4; missing original omits the inset."
+  }
+ ],
+ "episode_recipes": {
+  "morning_grind": [
+   "house_grade",
+   "smash_cut",
+   "glam_label_vs_reality",
+   "staggered_two_line_hook",
+   "message_crop",
+   "stat_bars_grow",
+   "cliffhanger_question",
+   "sticker_pop_ending"
+  ],
+  "sourcing_run": [
+   "house_grade",
+   "rack_strip_opener",
+   "cold_open_on_item",
+   "speed_ramp",
+   "cutaway_insert",
+   "detail_callout_underline",
+   "stat_bars_grow",
+   "hold_on_punchline",
+   "sticker_pop_ending"
+  ],
+  "product_doc": [
+   "house_grade",
+   "cold_open_on_item",
+   "slow_push_in",
+   "cutaway_insert",
+   "inspection_progress_line",
+   "pull_back_reveal",
+   "sold_reveal_hold",
+   "hold_on_punchline"
+  ],
+  "sale_reveal": [
+   "house_grade",
+   "cold_open_on_item",
+   "price_ladder_strike",
+   "sold_reveal_hold",
+   "stat_bars_grow",
+   "sticker_pop_ending"
+  ],
+  "weekly_haul": [
+   "house_grade",
+   "montage",
+   "glam_label_vs_reality",
+   "cutaway_insert",
+   "stat_bars_grow",
+   "hold_on_punchline",
+   "sticker_pop_ending"
+  ]
+ },
+ "sources": {
+  "murch": [
+   "https://nofilmschool.com/2016/11/6-rules-good-cutting-according-oscar-winning-editor-walter-murch",
+   "https://cloud.wikis.utexas.edu/wiki/spaces/rtf318/pages/80022510/Murch+s+Rule+of+Six"
+  ],
+  "cut_types": [
+   "https://vimeo.com/blog/post/guide-to-film-cuts",
+   "https://www.masterclass.com/articles/essential-film-cuts",
+   "https://fiveable.me/lists/types-of-cuts-in-film-editing"
+  ],
+  "jl_cuts": [
+   "https://vimeo.com/blog/post/j-cuts-l-cuts"
+  ],
+  "hook_research": [
+   "https://dev.to/bulkdl/hook-engineering-the-science-of-the-first-3-seconds-in-short-form-video-2026-2jp9"
+  ],
+  "retention": [
+   "https://pixflow.net/blog/?p=93140"
+  ],
+  "benchmarks": [
+   "docs/VIDEO_BENCHMARKS.md",
+   "Drive: Video Style References / 00-Claude-Video-Reference-Logic.txt"
+  ],
+  "house": [
+   "AGENTS.md",
+   "Jay, 2026-12-14 chat (series voice, glossary, running jokes)"
+  ]
+ }
+}

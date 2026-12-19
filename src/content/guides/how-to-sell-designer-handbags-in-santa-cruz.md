@@ -15,6 +15,8 @@ Full answer, step by step
 
 Four things set a bag's price, and none of them is “what it cost new.”
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/how-to-sell-designer-handbags-in-santa-cruz/r20261214-37A.webp" alt="Close view of a patterned bag with leather trim at the lower corner" width="720" height="1080" loading="lazy" /><figcaption>Take the corner photo from an angle like this. Show the piping, the base and the point where the trim meets the fabric.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Handbag_(48708932902).jpg" rel="noopener" target="_blank">Auckland Museum Collections from Auckland, Aotearoa New Zealand</a>, <a href="https://creativecommons.org/licenses/by/2.0/" rel="license noopener" target="_blank">CC BY 2.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 * **Brand & model:** a Neverfull and a Speedy are different markets. Find the model name from the shape, dimensions, and hardware before pricing anything.
 * **Date code / serial tag:** Louis Vuitton, Gucci, Prada, and others hide a code inside — on a leather tab, behind a pocket, on a seam tag. Photograph it. It dates the bag and supports (never proves by itself) authenticity.
 * **Signs of the real thing:** even stitching, correct hardware weight and markings, quality lining, consistent logos. One wrong detail matters more than nine right ones.
@@ -38,7 +40,7 @@ Typical **sold** ranges on eBay for pre-owned bags in good, honestly-described c
 | **Vintage Coach (glove-tanned leather)** | $40–$150 | Made-in-USA era bags and classic shapes lead; rehabbed condition sells. |
 | **Current Coach / contemporary brands** | $30–$100 | Current styles only — outlet lines price lower than boutique lines. |
 
-Against that, the local math: a resale counter prices a bag for its rack and pays 25–40% of that price in cash — so a bag with a $600 national market can come home as a $100–$150 payout if the rack price was $400. On consignment, a $600 eBay sale at 35% commission, after ~$80 in eBay fees, puts **roughly $310** in your pocket. Same bag, same week.
+Against that, the local math: a resale counter prices a bag for its rack and pays 25–40% of that price in cash — so a bag that sells for $600 to buyers all over the country can come home as a $100–$150 payout if the rack price was $400. On consignment, I sell it for you and keep 35% when it sells. If it doesn't sell, you owe nothing.
 
 The local angle
 
@@ -48,7 +50,7 @@ The local angle
 * **Consignment boutiques:** local consignment can suit mid-range bags if you're patient — ask their split, their window, and what happens to unsold items before you leave anything.
 * **Pawn-style offers:** built for speed, priced accordingly — expect the lowest number of any option on a genuine designer bag.
 * **DIY on eBay:** full margin, full work — photos, authentication questions, shipping insurance, and return risk on you. [the DIY time guide](/guides/how-long-does-it-really-take-to-sell-an-inherited-collection-yourself) covers what that time costs.
-* **Consignment with me:** identification, honest condition grading, sold-comp pricing, and listing handled for you at 35% of gross — with the authenticity rule above applied before anything is listed.
+* **Consignment with me:** I identify it, grade the condition honestly, price it from recent sold prices and list it. I keep 35% when it sells. Nothing gets listed until it passes the authenticity rule above.
 
 Drop-offs and meetups across Santa Cruz County; the regular spot is **17th & Brommer at People's Coffee** in Live Oak — a public place is the right place to hand over a valuable bag.
 
@@ -81,7 +83,7 @@ Send clear photos — front, base corners, interior, and the date code or serial
 
 ## A collection of bags — or a whole estate closet?
 
-Consignment covers the whole pile: identified, graded, priced from sold comps, listed, sold, and shipped — you keep the split from [the inherited-collection guide](/guides/how-to-sell-an-inherited-collection-in-santa-cruz-county), at a competitive consignment percentage, one-page agreement first, monthly itemised statement.
+Consignment covers the whole pile: identified, graded, priced from recent sold prices, listed, sold and shipped. I sell it for you and keep 35% when it sells. If it doesn't sell, you owe nothing. Here's [how consignment works](/sell#consignment).
 
 [Message on Facebook](https://m.me/thewaytogetaholdofme)
 
@@ -107,11 +109,11 @@ Yes — most pre-owned bags change hands without paperwork. The bag itself carri
 
 ### It's damaged — a cracked strap or stained lining. Worth anything?
 
-Sometimes, sold honestly as a project or rehab bag — vintage Coach leather especially has a rehab market. Sometimes it's below the threshold. The quick check answers it from sold listings of similarly-worn bags, not optimism.
+Sometimes, sold honestly as a project or rehab bag — vintage Coach leather especially has a rehab market. Sometimes it's not worth listing. The quick check answers it from sold listings of similarly-worn bags, not optimism.
 
 ### Why not just take it to a pawn shop today?
 
-If today is the requirement, that's a real answer — pawn pricing pays for immediacy, and on a genuine designer bag the discount for that speed is the largest of any option. If the bag can wait two weeks, the sold-comp route almost always keeps you hundreds more.
+If today is the requirement, that's a real answer — pawn pricing pays for immediacy, and on a genuine designer bag the discount for that speed is the largest of any option. If the bag can wait two weeks, selling it at real sold prices almost always gets you hundreds more.
 
 ### Is there a case study for handbags?
 

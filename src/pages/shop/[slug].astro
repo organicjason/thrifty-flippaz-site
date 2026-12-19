@@ -6,6 +6,7 @@ import { getCollection, render } from 'astro:content';
 import type { CollectionEntry } from 'astro:content';
 import { effectiveStatus } from '../../lib/inventory';
 import { availableProducts, CATEGORY_LABELS, money, compStats } from '../../lib/shop';
+import { readFileSync } from 'node:fs';
 
 export async function getStaticPaths() {
   const products = await getCollection('products');
@@ -22,7 +23,9 @@ interface Props {
 const { product } = Astro.props;
 const d = product.data;
 const { Content } = await render(product);
-const available = effectiveStatus(product) === 'available';
+const status = effectiveStatus(product);
+const available = status === 'available';
+const sold = status === 'sold';
 
 const [main, ...rest] = d.title.split(/\s[—–]\s/);
 const words = main.trim().split(/\s+/);
@@ -36,6 +39,14 @@ const more = [
   ...pool.filter((p) => p.data.category === d.category),
   ...pool.filter((p) => p.data.category !== d.category),
 ].slice(0, 4);
+
+// Every photo of the item (scripts/fetch_item_photos.py, run before the build in CI): the main photo first,
+// then the listing's other photos copied to our own domain. Without that file the page shows the main photo only.
+type Photo = { src: string; width?: number; height?: number };
+let photos: Photo[] = [];
+try { photos = (JSON.parse(readFileSync('src/data/item-photos.json', 'utf8'))[d.slug] ?? []) as Photo[]; } catch { photos = []; }
+if (!photos.length && d.image) photos = [{ src: d.image }];
+const mainPhoto = photos[0];
 
 const pageUrl = `https://thriftyflippaz.com/shop/${d.slug}/`;
 const smsBody = (msg: string) => `sms:+17075603071?&body=${encodeURIComponent(msg)}`;
@@ -61,13 +72,13 @@ const specs: [string, string][] = [
   current="shop"
   type="product"
   image={d.image}
-  description={`${d.title}. ${money(d.price)}${available ? '' : ' (sold)'}. ${d.era} · ${d.maker}. Thrifty Flippaz, Santa Cruz, CA.`}
+  description={`${d.title}. ${money(d.price)}${available ? '' : sold ? ' (sold)' : ' (temporarily unavailable)'}. ${d.era} · ${d.maker}. Thrifty Flippaz, Santa Cruz, CA.`}
   jsonld={{
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: d.title,
     sku: d.slug,
-    ...(d.image ? { image: new URL(d.image, 'https://thriftyflippaz.com').href } : {}),
+    ...(photos.length ? { image: photos.map((p) => new URL(p.src, 'https://thriftyflippaz.com').href) } : {}),
     ...(d.maker && !/^(unknown|unbranded|n\/a)/i.test(d.maker) ? { brand: { '@type': 'Brand', name: d.maker } } : {}),
     description: `${d.title}. ${d.condition}`,
     offers: {
@@ -75,7 +86,7 @@ const specs: [string, string][] = [
       url: `https://thriftyflippaz.com/shop/${d.slug}/`,
       priceCurrency: 'USD',
       price: d.price,
-      availability: available ? 'https://schema.org/InStock' : 'https://schema.org/SoldOut',
+      availability: available ? 'https://schema.org/InStock' : sold ? 'https://schema.org/SoldOut' : 'https://schema.org/OutOfStock',
       itemCondition: 'https://schema.org/UsedCondition',
       seller: { '@type': 'Organization', name: 'Thrifty Flippaz' },
     },
@@ -86,7 +97,16 @@ const specs: [string, string][] = [
       <div class="tf-crumb"><a href="/shop">Shop</a> / <a href={`/shop?category=${d.category}`}>{CATEGORY_LABELS[d.category]}</a> / <span>{lead} {accent}</span></div>
       <div class="tf-item__cols">
         <div class="tf-item__gallery">
-          {d.image ? <img src={d.image} alt={d.title} /> : <div class="tf-card__nophoto" style="aspect-ratio:3/4">Photo coming soon</div>}
+          {mainPhoto ? <img class="tf-item__main" id="tf-item-main" src={mainPhoto.src} alt={d.title} width={mainPhoto.width} height={mainPhoto.height} fetchpriority="high" /> : <div class="tf-card__nophoto" style="aspect-ratio:3/4">Photo coming soon</div>}
+          {photos.length > 1 ? (
+            <div class="tf-item__thumbs">
+              {photos.map((p, i) => (
+                <button type="button" class:list={['tf-item__thumb', { 'is-on': i === 0 }]} data-src={p.src} data-w={p.width} data-h={p.height} aria-label={`Show photo ${i + 1} of ${photos.length}`}>
+                  <img src={p.src} alt={`${d.title}, photo ${i + 1}`} width={p.width} height={p.height} loading="lazy" decoding="async" />
+                </button>
+              ))}
+            </div>
+          ) : null}
         </div>
         <div class="tf-item__info">
           <span class="tf-eyebrow">{CATEGORY_LABELS[d.category]}{subtitle ? ` · ${subtitle}` : ''}</span>
@@ -95,7 +115,7 @@ const specs: [string, string][] = [
           <div class="tf-item__price">
             <b>{money(d.price)}</b>
             {available && d.shipping ? <span class="tf-eyebrow" style="font-size:12px">+ {money(d.shipping)} shipping on eBay</span> : null}
-            {available ? (d.stockNote && !/^one\b.*\bonly\b/i.test(d.stockNote) ? <span class="tf-sticker tf-sticker--rust">{d.stockNote.replace(/\.$/, '')}</span> : null) : <span class="tf-sticker tf-sticker--rust">Sold</span>}
+            {available ? (d.stockNote && !/^one\b.*\bonly\b/i.test(d.stockNote) ? <span class="tf-sticker tf-sticker--rust">{d.stockNote.replace(/\.$/, '')}</span> : null) : <span class="tf-sticker tf-sticker--rust">{sold ? 'Sold' : 'Temporarily unavailable'}</span>}
           </div>
 
           {cs && (
@@ -133,8 +153,10 @@ const specs: [string, string][] = [
                 <button type="button" class="tf-share" data-url={pageUrl} data-title={d.title}>Share this find</button>
               </div>
             </>
-          ) : (
+          ) : sold ? (
             <div class="tf-item__sold">This one sold. If you have one like it, <a href="/sell#quick-check">text us a photo</a>.</div>
+          ) : (
+            <div class="tf-item__sold">This item is temporarily unavailable.</div>
           )}
 
           <dl class="tf-item__specs">
@@ -153,7 +175,7 @@ const specs: [string, string][] = [
                         <b>{c.title}</b>
                         <em>Sold {new Date(c.date + 'T12:00:00').toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })} · {c.source}{c.note ? ` · ${c.note}` : ''}</em>
                       </span>
-                      <span class="tf-comps__price">{money(c.price)}</span>
+                      <span class="tf-comps__price">{money(c.price)}{c.shipping != null ? ` + ${money(c.shipping)} shipping` : ''}</span>
                     </a>
                   </li>
                 ))}
@@ -203,3 +225,18 @@ const specs: [string, string][] = [
     });
   </script>
 </BaseLayout>
+
+<script>
+  // Tap a thumbnail to show it in the main frame (the thumbnails are real images, so Google indexes every one).
+  const main = document.getElementById('tf-item-main') as HTMLImageElement | null;
+  document.querySelectorAll<HTMLButtonElement>('.tf-item__thumb').forEach((b) => {
+    b.addEventListener('click', () => {
+      if (!main || !b.dataset.src) return;
+      main.src = b.dataset.src;
+      if (b.dataset.w) main.width = Number(b.dataset.w);
+      if (b.dataset.h) main.height = Number(b.dataset.h);
+      document.querySelectorAll('.tf-item__thumb.is-on').forEach((x) => x.classList.remove('is-on'));
+      b.classList.add('is-on');
+    });
+  });
+</script>

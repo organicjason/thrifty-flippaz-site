@@ -1,0 +1,56 @@
+name: Workbench recovery
+
+on:
+  schedule:
+    - cron: '37 * * * *'
+  workflow_dispatch:
+
+permissions:
+  actions: write
+  contents: read
+  pull-requests: read
+
+concurrency:
+  group: workbench-recovery
+  cancel-in-progress: false
+
+jobs:
+  resume:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: production/cloudflare
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Record reconcile delivery and resume eligible jobs
+        if: github.event_name != 'pull_request'
+        continue-on-error: true
+        uses: ./.github/actions/ops-pulse
+        with:
+          token: ${{ secrets.CLOUDFLARE }}
+          github-token: ${{ github.token }}
+          stage: Reconcile delivery and resume eligible jobs
+      - name: Reconcile delivery and resume eligible jobs
+        env:
+          GUIDE_AUTOMATION_ENABLED: ${{ vars.GUIDE_AUTOMATION_ENABLED }}
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/workbench_recover.mjs guide-improve.yml guide-verify-live.yml hunt-watch.yml guide-images.yml sales-hub.yml
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: workbench-next-${{ github.run_id }}-${{ github.run_attempt }}
+          path: workbench-next.json
+          if-no-files-found: error
+      - name: Record outcome
+        if: always() && github.event_name != 'pull_request'
+        continue-on-error: true
+        uses: ./.github/actions/ops-pulse
+        with:
+          token: ${{ secrets.CLOUDFLARE }}
+          github-token: ${{ github.token }}
+          stage: run
+          status: ${{ job.status }}
+

@@ -1,0 +1,216 @@
+{
+  "type": "identification",
+  "slug": "is-my-old-rolex-worth-anything",
+  "title": "Is my old Rolex worth anything?",
+  "category": "Identification",
+  "order": 92,
+  "seoTitle": "Is My Old Rolex Worth Anything? How to Check It",
+  "seoDescription": "Five checks for an old Rolex: dial and rehaut, the numbers between the lugs, case back, how it runs, originality. Then what your watch is and what to do.",
+  "answer": "A genuine old Rolex is almost always worth something, often a lot. The price comes from the reference number between the lugs at 12, the metal, and how original it is. Check for fake signs first, don't polish it, gather any papers and get more than one offer.",
+  "intro": "Any buyer asks two things: is it real, and which model is it. The checks below answer both from the outside, but only a watchmaker or authenticator checking the movement can confirm it.",
+  "itemWord": "watch",
+  "checks": [
+    {
+      "title": "Look at the dial and the rehaut",
+      "lead": "Use a magnifier. Look at the dial text, the date window, and the inner ring between the dial and the crystal (the rehaut).",
+      "rows": [
+        {
+          "see": "ROLEX ROLEX engraved around the rehaut, serial number at 6",
+          "means": "Mid-2000s or later. Rolex added the serial to the rehaut in 2005 and from 2008 engraved it only there."
+        },
+        {
+          "see": "Plain rehaut",
+          "means": "An older watch: its serial is between the lugs (Check 2)."
+        },
+        {
+          "see": "Dial text smudged, misspelled, unevenly spaced, crooked markers or bubbled paint",
+          "means": "A sign of a fake."
+        },
+        {
+          "see": "Date magnified clearly by the bubble lens (cyclops)",
+          "means": "A genuine cyclops magnifies the date 2.5 times. Weak or no magnification points to a fake."
+        }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/is-my-old-rolex-worth-anything/r20261214-51A.webp",
+          "alt": "Black watch dial with a magnified date window and applied hour markers",
+          "caption": "Use a straight-on photo to compare the date window, hour markers and lines of printing. Those details alone cannot authenticate a watch.",
+          "width": 1080,
+          "height": 810,
+          "credit": {
+            "name": "ajay_suresh",
+            "url": "https://commons.wikimedia.org/wiki/File:Rolex_Datejust_36_-_Black_Sunburst_Dial_(50826887656).jpg",
+            "license": "CC BY 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+            "via": "Wikimedia Commons"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Read the numbers between the lugs",
+      "lead": "On older watches both numbers are under the bracelet. Taking it off needs a spring bar tool; if you can't do it without scratching the case, have a jeweler or watchmaker do it.",
+      "rows": [
+        {
+          "see": "Number between the lugs at 12 o'clock",
+          "means": "The reference: it tells a buyer the model, and can also show the metal and bezel. This is what the watch is priced by."
+        },
+        {
+          "see": "Number between the lugs at 6 o'clock",
+          "means": "The serial on older watches. Sequential serials date the watch; from 2011 serials are random and don't give the year."
+        },
+        {
+          "see": "Deep, crisp engravings that catch the light",
+          "means": "What genuine engravings look like."
+        },
+        {
+          "see": "Shallow, dotted, blurred or rough engravings",
+          "means": "A sign of a fake."
+        }
+      ]
+    },
+    {
+      "title": "Turn it over",
+      "lead": "Look at the case back.",
+      "rows": [
+        {
+          "see": "Clear back showing the movement",
+          "means": "Almost certainly a fake: most Rolex references, and vintage Oyster models, have solid metal backs."
+        },
+        {
+          "see": "Smooth solid metal back",
+          "means": "Normal for a Rolex."
+        },
+        {
+          "see": "Engraved back",
+          "means": "Normal on some vintage ladies' Datejust references, the Sea-Dweller, Deepsea and Milgauss, or for a personal engraving. On other models, have it checked."
+        }
+      ]
+    },
+    {
+      "title": "Feel it and watch the seconds hand",
+      "lead": "Hold it, shake the bracelet gently, and watch the seconds hand for a few seconds.",
+      "rows": [
+        {
+          "see": "Heavy for its size, tight bracelet",
+          "means": "What a genuine Rolex feels like."
+        },
+        {
+          "see": "Light watch, rattly bracelet",
+          "means": "A sign of a fake."
+        },
+        {
+          "see": "Seconds hand ticks once a second",
+          "means": "A quartz movement: a fake, unless it's a Rolex Oysterquartz or Cellini quartz model."
+        },
+        {
+          "see": "Seconds hand sweeps smoothly",
+          "means": "What a genuine automatic does, but good fakes sweep too, so this alone proves nothing."
+        }
+      ]
+    },
+    {
+      "title": "Check originality, condition and papers",
+      "lead": "These decide the price once the watch is genuine and the reference is known.",
+      "rows": [
+        {
+          "see": "Original dial, hands, bezel and bracelet",
+          "means": "Worth more. Service-replacement dials and hands are common and change the value; keep any original parts that were swapped out."
+        },
+        {
+          "see": "Sharp, unpolished case edges",
+          "means": "Prized. Heavy polishing softens the edges and lowers the value."
+        },
+        {
+          "see": "Solid gold case",
+          "means": "The gold gives a floor value. Steel and two-tone sit in different markets."
+        },
+        {
+          "see": "Box, warranty papers and service records",
+          "means": "Papers whose serial matches the case add real value and help prove it's genuine."
+        },
+        {
+          "see": "Runs, with a known last service",
+          "means": "Counts in the price. Let the buyer decide whether to service it."
+        }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/is-my-old-rolex-worth-anything/r20261218-9A.webp",
+          "alt": "Two-tone Rolex Datejust displayed inside a green branded watch box",
+          "caption": "Photograph the watch, box and every paper separately, then match reference and serial information across them. A branded box adds context but does not prove that it originally belonged with the watch.",
+          "width": 1080,
+          "height": 1080,
+          "credit": {
+            "name": "Jonathan Mauer",
+            "url": "https://commons.wikimedia.org/wiki/File:Rolex_watch_ladies_Datejust_1987.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "via": "Wikimedia Commons"
+          }
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "title": "Genuine signs, original parts",
+      "shows": "crisp dial and engravings, a solid back, a sweeping hand, a heavy feel, original parts, ideally with box and papers.",
+      "do": "don't polish or service it. Gather the papers, take the photos below and get more than one offer. Price it from **sold** results for the same reference, metal, dial and papers; dealer asking prices are retail."
+    },
+    {
+      "title": "Genuine signs, but polished or with service parts",
+      "shows": "everything in the first result, except a polished case or a replaced dial, hands or bracelet.",
+      "do": "sell it with those changes stated, and compare only to sold watches in the same state. Include any original parts you kept."
+    },
+    {
+      "title": "Fake signs",
+      "shows": "a clear case back, a ticking seconds hand (not Oysterquartz or Cellini), sloppy dial text, shallow engravings or a light, rattly bracelet.",
+      "do": "don't sell it as a Rolex. Have an authenticator or watchmaker look at the movement to confirm before you decide anything."
+    },
+    {
+      "title": "Can't read the numbers or can't tell",
+      "shows": "a bracelet you can't remove, worn engravings, or signs that point both ways.",
+      "do": "have a jeweler or watchmaker remove the bracelet and check it, or send the photos below for a second opinion first."
+    }
+  ],
+  "photosToTake": [
+    "The dial straight on, in focus.",
+    "The case back.",
+    "Both sides of the case.",
+    "The clasp, open, showing any markings.",
+    "The numbers between the lugs at 12 and 6, if you can read them.",
+    "The rehaut at 6 o'clock through the crystal.",
+    "Any box, papers and service receipts."
+  ],
+  "faqs": [
+    {
+      "q": "Can the serial number tell me the year?",
+      "a": "On older watches, yes: Rolex used sequential serials, and a serial chart dates them. From 2011 serials are random and don't give the year, so use the warranty card or the reference number."
+    },
+    {
+      "q": "Should I service or polish it before selling?",
+      "a": "No. Polishing softens the case edges and lowers the value, and buyers prefer to choose their own service. Sell it as it is, with any service records."
+    },
+    {
+      "q": "It failed a water test. Is it fake?",
+      "a": "Not on that alone: genuine vintage Rolexes that need service can fail water-resistance tests. Don't test it yourself; leave that to a watchmaker."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Bob's Watches: Where to find the serial and model number on your Rolex",
+      "url": "https://www.bobswatches.com/rolex-blog/rolex-info/find-serial-and-model-number-on-your-rolex.html"
+    },
+    {
+      "title": "Bob's Watches: How to spot a fake Rolex",
+      "url": "https://www.bobswatches.com/rolex-blog/resources/how-to-spot-a-fake-rolex.html"
+    }
+  ],
+  "related": [
+    "how-to-identify-vintage-watches",
+    "what-is-my-vintage-watch-worth",
+    "where-to-sell-antique-jewelry-near-me-for-cash"
+  ]
+}

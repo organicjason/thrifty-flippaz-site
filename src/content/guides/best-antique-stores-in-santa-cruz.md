@@ -49,7 +49,9 @@ The **Goat Hill Fair** is a twice-yearly antique and vintage market at the Santa
 
 ## Can I sell my antiques to these shops?
 
-Most of these are retail stores, many of them dealer malls, and few say they buy from the public. If you have antiques or collectibles to sell, Thrifty Flippaz buys them and also sells on consignment to national buyers. Text a photo to 707-560-3071 to find out if they'll buy it.
+Most of these are retail stores, many of them dealer malls, and few say they buy from the public. If you have antiques or collectibles to sell, Thrifty Flippaz sells them on consignment to buyers all over the country. Text a photo to 707-560-3071 to find out whether Thrifty Flippaz will take it on consignment.
+
+<figure class="tf-idfig"><img src="/assets/guide-photos/best-antique-stores-in-santa-cruz/r20261217-1A.webp" alt="Close-up of a Tamac pottery mark reading Perry, Oklahoma, U.S.A." width="1080" height="802" loading="lazy" /><figcaption>Before contacting a shop or consigner, turn pottery over and photograph the complete maker’s mark; the name and location are the useful clues here.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Tamac_pottery_mark.jpg" rel="noopener" target="_blank">Netherzone</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
 
 Related: [Where to sell antiques and collectibles in Santa Cruz](/guides/where-to-sell-antiques-and-collectibles-in-santa-cruz/) · [Do antique shops buy from individuals?](/guides/do-antique-shops-buy-from-individuals/) · [Where to sell antiques on consignment](/guides/where-to-sell-antiques-on-consignment/)
 

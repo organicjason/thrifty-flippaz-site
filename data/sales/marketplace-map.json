@@ -1,0 +1,28 @@
+{
+  "_note": "Marketplace listing id -> shop product slug, for sales Dash detects (data/sales/marketplace-detected.json). Only add a pair when it is certain. Listings with no shop product are still recorded in the private ledger.",
+  "map": {
+    "2640570869727530": "polo-ralph-lauren-rugby-shirt-90s",
+    "1681359283566150": "collectible-sewing-thimbles-lot",
+    "1898397507806646": "fats-domino-blue-monday-sketch",
+    "2665396943895844": "fats-domino-piano-self-portrait-sketch",
+    "1069277955724959": "movie-lobby-cards-lot",
+    "1510592860993442": "aau-junior-olympics-swimming-medals-10",
+    "3659180404249263": "aau-spaau-swimming-medals-70",
+    "1730417761844840": "dennis-the-menace-signed-sketches",
+    "1833785844596262": "estate-lot-pog-slammers-tokens",
+    "2123549171664810": "hazel-atlas-butter-churn",
+    "1174353708324593": "mother-the-runaway-jeans",
+    "2063896034103418": "cycling-caps-lot-2003",
+    "1483971096750766": "signed-ceramic-portrait-mask-sculpture",
+    "1579884844158770": "digitalfoto-chameleon-mini-led-tube-lights",
+    "2245881569666058": "kristi-smart-black-frock-coat",
+    "1495799519164358": "rockport-ohio-school-warrants-1888",
+    "2432345557538277": "49ers-super-bowl-xix-reunion-program",
+    "1067002879757656": "scout-jamboree-1947-neckerchief",
+    "1179751744865398": "eli-wallach-tuco-photo-best-wishes",
+    "1959780908733680": "mexican-serape-poncho",
+    "1696477602216392": "davis-sanford-traverse-tripod",
+    "30067682756168712": "davis-sanford-traverse-tripod",
+    "2213801325842840": "ironwood-bear-carving-fish"
+  }
+}

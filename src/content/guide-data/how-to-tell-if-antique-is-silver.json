@@ -1,0 +1,176 @@
+{
+  "type": "identification",
+  "slug": "how-to-tell-if-antique-is-silver",
+  "title": "How to tell if antique silver is real",
+  "category": "Identification",
+  "order": 51,
+  "seoTitle": "How to Tell if Antique Silver Is Real: Sterling or Plate",
+  "seoDescription": "Sterling or silver plate? Check the marks (925, Sterling, lion, EPNS, A1), the worn edges and a magnet, then see what your piece is and what to do.",
+  "answer": "Look for the mark first: Sterling, 925 or a British lion means sterling, and Coin means coin silver. EP, EPNS, A1, Quadruple Plate or Silverplate means plated. Worn edges showing yellow brass or pink copper mean plate, and a piece a magnet grabs isn't solid silver.",
+  "intro": "Sterling and silver plate look the same on a shelf, and the price gap between them is large: sterling is worth at least its silver weight, while plate sells for its design and use.",
+  "itemWord": "piece",
+  "checks": [
+    {
+      "title": "Find the sterling or coin silver mark",
+      "lead": "Look on the back of handles, the underside of bowls and trays, and the base of hollowware. A phone camera zoomed in reads small stamps better than the eye.",
+      "rows": [
+        {
+          "see": "\"Sterling\", \"Ster\", \"925\" or \"925/1000\"",
+          "means": "Sterling silver, at least 92.5% silver. Under US rules a plated piece may not be stamped \"sterling\"."
+        },
+        {
+          "see": "A walking lion with one paw raised, among a row of small marks",
+          "means": "British sterling (the lion passant). The other marks in the row give the town, the date letter and the maker."
+        },
+        {
+          "see": "A seated Britannia figure",
+          "means": "British Britannia standard silver, 95.8% silver: higher than sterling."
+        },
+        {
+          "see": "\"Coin\" or \"Pure Coin\", on an older American piece",
+          "means": "Coin silver, at least 90% silver: a little below sterling, but solid silver."
+        }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/how-to-tell-if-antique-is-silver/r20261214-43A.webp",
+          "alt": "Two spoon handles turned over to show rows of small punches",
+          "caption": "Turn every handle over. Compare the row of punches on each spoon before assuming all the pieces came from one set.",
+          "width": 832,
+          "height": 1080,
+          "credit": {
+            "name": "Grenadille",
+            "url": "https://commons.wikimedia.org/wiki/File:U.K._(English)_silver_hallmarks_(with_Tally_Mark).jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "via": "Wikimedia Commons"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Look for plate marks",
+      "lead": "Plated pieces carry their own words and letters, and these override everything else on the piece.",
+      "rows": [
+        {
+          "see": "EP, EPNS, EPBM, EPC or BP",
+          "means": "Electroplated: a thin layer of silver over another metal (EPNS = electroplated nickel silver, EPBM = electroplated Britannia metal, BP = Britannia plate)."
+        },
+        {
+          "see": "Silverplate, Sterling Plate, Quadruple Plate, Triple Plate, A1 or AA",
+          "means": "Silver plate. Quadruple Plate means a thicker silver layer, but it is still plate, not sterling."
+        },
+        {
+          "see": "A maker's name and no purity mark",
+          "means": "Treat it as plate. Many makers made both sterling and plate, so a maker's name alone doesn't make it sterling."
+        },
+        {
+          "see": "No mark at all",
+          "means": "Undecided. Lean toward plate, but some older silver was never stamped: Checks 3 and 4 decide."
+        }
+      ]
+    },
+    {
+      "title": "Check the worn spots",
+      "lead": "Plate wears through where the piece gets handled and set down: handle tips, rims, feet, edges and raised decoration.",
+      "rows": [
+        {
+          "see": "Yellow brass, pink copper or grey metal showing through",
+          "means": "Silver plate. The silver layer has worn off and the base metal shows."
+        },
+        {
+          "see": "Worn, but the same silver colour all the way through",
+          "means": "Consistent with solid silver: sterling wears but keeps its colour."
+        }
+      ]
+    },
+    {
+      "title": "Hold a strong magnet to it",
+      "lead": "Silver isn't magnetic. Test the body of the piece, not a steel knife blade or a hinge pin.",
+      "rows": [
+        {
+          "see": "The magnet grabs the piece",
+          "means": "Not solid silver: there is steel or nickel underneath."
+        },
+        {
+          "see": "No pull",
+          "means": "Proves nothing on its own: brass, copper and nickel silver aren't magnetic either. Go by the marks and the worn spots."
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "title": "Sterling or coin silver",
+      "shows": "a sterling, 925, lion or coin mark, no plate words, worn spots the same colour all through, and no pull from a magnet.",
+      "do": "don't sell it as scrap without checking: sterling is worth at least its silver weight, and more for a good maker or pattern. Price it from sold listings for the same maker and pattern."
+    },
+    {
+      "title": "Silver plate",
+      "shows": "a plate mark (EPNS, A1, Quadruple Plate, Silverplate and the like), or brass or copper showing at the edges, or a magnet that grabs it.",
+      "do": "sell it for its design and use, priced from sold listings of the same maker and pattern. Plate sells for a small fraction of what sterling brings."
+    },
+    {
+      "title": "Unmarked, but nothing points to plate",
+      "shows": "no marks, no base metal at the worn spots, and no pull from a magnet.",
+      "do": "don't sell it as sterling yet. Take the photos below and get it tested by a jeweler or silver buyer before you price it."
+    },
+    {
+      "title": "Can't tell yet",
+      "shows": "marks you can't read, or signs that point different ways.",
+      "do": "take the photos below and get a second opinion."
+    }
+  ],
+  "photosToTake": [
+    "Every mark, close up and in focus, with the light coming from the side.",
+    "The whole piece, front and back, in daylight.",
+    "The most worn spots: handle tips, rims and feet.",
+    "A set of flatware laid out together, if it's a set."
+  ],
+  "faqs": [
+    {
+      "q": "My piece is marked with a well-known maker's name. Is it sterling?",
+      "a": "Not on the name alone. Many makers made both sterling and silver plate, so look for Sterling, 925 or a lion next to the name. A maker's name with no purity mark points to plate."
+    },
+    {
+      "q": "Quadruple Plate sounds like a lot of silver. Is it worth more than sterling?",
+      "a": "No. Quadruple Plate means a thicker silver layer than standard plate, but it is still a coating over base metal and sells for its design and use, not its silver weight."
+    }
+  ],
+  "sources": [
+    {
+      "title": "16 CFR Part 23, FTC Jewelry Guides: § 23.5 silver (sterling, coin silver, silver plate)",
+      "url": "https://www.ecfr.gov/current/title-16/chapter-I/subchapter-B/part-23"
+    },
+    {
+      "title": "LoveToKnow: Understanding silver hallmarks",
+      "url": "https://www.lovetoknow.com/home/antiques-collectibles/understanding-silver-hallmarks"
+    },
+    {
+      "title": "1stDibs: How can you tell if silver is solid or plated?",
+      "url": "https://www.1stdibs.com/answers/how-can-you-tell-if-silver-is-solid-or-plated"
+    },
+    {
+      "title": "1stDibs: How can you tell silver from silver plated?",
+      "url": "https://www.1stdibs.com/answers/how-can-you-tell-silver-from-silver-plated"
+    },
+    {
+      "title": "1stDibs: What is quadruple silverplate?",
+      "url": "https://www.1stdibs.com/answers/what-is-quadruple-silverplate"
+    },
+    {
+      "title": "Sterling Flatware Fashions: How to tell the difference",
+      "url": "https://sterlingflatwarefashions.com/how-to-tell-the-difference/"
+    },
+    {
+      "title": "Appraisily: Sterling silver vs silver plate, what appraisers check",
+      "url": "https://appraisily.com/how-to-identify-still-plated-vs-solid-sterling-chinaware/"
+    }
+  ],
+  "related": [
+    "is-my-old-silverware-worth-anything",
+    "how-to-tell-if-antique-gold-is-real",
+    "is-my-old-gold-jewelry-worth-anything",
+    "are-my-old-coins-worth-anything"
+  ]
+}

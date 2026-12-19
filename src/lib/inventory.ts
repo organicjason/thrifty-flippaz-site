@@ -1,4 +1,4 @@
-// Sold-status overrides for the shop.
+// Inventory status for the shop.
 //
 // The automation (Google Apps Script reading eBay order emails, plus the
 // private Mark Sold web app for local cash sales) commits to
@@ -8,10 +8,15 @@
 // that rewrites a product file can never reopen a sold item: the override
 // always wins.
 //
-// Everywhere the site decides "available vs sold", use effectiveStatus /
+// Everywhere the site decides inventory availability, use effectiveStatus /
 // withEffectiveStatus instead of reading p.data.status directly.
 
+import holds from '../data/availability-holds.json';
 import overrides from '../data/sold-overrides.json';
+
+export type InventoryStatus = 'available' | 'hold' | 'sold';
+
+const heldEbayIds = new Set(holds.itemIds);
 
 export type SoldOverride = {
   soldAt: string; // ISO date, e.g. "2026-11-25"
@@ -50,11 +55,12 @@ export function effectiveStatus(entry: {
     listingUrl?: string;
     ebayUrl?: string;
   };
-}): 'available' | 'sold' {
+}): InventoryStatus {
   if (entry.data.status === 'sold') return 'sold';
   const id = getEbayItemId(entry.data);
   if (id && overrideItems[id]) return 'sold';
   if (overrideItems[entry.data.slug]) return 'sold';
+  if (entry.data.status === 'hold' || (id && heldEbayIds.has(id))) return 'hold';
   return 'available';
 }
 

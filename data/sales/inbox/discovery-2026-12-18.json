@@ -1,0 +1,1509 @@
+{
+  "searchedOn": "2026-12-18",
+  "window": [
+    "2026-12-18",
+    "2027-01-01"
+  ],
+  "note": "Public search focused on Dec 18–21; no complete following-week or sign-in-only sweep. No contracted feeds, photo AI, sold comps or price estimates. Gmail connector query returned zero matching alerts. Roy’s Watsonville index lead omitted as possible duplicate of Spruce Circle. Penn Valley incorrectly labeled Santa Cruz rejected. Evening targeted second pass over all nine previously empty areas and following two weeks found dated sales in Live Oak and Morgan Hill, plus additional Santa Cruz, Watsonville and San Jose leads. Remaining empty areas had no qualifying verified lead. No authorized Gmail alerts found; this receipt does not establish that a production OAuth connection is configured.",
+  "searches": [
+    {
+      "sourceId": "public-web-review",
+      "zones": [
+        "santa-cruz-westside"
+      ],
+      "status": "results",
+      "query": "Westside Santa Cruz California garage yard estate rummage flea market sale December 18 19 20 2026",
+      "notes": "Public search submitted; qualifying results from the whole manual sweep, not a claim that all listings or gated feeds were searched."
+    },
+    {
+      "sourceId": "public-web-review",
+      "zones": [
+        "santa-cruz-eastside"
+      ],
+      "status": "results",
+      "query": "Seabright Eastside Santa Cruz California garage yard estate rummage flea market sale December 18 19 20 2026",
+      "notes": "Public search submitted; qualifying results from the whole manual sweep, not a claim that all listings or gated feeds were searched."
+    },
+    {
+      "sourceId": "public-web-review",
+      "zones": [
+        "live-oak"
+      ],
+      "status": "results",
+      "query": "Live Oak Santa Cruz California garage yard estate rummage flea market sale December 18 19 20 2026",
+      "notes": "Public search submitted; qualifying results from the whole manual sweep, not a claim that all listings or gated feeds were searched."
+    },
+    {
+      "sourceId": "public-web-review",
+      "zones": [
+        "capitola"
+      ],
+      "status": "results",
+      "query": "Capitola California garage yard estate rummage flea market sale December 18 19 20 2026",
+      "notes": "Public search submitted; qualifying results from the whole manual sweep, not a claim that all listings or gated feeds were searched."
+    },
+    {
+      "sourceId": "public-web-review",
+      "zones": [
+        "soquel"
+      ],
+      "status": "results",
+      "query": "Soquel California garage yard estate rummage flea market sale December 18 19 20 2026",
+      "notes": "Public search submitted; qualifying results from the whole manual sweep, not a claim that all listings or gated feeds were searched."
+    },
+    {
+      "sourceId": "public-web-review",
+      "zones": [
+        "aptos"
+      ],
+      "status": "results",
+      "query": "Aptos Seacliff Rio del Mar California garage yard estate rummage flea market sale December 18 19 20 2026",
+      "notes": "Public search submitted; qualifying results from the whole manual sweep, not a claim that all listings or gated feeds were searched."
+    },
+    {
+      "sourceId": "public-web-review",
+      "zones": [
+        "la-selva-beach"
+      ],
+      "status": "zero-results",
+      "query": "La Selva Beach California garage yard estate rummage flea market sale December 18 19 20 2026",
+      "notes": "Public search submitted; qualifying results from the whole manual sweep, not a claim that all listings or gated feeds were searched."
+    },
+    {
+      "sourceId": "public-web-review",
+      "zones": [
+        "watsonville"
+      ],
+      "status": "results",
+      "query": "Watsonville Freedom Corralitos California garage yard estate rummage flea market sale December 18 19 20 2026",
+      "notes": "Public search submitted; qualifying results from the whole manual sweep, not a claim that all listings or gated feeds were searched."
+    },
+    {
+      "sourceId": "public-web-review",
+      "zones": [
+        "scotts-valley"
+      ],
+      "status": "zero-results",
+      "query": "Scotts Valley California garage yard estate rummage flea market sale December 18 19 20 2026",
+      "notes": "Public search submitted; qualifying results from the whole manual sweep, not a claim that all listings or gated feeds were searched."
+    },
+    {
+      "sourceId": "public-web-review",
+      "zones": [
+        "san-lorenzo-valley"
+      ],
+      "status": "zero-results",
+      "query": "Felton Ben Lomond Boulder Creek California garage yard estate rummage flea market sale December 18 19 20 2026",
+      "notes": "Public search submitted; qualifying results from the whole manual sweep, not a claim that all listings or gated feeds were searched."
+    },
+    {
+      "sourceId": "public-web-review",
+      "zones": [
+        "north-coast"
+      ],
+      "status": "zero-results",
+      "query": "Davenport Bonny Doon California garage yard estate rummage flea market sale December 18 19 20 2026",
+      "notes": "Public search submitted; qualifying results from the whole manual sweep, not a claim that all listings or gated feeds were searched."
+    },
+    {
+      "sourceId": "public-web-review",
+      "zones": [
+        "santa-cruz-other"
+      ],
+      "status": "results",
+      "query": "Downtown Santa Cruz California garage yard estate rummage flea market sale December 18 19 20 2026",
+      "notes": "Public search submitted; qualifying results from the whole manual sweep, not a claim that all listings or gated feeds were searched."
+    },
+    {
+      "sourceId": "public-web-review",
+      "zones": [
+        "san-jose"
+      ],
+      "status": "results",
+      "query": "San Jose California garage yard estate rummage flea market sale December 18 19 20 2026",
+      "notes": "Public search submitted; qualifying results from the whole manual sweep, not a claim that all listings or gated feeds were searched."
+    },
+    {
+      "sourceId": "public-web-review",
+      "zones": [
+        "campbell"
+      ],
+      "status": "zero-results",
+      "query": "Campbell California garage yard estate rummage flea market sale December 18 19 20 2026",
+      "notes": "Public search submitted; qualifying results from the whole manual sweep, not a claim that all listings or gated feeds were searched."
+    },
+    {
+      "sourceId": "public-web-review",
+      "zones": [
+        "los-gatos"
+      ],
+      "status": "results",
+      "query": "Los Gatos California garage yard estate rummage flea market sale December 18 19 20 2026",
+      "notes": "Public search submitted; qualifying results from the whole manual sweep, not a claim that all listings or gated feeds were searched."
+    },
+    {
+      "sourceId": "public-web-review",
+      "zones": [
+        "saratoga"
+      ],
+      "status": "zero-results",
+      "query": "Saratoga California garage yard estate rummage flea market sale December 18 19 20 2026",
+      "notes": "Public search submitted; qualifying results from the whole manual sweep, not a claim that all listings or gated feeds were searched."
+    },
+    {
+      "sourceId": "public-web-review",
+      "zones": [
+        "santa-clara"
+      ],
+      "status": "results",
+      "query": "Santa Clara California garage yard estate rummage flea market sale December 18 19 20 2026",
+      "notes": "Public search submitted; qualifying results from the whole manual sweep, not a claim that all listings or gated feeds were searched."
+    },
+    {
+      "sourceId": "public-web-review",
+      "zones": [
+        "morgan-hill"
+      ],
+      "status": "results",
+      "query": "Morgan Hill California garage yard estate rummage flea market sale December 18 19 20 2026",
+      "notes": "Public search submitted; qualifying results from the whole manual sweep, not a claim that all listings or gated feeds were searched."
+    },
+    {
+      "sourceId": "public-web-review",
+      "zones": [
+        "gilroy"
+      ],
+      "status": "results",
+      "query": "Gilroy California garage yard estate rummage flea market sale December 18 19 20 2026",
+      "notes": "Public search submitted; qualifying results from the whole manual sweep, not a claim that all listings or gated feeds were searched."
+    },
+    {
+      "sourceId": "public-web-review",
+      "zones": [
+        "hollister"
+      ],
+      "status": "zero-results",
+      "query": "Hollister California garage yard estate rummage flea market sale December 18 19 20 2026",
+      "notes": "Public search submitted; qualifying results from the whole manual sweep, not a claim that all listings or gated feeds were searched."
+    },
+    {
+      "sourceId": "public-web-review",
+      "zones": [
+        "salinas"
+      ],
+      "status": "results",
+      "query": "Salinas Prunedale California garage yard estate rummage flea market sale December 18 19 20 2026",
+      "notes": "Public search submitted; qualifying results from the whole manual sweep, not a claim that all listings or gated feeds were searched."
+    },
+    {
+      "sourceId": "public-web-review",
+      "zones": [
+        "monterey"
+      ],
+      "status": "results",
+      "query": "Monterey Carmel Seaside Pacific Grove California garage yard estate rummage flea market sale December 18 19 20 2026",
+      "notes": "Public search submitted; qualifying results from the whole manual sweep, not a claim that all listings or gated feeds were searched."
+    },
+    {
+      "sourceId": "craigslist-santa-cruz",
+      "zones": [],
+      "status": "results",
+      "notes": "Direct classified post and index search; some original links had stale caches."
+    },
+    {
+      "sourceId": "craigslist-south-bay",
+      "zones": [],
+      "status": "results",
+      "notes": "Direct Santa Clara classified post, plus public regional search."
+    },
+    {
+      "sourceId": "craigslist-monterey",
+      "zones": [],
+      "status": "results",
+      "notes": "Prunedale and Carmel direct classified posts."
+    },
+    {
+      "sourceId": "spotted-flips",
+      "zones": [],
+      "status": "results",
+      "notes": "County listing index (9 leads); primary duplicates reconciled."
+    },
+    {
+      "sourceId": "at-garage-sale",
+      "zones": [],
+      "status": "results",
+      "notes": "Individual listing search, some direct URL opens failed; source-listed when indexed only."
+    },
+    {
+      "sourceId": "estatesales-org",
+      "zones": [],
+      "status": "results",
+      "notes": "Organizer listings cross-checked; Monday time conflict for Pacific Liquidators retained."
+    },
+    {
+      "sourceId": "estatesales-net",
+      "zones": [],
+      "status": "results",
+      "notes": "Organizer listings cross-checked; Monday time conflict for Pacific Liquidators retained."
+    },
+    {
+      "sourceId": "yard-sale-search",
+      "zones": [],
+      "status": "results",
+      "notes": "Indexed estate listings, used for cross-check only."
+    },
+    {
+      "sourceId": "haggle-map",
+      "zones": [],
+      "status": "results",
+      "notes": "Mirrored classified leads; not independent confirmation."
+    },
+    {
+      "sourceId": "berryessa-flea-market",
+      "zones": [],
+      "status": "results",
+      "notes": "Official recurring hours checked only for this weekend. Holiday exceptions not guessed."
+    },
+    {
+      "sourceId": "official-community-calendars",
+      "zones": [],
+      "status": "zero-results",
+      "notes": "Holiday makers/farm markets not verified as secondhand sourcing events."
+    },
+    {
+      "sourceId": "pacific-liquidators",
+      "zones": [],
+      "status": "failed",
+      "notes": "Organizer URL did not open; organizer-authored estate platform listings used."
+    },
+    {
+      "sourceId": "garage-sale-finder",
+      "zones": [],
+      "status": "results",
+      "notes": "Public indexed listing results; not confirmed independent source."
+    },
+    {
+      "sourceId": "find-a-sale",
+      "zones": [],
+      "status": "zero-results",
+      "notes": "Public discovery search found no additional qualifying unique leads."
+    },
+    {
+      "sourceId": "gsalr",
+      "zones": [],
+      "status": "zero-results",
+      "notes": "Public discovery search found no additional qualifying unique leads."
+    },
+    {
+      "sourceId": "yard-sale-treasure-map",
+      "zones": [],
+      "status": "zero-results",
+      "notes": "Public discovery search found no additional qualifying unique leads."
+    },
+    {
+      "sourceId": "public-web-review",
+      "zones": [
+        "live-oak"
+      ],
+      "status": "results",
+      "query": "live-oak public dated yard garage estate rummage flea thrift liquidation events Dec 18–Jan 1",
+      "notes": "Second sweep; no unsupported events added."
+    },
+    {
+      "sourceId": "public-web-review",
+      "zones": [
+        "morgan-hill"
+      ],
+      "status": "results",
+      "query": "morgan-hill public dated yard garage estate rummage flea thrift liquidation events Dec 18–Jan 1",
+      "notes": "Second sweep; no unsupported events added."
+    },
+    {
+      "sourceId": "public-web-review",
+      "zones": [
+        "la-selva-beach"
+      ],
+      "status": "zero-results",
+      "query": "la-selva-beach public dated yard garage estate rummage flea thrift liquidation events Dec 18–Jan 1",
+      "notes": "Second sweep; no unsupported events added."
+    },
+    {
+      "sourceId": "public-web-review",
+      "zones": [
+        "scotts-valley"
+      ],
+      "status": "zero-results",
+      "query": "scotts-valley public dated yard garage estate rummage flea thrift liquidation events Dec 18–Jan 1",
+      "notes": "Second sweep; no unsupported events added."
+    },
+    {
+      "sourceId": "public-web-review",
+      "zones": [
+        "san-lorenzo-valley"
+      ],
+      "status": "zero-results",
+      "query": "san-lorenzo-valley public dated yard garage estate rummage flea thrift liquidation events Dec 18–Jan 1",
+      "notes": "Second sweep; no unsupported events added."
+    },
+    {
+      "sourceId": "public-web-review",
+      "zones": [
+        "north-coast"
+      ],
+      "status": "zero-results",
+      "query": "north-coast public dated yard garage estate rummage flea thrift liquidation events Dec 18–Jan 1",
+      "notes": "Second sweep; no unsupported events added."
+    },
+    {
+      "sourceId": "public-web-review",
+      "zones": [
+        "campbell"
+      ],
+      "status": "zero-results",
+      "query": "campbell public dated yard garage estate rummage flea thrift liquidation events Dec 18–Jan 1",
+      "notes": "Second sweep; no unsupported events added."
+    },
+    {
+      "sourceId": "public-web-review",
+      "zones": [
+        "saratoga"
+      ],
+      "status": "zero-results",
+      "query": "saratoga public dated yard garage estate rummage flea thrift liquidation events Dec 18–Jan 1",
+      "notes": "Second sweep; no unsupported events added."
+    },
+    {
+      "sourceId": "public-web-review",
+      "zones": [
+        "hollister"
+      ],
+      "status": "zero-results",
+      "query": "hollister public dated yard garage estate rummage flea thrift liquidation events Dec 18–Jan 1",
+      "notes": "Second sweep; no unsupported events added."
+    },
+    {
+      "sourceId": "official-community-calendars",
+      "zones": [],
+      "status": "results",
+      "notes": "AARF dated event; Santa Cruz County Fairgrounds dated market plus tourism-published flea market hours; Auntie Tillie warehouse location."
+    }
+  ],
+  "sales": [
+    {
+      "id": "santa-cruz-lighting-dec19",
+      "title": "European vintage lighting liquidation",
+      "town": "Santa Cruz",
+      "where": "115 Benedict Ave, Santa Cruz, CA 95065",
+      "days": [
+        "2026-12-19"
+      ],
+      "when": "Sat Dec 19 · 9 AM–5 PM",
+      "type": "liquidation",
+      "blurb": "Imported vintage fixtures: chandeliers, sconces, lanterns, table lamps and illuminated mirrors.",
+      "source": {
+        "id": "craigslist-santa-cruz",
+        "label": "Craigslist Santa Cruz",
+        "url": "https://www.craigslist.org/view/d/santa-cruz-massive-european-vintage/1WDByFL41BKNCb5dKzgMeM"
+      },
+      "sources": [
+        {
+          "id": "craigslist-santa-cruz",
+          "label": "Craigslist Santa Cruz",
+          "url": "https://www.craigslist.org/view/d/santa-cruz-massive-european-vintage/1WDByFL41BKNCb5dKzgMeM"
+        },
+        {
+          "id": "spotted-flips",
+          "label": "SpottedFlips",
+          "url": "https://www.spottedflips.com/sales/ca/santa-cruz-county",
+          "index": true
+        }
+      ],
+      "tags": [
+        "lighting",
+        "antiques"
+      ],
+      "sourceListed": true,
+      "detailsComplete": true,
+      "rechecked": true,
+      "firstSeen": "2026-12-18",
+      "lastSeen": "2026-12-18",
+      "strategy": "Seller advertises fixtures from $25 and liquidation discounts. Check wiring condition and maker labels before buying."
+    },
+    {
+      "id": "aptos-sewing-dec18",
+      "title": "Sewing equipment and supplies sale",
+      "town": "Aptos",
+      "where": "Saint Andrews Dr near St Andrews Way, Aptos · house number pending",
+      "days": [
+        "2026-12-18"
+      ],
+      "when": "Fri Dec 18 · hours not listed reliably",
+      "type": "yard",
+      "blurb": "Industrial blind-stitch machine, dress form, sewing accessories and work furniture.",
+      "source": {
+        "id": "craigslist-santa-cruz",
+        "label": "Craigslist Santa Cruz",
+        "url": "https://www.craigslist.org/view/d/aptos-sewing-supplies-sale/pYLecDtJfYcvBBfN2P39f8"
+      },
+      "sources": [
+        {
+          "id": "craigslist-santa-cruz",
+          "label": "Craigslist Santa Cruz",
+          "url": "https://www.craigslist.org/view/d/aptos-sewing-supplies-sale/pYLecDtJfYcvBBfN2P39f8"
+        }
+      ],
+      "tags": [
+        "sewing",
+        "tools"
+      ],
+      "sourceListed": true,
+      "detailsComplete": false,
+      "rechecked": true,
+      "firstSeen": "2026-12-18",
+      "lastSeen": "2026-12-18",
+      "strategy": "Ask to test the industrial machine; check the model plate and included accessories."
+    },
+    {
+      "id": "westside-garage-dec19",
+      "title": "Westside garage sale",
+      "town": "Westside Santa Cruz",
+      "where": "745 Seaside St, Santa Cruz",
+      "days": [
+        "2026-12-19"
+      ],
+      "when": "Sat Dec 19 · 10 AM–5 PM (source listed)",
+      "type": "garage",
+      "blurb": "Inventory not described in the available listing.",
+      "source": {
+        "id": "spotted-flips",
+        "label": "SpottedFlips",
+        "url": "https://www.spottedflips.com/sales/ca/santa-cruz-county",
+        "index": true
+      },
+      "sources": [
+        {
+          "id": "spotted-flips",
+          "label": "SpottedFlips",
+          "url": "https://www.spottedflips.com/sales/ca/santa-cruz-county",
+          "index": true
+        }
+      ],
+      "tags": [],
+      "sourceListed": true,
+      "detailsComplete": true,
+      "rechecked": false,
+      "firstSeen": "2026-12-18",
+      "lastSeen": "2026-12-18"
+    },
+    {
+      "id": "seabright-yard-dec19",
+      "title": "Seabright yard sale",
+      "town": "Seabright, Santa Cruz",
+      "where": "Seabright, Santa Cruz · address pending",
+      "days": [
+        "2026-12-19"
+      ],
+      "when": "Sat Dec 19 · 9 AM–noon (source listed)",
+      "type": "yard",
+      "blurb": "Inventory details not published in the source we could review.",
+      "source": {
+        "id": "spotted-flips",
+        "label": "SpottedFlips",
+        "url": "https://www.spottedflips.com/sales/ca/santa-cruz-county",
+        "index": true
+      },
+      "sources": [
+        {
+          "id": "spotted-flips",
+          "label": "SpottedFlips",
+          "url": "https://www.spottedflips.com/sales/ca/santa-cruz-county",
+          "index": true
+        },
+        {
+          "id": "craigslist-santa-cruz",
+          "label": "Craigslist Santa Cruz",
+          "url": "https://www.craigslist.org/search/subarea/scz?cat=gms&query=santa+cruz",
+          "index": true
+        }
+      ],
+      "tags": [],
+      "sourceListed": true,
+      "detailsComplete": false,
+      "rechecked": false,
+      "firstSeen": "2026-12-18",
+      "lastSeen": "2026-12-18"
+    },
+    {
+      "id": "capitola-garage-dec18",
+      "title": "Capitola weekend garage sale",
+      "town": "Capitola",
+      "where": "Capitola · address pending",
+      "days": [
+        "2026-12-18",
+        "2026-12-19",
+        "2026-12-20"
+      ],
+      "when": "Fri–Sun Dec 18–20 · 6 AM–noon (source listed)",
+      "type": "garage",
+      "blurb": "Public listing names a weekend sale; inventory and exact location are pending.",
+      "source": {
+        "id": "spotted-flips",
+        "label": "SpottedFlips",
+        "url": "https://www.spottedflips.com/sales/ca/santa-cruz-county",
+        "index": true
+      },
+      "sources": [
+        {
+          "id": "spotted-flips",
+          "label": "SpottedFlips",
+          "url": "https://www.spottedflips.com/sales/ca/santa-cruz-county",
+          "index": true
+        }
+      ],
+      "tags": [],
+      "sourceListed": true,
+      "detailsComplete": false,
+      "rechecked": false,
+      "firstSeen": "2026-12-18",
+      "lastSeen": "2026-12-18",
+      "observedAt": "2026-12-19T04:31:32Z"
+    },
+    {
+      "id": "aptos-jewelry-dec19",
+      "title": "Aptos estate jewelry sale",
+      "town": "Aptos",
+      "where": "Aptos · address pending",
+      "days": [
+        "2026-12-19"
+      ],
+      "when": "Sat Dec 19 · 9 AM–3 PM (source listed)",
+      "type": "estate",
+      "blurb": "Jewelry advertised; source gallery includes costume jewelry. Metal content and maker attributions are not verified.",
+      "source": {
+        "id": "spotted-flips",
+        "label": "SpottedFlips",
+        "url": "https://www.spottedflips.com/sales/ca/aptos/estate-sale-580334"
+      },
+      "sources": [
+        {
+          "id": "spotted-flips",
+          "label": "SpottedFlips",
+          "url": "https://www.spottedflips.com/sales/ca/aptos/estate-sale-580334"
+        },
+        {
+          "id": "haggle-map",
+          "label": "Haggle Map",
+          "url": "https://www.hagglemap.com/garage-sales/ca/aptos",
+          "index": true
+        }
+      ],
+      "tags": [
+        "jewelry"
+      ],
+      "sourceListed": true,
+      "detailsComplete": false,
+      "rechecked": false,
+      "firstSeen": "2026-12-18",
+      "lastSeen": "2026-12-18",
+      "strategy": "Look for signed costume pieces and clearly marked precious metals; verify stamps rather than assuming sterling."
+    },
+    {
+      "id": "watsonville-east-lake-yard-dec18",
+      "title": "East Lake yard sale",
+      "town": "Watsonville",
+      "where": "610 East Lake Ave, Watsonville",
+      "days": [
+        "2026-12-18"
+      ],
+      "when": "Fri Dec 18 · 6 AM–noon (source listed)",
+      "type": "yard",
+      "blurb": "Men’s and women’s clothing and household goods.",
+      "source": {
+        "id": "at-garage-sale",
+        "label": "At Garage Sale",
+        "url": "https://www.atgaragesale.com/yard-sale/1929268"
+      },
+      "sources": [
+        {
+          "id": "at-garage-sale",
+          "label": "At Garage Sale",
+          "url": "https://www.atgaragesale.com/yard-sale/1929268"
+        },
+        {
+          "id": "spotted-flips",
+          "label": "SpottedFlips",
+          "url": "https://www.spottedflips.com/sales/ca/santa-cruz-county",
+          "index": true
+        }
+      ],
+      "tags": [
+        "clothing"
+      ],
+      "sourceListed": true,
+      "detailsComplete": true,
+      "rechecked": false,
+      "firstSeen": "2026-12-18",
+      "lastSeen": "2026-12-18",
+      "observedAt": "2026-12-19T04:31:32Z"
+    },
+    {
+      "id": "watsonville-spruce-estate-dec18",
+      "title": "Spruce Circle estate sale",
+      "town": "Watsonville",
+      "where": "434 Spruce Cir, Watsonville",
+      "days": [
+        "2026-12-18",
+        "2026-12-19",
+        "2026-12-20"
+      ],
+      "when": "Fri–Sun Dec 18–20 · 10 AM–4 PM (source listed)",
+      "type": "estate",
+      "blurb": "Inventory not described in the available listing.",
+      "source": {
+        "id": "spotted-flips",
+        "label": "SpottedFlips",
+        "url": "https://www.spottedflips.com/sales/ca/santa-cruz-county",
+        "index": true
+      },
+      "sources": [
+        {
+          "id": "spotted-flips",
+          "label": "SpottedFlips",
+          "url": "https://www.spottedflips.com/sales/ca/santa-cruz-county",
+          "index": true
+        }
+      ],
+      "tags": [],
+      "sourceListed": true,
+      "detailsComplete": true,
+      "rechecked": false,
+      "firstSeen": "2026-12-18",
+      "lastSeen": "2026-12-18"
+    },
+    {
+      "id": "watsonville-pacific-dec19",
+      "title": "Pacific Liquidators estate liquidation",
+      "town": "Watsonville",
+      "where": "2327 Freedom Blvd, Watsonville, CA 95076",
+      "days": [
+        "2026-12-19",
+        "2026-12-20",
+        "2026-12-21"
+      ],
+      "when": "Sat–Sun Dec 19–20 · 9 AM–3 PM; Mon Dec 21 · 9 AM, closing time varies by listing (2 or 3 PM)",
+      "type": "estate",
+      "blurb": "Antique furniture, clocks, signed art, dolls, china, glassware, pottery, brass and copper, lighting, vintage books, tools and sewing supplies.",
+      "source": {
+        "id": "estatesales-org",
+        "label": "EstateSales.org",
+        "url": "https://estatesales.org/estate-sales/ca/watsonville/95076/a-pickers-paradise-lastminute-watsonville-2478779"
+      },
+      "sources": [
+        {
+          "id": "estatesales-org",
+          "label": "EstateSales.org",
+          "url": "https://estatesales.org/estate-sales/ca/watsonville/95076/a-pickers-paradise-lastminute-watsonville-2478779"
+        },
+        {
+          "id": "estatesales-net",
+          "label": "EstateSales.NET",
+          "url": "https://frontdoor.estatesales.net/CA/Watsonville/95076/5195262"
+        }
+      ],
+      "tags": [
+        "antiques",
+        "furniture",
+        "clocks",
+        "art",
+        "toys",
+        "glassware",
+        "pottery",
+        "lighting",
+        "books",
+        "tools",
+        "sewing"
+      ],
+      "sourceListed": true,
+      "detailsComplete": false,
+      "rechecked": false,
+      "firstSeen": "2026-12-18",
+      "lastSeen": "2026-12-18",
+      "organizer": "Pacific Liquidators",
+      "strategy": "Organizer describes unsorted stock and a three-day liquidation; bring packing material and check any clock maker marks, pottery bases and signatures. Confirm Monday closing time."
+    },
+    {
+      "id": "soquel-warehouse-tillie-dec19",
+      "title": "Auntie Tillie’s antiques warehouse weekend",
+      "town": "Soquel",
+      "where": "2800 S Rodeo Gulch Rd #F, Soquel",
+      "days": [
+        "2026-12-19",
+        "2026-12-20"
+      ],
+      "when": "Sat–Sun Dec 19–20 · 10 AM opening in seller series; close not confirmed",
+      "type": "antique-market",
+      "blurb": "Multi-vendor warehouse with vintage furniture, books, sewing and craft materials, baskets and rustic decorations.",
+      "source": {
+        "id": "craigslist-santa-cruz",
+        "label": "Craigslist Santa Cruz",
+        "url": "https://www.craigslist.org/view/d/capitola-antiques-warehouse-by-auntie/kct6R5nBZjtHd2XczJdeF4"
+      },
+      "sources": [
+        {
+          "id": "craigslist-santa-cruz",
+          "label": "Craigslist Santa Cruz",
+          "url": "https://www.craigslist.org/view/d/capitola-antiques-warehouse-by-auntie/kct6R5nBZjtHd2XczJdeF4"
+        },
+        {
+          "id": "craigslist-santa-cruz",
+          "label": "Craigslist Santa Cruz",
+          "url": "https://www.craigslist.org/search/subarea/scz?cat=gms&query=santa+cruz",
+          "index": true
+        },
+        {
+          "id": "official-community-calendars",
+          "label": "Auntie Tillie’s warehouse address",
+          "url": "https://auntietilliesantiques.com/"
+        }
+      ],
+      "tags": [
+        "antiques",
+        "furniture",
+        "books",
+        "sewing",
+        "art"
+      ],
+      "sourceListed": true,
+      "detailsComplete": false,
+      "rechecked": false,
+      "firstSeen": "2026-12-18",
+      "lastSeen": "2026-12-18",
+      "strategy": "Organizer lists warehouse unit F; usual schedule is first and third weekends. Confirm closing time directly before travel.",
+      "observedAt": "2026-12-19T04:31:32Z"
+    },
+    {
+      "id": "santa-cruz-bike-dec19",
+      "title": "One-day bicycle sale",
+      "town": "Santa Cruz",
+      "where": "Santa Cruz · address pending",
+      "days": [
+        "2026-12-19"
+      ],
+      "when": "Sat Dec 19 · hours pending",
+      "type": "yard",
+      "blurb": "Bicycle sale advertised in the local classified index; individual models and prices not verified.",
+      "source": {
+        "id": "craigslist-santa-cruz",
+        "label": "Craigslist Santa Cruz",
+        "url": "https://www.craigslist.org/search/subarea/scz?cat=gms&query=santa+cruz",
+        "index": true
+      },
+      "sources": [
+        {
+          "id": "craigslist-santa-cruz",
+          "label": "Craigslist Santa Cruz",
+          "url": "https://www.craigslist.org/search/subarea/scz?cat=gms&query=santa+cruz",
+          "index": true
+        },
+        {
+          "id": "craigslist-santa-cruz",
+          "label": "Craigslist Santa Cruz",
+          "url": "https://www.craigslist.org/search/city/santa-cruz-ca?cat=bia",
+          "index": true
+        }
+      ],
+      "tags": [
+        "bicycles"
+      ],
+      "sourceListed": true,
+      "detailsComplete": false,
+      "rechecked": false,
+      "firstSeen": "2026-12-18",
+      "lastSeen": "2026-12-18"
+    },
+    {
+      "id": "san-jose-flea-market-dec",
+      "title": "Berryessa Flea Market",
+      "town": "San Jose",
+      "where": "1590 Berryessa Rd, San Jose, CA 95133",
+      "days": [
+        "2026-12-18",
+        "2026-12-19",
+        "2026-12-20"
+      ],
+      "when": "Fri–Sun Dec 18–20 · typically 6 AM–5 PM; check market hours",
+      "type": "flea",
+      "blurb": "Official market lists antiques, books, collectibles, clothing, tools, jewelry and electronics among its vendor categories.",
+      "source": {
+        "id": "berryessa-flea-market",
+        "label": "Berryessa Flea Market official calendar",
+        "url": "https://sjfm.com/generalinfo/"
+      },
+      "sources": [
+        {
+          "id": "berryessa-flea-market",
+          "label": "Berryessa Flea Market official calendar",
+          "url": "https://sjfm.com/generalinfo/"
+        }
+      ],
+      "tags": [
+        "antiques",
+        "books",
+        "collectibles",
+        "clothing",
+        "tools",
+        "jewelry",
+        "electronics"
+      ],
+      "sourceListed": true,
+      "detailsComplete": true,
+      "rechecked": true,
+      "firstSeen": "2026-12-18",
+      "lastSeen": "2026-12-18",
+      "organizer": "San Jose Flea Market",
+      "strategy": "Individual vendor stock varies; browse early for selection and verify the vendor’s asking price."
+    },
+    {
+      "id": "gilroy-hoey-dec19",
+      "title": "Hoey Ranch primitive barn sale",
+      "town": "Gilroy",
+      "where": "2480 Hecker Pass Hwy, Gilroy, CA 95020",
+      "days": [
+        "2026-12-19",
+        "2026-12-20"
+      ],
+      "when": "Sat–Sun Dec 19–20 · 11 AM–3 PM",
+      "type": "estate",
+      "blurb": "Garden antiques, primitive barn pieces, agricultural equipment and yard art.",
+      "source": {
+        "id": "estatesales-org",
+        "label": "EstateSales.org",
+        "url": "https://estatesales.org/estate-sales/ca/gilroy/95020/primitive-barn-stuff-yard-art-2478487"
+      },
+      "sources": [
+        {
+          "id": "estatesales-org",
+          "label": "EstateSales.org",
+          "url": "https://estatesales.org/estate-sales/ca/gilroy/95020/primitive-barn-stuff-yard-art-2478487"
+        },
+        {
+          "id": "spotted-flips",
+          "label": "SpottedFlips",
+          "url": "https://www.spottedflips.com/sales/ca/gilroy/estate-sale-2480-hecker-pass-hwy-2106937"
+        }
+      ],
+      "tags": [
+        "antiques",
+        "art",
+        "tools"
+      ],
+      "sourceListed": true,
+      "detailsComplete": true,
+      "rechecked": false,
+      "firstSeen": "2026-12-18",
+      "lastSeen": "2026-12-18",
+      "organizer": "The Barn at Hoey Ranch"
+    },
+    {
+      "id": "santa-clara-harvard-dec19",
+      "title": "Harvard Avenue clearance garage sale",
+      "town": "Santa Clara",
+      "where": "661 Harvard Ave, Santa Clara, CA 95051",
+      "days": [
+        "2026-12-19",
+        "2026-12-20"
+      ],
+      "when": "Sat–Sun Dec 19–20 · 9 AM–4 PM",
+      "type": "garage",
+      "blurb": "Vintage household pieces, festive decorations, glassware, toys and games.",
+      "source": {
+        "id": "craigslist-south-bay",
+        "label": "Craigslist South Bay sale",
+        "url": "https://www.craigslist.org/view/d/santa-clara-50-off-needs-to-go-garage/cjpiJASKSbKDjetqmUhNxg"
+      },
+      "sources": [
+        {
+          "id": "craigslist-south-bay",
+          "label": "Craigslist South Bay sale",
+          "url": "https://www.craigslist.org/view/d/santa-clara-50-off-needs-to-go-garage/cjpiJASKSbKDjetqmUhNxg"
+        }
+      ],
+      "tags": [
+        "collectibles",
+        "glassware",
+        "toys",
+        "holiday decor"
+      ],
+      "sourceListed": true,
+      "detailsComplete": true,
+      "rechecked": true,
+      "firstSeen": "2026-12-18",
+      "lastSeen": "2026-12-18",
+      "strategy": "Seller advertises half off marked prices both days."
+    },
+    {
+      "id": "san-jose-tiverton-dec19",
+      "title": "Department 56 and Christmas collectibles sale",
+      "town": "San Jose",
+      "where": "3896 Tiverton Dr, San Jose, CA 95121",
+      "days": [
+        "2026-12-19"
+      ],
+      "when": "Sat Dec 19 · 9 AM–3 PM",
+      "type": "yard",
+      "blurb": "Department 56 pieces and other Christmas decor advertised.",
+      "source": {
+        "id": "at-garage-sale",
+        "label": "At Garage Sale",
+        "url": "https://www.atgaragesale.com/yard-sale/1926600"
+      },
+      "sources": [
+        {
+          "id": "at-garage-sale",
+          "label": "At Garage Sale",
+          "url": "https://www.atgaragesale.com/yard-sale/1926600"
+        }
+      ],
+      "tags": [
+        "collectibles",
+        "holiday decor"
+      ],
+      "sourceListed": true,
+      "detailsComplete": true,
+      "rechecked": false,
+      "firstSeen": "2026-12-18",
+      "lastSeen": "2026-12-18",
+      "curated": true,
+      "strategy": "Check model names, original boxes and whether cords and accessories are included."
+    },
+    {
+      "id": "los-gatos-happy-dragon-dec19",
+      "title": "Happy Dragon thrift fill-a-bag sale",
+      "town": "Los Gatos",
+      "where": "245 W Main St, Los Gatos",
+      "days": [
+        "2026-12-19"
+      ],
+      "when": "Sat Dec 19 · 10 AM–4 PM",
+      "type": "thrift-event",
+      "blurb": "Nonprofit thrift event with clothing, shoes, art, books, toys, linens and housewares.",
+      "source": {
+        "id": "at-garage-sale",
+        "label": "At Garage Sale",
+        "url": "https://www.atgaragesale.com/yard-sale/1929187"
+      },
+      "sources": [
+        {
+          "id": "at-garage-sale",
+          "label": "At Garage Sale",
+          "url": "https://www.atgaragesale.com/yard-sale/1929187"
+        }
+      ],
+      "tags": [
+        "clothing",
+        "art",
+        "books",
+        "toys"
+      ],
+      "sourceListed": true,
+      "detailsComplete": true,
+      "rechecked": false,
+      "firstSeen": "2026-12-18",
+      "lastSeen": "2026-12-18",
+      "organizer": "Happy Dragon Thrift Shop",
+      "strategy": "First bag advertised at $25; lower prices on additional bags and half off large items."
+    },
+    {
+      "id": "san-jose-spencer-dec18",
+      "title": "Willow Glen moving sale",
+      "town": "San Jose",
+      "where": "1363 Spencer Ave, San Jose",
+      "days": [
+        "2026-12-18",
+        "2026-12-19"
+      ],
+      "when": "Fri Dec 18 · 2–6 PM; Sat Dec 19 · 9 AM–2 PM",
+      "type": "moving",
+      "blurb": "Furniture, exercise and kitchen equipment, toys including Lego, clothes and shoes.",
+      "source": {
+        "id": "at-garage-sale",
+        "label": "At Garage Sale",
+        "url": "https://www.atgaragesale.com/yard-sale/1929243"
+      },
+      "sources": [
+        {
+          "id": "at-garage-sale",
+          "label": "At Garage Sale",
+          "url": "https://www.atgaragesale.com/yard-sale/1929243"
+        }
+      ],
+      "tags": [
+        "furniture",
+        "toys",
+        "clothing"
+      ],
+      "sourceListed": true,
+      "detailsComplete": true,
+      "rechecked": false,
+      "firstSeen": "2026-12-18",
+      "lastSeen": "2026-12-18"
+    },
+    {
+      "id": "san-jose-estate-dec19",
+      "title": "San Jose estate sale: art and furniture",
+      "town": "San Jose",
+      "where": "San Jose · exact address pending",
+      "days": [
+        "2026-12-19",
+        "2026-12-20"
+      ],
+      "when": "Sat–Sun Dec 19–20 · 10 AM start; closing pending",
+      "type": "estate",
+      "blurb": "Original art, books, furniture, vintage paperweights and mid-century items.",
+      "source": {
+        "id": "at-garage-sale",
+        "label": "At Garage Sale",
+        "url": "https://www.atgaragesale.com/yard-sale/1928704"
+      },
+      "sources": [
+        {
+          "id": "at-garage-sale",
+          "label": "At Garage Sale",
+          "url": "https://www.atgaragesale.com/yard-sale/1928704"
+        }
+      ],
+      "tags": [
+        "art",
+        "furniture",
+        "books",
+        "glassware",
+        "mid-century"
+      ],
+      "sourceListed": true,
+      "detailsComplete": false,
+      "rechecked": false,
+      "firstSeen": "2026-12-18",
+      "lastSeen": "2026-12-18"
+    },
+    {
+      "id": "los-gatos-golf-links-dec20",
+      "title": "Golf Links Drive estate sale",
+      "town": "Los Gatos",
+      "where": "14870 Golf Links Dr, Los Gatos",
+      "days": [
+        "2026-12-20"
+      ],
+      "when": "Sun Dec 20 · 11 AM–4 PM",
+      "type": "estate",
+      "blurb": "Men’s XL clothing, shoes marked size 11.5, tools, electronics, glassware, furniture and flatware.",
+      "source": {
+        "id": "at-garage-sale",
+        "label": "At Garage Sale",
+        "url": "https://www.atgaragesale.com/yard-sale/1927455"
+      },
+      "sources": [
+        {
+          "id": "at-garage-sale",
+          "label": "At Garage Sale",
+          "url": "https://www.atgaragesale.com/yard-sale/1927455"
+        }
+      ],
+      "tags": [
+        "clothing",
+        "tools",
+        "electronics",
+        "glassware",
+        "furniture"
+      ],
+      "sourceListed": true,
+      "detailsComplete": true,
+      "rechecked": false,
+      "firstSeen": "2026-12-18",
+      "lastSeen": "2026-12-18"
+    },
+    {
+      "id": "san-jose-almaden-dec19",
+      "title": "Almaden Valley downsizing sale",
+      "town": "San Jose",
+      "where": "6803 Leyland Park Dr, San Jose, CA 95120",
+      "days": [
+        "2026-12-19"
+      ],
+      "when": "Sat Dec 19 · 9 AM–2 PM",
+      "type": "garage",
+      "blurb": "Vintage collectibles, furniture, cameras and electronics; source advertises lower prices.",
+      "source": {
+        "id": "at-garage-sale",
+        "label": "At Garage Sale",
+        "url": "https://www.atgaragesale.com/yard-sale/1929188"
+      },
+      "sources": [
+        {
+          "id": "at-garage-sale",
+          "label": "At Garage Sale",
+          "url": "https://www.atgaragesale.com/yard-sale/1929188"
+        }
+      ],
+      "tags": [
+        "collectibles",
+        "furniture",
+        "cameras",
+        "electronics"
+      ],
+      "sourceListed": true,
+      "detailsComplete": true,
+      "rechecked": false,
+      "firstSeen": "2026-12-18",
+      "lastSeen": "2026-12-18",
+      "strategy": "Listing body specifies Saturday only; check camera battery compartments, lenses and model plates."
+    },
+    {
+      "id": "carmel-modena-dec18",
+      "title": "Modena Carmel estate sale",
+      "town": "Carmel",
+      "where": "25155 Flanders Dr, Carmel, CA 93923",
+      "days": [
+        "2026-12-18",
+        "2026-12-19",
+        "2026-12-20"
+      ],
+      "when": "Fri/Sun Dec 18 & 20 · 10 AM–2 PM; Sat Dec 19 · 10 AM–4 PM",
+      "type": "estate",
+      "blurb": "Vintage toys and trains, music memorabilia, California art and pottery, glassware, rugs and furniture.",
+      "source": {
+        "id": "estatesales-org",
+        "label": "EstateSales.org",
+        "url": "https://estatesales.org/estate-sales/ca/carmel/93923/chief-of-staff-estate-sale-2477897"
+      },
+      "sources": [
+        {
+          "id": "estatesales-org",
+          "label": "EstateSales.org",
+          "url": "https://estatesales.org/estate-sales/ca/carmel/93923/chief-of-staff-estate-sale-2477897"
+        },
+        {
+          "id": "craigslist-monterey",
+          "label": "Craigslist Monterey sale",
+          "url": "https://www.craigslist.org/view/d/carmel-fancy-estate-sale-in-carmel-ca/8WyCoXdKmLiCkfAMiacHun"
+        }
+      ],
+      "tags": [
+        "toys",
+        "collectibles",
+        "art",
+        "pottery",
+        "glassware",
+        "furniture"
+      ],
+      "sourceListed": true,
+      "detailsComplete": true,
+      "rechecked": true,
+      "firstSeen": "2026-12-18",
+      "lastSeen": "2026-12-18",
+      "organizer": "Modena Estate Sales",
+      "strategy": "Organizer advertises 266 photos and warns of weak reception; bring an alternate payment method. Check train manufacturer and pottery base marks."
+    },
+    {
+      "id": "salinas-prunedale-dec18",
+      "title": "Prunedale multi-category yard sale",
+      "town": "Salinas",
+      "where": "10770 Ralph Ln, Salinas, CA 93907",
+      "days": [
+        "2026-12-18",
+        "2026-12-19"
+      ],
+      "when": "Fri–Sat Dec 18–19 · 8 AM start; close not listed",
+      "type": "yard",
+      "blurb": "Clothing for adults and children, patio furniture, planters and home decor.",
+      "source": {
+        "id": "craigslist-monterey",
+        "label": "Craigslist Monterey sale",
+        "url": "https://www.craigslist.org/view/d/salinas-yard-sale-in-salinas/a4KBhoiUP2jhrD8BM58G1X"
+      },
+      "sources": [
+        {
+          "id": "craigslist-monterey",
+          "label": "Craigslist Monterey sale",
+          "url": "https://www.craigslist.org/view/d/salinas-yard-sale-in-salinas/a4KBhoiUP2jhrD8BM58G1X"
+        },
+        {
+          "id": "craigslist-monterey",
+          "label": "Craigslist Monterey sale",
+          "url": "https://www.craigslist.org/view/d/gilroy-yard-sale-in-prunedale/26ys1rEGaojBTAEFuX6Gj5"
+        }
+      ],
+      "tags": [
+        "clothing",
+        "furniture"
+      ],
+      "sourceListed": true,
+      "detailsComplete": false,
+      "rechecked": true,
+      "firstSeen": "2026-12-18",
+      "lastSeen": "2026-12-18",
+      "curated": true
+    },
+    {
+      "id": "seaside-baycrest-dec18",
+      "title": "Seaside Highlands garage sale",
+      "town": "Seaside",
+      "where": "4273 Bay Crest Cir, Seaside",
+      "days": [
+        "2026-12-18",
+        "2026-12-19"
+      ],
+      "when": "Fri–Sat Dec 18–19 · 9 AM–2 PM",
+      "type": "garage",
+      "blurb": "Clothing, shoes, holiday decor, home goods, kitchen items and some packaged new goods.",
+      "source": {
+        "id": "at-garage-sale",
+        "label": "At Garage Sale",
+        "url": "https://www.atgaragesale.com/yard-sale/1928048"
+      },
+      "sources": [
+        {
+          "id": "at-garage-sale",
+          "label": "At Garage Sale",
+          "url": "https://www.atgaragesale.com/yard-sale/1928048"
+        }
+      ],
+      "tags": [
+        "clothing",
+        "holiday decor"
+      ],
+      "sourceListed": true,
+      "detailsComplete": true,
+      "rechecked": false,
+      "firstSeen": "2026-12-18",
+      "lastSeen": "2026-12-18",
+      "curated": true
+    },
+    {
+      "id": "live-oak-comics-dec19",
+      "title": "Comics, graphic novels and tabletop games sale",
+      "town": "Live Oak, Santa Cruz",
+      "where": "1240 Thompson Ave, Santa Cruz, CA 95062",
+      "days": [
+        "2026-12-19"
+      ],
+      "when": "Sat Dec 19 · 9 AM–noon",
+      "type": "yard",
+      "blurb": "Marvel, DC and independent comics, first issues, D&D games and Santa Cruz history books. Seller lists many single books at $1–2.",
+      "source": {
+        "id": "at-garage-sale",
+        "label": "At Garage Sale",
+        "url": "https://www.atgaragesale.com/yard-sale/1929813"
+      },
+      "sources": [
+        {
+          "id": "at-garage-sale",
+          "label": "At Garage Sale",
+          "url": "https://www.atgaragesale.com/yard-sale/1929813"
+        },
+        {
+          "id": "official-community-calendars",
+          "label": "Venue address confirmation",
+          "url": "https://autocollisionsantacruz.com/contact-us/"
+        }
+      ],
+      "tags": [
+        "books",
+        "collectibles",
+        "comics"
+      ],
+      "sourceListed": true,
+      "detailsComplete": true,
+      "rechecked": false,
+      "firstSeen": "2026-12-18",
+      "lastSeen": "2026-12-18",
+      "observedAt": "2026-12-19T04:31:32Z",
+      "strategy": "Look for clean first issues and complete RPG books; cash requested. Address is in front of AA Auto Collision."
+    },
+    {
+      "id": "santa-cruz-branciforte-dec19",
+      "title": "North Branciforte collectibles and tools yard sale",
+      "town": "Santa Cruz",
+      "where": "1226 N Branciforte Ave, Santa Cruz, CA 95062",
+      "days": [
+        "2026-12-19"
+      ],
+      "when": "Sat Dec 19 · hours not listed",
+      "type": "yard",
+      "blurb": "Mixed inventory including collectibles and tools; seller reports additional items beyond the listing photos.",
+      "source": {
+        "id": "at-garage-sale",
+        "label": "At Garage Sale",
+        "url": "https://www.atgaragesale.com/yard-sale/1929812"
+      },
+      "sources": [
+        {
+          "id": "at-garage-sale",
+          "label": "At Garage Sale",
+          "url": "https://www.atgaragesale.com/yard-sale/1929812"
+        }
+      ],
+      "tags": [
+        "collectibles",
+        "tools"
+      ],
+      "sourceListed": true,
+      "detailsComplete": false,
+      "rechecked": false,
+      "firstSeen": "2026-12-18",
+      "lastSeen": "2026-12-18",
+      "observedAt": "2026-12-19T04:31:32Z",
+      "strategy": "Check the listing for opening hours before driving; look for maker marks and tool condition."
+    },
+    {
+      "id": "morgan-hill-aarf-dec19",
+      "title": "AARF charity thrift and sidewalk sale",
+      "town": "Morgan Hill",
+      "where": "16375 Monterey Rd, Morgan Hill, CA 95037",
+      "days": [
+        "2026-12-19"
+      ],
+      "when": "Sat Dec 19 · noon–4 PM",
+      "type": "thrift-event",
+      "blurb": "Organizer advertises cashmere, wool, silk, designer clothing, leather bags, jewelry, home goods and dollar racks.",
+      "source": {
+        "id": "official-community-calendars",
+        "label": "All Animal Rescue & Friends",
+        "url": "https://www.aarflove.org/new-events/2026-1-wkbg6"
+      },
+      "sources": [
+        {
+          "id": "official-community-calendars",
+          "label": "All Animal Rescue & Friends",
+          "url": "https://www.aarflove.org/new-events/2026-1-wkbg6"
+        }
+      ],
+      "tags": [
+        "designer",
+        "clothing",
+        "jewelry",
+        "vintage clothing",
+        "housewares"
+      ],
+      "sourceListed": true,
+      "detailsComplete": true,
+      "rechecked": true,
+      "firstSeen": "2026-12-18",
+      "lastSeen": "2026-12-18",
+      "observedAt": "2026-12-19T04:31:32Z",
+      "strategy": "Check fabric and brand labels, leather condition and jewelry marks; organizer advertises $1 racks."
+    },
+    {
+      "id": "watsonville-fairgrounds-flea-dec20",
+      "title": "El Mercado Popular flea market",
+      "town": "Watsonville",
+      "where": "2601 East Lake Ave, Watsonville, CA 95076",
+      "days": [
+        "2026-12-20"
+      ],
+      "when": "Sun Dec 20 · flea market 9 AM–4 PM (published recurring hours)",
+      "type": "flea",
+      "blurb": "Sunday flea market alongside the fairgrounds farmers market. Vendor inventory varies; no individual items guaranteed.",
+      "source": {
+        "id": "official-community-calendars",
+        "label": "Santa Cruz County Fairgrounds",
+        "url": "https://www.santacruzfair.com/santa-cruz-county-fairgrounds-events/626-parking-lot-farmers-market-12-20-2026"
+      },
+      "sources": [
+        {
+          "id": "official-community-calendars",
+          "label": "Santa Cruz County Fairgrounds",
+          "url": "https://www.santacruzfair.com/santa-cruz-county-fairgrounds-events/626-parking-lot-farmers-market-12-20-2026"
+        },
+        {
+          "id": "official-community-calendars",
+          "label": "Visit Santa Cruz County flea-market hours",
+          "url": "https://www.santacruz.org/listings/santa-cruz-county-fairgrounds-certified-farmers-market/"
+        }
+      ],
+      "tags": [
+        "flea market"
+      ],
+      "sourceListed": true,
+      "detailsComplete": true,
+      "rechecked": true,
+      "firstSeen": "2026-12-18",
+      "lastSeen": "2026-12-18",
+      "observedAt": "2026-12-19T04:31:32Z",
+      "strategy": "Go to the flea market sellers rather than the produce stalls; verify current hours before departure."
+    },
+    {
+      "id": "san-jose-hull-yard-dec19",
+      "title": "Hull Avenue vintage and household yard sale",
+      "town": "San Jose",
+      "where": "326 Hull Ave, San Jose",
+      "days": [
+        "2026-12-19",
+        "2026-12-20"
+      ],
+      "when": "Sat–Sun Dec 19–20 · 9 AM–3 PM, weather permitting",
+      "type": "yard",
+      "blurb": "Vintage household goods, glassware, tools, picture frames and clothing advertised.",
+      "source": {
+        "id": "at-garage-sale",
+        "label": "At Garage Sale",
+        "url": "https://atgaragesale.com/yard-sale/1929432"
+      },
+      "sources": [
+        {
+          "id": "at-garage-sale",
+          "label": "At Garage Sale",
+          "url": "https://atgaragesale.com/yard-sale/1929432"
+        }
+      ],
+      "tags": [
+        "glassware",
+        "tools",
+        "art",
+        "clothing",
+        "collectibles"
+      ],
+      "sourceListed": true,
+      "detailsComplete": true,
+      "rechecked": false,
+      "firstSeen": "2026-12-18",
+      "lastSeen": "2026-12-18",
+      "observedAt": "2026-12-19T04:31:32Z",
+      "strategy": "Check tool condition and vintage glass for chips; check weather and source before going."
+    },
+    {
+      "id": "santa-cruz-callahans-jewelry-dec19",
+      "title": "Callahan’s vintage jewelry sale",
+      "town": "Santa Cruz",
+      "where": "507 Water St, Santa Cruz",
+      "days": [
+        "2026-12-19"
+      ],
+      "when": "Sat Dec 19 · 3 PM start; close not listed",
+      "type": "community",
+      "blurb": "Seller advertises vintage rings, necklaces, earrings and bracelets; 21+ venue.",
+      "source": {
+        "id": "at-garage-sale",
+        "label": "At Garage Sale",
+        "url": "https://www.atgaragesale.com/yard-sale/1927240"
+      },
+      "sources": [
+        {
+          "id": "at-garage-sale",
+          "label": "At Garage Sale",
+          "url": "https://www.atgaragesale.com/yard-sale/1927240"
+        }
+      ],
+      "tags": [
+        "jewelry",
+        "collectibles"
+      ],
+      "sourceListed": true,
+      "detailsComplete": false,
+      "rechecked": false,
+      "firstSeen": "2026-12-18",
+      "lastSeen": "2026-12-18",
+      "observedAt": "2026-12-19T04:31:32Z",
+      "strategy": "Inspect clasps, hallmarks and stone settings. Confirm event and closing time; 21+ venue."
+    }
+  ]
+}

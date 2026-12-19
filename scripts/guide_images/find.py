@@ -20,22 +20,38 @@ import argparse, glob, html, io, json, os, re, sys, time, urllib.parse, urllib.r
 from PIL import Image, ImageDraw, ImageFont
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+from deepseek_budget import complete
+
 GUIDES = os.path.join(ROOT, "src", "content", "guides")
+QUALITY = os.path.join(ROOT, "data", "guide-quality")
 UA = "ThriftyFlippazGuidePhotos/1.0 (https://thriftyflippaz.com; thriftyflippaz@gmail.com)"
 OK_LICENSE = re.compile(r"^(cc0|public domain|pd|pdm|cc by(-sa)?( \d(\.\d)?)?.*)$", re.I)
 BAD_LICENSE = re.compile(r"\b(nc|nd|non-?commercial|no ?deriv|fair use|gfdl)\b", re.I)
 PER_POINT = 4
+# Real photos only: book/magazine scans (djvu, pdf), TIFF archive masters and archaeology finds
+# (Portable Antiquities Scheme "FindID") kept filling review sheets with unusable candidates (2026-12-06).
+PHOTO_MIME = {"image/jpeg", "image/png", "image/webp"}
+JUNK_TITLE = re.compile(r"FindID|\.(djvu|pdf|tiff?)\b|\bpage \d+\b|\bvol(ume)?\.? ?\d+", re.I)
+STOP = set("a an and the of for with on in to or vs old vintage antique real fake how what is are".split())
 
 
-def get_json(url, tries=3):
+def relevant(title, query):
+    """Keep a candidate only if its title shares a real word with the query (drops random hits)."""
+    words = {w for w in re.findall(r"[a-z0-9']+", query.lower()) if len(w) > 2 and w not in STOP}
+    have = set(re.findall(r"[a-z0-9']+", (title or "").lower()))
+    return bool(words & have) and not JUNK_TITLE.search(title or "")
+
+
+def get_json(url, tries=3, timeout=40):
     for i in range(tries):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": UA})
-            return json.load(urllib.request.urlopen(req, timeout=40))
+            return json.load(urllib.request.urlopen(req, timeout=timeout))
         except Exception as e:  # rate limits / transient
             if i == tries - 1:
                 print("  ! fetch failed:", url[:90], e)
-                return {}
+                return None
             time.sleep(3 * (i + 1))
 
 
@@ -51,8 +67,27 @@ def figures_in(body):
     return len(re.findall(r'class="tf-idfig"|!\[', body))
 
 
+def json_guides():
+    """Guides written as data (src/content/guide-data/*.json) as (path, meta, body). The body is
+    plain text in heading form ("## Check: title") so point-finding and anchors work as for Markdown."""
+    out = []
+    for p in sorted(glob.glob(os.path.join(ROOT, "src", "content", "guide-data", "*.json"))):
+        g = json.load(open(p, encoding="utf-8"))
+        parts = [g.get("intro", "")]
+        for ch in g.get("checks", []):
+            parts.append(f"## {ch['title']}\n\n{ch['lead']}\n\n" + "\n".join(f"**{r['see']}**: {r['means']}" for r in ch["rows"]))
+            parts += ['<figure class="tf-idfig">'] * len(ch.get("figures") or [])
+        out.append((p, {"title": g["title"], "slug": g["slug"], "category": g["category"]}, "\n\n".join(parts)))
+    return out
+
+
 def pick_guides(count, slug=None, done=()):
     rows = []
+    for p, meta, body in json_guides():
+        s = meta["slug"]
+        if (slug and s != slug) or (not slug and s in done):
+            continue
+        rows.append((figures_in(body), meta.get("category") != "Identification", s, p, meta, body))
     for p in sorted(glob.glob(os.path.join(GUIDES, "*.md"))):
         meta, body = read_guide(p)
         s = meta.get("slug") or os.path.splitext(os.path.basename(p))[0]
@@ -65,6 +100,30 @@ def pick_guides(count, slug=None, done=()):
     return rows[:count]
 
 
+def complete_targets(points, body):
+    """Repair an old search brief only when its anchor resolves unambiguously."""
+    sections = []
+    for line in body.splitlines():
+        heading = re.match(r"^#{2,3}\s+(.+)", line)
+        if heading:
+            sections.append([heading[1].strip(), []])
+        if sections:
+            sections[-1][1].append(line)
+    def norm(s):
+        return " ".join(re.sub(r"[*_#`]", "", s or "").casefold().split())
+    for p in points:
+        if p.get("tag") or all(p.get(k) for k in ("anchor","description","section")):
+            continue
+        anchor = p.get("anchor") or p.get("point")
+        if not norm(anchor):
+            continue
+        hits = [title for title, lines in sections if norm(anchor) in norm(" ".join(lines))]
+        if len(hits) == 1:
+            p.update(section=hits[0], anchor=anchor,
+                     description=p.get("description") or p.get("point") or p.get("query"))
+    return [p for p in points if all(p.get(k) for k in ("section","anchor","description","query","point"))]
+
+
 def points_deepseek(meta, body):
     key = (os.environ.get("DEEPSEEK_API_KEY") or "").strip()
     if not key:
@@ -73,17 +132,14 @@ def points_deepseek(meta, body):
         "This is a buyer's guide from a vintage resale shop. List the 4 to 8 things a reader must SEE to "
         "identify or value the item (tags, labels, marks, stamps, stitching, logos, packaging details). "
         "Only things the guide itself says. For each give: point (short label), query (3-6 word image search "
-        "query for Wikimedia Commons that would show it, no brand-new products), anchor (an exact phrase of "
+        "query for Wikimedia Commons that would show it; it MUST include the item or brand name, e.g. "
+        "'Pyrex backstamp' not 'glass bowl bottom'; no brand-new products), anchor (an exact phrase of "
         "6-12 words copied from the guide paragraph that discusses it). Reply as JSON {\"points\": [...]}.\n\n"
         f"TITLE: {meta.get('title')}\n\n{body[:9000]}")
-    data = json.dumps({"model": "deepseek-chat", "temperature": 0.2, "response_format": {"type": "json_object"},
-                       "messages": [{"role": "user", "content": prompt}]}).encode()
-    req = urllib.request.Request("https://api.deepseek.com/chat/completions", data=data,
-                                 headers={"Authorization": "Bearer " + key, "Content-Type": "application/json"})
     try:
-        out = json.loads(json.load(urllib.request.urlopen(req, timeout=120))["choices"][0]["message"]["content"])
+        out = json.loads(complete(key, [{"role": "user", "content": prompt}]))
         pts = [p for p in out.get("points", []) if p.get("query") and p.get("point")]
-        return pts[:8] or None
+        return complete_targets(pts, body)[:8] or None
     except Exception as e:
         print("  ! DeepSeek failed, using headings:", e)
         return None
@@ -98,17 +154,49 @@ def points_fallback(meta, body):
             t = re.sub(r"[*_`\[\]]", "", t).strip(" .:?")
             if 3 < len(t) < 60 and t.lower() not in {p["point"].lower() for p in pts}:
                 pts.append({"point": t, "query": t[:80], "anchor": t})
-    return pts[:8]
+    return complete_targets(pts, body)[:8]
 
 
-def commons(query):
+def points_from_benchmark(slug):
+    """Use the research worker's explicit section targets; no human pick list is needed."""
+    path = os.path.join(QUALITY, slug + ".json")
+    if not os.path.exists(path):
+        return None
+    record = json.load(open(path, encoding="utf-8"))
+    points = []
+    for section in record.get("sectionRequirements", []):
+        for target in section.get("photoTargets", []):
+            if not all(target.get(key) for key in ("query", "description")):
+                continue
+            points.append({
+                "point": f"{section['title']} — {target.get('tag') or 'example'}",
+                "section": section["title"],
+                "query": target["query"],
+                "description": target["description"],
+                "alt": target.get("alt") or target["description"],
+                "tag": target.get("tag"),
+                "anchor": target.get("anchor") or section["title"]
+            })
+    return points or None
+
+
+def commons(query, *, offset=0, attempts=3, timeout=40):
     q = urllib.parse.urlencode({"action": "query", "format": "json", "generator": "search", "gsrsearch": query,
-                                "gsrnamespace": 6, "gsrlimit": 10, "prop": "imageinfo", "iiprop": "url|extmetadata|mime",
+                                "gsrnamespace": 6, "gsrlimit": 10, "gsroffset": offset, "prop": "imageinfo", "iiprop": "url|extmetadata|mime",
                                 "iiurlwidth": 1200, "iiextmetadatafilter": "LicenseShortName|LicenseUrl|Artist|ImageDescription"})
     out = []
-    for p in (get_json("https://commons.wikimedia.org/w/api.php?" + q).get("query", {}).get("pages", {}) or {}).values():
+    result = get_json("https://commons.wikimedia.org/w/api.php?" + q, tries=attempts, timeout=timeout)
+    if not isinstance(result, dict) or "error" in result:
+        return None
+    pages = result.get("query", {}).get("pages")
+    # MediaWiki can return just batchcomplete for zero generator matches.
+    if pages is None and "batchcomplete" in result:
+        return []
+    if not isinstance(pages, dict):
+        return None
+    for p in pages.values():
         ii = (p.get("imageinfo") or [{}])[0]
-        if not ii.get("mime", "").startswith("image/") or ii.get("mime") == "image/svg+xml":
+        if ii.get("mime") not in PHOTO_MIME:
             continue
         em = ii.get("extmetadata", {})
         lic = em.get("LicenseShortName", {}).get("value", "")
@@ -124,7 +212,11 @@ def commons(query):
 def openverse(query):
     q = urllib.parse.urlencode({"q": query, "license_type": "commercial", "page_size": 8, "mature": "false"})
     out = []
-    for r in get_json("https://api.openverse.org/v1/images/?" + q).get("results", []):
+    result = get_json("https://api.openverse.org/v1/images/?" + q)
+    time.sleep(1.2)
+    if not isinstance(result, dict) or not isinstance(result.get("results"), list):
+        return None
+    for r in result["results"]:
         lic = (r.get("license") or "").lower()
         if lic not in ("cc0", "pdm", "by", "by-sa"):
             continue
@@ -132,7 +224,6 @@ def openverse(query):
         out.append({"source": r.get("source") or r.get("provider") or "Openverse", "page": r.get("foreign_landing_url"),
                     "image": r.get("url"), "license": name, "license_url": r.get("license_url", ""),
                     "creator": (r.get("creator") or "")[:80], "title": (r.get("title") or "")[:80]})
-    time.sleep(1.2)  # anonymous Openverse: about 1 request a second
     return out
 
 
@@ -182,21 +273,55 @@ def load_state(d):
 
 
 def pending_review(d):
-    return any(not os.path.exists(os.path.join(r, "picks.json")) for r in glob.glob(os.path.join(d, "r*")))
+    # Already-applied legacy rounds predate selection.json. An uncommitted
+    # pick alone still waits for review. Never erase an unresolved round.
+    return any(not os.path.exists(os.path.join(r, "selection.json"))
+               and not os.path.exists(os.path.join(r, "applied.json"))
+               for r in glob.glob(os.path.join(d, "r*") )
+               if os.path.exists(os.path.join(r, "candidates.json")))
+
+
+TARGET_FIELDS = ("point", "section", "query", "description", "alt", "tag", "anchor")
+
+
+def reconcile_targets(st, targets):
+    """Carry progress only across identical requirements. Never reuse a prior round number."""
+    if not targets:
+        return
+    remaining = list(st["points"])
+    points = []
+    for target in targets:
+        match = next((i for i, old in enumerate(remaining)
+                      if all(old.get(k) == target.get(k) for k in TARGET_FIELDS)), None)
+        points.append(remaining.pop(match) if match is not None else target)
+    if points != st["points"]:
+        st["points"] = points
+        st["complete"] = all(p.get("done") for p in points)
 
 
 def queue(out, count, slug=None):
     """Guides needing photos: never-searched first (fewest photos, Identification first), then unfinished ones.
     Skips complete guides and guides still waiting for review."""
-    fresh, again = [], []
+    fresh, again, planned = [], [], []
     for figs, not_id, s, path, meta, body in pick_guides(10 ** 6, slug):
         d = os.path.join(out, s)
         st = load_state(d)
-        if st and (st.get("complete") or pending_review(d)):
-            continue
-        (again if st else fresh).append((s, path, meta, body, st))
+        targets = points_from_benchmark(s)
+        if st:
+            if pending_review(d):
+                continue
+            if targets:
+                reconcile_targets(st, targets)
+                st["guide"] = os.path.relpath(path, ROOT)
+            else:
+                # Never reset completed legacy searches or their history.
+                complete_targets(st["points"], body)
+            if st.get("complete"):
+                continue
+        (planned if targets else again if st else fresh).append((s, path, meta, body, st))
     again.sort(key=lambda r: r[4].get("round", 0))
-    return (fresh + again)[:count]
+    planned.sort(key=lambda r: (r[4] or {}).get("round", 0))
+    return (planned + fresh + again)[:count]
 
 
 def search_round(st):
@@ -205,28 +330,46 @@ def search_round(st):
     for p in st["points"]:
         if p.get("done"):
             continue
+        if not all(p.get(k) for k in ("section","anchor","description","query")):
+            print("  ~ no unique source section, waiting for a benchmark")
+            continue
         tried = p.setdefault("tried", [])
         nxt = next((v for v in VARIANTS if (p["query"] + v) not in tried), None)
         if nxt is None:
             p["done"] = True
             continue
         q = p["query"] + nxt
-        tried.append(q)
         seen = set(p.setdefault("seen", []))
+        sources = (commons(q), openverse(q))
+        failed = any(rows is None for rows in sources)
         new = []
-        for c in commons(q) + openverse(q):
-            if c["image"] and c["image"] not in seen:
-                seen.add(c["image"])
+        for c in (candidate for rows in sources if rows for candidate in rows):
+            if c["image"] and c["image"] not in seen and relevant(c.get("title"), q):
                 c["_im"] = thumb(c["image"])
                 if c["_im"]:
+                    seen.add(c["image"])
                     new.append(c)
+                else:
+                    bad = p.setdefault("thumb_fail", {})
+                    bad[c["image"]] = bad.get(c["image"], 0) + 1
+                    if bad[c["image"]] >= 3:
+                        seen.add(c["image"])
+                    else:
+                        failed = True
             if len(new) >= PER_POINT:
                 break
         p["seen"] = sorted(seen)
-        p["dry"] = 0 if new else p.get("dry", 0) + 1
-        if p["dry"] >= DRY_LIMIT:
-            p["done"] = True
-        found.append({"point": p["point"], "query": q, "anchor": p.get("anchor", ""), "candidates": new})
+        if failed and not new:
+            p["inconclusive"] = p.get("inconclusive", 0) + 1
+            print(f"  ~ {p['point']}: incomplete search, retaining query")
+        else:
+            tried.append(q)
+            p["dry"] = 0 if new else p.get("dry", 0) + 1
+            if p["dry"] >= DRY_LIMIT:
+                p["done"] = True
+        found.append({key: p.get(key) for key in
+                      ("point", "section", "description", "alt", "tag", "anchor")} |
+                     {"query": q, "candidates": new})
     return found
 
 
@@ -240,9 +383,12 @@ def main():
         d = os.path.join(a.out, slug)
         os.makedirs(d, exist_ok=True)
         if not st:
-            pts = points_deepseek(meta, body) or points_fallback(meta, body)
+            pts = points_from_benchmark(slug) or points_deepseek(meta, body) or points_fallback(meta, body)
             st = {"slug": slug, "guide": os.path.relpath(path, ROOT), "title": meta.get("title"), "round": 0,
-                  "points": [{"point": p["point"], "query": p["query"], "anchor": p.get("anchor", "")} for p in pts]}
+                  "points": [{key: p.get(key) for key in TARGET_FIELDS} for p in pts]}
+        if not st["points"]:
+            print(f"{slug}: no usable photo targets")
+            continue
         st["round"] += 1
         found = search_round(st)
         st["complete"] = all(p.get("done") for p in st["points"])

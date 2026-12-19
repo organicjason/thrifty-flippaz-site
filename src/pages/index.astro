@@ -2,13 +2,17 @@
 // Home: Banner → Two doors → Drop board → One object → Gallery wall → Reviews.
 // Picks live in src/data/home.json; everything else comes from product files.
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { availableProducts, money, shortTitle, recentlySold, saleDate } from '../lib/shop';
+import { availableProducts, mixCategories, money, shortTitle, recentlySold, saleDate } from '../lib/shop';
 import home from '../data/home.json';
 import reviews from '../data/reviews.json';
 
 const available = await availableProducts();
 const bySlug = new Map(available.map((p) => [p.data.slug, p]));
-const drop = available.filter((p) => p.data.image).slice(0, home.dropCount);
+// This week's dig: today's first picks with a photo, skipping the two items featured further down.
+const drop = mixCategories(
+  available.filter((p) => p.data.image && p.data.price >= 25 && p.data.slug !== home.findOfWeek.slug && p.data.slug !== home.gallery.slug),
+  home.dropCount,
+);
 const tickerText = drop.map((p) => `${shortTitle(p.data.title, 40).toUpperCase()} ${money(p.data.price)}`).join('  ★  ');
 const fow = bySlug.get(home.findOfWeek.slug);
 const gal = bySlug.get(home.gallery.slug);
@@ -19,8 +23,9 @@ const sold = await recentlySold(6);
 
 <BaseLayout
   title="Old-school finds. Fresh flips."
+  fullTitle="Thrifty Flippaz | Vintage Resale & Consignment in Santa Cruz, CA"
   current="home"
-  description={`Vintage resale in Santa Cruz, CA. ${total} finds for sale, from estate sales, and we buy: text a photo for a free offer.`}
+  description={`Thrifty Flippaz sells vintage and takes consignments in Santa Cruz, CA: ${total} estate-sale finds for sale. Text a photo of yours to consign it.`}
   jsonld={{
     '@context': 'https://schema.org',
     '@type': 'Store',
@@ -31,9 +36,18 @@ const sold = await recentlySold(6);
     telephone: '+1-707-560-3071',
     email: 'thriftyflippaz@gmail.com',
     slogan: 'Old-school finds. Fresh flips.',
+    description:
+      'Thrifty Flippaz is a vintage resale shop in Santa Cruz, California, selling estate-sale finds online and on eBay, and buying vintage items.',
+    disambiguatingDescription:
+      'Vintage and collectibles resale shop in Santa Cruz, CA. Not affiliated with Thrifty Car Rental (thrifty.com).',
+    knowsAbout: ['vintage clothing', 'collectibles', 'estate sales', 'autographs', 'vintage stickers'],
     areaServed: 'Santa Cruz County, CA',
     address: { '@type': 'PostalAddress', addressLocality: 'Santa Cruz', addressRegion: 'CA', addressCountry: 'US' },
-    sameAs: ['https://www.instagram.com/thriftyflippaz/', 'https://www.ebay.com/usr/thriftyflippaz'],
+    sameAs: [
+      'https://www.instagram.com/thriftyflippaz/',
+      'https://www.ebay.com/usr/thriftyflippaz',
+      'https://www.facebook.com/1445882415278612',
+    ],
   }}
 >
   <section class="tf-doors" aria-label="Buy or sell">
@@ -113,7 +127,7 @@ const sold = await recentlySold(6);
           <p>{home.findOfWeek.blurb}</p>
         </div>
         <div class="tf-object__stage" data-mark={home.findOfWeek.watermark}>
-          <img class="tf-object__img" src={home.findOfWeek.cutout} alt={fow.data.title} loading="lazy" />
+          <img class={`tf-object__img${(home.findOfWeek as { wide?: boolean }).wide ? ' tf-object__img--wide' : ''}`} src={home.findOfWeek.cutout} alt={fow.data.title} loading="lazy" />
         </div>
         <div class="tf-object__dark">
           <div class="tf-object__specs">

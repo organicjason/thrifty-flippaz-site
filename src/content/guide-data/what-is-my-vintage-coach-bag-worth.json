@@ -1,0 +1,230 @@
+{
+  "type": "identification",
+  "slug": "what-is-my-vintage-coach-bag-worth",
+  "title": "What is my vintage Coach bag worth?",
+  "category": "Identification",
+  "order": 102,
+  "seoTitle": "What Is My Vintage Coach Bag Worth? Creed, Style, Condition",
+  "seoDescription": "A vintage Coach bag is worth what the same style in the same condition sold for. Five checks: creed number, red flags, style, leather, hardware and lining.",
+  "answer": "A vintage Coach bag is worth what the same style, in the same condition, has recently sold for. Read the creed patch inside: the digits after the dash are the style number. Then check the leather, corners, hardware, strap and lining, and compare sold listings, not asking prices.",
+  "intro": "The creed patch tells you the style and roughly when it was made; the condition decides where in the sold prices your bag lands. For two of the most common vintage styles, see [the Court and Station bag guide](/guides/how-to-identify-vintage-coach-court-and-station-bags/).",
+  "itemWord": "bag",
+  "checks": [
+    {
+      "title": "Find the creed patch and read the number",
+      "lead": "The creed is the square leather patch inside with text about the bag's quality, sewn to an inside wall or in the zip pocket. The bottom line carries the number.",
+      "rows": [
+        {
+          "see": "Letter, one or two digits, letter, dash, four digits (for example K8P-9870)",
+          "means": "1994 or later. The first letter is the month (A is January, I is skipped), the digits the year, the next letter the factory, and the four digits after the dash the **style number**. K8P-9870 is October 1998, factory P, style 9870."
+        },
+        {
+          "see": "Digits only, sometimes stamped into the leather",
+          "means": "1970s or 1980s."
+        },
+        {
+          "see": "No number on the creed",
+          "means": "1960s bags often have none, because the system didn't exist yet. Not a sign of a fake on its own."
+        },
+        {
+          "see": "No creed patch at all on a wallet, card case or coin purse",
+          "means": "Normal: small leather goods often have no creed."
+        },
+        {
+          "see": "Blank creed, style number on a small white fabric tag in a seam or pocket",
+          "means": "2014 to 2016."
+        },
+        {
+          "see": "An F before the style number",
+          "means": "Made for Coach's factory outlet stores."
+        }
+      ]
+    },
+    {
+      "title": "Look for the red flags",
+      "lead": "Counterfeit Coach exists, including copies of vintage styles, and fakes copy creed numbers too. A number in the right format doesn't prove a bag genuine; these details do the work.",
+      "rows": [
+        {
+          "see": "Misspelled words on the creed, or uneven stamping",
+          "means": "A red flag."
+        },
+        {
+          "see": "A creed date that doesn't match how old the bag looks",
+          "means": "A red flag."
+        },
+        {
+          "see": "\"Coach\" stamped on the hardware of a vintage-style bag",
+          "means": "A red flag on vintage styles."
+        },
+        {
+          "see": "Even, tight stitching, thick glove-tanned leather, heavy solid brass hardware with a natural patina",
+          "means": "What genuine vintage Coach has."
+        },
+        {
+          "see": "Raw suede interior with no lining",
+          "means": "Consistent with most unlined vintage Coach bags."
+        }
+      ],
+      "callout": {
+        "kind": "flag",
+        "text": "If a bag fails any of these, don't sell it as Coach until it has been checked. The full designer-bag checklist is in [how to identify vintage designer handbags](/guides/how-to-identify-vintage-designer-handbags/)."
+      }
+    },
+    {
+      "title": "Name the style",
+      "lead": "Search \"Coach\" plus the style number (or describe the shape) to find the model name and compare photos. Some vintage styles have far more buyers than others.",
+      "rows": [
+        {
+          "see": "A crossbody with a turnlock shaped like a presidential seal",
+          "means": "The Federal bag, introduced 1972."
+        },
+        {
+          "see": "A hook-and-eye closure",
+          "means": "The Hasp bag, designed by Bonnie Cashin in 1973."
+        },
+        {
+          "see": "Brass rings on the strap",
+          "means": "The Suspender bag, mid-1970s. British tan and black are common; bone and tobacco are less so."
+        },
+        {
+          "see": "A curved saddle or half-moon shape with chunky brass buckles",
+          "means": "A 1970s Saddle or Crescent Saddle bag. On the Saddle, bottle green and mustard are the rarer shades."
+        },
+        {
+          "see": "A structured flap bag with no creed",
+          "means": "A possible early pre-creed Courier, which collectors value most. Get it checked."
+        },
+        {
+          "see": "A less common colour or finish: pebbled leather, suede outside, exotic skin",
+          "means": "Raises value with collectors."
+        }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/what-is-my-vintage-coach-bag-worth/r20261216-2A.webp",
+          "alt": "Coach Borough Bag in retro glove-tanned leather",
+          "caption": "Match the whole silhouette, handle attachment and pocket layout when identifying a Coach style.",
+          "width": 1080,
+          "height": 810,
+          "credit": {
+            "name": "Kristiane Cyrus",
+            "url": "https://commons.wikimedia.org/wiki/File:Coach_-_The_Borough_Bag_in_Retro_Glove_Tan_Leather.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "via": "Wikimedia Commons"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Check the leather, corners and edges",
+      "lead": "Buyers look at the corners and edges first. Check them in daylight, then the rest of the leather.",
+      "rows": [
+        {
+          "see": "Supple leather, even colour",
+          "means": "The top of that style's sold range."
+        },
+        {
+          "see": "Dry or cracked leather, water marks, ink stains",
+          "means": "Lowers value."
+        },
+        {
+          "see": "Worn corners, frayed or peeling edges",
+          "means": "Lowers value, and buyers check these first. Show them in the photos."
+        }
+      ],
+      "callout": {
+        "kind": "flag",
+        "text": "Don't use household cleaners, oils or dyes on the leather before you sell: they can darken or blotch it for good."
+      }
+    },
+    {
+      "title": "Test the hardware, strap and inside",
+      "lead": "Open and close everything, flex the strap, and smell the inside.",
+      "rows": [
+        {
+          "see": "Original brass turnlocks, buckles and zips that work",
+          "means": "Adds to the sale."
+        },
+        {
+          "see": "Heavy tarnish on the brass",
+          "means": "Can often be cleaned. Broken hardware is the harder problem."
+        },
+        {
+          "see": "An intact original strap, no cracks at the folds",
+          "means": "Adds to the sale. Cracks at the folds lower it."
+        },
+        {
+          "see": "Clean lining, no smell, no sticky residue",
+          "means": "What buyers want. A dirty or sticky lining or a smell lowers value."
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "title": "A collected vintage style in good shape",
+      "shows": "a 1970s to 1990s creed number or a known vintage style, supple leather, clean corners, working hardware and a clean inside.",
+      "do": "sell it as vintage Coach under its style name and number. Price it from **sold** listings for the same style and condition, from the middle of the results, not the best one."
+    },
+    {
+      "title": "An early or rare bag",
+      "shows": "no creed number on a full-size bag, or a rare colour or finish on a collected style.",
+      "do": "don't clean or treat it. Take the photos below and get it checked before you price it."
+    },
+    {
+      "title": "Vintage Coach with wear",
+      "shows": "a genuine vintage creed, but worn corners, peeling edges, dry leather or a cracked strap.",
+      "do": "sell it with every flaw in the photos, priced from sold listings in the same condition. Ignore new-with-tags results."
+    },
+    {
+      "title": "Newer Coach",
+      "shows": "a creed code with a year less than 20 years ago, a blank creed with a fabric tag, or an F outlet number.",
+      "do": "sell it as used Coach, not vintage, priced from sold listings for that style number."
+    },
+    {
+      "title": "A bag that fails the red flags",
+      "shows": "a misspelled creed, a date that doesn't fit the bag, or \"Coach\" on the hardware of a vintage-style bag.",
+      "do": "don't sell it as Coach. Take the photos below and get a second opinion."
+    }
+  ],
+  "photosToTake": [
+    "The creed patch, straight on and in focus.",
+    "The front, back and both sides.",
+    "The base corners and the edges.",
+    "The strap, including the folds.",
+    "The hardware, close up.",
+    "The inside and lining.",
+    "Every flaw, close up."
+  ],
+  "faqs": [
+    {
+      "q": "My Coach bag has no serial number. Is it fake?",
+      "a": "Not on that alone. 1960s bags often have no number, and wallets, card cases and coin purses often have no creed at all. Check the creed wording, stitching, leather and hardware instead."
+    },
+    {
+      "q": "Should I clean or condition my Coach bag before selling it?",
+      "a": "Empty every pocket, but don't use household cleaners, oils or dyes: they can darken or blotch the leather permanently. Sell it as found and show the flaws; buyers trust a listing that shows them."
+    },
+    {
+      "q": "Is a Coach bag with an F in the number worth less?",
+      "a": "The F means it was made for Coach's factory outlet stores. Price it from sold listings for that same F style number, not from the retail line's prices."
+    }
+  ],
+  "sources": [
+    {
+      "title": "ShopGoodwill blog: Coach bag serial numbers explained",
+      "url": "https://blog.shopgoodwill.com/english/coach-purse-serial-number-guide"
+    },
+    {
+      "title": "ShopGoodwill blog: Vintage Coach bag styles worth collecting",
+      "url": "https://blog.shopgoodwill.com/english/vintage-coach-bag-styles"
+    }
+  ],
+  "related": [
+    "how-to-identify-vintage-coach-court-and-station-bags",
+    "how-to-identify-vintage-designer-handbags",
+    "how-to-sell-designer-handbags-in-santa-cruz",
+    "how-much-is-my-vintage-louis-vuitton-worth"
+  ]
+}

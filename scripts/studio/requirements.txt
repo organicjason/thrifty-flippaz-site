@@ -1,0 +1,8 @@
+# Shared by the Studio runner and the motion tests. No GUI or model job required.
+numpy
+Pillow
+fonttools
+brotli
+opencv-python-headless
+PyYAML>=6,<7
+jsonschema

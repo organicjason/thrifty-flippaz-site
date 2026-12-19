@@ -1,0 +1,241 @@
+{
+  "type": "identification",
+  "slug": "are-my-old-dolls-worth-anything",
+  "title": "Are my old dolls worth anything?",
+  "category": "Identification",
+  "order": 85,
+  "seoTitle": "Are My Old Dolls Worth Anything? Marks, Materials, Value",
+  "seoDescription": "Find the maker's mark, tell bisque from composition, plastic and vinyl, check what's original and the condition, then see what your doll is and what to do.",
+  "answer": "Old dolls are worth something when they come from a known maker, are all original with their own clothes and hair, and come from an era collectors want: antique bisque, early composition, well-kept hard plastic and vinyl. Mail-order collector's editions, souvenir dolls and worn play dolls sell for little.",
+  "intro": "Who made a doll, what it's made of and how much of it is original decide most of its value. Don't wash, re-dress or restyle a doll before you check it: original is worth more than tidied.",
+  "itemWord": "doll",
+  "checks": [
+    {
+      "title": "Find the maker's mark",
+      "lead": "Look over the whole doll before anything else. A mark can carry a maker's name or initials, a mould number, a size number, a symbol, a date or a country.",
+      "rows": [
+        {
+          "see": "A mark on the back of the head or neck, under the wig if it lifts",
+          "means": "Where antique bisque heads are marked, with the maker's name or initials, a mould number, a size number and a country."
+        },
+        {
+          "see": "A mark on the back or the shoulder plate",
+          "means": "Where some composition dolls are marked."
+        },
+        {
+          "see": "A mark on the lower back or buttocks",
+          "means": "Where many 20th-century plastic and vinyl dolls are marked."
+        },
+        {
+          "see": "A tag sewn into the dress or a body seam",
+          "means": "Names the maker on many mid-century dolls, and on cloth dolls."
+        },
+        {
+          "see": "A wrist tag, box or paperwork",
+          "means": "Keep it with the doll: it identifies the doll, and original packaging adds a lot to 20th-century dolls."
+        },
+        {
+          "see": "Box or paperwork from a mail-order porcelain \"collector's edition\", or a souvenir doll in national costume",
+          "means": "These sell for little."
+        },
+        {
+          "see": "No mark anywhere",
+          "means": "Many dolls are unmarked and were sold with a wrist tag that is long gone. Check 2 still narrows it: a doll reference searched by material, size and face."
+        }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/are-my-old-dolls-worth-anything/r20261216-8A.webp",
+          "alt": "Back of a Handwerck bisque doll head with incised maker and mold marks",
+          "caption": "Look beneath the hairline for incised letters and mold numbers; this Handwerck mark is easier to read from the back.",
+          "width": 1080,
+          "height": 718,
+          "credit": {
+            "name": "Unknown authorUnknown author",
+            "url": "https://commons.wikimedia.org/wiki/File:Handwerck_Bisque_Doll_with_Jointed_Composite_Body.jpg",
+            "license": "Public domain",
+            "licenseUrl": "https://commons.wikimedia.org/wiki/File:Handwerck_Bisque_Doll_with_Jointed_Composite_Body.jpg",
+            "via": "Wikimedia Commons"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Work out what it's made of",
+      "lead": "Look at the face and feel the head and limbs. The material dates the doll.",
+      "rows": [
+        {
+          "see": "Bisque: matte, skin-like unglazed porcelain head, often with glass eyes",
+          "means": "Mostly European, 19th and early 20th century."
+        },
+        {
+          "see": "Composition: a moulded material with a painted surface",
+          "means": "From around 1900 until plastic replaced it at American makers by the end of the 1940s."
+        },
+        {
+          "see": "Hard plastic: rigid and smooth",
+          "means": "Late 1940s and 1950s."
+        },
+        {
+          "see": "Vinyl: softer and slightly flexible",
+          "means": "1950s onward."
+        },
+        {
+          "see": "Cloth",
+          "means": "Anything from early rag dolls to later printed and stuffed dolls. Look for the sewn-in tag from Check 1."
+        }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/are-my-old-dolls-worth-anything/r20261214-3A.webp",
+          "alt": "Doll with a pale face, dark hair and a full patterned dress",
+          "caption": "Start with the head. Compare its surface with the arms and hands before describing the whole doll as one material.",
+          "width": 720,
+          "height": 1080,
+          "credit": {
+            "name": "Unknown authorUnknown author",
+            "url": "https://commons.wikimedia.org/wiki/File:French_Fashion_Bisque_Doll_with_Brown_and_White_Paisley_Dress.jpg",
+            "license": "Public domain",
+            "licenseUrl": "https://commons.wikimedia.org/wiki/File:French_Fashion_Bisque_Doll_with_Brown_and_White_Paisley_Dress.jpg",
+            "via": "Wikimedia Commons"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Check what's still original",
+      "lead": "Collectors pay for a doll as it left the maker. Go over the hair, eyes, clothes and accessories.",
+      "rows": [
+        {
+          "see": "Original wig or hair, eyes, clothes, shoes and accessories",
+          "means": "Worth the most."
+        },
+        {
+          "see": "Replaced clothes",
+          "means": "Lowers the value."
+        },
+        {
+          "see": "Restyled or cut hair",
+          "means": "Lowers the value. Cut hair marks a well-loved play doll."
+        },
+        {
+          "see": "Still in its box, never removed (sold as \"NRFB\")",
+          "means": "Adds a lot on a 20th-century doll."
+        }
+      ]
+    },
+    {
+      "title": "Look at the condition",
+      "lead": "Condition and authenticity decide the price once you know the maker. Check the face, the hands and how the limbs hang.",
+      "rows": [
+        {
+          "see": "Fine lines in the paint on a composition doll",
+          "means": "Crazing: the paint cracks because the material under it expands and contracts. Water is composition's worst enemy, and heat and humidity cause it over time. Lowers the value."
+        },
+        {
+          "see": "Cracks or chips in a bisque head",
+          "means": "Lowers the value."
+        },
+        {
+          "see": "Missing fingers or limbs",
+          "means": "Lowers the value."
+        },
+        {
+          "see": "Stains or smells",
+          "means": "Lowers the value."
+        },
+        {
+          "see": "Loose limbs on a strung doll",
+          "means": "Loose stringing. Don't restring it yourself."
+        },
+        {
+          "see": "No cracks, crazing, stains or loose stringing",
+          "means": "Keeps the value its maker and mark give it."
+        }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/are-my-old-dolls-worth-anything/r20261218-14A.webp",
+          "alt": "Several antique dolls displayed together with porcelain heads, fabric clothing and different bodies",
+          "caption": "Compare the faces, hands, bodies and clothing separately. Look for hairline cracks, replaced limbs, loose eyes, stains and repairs instead of treating the dressed doll as one condition grade.",
+          "width": 1080,
+          "height": 810,
+          "credit": {
+            "name": "Photograph by Clem Rutter, Rochester, Kent. (www.clemrutter.net).",
+            "url": "https://commons.wikimedia.org/wiki/File:Guildhall_Museum_Collection_1-12_China_limbs%26_head_1-14_Eng_L19C_1-16_Bisque_with_composite._Ernst_Heubach_3162.JPG",
+            "license": "CC BY-SA 3.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/3.0/",
+            "via": "Wikimedia Commons"
+          }
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "title": "An antique bisque or early composition doll from a known maker",
+      "shows": "a maker's mark with a mould number, a bisque or composition head, original hair and clothes.",
+      "do": "don't wash, re-dress, restring or repaint it. Take the photos below, check **sold** listings for the same maker and mould number, and get it checked before you price it."
+    },
+    {
+      "title": "A marked hard plastic or vinyl doll, all original",
+      "shows": "a maker's mark on the back, original clothes with their tag, maybe a box or wrist tag.",
+      "do": "keep everything together and sell it to collectors. Price it from sold listings for the same maker and mark, in the same condition and with or without the box."
+    },
+    {
+      "title": "A damaged doll from a known maker",
+      "shows": "a maker's mark, but crazing, cracks, replaced clothes or cut hair.",
+      "do": "sell it as found and describe the damage. Don't repair or repaint it first. Price it from sold listings for the same mark in similar condition."
+    },
+    {
+      "title": "A mass-market collectible or play doll",
+      "shows": "a mail-order collector's edition, a souvenir doll, or a well-loved play doll with cut hair or missing limbs.",
+      "do": "keep it for its memories, or sell it with other dolls as a lot. These sell for little."
+    },
+    {
+      "title": "Can't tell yet",
+      "shows": "no mark, or a mark you can't read, and a material you aren't sure of.",
+      "do": "take the photos below and get a second opinion."
+    }
+  ],
+  "photosToTake": [
+    "The face, close up and in focus.",
+    "The full doll, front and back.",
+    "Every mark: back of the head or neck, shoulder plate, back.",
+    "Clothing tags, wrist tags, the box and any paperwork.",
+    "Any damage: cracks, chips, crazing, stains, missing fingers."
+  ],
+  "faqs": [
+    {
+      "q": "Should I clean or re-dress my old doll before selling it?",
+      "a": "No. Original is worth more than tidied: washing, re-dressing or restyling the hair lowers the value. Don't restring or repaint a bisque or composition doll yourself either."
+    },
+    {
+      "q": "How should I store old dolls until I sell them?",
+      "a": "Dry and out of sunlight. Composition dolls need it most: water is their worst enemy, and heat and humidity over time make the paint craze and crack. Keep clothes, shoes, stands, boxes and paperwork with each doll."
+    },
+    {
+      "q": "Are porcelain collector's edition dolls worth anything?",
+      "a": "Rarely. Porcelain dolls sold by mail order as \"collector's editions\" sell for little. Dolls first sold as collectibles can lose value when the maker keeps producing them, as Cabbage Patch dolls did."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Doll Reference: Composition dolls",
+      "url": "https://dollreference.com/composition_dollsII.html"
+    },
+    {
+      "title": "Doll Reference: Doll makers' marks, labels and symbols",
+      "url": "https://dollreference.com/?p=3416"
+    },
+    {
+      "title": "EBSCO Research Starters: Doll collecting",
+      "url": "https://ebsco.com/research-starters/sports-and-leisure/doll-collecting"
+    }
+  ],
+  "related": [
+    "what-is-my-vintage-barbie-worth",
+    "how-to-sell-an-inherited-toy-collection",
+    "how-to-tell-if-something-is-antique"
+  ]
+}

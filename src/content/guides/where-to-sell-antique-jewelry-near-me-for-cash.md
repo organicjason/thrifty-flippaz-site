@@ -10,7 +10,7 @@ order: 49
 
 * **Gold and silver buyers:** pay by metal weight and purity. Fast, but they don't pay for design or age.
 * **Jewelers:** may buy outright, often valuing the metal and stones.
-* **Thrifty Flippaz:** we buy or consign signed, antique and collectible pieces, and sell them to the buyers searching for them.
+* **Thrifty Flippaz:** we take signed, antique and collectible pieces on consignment, and sell them to the buyers searching for them.
 
 ## Sort before you sell
 
@@ -18,8 +18,10 @@ order: 49
 2. **Signed pieces:** a maker's name on the clasp or back. Signed costume jewelry has its own collectors.
 3. **Everything else:** unsigned costume jewelry, often sold in lots.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-antique-jewelry-near-me-for-cash/r20261217-9A.webp" alt="Antique sweetheart brooch shown in full from the front" width="1080" height="468" loading="lazy" /><figcaption>Record the complete front first, then turn the brooch over for the clasp, maker and metal marks. The front view alone does not establish metal content.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Brooch,_sweetheart_(AM_1995.149.27-1).jpg" rel="noopener" target="_blank">Unknown author</a>, <a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener" target="_blank">CC BY 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 ## Don't sell for scrap until you know
 
 A signed or antique piece can be worth far more than its melt weight. Photograph every stamp and signature with your phone close up, and get a second opinion first.
 
-Related: [How to tell if vintage jewelry is valuable](/guides/how-to-tell-if-vintage-jewelry-is-valuable/)
+Related: [How to tell if vintage jewelry is valuable](/guides/how-to-tell-if-vintage-jewelry-is-valuable/) · [Is my old Rolex worth anything?](/guides/is-my-old-rolex-worth-anything/) · [Selling an inherited jewelry box: one lot or piece by piece?](/guides/selling-an-inherited-jewelry-box-one-lot-or-piece-by-piece/) · [How to tell if antique gold is real](/guides/how-to-tell-if-antique-gold-is-real/)

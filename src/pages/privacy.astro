@@ -1,0 +1,31 @@
+---
+import PageHero from '../components/PageHero.astro';
+import BaseLayout from '../layouts/BaseLayout.astro';
+// Plain privacy page (Jay, 2026-12-13). Also the privacy link for the Google sign-in Thrifty Flippaz uses for its own Drive.
+---
+
+<BaseLayout title="Privacy" description="What Thrifty Flippaz collects, what it's used for, and how to reach us about it.">
+  <PageHero compact eyebrow="Fine print" title="Your" accent="privacy." />
+  <div class="wrap-narrow">
+
+    <h2 id="what">What we collect</h2>
+    <ul>
+      <li>What you send us yourself: texts, emails, Messenger messages, photos of things you want to sell, and anything you type into the sale-listing form.</li>
+      <li>Your name, address and phone number when you buy something, so we can ship it or set up pickup.</li>
+      <li>The radio player remembers your station and volume on your own device. That stays in your browser and never reaches us.</li>
+    </ul>
+
+    <h2 id="use">What we use it for</h2>
+    <ul>
+      <li>Answering you, selling your items, shipping orders and handling returns.</li>
+      <li>Listing sales you send us on the sales calendar.</li>
+      <li>We don't sell your information and we don't share it, except with the shipping carrier or the marketplace an order came through when that's needed to finish it.</li>
+    </ul>
+
+    <h2 id="google">Our Google sign-in</h2>
+    <p>Thrifty Flippaz uses a Google sign-in only for its own Google Drive, to turn our own footage into videos. It doesn't ask for or read anyone else's Google account.</p>
+
+    <h2 id="contact">Questions or removal</h2>
+    <p>Want to know what we have, or want it deleted? Text <a href="sms:+17075603071">707-560-3071</a> or email <a href="mailto:thriftyflippaz@gmail.com">thriftyflippaz@gmail.com</a>.</p>
+  </div>
+</BaseLayout>

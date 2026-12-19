@@ -1,0 +1,270 @@
+name: Regional sales hub preview
+
+run-name: ${{ inputs.recovery_slot && format('Sales Hub catch-up {0}', inputs.recovery_slot) || 'Regional sales hub preview' }}
+
+on:
+  pull_request:
+    branches: [production/cloudflare]
+    paths:
+      - '.github/workflows/sales-hub.yml'
+      - 'data/sales/**'
+      - 'scripts/sales_hub.py'
+      - 'scripts/sales_hub_gmail.py'
+      - 'scripts/tests/sales_hub_browser.cjs'
+      - 'scripts/tests/test_sales_hub.py'
+      - 'src/data/sales-calendar.json'
+      - 'src/pages/sales-calendar.astro'
+      - 'src/pages/submit-sale.astro'
+      - 'src/styles/tf.css'
+      - 'src/lib/postQueue.ts'
+      - 'src/pages/post-card/[id].astro'
+  workflow_dispatch:
+    inputs:
+      recovery_slot:
+        description: Scheduled UTC occurrence being recovered
+        required: false
+        type: string
+      fetch_permitted_sources:
+        description: Fetch only sources explicitly marked automationPermitted
+        required: false
+        default: false
+        type: boolean
+  schedule:
+    - cron: '17 5 * * 1'
+      timezone: 'America/Los_Angeles'
+    - cron: '17 5 * * 4'
+      timezone: 'America/Los_Angeles'
+    - cron: '37 18 * * 5'
+      timezone: 'America/Los_Angeles'
+    - cron: '7 5 * * 6'
+      timezone: 'America/Los_Angeles'
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: sales-hub-preview
+  cancel-in-progress: false
+
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      candidate: ${{ steps.stage.outputs.candidate }}
+      base: ${{ steps.stage.outputs.base }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'pull_request' && github.event.pull_request.head.sha || 'production/cloudflare' }}
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Data and collector tests
+        run: python -m unittest scripts.tests.test_sales_hub -v
+
+      - name: Download authorized Gmail alerts when configured
+        if: github.event_name != 'pull_request'
+        env:
+          SALES_GMAIL_CLIENT_ID: ${{ secrets.SALES_GMAIL_CLIENT_ID }}
+          SALES_GMAIL_CLIENT_SECRET: ${{ secrets.SALES_GMAIL_CLIENT_SECRET }}
+          SALES_GMAIL_REFRESH_TOKEN: ${{ secrets.SALES_GMAIL_REFRESH_TOKEN }}
+        run: |
+          if [ -n "$SALES_GMAIL_CLIENT_ID" ] && [ -n "$SALES_GMAIL_CLIENT_SECRET" ] && [ -n "$SALES_GMAIL_REFRESH_TOKEN" ]; then
+            python scripts/sales_hub_gmail.py --output build/sales-email-inbox
+            cp build/sales-email-inbox/*.eml data/sales/inbox/ 2>/dev/null || true
+          else
+            echo 'Gmail alert intake not configured; continuing with checked-in authorized inputs.'
+          fi
+
+      - name: Record build permission-aware preview
+        if: github.event_name != 'pull_request'
+        continue-on-error: true
+        uses: ./.github/actions/ops-pulse
+        with:
+          token: ${{ secrets.CLOUDFLARE }}
+          github-token: ${{ github.token }}
+          stage: Build permission-aware preview
+      - name: Build permission-aware preview
+        env:
+          FETCH_REQUESTED: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.fetch_permitted_sources) }}
+        run: |
+          fetch=''
+          if [ "$FETCH_REQUESTED" = 'true' ]; then fetch='--fetch'; fi
+          python scripts/sales_hub.py build \
+            --calendar src/data/sales-calendar.json \
+            --sources data/sales/sources.json \
+            --inbox data/sales/inbox \
+            --output build/sales-calendar.preview.json \
+            --report build/sales-coverage.json \
+            $fetch
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+
+      - run: npm ci
+      - name: Build with the generated calendar in the preview checkout
+        run: |
+          cp build/sales-calendar.preview.json src/data/sales-calendar.json
+          npm run build
+
+      - name: Install browser check dependency
+        run: npm install --no-save playwright-core
+
+      - name: Record start preview and test mobile route builder
+        if: github.event_name != 'pull_request'
+        continue-on-error: true
+        uses: ./.github/actions/ops-pulse
+        with:
+          token: ${{ secrets.CLOUDFLARE }}
+          github-token: ${{ github.token }}
+          stage: Start preview and test mobile route builder
+      - name: Start preview and test mobile route builder
+        run: |
+          npx astro preview --host 127.0.0.1 > /tmp/sales-hub-preview.log 2>&1 &
+          preview_pid=$!
+          trap 'kill $preview_pid || true' EXIT
+          for n in $(seq 1 30); do
+            curl -fsS http://127.0.0.1:4321/sales-calendar/ >/dev/null && break
+            sleep 1
+          done
+          CHROMIUM=/usr/bin/google-chrome node scripts/tests/sales_hub_browser.cjs http://127.0.0.1:4321 build/sales-calendar.preview.json
+
+      - name: Upload preview evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: sales-hub-preview-${{ github.run_id }}
+          path: |
+            build/sales-calendar.preview.json
+            build/sales-coverage.json
+            build/sales-hub-mobile.png
+            build/sales-hub-social.png
+            build/sales-hub-desktop.png
+          retention-days: 14
+
+      - name: Coverage summary
+        if: always()
+        run: |
+          if [ -f build/sales-coverage.json ]; then
+            python - <<'PY'
+          import json, os
+          report = json.load(open('build/sales-coverage.json'))
+          lines = [
+              '## Regional sales hub preview',
+              f"- Active sales: {report['activeSales']}",
+              f"- Details complete: {report['detailsComplete']}",
+              f"- Duplicates collapsed: {report['duplicatesCollapsed']}",
+              f"- Zero-result core zones: {', '.join(report['zeroResultCoreZones']) or 'none'}",
+              f"- Areas searched in dated receipt: {report['coverage']['zonesSearched']}/{report['coverage']['zonesTotal']}",
+              f"- Sources delivering input: {report['coverage']['automatedSourcesWithInput']}/{report['coverage']['automatedSourcesEligible']} (automation-eligible; {report['coverage']['manualSources']} manual-only)",
+              f"- Coverage alarm: {report['coverageAlarm']}",
+              '',
+              'Preview and candidate only. Release requires Site check, screenshot review and normal production PR merge.',
+          ]
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as handle:
+              handle.write('\n'.join(lines) + '\n')
+          PY
+          fi
+
+      - name: Stage changed source intake for the normal site PR process
+        id: stage
+        if: github.event_name != 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          # No new data or a coverage-only counter change must not create a release.
+          python - <<'PY'
+          import json, subprocess
+          old=json.loads(subprocess.check_output(['git','show','HEAD:src/data/sales-calendar.json']))
+          new=json.load(open('build/sales-calendar.preview.json'))
+          report=json.load(open('build/sales-coverage.json'))
+          def material(d):
+              return sorted((s['id'], s.get('sourceHash'), tuple(s['days']), s.get('status')) for s in d['sales'])
+          if report['coverage']['automatedSourcesWithFreshInput'] and material(old)!=material(new):
+              open('/tmp/sales-stage','w').write('yes')
+          PY
+          if [ ! -f /tmp/sales-stage ]; then
+            echo 'No fresh automated inputs with material calendar changes.' >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          # Never overlap another agent's calendar change.
+          for n in $(gh pr list --state open --base production/cloudflare --limit 100 --json number --jq '.[].number'); do
+            if gh api --paginate "repos/$GITHUB_REPOSITORY/pulls/$n/files" --jq '.[].filename' | grep -Fxq 'src/data/sales-calendar.json'; then
+              echo "Calendar already claimed by PR #$n; review the preview artifact instead." >> "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+          done
+          base=$(git rev-parse HEAD)
+          branch="codex/sales-hub-refresh-$GITHUB_RUN_ID"
+          git switch -c "$branch"
+          git config user.name "tf-sales-hub"
+          git config user.email "tf-sales-hub@users.noreply.github.com"
+          git add src/data/sales-calendar.json
+          git commit -m "Sales hub: fresh authorized source intake"
+          git push origin "$branch"
+          gh pr create --base production/cloudflare --head "$branch"             --title "Sales hub: updated source-backed calendar"             --body "Run $GITHUB_RUN_ID produced a changed calendar. Review the 390/1280 screenshots and coverage artifact; merge only after Site check."
+          echo "candidate=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "base=$base" >> "$GITHUB_OUTPUT"
+
+      - name: Open or update one coverage alert
+        if: always() && (github.event_name == 'schedule' || (inputs.recovery_slot != '' && inputs.fetch_permitted_sources))
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          test -f build/sales-coverage.json || exit 0
+          python - <<'PY'
+          import json
+          report = json.load(open('build/sales-coverage.json'))
+          if not report['coverageAlarm']:
+              raise SystemExit(0)
+          failed = [source['name'] for source in report['sources'] if source['status'] == 'failed']
+          body = [
+              '## Regional sales-hub coverage alert',
+              '',
+              f"Run: {report['generatedAt']}",
+              f"Active sales: {report['activeSales']}",
+              f"Details complete: {report['detailsComplete']}",
+              f"Zero-result core zones: {', '.join(report['zeroResultCoreZones']) or 'none'}",
+              f"Failed sources: {', '.join(failed) or 'none'}",
+              f"Areas not searched in today's dated receipt: {', '.join(report['unsearchedZones']) or 'none'}",
+              f"Sources with no delivered input: {', '.join(s['name'] for s in report['sources'] if s['status'] in ('not-searched', 'zero-input-results') and s['automationPermitted']) or 'none'}",
+              '',
+              'This is one deduplicated operational alert. Review the workflow artifact and source-attempt report; do not invent replacement events.',
+          ]
+          open('/tmp/sales-alert.md', 'w').write('\n'.join(body) + '\n')
+          PY
+          test -f /tmp/sales-alert.md || exit 0
+          existing=$(gh issue list --state open --search '"Regional sales-hub coverage alert" in:title' --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --body-file /tmp/sales-alert.md
+          else
+            gh issue create --title 'Regional sales-hub coverage alert' --body-file /tmp/sales-alert.md
+          fi
+      - name: Record outcome
+        if: always() && github.event_name != 'pull_request'
+        continue-on-error: true
+        uses: ./.github/actions/ops-pulse
+        with:
+          token: ${{ secrets.CLOUDFLARE }}
+          github-token: ${{ github.token }}
+          stage: run
+          status: ${{ job.status }}
+
+
+  check-candidate:
+    needs: preview
+    if: needs.preview.outputs.candidate != ''
+    permissions:
+      contents: read
+      pull-requests: read
+      issues: read
+    uses: ./.github/workflows/pr-check.yml
+    with:
+      candidate: ${{ needs.preview.outputs.candidate }}
+      base: ${{ needs.preview.outputs.base }}

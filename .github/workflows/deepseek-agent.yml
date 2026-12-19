@@ -1,87 +1,14 @@
-name: DeepSeek worker
-# Cheap worker agent. Claude (or Jay) opens an issue labelled `deepseek`, or comments
-# `/deepseek <instructions>` on one; Aider + DeepSeek does the work on its own branch,
-# builds the site, and opens a PR for review. Identity: "tf-deepseek" bot.
+name: DeepSeek worker (retired)
+# Generic issue/comment-driven code agents are not permitted to create their own work.
 on:
-  issues:
-    types: [labeled]
-  issue_comment:
-    types: [created]
+  workflow_dispatch:
 permissions:
-  contents: write
-  pull-requests: write
-  issues: write
-concurrency:
-  group: deepseek-${{ github.event.issue.number }}
+  contents: read
 jobs:
-  work:
-    if: >
-      (github.event_name == 'issues' && github.event.label.name == 'deepseek') ||
-      (github.event_name == 'issue_comment' && startsWith(github.event.comment.body, '/deepseek') &&
-       contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association))
+  terminal:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
-    env:
-      DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEKAPI2 }}
-      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-      N: ${{ github.event.issue.number }}
+    timeout-minutes: 1
     steps:
-      - uses: actions/checkout@v4
-        with:
-          ref: production/cloudflare
-          fetch-depth: 0
-      - uses: actions/setup-python@v5
-        with:
-          python-version: '3.12'
-      - uses: actions/setup-node@v4
-        with:
-          node-version: 22
-      - name: Install Aider
-        run: pip install -q aider-chat
-      - name: Write the task
-        env:
-          TITLE: ${{ github.event.issue.title }}
-          BODY: ${{ github.event.issue.body }}
-          COMMENT: ${{ github.event.comment.body }}
-        run: |
-          {
-            echo "You are tf-deepseek, the worker agent for the Thrifty Flippaz repo."
-            echo "Follow CLAUDE.md, AGENTS.md (especially section 0) and docs/AUTOMATIONS.md exactly."
-            echo "Never invent prices, comps or facts. Keep changes small and focused on this task."
-            echo "If the task creates a repeatable workflow, add a script and a row to docs/AUTOMATIONS.md."
-            echo
-            echo "TASK (issue #$N): $TITLE"
-            echo "$BODY"
-            if [ -n "$COMMENT" ]; then echo; echo "FOLLOW-UP INSTRUCTIONS:"; echo "${COMMENT#/deepseek}"; fi
-          } > /tmp/task.md
-      - name: Run Aider with DeepSeek
-        run: |
-          git config user.name "tf-deepseek"
-          git config user.email "tf-deepseek@users.noreply.github.com"
-          git checkout -B "deepseek/issue-$N"
-          aider --model "${{ vars.DEEPSEEK_MODEL || 'deepseek/deepseek-chat' }}" --yes-always --no-pretty --no-stream \
-                --no-check-update --no-show-model-warnings --no-gitignore \
-                --read CLAUDE.md --read AGENTS.md --read docs/AUTOMATIONS.md \
-                --message-file /tmp/task.md 2>&1 | tail -150 | tee /tmp/aider.log
-      - name: Build check (same as Site check)
-        id: build
-        continue-on-error: true
-        run: npm ci --no-audit --no-fund && npm run build
-      - name: Open PR and report
-        run: |
-          if [ "$(git rev-list --count production/cloudflare..HEAD)" = "0" ]; then
-            gh issue comment "$N" --body "tf-deepseek: no changes made. Last output:
-          \`\`\`
-          $(tail -25 /tmp/aider.log)
-          \`\`\`"; exit 0; fi
-          git push -f origin "deepseek/issue-$N"
-          BUILD="${{ steps.build.outcome }}"
-          URL=$(gh pr list --head "deepseek/issue-$N" --json url --jq '.[0].url')
-          if [ -z "$URL" ]; then
-            # Repo setting blocks Actions from opening PRs; then Claude opens it from the compare link.
-            URL=$(gh pr create --base production/cloudflare --head "deepseek/issue-$N" \
-              --title "tf-deepseek: #$N ${{ github.event.issue.title }}" \
-              --body "Worker PR for #$N by tf-deepseek (Aider + DeepSeek). Build: **$BUILD**. Needs review before merge (PRs opened by Actions don't trigger Site check; the build above is the check).") \
-              || URL="https://github.com/${{ github.repository }}/compare/production/cloudflare...deepseek/issue-$N (branch ready - Claude opens the PR)"
-          fi
-          gh issue comment "$N" --body "tf-deepseek: done → $URL (build: $BUILD)"
+      - run: |
+          echo 'failed: autonomous code worker disabled by one-shot policy' >> "$GITHUB_STEP_SUMMARY"
+          exit 1

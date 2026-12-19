@@ -1,0 +1,18 @@
+{
+  "date": "2026-12-04",
+  "said": "Marketplace sales confirmed in buyer messages (Dash daily check); not Jay's words.",
+  "sold": [
+    {
+      "slug": "fats-domino-piano-self-portrait-sketch",
+      "price": 62.5,
+      "where": "Marketplace",
+      "payment": "venmo"
+    },
+    {
+      "slug": "fats-domino-blue-monday-sketch",
+      "price": 62.5,
+      "where": "Marketplace",
+      "payment": "venmo"
+    }
+  ]
+}

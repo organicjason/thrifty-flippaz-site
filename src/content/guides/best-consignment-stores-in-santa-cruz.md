@@ -5,6 +5,8 @@ category: "Selling"
 snippet: "Two Santa Cruz County shops are listed as consignment stores: Jet Set Bohemian in Aptos (8049 Soquel Dr), which takes designer and fine-label clothing, and Tumbleweed Found, an estate consignment boutique on Center Street downtown. Crossroads Trading on Pacific Ave mostly buys outright. The chain says some of its stores also consign high-end designer pieces."
 jumpPills: false
 order: 57
+seoTitle: "Best Consignment Stores in Santa Cruz and Aptos"
+seoDescription: "Jet Set Bohemian in Aptos consigns designer clothing; Tumbleweed Found downtown is an estate consignment boutique. What to ask any shop before you consign."
 ---
 ## Which Santa Cruz shops take things on consignment?
 
@@ -27,13 +29,13 @@ You wait longer, but your share is usually bigger, because it's a cut of the rea
 2. **How long is the selling window?** Ask what happens when it ends: do you pick the item up, or does it get donated?
 3. **Who sets the price, and do markdowns happen automatically?**
 4. **How and when are you paid?** By check, cash or store credit, and on what schedule?
-5. **Do you get a list of what you left?** Get an itemised receipt with descriptions before you walk away.
+5. **Do you get a list of what you left?** Get a receipt listing each item before you walk away.
 
 ## What are Thrifty Flippaz's consignment terms?
 
-* 35% commission on the gross sale. eBay fees come out of the proceeds.
+* Thrifty Flippaz keeps 35% when something sells. eBay's fee comes out of the sale too.
 * A 90-day selling window.
-* A monthly itemised statement showing what sold and for how much.
+* A statement every month showing what sold and for how much.
 * No sale, no cost.
 * Free local pickup across Santa Cruz County by arrangement, which helps if you have a closet or a garage full.
 
@@ -44,6 +46,8 @@ A local shop sells to whoever walks in. We list online, where collectors search 
 * **Current designer and boutique clothing:** a clothing consignment shop like Jet Set Bohemian.
 * **Furniture, décor and estate pieces:** an estate consignment shop.
 * **Vintage clothes, old denim, band tees, collectibles and anything a collector searches for by name:** online consignment.
+
+<figure class="tf-idfig"><img src="/assets/guide-photos/best-consignment-stores-in-santa-cruz/r20261217-2A.webp" alt="Zara garment label with size, country and fiber-content tags" width="1080" height="810" loading="lazy" /><figcaption>Read all of the sewn tags together: this view records the brand, size, country of manufacture and 100% silk fiber content before the piece is routed to a clothing consigner.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:HK_clothing_brand_label_ZARA_August_2021_SS2.jpg" rel="noopener" target="_blank">Faiywng Hoaidms</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
 
 Related: [What kind of clothes do consignment shops take?](/guides/what-kind-of-clothes-do-consignment-shops-take/) · [How to sell designer clothes in Santa Cruz](/guides/how-to-sell-designer-clothes-in-santa-cruz/) · [Where to sell antiques and collectibles in Santa Cruz](/guides/where-to-sell-antiques-and-collectibles-in-santa-cruz/)
 

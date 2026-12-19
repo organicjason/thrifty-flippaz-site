@@ -1,0 +1,186 @@
+{
+  "type": "identification",
+  "slug": "what-is-my-vintage-pyrex-worth",
+  "title": "What is my vintage Pyrex worth?",
+  "category": "Identification",
+  "order": 78,
+  "seoTitle": "What Is My Vintage Pyrex Worth? Pattern, Piece, Condition",
+  "seoDescription": "Name the pattern and the piece from the base, check the gloss for dishwasher damage, the rim for chips, and the lid. Then what your Pyrex is worth to sell.",
+  "answer": "Vintage Pyrex is worth what recent sold listings of the same pattern, piece and condition bring. Pattern matters most: scarce and promotional patterns draw collectors. Then condition: a bright, glossy pattern with no dishwasher fading, chips or cracks. Complete sets and original lids add value.",
+  "intro": "Collectors buy Pyrex by pattern name and piece, then pay for gloss. Asking prices on vintage Pyrex can be wildly optimistic: sold results are the only real number.",
+  "itemWord": "Pyrex",
+  "checks": [
+    {
+      "title": "Turn it over and read the base",
+      "lead": "The model number on the base names the exact shape and size. You need it to find sold listings that match yours.",
+      "rows": [
+        {
+          "see": "A backstamp with a model number",
+          "means": "The exact piece: a mixing bowl, casserole, refrigerator dish or Cinderella bowl, and its size. Search sold listings with the pattern name plus this number."
+        },
+        {
+          "see": "Clear glass measuring cup or plain bakeware",
+          "means": "Useful but plentiful. It sells as a kitchen item rather than a collectible."
+        }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/what-is-my-vintage-pyrex-worth/r20261215-5A.webp",
+          "alt": "Clear measuring cups with red Pyrex and PYREX wordmarks",
+          "caption": "Photograph the complete wordmark clearly so its lettering can be compared with known examples.",
+          "width": 1080,
+          "height": 718,
+          "credit": {
+            "name": "Picofluidicist at English Wikipedia",
+            "url": "https://commons.wikimedia.org/wiki/File:Pyrex_and_PYREX.jpg",
+            "license": "CC0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "via": "Wikimedia Commons"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Name the pattern",
+      "lead": "Collectors buy by pattern name. If you don't know it, the [Pyrex identification guide](/guides/how-to-identify-vintage-pyrex/) walks through patterns, backstamps and model numbers.",
+      "rows": [
+        {
+          "see": "A pattern made for a short time, or sold only as a promotion or gift",
+          "means": "Scarce: collectors hunt for these. The 1962 Lincoln Center promotional piece is one example."
+        },
+        {
+          "see": "An unusual colourway of a familiar shape",
+          "means": "Worth more than the common colours of that shape."
+        },
+        {
+          "see": "A common, long-running pattern",
+          "means": "Sells modestly. Condition and completeness decide the price."
+        }
+      ],
+      "callout": {
+        "kind": "flag",
+        "text": "A colour you can't find in any pattern list can be dishwasher damage: it shifts the colour of the decoration. Do Check 3 before you call it a rare colour."
+      }
+    },
+    {
+      "title": "Tilt it to the light",
+      "lead": "Hold the piece up to the light at an angle and look along the pattern. Gloss is the first thing most collectors judge.",
+      "rows": [
+        {
+          "see": "An even, glossy shine on the pattern",
+          "means": "Hand-washed. Full value for its pattern."
+        },
+        {
+          "see": "Patchy dullness, a rough, chalky or hazy finish",
+          "means": "Dishwasher damage, the biggest value-killer. It can't be fixed."
+        },
+        {
+          "see": "Colour gone, with a trace left in a crevice or at an edge",
+          "means": "Stripped by the dishwasher. It sells as a kitchen piece, not a collectible."
+        },
+        {
+          "see": "Pattern worn on the outside from stacking",
+          "means": "Lowers value, like dishwasher damage but in patches where pieces rubbed."
+        }
+      ]
+    },
+    {
+      "title": "Run a finger around the rim",
+      "lead": "Chips sit on the lip and the foot ring. On clear lids, running a fingertip gently around the edges finds them best.",
+      "rows": [
+        {
+          "see": "Chips or cracks, especially at the rim",
+          "means": "Lowers value."
+        },
+        {
+          "see": "Scratches on the outside colour",
+          "means": "Lowers value; they show most on dark colours."
+        },
+        {
+          "see": "Scratches in the bottom of a bowl",
+          "means": "Expected from use; they lower value less than outside scratches."
+        },
+        {
+          "see": "Grey marks from metal spoons",
+          "means": "Utensil marks. A gentle cleaner removes many of them: try it before you photograph."
+        }
+      ]
+    },
+    {
+      "title": "Check the lid and the set",
+      "lead": "What comes with the piece changes its price.",
+      "rows": [
+        {
+          "see": "The correct original lid",
+          "means": "Worth more than the same casserole without one."
+        },
+        {
+          "see": "A lid from a different set",
+          "means": "Lowers value: buyers check the lid matches."
+        },
+        {
+          "see": "A complete nesting set of mixing bowls, or refrigerator dishes with all their lids, in one pattern",
+          "means": "Worth more than the same pieces sold separately."
+        },
+        {
+          "see": "Original box or labels",
+          "means": "Adds value."
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "title": "A collector piece in good condition",
+      "shows": "a scarce, promotional or unusual-colour pattern, or a complete set, with glossy pattern and no chips.",
+      "do": "sell it online to collectors. Price it from eBay sold listings for the same pattern and model number in the same condition, and pack it double-boxed: Pyrex is fragile and heavy."
+    },
+    {
+      "title": "A common pattern in good condition",
+      "shows": "a long-running pattern, glossy, no chips, maybe with its lid.",
+      "do": "price it from sold listings of the same pattern and piece, gloss for gloss, and pack it double-boxed if you ship it."
+    },
+    {
+      "title": "Dishwasher-damaged, chipped or plain",
+      "shows": "a dull or faded pattern, chips or cracks, or clear glass and plain bakeware.",
+      "do": "sell it locally as a kitchen lot where buyers pick up. It sells as kitchenware, not to collectors."
+    },
+    {
+      "title": "Can't name the pattern or piece",
+      "shows": "no readable model number, or a pattern you can't find.",
+      "do": "take the photos below and get a second opinion before you price it."
+    }
+  ],
+  "photosToTake": [
+    "The whole piece from the side, in daylight.",
+    "The backstamp and model number on the base.",
+    "The rim, close up.",
+    "Any wear, chips or fading.",
+    "The lid on the piece, and every piece of a set together."
+  ],
+  "faqs": [
+    {
+      "q": "Can dishwasher damage on Pyrex be fixed?",
+      "a": "No. The dull, faded finish is permanent, and it lowers value more than anything else. Grey utensil marks are different: many come off with a gentle cleaner."
+    },
+    {
+      "q": "Should I check asking prices on eBay to price my Pyrex?",
+      "a": "No, use sold listings. Search the pattern name plus the model number or piece and filter to Sold items. Asking prices on vintage Pyrex can be far above what anything sells for."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pyrex Collector: Damage",
+      "url": "https://www.pyrexcollector.com/damage.php"
+    },
+    {
+      "title": "Apartment Therapy: I'm obsessed with vintage Pyrex, so I asked the experts how to find the best pieces (March 2, 2021)",
+      "url": "https://www.apartmenttherapy.com/how-to-collect-vintage-pyrex-36884756"
+    }
+  ],
+  "related": [
+    "how-to-identify-vintage-pyrex",
+    "how-to-tell-if-vintage-corningware-is-valuable",
+    "how-to-tell-if-antique-glass-is-valuable"
+  ]
+}

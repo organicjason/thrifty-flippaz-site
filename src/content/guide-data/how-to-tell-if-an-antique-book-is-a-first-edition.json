@@ -1,0 +1,220 @@
+{
+  "type": "identification",
+  "slug": "how-to-tell-if-an-antique-book-is-a-first-edition",
+  "title": "How to tell if an antique book is a first edition",
+  "category": "Identification",
+  "order": 95,
+  "seoTitle": "How to Tell if a Book Is a First Edition: 5 Checks",
+  "seoDescription": "Check the title page, the copyright page, the number line and the dust jacket, then compare with a confirmed first. What your book is and what to do.",
+  "answer": "Turn to the copyright page, the back of the title page. On many 20th-century books, a number line whose lowest number is 1 means a first printing, and a \"First Edition\" statement alone isn't enough. Books from before 1900 rarely say so: compare the title-page date with the year the work was first published.",
+  "intro": "Being a first edition is written in the book, but publishers wrote it in different ways, changed their practice over time, and before 1900 mostly didn't write it at all. Start at the title page and work through to the jacket.",
+  "itemWord": "book",
+  "checks": [
+    {
+      "title": "Read the title page",
+      "lead": "Write down the title, author, publisher, place and date exactly as the title page gives them. For a book from before 1900 this is the main evidence, because publishers then did not mark first or later printings.",
+      "rows": [
+        {
+          "see": "A date that matches the year the work was first published",
+          "means": "Consistent with a first edition. Most first editions published before 1900 carry the year of publication on the title page."
+        },
+        {
+          "see": "A date later than the work's first publication",
+          "means": "A later edition."
+        },
+        {
+          "see": "\"Second edition\", \"new edition\" or similar",
+          "means": "Not a first edition."
+        },
+        {
+          "see": "A different publisher or city from the work's first publication",
+          "means": "A later edition: first editions of a work came from a particular publisher in a particular city."
+        },
+        {
+          "see": "No date on the title page",
+          "means": "Turn to the copyright page (check 2). On mid-to-late 1800s books, a date there that matches can identify the book."
+        }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/how-to-tell-if-an-antique-book-is-a-first-edition/r1-5C.webp",
+          "alt": "Title page of Elegiac Sonnets reading The Second Edition",
+          "caption": "An edition statement on the title page: this copy of Charlotte Smith's Elegiac Sonnets reads \"The Second Edition\".",
+          "width": 918,
+          "height": 1200,
+          "credit": {
+            "name": "Internet Archive",
+            "url": "https://commons.wikimedia.org/wiki/File:Elegiac_Sonnets_and_Other_Poems_2nd_Edition_Title_Page.png",
+            "license": "Public domain",
+            "licenseUrl": "https://commons.wikimedia.org/wiki/File:Elegiac_Sonnets_and_Other_Poems_2nd_Edition_Title_Page.png",
+            "via": "Wikimedia Commons"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Turn to the copyright page",
+      "lead": "The back of the title page carries any edition statement. Read it, but don't trust it alone: some publishers left \"First Edition\" on later printings.",
+      "rows": [
+        {
+          "see": "\"First Edition\" or \"First Printing\" with a number line",
+          "means": "The number line decides (check 3)."
+        },
+        {
+          "see": "\"First Edition\" on a Random House or Doubleday book, no number line",
+          "means": "A first printing: both stated \"First Edition\" on the first printing and dropped it on later ones."
+        },
+        {
+          "see": "An \"A\" on the copyright page of a Scribner's book",
+          "means": "A first edition (Scribner's practice since 1930, often with a month-and-year code)."
+        },
+        {
+          "see": "\"First and second printings before publication\" on a Knopf book",
+          "means": "A second printing."
+        },
+        {
+          "see": "No statement at all",
+          "means": "Proves nothing on its own. Look up that publisher's practice for that year."
+        }
+      ]
+    },
+    {
+      "title": "Find the lowest number in the number line",
+      "lead": "Many American and British publishers from the mid-20th century on print a row of numbers on the copyright page, called a number line or printer's key, such as 10 9 8 7 6 5 4 3 2 1 or 1 3 5 7 9 10 8 6 4 2. Whatever the order, the lowest number shows the printing.",
+      "rows": [
+        {
+          "see": "The lowest number is 1",
+          "means": "A first printing, with few exceptions."
+        },
+        {
+          "see": "The lowest number is 4",
+          "means": "The fourth printing."
+        },
+        {
+          "see": "\"First Edition\" with a lowest number of 3",
+          "means": "A third printing. The number line overrules the statement."
+        },
+        {
+          "see": "Years mixed into the line, or a line that doesn't make sense",
+          "means": "Look up that publisher's practice before you decide."
+        }
+      ]
+    },
+    {
+      "title": "Check the dust jacket",
+      "lead": "On a 20th-century book, the original dust jacket can matter as much as the printing. Check that it's there and look at the front flap.",
+      "rows": [
+        {
+          "see": "Original jacket present, price still on the front flap",
+          "means": "The book is complete as issued."
+        },
+        {
+          "see": "No jacket",
+          "means": "A large part of a 20th-century first's value is missing. Price it only against copies without a jacket."
+        },
+        {
+          "see": "Jacket with no price on the flap",
+          "means": "Can look like a book-club edition, but isn't proof: some 1970s Dodd, Mead mystery first printings were issued without a price on the flap."
+        }
+      ]
+    },
+    {
+      "title": "Compare with a confirmed first of the same title",
+      "lead": "Find a dealer's description of a confirmed first printing of the same title and go through it point by point. For collected titles, bibliographers record small differences (typos, ads at the back, binding colours) that separate the first issue from later ones.",
+      "rows": [
+        {
+          "see": "Every point matches the dealer's or bibliography's description",
+          "means": "A first printing, first issue (also called first state): the earliest form, before small corrections."
+        },
+        {
+          "see": "Printing matches but one or more points differ",
+          "means": "A later issue of the first printing."
+        },
+        {
+          "see": "Marked as an advance reading copy (ARC)",
+          "means": "A copy that came before publication. Collectors treat ARCs separately, not as first editions."
+        }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/how-to-tell-if-an-antique-book-is-a-first-edition/r20261214-40A.webp",
+          "alt": "Title page of The Four Feathers with the publisher at the bottom",
+          "caption": "Compare the line breaks, publisher and date at the foot of the page. Matching the title alone cannot establish the edition.",
+          "width": 717,
+          "height": 1080,
+          "credit": {
+            "name": "Smith, Elder & Co.",
+            "url": "https://commons.wikimedia.org/wiki/File:Four_feathers_first_UK_edition_title_page.jpg",
+            "license": "Public domain",
+            "licenseUrl": "https://commons.wikimedia.org/wiki/File:Four_feathers_first_UK_edition_title_page.jpg",
+            "via": "Wikimedia Commons"
+          }
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "title": "A first printing of a title people want",
+      "shows": "a lowest number of 1 or the publisher's first-edition mark, matching points, and for a 20th-century book its original jacket.",
+      "do": "don't clean, tape or repair anything. Take the photos below and price it from sold copies of the same title, printing and condition, or get it checked first."
+    },
+    {
+      "title": "A first printing that's worn or little wanted",
+      "shows": "first-printing marks, but heavy wear, a missing jacket, or a title few people collect.",
+      "do": "price it from sold copies in the same condition. Condition generally trumps printing, and a first printing of an obscure book can still be worth little."
+    },
+    {
+      "title": "A later printing or edition",
+      "shows": "a lowest number above 1, a later title-page date, or a \"second\" or \"new edition\" statement.",
+      "do": "sell it as that printing. Its value comes from the title's demand and its condition."
+    },
+    {
+      "title": "A pre-1900 book that could be a first",
+      "shows": "a title-page date, publisher and city that match the work's first publication.",
+      "do": "check the points against a bibliography or ask a specialist bookseller before you price it: the points are specific to each book."
+    },
+    {
+      "title": "Can't tell yet",
+      "shows": "a statement and number line that disagree in a way you can't read, or no marks at all on a 20th-century book.",
+      "do": "look up the publisher's practice, or take the photos below and get a second opinion."
+    }
+  ],
+  "photosToTake": [
+    "The title page, flat and in focus.",
+    "The copyright page, showing the full number line.",
+    "The spine and front cover.",
+    "The dust jacket front, spine and front flap, including the price corner.",
+    "Any damage: tears, stains, loose pages, writing.",
+    "Any points the bibliography names, such as the ads at the back."
+  ],
+  "faqs": [
+    {
+      "q": "Does being a first edition make it valuable?",
+      "a": "Only if people want that title. Condition matters a great deal: the ABAA notes that condition generally trumps printing, so a later printing in excellent shape can be preferred over a worn first unless the book is exceptionally rare. See [Is my old book worth anything?](/guides/is-my-old-book-worth-anything/) for the wider question."
+    },
+    {
+      "q": "Where do I look up a publisher's first-edition practice?",
+      "a": "In the reference books that list each publisher's practice. The ABAA points to *Collected Books: The Guide to Values* (Ahearn) and *First Editions: A Guide to Identification* (Zempel and Verkler)."
+    },
+    {
+      "q": "What's the difference between a first edition and a first issue?",
+      "a": "The first edition is the first printing of the work. A first issue, or first state, is the earliest form of that first printing, before small corrections were made during the run."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Antiquarian Booksellers' Association of America: Identifying first editions",
+      "url": "https://www.abaa.org/articles/identifying-first-editions"
+    },
+    {
+      "title": "ILAB: First edition identification by publisher",
+      "url": "https://ilab.org/article/first-edition-identification-by-publisher"
+    }
+  ],
+  "related": [
+    "is-my-old-book-worth-anything",
+    "how-to-tell-if-something-is-antique",
+    "how-to-tell-if-an-antique-is-valuable"
+  ]
+}

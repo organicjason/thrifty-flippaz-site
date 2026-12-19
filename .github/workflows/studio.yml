@@ -1,0 +1,189 @@
+# Studio: AI-directed, script-rendered Reels (Jay 2026-12-13, docs/VIDEO_BENCHMARKS.md).
+# Edit config/studio-request.txt (notes + Drive file IDs) -> one Reel in Drive 02_INDEXED_VAULT/_pipeline/previews.
+name: Studio
+on:
+  workflow_dispatch:
+    inputs:
+      authorize_ai:
+        description: Explicit owner authorization for one model pass; never set by automation
+        type: boolean
+        default: false
+      owner_bundle:
+        type: boolean
+        description: Render the next owner-confirmed private bundle
+        default: false
+      private_request:
+        description: Read the explicit request from the private pipeline folder
+        type: boolean
+        default: true
+      review_bundle:
+        description: Optional exact previously completed owner bundle ID for a new private review on a joint branch
+        type: string
+        default: ''
+permissions:
+  contents: read
+concurrency:
+  group: video-pipeline-production
+  cancel-in-progress: false
+jobs:
+  reel:
+    if: github.event_name == 'workflow_dispatch' && inputs.authorize_ai == true && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && github.run_attempt == 1 && github.ref_name == 'production/cloudflare'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'joint/') && github.sha || 'production/cloudflare' }}
+          persist-credentials: false
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone python3-venv
+      - name: Install shared Studio dependencies and transcription
+        run: |
+          /usr/bin/python3 -m venv "$RUNNER_TEMP/studio"
+          "$RUNNER_TEMP/studio/bin/python" -m pip install -q -r scripts/studio/requirements.txt faster-whisper
+          echo "$RUNNER_TEMP/studio/bin" >> "$GITHUB_PATH"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-base-en
+      - name: Drive sign-in
+        env:
+          VIDEO_DRIVE_JSON: ${{ secrets.VIDEO_DRIVE_JSON }}
+          G_ID: ${{ secrets.VIDEO_CLIENT_ID }}
+          G_SECRET: ${{ secrets.VIDEO_CLIENT_SECRET }}
+          G_TOKEN: ${{ secrets.VIDEO_REFRESH_TOKEN }}
+        run: |
+          /usr/bin/python3 - <<'PY'
+          import json, os, pathlib
+          raw = os.environ.get('VIDEO_DRIVE_JSON') or ''
+          c = lambda k: os.environ.get(k, '').strip().strip('"').strip()
+          cred = json.loads(raw) if raw.strip() else dict(client_id=c('G_ID'), client_secret=c('G_SECRET'), refresh_token=c('G_TOKEN'))
+          if cred.get('provider') == 'rclone':
+              cred.update(client_id='', client_secret='')
+          tok = json.dumps(dict(access_token='expired', refresh_token=cred['refresh_token'], token_type='Bearer', expiry='2000-01-01T00:00:00Z'))
+          base = 'type = drive\nscope = drive\nclient_id = %s\nclient_secret = %s\ntoken = %s\n' % (cred.get('client_id', ''), cred.get('client_secret', ''), tok)
+          p = pathlib.Path(os.environ['RUNNER_TEMP']) / 'rclone.conf'
+          p.write_text('[g]\n' + base + '\n[tf]\n' + base + 'root_folder_id = 1swhlbQDTxVyrIR1T5yRi1SF0ACphTkTp\n')
+          p.chmod(0o600)
+          PY
+      - name: Validate explicit review request
+        if: inputs.review_bundle != ''
+        env:
+          TF_REVIEW_BUNDLE: ${{ inputs.review_bundle }}
+        run: |
+          [[ "$GITHUB_EVENT_NAME" == workflow_dispatch && "$GITHUB_REF_NAME" == joint/* && "$TF_REVIEW_BUNDLE" =~ ^[a-f0-9]{64}$ ]] || exit 1
+      - name: Read a private request without exposing source IDs to GitHub
+        if: github.event_name == 'workflow_dispatch' && inputs.private_request && !inputs.owner_bundle && !startsWith(github.ref_name, 'joint/')
+        env:
+          RCLONE_CONFIG: ${{ runner.temp }}/rclone.conf
+        run: |
+          umask 077
+          rclone copyto tf:02_INDEXED_VAULT/_pipeline/studio-request.txt "$RUNNER_TEMP/request.txt" --drive-skip-shortcuts
+          test -s "$RUNNER_TEMP/request.txt"
+          cp "$RUNNER_TEMP/request.txt" config/studio-request.txt
+      - name: Read next confirmed owner bundle
+        id: owner
+        if: inputs.owner_bundle || (github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'joint/'))
+        env:
+          VIDEO_DRIVE_JSON: ${{ secrets.VIDEO_DRIVE_JSON }}
+          G_ID: ${{ secrets.VIDEO_CLIENT_ID }}
+          G_SECRET: ${{ secrets.VIDEO_CLIENT_SECRET }}
+          G_TOKEN: ${{ secrets.VIDEO_REFRESH_TOKEN }}
+          TF_REVIEW_BUNDLE: ${{ inputs.review_bundle }}
+        run: |
+          umask 077
+          args=(--next-request "$RUNNER_TEMP/owner-request.txt")
+          if [[ -n "$TF_REVIEW_BUNDLE" ]]; then args+=(--review-bundle "$TF_REVIEW_BUNDLE"); fi
+          python3 scripts/story_history/sync_mobile_bundles.py "${args[@]}"
+          if [[ -n "$TF_REVIEW_BUNDLE" ]] && ! test -s "$RUNNER_TEMP/owner-request.txt"; then
+            echo "::error::Exact previous review bundle unavailable; no render requested"
+            exit 1
+          fi
+          test -s "$RUNNER_TEMP/owner-request.txt" || { echo "::error::No exact owner-confirmed bundle"; exit 1; }
+          if test -s "$RUNNER_TEMP/owner-request.txt"; then
+            cp "$RUNNER_TEMP/owner-request.txt" config/studio-request.txt
+            echo 'ready=true' >> "$GITHUB_OUTPUT"
+          fi
+      - name: Stage each Drive original separately
+        if: ${{ (!inputs.owner_bundle && !(github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'joint/'))) || steps.owner.outputs.ready == 'true' }}
+        env:
+          RCLONE_CONFIG: ${{ runner.temp }}/rclone.conf
+          TF_OWNER_CONTEXT: ${{ runner.temp }}/owner-request.context.json
+        run: |
+          set +e
+          python3 -u scripts/studio/workspace.py stage > "$RUNNER_TEMP/stage.log" 2>&1
+          status=$?
+          set -e
+          grep -E '^(Verified manifest: [0-9]+ sources; staging only these originals|Exactly [0-9]+ originals staged and checksum verified)$' "$RUNNER_TEMP/stage.log" || true
+          if [ "$status" -ne 0 ]; then echo "::error::Studio staging failed; exit $status"; exit "$status"; fi
+      - name: Transcribe owner story context and verified speech
+        if: ${{ (!inputs.owner_bundle && !(github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'joint/'))) || steps.owner.outputs.ready == 'true' }}
+        env:
+          RCLONE_CONFIG: ${{ runner.temp }}/rclone.conf
+          TF_OWNER_CONTEXT: ${{ runner.temp }}/owner-request.context.json
+        run: |
+          export TF_OWNER_BUNDLE=$(sed -n 's/^bundle: *//p' config/studio-request.txt)
+          set +e
+          python3 -u scripts/video_story.py --verified-stage > "$RUNNER_TEMP/transcribe.log" 2>&1
+          status=$?
+          set -e
+          grep -E '^(Studio transcription (model|context|verified_caption):[A-Za-z_]+|Studio speech model ready in [0-9.]+s|Context transcribed: source [0-9]+, [0-9]+ usable segments, [0-9.]+s|Studio speech summary: \{.*\})$' "$RUNNER_TEMP/transcribe.log" || true
+          if [ "$status" -ne 0 ]; then
+            tail -n 1 "$RUNNER_TEMP/transcribe.log" | sed -n 's/^\([A-Za-z_][A-Za-z0-9_]*\):.*/Studio transcription failed: \1/p'
+            exit "$status"
+          fi
+      - name: Direct, render, review
+        if: ${{ (!inputs.owner_bundle && !(github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'joint/'))) || steps.owner.outputs.ready == 'true' }}
+        env:
+          RCLONE_CONFIG: ${{ runner.temp }}/rclone.conf
+          TF_VERIFIED_STAGE: '1'
+          TF_OWNER_CONTEXT: ${{ runner.temp }}/owner-request.context.json
+          TF_SERIAL_VIDEO_BUDGET: '1'
+          OPENAI_DAILY_BUDGET_USD: '2.00'
+          STUDIO_MODEL: gpt-4o
+          OPENAI_API_KEY: ${{ github.event_name == 'workflow_dispatch' && inputs.authorize_ai == true && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && github.run_attempt == 1 && github.ref_name == 'production/cloudflare' && secrets.CHATGBTAPI || '' }}
+        run: |
+          notes=$(sed -n 's/^notes: *//p' config/studio-request.txt)
+          export TF_OWNER_BUNDLE=$(sed -n 's/^bundle: *//p' config/studio-request.txt)
+          export STUDIO_MOTION=$(sed -n 's/^motion: *//p' config/studio-request.txt)
+          echo "motion: ${STUDIO_MOTION:-a}" | tee -a "$GITHUB_STEP_SUMMARY"
+          if test -f studio-base.json; then export TF_DRAFT_PLAN=studio-base.json; fi
+          export TF_MEDIA_LABELS=studio-labels.json
+          set +e
+          python3 -u scripts/studio/direct.py media out "$notes" > "$RUNNER_TEMP/direct.log" 2>&1
+          status=$?
+          set -e
+          grep -E '^(Director (model request started|model request completed in [0-9.]+s|model failure: [A-Za-z_]+|plan attempt [0-9]+: [0-9]+ validation problems|survey completed in [0-9.]+s|render completed in [0-9.]+s|hold: [A-Za-z :]+)|OpenAI settlement: reserved [0-9]+ actual [0-9]+ microdollars|OpenAI settlement unconfirmed: [A-Za-z_]+)$' "$RUNNER_TEMP/direct.log" || true
+          if [ "$status" -ne 0 ]; then
+            tail -n 1 "$RUNNER_TEMP/direct.log" | sed -n 's/^\([A-Za-z_][A-Za-z0-9_]*\):.*/Director failed: \1/p'
+            grep -Fx -e 'director could not produce a valid plan' -e 'no model answered' -e 'Selected source could not be surveyed; hold the entire story' "$RUNNER_TEMP/direct.log" || true
+            echo "::error::Director exited $status"
+            exit "$status"
+          fi
+          /usr/bin/python3 scripts/studio/workspace.py seal
+      - name: Save to Drive 02_INDEXED_VAULT/_pipeline/previews
+        if: ${{ (!inputs.owner_bundle && !(github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'joint/'))) || steps.owner.outputs.ready == 'true' }}
+        env:
+          TF_REVIEW_BUNDLE: ${{ inputs.review_bundle }}
+        run: |
+          name="studio-$(date -u +%Y%m%d)-${{ github.run_id }}"
+          if [ '${{ steps.owner.outputs.ready }}' = true ]; then
+            bundle=$(sed -n 's/^bundle: *//p' config/studio-request.txt)
+            [[ "$bundle" =~ ^[a-f0-9]{64}$ ]] || exit 1
+            name="studio-bundle-$bundle"
+            if [[ -n "$TF_REVIEW_BUNDLE" ]]; then
+              [[ "$bundle" == "$TF_REVIEW_BUNDLE" ]] || exit 1
+              name="$name-review-$GITHUB_RUN_ID"
+            fi
+          fi
+          export RCLONE_CONFIG="$RUNNER_TEMP/rclone.conf"
+          store="tf:02_INDEXED_VAULT/_pipeline"
+          save() {
+            rclone copyto "$1" "$store/$2" --immutable --checksum --log-level ERROR
+            test "$(sha256sum "$1" | cut -d' ' -f1)" = "$(rclone cat "$store/$2" | sha256sum | cut -d' ' -f1)"
+          }
+          save out/reel.mp4 "previews/$name.mp4"
+          save out/plan.json "previews/$name.plan.json"
+          save out/receipt.json "review/$name.json"
+          echo "Verified one private Studio draft and source receipt" >> "$GITHUB_STEP_SUMMARY"
+
+

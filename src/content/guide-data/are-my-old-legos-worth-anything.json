@@ -1,0 +1,217 @@
+{
+  "type": "identification",
+  "slug": "are-my-old-legos-worth-anything",
+  "title": "Are my old Legos worth anything?",
+  "category": "Identification",
+  "order": 89,
+  "seoTitle": "Are My Old Legos Worth Anything? Set Numbers and Value",
+  "seoDescription": "Old Lego is worth most as identified, complete sets with minifigures, box and instructions. Four checks, then whether to sell as a set or by weight.",
+  "answer": "Old Legos can be worth something, but mostly as identified sets, not as a loose bin. Value comes from the set number, whether the set is complete with its minifigures, and whether you have the box and instructions. A mixed tub sells by weight to builders; a sealed or complete retired set sells to collectors.",
+  "intro": "Collectors search by set number, so the first job is finding out which sets you have, then how complete they are.",
+  "itemWord": "Lego",
+  "checks": [
+    {
+      "title": "Find the set number",
+      "lead": "Every LEGO set has a set number, printed on the box and on the front of the instruction booklet. If you have either, you're most of the way there.",
+      "figures": [
+        {
+          "src": "/assets/guide-photos/are-my-old-legos-worth-anything/r1-3D.webp",
+          "alt": "Two LEGO Ninjago set boxes stacked",
+          "caption": "Two LEGO Ninjago boxes. The set number is printed small under the age range in the top-left corner of each box.",
+          "width": 768,
+          "height": 1024,
+          "credit": {
+            "name": "pasukaru76",
+            "url": "https://www.flickr.com/photos/38451115@N04/6654890623",
+            "license": "CC0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "via": "flickr"
+          }
+        }
+      ],
+      "rows": [
+        {
+          "see": "A box or instruction booklet",
+          "means": "The set number is on it. Search that number on BrickLink and eBay."
+        },
+        {
+          "see": "Only loose bricks, but minifigures among them",
+          "means": "Their printing and accessories point to a theme and set."
+        },
+        {
+          "see": "Printed panels, large baseplates or specialist parts",
+          "means": "Clues to which set they came from."
+        },
+        {
+          "see": "Instruction booklets at the bottom of the bin",
+          "means": "Pull them out first: each one names a set."
+        },
+        {
+          "see": "A set LEGO no longer makes (retired)",
+          "means": "The only supply is what's already out there, which is what collectors pay for."
+        }
+      ]
+    },
+    {
+      "title": "Check it's real LEGO",
+      "lead": "Clone-brand bricks mixed into a lot lower its value. Look at the studs and the minifigures.",
+      "rows": [
+        {
+          "see": "\"LEGO\" on the studs",
+          "means": "Genuine. The logo is on the studs of almost every piece; on very small pieces it can be missing or broken up by a mould mark."
+        },
+        {
+          "see": "LEGO logo on a minifigure's hips and neck",
+          "means": "A genuine minifigure. Some heads have a safety hole in the stud instead of a logo."
+        },
+        {
+          "see": "No mark, or a name imitating LEGO",
+          "means": "A clone brand. Pull it out of the lot."
+        },
+        {
+          "see": "A piece shaped like LEGO but half the size",
+          "means": "A clone."
+        }
+      ]
+    },
+    {
+      "title": "Check how complete each set is",
+      "lead": "Completeness is where most of the value is. Count the minifigures and look for the box and instructions.",
+      "rows": [
+        {
+          "see": "A sealed, unopened box",
+          "means": "The top of the market for any set. Don't open it."
+        },
+        {
+          "see": "Every piece, every minifigure and the instructions",
+          "means": "A complete set: buyers pay for the certainty."
+        },
+        {
+          "see": "The set's main minifigure missing",
+          "means": "Sells for noticeably less than a complete set."
+        },
+        {
+          "see": "Box and instructions, even used",
+          "means": "Add to a complete set's price."
+        },
+        {
+          "see": "Licensed-theme minifigures",
+          "means": "Some sell well on their own."
+        }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/are-my-old-legos-worth-anything/r20261214-4A.webp",
+          "alt": "LEGO Batman figure with a cape and pointed cowl",
+          "caption": "Check the small parts against the set inventory. On this figure the cape and pointed cowl are separate pieces to account for.",
+          "width": 357,
+          "height": 514,
+          "credit": {
+            "name": "DC",
+            "url": "https://commons.wikimedia.org/wiki/File:Batman_lego_minifigure_2.jpg",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "via": "Wikimedia Commons"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Check the condition",
+      "lead": "Spread the bricks out in daylight and look for what buyers mark down.",
+      "rows": [
+        {
+          "see": "Sun-yellowed white or grey bricks",
+          "means": "Lowers the value."
+        },
+        {
+          "see": "Chewed or cracked pieces",
+          "means": "Lowers the value."
+        },
+        {
+          "see": "Stickers peeling off",
+          "means": "Lowers the value."
+        },
+        {
+          "see": "Other brands mixed in",
+          "means": "Lowers the value of the whole lot until they're removed (Check 2)."
+        }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/are-my-old-legos-worth-anything/r20261217-20A.webp",
+          "alt": "LEGO Space set with its gray vehicle parts and two minifigures laid out",
+          "caption": "Lay the model parts and minifigures out together so cracks, heavy discoloration, bite marks and damaged clips can be checked before rebuilding the set.",
+          "width": 1080,
+          "height": 577,
+          "credit": {
+            "name": "InSapphoWeTrust from Los Angeles, California, USA",
+            "url": "https://commons.wikimedia.org/wiki/File:Lego_Space_-_Set_462_Mobile_Rocket_Launcher_(7465210278).jpg",
+            "license": "CC BY-SA 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+            "via": "Wikimedia Commons"
+          }
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "title": "A sealed set",
+      "shows": "an unopened box with a set number.",
+      "do": "leave it sealed. Price it from sold results for that set number, new: BrickLink's price guide has a \"Past 6 Months Sales\" section split into new and used, and eBay lets you filter to sold items."
+    },
+    {
+      "title": "A complete set",
+      "shows": "every piece, every minifigure and the instructions, with or without the box.",
+      "do": "bag it with its instructions and figures and sell it by set number online, where collectors search. Price it from used sold results in the same condition: complete or not, with or without box."
+    },
+    {
+      "title": "Sets you can rebuild",
+      "shows": "most of the pieces of identified sets, mixed together.",
+      "do": "sort out minifigures and instructions, rebuild set by set (old instructions can be found online by set number), and note exactly which pieces are missing. Buyers accept a short, honest missing list."
+    },
+    {
+      "title": "A loose mixed bin",
+      "shows": "no set numbers, no instructions, mixed bricks.",
+      "do": "pull out clones and any minifigures worth selling alone, then sell the rest as a bulk lot by weight to builders. Local listings suit bulk bins because they're heavy to ship."
+    },
+    {
+      "title": "Can't tell yet",
+      "shows": "some boxes, some figures and a bin, and no idea which sets they belong to.",
+      "do": "take the photos below and get a second opinion on whether it's worth sorting."
+    }
+  ],
+  "photosToTake": [
+    "Any boxes and instruction booklets, with the set number readable.",
+    "All the minifigures laid out together.",
+    "The whole bin spread out on a table.",
+    "Any printed or unusual pieces.",
+    "Yellowing, cracks or peeling stickers, close up."
+  ],
+  "faqs": [
+    {
+      "q": "Is it worth rebuilding sets before selling?",
+      "a": "Yes, if you have the time and most of the pieces. A complete, checked set sells for more than the same bricks in a bin. Anything left over after rebuilding becomes a bulk lot."
+    },
+    {
+      "q": "Should I sell my Lego locally or online?",
+      "a": "Bulk bins sell well locally because they're heavy to ship. Complete and sealed sets reach more buyers online, where collectors search by set number."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Brickem: How to price LEGO minifigures",
+      "url": "https://brickem.io/blog/how-to-price-lego-minifigures"
+    },
+    {
+      "title": "Brick Resales: How to identify fake LEGO parts",
+      "url": "https://brickresales.com.au/how-to-identify-fake-lego-parts/"
+    }
+  ],
+  "related": [
+    "where-to-sell-vintage-toys-near-me",
+    "how-to-sell-an-inherited-toy-collection",
+    "are-pogs-worth-anything"
+  ]
+}

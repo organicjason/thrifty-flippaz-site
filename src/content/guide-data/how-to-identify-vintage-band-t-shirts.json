@@ -1,0 +1,207 @@
+{
+  "type": "identification",
+  "slug": "how-to-identify-vintage-band-t-shirts",
+  "title": "How to identify vintage band T-shirts",
+  "category": "Identification",
+  "order": 13,
+  "seoTitle": "How to Tell if a Band T-Shirt Is Vintage or a Reprint",
+  "seoDescription": "Six checks for a band tee: stitching, neck tag, copyright line, print, tour dates and fit. Then whether yours is vintage, a bootleg or a reprint.",
+  "answer": "Check the hems for single stitching, read the neck tag, find the copyright date by the graphic, feel the print for natural cracking, and match any tour dates to a real tour. When they all point to the same era, it's a vintage band tee. When they disagree, treat it as a reprint until proven otherwise.",
+  "intro": "Band tees are the most reprinted category in vintage clothing. A real tour shirt and a modern reprint can share a graphic; they don't share stitching, tags, dates or print.",
+  "itemWord": "shirt",
+  "checks": [
+    {
+      "title": "Look at the sleeve and bottom hems",
+      "lead": "Fold back a sleeve cuff and the bottom hem and count the rows of stitching on the outside.",
+      "rows": [
+        {
+          "see": "One row of stitching on both the sleeves and the bottom hem",
+          "means": "Single stitch: strongly points to the mid-1990s or earlier. Reprints copy it, so it needs the tag and print to agree."
+        },
+        {
+          "see": "Two rows on both",
+          "means": "Double stitch: mid-1990s or later in most cases. Fine on a 1990s shirt; a reprint if the graphic claims the 1980s."
+        },
+        {
+          "see": "Single stitch on the sleeves, double on the hem (or the reverse)",
+          "means": "A transitional mid-to-late 1990s shirt. Can be authentic."
+        }
+      ]
+    },
+    {
+      "title": "Read the neck tag",
+      "lead": "The tag belongs to the blank shirt the graphic was printed on, and blank tags changed design over the decades. A modern blank under an old graphic is the most common reprint tell.",
+      "rows": [
+        {
+          "see": "Screen Stars 50/50",
+          "means": "The workhorse 1980s blank. \"Screen Stars Best\" runs from the late 1980s to the mid-1990s."
+        },
+        {
+          "see": "Hanes Beefy-T in block letters with a separate size tag",
+          "means": "About 1985 to 1995."
+        },
+        {
+          "see": "Fruit of the Loom with the full fruit cluster and USA",
+          "means": "1980s into the early 1990s."
+        },
+        {
+          "see": "Gildan Soft-Style, Bella+Canvas 3001, Next Level 3600 or Comfort Colors 1717",
+          "means": "A modern blank. With a 1980s graphic, it's a reprint."
+        },
+        {
+          "see": "No sewn tag: the label is printed inside the neck",
+          "means": "2000s or later (tagless Hanes blanks began in 2002). An older graphic on it is a reprint."
+        },
+        {
+          "see": "A tag that has been cut out",
+          "means": "The best evidence is gone. The other checks decide, and the shirt gets described conservatively."
+        },
+        {
+          "see": "\"Made in USA\" on the tag",
+          "means": "Fits many 1980s and 1990s tees; production moved to places like Mexico and Honduras after the late 1990s. Supports the era, doesn't prove it."
+        }
+      ]
+    },
+    {
+      "title": "Find the copyright line",
+      "lead": "Look near the graphic, front and back, for a small © date and licensing line.",
+      "rows": [
+        {
+          "see": "A © year that matches the era the tag and stitching point to",
+          "means": "The graphic's earliest possible year. It agrees with the shirt, so it counts."
+        },
+        {
+          "see": "A © year later than the era the shirt claims",
+          "means": "A reprint: a 1995 copyright on a \"1988\" shirt rules out 1988."
+        },
+        {
+          "see": "No copyright line at all",
+          "means": "An unlicensed shirt. An era-correct bootleg sold outside shows has collectors of its own; the stitching, tag and print have to carry the date."
+        }
+      ]
+    },
+    {
+      "title": "Feel and look at the print",
+      "lead": "Run your fingers over the graphic and look closely at the cracks, with a magnifier if you have one.",
+      "rows": [
+        {
+          "see": "Fine, irregular, spiderweb-like cracking and uneven wear",
+          "means": "Plastisol from the 1980s or 1990s that has aged with washing. Supports a vintage shirt."
+        },
+        {
+          "see": "Crisp, uncracked edges, or cracking in even stripes",
+          "means": "A reprint, or a new print aged on purpose."
+        },
+        {
+          "see": "A smooth, flat print soaked into the fibres",
+          "means": "Direct-to-garment printing, not commercially used until the mid-2000s. On a shirt claiming the 1980s, a reprint."
+        },
+        {
+          "see": "Raised puff ink",
+          "means": "Fits the late 1980s to early 1990s."
+        },
+        {
+          "see": "Fade or sanding that looks too even and too clean",
+          "means": "Artificial distressing on a new shirt. The tag tells the truth."
+        }
+      ]
+    },
+    {
+      "title": "Read the tour dates",
+      "lead": "Tour shirts list cities and dates, usually on the back. Look up the band's touring history for that year.",
+      "rows": [
+        {
+          "see": "Dates and cities that match a real tour from the era the other checks show",
+          "means": "Supports a genuine tour shirt, the kind that outsells a plain album graphic of the same band."
+        },
+        {
+          "see": "Dates or cities that don't match the band's real touring history",
+          "means": "A fantasy print or a bootleg, not an official tour shirt."
+        }
+      ]
+    },
+    {
+      "title": "Check the fabric and fit",
+      "lead": "Lay the shirt flat and handle the cotton. Fabric and cut changed over the decades and back up the other checks.",
+      "rows": [
+        {
+          "see": "Thin, soft cotton",
+          "means": "Fits a 1980s tee, and decades of wear are hard to fake."
+        },
+        {
+          "see": "A boxy, heavier cut",
+          "means": "Fits a 1990s tee."
+        },
+        {
+          "see": "A long, narrow fit",
+          "means": "A modern cut. With an old graphic, a reprint."
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "title": "A vintage band tee",
+      "shows": "single or transitional stitching, a period tag, a copyright year that fits, naturally cracked print, and tour dates (if any) that match a real tour.",
+      "do": "don't wash it hot or cut the tag. Take the photos below and price it from **sold** listings for the same shirt in the same size and condition, not from asking prices. Verified tour shirts should go online, where buyers all over the country can find them."
+    },
+    {
+      "title": "A period bootleg",
+      "shows": "era-correct stitching, tag and print, but no copyright line or an unofficial graphic.",
+      "do": "sell it as a bootleg, never as an official shirt. Period bootlegs have their own collectors; price from sold bootlegs of the same band."
+    },
+    {
+      "title": "An official reprint",
+      "shows": "an old graphic on a modern blank: double stitching, a modern or printed tag, a fresh print.",
+      "do": "sell it as modern merchandise, not as vintage, priced from sold listings of the reprint."
+    },
+    {
+      "title": "A distressed fake or fantasy print",
+      "shows": "artificial fade or sanding over a new print, or tour dates that never happened.",
+      "do": "sell it as a modern shirt with the graphic described plainly, never as vintage."
+    },
+    {
+      "title": "Can't tell yet",
+      "shows": "checks that disagree, such as single stitching under a modern-looking tag, or a cut-out tag.",
+      "do": "take the photos below and get a second opinion. Until then, describe it by what you can see, not by the era the graphic claims."
+    }
+  ],
+  "photosToTake": [
+    "The front graphic, flat and in daylight.",
+    "The back, including any tour dates.",
+    "The neck tag, front and back.",
+    "A sleeve hem and the bottom hem close up, showing the stitching.",
+    "The copyright line, close enough to read.",
+    "The shirt measured flat across the chest and down the length."
+  ],
+  "faqs": [
+    {
+      "q": "It's single stitch but the tag looks modern. Which wins?",
+      "a": "The disagreement means check harder. Some later shirts used single stitching and reprints copy it on purpose. The copyright line, the print and the tour dates decide, and until they agree the shirt gets described conservatively."
+    },
+    {
+      "q": "The shirt is faded and thin. Is that bad?",
+      "a": "Usually it's good: honest fade and soft, thin cotton are what buyers picture as vintage, and they're hard to fake. Holes, failing seams and heavy stains are what lower the price."
+    },
+    {
+      "q": "Should I wash it before selling?",
+      "a": "Only if it needs it, and then cold, gentle and inside out. Hot water and bleach crack and lift the print and thin the fabric. Leaving it as found and saying so is fine."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Keep It Classic: Vintage tee authentication guide",
+      "url": "https://keepitclassiclv.com/pages/vintage-tee-authentication-guide"
+    },
+    {
+      "title": "Unico13: Vintage T-shirts guide, how to know if a T-shirt is really vintage",
+      "url": "https://unico13.com/blogs/from-the-vault/vintage-t-shirts-guide-how-to-know-if-a-t-shirt-is-really-vintage"
+    }
+  ],
+  "related": [
+    "how-to-tell-if-its-vintage-clothing",
+    "where-to-sell-vintage-shirts",
+    "what-vintage-clothing-sells-best",
+    "how-to-identify-vintage-nike"
+  ]
+}

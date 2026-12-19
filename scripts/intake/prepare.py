@@ -1,134 +1,242 @@
 #!/usr/bin/env python3
-"""Intake step 1: phone photos -> clean photos + one contact sheet per item.
+"""One-pass phone inventory intake. Original photos and notes stay in private Drive."""
+import argparse
+from collections import Counter
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+import time
 
-Jay keeps one Google Drive folder ("TF Intake", shared "Anyone with the link", Viewer).
-Inside it: ONE SUBFOLDER PER ITEM, any name ("levis", "lamp", "1"). Optional note.txt in a
-subfolder: what he paid, where it came from, anything he knows. Loose photos in the top
-folder are each treated as their own item.
-
-  python3 scripts/intake/prepare.py --folder <drive link> --data <intake-data worktree>
-  python3 scripts/intake/prepare.py --local <dir>         --data <dir>
-
-For every item not seen before (state.json keyed by folder name + file list) it writes
-  <data>/items/<id>/photos/1.jpg, 2.jpg ...   (auto-rotated, HEIC converted, long side 1600)
-  <data>/items/<id>/sheet.jpg                 (numbered thumbnails, for identifying)
-  <data>/items/<id>/item.json                 ({id, folder, photos, note, status: "new"})
-Next: the nightly Claude run writes draft.json (see README), Jay answers, publish.py ships it.
-"""
-import argparse, hashlib, json, os, re, sys
-from PIL import Image, ImageDraw, ImageFont, ImageOps
-
+from PIL import Image, ImageOps
 try:
     import pillow_heif
     pillow_heif.register_heif_opener()
 except ImportError:
     pass
 
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+from ledger_adapter import LEDGER, ROOT, atomic_json, ledger_lock, read_json, result
+
 IMAGE_EXT = (".jpg", ".jpeg", ".png", ".heic", ".heif", ".webp")
+MAX_PHOTOS = 24
+MAX_BYTES = 150_000_000
+MAX_ITEMS = 10
 LONG = 1600
 
 
-def font(size):
-    for p in ("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf", "/System/Library/Fonts/Helvetica.ttc"):
-        if os.path.exists(p):
-            return ImageFont.truetype(p, size)
-    return ImageFont.load_default()
+class IntakeError(Exception):
+    pass
 
 
-def slugify(s):
-    return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")[:40] or "item"
+def need(ok, code):
+    if not ok:
+        raise IntakeError(code)
+
+
+def sku_for(folder_id):
+    return "tf-" + hashlib.sha256(folder_id.encode()).hexdigest()[:24]
+
+
+def digest(path):
+    h = hashlib.md5(usedforsecurity=False)
+    with path.open("rb") as f:
+        for block in iter(lambda: f.read(1024 * 1024), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+class Source:
+    """Read-only rclone transport; local fixtures exercise the same path."""
+    def __init__(self, scratch, local=None):
+        self.local = local
+        self.deadline = time.monotonic() + 470
+        self.config = scratch / "rclone.conf"
+        if local:
+            self.config.touch(mode=0o600)
+            need(local.is_dir(), "SOURCE_MISSING")
+            self.root = str(local.resolve())
+        else:
+            # Reuse the existing read-only OAuth setup and pinned TF Intake contract.
+            from prepare_meditative_sounds import drive_config
+            from video_source import intake_remote
+            from video_intake import ROOT_ID, WORK
+            self.config = drive_config(scratch)
+            config = json.loads(self.run("cat", "g,root_folder_id=" + ROOT_ID + ":" +
+                                         WORK + "/capture-source.json"))
+            self.root = intake_remote(config).replace("tf,", "g,", 1)
+
+    def run(self, *args):
+        remaining = self.deadline - time.monotonic()
+        need(remaining > 0, "TIME_LIMIT")
+        try:
+            return subprocess.check_output(
+                ["rclone", "--config", str(self.config), "--retries", "1",
+                 "--low-level-retries", "1", "--contimeout", "15s", "--timeout", "35s",
+                 "--drive-skip-shortcuts", "--log-level", "ERROR", *args],
+                stderr=subprocess.DEVNULL, timeout=min(90, remaining))
+        except (OSError, subprocess.SubprocessError):
+            raise IntakeError("SOURCE_IO") from None
+
+    def folders(self):
+        rows = json.loads(self.run("lsjson", self.root, "--dirs-only", "--max-depth", "1"))
+        found = []
+        for row in rows:
+            name = row["Path"]
+            if self.local:
+                path = self.local / name
+                if path.is_symlink():
+                    continue
+                identity = "local:" + name
+                remote = str(path)
+            else:
+                identity = row.get("ID", "")
+                need(re.fullmatch(r"[A-Za-z0-9_-]{10,}", identity), "FOLDER_ID_MISSING")
+                # Root directly at the immutable folder ID, not its mutable display name.
+                remote = "g,root_folder_id=" + identity + ":"
+            found.append((sku_for(identity), remote))
+        need(len({sku for sku, _ in found}) == len(found), "DUPLICATE_FOLDER_ID")
+        return sorted(found)
+
+    def files(self, remote):
+        return json.loads(self.run("lsjson", remote, "--hash-type", "md5", "--max-depth", "1"))
+
+    def fetch(self, remote, files, temp):
+        names = [f["Path"] for f in files]
+        need(len(set(names)) == len(names), "DUPLICATE_FILENAME")
+        need(all(n not in ("", ".", "..") and not any(c in n for c in "/\\\r\n\x00")
+                 and not n.startswith("#") for n in names), "UNSAFE_FILENAME")
+        need(all(isinstance(f.get("Size"), int) and 0 < f["Size"] <= 30_000_000
+                 and re.fullmatch(r"[a-f0-9]{32}", f.get("Hashes", {}).get("md5", ""))
+                 for f in files), "INVALID_SOURCE_METADATA")
+        need(sum(f["Size"] for f in files) <= MAX_BYTES, "SIZE_LIMIT")
+        manifest = temp / "files.txt"
+        manifest.write_text("\n".join(names) + "\n")
+        dest = temp / "input"
+        dest.mkdir()
+        self.run("copy", remote, str(dest), "--files-from-raw", str(manifest),
+                 "--max-depth", "1", "--transfers", "4")
+        for f in files:
+            p = dest / f["Path"]
+            need(p.is_file() and p.stat().st_size == f["Size"] and
+                 digest(p) == f["Hashes"]["md5"], "SOURCE_CHANGED")
+        return dest
 
 
 def clean(src, dst):
-    im = ImageOps.exif_transpose(Image.open(src)).convert("RGB")
-    im.thumbnail((LONG, LONG))
-    im.save(dst, quality=88)
-    return im
+    # Retain the existing intake rotation/HEIC/1600px preparation, but require
+    # every photo to decode and its actual JPEG output to be readable.
+    try:
+        with Image.open(src) as raw:
+            raw.verify()
+        with Image.open(src) as raw:
+            im = ImageOps.exif_transpose(raw).convert("RGB")
+            im.thumbnail((LONG, LONG))
+            im.save(dst, quality=88)
+        with Image.open(dst) as output:
+            output.load()
+            need(output.width > 0 and output.height > 0, "PHOTO_INVALID")
+    except (OSError, ValueError, SyntaxError, Image.DecompressionBombError):
+        raise IntakeError("PHOTO_INVALID") from None
 
 
-def sheet(images, title, out):
-    cell, cols = 360, 4
-    rows = (len(images) + cols - 1) // cols
-    W, H = cols * (cell + 10) + 10, 60 + rows * (cell + 10)
-    img = Image.new("RGB", (W, H), (246, 235, 205))
-    d = ImageDraw.Draw(img)
-    f = font(24)
-    d.text((10, 14), title, fill=(11, 61, 36), font=f)
-    for i, im in enumerate(images):
-        t = im.copy()
-        t.thumbnail((cell, cell))
-        x, y = 10 + (i % cols) * (cell + 10), 60 + (i // cols) * (cell + 10)
-        img.paste(t, (x + (cell - t.width) // 2, y + (cell - t.height) // 2))
-        d.rectangle((x, y, x + 44, y + 32), fill=(11, 61, 36))
-        d.text((x + 10, y + 3), str(i + 1), fill=(255, 199, 44), font=f)
-    img.save(out, quality=85)
+def validate(source, remote, temp):
+    rows = source.files(remote)
+    files = [r for r in rows if not r["IsDir"]]
+    photos = sorted((r for r in files if r["Path"].lower().endswith(IMAGE_EXT)),
+                    key=lambda r: r["Path"])
+    notes = [r for r in files if r["Path"].lower() == "note.txt"]
+    # Upload note.txt last: it is the existing private intake note and the
+    # explicit ready marker. Never infer merchandise from loose media or a
+    # partially uploaded group. A submitted note with missing cost fails.
+    if not notes:
+        return False
+    need(len(notes) == 1, "DUPLICATE_NOTE")
+    need(not any(r["IsDir"] for r in rows), "NESTED_ITEM_FOLDER")
+    need(0 < len(photos) <= MAX_PHOTOS, "PHOTO_COUNT")
+    need(notes[0]["Size"] <= 16384, "NOTE_TOO_LARGE")
+    dest = source.fetch(remote, photos + notes, temp)
+    try:
+        note = (dest / notes[0]["Path"]).read_text(encoding="utf-8-sig")
+    except (UnicodeError, OSError):
+        raise IntakeError("INVALID_NOTE") from None
+    costs = re.findall(r"(?im)^cost:[ \t]*([^\r\n]*)$", note)
+    bins = re.findall(r"(?im)^bin:[ \t]*([^\r\n]*)$", note)
+    need(len(costs) == 1 and re.fullmatch(r"\$?[0-9]{1,8}(?:\.[0-9]{1,2})?", costs[0].strip()),
+         "MISSING_OR_INVALID_COST")
+    need(len(bins) == 1 and 0 < len(bins[0].strip()) <= 80, "MISSING_OR_INVALID_BIN")
+    for i, row in enumerate(photos):
+        clean(dest / row["Path"], temp / (str(i) + ".jpg"))
+    # Re-list after download: no receipt for a group changed during validation.
+    check = source.files(remote)
+    signature = lambda rr: sorted((r["Path"], r["IsDir"], r["Size"],
+                                   r.get("Hashes", {}).get("md5", "")) for r in rr)
+    need(signature(rows) == signature(check), "SOURCE_CHANGED")
+    return True
 
 
-def groups(raw):
-    """{item name: ([photo paths], note text)}: one per subfolder, plus one per loose photo."""
-    out = {}
-    for root, _, names in os.walk(raw):
-        rel = os.path.relpath(root, raw)
-        photos = sorted(os.path.join(root, n) for n in names if n.lower().endswith(IMAGE_EXT))
-        note = ""
-        for n in names:
-            if n.lower().endswith((".txt", ".md")):
-                note += open(os.path.join(root, n), errors="ignore").read().strip() + "\n"
-        if rel == ".":
-            for p in photos:
-                out[os.path.splitext(os.path.basename(p))[0]] = ([p], "")
-        elif photos:
-            out[rel.split(os.sep)[0]] = (out.get(rel.split(os.sep)[0], ([], ""))[0] + photos, note.strip())
-    return out
+def intake(root, local=None, dry=False):
+    completed, failures, skipped, ignored = 0, Counter(), 0, 0
+    with ledger_lock(root), tempfile.TemporaryDirectory(prefix="tf-intake-") as scratch:
+        scratch = Path(scratch)
+        source = Source(scratch, local)
+        ledger = read_json(root / LEDGER)
+        need(ledger.get("version") == 1 and isinstance(ledger.get("items"), dict),
+             "LEDGER_SCHEMA")
+        items = ledger["items"]
+        existing_products = {p.stem for p in (root / "src/content/products").glob("*.md")}
+        for sku, remote in source.folders():
+            if sku in items or sku in existing_products:
+                skipped += 1
+                continue  # RAW, FAILED or later: no replay, no duplicate, no overwrite
+            if completed + sum(failures.values()) >= MAX_ITEMS:
+                break  # fixed-clock collector only; no queued follow-up is created
+            try:
+                with tempfile.TemporaryDirectory(dir=scratch) as t:
+                    if not validate(source, remote, Path(t)):
+                        ignored += 1
+                        continue
+                row = {}
+                result(row, state="RAW")
+                completed += 1
+            except IntakeError as err:
+                # A transport/read timeout is a run-level outage, not a false
+                # item failure. Discard the entire staged change in that case.
+                if str(err) in ("SOURCE_IO", "TIME_LIMIT"):
+                    raise
+                row = {}
+                result(row, error="intake:" + str(err))
+                failures[str(err)] += 1
+            items[sku] = row
+        if (completed or failures) and not dry:
+            ledger["items"] = dict(sorted(items.items()))
+            atomic_json(root / LEDGER, ledger)
+    status = "FAILED" if failures else "COMPLETED"
+    codes = ",".join(f"{code}={n}" for code, n in sorted(failures.items())) or "none"
+    print(f"{status} intake: raw={completed} failed={sum(failures.values())} skipped={skipped} ignored={ignored} errors={codes}" +
+          (" dry-run" if dry else ""), flush=True)
+    return int(bool(failures))
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    g = ap.add_mutually_exclusive_group(required=True)
-    g.add_argument("--folder")
-    g.add_argument("--local")
-    ap.add_argument("--data", required=True)
-    a = ap.parse_args()
-    raw = a.local
-    if a.folder:
-        import gdown
-        raw = "intake-raw"
-        if not gdown.download_folder(url=a.folder, output=raw, quiet=True, remaining_ok=True):
-            sys.exit("Could not read the Drive folder. Share it as 'Anyone with the link' (Viewer).")
-    os.makedirs(os.path.join(a.data, "items"), exist_ok=True)
-    sp = os.path.join(a.data, "state.json")
-    state = json.load(open(sp)) if os.path.exists(sp) else {}
-    new = 0
-    for name, (photos, note) in sorted(groups(raw).items()):
-        key = hashlib.sha1((name + "|" + "|".join(os.path.basename(p) for p in photos)).encode()).hexdigest()[:10]
-        if state.get(name) == key:
-            continue  # same folder, same photos: already done
-        iid = slugify(name)
-        if any(v == iid for k, v in ((k, slugify(k)) for k in state) if k != name):
-            iid = f"{iid}-{key[:4]}"
-        d = os.path.join(a.data, "items", iid)
-        os.makedirs(os.path.join(d, "photos"), exist_ok=True)
-        ims, kept = [], []
-        for p in photos:
-            try:
-                dst = os.path.join(d, "photos", f"{len(kept) + 1}.jpg")
-                ims.append(clean(p, dst))
-                kept.append(os.path.basename(dst))
-            except Exception as e:
-                print(f"  ! {name}: skipped {os.path.basename(p)} ({e})")
-        if not kept:
-            continue
-        sheet(ims, f"{name}  ({len(kept)} photos)", os.path.join(d, "sheet.jpg"))
-        ip = os.path.join(d, "item.json")
-        old = json.load(open(ip)) if os.path.exists(ip) else {}
-        json.dump({**old, "id": iid, "folder": name, "photos": kept, "note": note,
-                   "status": old.get("status", "new")}, open(ip, "w"), indent=1)
-        state[name] = key
-        new += 1
-        print(f"{iid}: {len(kept)} photos" + (f", note: {note[:60]}" if note else ""))
-    json.dump(state, open(sp, "w"), indent=1)
-    print(f"{new} new or changed items")
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument("--local", type=Path, help="disposable fixture directory; not a second inventory")
+    p.add_argument("--root", type=Path, default=ROOT)
+    p.add_argument("--dry", action="store_true")
+    args = p.parse_args()
+    try:
+        return intake(args.root, args.local, args.dry)
+    except IntakeError as e:
+        print("FAILED intake: " + str(e))
+    except Exception:
+        # Exceptions may contain private paths or OAuth data; never log them.
+        print("FAILED intake: CONFIG_OR_LEDGER")
+    return 1
 
 
 if __name__ == "__main__":
-    main()
+    raise SystemExit(main())

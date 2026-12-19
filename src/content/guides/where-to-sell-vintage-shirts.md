@@ -5,6 +5,7 @@ category: "Selling"
 snippet: "Sell vintage shirts online, where buyers search by print, brand and era, or through a consignment seller who lists them for you. Graphic tees, band and tour shirts, Hawaiian rayons, western pearl-snaps and wool flannels are what collectors look for. A local buy-sell-trade counter suits newer shirts. Vintage pieces sell better to collectors."
 jumpPills: false
 order: 63
+shop: ["single stitch", "ringer", "rugby"]
 ---
 ## Which kinds of vintage shirts sell?
 
@@ -23,6 +24,8 @@ Plain, unbranded button-ups and dress shirts rarely sell well alone. They're bet
 
 Quick checks before you price anything:
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-vintage-shirts/r20261215-16A.webp" alt="Museum-displayed 1920 shirt with beadwork and button details" width="869" height="1080" loading="lazy" /><figcaption>Inspect button material, applied decoration, seams and overall construction together when estimating age.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Shirt,_Woodlands,_c._1920,_plastic_buttons,_glass_beads,_silk,_hide_-_Portland_Art_Museum_-_Portland,_Oregon_-_DSC09142.jpg" rel="noopener" target="_blank">Daderot</a>, Public domain, via Wikimedia Commons</span></figcaption></figure>
+
 1. **The tag.** Look at the brand's label style, a made-in country, and whether there's a care label at all. Search the tag brand plus "vintage tag" to compare.
 2. **The hem (tees).** A single row of stitching on the sleeve and bottom hem shows up on many older tees. Double-stitched hems are the norm on newer ones.
 3. **The fabric.** Thin, soft cotton or cotton-poly on tees. Rayon on Hawaiians and bowling shirts. Heavy wool on flannels.
@@ -34,7 +37,7 @@ One check is never proof. Reprints copy old graphics, so look at all of them tog
 ## Where can I sell vintage shirts?
 
 * **Online**, to buyers searching for the exact band, team, brand or print. That's where the strongest prices are.
-* **A consignment seller.** Thrifty Flippaz in Santa Cruz lists vintage shirts for national buyers: 35% commission on the gross sale, eBay fees from the proceeds, a 90-day window, a monthly itemised statement, and no cost if it doesn't sell. We also buy shirts outright.
+* **A consignment seller.** Thrifty Flippaz in Santa Cruz sells vintage shirts online for you and keeps 35% when one sells. If it doesn't sell, you owe nothing.
 * **A local buy-sell-trade counter** like Crossroads Trading or Freestyle Clothing Exchange on Pacific Ave in Santa Cruz pays cash or trade on the spot. That suits current or common shirts.
 
 ## What lowers a vintage shirt's value?

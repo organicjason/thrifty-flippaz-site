@@ -52,7 +52,7 @@ Pile A — Sell on eBay
 
 ### Exact-search collectibles
 
-National buyers search for these by name, model, or pressing. They routinely bring about 42% more on eBay than locally.
+Buyers all over the country search for these by name, model, or pressing. They routinely bring about 42% more on eBay than locally.
 
 * Vinyl, comics, coins & stamps
 * Toys, games & action figures
@@ -74,7 +74,7 @@ Local foot traffic over 2–3 days is exactly right for these. Shipping would ea
 
 Pile C — Lot, donate, or let go
 
-### Below the threshold
+### Not worth listing one by one
 
 Honest pile. Not everything is worth listing, and pretending otherwise wastes everyone's time.
 
@@ -83,7 +83,7 @@ Honest pile. Not everything is worth listing, and pretending otherwise wastes ev
 * Bundle these into one lot listing
 * Donate the rest — get the receipt
 
-That split is why this works alongside an estate-sale company instead of against one. They get the house — the job they want, and most won't take a job under $5,000–$10,000 gross anyway. The specialist takes the 400 records they can't research. Everybody, including you, ends up with more.
+That split is why this works alongside an estate-sale company instead of against one. They get the house — the job they want, and most won't take a job under $5,000–$10,000 in sales anyway. The specialist takes the 400 records they can't research. Everybody, including you, ends up with more.
 
 Pricing
 
@@ -91,51 +91,51 @@ Pricing
 
 Verified eBay Sold Prices — Not Asking Prices
 
-An asking price is a wish. A sold price is a fact. Every number in this guide — and every range given at a walkthrough — comes from **completed, sold listings** for the same item in the same condition: eBay sold results and Terapeak sell-through data, Marketplace sales, and Discogs for vinyl.
+An asking price is a wish. A sold price is a fact. Every number in this guide — and every range given at a walkthrough — comes from **completed, sold listings** for the same item in the same condition: eBay sold results and Terapeak data on how fast things sell, Marketplace sales, and Discogs for vinyl.
 
 ### What gets checked, item by item
 
 * **Identity first:** brand, model, pressing, tag, or maker's mark — read off the item and its photos, not guessed from a similar-looking listing.
 * **Condition honestly:** flaws are photographed and said out loud at intake, because a return costs more than a lower starting price.
 * **The sold range, not the top sale:** priced from the middle of recent sold results, with a private floor below which it doesn't sell.
-* **Net, not gross:** fees, shipping, and pickup are taken out before anyone calls an item “worth it.”
+* **What you actually keep:** fees, shipping, and pickup are taken out before anyone calls an item “worth it.”
+
+<figure class="tf-idfig"><img src="/assets/guide-photos/how-to-sell-an-inherited-collection-in-santa-cruz-county/r20261217-6A.webp" alt="Close view of the brass gears and plates in a fusee pocket-watch movement" width="696" height="380" loading="lazy" /><figcaption>Open-mechanism photos can reveal the movement construction and engraved identifiers that a closed watch case hides. Do not remove the movement just for a photo.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Lindquist_Fusee_Pocket_Watch_Movement.jpg" rel="noopener" target="_blank">Gervald Frykman User:G N Frykman</a>, Public domain, via Wikimedia Commons</span></figcaption></figure>
 
 **A warning about price-guide sites**
 
 Some popular price-guide sites inflate and exaggerate values — a family sees a guide number, expects it, and is disappointed by every real offer afterward. If a site can't show you the actual completed sale behind its number, don't plan around it. Ask whoever prices your collection one question: *“Show me where this sold, for that, recently.”* If they can't, the number isn't real.
 
-Expectations are the hardest part of this work, and they're set here — at the pricing stage, with the comps in hand — not at the end, when the check is smaller than someone hoped. Grandpa's collection is worth what buyers have actually paid for the same things. Said plainly at the start, that's not bad news; it's the number everything else is built on.
+Expectations are the hardest part of this work, and they're set here — at the pricing stage, with real sold prices in hand — not at the end, when the check is smaller than someone hoped. Grandpa's collection is worth what buyers have actually paid for the same things. Said plainly at the start, that's not bad news; it's the number everything else is built on.
 
 The money
 
 ## The money, worked out — no surprises later
 
-Here is the rule, word for word, the way it goes in the agreement: **commission is a percentage of the gross sale price. eBay's fee comes out of the sale too. The owner is paid what's left.** In one sentence, on a $100 item: *“It sold for $100, eBay took about $13, the commission was $35, you got about $52.”*
+Here's how it works, the same way it goes in the agreement: **Thrifty Flippaz sells it for you and keeps 35% when it sells. eBay's fee comes out of the sale too. You get the rest. If it doesn't sell, you owe nothing.**
 
-Try it with your own rough numbers:
+Here's a worked example:
 
 ### What would you keep?
 
-Estimate only — your walkthrough range comes from sold comps on your actual items. Shipping is paid by the buyer and stays out of the pot.
+Estimate only. Your walkthrough range comes from recent sold prices for your actual items. Shipping is paid by the buyer and stays out of the pot.
 
-Defaults:
+The example:
 
-- **Total eBay sales:** $1,000 (range 200–5000)
-- **Number of items sold:** 10 (range 1–100)
-- **Commission:** 35% (range 25–50)
+- **Total eBay sales:** $1,000
+- **Number of items sold:** 10
+- **Our share:** 35%
 
-Commission varies with the work: a researched, catalogued collection is less work per item than an unsorted barn. The rate is agreed before anything is picked up — never changed after.
+The rate is agreed before anything is picked up, and never changed after.
 
 |  |  |
 | --- | --- |
-| Gross sales (What buyers paid on eBay) | **$1,000** |
+| What buyers paid on eBay | **$1,000** |
 | eBay fees (~13.25% + $0.30 per order) | **−$136** |
-| Commission (35% of gross) | **−$350** |
+| Our 35% | **−$350** |
 | You keep | **$514** |
 
-Same items at an estate sale: they typically gross about half (local buyers, 2–3 days), the company takes 35–40% plus setup/cleanup fees — **you'd keep roughly $300**, and most companies won't take a collection-only job at all.
-
-*Interactive calculator in the prototype; figures shown at the default settings above.*
+Same items at an estate sale: they typically bring in about half (local buyers, 2–3 days), the company takes 35–40% plus setup/cleanup fees — **you'd keep roughly $300**, and most companies won't take a collection-only job at all.
 
 The worked example behind the headline number, so you can check the arithmetic: $1,000 of eBay sales across 10 items → $136 in eBay fees (13.25% of $1,000 is $132.50, plus $0.30 × 10 orders is $3, rounded) → $350 commission at 35% → **$514 to the owner**. The exact fee moves a few dollars by category — eBay's percentage isn't identical for every kind of item — which is why the walkthrough range is built from your actual items, not this example. Listing costs nothing for the first 250 listings a month, then $0.35 each.
 
@@ -162,10 +162,10 @@ The process
 ## How a job actually runs, step by step
 
 1. 1 A five-minute call & a photo of the pileBefore anyone drives anywhere. A few phone photos of the shelves or boxes are enough to say whether there's an eBay pile in it — and to be honest if there isn't.
-1. 2 Free walkthrough & an honest rangeOn site, the collectibles are looked at properly and you get a range built from sold comps — not a promise, a range, with the reasoning shown. No obligation, and no pressure if the answer is “sell it at the estate sale.”
-1. 3 One-page agreement, before pickupCommission %, fees-from-proceeds, 90 days to sell, what happens to unsold items, and monthly payment — on one page, signed before anything leaves the house. See the four terms below.
+1. 2 Free walkthrough & an honest rangeOn site, the collectibles are looked at properly and you get a range built from recent sold prices — not a promise, a range, with the reasoning shown. No obligation, and no pressure if the answer is “sell it at the estate sale.”
+1. 3 One-page agreement, before pickupOur 35%, eBay's fee, 90 days to sell, what happens to unsold items, and monthly payment. All on one page, signed before anything leaves the house. See the four terms below.
 1. 4 Photos, research & listingEvery item is photographed, its flaws noted, identified, priced from sold data, and listed — eBay for Pile A, local channels only for bulky pieces that shouldn't ship. You do nothing in this step.
-1. 5 Monthly statement & your checkWhat sold, what it grossed, eBay's fees, the commission, and your payment — item by item, every month, until the collection is done. That statement is also what the next family hears about.
+1. 5 Monthly statement & your checkWhat sold, what it sold for, eBay's fee, our 35%, and your payment. Item by item, every month, until the collection is done. That statement is also what the next family hears about.
 
 Channels
 
@@ -177,7 +177,7 @@ Channels
 | **Boxed toys & games** | eBay | Completeness and box condition are priced by collectors nationally, given away locally. |
 | **Vintage clothing with labels** | eBay / specialty groups | Label, era, and size are searchable. Needs the right audience, not the nearest one. |
 | **Furniture, tools, kitchen** | Estate sale / local pickup | Shipping kills the margin. Local buyers in the room is the right market. |
-| **Common items under ~$20** | One lot listing, or estate sale | Below the threshold, lotting gets something for them without burning hours per item. |
+| **Common items under ~$20** | One lot listing, or estate sale | Selling them together as a bundle gets something for them without burning hours per item. |
 
 ![Shelves densely packed with vintage tin toys, vehicles and boxed collectibles](/assets/vintage-tin-toy-shelves.jpg)
 
@@ -215,7 +215,7 @@ What not to do
 
 ## Mistakes that cost families money
 
-* × **Selling the whole collection to the first cash offer.** A single buyer for everything prices in their own resale margin on every item — you're paying the commission anyway, to someone who gives you no statement and no sold-comp pricing.
+* × **Selling the whole collection to the first cash offer.** A single buyer for everything prices in their own resale margin on every item — you're paying the commission anyway, to someone who gives you no statement and no prices from real sales.
 * × **Letting a hauler take “the lot” before anyone looks.** Hauling is priced by the truckload. Collectibles are priced by the item. Once it's on the truck, the split can never be recovered.
 * × **Pricing from asking prices or price-guide sites.** Unsold listings and inflated guide numbers set an expectation no real buyer will meet — then good offers get refused while the house sits.
 * × **Throwing away the “junk” box first.** Parts, boxes, manuals, and ephemera are frequently what make the main item complete — and completeness is where the money is.
@@ -231,7 +231,7 @@ Free · No obligation · One photo is enough to start
 
 ### Send a photo. Get the eBay reality check.
 
-Send a clear photo (plus the label, model number, or maker's mark if there is one). I’ll check recent **sold** listings and tell you plainly: does this item typically sell on eBay, what does it usually sell for, and what does its **sell-through rate** look like — meaning how often listed copies actually sell versus sit. If it's a strong seller, I’ll say so and what I’d do with it. If it usually sits, I’ll say that too, and where it would do better. No pitch attached either way.
+Send a clear photo (plus the label, model number, or maker's mark if there is one). I’ll check recent **sold** listings and tell you plainly: does this item typically sell on eBay, what does it usually sell for, and **how fast does it sell**, meaning how often listed ones actually sell versus sit. If it's a strong seller, I’ll say so and what I’d do with it. If it usually sits, I’ll say that too, and where it would do better. No pitch attached either way.
 
 [Message on Facebook](https://m.me/thewaytogetaholdofme)
 
@@ -247,23 +247,23 @@ The offer
 
 ## The free walkthrough — and the agreement that protects you
 
-The walkthrough is free, local, and honest even when the honest answer is “there's not an eBay pile here.” You get the sold-comp range either way. If we do work together, these four terms are on the one page, before pickup:
+The walkthrough is free, local, and honest even when the honest answer is “there's not an eBay pile here.” You get a price range from recent sold prices either way. If we do work together, these four terms are on the one page, before pickup:
 
-### Commission & fees
+### What we keep
 
-Agreed % of gross (35% typical). eBay fees come from the proceeds, stated in the same sentence — never billed to you separately, never a surprise.
+We keep 35% when something sells. eBay's fee comes out of the sale too. It's never a separate bill, and never a surprise.
 
 ### 90 days to sell
 
-A defined window, with pricing reviewed against sell-through — diagnose first (photos, title, audience) before any price cut.
+If something's selling slowly, we check the photos, the title and who it's reaching before we ever cut the price.
 
 ### Unsold items — decided now
 
-Return to you, donate with receipt, or lot them — chosen at signing, so the end of the job is never an argument.
+Back to you, donated with a receipt, or sold together as a bundle. You choose when you sign, so the end of the job is never an argument.
 
-### Paid monthly, itemised
+### Paid every month, with a statement
 
-A statement per item: sold price, eBay fees, commission, your share. Other people's property is tracked like it matters — because it does.
+Every month you get a statement showing each item: what it sold for, eBay's fee, our 35%, and what you get. Other people's property is tracked like it matters — because it does.
 
 ## Start with a photo of the pile
 
@@ -295,7 +295,7 @@ The agreement window is 90 days. Statements and payment are monthly, so money st
 
 ### What does it cost if nothing sells?
 
-Nothing out of pocket. Commission and eBay fees only exist when a sale does. Unsold items follow the option you chose in the agreement — returned, donated, lotted, or bought out. Your risk is time, not money.
+Nothing out of pocket. Commission and eBay fees only exist when a sale does. Unsold items follow the option you chose in the agreement — returned, donated, sold together as a bundle, or bought out. Your risk is time, not money.
 
 ### It's not a “collection” — it's my uncle's clothes and my grandpa's barn. Still worth a call?
 

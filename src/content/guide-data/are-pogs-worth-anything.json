@@ -1,0 +1,188 @@
+{
+  "type": "identification",
+  "slug": "are-pogs-worth-anything",
+  "title": "Are pogs worth anything?",
+  "category": "Identification",
+  "order": 122,
+  "seoTitle": "Are Pogs Worth Anything? Slammers, Sets and Sold Prices",
+  "seoDescription": "Sort a pog collection in minutes: which slammers to pull, why sealed packs and complete sets matter, and what pogs actually sold for at auction.",
+  "shop": [
+    "pog"
+  ],
+  "answer": "Most pogs are worth very little: ordinary 1990s caps sell by the lot for a few dollars, and Milkcap Mania puts typical sets at around $2–$5. What sells on its own is a slammer people search for by name, a sealed pack, or a complete printed set.",
+  "intro": "Pogs are milk caps: thin cardboard discs first used as a game on Maui by the 1920s and sold as printed POG caps in the mid-1990s fad. A slammer is the heavier piece you throw at the stack. The market buys most pogs by the pile and pays for a single piece only when buyers search for it by name.",
+  "itemWord": "collection",
+  "checks": [
+    {
+      "title": "Pull the slammers out",
+      "lead": "Slammers are the heavier pieces, usually plastic, sometimes rubber or metal. They're the most likely pieces to sell on their own, so look at each one.",
+      "rows": [
+        {
+          "see": "Metal slammer (brass or other metal)",
+          "means": "Look at it on its own. A single brass O.J. Simpson slammer brought $15 at auction in October 2024."
+        },
+        {
+          "see": "Slammer with a sports figure, a band or a TV character",
+          "means": "Look it up by that name: a name buyers search for is what makes a single piece sell."
+        },
+        {
+          "see": "Plain plastic slammer",
+          "means": "Goes in with the lot."
+        }
+      ],
+      "callout": {
+        "kind": "worth",
+        "text": "In October 2024 a whole mixed lot of brass pogs and milk caps brought $5, less than the one named brass slammer that sold for $15 the same month."
+      }
+    },
+    {
+      "title": "Look for anything still sealed",
+      "lead": "Unopened packs, tubes and game kits are what lot buyers hunt for, so set them aside before you sort the loose caps.",
+      "rows": [
+        {
+          "see": "Unopened pack, tube or game kit",
+          "means": "Keep it sealed and sell it as its own listing."
+        },
+        {
+          "see": "Opened tube with its caps",
+          "means": "Keep the caps in their tube so the buyer can see the series."
+        }
+      ]
+    },
+    {
+      "title": "Group the printed series",
+      "lead": "Caps from one set (a cartoon, a sports team, a brand promotion) sell better together than mixed into the pile.",
+      "rows": [
+        {
+          "see": "Every cap of one set present",
+          "means": "A complete set is the version collectors look for. Don't split it up."
+        },
+        {
+          "see": "Part of a set",
+          "means": "Keep it together in its own tube or sleeve page and list it as that series."
+        },
+        {
+          "see": "Mixed caps with no series",
+          "means": "These go in the bulk lot."
+        }
+      ],
+      "callout": {
+        "kind": "flag",
+        "text": "Pricing by piece count: 500 ordinary caps are still an ordinary lot. Buyers pay for named series, sealed packs and slammers."
+      },
+      "figures": [
+        {
+          "src": "/assets/guide-photos/are-pogs-worth-anything/r20261215-1A.webp",
+          "alt": "Rows of printed milk caps arranged in a display",
+          "caption": "Use the artwork, text and repeated borders to group matching milk-cap series before checking individual pieces.",
+          "width": 1080,
+          "height": 810,
+          "credit": {
+            "name": "Richard923888",
+            "url": "https://commons.wikimedia.org/wiki/File:Milk_caps_at_HKHM.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "via": "Wikimedia Commons"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Check the printing",
+      "lead": "The cap itself tells you whether it belongs with the 1990s pile or apart from it.",
+      "rows": [
+        {
+          "see": "Stiff, thick and glossy",
+          "means": "Modern commercial pog. Sorted by series as above."
+        },
+        {
+          "see": "Rougher cardboard, simple printing, often a staple",
+          "means": "Older traditional milk cap. Set it aside rather than mixing it into a 1990s lot."
+        }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/are-pogs-worth-anything/r20261218-3A.webp",
+          "alt": "Printed cardboard milk-bottle cap on a glass bottle with a metal cap opener",
+          "caption": "The original POG was a printed cardboard milk-bottle cap like this one. Use that construction as context, but do not mistake an old dairy cap for a 1990s game piece or assume either is valuable without matching the exact print.",
+          "width": 1080,
+          "height": 807,
+          "credit": {
+            "name": "Bruce C. Cooper (uploader)",
+            "url": "https://commons.wikimedia.org/wiki/File:Glass_milk_bottle_cardboard_cap_and_opener.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "via": "Wikimedia Commons"
+          }
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "title": "A pile of ordinary 1990s caps",
+      "shows": "loose glossy caps with no complete series, no sealed packs and only plain slammers.",
+      "do": "count them, photograph everything spread out with close-ups of the best pieces, and sell them as one lot. Expect a few dollars."
+    },
+    {
+      "title": "A named or metal slammer",
+      "shows": "a metal slammer, or one with a sports figure, band or TV character on it.",
+      "do": "list it on its own. Price it from **sold** results for the same slammer, not from asking prices."
+    },
+    {
+      "title": "A sealed pack or a complete set",
+      "shows": "an unopened pack, tube or game kit, or every cap of one printed set.",
+      "do": "keep it sealed or together, and price it from sold results for the same set or pack."
+    },
+    {
+      "title": "Older traditional milk caps",
+      "shows": "rough cardboard caps with simple printing, often stapled, apart from the 1990s pile.",
+      "do": "keep them separate, photograph them, and get a second opinion before selling them with the rest."
+    }
+  ],
+  "photosToTake": [
+    "The whole collection spread out in one photo.",
+    "Each slammer you pulled out, front and back.",
+    "Any sealed pack, tube or game kit, front and back.",
+    "Each complete or partial set laid out together.",
+    "Any older stapled milk caps, close up."
+  ],
+  "faqs": [
+    {
+      "q": "How do I find the price of my pogs?",
+      "a": "Look up **sold** results, not asking prices. Milkcap Mania's advice is to check what people actually paid for the same or similar pogs in eBay's completed listings: search the series name or the slammer's subject, filter to sold items, and compare lots of a similar size."
+    },
+    {
+      "q": "Where did the name pog come from?",
+      "a": "From POG, a passionfruit, orange and guava drink that Haleakala Dairy in Hawaii launched in 1971 and promoted with the caps. In the 1990s the World POG Federation and Canada Games Company sold printed caps under the POG brand."
+    },
+    {
+      "q": "Should I keep pogs in their tubes and binders?",
+      "a": "Yes. Keep each series in its own tube or sleeve page so the buyer can see what's there, rather than throwing the tubes and binders in loose."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Milk caps (game), Wikipedia",
+      "url": "https://en.wikipedia.org/wiki/Milk_caps_(game)"
+    },
+    {
+      "title": "Milkcap Mania: Frequently Asked Questions",
+      "url": "https://www.milkcapmania.co.uk/FAQ.html"
+    },
+    {
+      "title": "Real Deal Buy N Sell on HiBid, lot 22: Vintage Brass Pogs & Other Milk Caps (sold Oct 11, 2024)",
+      "url": "https://greatlakes.hibid.com/lot/216605365/pogs-slammers-toy-game"
+    },
+    {
+      "title": "Winning Bid Auctions on HiBid, lot 419: brass O.J. Simpson pog slammer (sold Oct 27, 2024)",
+      "url": "https://hibid.com/lot/218656431/collector-brass-oj-simpson-pog-slammer"
+    }
+  ],
+  "related": [
+    "how-to-sell-an-inherited-toy-collection",
+    "what-collectibles-are-worth-money",
+    "how-to-price-collectibles-to-sell",
+    "how-to-identify-vintage-pokemon-cards"
+  ]
+}

@@ -1,0 +1,356 @@
+{
+  "type": "identification",
+  "slug": "is-my-old-newspaper-worth-anything",
+  "title": "Is my old newspaper worth anything?",
+  "category": "Identification",
+  "order": 109,
+  "seoTitle": "Is My Old Newspaper Worth Anything? Spotting Reprints",
+  "seoDescription": "Most saved newspapers are worth little: people kept the same big-event issues and many famous ones are reprints. Age, rarity and condition decide value.",
+  "shop": [
+    "newspaper"
+  ],
+  "answer": "Most saved newspapers are worth little: people kept the same big-event issues, and famous front pages were reprinted for over a century. Check the date against known reprints, look for a reprint notice, then measure it. A genuine early or important issue, complete and in good condition, is worth a specialist's look.",
+  "intro": "When something big happens, millions of people buy the paper and keep it, and famous front pages have been reprinted as souvenirs, anniversary editions and advertising giveaways since the 1800s. Many of those reprints are old themselves: they look old because they are old, just not original. So the first question is whether it's the real thing, then whether it was ever scarce.",
+  "itemWord": "paper",
+  "checks": [
+    {
+      "title": "Read the masthead: title, city and date",
+      "lead": "Reprints cluster on a short list of famous dates. If your title and date are one of them, treat it as a reprint until it passes that title's own tells, listed here.",
+      "rows": [
+        {
+          "see": "A title and date that isn't a famous event",
+          "means": "Not on the usual reprint lists. Go on to Check 2; this alone doesn't make it valuable."
+        },
+        {
+          "see": "Ulster County Gazette, Kingston, NY, Jan. 4, 1800 (Washington's death)",
+          "means": "Over sixty reprints are known, and only two originals. An original has the title in italic type, the long \"s\" that looks like an \"f\", and \"Deccased\" misspelled in the \"Last Notice\" on page 3. A plain roman title, often with a period after \"COUNTY.\", a modern \"s\" or \"Deceased\" spelled correctly means reprint."
+        },
+        {
+          "see": "New York Herald, Apr. 15, 1865 (Lincoln's assassination)",
+          "means": "An original has six columns, no illustrations and eight numbered pages. A beardless Lincoln woodcut, an \"8:10 A.M.\" edition (it never existed) or two or four unnumbered pages means reprint."
+        },
+        {
+          "see": "Daily Citizen, Vicksburg, July 1863",
+          "means": "Reprinted over thirty times. Originals were printed on the backs of wallpaper during a paper shortage."
+        },
+        {
+          "see": "Honolulu Star-Bulletin, Dec. 7, 1941 (\"WAR!\" extra)",
+          "means": "An original has an ink smear between the \"A\" and \"R\" of \"WAR!\". Clean lettering means reprint."
+        },
+        {
+          "see": "Dallas Morning News, Nov. 23, 1963 (JFK)",
+          "means": "The word \"Reprint\" in the dateline, just after the four stars, means reprint. Without it, go on to Check 2."
+        },
+        {
+          "see": "Harper's Weekly, Civil War issue",
+          "means": "\"a reissue of\" printed above the \"H\" on page 1 means a 100th-anniversary reissue."
+        },
+        {
+          "see": "Volume 1, Number 1",
+          "means": "Publishers reprinted their first issues for 50th and 100th anniversaries, so measure it in Check 3 before you believe it's the original."
+        }
+      ],
+      "note": "Collectors keep longer lists: Rick Brown's master list covers some 567 reprinted newspapers, and the Library of Congress keeps a checklist of the most common ones (see [History's Newsstand's list](https://blog.rarenewspapers.com/extensive-list-of-reprinted-newspapers/)).",
+      "callout": {
+        "kind": "flag",
+        "text": "A world-famous issue in a trunk, attic or flea-market box is suspect. Collector Phil Barber is contacted weekly about \"original\" 1865 Heralds, and none so far has proven genuine."
+      },
+      "figures": [
+        {
+          "src": "/assets/guide-photos/is-my-old-newspaper-worth-anything/r20261214-50A.webp",
+          "alt": "Newspaper front page with the Junee masthead above columns of type",
+          "caption": "Start with the large name across the top. Keep the narrow line of issue details just beneath it in the same shot.",
+          "width": 690,
+          "height": 1000,
+          "credit": {
+            "name": "Published by: Clarence Ernest Bennett; Digitisted by Bidgee",
+            "url": "https://commons.wikimedia.org/wiki/File:Front_page_of_the_Junee_Southern_Cross_newspaper_on_27_Oct_1944.jpg",
+            "license": "Public domain",
+            "licenseUrl": "https://commons.wikimedia.org/wiki/File:Front_page_of_the_Junee_Southern_Cross_newspaper_on_27_Oct_1944.jpg",
+            "via": "Wikimedia Commons"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Read the small print on every edge",
+      "lead": "Many reprints say so in small type. Read the dateline, the masthead, the margins and the foot of the last page.",
+      "rows": [
+        {
+          "see": "\"Reprint\" in the dateline",
+          "means": "Reprint."
+        },
+        {
+          "see": "\"a reissue of\" above the masthead",
+          "means": "Reprint."
+        },
+        {
+          "see": "\"fac-simile\" or \"Copy-Right Secured\"",
+          "means": "Reprint (seen on Ulster County Gazette versions)."
+        },
+        {
+          "see": "A later date or price, or a different title, anywhere on the sheet",
+          "means": "Reprint. One Ulster County Gazette version carries an 1876 date."
+        },
+        {
+          "see": "None of these",
+          "means": "Proves nothing by itself. Go on to Check 3."
+        }
+      ],
+      "callout": {
+        "kind": "flag",
+        "text": "A trimmed edge. The reprint notice sits in a margin or at the foot of a page, so a sheet cut down to the headline may have lost the one line that would have told you."
+      }
+    },
+    {
+      "title": "Measure it and count the pages",
+      "lead": "Get a tape measure. Reprints were often printed smaller and shorter than the original issue.",
+      "rows": [
+        {
+          "see": "The paper's own format, often a large broadsheet",
+          "means": "Fits an original. The early Rocky Mountain News, for example, is about 22 × 31.5 inches."
+        },
+        {
+          "see": "A smaller sheet, often tabloid",
+          "means": "Points to a reprint. The 1959 centennial reprint of the Rocky Mountain News is about 15 × 12 inches."
+        },
+        {
+          "see": "The full page run for that edition, numbered",
+          "means": "Fits an original (the 1865 Herald's regular editions run eight numbered pages)."
+        },
+        {
+          "see": "Two or four pages, unnumbered",
+          "means": "Points to a reprint."
+        }
+      ]
+    },
+    {
+      "title": "Check the paper itself (dates before the 1870s)",
+      "lead": "Before the 1870s, newspapers were printed on paper made from cotton and linen rags. Later mills switched to wood pulp, which is acidic and turns yellow and brittle. Most famous reprints were run off on that later paper.",
+      "rows": [
+        {
+          "see": "White or off-white, fairly thick, crisp and pliable",
+          "means": "Rag paper, which fits a date before the 1870s. Rag paper doesn't yellow."
+        },
+        {
+          "see": "Chain lines about an inch apart when held to a window",
+          "means": "Handmade paper, which fits an early original. Some modern laid paper fakes them, so it needs the other checks to agree."
+        },
+        {
+          "see": "Browned, brittle, flaking or splitting on a date before the 1870s",
+          "means": "Wood-pulp paper: a reprint."
+        },
+        {
+          "see": "Yellowed, brittle paper on a 20th-century date",
+          "means": "Normal: originals from 1912 or 1941 are wood pulp too. Skip this check for 20th-century papers."
+        }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/is-my-old-newspaper-worth-anything/r1-3A.webp",
+          "alt": "Printed page of old paper held up against the light",
+          "caption": "Laid paper from a 1746 Paris printing, held up to the light the way the check describes.",
+          "width": 1200,
+          "height": 783,
+          "credit": {
+            "name": "MeeshKapiche",
+            "url": "https://commons.wikimedia.org/wiki/File:Antique_Laid_Paper,_Paris_1746.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0",
+            "via": "Wikimedia Commons"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Read the ads, pictures and type",
+      "lead": "Reprints were newly typeset, not photographic copies, so details drift. Read the whole sheet, not just the headline. One out-of-era detail is enough to rule out an original.",
+      "rows": [
+        {
+          "see": "An ad for a product that came later",
+          "means": "Reprint. A reprinted 1865 Herald carries an ad for Jell-O, invented in 1897, and ads dated 1899 and 1900."
+        },
+        {
+          "see": "A picture the paper didn't print then",
+          "means": "Reprint. The 1865 Herald ran no portrait illustrations, and the beardless Lincoln on reprints is out of date: he'd worn a beard since 1860."
+        },
+        {
+          "see": "Long \"s\" throughout a late-1700s paper",
+          "means": "Fits the period."
+        },
+        {
+          "see": "Modern \"s\", or a mix of both, on a late-1700s date",
+          "means": "Reprint."
+        },
+        {
+          "see": "Ads, type and pictures all of the period",
+          "means": "Fits an original. Go on to Check 6."
+        }
+      ]
+    },
+    {
+      "title": "Check it's all there and its condition",
+      "lead": "This doesn't change whether it's genuine; it decides what a genuine paper is worth. Collectors weigh completeness, condition, how big the report is, and how close the paper was to the event.",
+      "rows": [
+        {
+          "see": "The whole issue, every page",
+          "means": "Worth more."
+        },
+        {
+          "see": "Front page only, or a clipping",
+          "means": "Worth less. A front page beats a clipping."
+        },
+        {
+          "see": "A big, early report from the city where it happened",
+          "means": "Worth more than a brief mention on an inside page, or a distant paper days later."
+        },
+        {
+          "see": "Flat, whole, clean margins",
+          "means": "Worth more."
+        },
+        {
+          "see": "Splitting folds, tears, missing corners, water stains, tape repairs",
+          "means": "Worth less."
+        },
+        {
+          "see": "Printed in the last 25 years",
+          "means": "Current newspapers rarely have value yet, though they're worth keeping."
+        }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/is-my-old-newspaper-worth-anything/r1-6D.webp",
+          "alt": "Roswell Daily Record front page, July 8, 1947",
+          "caption": "The front page of the Roswell Daily Record, July 8, 1947: an early report from the town where the story happened.",
+          "width": 996,
+          "height": 1200,
+          "credit": {
+            "name": "Roswell Daily Record.",
+            "url": "https://commons.wikimedia.org/wiki/File:Roswell_Daily_Record._July_8,_1947._RAAF_Captures_Flying_Saucer_On_Ranch_in_Roswell_Region._Full_front_page.jpg",
+            "license": "Public domain",
+            "licenseUrl": "https://commons.wikimedia.org/wiki/File:Roswell_Daily_Record._July_8,_1947._RAAF_Captures_Flying_Saucer_On_Ranch_in_Roswell_Region._Full_front_page.jpg",
+            "via": "Wikimedia Commons"
+          }
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "title": "A reprint",
+      "shows": "a reprint notice, a known reprint tell for its date, the wrong size or page count, brittle brown paper on a pre-1870s date, or an ad or picture that didn't exist yet.",
+      "do": "keep it as a family piece or sell it as a reprint, clearly labelled. Never call it original. Many reprints are over a century old, and that's how you describe them."
+    },
+    {
+      "title": "A famous or early issue that passes every check",
+      "shows": "a famous date with none of its known tells, or a date before the 1870s on white, flexible rag paper, at the right size and page count.",
+      "do": "store it flat, don't tape or flatten it, take the photos listed below and get a specialist to look before you sell it. Libraries don't appraise newspapers; they refer you to dealers."
+    },
+    {
+      "title": "A genuine but common 20th-century issue",
+      "shows": "no reprint signs, period ads and type, a big event that many people kept (moon landing, JFK, end of a war).",
+      "do": "keep it or sell it as a keepsake. Price it from **sold** listings for the same paper and date, matching completeness and condition."
+    },
+    {
+      "title": "A genuine local or lesser-known paper",
+      "shows": "no reprint signs, not a famous date, an older local title.",
+      "do": "ask your local library whether it holds that issue, and check sold listings for the same title. Local history collectors want papers covering local events."
+    },
+    {
+      "title": "Can't tell yet",
+      "shows": "clues that disagree, such as the right size but a suspicious ad.",
+      "do": "take the photos below and get a second opinion before you sell it or throw it out."
+    }
+  ],
+  "photosToTake": [
+    "The full front page, flat and in good light.",
+    "The masthead and dateline close up.",
+    "Every page edge and margin, including the foot of the last page.",
+    "A tape measure laid across the sheet, both ways.",
+    "Any ads and illustrations.",
+    "The paper held up to a window, to show chain lines.",
+    "All damage: folds, tears, stains, tape."
+  ],
+  "faqs": [
+    {
+      "q": "My paper is yellow and falling apart. Does that mean it's old and original?",
+      "a": "No. Yellowing and brittleness come from wood-pulp paper, used from the latter half of the 1800s on, and most famous reprints were printed on it. A genuine paper from before the 1870s is whiter and more flexible than a reprint of the same date."
+    },
+    {
+      "q": "Are old newspaper clippings worth anything?",
+      "a": "Less than the whole paper. Collectors pay most for the complete issue, then the front page, then a clipping, and condition and how early and close to the event the report was still count. A clipping of a famous date also goes through the reprint checks above. Price it from sold listings for the same paper and date in the same form."
+    },
+    {
+      "q": "Will a library tell me what my newspaper is worth?",
+      "a": "No. The Denver Public Library and the New York State Library both say they don't appraise newspapers and point people to dealers. A library may still want an original local paper it doesn't hold, so ask."
+    },
+    {
+      "q": "How do I keep an old newspaper from getting worse?",
+      "a": "Store it flat in a dark, dry room, not the attic, basement or garage. Never mend tears with tape or glue: tape damage is difficult, if not impossible, to repair. Keep it away from other papers, photos and books, which its impurities can stain."
+    }
+  ],
+  "sources": [
+    {
+      "title": "American Antiquarian Society: Famous Newspapers Often Reprinted",
+      "url": "https://www.americanantiquarian.org/node/12972"
+    },
+    {
+      "title": "Kovels: Old Historic Newspapers",
+      "url": "https://kovels.com/identification-guides/paper-ephemera/old-historic-newspapers.html/amp"
+    },
+    {
+      "title": "University of Delaware Library: Mistaken Identities (Things Aren't What They Seem)",
+      "url": "https://exhibitions.lib.udel.edu/things-arent-what-they-seem/?p=501"
+    },
+    {
+      "title": "Denver Public Library: \"I just found what I think is the first edition of the Rocky Mountain News\"",
+      "url": "https://history.denverlibrary.org/node/24855"
+    },
+    {
+      "title": "Phil Barber: Ulster County Gazette reprints",
+      "url": "https://www.historicpages.com/washfake.htm"
+    },
+    {
+      "title": "Phil Barber: The Most Abundant Newspaper Reproduction (New York Herald, 1865)",
+      "url": "https://historicpages.com/lincfake.htm"
+    },
+    {
+      "title": "History's Newsstand: Genuine or reprint?",
+      "url": "https://blog.rarenewspapers.com/?p=1096"
+    },
+    {
+      "title": "History's Newsstand: Extensive list of reprinted newspapers",
+      "url": "https://blog.rarenewspapers.com/extensive-list-of-reprinted-newspapers/"
+    },
+    {
+      "title": "History's Newsstand: \"Rag paper\" allowed newspapers to pass the test of time",
+      "url": "https://blog.rarenewspapers.com/?p=6381"
+    },
+    {
+      "title": "History's Newsstand: Setting values for collectible newspapers",
+      "url": "https://blog.rarenewspapers.com/setting-values-for-collectible-newspapers/print/"
+    },
+    {
+      "title": "History's Newsstand: Collecting Historic and Rare Newspapers Basics, Part One",
+      "url": "https://blog.rarenewspapers.com/collecting-historic-and-rare-newspapers-basics-part-one"
+    },
+    {
+      "title": "National Archives, Prologue: Preserving newspaper clippings",
+      "url": "https://www.archives.gov/publications/prologue/2016/spring/preserve-clippings.html"
+    },
+    {
+      "title": "Canadian Conservation Institute: Basic care of paper documents and newspaper clippings",
+      "url": "https://www.canada.ca/en/conservation-institute/services/care-objects/paper-books/basic-care-documents-newspaper-clippings.html"
+    },
+    {
+      "title": "New York State Library: Newspaper Appraisers, Collectors and Dealers",
+      "url": "https://www.nysl.nysed.gov/nysnp/appraisers.htm"
+    }
+  ],
+  "related": [
+    "how-to-tell-if-something-is-antique",
+    "is-my-old-book-worth-anything",
+    "how-to-find-out-what-a-vintage-item-is-worth",
+    "how-to-tell-if-an-antique-book-is-a-first-edition"
+  ]
+}

@@ -1,5 +1,6 @@
-/** Queue the nightly Instagram publisher reads: one grid post per available item, in shop order. */
+/** Shop items for Reels/Marketplace tools (restricted imagery left out). The live post queue is /feeds/ig-ids.json (src/lib/postQueue.ts). */
 import { availableProducts } from '../../lib/shop';
+import { isRestricted } from '../../lib/postQueue';
 import { SITE, caption, altText } from '../../lib/social';
 import { readFileSync } from 'node:fs';
 
@@ -8,7 +9,7 @@ let EBAY: Record<string, { images?: string[] }> = {};
 try { EBAY = JSON.parse(readFileSync('src/data/ebay-items.json', 'utf8')); } catch { EBAY = {}; }
 export async function GET() {
   const items = await availableProducts();
-  const out = items.filter((p) => p.data.image).map((p) => {
+  const out = items.filter((p) => p.data.image && !isRestricted(p)).map((p) => {
     const ebay_id = (p.data.ebayUrl || '').match(/itm\/(\d+)/)?.[1] ?? null;
     const imgs = ((ebay_id && EBAY[ebay_id]?.images) || []).filter(Boolean).slice(0, 10);
     return {

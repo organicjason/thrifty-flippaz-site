@@ -33,6 +33,8 @@ The other listings don't mention buying, so call before you bring a bag in.
 
 Use the shops' own descriptions as a guide:
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/best-vintage-stores-in-santa-cruz/r20261216-3A.webp" alt="Several Levi&#x27;s jeans with different red tab variants" width="1080" height="674" loading="lazy" /><figcaption>Bring era clues with the piece: even familiar Levi’s red tabs have visible variants a vintage buyer can compare.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Levi%27s_501_Red_Tab_variants_(2026-01-24).jpg" rel="noopener" target="_blank">Olgierd Rudak</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 * **Pre-1980s:** Moon Zooom (the '80s and earlier) and Cognito's 1920s–1970s looks.
 * **'60s to '90s:** Tomboy.
 * **'60s through Y2K:** Oasis on Pacific.
@@ -45,7 +47,7 @@ Use the shops' own descriptions as a guide:
 4. **Know what you have.** Look at the label, the union tag, the zipper brand and the fabric content. Our [vintage clothing guide](/guides/how-to-tell-if-its-vintage-clothing/) shows what to check.
 5. **Get a second opinion on standouts.** A shop buys at a price it can mark up for its own rack. A rare band tee, Big E Levi's or a designer piece often brings more from a collector searching online.
 
-That's where Thrifty Flippaz fits. We're based in Santa Cruz and sell vintage online to buyers across the country. We buy outright, or consign at 35% commission with a 90-day window and nothing to pay if it doesn't sell. If it's easier, we can meet locally at 17th & Brommer (People's Coffee, Live Oak).
+That's where Thrifty Flippaz fits. We're based in Santa Cruz and sell vintage online to buyers across the country. We consign at 35% commission with a 90-day window and nothing to pay if it doesn't sell. If it's easier, we can meet locally at 17th & Brommer (People's Coffee, Live Oak).
 
 Related: [Who buys vintage clothing near me?](/guides/who-buys-vintage-clothing-near-me/) · [Where to sell vintage clothes for cash in person](/guides/where-to-sell-vintage-clothes-for-cash-in-person/) · [Best thrift stores in Santa Cruz](/guides/best-thrift-stores-in-santa-cruz/)
 

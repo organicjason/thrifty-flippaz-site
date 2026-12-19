@@ -1,0 +1,694 @@
+{
+  "project": "Thrifty Flippaz",
+  "fps": 30,
+  "resolution": {
+    "width": 1080,
+    "height": 1920
+  },
+  "safe_margins_px": {
+    "top": 220,
+    "bottom": 340,
+    "sides": 80
+  },
+  "audio_master": {
+    "target_lufs": -14,
+    "music_ducking_db": -18
+  },
+  "profiles": {
+    "Story_Cut": "templates/story_cut.json",
+    "Proof_Cut": "templates/proof_cut.json"
+  },
+  "content_types": {
+    "the_hunt": "Yard sales, thrift stores, fresh racks, buy or pass, empty trips",
+    "the_find": "First looks, hauls, parking lot inspections and the detail that stopped Jason",
+    "id_and_value": "Marks, labels, real versus reproduction, condition, illustrated guides and verified sold comparisons",
+    "the_shop": "Item ads, grouped arrivals, current availability, price and how to buy",
+    "selling_consignment": "Local selling, photo submission and collections",
+    "behind_the_scenes": "Car, storage, photo station, backlog, research, listing, packing and handoffs",
+    "results_followups": "Sales, quiet stock, expectations versus results and collections",
+    "santa_cruz_resources": "Calendars, verified sale routes, top tens and real stop recaps",
+    "photography_vintage_soul": "Original photographs, visual essays, cleared listening selections and performances",
+    "community": "Musicians, makers, collectors, businesses, reader finds and local gatherings"
+  },
+  "plots": {
+    "coming_back": "From the flea market through earlier shops to Santa Cruz. What does Jason do differently?",
+    "shop_vs_hunt": "Rain took the outdoor photo spot. The car fills up. Follow one piece from the pile to a buyer.",
+    "what_jason_saw": "Show the cuff, mark or missing part before explaining what changed the call.",
+    "whatever_happened": "Return to a find from research to listing and sale, or see what is still sitting.",
+    "where_money_goes": "Follow a real choice after a sale, including gas, groceries or another hunt.",
+    "santa_cruz_people": "Follow local collectors, makers, musicians, shops and gatherings such as Wednesday sunset at the Lighthouse."
+  },
+  "series": {
+    "Treasure_Acquired": {
+      "seconds": [
+        20,
+        35
+      ],
+      "content_type": "the_find",
+      "plot_id": "what_jason_saw",
+      "profiles": [
+        "Proof_Cut"
+      ],
+      "beats": [
+        [
+          0,
+          3,
+          "object_first_hook"
+        ],
+        [
+          3,
+          12,
+          "detail_1_and_2"
+        ],
+        [
+          12,
+          25,
+          "research_or_sold_comp"
+        ],
+        [
+          25,
+          35,
+          "current_status"
+        ]
+      ]
+    },
+    "What_Sold": {
+      "seconds": [
+        10,
+        25
+      ],
+      "content_type": "results_followups",
+      "plot_id": "whatever_happened",
+      "profiles": [
+        "Proof_Cut"
+      ],
+      "beats": [
+        [
+          0,
+          3,
+          "original_find"
+        ],
+        [
+          3,
+          10,
+          "verified_sale_and_shipping"
+        ],
+        [
+          10,
+          25,
+          "packing_or_handoff"
+        ]
+      ]
+    },
+    "Record_Breaking_Non_Movement": {
+      "seconds": [
+        8,
+        15
+      ],
+      "content_type": "results_followups",
+      "plot_id": "whatever_happened",
+      "profiles": [
+        "Story_Cut"
+      ],
+      "beats": [
+        [
+          0,
+          4,
+          "item_sitting"
+        ],
+        [
+          4,
+          10,
+          "days_listed_ticker"
+        ],
+        [
+          10,
+          15,
+          "jason_observation"
+        ]
+      ]
+    },
+    "Inside_The_Storage_Unit": {
+      "seconds": [
+        15,
+        30
+      ],
+      "content_type": "behind_the_scenes",
+      "plot_id": "shop_vs_hunt",
+      "profiles": [
+        "Story_Cut"
+      ],
+      "beats": [
+        [
+          0,
+          3,
+          "backlog_or_weather"
+        ],
+        [
+          3,
+          18,
+          "one_piece_from_pile"
+        ],
+        [
+          18,
+          30,
+          "photo_or_listing_progress"
+        ]
+      ]
+    },
+    "Forty_Dollars_Entered_Chat": {
+      "seconds": [
+        10,
+        25
+      ],
+      "content_type": "results_followups",
+      "plot_id": "where_money_goes",
+      "profiles": [
+        "Story_Cut"
+      ],
+      "beats": [
+        [
+          0,
+          4,
+          "small_sale_payout"
+        ],
+        [
+          4,
+          12,
+          "choice"
+        ],
+        [
+          12,
+          25,
+          "actual_decision"
+        ]
+      ]
+    },
+    "Empty_Handed": {
+      "seconds": [
+        10,
+        20
+      ],
+      "content_type": "the_hunt",
+      "plot_id": "coming_back",
+      "profiles": [
+        "Story_Cut"
+      ],
+      "beats": [
+        [
+          0,
+          3,
+          "leaving_item"
+        ],
+        [
+          3,
+          12,
+          "flaw_or_price"
+        ],
+        [
+          12,
+          20,
+          "honest_recap"
+        ]
+      ]
+    },
+    "From_The_Same_Box": {
+      "seconds": null,
+      "content_type": "results_followups",
+      "plot_id": "whatever_happened",
+      "profiles": [
+        "Story_Cut",
+        "Proof_Cut"
+      ],
+      "beats": [
+        [
+          0,
+          3,
+          "collection_anchor"
+        ],
+        [
+          3,
+          12,
+          "current_piece"
+        ],
+        [
+          12,
+          20,
+          "sold_and_remaining"
+        ]
+      ]
+    },
+    "Morning_Grind": {
+      "seconds": [
+        15,
+        15
+      ],
+      "content_type": "behind_the_scenes",
+      "plot_id": "coming_back",
+      "profiles": [
+        "Story_Cut"
+      ],
+      "studio_recipe": "morning_grind",
+      "beats": [
+        [
+          0,
+          3,
+          "travel"
+        ],
+        [
+          3,
+          15,
+          "morning"
+        ]
+      ]
+    },
+    "The_Hunt": {
+      "studio_recipe": "sourcing_run",
+      "seconds": [
+        12,
+        15
+      ],
+      "content_type": "the_hunt",
+      "plot_id": "coming_back",
+      "profiles": [
+        "Story_Cut"
+      ],
+      "beats": [
+        [
+          0,
+          3,
+          "hunt_opening"
+        ],
+        [
+          3,
+          15,
+          "hunt_moment"
+        ]
+      ],
+      "note": "Use verified visual evidence in the order that communicates the story. Capture order is context, not playback order. Caption only verified owner speech intervals. An outing alone establishes no transaction."
+    },
+    "Still_On_The_Hunt": {
+      "title": "Still on the Hunt",
+      "seconds": [
+        15,
+        30
+      ],
+      "content_type": "photography_vintage_soul",
+      "plot_id": "what_jason_saw",
+      "profiles": [
+        "Proof_Cut"
+      ],
+      "editorial_threads": [
+        "archive_hunt"
+      ],
+      "repeatable": true,
+      "beats": [
+        [
+          0,
+          5,
+          "three_slow_archive_heroes"
+        ],
+        [
+          5,
+          20,
+          "accelerating_distinct_photo_or_find_montage"
+        ],
+        [
+          20,
+          22.5,
+          "thousands_of_finds_still_on_the_hunt"
+        ]
+      ],
+      "note": "Visual music montage, no sales pitch. Review photo assembly with house renderer; optional counter represents shown archive subjects only. Do not dispatch paid labeling for catalog photos."
+    },
+    "Unreasonable_Ambition": {
+      "title": "Unreasonable Ambition",
+      "seconds": [
+        20,
+        30
+      ],
+      "content_type": "behind_the_scenes",
+      "plot_id": "coming_back",
+      "profiles": [
+        "Story_Cut"
+      ],
+      "editorial_threads": [
+        "ambition"
+      ],
+      "repeatable": true,
+      "beats": [
+        [
+          0,
+          5,
+          "catch_up_intro"
+        ],
+        [
+          5,
+          22.5,
+          "actual_lifestyle_and_archive_montage"
+        ],
+        [
+          22.5,
+          30,
+          "questionable_shopping_habits_unreasonable_ambition"
+        ]
+      ],
+      "note": "Approved intro in running jokes catch_up; record owner VO or use approved source narration. Potential pinned intro, no forced CTA."
+    },
+    "Lowered_Expectations": {
+      "title": "Lowered Expectations",
+      "seconds": [
+        15,
+        25
+      ],
+      "content_type": "results_followups",
+      "plot_id": "whatever_happened",
+      "profiles": [
+        "Proof_Cut"
+      ],
+      "editorial_threads": [
+        "lowered_expectations"
+      ],
+      "repeatable": true,
+      "beats": [
+        [
+          0,
+          3,
+          "actual_find"
+        ],
+        [
+          3,
+          7.5,
+          "real_research_initial_optimism"
+        ],
+        [
+          7.5,
+          12.5,
+          "actual_initial_listing_and_elapsed_days"
+        ],
+        [
+          12.5,
+          22.5,
+          "real_markdown_ladder_to_verified_sale"
+        ],
+        [
+          22.5,
+          25,
+          "punchline"
+        ]
+      ],
+      "note": "Reuse existing price ladder, days ticker and sold reveal. No hypothetical values or invented price changes. Cleared audio only; hold when complete evidence missing."
+    },
+    "Marketing_Genius": {
+      "title": "Marketing Genius",
+      "seconds": [
+        15,
+        30
+      ],
+      "content_type": "results_followups",
+      "plot_id": "whatever_happened",
+      "profiles": [
+        "Proof_Cut"
+      ],
+      "editorial_threads": [
+        "marketing_cycle"
+      ],
+      "repeatable": true,
+      "beats": [
+        [
+          0,
+          5,
+          "actual_good_week_or_slump"
+        ],
+        [
+          5,
+          18.75,
+          "source_sales_report_reversal"
+        ],
+        [
+          18.75,
+          25,
+          "owner_reaction"
+        ]
+      ],
+      "note": "Dated real periods and real reaction; no invented sales figures."
+    },
+    "Finance_Department": {
+      "title": "The Finance Department",
+      "seconds": [
+        15,
+        30
+      ],
+      "content_type": "behind_the_scenes",
+      "plot_id": "where_money_goes",
+      "profiles": [
+        "Story_Cut"
+      ],
+      "editorial_threads": [
+        "finance_department",
+        "runway"
+      ],
+      "repeatable": true,
+      "beats": [
+        [
+          0,
+          5,
+          "real_paid_work_context"
+        ],
+        [
+          5,
+          15,
+          "paid_work_or_hunt"
+        ],
+        [
+          15,
+          25,
+          "shopping_habits_callback"
+        ]
+      ],
+      "note": "Comedy about rationalization, not theft. Never imply a work payment or purchase not evidenced."
+    },
+    "Forgot_I_Bought_That": {
+      "title": "Forgot I Bought That",
+      "seconds": [
+        15,
+        30
+      ],
+      "content_type": "behind_the_scenes",
+      "plot_id": "shop_vs_hunt",
+      "profiles": [
+        "Story_Cut"
+      ],
+      "editorial_threads": [
+        "backlog_savings",
+        "warehouse"
+      ],
+      "repeatable": true,
+      "beats": [
+        [
+          0,
+          5,
+          "real_backlog_reveal"
+        ],
+        [
+          5,
+          18.75,
+          "rediscovered_object_and_original_record"
+        ],
+        [
+          18.75,
+          25,
+          "actual_next_step"
+        ]
+      ],
+      "note": "No fabricated estimates of forgotten inventory value; separate research from actual proceeds."
+    },
+    "Procrastination_Dividend": {
+      "title": "Procrastination Dividend",
+      "seconds": [
+        15,
+        30
+      ],
+      "content_type": "behind_the_scenes",
+      "plot_id": "shop_vs_hunt",
+      "profiles": [
+        "Story_Cut"
+      ],
+      "editorial_threads": [
+        "backlog_savings"
+      ],
+      "repeatable": true,
+      "beats": [
+        [
+          0,
+          5,
+          "unlisted_pile"
+        ],
+        [
+          5,
+          17.5,
+          "verified_listing_drop"
+        ],
+        [
+          17.5,
+          25,
+          "dated_real_sales_followup"
+        ]
+      ],
+      "note": "May be serialized: setup can be a real pile; payoff requires real listing/sales records. No causal claim or recommendation to defer work."
+    },
+    "Twenty_Dollar_Come_Up": {
+      "title": "The $20 Come Up",
+      "seconds": [
+        15,
+        30
+      ],
+      "content_type": "the_hunt",
+      "plot_id": "where_money_goes",
+      "profiles": [
+        "Story_Cut"
+      ],
+      "editorial_threads": [
+        "twenty_come_up"
+      ],
+      "repeatable": true,
+      "beats": [
+        [
+          0,
+          5,
+          "verified_20_start"
+        ],
+        [
+          5,
+          20,
+          "real_hunt_and_purchase_if_confirmed"
+        ],
+        [
+          20,
+          25,
+          "verified_sale_or_honest_cliffhanger"
+        ]
+      ],
+      "note": "Show actual challenge bankroll and gross proceeds, not promised returns; Buck knife to copper plate stays a find unless purchase confirmed."
+    }
+  },
+  "effects_registry": {
+    "raw_clean": {
+      "overlay_text": null,
+      "camera_audio": "natural",
+      "music": "subtle",
+      "zoom": [
+        1,
+        1.03
+      ],
+      "required_scene": 1
+    },
+    "provenance_pin_drop": {
+      "freeze": true,
+      "background_brightness": 0.65,
+      "white_dot_px": 2,
+      "pointer_degrees": 45,
+      "draw_frames": 6,
+      "pill": "frosted_glass",
+      "backdrop_blur_px": 12,
+      "label_words": [
+        2,
+        4
+      ]
+    },
+    "breathing_reveal": {
+      "zoom": [
+        1,
+        1.08
+      ],
+      "duck_db": -24,
+      "duck_frames": 18,
+      "badge_frame": 19,
+      "sfx": "low_end_thud"
+    },
+    "comp_receipt_stack": {
+      "enter": "bottom_safe_margin",
+      "tilt_deg": -1.5,
+      "spring": "profile",
+      "sfx": "paper_slide",
+      "fields": [
+        "verified_sold_price",
+        "date",
+        "shipping_status"
+      ]
+    },
+    "tag_snap_zoom": {
+      "zoom": [
+        1,
+        1.38
+      ],
+      "frames": 8,
+      "easing": [
+        0.16,
+        1,
+        0.3,
+        1
+      ],
+      "center": "label_or_hallmark",
+      "sfx": "shutter_tick"
+    },
+    "whip_cut_montage": {
+      "clips": [
+        3,
+        4
+      ],
+      "frames_each": 45,
+      "directional_blur_frames": 4,
+      "zoom": [
+        1.12,
+        1
+      ],
+      "sync": "beat_transients"
+    }
+  },
+  "formats": [
+    "Reel",
+    "Story",
+    "Carousel",
+    "Guide"
+  ],
+  "payoffs": [
+    "watch",
+    "save",
+    "share",
+    "come_back"
+  ],
+  "contract_version": 2,
+  "guardrails": {
+    "opening_frames": 45,
+    "opening_text": null,
+    "opening_effect": "raw_clean",
+    "speech": "Jason only, exact Whisper segment text with source start_ms and end_ms",
+    "zones": {
+      "top_left": "bottom_right",
+      "bottom_right": "top_left",
+      "top_right": "bottom_left",
+      "bottom_left": "top_right"
+    },
+    "center": "require verified clear corner",
+    "no_private_details": true,
+    "no_unverified_comps": true,
+    "single_payoff": true,
+    "captions": "burned in for every selected segment",
+    "release": "technical checks and independent keyframe QA"
+  },
+  "fallback": "Unsorted_B_Roll",
+  "content_defaults": {
+    "the_hunt": "Story_Cut",
+    "the_find": "Proof_Cut",
+    "id_and_value": "Proof_Cut",
+    "the_shop": "Proof_Cut",
+    "selling_consignment": "Story_Cut",
+    "behind_the_scenes": "Story_Cut",
+    "results_followups": "Story_Cut",
+    "santa_cruz_resources": "Story_Cut",
+    "photography_vintage_soul": "Story_Cut",
+    "community": "Story_Cut"
+  },
+  "story": "Jason grew up helping his mom sell jewelry at the Santa Cruz flea market. After running shops and stepping away, he is back to see whether his eye for a find can support a full-time business. Finding it can take minutes. Identification, listing and finding the buyer can take months. People, photography and Vintage Soul belong in that story."
+}

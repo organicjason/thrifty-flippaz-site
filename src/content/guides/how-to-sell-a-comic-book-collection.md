@@ -15,9 +15,11 @@ Full answer, step by step
 
 1. **Handle carefully, decide nothing yet.** Books stay bagged and boarded if they are; spine stress, detached covers, and brittle pages all come from casual handling. Photograph spines and box labels for the first read.
 1. **Split by era.** Golden Age (roughly 1938–1956), Silver Age (1956–1970), and Bronze Age (1970–1985) books get individual attention — that's where the keys live. Modern books (1985 on) are checked for keys and otherwise treated as runs and bulk.
-1. **Pull the keys.** First appearances, first issues of major titles, low-numbered early issues, famous covers and storylines. Each key gets its own sold-comp check, raw and graded.
+1. **Pull the keys.** First appearances, first issues of major titles, low-numbered early issues, famous covers and storylines. Each key gets checked against recent sold prices, raw and graded.
 1. **Grade honestly.** Spine, cover gloss, page quality, completeness (no missing pages, no cut coupons, no marker). Restoration — colour touch, trimmed edges — must be detected and disclosed; graded or not, it changes the price bracket entirely.
 1. **Decide per tier: graded, raw single, run, or box.** Grading pays only on clean, genuinely valuable keys. Complete runs sell as runs. Common modern books sell by the long box, priced as what they are.
+
+<figure class="tf-idfig"><img src="/assets/guide-photos/how-to-sell-a-comic-book-collection/r20261214-31A.webp" alt="Jackie Robinson comic with the issue and price near the top edge" width="600" height="858" loading="lazy" /><figcaption>Keep the top edge in frame. The title, issue information and cover price help separate a particular issue from other comics about the same player.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Jackie_Robinson_No5_comic_book_cover.jpg" rel="noopener" target="_blank">Fawcett Publications</a>, Public domain, via Wikimedia Commons</span></figcaption></figure>
 
 Real numbers
 
@@ -25,21 +27,21 @@ Real numbers
 
 | Book group | Typical sold picture | What moves it |
 | --- | --- | --- |
-| **True keys** (major first appearances, early major-title issues) | The collection's money — priced book by book from sold comps at the honest grade, raw and graded tracked separately | Grade above all, then restoration (any restoration cuts hard), then current demand for the character. |
+| **True keys** (major first appearances, early major-title issues) | The collection's money — priced book by book from recent sold prices at the honest grade, raw and graded tracked separately | Grade above all, then restoration (any restoration cuts hard), then current demand for the character. |
 | **Minor keys & solid Silver/Bronze issues** | Real but modest money per book — worth selling as singles, not worth grading unless very clean and genuinely valuable | Condition and completeness. These are the books bulk offers underpay most. |
 | **Complete runs & sets** | Sold as a unit at a per-book rate better than bulk, worse than keys — completeness itself is the value | Gaps kill it. A run missing its key issues is two products, and gets priced as two products. |
 | **Common modern books** (incl. most 1990s “collectible” issues) | Dollar-bin economics — sold by the box at modest money | Print runs were enormous; millions of copies survive. Volume is the only lever. |
-| **Grading (CGC and similar)** | Tens of dollars per book in fees plus shipping both ways and months of turnaround | Pays only where the graded sold price beats the raw price by more than the full cost — decided book by book from comps. |
+| **Grading (CGC and similar)** | Tens of dollars per book in fees plus shipping both ways and months of turnaround | Pays only where the graded sold price beats the raw price by more than the full cost — decided book by book from what the same books actually sold for. |
 
-Against those numbers, the dealer reality: a shop buying long boxes pays bulk money for everything in the box, keys included, because sorting is the work they're pricing. Consignment flips that: the keys are sold as keys at the [the inherited-collection guide](/guides/how-to-sell-an-inherited-collection-in-santa-cruz-county) split, at a competitive consignment percentage, and the bulk is still sold as bulk — honestly, and separately.
+Against those numbers, the dealer reality: a shop buying long boxes pays bulk money for everything in the box, keys included, because sorting is the work they're pricing. Consignment flips that: the keys are sold as keys, and the bulk is still sold as bulk, honestly and separately. I keep 35% when something sells. If it doesn't sell, you owe nothing.
 
 The local angle
 
 ## Your Santa Cruz options, honestly
 
 * **Local comic & game shops:** fast cash for boxes at bulk rates, and they'll cherry-pick keys at a discount if you bring a sorted stack. Right for common modern boxes; expensive for unsorted Silver Age material.
-* **DIY on eBay:** the national market pays properly for keys — and grading judgement, careful shipping (comics bend; buyers care), and “is this really a 9.6?” messages are yours.
-* **Consignment with me:** the sort, the key identification, grading decisions made from sold comps, singles sold as singles and bulk sold as bulk — 35% of gross, monthly itemised statement, terms in [the inherited-collection guide](/guides/how-to-sell-an-inherited-collection-in-santa-cruz-county).
+* **DIY on eBay:** buyers all over the country pay properly for keys — and grading judgement, careful shipping (comics bend; buyers care), and “is this really a 9.6?” messages are yours.
+* **Consignment with me:** the sort, the key identification, grading decisions made from recent sold prices, singles sold as singles and bulk sold as bulk. I keep 35% when it sells. If it doesn't sell, you owe nothing.
 
 Meetups across Santa Cruz County; the regular spot is **17th & Brommer at People's Coffee** in Live Oak. Transport long boxes flat and dry — never in a bag, never in a damp trunk.
 
@@ -72,7 +74,7 @@ I’ll tell you whether the collection has a keys tier worth pulling, what those
 
 ## Or hand over the whole collection
 
-Consignment covers the sort, key identification, grading decisions where they pay, sold-comp pricing, listing, comic-safe shipping, and the bulk handled honestly as bulk — you keep the [the inherited-collection guide](/guides/how-to-sell-an-inherited-collection-in-santa-cruz-county) split on what sells, with a one-page agreement before pickup and a monthly itemised statement.
+Consignment covers the sort, key identification, grading decisions where they pay, pricing from recent sold prices, listing, comic-safe shipping, and the bulk handled honestly as bulk. I sell it for you and keep 35% when it sells. If it doesn't sell, you owe nothing.
 
 [Message on Facebook](https://m.me/thewaytogetaholdofme)
 
@@ -102,7 +104,7 @@ Not worthless — modest. Most 90s books are dollar-bin material because print r
 
 ### What about signed books?
 
-Signatures add value when they're verifiable — witnessed/certified signatures carry documentation; an undocumented signature is priced as a claim, and on some books it counts as a defect. Disclosed either way, priced from sold comps of comparable signed copies.
+Signatures add value when they're verifiable — witnessed/certified signatures carry documentation; an undocumented signature is priced as a claim, and on some books it counts as a defect. Disclosed either way, priced from what comparable signed copies actually sold for.
 
 ### Is there a case study for comics?
 

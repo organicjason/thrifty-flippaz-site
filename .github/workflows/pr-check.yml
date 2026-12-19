@@ -3,26 +3,177 @@ name: Site check
 # Runs on every proposed site change. Agents publish (merge) only when this passes.
 on:
   pull_request:
+    types: [opened, synchronize, reopened, edited]
     branches: [production/cloudflare]
+  workflow_call:
+    inputs:
+      candidate:
+        type: string
+        required: true
+      base:
+        type: string
+        required: true
 
 permissions:
   contents: read
+  pull-requests: read
+  issues: read
 
 jobs:
   check:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ inputs.candidate || github.sha }}
+          fetch-depth: 0
+      - name: Test the candidate with the current production base
+        if: ${{ inputs.candidate != '' }}
+        env:
+          GUIDE_BASE_SHA: ${{ inputs.base }}
+        run: |
+          git fetch --no-tags origin production/cloudflare
+          test "$(git rev-parse FETCH_HEAD)" = "$GUIDE_BASE_SHA"
+          git -c user.name=site-check -c user.email=site-check@users.noreply.github.com merge --no-commit --no-ff "$GUIDE_BASE_SHA"
+      - name: Repository-wide one-shot policy (offline, mandatory)
+        run: |
+          /usr/bin/python3 scripts/one_shot_policy.py
+          /usr/bin/python3 scripts/one_shot_policy_test.py
+          /usr/bin/python3 scripts/ledger_adapter_test.py
+          /usr/bin/python3 scripts/test_check_marketplace_delivery.py
+          /usr/bin/python3 scripts/ledger_adapter.py --dry
+          /usr/bin/python3 scripts/one_shot_finalize_test.py
+          /usr/bin/python3 scripts/guide_openai_test.py
+          node --test scripts/one_shot_recovery.test.mjs
+      - name: Install ffmpeg for Studio decode tests
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone
+      - name: Test shared Studio handoff and review logic
+        run: |
+          python3 scripts/test_joint_review.py
+          python3 -m venv "$RUNNER_TEMP/studio-check"
+          "$RUNNER_TEMP/studio-check/bin/python" -m pip install -q -r scripts/studio/requirements.txt
+          "$RUNNER_TEMP/studio-check/bin/python" -m pip install -q pillow-heif
+          "$RUNNER_TEMP/studio-check/bin/python" -c "import pillow_heif; import sys; sys.path.insert(0, 'scripts'); import video_intake"
+          "$RUNNER_TEMP/studio-check/bin/python" scripts/intake/test_prepare.py
+          "$RUNNER_TEMP/studio-check/bin/python" -m unittest discover -s scripts/studio
+          "$RUNNER_TEMP/studio-check/bin/python" -m unittest discover -s scripts/story_history
+          "$RUNNER_TEMP/studio-check/bin/python" -m unittest discover -s scripts/editorial
+      - name: Check linked joint decision for this PR revision
+        if: github.event_name == 'pull_request' && (startsWith(github.head_ref, 'joint/') || contains(github.event.pull_request.body, 'Joint review:'))
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: python3 scripts/joint_review.py "${{ github.event.pull_request.number }}" "${{ github.event.pull_request.head.sha }}"
       - uses: actions/setup-node@v4
         with:
           node-version: 22
           cache: npm
       - run: npm ci
+      - name: Guides written as data pass the guide linter (wording, links, no layout in fields)
+        run: node scripts/guide_lint.mjs
+      - name: Changed guides meet the search benchmark, photo, copy, and screenshot gate
+        env:
+          GUIDE_BASE_SHA: ${{ inputs.base || github.event.pull_request.base.sha }}
+        run: |
+          git fetch --no-tags --depth=1 origin "$GUIDE_BASE_SHA"
+          python3 -m unittest discover -s ops -p 'test_*.py'
+          node --test ops/dashboard.test.mjs
+          npm run guide:system:test
+          node --test scripts/guide_verify_live.integration.test.mjs
+          npm run guide:completion:test
+          npm run guide:completion -- --base "$GUIDE_BASE_SHA"
+      - name: Shared DeepSeek budget and real Aider transport smoke test
+        if: github.event_name == 'pull_request'
+        run: |
+          python3 scripts/deepseek_budget_test.py
+          if git diff --name-only "${{ github.event.pull_request.base.sha }}" HEAD | grep -Eq 'deepseek|budgeted_aider|guide-improve.yml|guide-images.yml|ebay-nightly.yml'; then
+            python3 -m venv "$RUNNER_TEMP/aider-smoke"
+            source "$RUNNER_TEMP/aider-smoke/bin/activate"
+            pip install -q aider-chat
+            python scripts/budgeted_aider_smoke.py
+          fi
+      - name: Workbench recovery checks
+        run: node --test scripts/workbench_recover.test.mjs
+      - name: Agent guard (one rulebook, protected files kept; AGENTS.md §11)
+        run: node scripts/agent_guard.mjs
+      - name: No two coders editing the same files (AGENTS.md §2, §11)
+        if: ${{ github.event_name == 'pull_request' }}
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: node scripts/agent_guard.mjs --overlap
+      - name: Design guard (one stylesheet, palette colors only)
+        run: node scripts/style_guard.mjs
+      - name: Load eBay audit for crosslisting
+        run: |
+          git fetch -q --depth 1 origin ebay-data
+          git show FETCH_HEAD:data/ebay/items.json > src/data/ebay-items.json
+          git show -s --format=%cI FETCH_HEAD > src/data/ebay-audit-time.txt
+      - uses: actions/cache@v4
+        with:
+          path: public/assets/items
+          key: item-photos-${{ github.run_id }}
+          restore-keys: item-photos-
+      - name: Every item photo on our own domain (gallery + Google Images)
+        run: |
+          python3 -m pip install -q pillow
+          python3 scripts/guide_claims_test.py
+          python3 scripts/fetch_item_photos.py || echo '::warning::item photos unavailable; pages show the main photo only'
+      - uses: actions/cache@v4
+        id: meditative-media
+        with:
+          path: .cache/meditative-sounds
+          key: meditative-sounds-v1-${{ hashFiles('src/data/meditative-sounds.json', 'scripts/prepare_meditative_sounds.py') }}
+      - name: Install media staging tools
+        if: steps.meditative-media.outputs.cache-hit != 'true'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone
+      - name: Stage owner-approved Meditative Moments videos
+        env:
+          VIDEO_DRIVE_JSON: ${{ secrets.VIDEO_DRIVE_JSON }}
+          G_ID: ${{ secrets.VIDEO_CLIENT_ID }}
+          G_SECRET: ${{ secrets.VIDEO_CLIENT_SECRET }}
+          G_TOKEN: ${{ secrets.VIDEO_REFRESH_TOKEN }}
+        run: python3 scripts/prepare_meditative_sounds.py
       - run: npm run build
+      - name: Install the browser used by crosslisting and social-card checks
+        run: |
+          npm install --prefix "$RUNNER_TEMP/guide-playwright" --no-save --no-package-lock playwright@1.65.2
+          ln -s "$RUNNER_TEMP/guide-playwright/node_modules/playwright" node_modules/playwright
+          "$RUNNER_TEMP/guide-playwright/node_modules/.bin/playwright" install --with-deps chromium
+          node ops/preview.mjs
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'pull_request'
+        with:
+          name: ops-dashboard-preview-${{ github.run_id }}
+          path: ops-preview-*.png
+          if-no-files-found: warn
+      - name: Shop filters survive item navigation at phone and desktop widths
+        run: node scripts/shop-filter-check.mjs
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'pull_request'
+        with:
+          name: shop-filter-previews-${{ github.run_id }}
+          path: shop-filter-previews/*.png
+          if-no-files-found: warn
+      - name: Meditative Moments header, layout and complete-video playback
+        run: node scripts/meditative_sounds_check.mjs
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'pull_request'
+        with:
+          name: meditative-sounds-previews-${{ github.run_id }}
+          path: meditative-sounds-previews/*.png
+          if-no-files-found: error
+      - name: Independent crosslisting queues stay isolated
+        run: node --experimental-strip-types scripts/platform-ledger-check.mjs
+      - name: Routine category admission does not drain coins and stickers
+        run: node --test scripts/routine_mix.test.mjs
+      - name: Every queued social card renders without losing inventory
+        run: |
+          node scripts/social_cards.mjs dist
+          test -s dist/feeds/ig-ids.json
       - name: Key pages exist
         run: |
-          for page in index.html shop/index.html sell/index.html sales-calendar/index.html archive/index.html guides/index.html studio/index.html 404.html; do
+          for page in index.html shop/index.html sell/index.html sales-calendar/index.html archive/index.html guides/index.html studio/index.html meditative-moments/index.html 404.html; do
             test -s "dist/$page" || { echo "::error::missing dist/$page"; exit 1; }
           done
           grep -q 'tf-banner' dist/index.html || { echo "::error::banner missing from home"; exit 1; }
@@ -33,5 +184,9 @@ jobs:
           if grep -rliE "one only|one-off|one of each" dist --include=*.html --include=*.xml --include=*.json; then
             echo "::error::'one only' / 'one-off' / 'one of each' phrasing found in the files above"; exit 1
           fi
+      - name: Copy guard (plain human voice, no contract or process talk)
+        run: node scripts/copy_guard.mjs
       - name: No broken internal links, images or missing titles/descriptions
         run: python3 scripts/site_health.py --dist dist --all --out site-health.md || { cat site-health.md >> "$GITHUB_STEP_SUMMARY"; exit 1; }
+
+

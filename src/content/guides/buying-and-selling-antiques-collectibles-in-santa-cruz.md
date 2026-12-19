@@ -16,7 +16,7 @@ One thing the research turned up: almost nobody publishes what they pay. Apart f
 
 ## Sell a whole house or a collection
 
-Estate sale companies run the sale for you and take a commission. They take the whole house — furniture, kitchen, tools, decor — and their buyers are whoever drives to the house that weekend. That's the right market for the bulky household goods and the wrong market for the 400 records or the boxed toys, which is why the collectibles get pulled first. (See the [inherited collection guide](/guides/how-to-sell-an-inherited-collection-in-santa-cruz-county) for the split.)
+Estate sale companies run the sale for you and take a commission. They take the whole house — furniture, kitchen, tools, decor — and their buyers are whoever drives to the house that weekend. That's the right market for the bulky household goods and the wrong market for the 400 records or the boxed toys, which is why the collectibles get pulled first. (Our [guide to selling an inherited collection](/guides/how-to-sell-an-inherited-collection-in-santa-cruz-county) shows how to sort what goes where.)
 
 * **Pacific Liquidators** — service-area company, no storefront. Commission estate sales, negotiated buyouts, and selected-item purchases; bonded and insured. The county's main estate-sale company and the only one here that publishes buyouts as part of the model. No Google rating located. (831) 824-8210 / pacliq.com. Best for: a whole house, start to finish.
 * **Estate Sales Del Mar** — service-area company, no storefront. Commission estate sales and liquidation. No buyout terms published. No Google rating located. (831) 325-4208 / santacruzestateliquidators.com. Best for: a whole house, commission sale.
@@ -31,6 +31,8 @@ Have a house full of stuff? [We pull the eBay-worthy collectibles first](/sell),
 ## Sell antiques and collectibles
 
 These are the shops that actually take items in — buy outright, take consignment, or run estate liquidations. The antique malls in the buying section below don't buy from the public; they're booth rentals, so they don't belong here.
+
+<figure class="tf-idfig"><img src="/assets/guide-photos/buying-and-selling-antiques-collectibles-in-santa-cruz/r20261214-19A.webp" alt="ARTHUR AND BOND YOKOHAMA and STERLING along a narrow edge" width="1080" height="724" loading="lazy" /><figcaption>A maker, a city and a metal mark can fit along one edge. Take a second close-up with light coming from the side.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Arthur_%26_Bond_sterling_silver_wood_tray_mark.png" rel="noopener" target="_blank">The St. James’s Collection (London, New York, Cannes, Monte Carlo)</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
 
 * **The Multi Shoppe (2940 S Main St, Soquel)** — Google 5.0 (23 reviews). Small, curated vintage and consignment boutique in upper Soquel Village. Consignment is part of the model, but terms are unpublished. Clothing, glassware, jewelry, home decor, crystals. Limited hours, mostly Friday to Sunday. Best for: pretty, giftable vintage and smalls on consignment.
 * **Tumbleweed Found (1025 Center St, Santa Cruz)** — Google 4.9 (25 reviews). The only downtown shop that does all three: consignment, estate sales, and outright "We Buy" — collections, architectural salvage, art, industrial furniture, primitives. Reviews praise the owner and the found-object mix. No published payout percentages. (831) 419-3130 / tumbleweedfound.com. Best for: a collection you want handled by one shop, by appointment.
@@ -61,7 +63,7 @@ A coin with a collector searching for it by name can beat the dealer's spot pric
 * **Atlantis Fantasyworld (1020 Cedar St, Santa Cruz)** — Google 4.7 (145 reviews). Comics, toys, and collectibles since 1976 — one of the deepest scores in the county. The obvious first call for a comic or toy collection. Whether they buy collections is not verified from their site, so ask before you haul anything in. (831) 426-0158. Best for: comics and toys.
 * **Streetlight Records (939 Pacific Ave, Santa Cruz)** — Google 4.5 (about 496 reviews); Yelp about 4.0 (137 reviews). The county's record store, and it buys, sells, and trades LPs, 45s, CDs, DVDs, and games — buying hours are opening to 9pm. Best for: any vinyl or record collection.
 
-Exact-search pieces — a specific pressing, a specific issue — often bring more on eBay than at the counter. [Send us a photo](/sell) and we'll check the sold comps.
+Exact-search pieces — a specific pressing, a specific issue — often bring more on eBay than at the counter. [Send us a photo](/sell) and we'll check what the same thing actually sold for.
 
 ## Buy furniture and antiques
 
@@ -87,7 +89,7 @@ Have enough to fill a stall? [Talk to us first](/sell) — we'll tell you what's
 
 ### 1. Consignment — open now
 
-We handle the eBay piece on consignment: sort, identify, research, photograph, list, sell, and ship the collection, and you do nothing. Published terms, in writing before pickup: **35% of gross**, eBay fees out of proceeds, 90-day window, monthly itemised statement. The edge over the field is plain: eBay's national reach instead of one storefront's foot traffic, pricing from recent sold comps instead of a buyer's gut price, and terms you can read before you commit — no other local consignment option above publishes theirs. In person across Santa Cruz, Live Oak, Capitola, Soquel, Aptos, Scotts Valley, Felton, Watsonville, and Corralitos. Regular meetup spot: 17th & Brommer at People's Coffee, Live Oak.
+We handle the eBay side on consignment. We sort, identify, research, photograph, list, sell and ship it, and you do nothing. We sell it for you and keep 35% when it sells. Doesn't sell? You owe nothing. You get that in writing before pickup. What's different: buyers all over the country instead of one shop's walk-in traffic, prices based on what the same thing actually sold for instead of a buyer's gut, and terms you can read before you commit. No other local consignment option above publishes theirs. In person across Santa Cruz, Live Oak, Capitola, Soquel, Aptos, Scotts Valley, Felton, Watsonville, and Corralitos. Regular meetup spot: 17th & Brommer at People's Coffee, Live Oak.
 
 [Message on Facebook](https://m.me/thewaytogetaholdofme) · [Email thriftyflippaz@gmail.com](mailto:thriftyflippaz@gmail.com) · [Call (707) 560-3071](tel:+17075603071) · [Text (707) 560-3071](sms:+17075603071)
 
@@ -121,7 +123,7 @@ Some do — Tumbleweed advertises "We Buy," Pacific Liquidators does negotiated 
 
 ### What's the difference between consignment and selling outright?
 
-Outright, you get paid today at a wholesale fraction and the shop takes the resale risk. Consignment, the item sells first and you keep the majority of the sale price — our terms are 35% of gross, eBay fees out of proceeds, 90-day window. More money, more waiting. The right answer depends on whether you need cash today or the most money overall.
+Outright, you get paid today at a wholesale fraction and the shop takes the resale risk. Consignment, we sell it for you and keep 35% when it sells. Doesn't sell? You owe nothing. More money, more waiting. The right answer depends on whether you need cash today or the most money overall.
 
 ### I just want it gone — what do I do?
 
@@ -137,7 +139,7 @@ Sold listings, not asking prices and not price-guide sites. If the same item, in
 
 ### Is an appraisal worth it?
 
-An appraisal answers what it would cost to replace something — useful for insurance, misleading for selling. Resale value comes from completed sales. If you already have an appraisal, bring it; just expect the sold-comp numbers to be lower, and truer.
+An appraisal answers what it would cost to replace something — useful for insurance, misleading for selling. Resale value comes from completed sales. If you already have an appraisal, bring it; just expect recent sold prices to be lower, and truer.
 
 ## How this list is kept honest
 

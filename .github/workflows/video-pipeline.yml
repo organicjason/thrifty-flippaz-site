@@ -1,0 +1,143 @@
+name: Thrifty Flippaz video pipeline
+# Drive token: rclone needs an expired access_token beside the refresh_token (fixed 2026-12-13). Repo public since 2026-12-13 (free Actions). Push runs process (2026-12-13). Grouping run. AI labels run.
+run-name: Video intake and private delivery
+on:
+  push:
+    branches: [production/cloudflare]
+    paths:
+      - .github/workflows/video-pipeline.yml
+      - scripts/video_source.py
+      - scripts/video_timeline.py
+      - scripts/video_memory.py
+      - scripts/video_chapters.py
+      - scripts/video_story.py
+      - scripts/video_intake.py
+      - scripts/video_rules.py
+      - scripts/studio/direct.py
+      - scripts/studio/render.py
+      - templates/edit_library.json
+  schedule:
+    - cron: '8,38 * * * *'
+  workflow_dispatch:
+    inputs:
+      authorize_ai:
+        description: Explicit owner authorization for one model pass; never set by automation
+        type: boolean
+        default: false
+      mode:
+        description: Check setup, refresh the private timeline, prepare sidecars, or process footage
+        type: choice
+        options: [check, timeline, prepare, process]
+        default: process
+  pull_request:
+    branches: [production/cloudflare]
+    paths:
+      - .github/workflows/video-pipeline.yml
+      - scripts/video_*.py
+      - scripts/studio/direct.py
+      - scripts/studio/render.py
+      - templates/edit_library.json
+      - scripts/compile_scene_graph.py
+      - scripts/render_video.py
+      - config/story_bible.json
+      - templates/story_cut.json
+      - templates/proof_cut.json
+
+permissions:
+  contents: read
+concurrency:
+  group: video-pipeline-${{ github.event.pull_request.number || 'production' }}
+  cancel-in-progress: false
+
+jobs:
+  tests:
+    if: github.event_name == 'pull_request' || inputs.mode == 'check'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone python3-pil python3-fonttools python3-brotli python3-numpy python3-opencv libheif-examples python3-reportlab
+      - name: Offline pipeline tests with isolated local media
+        run: |
+          /usr/bin/python3 -m unittest discover -s scripts/story_history -p 'test_mobile_bundles.py'
+          /usr/bin/python3 scripts/video_memory_test.py
+          /usr/bin/python3 scripts/video_pipeline_test.py
+  intake:
+    if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/production/cloudflare')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: production/cloudflare
+          persist-credentials: false
+      - name: Check configuration without exposing inputs
+        id: config
+        env:
+          DRIVE: ${{ secrets.VIDEO_DRIVE_JSON != '' || secrets.VIDEO_REFRESH_TOKEN != '' }}
+          REQUEST: ${{ github.event_name == 'push' && 'process' || inputs.mode || 'process' }}
+        run: |
+          echo "Drive configured=$DRIVE; script-only editor" | tee -a "$GITHUB_STEP_SUMMARY"
+          mode=check
+          if [ "$DRIVE" = true ]; then mode="$REQUEST"; fi
+          echo "scripted=true" >> "$GITHUB_OUTPUT"
+          echo "mode=$mode" >> "$GITHUB_OUTPUT"
+          echo "drive=$DRIVE" >> "$GITHUB_OUTPUT"
+          echo "Effective mode=$mode" | tee -a "$GITHUB_STEP_SUMMARY"
+      - if: steps.config.outputs.drive == 'true'
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone python3-pil python3-fonttools python3-brotli python3-numpy python3-opencv libheif-examples python3-reportlab
+      - name: Speech-to-text for Jay's own words in captions (faster-whisper, runs here, free)
+        if: steps.config.outputs.drive == 'true' && steps.config.outputs.scripted == 'true' && steps.config.outputs.mode == 'process'
+        run: /usr/bin/python3 -m pip install -q --break-system-packages faster-whisper
+      - uses: actions/cache@v4
+        if: steps.config.outputs.drive == 'true' && steps.config.outputs.scripted == 'true' && steps.config.outputs.mode == 'process'
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-base-en
+      - name: Is this run the approved privacy re-check merge (#309)?
+        id: recheck
+        # The auto-merge's own push cannot start workflows, so it dispatches this one on the
+        # branch. Claim only when the commit being run is #309's own merge commit, per GitHub,
+        # on the first attempt. Any other commit, even one that mentions the tag, claims nothing.
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          on=0
+          if [ "$GITHUB_RUN_ATTEMPT" = 1 ] && { [ "$GITHUB_EVENT_NAME" = push ] || [ "$GITHUB_EVENT_NAME" = workflow_dispatch ]; } \
+             && [ "$GITHUB_REF" = refs/heads/production/cloudflare ] && [ "$(git rev-parse HEAD)" = "$GITHUB_SHA" ]; then
+            merged=$(gh api "repos/$GITHUB_REPOSITORY/pulls/309" --jq 'select(.merged and .base.ref=="production/cloudflare") | .merge_commit_sha' || true)
+            if [ -n "$merged" ] && [ "$merged" = "$GITHUB_SHA" ]; then on=1; fi
+          fi
+          echo "on=$on" >> "$GITHUB_OUTPUT"
+      - name: Index the library and phone drop, then verify private delivery
+        if: steps.config.outputs.drive == 'true'
+        env:
+          VIDEO_DRIVE_JSON: ${{ secrets.VIDEO_DRIVE_JSON }}
+          # Or three plain secrets (Jay pastes each value on its own, no JSON to type).
+          G_ID: ${{ secrets.VIDEO_CLIENT_ID }}
+          G_SECRET: ${{ secrets.VIDEO_CLIENT_SECRET }}
+          G_TOKEN: ${{ secrets.VIDEO_REFRESH_TOKEN }}
+          INTAKE_BUDGET_MIN: ${{ ((github.event_name == 'push' && contains(github.event.head_commit.message, '[first-camera-296]')) || steps.recheck.outputs.on == '1') && 19 || 15 }}
+          TF_FIRST_CAMERA_296: ${{ github.event_name == 'push' && github.run_attempt == 1 && contains(github.event.head_commit.message, '[first-camera-296]') && '1' || '0' }}
+          # Jay 2026-12-15: one re-check of camera clips held only for people/names (about $0.42, no retry).
+          TF_PRIVACY_RECHECK_296: ${{ steps.recheck.outputs.on == '1' && '1' || '0' }}
+          VIDEO_EDITOR: script
+          # AI labels what is in each clip; the rules still make every cut (Jay 2026-12-13 #233,
+          # 2026-12-15 "rules + AI suggests"). Shared daily cap with Studio: $2 (openai_budget.py).
+          # Explicitly scoped repair pushes consume only existing receipts.
+          OPENAI_API_KEY: ${{ github.event_name == 'workflow_dispatch' && inputs.authorize_ai == true && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && github.run_attempt == 1 && github.ref_name == 'production/cloudflare' && secrets.CHATGBTAPI || '' }}
+          TF_RECEIPTS_ONLY: ${{ contains(github.event.head_commit.message, '[receipt-only]') && '1' || '0' }}
+          TF_SERIAL_VIDEO_BUDGET: '1'
+          OPENAI_DAILY_BUDGET_USD: '2.00'
+        run: |
+          if [ -z "$VIDEO_DRIVE_JSON" ]; then
+            VIDEO_DRIVE_JSON=$(/usr/bin/python3 -c 'import json,os; c=lambda k: os.environ[k].strip().strip(chr(34)).strip(); print(json.dumps(dict(client_id=c("G_ID"),client_secret=c("G_SECRET"),refresh_token=c("G_TOKEN"))))')
+            export VIDEO_DRIVE_JSON
+          fi
+          unset G_ID G_SECRET G_TOKEN
+          /usr/bin/python3 scripts/video_source.py ${{ steps.config.outputs.mode }}
+

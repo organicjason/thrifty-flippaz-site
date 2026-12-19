@@ -1,0 +1,17 @@
+{
+  "id":"major_score_v4",
+  "category":"results_followups",
+  "treatment":"sale_reveal",
+  "source":"Major Score V4, Patina-and-Major-Score-Cues.csv and docs/VIDEO_BENCHMARKS.md. These are source cue starts. Visible pixel onsets belong to #248.",
+  "use_when":"A completed sale has a documented pricing sequence and a meaningful spend comparison.",
+  "avoid_when":"Only an ask or open offer exists. Do not pad a short history into four rows.",
+  "fps":24,
+  "steps":[
+    {"id":"hook","frames":60,"technique":"cold_open_on_item","direction":"Start tight. Bring up the second line, then switch to the full object without moving the headline.","cues":{"gold":12,"wide":30},"requires":["item","paid"]},
+    {"id":"proof","frames":60,"technique":"pull_back_reveal","direction":"Hold the identifying mark clear for the entire shot. Put the explanation above it.","requires":["mark"]},
+    {"id":"pricing","frames":120,"technique":"price_ladder_strike","direction":"Show one documented event per row. Strike replaced asks only. Distinguish an expired offer from the counter. Optional jokes trail their rows by three frames.","cues":{"ask":0,"aside_1":3,"reduction":30,"strike_1":31,"aside_2":33,"expired":60,"strike_2":61,"aside_3":63,"counter":90,"aside_4":93},"requires":["ask","reduction","expired_offer","counter"]},
+    {"id":"sale","frames":60,"technique":"sold_reveal_hold","direction":"Give the confirmed outcome a separate shot. Establish elapsed time, then emphasize the gross sale in gold.","cues":{"sale":6},"requires":["dates","sale"]},
+    {"id":"context","optional":"spend","frames":90,"technique":"stat_bars_grow","direction":"Compare a documented period of spend with this gross sale on one scale. Label before fees. Never imply net profit.","cues":{"gross_bar":31},"requires":["spend","period","sale"]},
+    {"id":"callback","frames":90,"technique":"sticker_pop_ending","direction":"Return to the starting place. Let the reaction follow the result, then land a short tilted tag.","cues":{"emphasis":7,"last_lines":17,"sticker":46},"requires":["reaction"]}
+  ]
+}

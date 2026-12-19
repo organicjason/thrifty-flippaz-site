@@ -5,6 +5,8 @@ category: "Selling"
 snippet: "In San Jose, Crossroads Trading buys used clothes, shoes and accessories for cash or trade at two stores: 1959 West San Carlos St and 1008 Blossom Hill Rd. Secondhand clothing chain 2nd STREET also buys at its Strawberry Park store, 603 Saratoga Ave. These are resale counters, so they pay on what they pick for their racks."
 jumpPills: false
 order: 56
+seoTitle: "Where to Sell Used Clothes in San Jose: 3 Stores That Buy"
+seoDescription: "Crossroads Trading buys for cash or trade at 1959 W San Carlos St and 1008 Blossom Hill Rd; 2nd STREET buys at 603 Saratoga Ave. What they pay and take."
 ---
 ## Which San Jose stores buy used clothes?
 
@@ -34,11 +36,13 @@ Crossroads only takes "clean, unstained, odor-free items in excellent condition"
 4. Use drop-off if you can't wait. At Crossroads you come back in 48–72 hours for your payout.
 5. Pull out anything vintage or designer and photograph its label first. A counter pays a shop price for it.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-used-clothes-in-san-jose/r20261218-2A.webp" alt="Shopper examining boots beside tightly packed racks of vintage clothing" width="1080" height="720" loading="lazy" /><figcaption>A dense resale floor shows why pre-sorting matters: separate shoes, outerwear and higher-value vintage pieces before the trip so a buyer can assess each group quickly. This example shop is not in San Jose.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Digging_through_vintage_clothing_(3148383882).jpg" rel="noopener" target="_blank">Rex Roof from Ann Arbor, MI, USA</a>, <a href="https://creativecommons.org/licenses/by/2.0/" rel="license noopener" target="_blank">CC BY 2.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 ## What about vintage pieces?
 
 A resale counter buys for its rack, at a rack price. A 1970s jacket, a single-stitch band tee or an old pair of Levi's usually brings more from a collector searching online for that exact item.
 
-Thrifty Flippaz is a Santa Cruz vintage buyer and seller. We buy vintage and designer clothing outright or sell it for you on consignment to buyers across the country: 35% commission on the gross sale, eBay fees from the proceeds, a 90-day window, and no cost if it doesn't sell. Free pickup is for Santa Cruz County addresses. From San Jose, the easiest first step is a photo of the piece and its label.
+Thrifty Flippaz is a Santa Cruz vintage seller. We sell vintage and designer clothing for you, to buyers across the country, and keep 35% when it sells. Doesn't sell? You owe nothing. Free pickup is for Santa Cruz County addresses. From San Jose, the easiest first step is a photo of the piece and its label.
 
 Related: [Who buys vintage clothing near me?](/guides/who-buys-vintage-clothing-near-me/) · [Where to sell vintage clothes for cash in person](/guides/where-to-sell-vintage-clothes-for-cash-in-person/) · [Where to sell clothes in Santa Cruz](/guides/where-to-sell-clothes-in-santa-cruz/)
 

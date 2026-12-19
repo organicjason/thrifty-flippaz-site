@@ -1,0 +1,236 @@
+{
+  "type": "identification",
+  "slug": "how-to-tell-if-antique-furniture-is-valuable",
+  "title": "How to tell if antique furniture is valuable",
+  "category": "Identification",
+  "order": 47,
+  "seoTitle": "How to Tell if Antique Furniture Is Valuable: 5 Checks",
+  "seoDescription": "Find the maker's label, read the dovetails, saw marks and nails, check the finish and hardware. Then what your piece is, and why you shouldn't refinish it.",
+  "answer": "Look for a maker's label inside the drawers and on the back, then the construction: uneven hand-cut dovetails, straight saw marks and old nails point to before about 1860. An original finish and original pulls add value; refinishing and replaced hardware take it away. Demand matters as much as age.",
+  "intro": "Plenty of solid old dressers sell for modest prices because there are many of them. A labelled piece from a known maker, or a sought-after style in original condition, is a different story. Don't clean, oil or refinish it before you check: the surface is part of the evidence.",
+  "itemWord": "piece",
+  "checks": [
+    {
+      "title": "Look for a label or stamp",
+      "lead": "Pull out every drawer and look inside, then look on the back and under the top. A maker's name is the fastest way to a value.",
+      "rows": [
+        {
+          "see": "A paper label or a stamped maker's name",
+          "means": "Note the name. Labels add value: leave it where it is."
+        },
+        {
+          "see": "A label from a known maker",
+          "means": "The piece is worth searching by maker in sold listings. See Result 2."
+        },
+        {
+          "see": "No label or stamp",
+          "means": "Normal: labels were soaked off, painted over or never there. The construction in Checks 2 and 3 dates the piece."
+        }
+      ]
+    },
+    {
+      "title": "Pull a drawer and look at the dovetails",
+      "lead": "Dovetails are the interlocking joints at the front corners of a drawer. How they were cut is the clearest date clue on a case piece.",
+      "rows": [
+        {
+          "see": "Only a few dovetails, not exactly even, with pins narrower than the tails",
+          "means": "Hand-cut. Handmade dovetails almost always mean a piece made before about 1860."
+        },
+        {
+          "see": "Closely spaced, precisely cut, identical dovetails",
+          "means": "Machine-cut, about 1860 or later."
+        }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/how-to-tell-if-antique-furniture-is-valuable/r20261214-41A.webp",
+          "alt": "Exposed dovetail joint with interlocking flared ends",
+          "caption": "Look at the joint from the end. The flared cuts lock together. Compare the spacing and widths across several joints before drawing a conclusion about age.",
+          "width": 810,
+          "height": 1080,
+          "credit": {
+            "name": "Chris Light",
+            "url": "https://commons.wikimedia.org/wiki/File:Dovetail_joint_P9070478.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "via": "Wikimedia Commons"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Turn it around: the back, the drawer bottoms and the nails",
+      "lead": "The parts nobody was meant to see keep the tool marks. Look at the back panels and under the drawers, in good light.",
+      "rows": [
+        {
+          "see": "Straight saw marks",
+          "means": "Points to an old piece."
+        },
+        {
+          "see": "Circular or arc-shaped saw marks",
+          "means": "Cut by a circular saw, not in use until about 1860."
+        },
+        {
+          "see": "Nicks, cuts or plane marks on the back panels",
+          "means": "Wood shaped by hand with a plane, spokeshave or drawknife: fits an older piece."
+        },
+        {
+          "see": "Square-headed cut nails with flat, stamped heads",
+          "means": "Stamped heads came in at the end of the first quarter of the 19th century and stayed in use for about 60 years."
+        },
+        {
+          "see": "Round wire nails",
+          "means": "1880s or later. Mixed in with square nails, they are later repairs, so date the piece from the other signs."
+        }
+      ]
+    },
+    {
+      "title": "Look at the finish",
+      "lead": "Look across the top and sides in raking light. The finish either adds to the value or takes it away, and collectors want pieces close to their original state.",
+      "rows": [
+        {
+          "see": "Aged original paint or stain, a little fine cracking (craquelure)",
+          "means": "What collectors look for. A little craquelure is a sign it's original."
+        },
+        {
+          "see": "Craquelure that's very even all over",
+          "means": "Forged craquelure, made with heat, is more uniform than real ageing. Treat the finish as not original."
+        },
+        {
+          "see": "A heavy, bright lacquer or varnish",
+          "means": "Lacquer and varnish weren't developed until the mid-1800s: later manufacture or a later refinish. Lowers the value either way."
+        },
+        {
+          "see": "A fresh, stripped or refinished surface",
+          "means": "Refinished. Lowers the value, whatever the construction says."
+        }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/how-to-tell-if-antique-furniture-is-valuable/r20261218-7A.webp",
+          "alt": "Mahogany writing desk with a worn leather top and brass drawer pulls",
+          "caption": "Read the finish across the whole desk: compare the worn leather top, wood color around the drawer fronts and brighter areas protected from handling. Uniform color can hide later refinishing.",
+          "width": 1080,
+          "height": 660,
+          "credit": {
+            "name": "Tangerineduel",
+            "url": "https://commons.wikimedia.org/wiki/File:Victorian_Mahogany_Ladies_7_Drawer_Desk.jpg",
+            "license": "CC BY 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by/4.0/",
+            "via": "Wikimedia Commons"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Check the hardware and the damage",
+      "lead": "Look at the pulls and knobs, then go over the whole piece for damage.",
+      "rows": [
+        {
+          "see": "Original pulls",
+          "means": "Add value."
+        },
+        {
+          "see": "Replacement pulls",
+          "means": "Lower the value."
+        },
+        {
+          "see": "Veneer loss, water rings or cracks",
+          "means": "Lower the value. Restoring a damaged piece usually doesn't increase its value."
+        },
+        {
+          "see": "Wobbly joints",
+          "means": "Lower the value. Don't glue or fix it before selling: most fixing lowers the value."
+        }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/how-to-tell-if-antique-furniture-is-valuable/r20261218-6A.webp",
+          "alt": "Lacquered drawer chest with shell inlay, metal corner mounts and multiple pulls",
+          "caption": "Compare all pulls, corner mounts and fasteners for matching shape, color and wear. Also trace the shell inlay for missing pieces and repairs instead of judging the cabinet from its overall pattern alone.",
+          "width": 1080,
+          "height": 926,
+          "credit": {
+            "name": "Sarah Kim",
+            "url": "https://commons.wikimedia.org/wiki/File:Korea-Joseon-Lacquer_drawer-01.jpg",
+            "license": "CC BY-SA 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+            "via": "Wikimedia Commons"
+          }
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "title": "A handmade antique in original condition",
+      "shows": "uneven hand-cut dovetails, straight saw marks or plane marks, square cut nails, an aged original finish and original pulls.",
+      "do": "don't refinish, oil or repair it. Take the photos listed below and get it checked before you price it."
+    },
+    {
+      "title": "A labelled piece from a known maker",
+      "shows": "a maker's label or stamp, with the construction and finish to match.",
+      "do": "keep the label and the finish as they are. Search **sold** listings for that maker and model, in similar condition, and get it checked if the results are high."
+    },
+    {
+      "title": "A later factory-made piece",
+      "shows": "machine-cut dovetails, circular saw marks, wire nails, no label.",
+      "do": "price it from sold listings for the same style and size near you. Solid old pieces like this sell for modest amounts; sell it locally, as shipping large furniture costs a lot."
+    },
+    {
+      "title": "An antique that's been refinished or altered",
+      "shows": "hand-cut joints and old saw marks, but a stripped or new finish, replacement pulls or restored damage.",
+      "do": "sell it as it is and say what was changed. Price it from sold listings for refinished pieces, not original ones."
+    },
+    {
+      "title": "Can't tell yet",
+      "shows": "signs that point different ways, like hand-cut dovetails with circular saw marks.",
+      "do": "take the photos below and get a second opinion."
+    }
+  ],
+  "photosToTake": [
+    "The whole piece, front and side.",
+    "Every label or stamp, close up.",
+    "A drawer's front corner joint, close up.",
+    "The back, and the underside of a drawer, showing saw marks.",
+    "The pulls, and a nail head if any show.",
+    "The worst damage."
+  ],
+  "faqs": [
+    {
+      "q": "How do I find out what my antique dresser is worth?",
+      "a": "Work out which result above it lands on first: a handmade antique in original condition, a labelled maker's piece, a later factory-made piece, or a refinished one. Then search sold listings, not asking prices, for the same maker or style and size in the same condition. A handmade dresser with its original finish gets checked before you price it."
+    },
+    {
+      "q": "Should I refinish my antique dresser before selling it?",
+      "a": "No. An original surface beats a fresh coat: most collectors and dealers say to leave it, and refinishing lowers the value. If the top needs protecting, a solid paste wax is safe; avoid oil and oil-based cleaners, which can turn wood black."
+    },
+    {
+      "q": "Where should I sell antique furniture?",
+      "a": "Large furniture sells best locally, through an estate sale or a shop, because shipping costs a lot. See [Where to sell antique furniture](/guides/where-to-sell-antique-furniture/)."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Antiques Roadshow (PBS): Tip, leave the finish alone",
+      "url": "https://www.pbs.org/wgbh/roadshow/stories/articles/2004/2/23/tips-trade-leave-finish-alone/"
+    },
+    {
+      "title": "The Kovels, April 13, 2008: Aged finish, labels add to items' value",
+      "url": "https://vindyarchives.com/news/2008/apr/13/aged-finish-labels-add-to-items8217-value"
+    },
+    {
+      "title": "Antique Trader: Dovetails and nails offer clues to chest's origin",
+      "url": "https://www.antiquetrader.com/featured/dovetails-nails-offer-clues-chests-origin"
+    },
+    {
+      "title": "Antique Marks: Identifying antique furniture",
+      "url": "https://antique-marks.com/identifying-antique-furniture.html"
+    }
+  ],
+  "related": [
+    "where-to-sell-antique-furniture",
+    "how-to-tell-if-something-is-antique",
+    "how-to-tell-if-an-antique-is-valuable"
+  ]
+}

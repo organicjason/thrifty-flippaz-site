@@ -24,6 +24,8 @@ A print can still be worth something (some are signed limited editions), but it'
 3. **Search the name.** Look for the artist in auction results. Auction houses publish past results, and an artist with a record of sales has a market.
 4. **Note the subject, size, medium and support** (oil on canvas, oil on board, watercolor on paper).
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-antique-paintings/r20261214-59A.webp" alt="Painted signature and date among short colored brushstrokes" width="1080" height="305" loading="lazy" /><figcaption>Look for a date beside the signature. Take a close-up that includes some surrounding paint so the lettering stays in context.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Signature_of_Paul_Signac_on_the_painting_%22Moulin_d%27Edam%22.jpg" rel="noopener" target="_blank">Paul Signac</a>, Public domain, via Wikimedia Commons</span></figcaption></figure>
+
 California has a long history of regional painting, and Santa Cruz County has its own artists. If the signature or a label points to a local or California painter, it's worth checking that name properly before selling.
 
 ## Who buys antique paintings?
@@ -53,6 +55,10 @@ An old frame can have value of its own, so keep it with the painting.
 * Any damage.
 * Measurements of the image and the frame.
 
-Thrifty Flippaz buys antiques and sells to national buyers online. For a painting by a recognised artist, the better route may be an auction house. Text the photos to 707-560-3071. Larger framed pieces can be picked up free across Santa Cruz County by arrangement.
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-antique-paintings/r20261216-21A.webp" alt="Back corner of a stretched canvas with wooden keys" width="1080" height="807" loading="lazy" /><figcaption>Photograph the back: stretcher construction, keys, labels and fasteners can reveal evidence the painted face cannot.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Stretcher_bar_corner_with_keys.jpg" rel="noopener" target="_blank">JohanahoJ</a>, <a href="https://creativecommons.org/licenses/by-sa/4.0/" rel="license noopener" target="_blank">CC BY-SA 4.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-antique-paintings/r20261215-22A.webp" alt="Painted signature reading Francesco Bosso" width="1080" height="433" loading="lazy" /><figcaption>Photograph the signature straight on, then include the full painting and its reverse for context.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Francesco_Bosso_signature_from_painting_c_1922-1933.jpg" rel="noopener" target="_blank">Francesco Bosso (19864-1933)</a>, Public domain, via Wikimedia Commons</span></figcaption></figure>
+
+Thrifty Flippaz takes antiques on consignment and sells online to buyers all over the country. For a painting by a recognised artist, the better route may be an auction house. Text the photos to 707-560-3071. Larger framed pieces can be picked up free across Santa Cruz County by arrangement.
 
 Related: [How to tell if an antique is valuable](/guides/how-to-tell-if-an-antique-is-valuable/) · [Where to sell antiques and collectibles in Santa Cruz](/guides/where-to-sell-antiques-and-collectibles-in-santa-cruz/) · [Is my item worth anything? Send a photo and find out](/guides/is-my-item-worth-anything-send-a-photo-and-find-out/)

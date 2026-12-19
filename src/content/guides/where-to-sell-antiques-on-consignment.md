@@ -2,7 +2,7 @@
 title: "Where to sell antiques on consignment"
 slug: "where-to-sell-antiques-on-consignment"
 category: "Selling"
-snippet: "You can consign antiques with an antique or consignment shop, an auction house, an estate sale company, or an online consignment seller who lists them for national buyers. Pick by the piece: big furniture sells best locally, small collectible pieces sell best online where searchers find them. Before signing, get the commission, fees, time limit and what happens to unsold items in writing."
+snippet: "You can consign antiques with an antique or consignment shop, an auction house, an estate sale company, or an online consignment seller who lists them for buyers all over the country. Pick by the piece: big furniture sells best locally, small collectible pieces sell best online where searchers find them. Before signing, get the commission, fees, time limit and what happens to unsold items in writing."
 jumpPills: false
 order: 71
 ---
@@ -37,12 +37,12 @@ A consigner who won't answer these clearly has told you something.
 
 ## How does Thrifty Flippaz consignment work?
 
-Thrifty Flippaz sells antiques and collectibles online to national buyers. The terms:
+Thrifty Flippaz sells antiques and collectibles online to buyers all over the country. The terms:
 
-* 35% commission of the gross sale price.
-* eBay fees come out of the proceeds.
+* Thrifty Flippaz keeps 35% when something sells.
+* eBay's fee comes out of the sale too.
 * A 90-day selling window.
-* A monthly itemised statement.
+* You get a statement every month showing what sold and for how much.
 * No sale, no cost.
 * Free local pickup across Santa Cruz County, by arrangement.
 
@@ -55,7 +55,11 @@ That fits small antiques and collectibles best. Large furniture usually does bet
 * Photograph every mark, signature and label, plus any damage.
 * Group sets together so they're sold as sets.
 
-Related: [Where to sell antiques and collectibles in Santa Cruz](/guides/where-to-sell-antiques-and-collectibles-in-santa-cruz/) · [Do antique shops buy from individuals?](/guides/do-antique-shops-buy-from-individuals/) · [Where to sell antique furniture](/guides/where-to-sell-antique-furniture/)
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-antiques-on-consignment/r20261217-17A.webp" alt="Worn paper furniture label printed in Cyrillic and attached to wood" width="810" height="1080" loading="lazy" /><figcaption>Do not peel off a fragile paper label. Photograph it in place, then add a wider view showing exactly where it sits on the furniture.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Soviet_furniture_label.jpg" rel="noopener" target="_blank">Александр Сигачёв</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener" target="_blank">CC0</a>, via Wikimedia Commons</span></figcaption></figure>
+
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-antiques-on-consignment/r20261215-14A.webp" alt="Circular ceramic maker&#x27;s mark on the base of a piece" width="1080" height="810" loading="lazy" /><figcaption>Turn ceramic pieces over and photograph the complete base mark before taking them to a consigner.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Ceramic_mark-_Sydney_works.jpg" rel="noopener" target="_blank">Basak</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener" target="_blank">CC0</a>, via Wikimedia Commons</span></figcaption></figure>
+
+Related: [Where to sell antiques and collectibles in Santa Cruz](/guides/where-to-sell-antiques-and-collectibles-in-santa-cruz/) · [Do antique shops buy from individuals?](/guides/do-antique-shops-buy-from-individuals/) · [Where to sell antique furniture](/guides/where-to-sell-antique-furniture/) · [Best antique stores in Santa Cruz](/guides/best-antique-stores-in-santa-cruz/)
 
 ## Sources
 

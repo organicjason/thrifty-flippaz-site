@@ -1,0 +1,255 @@
+{
+  "type": "identification",
+  "slug": "is-my-old-stereo-equipment-worth-anything",
+  "title": "Is my old stereo equipment worth anything?",
+  "category": "Identification",
+  "order": 110,
+  "seoTitle": "Is My Old Stereo Equipment Worth Anything? 5 Checks",
+  "seoDescription": "Check the maker, model plate, condition and whether it works, safely. Then see what your old receiver, turntable, deck or speakers are and what to do.",
+  "answer": "Old stereo equipment can be worth real money if it's a well-regarded brand and model and it still works. Separate receivers, amplifiers, turntables, reel-to-reel decks and speakers from respected makers have steady buyers. Plastic all-in-one systems and untested, damaged gear sell for little.",
+  "intro": "Value comes from three things: the exact model number, whether it works, and how it looks. Work through the checks with the piece in front of you, before you plug anything in.",
+  "itemWord": "piece",
+  "checks": [
+    {
+      "title": "Name what kind of piece it is and who made it",
+      "lead": "Separate components from the hi-fi era have the strongest market. Find the maker's name on the front and match the piece to a row.",
+      "rows": [
+        {
+          "see": "A receiver or amplifier by Marantz, McIntosh, Pioneer, Sansui, Kenwood or Fisher",
+          "means": "Steady buyers, especially for the larger, heavier models with metal faceplates and wood cases."
+        },
+        {
+          "see": "A turntable by Technics, Thorens, Dual or Garrard",
+          "means": "Steady buyers."
+        },
+        {
+          "see": "A reel-to-reel deck by Teac, Akai or Revox, or a Nakamichi cassette deck",
+          "means": "Steady buyers."
+        },
+        {
+          "see": "Speakers by JBL, Klipsch, Advent or Bose",
+          "means": "Steady buyers, especially for large floor-standing pairs."
+        },
+        {
+          "see": "A plastic all-in-one rack system or a cheap department-store brand",
+          "means": "Doesn't sell well, whatever its age."
+        },
+        {
+          "see": "A boombox",
+          "means": "A separate collecting niche. One in poor shape sells for little."
+        }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/is-my-old-stereo-equipment-worth-anything/r20261214-53A.webp",
+          "alt": "Silver Optonica receiver with a tuning scale and row of knobs",
+          "caption": "Show the complete front panel. The brand, tuning scale and arrangement of controls help distinguish similar receivers.",
+          "width": 1080,
+          "height": 608,
+          "credit": {
+            "name": "Retired electrician",
+            "url": "https://commons.wikimedia.org/wiki/File:Sharp_Optonica_SA-2121H_receiver.jpg",
+            "license": "CC0",
+            "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+            "via": "Wikimedia Commons"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Find the model plate",
+      "lead": "Look on the back panel, on a metal plate or sticker near the power cord, or underneath. Write down the brand and the full model number exactly as printed, including every letter.",
+      "rows": [
+        {
+          "see": "A full model number, letters included",
+          "means": "What buyers search by. One letter can mean a different unit, so copy it exactly."
+        },
+        {
+          "see": "A higher number in the same maker's series",
+          "means": "On many lines, such as 1970s Marantz receivers, the number tracks power and features. A clean smaller model can still beat a worn bigger one."
+        },
+        {
+          "see": "No plate or a missing sticker",
+          "means": "Photograph the front and back panels in full and get a second opinion before you price it."
+        }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/is-my-old-stereo-equipment-worth-anything/r20261214-54A.webp",
+          "alt": "Rear of a receiver with rows of labeled sockets and speaker terminals",
+          "caption": "Take a second photograph from behind. Include the printed model information as well as the connector layout.",
+          "width": 1080,
+          "height": 720,
+          "credit": {
+            "name": "Pittigrilli",
+            "url": "https://commons.wikimedia.org/wiki/File:Denon_AVR-4520_AV_Receiver_with_9.2_(2013),_left_part_of_rear_panel.jpg",
+            "license": "CC BY-SA 4.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+            "via": "Wikimedia Commons"
+          }
+        }
+      ]
+    },
+    {
+      "title": "Look it over before you plug it in",
+      "lead": "Check the outside, and the inside if the top cover lifts off easily. Some damage means you stop here.",
+      "rows": [
+        {
+          "see": "A burnt smell, rattling parts, or water or smoke damage",
+          "means": "Stop. Don't plug it in; sell it as untested, for parts, and say why."
+        },
+        {
+          "see": "Dents or water stains",
+          "means": "Signs of misuse. They lower the value."
+        },
+        {
+          "see": "Pitting on a metal faceplate",
+          "means": "A sign of mould or corrosion."
+        },
+        {
+          "see": "Heavy dust, pet hair or corrosion inside",
+          "means": "A sign of possible electrical and mechanical damage."
+        },
+        {
+          "see": "Light scratches",
+          "means": "Normal wear that buyers accept."
+        },
+        {
+          "see": "Clean faceplate, original knobs, intact wood case",
+          "means": "Adds value. Missing knobs lower it."
+        }
+      ]
+    },
+    {
+      "title": "Test it safely",
+      "lead": "Plug it into a power strip with a switch so you can cut power fast. Turn the volume all the way down before connecting speakers. Then try each input with a known working source and check both channels. If you're not comfortable testing, don't: sell it as untested and say so.",
+      "rows": [
+        {
+          "see": "Every input, both channels, all lights and meters work",
+          "means": "Fully working: the best price for that model."
+        },
+        {
+          "see": "A scratchy volume control",
+          "means": "Lowers the value. Collectors tolerate it more than a dead channel, since controls can be cleaned."
+        },
+        {
+          "see": "Dead lamps behind the dial",
+          "means": "Lowers the value. Replacement lamps exist, so it's a repair, not a write-off."
+        },
+        {
+          "see": "Crackling, or sound cutting out on one or both channels",
+          "means": "Lowers the value sharply; buyers avoid it."
+        },
+        {
+          "see": "Powers on but no sound",
+          "means": "Buyers assume the worst and pay parts prices."
+        }
+      ],
+      "note": "Write down exactly what works and what doesn't. An honest description sells better than a vague one."
+    },
+    {
+      "title": "Check the speakers, turntable lid and extras",
+      "lead": "These details decide the price of speakers and turntables, and add to every piece.",
+      "rows": [
+        {
+          "see": "Crumbling foam ring around the speaker cone",
+          "means": "Rotted surrounds, common with age. Lowers the value."
+        },
+        {
+          "see": "A matching pair of speakers in similar condition",
+          "means": "Worth more than two odd speakers. A single speaker from a pair sells for less."
+        },
+        {
+          "see": "A cracked turntable lid",
+          "means": "Lowers the value."
+        },
+        {
+          "see": "Original box, manual or remote",
+          "means": "Adds value."
+        }
+      ],
+      "figures": [
+        {
+          "src": "/assets/guide-photos/is-my-old-stereo-equipment-worth-anything/r20261216-18A.webp",
+          "alt": "Atwater Kent Model L horn loudspeaker from about 1924",
+          "caption": "Identify speakers as separate components: this Atwater Kent horn is a loudspeaker, not a complete radio.",
+          "width": 873,
+          "height": 1080,
+          "credit": {
+            "name": "Joe Haupt from USA",
+            "url": "https://commons.wikimedia.org/wiki/File:Vintage_Atwater_Kent_Loudspeaker,_Model_L_(4645_L),_Made_In_USA,_Circa_1924_(32974433720).jpg",
+            "license": "CC BY-SA 2.0",
+            "licenseUrl": "https://creativecommons.org/licenses/by-sa/2.0/",
+            "via": "Wikimedia Commons"
+          }
+        }
+      ]
+    }
+  ],
+  "results": [
+    {
+      "title": "A wanted model that works and looks good",
+      "shows": "a respected maker, a full model number, every input and both channels working, clean faceplate and case.",
+      "do": "price it from **sold** listings for that exact model number in the same condition. Sell smaller components online, where collectors search by model; sell big receivers and speakers locally, since they're heavy and get damaged in shipping."
+    },
+    {
+      "title": "A wanted model with faults",
+      "shows": "a respected maker and model, but a scratchy control, dead lamps, a weak channel or rotted speaker surrounds.",
+      "do": "list every fault plainly and price against sold units with the same faults. Audio repair shops and hi-fi enthusiasts buy non-working units of well-regarded models for parts or restoration."
+    },
+    {
+      "title": "Untested or damaged",
+      "shows": "a piece you couldn't or didn't test, or one with a burnt smell, water or smoke damage.",
+      "do": "sell it as untested or for parts and say so. Don't call it working."
+    },
+    {
+      "title": "An all-in-one or department-store system",
+      "shows": "a plastic rack system or a cheap brand, working or not.",
+      "do": "expect little for it. Sell it locally as a used system, described honestly."
+    },
+    {
+      "title": "Can't tell yet",
+      "shows": "a maker or model you can't place, or results that don't fit a row above.",
+      "do": "take the photos below and get a second opinion before you sell."
+    }
+  ],
+  "photosToTake": [
+    "The front, straight on, with the lights on if it powers up.",
+    "The model plate or sticker, close up and readable.",
+    "The back panel with all the inputs.",
+    "The inside with the cover off, if it lifts off easily.",
+    "Any damage: dents, pitting, cracks, missing knobs.",
+    "Speaker cones and surrounds, with the grilles off.",
+    "The box, manual and remote, if you have them."
+  ],
+  "faqs": [
+    {
+      "q": "Should I sell it as untested or test it first?",
+      "a": "Test it if you can do it safely: \"untested\" makes buyers assume the worst and pay parts prices. If you're not comfortable, or it smells burnt or rattles, don't plug it in, and sell it as untested."
+    },
+    {
+      "q": "Is a heavy receiver worth more than a light one?",
+      "a": "Weight is a rough sign of quality: vintage receivers weigh considerably more than current receivers of similar power because of heavier transformers and capacitors. The model number and condition still set the price."
+    },
+    {
+      "q": "Should I clean or repair it before selling?",
+      "a": "Don't open it up to repair it unless you know how. Sell it with an exact description of what works and what doesn't: audio repair shops and hi-fi enthusiasts buy well-regarded models that need work."
+    }
+  ],
+  "sources": [
+    {
+      "title": "Sound & Vision: Is my vintage stereo receiver worth repairing?",
+      "url": "https://www.soundandvision.com/content/my-vintage-stereo-receiver-worth-repairing"
+    },
+    {
+      "title": "Gear Patrol: Vintage Marantz receiver buying guide",
+      "url": "https://www.gearpatrol.com/audio/vintage-marantz-receiver-buying-guide/"
+    }
+  ],
+  "related": [
+    "how-to-identify-vintage-vinyl-records",
+    "where-to-sell-antique-radios",
+    "how-to-find-out-what-a-vintage-item-is-worth",
+    "where-to-sell-vintage-cameras-near-me"
+  ]
+}

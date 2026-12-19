@@ -10,6 +10,8 @@ order: 64
 
 "Y2K" is what resellers call late-1990s and early-2000s fashion: low-rise jeans, baby tees, velour tracksuits, mini skirts, slip dresses, trucker hats, logo-print tops, metallic and mesh fabrics, butterfly and rhinestone details, and early-2000s sportswear and streetwear.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-vintage-y2k-clothes/r20261215-17A.webp" alt="Store display of low-rise jeans photographed in 2007" width="1080" height="720" loading="lazy" /><figcaption>A dated period photo helps separate an original mid-2000s low-rise silhouette from a later revival.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Selling_low-rise_jeans_in_2007.jpg" rel="noopener" target="_blank">INTVGene</a>, <a href="https://creativecommons.org/licenses/by-sa/2.0/" rel="license noopener" target="_blank">CC BY-SA 2.0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 Buyers search for it two ways: by **brand** (a designer or mall label from that era) and by **aesthetic** (words like "Y2K," "2000s," "fairycore" or "cyber" plus the item). A good listing uses both.
 
 ## Which Y2K pieces sell?
@@ -20,6 +22,8 @@ Buyers search for it two ways: by **brand** (a designer or mall label from that 
 * **Sportswear and streetwear:** track jackets, jerseys, and early-2000s sneakers and skate brands.
 * **Accessories:** small shoulder bags, belts, trucker hats and tinted sunglasses.
 
+<figure class="tf-idfig"><img src="/assets/guide-photos/where-to-sell-vintage-y2k-clothes/r20261217-19A.webp" alt="White faux-fur Juicy Couture handbag with chain and logo lettering" width="1080" height="813" loading="lazy" /><figcaption>For a logo accessory, show the complete silhouette, logo placement, straps and hardware together before adding close-ups of the interior label.<span class="tf-idfig__credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Fur_bag,_Juicy_Couture,_Schuhhaus_Prange,_D%C3%BCsseldorf,_August_2025.jpg" rel="noopener" target="_blank">Kürschner (talk) 16:08, 10 August 2025 (UTC)</a>, <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener" target="_blank">CC0</a>, via Wikimedia Commons</span></figcaption></figure>
+
 Generic fast-fashion pieces from the era without a recognizable label sell slowly, if at all.
 
 ## Where can I sell Y2K clothes?
@@ -27,7 +31,7 @@ Generic fast-fashion pieces from the era without a recognizable label sell slowl
 * **Online**, where buyers search for that exact brand and item. This is where Y2K moves fastest.
 * **Vintage shops that stock the era.** In Santa Cruz, Oasis on Pacific (1395 Pacific Ave) is listed for vintage and retro from the 1960s through the early 2000s. Its listing doesn't mention buying, so call first.
 * **Buy-sell-trade counters.** Crossroads Trading (811 Pacific Ave) says it buys "streetwear, boutique and designer" pieces that are "on-trend, in-style," for cash or trade. Freestyle Clothing Exchange (100-B Pacific Ave) buys for cash or trade too.
-* **Thrifty Flippaz** buys designer fashion and vintage clothing, or consigns it online: 35% commission on the gross sale, eBay fees from the proceeds, a 90-day window, and no cost if it doesn't sell.
+* **Thrifty Flippaz** sells designer fashion and vintage clothing online for you and keeps 35% when it sells. If it doesn't sell, you owe nothing.
 
 ## How do I tell real Y2K from new "Y2K-style" clothing?
 
