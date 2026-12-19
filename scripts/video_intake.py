@@ -25,6 +25,15 @@ NESTED = re.compile(re.escape(VAULT+'/'+BROLL+'/') +
                     r'[^/]+/[^/]+/[^/]+\.(?:mov|mp4)$', re.I)
 
 ROOT_ID = '1swhlbQDTxVyrIR1T5yRi1SF0ACphTkTp'
+CLIP_LIMIT_SECONDS = 180
+LONG_CLIP = 'deferred: long clip retained'
+
+
+class LongClip(Hold):
+    def __init__(self, seconds):
+        super().__init__('clip outside 180 second limit')
+        self.seconds = seconds
+
 
 
 def cmd(*args):
@@ -181,8 +190,10 @@ def extract(path, out, *, picture_only=False):
     info = json.loads(cmd('ffprobe','-v','error','-show_entries',
                           'format=duration:format_tags=creation_time,com.apple.quicktime.creationdate:stream=codec_type','-of','json',str(path)))
     n = float(info['format']['duration'])
-    need(0<n<=180 and math.isfinite(n),'clip outside 180 second limit')
+    need(0<n and math.isfinite(n),'invalid clip duration')
     need(any(x['codec_type']=='video' for x in info['streams']),'missing picture')
+    if n>CLIP_LIMIT_SECONDS:
+        raise LongClip(n)
     capture, _ = video_time(info['format'].get('tags', {}))
     def ff(*args):
         cmd('ffmpeg','-nostdin','-v','error','-xerror','-y','-i',str(path),*args)
@@ -527,10 +538,28 @@ def ingest(d, key, ai, active, preserve=False):
     cache = 'clips/'+md5+'/'
     dest = d.temp/md5
     dest.mkdir(exist_ok=True)
+    # A known duration limit is a per-source deferral, not an operational error.
+    # Pin it to the verified original bytes and current policy. Never index it,
+    # clear it for editing, move it, delete it, or buy another model decision.
+    hold_key = cache+f'duration-hold-{CLIP_LIMIT_SECONDS}-v1.json'
+    prior = d.read_json(hold_key)
+    if prior is not None:
+        need(isinstance(prior,dict) and prior.get('version')==1 and
+             prior.get('md5')==md5 and prior.get('limit_seconds')==CLIP_LIMIT_SECONDS and
+             re.fullmatch('[a-f0-9]{64}',str(prior.get('sha256',''))) and
+             type(prior.get('seconds')) in (int,float) and math.isfinite(prior['seconds']) and
+             prior['seconds']>CLIP_LIMIT_SECONDS,'invalid duration deferral receipt')
+        return LONG_CLIP
     meta = d.read_json(cache+'media.json')
     if not meta:
         raw = d.fetch(key,dest/'source.mov')
-        meta = extract(raw,dest)
+        try:
+            meta = extract(raw,dest)
+        except LongClip as exc:
+            d.put_json(hold_key,dict(version=1,md5=md5,sha256=file_hash(raw),
+                                     limit_seconds=CLIP_LIMIT_SECONDS,seconds=exc.seconds))
+            raw.unlink()
+            return LONG_CLIP
         for name in ['_contact_sheet.jpg']+meta['parts']:
             d.put(WORK+'/'+cache+name,dest/name)
         d.put_json(cache+'media.json',meta)
@@ -884,6 +913,8 @@ def sweep(d, mode, ai, now, budget=None):
                     or os.getenv('TF_PRIVACY_RECHECK_296')=='1'):
                 return 'deferred: fresh footage awaits scheduled intake'
             outcome = ingest(d,key,ai,active,preserve=True)
+            if outcome==LONG_CLIP:
+                return outcome  # leave its SHA in held_back, not eligible or indexed
             decision = d.read_json('pending/'+digest+'.json')
             if decision and decision['routing'].get('private') and \
                     decision.get('label',{}).get('subject') != 'unknown':
@@ -1120,4 +1151,5 @@ if __name__=='__main__':
             with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as summary:
                 print(json.dumps(report),file=summary)
         sys.exit(int(any(k.startswith('held:') for k in report)))
+
 

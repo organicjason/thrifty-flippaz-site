@@ -88,12 +88,16 @@ def slots(route, style):
     low, high = [round(style['cut_rhythm_sec'][s]*FPS) for s in ('min','max')]
     result = []
     for start,end,role in route['beats']:
-        length = (end-start)*FPS
+        # Quantize the shared beat boundaries first; fractional-second beats
+        # must not independently discard half a frame at either side of a join.
+        first, last = round(start*FPS), round(end*FPS)
+        length = last-first
+        need(length>0,'empty beat after frame quantization')
         count = math.ceil(length/high)
         for i in range(count):
             n = (i+1)*length//count - i*length//count
             need(low<=n<=high, 'incompatible timing')
-            result.append(dict(role=role, frames=n, at=start*FPS+i*length//count))
+            result.append(dict(role=role, frames=n, at=first+i*length//count))
     return result
 
 
@@ -243,3 +247,4 @@ a current status, tally, item detail or outcome. Do not infer events, prices or 
                 audio_track=dict(voice_clips=voices,music_bed=style['default_music_bed'],ducking_db=-18),
                 scenes=scenes,qa_verification=dict(object_shown_first_clean=True,zero_invented_dialogue=True,
                 focal_points_unobstructed=None,sound_off_captions_complete=None),rules_digest=fingerprint([BIBLE,style]))
+
