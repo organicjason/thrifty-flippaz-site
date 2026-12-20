@@ -95,3 +95,46 @@ class AnalyticsTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             analytics.probe("invalid",read)
         self.assertEqual(len(seen),2)
+
+
+class FinanceTests(unittest.TestCase):
+    def test_recorded_subtotals_exact_and_no_fake_net(self):
+        import ops_finance as finance
+        header="date,slug,where,price,payment,paid\n"
+        result=finance.audit(header+"2026-12-04,sku-1,Marketplace,60,venmo,7.99\n"
+            "2026-12-05,,Marketplace,30,cash,\n"
+            "2026-12-05,sku-2,eBay,,cash,\n")
+        month=result["months"]["2026-12"]
+        self.assertEqual(month["recordedPriceCents"],9000)
+        self.assertEqual(month["recordedCostCents"],799)
+        self.assertEqual(month["pricedRecords"],2)
+        self.assertEqual(result["missing"]["sku"],1)
+        self.assertEqual(result["missing"]["price"],1)
+        self.assertEqual(result["missing"]["acquisitionCost"],2)
+        self.assertEqual(result["state"],"FAILED")
+        self.assertIsNone(result["netProfitCents"])
+    def test_duplicate_or_invalid_data_never_guess(self):
+        import ops_finance as finance
+        header="date,slug,where,price,payment,paid\n"
+        result=finance.audit(header+"2026-12-04,a,eBay,10,cash,0\n"
+            "2026-12-04,a,eBay,10,cash,0\n"
+            "2026-12-05,b,eBay,1.001,cash,unknown\n")
+        self.assertEqual(result["duplicateRows"],1)
+        self.assertEqual(result["months"]["2026-12"]["recordedPriceCents"],1000)
+        self.assertEqual(result["missing"]["price"],1)
+        self.assertEqual(result["months"]["2026-12"]["costedRecords"],1)
+        with self.assertRaises(ValueError): finance.audit("date,price\n2026-12-01,10")
+        with self.assertRaises(ValueError): finance.audit(header+"2026-12-04,a,eBay,10")
+    def test_terminal_summary_does_not_publish_financial_values(self):
+        import tempfile
+        from unittest.mock import patch
+        f={"state":"FAILED","netUnavailableReason":"ACTUAL_FEES_SHIPPING_AND_CONSIGNMENT_NOT_STRUCTURED","months":{"2026-12":{"recordedPriceCents":432100}}}
+        data={"finance":f,"budgets":{"openai":{"combined":0},"deepseek":{"combined":0}},"sourceErrors":["Finance reconciliation incomplete"],"attention":[]}
+        with tempfile.TemporaryDirectory() as tmp:
+            path=Path(tmp)/"summary"
+            with patch.dict(ops.os.environ,{"GITHUB_STEP_SUMMARY":str(path)}),patch("builtins.print"),patch.object(ops,'snapshot',return_value=data),patch.object(mon,'collect',return_value=[]),patch.object(ops,'kv') as kv,patch.object(ops,'verify_snapshot'),patch.object(ops.Path,'write_text'):
+                self.assertEqual(ops.run_snapshot(),1)
+                kv.assert_called_once_with('tfops:snapshot',data)
+            summary=path.read_text()
+            self.assertIn("Finance: FAILED",summary)
+            self.assertNotIn("432100",summary)
