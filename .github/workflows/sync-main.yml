@@ -26,10 +26,16 @@ jobs:
         run: |
           git config user.name "tf-sync"; git config user.email "tf-sync@users.noreply.github.com"
           git fetch origin production/cloudflare
-          if git diff --quiet HEAD origin/production/cloudflare; then echo "main already matches production" >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
-          git merge --no-ff -X theirs origin/production/cloudflare -m "Sync main with production/cloudflare (${{ github.event.workflow_run.head_sha }})"
+          production=$(git rev-parse origin/production/cloudflare)
+          if git diff --quiet HEAD "$production"; then echo "main already matches production" >> "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          # The helper is read from the pinned production revision even if main
+          # contains an unsynced sale and an older copy of the script.
+          git show "$production:scripts/sold_sync.py" > "$RUNNER_TEMP/sold_sync.py"
+          git show "$production:scripts/ledger_adapter.py" > "$RUNNER_TEMP/ledger_adapter.py"
+          python3 "$RUNNER_TEMP/sold_sync.py" --root "$PWD" mirror-check "$production"
+          git merge --no-ff -X theirs "$production" -m "Sync main with production/cloudflare (${{ github.event.workflow_run.head_sha }})"
           # files must equal production exactly (removes anything only main had)
-          git checkout origin/production/cloudflare -- . && git diff --cached --quiet || git commit -qm "Match production files exactly"
-          git diff --quiet HEAD origin/production/cloudflare || { echo "::error::main still differs from production"; exit 1; }
+          git checkout "$production" -- . && git diff --cached --quiet || git commit -qm "Match production files exactly"
+          git diff --quiet HEAD "$production" || { echo "::error::main still differs from production"; exit 1; }
           git push origin HEAD:main
           echo "main synced to production ${{ github.event.workflow_run.head_sha }}" >> "$GITHUB_STEP_SUMMARY"
