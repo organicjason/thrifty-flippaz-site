@@ -64,7 +64,8 @@
     },
     "source-benchmark/50579079178": {
       "day": "2026-12-20",
-      "maximum": 100000
+      "maximum": 100000,
+      "actual": 37218
     }
   }
 }
