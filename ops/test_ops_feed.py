@@ -19,3 +19,59 @@ class OpsTests(unittest.TestCase):
     def test_redacts_research_links(self):
         self.assertIsNone(ops.safe_url("https://person:password@example.org/a"))
         self.assertEqual(ops.safe_url("https://example.org/a?secret=x#token"),"https://example.org/a")
+
+
+from unittest.mock import patch
+from datetime import datetime, timedelta, timezone
+import ops_monitor as mon
+
+class MonitorTests(unittest.TestCase):
+    now = datetime(2026,12,20,0,33,tzinfo=timezone.utc)
+    def run_row(self, hours=0.25, outcome='success', event='schedule', title='', status='completed'):
+        when=(self.now-timedelta(hours=hours)).isoformat()
+        return dict(id=123,head_branch='main',event=event,display_title=title,status=status,conclusion=outcome,created_at=when,updated_at=when)
+    def test_pass_failed_missing_disabled_and_manual(self):
+        self.assertEqual(mon.inspect('ebay-seller.yml','active',[self.run_row()],self.now)['status'],'COMPLETED')
+        failed=mon.inspect('ebay-seller.yml','active',[self.run_row(outcome='failure')],self.now)
+        self.assertIn('FAILED_IN_24H',failed['alerts'])
+        self.assertEqual(failed['lastFailedRun'],123)
+        self.assertIn('MISSED_CLOCK',mon.inspect('ebay-seller.yml','active',[self.run_row(31)],self.now)['alerts'])
+        self.assertEqual(mon.inspect('ebay-seller.yml','disabled_manually',[],self.now)['alerts'],[])
+        self.assertEqual(mon.inspect('studio.yml','active',[],self.now)['status'],'NOT_RUN')
+    def test_intake_manual_does_not_mask_missed_clock(self):
+        row=self.run_row(event='workflow_dispatch',title='Inventory intake - manual')
+        self.assertIn('MISSED_CLOCK',mon.inspect('intake.yml','active',[row],self.now)['alerts'])
+        row['display_title']='Inventory intake - 2026-12-20T00:03:00.000Z'
+        self.assertEqual(mon.inspect('intake.yml','active',[row],self.now)['alerts'],[])
+    def test_stuck_and_older_failure(self):
+        self.assertIn('STUCK_RUN',mon.inspect('video-pipeline.yml','active',[self.run_row(2,status='in_progress')],self.now)['alerts'])
+        self.assertIn('LATEST_RUN_FAILED',mon.inspect('guide-improve.yml','active',[self.run_row(29,outcome='failure')],self.now)['alerts'])
+    def test_registry_and_single_history_read(self):
+        calls=[]
+        def get(path):
+            calls.append(path)
+            if path.startswith('/actions/workflows?'):
+                return {'total_count':3,'workflows':[dict(id=1,path='.github/workflows/intake.yml',state='active'),dict(id=2,path='.github/workflows/ebay-seller.yml',state='active'),dict(id=3,path='.github/workflows/ops-snapshot.yml',state='active')]}
+            if '2/runs' in path: raise OSError()
+            return {'workflow_runs':[self.run_row(event='workflow_dispatch',title='Inventory intake - 2026-12-20T00:03:00.000Z')]}
+        rows=mon.collect(get,self.now)
+        self.assertEqual(len(calls),3)
+        self.assertEqual(len(rows),3)
+        self.assertEqual(rows[0]['alerts'],['RUN_HISTORY_UNAVAILABLE'])
+        self.assertEqual(rows[1]['status'],'COMPLETED')
+        self.assertEqual(rows[2]['status'],'CURRENT_RUN')
+    def test_budget_and_fail_closed(self):
+        budgets={'openai':{'combined':.65},'deepseek':{'combined':.55}}
+        self.assertEqual(mon.report([],budgets,[])['alerts'],['API_BUDGET_AT_80_PERCENT'])
+        self.assertEqual(mon.report([],{},[])['state'],'FAILED')
+        budgets['openai']['combined']=.1
+        self.assertEqual(mon.report([],budgets,[])['state'],'COMPLETED')
+    def test_write_readback_exact_destination_and_failed_terminal(self):
+        data={'budgets':{'openai':{'combined':0},'deepseek':{'combined':0}},'sourceErrors':[],'attention':[]}
+        rows=[{'workflow':'ebay-seller.yml','status':'FAILED','alerts':['FAILED_IN_24H']}]
+        with patch.object(ops,'snapshot',return_value=data), patch.object(mon,'collect',return_value=rows), patch.object(ops,'kv') as kv, patch.object(ops,'verify_snapshot') as verify, patch.object(ops.Path,'write_text'):
+            self.assertEqual(ops.run_snapshot(),1)
+            kv.assert_called_once_with('tfops:snapshot',data)
+            verify.assert_called_once_with(data)
+            self.assertEqual(data['monitor']['state'],'FAILED')
+            self.assertEqual(data['attention'],['ebay-seller.yml: FAILED_IN_24H'])

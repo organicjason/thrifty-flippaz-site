@@ -69,3 +69,41 @@ try {
   assert.equal((await intakeTick({...event,scheduledTime:slots+60_000},fresh(),slots+60_000)).error,"INVALID_OR_STALE_SLOT");
 } finally { Date.now = savedNow; }
 console.log("scheduled handler dispatches only the isolated fixed trigger");
+
+
+// Daily monitor shares the existing minute-33 clock but cannot dispatch other jobs.
+const {monitorTick} = await import('./index.js');
+const time = Date.parse('2026-12-20T00:33:00Z');
+const daily = {cron:INTAKE_CRON, scheduledTime:time+23_000};
+let monitorCalls = [];
+globalThis.fetch = async (url,init={}) => {
+  monitorCalls.push([url,init.method||'GET',init.body]);
+  assert.ok(url.includes('/ops-snapshot.yml/'));
+  if (url.includes('/runs?')) return new Response(JSON.stringify({total_count:mode==='busy'?1:0}),{status: mode==='rate'?403:200});
+  return new Response(JSON.stringify({workflow_run_id:1234}), {status:mode==='dispatch-error'?503:200});
+};
+mode='ok'; const dailyEnv=fresh();
+assert.deepEqual(await monitorTick(daily,dailyEnv,time+25_000),{slot:'2026-12-20T00:33:00.000Z',state:'COMPLETED',error:'',run_id:1234});
+assert.deepEqual(JSON.parse(monitorCalls.find(c=>c[1]==='POST')[2]),{ref:'production/cloudflare',inputs:{clock_slot:'2026-12-20T00:33:00.000Z'}});
+assert.equal((await monitorTick(daily,dailyEnv,time+26_000)).error,'SLOT_ALREADY_CONSUMED');
+assert.equal(monitorCalls.filter(c=>c[1]==='POST').length,1);
+assert.equal((await monitorTick({...daily,scheduledTime:time+3600000},fresh(),time+3605000)).error,'INVALID_OR_STALE_MONITOR_SLOT');
+for (const [m,error] of [['busy','MONITOR_ALREADY_RUNNING'],['rate','RUN_CHECK_403'],['dispatch-error','DISPATCH_503']]) {
+  mode=m; const env=fresh(); const count=monitorCalls.filter(c=>c[1]==='POST').length;
+  assert.equal((await monitorTick(daily,env,time+25_000)).error,error);
+  assert.equal(JSON.parse(env.kv['monitor-last']).state,'FAILED');
+  assert.equal((await monitorTick(daily,env,time+26_000)).error,'SLOT_ALREADY_CONSUMED');
+  assert.equal(monitorCalls.filter(c=>c[1]==='POST').length-count,m==='dispatch-error'?1:0);
+}
+mode='ok'; monitorCalls=[];
+globalThis.fetch = async (url,init={}) => {
+  monitorCalls.push([url,init.method||'GET',init.body]);
+  if (url.includes('/runs?')) return new Response(JSON.stringify({total_count:0}));
+  return new Response(null,{status:204});
+};
+const clockEnv=fresh(); Date.now=()=>time+25_000;
+try {await clock.scheduled(daily,clockEnv);} finally {Date.now=savedNow;}
+assert.equal(monitorCalls.filter(c=>c[1]==='POST' && c[0].includes('ops-snapshot.yml')).length,1);
+assert.equal(monitorCalls.filter(c=>c[1]==='POST' && c[0].includes('intake.yml')).length,1);
+assert.equal(JSON.parse(clockEnv.kv['monitor-last']).state,'COMPLETED');
+console.log('monitor clock: one isolated daily dispatch, duplicate/busy/stale/API failures terminal, existing intake unaffected');
