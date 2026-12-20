@@ -221,6 +221,8 @@ def survey(media, work, labels):
         label=review or labels[digest]
         context=dict(description=label.get('description',''),objects=label.get('objects',[]),
                      moments=label.get('moments',[]),capture_order=len(sources)+1)
+        if staged is not None and 'capture_clock' in staged[name]:
+            context['capture_clock']=staged[name]['capture_clock']
         if is_video:
             if name.lower().startswith(('screenrecording','screen recording')) and not review:
                 raise ValueError('Use a reviewed source crop before editing screen footage')
@@ -1546,6 +1548,3 @@ if __name__ == '__main__':
         category = str(exc) if str(exc) in ('deferred: openai budget', 'Studio model request failed', 'unpriced Studio model') else 'pipeline hold'
         print('Director hold: '+category, flush=True)
         sys.exit(1)
-
-
-
