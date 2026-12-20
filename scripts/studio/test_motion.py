@@ -189,6 +189,10 @@ class TestMotionAuthority(unittest.TestCase):
                                     windows=[dict(start=0,end=4,use='inspection',evergreen=False)],
                                     sensitive_seconds=[])) for i in (1, 2)]
         seen = []
+        rendered = b'mocked-render-output'
+        def fake_render(plan, media, destination):
+            seen.append(plan.get('motion', 'a'))
+            Path(destination).write_bytes(rendered)
         with tempfile.TemporaryDirectory() as out, chdir(out), \
                 mock.patch.dict(os.environ, {'TF_OWNER_BUNDLE': 'test' if owner else '',
                                              'TF_OWNER_CONTEXT': str(Path(out, 'context.json')),
@@ -200,7 +204,7 @@ class TestMotionAuthority(unittest.TestCase):
                 mock.patch.object(direct, 'shot_ends', return_value='sheet.jpg'), \
                 mock.patch.object(direct, 'img_part', return_value={}), \
                 mock.patch.object(direct, 'ai', return_value=dict(score=5, revisions=['x'])) as review, \
-                mock.patch.object(direct.render, 'render', side_effect=lambda p, m, o: seen.append(p.get('motion', 'a'))):
+                mock.patch.object(direct.render, 'render', side_effect=fake_render):
             Path('studio-inputs.json').write_text(json.dumps({s['src']: {} for s in sources}))
             Path('context.json').write_text(json.dumps({s['digest']: {} for s in sources}))
             if deferred:
@@ -210,7 +214,13 @@ class TestMotionAuthority(unittest.TestCase):
             receipt = json.loads(Path(out, 'review.json').read_text())
             self.assertEqual(receipt['status'], 'awaiting_owner_review')
             self.assertEqual(receipt['reviews'], [])
-            self.assertEqual(receipt['benchmark']['status'],'not_requested')
+            import hashlib
+            self.assertEqual(receipt['benchmark']['status'],'awaiting_independent_voice_review')
+            self.assertIsNone(receipt['benchmark']['score'])
+            self.assertEqual(receipt['benchmark']['rendered_sha256'],hashlib.sha256(rendered).hexdigest())
+            sealed=json.loads(Path(out,'plan.json').read_text())
+            self.assertEqual(receipt['benchmark']['voice_brief_sha256'],sealed['creative_brief_sha256'])
+            self.assertTrue(sealed['creative_brief'])
             self.assertEqual(json.loads(Path(out,'plan.json').read_text())['benchmark_review'],receipt['benchmark'])
             self.assertEqual(plan.call_count, 1)
             review.assert_not_called()
