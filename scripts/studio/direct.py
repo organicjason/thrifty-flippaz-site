@@ -193,9 +193,15 @@ def survey(media, work, labels):
         p = os.path.join(media, name)
         is_video = render.is_video(p)
         if not is_video and not name.lower().endswith(('.jpg','.jpeg','.png')):
+            if staged is not None:
+                raise ValueError('Unsupported verified Studio working format')
             continue
-        with open(p,'rb') as original:
-            digest = hashlib.file_digest(original,'sha256').hexdigest()
+        if staged is not None:
+            from workspace import verified_source_digest
+            digest = verified_source_digest(Path(p), staged[name])
+        else:
+            with open(p,'rb') as original:
+                digest = hashlib.file_digest(original,'sha256').hexdigest()
         review=(staged or {}).get(name,{}).get('owner_review') if os.environ.get('TF_OWNER_BUNDLE') else None
         if review:
             sys.path.insert(0,os.path.join(ROOT,'scripts/story_history'))
@@ -209,8 +215,6 @@ def survey(media, work, labels):
         label=review or labels[digest]
         context=dict(description=label.get('description',''),objects=label.get('objects',[]),
                      moments=label.get('moments',[]),capture_order=len(sources)+1)
-        if staged is not None and staged[name]['sha256']!=digest:
-            raise ValueError('Staged original changed')
         if is_video:
             if name.lower().startswith(('screenrecording','screen recording')) and not review:
                 raise ValueError('Use a reviewed source crop before editing screen footage')

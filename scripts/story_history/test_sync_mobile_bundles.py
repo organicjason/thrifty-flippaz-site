@@ -13,6 +13,7 @@ class Drive:
     def __init__(self):
         self.data={}
         self.known={}
+        self.entries=[]
     def put_json(self,key,value):
         self.data[key]=copy.deepcopy(value)
         self.known[WORK+"/"+key]={}
