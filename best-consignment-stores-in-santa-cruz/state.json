@@ -2,7 +2,7 @@
  "slug": "best-consignment-stores-in-santa-cruz",
  "guide": "src/content/guides/best-consignment-stores-in-santa-cruz.md",
  "title": "Best consignment stores in Santa Cruz",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "Which Santa Cruz shops take things on consignment",
@@ -12,7 +12,10 @@
     "Which Santa Cruz shops take things on consignment"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Which Santa Cruz shops take things on consignment?",
+   "description": "Which Santa Cruz shops take things on consignment",
+   "inconclusive": 1
   },
   {
    "point": "Jet Set Bohemian \u2013 Aptos",
@@ -35,7 +38,10 @@
     "https://live.staticflickr.com/3915/14736722018_49a30d717f_b.jpg",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/OpenSUSE_Tumbleweed_in_KDE_6.jpg/1280px-OpenSUSE_Tumbleweed_in_KDE_6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "Which Santa Cruz shops take things on consignment?",
+   "description": "Tumbleweed Found",
+   "inconclusive": 1
   },
   {
    "point": "Crossroads Trading",
@@ -70,7 +76,10 @@
     "How is consignment different from selling to a store"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "How is consignment different from selling to a store?",
+   "description": "How is consignment different from selling to a store",
+   "inconclusive": 1
   },
   {
    "point": "What's the split",
@@ -85,7 +94,10 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b5/From_the_Archives_Split_Rock_Lighthouse_-_September_2010_%286123503205%29.jpg/1280px-From_the_Archives_Split_Rock_Lighthouse_-_September_2010_%286123503205%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/From_the_Archives_Split_Rock_Lighthouse_-_September_2010_%286124041924%29.jpg/1280px-From_the_Archives_Split_Rock_Lighthouse_-_September_2010_%286124041924%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "What should I ask a consignment shop before I hand anything over?",
+   "description": "What's the split",
+   "inconclusive": 1
   },
   {
    "point": "How long is the selling window",
@@ -95,7 +107,10 @@
     "How long is the selling window"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "What should I ask a consignment shop before I hand anything over?",
+   "description": "How long is the selling window",
+   "inconclusive": 1
   }
  ],
  "complete": false

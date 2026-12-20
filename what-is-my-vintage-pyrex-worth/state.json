@@ -2,7 +2,7 @@
  "slug": "what-is-my-vintage-pyrex-worth",
  "guide": "src/content/guide-data/what-is-my-vintage-pyrex-worth.json",
  "title": "What is my vintage Pyrex worth?",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "Backstamp with model number",
@@ -12,7 +12,10 @@
     "Pyrex backstamp model number"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Turn it over and read the base",
+   "description": "Backstamp with model number",
+   "inconclusive": 1
   },
   {
    "point": "Pattern name",
@@ -22,7 +25,10 @@
     "Pyrex pattern identification"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Name the pattern",
+   "description": "Pattern name",
+   "inconclusive": 1
   },
   {
    "point": "Glossy shine on pattern",
@@ -32,7 +38,10 @@
     "Pyrex glossy pattern shine"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Tilt it to the light",
+   "description": "Glossy shine on pattern",
+   "inconclusive": 1
   },
   {
    "point": "Dishwasher dullness",
@@ -42,7 +51,10 @@
     "Pyrex dishwasher damage dull finish"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Tilt it to the light",
+   "description": "Dishwasher dullness",
+   "inconclusive": 1
   },
   {
    "point": "Rim chips or cracks",
@@ -52,7 +64,10 @@
     "Pyrex rim chip crack"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Run a finger around the rim",
+   "description": "Rim chips or cracks",
+   "inconclusive": 1
   },
   {
    "point": "Correct original lid",
@@ -62,7 +77,10 @@
     "Pyrex original lid casserole"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Check the lid and the set",
+   "description": "Correct original lid",
+   "inconclusive": 1
   },
   {
    "point": "Complete nesting set",
@@ -72,7 +90,10 @@
     "Pyrex nesting mixing bowl set"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Check the lid and the set",
+   "description": "Complete nesting set",
+   "inconclusive": 1
   },
   {
    "point": "Original box or labels",
@@ -82,7 +103,10 @@
     "Pyrex original box label"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Check the lid and the set",
+   "description": "Original box or labels",
+   "inconclusive": 1
   }
  ],
  "complete": false

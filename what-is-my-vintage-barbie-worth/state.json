@@ -2,7 +2,7 @@
  "slug": "what-is-my-vintage-barbie-worth",
  "guide": "src/content/guide-data/what-is-my-vintage-barbie-worth.json",
  "title": "What is my vintage Barbie worth?",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "Body mark",
@@ -12,7 +12,10 @@
     "Barbie doll body markings"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Read the mark on the body",
+   "description": "Body mark",
+   "inconclusive": 1
   },
   {
    "point": "Foot holes and JAPAN",
@@ -22,7 +25,10 @@
     "Barbie doll feet JAPAN mark"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Look under the feet",
+   "description": "Foot holes and JAPAN",
+   "inconclusive": 1
   },
   {
    "point": "Leg tubes",
@@ -32,7 +38,10 @@
     "Barbie doll metal leg tubes"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Look at the legs",
+   "description": "Leg tubes",
+   "inconclusive": 1
   },
   {
    "point": "Leg mould line",
@@ -42,7 +51,10 @@
     "Barbie doll leg mould line"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Look at the legs",
+   "description": "Leg mould line",
+   "inconclusive": 1
   },
   {
    "point": "Face and eyebrows",
@@ -52,7 +64,10 @@
     "Barbie ponytail doll face eyebrows"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Look at the face and hair",
+   "description": "Face and eyebrows",
+   "inconclusive": 1
   },
   {
    "point": "Hair type",
@@ -64,7 +79,10 @@
    "seen": [
     "https://live.staticflickr.com/5572/14848819153_3fa35f3443_b.jpg"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "Look at the face and hair",
+   "description": "Hair type",
+   "inconclusive": 1
   },
   {
    "point": "Green ear",
@@ -74,7 +92,10 @@
     "Barbie doll green ear staining"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Check condition and what came with it",
+   "description": "Green ear",
+   "inconclusive": 1
   },
   {
    "point": "Barbie outfit tags",
@@ -84,7 +105,10 @@
     "Barbie outfit tag label"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Check condition and what came with it",
+   "description": "Barbie outfit tags",
+   "inconclusive": 1
   }
  ],
  "complete": false

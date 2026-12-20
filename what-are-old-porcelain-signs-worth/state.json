@@ -2,17 +2,21 @@
  "slug": "what-are-old-porcelain-signs-worth",
  "guide": "src/content/guide-data/what-are-old-porcelain-signs-worth.json",
  "title": "What are old porcelain signs worth? Texaco Fire-Chief pump plates as the test case",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "Texaco Fire-Chief logo and product name",
    "query": "Texaco Fire-Chief sign",
    "anchor": "Write down the brand and the product name (Texaco Fire-Chief, Sky Chief and so on)",
    "tried": [
-    "Texaco Fire-Chief sign"
+    "Texaco Fire-Chief sign",
+    "Texaco Fire-Chief sign label"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 2,
+   "section": "Name the sign and measure it",
+   "description": "Texaco Fire-Chief logo and product name",
+   "done": true
   },
   {
    "point": "Stamped date on lower edge",
@@ -22,7 +26,10 @@
     "Texaco Fire-Chief pump plate date stamp"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Read the small print along the edge",
+   "description": "Stamped date on lower edge",
+   "inconclusive": 1
   },
   {
    "point": "Porcelain enamel surface and chips",
@@ -32,7 +39,10 @@
     "Texaco Fire-Chief porcelain sign"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Check that it's porcelain",
+   "description": "Porcelain enamel surface and chips",
+   "inconclusive": 1
   },
   {
    "point": "Mounting hole chips",
@@ -42,7 +52,10 @@
     "Texaco Fire-Chief pump plate mounting hole"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Grade the enamel",
+   "description": "Mounting hole chips",
+   "inconclusive": 1
   },
   {
    "point": "Field chips through lettering or graphics",
@@ -52,7 +65,10 @@
     "Texaco Fire-Chief porcelain sign chips"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Grade the enamel",
+   "description": "Field chips through lettering or graphics",
+   "inconclusive": 1
   },
   {
    "point": "Curved pump plate shape and size",
@@ -62,7 +78,10 @@
     "Texaco Fire-Chief curved porcelain pump plate"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Grade the enamel",
+   "description": "Curved pump plate shape and size",
+   "inconclusive": 1
   },
   {
    "point": "Paint touched in over chips",
@@ -72,7 +91,10 @@
     "Texaco Fire-Chief sign touched up paint"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Grade the enamel",
+   "description": "Paint touched in over chips",
+   "inconclusive": 1
   }
  ],
  "complete": false

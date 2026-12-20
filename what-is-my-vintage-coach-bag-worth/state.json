@@ -2,7 +2,7 @@
  "slug": "what-is-my-vintage-coach-bag-worth",
  "guide": "src/content/guide-data/what-is-my-vintage-coach-bag-worth.json",
  "title": "What is my vintage Coach bag worth?",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "Creed patch",
@@ -12,7 +12,10 @@
     "Coach creed patch"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Find the creed patch and read the number",
+   "description": "Creed patch",
+   "inconclusive": 1
   },
   {
    "point": "Style number format",
@@ -22,7 +25,10 @@
     "Coach style number creed"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Find the creed patch and read the number",
+   "description": "Style number format",
+   "inconclusive": 1
   },
   {
    "point": "Digits-only number",
@@ -32,7 +38,10 @@
     "Coach vintage creed number"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Find the creed patch and read the number",
+   "description": "Digits-only number",
+   "inconclusive": 1
   },
   {
    "point": "Blank creed with white fabric tag",
@@ -42,7 +51,10 @@
     "Coach white fabric tag"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Find the creed patch and read the number",
+   "description": "Blank creed with white fabric tag",
+   "inconclusive": 1
   },
   {
    "point": "F before style number",
@@ -52,7 +64,10 @@
     "Coach factory outlet tag"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Find the creed patch and read the number",
+   "description": "F before style number",
+   "inconclusive": 1
   },
   {
    "point": "Turnlock closure",
@@ -62,7 +77,10 @@
     "Coach turnlock bag"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Name the style",
+   "description": "Turnlock closure",
+   "inconclusive": 1
   },
   {
    "point": "Brass hardware",
@@ -72,7 +90,10 @@
     "Coach brass hardware"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Look for the red flags",
+   "description": "Brass hardware",
+   "inconclusive": 1
   },
   {
    "point": "Raw suede interior",
@@ -82,7 +103,10 @@
     "Coach suede interior"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Look for the red flags",
+   "description": "Raw suede interior",
+   "inconclusive": 1
   }
  ],
  "complete": false

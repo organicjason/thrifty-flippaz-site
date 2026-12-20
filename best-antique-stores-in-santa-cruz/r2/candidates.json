@@ -1,0 +1,98 @@
+{
+ "slug": "best-antique-stores-in-santa-cruz",
+ "guide": "src/content/guides/best-antique-stores-in-santa-cruz.md",
+ "round": 2,
+ "points": [
+  {
+   "point": "Which antique stores are in downtown Santa Cruz",
+   "section": "Which antique stores are in downtown Santa Cruz?",
+   "description": "Which antique stores are in downtown Santa Cruz",
+   "alt": null,
+   "tag": null,
+   "anchor": "Which antique stores are in downtown Santa Cruz",
+   "query": "Which antique stores are in downtown Santa Cruz label",
+   "candidates": []
+  },
+  {
+   "point": "Shen's Gallery, 1521 Pacific Ave",
+   "section": "Which antique stores are in downtown Santa Cruz?",
+   "description": "Shen's Gallery, 1521 Pacific Ave",
+   "alt": null,
+   "tag": null,
+   "anchor": "Shen's Gallery, 1521 Pacific Ave",
+   "query": "Shen's Gallery, 1521 Pacific Ave label",
+   "candidates": []
+  },
+  {
+   "point": "Miss Jessie May's",
+   "section": "Which antique stores are in downtown Santa Cruz?",
+   "description": "Miss Jessie May's",
+   "alt": null,
+   "tag": null,
+   "anchor": "Miss Jessie May's",
+   "query": "Miss Jessie May's label",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Emily_Hunt_Jealous_Jessie.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Emily_Hunt_Jealous_Jessie.jpg/1280px-Emily_Hunt_Jealous_Jessie.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Emily Hunt (1836-1922) with assistance from William Holman Hunt(1827-1910)",
+     "title": "Emily Hunt Jealous Jessie.jpg",
+     "code": "1A"
+    }
+   ]
+  },
+  {
+   "point": "Tumbleweed Found, Center Street",
+   "section": "Which antique stores are in downtown Santa Cruz?",
+   "description": "Tumbleweed Found, Center Street",
+   "alt": null,
+   "tag": null,
+   "anchor": "Tumbleweed Found, Center Street",
+   "query": "Tumbleweed Found, Center Street label",
+   "candidates": []
+  },
+  {
+   "point": "Where can I go antiquing in Soquel",
+   "section": "Where can I go antiquing in Soquel?",
+   "description": "Where can I go antiquing in Soquel",
+   "alt": null,
+   "tag": null,
+   "anchor": "Where can I go antiquing in Soquel",
+   "query": "Where can I go antiquing in Soquel label",
+   "candidates": []
+  },
+  {
+   "point": "Center Street Antiques",
+   "section": "Where can I go antiquing in Soquel?",
+   "description": "Center Street Antiques",
+   "alt": null,
+   "tag": null,
+   "anchor": "Center Street Antiques",
+   "query": "Center Street Antiques label",
+   "candidates": []
+  },
+  {
+   "point": "Trader's Emporium",
+   "section": "Where can I go antiquing in Soquel?",
+   "description": "Trader's Emporium",
+   "alt": null,
+   "tag": null,
+   "anchor": "Trader's Emporium",
+   "query": "Trader's Emporium label",
+   "candidates": []
+  },
+  {
+   "point": "Salvage Hut",
+   "section": "Where can I go antiquing in Soquel?",
+   "description": "Salvage Hut",
+   "alt": null,
+   "tag": null,
+   "anchor": "Salvage Hut",
+   "query": "Salvage Hut label",
+   "candidates": []
+  }
+ ]
+}

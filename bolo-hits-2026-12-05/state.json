@@ -2,7 +2,7 @@
  "slug": "bolo-hits-2026-12-05",
  "guide": "src/content/guides/bolo-hits-2026-12-05.md",
  "title": "BOLO hits for Saturday, December 5: thrift finds with real sold prices",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "Pyrex printed pattern",
@@ -12,7 +12,10 @@
     "Pyrex Gooseberry pattern bowl"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Vintage Pyrex: Pink Gooseberry and Amish Butterprint",
+   "description": "Pyrex printed pattern",
+   "inconclusive": 1
   },
   {
    "point": "Pyrex moulded backstamp",
@@ -22,7 +25,10 @@
     "Pyrex backstamp bowl bottom"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Vintage Pyrex: Pink Gooseberry and Amish Butterprint",
+   "description": "Pyrex moulded backstamp",
+   "inconclusive": 1
   },
   {
    "point": "Pyrex piece number",
@@ -32,7 +38,10 @@
     "Pyrex 444 Butterprint bowl"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Vintage Pyrex: Pink Gooseberry and Amish Butterprint",
+   "description": "Pyrex piece number",
+   "inconclusive": 1
   },
   {
    "point": "Texas Ware raised logo",
@@ -44,7 +53,10 @@
    "seen": [
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Bowl%2C_qingbai_ware%2C_China%2C_Southern_Song_dynasty%2C_1127-1279_AD%2C_porcelain%2C_incised_decoration%2C_transparent_bluish_glaze_-_Dallas_Museum_of_Art_-_DSC05119.jpg/1280px-Bowl%2C_qingbai_ware%2C_China%2C_Southern_Song_dynasty%2C_1127-1279_AD%2C_porcelain%2C_incised_decoration%2C_transparent_bluish_glaze_-_Dallas_Museum_of_Art_-_DSC05119.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "Texas Ware confetti mixing bowls",
+   "description": "Texas Ware raised logo",
+   "inconclusive": 1
   },
   {
    "point": "Texas Ware size number",
@@ -54,7 +66,10 @@
     "Texas Ware melamine bowl"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Texas Ware confetti mixing bowls",
+   "description": "Texas Ware size number",
+   "inconclusive": 1
   },
   {
    "point": "Patagonia neck label",
@@ -64,7 +79,10 @@
     "Patagonia fleece label"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Older Patagonia fleece (Synchilla, Retro Pile)",
+   "description": "Patagonia neck label",
+   "inconclusive": 1
   },
   {
    "point": "Patagonia style name",
@@ -76,7 +94,10 @@
    "seen": [
     "https://live.staticflickr.com/2066/2277812731_00a585b6be_b.jpg"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "Older Patagonia fleece (Synchilla, Retro Pile)",
+   "description": "Patagonia style name",
+   "inconclusive": 1
   }
  ],
  "complete": false

@@ -2,7 +2,7 @@
  "slug": "is-my-old-gold-jewelry-worth-anything",
  "guide": "src/content/guide-data/is-my-old-gold-jewelry-worth-anything.json",
  "title": "Is my old gold jewelry worth anything?",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "Karat stamp",
@@ -12,7 +12,10 @@
     "gold ring karat stamp"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Find the karat stamp",
+   "description": "Karat stamp",
+   "inconclusive": 1
   },
   {
    "point": "Parts-per-thousand number",
@@ -22,7 +25,10 @@
     "gold jewelry 585 stamp"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Find the karat stamp",
+   "description": "Parts-per-thousand number",
+   "inconclusive": 1
   },
   {
    "point": "Gold filled mark",
@@ -34,7 +40,10 @@
    "seen": [
     "https://upload.wikimedia.org/wikipedia/commons/6/6b/Etruscan_Jewelry_%282%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "Look for letters that mean it isn't solid",
+   "description": "Gold filled mark",
+   "inconclusive": 1
   },
   {
    "point": "Rolled gold plate mark",
@@ -44,7 +53,10 @@
     "rolled gold plate jewelry mark"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Look for letters that mean it isn't solid",
+   "description": "Rolled gold plate mark",
+   "inconclusive": 1
   },
   {
    "point": "Plated marks",
@@ -54,39 +66,53 @@
     "gold plated jewelry stamp"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Look for letters that mean it isn't solid",
+   "description": "Plated marks",
+   "inconclusive": 1
   },
   {
    "point": "Designer name on clasp",
    "query": "vintage jewelry maker hallmark clasp",
    "anchor": "A name on the clasp or the back",
    "tried": [
-    "vintage jewelry maker hallmark clasp"
+    "vintage jewelry maker hallmark clasp",
+    "vintage jewelry maker hallmark clasp label"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 2,
+   "section": "Pull out anything worth more than its gold",
+   "description": "Designer name on clasp",
+   "done": true
   },
   {
    "point": "Gemstones",
    "query": "diamond sapphire ruby emerald jewelry",
    "anchor": "Real gemstones, especially diamonds, sapphires, rubies or emeralds",
    "tried": [
-    "diamond sapphire ruby emerald jewelry"
+    "diamond sapphire ruby emerald jewelry",
+    "diamond sapphire ruby emerald jewelry label"
    ],
    "seen": [
     "https://live.staticflickr.com/8894/17839798109_708ef2fef4.jpg"
    ],
-   "dry": 0
+   "dry": 1,
+   "section": "Pull out anything worth more than its gold",
+   "description": "Gemstones"
   },
   {
    "point": "Weight in grams",
    "query": "kitchen scale weighing gold jewelry",
    "anchor": "A weight in grams",
    "tried": [
-    "kitchen scale weighing gold jewelry"
+    "kitchen scale weighing gold jewelry",
+    "kitchen scale weighing gold jewelry label"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 2,
+   "section": "Weigh each karat group",
+   "description": "Weight in grams",
+   "done": true
   }
  ],
  "complete": false

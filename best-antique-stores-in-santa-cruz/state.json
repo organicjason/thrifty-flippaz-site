@@ -2,7 +2,7 @@
  "slug": "best-antique-stores-in-santa-cruz",
  "guide": "src/content/guides/best-antique-stores-in-santa-cruz.md",
  "title": "Best antique stores in Santa Cruz",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "Which antique stores are in downtown Santa Cruz",
@@ -12,7 +12,10 @@
     "Which antique stores are in downtown Santa Cruz"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Which antique stores are in downtown Santa Cruz?",
+   "description": "Which antique stores are in downtown Santa Cruz",
+   "inconclusive": 1
   },
   {
    "point": "Shen's Gallery, 1521 Pacific Ave",
@@ -22,22 +25,29 @@
     "Shen's Gallery, 1521 Pacific Ave"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Which antique stores are in downtown Santa Cruz?",
+   "description": "Shen's Gallery, 1521 Pacific Ave",
+   "inconclusive": 1
   },
   {
    "point": "Miss Jessie May's",
    "query": "Miss Jessie May's",
    "anchor": "Miss Jessie May's",
    "tried": [
-    "Miss Jessie May's"
+    "Miss Jessie May's",
+    "Miss Jessie May's label"
    ],
    "seen": [
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Miss_Jessie_Robbins_aged_18.jpg/1280px-Miss_Jessie_Robbins_aged_18.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/ff/Emily_Hunt_Jealous_Jessie.jpg/1280px-Emily_Hunt_Jealous_Jessie.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://upload.wikimedia.org/wikipedia/commons/0/08/Jessie_Mackaye_%281879%E2%80%931967%29_as_Katrinka_in_The_Mystical_Miss.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/6/63/Miss_Jessie_White_-_Mademoiselle_Jessie_White.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/b/b0/Jessie_Bateman_%281877%E2%80%931940%29_as_Minnie_Templer_and_Bella_Pateman_as_Miss_Parker_in_A_Message_from_Mars.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "Which antique stores are in downtown Santa Cruz?",
+   "description": "Miss Jessie May's"
   },
   {
    "point": "Tumbleweed Found, Center Street",
@@ -47,7 +57,10 @@
     "Tumbleweed Found, Center Street"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Which antique stores are in downtown Santa Cruz?",
+   "description": "Tumbleweed Found, Center Street",
+   "inconclusive": 1
   },
   {
    "point": "Where can I go antiquing in Soquel",
@@ -57,7 +70,10 @@
     "Where can I go antiquing in Soquel"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Where can I go antiquing in Soquel?",
+   "description": "Where can I go antiquing in Soquel",
+   "inconclusive": 1
   },
   {
    "point": "Center Street Antiques",
@@ -72,7 +88,10 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Antiques_dealers_in_an_antique_building_-_geograph.org.uk_-_4136822.jpg/1280px-Antiques_dealers_in_an_antique_building_-_geograph.org.uk_-_4136822.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://upload.wikimedia.org/wikipedia/commons/e/ea/Antique_Shop_in_Court_Street%2C_Faversham_-_geograph.org.uk_-_3110751.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "Where can I go antiquing in Soquel?",
+   "description": "Center Street Antiques",
+   "inconclusive": 1
   },
   {
    "point": "Trader's Emporium",
@@ -82,7 +101,10 @@
     "Trader's Emporium"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Where can I go antiquing in Soquel?",
+   "description": "Trader's Emporium",
+   "inconclusive": 1
   },
   {
    "point": "Salvage Hut",
@@ -94,7 +116,10 @@
    "seen": [
     "https://live.staticflickr.com/5583/14573487930_b65987ba77_b.jpg"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "Where can I go antiquing in Soquel?",
+   "description": "Salvage Hut",
+   "inconclusive": 1
   }
  ],
  "complete": false

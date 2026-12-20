@@ -2,7 +2,7 @@
  "slug": "bolo-hits-2026-12-08",
  "guide": "src/content/guides/bolo-hits-2026-12-08.md",
  "title": "BOLO hits for Tuesday, December 8: thrift finds with real sold prices",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "Heller underside embossing",
@@ -12,7 +12,10 @@
     "Heller dinnerware backstamp"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Heller melamine dinnerware by Massimo Vignelli",
+   "description": "Heller underside embossing",
+   "inconclusive": 1
   },
   {
    "point": "Heller Maxmug mark",
@@ -22,7 +25,10 @@
     "Heller Maxmug Massimo Vignelli"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Heller melamine dinnerware by Massimo Vignelli",
+   "description": "Heller Maxmug mark",
+   "inconclusive": 1
   },
   {
    "point": "Heller mold seams",
@@ -32,7 +38,10 @@
     "Heller melamine dinnerware plate"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Heller melamine dinnerware by Massimo Vignelli",
+   "description": "Heller mold seams",
+   "inconclusive": 1
   },
   {
    "point": "Pok\u00e9mon card number",
@@ -42,7 +51,10 @@
     "Pokemon card set number"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Pok\u00e9mon cards in binders and boxes",
+   "description": "Pok\u00e9mon card number",
+   "inconclusive": 1
   },
   {
    "point": "Pok\u00e9mon card variant",
@@ -52,7 +64,10 @@
     "Pokemon holographic card"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Pok\u00e9mon cards in binders and boxes",
+   "description": "Pok\u00e9mon card variant",
+   "inconclusive": 1
   },
   {
    "point": "Pok\u00e9mon card language",
@@ -67,7 +82,10 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Pok%C3%A9mon_Trading_Card_Vending_machine.jpg/1280px-Pok%C3%A9mon_Trading_Card_Vending_machine.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://upload.wikimedia.org/wikipedia/commons/c/c2/Pokemon_TCG_Pocket_logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "Pok\u00e9mon cards in binders and boxes",
+   "description": "Pok\u00e9mon card language",
+   "inconclusive": 1
   },
   {
    "point": "Cathrineholm Lotus pattern",
@@ -77,7 +95,10 @@
     "Cathrineholm Lotus enamel bowl"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Cathrineholm Lotus enamel",
+   "description": "Cathrineholm Lotus pattern",
+   "inconclusive": 1
   },
   {
    "point": "Cathrineholm spelling",
@@ -87,7 +108,10 @@
     "Catherineholm enamel bowl"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Cathrineholm Lotus enamel",
+   "description": "Cathrineholm spelling",
+   "inconclusive": 1
   }
  ],
  "complete": false
