@@ -54,6 +54,7 @@ class CreativeLibrary:
         sys.path.insert(0, str(ROOT / "scripts/studio"))
         from creative_brief import menu
         self.studio_menu = menu()
+        self.voice_moments = read(ROOT / "config/jays_voice.json")
         self.memory = memory or {}
         self.refs = read(Path(__file__).with_name("approved_creative.json"))
         self.catalog = {}
@@ -135,6 +136,11 @@ class CreativeLibrary:
                                  costs=[r for r in self.costs if slug in r["slugs"]])
         return dict(batch=receipt["id"], owner_context=receipt["note"], files=receipt["files"],
                     studio_story_menu=self.studio_menu, prior_story_events=history,
+                    jays_voice=dict(name="Jay’s Voice", guidance=self.studio_menu["identity"],
+                                    guidance_sources=["config/story_bible.json", "config/running_jokes.json", "src/data/social-posts.json"],
+                                    provenance="Approved on-screen excerpts. Times are sampled playback seconds, not caption onset. Line breaks are normalized. Screen descriptions are editorial observations, not quotations or verified speech.",
+                                    library=self.voice_moments,
+                                    direction="For editorial decisions, cite the moment IDs that influence the decision, the visible beat and why it applies. Use another item's moment for delivery only. Preserve batch notes separately from approved copy."),
                     saved_day_plans=[p for p in self.memory.get("intent", []) if p.get("date") in days],
                     saved_source_intent={h: {k: v for k, v in self.memory["labels"][h].items()
                                              if k in ("use", "thread", "edit_history", "issue")}
