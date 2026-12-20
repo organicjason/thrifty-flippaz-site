@@ -35,11 +35,13 @@ jobs:
         with:
           ref: ${{ github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'joint/') && github.sha || 'production/cloudflare' }}
           persist-credentials: false
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone libheif-examples python3-venv
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone libheif-examples tesseract-ocr python3-venv
       - name: Install shared Studio dependencies and transcription
         run: |
           /usr/bin/python3 -m venv "$RUNNER_TEMP/studio"
-          "$RUNNER_TEMP/studio/bin/python" -m pip install -q -r scripts/studio/requirements.txt faster-whisper
+          "$RUNNER_TEMP/studio/bin/python" -m pip install -q -r scripts/studio/requirements.txt faster-whisper auto-editor==31.13.0 "click~=8.0,!=8.3.0" platformdirs tqdm
+          # Reuse the existing headless OpenCV rather than install a second GUI build.
+          "$RUNNER_TEMP/studio/bin/python" -m pip install -q --no-deps scenedetect==0.7.4
           echo "$RUNNER_TEMP/studio/bin" >> "$GITHUB_PATH"
       - uses: actions/cache@v4
         with:
@@ -115,6 +117,18 @@ jobs:
           set -e
           grep -E '^(Verified manifest: [0-9]+ sources; staging only these originals|Exactly [0-9]+ originals staged and checksum verified)$' "$RUNNER_TEMP/stage.log" || true
           if [ "$status" -ne 0 ]; then echo "::error::Studio staging failed; exit $status"; exit "$status"; fi
+      - name: Analyze verified originals once or reuse private receipts
+        if: ${{ (!inputs.owner_bundle && !(github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'joint/'))) || steps.owner.outputs.ready == 'true' }}
+        env:
+          RCLONE_CONFIG: ${{ runner.temp }}/rclone.conf
+        run: |
+          umask 077
+          set +e
+          python3 -u scripts/studio/source_analysis.py > "$RUNNER_TEMP/source-analysis.log" 2>&1
+          status=$?
+          set -e
+          grep -E '^COMPLETED source analysis: [0-9]+ new, [0-9]+ reused$' "$RUNNER_TEMP/source-analysis.log" || true
+          if [ "$status" -ne 0 ]; then echo "::error::FAILED source analysis; no Director request or retry"; exit "$status"; fi
       - name: Transcribe owner story context and verified speech
         if: ${{ (!inputs.owner_bundle && !(github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'joint/'))) || steps.owner.outputs.ready == 'true' }}
         env:

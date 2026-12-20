@@ -188,7 +188,13 @@ def survey(media, work, labels):
     os.makedirs(work, exist_ok=True)
     sources, sheets, words, sharp = [], [], [], {}
     mapping=Path('studio-inputs.json')
-    staged=json.loads(mapping.read_text()) if mapping.is_file() and os.environ.get('TF_VERIFIED_STAGE')=='1' else None
+    verified=os.environ.get('TF_VERIFIED_STAGE')=='1'
+    staged=json.loads(mapping.read_text()) if verified else None
+    if verified:
+        from source_analysis import load_manifest, director_summary, sheet_bytes
+        analyzed=load_manifest('studio-analysis.json',staged)
+    else:
+        analyzed={}
     for name in (staged if staged is not None else sorted(os.listdir(media))):
         p = os.path.join(media, name)
         is_video = render.is_video(p)
@@ -218,12 +224,13 @@ def survey(media, work, labels):
         if is_video:
             if name.lower().startswith(('screenrecording','screen recording')) and not review:
                 raise ValueError('Use a reviewed source crop before editing screen footage')
-            d = duration(p)
+            data=analyzed.get(name)
+            d = data['seconds'] if data is not None else duration(p)
             if review and any(w['end']>d for w in policy['windows']):
                 raise ValueError('Reviewed windows exceed original duration')
             if not review and policy['windows'] and abs(labels[digest]['duration']-d) > .05:
                 continue
-            v = sharpness(p, work)
+            v = data['sharp']['series'] if data is not None else sharpness(p, work)
             sharp[name] = v
             med = sorted(v)[len(v) // 2] if v else 0
             moments, seen = [], []
@@ -235,15 +242,20 @@ def survey(media, work, labels):
                 if len(moments) >= 12:
                     break
             blurry = [round(i / 2, 1) for i in range(len(v)) if v[i] < 0.45 * med]
-            has_audio=bool(subprocess.check_output(['ffprobe','-v','error','-select_streams','a:0',
+            has_audio=data['has_audio'] if data is not None else bool(subprocess.check_output(['ffprobe','-v','error','-select_streams','a:0',
                     '-show_entries','stream=index','-of','csv=p=0',p]).strip())
+            if data is not None:
+                context['technical_analysis']=director_summary(data,'video')
             sources.append(dict(src=name, kind='video', digest=digest, policy=policy, seconds=round(d, 2), has_audio=has_audio, sharpest_moments=sorted(moments),
                                 blurry_seconds=blurry[:60], **context))
-            step = max(0.5, d / 48)
             sheet = os.path.join(work, name + '.sheet.jpg')
-            subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', p, '-vf',
-                            f"fps=1/{step},scale=240:-1,drawtext=text='{name} %{{pts\\:hms}}':x=4:y=4:fontsize=14:fontcolor=yellow:box=1:boxcolor=black,tile=8x6",
-                            '-frames:v', '1', sheet], check=True)
+            if data is not None:
+                Path(sheet).write_bytes(sheet_bytes(data['sheet']))
+            else:
+                step = max(0.5, d / 48)
+                subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', p, '-vf',
+                                f"fps=1/{step},scale=240:-1,drawtext=text='{name} %{{pts\\:hms}}':x=4:y=4:fontsize=14:fontcolor=yellow:box=1:boxcolor=black,tile=8x6",
+                                '-frames:v', '1', sheet], check=True)
             sheets.append(sheet)
             context_path=Path(p).with_suffix('.context-transcript.json')
             if context_path.is_file() and os.environ.get('TF_OWNER_BUNDLE'):
@@ -258,7 +270,13 @@ def survey(media, work, labels):
                         sources[-1].setdefault('verified_speech',[]).append(dict(start_ms=s['start_ms'],end_ms=s['end_ms']))
         elif name.lower().endswith(('.jpg', '.jpeg', '.png')):
             from PIL import Image
-            w, h = Image.open(p).size
+            data=analyzed.get(name)
+            if data is not None:
+                w,h=data['width'],data['height']
+                context['technical_analysis']=director_summary(data,'still')
+            else:
+                with Image.open(p) as im:
+                    w,h=im.size
             screenshot = name.lower().endswith('.png') and h > w * 1.9
             if screenshot:
                 continue
@@ -640,7 +658,7 @@ def owner_slot_catalog(sources, sharp):
         screen = policy.get('subject') == 'screen'
         moments=source_moments(src)
         row = {k:v for k,v in src.items() if k not in ('src','digest','sharpest_moments','blurry_seconds')}
-        row.update(src=alias, image_stamp=src['src'], moments=moments, allowed_pieces=[], slots=[])
+        row.update(src=alias, image_stamp=src['src'], image_index=index, moments=moments, allowed_pieces=[], slots=[])
         if src['kind']=='video':
             windows=policy.get('windows') or [dict(start=0,end=src['seconds'],use=policy['use'])]
             row['editable_frame_ranges']=[dict(start_frame=math.ceil(w['start']*render.FPS-1e-7),
@@ -1472,7 +1490,9 @@ def main(media, out, notes, motion=None):
         owner_choices=(slots,aliases)
     user = [dict(type='text', text=f"Jay's notes: {notes or '(none)'}\nSources: {json.dumps(source_view)}\n"
                  "Transcript:\n" + ('\n'.join(words) or '(no speech)') +
-                 "\nImages: stamped contact sheets for each video, then stills/screenshots.")]
+                 ("\nImages: in listed source order, time-stamped video sheets and stills. "
+                  if owner_bundle else "\nImages: video contact sheets, then stills. ") +
+                 "Technical measurements are evidence, not semantic labels. Audio activity is not proof of speech. OCR locations are candidates, not verified facts.")]
     if owner_bundle:
         user.append(dict(type='text',text='OWNER-CONFIRMED STORY: The note and source group establish the story. Capture order is context, not edit order. Select any useful moments, vary pacing and compose an intentional visual/sound sequence. Use the actual source-derived screen crops and verified speech; preserve meaning and real facts. All uploaded footage is material for editorial use; reviewed windows limit display of sensitive details, not creative direction.'))
     else:
