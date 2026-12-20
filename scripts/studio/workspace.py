@@ -547,11 +547,88 @@ def alternate_inputs(key):
     return linked,graph['studio_plan']
 
 
+# Keep the existing private locations and receipt format. Rclone calls are
+# bounded; no fallback transfer or model invocation is allowed.
+STUDIO_STORE = "tf:02_INDEXED_VAULT/_pipeline"
+
+
+def drive_command(*args):
+    return subprocess.check_output(["rclone", "--retries", "1", "--low-level-retries", "1",
+                                    "--log-level", "ERROR", *args], stderr=subprocess.DEVNULL)
+
+
+def remote_names(folder):
+    return [row["Name"] for row in json.loads(drive_command("lsjson", folder, "--files-only"))]
+
+
+def remote_digest(path):
+    h = hashlib.sha256()
+    with subprocess.Popen(["rclone", "--retries", "1", "--low-level-retries", "1", "--log-level", "ERROR",
+                           "cat", path], stdout=subprocess.PIPE, stderr=subprocess.DEVNULL) as proc:
+        for chunk in iter(lambda: proc.stdout.read(1024 * 1024), b""):
+            h.update(chunk)
+        if proc.wait():
+            raise ValueError("REMOTE_READBACK_FAILED")
+    return h.hexdigest()
+
+
+def deliver_preview(out, name):
+    """One immutable private MP4/plan/receipt delivery; receipt is written last.
+
+    A failed attempt discards only names absent at preflight whose uploaded
+    bytes exactly match this run. If ownership/readback is uncertain, leave
+    the bytes alone and fail closed; the consumed bundle cannot be rerun.
+    """
+    if not re.fullmatch(r"studio-(?:[0-9]{8}-[0-9]+|bundle-[a-f0-9]{64}(?:-review-[0-9]+)?)", name):
+        raise ValueError("INVALID_PREVIEW_NAME")
+    out = Path(out)
+    paths = [(out/"reel.mp4", "previews", name+".mp4"),
+             (out/"plan.json", "previews", name+".plan.json"),
+             (out/"receipt.json", "review", name+".json")]
+    if any(not p.is_file() or p.is_symlink() or p.stat().st_size == 0 for p,_,_ in paths):
+        raise ValueError("MISSING_SEALED_ARTIFACT")
+    receipt=json.loads(paths[2][0].read_text())
+    digests={p:digest(p) for p,_,_ in paths}
+    if (receipt.get("version")!=1 or receipt.get("review_only") is not True or
+            receipt.get("qa",{}).get("technical_checks") is not True or
+            receipt.get("qa",{}).get("editorial_approval") is not None or
+            receipt.get("run_id")!=os.environ.get("GITHUB_RUN_ID") or
+            receipt.get("sha256")!=digests[paths[0][0]] or receipt.get("plan_sha256")!=digests[paths[1][0]]):
+        raise ValueError("UNVERIFIED_SEALED_ARTIFACT")
+    listing={folder:remote_names(STUDIO_STORE+"/"+folder) for folder in ("previews","review")}
+    if any(filename in listing[folder] for _,folder,filename in paths):
+        raise ValueError("PRIVATE_DESTINATION_EXISTS")
+    attempted=[]
+    try:
+        for local,folder,filename in paths:
+            remote=STUDIO_STORE+"/"+folder+"/"+filename
+            attempted.append((local,folder,filename,remote))
+            drive_command("copyto",str(local),remote,"--immutable","--checksum")
+            if remote_digest(remote)!=digests[local]:
+                raise ValueError("REMOTE_READBACK_MISMATCH")
+    except Exception:
+        uncertain=False
+        for local,folder,filename,remote in reversed(attempted):
+            try:
+                count=remote_names(STUDIO_STORE+"/"+folder).count(filename)
+                if count == 1 and remote_digest(remote)==digests[local]:
+                    drive_command("deletefile",remote)
+                    if filename in remote_names(STUDIO_STORE+"/"+folder):
+                        uncertain=True
+                elif count:
+                    uncertain=True
+            except Exception:
+                uncertain=True
+        raise ValueError("DELIVERY_FAILED_CLEANUP_UNVERIFIED" if uncertain else "DELIVERY_FAILED_DISCARDED") from None
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='action')
     sub.add_parser('stage')
     sub.add_parser('seal')
+    delivery = sub.add_parser('deliver')
+    delivery.add_argument('name')
     resume = sub.add_parser('resume')
     resume.add_argument('plan', type=Path)
     resume.add_argument('output', type=Path)
@@ -680,6 +757,13 @@ def main():
         speech=Path('studio-transcription-summary.json')
         if speech.is_file(): receipt['transcription']=json.loads(speech.read_text())
         Path('out/receipt.json').write_text(json.dumps(receipt,sort_keys=True))
+    elif args.action == 'deliver':
+        try:
+            deliver_preview(Path('out'), args.name)
+        except Exception as exc:
+            reason = str(exc) if isinstance(exc, ValueError) and re.fullmatch(r'[A-Z_]+',str(exc)) else 'DELIVERY_FAILED'
+            raise SystemExit('FAILED studio: '+reason) from None
+        print('COMPLETED studio: verified one private draft and source receipt')
     elif args.action == 'compare':
         args.media.mkdir(parents=True, exist_ok=True)
         args.outdir.mkdir(parents=True, exist_ok=True)

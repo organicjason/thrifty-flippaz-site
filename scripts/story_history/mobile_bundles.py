@@ -210,6 +210,13 @@ def project_report(memory, digests, reviews=None):
     return report
 
 
+def attempt_path(event_id):
+    """Private immutable consumption receipt; not a publishable review receipt."""
+    if not isinstance(event_id, str) or not re.fullmatch(r"bundle-[a-f0-9]{64}", event_id):
+        raise ValueError("Invalid owner bundle identity")
+    return f"review/studio-{event_id}.attempt.json"
+
+
 def next_request(history, paths):
     """Consume confirmed events, oldest first. A complete or interrupted delivery is never re-rendered automatically."""
     held=0
@@ -220,7 +227,7 @@ def next_request(history, paths):
         name="studio-"+ident
         artifacts={f"previews/{name}.mp4",f"previews/{name}.plan.json",f"review/{name}.json"}
         present=artifacts & paths
-        if present:
+        if present or attempt_path(ident) in paths:
             held+=int(present!=artifacts)
             continue
         body,reason=prepare_request(history,event)
