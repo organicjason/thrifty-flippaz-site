@@ -15,6 +15,7 @@ from pathlib import Path
 from zoneinfo import ZoneInfo
 import ops_monitor
 import ops_analytics
+import ops_finance
 
 UTC = dt.timezone.utc
 PT = ZoneInfo("America/Los_Angeles")
@@ -181,6 +182,11 @@ def snapshot():
         if marker:
             analytics["probe"]=sample("Analytics click receipt",lambda:ops_analytics.probe(marker)) or "FAILED"
             if analytics["probe"]!="VERIFIED": analytics["state"]="FAILED"
+    finance=sample("Financial ledger",ops_finance.read)
+    if finance is None:
+        finance={"state":"FAILED","netProfitCents":None,"netUnavailableReason":"LEDGER_UNAVAILABLE_OR_INVALID"}
+    elif finance["state"]=="FAILED":
+        errors.append("Finance reconciliation incomplete ("+finance["netUnavailableReason"]+")")
     pending=readiness.get("missingGscSecrets",[])[:3]
     if readiness and not readiness.get("configuredSearchProvider"): pending=pending+["Organic search provider"]
     if isinstance(rewrites,dict):
@@ -209,7 +215,7 @@ def snapshot():
         resumed=None, asOf=stamp(),budgetDay=DATE.date().isoformat(),pacificDay=today,budgets=budgets(ledger),readiness=readiness,
         recovery=recovery,liveStatus=live.get("status"),active=active,guides=list(guides.values()),clocks=due,
         coverage={k:coverage.get(k) for k in ("activeSales","detailsComplete","zeroResultCoreZones","generatedAt")},
-        channels=counts,attention=pending,sourceErrors=errors,analytics=analytics)
+        channels=counts,attention=pending,sourceErrors=errors,analytics=analytics,finance=finance)
     # The deployed worker records its pause switch and a timestamp at its own timer cadence.
     for provider in ("openai","deepseek"):
         value=os.getenv(provider.upper()+"_AVAILABLE_BALANCE_USD")
@@ -249,6 +255,9 @@ def run_snapshot():
                 a=data["analytics"]
                 summary.write("Analytics: "+a["state"]+"; outbound and guide rollups "+("read and stored" if a["state"]=="COMPLETED" else "unavailable")+"\n")
                 if a.get("probe"): summary.write("Labeled browser click receipt: "+a["probe"]+"\n")
+            if data.get("finance"):
+                f=data["finance"]
+                summary.write("Finance: "+f["state"]+"; "+f["netUnavailableReason"]+"\n")
             for row in rows:
                 if row["alerts"]:
                     summary.write(f"- {row['workflow']}: {', '.join(row['alerts'])}\n")

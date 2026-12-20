@@ -49,6 +49,20 @@ function render({snapshot:s,events=[],social},now=Date.now()){
  const c=s.coverage??{};row(e,"Active / complete events",c.activeSales==null?na:c.activeSales+" / "+c.detailsComplete);
  row(e,"Core zones populated",Array.isArray(c.zeroResultCoreZones)?(14-c.zeroResultCoreZones.length)+" / 14":null);
  if(c.generatedAt)line(e,"Coverage as of "+pt(c.generatedAt)+" PT");
+ const f=s.finance;
+ line(e,"Sales ledger reconciliation");
+ if(f?.months){
+  row(e,"Recorded sale rows",f.records);
+  for(const [month,m] of Object.entries(f.months).sort().reverse()){
+   line(e,month+" · "+m.pricedRecords+" / "+m.records+" with prices; "+m.costedRecords+" with acquisition cost");
+   row(e,"Recorded sale amounts (unreconciled)","$"+(m.recordedPriceCents/100).toFixed(2));
+   row(e,"Recorded acquisition amounts (partial)","$"+(m.recordedCostCents/100).toFixed(2));
+  }
+  row(e,"Missing item identity",f.missing.sku);row(e,"Missing sale price",f.missing.price);
+  row(e,"Missing acquisition cost",f.missing.acquisitionCost);
+  row(e,"Exact net profit",na);
+  line(e,"Actual fee, shipping and consignment receipts are not structured in the existing ledger.");
+ }else line(e,"Financial ledger unavailable.");
 }
 let timer;
 async function refresh(){
