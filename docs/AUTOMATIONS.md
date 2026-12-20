@@ -1,6 +1,6 @@
 # Automation registry — the core of Thrifty Flippaz
 
-Studio phone intake: the owner-paired Studio page accepts photos and videos with a required batch note. The existing private camera-roll refresh verifies upload chunks, saves originals to TF Intake, and writes a hash-bound receipt under phone-uploads/. Use the Studio phone-upload-handoff command with the receipt, downloaded originals and private reference manifest for Zed.
+Studio phone intake: the owner-paired Studio page accepts photos and videos with a required batch note. The existing private camera-roll refresh verifies upload chunks, saves originals to TF Intake, and writes a hash-bound receipt under phone-uploads/. Use scripts/story_history/phone_upload.py with the receipt, downloaded originals and private reference manifest for Zed.
 
 **The rule (Jay, 2026-11-29): we work out a task once, then it becomes a script and
 an entry here. Nothing gets done by hand twice.** Every time a workflow is figured out

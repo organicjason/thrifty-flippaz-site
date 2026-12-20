@@ -85,3 +85,15 @@ def zed_handoff(receipt, directory, references):
         media.append(dict(name=asset["name"],sha256=sha,path=str(path.resolve())))
     return dict(batch=receipt["id"],owner_context=receipt["note"],media=media,
                 approved_references=references)
+
+
+if __name__ == "__main__":
+    import argparse
+    parser = argparse.ArgumentParser(description="Verify a Studio phone batch for Zed")
+    parser.add_argument("receipt", type=Path)
+    parser.add_argument("media", type=Path)
+    parser.add_argument("--references", required=True, type=Path)
+    args = parser.parse_args()
+    receipt = json.loads(args.receipt.read_text(encoding="utf-8-sig"))
+    references = json.loads(args.references.read_text(encoding="utf-8-sig"))
+    print(json.dumps(zed_handoff(receipt, args.media, references), indent=2))

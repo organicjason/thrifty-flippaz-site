@@ -703,10 +703,6 @@ def deliver_preview(out, name):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest='action')
-    upload = sub.add_parser('phone-upload-handoff', help='Verify downloaded phone originals and their saved note for Zed')
-    upload.add_argument('receipt', type=Path)
-    upload.add_argument('media', type=Path)
-    upload.add_argument('--references', required=True, type=Path, help='Private approved reference manifest')
     sub.add_parser('stage')
     sub.add_parser('seal')
     delivery = sub.add_parser('deliver')
@@ -720,13 +716,6 @@ def main():
     cmp.add_argument('outdir', type=Path)
     cmp.add_argument('--media', type=Path, default=Path('media'))
     args = parser.parse_args()
-    if args.action == 'phone-upload-handoff':
-        sys.path.insert(0, str(ROOT / 'scripts/story_history'))
-        from phone_upload import zed_handoff
-        receipt = json.loads(args.receipt.read_text(encoding='utf-8-sig'))
-        refs = json.loads(args.references.read_text(encoding='utf-8-sig'))
-        print(json.dumps(zed_handoff(receipt, args.media, refs), indent=2))
-        return
     if args.action == 'stage':
         ids = request_ids()
         references=re.findall(r'^alternate:[ \t]*(.*)$',REQUEST.read_text(),re.M)
