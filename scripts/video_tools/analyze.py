@@ -20,7 +20,7 @@ Per hunt:
               times, so cuts can land on the beat (render.py "bpm"/"beats")
 Each tool fails soft: an error is written into the file's entry and the rest still runs.
 """
-import argparse, json, os, subprocess, sys, tempfile
+import argparse, base64, hashlib, json, math, os, subprocess, sys, tempfile
 
 VIDEO_EXT = (".mov", ".mp4", ".m4v", ".avi", ".mkv", ".webm")
 AUDIO_EXT = (".mp3", ".m4a", ".wav", ".aac", ".flac", ".ogg")
@@ -36,16 +36,16 @@ def scenes(path):
     return [[r2(a.seconds), r2(b.seconds)] for a, b in out]
 
 
-def auto_ranges(path, edit):
+def auto_ranges(path, edit, legacy_retry=True):
     """auto-editor's kept ranges (seconds) for an --edit expression."""
     with tempfile.TemporaryDirectory() as tmp:
         dst = os.path.join(tmp, "t.v1")
         r = subprocess.run(["auto-editor", path, "--edit", edit, "--margin", "0.3s", "--export", "v1", "-o", dst,
-                            "--no-open", "--progress", "none"], capture_output=True, text=True)
-        if r.returncode or not os.path.exists(dst):
+                            "--no-open", "--progress", "none"], capture_output=True, text=True, timeout=120)
+        if legacy_retry and (r.returncode or not os.path.exists(dst)):
             # older/newer flags: retry with the minimum
-            r = subprocess.run(["auto-editor", path, "--edit", edit, "--export", "v1", "-o", dst], capture_output=True, text=True)
-        if not os.path.exists(dst):
+            r = subprocess.run(["auto-editor", path, "--edit", edit, "--export", "v1", "-o", dst], capture_output=True, text=True, timeout=120)
+        if r.returncode or not os.path.exists(dst):
             raise RuntimeError((r.stderr or r.stdout)[-300:])
         j = json.load(open(dst))
     num, den = (int(x) for x in str(j.get("timebase", "30/1")).split("/"))
@@ -70,20 +70,25 @@ def complement(kept, total):
     return out
 
 
-def sharpness(path, scene_list, step=0.25):
+def sharpness(path, scene_list, step=0.25, studio_seconds=None):
     import cv2
     cap = cv2.VideoCapture(path)
     fps = cap.get(cv2.CAP_PROP_FPS) or 30
     n = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
     every = max(1, round(fps * step))
     scores = []
-    for i in range(0, n, every):
+    # Studio consumes a half-second grid. Use nominal times, not a rounded
+    # frame stride (15 fps would otherwise drift by 0.033 s each sample).
+    positions = ((min(n-1, round(t*fps)), t) for t in
+                 (i/2 for i in range(math.ceil(studio_seconds*2)))) if studio_seconds is not None else (
+                 (i, i/fps) for i in range(0,n,every))
+    for i,t in positions:
         cap.set(cv2.CAP_PROP_POS_FRAMES, i)
         ok, f = cap.read()
         if not ok:
             break
         g = cv2.cvtColor(cv2.resize(f, (360, int(360 * f.shape[0] / f.shape[1]))), cv2.COLOR_BGR2GRAY)
-        scores.append((r2(i / fps), float(cv2.Laplacian(g, cv2.CV_64F).var())))
+        scores.append((r2(t), float(cv2.Laplacian(g, cv2.CV_64F).var())))
     cap.release()
     per_scene = []
     for a, b in scene_list or [[0, scores[-1][0] if scores else 0]]:
@@ -92,7 +97,12 @@ def sharpness(path, scene_list, step=0.25):
             t, v = max(inside, key=lambda s: s[1])
             per_scene.append({"scene": [a, b], "at": t, "score": round(v, 1)})
     top = sorted(scores, key=lambda s: -s[1])[:5]
-    return {"per_scene": per_scene, "top": [{"at": t, "score": round(v, 1)} for t, v in top]}
+    result = {"per_scene": per_scene, "top": [{"at": t, "score": round(v, 1)} for t, v in top]}
+    if studio_seconds is not None:
+        if len(scores) != math.ceil(studio_seconds*2):
+            raise ValueError("Incomplete Studio sharpness grid")
+        result["series"] = [round(v, 4) for _,v in scores]
+    return result
 
 
 _whisper = None
@@ -118,6 +128,20 @@ def transcript(path):
     return out
 
 
+def ocr_words(path):
+    """Existing OCR confidence rule, shared by a still and each video frame."""
+    result = subprocess.run(["tesseract", str(path), "-", "--psm", "11", "tsv"],
+                            capture_output=True, text=True, check=True, timeout=20)
+    words = []
+    for line in result.stdout.splitlines()[1:]:
+        c = line.split("\t")
+        if len(c) == 12 and c[11].strip() and float(c[10]) >= 70:
+            w = c[11].strip()
+            if sum(ch.isalnum() for ch in w) >= 3:
+                words.append(w)
+    return words[:20]
+
+
 def text_frames(path, step=1.0, min_words=2):
     """OCR every `step` s on the proxy (upscaled 2x for small print). Keeps frames with >= min_words
     confident words of 3+ letters/digits."""
@@ -137,14 +161,7 @@ def text_frames(path, step=1.0, min_words=2):
             g = cv2.cvtColor(f, cv2.COLOR_BGR2GRAY)
             g = cv2.resize(g, None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC)
             cv2.imwrite(img, g)
-            tsv = subprocess.run(["tesseract", img, "-", "--psm", "11", "tsv"], capture_output=True, text=True).stdout
-            words = []
-            for line in tsv.splitlines()[1:]:
-                c = line.split("\t")
-                if len(c) == 12 and c[11].strip() and float(c[10]) >= 70:
-                    w = c[11].strip()
-                    if sum(ch.isalnum() for ch in w) >= 3:
-                        words.append(w)
+            words = ocr_words(img)
             if len(words) >= min_words:
                 out.append({"at": r2(i / fps), "words": words[:20]})
     cap.release()
@@ -220,7 +237,7 @@ def proxy(path, tmp):
     dst = os.path.join(tmp, os.path.splitext(os.path.basename(path))[0] + ".mp4")
     audio = ["-c:a", "aac", "-b:a", "96k"] if has_audio(path) else ["-an"]
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", path, "-vf", "scale=540:-2,fps=15", "-c:v", "libx264",
-                    "-preset", "ultrafast", "-crf", "26"] + audio + [dst], check=True)
+                    "-preset", "ultrafast", "-crf", "26"] + audio + [dst], check=True, timeout=180)
     return dst
 
 
@@ -229,6 +246,76 @@ def soft(fn, *a):
         return fn(*a), None
     except Exception as e:  # one tool failing never stops the others
         return None, f"{type(e).__name__}: {str(e)[:300]}"
+
+
+def video_analysis(original, tmp, *, no_transcript=False, no_subjects=False, studio=False):
+    """One proxy and one pass through the existing tools. Studio opts out of
+    speech/YOLO: its existing owner speech path is separate, and object tracking
+    is only needed for an explicitly chosen effect."""
+    original = str(original)
+    total = duration(original)
+    if not math.isfinite(total) or total <= 0:
+        raise ValueError("Missing video duration")
+    path = proxy(original, tmp)
+    e = {"seconds": total if studio else r2(total), "errors": {}}
+    def measure(key, fn, *args):
+        e[key], err = soft(fn, *args)
+        if err: e["errors"][key] = err
+    measure("scenes", scenes, path)
+    sound = has_audio(original)
+    if studio: e["has_audio"] = sound
+    if sound:
+        measure("talk",auto_ranges,path,"audio:0.04",not studio)
+    else:
+        e["talk"] = []
+    active, err = soft(auto_ranges, path, "(or audio:0.04 motion:0.02)" if sound else "motion:0.02", not studio)
+    if err: e["errors"]["dead"] = err
+    e["dead"] = complement(active,total) if active is not None else None
+    measure("sharp",sharpness,path,e["scenes"],0.5 if studio else 0.25,total if studio else None)
+    measure("text",text_frames,path)
+    if not no_transcript: measure("transcript",transcript,original)
+    if not no_subjects: measure("subjects",subjects,path)
+    if not e["errors"]: del e["errors"]
+    if studio:
+        # Pixel evidence from the same proxy; no source name or private ID is
+        # burned into the cached sheet. Director binds it by manifest order.
+        sheet = os.path.join(tmp,"source-sheet.jpg")
+        step = max(0.5,total/48)
+        subprocess.run(["ffmpeg","-v","error","-nostdin","-y","-i",path,
+            "-vf",f"fps=1/{step},scale=240:-1,drawtext=text='%{{pts\\:hms}}':x=4:y=4:fontsize=14:fontcolor=yellow:box=1:boxcolor=black,tile=8x6",
+            "-frames:v","1","-q:v","5",sheet],check=True,capture_output=True,timeout=90)
+        from pathlib import Path
+        raw=Path(sheet).read_bytes()
+        if not 0 < len(raw) <= 2_000_000:
+            raise ValueError("Studio contact sheet exceeds bounds")
+        e["sheet"]={"sha256":hashlib.sha256(raw).hexdigest(),"jpeg":base64.b64encode(raw).decode("ascii")}
+    return e
+
+
+def still_analysis(path,tmp):
+    """Actual working still, using the same OpenCV sharpness and Tesseract OCR."""
+    import cv2
+    from PIL import Image
+    from pathlib import Path
+    with Image.open(path) as im:
+        width,height=im.size
+        im.verify()
+    frame=cv2.imread(str(path),cv2.IMREAD_GRAYSCALE)
+    if frame is None or width<=0 or height<=0:
+        raise ValueError("Unusable still")
+    gray=cv2.resize(frame,(360,max(1,round(360*frame.shape[0]/frame.shape[1]))))
+    # OCR retains only high-confidence words; never a verified item fact.
+    # Downsize very large phone images for a bounded local OCR pass.
+    h,w=frame.shape
+    if max(h,w)>1800:
+        scale=1800/max(h,w)
+        frame=cv2.resize(frame,(max(1,round(w*scale)),max(1,round(h*scale))))
+    ocr_path=Path(tmp)/"still-ocr.png"
+    if not cv2.imwrite(str(ocr_path),frame):
+        raise ValueError("Still OCR input unavailable")
+    words=ocr_words(ocr_path)
+    return {"width":width,"height":height,"sharp_score":round(float(cv2.Laplacian(gray,cv2.CV_64F).var()),4),
+            "text":[{"at":0,"words":words}] if words else []}
 
 
 def main():
@@ -251,29 +338,7 @@ def main():
                 continue
             if not low.endswith(VIDEO_EXT):
                 continue
-            total = duration(path)
-            e = {"seconds": r2(total), "errors": {}}
-            original, path = path, proxy(path, tmp)
-            e["scenes"], err = soft(scenes, path)
-            if err: e["errors"]["scenes"] = err
-            sound = has_audio(original)
-            e["talk"], err = soft(auto_ranges, path, "audio:0.04") if sound else ([], None)
-            if err: e["errors"]["talk"] = err
-            active, err = soft(auto_ranges, path, "(or audio:0.04 motion:0.02)" if sound else "motion:0.02")
-            if err: e["errors"]["dead"] = err
-            e["dead"] = complement(active, total) if active is not None else None
-            e["sharp"], err = soft(sharpness, path, e["scenes"])
-            if err: e["errors"]["sharp"] = err
-            e["text"], err = soft(text_frames, path)
-            if err: e["errors"]["text"] = err
-            if not a.no_transcript:
-                e["transcript"], err = soft(transcript, original)
-                if err: e["errors"]["transcript"] = err
-            if not a.no_subjects:
-                e["subjects"], err = soft(subjects, path)
-                if err: e["errors"]["subjects"] = err
-            if not e["errors"]:
-                del e["errors"]
+            e = video_analysis(path,tmp,no_transcript=a.no_transcript,no_subjects=a.no_subjects)
             result["files"][n] = e
             print(f"{n}: {len(e.get('scenes') or [])} scenes, {len(e.get('transcript') or [])} spoken lines"
                   + (f", errors: {', '.join(e['errors'])}" if e.get("errors") else ""))
