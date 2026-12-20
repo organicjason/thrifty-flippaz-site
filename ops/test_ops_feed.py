@@ -69,7 +69,7 @@ class MonitorTests(unittest.TestCase):
     def test_write_readback_exact_destination_and_failed_terminal(self):
         data={'budgets':{'openai':{'combined':0},'deepseek':{'combined':0}},'sourceErrors':[],'attention':[]}
         rows=[{'workflow':'ebay-seller.yml','status':'FAILED','alerts':['FAILED_IN_24H']}]
-        with patch.object(ops,'snapshot',return_value=data), patch.object(mon,'collect',return_value=rows), patch.object(ops,'kv') as kv, patch.object(ops,'verify_snapshot') as verify, patch.object(ops.Path,'write_text'):
+        with patch.dict(ops.os.environ, {"GITHUB_STEP_SUMMARY": ""}), patch("builtins.print"), patch.object(ops,'snapshot',return_value=data), patch.object(mon,'collect',return_value=rows), patch.object(ops,'kv') as kv, patch.object(ops,'verify_snapshot') as verify, patch.object(ops.Path,'write_text'):
             self.assertEqual(ops.run_snapshot(),1)
             kv.assert_called_once_with('tfops:snapshot',data)
             verify.assert_called_once_with(data)
