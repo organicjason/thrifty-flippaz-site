@@ -82,6 +82,9 @@ class TestBundles(unittest.TestCase):
         name="studio-"+event["id"]
         receipt={f"previews/{name}.mp4",f"previews/{name}.plan.json",f"review/{name}.json"}
         self.assertEqual(m.next_request(h,receipt),(None,0))
+        attempt=m.attempt_path(event["id"])
+        self.assertEqual(m.next_request(h,{attempt}),(None,1))
+        self.assertEqual(m.next_request(h,receipt|{attempt}),(None,0))
         self.assertEqual(m.next_request(h,{f"previews/{name}.mp4"}),(None,1))
         h["assets"][K]["cleared"]=False
         self.assertEqual(m.next_request(h,set()),(None,1))

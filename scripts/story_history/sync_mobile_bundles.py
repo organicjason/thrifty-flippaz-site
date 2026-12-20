@@ -19,7 +19,7 @@ from urllib.request import Request, urlopen
 
 ROOT=Path(__file__).resolve().parents[2]
 sys.path.insert(0,str(ROOT/"scripts"))
-from mobile_bundles import make_sheet,event_batch,next_request,project_report,checked_review,PT,SHA
+from mobile_bundles import make_sheet,event_batch,next_request,project_report,checked_review,attempt_path,PT,SHA
 WORK='02_INDEXED_VAULT/_pipeline'
 
 
@@ -194,14 +194,35 @@ def review_path_set(paths, event_id, review_bundle=None):
     if review_bundle:
         if not SHA.fullmatch(review_bundle) or event_id!="bundle-"+review_bundle or not artifacts<=paths:
             return None
-        return paths-artifacts
-    return None if artifacts&paths else paths
+        return paths-artifacts-{attempt_path(event_id)}
+    return None if artifacts&paths or attempt_path(event_id) in paths else paths
+
+
+def consume_attempt(d, event_id):
+    """Claim one exact owner input before validation, staging or model access.
+
+    The existing serialized Studio workflow is the only writer. An immutable
+    marker with no complete output trio is terminal FAILED (even after a crash).
+    Only the existing sealed three-file delivery is COMPLETED.
+    """
+    key=attempt_path(event_id)
+    run=os.environ.get("GITHUB_RUN_ID","")
+    if not re.fullmatch(r"[0-9]+",run) or os.environ.get("GITHUB_RUN_ATTEMPT")!="1":
+        raise ValueError("Studio attempt requires an exact first workflow run")
+    if WORK+"/"+key in d.known or d.read_json(key) is not None:
+        raise ValueError("Studio input already consumed")
+    receipt=dict(version=1,run_id=run,review_only=True,terminal_if_no_delivery="FAILED")
+    d.put_json(key,receipt)
+    if d.read_json(key)!=receipt:
+        raise ValueError("Studio attempt receipt readback failed")
 
 
 def prepare_next(d,out,review_bundle=None):
     """Consume the imported owner receipt and already analyzed sources; never scan the whole story history."""
     if review_bundle and not SHA.fullmatch(review_bundle):
         raise ValueError('Expected exact confirmed bundle ID for review')
+    if out.resolve().is_relative_to(ROOT) or out.exists() or out.with_suffix('.context.json').exists():
+        raise ValueError('Keep fresh owner requests outside the repository')
     from mobile_bundles import digest
     sys.path.insert(0,str(ROOT/'scripts/studio'))
     from workspace import intake_ids
@@ -239,8 +260,10 @@ def prepare_next(d,out,review_bundle=None):
         artifacts={f"previews/{name}.mp4",f"previews/{name}.plan.json",f"review/{name}.json"}
         selected_paths=review_path_set(paths,event["id"],review_bundle)
         if selected_paths is None:
-            held+=int(bool(artifacts & paths) and not artifacts<=paths)
+            held+=int(bool(artifacts & paths or attempt_path(event["id"]) in paths) and not artifacts<=paths)
             continue
+        if not review_bundle:
+            consume_attempt(d,event["id"])
         refs=event.get("media",[])
         reviewed=event.get("source_reviews",{})
         candidate=dict(assets={},events={event["id"]:event},units={})
@@ -286,15 +309,13 @@ def prepare_next(d,out,review_bundle=None):
                     report[sha]["speech_approval"]=d.read_json(approval)
             print(f'Targeted decision check: {len(selection)} selected sources in {time.monotonic()-started_check:.1f}s',flush=True)
         except (ValueError,KeyError,TypeError):
-            held+=1; continue
+            raise SystemExit("FAILED studio: selected source validation failed") from None
         request,n=next_request(candidate,selected_paths)
         held+=n
-        if not request: continue
+        if not request: raise SystemExit("FAILED studio: exact request unavailable")
         ids=[line for line in request.splitlines() if line in candidate["assets"]]
         if ids!=[x["id"] for x in report.values()]:
-            held+=1; continue
-        if out.resolve().is_relative_to(ROOT):
-            raise ValueError("Keep owner requests outside the repository")
+            raise SystemExit("FAILED studio: exact source request mismatch")
         with out.with_suffix(".context.json").open("x",encoding="utf8") as f: json.dump(report,f)
         with out.open("x",encoding="utf8") as f: f.write(request)
         print(f"Owner Studio request ready: 1; held: {held}; elapsed {time.monotonic()-started:.1f}s",flush=True)

@@ -176,14 +176,5 @@ jobs:
             fi
           fi
           export RCLONE_CONFIG="$RUNNER_TEMP/rclone.conf"
-          store="tf:02_INDEXED_VAULT/_pipeline"
-          save() {
-            rclone copyto "$1" "$store/$2" --immutable --checksum --log-level ERROR
-            test "$(sha256sum "$1" | cut -d' ' -f1)" = "$(rclone cat "$store/$2" | sha256sum | cut -d' ' -f1)"
-          }
-          save out/reel.mp4 "previews/$name.mp4"
-          save out/plan.json "previews/$name.plan.json"
-          save out/receipt.json "review/$name.json"
+          /usr/bin/python3 scripts/studio/workspace.py deliver "$name"
           echo "Verified one private Studio draft and source receipt" >> "$GITHUB_STEP_SUMMARY"
-
-
