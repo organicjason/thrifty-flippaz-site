@@ -126,6 +126,60 @@ def enrich_telemetry(technical_analysis, ocr_receipt, source, source_sha256):
         accepted.append(dict(n=source,canonical=name,match='verified_text',observations=reads))
     return dict(technical_analysis,verified_ocr_hints=hints(accepted,source,bounds))
 
+def merge_context_objects(row, technical_analysis, source_sha256, previous=None):
+    """Attach verified OCR names without relying on a model to repeat them.
+
+    The incoming row must already be validated against the same observation
+    packet. A prior accepted context row may be reused only on identical source
+    hash and exact ordered interval bounds. No prose, use, clearance or timing
+    is inherited; only existing generic object terms. This helper is a draft
+    offline context-index adapter, not an automatic production invocation.
+    """
+    import copy
+    if not re.fullmatch('[a-f0-9]{64}',source_sha256):
+        raise ValueError('invalid source hash')
+    bounds=technical_analysis['description_interval_bounds_ms']
+    if [[m['start_ms'],m['end_ms']] for m in row['moments']]!=bounds:
+        raise ValueError('current context intervals differ')
+    if previous is not None:
+        if previous['source_sha256']!=source_sha256:
+            raise ValueError('previous context source mismatch')
+        old=previous['row']
+        if [[m['start_ms'],m['end_ms']] for m in old['moments']]!=bounds:
+            raise ValueError('previous context intervals differ')
+    else:
+        old={'objects':[],'moments':[{'objects':[]} for _ in bounds]}
+    out=copy.deepcopy(row)
+    verified=technical_analysis.get('verified_ocr_hints',[])
+    seen=set()
+    for h in verified:
+        name=h['canonical']
+        interval=h['observation_interval_ms']
+        if (name not in LEXICON or h['kind']!=LEXICON[name] or h['match']!='verified_text'
+                or interval not in bounds or type(h['at_ms']) is not int
+                or not interval[0]<=h['at_ms']<interval[1]):
+            raise ValueError('invalid timestamped OCR hint')
+        key=(name,h['at_ms'])
+        if key in seen:raise ValueError('duplicate OCR hint')
+        seen.add(key)
+    lex={norm(k) for k in LEXICON}
+    def terms(current,prior,hints):
+        # Named entities from the local lexicon must have verified text on
+        # this source and interval. Human-reviewed identity/clearance is never
+        # derived from this function. Generic prior context remains a lead.
+        grouped={}
+        for h in hints:grouped.setdefault(norm(h['canonical']),h['canonical'])
+        for item in [*current,*prior]:
+            val=norm(item)
+            if val and val not in lex:grouped.setdefault(val,item)
+        return list(grouped.values())
+    out['objects']=terms(row['objects'],old['objects'],verified)
+    for i,m in enumerate(out['moments']):
+        here=[h for h in verified if h['observation_interval_ms']==bounds[i]]
+        m['objects']=terms(row['moments'][i]['objects'],old['moments'][i]['objects'],here)
+    return out
+
+
 def lock_network():
     """Fail closed for the separate Linux OCR subprocess, including native libraries."""
     import ctypes,ctypes.util,errno,socket

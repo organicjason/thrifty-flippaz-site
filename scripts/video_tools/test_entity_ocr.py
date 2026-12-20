@@ -1,5 +1,5 @@
 """Offline unit checks, no video/paid credentials needed."""
-from entity_ocr import match, candidate, hints, enrich_telemetry
+from entity_ocr import match, candidate, hints, enrich_telemetry, merge_context_objects
 import copy
 def row(n,ms,text,x=0,y=0,w=100,h=20,confidence=.98,tile='full',method=None):
     out=dict(n=n,ms=ms,raw=text,tile=tile,confidence=confidence,polygon=[[x,y],[x+w,y],[x+w,y+h],[x,y+h]])
@@ -36,5 +36,26 @@ def main():
         except ValueError:pass
         else:raise AssertionError('invalid source accepted')
     assert candidate(row(1,0,'Adidas',confidence=float('nan'))) is None
+
+    technical=enrich_telemetry(technical,receipt,1,sha)
+    current=dict(subject='approach',private=True,description='Store entrance',objects=['storefront'],
+                 moments=[dict(start_ms=0,end_ms=800,subject='approach',description='Approach',objects=['steps'])])
+    old=copy.deepcopy(current)
+    old['objects']=['storefront','metal handrails','Adidas']
+    old['moments'][0]['objects']=['metal handrails','Adidas']
+    old['private']=False
+    result=merge_context_objects(current,technical,sha,{'source_sha256':sha,'row':old})
+    assert set(result['objects'])=={'Goodwill','Goodwill Central Coast','storefront','metal handrails'}
+    assert set(result['moments'][0]['objects'])=={'Goodwill','Goodwill Central Coast','steps','metal handrails'}
+    assert result['private'] is True and result['subject']==current['subject']
+    assert result['moments'][0]['start_ms']==0 and result['moments'][0]['end_ms']==800
+    assert current['objects']==['storefront']
+    wrong=copy.deepcopy(old)
+    wrong['moments'][0]['end_ms']=799
+    for previous in ({'source_sha256':'b'*64,'row':old},{'source_sha256':sha,'row':wrong}):
+        try:merge_context_objects(current,technical,sha,previous)
+        except ValueError:pass
+        else:raise AssertionError('old context accepted wrong original or interval')
+
     print('PASS: independent samples, geometric line grouping, partial brand hold, distractors, allowlisted timestamped hint handoff')
 if __name__=='__main__':main()
