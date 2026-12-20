@@ -648,7 +648,7 @@ def source_moments(src):
     return out
 
 
-def owner_slot_catalog(sources, sharp):
+def owner_slot_catalog(sources, sharp, *, preserve_onsets=()):
     """Enumerate mechanically legal choices; the Director still owns every editorial choice."""
     slots, aliases, view = {}, {}, []
     for index, src in enumerate(sources, 1):
@@ -733,6 +733,14 @@ def owner_slot_catalog(sources, sharp):
                         key=(at,dur,w['use'])
                         options.append(key)
                         if soft: soft_keys.add(key)
+                    # An explicit setup beat can need the start of an action, not
+                    # its sharpest later frame. Keep only requested legal onsets.
+                    if m.get('subject') in preserve_onsets:
+                        onset=next((z for z in semantic if abs(z[2]-m['start'])<1e-7),None)
+                        if onset and onset[2]+dur<=m['end']+1e-7:
+                            key=(onset[2],dur,w['use'])
+                            options.append(key)
+                            if onset[3]: soft_keys.add(key)
                 picks=[]
                 # A few separated candidates per duration per legal source interval.
                 for _,_,at in sorted(ranked,key=lambda x:(-x[0],-x[1],x[2])):
@@ -1546,6 +1554,7 @@ if __name__ == '__main__':
         category = str(exc) if str(exc) in ('deferred: openai budget', 'Studio model request failed', 'unpriced Studio model') else 'pipeline hold'
         print('Director hold: '+category, flush=True)
         sys.exit(1)
+
 
 
 
