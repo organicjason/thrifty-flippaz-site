@@ -80,6 +80,19 @@ class TestAssemblyPreview(unittest.TestCase):
         hunt=next(r for r in assemble(a,b,c)['results'] if r['kind']=='hunt')
         self.assertEqual(hunt['status'],'READY_PRIVATE_PREVIEW')
         self.assertNotIn('location_only',[p['source_use'] for p in hunt['picks']])
+    def test_unnamed_native_hunt_window_groups_only_same_area(self):
+        a,b,c=fixture()
+        a=[r for r in a if r['local_name'] in ('walk.mov','sign.mov','detail.mov','rack.mov')]
+        for r in a:
+            r['label'].pop('session')
+            r['capture']['cells']=['shared-area']
+        hunt=next(r for r in assemble(a,b,c)['results'] if r['kind']=='hunt')
+        self.assertEqual(hunt['status'],'READY_PRIVATE_PREVIEW')
+        self.assertEqual(len(hunt['plan']['sources_seen']),4)
+        for i,r in enumerate(a):r['capture']['cells']=[str(i)]
+        self.assertFalse(any(r['kind']=='hunt' for r in assemble(a,b,c)['results']))
+        for r in a:r['capture'].pop('cells')
+        self.assertFalse(any(r['kind']=='hunt' for r in assemble(a,b,c)['results']))
     def test_review_policy_not_broadened(self):
         a,b,c=fixture()
         row=next(x['label'] for x in a if x['local_name']=='carry.mov')

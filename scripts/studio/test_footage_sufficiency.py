@@ -1,6 +1,6 @@
 """Small private diagnostic gate contracts, no external media or calls."""
 import unittest
-from footage_sufficiency import best, episode, frames, merged, shot, FPS
+from footage_sufficiency import best, episode, frames, merged, shot, FPS, distinct_hunt_sources
 
 def source(name):
     return dict(src=name,digest=name,kind='video',seconds=30,capture_order=0,has_audio=False,
@@ -24,6 +24,20 @@ class TestSufficiency(unittest.TestCase):
         sharp={k:[20]*60 for k in sources}
         self.assertTrue(episode('haul',[15,30],shots,sources,sharp,required=('detail',),present=('detail',))['episode_footage_ready'])
         self.assertFalse(episode('haul',[15,30],shots,sources,sharp,required=('detail','sale'),present=('detail',))['raw_ready'])
+    def test_distinct_hunt_keeps_browse_variety_and_skips_duplicate(self):
+        data=[('store','location_only','storefront'),('rack','search','clothing rack'),
+              ('detail','inspection','metal tray'),('repeat','search','tray'),
+              ('glass','search','glassware')]
+        sources={k:source(k) for k,_,_ in data}
+        mapping={}
+        for i,(k,use,obj) in enumerate(data):
+            sources[k]['capture_order']=i
+            sources[k]['policy']['windows']=[dict(start=0,end=10,use=use,evergreen=False)]
+            mapping[k]={'label':{'objects':[obj]}}
+        sharp={k:[20]*60 for k in sources}
+        out=distinct_hunt_sources(list(sources),sources,mapping,sharp,[12,15])
+        self.assertEqual(set(x['src'] for x in out),{'store','rack','detail','glass'})
+        self.assertEqual(sum(x['output_frames'] for x in out),360)
     def test_repeated_time_rejected(self):
         with self.assertRaisesRegex(ValueError,'overlap'):
             episode('haul',[15,30],[shot('a','search',0,96),shot('a','search',60,144)],{'a':source('a')},{'a':[20]*60})

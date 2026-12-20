@@ -6,6 +6,7 @@ import argparse, json, math, hashlib
 from collections import defaultdict
 from pathlib import Path
 from copy import deepcopy
+import re
 import assembly_preview as A
 import direct, render
 
@@ -76,6 +77,53 @@ def episode(kind,target,shots,sources,sharp,*,required=(),present=(),baseline=No
                 raw_ready=raw_ready,multi_source_rule=diversity,episode_footage_ready=raw_ready and diversity,missing=missing,
                 source_seconds=source_seconds,baseline_seconds=baseline,plan=plan)
 
+def object_tokens(label):
+    """First salient cached visible object, only a redundancy cue, not identity."""
+    objects=label.get('objects') or []
+    if not objects or not isinstance(objects[0],str):return set()
+    return set(re.findall(r"[a-z0-9]+",objects[0].casefold()))-{'a','an','the','large','small','round','hand','person','floor','background'}
+
+def visual_role(use):
+    return {'location_only':'location','approach':'approach','interior':'entry',
+            'search':'browse','rollout':'browse','denim_patch':'detail',
+            'inspection':'detail'}.get(use,use)
+
+def distinct_hunt_sources(group,sources,mapping,sharp,target):
+    """Choose from all original sources in a native group, not only the short
+    preview picks. Distinguish browsing subjects with cached visible object
+    labels; suppress likely redundant views without claiming item identity."""
+    candidates=[]
+    for name in group:
+        l=mapping[name]['label']; src=sources[name]
+        wins=src['policy']['windows']
+        ts=object_tokens(l)
+        for w in wins:
+            r=visual_role(w['use'])
+            x=best(name,[(w['use'],*frames(w['start'],w['end']))],sharp)
+            if x:candidates.append(dict(shot=x,role=r,tokens=ts,window=w))
+    # Prefer specific inspection over generic browsing when object cues overlap.
+    # Location beats are unique; browse beats can be distinct subjects.
+    priority={'detail':4,'location':3,'entry':2,'approach':2,'browse':1}
+    chosen=[]
+    for c in sorted(candidates,key=lambda c:(-priority.get(c['role'],0),-c['shot']['dur'],
+                                            sources[c['shot']['src']]['capture_order'])):
+        a=c['role']; t=c['tokens']; name=c['shot']['src']
+        if any(v['shot']['src']==name or
+               (a in ('location','approach','entry') and a==v['role']) or
+               (a in ('browse','detail') and v['role'] in ('browse','detail') and
+                ((t and v['tokens'] and (t<=v['tokens'] or v['tokens']<=t)) or
+                 (a==v['role'] and (not t or not v['tokens'])))) for v in chosen):continue
+        chosen.append(c)
+    available=max(2,math.floor(target[1]*FPS/MIN_FRAMES))
+    chosen=chosen[:available]
+    if not chosen:return []
+    cap=min(MAX_FRAMES,math.floor(target[1]*FPS/len(chosen)))
+    picks=[]
+    for c in chosen:
+        w=c['window'];x=best(c['shot']['src'],[(w['use'],*frames(w['start'],w['end']))],sharp,cap=cap)
+        if x:picks.append(x)
+    return picks
+
 def run(rows,measurements,metadata,bible):
     # Reuse the same verified source identity/policy and previously established
     # groups. A context-only or absent source is never an editable candidate.
@@ -99,7 +147,8 @@ def run(rows,measurements,metadata,bible):
         if r['kind']=='hunt':
             # Expand distinct previously selected beats to the real legal range;
             # never bring back the discarded trailing repeat.
-            orig={p['source']:sources[p['source']] for p in r['picks']}
+            group=list(r['plan']['sources_seen'])
+            orig={name:sources[name] for name in group}
             selected=[]
             for p,original in zip(r['picks'],r['plan']['shots']):
                 name=p['source']; wins=[]
@@ -110,9 +159,15 @@ def run(rows,measurements,metadata,bible):
                 # A previously legal 1.25s authored slot can begin off the frame
                 # grid; inward rounding must not discard it.
                 selected.append(s if s and s['dur']>=original['dur'] else deepcopy(original))
-            results.append(episode('The_Hunt',bible['series']['The_Hunt']['seconds'],
-                                   selected,orig,sharp,required=('location','browse','detail'),
-                                   present=[{'location_only':'location','search':'browse','denim_patch':'detail','inspection':'detail'}.get(s['source_use'],s['source_use']) for s in selected],baseline=base))
+            target=bible['series']['The_Hunt']['seconds']
+            if all(object_tokens(mapping[n]['label']) for n in group):
+                selected=distinct_hunt_sources(group,sources,mapping,sharp,target)
+            result=episode('The_Hunt',target,selected,orig,sharp,
+                           required=('location','browse','detail'),
+                           present=[visual_role(s['source_use']) for s in selected],baseline=base)
+            result['capture_date']=A.day(min(v['captured'] for v in orig.values()))
+            result['story']=r['story']
+            results.append(result)
         elif r['kind']=='item_continuity':
             # Preserve exact existing, story-specific carry and detail choices.
             # A continuity insert is not a complete find-to-sale story.

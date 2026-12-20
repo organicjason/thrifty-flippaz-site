@@ -160,8 +160,25 @@ def assemble(rows, measurements, metadata, *, before=False):
                      and labels[info['rows'][n-1]['source']]['subject'] in HUNT_ROLES]
             # Prevent one same-looking action from joining a different known session.
             sessions=defaultdict(list)
+            unnamed=[]
             for h in members:
-                sessions[labels[h].get('session') or h].append(h)
+                if labels[h].get('session'):
+                    sessions[labels[h]['session']].append(h)
+                else:unnamed.append(h)
+            # The native day-window already groups compatible actions. For an
+            # unmarked outing use only consecutive candidates sharing actual
+            # recorded location cells inside this one native hunt window.
+            # Do not infer session membership across named sessions or gaps.
+            if not before and not sessions and window.get('basis')=='activity' and window.get('key')=='hunt':
+                clusters=[]
+                for h in unnamed:
+                    cells=set(timeline[h].get('cells') or [])
+                    if clusters and cells and clusters[-1][1].intersection(cells):
+                        clusters[-1][0].append(h)
+                        clusters[-1][1].intersection_update(cells)
+                    else:clusters.append(([h],cells))
+                for j,(hs,cells) in enumerate(clusters):
+                    if cells and len(hs)>=2:sessions[window['id']+'-'+str(j)].extend(hs)
             for key,hs in sorted(sessions.items()):
                 if len(hs)>=2:groups.append(dict(kind='hunt',story=key,units=[],members=hs,nodes={}))
     if not before:groups.extend(item_groups(index,labels,staged,timeline))
