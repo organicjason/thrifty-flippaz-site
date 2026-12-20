@@ -37,17 +37,20 @@ jobs:
         id: copy
         run: |
           git fetch origin main
-          git checkout origin/main -- src/data/sold-overrides.json src/content/products
-          git checkout origin/main -- src/data/availability-holds.json 2>/dev/null || true
+          main=$(git rev-parse origin/main)
+          python3 scripts/sold_sync.py merge "$main"
+          git add src/data/sold-overrides.json
+          git checkout "$main" -- src/content/products
+          git checkout "$main" -- src/data/availability-holds.json 2>/dev/null || true
           # Dash's daily Marketplace sales check: confirmed sales go through the normal sales chain.
-          if git cat-file -e origin/main:data/sales/marketplace-detected.json 2>/dev/null; then
-            git checkout origin/main -- data/sales/marketplace-detected.json
+          if git cat-file -e "${main}:data/sales/marketplace-detected.json" 2>/dev/null; then
+            git checkout "$main" -- data/sales/marketplace-detected.json
             python3 scripts/apply_detected_sales.py
             git add -A data/sales src/data/sold-overrides.json src/data/recent-sales.json
           fi
           # Dash's Marketplace postings: posted items leave the to-list (/ops/local-feed.json).
-          if git cat-file -e origin/main:data/marketplace/marketplace-posted.json 2>/dev/null; then
-            git checkout origin/main -- data/marketplace/marketplace-posted.json
+          if git cat-file -e "${main}:data/marketplace/marketplace-posted.json" 2>/dev/null; then
+            git checkout "$main" -- data/marketplace/marketplace-posted.json
             python3 scripts/apply_marketplace_posted.py
             git add -A data/marketplace/marketplace-posted.json src/data/platform-listings.json data/sales/marketplace-map.json
           fi
@@ -55,7 +58,9 @@ jobs:
           python3 scripts/ledger_adapter.py
           git add src/data/platform-listings.json
           # Facebook category names Dash confirmed with facebook-cli (picks only post verified names).
-          git checkout origin/main -- data/marketplace/fb-categories.json 2>/dev/null || true
+          git checkout "$main" -- data/marketplace/fb-categories.json 2>/dev/null || true
+          # Fail before the non-forced push if any positively known sale disappeared.
+          python3 scripts/sold_sync.py verify HEAD --required-ref "$main"
           if git diff --cached --quiet; then
             echo "changed=false" >> "$GITHUB_OUTPUT"; echo "Nothing new."
           else

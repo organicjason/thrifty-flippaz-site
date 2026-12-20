@@ -16,6 +16,7 @@ from ledger_adapter import (
 )
 import apply_marketplace_posted as listing
 import record_update as sale
+import sold_sync
 
 
 class Transitions(unittest.TestCase):
@@ -171,6 +172,81 @@ class Checkout(unittest.TestCase):
         self.assertEqual(rows["unknown"]["last_error"], "listing:INVALID_RECEIPT")
         self.assertNotIn("phantom", rows)
         self.assertEqual(rows["sold"]["facebook_marketplace"]["listingId"], "2222222")
+
+    def git(self, *args):
+        return subprocess.check_output(["git", "-C", str(self.root), *args], text=True).strip()
+
+    def commit(self, message):
+        self.git("add", ".")
+        self.git("-c", "user.name=fixture", "-c", "user.email=fixture@example.invalid",
+                 "commit", "-qm", message)
+        return self.git("rev-parse", "HEAD")
+
+    def make_branches(self, *, reopen=False, conflict=False):
+        # Exact existing shop field names; local fixture never contacts a remote.
+        prod = self.commit("production sale")
+        self.git("checkout", "-qb", "incoming")
+        receipts = {"slug:posted": {"soldAt": "2026-12-19", "source": "local", "qty": 1}}
+        if conflict:
+            receipts["222"] = {"soldAt": "2026-12-18", "source": "manual", "qty": 1}
+        atomic_json(self.root / sold_sync.OVERRIDES, {"version": 1, "items": receipts})
+        if reopen:
+            path = self.root / "src/content/products/old.md"
+            path.write_text(path.read_text().replace('status: "sold"', 'status: "available"'))
+        incoming = self.commit("incoming phone receipt from stale base")
+        self.git("checkout", "--detach", prod)
+        return prod, incoming
+
+    def sync_command(self, operation, ref, *extra):
+        return subprocess.run([sys.executable, str(Path(sold_sync.__file__)), "--root",
+                               str(self.root), operation, ref, *extra], text=True, capture_output=True)
+
+    def test_sold_sync_normal_entry_preserves_existing_and_new_receipts(self):
+        prod, incoming = self.make_branches()
+        first = self.sync_command("merge", incoming)
+        self.assertEqual(first.returncode, 0, first.stdout)
+        self.assertEqual(set(read_json(self.root / sold_sync.OVERRIDES)["items"]), {"222", "posted"})
+        self.git("checkout", incoming, "--", str(sold_sync.PRODUCTS))
+        self.assertEqual(self.sync_command("verify", prod, "--required-ref", incoming).returncode, 0)
+        reconcile(self.root)
+        rows = read_json(self.root / LEDGER)["items"]
+        self.assertEqual(rows["posted"]["pipeline_state"], "SOLD")
+        self.assertEqual(rows["sold"]["pipeline_state"], "SOLD")
+        self.assertEqual(rows["old"]["pipeline_state"], "SOLD")
+        self.assertEqual(rows["posted"]["facebook_marketplace"]["status"], "posted")
+        before = (self.root / sold_sync.OVERRIDES).read_bytes()
+        self.assertEqual(self.sync_command("merge", incoming).returncode, 0)
+        self.assertEqual((self.root / sold_sync.OVERRIDES).read_bytes(), before)
+        self.assertEqual(reconcile(self.root), 0)
+        merged = self.commit("verified sale sync")
+        self.git("checkout", "--detach", incoming)
+        self.assertEqual(self.sync_command("mirror-check", merged).returncode, 0)
+
+    def test_sold_sync_rejects_reopening_product_before_push(self):
+        prod, incoming = self.make_branches(reopen=True)
+        self.assertEqual(self.sync_command("merge", incoming).returncode, 0)
+        self.git("checkout", incoming, "--", str(sold_sync.PRODUCTS))
+        failed = self.sync_command("verify", prod)
+        self.assertEqual(failed.returncode, 1)
+        self.assertIn("SOLD_PRODUCT_REOPENED", failed.stdout)
+
+    def test_sold_sync_mirror_does_not_erase_unsynced_sale(self):
+        prod, incoming = self.make_branches()
+        self.git("checkout", "--detach", incoming)
+        before = (self.root / sold_sync.OVERRIDES).read_bytes()
+        failed = self.sync_command("mirror-check", prod)
+        self.assertEqual(failed.returncode, 1)
+        self.assertIn("SOLD_RECEIPT_LOST_OR_CHANGED", failed.stdout)
+        self.assertEqual((self.root / sold_sync.OVERRIDES).read_bytes(), before)
+        self.assertEqual(self.git("rev-parse", "HEAD"), incoming)
+
+    def test_sold_sync_conflicting_receipt_fails_without_write(self):
+        prod, incoming = self.make_branches(conflict=True)
+        before = (self.root / sold_sync.OVERRIDES).read_bytes()
+        failed = self.sync_command("merge", incoming)
+        self.assertEqual(failed.returncode, 1)
+        self.assertIn("CONFLICTING_SOLD_RECEIPT", failed.stdout)
+        self.assertEqual((self.root / sold_sync.OVERRIDES).read_bytes(), before)
 
 
 if __name__ == "__main__":
