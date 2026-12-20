@@ -96,17 +96,60 @@ export async function intakeTick(event, env, now = Date.now()) {
   }
 }
 
+// Once daily on the existing :33 clock; the intake path remains independent.
+const MONITOR_RECEIPT = "monitor-last";
+export async function monitorTick(event, env, now = Date.now()) {
+  const when = event.scheduledTime, time = new Date(when);
+  if (event.cron !== INTAKE_CRON || !Number.isFinite(when) || when > now ||
+      now - when >= 30 * 60_000 || time.getUTCHours() !== 0 || time.getUTCMinutes() !== 33)
+    return {state:"FAILED", error:"INVALID_OR_STALE_MONITOR_SLOT"};
+  const slot = new Date(Math.floor(when / 60_000) * 60_000).toISOString();
+  const old = await env.STATE.get(MONITOR_RECEIPT);
+  if (old && JSON.parse(old).slot >= slot) return {state:"FAILED", error:"SLOT_ALREADY_CONSUMED", slot};
+  const save = async (state, error = "", run_id = null) => {
+    const receipt = {slot,state,error,...(run_id === null ? {} : {run_id})};
+    await env.STATE.put(MONITOR_RECEIPT, JSON.stringify(receipt));
+    return receipt;
+  };
+  await save("FAILED", "INTERRUPTED_BEFORE_RECEIPT");
+  try {
+    for (const status of ["queued", "in_progress", "waiting", "requested", "pending"]) {
+      const r = await gh(env, `actions/workflows/ops-snapshot.yml/runs?status=${status}&per_page=1`, {signal:AbortSignal.timeout(10_000)});
+      if (!r.ok) return await save("FAILED", "RUN_CHECK_" + r.status);
+      const count = (await r.json()).total_count;
+      if (!Number.isSafeInteger(count) || count < 0) return await save("FAILED", "RUN_CHECK_INVALID");
+      if (count) return await save("FAILED", "MONITOR_ALREADY_RUNNING");
+    }
+    const r = await gh(env, "actions/workflows/ops-snapshot.yml/dispatches", {
+      method:"POST", signal:AbortSignal.timeout(10_000), body:JSON.stringify({ref:REF,inputs:{clock_slot:slot}})
+    });
+    if (r.status === 204) return await save("COMPLETED");
+    if (r.status === 200) {
+      const id = (await r.json()).workflow_run_id;
+      return Number.isSafeInteger(id) && id > 0 ? await save("COMPLETED", "", id) : await save("FAILED", "DISPATCH_RECEIPT_INVALID");
+    }
+    return await save("FAILED", "DISPATCH_" + r.status);
+  } catch { return await save("FAILED", "DISPATCH_IO"); }
+}
+
 export default {
   async scheduled(event, env) {
     if (event.cron === INTAKE_CRON) {
-      const receipt = await intakeTick(event, env);
-      if (receipt.state === "FAILED") console.warn("FAILED intake clock: " + receipt.error);
+      const jobs = [intakeTick(event, env)];
+      const time = new Date(event.scheduledTime);
+      if (time.getUTCHours() === 0 && time.getUTCMinutes() === 33) jobs.push(monitorTick(event, env));
+      const receipts = await Promise.allSettled(jobs);
+      receipts.forEach((r, i) => {
+        if (r.status === "rejected" || r.value.state === "FAILED") console.warn("FAILED " + (i ? "monitor" : "intake") + " clock: " + (r.value?.error || "IO"));
+      });
     }
     else if (event.cron === "*/20 * * * *") await tick(env);
   },
   async fetch(request, env) {   // read-only status: last tick and what it did; no secrets
     const last = JSON.parse((await env.STATE.get("last")) || "{}");
     const intake = JSON.parse((await env.STATE.get(INTAKE_RECEIPT)) || "null");
-    return new Response(JSON.stringify({ ...last, intake }), { headers: { "Content-Type": "application/json" } });
+    const monitor = JSON.parse((await env.STATE.get(MONITOR_RECEIPT)) || "null");
+    return new Response(JSON.stringify({ ...last, intake, monitor }), { headers: { "Content-Type": "application/json" } });
   },
 };
+

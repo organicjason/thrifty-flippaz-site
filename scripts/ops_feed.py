@@ -13,10 +13,11 @@ import urllib.request
 import zipfile
 from pathlib import Path
 from zoneinfo import ZoneInfo
+import ops_monitor
 
 UTC = dt.timezone.utc
 PT = ZoneInfo("America/Los_Angeles")
-MONITORED = {"guide-improve.yml","guide-verify-live.yml","workbench-recovery.yml","hunt-watch.yml","ebay-nightly.yml","sales-hub.yml","guide-images.yml","cloudflare-pages.yml"}
+MONITORED = set(ops_monitor.CADENCE_HOURS) | {"studio.yml", "hunt-reels.yml", "ops-snapshot.yml"}
 REPO = os.getenv("GITHUB_REPOSITORY", "organicjason/thrifty-flippaz-site")
 ROOT = "https://api.github.com/repos/" + REPO
 DATE = dt.datetime.now(UTC)
@@ -123,7 +124,7 @@ def snapshot():
             return None
     def state(path,ref): return sample(path,lambda:file(path,ref))
     readiness=sample("Guide readiness",lambda:last_receipt("guide-improve.yml","guide-readiness-","guide-readiness.json")) or {}
-    recovery=sample("Recovery",lambda:last_receipt("workbench-recovery.yml","workbench-next-","workbench-next.json")) or {}
+    recovery={}  # No scanning retry queues; workflow health is read directly below.
     live=sample("Guide verification",lambda:last_receipt("guide-verify-live.yml","guide-live-verification-","guide-live-verification.json")) or {}
     ledger=state("metrics.json","guide-worker-state")
     coverage=state("build/sales-coverage.json","production/cloudflare") or {}
@@ -193,27 +194,6 @@ def snapshot():
             due.append({"slug":slug,"merged":p["merged_at"],"verified":outcome.get("result")=="pass"})
     sales_workflow=sample("Sales Hub definition",lambda:get("/contents/.github/workflows/sales-hub.yml?ref=production%2Fcloudflare"))
     sales_fetch=None if not sales_workflow else "FETCH_REQUESTED: ${{ github.event_name == 'schedule'" in base64.b64decode(sales_workflow["content"]).decode()
-    # A dispatch decision is not a recovered delivery. Count only a later attempt of that same run.
-    recovered=set()
-    quarantine=set()
-    daily=sample("Daily recovery receipts",lambda:get("/actions/workflows/workbench-recovery.yml/runs?per_page=100&created="+today+".."+(DATE+dt.timedelta(days=1)).date().isoformat()))
-    complete=True
-    for run in (daily or {}).get("workflow_runs",[]):
-        if localday(run["created_at"])!=today or run["status"]!="completed": continue
-        receipt=sample("Controller receipt",lambda:read_artifact(run["id"],"workbench-next-","workbench-next.json"))
-        if not receipt:
-            complete=False
-            continue
-        for decision in receipt.get("decisions",[]):
-            if decision.get("action")=="repair" and decision.get("runId"):
-                rid=decision["runId"]
-                job=sample("Retry status",lambda:get("/actions/runs/"+str(rid)))
-                if job and job.get("run_attempt",0)>=3 and job.get("conclusion") in ("failure","timed_out"):
-                    quarantine.add(f"{decision.get('workflow')} exhausted {job['run_attempt']} attempts (run {rid})")
-            if decision.get("action")=="retry" and decision.get("runId"):
-                original=sample("Resumed attempt",lambda:get("/actions/runs/"+str(decision["runId"])))
-                if original and original.get("run_attempt",0)>1 and original["updated_at"]>=run["created_at"]:
-                    recovered.add(original["id"])
     sw=state("data/ig/worker.json","ig-data")
     publisher=None
     if sw and sw.get("url"):
@@ -223,9 +203,8 @@ def snapshot():
                 with urllib.request.urlopen(sw["url"].rstrip("/")+"/ops-publisher-switch",timeout=6) as response:
                     return json.load(response)["enabled"]
             publisher=sample("Publisher switch",publisher_switch)
-    pending.extend(sorted(quarantine))
     result=dict(socialEnabled=publisher,salesFetch=sales_fetch, 
-        resumed=len(recovered) if daily is not None and complete and daily.get("total_count",101)<=100 else None, asOf=stamp(),budgetDay=DATE.date().isoformat(),pacificDay=today,budgets=budgets(ledger),readiness=readiness,
+        resumed=None, asOf=stamp(),budgetDay=DATE.date().isoformat(),pacificDay=today,budgets=budgets(ledger),readiness=readiness,
         recovery=recovery,liveStatus=live.get("status"),active=active,guides=list(guides.values()),clocks=due,
         coverage={k:coverage.get(k) for k in ("activeSales","detailsComplete","zeroResultCoreZones","generatedAt")},
         channels=counts,attention=pending,sourceErrors=errors)
@@ -234,28 +213,48 @@ def snapshot():
         value=os.getenv(provider.upper()+"_AVAILABLE_BALANCE_USD")
         if value and provider in result["budgets"]: result["budgets"][provider]["balance"]=float(value)
     return result
+def verify_snapshot(data):
+    # Read the exact private KV destination; never print the snapshot or tokens.
+    url = namespace_url() + "/values/tfops%3Asnapshot"
+    req = urllib.request.Request(url, headers={"Authorization": "Bearer " + os.environ["OPS_CF_TOKEN"].strip()})
+    with urllib.request.urlopen(req, timeout=12) as response:
+        delivered = json.load(response)
+    if delivered != json.loads(json.dumps(data)):
+        raise RuntimeError("SNAPSHOT_READBACK_MISMATCH")
+
+def run_snapshot():
+    data = snapshot()
+    try:
+        rows = ops_monitor.collect(get, DATE)
+    except Exception:
+        rows = [{"workflow": "registry", "status": "FAILED", "alerts": ["WORKFLOW_REGISTRY_UNAVAILABLE"]}]
+    monitor = ops_monitor.report(rows, data["budgets"], data["sourceErrors"], cap=1.50)
+    monitor.update(runId=os.getenv("GITHUB_RUN_ID", "local"), clockSlot=os.getenv("CLOCK_SLOT", ""))
+    data["monitor"] = monitor
+    data["attention"] = monitor["alerts"] + data["attention"]
+    Path("ops-snapshot.json").write_text(json.dumps(data))
+    kv("tfops:snapshot", data)
+    verify_snapshot(data)
+    # The repository is public. Only counts and already-public Actions status
+    # go to its logs/summary; exact private budget and operational data stay in KV.
+    # One terminal failure produces GitHub's native failure notification (if enabled).
+    message = f"{monitor['state']} monitor: checked={monitor['checked']} alerts={len(monitor['alerts'])}; private KV readback verified"
+    print(message)
+    if os.getenv("GITHUB_STEP_SUMMARY"):
+        with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
+            summary.write(message + "\n")
+            for row in rows:
+                if row["alerts"]:
+                    summary.write(f"- {row['workflow']}: {', '.join(row['alerts'])}\n")
+    return int(monitor['state'] == 'FAILED')
+
 if __name__=="__main__":
     if sys.argv[1]=="pulse": pulse(*sys.argv[2:4])
-    elif sys.argv[1]=="event":
-        # Summarize the trusted run without exporting arbitrary event payloads.
-        job=os.environ["OPS_JOB"]
-        if job in MONITORED:
-            run=os.environ["OPS_RUN"]
-            status=os.environ["OPS_PHASE"]
-            event=dict(job=job,stage=job.split(".")[0],status=status,run=run,time=stamp())
-            millis=int(dt.datetime.now(UTC).timestamp()*1000)
-            kv(f"tfops:event:{9999999999999-millis:013d}:{run}:{job}",event,event)
+    elif sys.argv[1]=="snapshot":
+        try:
+            sys.exit(run_snapshot())
+        except Exception as exc:
+            print("FAILED monitor: " + type(exc).__name__)
+            sys.exit(1)
     else:
-        data=snapshot()
-        Path("ops-snapshot.json").write_text(json.dumps(data))
-        kv("tfops:snapshot",data)
-        # Periodic compaction only touches heartbeat keys, never publisher or accounting keys.
-        base=namespace_url()
-        headers={"Authorization":"Bearer "+os.environ["OPS_CF_TOKEN"].strip(),"Content-Type":"application/json"}
-        req=urllib.request.Request(base+"/keys?prefix=tfops%3Aevent%3A&limit=1000",headers=headers)
-        with urllib.request.urlopen(req,timeout=12) as response:
-            keys=sorted(k["name"] for k in json.load(response)["result"] if k["name"].startswith("tfops:event:"))
-        if len(keys)>25:
-            req=urllib.request.Request(base+"/bulk",data=json.dumps(keys[25:]).encode(),headers=headers,method="DELETE")
-            with urllib.request.urlopen(req,timeout=12) as response:
-                if not json.load(response).get("success"): raise RuntimeError("Event compaction failed")
+        sys.exit("FAILED monitor: unsupported command")
