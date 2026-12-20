@@ -38,6 +38,10 @@ function render({snapshot:s,events=[],social},now=Date.now()){
  e=clear("funnel");if(s.guides?.length){const tbl=elem("table");const h=elem("tr");for(const k of ["Guide / query","Impressions","Clicks","Views · 28d","Match rate","Product clicks","Seller CTA","Inquiries"])h.append(elem("th",k));tbl.append(h);
  for(const g of s.guides){const tr=elem("tr");for(const v of [g.slug+(g.metrics?" · "+g.metrics.exactQuery+" · "+g.metrics.startDate+" – "+g.metrics.endDate:""),g.metrics?.impressions,g.metrics?.clicks,g.views,g.shopMatchRate,g.productClicks,g.sellerClicks,g.inquiries])tr.append(elem("td",val(v)));tbl.append(tr)}e.append(tbl)}else line(e,"No exact page/query metrics received.");
  line(e,"Shop matches and CTA clicks use 28-day browser observations. Completed inquiries need a seller intake receipt.");
+ const a=s.analytics;line(e,"Outbound marketplace clicks (24h / 7d)");
+ if(a?.outbound){for(const [platform,c] of Object.entries(a.outbound))row(e,platform.replaceAll("_"," "),c.clicks24h+" / "+c.clicks7d)}
+ else line(e,"Marketplace click data unavailable.");
+ line(e,"Clicks are not sales. Labeled test traffic is excluded.");
  e=clear("channels");row(e,"In-stock eBay records",channel.active);row(e,"Availability holds",channel.held);
  row(e,"IG feed posts today",social?.instagram==null?na:social.instagram+" / ~20");
  row(e,"FB feed posts today",social?.facebook==null?na:social.facebook+" / ~20");
@@ -57,3 +61,4 @@ async function refresh(){
 document.addEventListener("visibilitychange",()=>{clearTimeout(timer);if(!document.hidden)refresh()});
 for(const b of document.querySelectorAll("[data-tab]"))b.onclick=()=>{for(const s of document.querySelectorAll("[data-group]"))s.toggleAttribute("data-active",s.dataset.group===b.dataset.tab);for(const e of document.querySelectorAll("[data-tab]"))e.setAttribute("aria-pressed",String(b===e))};
 refresh();
+

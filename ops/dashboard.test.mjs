@@ -40,5 +40,49 @@ test("anonymous guide telemetry records view and match but never counts a CTA as
  assert.equal((await send("seller_cta")).status,204);
  assert.equal((await send("inquiry")).status,400);
  assert.equal((await send("view","https://unrelated.example")).status,403);
- assert.deepEqual(records.map(r=>r.blobs),[["denim","view","no"],["denim","seller_cta","no"]]);
+ assert.deepEqual(records.map(r=>r.blobs.slice(0,3)),[["denim","view","no"],["denim","seller_cta","no"]]);
+});
+
+
+test("outbound events are bounded, privacy-preserving and QA-separated",async()=>{
+ const {onRequest}=await import("../functions/api/guide-event.js");
+ const records=[], env={GUIDE_EVENTS:{writeDataPoint:r=>records.push(r)}}, origin="https://thriftyflippaz.com";
+ const make=(payload,ref=origin+"/shop/example/",headers={})=>new Request(origin+"/api/guide-event",{
+  method:"POST",headers:{Origin:origin,Referer:ref,"Content-Type":"application/x-www-form-urlencoded",...headers},
+  body:new URLSearchParams(payload)});
+ const normal={type:"outbound",platform:"ebay",source:"/shop/example/"};
+ assert.equal((await onRequest({request:make(normal),env})).status,204); // no Content-Length works, bounded stream
+ assert.deepEqual(records[0].blobs,["/shop/example/","outbound","no","ebay","/shop/example/",""]);
+ const test="tfqa-abcdef1234567890";
+ assert.equal((await onRequest({request:make({...normal,test},origin+"/shop/example/?tf_analytics_test="+test),env})).status,204);
+ assert.deepEqual(records[1].blobs.slice(1),["qa_outbound","no","ebay","/shop/example/",test]);
+ assert.equal((await onRequest({request:make({...normal,test}),env})).status,400);
+ assert.equal((await onRequest({request:make({...normal,platform:"unknown"}),env})).status,400);
+ assert.equal((await onRequest({request:make({...normal,source:"/shop/wrong/"}),env})).status,400);
+ assert.equal((await onRequest({request:make({...normal,junk:"x".repeat(600)}),env})).status,413);
+ assert.equal((await onRequest({request:make(normal,origin+"/ops/"),env})).status,400);
+ assert.equal((await onRequest({request:make(normal,origin+"/shop/example/",{"Sec-GPC":"1"}),env})).status,204);
+ assert.equal((await onRequest({request:make(normal),env:{}})).status,503);
+ assert.equal(records.length,2);
+});
+test("delegated browser telemetry handles Astro navigation and marketplace destinations once",async()=>{
+ const {installTelemetry,marketplaceFor}=await import("../public/guide-events.js");
+ assert.equal(marketplaceFor("https://www.facebook.com/marketplace/item/123","https://thriftyflippaz.com"),"facebook_marketplace");
+ assert.equal(marketplaceFor("https://www.facebook.com/thriftyflippaz","https://thriftyflippaz.com"),"");
+ assert.equal(marketplaceFor("https://www.depop.com/shop/test/","https://thriftyflippaz.com"),"depop");
+ assert.equal(marketplaceFor("https://ebay.com.evil.example/","https://thriftyflippaz.com"),"");
+ const listeners={},events=[],loc={origin:"https://thriftyflippaz.com",href:"https://thriftyflippaz.com/guides/denim/",pathname:"/guides/denim/"};
+ const guide={dataset:{guideSlug:"denim",shopMatch:"yes"}};
+ let current=guide;
+ const doc={querySelector:()=>current,addEventListener:(type,fn)=>listeners[type]=fn};
+ const nav={sendBeacon:(url,body)=>{assert.equal(url,"/api/guide-event");events.push(Object.fromEntries(body));return true;}};
+ installTelemetry(doc,loc,nav);
+ listeners["astro:page-load"]();assert.equal(events.length,1);
+ current=null;loc.href="https://thriftyflippaz.com/shop/test/?tf_analytics_test=tfqa-abcdef1234567890";loc.pathname="/shop/test/";
+ listeners["astro:page-load"]();
+ const a={getAttribute:()=> "https://www.ebay.com/itm/123",closest:()=>null};
+ listeners.click({type:"click",isTrusted:true,button:0,target:{closest:()=>a}});
+ assert.deepEqual(events[1],{type:"outbound",platform:"ebay",source:"/shop/test/",test:"tfqa-abcdef1234567890"});
+ listeners.click({type:"click",isTrusted:false,button:0,target:{closest:()=>a}});assert.equal(events.length,2);
+ nav.globalPrivacyControl=true;listeners.click({type:"click",isTrusted:true,button:0,target:{closest:()=>a}});assert.equal(events.length,2);
 });

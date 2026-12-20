@@ -10,6 +10,11 @@ on:
         type: string
         required: false
         default: ''
+      analytics_test_marker:
+        description: Optional labeled browser click receipt to verify (manual diagnostic only)
+        type: string
+        required: false
+        default: ''
 permissions:
   contents: read
   actions: read
@@ -28,7 +33,9 @@ jobs:
           ref: ${{ github.sha }}
           persist-credentials: false
       - name: Verify monitor tests
-        run: python3 -m unittest discover -s ops -p test_ops_feed.py
+        run: |
+          python3 -m unittest discover -s ops -p test_ops_feed.py
+          node --test ops/dashboard.test.mjs
       - name: Refresh private operational totals and verify storage
         env:
           GH_TOKEN: ${{ github.token }}
@@ -37,5 +44,7 @@ jobs:
           OPS_ANALYTICS_ENABLED: ${{ vars.OPS_ANALYTICS_ENABLED }}
           OPENAI_AVAILABLE_BALANCE_USD: ${{ vars.OPENAI_AVAILABLE_BALANCE_USD }}
           DEEPSEEK_AVAILABLE_BALANCE_USD: ${{ vars.DEEPSEEK_AVAILABLE_BALANCE_USD }}
+          ANALYTICS_TEST_MARKER: ${{ inputs.analytics_test_marker }}
           CLOCK_SLOT: ${{ inputs.clock_slot }}
         run: python3 scripts/ops_feed.py snapshot
+

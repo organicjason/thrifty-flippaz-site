@@ -75,3 +75,23 @@ class MonitorTests(unittest.TestCase):
             verify.assert_called_once_with(data)
             self.assertEqual(data['monitor']['state'],'FAILED')
             self.assertEqual(data['attention'],['ebay-seller.yml: FAILED_IN_24H'])
+
+
+class AnalyticsTests(unittest.TestCase):
+    def test_outbound_counts_and_probe_are_separate(self):
+        import ops_analytics as analytics
+        seen=[]
+        def read(sql):
+            seen.append(sql)
+            return [{"platform":"ebay","clicks24h":"2","clicks7d":"5"}] if "GROUP BY blob4" in sql else [{"events":"1"}]
+        counts=analytics.outbound(read)
+        self.assertEqual(counts["ebay"],{"clicks24h":2,"clicks7d":5})
+        self.assertEqual(counts["depop"],{"clicks24h":0,"clicks7d":0})
+        self.assertEqual(analytics.probe("tfqa-abcdef1234567890",read),"VERIFIED")
+        self.assertIn("blob2='outbound'",seen[0])
+        self.assertIn("blob2='qa_outbound'",seen[1])
+        with self.assertRaises(ValueError):
+            analytics.probe("tfqa-abcdef1234567890",lambda sql:[{"events":0}])
+        with self.assertRaises(ValueError):
+            analytics.probe("invalid",read)
+        self.assertEqual(len(seen),2)

@@ -14,6 +14,7 @@ import zipfile
 from pathlib import Path
 from zoneinfo import ZoneInfo
 import ops_monitor
+import ops_analytics
 
 UTC = dt.timezone.utc
 PT = ZoneInfo("America/Los_Angeles")
@@ -166,19 +167,20 @@ def snapshot():
         if slug and metrics: guides[slug]={"slug":slug,"metrics":metrics}
     add(readiness.get("slug"),readiness.get("baseline"))
     for o in live.get("outcomes",[]): add(o.get("slug"),o.get("metrics"))
-    if os.getenv("OPS_ANALYTICS_ENABLED")=="true":
-        query="""SELECT blob1 AS slug, sumIf(_sample_interval,blob2='view') AS views,
-          sumIf(_sample_interval,blob2='view' AND blob3='yes') AS matches,
-          sumIf(_sample_interval,blob2='product') AS products, sumIf(_sample_interval,blob2='seller_cta') AS seller
-          FROM tf_guide_events WHERE timestamp >= NOW() - INTERVAL '28' DAY GROUP BY blob1 ORDER BY views DESC LIMIT 150 FORMAT JSON"""
-        def conversions():
-            addr="https://api.cloudflare.com/client/v4/accounts/"+os.environ["CF_ACCOUNT_ID"]+"/analytics_engine/sql"
-            req=urllib.request.Request(addr,data=query.encode(),headers={"Authorization":"Bearer "+os.environ["OPS_CF_TOKEN"].strip()})
-            with urllib.request.urlopen(req,timeout=10) as r: return json.load(r)["data"]
-        for item in sample("Guide attribution",conversions) or []:
+    analytics={"state":"DISABLED","outbound":None,"guideRead":False,"probe":None}
+    if os.getenv("OPS_ANALYTICS_ENABLED","").lower()!="false":
+        guide_rows=sample("Guide attribution",lambda:ops_analytics.query(ops_analytics.GUIDES))
+        outbound=sample("Marketplace attribution",ops_analytics.outbound)
+        analytics.update(state="COMPLETED" if guide_rows is not None and outbound is not None else "FAILED",
+                         outbound=outbound,guideRead=guide_rows is not None)
+        for item in guide_rows or []:
             slug=item["slug"]; views=int(item["views"])
             guides.setdefault(slug,{"slug":slug}).update(views=views,shopMatchRate=(str(round(100*int(item["matches"])/views,1))+"%") if views else None,
                 productClicks=int(item["products"]),sellerClicks=int(item["seller"]))
+        marker=os.getenv("ANALYTICS_TEST_MARKER","")
+        if marker:
+            analytics["probe"]=sample("Analytics click receipt",lambda:ops_analytics.probe(marker)) or "FAILED"
+            if analytics["probe"]!="VERIFIED": analytics["state"]="FAILED"
     pending=readiness.get("missingGscSecrets",[])[:3]
     if readiness and not readiness.get("configuredSearchProvider"): pending=pending+["Organic search provider"]
     if isinstance(rewrites,dict):
@@ -207,7 +209,7 @@ def snapshot():
         resumed=None, asOf=stamp(),budgetDay=DATE.date().isoformat(),pacificDay=today,budgets=budgets(ledger),readiness=readiness,
         recovery=recovery,liveStatus=live.get("status"),active=active,guides=list(guides.values()),clocks=due,
         coverage={k:coverage.get(k) for k in ("activeSales","detailsComplete","zeroResultCoreZones","generatedAt")},
-        channels=counts,attention=pending,sourceErrors=errors)
+        channels=counts,attention=pending,sourceErrors=errors,analytics=analytics)
     # The deployed worker records its pause switch and a timestamp at its own timer cadence.
     for provider in ("openai","deepseek"):
         value=os.getenv(provider.upper()+"_AVAILABLE_BALANCE_USD")
@@ -243,6 +245,10 @@ def run_snapshot():
     if os.getenv("GITHUB_STEP_SUMMARY"):
         with open(os.environ["GITHUB_STEP_SUMMARY"], "a") as summary:
             summary.write(message + "\n")
+            if data.get("analytics"):
+                a=data["analytics"]
+                summary.write("Analytics: "+a["state"]+"; outbound and guide rollups "+("read and stored" if a["state"]=="COMPLETED" else "unavailable")+"\n")
+                if a.get("probe"): summary.write("Labeled browser click receipt: "+a["probe"]+"\n")
             for row in rows:
                 if row["alerts"]:
                     summary.write(f"- {row['workflow']}: {', '.join(row['alerts'])}\n")
@@ -258,3 +264,4 @@ if __name__=="__main__":
             sys.exit(1)
     else:
         sys.exit("FAILED monitor: unsupported command")
+
