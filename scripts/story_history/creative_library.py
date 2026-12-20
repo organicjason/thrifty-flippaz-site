@@ -23,7 +23,10 @@ def sale_evidence(ledger, offers, slugs):
     rows = [(i, r) for i, r in enumerate(ledger, 1) if r["slug"] in slugs]
     evidence = {}
     for i, row in rows:
-        evidence[f"ledger:{i}"] = {k: row[k] for k in ("slug", "date", "where", "price", "payment", "paid_note")}
+        evidence[f"ledger:{i}"] = dict(
+            status="completed_sale", owner_confirmation_required=False,
+            **{k: row[k] for k in ("slug", "date", "where", "price", "payment", "paid_note")}
+        )
     for i, offer in enumerate(offers, 1):
         if slugs.intersection(offer["slugs"]):
             evidence[f"offer:{i}"] = offer
@@ -46,7 +49,7 @@ def sale_evidence(ledger, offers, slugs):
             if resolved not in pairs:
                 pairs.append(resolved)
     return dict(item_evidence=evidence, completed_pair_sales=pairs,
-                rule="Ledger entries record completed sales. Offer status describes the negotiation when recorded. Never treat a pending offer as reopening a documented sale.")
+                rule="A matched completed-sale ledger row is sufficient evidence of the recorded sale and its recorded terms. Do not ask Jay for payment proof, a buyer confirmation, a handoff image, or a listing update to establish those facts. A listing or older offer can lag the ledger. Only raise a conflict if independent transaction records disagree on a fact the proposed story actually needs.")
 
 
 class CreativeLibrary:
@@ -138,6 +141,7 @@ class CreativeLibrary:
                     editorial_sequence=[
                         "Begin the decision with what the owner note adds beyond the photo and records. Anchor it in the owner's words. If it only groups files, say so.",
                         "Choose the story and frame order from that observation, the available media, the item records and prior coverage. Keep what the photo shows distinct from what the owner witnessed.",
+                        "When the note supplies the reason this batch matters, carry that same supported meaning through the last beat. Use transaction facts as setup or context unless they are themselves the point of the note. Leave out comparisons and details that pull the ending away from it. A grouping-only note supplies no personal payoff.",
                         "Only then consult Jay’s Voice. Select one moment only if it improves this story. Identify the specific edit decision it changes, or leave the reference unused."
                     ], files=receipt["files"],
                     studio_story_menu=self.studio_menu, prior_story_events=history,
