@@ -133,3 +133,4 @@ See `docs/PROJECT-MAP.md` for every open problem and `docs/HANDOFF.md` for accou
 
 
 
+Studio phone intake stores the original batch note and verified files in the private phone-uploads receipt. The same sync builds phone-handoffs/<batch-id>.json with matching catalog and sales records, same-item approved videos and all 14 annotated Golden Snapshots. The Zed export in scripts/story_history/phone_upload.py builds the same context without a model call.

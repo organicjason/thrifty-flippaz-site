@@ -174,12 +174,12 @@ def import_bundles(d,sources,keys,read=read_kv):
 def sync(d,days):
     from phone_upload import import_uploads
     d.inventory()
-    import_uploads(d,pending_keys('studio:phone-upload:'),read_kv,kv)
     timeline=d.read_json("capture-timeline.json")
     if not timeline: raise ValueError("No capture timeline yet")
     prefix=WORK+"/day-memory/"
     keys=[k for k in d.known if k.startswith(prefix) and re.fullmatch(re.escape(prefix)+r"[a-f0-9]{64}\.json",k)]
     memory=d.record(max(keys,key=lambda k:d.known[k]["ModTime"])) if keys else {"labels":{}}
+    import_uploads(d,pending_keys('studio:phone-upload:'),read_kv,kv,memory)
     sources=source_map(d)
     imported,held=import_bundles(d,sources,pending_keys())
     for day in days:

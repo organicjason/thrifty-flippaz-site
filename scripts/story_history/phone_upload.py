@@ -1,4 +1,4 @@
-"""Verify uploaded bytes, save originals to TF Intake and bind the note by SHA."""
+﻿"""Verify uploaded bytes, save originals to TF Intake and bind the note by SHA."""
 import hashlib
 import json
 from pathlib import Path
@@ -39,13 +39,29 @@ def unpack(record, ident, read_part, directory):
     return assets
 
 
-def import_uploads(d, keys, read_json, read_part):
+def creative_library(memory=None):
+    if __package__:
+        from .creative_library import CreativeLibrary
+    else:
+        from creative_library import CreativeLibrary
+    return CreativeLibrary(memory)
+
+
+def import_uploads(d, keys, read_json, read_part, memory=None):
+    library = None
     for key in keys:
         ident = key.removeprefix("studio:phone-upload:")
         if not re.fullmatch("[0-9a-f]{64}", ident):
             raise ValueError("Invalid phone receipt")
         dest = "phone-uploads/" + ident + ".json"
-        if d.read_json(dest):
+        if library is None:
+            library = creative_library(memory)
+        prior = d.read_json(dest)
+        packet_path = "phone-handoffs/" + ident + ".json"
+        if prior:
+            packet = library.packet(prior)
+            if d.read_json(packet_path) != packet:
+                d.put_json(packet_path, packet)
             continue
         record = read_json(key)
         with tempfile.TemporaryDirectory(dir=d.temp) as temp:
@@ -66,9 +82,10 @@ def import_uploads(d, keys, read_json, read_part):
             d.put_json(dest,receipt)
             if d.read_json(dest) != receipt:
                 raise ValueError("Batch note readback mismatch")
+            d.put_json(packet_path, library.packet(receipt))
 
 
-def zed_handoff(receipt, directory, references):
+def zed_handoff(receipt, directory, references, memory=None):
     """Join only the originals whose complete bytes agree with the saved batch."""
     if not receipt.get("note", "").strip() or not receipt.get("files"):
         raise ValueError("Incomplete Studio receipt")
@@ -83,8 +100,7 @@ def zed_handoff(receipt, directory, references):
             if path.stat().st_size != asset["size"] or hashlib.file_digest(original,"sha256").hexdigest() != sha:
                 raise ValueError("Selected original changed")
         media.append(dict(name=asset["name"],sha256=sha,path=str(path.resolve())))
-    return dict(batch=receipt["id"],owner_context=receipt["note"],media=media,
-                approved_references=references)
+    return dict(creative_library(memory).packet(receipt), media=media, approved_references=references)
 
 
 if __name__ == "__main__":
@@ -92,8 +108,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Verify a Studio phone batch for Zed")
     parser.add_argument("receipt", type=Path)
     parser.add_argument("media", type=Path)
-    parser.add_argument("--references", required=True, type=Path)
+    parser.add_argument("--references", type=Path)
+    parser.add_argument("--day-memory", type=Path, help="Existing private Studio story index")
     args = parser.parse_args()
     receipt = json.loads(args.receipt.read_text(encoding="utf-8-sig"))
-    references = json.loads(args.references.read_text(encoding="utf-8-sig"))
-    print(json.dumps(zed_handoff(receipt, args.media, references), indent=2))
+    references = json.loads(args.references.read_text(encoding="utf-8-sig")) if args.references else creative_library().refs
+    memory = json.loads(args.day_memory.read_text(encoding="utf-8-sig")) if args.day_memory else None
+    print(json.dumps(zed_handoff(receipt, args.media, references, memory), indent=2))
