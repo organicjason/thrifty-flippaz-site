@@ -134,13 +134,18 @@ class CreativeLibrary:
                                  ledger=[r for r in self.ledger if r["slug"] == slug],
                                  offers=[r for r in self.offers if slug in r["slugs"]],
                                  costs=[r for r in self.costs if slug in r["slugs"]])
-        return dict(batch=receipt["id"], owner_context=receipt["note"], files=receipt["files"],
+        return dict(batch=receipt["id"], owner_context=receipt["note"],
+                    editorial_sequence=[
+                        "Begin the decision with what the owner note adds beyond the photo and records. Anchor it in the owner's words. If it only groups files, say so.",
+                        "Choose the story and frame order from that observation, the available media, the item records and prior coverage. Keep what the photo shows distinct from what the owner witnessed.",
+                        "Only then consult Jay’s Voice. Select one moment only if it improves this story. Identify the specific edit decision it changes, or leave the reference unused."
+                    ], files=receipt["files"],
                     studio_story_menu=self.studio_menu, prior_story_events=history,
                     jays_voice=dict(name="Jay’s Voice", guidance=self.studio_menu["identity"],
                                     guidance_sources=["config/story_bible.json", "config/running_jokes.json", "src/data/social-posts.json"],
                                     provenance="Approved on-screen excerpts. Times are sampled playback seconds, not caption onset. Line breaks are normalized. Screen descriptions are editorial observations, not quotations or verified speech.",
                                     library=self.voice_moments,
-                                    direction="For editorial decisions, cite the moment IDs that influence the decision, the visible beat and why it applies. Use another item's moment for delivery only. Preserve batch notes separately from approved copy."),
+                                    direction="Optional after establishing the story from this batch. If used, cite one moment ID, its visible beat and how it changes the edit. Never transfer an event or reaction from the reference."),
                     saved_day_plans=[p for p in self.memory.get("intent", []) if p.get("date") in days],
                     saved_source_intent={h: {k: v for k, v in self.memory["labels"][h].items()
                                              if k in ("use", "thread", "edit_history", "issue")}
@@ -151,4 +156,4 @@ class CreativeLibrary:
                     prior_coverage=dict(status="matched" if related else "unknown", approved_cuts=related),
                     angle_evidence_rule="For every proposed new angle, cite an exact item evidence ID, batch filename, owner note, or matched item event and spell out what it proves. Reference techniques are style only. Verify each claimed behavior against this item. Separate new facts from an angle worth another piece. If unsupported, drop it. Ask Jay only for a missing fact that changes the chosen decision.",
                     same_item_references=related, approved_creative_breakdown=[dict(id=r["id"],name=r["name"],moment=r["notes"]["moment"],creative_choice=r["notes"]["creative_choice"]) for r in self.refs],
-                    editorial_direction="Read the exact-item history first. Treat note mentions as context, not proof of which file depicts an item. Preserve Jay's wording. Compare the recorded offer, counter, completed sale, shipping and per-item or lot basis. Flag conflicting records or reference claims. Select a use supported by this batch: hunt, BOLO, listing carousel, sold recap, shop update, policy or walkthrough. Identify the angle, the frame that earns it, the relevant approved editing choice and only the missing detail that changes the story. Do not invent reactions or generate a draft unless asked.")
+                    editorial_direction="Follow editorial_sequence in order. Treat note mentions as context, not proof of which file depicts an item. Preserve Jay's wording. Check exact-item history and distinguish offer, counter, sale, shipping and per-item or lot basis. Select a use supported by this batch. Ask only for a missing detail that changes the decision. Do not invent reactions or generate a draft unless asked.")
