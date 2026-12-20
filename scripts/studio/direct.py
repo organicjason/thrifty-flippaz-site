@@ -221,6 +221,8 @@ def survey(media, work, labels):
         label=review or labels[digest]
         context=dict(description=label.get('description',''),objects=label.get('objects',[]),
                      moments=label.get('moments',[]),capture_order=len(sources)+1)
+        if staged is not None and 'capture_clock' in staged[name]:
+            context['capture_clock']=staged[name]['capture_clock']
         if is_video:
             if name.lower().startswith(('screenrecording','screen recording')) and not review:
                 raise ValueError('Use a reviewed source crop before editing screen footage')
@@ -306,7 +308,7 @@ Hard rules:
 - Set shot source_use to the exact visible use. If windows are supplied use one matching window, entirely within its times. Never use illustrative shots to prove an item or transaction. A product tag or reveal needs item_specific=true.
 - title_card must use a video src (its top strip shows footage).
 - Each shot's dur is a multiple of 1.25 s (1.25 / 2.5 / 3.75). Total 15-30 s (10-30 s if under 20 s of footage exists; shorter beats padded). 5-12 shots. Never reuse a moment.
-  Hook in the first 2.5 s, one payoff, a punchline ending (sticker or signoff).
+  Hook in the first 2.5 s and one earned payoff, as a punchline, actual result, meaningful detail or human connection. No forced joke or generic signoff.
 - Headline lines 2-6 words, end with a period. Line 1 white, line 2 gold. Kickers: 'PLACE / DATE' or 'SOURCE / PRICE'.
 - All owner-selected footage is intentional content material. People, names and real messages are not grounds for excluding a video. Never draw or rewrite messages. For reviewed screen video, use actual pixels as focused POV: a tight shot on the moving message bubbles, typing, or relevant sales figures, not the entire screen. Put it after the branded hook. Choose screen_crop={"x":int,"y":int,"w":int,"h":int} on a 0–1000 normalized grid relative to the whole source frame (x/y top-left, w/h extent). Crop away irrelevant UI and any phone numbers, account/card numbers, passwords, addresses or credentials. Do not include a crop whose region cannot be safely used. Only use ladder / stat with real numbers.
 
@@ -648,7 +650,7 @@ def source_moments(src):
     return out
 
 
-def owner_slot_catalog(sources, sharp):
+def owner_slot_catalog(sources, sharp, *, preserve_onsets=()):
     """Enumerate mechanically legal choices; the Director still owns every editorial choice."""
     slots, aliases, view = {}, {}, []
     for index, src in enumerate(sources, 1):
@@ -733,6 +735,14 @@ def owner_slot_catalog(sources, sharp):
                         key=(at,dur,w['use'])
                         options.append(key)
                         if soft: soft_keys.add(key)
+                    # An explicit setup beat can need the start of an action, not
+                    # its sharpest later frame. Keep only requested legal onsets.
+                    if m.get('subject') in preserve_onsets:
+                        onset=next((z for z in semantic if abs(z[2]-m['start'])<1e-7),None)
+                        if onset and onset[2]+dur<=m['end']+1e-7:
+                            key=(onset[2],dur,w['use'])
+                            options.append(key)
+                            if onset[3]: soft_keys.add(key)
                 picks=[]
                 # A few separated candidates per duration per legal source interval.
                 for _,_,at in sorted(ranked,key=lambda x:(-x[0],-x[1],x[2])):
@@ -1209,7 +1219,13 @@ def bind_frame_edit(raw,slots,aliases,sources):
     return plan,errors
 
 
-def direct_owner_episode(msgs, sources, facts, sharp, owner_choices, media=None):
+def editorial_gate(plan,sources):
+    """Hard, deterministic story/visual connection check; no subjective pass claim."""
+    import creative_brief as cb
+    return cb.editorial_problems(plan,sources)
+
+
+def direct_owner_episode(msgs, sources, facts, sharp, owner_choices, media=None, owner_notes=""):
     """Exactly two model decisions: story/evidence first, then the actual cut. Reuse the
     present Bible, recipe and validated slot catalog; no new queue or template. """
     import creative_brief as cb
@@ -1290,6 +1306,9 @@ def direct_owner_episode(msgs, sources, facts, sharp, owner_choices, media=None)
         retain_owner_diagnostics([dict(attempt=1,raw=raw,errors=errors)])
         print('Director story rejected before editing: '+str(len(errors))+' problems',flush=True)
         return None
+    if locked['series']=='Empty_Handed' and not cb.owner_named_no_find_story(locked,owner_notes):
+        retain_owner_diagnostics([dict(attempt=1,raw=raw,errors=['Ordinary no-find trip: owner-identified notable story required'])])
+        return None
     locked['thread_direction']=cb.resolve_thread(locked,facts,sources,aliases,os.environ.get('TF_OWNER_BUNDLE'),history or callbacks)
     edit_schema=owner_plan_schema(slots,aliases,offered)
     for key in ('story','sources_seen'):
@@ -1354,7 +1373,10 @@ def direct_owner_episode(msgs, sources, facts, sharp, owner_choices, media=None)
         plan=EC.editorial_intent(plan,sources,selected,music)
         problems=validate(plan,sources,facts,sharp,owner_bundle=True,owner_soft_slots=soft)
         problems+=story_problems(plan,sources,facts,aliases,offered)
-        if not problems:plan['editorial_warnings']=cb.editorial_problems(plan,sources)
+        if not problems:
+            # A material missing stake/cut connection is a terminal editorial failure.
+            # Never pay for a retry or deliver a warning-only plan as complete.
+            problems+=editorial_gate(plan,sources)
     if not problems:
         soft_original=[x['src'] for x in plan['shots'] if tuple(x[k] for k in ('src','at','dur','source_use')) in soft]
         by_name={x['src']:x for x in sources}
@@ -1442,7 +1464,7 @@ REVIEW = """You review a Thrifty Flippaz Reel against the house benchmarks. Imag
 the new render, in order; (2) Major Score frames; (3) Patina frames. The render must look and read like the benchmarks.
 Check hard: reason to keep watching in the first 2.5 s; the subject clearly visible and sharp in every shot; footage not washed out or
 gray; text placement and hierarchy like the benchmarks; captions dry, specific, in the house voice (no hype, no
-condition claims); a real payoff; a punchline ending; no repeated or filler shots.
+condition claims); a real payoff; an earned ending appropriate to the story (no forced punchline); no repeated or filler shots.
 Judge the SELECTED thread and locked arc against actual visible copy and shot sequence, not piece names.
 Does the hook establish a specific stake, does each cut connect evidence to the next action, do graphics
 communicate a fact or joke, does the ending pay off the setup rather than merely repeat it?
@@ -1503,23 +1525,26 @@ def main(media, out, notes, motion=None):
         base=json.loads(Path(original).read_text())
         user.append(dict(type='text',text='Alternate of this rules cut. Keep its story and evidence. '+
                          json.dumps(base,ensure_ascii=False)))
+    import creative_brief as cb
     system=SYSTEM
     if owner_choices:
         system=owner_system()
 
         system+="\nThe shared brief governs current identity and treatment; the benchmark voice lines above are reference examples only, never reusable copy."
         
+    else:
+        # Do not give the single generic request a second competing schema.
+        # It receives exactly the same voice authority and historical examples.
+        system+='\n\nCURRENT SHARED VOICE (wins over older sample copy):\n'+cb.identity_prompt(cb.menu())
     msgs = [dict(role='system', content=system), dict(role='user', content=user)]
-    plan = direct_owner_episode(msgs,sources,facts,sharp,owner_choices,media=media) if owner_choices else plan_until_valid(msgs,sources,facts,sharp)
+    plan = direct_owner_episode(msgs,sources,facts,sharp,owner_choices,media=media,owner_notes=notes) if owner_choices else plan_until_valid(msgs,sources,facts,sharp)
     if not plan:
         raise SystemExit('director could not produce a valid plan')
     plan = apply_motion(plan, motion)
-    if owner_choices:
-        from creative_brief import brief_for
-        brief=brief_for(plan['story']['series'])
-        # Private sealed plan records precisely which shared direction was supplied.
-        plan['creative_brief']=brief
-        plan['creative_brief_sha256']=hashlib.sha256(json.dumps(brief,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+    # Private sealed plan records voice direction in both production model paths.
+    brief=cb.brief_for(plan['story']['series']) if owner_choices else cb.menu()
+    plan['creative_brief']=brief
+    plan['creative_brief_sha256']=hashlib.sha256(json.dumps(brief,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
     reel = os.path.join(out, 'reel.mp4')
     # Preserve the first valid plan. Owner review is the actual delivered MP4,
     # not another paid review/rewrite loop which can discard a successful render.
@@ -1530,7 +1555,12 @@ def main(media, out, notes, motion=None):
     # Seal the same plan that was sent to the renderer, never the pre-render draft.
     json.dump(plan, open(os.path.join(out, 'plan.json'), 'w'), indent=1)
     print(f'Director render completed in {time.monotonic()-clock:.1f}s', flush=True)
-    assessment=dict(status='not_requested',score=None,revisions=[])
+    with open(reel,'rb') as result:
+        rendered_sha256=hashlib.file_digest(result,'sha256').hexdigest()
+    assessment=dict(status='awaiting_independent_voice_review',score=None,revisions=[],
+                    voice_brief_sha256=plan['creative_brief_sha256'],
+                    rendered_sha256=rendered_sha256,
+                    scope='private rendered MP4 needs actual copy, timing, image and audio judgement; no automatic creative pass')
     plan['benchmark_review']=assessment
     json.dump(plan,open(os.path.join(out,'plan.json'),'w'),indent=1)
     json.dump(dict(model=MODEL, reviews=[], status='awaiting_owner_review',benchmark=assessment),
@@ -1546,6 +1576,3 @@ if __name__ == '__main__':
         category = str(exc) if str(exc) in ('deferred: openai budget', 'Studio model request failed', 'unpriced Studio model') else 'pipeline hold'
         print('Director hold: '+category, flush=True)
         sys.exit(1)
-
-
-
