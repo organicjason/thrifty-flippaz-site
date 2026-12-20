@@ -1,5 +1,6 @@
 """Production seller OAuth. No listing writes, no buyer or token data in output."""
 import base64
+import datetime as dt
 import getpass
 import hmac
 import json
@@ -145,16 +146,59 @@ def setup():
                     "production/cloudflare", "--repo", REPO], check=True)
 
 
-def price_preview(sku, offer_id, old, new):
-    """Offline preview for a known US Inventory API offer. Never submits."""
-    if not sku.strip() or not re.fullmatch(r"[0-9]+", offer_id):
-        raise Hold("SKU and Inventory API offer ID required")
-    if not all(re.fullmatch(r"[0-9]{1,8}(?:[.][0-9]{1,2})?", s)
-               and Decimal(s) > 0 for s in (old, new)) or Decimal(old) == Decimal(new):
-        raise Hold("expected distinct positive USD prices")
-    return {"dry_run": True, "expected_current_usd": old, "requests": [
+def usd_cents(value, *, zero=False):
+    if not isinstance(value, str) or not re.fullmatch(r"[0-9]{1,8}(?:[.][0-9]{1,2})?", value):
+        raise Hold("MISSING_OR_INVALID_PRICE_FACT")
+    cents = int(Decimal(value) * 100)
+    if cents == 0 and not zero:
+        raise Hold("MISSING_OR_INVALID_PRICE_FACT")
+    return cents
+
+
+def price_preview(sku, offer_id, old, new, floor=None, cost=None, expenses=None, state=None):
+    """Offline only. Expenses must bound all seller fees, shipping and payouts."""
+    if state != "LISTED":
+        raise Hold("NOT_VERIFIED_LISTED")
+    if not isinstance(sku, str) or not sku.strip() or not isinstance(offer_id, str) or not re.fullmatch(r"[0-9]+", offer_id):
+        raise Hold("MISSING_VERIFIED_SKU_OR_OFFER_ID")
+    current, proposed, minimum = (usd_cents(v) for v in (old, new, floor))
+    basis = usd_cents(cost, zero=True) + usd_cents(expenses, zero=True)
+    if proposed >= current:
+        raise Hold("NO_PRICE_REDUCTION")
+    if proposed < max(minimum, basis):
+        raise Hold("BELOW_PRICE_FLOOR_OR_TOTAL_COST")
+    return {"dry_run": True, "state": "COMPLETED", "expected_current_usd": old, "requests": [
         {"sku": sku, "offers": [{"offerId": offer_id, "price": {
-            "currency": "USD", "value": format(Decimal(new), ".2f")}}]}]}
+            "currency": "USD", "value": format(Decimal(proposed) / 100, ".2f")}}]}]}
+
+
+def price_date(value):
+    if not isinstance(value, str) or not re.fullmatch(r"[0-9]{4}-[0-9]{2}-[0-9]{2}", value):
+        raise Hold("MISSING_OR_INVALID_PRICE_DATE")
+    try:
+        return dt.date.fromisoformat(value)
+    except ValueError:
+        raise Hold("MISSING_OR_INVALID_PRICE_DATE") from None
+
+
+def markdown_preview(sku, offer_id, old, floor, cost, expenses, listed, last_change, as_of, state=None):
+    """One bounded 30-day markdown; no write or offer submission.
+    All inputs must come from the existing verified private records or seller.
+    A missing last-change date is not permission to discount: 'never' must be
+    positively confirmed. Use a conservative upper bound on all expenses.
+    """
+    current = usd_cents(old)
+    minimum = max(usd_cents(floor), usd_cents(cost, zero=True) + usd_cents(expenses, zero=True))
+    first, today = price_date(listed), price_date(as_of)
+    prior = first if last_change == "never" else price_date(last_change)
+    if not first <= prior <= today:
+        raise Hold("INVALID_PRICE_DATE_ORDER")
+    if (today - prior).days < 30:
+        raise Hold("MARKDOWN_COOLDOWN")
+    # Round upward to whole cents: no more than 10%, also never below either floor.
+    proposed = max(minimum, (current * 9 + 9) // 10)
+    return price_preview(sku, offer_id, old, format(Decimal(proposed) / 100, ".2f"),
+                         floor, cost, expenses, state)
 
 
 def main(args):
@@ -163,16 +207,18 @@ def main(args):
     elif args == ["check"]:
         check(*(os.getenv(k, "").strip() for k in
                 ("EBAY_CLIENT_ID", "EBAY_CLIENT_SECRET", "EBAY_REFRESH_TOKEN")))
-    elif len(args) == 5 and args[0] == "preview":
+    elif len(args) == 9 and args[0] == "preview":
         print(json.dumps(price_preview(*args[1:])))
+    elif len(args) == 11 and args[0] == "markdown-preview":
+        print(json.dumps(markdown_preview(*args[1:])))
     else:
-        raise Hold("use connect, check or preview SKU OFFER_ID CURRENT_USD PROPOSED_USD")
+        raise Hold("MISSING_VERIFIED_PRICE_FACTS_OR_INVALID_COMMAND")
 
 
 if __name__ == "__main__":
     try:
         main(sys.argv[1:])
     except Hold as exc:
-        sys.exit("BLOCKED: " + str(exc))
+        sys.exit(("FAILED: " if len(sys.argv) > 1 and sys.argv[1] in ("preview", "markdown-preview") else "BLOCKED: ") + str(exc))
     except (Exception, KeyboardInterrupt):
         sys.exit("BLOCKED: setup or check interrupted; details withheld for privacy")

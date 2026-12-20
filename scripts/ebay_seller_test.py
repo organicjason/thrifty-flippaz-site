@@ -105,10 +105,52 @@ class SellerTests(unittest.TestCase):
         self.opener.open.assert_not_called()
 
     def test_price_preview(self):
-        plan = seller.price_preview("TEST", "123", "35", "30")
+        plan = seller.price_preview("TEST", "123", "35", "30", "25", "10", "5", "LISTED")
         self.assertTrue(plan["dry_run"])
         self.assertEqual(plan["requests"][0]["offers"][0]["price"]["value"], "30.00")
         for price in ("35.00","-9","NaN","0","1.001",""):
             with self.assertRaises(seller.Hold):
-                seller.price_preview("TEST","123","35",price)
+                seller.price_preview("TEST","123","35",price,"25","10","5","LISTED")
+        self.opener.open.assert_not_called()
+
+
+    def test_price_preview_requires_explicit_floor_cost_and_expenses(self):
+        for floor, cost, expenses in [(None, "10", "5"), ("25", None, "5"),
+                                       ("25", "10", None), ("31", "10", "5"),
+                                       ("25", "26", "5"), ("25", "0", "-1")]:
+            with self.assertRaises(seller.Hold):
+                seller.price_preview("TEST", "123", "35", "30", floor, cost, expenses, "LISTED")
+        with self.assertRaises(seller.Hold):
+            seller.price_preview("TEST", "123", "35", "36", "25", "10", "5", "LISTED")
+        self.opener.open.assert_not_called()
+
+    def test_markdown_clamps_at_floor_and_expenses(self):
+        cases = [("100", "50", "20", "10", "90.00"),
+                 ("100", "95", "20", "10", "95.00"),
+                 ("100", "50", "70", "24", "94.00"),
+                 ("10.01", "5", "1", "1", "9.01")]
+        for current, floor, cost, expenses, expected in cases:
+            plan = seller.markdown_preview("TEST", "123", current, floor, cost, expenses,
+                                            "2026-10-01", "never", "2026-12-19", "LISTED")
+            self.assertEqual(plan["state"], "COMPLETED")
+            self.assertEqual(plan["requests"][0]["offers"][0]["price"]["value"], expected)
+        self.opener.open.assert_not_called()
+
+    def test_markdown_requires_verified_dates_and_cooldown(self):
+        for listed, prior in [("2026-12-01", "never"), ("2026-10-01", "2026-12-01"),
+                               ("2026-10-01", ""), ("2026-10-01", "2026-12-20"),
+                               ("2026-10-01", "2026-09-01"), ("2026-02-30", "never")]:
+            with self.assertRaises(seller.Hold):
+                seller.markdown_preview("TEST", "123", "100", "50", "20", "10",
+                                        listed, prior, "2026-12-19", "LISTED")
+        with self.assertRaises(seller.Hold):
+            seller.markdown_preview("TEST", "123", "50", "50", "30", "20",
+                                    "2026-10-01", "never", "2026-12-19", "LISTED")
+        self.opener.open.assert_not_called()
+
+
+    def test_price_preview_requires_confirmed_listed_state(self):
+        for state in (None, "RAW", "READY_TO_LIST", "SOLD", "FAILED"):
+            with self.assertRaisesRegex(seller.Hold, "NOT_VERIFIED_LISTED"):
+                seller.price_preview("TEST", "123", "100", "90", "40", "20", "10", state)
         self.opener.open.assert_not_called()
