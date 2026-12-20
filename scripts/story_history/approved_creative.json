@@ -130,7 +130,8 @@
         "seconds":  31.166666666666668,
         "notes":  {
                       "moment":  "5–24s",
-                      "creative_choice":  "Show the signature comparison and uncertainty, hold the pictures steady through asking-price cuts and the $125 sale, then reveal the whole bin. The approved cut says $250 for the bin; check conflicting cost records before reuse.",
+                      "creative_choice":  "Keep the object visible while expectations change. Save the wider visual context for the payoff.",
+                      "covered_beats": ["0–8s: jackpot expectation, two drawings, signature comparison, explicitly not authenticated", "9–16s: individual listings, $700 pair ask, then $149", "17s: pair sold for $125", "21–24s: whole bin pictured, $250 bin cost claimed, two drawings pay for half, Jay calls it a win"],
                       "item_slugs":  [
                                          "fats-domino-blue-monday-sketch",
                                          "fats-domino-piano-self-portrait-sketch"

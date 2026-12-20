@@ -1,5 +1,6 @@
 ﻿"""Build the private editorial context used by both Studio sync and Zed export."""
 import csv
+from decimal import Decimal
 import hashlib
 import json
 import re
@@ -16,6 +17,36 @@ def read(path):
 
 def words(value):
     return " ".join(re.findall(r"[a-z0-9]+", value.lower()))
+
+
+def sale_evidence(ledger, offers, slugs):
+    rows = [(i, r) for i, r in enumerate(ledger, 1) if r["slug"] in slugs]
+    evidence = {}
+    for i, row in rows:
+        evidence[f"ledger:{i}"] = {k: row[k] for k in ("slug", "date", "where", "price", "payment", "paid_note")}
+    for i, offer in enumerate(offers, 1):
+        if slugs.intersection(offer["slugs"]):
+            evidence[f"offer:{i}"] = offer
+    pairs = []
+    for offer in offers:
+        group = set(offer["slugs"])
+        if len(group) != 2 or not group <= slugs:
+            continue
+        candidates = [(i, r) for i, r in rows if r["slug"] in group]
+        if len(candidates) != 2 or {r["slug"] for _, r in candidates} != group:
+            continue
+        first, second = (r for _, r in candidates)
+        if any(first[k] != second[k] for k in ("date", "where", "payment", "paid_note")):
+            continue
+        terms = re.fullmatch(r"pair total \$([\d.]+) incl\. shipping, split evenly", first["paid_note"], re.I)
+        if terms and Decimal(first["price"]) == Decimal(second["price"]) == Decimal(terms[1]) / 2:
+            resolved = dict(status="sold", seller="Jay", slugs=sorted(group), total=terms[1],
+                            shipping="included", allocation_each=first["price"], date=first["date"],
+                            source_ids=[f"ledger:{i}" for i, _ in candidates])
+            if resolved not in pairs:
+                pairs.append(resolved)
+    return dict(item_evidence=evidence, completed_pair_sales=pairs,
+                rule="Ledger entries record completed sales. Offer status describes the negotiation when recorded. Never treat a pending offer as reopening a documented sale.")
 
 
 class CreativeLibrary:
@@ -90,6 +121,7 @@ class CreativeLibrary:
             linked = (items | mentioned).intersection(info["item_slugs"])
             if linked or named:
                 related.append(dict(id=ref["id"], name=ref["name"], matched_slugs=sorted(linked),
+                                    covered=info.get("covered_beats", [info["moment"] + ": " + info["creative_choice"]]),
                                     owner_note_mentions=named, url="https://drive.google.com/open?id="+ref["id"]))
                 if named and len(info["item_slugs"]) == 1 and len(info["item_phrases"]) == 1:
                     mentioned.update(info["item_slugs"])
@@ -109,5 +141,8 @@ class CreativeLibrary:
                                          for h in sorted(digests.intersection(self.memory.get("labels", {})))},
                     story_index_available=bool(self.memory.get("events") or self.memory.get("labels")),
                     file_matches=matches, note_item_mentions=sorted(mentioned), records=records,
-                    same_item_references=related, approved_creative_breakdown=self.refs,
+                    transactions=sale_evidence(self.ledger, self.offers, set(records)),
+                    prior_coverage=dict(status="matched" if related else "unknown", approved_cuts=related),
+                    angle_evidence_rule="For every proposed new angle, cite an exact item evidence ID, batch filename, owner note, or matched item event and spell out what it proves. Reference techniques are style only. Verify each claimed behavior against this item. Separate new facts from an angle worth another piece. If unsupported, drop it. Ask Jay only for a missing fact that changes the chosen decision.",
+                    same_item_references=related, approved_creative_breakdown=[dict(id=r["id"],name=r["name"],moment=r["notes"]["moment"],creative_choice=r["notes"]["creative_choice"]) for r in self.refs],
                     editorial_direction="Read the exact-item history first. Treat note mentions as context, not proof of which file depicts an item. Preserve Jay's wording. Compare the recorded offer, counter, completed sale, shipping and per-item or lot basis. Flag conflicting records or reference claims. Select a use supported by this batch: hunt, BOLO, listing carousel, sold recap, shop update, policy or walkthrough. Identify the angle, the frame that earns it, the relevant approved editing choice and only the missing detail that changes the story. Do not invent reactions or generate a draft unless asked.")
