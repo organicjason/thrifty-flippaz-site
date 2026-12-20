@@ -225,7 +225,7 @@ def prepare_next(d,out,review_bundle=None):
         raise ValueError('Keep fresh owner requests outside the repository')
     from mobile_bundles import digest
     sys.path.insert(0,str(ROOT/'scripts/studio'))
-    from workspace import intake_ids
+    from workspace import intake_ids, check_format
     import time
     started=time.monotonic()
     d.inventory()
@@ -262,9 +262,21 @@ def prepare_next(d,out,review_bundle=None):
         if selected_paths is None:
             held+=int(bool(artifacts & paths or attempt_path(event["id"]) in paths) and not artifacts<=paths)
             continue
+        refs=event.get("media",[])
+        # Validate the actual pinned format before spending the single attempt.
+        # Missing originals retain the existing terminal selected-source failure.
+        by_id={r.get("ID"):r for r in d.entries}
+        try:
+            for ref in refs:
+                if ref.get('kind')=='screenshot': continue
+                source=live.get(ref.get('id')) or by_id.get(ref.get('id'))
+                if source: check_format(source["Path"])
+        except ValueError:
+            # Terminal failure receipt, not a requeue or provider request.
+            if not review_bundle: consume_attempt(d,event["id"])
+            raise SystemExit("FAILED studio: unsupported source format or converter unavailable") from None
         if not review_bundle:
             consume_attempt(d,event["id"])
-        refs=event.get("media",[])
         reviewed=event.get("source_reviews",{})
         candidate=dict(assets={},events={event["id"]:event},units={})
         selection={}

@@ -5,6 +5,7 @@ import json
 import os
 from pathlib import Path
 import re
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -16,6 +17,12 @@ INPUTS = ('scripts/studio/render.py', 'scripts/studio/motion.py', 'scripts/studi
           'scripts/hunt_reels/tf_style.py',
           'reels/public/fonts/jakarta-800.woff2', 'reels/public/fonts/mono-700.woff2',
           'reels/public/logo.png')
+
+
+VIDEOS = ('.mov', '.mp4', '.m4v')
+NATIVE_STILLS = ('.jpg', '.jpeg', '.png')
+CONVERT_STILLS = ('.heic', '.heif', '.webp')
+STUDIO_MEDIA = VIDEOS + NATIVE_STILLS + CONVERT_STILLS
 
 
 def digest(path):
@@ -131,7 +138,7 @@ def intake_ids(selected=None, inventory=None, reader=None):
                 if selected is not None and h not in selected: continue
                 if phone_labels.setdefault(h,v)!=v or v.get('private',True) or v.get('candidate_unit') or v.get('decision','Candidate')!='Candidate':
                     blocked.add(h)
-        elif Path(r['Path']).suffix.lower() in ('.mov','.mp4','.m4v','.jpg','.jpeg','.png'):
+        elif Path(r['Path']).suffix.lower() in STUDIO_MEDIA:
             if screen_name(r['Path']) or r['Path'].lower().startswith(('studio-','copy_')):
                 restricted_md5.add(r.get('Hashes',{}).get('md5'))
             else:
@@ -186,7 +193,7 @@ def intake_ids(selected=None, inventory=None, reader=None):
         if h in labels and (label.get('subject')!=labels[h].get('subject') or
                 (label.get('windows') and label['windows']!=labels[h].get('windows'))):
             blocked.add(h)
-        elif label.get('windows'):
+        elif label.get('windows') or label.get('kind')=='photo':
             labels.setdefault(h,label)
     folders=('02_INDEXED_VAULT',) if inventory is not None else ('02_INDEXED_VAULT','Library','06 B-roll (thrift clips for reels)', '01 Inbox (drop new item photos here)')
     for folder in folders:
@@ -198,7 +205,7 @@ def intake_ids(selected=None, inventory=None, reader=None):
                 m = re.fullmatch(r'[A-Za-z_]+/([a-f0-9]{64})/source\.MOV',r['Path'])
                 if m and m[1] in labels and m[1] not in blocked:
                     add(r,'Thrifty Flippaz library',m[1])
-            elif (path.suffix.lower() in ('.mov','.mp4','.m4v','.jpg','.jpeg','.png')
+            elif (path.suffix.lower() in STUDIO_MEDIA
                   and not path.name.lower().startswith(('studio-','copy_'))
                   and '_pipeline' not in path.parts):
                 add(r,'Thrifty Flippaz library')
@@ -248,6 +255,74 @@ def stage(ids, media, transfers=1):
                 mapping[name]=dict(id=file_id,sha256=sha)
                 src.rename(media/name)
     return mapping
+
+
+def check_format(name):
+    suffix = Path(name).suffix.lower()
+    if suffix not in STUDIO_MEDIA:
+        raise ValueError('Unsupported Studio source format')
+    converter = 'heif-convert' if suffix in ('.heic', '.heif') else 'ffmpeg'
+    if suffix in CONVERT_STILLS and not shutil.which(converter):
+        raise ValueError('Studio still converter unavailable')
+
+
+def convert_still(src, target, suffix):
+    """Make one decoded working JPEG, not a creative edit. Never modify the original."""
+    if suffix not in CONVERT_STILLS:
+        raise ValueError('Unsupported Studio still format')
+    check_format('source'+suffix)
+    with tempfile.TemporaryDirectory(dir=target.parent) as tmp:
+        output = Path(tmp)/'working.jpg'
+        cmd = (['heif-convert', '-q', '95', str(src), str(output)]
+               if suffix in ('.heic', '.heif') else
+               ['ffmpeg', '-v', 'error', '-nostdin', '-y', '-i', str(src),
+                '-frames:v', '1', '-q:v', '2', str(output)])
+        subprocess.run(cmd, check=True, capture_output=True, timeout=120)
+        if list(Path(tmp).iterdir()) != [output] or not output.is_file() or output.stat().st_size == 0:
+            raise ValueError('Studio still must decode to exactly one image')
+        subprocess.run(['ffmpeg', '-v', 'error', '-nostdin', '-xerror', '-i', str(output),
+                        '-frames:v', '1', '-f', 'null', '-'], check=True, capture_output=True, timeout=120)
+        output.rename(target)
+
+
+def working_digest(meta):
+    """Old plans refer to original bytes. Converted stills pin both byte identities."""
+    original = meta['sha256']
+    if not re.fullmatch(r'[a-f0-9]{64}', original):
+        raise ValueError('Invalid original digest')
+    if 'working_sha256' not in meta:
+        if 'original_suffix' in meta:
+            raise ValueError('Incomplete Studio working receipt')
+        return original
+    if meta.get('original_suffix') not in CONVERT_STILLS or not re.fullmatch(r'[a-f0-9]{64}', meta['working_sha256']):
+        raise ValueError('Invalid Studio working receipt')
+    return meta['working_sha256']
+
+
+def verified_source_digest(path, meta):
+    if digest(path) != working_digest(meta):
+        raise ValueError('Staged working media changed')
+    return meta['sha256']
+
+
+def prepare_working_media(mapping, media):
+    """After original eligibility/MD5 checks, hand verified working media to Studio."""
+    prepared = {}
+    for name, record in mapping.items():
+        check_format(name)
+        src = media/name
+        verified_source_digest(src, record)
+        suffix = src.suffix.lower()
+        if suffix in CONVERT_STILLS:
+            target = src.with_suffix('.jpg')
+            if target.exists():
+                raise ValueError('Studio working filename collision')
+            convert_still(src,target,suffix)
+            record = dict(record, original_suffix=suffix, working_sha256=digest(target))
+            src.unlink()  # local staging copy only; Drive original is untouched
+            name = target.name
+        prepared[name] = record
+    return prepared
 
 
 def stage_owner_music(media, profile, bundle):
@@ -439,16 +514,29 @@ def restore(plan, media):
         raise ValueError('Legacy plan without source IDs. Use render.py with the original named files.')
     if snapshot()['renderer'] != record['renderer']:
         raise ValueError('Renderer or brand assets changed. Use the recorded revision ' + record['revision'])
+    restore_sources(plan,media)
+
+
+def restore_sources(plan,media):
+    record = plan['studio']
     for name in names(plan):
         meta = record['sources'][name]
         target = media / name
+        expected = working_digest(meta)
         if not target.exists():
             with tempfile.TemporaryDirectory(dir=media) as tmp:
                 src = fetch(meta['id'], Path(tmp))
                 if digest(src) != meta['sha256']:
                     raise ValueError('Drive source changed: ' + name)
-                src.rename(target)
-        elif target.is_symlink() or not target.is_file() or digest(target) != meta['sha256']:
+                if 'working_sha256' in meta:
+                    converted = Path(tmp)/'replay.jpg'
+                    convert_still(src,converted,meta['original_suffix'])
+                    if digest(converted) != expected:
+                        raise ValueError('Studio working conversion changed: ' + name)
+                    converted.rename(target)
+                else:
+                    src.rename(target)
+        elif target.is_symlink() or not target.is_file() or digest(target) != expected:
             raise ValueError('Local source changed: ' + name)
 
 
@@ -482,17 +570,7 @@ def compare(plan, outdir, media):
         raise ValueError('Use an empty output directory (no stale A/B files)')
     record = plan.get('studio', {})
     if record.get('version') == 1:
-        for name in names(plan):
-            meta = record['sources'][name]
-            target = media / name
-            if not target.exists():
-                with tempfile.TemporaryDirectory(dir=media) as tmp:
-                    src = fetch(meta['id'], Path(tmp))
-                    if digest(src) != meta['sha256']:
-                        raise ValueError('Drive source changed: ' + name)
-                    src.rename(target)
-            elif target.is_symlink() or not target.is_file() or digest(target) != meta['sha256']:
-                raise ValueError('Local source changed: ' + name)
+        restore_sources(plan,media)
     else:
         # Plans saved before Studio recorded its inputs downloaded every original into one folder by Drive name;
         # vault originals share names (source.MOV), so those files overwrote each other and the shot-to-file
@@ -688,6 +766,7 @@ def main():
             else:
                 ordinary[name]=record
         check_staged(ordinary,Path('media'),live,labels,blocked)
+        mapping = prepare_working_media(mapping,Path('media'))
         if owner: print(f'Exactly {len(mapping)} originals staged and checksum verified',flush=True)
         if references:
             name_by_hash={}

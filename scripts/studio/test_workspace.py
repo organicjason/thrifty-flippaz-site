@@ -2,6 +2,8 @@
 import tempfile
 import json
 import os
+import shutil
+from types import SimpleNamespace
 from pathlib import Path
 import unittest
 from unittest.mock import patch
@@ -59,6 +61,60 @@ class TestWorkspace(unittest.TestCase):
             w.attach({'shots': [{'src': 'missing.mov'}]}, {}, self.root)
         with self.assertRaisesRegex(ValueError, 'filename'):
             w.names({'shots': [{'src': '../file'}]})
+
+
+class TestStillHandoff(unittest.TestCase):
+    def test_allowlist_and_valid_reviewed_phone_photo(self):
+        sha='a'*64
+        label=dict(kind='photo',subject='object',use='inspection',private=False,
+                   description='A label on the object',objects=[])
+        doc=json.dumps(dict(version=1,labels={sha:label}))
+        entries=[dict(ID='A'*24,Path='photo.HEIC',Hashes={'md5':'a'*32}),
+                 dict(ID='B'*24,Path='clip.MOV',Hashes={'md5':'b'*32}),
+                 dict(ID='C'*24,Path='TF-Intake-Labels-20261219.json',Size=len(doc))]
+        inventory=SimpleNamespace(source='test:',entries=entries,known={},library={})
+        allowed,labels,blocked=w.intake_ids(inventory=inventory,reader=lambda *_:doc)
+        self.assertEqual(set(allowed),{'A'*24,'B'*24})
+        self.assertEqual(labels[sha],label)
+        self.assertNotIn(sha,blocked)
+
+    def test_conversion_uses_original_identity_and_replays(self):
+        with tempfile.TemporaryDirectory() as t:
+            root=Path(t);media=root/'media';media.mkdir()
+            original=root/'photo.HEIC';original.write_bytes(b'original still')
+            shutil.copyfile(original,media/original.name)
+            clip=media/'clip.MOV';clip.write_bytes(b'original video')
+            sha=w.digest(original)
+            records={original.name:dict(id='A'*24,sha256=sha),
+                     clip.name:dict(id='B'*24,sha256=w.digest(clip))}
+            def convert(src,dst,suffix):
+                self.assertEqual(src.read_bytes(),b'original still')
+                self.assertEqual(suffix,'.heic')
+                dst.write_bytes(b'working jpeg')
+            def fetch(_,directory):
+                dst=directory/original.name;shutil.copyfile(original,dst);return dst
+            with patch.object(w,'convert_still',side_effect=convert),patch.object(w.shutil,'which',return_value='/usr/bin/converter'):
+                mapped=w.prepare_working_media(records,media)
+                self.assertEqual(list(mapped),['photo.jpg','clip.MOV'])
+                self.assertEqual(w.verified_source_digest(media/'photo.jpg',mapped['photo.jpg']),sha)
+                self.assertEqual(mapped['clip.MOV'],records['clip.MOV'])
+                plan=dict(shots=[dict(src='photo.jpg')],studio=dict(sources=mapped))
+                other=root/'replay';other.mkdir()
+                with patch.object(w,'fetch',side_effect=fetch):
+                    w.restore_sources(plan,other)
+                self.assertEqual((other/'photo.jpg').read_bytes(),(media/'photo.jpg').read_bytes())
+                (media/'photo.jpg').write_bytes(b'changed')
+                with self.assertRaisesRegex(ValueError,'working media changed'):
+                    w.verified_source_digest(media/'photo.jpg',mapped['photo.jpg'])
+            self.assertEqual(w.digest(original),sha)
+
+    def test_unsupported_or_missing_converter_fails_closed(self):
+        with self.assertRaisesRegex(ValueError,'Unsupported'):
+            w.check_format('photo.dng')
+        with patch.object(w.shutil,'which',return_value=None):
+            with self.assertRaisesRegex(ValueError,'converter unavailable'):
+                w.check_format('photo.heic')
+            w.check_format('clip.mov')
 
 
 class TestDelivery(unittest.TestCase):
