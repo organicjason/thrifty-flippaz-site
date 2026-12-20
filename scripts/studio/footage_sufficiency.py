@@ -124,7 +124,108 @@ def distinct_hunt_sources(group,sources,mapping,sharp,target):
         if x:picks.append(x)
     return picks
 
-def run(rows,measurements,metadata,bible):
+def inspect_edit_history(directory):
+    """Read existing Studio plan/graph/delivery/history JSON records. This is
+    a bounded receipt audit, not proof of global never-used status."""
+    valid=lambda h:isinstance(h,str) and re.fullmatch('[0-9a-f]{64}',h)
+    def digest(v):
+        h=v.get('sha256') if isinstance(v,dict) else None
+        return h if valid(h) else None
+    used=set();exposed=set();documents=sorted(directory.glob('*.json'))
+    def touch(h):
+        if valid(h):used.add(h);exposed.add(h)
+    for p in documents:
+        x=json.loads(p.read_text())
+        studio=x.get('studio') or {}
+        for table in (x.get('sources'),studio.get('sources')):
+            if isinstance(table,dict):
+                exposed.update(h for v in table.values() if (h:=digest(v)))
+        for s in x.get('shots',[]):
+            name=s.get('src');h=digest((studio.get('sources') or {}).get(name))
+            if not h and isinstance(name,str):
+                match=re.fullmatch(r'([0-9a-f]{64})\.[a-zA-Z0-9]+',name)
+                h=match.group(1) if match else None
+            touch(h)
+        graph=x.get('graph')
+        if isinstance(graph,dict):
+            for scene in graph.get('scenes',[]):touch(scene.get('sha256'))
+            exposed.update(h for h in graph.get('source_ids',{}) if valid(h))
+        if isinstance(x.get('assets'),dict):
+            for v in x['assets'].values():
+                h=digest(v)
+                if h and v.get('edits'):touch(h)
+        if p.name.startswith('delivered-'):touch(p.stem[10:])
+    audit=dict(prior_used=sorted(used),prior_exposed=sorted(exposed),records=len(documents))
+    history_exclusions(audit)
+    return audit
+
+def history_exclusions(audit):
+    """Fail closed for explicit novelty tests; exclude even previously exposed
+    sources, not only shots used in a rendered cut. Hashes, not file names."""
+    if not isinstance(audit,dict) or not isinstance(audit.get('records'),int) or audit['records']<1:
+        raise ValueError('Missing inspected edit history')
+    lists=[audit.get(k) for k in ('prior_used','prior_exposed')]
+    if any(not isinstance(xs,list) or any(not isinstance(h,str) or not re.fullmatch('[0-9a-f]{64}',h) for h in xs) for xs in lists):
+        raise ValueError('Invalid edit history digest list')
+    return set(lists[0])|set(lists[1])
+
+def morning_role(s,label):
+    subject=s['policy']['subject']
+    if subject=='coffee':return 'morning'
+    if subject=='road':return 'travel'
+    if subject=='approach':return 'approach'
+    if subject in ('storage','work'):return subject
+    if subject=='storefront' and re.search(r'\b(?:coffee shop|caf[eé])\b',str(label.get('description',''))+' '+str(label.get('objects',[])),re.I):return 'cafe_exterior'
+    return None
+
+def morning_picks(pool,mapping,sharp,target):
+    """One coffee anchor and optional earlier co-located arrival context.
+    Keep distinct candidates, not an obligatory daily checklist. Same-day alone
+    is not sufficient to link cafe/road footage; absent location leaves a solo
+    coffee candidate. A short alternative doesn't inflate primary duration."""
+    def role(n):return morning_role(pool[n],mapping[n]['label'])
+    def cells(n):return set(mapping[n]['capture'].get('cells') or [])
+    bank=[]
+    for n,s in sorted(pool.items()):
+        r=role(n)
+        if not r:continue
+        x=best(n,[(w['use'],*frames(w['start'],w['end'])) for w in s['policy']['windows']],sharp,min_frames=24)
+        if x:bank.append((r,x))
+    coffees=[x for r,x in bank if r=='morning' and x['output_frames']>=MIN_FRAMES]
+    if not coffees:return [],[],[]
+    def compatible(x,y):
+        a,b=x['src'],y['src']
+        return (pool[a]['captured']<=pool[b]['captured'] and
+                pool[b]['captured']-pool[a]['captured']<=7200 and bool(cells(a)&cells(b)))
+    choices=[]
+    for coffee in coffees:
+        picks=[coffee]; present=['morning']
+        for r in ('travel','cafe_exterior','approach','storage','work'):
+            usable=[x for rr,x in bank if rr==r and x['output_frames']>=MIN_FRAMES and
+                    (compatible(x,coffee) if r in ('travel','cafe_exterior','approach') else
+                     0<=pool[x['src']]['captured']-pool[coffee['src']]['captured']<=7200)]
+            if usable:
+                picks.append(max(usable,key=lambda x:(x['output_frames'],pool[x['src']]['captured'],x['src'])))
+                present.append(r)
+        choices.append((picks,present))
+    picks,present=max(choices,key=lambda pair:(len(pair[1]),sum(x['output_frames'] for x in pair[0]),-pool[pair[0][0]['src']]['captured']))
+    # Distribute remaining frame budget across distinct optional roles, never
+    # stretch a short clip or exceed the recipe duration.
+    budget=math.floor(target[1]*FPS)
+    if sum(x['output_frames'] for x in picks)>budget:
+        cap=budget//len(picks)
+        picks=[best(x['src'],[(w['use'],*frames(w['start'],w['end'])) for w in pool[x['src']]['policy']['windows']],sharp,cap=cap) for x in picks]
+        picks=[x for x in picks if x]
+        present=[role(x['src']) for x in picks]
+    chosen={x['src'] for x in picks}
+    alternates=[dict(role=r,shot=x) for r,x in bank if x['src'] not in chosen and r=='morning']
+    return picks,present,alternates
+
+def run(rows,measurements,metadata,bible,*,exclude_history=None):
+    input_count=len(rows)
+    exclusions=history_exclusions(exclude_history) if exclude_history is not None else set()
+    rows=[r for r in rows if r['digest'] not in exclusions]
+    excluded=input_count-len(rows)
     # Reuse the same verified source identity/policy and previously established
     # groups. A context-only or absent source is never an editable candidate.
     replay=A.assemble(rows,measurements,metadata)
@@ -189,13 +290,13 @@ def run(rows,measurements,metadata,bible):
     for date in sorted({A.day(s['captured']) for s in sources.values() if s['policy']['subject']=='coffee'}):
         morning={n:s for n,s in sources.items() if A.day(s['captured'])==date and
                  A.datetime.fromtimestamp(s['captured'],A.PT).hour<12}
-        shots=[]
-        for n,s in morning.items():
-            if s['policy']['subject'] not in ('coffee','road','approach','storage','work'):continue
-            x=best(n,[(w['use'],*frames(w['start'],w['end'])) for w in s['policy']['windows']],sharp)
-            if x:shots.append(x)
-        results.append(episode('Morning_Grind',bible['series']['Morning_Grind']['seconds'],shots,morning,sharp,
-                               required=('morning','travel'),present=[s['source_use'] for s in shots]))
+        shots,present,alternates=morning_picks(morning,mapping,sharp,bible['series']['Morning_Grind']['seconds'])
+        if not shots:continue
+        names={x['src'] for x in shots}
+        result=episode('Morning_Grind',bible['series']['Morning_Grind']['seconds'],shots,
+                       {n:morning[n] for n in names},sharp,required=('morning','travel'),present=present)
+        result.update(capture_date=date,roles=present,alternate_options=alternates)
+        results.append(result)
     # A multi-item walkthrough is a different story from the same-item insert.
     # Only explicit weekly-haul visible moments inside listed review ranges count.
     haul=defaultdict(list)
@@ -216,7 +317,9 @@ def run(rows,measurements,metadata,bible):
                                {n:sources[n] for n in names},sharp,
                                required=('overview','multiple_distinct_details'),
                                present=[*selected, *(['multiple_distinct_details'] if len(set(selected)-{'overview'})>=3 else [])]))
-    return dict(records=replay['records'],verified_editable_originals=len(sources),results=results)
+    return dict(records=replay['records'],input_records=input_count,excluded_prior_sources=excluded,
+                history_records=exclude_history['records'] if exclude_history is not None else None,
+                verified_editable_originals=len(sources),results=results)
 
 def main():
     p=argparse.ArgumentParser(description=__doc__)
@@ -226,11 +329,16 @@ def main():
     p.add_argument('--bible',required=True,type=Path)
     p.add_argument('--media',required=True,type=Path)
     p.add_argument('--output',required=True,type=Path)
+    history=p.add_mutually_exclusive_group()
+    history.add_argument('--exclude-history',type=Path,help='Existing inspected prior edit hash audit; no prior sources are eligible')
+    history.add_argument('--history-dir',type=Path,help='Audit existing Studio receipt JSON files and exclude exposed hashes')
     a=p.parse_args(); m=json.loads(a.measurements.read_text())
     for name,row in m.items():
         with (a.media/name).open('rb') as f:
             if hashlib.file_digest(f,'sha256').hexdigest()!=row['sha256']:raise ValueError('Source bytes changed')
-    r=run(json.loads(a.manifest.read_text()),m,json.loads(a.metadata.read_text()),json.loads(a.bible.read_text()))
+    r=run(json.loads(a.manifest.read_text()),m,json.loads(a.metadata.read_text()),json.loads(a.bible.read_text()),
+          exclude_history=(inspect_edit_history(a.history_dir) if a.history_dir else
+                           json.loads(a.exclude_history.read_text()) if a.exclude_history else None))
     with a.output.open('x') as f:json.dump(r,f,indent=2)
     for x in r['results']:print({k:v for k,v in x.items() if k!='plan'})
 if __name__=='__main__':main()
