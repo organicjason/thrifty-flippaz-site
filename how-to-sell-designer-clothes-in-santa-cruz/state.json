@@ -2,7 +2,7 @@
  "slug": "how-to-sell-designer-clothes-in-santa-cruz",
  "guide": "src/content/guides/how-to-sell-designer-clothes-in-santa-cruz.md",
  "title": "How to sell designer clothes in Santa Cruz",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "Designer label",
@@ -12,7 +12,10 @@
     "Chanel label tag"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "First, sort by tier \u2014 \u201cdesigner\u201d covers three different markets",
+   "description": "Designer label",
+   "inconclusive": 1
   },
   {
    "point": "Size/materials tag",
@@ -22,7 +25,10 @@
     "clothing size materials tag"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Send a photo of the label. Get the eBay reality check.",
+   "description": "Size/materials tag",
+   "inconclusive": 1
   },
   {
    "point": "Label and materials tag",
@@ -35,7 +41,10 @@
     "https://live.staticflickr.com/3651/3638011059_517a91eba2.jpg",
     "https://live.staticflickr.com/65535/48087867208_2c0e96222b_b.jpg"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "How do I know a piece is really designer \u2014 and really worth listing?",
+   "description": "Label and materials tag",
+   "inconclusive": 1
   },
   {
    "point": "Construction details",
@@ -45,7 +54,10 @@
     "Chanel jacket lining seams"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "How do I know a piece is really designer \u2014 and really worth listing?",
+   "description": "Construction details",
+   "inconclusive": 1
   },
   {
    "point": "Single-stitch detail",
@@ -55,7 +67,10 @@
     "single stitch vintage band tee"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "First, sort by tier \u2014 \u201cdesigner\u201d covers three different markets",
+   "description": "Single-stitch detail",
+   "inconclusive": 1
   },
   {
    "point": "Inseam measurements",
@@ -65,7 +80,10 @@
     "denim jeans inseam measurement"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "What designer clothes actually sell for \u2014 sold-price guidance",
+   "description": "Inseam measurements",
+   "inconclusive": 1
   },
   {
    "point": "Sold listings",
@@ -75,7 +93,10 @@
     "eBay sold listings search"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "How do I know a piece is really designer \u2014 and really worth listing?",
+   "description": "Sold listings",
+   "inconclusive": 1
   }
  ],
  "complete": false

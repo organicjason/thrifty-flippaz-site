@@ -2,13 +2,13 @@
  "slug": "is-my-old-china-worth-anything",
  "guide": "src/content/guides/is-my-old-china-worth-anything.md",
  "title": "Is my old china worth anything?",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "How to tell what china you have",
-   "section": null,
+   "section": "How to tell what china you have",
    "query": "How to tell what china you have",
-   "description": null,
+   "description": "How to tell what china you have",
    "alt": null,
    "tag": null,
    "anchor": "How to tell what china you have",
@@ -16,7 +16,8 @@
     "How to tell what china you have"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "backstamp",
@@ -39,9 +40,9 @@
   },
   {
    "point": "What decides the value",
-   "section": null,
+   "section": "What decides the value",
    "query": "What decides the value",
-   "description": null,
+   "description": "What decides the value",
    "alt": null,
    "tag": null,
    "anchor": "What decides the value",
@@ -51,32 +52,37 @@
    "seen": [
     "https://live.staticflickr.com/5605/15822575575_a36cc05d66_b.jpg"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Maker and pattern",
-   "section": null,
+   "section": "What decides the value",
    "query": "Maker and pattern",
-   "description": null,
+   "description": "Maker and pattern",
    "alt": null,
    "tag": null,
    "anchor": "Maker and pattern",
    "tried": [
-    "Maker and pattern"
+    "Maker and pattern",
+    "Maker and pattern label"
    ],
    "seen": [
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Quilt%2C_Center_Square_and_Bars_pattern_MET_ADA3351.jpg/1280px-Quilt%2C_Center_Square_and_Bars_pattern_MET_ADA3351.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Quilt%2C_Center_Square_and_Bars_pattern_MET_200584.jpg/1280px-Quilt%2C_Center_Square_and_Bars_pattern_MET_200584.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Pattern-makers_of_Ganz_parent_factory_in_the_begionning_of_the_20th_century.jpg/1280px-Pattern-makers_of_Ganz_parent_factory_in_the_begionning_of_the_20th_century.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/%22Pattern_Makers%22_Laburnum_Street-Prinny_Hill_Road%2C_Haslingden_-_geograph.org.uk_-_2140198.jpg/1280px-%22Pattern_Makers%22_Laburnum_Street-Prinny_Hill_Road%2C_Haslingden_-_geograph.org.uk_-_2140198.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://upload.wikimedia.org/wikipedia/commons/6/69/Arthur_Jackson_%5E_Co_Ltd%2C_Pattern_Makers%2C_Rastrick_Common_-_geograph.org.uk_-_6006455.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    "https://upload.wikimedia.org/wikipedia/commons/2/29/Kit_by_Unknown_Maker_made_in_the_17th_Century.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/6/69/Arthur_Jackson_%5E_Co_Ltd%2C_Pattern_Makers%2C_Rastrick_Common_-_geograph.org.uk_-_6006455.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/f/f7/Kit_by_Unknown_Maker_made_in_the_17th_Century_%28cropped%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
    "dry": 0
   },
   {
    "point": "Condition",
-   "section": null,
+   "section": "What decides the value",
    "query": "Condition",
-   "description": null,
+   "description": "Condition",
    "alt": null,
    "tag": null,
    "anchor": "Condition",
@@ -84,13 +90,14 @@
     "Condition"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Completeness",
-   "section": null,
+   "section": "What decides the value",
    "query": "Completeness",
-   "description": null,
+   "description": "Completeness",
    "alt": null,
    "tag": null,
    "anchor": "Completeness",
@@ -98,13 +105,14 @@
     "Completeness"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Replacement demand",
-   "section": null,
+   "section": "What decides the value",
    "query": "Replacement demand",
-   "description": null,
+   "description": "Replacement demand",
    "alt": null,
    "tag": null,
    "anchor": "Replacement demand",
@@ -112,13 +120,14 @@
     "Replacement demand"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Where to sell antique dishes",
-   "section": null,
+   "section": "Where to sell antique dishes",
    "query": "Where to sell antique dishes",
-   "description": null,
+   "description": "Where to sell antique dishes",
    "alt": null,
    "tag": null,
    "anchor": "Where to sell antique dishes",
@@ -126,7 +135,8 @@
     "Where to sell antique dishes"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   }
  ],
  "complete": false

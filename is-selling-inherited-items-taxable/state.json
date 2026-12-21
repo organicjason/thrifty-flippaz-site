@@ -2,13 +2,13 @@
  "slug": "is-selling-inherited-items-taxable",
  "guide": "src/content/guides/is-selling-inherited-items-taxable.md",
  "title": "Is selling inherited items taxable?",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "What is my basis in something I inherited",
-   "section": null,
+   "section": "What is my basis in something I inherited?",
    "query": "What is my basis in something I inherited",
-   "description": null,
+   "description": "What is my basis in something I inherited",
    "alt": null,
    "tag": null,
    "anchor": "What is my basis in something I inherited",
@@ -16,13 +16,14 @@
     "What is my basis in something I inherited"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "fair market value at the date of the person's death",
-   "section": null,
+   "section": "What is my basis in something I inherited?",
    "query": "fair market value at the date of the person's death",
-   "description": null,
+   "description": "fair market value at the date of the person's death",
    "alt": null,
    "tag": null,
    "anchor": "fair market value at the date of the person's death",
@@ -32,13 +33,14 @@
    "seen": [
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Rosa_Bonheur%2C_The_Horse_Fair%2C_1852%E2%80%9355.jpg/1280px-Rosa_Bonheur%2C_The_Horse_Fair%2C_1852%E2%80%9355.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "fair market value on the alternate valuation date",
-   "section": null,
+   "section": "What is my basis in something I inherited?",
    "query": "fair market value on the alternate valuation date",
-   "description": null,
+   "description": "fair market value on the alternate valuation date",
    "alt": null,
    "tag": null,
    "anchor": "fair market value on the alternate valuation date",
@@ -46,13 +48,14 @@
     "fair market value on the alternate valuation date"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "When do I owe tax on selling inherited items",
-   "section": null,
+   "section": "When do I owe tax on selling inherited items?",
    "query": "When do I owe tax on selling inherited items",
-   "description": null,
+   "description": "When do I owe tax on selling inherited items",
    "alt": null,
    "tag": null,
    "anchor": "When do I owe tax on selling inherited items",
@@ -60,13 +63,14 @@
     "When do I owe tax on selling inherited items"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Is there a different rate for collectibles",
-   "section": null,
+   "section": "Is there a different rate for collectibles?",
    "query": "Is there a different rate for collectibles",
-   "description": null,
+   "description": "Is there a different rate for collectibles",
    "alt": null,
    "tag": null,
    "anchor": "Is there a different rate for collectibles",
@@ -76,13 +80,14 @@
    "seen": [
     "https://live.staticflickr.com/7796/17149153828_a5ba09529b_b.jpg"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Do I need to report the sale even if there's no gain",
-   "section": null,
+   "section": "Do I need to report the sale even if there's no gain?",
    "query": "Do I need to report the sale even if there's no gain",
-   "description": null,
+   "description": "Do I need to report the sale even if there's no gain",
    "alt": null,
    "tag": null,
    "anchor": "Do I need to report the sale even if there's no gain",
@@ -90,13 +95,14 @@
     "Do I need to report the sale even if there's no gain"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "What records should I keep",
-   "section": null,
+   "section": "What records should I keep?",
    "query": "What records should I keep",
-   "description": null,
+   "description": "What records should I keep",
    "alt": null,
    "tag": null,
    "anchor": "What records should I keep",
@@ -106,21 +112,27 @@
    "seen": [
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/The_Existence_of_What_Should_Be.jpg/1280px-The_Existence_of_What_Should_Be.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Write down the date of death",
-   "section": null,
+   "section": "What records should I keep?",
    "query": "Write down the date of death",
-   "description": null,
+   "description": "Write down the date of death",
    "alt": null,
    "tag": null,
    "anchor": "Write down the date of death",
    "tried": [
-    "Write down the date of death"
+    "Write down the date of death",
+    "Write down the date of death label"
    ],
    "seen": [
-    "https://live.staticflickr.com/814/41229073911_3d2d1814ce.jpg"
+    "https://live.staticflickr.com/814/41229073911_3d2d1814ce.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/5/52/Cappella_Tornabuoni%2C_Zacharias_Writes_Down_the_Name_of_his_Son_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/6/6d/Cappella_Tornabuoni%2C_Zacharias_Writes_Down_the_Name_of_his_Son_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/7/7c/Domenico_Ghirlandaio_-_Zacharias_Writes_Down_the_Name_of_his_Son_-_WGA8861.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/d/d5/Cappella_Tornabuoni%2C_Zacharias_Writes_Down_the_Name_of_his_Son_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
    "dry": 0
   }

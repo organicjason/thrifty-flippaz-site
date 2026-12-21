@@ -2,7 +2,7 @@
  "slug": "how-long-does-it-really-take-to-sell-an-inherited-collection-yourself",
  "guide": "src/content/guides/how-long-does-it-really-take-to-sell-an-inherited-collection-yourself.md",
  "title": "How long does it really take to sell an inherited collection yourself?",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "The short answer",
@@ -21,23 +21,31 @@
    "query": "The time math, item by item",
    "anchor": "The time math, item by item",
    "tried": [
-    "The time math, item by item"
+    "The time math, item by item",
+    "The time math, item by item label"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 2,
+   "section": "The time math, item by item",
+   "description": "The time math, item by item",
+   "done": true
   },
   {
    "point": "1. Identify & research",
    "query": "1. Identify & research",
    "anchor": "1. Identify & research",
    "tried": [
-    "1. Identify & research"
+    "1. Identify & research",
+    "1. Identify & research label"
    ],
    "seen": [
+    "https://live.staticflickr.com/5126/5279156051_71e8509e2e_b.jpg",
     "https://live.staticflickr.com/7288/16937601581_1b02a81425_b.jpg",
     "https://upload.wikimedia.org/wikipedia/commons/9/9f/Percent_of_Christians_by_Country%E2%80%93Pew_Research_2011.svg"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "The time math, item by item",
+   "description": "1. Identify & research"
   },
   {
    "point": "10\u201320 min",
@@ -59,13 +67,20 @@
    "query": "2. Photograph",
    "anchor": "2. Photograph",
    "tried": [
-    "2. Photograph"
+    "2. Photograph",
+    "2. Photograph label"
    ],
    "seen": [
     "https://live.staticflickr.com/5588/15174117236_cb5b682816_b.jpg",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Photographer_taking_a_group_photograph_of_smiling_students_in_front_of_the_Tokyo_station%2C_Marunouchi%2C_Japan.jpg/1280px-Photographer_taking_a_group_photograph_of_smiling_students_in_front_of_the_Tokyo_station%2C_Marunouchi%2C_Japan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/05/Photographer_taking_a_group_photograph_of_smiling_students_in_front_of_the_Tokyo_station%2C_Marunouchi%2C_Japan.jpg/1280px-Photographer_taking_a_group_photograph_of_smiling_students_in_front_of_the_Tokyo_station%2C_Marunouchi%2C_Japan.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Black_Label_Society_%E2%80%93_Tons_of_Rock_2026-2.jpg/1280px-Black_Label_Society_%E2%80%93_Tons_of_Rock_2026-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/b/b6/Label_stop_-_geograph.org.uk_-_706631.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/c/ce/Label_stop_-_geograph.org.uk_-_461161.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/f/ff/Label_Stop_-_geograph.org.uk_-_371374.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "The time math, item by item",
+   "description": "2. Photograph"
   },
   {
    "point": "~5 min",
@@ -80,7 +95,10 @@
     "https://upload.wikimedia.org/wikipedia/commons/9/9d/Park_Min-young_at_Incheon_Airport_on_02032026_%285%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/f/f2/20220401_Kim_Min-ha_%EA%B9%80%EB%AF%BC%ED%95%98_ELLE_Taiwan_%285%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "The time math, item by item",
+   "description": "~5 min",
+   "inconclusive": 1
   },
   {
    "point": "3. Write & list",
@@ -90,22 +108,32 @@
     "3. Write & list"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "The time math, item by item",
+   "description": "3. Write & list",
+   "inconclusive": 1
   },
   {
    "point": "~5\u20137 min",
    "query": "~5\u20137 min",
    "anchor": "~5\u20137 min",
    "tried": [
-    "~5\u20137 min"
+    "~5\u20137 min",
+    "~5\u20137 min label"
    ],
    "seen": [
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/%28Venice%29_The_choice_of_Hercules_-_Giovanni_de_Min_-_gallerie_Accademia_Venice.jpg/1280px-%28Venice%29_The_choice_of_Hercules_-_Giovanni_de_Min_-_gallerie_Accademia_Venice.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1d/Statuette_of_the_god_Min%2C_bronze_-_Museo_Egizio_Turin_C_102_p05.jpg/1280px-Statuette_of_the_god_Min%2C_bronze_-_Museo_Egizio_Turin_C_102_p05.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/2e_Suite_concerto_n%C2%B0_5_en_r%C3%A9_min%2C_arrang%C3%A9_pour_forte-piano_par_L._Adam_-_btv1b90664414_%285_of_7%29.jpg/1280px-2e_Suite_concerto_n%C2%B0_5_en_r%C3%A9_min%2C_arrang%C3%A9_pour_forte-piano_par_L._Adam_-_btv1b90664414_%285_of_7%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Stela_dedicated_by_Ramose_to_the_goddess_Qadesh%2C_shown_between_Min_and_Reshep%2C_limestone_-_Museo_Egizio%2C_Turin_C_1601_p01.jpg/1280px-Stela_dedicated_by_Ramose_to_the_goddess_Qadesh%2C_shown_between_Min_and_Reshep%2C_limestone_-_Museo_Egizio%2C_Turin_C_1601_p01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a7/Relief_of_the_god_Amun-Min_-_New_Kingdom_-_limestone_-_Luxor_Museum.jpg/1280px-Relief_of_the_god_Amun-Min_-_New_Kingdom_-_limestone_-_Luxor_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Statuette_of_the_god_Min%2C_bronze_-_Museo_Egizio_Turin_C_102_p03.jpg/1280px-Statuette_of_the_god_Min%2C_bronze_-_Museo_Egizio_Turin_C_102_p03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/2e_Suite_concerto_n%C2%B0_5_en_r%C3%A9_min%2C_arrang%C3%A9_pour_forte-piano_par_L._Adam_-_btv1b90664414_%287_of_7%29.jpg/1280px-2e_Suite_concerto_n%C2%B0_5_en_r%C3%A9_min%2C_arrang%C3%A9_pour_forte-piano_par_L._Adam_-_btv1b90664414_%287_of_7%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Caprice_en_R%C3%A9_min._pour_piano_-_btv1b10860793f_%285_of_7%29.jpg/1280px-Caprice_en_R%C3%A9_min._pour_piano_-_btv1b10860793f_%285_of_7%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "The time math, item by item",
+   "description": "~5\u20137 min"
   }
  ],
  "complete": false

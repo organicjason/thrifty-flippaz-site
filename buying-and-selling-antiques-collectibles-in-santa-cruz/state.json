@@ -2,7 +2,7 @@
  "slug": "buying-and-selling-antiques-collectibles-in-santa-cruz",
  "guide": "src/content/guides/buying-and-selling-antiques-collectibles-in-santa-cruz.md",
  "title": "Buying and selling antiques and collectibles in Santa Cruz",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "Maker's mark",
@@ -12,39 +12,53 @@
     "Pyrex backstamp"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Buy furniture and antiques",
+   "description": "Maker's mark",
+   "inconclusive": 1
   },
   {
    "point": "Brand glass marks",
    "query": "Blenko glass label",
    "anchor": "Furniture, glass (Blenko, uranium, Depression)",
    "tried": [
-    "Blenko glass label"
+    "Blenko glass label",
+    "Blenko glass label label"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 2,
+   "section": "Buy furniture and antiques",
+   "description": "Brand glass marks",
+   "done": true
   },
   {
    "point": "Published payout percentage",
    "query": "Crossroads Trading store sign",
    "anchor": "Published payout: cash 25% of their selling price",
    "tried": [
-    "Crossroads Trading store sign"
+    "Crossroads Trading store sign",
+    "Crossroads Trading store sign label"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 2,
+   "section": "Sell clothes",
+   "description": "Published payout percentage",
+   "done": true
   },
   {
    "point": "Buyer's premium terms",
    "query": "Michaan's Auctions",
    "anchor": "buyer's premium 26% (30% online)",
    "tried": [
-    "Michaan's Auctions"
+    "Michaan's Auctions",
+    "Michaan's Auctions label"
    ],
    "seen": [
     "https://live.staticflickr.com/3456/3767140910_ec91f7bc62_b.jpg"
    ],
-   "dry": 0
+   "dry": 1,
+   "section": "High-value pieces: the auction route (outside the county)",
+   "description": "Buyer's premium terms"
   },
   {
    "point": "Coin dealer spot pricing",
@@ -54,17 +68,24 @@
     "Santa Cruz Coin Exchange"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Sell coins and jewelry",
+   "description": "Coin dealer spot pricing",
+   "inconclusive": 1
   },
   {
    "point": "Comic and toy inventory",
    "query": "Atlantis Fantasyworld",
    "anchor": "Comics, toys, and collectibles since 1976",
    "tried": [
-    "Atlantis Fantasyworld"
+    "Atlantis Fantasyworld",
+    "Atlantis Fantasyworld label"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 2,
+   "section": "Sell records, comics, and toys",
+   "description": "Comic and toy inventory",
+   "done": true
   },
   {
    "point": "Record buying hours",
@@ -79,17 +100,24 @@
     "https://live.staticflickr.com/3952/15587803306_d65104bed0_b.jpg",
     "https://live.staticflickr.com/5609/15587803476_32cc95ae32_b.jpg"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "Sell records, comics, and toys",
+   "description": "Record buying hours",
+   "inconclusive": 1
   },
   {
    "point": "Antique postcards and jewelry",
    "query": "Miss Jessie May's Antiques",
    "anchor": "Jewelry (fine and costume), ephemera, vinyl, antique postcards",
    "tried": [
-    "Miss Jessie May's Antiques"
+    "Miss Jessie May's Antiques",
+    "Miss Jessie May's Antiques label"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 2,
+   "section": "Buy furniture and antiques",
+   "description": "Antique postcards and jewelry",
+   "done": true
   }
  ],
  "complete": false

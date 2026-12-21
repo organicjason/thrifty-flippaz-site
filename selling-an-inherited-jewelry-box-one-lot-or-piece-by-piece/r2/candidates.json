@@ -1,0 +1,78 @@
+{
+ "slug": "selling-an-inherited-jewelry-box-one-lot-or-piece-by-piece",
+ "guide": "src/content/guides/selling-an-inherited-jewelry-box-one-lot-or-piece-by-piece.md",
+ "round": 2,
+ "points": [
+  {
+   "point": "What to pull out first",
+   "section": "What to pull out first",
+   "description": "What to pull out first",
+   "alt": null,
+   "tag": null,
+   "anchor": "What to pull out first",
+   "query": "What to pull out first label",
+   "candidates": []
+  },
+  {
+   "point": "14K RGP",
+   "section": "The ring is stamped 14K and has a clear stone. What do I call it?",
+   "description": "14K RGP",
+   "alt": null,
+   "tag": null,
+   "anchor": "14K RGP",
+   "query": "14K RGP label",
+   "candidates": []
+  },
+  {
+   "point": "What did buyers actually pay",
+   "section": "What did buyers actually pay?",
+   "description": "What did buyers actually pay",
+   "alt": null,
+   "tag": null,
+   "anchor": "What did buyers actually pay",
+   "query": "What did buyers actually pay label",
+   "candidates": []
+  },
+  {
+   "point": "What these show",
+   "section": "What did buyers actually pay?",
+   "description": "What these show",
+   "alt": null,
+   "tag": null,
+   "anchor": "What these show",
+   "query": "What these show label",
+   "candidates": []
+  },
+  {
+   "point": "One local offer or several listings",
+   "section": "One local offer or several listings?",
+   "description": "One local offer or several listings",
+   "alt": null,
+   "tag": null,
+   "anchor": "One local offer or several listings",
+   "query": "One local offer or several listings label",
+   "candidates": []
+  },
+  {
+   "point": "Can I start with one picture",
+   "section": "Can I start with one picture?",
+   "description": "Can I start with one picture",
+   "alt": null,
+   "tag": null,
+   "anchor": "Can I start with one picture",
+   "query": "Can I start with one picture label",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:I_am_on_my_own_side_but_I_can_listen.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/7/74/I_am_on_my_own_side_but_I_can_listen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "creator": "Erik Pevernagie",
+     "title": "I am on my own side but I can listen.jpg",
+     "code": "1A"
+    }
+   ]
+  }
+ ]
+}

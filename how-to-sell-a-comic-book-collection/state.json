@@ -2,7 +2,7 @@
  "slug": "how-to-sell-a-comic-book-collection",
  "guide": "src/content/guides/how-to-sell-a-comic-book-collection.md",
  "title": "How to sell a comic book collection",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "Spine stress and detached covers",
@@ -12,7 +12,10 @@
     "comic book spine stress"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "The sort: keys, runs, bulk \u2014 in that order",
+   "description": "Spine stress and detached covers",
+   "inconclusive": 1
   },
   {
    "point": "Box labels",
@@ -22,7 +25,10 @@
     "comic book long box label"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "The sort: keys, runs, bulk \u2014 in that order",
+   "description": "Box labels",
+   "inconclusive": 1
   },
   {
    "point": "Missing pages and cut coupons",
@@ -32,7 +38,10 @@
     "comic book missing coupon"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "The sort: keys, runs, bulk \u2014 in that order",
+   "description": "Missing pages and cut coupons",
+   "inconclusive": 1
   },
   {
    "point": "Colour touch restoration",
@@ -42,7 +51,10 @@
     "comic book color touch restoration"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "The sort: keys, runs, bulk \u2014 in that order",
+   "description": "Colour touch restoration",
+   "inconclusive": 1
   },
   {
    "point": "Trimmed edges",
@@ -52,7 +64,10 @@
     "comic book trimmed edge"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "The sort: keys, runs, bulk \u2014 in that order",
+   "description": "Trimmed edges",
+   "inconclusive": 1
   },
   {
    "point": "Graded sold prices",
@@ -62,7 +77,10 @@
     "CGC graded comic book label"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "What comics actually sell for \u2014 the shape of it",
+   "description": "Graded sold prices",
+   "inconclusive": 1
   },
   {
    "point": "Signed book documentation",
@@ -72,7 +90,10 @@
     "certified witnessed comic signature"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "What about signed books?",
+   "description": "Signed book documentation",
+   "inconclusive": 1
   },
   {
    "point": "Undocumented signature",
@@ -85,7 +106,10 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/10/Robert_L._Short_signature.jpg/1280px-Robert_L._Short_signature.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://upload.wikimedia.org/wikipedia/commons/6/6b/Signature_of_Bob_Kane.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "What about signed books?",
+   "description": "Undocumented signature",
+   "inconclusive": 1
   }
  ],
  "complete": false

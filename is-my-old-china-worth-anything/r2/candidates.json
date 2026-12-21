@@ -1,0 +1,108 @@
+{
+ "slug": "is-my-old-china-worth-anything",
+ "guide": "src/content/guides/is-my-old-china-worth-anything.md",
+ "round": 2,
+ "points": [
+  {
+   "point": "How to tell what china you have",
+   "section": "How to tell what china you have",
+   "description": "How to tell what china you have",
+   "alt": null,
+   "tag": null,
+   "anchor": "How to tell what china you have",
+   "query": "How to tell what china you have label",
+   "candidates": []
+  },
+  {
+   "point": "What decides the value",
+   "section": "What decides the value",
+   "description": "What decides the value",
+   "alt": null,
+   "tag": null,
+   "anchor": "What decides the value",
+   "query": "What decides the value label",
+   "candidates": []
+  },
+  {
+   "point": "Maker and pattern",
+   "section": "What decides the value",
+   "description": "Maker and pattern",
+   "alt": null,
+   "tag": null,
+   "anchor": "Maker and pattern",
+   "query": "Maker and pattern label",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Kit_by_Unknown_Maker_made_in_the_17th_Century.png",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/2/29/Kit_by_Unknown_Maker_made_in_the_17th_Century.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY 3.0",
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "creator": "Unknown authorUnknown author",
+     "title": "Kit by Unknown Maker made in the 17th Century.png",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Kit_by_Unknown_Maker_made_in_the_17th_Century_(cropped).png",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/f/f7/Kit_by_Unknown_Maker_made_in_the_17th_Century_%28cropped%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY 3.0",
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "creator": "Unknown authorUnknown author",
+     "title": "Kit by Unknown Maker made in the 17th Century (cropped).png",
+     "code": "1B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Pattern-makers_of_Ganz_parent_factory_in_the_begionning_of_the_20th_century.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Pattern-makers_of_Ganz_parent_factory_in_the_begionning_of_the_20th_century.jpg/1280px-Pattern-makers_of_Ganz_parent_factory_in_the_begionning_of_the_20th_century.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Szilas",
+     "title": "Pattern-makers of Ganz parent factory in the begionning of the 20th century.jpg",
+     "code": "1C"
+    }
+   ]
+  },
+  {
+   "point": "Condition",
+   "section": "What decides the value",
+   "description": "Condition",
+   "alt": null,
+   "tag": null,
+   "anchor": "Condition",
+   "query": "Condition label",
+   "candidates": []
+  },
+  {
+   "point": "Completeness",
+   "section": "What decides the value",
+   "description": "Completeness",
+   "alt": null,
+   "tag": null,
+   "anchor": "Completeness",
+   "query": "Completeness label",
+   "candidates": []
+  },
+  {
+   "point": "Replacement demand",
+   "section": "What decides the value",
+   "description": "Replacement demand",
+   "alt": null,
+   "tag": null,
+   "anchor": "Replacement demand",
+   "query": "Replacement demand label",
+   "candidates": []
+  },
+  {
+   "point": "Where to sell antique dishes",
+   "section": "Where to sell antique dishes",
+   "description": "Where to sell antique dishes",
+   "alt": null,
+   "tag": null,
+   "anchor": "Where to sell antique dishes",
+   "query": "Where to sell antique dishes label",
+   "candidates": []
+  }
+ ]
+}

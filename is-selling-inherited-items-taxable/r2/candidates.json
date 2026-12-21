@@ -1,0 +1,128 @@
+{
+ "slug": "is-selling-inherited-items-taxable",
+ "guide": "src/content/guides/is-selling-inherited-items-taxable.md",
+ "round": 2,
+ "points": [
+  {
+   "point": "What is my basis in something I inherited",
+   "section": "What is my basis in something I inherited?",
+   "description": "What is my basis in something I inherited",
+   "alt": null,
+   "tag": null,
+   "anchor": "What is my basis in something I inherited",
+   "query": "What is my basis in something I inherited label",
+   "candidates": []
+  },
+  {
+   "point": "fair market value at the date of the person's death",
+   "section": "What is my basis in something I inherited?",
+   "description": "fair market value at the date of the person's death",
+   "alt": null,
+   "tag": null,
+   "anchor": "fair market value at the date of the person's death",
+   "query": "fair market value at the date of the person's death label",
+   "candidates": []
+  },
+  {
+   "point": "fair market value on the alternate valuation date",
+   "section": "What is my basis in something I inherited?",
+   "description": "fair market value on the alternate valuation date",
+   "alt": null,
+   "tag": null,
+   "anchor": "fair market value on the alternate valuation date",
+   "query": "fair market value on the alternate valuation date label",
+   "candidates": []
+  },
+  {
+   "point": "When do I owe tax on selling inherited items",
+   "section": "When do I owe tax on selling inherited items?",
+   "description": "When do I owe tax on selling inherited items",
+   "alt": null,
+   "tag": null,
+   "anchor": "When do I owe tax on selling inherited items",
+   "query": "When do I owe tax on selling inherited items label",
+   "candidates": []
+  },
+  {
+   "point": "Is there a different rate for collectibles",
+   "section": "Is there a different rate for collectibles?",
+   "description": "Is there a different rate for collectibles",
+   "alt": null,
+   "tag": null,
+   "anchor": "Is there a different rate for collectibles",
+   "query": "Is there a different rate for collectibles label",
+   "candidates": []
+  },
+  {
+   "point": "Do I need to report the sale even if there's no gain",
+   "section": "Do I need to report the sale even if there's no gain?",
+   "description": "Do I need to report the sale even if there's no gain",
+   "alt": null,
+   "tag": null,
+   "anchor": "Do I need to report the sale even if there's no gain",
+   "query": "Do I need to report the sale even if there's no gain label",
+   "candidates": []
+  },
+  {
+   "point": "What records should I keep",
+   "section": "What records should I keep?",
+   "description": "What records should I keep",
+   "alt": null,
+   "tag": null,
+   "anchor": "What records should I keep",
+   "query": "What records should I keep label",
+   "candidates": []
+  },
+  {
+   "point": "Write down the date of death",
+   "section": "What records should I keep?",
+   "description": "Write down the date of death",
+   "alt": null,
+   "tag": null,
+   "anchor": "Write down the date of death",
+   "query": "Write down the date of death label",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Cappella_Tornabuoni,_Zacharias_Writes_Down_the_Name_of_his_Son_01.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/d/d5/Cappella_Tornabuoni%2C_Zacharias_Writes_Down_the_Name_of_his_Son_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Domenico Ghirlandaio",
+     "title": "Cappella Tornabuoni, Zacharias Writes Down the Name of his Son 01.jpg",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Cappella_Tornabuoni,_Zacharias_Writes_Down_the_Name_of_his_Son_02.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/5/52/Cappella_Tornabuoni%2C_Zacharias_Writes_Down_the_Name_of_his_Son_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Domenico Ghirlandaio",
+     "title": "Cappella Tornabuoni, Zacharias Writes Down the Name of his Son 02.jpg",
+     "code": "1B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Cappella_Tornabuoni,_Zacharias_Writes_Down_the_Name_of_his_Son_03.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/6/6d/Cappella_Tornabuoni%2C_Zacharias_Writes_Down_the_Name_of_his_Son_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Domenico Ghirlandaio",
+     "title": "Cappella Tornabuoni, Zacharias Writes Down the Name of his Son 03.jpg",
+     "code": "1C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Domenico_Ghirlandaio_-_Zacharias_Writes_Down_the_Name_of_his_Son_-_WGA8861.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/7/7c/Domenico_Ghirlandaio_-_Zacharias_Writes_Down_the_Name_of_his_Son_-_WGA8861.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Domenico Ghirlandaio",
+     "title": "Domenico Ghirlandaio - Zacharias Writes Down the Name of his Son - WGA8861.jpg",
+     "code": "1D"
+    }
+   ]
+  }
+ ]
+}

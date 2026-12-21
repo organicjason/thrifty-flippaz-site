@@ -2,13 +2,13 @@
  "slug": "is-my-old-silverware-worth-anything",
  "guide": "src/content/guides/is-my-old-silverware-worth-anything.md",
  "title": "Is my old silverware worth anything?",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "Is it sterling or plate",
-   "section": null,
+   "section": "Is it sterling or plate?",
    "query": "Is it sterling or plate",
-   "description": null,
+   "description": "Is it sterling or plate",
    "alt": null,
    "tag": null,
    "anchor": "Is it sterling or plate",
@@ -21,7 +21,8 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/93/Sanborn_Fire_Insurance_Map_from_Sterling_City%2C_Sterling_County%2C_Texas%2C_1927%2C_Plate_0002.jpg/1280px-Sanborn_Fire_Insurance_Map_from_Sterling_City%2C_Sterling_County%2C_Texas%2C_1927%2C_Plate_0002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://upload.wikimedia.org/wikipedia/commons/1/17/PS5_sterling_silver_plates.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Sterling",
@@ -44,9 +45,9 @@
   },
   {
    "point": "EP, EPNS, Silverplate or A1",
-   "section": null,
+   "section": "Is it sterling or plate?",
    "query": "EP, EPNS, Silverplate or A1",
-   "description": null,
+   "description": "EP, EPNS, Silverplate or A1",
    "alt": null,
    "tag": null,
    "anchor": "EP, EPNS, Silverplate or A1",
@@ -54,13 +55,14 @@
     "EP, EPNS, Silverplate or A1"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "What sterling silverware is worth",
-   "section": null,
+   "section": "What sterling silverware is worth",
    "query": "What sterling silverware is worth",
-   "description": null,
+   "description": "What sterling silverware is worth",
    "alt": null,
    "tag": null,
    "anchor": "What sterling silverware is worth",
@@ -68,13 +70,14 @@
     "What sterling silverware is worth"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "At least its metal",
-   "section": null,
+   "section": "What sterling silverware is worth",
    "query": "At least its metal",
-   "description": null,
+   "description": "At least its metal",
    "alt": null,
    "tag": null,
    "anchor": "At least its metal",
@@ -82,13 +85,14 @@
     "At least its metal"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "More for the right pattern",
-   "section": null,
+   "section": "What sterling silverware is worth",
    "query": "More for the right pattern",
-   "description": null,
+   "description": "More for the right pattern",
    "alt": null,
    "tag": null,
    "anchor": "More for the right pattern",
@@ -100,13 +104,14 @@
     "https://upload.wikimedia.org/wikipedia/commons/4/4d/Builder_design_pattern_sequence1.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/b/bc/StateLibQld_2_199287_Wirraway_aircraft_flying_in_the_formation_pattern%2C_Flights_Echelon_Right_during_the_WWII.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Knives are different",
-   "section": null,
+   "section": "What sterling silverware is worth",
    "query": "Knives are different",
-   "description": null,
+   "description": "Knives are different",
    "alt": null,
    "tag": null,
    "anchor": "Knives are different",
@@ -119,13 +124,14 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Pocket_knive_%28penknife%29_from_German_bicycle_retailer_Polo_in_three_different_states_%28photomontage_V2%2C_more_dense%29.jpg/1280px-Pocket_knive_%28penknife%29_from_German_bicycle_retailer_Polo_in_three_different_states_%28photomontage_V2%2C_more_dense%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Pocket_knive_%28penknife%29_from_German_bicycle_retailer_Polo_in_three_different_states_%28photomontage%29.jpg/1280px-Pocket_knive_%28penknife%29_from_German_bicycle_retailer_Polo_in_three_different_states_%28photomontage%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Where to sell antique silverware",
-   "section": null,
+   "section": "Where to sell antique silverware",
    "query": "Where to sell antique silverware",
-   "description": null,
+   "description": "Where to sell antique silverware",
    "alt": null,
    "tag": null,
    "anchor": "Where to sell antique silverware",
@@ -133,7 +139,8 @@
     "Where to sell antique silverware"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   }
  ],
  "complete": false
