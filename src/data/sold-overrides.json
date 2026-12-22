@@ -1,4 +1,5 @@
 {
+  "version": 1,
   "items": {
     "257817899117": {
       "soldAt": "2026-11-21",
@@ -66,6 +67,5 @@
       "qty": 1,
       "note": "Owner confirmed sold. Date is the inventory update date. Transaction date, amount and channel unreported. Marketplace listing 1965684157740110 marked sold."
     }
-  },
-  "version": 1
+  }
 }
