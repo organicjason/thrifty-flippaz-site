@@ -11,7 +11,9 @@
         "evidence": [
           "data/marketplace/marketplace-posted.json (Dash)"
         ]
-      }
+      },
+      "pipeline_state": "LISTED",
+      "last_error": ""
     },
     "aau-junior-olympics-swimming-medals-10": {
       "facebook_marketplace": {
@@ -23,7 +25,9 @@
         "evidence": [
           "data/marketplace/marketplace-posted.json (Dash)"
         ]
-      }
+      },
+      "pipeline_state": "LISTED",
+      "last_error": ""
     },
     "aau-spaau-swimming-medals-70": {
       "facebook_marketplace": {
@@ -35,7 +39,17 @@
         "evidence": [
           "data/marketplace/marketplace-posted.json (Dash)"
         ]
-      }
+      },
+      "pipeline_state": "LISTED",
+      "last_error": ""
+    },
+    "california-coin-club-medals-lot-5": {
+      "pipeline_state": "SOLD",
+      "last_error": ""
+    },
+    "collectible-sewing-thimbles-lot": {
+      "pipeline_state": "SOLD",
+      "last_error": ""
     },
     "cycling-caps-lot-2003": {
       "facebook_marketplace": {
@@ -47,7 +61,9 @@
         "evidence": [
           "data/marketplace/marketplace-posted.json (Dash)"
         ]
-      }
+      },
+      "pipeline_state": "LISTED",
+      "last_error": ""
     },
     "davis-sanford-traverse-tripod": {
       "facebook_marketplace": {
@@ -59,7 +75,9 @@
         "evidence": [
           "data/marketplace/marketplace-posted.json (Dash)"
         ]
-      }
+      },
+      "pipeline_state": "LISTED",
+      "last_error": ""
     },
     "dennis-the-menace-signed-sketches": {
       "facebook_marketplace": {
@@ -71,7 +89,9 @@
         "evidence": [
           "data/marketplace/marketplace-posted.json (Dash)"
         ]
-      }
+      },
+      "pipeline_state": "LISTED",
+      "last_error": ""
     },
     "digitalfoto-chameleon-mini-led-tube-lights": {
       "facebook_marketplace": {
@@ -83,7 +103,9 @@
         "evidence": [
           "data/marketplace/marketplace-posted.json (Dash)"
         ]
-      }
+      },
+      "pipeline_state": "LISTED",
+      "last_error": ""
     },
     "eli-wallach-tuco-photo-best-wishes": {
       "facebook_marketplace": {
@@ -95,7 +117,9 @@
         "evidence": [
           "data/marketplace/marketplace-posted.json (Dash)"
         ]
-      }
+      },
+      "pipeline_state": "LISTED",
+      "last_error": ""
     },
     "estate-lot-pog-slammers-tokens": {
       "facebook_marketplace": {
@@ -107,7 +131,17 @@
         "evidence": [
           "data/marketplace/marketplace-posted.json (Dash)"
         ]
-      }
+      },
+      "pipeline_state": "LISTED",
+      "last_error": ""
+    },
+    "fats-domino-blue-monday-sketch": {
+      "pipeline_state": "SOLD",
+      "last_error": ""
+    },
+    "fats-domino-piano-self-portrait-sketch": {
+      "pipeline_state": "SOLD",
+      "last_error": ""
     },
     "hazel-atlas-butter-churn": {
       "facebook_marketplace": {
@@ -119,7 +153,17 @@
         "evidence": [
           "data/marketplace/marketplace-posted.json (Dash)"
         ]
-      }
+      },
+      "pipeline_state": "LISTED",
+      "last_error": ""
+    },
+    "ibew-neca-ohms-law-formula-wheel-medal-token": {
+      "pipeline_state": "SOLD",
+      "last_error": ""
+    },
+    "ice-o-mat": {
+      "pipeline_state": "SOLD",
+      "last_error": ""
     },
     "ironwood-bear-carving-fish": {
       "facebook_marketplace": {
@@ -131,7 +175,13 @@
         "evidence": [
           "data/marketplace/marketplace-posted.json (Dash)"
         ]
-      }
+      },
+      "pipeline_state": "LISTED",
+      "last_error": ""
+    },
+    "kantex-leathers-suede-trucker-jacket": {
+      "pipeline_state": "SOLD",
+      "last_error": ""
     },
     "kristi-smart-black-frock-coat": {
       "facebook_marketplace": {
@@ -143,7 +193,9 @@
         "evidence": [
           "data/marketplace/marketplace-posted.json (Dash)"
         ]
-      }
+      },
+      "pipeline_state": "LISTED",
+      "last_error": ""
     },
     "mexican-serape-poncho": {
       "facebook_marketplace": {
@@ -155,7 +207,9 @@
         "evidence": [
           "data/marketplace/marketplace-posted.json (Dash)"
         ]
-      }
+      },
+      "pipeline_state": "LISTED",
+      "last_error": ""
     },
     "mother-the-runaway-jeans": {
       "facebook_marketplace": {
@@ -167,7 +221,21 @@
         "evidence": [
           "data/marketplace/marketplace-posted.json (Dash)"
         ]
-      }
+      },
+      "pipeline_state": "LISTED",
+      "last_error": ""
+    },
+    "movie-lobby-cards-lot": {
+      "pipeline_state": "SOLD",
+      "last_error": ""
+    },
+    "pickard-great-seal-plate": {
+      "pipeline_state": "SOLD",
+      "last_error": ""
+    },
+    "polo-ralph-lauren-rugby-shirt-90s": {
+      "pipeline_state": "SOLD",
+      "last_error": ""
     },
     "rockport-ohio-school-warrants-1888": {
       "facebook_marketplace": {
@@ -179,7 +247,9 @@
         "evidence": [
           "data/marketplace/marketplace-posted.json (Dash)"
         ]
-      }
+      },
+      "pipeline_state": "LISTED",
+      "last_error": ""
     },
     "scout-jamboree-1947-neckerchief": {
       "facebook_marketplace": {
@@ -191,7 +261,9 @@
         "evidence": [
           "data/marketplace/marketplace-posted.json (Dash)"
         ]
-      }
+      },
+      "pipeline_state": "LISTED",
+      "last_error": ""
     },
     "signed-ceramic-portrait-mask-sculpture": {
       "facebook_marketplace": {
@@ -203,7 +275,13 @@
         "evidence": [
           "data/marketplace/marketplace-posted.json (Dash)"
         ]
-      }
+      },
+      "pipeline_state": "LISTED",
+      "last_error": ""
+    },
+    "ute-mountain-pottery-vase": {
+      "pipeline_state": "SOLD",
+      "last_error": ""
     }
   }
 }

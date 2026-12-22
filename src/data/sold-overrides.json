@@ -1,4 +1,5 @@
 {
+  "version": 1,
   "items": {
     "257817899117": {
       "soldAt": "2026-11-21",
@@ -59,7 +60,12 @@
       "qty": 1,
       "order": "LOCAL-2026-11-26-movie-lobby-cards-lot",
       "note": "Sold Marketplace 2026-11-26 for $50 cash; reported by Jay"
+    },
+    "ice-o-mat": {
+      "soldAt": "2026-12-22",
+      "source": "manual",
+      "qty": 1,
+      "note": "Owner confirmed sold. Date is the inventory update date. Transaction date, amount and channel unreported. Marketplace listing 1965684157740110 marked sold."
     }
-  },
-  "version": 1
+  }
 }
