@@ -2,7 +2,7 @@
  "slug": "where-can-i-sell-my-clothes-for-cash-today",
  "guide": "src/content/guides/where-can-i-sell-my-clothes-for-cash-today.md",
  "title": "Where can I sell my clothes for cash today?",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "The short answer",
@@ -22,9 +22,9 @@
   },
   {
    "point": "Where can I sell used clothes for cash in person",
-   "section": null,
+   "section": "Where can I sell used clothes for cash in person?",
    "query": "Where can I sell used clothes for cash in person",
-   "description": null,
+   "description": "Where can I sell used clothes for cash in person",
    "alt": null,
    "tag": null,
    "anchor": "Where can I sell used clothes for cash in person",
@@ -32,13 +32,14 @@
     "Where can I sell used clothes for cash in person"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Crossroads Trading",
-   "section": null,
+   "section": "Where can I sell used clothes for cash in person?",
    "query": "Crossroads Trading",
-   "description": null,
+   "description": "Crossroads Trading",
    "alt": null,
    "tag": null,
    "anchor": "Crossroads Trading",
@@ -51,13 +52,14 @@
     "https://upload.wikimedia.org/wikipedia/commons/2/2f/Crossroads_at_Green_Ore_-_geograph.org.uk_-_1266939.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/3/3e/Crossroads_Bar%2C_Malin_Head_-_geograph.org.uk_-_1382746.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Freestyle Clothing Exchange",
-   "section": null,
+   "section": "Where can I sell used clothes for cash in person?",
    "query": "Freestyle Clothing Exchange",
-   "description": null,
+   "description": "Freestyle Clothing Exchange",
    "alt": null,
    "tag": null,
    "anchor": "Freestyle Clothing Exchange",
@@ -65,13 +67,14 @@
     "Freestyle Clothing Exchange"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "How much do you get for selling clothes for cash",
-   "section": null,
+   "section": "How much do you get for selling clothes for cash?",
    "query": "How much do you get for selling clothes for cash",
-   "description": null,
+   "description": "How much do you get for selling clothes for cash",
    "alt": null,
    "tag": null,
    "anchor": "How much do you get for selling clothes for cash",
@@ -79,7 +82,8 @@
     "How much do you get for selling clothes for cash"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "picks",
@@ -102,9 +106,9 @@
   },
   {
    "point": "When is cash today the wrong move",
-   "section": null,
+   "section": "When is cash today the wrong move?",
    "query": "When is cash today the wrong move",
-   "description": null,
+   "description": "When is cash today the wrong move",
    "alt": null,
    "tag": null,
    "anchor": "When is cash today the wrong move",
@@ -112,7 +116,8 @@
     "When is cash today the wrong move"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   }
  ],
  "complete": false

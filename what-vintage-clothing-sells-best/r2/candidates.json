@@ -1,0 +1,108 @@
+{
+ "slug": "what-vintage-clothing-sells-best",
+ "guide": "src/content/guides/what-vintage-clothing-sells-best.md",
+ "round": 2,
+ "points": [
+  {
+   "point": "The categories that move",
+   "section": "The categories that move",
+   "description": "The categories that move",
+   "alt": null,
+   "tag": null,
+   "anchor": "The categories that move",
+   "query": "The categories that move label",
+   "candidates": []
+  },
+  {
+   "point": "Band, tour and promo T-shirts",
+   "section": "The categories that move",
+   "description": "Band, tour and promo T-shirts",
+   "alt": null,
+   "tag": null,
+   "anchor": "Band, tour and promo T-shirts",
+   "query": "Band, tour and promo T-shirts label",
+   "candidates": []
+  },
+  {
+   "point": "Jackets",
+   "section": "The categories that move",
+   "description": "Jackets",
+   "alt": null,
+   "tag": null,
+   "anchor": "Jackets",
+   "query": "Jackets label",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:1960s_Aviakit_label.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/1960s_Aviakit_label.jpg/1280px-1960s_Aviakit_label.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "creator": "Timken Bearing",
+     "title": "1960s Aviakit label.jpg",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Evening_jacket_MET_CI66.58.1_label.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/c/c1/Evening_jacket_MET_CI66.58.1_label.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "Jeanne Lanvin / Lanvin",
+     "title": "Evening jacket MET CI66.58.1 label.jpg",
+     "code": "1B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Gani_Designs_Leather_Jacket_(Label).JPG",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Gani_Designs_Leather_Jacket_%28Label%29.JPG/1280px-Gani_Designs_Leather_Jacket_%28Label%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "creator": "Sybarite001",
+     "title": "Gani Designs Leather Jacket (Label).JPG",
+     "code": "1C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Jacket_MET_C.I.57.20.2_label.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Jacket_MET_C.I.57.20.2_label.jpg/1280px-Jacket_MET_C.I.57.20.2_label.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "",
+     "title": "Jacket MET C.I.57.20.2 label.jpg",
+     "code": "1D"
+    }
+   ]
+  },
+  {
+   "point": "Sportswear",
+   "section": "The categories that move",
+   "description": "Sportswear",
+   "alt": null,
+   "tag": null,
+   "anchor": "Sportswear",
+   "query": "Sportswear label",
+   "candidates": []
+  },
+  {
+   "point": "Designer",
+   "section": "The categories that move",
+   "description": "Designer",
+   "alt": null,
+   "tag": null,
+   "anchor": "Designer",
+   "query": "Designer label",
+   "candidates": []
+  },
+  {
+   "point": "What decides the price",
+   "section": "What decides the price",
+   "description": "What decides the price",
+   "alt": null,
+   "tag": null,
+   "anchor": "What decides the price",
+   "query": "What decides the price label",
+   "candidates": []
+  }
+ ]
+}

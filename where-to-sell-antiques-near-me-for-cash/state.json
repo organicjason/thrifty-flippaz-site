@@ -2,7 +2,7 @@
  "slug": "where-to-sell-antiques-near-me-for-cash",
  "guide": "src/content/guides/where-to-sell-antiques-near-me-for-cash.md",
  "title": "Where to sell antiques near me for cash",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "Who will buy antiques near me",
@@ -14,7 +14,7 @@
    "anchor": "Who will buy antiques near me",
    "tried": [],
    "seen": [],
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Antique shops and dealers",
@@ -28,7 +28,8 @@
     "Antique shops and dealers"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Estate sale companies",
@@ -47,7 +48,8 @@
     "https://upload.wikimedia.org/wikipedia/commons/4/41/Homes_for_sale_in_Hollywoodland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/a/ad/Home_for_Sale_%281909%29_%28ADVERT_87%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Thrifty Flippaz",
@@ -61,7 +63,8 @@
     "Thrifty Flippaz"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Do antique shops buy from individuals",
@@ -75,7 +78,8 @@
     "Do antique shops buy from individuals"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Before you sell anything for cash",
@@ -89,7 +93,8 @@
     "Before you sell anything for cash"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   }
  ],
  "complete": false

@@ -2,21 +2,23 @@
  "slug": "what-is-an-estate-cleanout-and-how-much-does-it-cost",
  "guide": "src/content/guides/what-is-an-estate-cleanout-and-how-much-does-it-cost.md",
  "title": "What is an estate cleanout, and how much does it cost?",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "What does an estate cleanout include",
-   "section": null,
+   "section": "What does an estate cleanout include?",
    "query": "What does an estate cleanout include",
-   "description": null,
+   "description": "What does an estate cleanout include",
    "alt": null,
    "tag": null,
    "anchor": "What does an estate cleanout include",
    "tried": [
-    "What does an estate cleanout include"
+    "What does an estate cleanout include",
+    "What does an estate cleanout include label"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 2,
+   "done": true
   },
   {
    "point": "an estate sale",
@@ -77,17 +79,19 @@
   },
   {
    "point": "The ways to clear a house, compared",
-   "section": null,
+   "section": "The ways to clear a house, compared",
    "query": "The ways to clear a house, compared",
-   "description": null,
+   "description": "The ways to clear a house, compared",
    "alt": null,
    "tag": null,
    "anchor": "The ways to clear a house, compared",
    "tried": [
-    "The ways to clear a house, compared"
+    "The ways to clear a house, compared",
+    "The ways to clear a house, compared label"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 2,
+   "done": true
   },
   {
    "point": "Estate sale company",
@@ -110,31 +114,35 @@
   },
   {
    "point": "Cleanout / junk-removal company",
-   "section": null,
+   "section": "The ways to clear a house, compared",
    "query": "Cleanout / junk-removal company",
-   "description": null,
+   "description": "Cleanout / junk-removal company",
    "alt": null,
    "tag": null,
    "anchor": "Cleanout / junk-removal company",
    "tried": [
-    "Cleanout / junk-removal company"
+    "Cleanout / junk-removal company",
+    "Cleanout / junk-removal company label"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 2,
+   "done": true
   },
   {
    "point": "Consignment for the valuables",
-   "section": null,
+   "section": "The ways to clear a house, compared",
    "query": "Consignment for the valuables",
-   "description": null,
+   "description": "Consignment for the valuables",
    "alt": null,
    "tag": null,
    "anchor": "Consignment for the valuables",
    "tried": [
-    "Consignment for the valuables"
+    "Consignment for the valuables",
+    "Consignment for the valuables label"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 2,
+   "done": true
   }
  ],
  "complete": false

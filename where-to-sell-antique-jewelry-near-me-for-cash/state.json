@@ -2,13 +2,13 @@
  "slug": "where-to-sell-antique-jewelry-near-me-for-cash",
  "guide": "src/content/guides/where-to-sell-antique-jewelry-near-me-for-cash.md",
  "title": "Where to sell antique jewelry near me for cash",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "Who buys antique jewelry for cash",
-   "section": null,
+   "section": "Who buys antique jewelry for cash?",
    "query": "Who buys antique jewelry for cash",
-   "description": null,
+   "description": "Who buys antique jewelry for cash",
    "alt": null,
    "tag": null,
    "anchor": "Who buys antique jewelry for cash",
@@ -16,13 +16,14 @@
     "Who buys antique jewelry for cash"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Gold and silver buyers",
-   "section": null,
+   "section": "Who buys antique jewelry for cash?",
    "query": "Gold and silver buyers",
-   "description": null,
+   "description": "Gold and silver buyers",
    "alt": null,
    "tag": null,
    "anchor": "Gold and silver buyers",
@@ -35,13 +36,14 @@
    "thumb_fail": {
     "https://upload.wikimedia.org/wikipedia/commons/a/aa/Gold_buyers_group_logo.png": 1
    },
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Jewelers",
-   "section": null,
+   "section": "Who buys antique jewelry for cash?",
    "query": "Jewelers",
-   "description": null,
+   "description": "Jewelers",
    "alt": null,
    "tag": null,
    "anchor": "Jewelers",
@@ -54,13 +56,14 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Jewelers_Row.jpg/1280px-Jewelers_Row.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Jewelers_clock_3559.jpg/1280px-Jewelers_clock_3559.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Thrifty Flippaz",
-   "section": null,
+   "section": "Who buys antique jewelry for cash?",
    "query": "Thrifty Flippaz",
-   "description": null,
+   "description": "Thrifty Flippaz",
    "alt": null,
    "tag": null,
    "anchor": "Thrifty Flippaz",
@@ -68,13 +71,14 @@
     "Thrifty Flippaz"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Sort before you sell",
-   "section": null,
+   "section": "Sort before you sell",
    "query": "Sort before you sell",
-   "description": null,
+   "description": "Sort before you sell",
    "alt": null,
    "tag": null,
    "anchor": "Sort before you sell",
@@ -82,13 +86,14 @@
     "Sort before you sell"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Solid gold and silver",
-   "section": null,
+   "section": "Sort before you sell",
    "query": "Solid gold and silver",
-   "description": null,
+   "description": "Solid gold and silver",
    "alt": null,
    "tag": null,
    "anchor": "Solid gold and silver",
@@ -101,13 +106,14 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Gold-silver-quartz_mass_%2817035579292%29.jpg/1280px-Gold-silver-quartz_mass_%2817035579292%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://upload.wikimedia.org/wikipedia/commons/2/2a/Gold_and_quartz_%28Broadway_Mine%2C_Silver_Star%2C_Montana%2C_USA%29_%2816579576493%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Signed pieces",
-   "section": null,
+   "section": "Sort before you sell",
    "query": "Signed pieces",
-   "description": null,
+   "description": "Signed pieces",
    "alt": null,
    "tag": null,
    "anchor": "Signed pieces",
@@ -120,23 +126,26 @@
     "https://live.staticflickr.com/4020/4273168957_840369fe48_b.jpg",
     "https://live.staticflickr.com/4091/4839454263_a44b447652_b.jpg"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Everything else",
-   "section": null,
+   "section": "Sort before you sell",
    "query": "Everything else",
-   "description": null,
+   "description": "Everything else",
    "alt": null,
    "tag": null,
    "anchor": "Everything else",
    "tried": [
-    "Everything else"
+    "Everything else",
+    "Everything else label"
    ],
    "seen": [
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/The_Easter_hat_throws_everything_else_in_the_shade_LCCN2012647662.jpg/1280px-The_Easter_hat_throws_everything_else_in_the_shade_LCCN2012647662.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/It%27s_raining_cats%2C_dogs_and_everything_else_here_in_Mina_-_Flickr_-_Al_Jazeera_English.jpg/1280px-It%27s_raining_cats%2C_dogs_and_everything_else_here_in_Mina_-_Flickr_-_Al_Jazeera_English.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f1/Love_yourself_first_and_everything_else_falls_into_line.jpg/1280px-Love_yourself_first_and_everything_else_falls_into_line.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/7/73/When_I_was_given_up_to_die%2C_by_the_most_skillful_physicians%2C_Parker%27s_Tonic_kept_me_alive_and_raised_me_up_after_everything_else_failed._It_is_just_as_good_for_children._Try_it_and_be_convinced._%28front%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/f/f8/Carmel_O%27Meara_-_Everything_Else%2C_Coalisland_-_geograph.org.uk_-_1413495.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
    "dry": 0

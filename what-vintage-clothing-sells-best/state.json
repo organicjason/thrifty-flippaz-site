@@ -2,7 +2,7 @@
  "slug": "what-vintage-clothing-sells-best",
  "guide": "src/content/guides/what-vintage-clothing-sells-best.md",
  "title": "What vintage clothing sells best?",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "The short answer",
@@ -22,9 +22,9 @@
   },
   {
    "point": "The categories that move",
-   "section": null,
+   "section": "The categories that move",
    "query": "The categories that move",
-   "description": null,
+   "description": "The categories that move",
    "alt": null,
    "tag": null,
    "anchor": "The categories that move",
@@ -37,13 +37,14 @@
     "https://upload.wikimedia.org/wikipedia/commons/9/9d/Azat_Simonyan_-_Move_Forward.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/f/f0/Daihatsu_Move_Latte.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Band, tour and promo T-shirts",
-   "section": null,
+   "section": "The categories that move",
    "query": "Band, tour and promo T-shirts",
-   "description": null,
+   "description": "Band, tour and promo T-shirts",
    "alt": null,
    "tag": null,
    "anchor": "Band, tour and promo T-shirts",
@@ -51,7 +52,8 @@
     "Band, tour and promo T-shirts"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Denim",
@@ -74,25 +76,30 @@
   },
   {
    "point": "Jackets",
-   "section": null,
+   "section": "The categories that move",
    "query": "Jackets",
-   "description": null,
+   "description": "Jackets",
    "alt": null,
    "tag": null,
    "anchor": "Jackets",
    "tried": [
-    "Jackets"
+    "Jackets",
+    "Jackets label"
    ],
    "seen": [
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Blue_Jackets_Cannon.jpg/1280px-Blue_Jackets_Cannon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0b/Blue_Jackets_Cannon.jpg/1280px-Blue_Jackets_Cannon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/1960s_Aviakit_label.jpg/1280px-1960s_Aviakit_label.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Gani_Designs_Leather_Jacket_%28Label%29.JPG/1280px-Gani_Designs_Leather_Jacket_%28Label%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Jacket_MET_C.I.57.20.2_label.jpg/1280px-Jacket_MET_C.I.57.20.2_label.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/c/c1/Evening_jacket_MET_CI66.58.1_label.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
    "dry": 0
   },
   {
    "point": "Sportswear",
-   "section": null,
+   "section": "The categories that move",
    "query": "Sportswear",
-   "description": null,
+   "description": "Sportswear",
    "alt": null,
    "tag": null,
    "anchor": "Sportswear",
@@ -105,13 +112,14 @@
     "https://upload.wikimedia.org/wikipedia/commons/2/28/Apollo_Sportswear_Company.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/b/b8/Columbia_Sportswear_Jacket.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Designer",
-   "section": null,
+   "section": "The categories that move",
    "query": "Designer",
-   "description": null,
+   "description": "Designer",
    "alt": null,
    "tag": null,
    "anchor": "Designer",
@@ -124,13 +132,14 @@
     "https://upload.wikimedia.org/wikipedia/commons/2/22/Josehurtado-graphic-designer.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/a/ad/A_fashion_designer_showing_her_clothes_in_Tanzania.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "What decides the price",
-   "section": null,
+   "section": "What decides the price",
    "query": "What decides the price",
-   "description": null,
+   "description": "What decides the price",
    "alt": null,
    "tag": null,
    "anchor": "What decides the price",
@@ -138,7 +147,8 @@
     "What decides the price"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   }
  ],
  "complete": false

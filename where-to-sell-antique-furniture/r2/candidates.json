@@ -1,0 +1,119 @@
+{
+ "slug": "where-to-sell-antique-furniture",
+ "guide": "src/content/guides/where-to-sell-antique-furniture.md",
+ "round": 2,
+ "points": [
+  {
+   "point": "What to check first, ranked by how much it tells you",
+   "section": "What to check first, ranked by how much it tells you",
+   "description": "What to check first, ranked by how much it tells you",
+   "alt": null,
+   "tag": null,
+   "anchor": "What to check first, ranked by how much it tells you",
+   "query": "What to check first, ranked by how much it tells you label",
+   "candidates": []
+  },
+  {
+   "point": "Maker's mark or label",
+   "section": "What to check first, ranked by how much it tells you",
+   "description": "Maker's mark or label",
+   "alt": null,
+   "tag": null,
+   "anchor": "Maker's mark or label",
+   "query": "Maker's mark or label label",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Interior_label_of_Georges_Chanot_I_violin,_1_Quai_Malaquais.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Interior_label_of_Georges_Chanot_I_violin%2C_1_Quai_Malaquais.jpg/1280px-Interior_label_of_Georges_Chanot_I_violin%2C_1_Quai_Malaquais.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Georges Chanot I, French violin maker",
+     "title": "Interior label of Georges Chanot I violin, 1 Quai Malaquais.jpg",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Pewter_plate_by_Zacharias_Neff,_c._1750-1780,_Stadtmuseum_Einbeck_SME_A_16886,_angel_maker%27s_mark,_second_strike.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Pewter_plate_by_Zacharias_Neff%2C_c._1750-1780%2C_Stadtmuseum_Einbeck_SME_A_16886%2C_angel_maker%27s_mark%2C_second_strike.jpg/1280px-Pewter_plate_by_Zacharias_Neff%2C_c._1750-1780%2C_Stadtmuseum_Einbeck_SME_A_16886%2C_angel_maker%27s_mark%2C_second_strike.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Stadtmuseum Einbeck (photographer not named)",
+     "title": "Pewter plate by Zacharias Neff, c. 1750-1780, Stadtmuseum Einbeck SME A 16886, angel maker's mark, second strike.jpg",
+     "code": "1B"
+    }
+   ]
+  },
+  {
+   "point": "Dovetails on the drawers",
+   "section": "What to check first, ranked by how much it tells you",
+   "description": "Dovetails on the drawers",
+   "alt": null,
+   "tag": null,
+   "anchor": "Dovetails on the drawers",
+   "query": "Dovetails on the drawers label",
+   "candidates": []
+  },
+  {
+   "point": "Original finish",
+   "section": "What to check first, ranked by how much it tells you",
+   "description": "Original finish",
+   "alt": null,
+   "tag": null,
+   "anchor": "Original finish",
+   "query": "Original finish label",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Finish_the_job!_LCCN00652371.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Finish_the_job%21_LCCN00652371.jpg/1280px-Finish_the_job%21_LCCN00652371.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Unknown authorUnknown author",
+     "title": "Finish the job! LCCN00652371.jpg",
+     "code": "2A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:He_fought_to_a_finish_-_You_lend_to_the_finish_LCCN00652369.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/He_fought_to_a_finish_-_You_lend_to_the_finish_LCCN00652369.jpg/1280px-He_fought_to_a_finish_-_You_lend_to_the_finish_LCCN00652369.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Unknown authorUnknown author",
+     "title": "He fought to a finish - You lend to the finish LCCN00652369.jpg",
+     "code": "2B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Sure_we%27ll_finish_the_job!_LCCN00652370.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Sure_we%27ll_finish_the_job%21_LCCN00652370.jpg/1280px-Sure_we%27ll_finish_the_job%21_LCCN00652370.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Unknown authorUnknown author",
+     "title": "Sure we'll finish the job! LCCN00652370.jpg",
+     "code": "2C"
+    }
+   ]
+  },
+  {
+   "point": "Tool marks on backs and drawer bottoms",
+   "section": "What to check first, ranked by how much it tells you",
+   "description": "Tool marks on backs and drawer bottoms",
+   "alt": null,
+   "tag": null,
+   "anchor": "Tool marks on backs and drawer bottoms",
+   "query": "Tool marks on backs and drawer bottoms label",
+   "candidates": []
+  },
+  {
+   "point": "Wood and veneer",
+   "section": "What to check first, ranked by how much it tells you",
+   "description": "Wood and veneer",
+   "alt": null,
+   "tag": null,
+   "anchor": "Wood and veneer",
+   "query": "Wood and veneer label",
+   "candidates": []
+  }
+ ]
+}

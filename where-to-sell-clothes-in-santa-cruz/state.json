@@ -2,7 +2,7 @@
  "slug": "where-to-sell-clothes-in-santa-cruz",
  "guide": "src/content/guides/where-to-sell-clothes-in-santa-cruz.md",
  "title": "Where to sell clothes in Santa Cruz",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "Where can I sell my clothes in Santa Cruz today",
@@ -16,7 +16,8 @@
     "Where can I sell my clothes in Santa Cruz today"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Crossroads Trading",
@@ -35,7 +36,8 @@
     "https://live.staticflickr.com/8102/8564383194_946d0d542b_b.jpg",
     "https://upload.wikimedia.org/wikipedia/commons/c/c1/The_Valley_Crossroads_Trading_Estate_-_geograph.org.uk_-_1391977.jpg"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Freestyle Clothing Exchange",
@@ -47,7 +49,7 @@
    "anchor": "Freestyle Clothing Exchange",
    "tried": [],
    "seen": [],
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "cash or trade",
@@ -63,7 +65,8 @@
    "seen": [
     "https://live.staticflickr.com/2904/14246146592_560e79d1c6_b.jpg"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "What's the best place to sell clothes in Santa Cruz",
@@ -77,7 +80,8 @@
     "What's the best place to sell clothes in Santa Cruz"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Current, in-season, name-brand clothes",
@@ -91,7 +95,8 @@
     "Current, in-season, name-brand clothes"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Designer pieces",
@@ -110,7 +115,8 @@
     "https://live.staticflickr.com/4091/4839454263_a44b447652_b.jpg",
     "https://live.staticflickr.com/7671/26635725323_10a7651172_b.jpg"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "A whole closet from a cleanout",
@@ -124,7 +130,8 @@
     "A whole closet from a cleanout"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   }
  ],
  "complete": false

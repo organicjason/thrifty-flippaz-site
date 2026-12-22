@@ -2,13 +2,13 @@
  "slug": "where-to-sell-antique-furniture",
  "guide": "src/content/guides/where-to-sell-antique-furniture.md",
  "title": "Where to sell antique furniture",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "What to check first, ranked by how much it tells you",
-   "section": null,
+   "section": "What to check first, ranked by how much it tells you",
    "query": "What to check first, ranked by how much it tells you",
-   "description": null,
+   "description": "What to check first, ranked by how much it tells you",
    "alt": null,
    "tag": null,
    "anchor": "What to check first, ranked by how much it tells you",
@@ -16,22 +16,26 @@
     "What to check first, ranked by how much it tells you"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Maker's mark or label",
-   "section": null,
+   "section": "What to check first, ranked by how much it tells you",
    "query": "Maker's mark or label",
-   "description": null,
+   "description": "Maker's mark or label",
    "alt": null,
    "tag": null,
    "anchor": "Maker's mark or label",
    "tried": [
-    "Maker's mark or label"
+    "Maker's mark or label",
+    "Maker's mark or label label"
    ],
    "seen": [
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/%22Look_for_the_Union_Label_on_the_box%22_compliments_of_Cigarmakers_Union_number_97%2C_Boston._Massachusetts_-_Matchsafe_patented_1905_%28cropped%29.jpg/1280px-%22Look_for_the_Union_Label_on_the_box%22_compliments_of_Cigarmakers_Union_number_97%2C_Boston._Massachusetts_-_Matchsafe_patented_1905_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Advertisement_for_Cigar_Maker%27s_Union_-97%2C_Boston_Matchsafe%2C_patented_1905_%28CH_18494839%29.jpg/1280px-Advertisement_for_Cigar_Maker%27s_Union_-97%2C_Boston_Matchsafe%2C_patented_1905_%28CH_18494839%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6a/Pewter_plate_by_Zacharias_Neff%2C_c._1750-1780%2C_Stadtmuseum_Einbeck_SME_A_16886%2C_angel_maker%27s_mark%2C_second_strike.jpg/1280px-Pewter_plate_by_Zacharias_Neff%2C_c._1750-1780%2C_Stadtmuseum_Einbeck_SME_A_16886%2C_angel_maker%27s_mark%2C_second_strike.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b0/Interior_label_of_Georges_Chanot_I_violin%2C_1_Quai_Malaquais.jpg/1280px-Interior_label_of_Georges_Chanot_I_violin%2C_1_Quai_Malaquais.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://upload.wikimedia.org/wikipedia/commons/5/52/Mathias_Albani_Violin_Label_and_Violin_Shape.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/9/9e/Marcin_Groblicz_violin_label_1601.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
@@ -39,9 +43,9 @@
   },
   {
    "point": "Dovetails on the drawers",
-   "section": null,
+   "section": "What to check first, ranked by how much it tells you",
    "query": "Dovetails on the drawers",
-   "description": null,
+   "description": "Dovetails on the drawers",
    "alt": null,
    "tag": null,
    "anchor": "Dovetails on the drawers",
@@ -49,21 +53,26 @@
     "Dovetails on the drawers"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Original finish",
-   "section": null,
+   "section": "What to check first, ranked by how much it tells you",
    "query": "Original finish",
-   "description": null,
+   "description": "Original finish",
    "alt": null,
    "tag": null,
    "anchor": "Original finish",
    "tried": [
-    "Original finish"
+    "Original finish",
+    "Original finish label"
    ],
    "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Finish_the_job%21_LCCN00652371.jpg/1280px-Finish_the_job%21_LCCN00652371.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/25/He_fought_to_a_finish_-_You_lend_to_the_finish_LCCN00652369.jpg/1280px-He_fought_to_a_finish_-_You_lend_to_the_finish_LCCN00652369.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Castelbianco_in_her_original_black_finish_%281948%29.png/1280px-Castelbianco_in_her_original_black_finish_%281948%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7b/Sure_we%27ll_finish_the_job%21_LCCN00652370.jpg/1280px-Sure_we%27ll_finish_the_job%21_LCCN00652370.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/1957_Chevrolet_Two-Ten_original_finish_Donut_Derelicts_Huntington_Beach_California.jpg/1280px-1957_Chevrolet_Two-Ten_original_finish_Donut_Derelicts_Huntington_Beach_California.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://upload.wikimedia.org/wikipedia/commons/2/22/Finish_logotyp.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/d/df/Boston_Fire_Truck_Boston_Marathon_Finish_Line.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
@@ -72,9 +81,9 @@
   },
   {
    "point": "Tool marks on backs and drawer bottoms",
-   "section": null,
+   "section": "What to check first, ranked by how much it tells you",
    "query": "Tool marks on backs and drawer bottoms",
-   "description": null,
+   "description": "Tool marks on backs and drawer bottoms",
    "alt": null,
    "tag": null,
    "anchor": "Tool marks on backs and drawer bottoms",
@@ -82,7 +91,8 @@
     "Tool marks on backs and drawer bottoms"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Screws and nails",
@@ -124,9 +134,9 @@
   },
   {
    "point": "Wood and veneer",
-   "section": null,
+   "section": "What to check first, ranked by how much it tells you",
    "query": "Wood and veneer",
-   "description": null,
+   "description": "Wood and veneer",
    "alt": null,
    "tag": null,
    "anchor": "Wood and veneer",
@@ -139,7 +149,8 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ac/Clay_-_Preview_-_Oak_Veneer_01_%28Jandre_van_Heerden_via_Poly_Haven%29.webp/1280px-Clay_-_Preview_-_Oak_Veneer_01_%28Jandre_van_Heerden_via_Poly_Haven%29.webp?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://upload.wikimedia.org/wikipedia/commons/8/8c/Oak_veneer_01_-_Preview_%28Jandre_van_Heerden_via_Poly_Haven%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   }
  ],
  "complete": false
