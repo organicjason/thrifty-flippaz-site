@@ -1,0 +1,129 @@
+{
+ "slug": "where-to-sell-vintage-and-old-designer-clothes",
+ "guide": "src/content/guides/where-to-sell-vintage-and-old-designer-clothes.md",
+ "round": 2,
+ "points": [
+  {
+   "point": "Why won't a resale store take my old designer clothes",
+   "section": "Why won't a resale store take my old designer clothes?",
+   "description": "Why won't a resale store take my old designer clothes",
+   "alt": null,
+   "tag": null,
+   "anchor": "Why won't a resale store take my old designer clothes",
+   "query": "Why won't a resale store take my old designer clothes label",
+   "candidates": []
+  },
+  {
+   "point": "What makes old designer clothing worth selling",
+   "section": "What makes old designer clothing worth selling?",
+   "description": "What makes old designer clothing worth selling",
+   "alt": null,
+   "tag": null,
+   "anchor": "What makes old designer clothing worth selling",
+   "query": "What makes old designer clothing worth selling label",
+   "candidates": []
+  },
+  {
+   "point": "The label and its era",
+   "section": "What makes old designer clothing worth selling?",
+   "description": "The label and its era",
+   "alt": null,
+   "tag": null,
+   "anchor": "The label and its era",
+   "query": "The label and its era label",
+   "candidates": []
+  },
+  {
+   "point": "Runway or signature pieces",
+   "section": "What makes old designer clothing worth selling?",
+   "description": "Runway or signature pieces",
+   "alt": null,
+   "tag": null,
+   "anchor": "Runway or signature pieces",
+   "query": "Runway or signature pieces",
+   "candidates": []
+  },
+  {
+   "point": "Condition",
+   "section": "What makes old designer clothing worth selling?",
+   "description": "Condition",
+   "alt": null,
+   "tag": null,
+   "anchor": "Condition",
+   "query": "Condition label",
+   "candidates": [
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/38782010@N00/1465155265",
+     "image": "https://live.staticflickr.com/1424/1465155265_b4efff7e49_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "takomabibelot",
+     "title": "Monarch Record 78 rpm License Label, Dated January 1, 1904.",
+     "code": "1A"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/28502132@N05/12858152323",
+     "image": "https://live.staticflickr.com/3668/12858152323_9f778fd888_b.jpg",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+     "creator": "Darron Birgenheier",
+     "title": "Metal label on a century-old 20-inch x 12-foot Muller metal lathe in a junkyard,",
+     "code": "1B"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/38782010@N00/1466108694",
+     "image": "https://live.staticflickr.com/1369/1466108694_55ca3d840b_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "takomabibelot",
+     "title": "Columbia Phonograph Company 'Grand Prize' 78 rpm License Label, Undated (April 1",
+     "code": "1C"
+    }
+   ]
+  },
+  {
+   "point": "Size and measurements",
+   "section": "What makes old designer clothing worth selling?",
+   "description": "Size and measurements",
+   "alt": null,
+   "tag": null,
+   "anchor": "Size and measurements",
+   "query": "Size and measurements label",
+   "candidates": [
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/28502132@N05/12858152323",
+     "image": "https://live.staticflickr.com/3668/12858152323_9f778fd888_b.jpg",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0/",
+     "creator": "Darron Birgenheier",
+     "title": "Metal label on a century-old 20-inch x 12-foot Muller metal lathe in a junkyard,",
+     "code": "2A"
+    }
+   ]
+  },
+  {
+   "point": "Authenticity",
+   "section": "What makes old designer clothing worth selling?",
+   "description": "Authenticity",
+   "alt": null,
+   "tag": null,
+   "anchor": "Authenticity",
+   "query": "Authenticity label",
+   "candidates": []
+  },
+  {
+   "point": "Where can I sell vintage designer clothes",
+   "section": "Where can I sell vintage designer clothes?",
+   "description": "Where can I sell vintage designer clothes",
+   "alt": null,
+   "tag": null,
+   "anchor": "Where can I sell vintage designer clothes",
+   "query": "Where can I sell vintage designer clothes label",
+   "candidates": []
+  }
+ ]
+}

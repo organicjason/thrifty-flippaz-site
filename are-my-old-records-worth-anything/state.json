@@ -2,7 +2,7 @@
  "slug": "are-my-old-records-worth-anything",
  "guide": "src/content/guides/are-my-old-records-worth-anything.md",
  "title": "Are my old records worth anything?",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "Record label design and logo",
@@ -87,7 +87,10 @@
     "scratched warped vinyl record"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Grade the vinyl",
+   "description": "Scratches, scuffs and warping",
+   "inconclusive": 1
   },
   {
    "point": "Cover wear and damage",

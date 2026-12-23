@@ -2,7 +2,7 @@
  "slug": "where-to-sell-vintage-mens-clothes",
  "guide": "src/content/guides/where-to-sell-vintage-mens-clothes.md",
  "title": "Where to sell vintage men's clothes",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "What vintage men's clothing actually sells",
@@ -14,7 +14,7 @@
    "anchor": "What vintage men's clothing actually sells",
    "tried": [],
    "seen": [],
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Military surplus",
@@ -33,7 +33,8 @@
     "https://live.staticflickr.com/4114/4758356326_9b5f687a43_b.jpg",
     "https://live.staticflickr.com/7461/16164593706_ba3001ece1_b.jpg"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Denim",
@@ -44,12 +45,17 @@
    "tag": null,
    "anchor": "Denim",
    "tried": [
-    "Denim"
+    "Denim",
+    "Denim label"
    ],
    "seen": [
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Broken_twill_denim_Wrangler_13MWZ_jeans_%282026-01-21%29.jpg/1280px-Broken_twill_denim_Wrangler_13MWZ_jeans_%282026-01-21%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Close-Up_of_Denim_Jeans.jpg/1280px-Close-Up_of_Denim_Jeans.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/Close-up_of_Denim_Fabric.jpg/1280px-Close-up_of_Denim_Fabric.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Blauwe_denim-achtige_pantalon%2C_objectnr_73055.JPG/1280px-Blauwe_denim-achtige_pantalon%2C_objectnr_73055.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Blauwe_denim_tuinbroek%2C_objectnr_73048.JPG/1280px-Blauwe_denim_tuinbroek%2C_objectnr_73048.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Blauwe_denim_rok%2C_objectnr_72691.JPG/1280px-Blauwe_denim_rok%2C_objectnr_72691.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Denim-look_japon%2C_objectnr_79294-1-3.JPG/1280px-Denim-look_japon%2C_objectnr_79294-1-3.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://upload.wikimedia.org/wikipedia/commons/5/58/Denim_130426.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
    "dry": 0
@@ -71,7 +77,8 @@
     "https://upload.wikimedia.org/wikipedia/commons/1/18/Auschwitz_outerwear_distinguish_yellow_Star_of_David.jpg",
     "https://upload.wikimedia.org/wikipedia/commons/d/da/Stole_%28outerwear%29.jpg"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Tees and sweatshirts",
@@ -88,7 +95,8 @@
     "https://live.staticflickr.com/7127/7082256615_7eac0658b6_b.jpg",
     "https://live.staticflickr.com/8419/28675678256_34ce5c6441_b.jpg"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Where can I sell vintage men's clothes near Santa Cruz",
@@ -102,7 +110,8 @@
     "Where can I sell vintage men's clothes near Santa Cruz"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Thrifty Flippaz",
@@ -114,7 +123,7 @@
    "anchor": "Thrifty Flippaz",
    "tried": [],
    "seen": [],
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Why do online buyers often pay more for men's vintage",
@@ -126,7 +135,7 @@
    "anchor": "Why do online buyers often pay more for men's vintage",
    "tried": [],
    "seen": [],
-   "inconclusive": 1
+   "inconclusive": 2
   }
  ],
  "complete": false

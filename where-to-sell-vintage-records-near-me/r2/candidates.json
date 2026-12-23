@@ -1,0 +1,128 @@
+{
+ "slug": "where-to-sell-vintage-records-near-me",
+ "guide": "src/content/guides/where-to-sell-vintage-records-near-me.md",
+ "round": 2,
+ "points": [
+  {
+   "point": "What are my options for selling records locally",
+   "section": "What are my options for selling records locally?",
+   "description": "What are my options for selling records locally",
+   "alt": null,
+   "tag": null,
+   "anchor": "What are my options for selling records locally",
+   "query": "What are my options for selling records locally",
+   "candidates": []
+  },
+  {
+   "point": "Used record stores",
+   "section": "What are my options for selling records locally?",
+   "description": "Used record stores",
+   "alt": null,
+   "tag": null,
+   "anchor": "Used record stores",
+   "query": "Used record stores label",
+   "candidates": []
+  },
+  {
+   "point": "Record fairs and swap meets",
+   "section": "What are my options for selling records locally?",
+   "description": "Record fairs and swap meets",
+   "alt": null,
+   "tag": null,
+   "anchor": "Record fairs and swap meets",
+   "query": "Record fairs and swap meets",
+   "candidates": []
+  },
+  {
+   "point": "Local listings",
+   "section": "What are my options for selling records locally?",
+   "description": "Local listings",
+   "alt": null,
+   "tag": null,
+   "anchor": "Local listings",
+   "query": "Local listings label",
+   "candidates": []
+  },
+  {
+   "point": "Estate sales",
+   "section": "What are my options for selling records locally?",
+   "description": "Estate sales",
+   "alt": null,
+   "tag": null,
+   "anchor": "Estate sales",
+   "query": "Estate sales label",
+   "candidates": []
+  },
+  {
+   "point": "When is it better to sell records online",
+   "section": "When is it better to sell records online?",
+   "description": "When is it better to sell records online",
+   "alt": null,
+   "tag": null,
+   "anchor": "When is it better to sell records online",
+   "query": "When is it better to sell records online",
+   "candidates": []
+  },
+  {
+   "point": "eBay",
+   "section": "When is it better to sell records online?",
+   "description": "eBay",
+   "alt": null,
+   "tag": null,
+   "anchor": "eBay",
+   "query": "eBay label",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:American_raccoon,_Bogner_(fur_cloth_label).jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/7/77/American_raccoon%2C_Bogner_%28fur_cloth_label%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Bogner",
+     "title": "American raccoon, Bogner (fur cloth label).jpg",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Bahls_Pelze,_Berlin_(fur_cloth_label).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Bahls_Pelze%2C_Berlin_%28fur_cloth_label%29.jpg/1280px-Bahls_Pelze%2C_Berlin_%28fur_cloth_label%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "J\u00fcrgen Bahls",
+     "title": "Bahls Pelze, Berlin (fur cloth label).jpg",
+     "code": "1B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Fourrures_Henris,_Nice_(fur_cloth_label).jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/f/f5/Fourrures_Henris%2C_Nice_%28fur_cloth_label%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Fourrures Henris",
+     "title": "Fourrures Henris, Nice (fur cloth label).jpg",
+     "code": "1C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Fred_Walter,_L%C3%BCneburg_(furrier%27s_label).jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/4/45/Fred_Walter%2C_L%C3%BCneburg_%28furrier%27s_label%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Fred Walter",
+     "title": "Fred Walter, L\u00fcneburg (furrier's label).jpg",
+     "code": "1D"
+    }
+   ]
+  },
+  {
+   "point": "How do I decide which records to sell where",
+   "section": "How do I decide which records to sell where?",
+   "description": "How do I decide which records to sell where",
+   "alt": null,
+   "tag": null,
+   "anchor": "How do I decide which records to sell where",
+   "query": "How do I decide which records to sell where",
+   "candidates": []
+  }
+ ]
+}

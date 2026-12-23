@@ -2,7 +2,7 @@
  "slug": "where-to-sell-vintage-and-old-designer-clothes",
  "guide": "src/content/guides/where-to-sell-vintage-and-old-designer-clothes.md",
  "title": "Where to sell vintage designer clothes and old designer clothes",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "Why won't a resale store take my old designer clothes",
@@ -16,7 +16,8 @@
     "Why won't a resale store take my old designer clothes"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "What makes old designer clothing worth selling",
@@ -30,7 +31,8 @@
     "What makes old designer clothing worth selling"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "The label and its era",
@@ -46,7 +48,8 @@
    "seen": [
     "https://live.staticflickr.com/3668/12858152323_9f778fd888_b.jpg"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Runway or signature pieces",
@@ -56,9 +59,12 @@
    "alt": null,
    "tag": null,
    "anchor": "Runway or signature pieces",
-   "tried": [],
+   "tried": [
+    "Runway or signature pieces"
+   ],
    "seen": [],
-   "inconclusive": 1
+   "inconclusive": 1,
+   "dry": 1
   },
   {
    "point": "Condition",
@@ -69,10 +75,15 @@
    "tag": null,
    "anchor": "Condition",
    "tried": [
-    "Condition"
+    "Condition",
+    "Condition label"
    ],
-   "seen": [],
-   "dry": 1
+   "seen": [
+    "https://live.staticflickr.com/1369/1466108694_55ca3d840b_b.jpg",
+    "https://live.staticflickr.com/1424/1465155265_b4efff7e49_b.jpg",
+    "https://live.staticflickr.com/3668/12858152323_9f778fd888_b.jpg"
+   ],
+   "dry": 0
   },
   {
    "point": "Size and measurements",
@@ -83,9 +94,11 @@
    "tag": null,
    "anchor": "Size and measurements",
    "tried": [
-    "Size and measurements"
+    "Size and measurements",
+    "Size and measurements label"
    ],
    "seen": [
+    "https://live.staticflickr.com/3668/12858152323_9f778fd888_b.jpg",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Diplobune_size_comparison_chart.png/1280px-Diplobune_size_comparison_chart.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Flaccid_and_Erect_Size_Comparison.jpg/1280px-Flaccid_and_Erect_Size_Comparison.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Choeropotamus_Size_Comparison.png/1280px-Choeropotamus_Size_Comparison.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -110,7 +123,8 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/20th_Century_Fox_Certificate_of_Authenticity_Titanic.png/1280px-20th_Century_Fox_Certificate_of_Authenticity_Titanic.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://upload.wikimedia.org/wikipedia/commons/e/ec/An_inquiry_into_the_authenticity_of_certain_miscellaneous_papers_and_legal_instruments%2C_published_Dec_Fleuron_T037242-11.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Where can I sell vintage designer clothes",
@@ -124,7 +138,8 @@
     "Where can I sell vintage designer clothes"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   }
  ],
  "complete": false

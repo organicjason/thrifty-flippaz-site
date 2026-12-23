@@ -2,7 +2,7 @@
  "slug": "where-to-sell-vintage-shirts",
  "guide": "src/content/guides/where-to-sell-vintage-shirts.md",
  "title": "Where to sell vintage shirts",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "Which kinds of vintage shirts sell",
@@ -16,7 +16,8 @@
     "Which kinds of vintage shirts sell"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Graphic tees",
@@ -35,7 +36,8 @@
     "https://upload.wikimedia.org/wikipedia/commons/2/2d/Houndsooth_Shorts_with_Black_Tights%2C_a_Graphic_Tee%2C_and_Leather_Jacket_%2823321643639%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/6/6f/Graphic_Tees_Styled_for_Cool_Weather_%2816663498166%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Hawaiian/aloha shirts",
@@ -53,7 +55,8 @@
     "https://live.staticflickr.com/65535/51993756620_875d2f5d8e_b.jpg",
     "https://upload.wikimedia.org/wikipedia/commons/9/9e/Tori_Richard_Aloha_Shirts_in_a_Store.JPG"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Western shirts",
@@ -72,7 +75,8 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/African-Waxprint-in-Western-Style-Shirts-2.jpg/1280px-African-Waxprint-in-Western-Style-Shirts-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://upload.wikimedia.org/wikipedia/commons/f/fa/African-Waxprint-in-Western-Style-Shirts-1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Wool and flannel shirts",
@@ -90,7 +94,8 @@
     "https://collections.museumsvictoria.com.au/content/media/38/1748388-large.jpg",
     "https://live.staticflickr.com/585/20061210613_e4dd0c5308.jpg"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Polo and sport shirts",
@@ -108,7 +113,8 @@
     "https://live.staticflickr.com/7497/15875127842_10514f6526_b.jpg",
     "https://live.staticflickr.com/7517/15512578820_de076769f6_b.jpg"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Sweatshirts",
@@ -124,7 +130,8 @@
    "seen": [
     "https://live.staticflickr.com/5490/10825379913_e55314338e_b.jpg"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "How can I tell if a shirt is old",
@@ -136,7 +143,7 @@
    "anchor": "How can I tell if a shirt is old",
    "tried": [],
    "seen": [],
-   "inconclusive": 1
+   "inconclusive": 2
   }
  ],
  "complete": false

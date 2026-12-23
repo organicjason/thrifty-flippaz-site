@@ -1,0 +1,128 @@
+{
+ "slug": "where-to-sell-vintage-mens-clothes",
+ "guide": "src/content/guides/where-to-sell-vintage-mens-clothes.md",
+ "round": 2,
+ "points": [
+  {
+   "point": "What vintage men's clothing actually sells",
+   "section": "What vintage men's clothing actually sells?",
+   "description": "What vintage men's clothing actually sells",
+   "alt": null,
+   "tag": null,
+   "anchor": "What vintage men's clothing actually sells",
+   "query": "What vintage men's clothing actually sells",
+   "candidates": []
+  },
+  {
+   "point": "Military surplus",
+   "section": "What vintage men's clothing actually sells?",
+   "description": "Military surplus",
+   "alt": null,
+   "tag": null,
+   "anchor": "Military surplus",
+   "query": "Military surplus label",
+   "candidates": []
+  },
+  {
+   "point": "Denim",
+   "section": "What vintage men's clothing actually sells?",
+   "description": "Denim",
+   "alt": null,
+   "tag": null,
+   "anchor": "Denim",
+   "query": "Denim label",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Blauwe_denim-achtige_pantalon,_objectnr_73055.JPG",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Blauwe_denim-achtige_pantalon%2C_objectnr_73055.JPG/1280px-Blauwe_denim-achtige_pantalon%2C_objectnr_73055.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "creator": "Lois",
+     "title": "Blauwe denim-achtige pantalon, objectnr 73055.JPG",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Blauwe_denim_rok,_objectnr_72691.JPG",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Blauwe_denim_rok%2C_objectnr_72691.JPG/1280px-Blauwe_denim_rok%2C_objectnr_72691.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "creator": "Levi Strauss & Co.",
+     "title": "Blauwe denim rok, objectnr 72691.JPG",
+     "code": "1B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Blauwe_denim_tuinbroek,_objectnr_73048.JPG",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Blauwe_denim_tuinbroek%2C_objectnr_73048.JPG/1280px-Blauwe_denim_tuinbroek%2C_objectnr_73048.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "creator": "Osh Kosh",
+     "title": "Blauwe denim tuinbroek, objectnr 73048.JPG",
+     "code": "1C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Denim-look_japon,_objectnr_79294-1-3.JPG",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Denim-look_japon%2C_objectnr_79294-1-3.JPG/1280px-Denim-look_japon%2C_objectnr_79294-1-3.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "creator": "Museum Rotterdam",
+     "title": "Denim-look japon, objectnr 79294-1-3.JPG",
+     "code": "1D"
+    }
+   ]
+  },
+  {
+   "point": "Outerwear",
+   "section": "What vintage men's clothing actually sells?",
+   "description": "Outerwear",
+   "alt": null,
+   "tag": null,
+   "anchor": "Outerwear",
+   "query": "Outerwear label",
+   "candidates": []
+  },
+  {
+   "point": "Tees and sweatshirts",
+   "section": "What vintage men's clothing actually sells?",
+   "description": "Tees and sweatshirts",
+   "alt": null,
+   "tag": null,
+   "anchor": "Tees and sweatshirts",
+   "query": "Tees and sweatshirts label",
+   "candidates": []
+  },
+  {
+   "point": "Where can I sell vintage men's clothes near Santa Cruz",
+   "section": "Where can I sell vintage men's clothes near Santa Cruz?",
+   "description": "Where can I sell vintage men's clothes near Santa Cruz",
+   "alt": null,
+   "tag": null,
+   "anchor": "Where can I sell vintage men's clothes near Santa Cruz",
+   "query": "Where can I sell vintage men's clothes near Santa Cruz label",
+   "candidates": []
+  },
+  {
+   "point": "Thrifty Flippaz",
+   "section": "Where can I sell vintage men's clothes near Santa Cruz?",
+   "description": "Thrifty Flippaz",
+   "alt": null,
+   "tag": null,
+   "anchor": "Thrifty Flippaz",
+   "query": "Thrifty Flippaz",
+   "candidates": []
+  },
+  {
+   "point": "Why do online buyers often pay more for men's vintage",
+   "section": "Why do online buyers often pay more for men's vintage?",
+   "description": "Why do online buyers often pay more for men's vintage",
+   "alt": null,
+   "tag": null,
+   "anchor": "Why do online buyers often pay more for men's vintage",
+   "query": "Why do online buyers often pay more for men's vintage",
+   "candidates": []
+  }
+ ]
+}

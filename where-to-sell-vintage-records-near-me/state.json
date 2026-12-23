@@ -2,7 +2,7 @@
  "slug": "where-to-sell-vintage-records-near-me",
  "guide": "src/content/guides/where-to-sell-vintage-records-near-me.md",
  "title": "Where to sell vintage records near me",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "What are my options for selling records locally",
@@ -14,7 +14,7 @@
    "anchor": "What are my options for selling records locally",
    "tried": [],
    "seen": [],
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Used record stores",
@@ -33,7 +33,8 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Premier_Record_Stores%2C_Belfast%2C_January_2011_%2801%29.JPG/1280px-Premier_Record_Stores%2C_Belfast%2C_January_2011_%2801%29.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/111-SC-7511_-_Old_Chateau_used_for_American_stores_and_barracks-_-_NARA_-_55175804.jpg/1280px-111-SC-7511_-_Old_Chateau_used_for_American_stores_and_barracks-_-_NARA_-_55175804.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Record fairs and swap meets",
@@ -45,7 +46,7 @@
    "anchor": "Record fairs and swap meets",
    "tried": [],
    "seen": [],
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Local listings",
@@ -64,7 +65,8 @@
     "https://upload.wikimedia.org/wikipedia/commons/3/38/Ballot_for_the_2026_Kazakh_local_elections_-_party_list_-_back.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/4/49/Ballot_for_the_2026_Kazakh_local_elections_-_party_list_-_front.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Estate sales",
@@ -83,7 +85,8 @@
     "https://live.staticflickr.com/5661/30089729123_7735726949_b.jpg",
     "https://live.staticflickr.com/8087/8480421388_e907091f17_b.jpg"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "When is it better to sell records online",
@@ -95,7 +98,7 @@
    "anchor": "When is it better to sell records online",
    "tried": [],
    "seen": [],
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "eBay",
@@ -106,13 +109,18 @@
    "tag": null,
    "anchor": "eBay",
    "tried": [
-    "eBay"
+    "eBay",
+    "eBay label"
    ],
    "seen": [
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Ebay_enterprise%2C_Dock_Junction.JPG/1280px-Ebay_enterprise%2C_Dock_Junction.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/68/Bahls_Pelze%2C_Berlin_%28fur_cloth_label%29.jpg/1280px-Bahls_Pelze%2C_Berlin_%28fur_cloth_label%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/EBay_Live_at_MegaCon_Orlando_2026.jpg/1280px-EBay_Live_at_MegaCon_Orlando_2026.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/EBay_headquarters_2018.jpg/1280px-EBay_headquarters_2018.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://upload.wikimedia.org/wikipedia/commons/5/55/New_eBay_account_-_first_successful_purchase_%282023%29_01.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+    "https://upload.wikimedia.org/wikipedia/commons/4/45/Fred_Walter%2C_L%C3%BCneburg_%28furrier%27s_label%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/5/55/New_eBay_account_-_first_successful_purchase_%282023%29_01.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/7/77/American_raccoon%2C_Bogner_%28fur_cloth_label%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/f/f5/Fourrures_Henris%2C_Nice_%28fur_cloth_label%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
    "dry": 0
   },
@@ -126,7 +134,7 @@
    "anchor": "How do I decide which records to sell where",
    "tried": [],
    "seen": [],
-   "inconclusive": 1
+   "inconclusive": 2
   }
  ],
  "complete": false

@@ -2,7 +2,7 @@
  "slug": "are-old-sports-medals-worth-anything",
  "guide": "src/content/guide-data/are-old-sports-medals-worth-anything.json",
  "title": "Are old sports medals worth anything?",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "Karat stamp",
@@ -12,7 +12,10 @@
     "10K gold medal stamp"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Read the edge and the back near the loop",
+   "description": "Karat stamp",
+   "inconclusive": 1
   },
   {
    "point": "STERLING stamp",
@@ -25,7 +28,10 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/American_Revolution_%26_War_of_Independence_1765_Medal.jpg/1280px-American_Revolution_%26_War_of_Independence_1765_Medal.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://upload.wikimedia.org/wikipedia/commons/7/72/American_Revolution_%26_War_of_Independence_1765_Medal.jpg"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "Read the edge and the back near the loop",
+   "description": "STERLING stamp",
+   "inconclusive": 1
   },
   {
    "point": "Engraved event, place and year",
@@ -35,7 +41,10 @@
     "engraved swimming medal 1924"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Read the engraving",
+   "description": "Engraved event, place and year",
+   "inconclusive": 1
   },
   {
    "point": "Organization on front",
@@ -45,7 +54,10 @@
     "AAU medal front"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Write down the organization on the front",
+   "description": "Organization on front",
+   "inconclusive": 1
   },
   {
    "point": "Winner's name",
@@ -55,7 +67,10 @@
     "Richard Dick Howell Olympic medal"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Find out who won it",
+   "description": "Winner's name",
+   "inconclusive": 1
   },
   {
    "point": "Original ribbon, pin, box or frame",
@@ -70,7 +85,10 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/71/Medal%2C_decoration_%28AM_1968.181-3%29.jpg/1280px-Medal%2C_decoration_%28AM_1968.181-3%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c8/Medal%2C_decoration_%28AM_1968.181-1%29.jpg/1280px-Medal%2C_decoration_%28AM_1968.181-1%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "Check the ribbon, case and condition",
+   "description": "Original ribbon, pin, box or frame",
+   "inconclusive": 1
   },
   {
    "point": "Provenance letter and career lot",
@@ -83,7 +101,10 @@
     "https://ids.si.edu/ids/deliveryService?id=NMAAHC-2012_154_15_001",
     "https://ids.si.edu/ids/deliveryService?id=NMAAHC-2012_154_15_002"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "Find out who won it",
+   "description": "Provenance letter and career lot",
+   "inconclusive": 1
   }
  ],
  "complete": false
