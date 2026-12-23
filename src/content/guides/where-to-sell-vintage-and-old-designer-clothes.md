@@ -1,6 +1,7 @@
 ---
 title: "Where to sell vintage designer clothes and old designer clothes"
 slug: "where-to-sell-vintage-and-old-designer-clothes"
+shop: ["GANNI", "MOTHER The Runaway", "Allen Schwartz", "Tellason"]
 category: "Selling"
 snippet: "Sell older designer clothes where buyers search for that label and era: online through a consignment seller, through a luxury consignment service, or at auction for rare runway and couture pieces. Local resale counters mostly want current-season designer. How you sell matters most: clear label photos, accurate measurements and every flaw shown."
 jumpPills: false

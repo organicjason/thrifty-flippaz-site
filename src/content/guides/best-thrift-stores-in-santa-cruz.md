@@ -1,6 +1,7 @@
 ---
 title: "Best thrift stores in Santa Cruz"
 slug: "best-thrift-stores-in-santa-cruz"
+shop: ["Wrangler Cowboy Cut", "Vintage Hartmann", "Vintage Double Bull", "The North Face Girls"]
 category: "Selling"
 snippet: "Santa Cruz's listed thrift stores include Goodwill at 204 Union St downtown, Flipside Thrift at 1305 Water St, which supports programs for people with disabilities, and The Abbot's Thrift in Felton. Charity thrift stores run on donations and don't buy from the public. If you want money for clothes, try a buy-sell-trade shop or consignment instead."
 jumpPills: false

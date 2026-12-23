@@ -1,6 +1,7 @@
 ---
 title: "Where to sell used clothes in San Jose"
 slug: "where-to-sell-used-clothes-in-san-jose"
+shop: ["GANNI", "MOTHER The Runaway", "Tellason", "Wrangler Cowboy Cut"]
 category: "Selling"
 snippet: "In San Jose, Crossroads Trading buys used clothes, shoes and accessories for cash or trade at two stores: 1959 West San Carlos St and 1008 Blossom Hill Rd. Secondhand clothing chain 2nd STREET also buys at its Strawberry Park store, 603 Saratoga Ave. These are resale counters, so they pay on what they pick for their racks."
 jumpPills: false
