@@ -1,8 +1,24 @@
 import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { readdirSync, readFileSync, writeFileSync, existsSync, statSync, copyFileSync } from 'node:fs';
-import { join } from 'node:path';
+import { basename, dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
+
+// Search-only wording for available shop pages. The existing product template still
+// controls the visible heading, social previews, structured data and stock status.
+const searchCopy = JSON.parse(readFileSync(new URL('./src/data/product-search.json', import.meta.url), 'utf8'));
+function productSearch(html, file, root) {
+  const slug = basename(dirname(file));
+  if (file !== join(root, 'shop', slug, 'index.html') || !Object.hasOwn(searchCopy, slug)) return html;
+  const { title, description } = searchCopy[slug];
+  const product = [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)]
+    .flatMap((match) => JSON.parse(match[1]))
+    .find((entry) => entry?.['@type'] === 'Product' && entry.sku === slug);
+  if (product?.offers?.availability !== 'https://schema.org/InStock') return html;
+  const escape = (s) => s.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;');
+  return html.replace(/<title>[^<]*<\/title>/, () => '<title>' + escape(title) + ' | Thrifty Flippaz</title>')
+    .replace(/<meta name="description" content="[^"]*"/, () => '<meta name="description" content="' + escape(description) + '"');
+}
 
 // Internal links must use the final address (with the trailing slash). "/shop" answers with a
 // 308 redirect to "/shop/", and Google Search Console reported 132 pages as "Page with redirect"
@@ -19,7 +35,7 @@ const trailingSlashLinks = {
           if (statSync(p).isDirectory()) walk(p);
           else if (f.endsWith('.html')) {
             const html = readFileSync(p, 'utf8');
-            const out = html.replace(/href="(\/[^"#?]*?[^/"#?])([#?][^"]*)?"/g, (m, path, rest = '') => {
+            const out = productSearch(html, p, root).replace(/href="(\/[^"#?]*?[^/"#?])([#?][^"]*)?"/g, (m, path, rest = '') => {
               if (/\.[a-z0-9]{2,5}$/i.test(path) || !existsSync(join(root, path, 'index.html'))) return m;
               fixed++;
               return `href="${path}/${rest}"`;

@@ -1239,6 +1239,7 @@ main > .wrap .route-sendoff .route-sendoff__small { font-size: 14px; }
 .tf-comps__txt em { font-style: normal; font-size: 12px; color: var(--tf-brown); }
 .tf-comps__price { font-weight: 800; font-size: 16px; }
 .tf-card__mkt { display: block; font-family: var(--font-mono); font-size: 11px; letter-spacing: .06em; color: var(--tf-brown); margin-top: 2px; }
+[data-guide-slug] + .tf-more .tf-card--dark .tf-card__mkt { color: var(--tf-cream); }
 .tf-comps__item--nothumb { grid-template-columns: 1fr auto; }
 .tf-value__ask { margin: 13px 0 0; font-size: 15px; font-weight: 700; color: var(--tf-gold); }
 
