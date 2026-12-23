@@ -1,7 +1,6 @@
 ---
 title: "Where to sell clothes in Santa Cruz"
 slug: "where-to-sell-clothes-in-santa-cruz"
-shop: ["GANNI", "MOTHER The Runaway", "Tellason", "Wrangler Cowboy Cut"]
 category: "Selling"
 snippet: "Downtown Santa Cruz has two buy-sell-trade shops on Pacific Ave that pay cash or store trade for clothes: Crossroads Trading at 811 Pacific Ave (open 11 AM–7 PM daily) and Freestyle Clothing Exchange at 100-B Pacific Ave. They buy what they can resell in the shop. Vintage pieces, labelled designer items and anything a collector searches for by name usually bring more sold online, which is what Thrifty Flippaz does for you."
 jumpPills: false

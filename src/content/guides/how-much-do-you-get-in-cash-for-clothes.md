@@ -1,7 +1,6 @@
 ---
 title: "How much do you get in cash for clothes?"
 slug: "how-much-do-you-get-in-cash-for-clothes"
-shop: ["GANNI", "MOTHER The Runaway", "Tellason", "Wrangler Cowboy Cut"]
 category: "Selling"
 snippet: "At a buy-sell-trade store you get a share of the price the shop will put on its own rack, only on the pieces it picks. Crossroads Trading, which has a store on Pacific Ave in Santa Cruz, publishes 25–40% of that price in cash or 45% in store trade. Buffalo Exchange publishes 25% in cash or 50% in trade."
 jumpPills: false

@@ -1,7 +1,6 @@
 ---
 title: "Best vintage stores in Santa Cruz"
 slug: "best-vintage-stores-in-santa-cruz"
-shop: ["Vintage Double Bull", "1984 San Francisco 49ers Shirt", "Allen Schwartz", "Vintage Hartmann"]
 category: "Selling"
 snippet: "Downtown Santa Cruz's Pacific Avenue has the county's highest concentration of vintage clothing shops, according to Visit Santa Cruz County. Listed shops include Moon Zooom (813 Pacific), Cognito Clothing (821 Pacific), Oasis on Pacific (1395 Pacific), Artifact on Lincoln Street (104 Lincoln) and Tomboy (1207 Soquel Ave). Moon Zooom also buys, so call ahead to check a buyer is in."
 jumpPills: false

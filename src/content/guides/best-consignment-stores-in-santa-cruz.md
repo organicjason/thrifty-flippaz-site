@@ -1,7 +1,6 @@
 ---
 title: "Best consignment stores in Santa Cruz"
 slug: "best-consignment-stores-in-santa-cruz"
-shop: ["GANNI", "MOTHER The Runaway", "Allen Schwartz", "Tellason"]
 category: "Selling"
 snippet: "Two Santa Cruz County shops are listed as consignment stores: Jet Set Bohemian in Aptos (8049 Soquel Dr), which takes designer and fine-label clothing, and Tumbleweed Found, an estate consignment boutique on Center Street downtown. Crossroads Trading on Pacific Ave mostly buys outright. The chain says some of its stores also consign high-end designer pieces."
 jumpPills: false

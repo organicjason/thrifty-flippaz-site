@@ -1,7 +1,6 @@
 ---
 title: "What kind of clothes do consignment shops take?"
 slug: "what-kind-of-clothes-do-consignment-shops-take"
-shop: ["GANNI", "MOTHER The Runaway", "Allen Schwartz", "Tellason"]
 category: "Selling"
 snippet: "Consignment and buy-sell-trade shops take clean, current, in-season, name-brand clothes with no stains, holes or pilling, plus designer pieces. They pass on fast fashion, worn basics and anything out of season. In Santa Cruz, Crossroads Trading looks for name-brand and designer clothing. Vintage is its own market: shops take some, but the best pieces sell to collectors."
 jumpPills: false

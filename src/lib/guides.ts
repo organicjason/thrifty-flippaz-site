@@ -6,6 +6,12 @@
 import { getCollection } from 'astro:content';
 import { renderGuideMarkdown } from './guideTemplate';
 
+import shopDefaults from '../data/guide-shop.json';
+
+// Merchandising defaults follow the guide slug across formats. Explicit choices,
+// including an empty list, always win. The template filters for live stock.
+const shopBySlug = new Map(Object.entries(shopDefaults));
+
 export interface Guide {
   data: {
     title: string; slug: string; category: string; snippet: string; order: number;
@@ -42,7 +48,12 @@ export function allGuides(): Promise<Guide[]> {
     });
     const dup = fromJson.find((j) => md.some((m) => m.data.slug === j.data.slug));
     if (dup) throw new Error(`guide "${dup.data.slug}" exists as both Markdown and JSON: delete the .md`);
-    return [...md.map((g) => ({ data: g.data, body: g.body ?? '', source: 'markdown' as const })), ...fromJson];
+    const guides: Guide[] = [...md.map((g) => ({ data: g.data, body: g.body ?? '', source: 'markdown' as const })), ...fromJson];
+    for (const guide of guides) {
+      const words = shopBySlug.get(guide.data.slug);
+      if (words && guide.data.shop === undefined) guide.data = { ...guide.data, shop: words };
+    }
+    return guides;
   })();
   return cache;
 }
