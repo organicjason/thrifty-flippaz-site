@@ -1,0 +1,47 @@
+name: Isolated Studio intake review
+on:
+  push:
+    branches: [codex/hunt-intake-20261223-0244]
+    paths: [.github/workflows/hunt-discovery.yml]
+permissions:
+  contents: read
+jobs:
+  discover:
+    if: github.run_attempt == 1 && github.actor == github.repository_owner && github.event.created
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Prepare private read-only workspace
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg rclone python3-pil python3-fonttools python3-brotli python3-numpy python3-opencv libheif-examples python3-reportlab
+          /usr/bin/python3 scripts/hunt_sandbox.py
+          /usr/bin/python3 scripts/test_hunt_discovery.py
+      - name: Discover and group originals
+        env:
+          VIDEO_DRIVE_JSON: ${{ secrets.VIDEO_DRIVE_JSON }}
+          G_ID: ${{ secrets.VIDEO_CLIENT_ID }}
+          G_SECRET: ${{ secrets.VIDEO_CLIENT_SECRET }}
+          G_TOKEN: ${{ secrets.VIDEO_REFRESH_TOKEN }}
+        run: |
+          set -eu
+          umask 077
+          if [ -z "$VIDEO_DRIVE_JSON" ]; then
+            export VIDEO_DRIVE_JSON="$(/usr/bin/python3 -c 'import json,os; c=lambda k: os.environ[k].strip().strip(chr(34)).strip(); print(json.dumps(dict(client_id=c("G_ID"),client_secret=c("G_SECRET"),refresh_token=c("G_TOKEN"))))')"
+          fi
+          unset G_ID G_SECRET G_TOKEN
+          /usr/bin/python3 scripts/hunt_intake.py 2026-12-23 "$RUNNER_TEMP/snapshot" "$RUNNER_TEMP/groups" >"$RUNNER_TEMP/private.log" 2>&1 || { echo "Discovery failed"; grep -oE 'Drive error code: [a-zA-Z0-9_]+' "$RUNNER_TEMP/private.log" | head -2 || true; tail -1 "$RUNNER_TEMP/private.log" | cut -d: -f1 | grep -Ex '[a-zA-Z.]{1,50}' || true; exit 1; }
+      - name: Independently verify membership, order and source windows
+        run: |
+          umask 077
+          /usr/bin/python3 scripts/hunt_verify.py "$RUNNER_TEMP/snapshot" "$RUNNER_TEMP/groups" 2026-12-23 2>"$RUNNER_TEMP/check.log"
+          openssl cms -encrypt -binary -aes-256-gcm -in "$RUNNER_TEMP/groups" -outform DER -out "$RUNNER_TEMP/groups.cms" scripts/hunt_recipient.pem
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sealed-selection
+          path: ${{ runner.temp }}/groups.cms
+          if-no-files-found: error
+          retention-days: 1
