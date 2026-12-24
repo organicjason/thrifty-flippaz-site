@@ -7,7 +7,7 @@ permissions:
   contents: read
 jobs:
   discover:
-    if: github.run_attempt == 1 && github.actor == github.repository_owner && github.event.created
+    if: github.run_attempt == 1 && github.actor == github.repository_owner && github.event.before == '2d39e9fa8e815fb27244a8f23829e4988131e71d'
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     steps:

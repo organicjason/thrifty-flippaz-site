@@ -30,12 +30,18 @@ def discover_hunt(d,day=None):
     d.inventory()
     if type(d) is DiscoveryDrive:d.warm()
     d.intents=vi.editorial_notes(d)
-    d.story_context=False
+    d.story_context=type(d) is DiscoveryDrive
     clock=timeline.refresh(d,vi.WORK,persist=False)
     need(hasattr(d,'inputs'),'intake unavailable')
     labels=reviewed_labels(d,vi.WORK)
     d.reviewed=labels
-    return group_hunt(d,clock,labels,day)
+    discovery=None
+    if type(d) is DiscoveryDrive:
+        from hunt_review import review_day
+        discovery,d.audit=review_day(d,clock,day)
+    result=group_hunt(d,clock,labels,day)
+    if discovery is not None:result['review']=discovery
+    return result
 
 def group_hunt(d,clock,labels,day):
     blocks=timeline.blocks(clock)
@@ -108,6 +114,6 @@ if __name__=='__main__':
         for h in drive.live_timeline:
             if any(vi.WORK+'/'+folder+'/'+h+'.json' in drive.known for folder in ['delivered','story-drafts']):
                 skip.add(h)
-        snapshot=[drive.live_timeline,evidence,sorted(skip),drive.intents,drive.boundaries,VERSION,vi.LIMIT]
+        snapshot=[drive.live_timeline,evidence,sorted(skip),drive.intents,drive.boundaries,VERSION,vi.LIMIT,drive.audit]
         Path(sys.argv[2]).write_text(json.dumps(snapshot))
         Path(sys.argv[3]).write_text(json.dumps(output))

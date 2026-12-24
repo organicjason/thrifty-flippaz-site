@@ -51,6 +51,22 @@ class Tests(unittest.TestCase):
         self.assertEqual(ids(d.run()),[[digest(1)]])
         d.entries[-1]['Path']='ScreenRecording_12-23-2026.mp4'
         self.assertFalse(ids(d.run()))
+    def test_unbound(self):
+        from hunt_review import review_day
+        from hunt_verify import check_review
+        import copy
+        d=Fixture()
+        for i,t in enumerate([stamp(13),stamp(10),stamp(10,1)]):d.add(i,t,indexed=False)
+        d.run();d.reviewed={};d.chapter_notes=lambda:[]
+        q,ev=review_day(d,d.live_timeline,day)
+        self.assertEqual([len(s[0]['clips']) for s in q['sessions']],[2,1])
+        check_review(d.live_timeline,ev,q,day)
+        for change in ('reverse','drop','combine'):
+            bad=copy.deepcopy(q)
+            if change=='reverse':bad['sessions'].reverse()
+            if change=='drop':bad['sessions'].pop()
+            if change=='combine':bad['sessions'][0].extend(bad['sessions'].pop())
+            with self.assertRaises(AssertionError):check_review(d.live_timeline,ev,bad,day)
     def test_pending(self):
         d=Fixture();d.add(1,stamp(10),indexed=False);d.add(2,stamp(11),used='delivered');d.add(3,stamp(11),used='story-drafts')
         d.add(4,stamp(12));d.docs['pending/'+digest(4)[:32]+'.json']['routing']['private']=True
@@ -97,6 +113,7 @@ class Tests(unittest.TestCase):
         pin=hashlib.sha256(b'test').hexdigest()
         with tempfile.TemporaryDirectory(dir=Path(__file__).resolve().parent) as tmp,patch.object(timeline,'PHONE_ROOT_SHA256',pin),patch.object(video_source,'PHONE_ROOT_SHA256',pin),patch.object(vi,'cmd',fake):
             d=object.__new__(DiscoveryDrive);d.temp=Path(tmp);d.config=d.temp/'unused'
+            for x in f.files.values():x['cells']=[]
             q=discover_hunt(d,day)
             self.assertEqual(ids(q),[[digest(2),digest(1)]])
             self.assertEqual(set(commands),{'lsjson','cat','copy'})
