@@ -2,7 +2,7 @@
  "slug": "how-to-tell-if-an-antique-book-is-a-first-edition",
  "guide": "src/content/guides/how-to-tell-if-an-antique-book-is-a-first-edition.md",
  "title": "How to tell if an antique book is a first edition",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "Number line / printer's key",
@@ -17,14 +17,18 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Page_of_Calligraphy_from_a_Shahnama_%28Book_of_Kings%29_of_Firdausi_MET_1985.404.2v.jpeg/1280px-Page_of_Calligraphy_from_a_Shahnama_%28Book_of_Kings%29_of_Firdausi_MET_1985.404.2v.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://upload.wikimedia.org/wikipedia/commons/4/49/Page_of_Calligraphy_from_a_Shahnama_%28Book_of_Kings%29_MET_sf1982-476-4r.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "Find the lowest number in the number line",
+   "description": "Number line / printer's key",
+   "inconclusive": 1
   },
   {
    "point": "Lowest number in the line",
    "query": "copyright page printing numbers book",
    "anchor": "the lowest number shows the printing",
    "tried": [
-    "copyright page printing numbers book"
+    "copyright page printing numbers book",
+    "copyright page printing numbers book label"
    ],
    "seen": [
     "https://live.staticflickr.com/7267/7645377312_1c678a6cb0_b.jpg",
@@ -32,7 +36,9 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Page_number.jpg/1280px-Page_number.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://upload.wikimedia.org/wikipedia/commons/3/3f/Proposals_for_printing_in_monthly_numbers%2C_The_history_of_the_Popes%2C_from_St_Fleuron_T107654-3.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 1,
+   "section": "Find the lowest number in the number line",
+   "description": "Lowest number in the line"
   },
   {
    "point": "\"First Edition\" statement",

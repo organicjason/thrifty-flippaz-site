@@ -1,0 +1,98 @@
+{
+ "slug": "best-place-to-sell-coins-for-cash",
+ "guide": "src/content/guides/best-place-to-sell-coins-for-cash.md",
+ "round": 2,
+ "points": [
+  {
+   "point": "Where should I sell each kind of coin",
+   "section": "Where should I sell each kind of coin?",
+   "description": "Where should I sell each kind of coin",
+   "alt": null,
+   "tag": null,
+   "anchor": "Where should I sell each kind of coin",
+   "query": "Where should I sell each kind of coin label",
+   "candidates": []
+  },
+  {
+   "point": "Worn silver coins",
+   "section": "Where should I sell each kind of coin?",
+   "description": "Worn silver coins",
+   "alt": null,
+   "tag": null,
+   "anchor": "Worn silver coins",
+   "query": "Worn silver coins label",
+   "candidates": [
+    {
+     "source": "wikimedia",
+     "page": "https://commons.wikimedia.org/w/index.php?curid=97371631",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/0/0d/Roman_coin%2C_clipped_silver_siliqua_of_Magnus_Maximus_or_Flavius_Victor_%28FindID_900612%29.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Suffolk County Council, Alexander Bliss, 2018-09-11 18:16:34",
+     "title": "<div class='fn'> Roman coin: clipped silver siliqua of Magnus Maximus or Flavius",
+     "code": "1A"
+    }
+   ]
+  },
+  {
+   "point": "Gold coins and bullion",
+   "section": "Where should I sell each kind of coin?",
+   "description": "Gold coins and bullion",
+   "alt": null,
+   "tag": null,
+   "anchor": "Gold coins and bullion",
+   "query": "Gold coins and bullion label",
+   "candidates": []
+  },
+  {
+   "point": "Better-date or high-grade collector coins",
+   "section": "Where should I sell each kind of coin?",
+   "description": "Better-date or high-grade collector coins",
+   "alt": null,
+   "tag": null,
+   "anchor": "Better-date or high-grade collector coins",
+   "query": "Better-date or high-grade collector coins label",
+   "candidates": []
+  },
+  {
+   "point": "Graded coins in PCGS or NGC holders",
+   "section": "Where should I sell each kind of coin?",
+   "description": "Graded coins in PCGS or NGC holders",
+   "alt": null,
+   "tag": null,
+   "anchor": "Graded coins in PCGS or NGC holders",
+   "query": "Graded coins in PCGS or NGC holders label",
+   "candidates": []
+  },
+  {
+   "point": "Modern mint and proof sets",
+   "section": "Where should I sell each kind of coin?",
+   "description": "Modern mint and proof sets",
+   "alt": null,
+   "tag": null,
+   "anchor": "Modern mint and proof sets",
+   "query": "Modern mint and proof sets label",
+   "candidates": []
+  },
+  {
+   "point": "Ordinary modern pocket change",
+   "section": "Where should I sell each kind of coin?",
+   "description": "Ordinary modern pocket change",
+   "alt": null,
+   "tag": null,
+   "anchor": "Ordinary modern pocket change",
+   "query": "Ordinary modern pocket change label",
+   "candidates": []
+  },
+  {
+   "point": "Coin dealers",
+   "section": "What's the difference between a coin dealer, a pawn shop and a gold buyer?",
+   "description": "Coin dealers",
+   "alt": null,
+   "tag": null,
+   "anchor": "Coin dealers",
+   "query": "Coin dealers label",
+   "candidates": []
+  }
+ ]
+}

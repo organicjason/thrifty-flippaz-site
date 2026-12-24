@@ -2,7 +2,7 @@
  "slug": "best-thrift-stores-in-santa-cruz",
  "guide": "src/content/guides/best-thrift-stores-in-santa-cruz.md",
  "title": "Best thrift stores in Santa Cruz",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "Levi's red tab",
@@ -17,7 +17,10 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Levi%27s_501_%27big_E%27_Red_Tab_%282025-12-30%29.jpg/1280px-Levi%27s_501_%27big_E%27_Red_Tab_%282025-12-30%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Levi%27s_501_%27small_e%27_Red_Tab_%282025-12-29%29.jpg/1280px-Levi%27s_501_%27small_e%27_Red_Tab_%282025-12-29%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "What should I check before I donate a bag?",
+   "description": "Levi's red tab",
+   "inconclusive": 1
   },
   {
    "point": "Selvedge edge",
@@ -27,7 +30,10 @@
     "selvedge denim outseam"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "What should I check before I donate a bag?",
+   "description": "Selvedge edge",
+   "inconclusive": 1
   },
   {
    "point": "Single-stitch hems",
@@ -37,7 +43,10 @@
     "single stitch hem t-shirt"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "What should I check before I donate a bag?",
+   "description": "Single-stitch hems",
+   "inconclusive": 1
   },
   {
    "point": "Union labels",
@@ -52,7 +61,10 @@
     "https://upload.wikimedia.org/wikipedia/commons/0/01/The_Soviet_Union_1990_CPA_6205_stamp_%28Koroghlu%2C_Turkmen_epic_poem._Sleeping_woman._man_with_lute._I._KIychev%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/1/1e/The_Soviet_Union_1990_CPA_6205_stamp_%28Koroghlu%2C_Turkmen_epic_poem._Sleeping_woman._man_with_lute._I._KIychev%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "What should I check before I donate a bag?",
+   "description": "Union labels",
+   "inconclusive": 1
   },
   {
    "point": "Metal zippers",
@@ -62,7 +74,10 @@
     "metal zipper vintage clothing"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "What should I check before I donate a bag?",
+   "description": "Metal zippers",
+   "inconclusive": 1
   },
   {
    "point": "Designer serial stamps",
@@ -72,7 +87,10 @@
     "designer handbag serial stamp"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "What should I check before I donate a bag?",
+   "description": "Designer serial stamps",
+   "inconclusive": 1
   },
   {
    "point": "Date codes",
@@ -85,7 +103,10 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/43/Comparative_survey_of_the_folk_songs_and_instruments_of_western_Georgia_%E2%80%94_Russian_title_label_on_the_green_binding_%28NPLG_57643%29.jpg/1280px-Comparative_survey_of_the_folk_songs_and_instruments_of_western_Georgia_%E2%80%94_Russian_title_label_on_the_green_binding_%28NPLG_57643%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://upload.wikimedia.org/wikipedia/commons/0/09/Stamp_of_Finland_-_1949_-_Colnect_370955_-_2_-_Green_label_-_back.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "What should I check before I donate a bag?",
+   "description": "Date codes",
+   "inconclusive": 1
   },
   {
    "point": "Pendleton label",
@@ -95,7 +116,10 @@
     "Pendleton wool label"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "What should I check before I donate a bag?",
+   "description": "Pendleton label",
+   "inconclusive": 1
   }
  ],
  "complete": false

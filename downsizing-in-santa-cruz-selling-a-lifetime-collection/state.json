@@ -2,7 +2,7 @@
  "slug": "downsizing-in-santa-cruz-selling-a-lifetime-collection",
  "guide": "src/content/guides/downsizing-in-santa-cruz-selling-a-lifetime-collection.md",
  "title": "Downsizing in Santa Cruz: selling a lifetime collection",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "The short answer",
@@ -24,7 +24,10 @@
     "The plan: room by room, least-loved first"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "The plan: room by room, least-loved first",
+   "description": "The plan: room by room, least-loved first",
+   "inconclusive": 1
   },
   {
    "point": "What each route pays a downsizer",
@@ -34,7 +37,10 @@
     "What each route pays a downsizer"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "What each route pays a downsizer",
+   "description": "What each route pays a downsizer",
+   "inconclusive": 1
   },
   {
    "point": "eBay consignment",
@@ -44,7 +50,10 @@
     "eBay consignment"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "What each route pays a downsizer",
+   "description": "eBay consignment",
+   "inconclusive": 1
   },
   {
    "point": "Local consignment shops",
@@ -56,7 +65,10 @@
    "seen": [
     "https://live.staticflickr.com/65535/51323691510_eba92b5db1_b.jpg"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "What each route pays a downsizer",
+   "description": "Local consignment shops",
+   "inconclusive": 1
   },
   {
    "point": "DIY Marketplace / eBay",
@@ -66,7 +78,10 @@
     "DIY Marketplace / eBay"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "What each route pays a downsizer",
+   "description": "DIY Marketplace / eBay",
+   "inconclusive": 1
   },
   {
    "point": "Storage unit \u201cfor now\u201d",
@@ -81,7 +96,10 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Images_of_second_floor_historic_baths_in_Glenmont_at_TENHP_in_2014%2C_now_used_for_storage_%28c0a78e3f-01ed-4293-9369-26be847b4b2f%29.jpg/1280px-Images_of_second_floor_historic_baths_in_Glenmont_at_TENHP_in_2014%2C_now_used_for_storage_%28c0a78e3f-01ed-4293-9369-26be847b4b2f%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://upload.wikimedia.org/wikipedia/commons/4/4a/Preseli_Storage_Units_-_geograph.org.uk_-_467008.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "What each route pays a downsizer",
+   "description": "Storage unit \u201cfor now\u201d",
+   "inconclusive": 1
   },
   {
    "point": "The Santa Cruz angle",
@@ -96,7 +114,10 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Balcones_de_la_Avenida_Maritima_-_Santa_Cruz_de_La_Palma_14.jpg/1280px-Balcones_de_la_Avenida_Maritima_-_Santa_Cruz_de_La_Palma_14.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Altar_of_Saint_Michael_the_Archangel_Church%2C_Santa_Cruz%2C_Zambales.jpg/1280px-Altar_of_Saint_Michael_the_Archangel_Church%2C_Santa_Cruz%2C_Zambales.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "The Santa Cruz angle",
+   "description": "The Santa Cruz angle",
+   "inconclusive": 1
   }
  ],
  "complete": false

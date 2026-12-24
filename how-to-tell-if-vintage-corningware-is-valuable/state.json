@@ -2,7 +2,7 @@
  "slug": "how-to-tell-if-vintage-corningware-is-valuable",
  "guide": "src/content/guides/how-to-tell-if-vintage-corningware-is-valuable.md",
  "title": "How to tell if vintage CorningWare is valuable",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "Glassy white body",
@@ -12,7 +12,10 @@
     "CorningWare Pyroceram white casserole"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Feel the body",
+   "description": "Glassy white body",
+   "inconclusive": 1
   },
   {
    "point": "Base name marking",

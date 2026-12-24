@@ -2,7 +2,7 @@
  "slug": "how-much-do-you-get-in-cash-for-clothes",
  "guide": "src/content/guides/how-much-do-you-get-in-cash-for-clothes.md",
  "title": "How much do you get in cash for clothes?",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "Era markers",
@@ -12,7 +12,10 @@
     "vintage clothing tags labels"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Selling to a vintage buyer",
+   "description": "Era markers",
+   "inconclusive": 1
   },
   {
    "point": "Brand label",
@@ -27,7 +30,10 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/Vintage_Cache_D%27Or_two-piece_outfit_label.jpg/1280px-Vintage_Cache_D%27Or_two-piece_outfit_label.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Vintage_Betty_Barclay_dress_label.jpg/1280px-Vintage_Betty_Barclay_dress_label.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "What to photograph or bring",
+   "description": "Brand label",
+   "inconclusive": 1
   },
   {
    "point": "Care tag",
@@ -37,7 +43,10 @@
     "vintage clothing care label"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "What to photograph or bring",
+   "description": "Care tag",
+   "inconclusive": 1
   },
   {
    "point": "Country-of-origin tag",
@@ -47,7 +56,10 @@
     "vintage clothing country of origin tag"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "What to photograph or bring",
+   "description": "Country-of-origin tag",
+   "inconclusive": 1
   },
   {
    "point": "Tee hem stitching",
@@ -57,7 +69,10 @@
     "vintage t-shirt hem stitching"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "What to photograph or bring",
+   "description": "Tee hem stitching",
+   "inconclusive": 1
   },
   {
    "point": "Jeans red tab",
@@ -72,7 +87,10 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Levi%27s_501_%27small_e%27_Red_Tab_%282025-12-29%29.jpg/1280px-Levi%27s_501_%27small_e%27_Red_Tab_%282025-12-29%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://upload.wikimedia.org/wikipedia/commons/6/6b/Kurt_Cobain_Levi%27s_501_jeans_back_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "What to photograph or bring",
+   "description": "Jeans red tab",
+   "inconclusive": 1
   },
   {
    "point": "Jeans back patch",
@@ -84,7 +102,10 @@
    "seen": [
     "https://upload.wikimedia.org/wikipedia/commons/6/6b/Kurt_Cobain_Levi%27s_501_jeans_back_view.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "What to photograph or bring",
+   "description": "Jeans back patch",
+   "inconclusive": 1
   },
   {
    "point": "Damage close-up",
@@ -94,7 +115,10 @@
     "vintage clothing damage close up"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "What to photograph or bring",
+   "description": "Damage close-up",
+   "inconclusive": 1
   }
  ],
  "complete": false

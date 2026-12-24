@@ -1,0 +1,118 @@
+{
+ "slug": "estate-cleanout-in-santa-cruz-county-what-to-do-with-a-house-full-of-stuff",
+ "guide": "src/content/guides/estate-cleanout-in-santa-cruz-county-what-to-do-with-a-house-full-of-stuff.md",
+ "round": 2,
+ "points": [
+  {
+   "point": "Maker's mark",
+   "section": "What might sell, and how to spot it",
+   "description": "Maker's mark",
+   "alt": null,
+   "tag": null,
+   "anchor": "Anything old with a maker's mark: silver, glass, china, pottery, furniture",
+   "query": "antique maker's mark label",
+   "candidates": []
+  },
+  {
+   "point": "Gold marks and karat stamps",
+   "section": "What might sell, and how to spot it",
+   "description": "Gold marks and karat stamps",
+   "alt": null,
+   "tag": null,
+   "anchor": "gold marks and karat stamps",
+   "query": "gold jewelry karat stamp label",
+   "candidates": []
+  },
+  {
+   "point": "Clothing labels",
+   "section": "What might sell, and how to spot it",
+   "description": "Clothing labels",
+   "alt": null,
+   "tag": null,
+   "anchor": "Older clothing, especially with labels: band tees, denim, coats, designer pieces",
+   "query": "vintage clothing label label",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Matchbox_label_-_Dancing_Men_-_Czechoslovakia_(circa_1940s)_-_MBP1405989116.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Matchbox_label_-_Dancing_Men_-_Czechoslovakia_%28circa_1940s%29_-_MBP1405989116.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Unknown (commercial matchbox manufacturer)",
+     "title": "Matchbox label - Dancing Men - Czechoslovakia (circa 1940s) - MBP1405989116.jpg",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Matchbox_label_-_Serbian_Man_-_Czechoslovakia_(circa_1940s)_-_MBP1473678668.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Matchbox_label_-_Serbian_Man_-_Czechoslovakia_%28circa_1940s%29_-_MBP1473678668.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Unknown (commercial matchbox manufacturer)",
+     "title": "Matchbox label - Serbian Man - Czechoslovakia (circa 1940s) - MBP1473678668.jpg",
+     "code": "1B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Matchbox_label_-_Three_Monkeys_-_Sweden_(circa_1920s)_-_MBP1535818777.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Matchbox_label_-_Three_Monkeys_-_Sweden_%28circa_1920s%29_-_MBP1535818777.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Unknown (commercial matchbox manufacturer)",
+     "title": "Matchbox label - Three Monkeys - Sweden (circa 1920s) - MBP1535818777.jpg",
+     "code": "1C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Matchbox_label_-_Tsuya_Clothing_Store_(circa_1920s)_-_MBP1628537521.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Matchbox_label_-_Tsuya_Clothing_Store_%28circa_1920s%29_-_MBP1628537521.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Unknown (commercial matchbox manufacturer)",
+     "title": "Matchbox label - Tsuya Clothing Store (circa 1920s) - MBP1628537521.jpg",
+     "code": "1D"
+    }
+   ]
+  },
+  {
+   "point": "Signed items",
+   "section": "What might sell, and how to spot it",
+   "description": "Signed items",
+   "alt": null,
+   "tag": null,
+   "anchor": "Old books, signed items, cameras, radios and stereo gear",
+   "query": "signed book signature label",
+   "candidates": []
+  },
+  {
+   "point": "Model number",
+   "section": "What might sell, and how to spot it",
+   "description": "Model number",
+   "alt": null,
+   "tag": null,
+   "anchor": "if it's old, branded, signed, boxed, or has a model number someone could search for",
+   "query": "vintage camera model number label",
+   "candidates": []
+  },
+  {
+   "point": "Boxed items",
+   "section": "What might sell, and how to spot it",
+   "description": "Boxed items",
+   "alt": null,
+   "tag": null,
+   "anchor": "A plain cardboard box tells you nothing",
+   "query": "vintage item original box label",
+   "candidates": []
+  },
+  {
+   "point": "Jewellery boxes",
+   "section": "What not to throw out before checking",
+   "description": "Jewellery boxes",
+   "alt": null,
+   "tag": null,
+   "anchor": "Jewellery boxes, including costume jewellery",
+   "query": "vintage jewelry box label",
+   "candidates": []
+  }
+ ]
+}

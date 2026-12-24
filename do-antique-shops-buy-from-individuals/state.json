@@ -2,7 +2,7 @@
  "slug": "do-antique-shops-buy-from-individuals",
  "guide": "src/content/guides/do-antique-shops-buy-from-individuals.md",
  "title": "Do antique shops buy from individuals?",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "The short answer",
@@ -24,7 +24,10 @@
     "How to sell to antique shops"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "How to sell to antique shops",
+   "description": "How to sell to antique shops",
+   "inconclusive": 1
   },
   {
    "point": "Call or send photos first",
@@ -37,7 +40,10 @@
     "https://live.staticflickr.com/1132/4592977889_79dd9e8a0a.jpg",
     "https://live.staticflickr.com/134/317782969_2a7a8b21fd.jpg"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "How to sell to antique shops",
+   "description": "Call or send photos first",
+   "inconclusive": 1
   },
   {
    "point": "Bring it as found",
@@ -50,17 +56,27 @@
     "https://upload.wikimedia.org/wikipedia/commons/1/10/Giga_P_Bring_it_on.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/d/dd/Bring_it_back_%2824153141411%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "How to sell to antique shops",
+   "description": "Bring it as found",
+   "inconclusive": 1
   },
   {
    "point": "Know the sold price",
    "query": "Know the sold price",
    "anchor": "Know the sold price",
    "tried": [
-    "Know the sold price"
+    "Know the sold price",
+    "Know the sold price label"
    ],
-   "seen": [],
-   "dry": 1
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Moscow%2C_%27social%27_low-cost_eggs%2C_Perekryostok_label%2C_June_2025_01.jpg/1280px-Moscow%2C_%27social%27_low-cost_eggs%2C_Perekryostok_label%2C_June_2025_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Moscow%2C_%27social%27_low-cost_eggs%2C_Perekryostok_label%2C_June_2025_03.jpg/1280px-Moscow%2C_%27social%27_low-cost_eggs%2C_Perekryostok_label%2C_June_2025_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Moscow%2C_%27social%27_low-cost_eggs%2C_Perekryostok_label%2C_June_2025_02.jpg/1280px-Moscow%2C_%27social%27_low-cost_eggs%2C_Perekryostok_label%2C_June_2025_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+   ],
+   "dry": 0,
+   "section": "How to sell to antique shops",
+   "description": "Know the sold price"
   },
   {
    "point": "Ask how they pay",
@@ -73,7 +89,10 @@
     "https://live.staticflickr.com/2059/2184928901_a1bb0a2e44_b.jpg",
     "https://upload.wikimedia.org/wikipedia/commons/0/0f/2008_DNC_button_%22Ask_Me_How_Many_Houses_I_Own%22_%282827170486%29_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "How to sell to antique shops",
+   "description": "Ask how they pay",
+   "inconclusive": 1
   },
   {
    "point": "Why the offer is lower than the sold price",
@@ -83,7 +102,10 @@
     "Why the offer is lower than the sold price"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Why the offer is lower than the sold price",
+   "description": "Why the offer is lower than the sold price",
+   "inconclusive": 1
   },
   {
    "point": "Around Santa Cruz",
@@ -98,7 +120,10 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/Around_Santa_Cruz%2C_California_-_panoramio_%281%29.jpg/1280px-Around_Santa_Cruz%2C_California_-_panoramio_%281%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Another_Bike_Shop%2C_Santa_Cruz_%2810221488245%29.jpg/1280px-Another_Bike_Shop%2C_Santa_Cruz_%2810221488245%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "Around Santa Cruz",
+   "description": "Around Santa Cruz",
+   "inconclusive": 1
   }
  ],
  "complete": false

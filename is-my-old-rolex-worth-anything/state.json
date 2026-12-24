@@ -2,7 +2,7 @@
  "slug": "is-my-old-rolex-worth-anything",
  "guide": "src/content/guides/is-my-old-rolex-worth-anything.md",
  "title": "Is my old Rolex worth anything?",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "Reference number engraving",
@@ -32,7 +32,10 @@
     "Rolex rehaut inner ring engraving"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Look at the dial and the rehaut",
+   "description": "Rehaut serial engraving",
+   "inconclusive": 1
   },
   {
    "point": "Solid case back",

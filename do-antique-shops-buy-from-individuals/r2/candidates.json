@@ -1,0 +1,108 @@
+{
+ "slug": "do-antique-shops-buy-from-individuals",
+ "guide": "src/content/guides/do-antique-shops-buy-from-individuals.md",
+ "round": 2,
+ "points": [
+  {
+   "point": "How to sell to antique shops",
+   "section": "How to sell to antique shops",
+   "description": "How to sell to antique shops",
+   "alt": null,
+   "tag": null,
+   "anchor": "How to sell to antique shops",
+   "query": "How to sell to antique shops label",
+   "candidates": []
+  },
+  {
+   "point": "Call or send photos first",
+   "section": "How to sell to antique shops",
+   "description": "Call or send photos first",
+   "alt": null,
+   "tag": null,
+   "anchor": "Call or send photos first",
+   "query": "Call or send photos first label",
+   "candidates": []
+  },
+  {
+   "point": "Bring it as found",
+   "section": "How to sell to antique shops",
+   "description": "Bring it as found",
+   "alt": null,
+   "tag": null,
+   "anchor": "Bring it as found",
+   "query": "Bring it as found label",
+   "candidates": []
+  },
+  {
+   "point": "Know the sold price",
+   "section": "How to sell to antique shops",
+   "description": "Know the sold price",
+   "alt": null,
+   "tag": null,
+   "anchor": "Know the sold price",
+   "query": "Know the sold price label",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Moscow,_%27social%27_low-cost_eggs,_Perekryostok_label,_June_2025_01.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Moscow%2C_%27social%27_low-cost_eggs%2C_Perekryostok_label%2C_June_2025_01.jpg/1280px-Moscow%2C_%27social%27_low-cost_eggs%2C_Perekryostok_label%2C_June_2025_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "Retired electrician",
+     "title": "Moscow, 'social' low-cost eggs, Perekryostok label, June 2025 01.jpg",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Moscow,_%27social%27_low-cost_eggs,_Perekryostok_label,_June_2025_02.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d1/Moscow%2C_%27social%27_low-cost_eggs%2C_Perekryostok_label%2C_June_2025_02.jpg/1280px-Moscow%2C_%27social%27_low-cost_eggs%2C_Perekryostok_label%2C_June_2025_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "Retired electrician",
+     "title": "Moscow, 'social' low-cost eggs, Perekryostok label, June 2025 02.jpg",
+     "code": "1B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Moscow,_%27social%27_low-cost_eggs,_Perekryostok_label,_June_2025_03.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Moscow%2C_%27social%27_low-cost_eggs%2C_Perekryostok_label%2C_June_2025_03.jpg/1280px-Moscow%2C_%27social%27_low-cost_eggs%2C_Perekryostok_label%2C_June_2025_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "Retired electrician",
+     "title": "Moscow, 'social' low-cost eggs, Perekryostok label, June 2025 03.jpg",
+     "code": "1C"
+    }
+   ]
+  },
+  {
+   "point": "Ask how they pay",
+   "section": "How to sell to antique shops",
+   "description": "Ask how they pay",
+   "alt": null,
+   "tag": null,
+   "anchor": "Ask how they pay",
+   "query": "Ask how they pay label",
+   "candidates": []
+  },
+  {
+   "point": "Why the offer is lower than the sold price",
+   "section": "Why the offer is lower than the sold price",
+   "description": "Why the offer is lower than the sold price",
+   "alt": null,
+   "tag": null,
+   "anchor": "Why the offer is lower than the sold price",
+   "query": "Why the offer is lower than the sold price label",
+   "candidates": []
+  },
+  {
+   "point": "Around Santa Cruz",
+   "section": "Around Santa Cruz",
+   "description": "Around Santa Cruz",
+   "alt": null,
+   "tag": null,
+   "anchor": "Around Santa Cruz",
+   "query": "Around Santa Cruz label",
+   "candidates": []
+  }
+ ]
+}

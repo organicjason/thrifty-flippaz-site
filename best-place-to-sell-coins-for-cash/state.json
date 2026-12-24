@@ -2,32 +2,40 @@
  "slug": "best-place-to-sell-coins-for-cash",
  "guide": "src/content/guides/best-place-to-sell-coins-for-cash.md",
  "title": "Best place to sell coins for cash",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "Where should I sell each kind of coin",
    "query": "Where should I sell each kind of coin",
    "anchor": "Where should I sell each kind of coin",
    "tried": [
-    "Where should I sell each kind of coin"
+    "Where should I sell each kind of coin",
+    "Where should I sell each kind of coin label"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 2,
+   "section": "Where should I sell each kind of coin?",
+   "description": "Where should I sell each kind of coin",
+   "done": true
   },
   {
    "point": "Worn silver coins",
    "query": "Worn silver coins",
    "anchor": "Worn silver coins",
    "tried": [
-    "Worn silver coins"
+    "Worn silver coins",
+    "Worn silver coins label"
    ],
    "seen": [
     "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDI0LTAyL2xyL2dldHR5MTAzejRzLWltYWdlLmpwZw.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/0/0d/Roman_coin%2C_clipped_silver_siliqua_of_Magnus_Maximus_or_Flavius_Victor_%28FindID_900612%29.jpg",
     "https://upload.wikimedia.org/wikipedia/commons/4/4f/Fragment_of_a_very_worn_silver_coin_possibly_a_groat_of_the_Tudor_period_%28c._1590-1603%29_%28FindID_932916%29.jpg",
     "https://upload.wikimedia.org/wikipedia/commons/5/5a/Traditional_Chaoui_silver_jewelry_%28Jbine_forehead_diadem_and_bib_necklace%29_worn_in_front_of_an_Aur%C3%A8s_woven_tapestry_in_Khenchela%2C_Algeria.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/f/f1/Very_worn_silver_coin_of_Elizabeth_I_from_Denbigh._%28FindID_103455%29.jpg"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "Where should I sell each kind of coin?",
+   "description": "Worn silver coins"
   },
   {
    "point": "Gold coins and bullion",
@@ -42,17 +50,24 @@
     "https://upload.wikimedia.org/wikipedia/commons/c/c5/American-Gold-Eagle_fut.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/c/cf/American-Gold-Eagle_rv.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "Where should I sell each kind of coin?",
+   "description": "Gold coins and bullion",
+   "inconclusive": 1
   },
   {
    "point": "Better-date or high-grade collector coins",
    "query": "Better-date or high-grade collector coins",
    "anchor": "Better-date or high-grade collector coins",
    "tried": [
-    "Better-date or high-grade collector coins"
+    "Better-date or high-grade collector coins",
+    "Better-date or high-grade collector coins label"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 2,
+   "section": "Where should I sell each kind of coin?",
+   "description": "Better-date or high-grade collector coins",
+   "done": true
   },
   {
    "point": "Graded coins in PCGS or NGC holders",
@@ -62,17 +77,24 @@
     "Graded coins in PCGS or NGC holders"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Where should I sell each kind of coin?",
+   "description": "Graded coins in PCGS or NGC holders",
+   "inconclusive": 1
   },
   {
    "point": "Modern mint and proof sets",
    "query": "Modern mint and proof sets",
    "anchor": "Modern mint and proof sets",
    "tried": [
-    "Modern mint and proof sets"
+    "Modern mint and proof sets",
+    "Modern mint and proof sets label"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 2,
+   "section": "Where should I sell each kind of coin?",
+   "description": "Modern mint and proof sets",
+   "done": true
   },
   {
    "point": "Ordinary modern pocket change",
@@ -82,7 +104,10 @@
     "Ordinary modern pocket change"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Where should I sell each kind of coin?",
+   "description": "Ordinary modern pocket change",
+   "inconclusive": 1
   },
   {
    "point": "Coin dealers",
@@ -97,7 +122,10 @@
     "https://upload.wikimedia.org/wikipedia/commons/6/6c/Oswego_New_York_Marshall_Rare_Coin_Fishing_Tackle_Dealer_Civil_War_Token_%281863%29_Stevehayden_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/c/c2/Oswego%2C_New_York_-_Merchant_Token_Marshall_Coin_Dealer_Fishing_NGC_MS64_DPL_%281860%29_Stevehayden_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "What's the difference between a coin dealer, a pawn shop and a gold buyer?",
+   "description": "Coin dealers",
+   "inconclusive": 1
   }
  ],
  "complete": false

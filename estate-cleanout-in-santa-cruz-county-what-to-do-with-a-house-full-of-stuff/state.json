@@ -2,7 +2,7 @@
  "slug": "estate-cleanout-in-santa-cruz-county-what-to-do-with-a-house-full-of-stuff",
  "guide": "src/content/guides/estate-cleanout-in-santa-cruz-county-what-to-do-with-a-house-full-of-stuff.md",
  "title": "Estate cleanout in Santa Cruz County: what to do with a house full of stuff",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "Maker's mark",
@@ -17,7 +17,10 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bf/Thai_Grand_Palace%2C_Bangkok%2C_Antique_Cannon_Maker%27s_Mark_%2845254668365%29.jpg/1280px-Thai_Grand_Palace%2C_Bangkok%2C_Antique_Cannon_Maker%27s_Mark_%2845254668365%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://upload.wikimedia.org/wikipedia/commons/1/1a/ATSF_Holloware_MakersMark_Dscn0982_mark_crop.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "What might sell, and how to spot it",
+   "description": "Maker's mark",
+   "inconclusive": 1
   },
   {
    "point": "Gold marks and karat stamps",
@@ -27,22 +30,32 @@
     "gold jewelry karat stamp"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "What might sell, and how to spot it",
+   "description": "Gold marks and karat stamps",
+   "inconclusive": 1
   },
   {
    "point": "Clothing labels",
    "query": "vintage clothing label",
    "anchor": "Older clothing, especially with labels: band tees, denim, coats, designer pieces",
    "tried": [
-    "vintage clothing label"
+    "vintage clothing label",
+    "vintage clothing label label"
    ],
    "seen": [
+    "https://upload.wikimedia.org/wikipedia/commons/2/2a/Matchbox_label_-_Serbian_Man_-_Czechoslovakia_%28circa_1940s%29_-_MBP1473678668.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/4/4d/Matchbox_label_-_Tsuya_Clothing_Store_%28circa_1920s%29_-_MBP1628537521.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/9/9d/Matchbox_label_-_Dancing_Men_-_Czechoslovakia_%28circa_1940s%29_-_MBP1405989116.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/a/a6/Matchbox_label_-_Three_Monkeys_-_Sweden_%28circa_1920s%29_-_MBP1535818777.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/a/af/Matchbox_label_-_Folk_Musicians_-_Czechoslovakia_%28circa_1940s%29_-_MBP1406876892.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/b/b7/Matchbox_label_-_Mask_%28circa_1920s%29_-_MBP1524910583.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/c/c2/Matchbox_label_-_Prone_Shooter_-_Czechoslovakia_%28circa_1940s%29_-_MBP1613983622.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/f/fb/Matchbox_label_-_Girl_-_Slovenija_%28circa_1940s%29_-_MBP1614156432.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "What might sell, and how to spot it",
+   "description": "Clothing labels"
   },
   {
    "point": "Pyrex name",
@@ -67,7 +80,10 @@
     "https://upload.wikimedia.org/wikipedia/commons/4/40/Book_signed_by_Duplessy_offered_to_Roger_Bastide.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/9/9d/Book_signed_by_Alfred_de_Tarde.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "What might sell, and how to spot it",
+   "description": "Signed items",
+   "inconclusive": 1
   },
   {
    "point": "Model number",
@@ -82,7 +98,10 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Number_5_Ford_A_Speedster_Vintage_Race_Days_Rastede.jpg/1280px-Number_5_Ford_A_Speedster_Vintage_Race_Days_Rastede.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Brand_name%2C_model_number_and_shutter_speed_selector_of_Minolta_XG-1_analog_SLR_camera.jpg/1280px-Brand_name%2C_model_number_and_shutter_speed_selector_of_Minolta_XG-1_analog_SLR_camera.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "What might sell, and how to spot it",
+   "description": "Model number",
+   "inconclusive": 1
   },
   {
    "point": "Boxed items",
@@ -97,7 +116,10 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Unidentified_infantry_soldier_in_Union_uniform_in_full_marching_order_with_musket%2C_canteen%2C_cartridge_box%2C_cup%2C_knife%2C_knapsack%2C_and_cap_box_with_initials_%22W.H.W.%22_LCCN2010650625.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Vintage_Box_Cameras_-_Agfa_B-2_Cadet_-_Circa_1937_-_1938_%28L%29%2C_Ansco_Shur_Shot_-_Circa_1948_%28M%29%2C_Ansco_Shur-Shot_Jr._-_Circa_1948_%28R%29%2C_Use_120_Rollfilm%2C_Made_In_USA_%2835878117842%29.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "What might sell, and how to spot it",
+   "description": "Boxed items",
+   "inconclusive": 1
   },
   {
    "point": "Jewellery boxes",
@@ -112,7 +134,10 @@
     "https://live.staticflickr.com/8425/7638619872_9bddb34dd7_b.jpg",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/55/Vintage_Vision_Billiard_Radio_%28Men%27s_Jewelry_Box%29%2C_AM_Band%2C_6_Transistors%2C_Measures_11.75_Inches_Wide_By_7_Inches_Deep%2C_Made_In_Japan%2C_Circa_1960s_%2849588964331%29.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "What not to throw out before checking",
+   "description": "Jewellery boxes",
+   "inconclusive": 1
   }
  ],
  "complete": false
