@@ -686,3 +686,13 @@ physical action/hand pose recognition, metric environmental reconstruction,
 automatic material-to-plane association, general object tracking, and native
 animation visual quality remain unverified. These are explicit capability limits,
 not silently converted into verified facts or automatic effects.
+
+
+The existing identification/memory regression suite also completed 21 test
+executions successfully (the combined invocation includes seven identification
+checks imported by the memory tests). Run 26 was cancelled while waiting for a
+different serialized production intake, before executing the new tests. The
+draft's explicitly no-media preflight now uses its own concurrency group;
+production/media runs retain the original production lock. Its read-only
+asset checks and uniquely named temporary receipt roundtrip do not touch
+production sources or claims. No new workflow or schedule was introduced.

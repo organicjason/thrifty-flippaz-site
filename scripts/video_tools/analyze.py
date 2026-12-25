@@ -254,6 +254,7 @@ def subjects(path, step=0.5, studio_seconds=None, plane_sink=None):
     every=max(1,round(fps*step))
     raw=[]
     previous_gray=None
+    plane_stride=max(8,math.ceil(math.ceil(studio_seconds/step)/48)) if plane_sink is not None else 8
     positions=((min(n-1,round(t*fps)),t) for t in (i*step for i in range(math.ceil(studio_seconds/step)))) if studio_seconds is not None else ((i,i/fps) for i in range(0,n,every))
     try:
         for i,t in positions:
@@ -264,7 +265,7 @@ def subjects(path, step=0.5, studio_seconds=None, plane_sink=None):
             if plane_sink is not None and plane_sink['status']!='unavailable':
                 # Use the same decoded frames as the detector, bounded to 48 pairs.
                 gray=cv2.cvtColor(f,cv2.COLOR_BGR2GRAY)
-                if previous_gray is not None and len(raw)%8==1 and len(plane_sink['patches'])<48:
+                if previous_gray is not None and len(raw)%plane_stride==1 and len(plane_sink['patches'])<48:
                     try:
                         p=planar_patch(previous_gray,gray,round((t-step)*1000),round(t*1000))
                         if p:plane_sink['patches'].append(p)

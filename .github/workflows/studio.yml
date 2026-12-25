@@ -27,7 +27,10 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: video-pipeline-production
+  # The draft's strictly no-media preflight only reads pinned assets and
+  # roundtrips a unique temporary receipt. It must not replace a pending
+  # serialized production intake, and production must not cancel its checks.
+  group: ${{ github.ref_name == 'codex/studio-optical-acquisition-20261224' && inputs.preflight_only && 'studio-draft-no-media-preflight' || 'video-pipeline-production' }}
   cancel-in-progress: false
 jobs:
   reel:
@@ -71,7 +74,7 @@ jobs:
         if: inputs.preflight_only
         run: |
           export PYTHONPATH=scripts/studio:scripts:scripts/story_history
-          python3 -m unittest -v test_spatial_context test_source_analysis test_context_handoffs test_context_vfx test_hunt_treatments test_surface_material
+          python3 -m unittest -v test_spatial_context test_source_analysis test_context_handoffs test_context_vfx test_hunt_treatments test_surface_material video_identification_test video_memory_test
           echo "Recognition, source/shot sealing, VFX selection and native plane/material fixture checks passed; no footage or model request" >> "$GITHUB_STEP_SUMMARY"
       - name: Drive sign-in
         env:
