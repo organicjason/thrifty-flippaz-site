@@ -313,11 +313,11 @@ class Instruments(unittest.TestCase):
 
     def test_a_fast_pan_is_not_a_cut_and_an_uncut_take_is_one_scene(self):
         """Found on Jay's own clips: pans counted as cuts, and single takes had no scene, which hid them from tracking."""
-        rng = np.random.default_rng(5)
-        room = lambda tone: cv2.GaussianBlur(np.clip(rng.normal(tone, 60, (640, 3000, 3)), 0, 255).astype(np.uint8), (0, 0), 9)
-        a, b = room((60, 90, 200)), room((190, 160, 40))
-        a[:, 1200:] = np.clip(a[:, 1200:].astype(int)+70, 0, 255).astype(np.uint8)
-        pan = lambda i: a[:, min(max(i-15, 0), 25)*80:][:, :360].copy()
+        def room(seed):  # large colored areas, as in a shop: every frame of a fast pan changes a lot
+            blocks = np.random.default_rng(seed).integers(0, 255, (4, 24, 3), dtype=np.uint8)
+            return cv2.GaussianBlur(cv2.resize(blocks, (3600, 640), interpolation=cv2.INTER_NEAREST), (0, 0), 6)
+        a, b = room(5), room(6)
+        pan = lambda i: a[:, min(max(i-15, 0), 26)*110:][:, :360].copy()
         with tempfile.TemporaryDirectory() as tmp:
             self.assertEqual(analyze.scenes(self.film(tmp, pan), 4.), [[0., 4.]])
             two = analyze.scenes(self.film(tmp, lambda i: (a if i < 30 else b)[:, i:i+360].copy()), 4.)
