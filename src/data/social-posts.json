@@ -96,6 +96,16 @@
       "story": "/assets/tf/carousels/12-walthour-checks/story.jpg",
       "caption": "I started with what I could actually prove: a Walthour mark, green finish, Art Deco style, marble base and about 13 pounds including the base. That gives me a useful research direction. It does not settle the maker, date, casting material or authenticity. My arms confirmed the weight. That is the full extent of their expertise. #thriftingtips #vintagesculpture #santacruzvintage #bayareavintage #thriftyflippaz",
       "altText": "Five educational slides use the actual sculpture to move from a research question through its visible Walthour mark, green finish and Art Deco style to an honest result: the marble-based piece weighs about 13 pounds, while its maker, date, casting material and authenticity remain unconfirmed."
+    },
+    "questionable-shopping-habits-desk": {
+      "slides": [
+        "/assets/tf/carousels/13-corporate-hq/hq-01.jpg",
+        "/assets/tf/carousels/13-corporate-hq/hq-02.jpg",
+        "/assets/tf/carousels/13-corporate-hq/hq-03.jpg"
+      ],
+      "story": "/assets/tf/carousels/13-corporate-hq/story.jpg",
+      "caption": "I paid $14.99 for a desk with absolutely nowhere to put it. Minor technicality. Temporary corporate storage: my car. Two days later I had a packing and shipping workspace and the desk fit. Questionable shopping habits… or clairvoyance? Welcome to our very reasonably priced corporate headquarters in Santa Cruz. #questionableshoppinghabits #thrifting #santacruzvintage #thriftyflippaz",
+      "altText": "Three actual photo-based slides: the $14.99 desk at purchase, a contextual photo of the car cargo area, and the desk installed in Jay’s storage-unit packing workspace. The separate vertical Story pairs the desk and workspace photos."
     }
   },
   "heldEditorialSubjects": {
@@ -147,9 +157,15 @@
     {
       "id": "questionable-shopping-habits-desk",
       "series": "Questionable Shopping Habits",
-      "status": "waiting_media",
+      "status": "ready",
       "format": "carousel+story",
-      "brief": "$14.99 desk purchased before having space. Use photo of actual desk."
+      "brief": "$14.99 desk purchased before having space. Use photo of actual desk.",
+      "ownerConfirmed": true,
+      "source": "Owner-confirmed $14.99 desk bought before there was room for it; temporary car storage and a packing/shipping workspace two days later. Actual photo frames at 2s, 6s and 14s in owner-endorsed Thrifty-Flippaz-Questionable-Shopping-Habits-Corporate-Headquarters.mp4 (Approved Videos, not Ready to Post; SHA-256 3a7daa851e6f758ef96a36c01df17618148b30ac6575fccefc134b7c328eba9d). The car photo is context, not proof of the desk in the car. Office fixture; no sale or inventory offer. Coordinate the same-subject creative video through the existing owner review and destination receipt check, not a separate automatic publication.",
+      "content": {
+        "title": "Questionable shopping habits: the $14.99 corporate headquarters",
+        "summary": "A desk purchased for $14.99 with nowhere to put it became the packing and shipping workspace two days later."
+      }
     },
     {
       "id": "thrift-smarter-vintage-tees",
