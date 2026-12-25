@@ -13,10 +13,11 @@ class EffectsLibraryTest(unittest.TestCase):
     def test_catalog(self):
         self.assertEqual(len(CATALOG['node_ids']),31)
         self.assertEqual(len(set(CATALOG['node_ids'])),31)
-        self.assertEqual(len(CATALOG['blender']),4)
+        self.assertEqual(len(CATALOG['blender']),5)
     def test_native_studies_are_not_production_assets(self):
         self.assertEqual(CATALOG['blender']['product-reveal']['reference_role'],'rejected')
         for key in CATALOG['blender']:
+            if key=='optical-acquisition':continue
             with self.subTest(key=key):
                 with self.assertRaisesRegex(ValueError, 'Rejected|explicit --fixture'):
                     native(key,'missing-root','never-created.png',1)
@@ -24,6 +25,19 @@ class EffectsLibraryTest(unittest.TestCase):
             native('product-reveal','missing-root','never-created.png',1,fixture=True)
         with self.assertRaisesRegex(ValueError,'manifest'):
             native('spatial-title','missing-root','never-created.png',1,fixture=True)
+    def test_acquisition_is_explicit_owner_recipe(self):
+        from effects_library import acquisition_recipe
+        self.assertEqual(CATALOG['blender']['optical-acquisition']['reference_role'],'owner-recipe')
+        with self.assertRaisesRegex(ValueError,'owner-authored'):
+            acquisition_recipe(None,None)
+        with tempfile.TemporaryDirectory() as t:
+            with self.assertRaisesRegex(ValueError,'manifest'):
+                acquisition_recipe(t,'0'*64)
+    def test_native_plate_is_static(self):
+        from motion import camera_params,zoom_at
+        shot={'piece':'footage','camera':'static','focal':[.5,.5]}
+        self.assertEqual(camera_params(shot),(1.,1.,.5,.5))
+        self.assertEqual([zoom_at(shot,i,120) for i in (0,60,119)],[1.,1.,1.])
     def test_valid(self):
         validate_shot(shot())
     def test_unknown(self):
