@@ -97,3 +97,23 @@ These are private capability tests, not final creative output or live workflow d
 
 Paid Instant Compositor, license-gated ActionVFX and Blender-version-incompatible packs
 remain outside this install. No purchase or Blender upgrade.
+
+## Owner-shot optical acquisition (review only)
+Register the existing native optical rig as `optical-acquisition`, not a fixture
+or an automatic Director reference. The supplied private recipe must include
+the actual source, stabilized and motion-interpolated plate, track evidence,
+editable native scene, sparse choreography, and checksum manifest. The sealed
+core library is verified separately; no source or scene bytes enter Git.
+```sh
+python scripts/studio/effects_library.py native optical-acquisition "$TF_VFX_LIBRARY" /private/review.mp4 \
+  --recipe /private/owner-shot --recipe-sha256 SHA256_OF_RECIPE_MANIFEST \
+  --scene-output /private/editable/Optical-Acquisition.blend
+```
+The source adapter reuses Studio's `snap_in` time map with dense FFmpeg optical
+interpolation, so the source decelerates into the real held inspection frame.
+The established native camera/geometry/type controls use only sparse
+auto-clamped Bezier keys and Blender motion blur. The final Studio shot uses
+`camera: "static"` to preserve authored camera movement without applying a
+second push. No new graphics renderer. Require fresh source tracking and
+choreography for another shot; this is a private recipe, not full automatic
+content treatment or volumetric reconstruction.
