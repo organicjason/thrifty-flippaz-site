@@ -58,6 +58,12 @@
       "frames": 108,
       "launcher": "render_manifest.py",
       "reference_role": "rejected"
+    },
+    "optical-acquisition": {
+      "scene": "Optical-Acquisition.blend",
+      "frames": 120,
+      "launcher": "native_acquisition.py",
+      "reference_role": "owner-recipe"
     }
   },
   "expanded_archive": {
