@@ -1,0 +1,296 @@
+"""Pinned third-party analysis/asset providers for the existing Studio VFX bridge.
+
+No network at render time. Explicit install populates the verified private library;
+real, camera-transformed Studio frames are analyzed once per exact shot.
+"""
+import argparse
+import hashlib
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tarfile
+import tempfile
+import urllib.request
+import zipfile
+
+import cv2
+import numpy as np
+from PIL import Image
+
+HERE = Path(__file__).resolve().parent
+LOCK = HERE / 'external_vfx_assets.json'
+SIZE = (270, 480)
+MAX_FRAMES = 48
+
+
+def hash_file(path):
+    with open(path, 'rb') as f:
+        return hashlib.file_digest(f, 'sha256').hexdigest()
+
+
+def lock():
+    return json.loads(LOCK.read_text())
+
+
+def cache_root():
+    from effects_library import root_from_env
+    return root_from_env() / 'external'
+
+
+def verified(root, asset):
+    item = lock()['files'][asset]
+    p = Path(root) / asset
+    if not p.is_file() or hash_file(p) != item['sha256']:
+        raise ValueError(f'External VFX asset absent or changed: {asset}; run external_vfx.py install')
+    return p
+
+
+def install(root, *, source=None, groups=None):
+    """Explicit, idempotent import; no paid service or unpinned redirect substitution."""
+    root = Path(root).resolve()
+    for name, item in lock()['files'].items():
+        if groups and item['group'] not in groups:
+            continue
+        dst = root / name
+        if dst.exists():
+            verified(root, name)
+            continue
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.NamedTemporaryFile(dir=dst.parent, delete=False) as tmp:
+            temp = Path(tmp.name)
+        try:
+            if source:
+                shutil.copyfile(Path(source) / name, temp)
+            else:
+                req = urllib.request.Request(item['url'], headers={'User-Agent':'ThriftyFlippaz-Studio/1.0 (private asset cache)'})
+                with urllib.request.urlopen(req, timeout=120) as stream, temp.open('wb') as f:
+                    shutil.copyfileobj(stream, f)
+            if temp.stat().st_size != item['bytes'] or hash_file(temp) != item['sha256']:
+                raise ValueError(f'Asset integrity failure: {name}')
+            temp.replace(dst)
+        finally:
+            temp.unlink(missing_ok=True)
+    return root
+
+
+def unpack(root, name):
+    """Extract only verified official immutable archive into one private cache."""
+    source = verified(root, name)
+    dest = Path(root) / 'unpacked' / lock()['files'][name]['sha256']
+    marker = dest / '.complete'
+    if marker.is_file():
+        return dest
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=dest.parent) as tmp:
+        stage = Path(tmp) / 'tree'; stage.mkdir()
+        if name.endswith('.tar.gz'):
+            with tarfile.open(source) as tar:
+                tar.extractall(stage, filter='data')
+        else:
+            with zipfile.ZipFile(source) as z:
+                for member in z.infolist():
+                    p = Path(member.filename)
+                    if p.is_absolute() or '..' in p.parts:
+                        raise ValueError('Unsafe asset archive path')
+                z.extractall(stage)
+        (stage / '.complete').touch()
+        stage.rename(dest)
+    return dest
+
+
+def source_path(root, name):
+    p = unpack(root, name)
+    children = [d for d in p.iterdir() if d.is_dir()]
+    if len(children) != 1:
+        raise ValueError(f'Expected one upstream directory: {name}')
+    return children[0]
+
+
+def add_import_path(path):
+    if str(path) not in sys.path:
+        sys.path.insert(0, str(path))
+
+
+def cpu():
+    os.environ['HF_HUB_OFFLINE']='1'
+    os.environ['HF_HUB_DISABLE_TELEMETRY']='1'
+    os.environ['TRANSFORMERS_OFFLINE']='1'
+    os.environ['DO_NOT_TRACK']='1'
+    import torch
+    torch.set_num_threads(min(4, os.cpu_count() or 1))
+    return torch
+
+
+def segment(root, frames, point):
+    cpu()
+    add_import_path(source_path(root,'upstream/sam2.tar.gz'))
+    add_import_path(HERE.parent / 'video_tools')
+    from sam_provider import sam_masks
+    return np.stack([np.asarray(m) for m in sam_masks(
+        [Image.fromarray(f) for f in frames], point,
+        checkpoint=verified(root,'models/sam2.1_hiera_tiny.pt'),
+        size=SIZE, output_size=SIZE, strict=True)])
+
+
+def track(root, frames, points):
+    torch=cpu()
+    add_import_path(source_path(root,'upstream/tapnet.tar.gz'))
+    from tapnet.torch.tapir_model import TAPIR
+    model=TAPIR(pyramid_level=0,extra_convs=False).eval()
+    model.load_state_dict(torch.load(verified(root,'models/tapir_checkpoint_panning.pt'),map_location='cpu',weights_only=True))
+    video=torch.from_numpy(np.stack([cv2.resize(f,(256,256)) for f in frames])).float()[None]/127.5-1
+    queries=torch.tensor([[[0,y*256,x*256] for x,y in points]],dtype=torch.float32)
+    with torch.inference_mode():
+        out=model(video,queries)
+        xy=out['tracks'][0].cpu().numpy()/256
+        visible=((1-out['occlusion'][0].sigmoid())*(1-out['expected_dist'][0].sigmoid())>.5).cpu().numpy()
+    return xy.astype(np.float32), visible
+
+
+def depth(root, frames, provider):
+    torch=cpu()
+    if provider=='depth-anything-v2-small':
+        from transformers import AutoImageProcessor, AutoModelForDepthEstimation
+        model_dir=verified(root,'models/depth-anything-v2-small-hf/config.json').parent
+        for name in ('preprocessor_config.json','model.safetensors'):
+            verified(root,'models/depth-anything-v2-small-hf/'+name)
+        processor=AutoImageProcessor.from_pretrained(model_dir,local_files_only=True,use_fast=False)
+        model=AutoModelForDepthEstimation.from_pretrained(model_dir,local_files_only=True).eval()
+        depths=[]
+        with torch.inference_mode():
+            for f in frames:
+                p=model(**processor(images=Image.fromarray(f),return_tensors='pt')).predicted_depth
+                depths.append(torch.nn.functional.interpolate(p[:,None],size=SIZE[::-1],mode='bilinear',align_corners=False)[0,0].numpy())
+        return np.asarray(depths,dtype=np.float32)
+    if provider=='video-depth-anything-small':
+        add_import_path(source_path(root,'upstream/video-depth.tar.gz'))
+        from video_depth_anything.video_depth import VideoDepthAnything
+        model=VideoDepthAnything(encoder='vits',features=64,out_channels=[48,96,192,384]).eval()
+        model.load_state_dict(torch.load(verified(root,'models/video_depth_anything_vits.pth'),map_location='cpu',weights_only=True),strict=True)
+        depths,_=model.infer_video_depth(np.asarray(frames),24,input_size=224,device='cpu',fp32=True)
+        return np.asarray(depths,dtype=np.float32)
+    raise ValueError('Unknown depth provider')
+
+
+def cutout(root, frame):
+    """Existing rembg ONNX session, only the MIT BiRefNet lite weights."""
+    model=verified(root,'models/birefnet-general-lite.onnx')
+    os.environ['U2NET_HOME']=str(model.parent)
+    os.environ['OMP_NUM_THREADS']='2'
+    os.environ['DO_NOT_TRACK']='1'
+    import onnxruntime
+    onnxruntime.disable_telemetry_events()
+    from rembg.sessions.birefnet_general_lite import BiRefNetSessionGeneralLite
+    opts=onnxruntime.SessionOptions()
+    opts.enable_cpu_mem_arena=False
+    opts.enable_mem_pattern=False
+    opts.intra_op_num_threads=2
+    opts.inter_op_num_threads=1
+    opts.graph_optimization_level=onnxruntime.GraphOptimizationLevel.ORT_ENABLE_BASIC
+    sess=BiRefNetSessionGeneralLite('birefnet-general-lite',opts,providers=['CPUExecutionProvider'])
+    return np.asarray(sess.predict(Image.fromarray(frame))[0])
+
+
+def point(value):
+    return (isinstance(value,list) and len(value)==2 and
+            all(type(v) in (int,float) and np.isfinite(v) and 0<=v<=1 for v in value))
+
+
+def validate(spec, frames):
+    if not isinstance(spec,dict) or not spec or set(spec)-{'mask_point','track_points','depth_provider','focus_point','focus_strength','holdout'}:
+        raise ValueError('Invalid explicit external VFX controls')
+    if frames>MAX_FRAMES:
+        raise ValueError(f'External VFX analysis limited to {MAX_FRAMES} exact frames per shot')
+    if 'mask_point' in spec and not point(spec['mask_point']):
+        raise ValueError('SAM2 needs a normalized point on the first rendered frame')
+    if spec.get('holdout') and 'mask_point' not in spec:
+        raise ValueError('Foreground holdout requires a SAM2 point')
+    if 'track_points' in spec and (not isinstance(spec['track_points'],list) or not 1<=len(spec['track_points'])<=8 or not all(point(p) for p in spec['track_points'])):
+        raise ValueError('TAPIR requires 1–8 reviewed normalized points')
+    if 'depth_provider' in spec:
+        if spec['depth_provider'] not in ('depth-anything-v2-small','video-depth-anything-small') or not point(spec.get('focus_point')):
+            raise ValueError('Depth focus requires one supported small model and a normalized focus point')
+        s=spec.get('focus_strength',.6)
+        if type(s) not in (float,int) or not 0<=s<=1:
+            raise ValueError('Invalid focus strength')
+    elif 'focus_point' in spec or 'focus_strength' in spec:
+        raise ValueError('Focus parameters require a depth provider')
+
+
+def prepare(shot, media, renderer):
+    """Analyze Studio's own camera-transformed source frames, never a mismatched crop."""
+    spec=shot['vfx']['analysis']
+    base={k:v for k,v in shot.items() if k!='vfx'}
+    n=round(renderer.shot_duration(base)*24)
+    validate(spec,n)
+    root=cache_root()
+    path=Path(media)/base['src']
+    key=hashlib.sha256(json.dumps({'source':hash_file(path),'shot':base,'analysis':{k:spec[k] for k in ('mask_point','track_points','depth_provider') if k in spec},
+        'registry':hash_file(LOCK),'provider':hash_file(__file__),'tonemap':getattr(renderer,'TONEMAP',None),
+        'renderer':hash_file(renderer.__file__),'motion':hash_file(HERE/'motion.py')},
+        sort_keys=True).encode()).hexdigest()
+    dest=root/'analysis'/f'{key}.npz'
+    def validate_results(out):
+        expected={}
+        if 'mask_point' in spec: expected['mask']=(n,*SIZE[::-1])
+        if 'track_points' in spec:
+            expected['tracks']=(len(spec['track_points']),n,2)
+            expected['visible']=(len(spec['track_points']),n)
+        if 'depth_provider' in spec: expected['depth']=(n,*SIZE[::-1])
+        if set(out)!=set(expected):raise ValueError('Incomplete cached external VFX analysis')
+        for name,shape in expected.items():
+            if out[name].shape!=shape or not np.isfinite(out[name]).all():
+                raise ValueError(f'Invalid shape or values for {name}')
+        return out
+    if dest.is_file():
+        with np.load(dest,allow_pickle=False) as f:
+            return validate_results({k:f[k] for k in f.files})
+    frames=np.stack([cv2.resize(f,SIZE,interpolation=cv2.INTER_AREA) for f in renderer.shot_frames_b(base,media)])
+    if len(frames)!=n:
+        raise ValueError('Unexpected Studio source frame count')
+    out={}
+    if 'mask_point' in spec: out['mask']=segment(root,frames,spec['mask_point'])
+    if 'track_points' in spec: out['tracks'],out['visible']=track(root,frames,spec['track_points'])
+    if 'depth_provider' in spec: out['depth']=depth(root,frames,spec['depth_provider'])
+    validate_results(out)
+    dest.parent.mkdir(parents=True,exist_ok=True)
+    with tempfile.NamedTemporaryFile(dir=dest.parent,suffix='.npz',delete=False) as f: tmp=Path(f.name)
+    try:
+        np.savez_compressed(tmp,**out)
+        tmp.replace(dest)
+    finally: tmp.unlink(missing_ok=True)
+    return out
+
+
+def focus(frame, depth_map, p, strength):
+    """Relative depth controls a photographic background defocus, not an estimate of meters."""
+    y=min(depth_map.shape[0]-1,round(p[1]*(depth_map.shape[0]-1)))
+    x=min(depth_map.shape[1]-1,round(p[0]*(depth_map.shape[1]-1)))
+    target=float(np.median(depth_map[max(0,y-2):y+3,max(0,x-2):x+3]))
+    scale=max(float(np.percentile(depth_map,95)-np.percentile(depth_map,5)),1e-6)
+    blend=cv2.resize(np.clip((np.abs(depth_map-target)/scale-.06)*2.5,0,1),(frame.shape[1],frame.shape[0]))
+    blend=cv2.GaussianBlur(blend,(0,0),3)[...,None]*strength
+    blur=cv2.GaussianBlur(frame,(0,0),10)
+    return np.round(frame*(1-blend)+blur*blend).astype(np.uint8)
+
+
+def main():
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('command',choices=['install','verify','list'])
+    p.add_argument('--source',help='Optional already downloaded private cache')
+    p.add_argument('--group',action='append')
+    a=p.parse_args()
+    if a.command=='list':
+        print(json.dumps(lock(),indent=2));return
+    root=cache_root()
+    if a.command=='install':
+        print('COMPLETED external import',install(root,source=a.source,groups=a.group))
+    else:
+        for name,item in lock()['files'].items():
+            if not a.group or item['group'] in a.group: verified(root,name)
+        print('COMPLETED verified external VFX bytes')
+
+if __name__=='__main__': main()

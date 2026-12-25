@@ -26,8 +26,7 @@ import tf_style as S
 import fx
 import render as R
 
-SAM_CKPT_URL = "https://dl.fbaipublicfiles.com/segment_anything_2/092824/sam2.1_hiera_tiny.pt"
-
+from sam_provider import SAM_CKPT_URL, sam_masks
 
 def seg_frames(seg, src_dir, analysis):
     """The exact frames render.py shows for this segment (reframed when it would be)."""
@@ -63,32 +62,6 @@ def rvm_masks(frames):
             t = torch.from_numpy(np.asarray(fr, dtype=np.float32) / 255).permute(2, 0, 1)[None]
             fgr, pha, *rec = model(t, *rec, downsample_ratio=0.25)
             out.append(Image.fromarray((pha[0, 0].numpy() * 255).astype("uint8")))
-    return out
-
-
-def sam_masks(frames, point):
-    import torch, urllib.request
-    from sam2.build_sam import build_sam2_video_predictor
-    ckpt = os.path.join(os.environ.get("RUNNER_TEMP", tempfile.gettempdir()), "sam2.1_hiera_tiny.pt")
-    if not os.path.exists(ckpt):
-        urllib.request.urlretrieve(SAM_CKPT_URL, ckpt)
-    pred = build_sam2_video_predictor("configs/sam2.1/sam2.1_hiera_t.yaml", ckpt, device="cpu")
-    with tempfile.TemporaryDirectory() as d:
-        for i, fr in enumerate(frames):
-            fr.resize((540, 960)).save(os.path.join(d, f"{i:05d}.jpg"), quality=92)
-        with torch.inference_mode():
-            state = pred.init_state(video_path=d)
-            pred.add_new_points_or_box(state, frame_idx=0, obj_id=1,
-                                       points=np.array([[point[0] * 540, point[1] * 960]], dtype=np.float32),
-                                       labels=np.array([1], dtype=np.int32))
-            masks = {}
-            for fidx, _, logits in pred.propagate_in_video(state):
-                masks[fidx] = (logits[0, 0] > 0).cpu().numpy()
-    out = []
-    for i in range(len(frames)):
-        m = masks.get(i, masks.get(max(k for k in masks if k <= i)) if masks else None)
-        img = Image.fromarray((m * 255).astype("uint8")) if m is not None else Image.new("L", (540, 960), 0)
-        out.append(img.resize((S.W, S.H), Image.BILINEAR))
     return out
 
 
@@ -130,3 +103,4 @@ def main():
 
 if __name__ == "__main__":
     main()
+

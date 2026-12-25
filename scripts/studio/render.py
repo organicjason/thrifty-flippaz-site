@@ -670,50 +670,65 @@ def shot_frames_b(shot, media):
              '-t','1.5','-vf','fps=24,scale=324:576','-f','rawvideo','-pix_fmt','rgb24','-'])
         inset=np.frombuffer(raw,np.uint8).reshape(-1,576,324,3)
         if len(inset)!=36:raise ValueError('Published callback needs 36 actual frames')
-    for f, src in enumerate(_source_frames(shot, media, fh, n)):
-        frame = np.zeros((H, W, 3), np.uint8)
-        frame[:fh] = MO.photo(src, W, fh, 1 if shot.get('owner_screen') is True else MO.zoom_at(shot, f, n), 0.5 if shot.get('owner_screen') is True else fx, 0.5 if shot.get('owner_screen') is True else fy)
-        # Existing profile grades the photographic layer only. Brand typography
-        # and the measured animation timings remain the benchmark's fixed tokens.
-        grade=shot.get('profile_grade')
-        if grade and not shot.get('owner_screen') and shot.get('src'):
-            picture=frame[:fh].astype(np.float32)/255
-            picture=(picture-.5)*float(grade.get('contrast',1))+.5
-            picture[:,:,0]+=float(grade.get('red',0))
-            picture[:,:,2]+=float(grade.get('blue',0))
-            frame[:fh]=(np.clip(picture,0,1)*255+.5).astype(np.uint8)
-        if B:
-            _over(frame, B)
-        for arr, l in Ls:
-            if 'tag' in l:
-                if f >= l['start_f']:
-                    sc = MO.pop((f - l['start_f']) / MO.STICKER_POP_F)
-                    tg = l['tag'].resize((max(1, int(l['tag'].width * sc)), max(1, int(l['tag'].height * sc))))
-                    full = canvas()
-                    full.alpha_composite(tg, (int(l['center'][0] - tg.width / 2), int(l['center'][1] - tg.height / 2)))
-                    ta = _arr(full)
-                    if ta:
-                        _over(frame, ta)
-                continue
-            if arr is None:
-                continue
-            al, dy = MO.entrance(f, l['start_f'], l['lift'], l.get('fade_f'), l.get('move_f'))
-            if l.get('wipe'):
-                if f < l['start_f']:
+    bridge=None
+    if shot.get('vfx') is not None:
+        from effects_library import validate_shot
+        from vfx_bridge import Bridge
+        validate_shot(shot)
+        secondary=shot['vfx'].get('secondary')
+        bridge=Bridge(shot,media,shot_frames_b(dict(secondary),media) if secondary else None,renderer=sys.modules[__name__])
+    try:
+        for f, src in enumerate(_source_frames(shot, media, fh, n)):
+            frame = np.zeros((H, W, 3), np.uint8)
+            frame[:fh] = MO.photo(src, W, fh, 1 if shot.get('owner_screen') is True else MO.zoom_at(shot, f, n), 0.5 if shot.get('owner_screen') is True else fx, 0.5 if shot.get('owner_screen') is True else fy)
+            # Existing profile grades the photographic layer only. Brand typography
+            # and the measured animation timings remain the benchmark's fixed tokens.
+            grade=shot.get('profile_grade')
+            if grade and not shot.get('owner_screen') and shot.get('src'):
+                picture=frame[:fh].astype(np.float32)/255
+                picture=(picture-.5)*float(grade.get('contrast',1))+.5
+                picture[:,:,0]+=float(grade.get('red',0))
+                picture[:,:,2]+=float(grade.get('blue',0))
+                frame[:fh]=(np.clip(picture,0,1)*255+.5).astype(np.uint8)
+            if B:
+                _over(frame, B)
+            for arr, l in Ls:
+                if 'tag' in l:
+                    if f >= l['start_f']:
+                        sc = MO.pop((f - l['start_f']) / MO.STICKER_POP_F)
+                        tg = l['tag'].resize((max(1, int(l['tag'].width * sc)), max(1, int(l['tag'].height * sc))))
+                        full = canvas()
+                        full.alpha_composite(tg, (int(l['center'][0] - tg.width / 2), int(l['center'][1] - tg.height / 2)))
+                        ta = _arr(full)
+                        if ta:
+                            _over(frame, ta)
                     continue
-                _over(frame, arr, 1.0, 0, l['wipe'], f, l['start_f'], l.get('grow_f'))
-            elif al > 0:
-                _over(frame, arr, al, dy)
-        for start,end,tile in caption_layers:
-            if start<=f<end:
-                _over(frame,tile)
-        if inset is not None and 6<=f<42:
-            x,y=W-400,260
-            frame[y-8:y+584,x-8:x+332]=GOLD
-            frame[y:y+576,x:x+324]=inset[f-6]
-            label=Image.fromarray(frame);ImageDraw.Draw(label).text((x,y-55),'PREVIOUSLY',font=M(30),fill=GOLD)
-            frame=np.asarray(label).copy()
-        yield frame
+                if arr is None:
+                    continue
+                al, dy = MO.entrance(f, l['start_f'], l['lift'], l.get('fade_f'), l.get('move_f'))
+                if l.get('wipe'):
+                    if f < l['start_f']:
+                        continue
+                    _over(frame, arr, 1.0, 0, l['wipe'], f, l['start_f'], l.get('grow_f'))
+                elif al > 0:
+                    _over(frame, arr, al, dy)
+            for start,end,tile in caption_layers:
+                if start<=f<end:
+                    _over(frame,tile)
+            if inset is not None and 6<=f<42:
+                x,y=W-400,260
+                frame[y-8:y+584,x-8:x+332]=GOLD
+                frame[y:y+576,x:x+324]=inset[f-6]
+                label=Image.fromarray(frame);ImageDraw.Draw(label).text((x,y-55),'PREVIOUSLY',font=M(30),fill=GOLD)
+                frame=np.asarray(label).copy()
+            if bridge is not None:
+                layer=bridge.apply(frame,f)
+                if layer is not None:
+                    overlay=_arr(Image.fromarray(layer))
+                    if overlay is not None:_over(frame,overlay)
+            yield frame
+    finally:
+        if bridge is not None:bridge.close()
 
 
 def transition_frame(old,new,kind,i,n,focal=None):
@@ -1004,6 +1019,11 @@ def mix_owner_audio(shots,media,video,out,tmp):
 
 def render(plan, media, out):
     shots = plan['shots']
+    # Fail before encoding if an explicitly authored effect is unavailable.
+    if any(s.get('vfx') is not None for s in shots):
+        from effects_library import root_from_env, validate_shot
+        root_from_env()
+        for s in shots:validate_shot(s)
     with tempfile.TemporaryDirectory() as tmp:
         files = []
         global TONEMAP
@@ -1013,7 +1033,7 @@ def render(plan, media, out):
             incoming=(prior,joins[i-1]['picture']) if i and joins and joins[i-1].get('picture_frames')==6 else None
             outgoing=[] if i<len(joins) and joins[i].get('picture_frames')==6 else None
             if (plan.get('motion') == 'b' or s.get('owner_screen') is True or incoming or outgoing is not None
-                    or any(k in s for k in ('output_frames','graphic_attack_frame','callback_media','profile_grade'))):
+                    or any(k in s for k in ('output_frames','graphic_attack_frame','callback_media','profile_grade','vfx'))):
                 target=os.path.join(tmp, f'shot{i:02d}.mp4')
                 files.append(render_shot_b(s,media,target,incoming,outgoing) if incoming or outgoing is not None else render_shot_b(s,media,target))
                 prior=outgoing or []
