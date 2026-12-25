@@ -6,6 +6,7 @@ Director. The result is still a candidate with its proof attached, never a fact
 about identity, ownership or a purchase. Disagreements become questions.
 """
 import math
+import re
 
 HAND, OBJECT = .65, .50
 TIPS = (4, 8, 12, 16, 20)
@@ -190,6 +191,209 @@ def questions(data, row, possible=(), limit=12):
     return sorted(out, key=lambda q: (q['window_ms'], q['reason']))[:limit]
 
 
+# ---- Events: what several different kinds of evidence say about the same stretch of time. ----
+# A hand on an object is one kind of event, not the only one. Words, the owner's note, the camera, the light,
+# text, detected things, a saved label and the clock are separate families. Two families agreeing in time make an
+# event. One alone is a lead: kept, visible, and never enough to drive a treatment by itself.
+# These words sort what is said into subjects. They are not facts, copy or a limit on the story.
+SUBJECTS = dict(
+    turn=r"supposed to|but (?:then|i|here|first|look)|problem|unknown|instead|turns? out|except|where this is headed|plot twist",
+    item=r"vintage|sweatshirt|hoodie|jacket|coat|shirt|tee|denim|jeans|sweater|leather|boots?|hat|tag|zipper|made in|single stitch|find|score",
+    place=r"goodwill|storage unit|dollar tree|thrift|store|shop|rack|parking lot|coffee|salvation army|value village|estate sale|home depot",
+    work=r"\bwork(?:ing)?\b|get(?:ting)? (?:it|her|this|stuff) done|round (?:two|2|three)|listing|photos?|pack(?:ing)?|unload|sort(?:ing)?|organiz",
+    going=r"(?:gonna|going to|let'?s) (?:go|check|look|head)|heading|headed|on (?:my|the) way|here we go")
+SUSTAINED_LIGHT = 25      # a lasting change of average brightness, out of 255
+SAME_MOMENT = 180         # seconds between two originals that belong to one stretch of the day
+WAIT = 1000
+
+
+def subjects(text):
+    text = str(text or '').casefold().replace('\u2019', "'")
+    return {k for k, pattern in SUBJECTS.items() if re.search(r'(?<![a-z])(?:'+pattern+r')', text)}
+
+
+def light_changes(tech):
+    """Where brightness moves to a new level and stays, not a flicker as something passes the lens."""
+    v = [r[0] for r in tech.get('light') or []]
+    out = []
+    for i in range(2, len(v)-1):
+        a, b = v[i-2:i], v[i:i+2]
+        if max(a)-min(a) <= 30 and max(b)-min(b) <= 30 and abs(sum(b)-sum(a))/2 >= SUSTAINED_LIGHT:
+            if out and i*500-out[-1][1] <= WAIT:
+                out[-1][1] = (i+1)*500
+            else:
+                out.append([max(0, (i-1)*500), (i+1)*500])
+    return out
+
+
+def two_views(tech):
+    """Hold, move, hold: the camera shows one thing and then another."""
+    rows = [dict(r) for r in tech.get('camera_motion') or []]
+    out = []
+    long = lambda r: r['end_ms']-r['start_ms']
+    i = 0
+    while i < len(rows):
+        if rows[i]['state'] not in ('moving', 'not_measured'):
+            i += 1; continue
+        j = i
+        while j < len(rows) and rows[j]['state'] in ('moving', 'not_measured'):
+            j += 1
+        move = dict(start_ms=rows[i]['start_ms'], end_ms=rows[j-1]['end_ms'])
+        def hold(side):
+            total = 0
+            for r in side:
+                if r['state'] not in ('steady', 'drifting'): break
+                total += long(r)
+            return total
+        if (any(r['state'] == 'moving' for r in rows[i:j]) and long(move) <= 2500
+                and hold(reversed(rows[:i])) >= WAIT and hold(rows[j:]) >= WAIT):
+            out.append([move['start_ms'], move['end_ms']])
+        i = j
+    return out
+
+
+def repeats(tech, minimum=4):
+    """A thing one detector keeps seeing. Names stay candidates."""
+    rows = (tech.get('object_candidates') or {}).get('samples') or []
+    found = {}
+    for r in rows:
+        for label in {d['label'] for d in r['detections'] if d['label'] != 'person' and d['confidence'] >= OBJECT}:
+            found.setdefault(label, []).append(round(r['at']*1000))
+    return {k: [min(v), max(v)+500] for k, v in found.items() if len(v) >= minimum}
+
+
+def shared_words(a, b):
+    words = lambda t: {w for w in re.findall(r'[a-z]{4,}', str(t or '').casefold())
+                       if w not in {'that', 'this', 'with', 'have', 'been', 'from', 'your', 'some', 'gonna', 'going', 'just', 'look', 'looking', 'more', 'what', 'where', 'there', 'here', 'then', 'know', 'think', 'clip', 'clips'}}
+    return words(a) & words(b)
+
+
+def quoted(note):
+    """The part of the owner's note that is about one clip: his own quoted words, or the whole note."""
+    parts = re.findall(r'"([^"]{12,})"', str(note or ''))
+    return ' '.join(parts) or str(note or '')
+
+
+def cut_to(windows, a, b):
+    """Only footage the source allows. The longest allowed piece of the interval."""
+    if not windows:
+        return a, b
+    pieces = [(max(a, w['start']*1000), min(b, w['end']*1000)) for w in windows]
+    a, b = max(pieces, key=lambda p: p[1]-p[0])
+    return (a, b) if b > a else (None, None)
+
+
+def events(src, note='', before=None, after=None):
+    """Every event and lead in one source, each with its time and the evidence behind it.
+
+    before/after: neighboring sources as dicts(gap_s, speech_subjects) when they belong to the same stretch of the day.
+    """
+    if src.get('kind') != 'video' or (src.get('policy') or {}).get('subject') == 'screen':
+        return []
+    tech = src.get('technical_analysis') or {}
+    policy = src.get('policy') or {}
+    length = src.get('seconds', 0)*1000
+    out = []
+    def add(kind, a, b, signals, **more):
+        a, b = cut_to(policy.get('windows'), max(0, a), min(length, b))
+        if a is None or b-a < 250:
+            return
+        families = sorted({s.split(':')[0] for s in signals})
+        out.append(dict(kind=kind, start_ms=round(a), end_ms=round(b), signals=sorted(signals), families=families,
+                        status='event' if len(families) >= 2 else 'lead', **more))
+    camera_rows = tech.get('camera_motion') or []
+    share = lambda a, b, *names: sum(max(0, min(b, r['end_ms'])-max(a, r['start_ms'])) for r in camera_rows if r['state'] in names)/max(1, b-a)
+    pans, lights, things = two_views(tech), light_changes(tech), repeats(tech)
+    over = lambda ranges, a, b: any(x < b and y > a for x, y in ranges)
+    label = policy.get('subject') if policy.get('subject') not in (None, 'unknown') else None
+    labelled = [(w['start']*1000, w['end']*1000) for w in policy.get('windows') or [] if w.get('access') != 'measured']
+    names = [h for h in (src.get('entity_ocr_context') or {}).get('verified_ocr_hints') or [] if h.get('match') == 'verified_text']
+    about = quoted(note)
+    for c in src.get('unattributed_speech_context') or []:
+        text, a, b = c.get('text', ''), c['start_ms'], c['end_ms']
+        found = subjects(text)
+        if len(text.split()) < 4 or not found:
+            continue
+        kind = next(k for k in ('turn', 'item', 'work', 'place', 'going') if k in found)
+        signals = ['words:'+k for k in sorted(found)]
+        if len(shared_words(text, about)) >= 2:
+            signals.append('note:same_words')
+        if 'turn' in found and over(pans, a, b):
+            signals.append('camera:one_view_then_another')
+        elif share(a, b, 'steady', 'drifting') >= .6:
+            signals.append('camera:holds_while_he_talks')
+        if label and ('place' in found or 'going' in found or label == 'work'):
+            signals.append('label:'+label)
+        if 'work' in found and things:
+            signals.append('picture:things_stay_in_view')
+        if 'item' in found and any(m['start_ms'] < b and m['end_ms'] > a for m in (tech.get('evidence_moments') or [])+(tech.get('object_views') or [])):
+            signals.append('picture:object_in_view')
+        if any(a <= h['at_ms'] < b for h in names):
+            signals.append('text:verified_name')
+        if after and 'going' in found and after['gap_s'] <= SAME_MOMENT:
+            signals.append('time:next_clip_follows')
+        add(kind, a, b, signals, said=text, subjects=sorted(found), word_status='recognized_words_not_verified')
+    for a, b in lights:
+        signals = ['light:new_level_that_stays']
+        if share(a-500, b+500, 'moving') >= .5:
+            signals.append('camera:traveling')
+        if label in ('entry', 'approach', 'storefront'):
+            signals.append('label:'+label)
+        if before and before['gap_s'] <= SAME_MOMENT and before.get('going'):
+            signals.append('time:previous_clip_leads_here')
+        add('passage', a-750, b+750, signals)
+    for a, b in pans:
+        if not any(e['kind'] == 'turn' and e['start_ms'] < b and e['end_ms'] > a for e in out):
+            add('two_views', a-WAIT, b+WAIT, ['camera:one_view_then_another'])
+    if label in ('storefront', 'entry', 'coffee', 'road', 'rack', 'storage'):
+        a, b = labelled[0] if labelled else (0, length)
+        signals = ['label:'+label]
+        if share(a, b, 'steady', 'drifting') >= .5: signals.append('camera:holds')
+        if things: signals.append('picture:things_stay_in_view')
+        add('place', a, b, signals, place=label)
+    for h in names:
+        a = h['at_ms']
+        signals = ['text:verified_name']
+        if share(a-500, a+WAIT, 'steady', 'drifting') >= .5: signals.append('camera:holds')
+        if label: signals.append('label:'+label)
+        add('named_place' if h.get('kind') == 'store' else 'named_item', a-500, a+1500, signals, name=h['canonical'])
+    for r in tech.get('readable_prices') or []:
+        a = r['at']*1000
+        add('price', a-500, a+1500, ['text:readable_price']+(['camera:holds'] if share(a-500, a+WAIT, 'steady', 'drifting') >= .5 else []))
+    for m in tech.get('evidence_moments') or []:
+        add('handling', m['start_ms'], m['end_ms'], ['picture:'+m['object_candidate'], 'hand:'+m['hand_side']], object_candidate=m['object_candidate'])
+    return sorted(out, key=lambda e: (e['start_ms'], e['end_ms'], e['kind']))
+
+
+def correlate(sources, note=''):
+    """Read every source together, so words in one clip can explain the next. Saved on each source for every module."""
+    clock = lambda s: (s.get('capture_clock') or {}).get('captured')
+    said = lambda s: set().union(set(), *(subjects(c.get('text')) for c in s.get('unattributed_speech_context') or []))
+    ordered = sorted((s for s in sources if clock(s) is not None), key=clock)
+    links = {}
+    for a, b in zip(ordered, ordered[1:]):
+        gap = max(0, clock(b)-clock(a)-a.get('seconds', 0))
+        links.setdefault(a['src'], {})['after'] = dict(gap_s=gap, source=b['src'])
+        links.setdefault(b['src'], {})['before'] = dict(gap_s=gap, source=a['src'], going=bool(said(a) & {'going', 'turn'}))
+    # A note about one clip belongs to the clip whose words match it best, never to every clip that shares a word.
+    match = {s['src']: max((len(shared_words(c.get('text'), quoted(note))) for c in s.get('unattributed_speech_context') or []), default=0) for s in sources}
+    best = max(match.values(), default=0)
+    owner = [k for k, v in match.items() if v == best and v >= 2]
+    for s in sources:
+        near_ = links.get(s['src'], {})
+        s['evidence_events'] = events(s, note if owner == [s['src']] else '', near_.get('before'), near_.get('after'))
+        joined = {k: v['source'] for k, v in near_.items() if v['gap_s'] <= SAME_MOMENT}
+        if joined: s['same_moment_as'] = joined
+    return sources
+
+
+def happening(src, start, end, kinds=None, leads=False):
+    """Correlated events overlapping one cut, strongest first. Every module asks this same question."""
+    rows = [e for e in src.get('evidence_events') or [] if e['start_ms'] < end*1000 and e['end_ms'] > start*1000
+            and (kinds is None or e['kind'] in kinds) and (leads or e['status'] == 'event')]
+    return sorted(rows, key=lambda e: (-len(e['families']), e['start_ms'], e['kind']))
+
+
 # Direct lookups on a Director source row or a sealed shot, for any module.
 
 def saved(src):
@@ -220,6 +424,11 @@ def roles(src, ref, start, end):
         out.append(('inspection', 'measured_handling'))
     if price(src, start, end):
         out.append(('inspection', 'readable_price'))
+    for e in happening(src, start, end):
+        role = {'item': 'inspection', 'named_item': 'inspection', 'place': 'place_context', 'named_place': 'place_context',
+                'passage': 'place_context'}.get(e['kind'])
+        if role and role not in {r for r, _ in out}:
+            out.append((role, 'correlated_event'))
     if (src.get('policy') or {}).get('subject') == 'unknown' or (src.get('policy') or {}).get('access') == 'measured':
         kinds = {h['kind'] for h in ref.get('native_ocr_hints', []) if h.get('match') == 'verified_text'}
         if len(kinds) == 1:
@@ -243,7 +452,7 @@ def camera(src, start, end):
 
 
 def interest(src, start, end):
-    """How much of a cut shows something measured: a handled object, a whole object, readable text."""
+    """How much of a cut shows something measured: an event, a handled object, a whole object, readable text."""
     t = src.get('technical_analysis') or {}
     def cover(rows):
         at, total = start*1000, 0
@@ -254,7 +463,8 @@ def interest(src, start, end):
         return total/((end-start)*1000)
     text = any(start <= t_ < end for t_ in t.get('ocr_candidate_seconds') or [])
     still = [dict(start_ms=a*1000, end_ms=b*1000) for a, b in t.get('inactive_ranges') or []]
-    return round(cover(saved(src))+.5*cover(t.get('object_views') or [])+.25*text-.25*cover(still), 1)
+    seen = [e for e in src.get('evidence_events') or [] if e['status'] == 'event']
+    return round(cover(saved(src))+.75*cover(seen)+.5*cover(t.get('object_views') or [])+.25*text-.25*cover(still), 1)
 
 
 # Where render.py puts words on each piece, as shares of the frame: (top edge, bottom edge) low and high.

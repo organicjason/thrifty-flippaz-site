@@ -30,6 +30,10 @@ import suitability
 from video_tools import sensitive_text
 
 VERSION=1
+# Raise this when a change makes older measurements wrong or incomplete. Saved receipts from an earlier method are
+# measured once more and kept beside the old one. Receipts written before the number existed are judged by content.
+METHOD=2
+TRIES=3   # local measuring is free: an interrupted or failed attempt may be repeated, but not forever
 CACHE=STUDIO_STORE+'/source-analysis-v1'
 LIMIT=4_000_000
 SHA=re.compile(r'[a-f0-9]{64}')
@@ -385,37 +389,53 @@ def calculate(path,kind):
     return data
 
 
+def method_of(record):
+    """Which measuring method wrote this receipt."""
+    if type(record.get('method')) is int:return record['method']
+    data=record.get('analysis') or {}
+    return 2 if record.get('kind')=='still' or 'camera_speed' in data and 'light' in data.get('sharp',{}) else 1
+
+
+def attempts(digest):
+    """The original name first, so every receipt already saved keeps working."""
+    return [digest]+[f'{digest}.r{n}' for n in range(2,TRIES+2)]
+
+
 def get_or_analyze(cache,path,meta,name):
     if Path(name).name!=name or path.is_symlink() or not path.is_file():
         raise ValueError('Invalid working source path')
     ident=identity(meta,name)
     verified_source_digest(path,meta)
     key=ident['sha256']
-    claim_name=key+'.claim.json'
-    result_name=key+'.json'
-    claim=cache.read(claim_name)
-    previous=cache.read(result_name)
-    if previous is not None:
-        if (not claim or any(claim.get(k)!=v for k,v in ident.items())
-                or claim.get('claim_id')!=previous.get('claim_id')
-                or claim.get('terminal_if_no_result')!='FAILED'):
-            raise ValueError('Source analysis receipt lacks exact claim')
-        validate(previous,ident)
-        return previous,False
-    if claim is not None:
-        raise ValueError('Source analysis previously failed or was interrupted')
-    claim=dict(ident,claim_id=uuid.uuid4().hex,terminal_if_no_result='FAILED')
-    cache.write(claim_name,claim)
+    failures=0
+    for attempt in attempts(key):
+        claim=cache.read(attempt+'.claim.json')
+        previous=cache.read(attempt+'.json')
+        if previous is None and claim is None:break
+        if previous is not None and previous.get('state')=='COMPLETED':
+            if (not claim or any(claim.get(k)!=v for k,v in ident.items())
+                    or claim.get('claim_id')!=previous.get('claim_id')
+                    or claim.get('terminal_if_no_result')!='FAILED'):
+                raise ValueError('Source analysis receipt lacks exact claim')
+            validate(previous,ident)
+            if method_of(previous)>=METHOD:return previous,False
+            continue   # an older method: keep it, and look for or make a current one
+        failures+=1
+        if failures>=TRIES:raise ValueError(f'Source analysis failed {failures} times; look at this original before trying again')
+    else:
+        raise ValueError('Source analysis has no attempt left for this original')
+    claim=dict(ident,claim_id=uuid.uuid4().hex,terminal_if_no_result='FAILED',method=METHOD)
+    cache.write(attempt+'.claim.json',claim)
     try:
         data=calculate(path,ident['kind'])
         verified_source_digest(path,meta)
-        record=dict(ident,claim_id=claim['claim_id'],state='COMPLETED',analysis=data,
+        record=dict(ident,claim_id=claim['claim_id'],state='COMPLETED',analysis=data,method=METHOD,receipt_name=attempt+'.json',
                     analysis_sha256=checksum(encoded(data)))
         validate(record,ident)
-    except Exception:
-        cache.write(result_name,dict(ident,claim_id=claim['claim_id'],state='FAILED',last_error='SOURCE_ANALYSIS_FAILED'))
-        raise ValueError('Source analysis failed; no retry') from None
-    cache.write(result_name,record)
+    except Exception as exc:
+        cache.write(attempt+'.json',dict(ident,claim_id=claim['claim_id'],state='FAILED',last_error='SOURCE_ANALYSIS_FAILED',why=type(exc).__name__,method=METHOD))
+        raise ValueError('Source analysis failed: '+type(exc).__name__) from None
+    cache.write(attempt+'.json',record)
     return record,True
 
 
@@ -453,7 +473,7 @@ def handoff_manifest(media,mapping,manifest='studio-analysis.json',labels='studi
         source=Path(media)/name
         verified_source_digest(source,meta)
         row=dict(sha256=meta['sha256'],working_sha256=working_digest(meta),
-                 receipt=meta['sha256']+'.json',claim_id=raw[name]['claim_id'],
+                 receipt=raw[name].get('receipt_name',meta['sha256']+'.json'),claim_id=raw[name]['claim_id'],
                  analysis_sha256=raw[name]['analysis_sha256'],
                  object_candidates='measured' if 'subjects' in data else 'legacy_not_measured')
         if 'capture_clock' in meta:row['capture_clock_sha256']=checksum(encoded(meta['capture_clock']))
@@ -620,6 +640,7 @@ def shot_context(plan,manifest,mapping,sources,*,apply=False):
         if src['kind']=='video':
             from context_vfx import overlapping_speech as heard
             refs['evidence_moments']=evidence.near(src,start,end)
+            refs['evidence_events']=evidence.happening(src,start,end,leads=True)
             refs['open_questions']=[q for q in src.get('open_questions',[]) if overlap(q['window_ms'][0]/1000,q['window_ms'][1]/1000)]
             refs['suitability']=suitability.profile(data,start,end,speech=heard(src,start,end))
             refs['visual_context']=spatial_context.context(data,round(start*1000),round(end*1000),src=src,all_tracks=track_cache[name])
@@ -654,9 +675,9 @@ def shot_context(plan,manifest,mapping,sources,*,apply=False):
             shot['source_context_ref']=refs
             # Candidate geometry can aid a specific emphasis, not decide what the
             # viewer should look at in a calm, place, speech or evidentiary beat.
-            from context_vfx import intent,timed_object_match,overlapping_speech
+            from context_vfx import intent,timed_object_match,words_over
             meaning=intent(plan,shot,shot_index if shot_index<len(primary) else -1,src)
-            if (meaning['effect']=='emphasis' and meaning['context_role']=='inspection' and shot.get('camera')!='static' and refs.get('framing_candidate') and pts and not overlapping_speech(src,start,end) and timed_object_match(src,pts[0]['label'],data['subjects'][refs['object_sample_indices'][0]]['at'],data['subjects'][refs['object_sample_indices'][-1]]['at']) and not shot.get('focal') and not shot.get('vfx')
+            if (meaning['effect']=='emphasis' and meaning['context_role']=='inspection' and shot.get('camera')!='static' and refs.get('framing_candidate') and pts and not words_over(src,start,end) and timed_object_match(src,pts[0]['label'],data['subjects'][refs['object_sample_indices'][0]]['at'],data['subjects'][refs['object_sample_indices'][-1]]['at']) and not shot.get('focal') and not shot.get('vfx')
                 and not src.get('policy',{}).get('owner_review') and src.get('policy',{}).get('subject')!='screen'
                 and (plan.get('motion')=='b' or 'output_frames' in shot or 'profile_grade' in shot)
                 and shot.get('piece') in ('footage','tag','callout','reveal')):

@@ -1,7 +1,8 @@
 """Measure named originals and report what each Studio module would do. No model, no story, no render.
 
 The request is a private JSON file: {"clips": {"<Drive ID>": {optional truth, see evidence_report.py}}}.
-Receipts stay in a throwaway local store, so a test never claims or alters a production receipt.
+Each original is measured once. This test and production read and write the same private receipts, so whatever is
+measured here is ready for the next video, and whatever production measured is not measured again here.
 Prints counts only; the detailed report, with what is said in each clip, goes to the private Drive folder.
 """
 import argparse
@@ -20,7 +21,7 @@ import source_access
 import source_analysis
 import workspace
 from video_rules import ScriptProviders
-from video_story import owner_context_transcript
+from video_story import owner_context_transcript, saved_transcripts
 
 LIMIT = 24
 
@@ -54,18 +55,21 @@ def eligible(mapping, media, live, labels, blocked):
     return kept
 
 
-def detail(name, meta, data, label, said=None):
+def detail(name, meta, data, label, said=None, note=''):
     policy = source_access.open_policy(direct.source_policy(label, 'video'), label, data) or direct.source_policy(label, 'video')
     summary = source_analysis.director_summary(data, 'video')
     src = dict(src=name, digest=meta['sha256'], kind='video', seconds=data['seconds'], policy=policy, has_audio=data.get('has_audio'), capture_order=1,
                moments=[], description='', full_audio_activity=data['talk'], technical_analysis=summary)
     if said is not None:
         src['unattributed_speech_context'] = said
+    if meta.get('capture_clock'):
+        src['capture_clock'] = meta['capture_clock']
+    evidence.correlate([src], note)
     slots = direct.owner_slot_catalog([src], {name: data['sharp']['series']})[0].values()
     p = data.get('perception') or {}
     count = lambda rows, key: dict(Counter(d['label'] for r in rows for d in r[key]))
     return dict(id=meta['id'], transcript=said, label=dict(subject=label.get('subject'), windows=label.get('windows'), origin=label.get('origin')),
-                access=policy.get('access', 'label'), windows=policy.get('windows'), moments=evidence.moments(data),
+                access=policy.get('access', 'label'), windows=policy.get('windows'), moments=evidence.moments(data), events=src['evidence_events'],
                 questions=evidence.questions(data, label, policy.get('possible_number_seconds', [])),
                 object_views=summary['object_views'], camera=summary['camera_motion'], speed=data.get('camera_speed'), prices=data.get('price_text'),
                 text_seconds=summary['ocr_candidate_seconds'], sharp=data['sharp']['series'], flat_and_soft=summary.get('inactive_ranges'),
@@ -76,10 +80,12 @@ def detail(name, meta, data, label, said=None):
                               camera=evidence.camera(src, s['at'], s['at']+s['dur']), room_tone=s['ambience'], soft=s.get('soft', False)) for s in slots])
 
 
-def hear(path, sha, provider, tmp):
+def hear(path, sha, provider, tmp, store=None, saved=None):
     """Missing words are reported as missing. They never cost the measurements."""
     try:
-        return owner_context_transcript(path, sha, provider, tmp)
+        listen = lambda: saved[sha] if saved and sha in saved else owner_context_transcript(path, sha, provider, tmp)
+        # The same receipt production uses for what is said.
+        return source_analysis.cached_speech(store, path, sha, 'context', None, listen) if isinstance(store, source_analysis.Cache) else listen()
     except Exception as exc:
         print('Speech not available:', type(exc).__name__, flush=True)
         return None
@@ -103,22 +109,28 @@ def run(request, output, cache=None):
         held += [r['id'] for n, r in staged.items() if n not in mapping]
         if mapping:
             mapping = workspace.prepare_working_media(mapping, media)
-            store = cache or source_analysis.Cache(Path(tmp)/'receipts')
+            store = cache or source_analysis.Cache(source_analysis.CACHE)
         # Words first: the detectors switch this process offline.
         provider = ScriptProviders()
-        said = {name: None if labels[meta['sha256']].get('subject') == 'screen' else hear(media/name, meta['sha256'], provider, Path(tmp))
+        saved = saved_transcripts() if mapping else {}
+        fresh = 0
+        said = {name: None if labels[meta['sha256']].get('subject') == 'screen' else hear(media/name, meta['sha256'], provider, Path(tmp), store, saved)
                 for name, meta in mapping.items()}
         for name, meta in mapping.items():
             try:
-                data = source_analysis.collect(media, {name: meta}, store)[0][name]['analysis']
+                records, new, _ = source_analysis.collect(media, {name: meta}, store)
+                fresh += new
+                data = records[name]['analysis']
                 label = labels[meta['sha256']]
                 if 'seconds' in data:
                     rows.append(dict(evidence_report.row(len(rows)+1, label, data, meta['sha256'], clips[meta['id']] or None),
-                                     detail=detail(name, meta, data, label, said[name])))
+                                     detail=detail(name, meta, data, label, said[name], clips[meta['id']].get('note', '') if clips[meta['id']] else '')))
             except Exception as exc:
                 failed.append(dict(id=meta['id'], why=f'{type(exc).__name__}: {exc}'[:300]))
             save()
     save()
+    if mapping:
+        print(f'COMPLETED source analysis: {fresh} new, {len(rows)-fresh} reused')
     print(f"COMPLETED measure only: {len(rows)} measured, {len(held)} held, {len(clips)-len(ids)} not in the library, {len(failed)} failed")
 
 

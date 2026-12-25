@@ -3,7 +3,7 @@ import math
 from copy import deepcopy
 
 import evidence
-from motion import F, FPS, BRIDGE_F, GRID_S, MIN_FOOTAGE_F, to_frames
+from motion import F, FPS, BRIDGE_F, GRID_S, HANDLE_F, MIN_FOOTAGE_F, to_frames
 
 GRID_F=to_frames(GRID_S)
 PICTURE=('cut','match_cut','whip_pan','flash_cut','zoom_punch','cross_dissolve')
@@ -65,6 +65,31 @@ def eligible(s,src):
     end=start+float(s.get('source_dur',s['dur']))
     from context_vfx import overlapping_speech
     return not overlapping_speech(src,start,end)
+
+
+def picture_eligible(s,src):
+    """A picture-only transition: no words under it. Unlike eligible(), other sound does not block it."""
+    if not src or src.get('policy',{}).get('subject')=='screen' or s.get('captions'):
+        return False
+    from context_vfx import words_over
+    start=float(s.get('at',0))
+    return not words_over(src,start,start+float(s.get('source_dur',s['dur'])))
+
+
+def travels(src,start,end):
+    """The original camera is moving through this piece of the shot."""
+    return src.get('kind')=='video' and evidence.camera(src,max(0,start),end)=='moving'
+
+
+def event_sound(left,right,by_name,before,after):
+    """Which side's original sound crosses a cut, from what happens on each side. (mode, frames)"""
+    a,b=by_name[left['src']],by_name[right['src']]
+    from context_vfx import words_over
+    left_words=words_over(a,left['at'],left['at']+left['dur']);right_words=words_over(b,right['at'],right['at']+right['dur'])
+    n=lambda available,shot:min(available,F(10),frames(shot))
+    if right_words and not left_words and n(before,left)>=HANDLE_F[0]:return 'lead',n(before,left)
+    if left_words and not right_words and n(after,right)>=HANDLE_F[0]:return 'tail',n(after,right)
+    return 'cut',0
 
 
 def select_context_slot(slots, view, sharp, *, subject=None, source_use=None, duration, verified_text=None,
@@ -256,6 +281,8 @@ def editorial_intent(plan,sources,brief,music=None):
         if 'camera' not in s and s['piece']=='footage':
             if source_camera=='moving':s['camera']='static'
             elif source_camera=='settles' and effect in ('emphasis','open_loop','evidence','payoff'):s['camera']='push'
+            # He is making a point while the shot holds: lean in with him.
+            elif source_camera in ('steady','drifting') and evidence.happening(src,s['at'],s['at']+s.get('source_dur',s['dur']),('turn','item','handling','price')):s['camera']='push'
         # Never invent a crop for the user, but use subject motion when the chosen
         # beat/preset expresses a real inspected object and a focal point is supplied.
         if 'camera' not in s and s.get('focal') and effect in ('emphasis','open_loop','evidence','payoff'):
@@ -281,10 +308,14 @@ def editorial_intent(plan,sources,brief,music=None):
         left,right=p['shots'][i:i+2]
         effect=trace[i+1]['effect']
         ok=eligible(left,by_name[left['src']]) and eligible(right,by_name[right['src']])
+        see=picture_eligible(left,by_name[left['src']]) and picture_eligible(right,by_name[right['src']])
+        plain=see and left['piece']==right['piece']=='footage' and not left.get('montage_curve') and not right.get('montage_curve') and min(frames(left),frames(right))>=F(12)
+        # Two shots already in motion join through the motion the camera really has.
+        through=plain and travels(by_name[left['src']],left['at']+left['dur']-.5,left['at']+left['dur']) and travels(by_name[right['src']],right['at'],right['at']+.5)
         # Apply the active profile's continuity default only when the Director requests
         # automatic continuity, and never animate a message or speech boundary.
         if j.get('picture')=='auto':
-            j['picture']='cross_dissolve' if ok and settings.get('transition')=='dissolve' and not left.get('montage_curve') and not right.get('montage_curve') and effect in ('continuity','calm_ritual') else 'cut'
+            j['picture']='whip_pan' if through else 'cross_dissolve' if see and settings.get('transition')=='dissolve' and not left.get('montage_curve') and not right.get('montage_curve') and effect in ('continuity','calm_ritual') else 'cut'
         if j.get('sync_anchor') in (None,'auto'):
             j['sync_anchor']='attack' if music and ok and effect in ('momentum','emphasis','continuity') else 'grid'
         if j.get('picture') not in PICTURE: raise ValueError('Unknown selected picture technique')
@@ -330,6 +361,8 @@ def compile_plan(plan,sources,music=None):
     problems=[]
     def ok(i):
         s=shots[i];return eligible(s,lookup.get(s.get('src')))
+    def see(i):
+        s=shots[i];return picture_eligible(s,lookup.get(s.get('src')))
     def resize(i,n,kind):
         s=shots[i];s.setdefault('source_dur',s['dur'])
         s['dur']=n/FPS;s['output_frames']=n
@@ -387,7 +420,7 @@ def compile_plan(plan,sources,music=None):
         picture=b.get('picture')
         if picture not in PICTURE:problems.append('Unknown picture boundary');continue
         if picture not in ('cut','match_cut'):
-            if not ok(i) or not ok(i+1) or min(frames(shots[i]),frames(shots[i+1]))<F(12):
+            if not see(i) or not see(i+1) or min(frames(shots[i]),frames(shots[i+1]))<F(12):
                 problems.append('Advanced transition needs two nonscreen nonspeech shots of at least half a second')
             else:b['picture_frames']=BRIDGE_F
         anchor=b.get('sync_anchor') or 'grid'

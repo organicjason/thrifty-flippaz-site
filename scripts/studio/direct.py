@@ -18,6 +18,8 @@ import edit_compiler as EC
 import evidence
 import source_access
 import suitability
+import diagnostics
+from diagnostics import Problem
 import motion as MO
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -715,6 +717,8 @@ def source_moments(src):
     measured=[dict(start_ms=m['start_ms'],end_ms=m['end_ms'],use=m['kind'],scope='measured',
                    description=f"{m['hand_side']} hand with {m['object_candidate']} (candidate)",signals=m['signals'])
               for m in (src.get('technical_analysis') or {}).get('evidence_moments') or []]
+    measured+=[dict(start_ms=e['start_ms'],end_ms=e['end_ms'],use=e['kind'],scope='measured',description='correlated '+e['kind'].replace('_',' '),signals=e['signals'])
+               for e in src.get('evidence_events') or [] if e['status']=='event' and e['kind']!='handling']
     for m in list(src.get('moments') or [])+list(src.get('analyzed_report',{}).get('moments') or [])+list(src.get('indexed_context',{}).get('moments') or [])+measured:
         if not isinstance(m,dict): continue
         a,b=m.get('start'),m.get('end')
@@ -1053,6 +1057,45 @@ def _nonempty(value):
     return isinstance(value,str) and bool(value.strip())
 
 
+def boundary_problems(boundaries,shots,known):
+    """Every cut names its connection and keeps borrowed sound inside open footage."""
+    problems=[]
+    for i,join in enumerate(boundaries):
+        if not isinstance(join,dict) or not _nonempty(join.get('why')) or join.get('picture') not in EC.PICTURE:
+            problems.append(f'Boundary {i+1}: give a cut or match_cut and why the actual pictures connect')
+            continue
+        sound=join.get('sound')
+        frames=join.get('frames')
+        if sound=='cut':
+            if frames!=0:
+                problems.append(f'Boundary {i+1}: cut requires frames 0')
+            continue
+        if sound not in ('lead','tail') or type(frames) is not int or not MO.HANDLE_F[0]<=frames<=MO.HANDLE_F[1]:
+            problems.append(f'Boundary {i+1}: sound lead/tail requires {MO.HANDLE_F[0]}–{MO.HANDLE_F[1]} frames')
+            continue
+        # Incoming source audio before its picture (J), or outgoing audio after its picture (L).
+        audio_shot=shots[i+1] if sound=='lead' else shots[i]
+        over=shots[i] if sound=='lead' else shots[i+1]
+        src=known.get(audio_shot.get('src'),{})
+        policy=src.get('policy',{})
+        if src.get('kind')!='video' or not src.get('has_audio') or policy.get('subject')=='screen' or not policy:
+            problems.append(f'Boundary {i+1}: cannot bridge from screen/still/unverified source audio')
+            continue
+        span=frames/render.FPS
+        at=audio_shot.get('at')
+        dur=audio_shot.get('dur')
+        if not isinstance(at,(int,float)) or not isinstance(dur,(int,float)) or span>over.get('dur',0):
+            problems.append(f'Boundary {i+1}: sound bridge exceeds picture duration')
+            continue
+        lo,hi=(at-span,at) if sound=='lead' else (at+dur,at+dur+span)
+        windows=policy.get('windows') or [dict(start=0,end=src.get('seconds',0),use=policy.get('use'))]
+        if lo<0 or hi>src.get('seconds',0)+1e-6 or not any(
+                w['use']==audio_shot.get('source_use') and w['start']<=lo+1e-6 and hi<=w['end']+1e-6 for w in windows
+        ) or any(lo<c+1 and hi>c for c in policy.get('sensitive_seconds') or []):
+            problems.append(f'Boundary {i+1}: sound handle outside exact approved source window; use cut or shorter handle')
+    return problems
+
+
 def story_problems(plan, sources, facts="", aliases=None, verified_callbacks=(), owner_notes=None):
     """Validate the episode contract and the adjacent-cut contract against exact source intervals."""
     problems=[]
@@ -1097,40 +1140,7 @@ def story_problems(plan, sources, facts="", aliases=None, verified_callbacks=(),
         if story.get('callback') and story['callback'].get('story_id') not in verified_callbacks:
             problems.append('No verified callback evidence references supplied; use the series premise and voice without claiming a specific callback')
     problems+=EC.evidence_window_problems(plan,sources)
-    for i,join in enumerate(boundaries):
-        if not isinstance(join,dict) or not _nonempty(join.get('why')) or join.get('picture') not in EC.PICTURE:
-            problems.append(f'Boundary {i+1}: give a cut or match_cut and why the actual pictures connect')
-            continue
-        sound=join.get('sound')
-        frames=join.get('frames')
-        if sound=='cut':
-            if frames!=0:
-                problems.append(f'Boundary {i+1}: cut requires frames 0')
-            continue
-        if sound not in ('lead','tail') or type(frames) is not int or not MO.HANDLE_F[0]<=frames<=MO.HANDLE_F[1]:
-            problems.append(f'Boundary {i+1}: sound lead/tail requires {MO.HANDLE_F[0]}–{MO.HANDLE_F[1]} frames')
-            continue
-        # Incoming source audio before its picture (J), or outgoing audio after its picture (L).
-        audio_shot=shots[i+1] if sound=='lead' else shots[i]
-        over=shots[i] if sound=='lead' else shots[i+1]
-        src=known.get(audio_shot.get('src'),{})
-        policy=src.get('policy',{})
-        if src.get('kind')!='video' or not src.get('has_audio') or policy.get('subject')=='screen' or not policy:
-            problems.append(f'Boundary {i+1}: cannot bridge from screen/still/unverified source audio')
-            continue
-        span=frames/render.FPS
-        at=audio_shot.get('at')
-        dur=audio_shot.get('dur')
-        if not isinstance(at,(int,float)) or not isinstance(dur,(int,float)) or span>over.get('dur',0):
-            problems.append(f'Boundary {i+1}: sound bridge exceeds picture duration')
-            continue
-        lo,hi=(at-span,at) if sound=='lead' else (at+dur,at+dur+span)
-        windows=policy.get('windows') or [dict(start=0,end=src.get('seconds',0),use=policy.get('use'))]
-        if lo<0 or hi>src.get('seconds',0)+1e-6 or not any(
-                w['use']==audio_shot.get('source_use') and w['start']<=lo+1e-6 and hi<=w['end']+1e-6 for w in windows
-        ) or any(lo<c+1 and hi>c for c in policy.get('sensitive_seconds') or []):
-            problems.append(f'Boundary {i+1}: sound handle outside exact approved source window; use cut or shorter handle')
-    return problems
+    return problems+boundary_problems(boundaries,shots,known)
 
 
 STORY_CONTRACT = """
@@ -1260,6 +1270,57 @@ def free_edit_choices(schema,slots,aliases):
     return schema
 
 
+def bind_shot(i,shot,slots,aliases,known):
+    """Resolve one authored shot in place. Returns the problem, or None when it can be built."""
+    sel=shot.get('selection') if isinstance(shot,dict) else None
+    if not isinstance(sel,dict):return Problem(f'Shot {i}: choose a source range or suggested slot',chose=sel)
+    if 'source' not in sel:
+        if sel.get('slot') not in slots:return Problem(f'Shot {i}: unknown source slot',chose=sel)
+        slot=slots[sel['slot']]
+        if shot.get('technique') and sel.get('piece') not in slot.get('techniques',{}).get(shot['technique'],[]):
+            return Problem(f'Shot {i}: technique cannot execute on suggested slot','technique_not_executable',chose=dict(technique=shot['technique'],piece=sel.get('piece'),slot=sel['slot']),
+                    possible=sorted(t for t,p in slot.get('techniques',{}).items() if sel.get('piece') in p))
+        return None
+    src=known.get(aliases.get(sel['source']));start=sel.get('start_frame');n=sel.get('duration_frames')
+    if not src or type(start) is not int or type(n) is not int or start<0 or n<MO.MIN_FOOTAGE_F:
+        return Problem(f'Shot {i}: invalid source/frame selection (minimum {MO.MIN_FOOTAGE_F} output frames)',chose=sel)
+    policy=src['policy'];at=start/render.FPS;dur=n/render.FPS;end=(start+n)/render.FPS
+    windows=policy.get('windows') or [dict(start=0,end=src.get('seconds',0),use=policy['use'])]
+    if src['kind']=='video':
+        window=next((w for w in windows if w['start']<=at+1e-7 and end<=w['end']+1e-7),None)
+        if not window or end>src['seconds']+1e-7 or any(at<c+1 and end>c for c in policy.get('sensitive_seconds') or []):
+            return Problem(f'Shot {i}: selected frames outside actual cleared source interval',chose=sel)
+        use=window['use']
+    else:
+        if start!=0 or src['kind']=='screenshot' or policy.get('subject')=='screen':
+            return Problem(f'Shot {i}: still must be a supported photograph at frame zero',chose=sel)
+        use=policy['use'];window=dict(start=0,end=0)
+    piece=sel.get('piece')
+    if policy.get('subject')=='screen':
+        pieces=['footage']
+    else:
+        pieces=[k for k in render.PIECES if k!='chat' and (k!='title_card' or src['kind']=='video')]+['footage']
+    if piece=='tag' or piece=='reveal' and shot.get('technique')=='sold_reveal_hold':
+        if not owner_item_picture(policy,use):return Problem(f'Shot {i}: missing item evidence for chosen technique',chose=sel)
+    min_frames=MO.MIN_FOOTAGE_F if piece=='footage' else render.piece_min_frames(piece,rows=len(shot.get('rows') or []),tag=bool(shot.get('tag')))
+    if piece not in pieces or n<min_frames:
+        return Problem(f'Shot {i}: piece cannot execute on selected media or needs {min_frames} readable frames',chose=sel)
+    slot=dict(src=src['src'],at=at,dur=dur,source_use=use,allowed_pieces=pieces,
+              audio_before_frames=0,audio_after_frames=0)
+    if src['kind']=='video' and src.get('has_audio') and policy.get('subject')!='screen':
+        for side in ('before','after'):
+            for k in range(MO.HANDLE_F[1],MO.HANDLE_F[0]-1,-1):
+                lo,hi=(at-k/render.FPS,at) if side=='before' else (end,end+k/render.FPS)
+                if window['start']-1e-7<=lo and hi<=min(window['end'],src['seconds'])+1e-7 and not any(lo<c+1 and hi>c for c in policy.get('sensitive_seconds') or []):
+                    slot['audio_'+side+'_frames']=k;break
+    add_slot_capabilities(slot,src)
+    if shot.get('technique') and piece not in slot['techniques'].get(shot['technique'],[]):
+        return Problem(f'Shot {i}: selected technique cannot execute on that source range','technique_not_executable',chose=dict(technique=shot['technique'],piece=piece),
+                possible=sorted(t for t,p in slot['techniques'].items() if piece in p))
+    key=f'authored-{i}';slots[key]=slot;shot['selection']=dict(slot=key,piece=piece)
+    return None
+
+
 def bind_frame_edit(raw,slots,aliases,sources):
     """Resolve authored source frames into the *same* slot binder and renderer.
     No duration grid, chronological layout, or automatic editorial substitute."""
@@ -1267,51 +1328,8 @@ def bind_frame_edit(raw,slots,aliases,sources):
     raw=deepcopy(raw); slots=dict(slots);known={s['src']:s for s in sources}
     shots=raw.get('shots')
     if not isinstance(shots,list) or not shots:return {},['Choose a nonempty shot sequence']
-    for i,shot in enumerate(shots):
-        sel=shot.get('selection') if isinstance(shot,dict) else None
-        if not isinstance(sel,dict):return {},[f'Shot {i}: choose a source range or suggested slot']
-        if 'source' not in sel:
-            if sel.get('slot') not in slots:return {},[f'Shot {i}: unknown source slot']
-            slot=slots[sel['slot']]
-            if shot.get('technique') and sel.get('piece') not in slot.get('techniques',{}).get(shot['technique'],[]):
-                return {},[f'Shot {i}: technique cannot execute on suggested slot']
-            continue
-        src=known.get(aliases.get(sel['source']));start=sel.get('start_frame');n=sel.get('duration_frames')
-        if not src or type(start) is not int or type(n) is not int or start<0 or n<MO.MIN_FOOTAGE_F:
-            return {},[f'Shot {i}: invalid source/frame selection (minimum {MO.MIN_FOOTAGE_F} output frames)']
-        policy=src['policy'];at=start/render.FPS;dur=n/render.FPS;end=(start+n)/render.FPS
-        windows=policy.get('windows') or [dict(start=0,end=src.get('seconds',0),use=policy['use'])]
-        if src['kind']=='video':
-            window=next((w for w in windows if w['start']<=at+1e-7 and end<=w['end']+1e-7),None)
-            if not window or end>src['seconds']+1e-7 or any(at<c+1 and end>c for c in policy.get('sensitive_seconds') or []):
-                return {},[f'Shot {i}: selected frames outside actual cleared source interval']
-            use=window['use']
-        else:
-            if start!=0 or src['kind']=='screenshot' or policy.get('subject')=='screen':
-                return {},[f'Shot {i}: still must be a supported photograph at frame zero']
-            use=policy['use'];window=dict(start=0,end=0)
-        piece=sel.get('piece')
-        if policy.get('subject')=='screen':
-            pieces=['footage']
-        else:
-            pieces=[k for k in render.PIECES if k!='chat' and (k!='title_card' or src['kind']=='video')]+['footage']
-        if piece=='tag' or piece=='reveal' and shot.get('technique')=='sold_reveal_hold':
-            if not owner_item_picture(policy,use):return {},[f'Shot {i}: missing item evidence for chosen technique']
-        min_frames=MO.MIN_FOOTAGE_F if piece=='footage' else render.piece_min_frames(piece,rows=len(shot.get('rows') or []),tag=bool(shot.get('tag')))
-        if piece not in pieces or n<min_frames:
-            return {},[f'Shot {i}: piece cannot execute on selected media or needs {min_frames} readable frames']
-        slot=dict(src=src['src'],at=at,dur=dur,source_use=use,allowed_pieces=pieces,
-                  audio_before_frames=0,audio_after_frames=0)
-        if src['kind']=='video' and src.get('has_audio') and policy.get('subject')!='screen':
-            for side in ('before','after'):
-                for k in range(MO.HANDLE_F[1],MO.HANDLE_F[0]-1,-1):
-                    lo,hi=(at-k/render.FPS,at) if side=='before' else (end,end+k/render.FPS)
-                    if window['start']-1e-7<=lo and hi<=min(window['end'],src['seconds'])+1e-7 and not any(lo<c+1 and hi>c for c in policy.get('sensitive_seconds') or []):
-                        slot['audio_'+side+'_frames']=k;break
-        add_slot_capabilities(slot,src)
-        if shot.get('technique') and piece not in slot['techniques'].get(shot['technique'],[]):
-            return {},[f'Shot {i}: selected technique cannot execute on that source range']
-        key=f'authored-{i}';slots[key]=slot;shot['selection']=dict(slot=key,piece=piece)
+    errors=[p for p in (bind_shot(i,shot,slots,aliases,known) for i,shot in enumerate(shots)) if p]
+    if errors:return {},errors
     raw['frame_authored']=True
     plan,errors=bind_owner_slots(raw,slots,aliases)
     if not errors:
@@ -1322,17 +1340,58 @@ def bind_frame_edit(raw,slots,aliases,sources):
     return plan,errors
 
 
+NEEDS=dict(hook=('lines',),tag=('lines',),callout=('label',),reveal=('lines',),gag_card=('lines',),ladder=('rows',),stat=('rows',),sticker=('lines',),signoff=('lines',))
+
+
+def content_problems(shots):
+    """A graphic exists to say something. An empty one is a design with nothing in it."""
+    out=[]
+    for i,s in enumerate(shots):
+        piece=s.get('piece') or (s.get('selection') or {}).get('piece')
+        for field in NEEDS.get(piece,()):
+            v=s.get(field)
+            if not v or isinstance(v,list) and not any(str(x).strip() if isinstance(x,str) else any(x.values()) for x in v):
+                out.append(Problem(f'Shot {i}: {piece} needs its own {"rows" if field=="rows" else "words"}','graphic_without_content',chose=dict(piece=piece)))
+    return out
+
+
+def observation_problems(seen,sources,aliases):
+    """The saved description is given to the Director. Handing it back is not looking at the frames."""
+    if not isinstance(seen,dict):return [Problem('Describe every ordered source','source_not_observed')]
+    by={s['src']:s for s in sources}
+    out=[]
+    for alias,name in aliases.items():
+        said=' '.join(str(seen.get(alias,seen.get(name,''))).split()).casefold()
+        if not said or said.startswith('not named yet'):
+            out.append(Problem(f'Source {alias}: copied the placeholder instead of describing the frames','source_not_observed',chose=dict(source=alias)))
+    return out
+
+
+def loosen(raw,problems):
+    """An optional technique that cannot run is dropped by itself. The shot, its words and its place in the cut stay."""
+    bad={int(re.match(r'Shot (\d+)',p)[1]) for p in problems if getattr(p,'code',None)=='technique_not_executable'}
+    if not bad:return raw
+    return dict(raw,shots=[dict(s,technique=None) if i in bad else s for i,s in enumerate(raw['shots'])])
+
+
 def editorial_gate(plan,sources):
     """Hard, deterministic story/visual connection check; no subjective pass claim."""
     import creative_brief as cb
     return cb.editorial_problems(plan,sources)
 
 
-def direct_owner_episode(msgs, sources, facts, sharp, owner_choices, media=None, owner_notes="",requested_series=None):
+def direct_owner_episode(msgs, sources, facts, sharp, owner_choices, media=None, owner_notes="",requested_series=None,outcome=None):
     """Exactly two model decisions: story/evidence first, then the actual cut. Reuse the
-    present Bible, recipe and validated slot catalog; no new queue or template. """
+    present Bible, recipe and validated slot catalog; no new queue or template.
+    Returns a complete valid plan or None. Either way outcome keeps what can be used and why the rest cannot;
+    assemble.py builds the video."""
     import creative_brief as cb
     slots,aliases=owner_choices
+    outcome={} if outcome is None else outcome
+    outcome.setdefault('rejected',[])
+    def reject(attempts,problems,stage):
+        outcome['rejected']+=diagnostics.record(problems,stage,'evidence assembly')
+        outcome['attempts']=attempts[:-1]+[dict(attempts[-1],errors=[str(p) for p in problems],decisions=outcome['rejected'])]
     callbacks=[];history=[]
     if media is not None and os.environ.get('TF_OWNER_BUNDLE'):
         from workspace import available_callbacks
@@ -1398,7 +1457,7 @@ def direct_owner_episode(msgs, sources, facts, sharp, owner_choices, media=None,
         raise ValueError('Story does not match requested canonical series')
     try:selected=cb.brief_for(locked['series'],locked.get('profile'))
     except ValueError:
-        retain_owner_diagnostics([dict(attempt=1,raw=raw,errors=['Profile not offered for series'])]);return None
+        reject([dict(attempt=1,raw=raw)],['Profile not offered for series'],'story');return None
     locked['profile']=selected['profile']['name']
     if selected['series']['recipe']:
         locked['recipe']=selected['series']['recipe']
@@ -1421,14 +1480,16 @@ def direct_owner_episode(msgs, sources, facts, sharp, owner_choices, media=None,
             errors.append('Every locked story beat must name one existing viewer effect')
     if locked['series']=='Forty_Dollars_Entered_Chat' and '40' not in numbers(facts):
         errors.append('The forty-dollar series requires evidence of forty dollars')
+    errors+=observation_problems(raw.get('sources_seen'),sources,aliases)
     if errors:
-        retain_owner_diagnostics([dict(attempt=1,raw=raw,errors=errors)])
+        reject([dict(attempt=1,raw=raw)],errors,'story')
         print('Director story rejected before editing: '+str(len(errors))+' problems',flush=True)
         return None
     if locked['series']=='Empty_Handed' and not cb.owner_named_no_find_story(locked,owner_notes):
-        retain_owner_diagnostics([dict(attempt=1,raw=raw,errors=['Ordinary no-find trip: owner-identified notable story required'])])
+        reject([dict(attempt=1,raw=raw)],['Series Empty_Handed: ordinary no-find trip, owner-identified notable story required'],'story')
         return None
     locked['thread_direction']=cb.resolve_thread(locked,owner_notes,sources,aliases,os.environ.get('TF_OWNER_BUNDLE'),history or callbacks)
+    outcome.update(story=locked,sources_seen=raw['sources_seen'])
     edit_schema=owner_plan_schema(slots,aliases,offered)
     for key in ('story','sources_seen'):
         edit_schema['properties'].pop(key);edit_schema['required'].remove(key)
@@ -1445,6 +1506,7 @@ def direct_owner_episode(msgs, sources, facts, sharp, owner_choices, media=None,
         if music:
             cues=music_edit_cues(Path(media)/music['src'])
             music['timing']=cues
+            outcome['music']=music
             edit_schema['properties']['music_start_frame']={'type':'integer','enum':cues['start_frames']}
             edit_schema['required'].append('music_start_frame')
             music_parts=[dict(type='text',text='ACTUAL APPROVED MUSIC FOR THIS EDIT: '+
@@ -1475,12 +1537,13 @@ def direct_owner_episode(msgs, sources, facts, sharp, owner_choices, media=None,
         dict(role='user',content=msgs[1]['content']+visual_references+music_parts+[history_part,capability_part]+
             [dict(type='text',text='LOCKED STORY (intent, not timeline): '+json.dumps(locked,ensure_ascii=False)+'\n'+cb.as_prompt(selected))])]
     raw_cut=ai(second,schema=edit_schema)
-    cut=dict(raw_cut)
+    cut=dict(raw_cut);outcome['cut']=raw_cut
     if music:
         offset=cut.get('music_start_frame')
         if type(offset) is not int or offset not in music['timing']['start_frames']:
-            retain_owner_diagnostics([dict(attempt=1,raw=raw),dict(attempt=2,raw=cut,errors=['Choose an offered music start frame'])])
-            return None
+            # One wrong number about the music is not a reason to lose the video.
+            outcome['rejected']+=diagnostics.record(['Choose an offered music start frame'],'cut','the first offered start')
+            offset=music['timing']['start_frames'][0]
         music['at']=offset/render.FPS
         music['profile_gain_db']=selected['profile']['parameters']['quiet_bed_db']
     # Final caption comes from the same resolved creative direction as the edit.
@@ -1488,6 +1551,12 @@ def direct_owner_episode(msgs, sources, facts, sharp, owner_choices, media=None,
     if final_caption is not None:locked['caption']=final_caption
     combined=dict(cut,story=locked,sources_seen=raw['sources_seen'])
     plan,problems=bind_frame_edit(combined,slots,aliases,sources)
+    loose=loosen(combined,problems)
+    if loose is not combined:
+        outcome['rejected']+=diagnostics.record([p for p in problems if p.code=='technique_not_executable'],'cut','the shot without that technique')
+        outcome['cut']=loose
+        plan,problems=bind_frame_edit(loose,slots,aliases,sources)
+    problems=problems+content_problems(loose['shots'] if isinstance(loose.get('shots'),list) else [])
     soft={tuple(s[k] for k in ('src','at','dur','source_use')) for s in slots.values() if s.get('soft')}
     if not problems:
         plan=EC.editorial_intent(plan,sources,selected,music)
@@ -1523,7 +1592,7 @@ def direct_owner_episode(msgs, sources, facts, sharp, owner_choices, media=None,
         elif callback:plan['callback_status']='offered history not selected in final cut'
     print(f'Director locked story and cut: {len(problems)} validation problems',flush=True)
     if problems:
-        retain_owner_diagnostics([dict(attempt=1,raw=raw),dict(attempt=2,raw=raw_cut,bound=combined,validated=plan,errors=problems)])
+        reject([dict(attempt=1,raw=raw),dict(attempt=2,raw=raw_cut,bound=combined,validated=plan)],problems,'cut')
         return None
     plan['edit_contract']=dict(mode='director_authored_frames',suggested_slots=len(slots),actual_shots=len(plan['shots']))
     plan['quality_review']=soft_original
@@ -1661,6 +1730,8 @@ def main(media, out, notes, motion=None):
                 facts+='\nVerified sale: sold $'+format(sale['price'],'.2f')
             if type(sale.get('shipping')) in (int,float):
                 facts+='\nVerified shipping: $'+format(sale['shipping'],'.2f')
+    # Every module reads the same correlated events, with or without a Director.
+    evidence.correlate(sources,notes)
     owner_choices = None
     source_view=[{k:v for k,v in row.items() if k!='full_audio_activity'} for row in sources]
     if owner_bundle:
@@ -1677,6 +1748,7 @@ def main(media, out, notes, motion=None):
                  "Windows with access=measured are open footage: choose any moment in them on its merits and set source_use to 'review'. "
                  "Named label windows are suggestions from a small model that saw one frame per second, not limits. "
                  "evidence_moments are where several instruments agree that a hand is with an object: look there first, but describe only what the frames show. "
+                 "evidence_events are stretches where different kinds of evidence agree: his words, his note, the camera, the light, readable text, a saved label, the clock. A lead has only one kind. same_moment_as names a clip filmed minutes apart. "
                  "open_questions are unresolved; do not answer them on screen. "
                  "soft_ranges and flat_ranges are advice, not exclusions: soft footage can carry motion or a transition but never a tag, callout or reveal. "
                  "Framing, tracking, effects and sound read the same evidence themselves; give them narrative intent, not coordinates you are unsure of.")]
@@ -1707,7 +1779,22 @@ def main(media, out, notes, motion=None):
         if evidence_binding is not None:
             system+='\nUse the canonical story series and viewer effects below. Return story.series, story.beats (beat, purpose, source: exact source filename, effect), and the beat for every shot. Do not invent proof or force a series.\n'+cb.as_prompt(cb.full())
     msgs = [dict(role='system', content=system), dict(role='user', content=user)]
-    plan = direct_owner_episode(msgs,sources,facts,sharp,owner_choices,media=media,owner_notes=notes,requested_series=requested_series) if owner_choices else plan_until_valid(msgs,sources,facts,sharp)
+    if owner_choices:
+        # The assembler builds the video from evidence. The Director adds story, order and words where they hold up.
+        import assemble
+        outcome={}
+        try:
+            proposal=direct_owner_episode(msgs,sources,facts,sharp,owner_choices,media=media,owner_notes=notes,requested_series=requested_series,outcome=outcome)
+        except Exception as exc:
+            proposal=None
+            outcome.setdefault('rejected',[]).extend(diagnostics.record(
+                [Problem('Director request: '+str(exc) if type(exc).__name__=='Hold' else 'Director answer could not be read: '+type(exc).__name__,
+                         'director_unavailable' if type(exc).__name__=='Hold' else 'malformed_answer')],'director','evidence assembly'))
+        plan=assemble.build(sources,facts,sharp,owner_choices,notes,proposal=proposal,outcome=outcome,media=media,requested_series=requested_series)
+        rows=diagnostics.report((plan or {}).get('rejected_decisions') or outcome.get('rejected') or [])
+        if rows:retain_owner_diagnostics((outcome.get('attempts') or [])+[dict(stage='final',decisions=rows)])
+    else:
+        plan = plan_until_valid(msgs,sources,facts,sharp)
     if not plan:
         raise SystemExit('director could not produce a valid plan')
     if evidence_binding is not None and not owner_choices:

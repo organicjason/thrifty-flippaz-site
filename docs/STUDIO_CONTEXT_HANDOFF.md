@@ -92,3 +92,15 @@ The resale-word detector is now prepared in the Studio job as well as the measur
 **Untuned on real footage:** hand and object thresholds, camera speeds `STEADY` and `MOVING`, `GRAIN`.
 
 Score saved receipts, counts only: `python3 scripts/studio/evidence_report.py --labels studio-labels.json --analysis studio-analysis.json --inputs studio-inputs.json --truth known-events.json`. The optional truth file (format in the script) adds events found, wrong moments, right object, private seconds missed and good seconds lost. Better cuts and house finish need a render and Jay.
+
+## Evidence builds the video (Jay, 2026-12-25)
+
+Original footage → one saved measurement → correlated events → editing, motion, effects and sound, each on its own → assembly → checks and render.
+
+- **Measured once.** `measure.py` and production read and write the same private receipts and speech receipts. Raise `METHOD` in `source_analysis.py` when a change makes older measurements wrong; the old receipt stays and a new one is made beside it. A failed or interrupted measurement may be repeated three times. It is local and free.
+- **Events** (`evidence.events`, `evidence.correlate`). Words, the owner's note, the camera, the light, text, detected things, a saved label and the clock are separate families. Two that agree in time make an event. One alone is a lead and drives nothing. The word lists sort subjects only: they are not facts, copy or a limit on the story. The old rule accepted only a detected hand on a detected object, which is why the first ten real clips scored zero.
+- **Assembly** (`assemble.py`) is the normal path for owner bundles, on every run. The Director adds story, order and words. Each decision is used if it can be built; otherwise that one decision is set aside and the rest stays. A whole spoken sentence is never cut to fit a Director choice. Evidence writes no copy and no caption: `plan.assembly` says so.
+- **Reasons** (`diagnostics.py`). Every rejection has a code, a place, what was chosen, what was possible where that is known, and what production used instead. Details stay in the private plan and Drive `review/studio-diagnostics-<run>.json`. The public log has codes and counts.
+- **Sound.** Where an original was examined for speech, street noise no longer blocks picture effects or transitions (`words_over`). Muting, room tone and retiming still use the careful check. A shot chosen by exact frames now keeps its own sound; the renderer used to mute all of them.
+
+Still open: words on screen need a Director or a person; a speech segment is only as exact as the recognizer's timing; hands in the dark are still missed; whether a cut is good is Jay's call.

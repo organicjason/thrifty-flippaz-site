@@ -35,7 +35,7 @@ class Measure(unittest.TestCase):
             with contextlib.redirect_stdout(said):
                 measure.run(request, output, cache=object())
             report = json.loads(output.read_text())
-        self.assertEqual(said.getvalue(), 'COMPLETED measure only: 1 measured, 1 held, 1 not in the library, 0 failed\n')
+        self.assertEqual(said.getvalue(), 'COMPLETED source analysis: 1 new, 0 reused\nCOMPLETED measure only: 1 measured, 1 held, 1 not in the library, 0 failed\n')
         self.assertEqual((report['held'], report['not_in_library']), ([B], [C]))
         row = report['clips'][0]
         self.assertEqual((row['truth']['events_found'], row['truth']['object_right']), (1, 1))
@@ -63,6 +63,29 @@ class Measure(unittest.TestCase):
         self.assertEqual([c['detail']['id'] for c in report['clips']], [B])
         self.assertEqual([f['id'] for f in report['failed']], [A])
         self.assertIsNone(report['clips'][0]['detail']['transcript'])
+
+    def test_measuring_fills_the_store_production_reads(self):
+        import source_analysis as S, hashlib
+        self.assertIn('source-analysis-v1', S.CACHE)
+        clip = T.clip(**T.HELD)
+        with tempfile.TemporaryDirectory() as tmp:
+            media, store = Path(tmp)/'m', Path(tmp)/'store'; media.mkdir()
+            (media/'one.mov').write_bytes(b'one original')
+            meta = dict(id=A, sha256=hashlib.sha256(b'one original').hexdigest())
+            request = Path(tmp)/'r.json'; request.write_text(json.dumps(dict(clips={A: {}})))
+            with patch.object(S, 'CACHE', str(store)), patch.object(S, 'validate', side_effect=lambda r, _: r['analysis']), \
+                 patch.object(S, 'calculate', return_value=dict(clip, price_text=[])) as calc, \
+                 patch.object(measure.workspace, 'intake_ids', return_value=({A: 1}, {meta['sha256']: L.open_to_measurement({})}, set())), \
+                 patch.object(measure.workspace, 'stage', side_effect=lambda ids, m: (__import__('shutil').copytree(media, m), {'one.mov': meta})[1]), \
+                 patch.object(measure.workspace, 'check_staged'), patch.object(measure.workspace, 'prepare_working_media', side_effect=lambda m, _: m), \
+                 patch.object(measure, 'saved_transcripts', return_value={}), \
+                 patch.object(measure, 'owner_context_transcript', return_value=[]) as heard, contextlib.redirect_stdout(io.StringIO()):
+                measure.run(request, Path(tmp)/'o.json')
+                # What production does next, and then a second test.
+                production = S.collect(media, {'one.mov': meta}, S.Cache(str(store)))
+                measure.run(request, Path(tmp)/'o2.json')
+        self.assertEqual(production[1:], (0, 1))
+        self.assertEqual((calc.call_count, heard.call_count), (1, 1))
 
     def test_workflow_job_has_no_model_key_and_never_directs_or_renders(self):
         raw = (Path(__file__).resolve().parents[2]/'.github/workflows/studio-measure.yml').read_text()

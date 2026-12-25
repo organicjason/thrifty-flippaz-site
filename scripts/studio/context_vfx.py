@@ -11,7 +11,7 @@ import spatial_context
 from motion import F, FPS, to_frames
 
 MAX_EFFECTS=3
-VERSION=5
+VERSION=6
 SUPPORTED_EFFECTS={'inspection':('evidence','emphasis'),'place_context':('place','emphasis')}
 # Existing labels are not synonyms: preserve the original timed role and
 # translate only to a capability grouping. Interior is place, not arrival.
@@ -100,6 +100,13 @@ def output_frame(shot,at,n):
 def permitted_seed(point):
     # Edge points and a crop with no visible target are intentionally not used.
     return all(.09<=v<=.91 for v in point)
+
+def words_over(src,start,end):
+    """Are words heard in this cut? For picture decisions only. Where the whole original was examined for speech,
+    street noise and footsteps are sound, not words. Anything that mutes or reuses sound asks overlapping_speech."""
+    if not isinstance(src.get('unattributed_speech_context'),list):return overlapping_speech(src,start,end)
+    return overlapping_speech(dict(src,full_audio_activity=[]),start,end)
+
 
 def overlapping_speech(src,start,end):
     for key in ('unattributed_speech_context','verified_speech','speech_cues'):
@@ -269,7 +276,7 @@ def proposal(shot,src,meaning):
     outgoing=continuity.get('outgoing',{}).get('picture_frames') or 0
     if start<incoming or end>n-outgoing:return None,dict(status='continuity_transition_priority')
     a=float(shot.get('at',0))+start/FPS;b=float(shot.get('at',0))+end/FPS
-    if overlapping_speech(src,float(shot.get('at',0)),float(shot.get('at',0))+n/FPS):return None,dict(status='speech_priority')
+    if words_over(src,float(shot.get('at',0)),float(shot.get('at',0))+n/FPS):return None,dict(status='speech_priority')
     point=seed['point']
     if seed['kind'] in ('verified_timed_text','readable_price_position'):
         # Reuse the Hunt's reviewed optical controls, changing only timing and

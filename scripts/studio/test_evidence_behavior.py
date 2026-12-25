@@ -43,6 +43,7 @@ RESPONDS = dict(
     inactive_ranges=['test_dead_time_ranks_below_the_same_view_with_something_happening'],
     light=['test_a_tag_needs_light_and_a_dark_street_is_still_footage'],
     suitability=['test_blur_is_judged_per_piece_and_never_hides_footage'],
+    evidence_events=['test_editing_offers_the_whole_event', 'test_motion_leans_in_on_a_point_and_not_on_a_plain_hold', 'test_effects_know_an_arrival_from_an_unremarkable_view'],
 )
 NOT_ACTED_ON = dict(
     stream_metadata='frame geometry guard, covered by test_context_vfx',
@@ -314,12 +315,13 @@ class ChangedEvidenceChangesBehavior(unittest.TestCase):
 
 class Contract(unittest.TestCase):
     def test_every_offered_measurement_has_a_proven_use_or_a_stated_gap(self):
-        offered = set(source_analysis.director_summary(clip(price_text=[]), 'video')) | {'suitability', 'open_questions'}
+        offered = set(source_analysis.director_summary(clip(price_text=[]), 'video')) | {'suitability', 'open_questions', 'evidence_events'}
+        from test_assemble import Modules
         self.assertEqual(offered, set(RESPONDS) | set(NOT_ACTED_ON))
         self.assertFalse(set(RESPONDS) & set(NOT_ACTED_ON))
         for field, tests in RESPONDS.items():
             for name in tests:
-                self.assertTrue(callable(getattr(ChangedEvidenceChangesBehavior, name, None)), (field, name))
+                self.assertTrue(callable(getattr(ChangedEvidenceChangesBehavior, name, None) or getattr(Modules, name, None)), (field, name))
 
 
 class Instruments(unittest.TestCase):

@@ -6,6 +6,7 @@ Last updated: **December 16, 2026** (nightly run; situation unchanged since Jay'
 
 ## Joint decisions
 
+- 2026-12-25 · Claude · **Evidence now builds the video (#378, draft):** the first paid Director run was rejected and nothing rendered. `assemble.py` builds from shared evidence on every run; the Director adds intent and cannot stop production. Events need two kinds of evidence, not a hand. Tests and production share one set of measurements. Every rejection has a reason. The failed plan was replayed from the ten saved receipts for free and rendered. No paid run since. Next: Jay reviews that cut before another paid test.
 - 2026-12-15 · [Daily publishing](PUBLISHING.md) on joint/296-publisher. Jay requested one action to schedule the reviewed day, including Reels and Stories. Existing poster only. A local batch and cancellation passed with real feed data. Verify owner pairing, private Studio cache and live destination receipts before calling delivery complete. [#296](https://github.com/organicjason/thrifty-flippaz-site/issues/296).
 
 - 2026-12-15 · **[The Thrifty Flippaz Way](THRIFTY_FLIPPAZ_WAY.md) is the one standard for everything we create.** Patina and Major Score are the bar. Done means the result is verified against it. OpenAI is capped at $2/day for labelling and routine Studio requests (owner-confirmed bundles exempt since 2026-12-16, still counted). Everything folds into one engine ([#296](https://github.com/organicjason/thrifty-flippaz-site/issues/296)).

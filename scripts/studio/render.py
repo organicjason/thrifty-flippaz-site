@@ -875,7 +875,9 @@ def shot_cmd(shot, media, tmp, idx, profile=None):
 
 def audio_source(shot,media):
     src=os.path.join(media,shot.get('src') or '')
-    if shot.get('owner_audio_mute') or shot.get('source_dur') is not None or not is_video(src) or not os.path.isfile(src):
+    # Sound is dropped only when time was stretched or trimmed. A shot chosen by exact frames keeps its own sound.
+    retimed=shot.get('source_dur') is not None and abs(shot['source_dur']-shot.get('dur',shot['source_dur']))>1/FPS/2
+    if shot.get('owner_audio_mute') or retimed or not is_video(src) or not os.path.isfile(src):
         return None
     stream=subprocess.check_output(['ffprobe','-v','error','-select_streams','a:0',
                                     '-show_entries','stream=index','-of','csv=p=0',src])

@@ -47,25 +47,42 @@ class SourceAnalysis(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'source set mismatch'):
             a.load_manifest(manifest,{self.name:self.meta})
 
-    def test_failed_analysis_is_terminal(self):
-        with patch.object(a,'calculate',side_effect=RuntimeError('provider unavailable')) as calc:
-            with self.assertRaisesRegex(ValueError,'no retry'):
+    def test_failed_or_interrupted_measuring_can_be_repeated_but_not_forever(self):
+        ident=a.identity(self.meta,self.name);sha=self.meta['sha256']
+        self.cache().write(sha+'.claim.json',dict(ident,claim_id='interrupted',terminal_if_no_result='FAILED'))
+        with patch.object(a,'calculate',side_effect=RuntimeError('tool crashed')) as calc:
+            with self.assertRaisesRegex(ValueError,'RuntimeError'):
                 a.collect(self.media,{self.name:self.meta},self.cache())
-            with self.assertRaisesRegex(ValueError,'failed or identity changed'):
-                a.collect(self.media,{self.name:self.meta},self.cache())
-            self.assertEqual(calc.call_count,1)
-        record=self.cache().read(self.meta['sha256']+'.json')
-        self.assertEqual(record['state'],'FAILED')
-        self.assertEqual(record['last_error'],'SOURCE_ANALYSIS_FAILED')
+        saved=self.cache().read(sha+'.r2.json')
+        self.assertEqual((saved['state'],saved['why']),('FAILED','RuntimeError'))
+        with patch.object(a,'calculate',return_value=self.good):
+            records,new,reused=a.collect(self.media,{self.name:self.meta},self.cache())
+        self.assertEqual((new,records[self.name]['receipt_name']),(1,sha+'.r3.json'))
+        with patch.object(a,'calculate',side_effect=AssertionError('already measured')):
+            self.assertEqual(a.collect(self.media,{self.name:self.meta},self.cache())[1:],(0,1))
 
-    def test_interrupted_claim_is_terminal(self):
-        ident=a.identity(self.meta,self.name)
-        self.cache().write(self.meta['sha256']+'.claim.json',
-                           dict(ident,claim_id='interrupted',terminal_if_no_result='FAILED'))
-        with patch.object(a,'calculate',side_effect=AssertionError('never retry')):
-            with self.assertRaisesRegex(ValueError,'failed or was interrupted'):
+    def test_three_failures_stop_and_say_so(self):
+        with patch.object(a,'calculate',side_effect=RuntimeError('tool crashed')) as calc:
+            for _ in range(3):
+                with self.assertRaises(ValueError):a.collect(self.media,{self.name:self.meta},self.cache())
+            with self.assertRaisesRegex(ValueError,'failed 3 times'):
                 a.collect(self.media,{self.name:self.meta},self.cache())
-        self.assertEqual(len(list(self.cache_root.iterdir())),1)
+        self.assertEqual(calc.call_count,3)
+
+    def test_a_better_method_measures_once_more_and_keeps_the_old_receipt(self):
+        sha=self.meta['sha256']
+        with patch.object(a,'calculate',return_value=self.good):a.collect(self.media,{self.name:self.meta},self.cache())
+        old=(self.cache_root/(sha+'.json')).read_bytes()
+        with patch.object(a,'METHOD',a.METHOD+1),patch.object(a,'calculate',return_value=dict(self.good,sharp_score=9.0)) as calc:
+            first=a.collect(self.media,{self.name:self.meta},self.cache())
+            again=a.collect(self.media,{self.name:self.meta},self.cache())
+        self.assertEqual((first[1:],again[1:],calc.call_count),((1,0),(0,1),1))
+        self.assertEqual(again[0][self.name]['analysis']['sharp_score'],9.0)
+        self.assertEqual((self.cache_root/(sha+'.json')).read_bytes(),old)
+
+    def test_receipts_from_before_the_method_number_are_judged_by_content(self):
+        self.assertEqual(a.method_of(dict(kind='video',analysis=dict(camera_speed=[.1],sharp=dict(light=[[1,0]])))),2)
+        self.assertEqual(a.method_of(dict(kind='video',analysis=dict(sharp={}))),1)
 
     def test_modified_original_or_result_is_not_reanalyzed(self):
         with patch.object(a,'calculate',return_value=self.good) as calc:
