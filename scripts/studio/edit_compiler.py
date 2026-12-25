@@ -71,6 +71,11 @@ def eligible(s,src):
                 lo,hi=cue.get('start'),cue.get('end')
             if not isinstance(lo,(int,float)) or not isinstance(hi,(int,float)) or lo<end and hi>start:
                 return False
+    # In non-owner / legacy recordings missing speech context, measured audible
+    # activity is not proof of speech but is an uncertainty: avoid muting it.
+    if 'unattributed_speech_context' not in src and not src.get('verified_speech'):
+        for a,b in src.get('technical_analysis',{}).get('audio_activity',[]):
+            if a<end and b>start:return False
     return True
 
 

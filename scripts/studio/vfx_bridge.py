@@ -22,10 +22,11 @@ class Bridge:
         self.plan=s['vfx']
         root=root_from_env()
         self.analysis={}
+        self.analysis_receipt={}
         if 'analysis' in self.plan:
             from external_vfx import prepare
             if renderer is None:raise RuntimeError('External VFX needs the actual Studio renderer')
-            self.analysis=prepare(s,media,renderer)
+            self.analysis=prepare(s,media,renderer,receipt=self.analysis_receipt)
         self.p=subprocess.Popen(['node','--expose-gc',os.path.join(os.path.dirname(__file__),'vfx_bridge.cjs')],stdin=subprocess.PIPE,stdout=subprocess.PIPE,env={**os.environ,'TF_VFX_LIBRARY':str(root)})
         self.prior=None
         self.logs=[]

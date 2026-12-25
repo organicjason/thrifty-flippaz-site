@@ -187,3 +187,8 @@ an actual new media run or a creative quality pass. No automatic VFX seed/plane/
 or semantic model retry. BiRefNet remains intentionally disabled; legacy rembg/RVM are not
 qualified as Studio providers. A separately authorized real private input is required for
 full end-to-end verification. Do not rerun completed source or speech receipts.
+
+Field-by-field source/index/shot consumption audit: [STUDIO_CONTEXT_HANDOFF.md](STUDIO_CONTEXT_HANDOFF.md).
+The existing capture and moment indexes now project into both staging routes; compiled shot
+windows retain full-receipt selection references. Exact VFX arrays are sealed with private
+content references, and safe OCR candidates are passed without raw arbitrary text.

@@ -253,7 +253,8 @@ def prepare_next(d,out,review_bundle=None):
             excluded.update(h for h,n in record.get('notes',{}).items() if n.get('purpose')=='exclude_test')
             excluded.update(record.get('boundaries',{}).get('exclude',[]))
     keys=[k for k in d.known if re.fullmatch(re.escape(WORK+"/day-memory/")+r"[a-f0-9]{64}\.json",k)]
-    memory=d.record(max(keys,key=lambda k:d.known[k]["ModTime"])) if keys else {}
+    memory_key=max(keys,key=lambda k:d.known[k]["ModTime"]) if keys else None
+    memory=d.record(memory_key) if memory_key else {}
     print(f'Pinned inventory and saved reports read in {time.monotonic()-started:.1f}s',flush=True)
     for event in sorted(events.values(),key=lambda e:(e["date"],e["id"])):
         name="studio-"+event["id"]
@@ -295,7 +296,7 @@ def prepare_next(d,out,review_bundle=None):
                     checked_review(reviewed[sha])
                 if ref.get('kind')!='screenshot':
                     candidate["assets"][ident]=dict(name=source["Path"],sha256=sha,cleared=True,private=False)
-            report=project_report(memory,[r["sha256"] for r in refs if r.get("kind")!='screenshot'],reviewed)
+            report=project_report(memory,[r["sha256"] for r in refs if r.get("kind")!='screenshot'],reviewed,timeline,memory_key)
             # Same eligibility implementation the standalone stager used, but limited to
             # this receipt and this inventory. No catalog rebuilding or unrelated per-source fetches.
             started_check=time.monotonic()
@@ -352,3 +353,4 @@ if __name__=="__main__":
         d=business_drive()(Path(tmp))
         if a.next_request: prepare_next(d,a.next_request,a.review_bundle)
         else: sync(d,a.date or [datetime.now(PT).date().isoformat()])
+

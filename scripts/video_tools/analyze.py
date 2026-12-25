@@ -274,6 +274,15 @@ def soft(fn, *a):
         return None, f"{type(e).__name__}: {str(e)[:300]}"
 
 
+def technical_metadata(path):
+    """Existing FFprobe: retain original stream geometry/clock/codec without private tags."""
+    raw=subprocess.check_output(['ffprobe','-v','error','-show_entries',
+        'format=duration,size,bit_rate:stream=index,codec_type,codec_name,width,height,pix_fmt,avg_frame_rate,r_frame_rate,time_base,start_time,duration,bit_rate,color_range,color_space,color_transfer,color_primaries,sample_rate,channels:stream_side_data=rotation',
+        '-of','json',str(path)],timeout=45)
+    result=json.loads(raw)
+    return dict(format=result.get('format',{}),streams=result.get('streams',[]))
+
+
 def video_analysis(original, tmp, *, no_transcript=False, no_subjects=False, studio=False):
     """One proxy and one pass through the existing tools. Studio uses candidate
     detection while keeping speech in its separate verified owner speech path.
@@ -289,7 +298,9 @@ def video_analysis(original, tmp, *, no_transcript=False, no_subjects=False, stu
         if err: e["errors"][key] = err
     measure("scenes", scenes, path)
     sound = has_audio(original)
-    if studio: e["has_audio"] = sound
+    if studio:
+        e["has_audio"] = sound
+        measure("stream_metadata",technical_metadata,original)
     if sound:
         measure("talk",auto_ranges,path,"audio:0.04",not studio)
     else:
@@ -298,7 +309,7 @@ def video_analysis(original, tmp, *, no_transcript=False, no_subjects=False, stu
     if err: e["errors"]["dead"] = err
     e["dead"] = complement(active,total) if active is not None else None
     measure("sharp",sharpness,path,e["scenes"],0.5 if studio else 0.25,total if studio else None)
-    measure("text",text_frames,path)
+    measure("text",text_frames,path,1.0,1 if studio else 2)
     if not no_transcript: measure("transcript",transcript,original)
     if not no_subjects: measure("subjects",subjects,path,0.5,total if studio else None)
     if not e["errors"]: del e["errors"]

@@ -39,7 +39,7 @@ jobs:
       - name: Install shared Studio dependencies and transcription
         run: |
           /usr/bin/python3 -m venv "$RUNNER_TEMP/studio"
-          "$RUNNER_TEMP/studio/bin/python" -m pip install -q -r scripts/studio/requirements.txt "numpy<2.2" "opencv-python-headless<4.12" faster-whisper auto-editor==31.13.0 "click~=8.0,!=8.3.0" platformdirs tqdm matplotlib requests scipy psutil py-cpuinfo pandas seaborn ultralytics-thop
+          "$RUNNER_TEMP/studio/bin/python" -m pip install -q -r scripts/studio/requirements.txt "numpy<2.2" "opencv-python-headless<4.12" faster-whisper auto-editor==31.13.0 "click~=8.0,!=8.3.0" platformdirs tqdm matplotlib requests scipy psutil py-cpuinfo pandas seaborn ultralytics-thop rapidfuzz==4.0.1
           # Reuse the existing headless OpenCV rather than install a second GUI build.
           "$RUNNER_TEMP/studio/bin/python" -m pip install -q torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cpu
           "$RUNNER_TEMP/studio/bin/python" -m pip install -q --no-deps scenedetect==0.7.4 ultralytics==8.3.100

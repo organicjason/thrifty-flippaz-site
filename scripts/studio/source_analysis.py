@@ -21,7 +21,7 @@ import uuid
 
 from workspace import ROOT, STUDIO_STORE, VIDEOS, NATIVE_STILLS, verified_source_digest, working_digest
 sys.path.insert(0,str(ROOT/'scripts'))
-from video_tools import analyze
+from video_tools import analyze, entity_ocr
 
 VERSION=1
 CACHE=STUDIO_STORE+'/source-analysis-v1'
@@ -249,6 +249,56 @@ def cached_speech(cache,source,h,scope,approval,measure):
     return segments
 
 
+def entity_projection(record,source_digest,analysis):
+    """Validate a saved native-frame OCR result through the existing #374 evidence adapter."""
+    if record is None:return {'status':'no_saved_native_ocr_receipt','source_sha256':source_digest}
+    if record.get('source_sha256')!=source_digest or record.get('receipt_sha256')!=checksum(encoded(record.get('receipt'))):
+        raise ValueError('Native OCR receipt binding changed')
+    receipt=record['receipt']; source=record['source']
+    duration_ms=round(analysis['seconds']*1000)
+    evidence=entity_ocr.enrich_telemetry(dict(duration_ms=duration_ms,description_interval_bounds_ms=[[0,duration_ms]]),receipt,source,source_digest)
+    accepted={(h['canonical'],h['at_ms']) for h in evidence['verified_ocr_hints']}
+    geometry=[]
+    for v in receipt.get('verified',[]):
+        if v.get('n')!=source:continue
+        for o in v['observations']:
+            if (v['canonical'],o['ms']) not in accepted:continue
+            poly=o.get('polygon')
+            if (not isinstance(poly,list) or len(poly)<4 or any(not isinstance(pt,list) or len(pt)!=2 or not all(finite(x) and x>=0 for x in pt) for pt in poly)):
+                raise ValueError('Native OCR geometry invalid')
+            geometry.append(dict(canonical=v['canonical'],at_ms=o['ms'],polygon=poly,coordinate_space='native decoded frame pixels'))
+    return dict(status='saved_native_ocr',source_sha256=source_digest,receipt='entity-ocr-'+source_digest+'.json',
+                receipt_sha256=record['receipt_sha256'],verified_ocr_hints=evidence['verified_ocr_hints'],verified_geometry=geometry)
+
+
+def import_entity_ocr(cache,receipt):
+    """Explicit import of already-discovered data only; no OCR, media access, or model call.
+    Validate every source before writing any immutable scoped receipts. Idempotent on exact bytes.
+    """
+    staged=[]
+    for key,h in receipt['source_sha256'].items():
+        if not SHA.fullmatch(h):raise ValueError('Invalid native OCR digest')
+        original=cache.read(h+'.json')
+        if not original or original.get('state')!='COMPLETED' or original.get('sha256')!=h:
+            raise ValueError('Native OCR requires existing completed original receipt')
+        analysis=original['analysis']
+        if checksum(encoded(analysis))!=original['analysis_sha256'] or 'seconds' not in analysis:
+            raise ValueError('Native OCR requires valid video receipt')
+        matching={k:v for k,v in receipt.items() if k not in ('verified','candidates','model_packets','source_sha256')}
+        matching.update(source_sha256={key:h},verified=[v for v in receipt.get('verified',[]) if str(v['n'])==key],
+                        candidates=[v for v in receipt.get('candidates',[]) if str(v['n'])==key],
+                        model_packets={key:receipt.get('model_packets',{}).get(key,{})})
+        source=next((v['n'] for v in matching['verified']),int(key) if key.isdigit() else key)
+        record=dict(source_sha256=h,source=source,receipt=matching,receipt_sha256=checksum(encoded(matching)))
+        entity_projection(record,h,analysis)
+        name='entity-ocr-'+h+'.json'
+        old=cache.read(name)
+        if old is not None and old!=record:raise ValueError('Conflicting immutable native OCR receipt')
+        if old is None:staged.append((name,record))
+    for name,record in staged:cache.write(name,record)
+    return len(staged)
+
+
 def calculate(path,kind):
     with tempfile.TemporaryDirectory() as tmp:
         if kind=='still':
@@ -342,6 +392,23 @@ def handoff_manifest(media,mapping,manifest='studio-analysis.json',labels='studi
         refs[name]=row
     result=dict(manifest_sha256=checksum(manifest.read_bytes()),
                 labels_sha256=checksum(labels.read_bytes()),sources=refs)
+    index_file=Path('studio-index-context.json')
+    if index_file.is_file():
+        index=json.loads(index_file.read_bytes())
+        if set(index)!=set(mapping):raise ValueError('Context index source set mismatch')
+        for name,row in index.items():
+            if row.get('source_sha256')!=mapping[name]['sha256']:
+                raise ValueError('Context index source identity mismatch')
+            refs[name]['index_context_sha256']=checksum(encoded(row))
+        result['index_context_sha256']=checksum(index_file.read_bytes())
+    entity_file=Path('studio-entity-ocr.json')
+    if entity_file.is_file():
+        entity=json.loads(entity_file.read_bytes())
+        if set(entity)!=set(mapping):raise ValueError('Native OCR source set mismatch')
+        for name,row in entity.items():
+            if row.get('source_sha256')!=mapping[name]['sha256']:raise ValueError('Native OCR context source changed')
+            refs[name]['entity_ocr_context_sha256']=checksum(encoded(row))
+        result['entity_ocr_context_sha256']=checksum(entity_file.read_bytes())
     speech_file=Path('studio-speech-references.json')
     if speech_file.is_file():
         speech=json.loads(speech_file.read_bytes())
@@ -385,6 +452,10 @@ def validate_handoff(handoff,media,mapping,manifest='studio-analysis.json',label
     if len(indexed)!=len(evidence) or set(indexed)!=set(mapping):
         raise ValueError('Director omitted or duplicated a staged source')
     raw=load_manifest(manifest,mapping)
+    index_file=Path('studio-index-context.json')
+    indexed_context=json.loads(index_file.read_bytes()) if index_file.is_file() else {}
+    entity_file=Path('studio-entity-ocr.json')
+    entity_context=json.loads(entity_file.read_bytes()) if entity_file.is_file() else {}
     label_doc=json.loads(Path(labels).read_bytes())
     if label_doc.get('version')!=1 or not isinstance(label_doc.get('labels'),dict):
         raise ValueError('Invalid source label manifest')
@@ -395,13 +466,17 @@ def validate_handoff(handoff,media,mapping,manifest='studio-analysis.json',label
         row=indexed[name]; kind=identity(meta,name)['kind']
         if row.get('digest')!=meta['sha256'] or row.get('kind')!=kind or row.get('technical_analysis')!=director_summary(raw[name],kind):
             raise ValueError('Director source measurement changed or omitted')
+        if name in entity_context and row.get('entity_ocr_context')!=entity_context[name]:
+            raise ValueError('Director native OCR evidence changed or omitted')
+        if name in indexed_context and row.get('indexed_context')!=indexed_context[name]:
+            raise ValueError('Director indexed context changed or omitted')
         label=meta.get('owner_review') if owner else None
         if label is None: label=label_rows.get(meta['sha256'],{})
         for field,default in (('description',''),('objects',[]),('moments',[])):
             if row.get(field,default)!=label.get(field,default):
                 raise ValueError('Director reviewed source context changed or omitted')
         if owner:
-            expected={k:v for k,v in report[meta['sha256']].items() if k not in ('id','md5','source_scope','stage_label','speech_approval')}
+            expected={k:v for k,v in report[meta['sha256']].items() if k not in ('id','md5','source_scope','stage_label','speech_approval','indexed_context')}
             if row.get('analyzed_report')!=expected:
                 raise ValueError('Director indexed source report changed or omitted')
         source=Path(media)/name
@@ -416,6 +491,73 @@ def validate_handoff(handoff,media,mapping,manifest='studio-analysis.json',label
     return True
 
 
+def shot_context(plan,manifest,mapping,sources,*,apply=False):
+    """One exact window into the complete immutable receipt and the existing index.
+    Run after the compiler changes durations. Apply only a measured framing hint
+    through the already selected B-motion path; never infer identity or effect seeds.
+    """
+    full=load_manifest(manifest,mapping)
+    rows={s['src']:s for s in sources}
+    binding=plan['source_context_handoff']['binding']['sources']
+    for shot in plan['shots']:
+        name=shot.get('src')
+        if not name:
+            if apply:shot['source_context_ref']={'status':'generated_graphic_no_source'}
+            elif shot.get('source_context_ref')!={'status':'generated_graphic_no_source'}:raise ValueError('Graphic source context status missing')
+            continue
+        if name not in rows or name not in full:raise ValueError('Shot missing source context')
+        src=rows[name]; data=full[name]; start=float(shot.get('at',0))
+        end=start+float(shot.get('source_dur',shot['dur'])) if src['kind']=='video' else 0
+        if src['kind']=='video' and not 0<=start<end<=data['seconds']+.051:
+            raise ValueError('Shot context outside original')
+        def inside(t):return start<=t<end if src['kind']=='video' else t==0
+        def overlap(a,b):return a<end and b>start
+        def window_indices(values):return [i for i,r in enumerate(values) if inside(r['at'])]
+        refs=dict(source_sha256=src['digest'],working_sha256=binding[name]['working_sha256'],analysis_sha256=binding[name]['analysis_sha256'],
+                  source_window_ms=[round(start*1000),round(end*1000)],
+                  ocr_sample_indices=window_indices(data['text']),
+                  object_sample_indices=window_indices(data.get('subjects',[])),
+                  object_status='measured_candidates' if 'subjects' in data else 'legacy_not_measured',
+                  index_moment_ids=[m['moment_id'] for m in src.get('indexed_context',{}).get('moments',[])
+                                    if (type(m.get('end_ms')) is int and overlap(m['start_ms']/1000,m['end_ms']/1000))],
+                  indexed_context_sha256=binding[name].get('index_context_sha256'),
+                  named_text_candidates=[dict(c,at_seconds=[t for t in c['at_seconds'] if inside(t)]) for c in entity_ocr.saved_word_candidates(data['text']) if any(inside(t) for t in c['at_seconds'])])
+        if src['kind']=='video':
+            refs['scene_indices']=[i for i,(a,b) in enumerate(data['scenes']) if overlap(a,b)]
+            refs['audio_activity_indices']=[i for i,(a,b) in enumerate(data['talk']) if overlap(a,b)]
+            refs['inactive_indices']=[i for i,(a,b) in enumerate(data['dead']) if overlap(a,b)]
+            refs['sharpness_indices']=[i for i in range(len(data['sharp']['series'])) if inside(i/2)]
+        refs['native_ocr_hints']=[h for h in src.get('entity_ocr_context',{}).get('verified_ocr_hints',[]) if inside(h['at_ms']/1000)]
+        refs['native_ocr_geometry']=[g for g in src.get('entity_ocr_context',{}).get('verified_geometry',[]) if inside(g['at_ms']/1000)]
+        refs['entity_ocr_context_sha256']=binding[name].get('entity_ocr_context_sha256')
+        refs['speech_receipts']={k:v for k,v in binding[name].items() if k.endswith('_speech_receipt')}
+        # Candidate geometry can guide an existing photographic crop. It cannot
+        # decide what the object is. Require one stable, high-confidence candidate
+        # per sample, no label changes, no large jumps; preserve owner choices.
+        pts=[]
+        for i in refs['object_sample_indices']:
+            boxes=[b for b in data['subjects'][i]['detections'] if b['confidence']>=.75]
+            if len(boxes)!=1:pts=[];break
+            pts.append(boxes[0])
+        if (len(pts)>=2 and len({b['label'] for b in pts})==1
+                and max(b['x'] for b in pts)-min(b['x'] for b in pts)<=.18
+                and max(b['y'] for b in pts)-min(b['y'] for b in pts)<=.18):
+            refs['framing_candidate']=[round(sum(b[k] for b in pts)/len(pts),4) for k in ('x','y')]
+        if apply:
+            shot['source_context_ref']=refs
+            if (refs.get('framing_candidate') and not shot.get('focal') and not shot.get('vfx')
+                and not src.get('policy',{}).get('owner_review') and src.get('policy',{}).get('subject')!='screen'
+                and (plan.get('motion')=='b' or 'output_frames' in shot or 'profile_grade' in shot)
+                and shot.get('piece') in ('footage','tag','callout','reveal')):
+                shot['focal']=refs['framing_candidate']
+                shot['context_framing']='stable_candidate_geometry_only'
+        else:
+            if shot.get('source_context_ref')!=refs:raise ValueError('Shot context reference changed or omitted')
+            if shot.get('context_framing') and shot.get('focal')!=refs.get('framing_candidate'):
+                raise ValueError('Context-derived framing changed')
+    return True
+
+
 def director_summary(data,kind):
     """Only measurements and OCR locations go to the Director, not OCR text
     or contact-sheet bytes in the prompt. A measurement never grants clearance."""
@@ -426,13 +568,14 @@ def director_summary(data,kind):
         # Sample across the whole source, not only its first 24 seconds. Keep
         # full receipt data for scoped effect preparation; limit the model packet.
         indices=sorted({round(i*(len(rows)-1)/47) for i in range(48)}) if len(rows)>48 else range(len(rows))
-        context=dict(status='candidates_only',samples=[dict(at=rows[i]['at'],detections=rows[i]['detections'][:3]) for i in indices])
+        context=dict(status='candidates_only',total_samples=len(rows),included_samples=len(indices),samples=[dict(at=rows[i]['at'],detections=rows[i]['detections'][:3]) for i in indices])
+    named_text=entity_ocr.saved_word_candidates(data['text'])
     context['interpretation']='Detector guesses, not verified object identity or absence. Reconcile with reviewed description, moments and actual contact sheet. Never use a prediction alone for brand, action, privacy, price, narrative fact or automatic VFX seed.'
     if kind=='video':
-        return dict(scene_ranges=data['scenes'][:48],audio_activity=data['talk'][:48],
-                    inactive_ranges=data['dead'][:48],ocr_candidate_seconds=[r['at'] for r in data['text'][:48]],object_candidates=context)
+        return dict(stream_metadata=data.get('stream_metadata',{'status':'legacy_not_measured'}),scene_ranges=data['scenes'][:48],audio_activity=data['talk'][:48],
+                    inactive_ranges=data['dead'][:48],ocr_candidate_seconds=[r['at'] for r in data['text'][:48]],named_text_candidates=named_text,object_candidates=context)
     return dict(width=data['width'],height=data['height'],sharp_score=data['sharp_score'],
-                ocr_candidate=bool(data['text']),object_candidates=context)
+                ocr_candidate=bool(data['text']),named_text_candidates=named_text,object_candidates=context)
 
 
 def main():
@@ -441,9 +584,14 @@ def main():
     parser.add_argument('--manifest',type=Path,default=Path('studio-inputs.json'))
     parser.add_argument('--output',type=Path,default=Path('studio-analysis.json'))
     parser.add_argument('--cache',default=CACHE,help='Private production receipt store or isolated local test backend')
+    parser.add_argument('--import-entity-ocr',type=Path,help='Import an already completed #374 native OCR receipt; no analysis')
     parser.add_argument('--check-tools',action='store_true',help='Read-only readiness check; never open media or claim receipts')
     parser.add_argument('--with-vfx',action='store_true',help='Also verify the registered private Blender/Canvas/model library')
     args=parser.parse_args()
+    if args.import_entity_ocr:
+        new=import_entity_ocr(Cache(args.cache),json.loads(args.import_entity_ocr.read_bytes()))
+        print(f'COMPLETED native OCR receipt import: {new} new')
+        return
     if args.check_tools:
         check_tools(args.with_vfx)
         print('COMPLETED Studio dependency and asset preflight')
@@ -454,7 +602,11 @@ def main():
     try:
         check_tools()
         mapping=json.loads(args.manifest.read_bytes())
-        records,new,reused=collect(args.media,mapping,Cache(args.cache))
+        cache=Cache(args.cache)
+        records,new,reused=collect(args.media,mapping,cache)
+        entities={name:entity_projection(cache.read('entity-ocr-'+meta['sha256']+'.json'),meta['sha256'],records[name]['analysis'])
+                  for name,meta in mapping.items()}
+        with Path('studio-entity-ocr.json').open('xb') as out:out.write(encoded(entities))
         with args.output.open('xb') as out:
             out.write(encoded(records))
         print(f'COMPLETED source analysis: {new} new, {reused} reused')

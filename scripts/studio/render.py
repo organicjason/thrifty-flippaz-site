@@ -616,6 +616,7 @@ def _source_frames(shot, media, fh, n):
 
 def shot_frames_b(shot, media):
     """Every frame of one shot, B motion. Yields HxWx3 uint8."""
+    original_shot=shot
     dur = shot_duration(shot)
     shot = dict(shot, dur=dur)
     n = int(round(dur * FPS))
@@ -728,7 +729,12 @@ def shot_frames_b(shot, media):
                     if overlay is not None:_over(frame,overlay)
             yield frame
     finally:
-        if bridge is not None:bridge.close()
+        if bridge is not None:
+            bridge.close()
+            if bridge.analysis_receipt:
+                original_shot['vfx_analysis_receipt']=bridge.analysis_receipt
+            if bridge.logs:
+                original_shot['vfx_geometry_trace']=bridge.logs
 
 
 def transition_frame(old,new,kind,i,n,focal=None):
@@ -788,6 +794,7 @@ TONEMAP = ('zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=habl
 
 def shot_cmd(shot, media, tmp, idx):
     piece = shot['piece']
+    original_shot=shot
     dur = shot_duration(shot)
     shot = dict(shot, dur=dur)
     fh, base, layers = BUILD[piece](shot)
@@ -1065,4 +1072,6 @@ def render(plan, media, out):
 if __name__ == '__main__':
     plan = json.load(open(sys.argv[1]))
     render(plan, sys.argv[2], sys.argv[3])
+    if len(sys.argv)>4:
+        with open(sys.argv[4],'x') as f:json.dump(plan,f,indent=2)
     print('rendered', sys.argv[3])

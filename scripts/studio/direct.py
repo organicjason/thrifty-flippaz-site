@@ -193,6 +193,10 @@ def survey(media, work, labels):
     if verified:
         from source_analysis import load_manifest, director_summary, sheet_bytes
         analyzed=load_manifest('studio-analysis.json',staged)
+        indexed=json.loads(Path('studio-index-context.json').read_bytes())
+        entities=json.loads(Path('studio-entity-ocr.json').read_bytes())
+        if set(entities)!=set(staged):raise ValueError('Missing native OCR scope context')
+        if set(indexed)!=set(staged):raise ValueError('Missing staged source index context')
     else:
         analyzed={}
     for name in (staged if staged is not None else sorted(os.listdir(media))):
@@ -221,6 +225,7 @@ def survey(media, work, labels):
         label=review or labels[digest]
         context=dict(description=label.get('description',''),objects=label.get('objects',[]),
                      moments=label.get('moments',[]),capture_order=len(sources)+1)
+        if verified: context.update(indexed_context=indexed[name],entity_ocr_context=entities[name])
         if is_video:
             if name.lower().startswith(('screenrecording','screen recording')) and not review:
                 raise ValueError('Use a reviewed source crop before editing screen footage')
@@ -639,7 +644,7 @@ def add_slot_capabilities(slot,src):
 def source_moments(src):
     """Use both the existing label and the indexed, source-bound moment report."""
     out=[]
-    for m in list(src.get('moments') or [])+list(src.get('analyzed_report',{}).get('moments') or []):
+    for m in list(src.get('moments') or [])+list(src.get('analyzed_report',{}).get('moments') or [])+list(src.get('indexed_context',{}).get('moments') or []):
         if not isinstance(m,dict): continue
         a,b=m.get('start'),m.get('end')
         if type(m.get('start_ms')) in (int,float) and type(m.get('end_ms')) in (int,float):
@@ -1483,11 +1488,12 @@ def main(media, out, notes, motion=None):
             raise SystemExit('Selected source report does not match staged originals')
         for src in sources:
             # No Drive identifiers are needed by the model.
-            src['analyzed_report']={k:v for k,v in report[src['digest']].items() if k not in ('id','md5','source_scope','stage_label','speech_approval')}
+            src['analyzed_report']={k:v for k,v in report[src['digest']].items() if k not in ('id','md5','source_scope','stage_label','speech_approval','indexed_context')}
     evidence_binding=None
     if os.environ.get('TF_VERIFIED_STAGE')=='1':
         from source_analysis import handoff_manifest,validate_handoff
         staged_mapping=json.loads(Path('studio-inputs.json').read_text())
+        if not Path('studio-index-context.json').is_file():raise ValueError('Index context handoff missing')
         if not Path('studio-speech-references.json').is_file():
             raise ValueError('Speech reference handoff missing')
         evidence_binding=handoff_manifest(media,staged_mapping)
@@ -1502,7 +1508,7 @@ def main(media, out, notes, motion=None):
                  "Transcript:\n" + ('\n'.join(words) or '(no speech)') +
                  ("\nImages: in listed source order, time-stamped video sheets and stills. "
                   if owner_bundle else "\nImages: video contact sheets, then stills. ") +
-                 "Technical measurements are evidence, not semantic labels. Audio activity is not proof of speech. OCR locations are candidates, not verified facts.")]
+                 "Technical measurements and named_text_candidates are observations, not identity or clearance. Existing indexed context is reusable; visual candidates and context leads are not proof. Audio activity is not speech. OCR locations and flat word reads do not establish identity.")]
     if owner_bundle:
         user.append(dict(type='text',text='OWNER-CONFIRMED STORY: The note and source group establish the story. Capture order is context, not edit order. Select any useful moments, vary pacing and compose an intentional visual/sound sequence. Use the actual source-derived screen crops and verified speech; preserve meaning and real facts. All uploaded footage is material for editorial use; reviewed windows limit display of sensitive details, not creative direction.'))
     else:
@@ -1535,6 +1541,9 @@ def main(media, out, notes, motion=None):
         # Private plan retains the semantic evidence supplied to the Director
         # and exact content-addressed references to the complete native measurements.
         plan['source_context_handoff']=dict(binding=evidence_binding,evidence=sources)
+        from source_analysis import shot_context
+        shot_context(plan,'studio-analysis.json',staged_mapping,sources,apply=True)
+        shot_context(plan,'studio-analysis.json',staged_mapping,sources)
     reel = os.path.join(out, 'reel.mp4')
     # Preserve the first valid plan. Owner review is the actual delivered MP4,
     # not another paid review/rewrite loop which can discard a successful render.

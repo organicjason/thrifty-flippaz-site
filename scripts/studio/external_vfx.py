@@ -206,19 +206,30 @@ def validate(spec, frames):
         raise ValueError('Focus parameters require a depth provider')
 
 
-def prepare(shot, media, renderer):
+def prepare(shot, media, renderer, receipt=None):
     """Analyze Studio's own camera-transformed source frames, never a mismatched crop."""
     spec=shot['vfx']['analysis']
-    base={k:v for k,v in shot.items() if k!='vfx'}
+    base={k:v for k,v in shot.items() if k not in ('vfx','source_context_ref','context_framing','vfx_analysis_receipt','vfx_geometry_trace')}
     n=round(renderer.shot_duration(base)*24)
     validate(spec,n)
     root=cache_root()
     path=Path(media)/base['src']
-    key=hashlib.sha256(json.dumps({'source':hash_file(path),'shot':base,'analysis':{k:spec[k] for k in ('mask_point','track_points','depth_provider') if k in spec},
+    working_hash=hash_file(path)
+    if shot.get('source_context_ref') and shot['source_context_ref'].get('working_sha256')!=working_hash:
+        raise ValueError('VFX working source context changed')
+    identity={'source':working_hash,'shot':base,'analysis':{k:spec[k] for k in ('mask_point','track_points','depth_provider') if k in spec},
         'registry':hash_file(LOCK),'provider':hash_file(__file__),'tonemap':getattr(renderer,'TONEMAP',None),
-        'renderer':hash_file(renderer.__file__),'motion':hash_file(HERE/'motion.py')},
-        sort_keys=True).encode()).hexdigest()
+        'renderer':hash_file(renderer.__file__),'motion':hash_file(HERE/'motion.py')}
+    def cache_key(value):return hashlib.sha256(json.dumps(value,sort_keys=True).encode()).hexdigest()
+    key=cache_key(identity)
     dest=root/'analysis'/f'{key}.npz'
+    # This particular revision changes only receipt plumbing, not rendered pixels or
+    # providers. Reuse prior exact cache keys on these known matching renderer revisions.
+    if identity['renderer'] in ('f38a3c986cf6eda1ea283ae0f8d43b9095a6841fe7e1504c2d400070ccbc5509','3b879ebadf39fcedb0715945ea61c1f5bd8829a2e0ce68c5de60aefba4edd778'):
+        legacy=dict(identity,provider='2d442fad7539ec2d041b66f6e0e595baaa159a6d856d88c142fd660cecaf52c5',
+                    renderer='f38a3c986cf6eda1ea283ae0f8d43b9095a6841fe7e1504c2d400070ccbc5509')
+        legacy_dest=root/'analysis'/f'{cache_key(legacy)}.npz'
+        if not dest.exists() and legacy_dest.exists():dest=legacy_dest;key=dest.stem
     def validate_results(out):
         expected={}
         if 'mask_point' in spec: expected['mask']=(n,*SIZE[::-1])
@@ -231,9 +242,25 @@ def prepare(shot, media, renderer):
             if out[name].shape!=shape or not np.isfinite(out[name]).all():
                 raise ValueError(f'Invalid shape or values for {name}')
         return out
+    index=dest.with_suffix('.json')
+    def recorded(out):
+        record=dict(key=key,sha256=hash_file(dest),source_sha256=working_hash,frames=n,
+                    coordinate_space='exact Studio rendered plate / 270x480 / 24fps',
+                    fields=sorted(out),state='COMPLETED')
+        if index.exists():
+            if json.loads(index.read_bytes())!=record:raise ValueError('VFX receipt changed')
+        else:
+            with index.open('x') as f:json.dump(record,f,sort_keys=True)
+        if receipt is not None:receipt.update(record)
+        return out
     if dest.is_file():
-        with np.load(dest,allow_pickle=False) as f:
-            return validate_results({k:f[k] for k in f.files})
+        with np.load(dest,allow_pickle=False) as f:out=validate_results({k:f[k] for k in f.files})
+        return recorded(out)
+    dest.parent.mkdir(parents=True,exist_ok=True)
+    if index.exists():raise ValueError('VFX receipt missing cached measurements')
+    claim=dest.with_suffix('.claim.json')
+    # A lost or interrupted dense analysis is terminal, not another silent pass.
+    with claim.open('x') as f:json.dump(dict(key=key,source_sha256=working_hash,state='CLAIMED'),f)
     frames=np.stack([cv2.resize(f,SIZE,interpolation=cv2.INTER_AREA) for f in renderer.shot_frames_b(base,media)])
     if len(frames)!=n:
         raise ValueError('Unexpected Studio source frame count')
@@ -242,13 +269,23 @@ def prepare(shot, media, renderer):
     if 'track_points' in spec: out['tracks'],out['visible']=track(root,frames,spec['track_points'])
     if 'depth_provider' in spec: out['depth']=depth(root,frames,spec['depth_provider'])
     validate_results(out)
-    dest.parent.mkdir(parents=True,exist_ok=True)
     with tempfile.NamedTemporaryFile(dir=dest.parent,suffix='.npz',delete=False) as f: tmp=Path(f.name)
     try:
         np.savez_compressed(tmp,**out)
         tmp.replace(dest)
     finally: tmp.unlink(missing_ok=True)
-    return out
+    return recorded(out)
+
+
+def validate_receipt(record):
+    """Verify the saved private measurement bytes, without decoding footage."""
+    import re
+    if not isinstance(record,dict) or not re.fullmatch('[a-f0-9]{64}',record.get('key','')) or record.get('state')!='COMPLETED':
+        raise ValueError('Missing completed VFX analysis receipt')
+    dest=cache_root()/'analysis'/(record['key']+'.npz')
+    if not dest.is_file() or hash_file(dest)!=record.get('sha256') or json.loads(dest.with_suffix('.json').read_bytes())!=record:
+        raise ValueError('VFX analysis receipt missing or changed')
+    return True
 
 
 def focus(frame, depth_map, p, strength):

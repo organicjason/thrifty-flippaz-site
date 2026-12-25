@@ -3,6 +3,7 @@ Coordinates are reviewed shot evidence, in the 540x960 Studio canvas.
 No learned editorial decisions, fixture media, or replacement visual assets.
 """
 import argparse
+import hashlib
 import json
 from pathlib import Path
 import shutil
@@ -65,6 +66,40 @@ def track_plane(plate, corners, aspect, focal=460.):
     finally:cap.release()
     return {'aspect':aspect,'focal_px':focal,'poses':result}
 
+def native_binding(root,plate,source,moment,rig):
+    """Reuse the exact existing native plane/material discovery, not a second renderer.
+    A legacy loose binding cannot prove the original window/corners; never silently adopt it.
+    """
+    identity=dict(source_sha256=sha(source),at=moment['at'],frames=moment['frames'],
+        plate_sha256=sha(plate),plane=moment['plane'],rig_sha256=sha(rig/'Tracked-Title.blend'),
+        provider_sha256=sha(Path(__file__)),surface_provider_sha256=sha(HERE/'surface_material.py'))
+    key=hashlib.sha256(json.dumps(identity,sort_keys=True).encode()).hexdigest()
+    folder=root/'external'/'analysis'/('native-'+key)
+    folder.mkdir(parents=True,exist_ok=True)
+    record=folder/'binding.json';receipt=folder/'receipt.json'
+    def checked():
+        data=json.loads(record.read_bytes())
+        ref=json.loads(receipt.read_bytes())
+        if ref!={'key':key,'identity':identity,'binding_sha256':sha(record),'state':'COMPLETED'}:
+            raise ValueError('Native binding receipt changed')
+        if data.get('surface'):
+            for k in ('color','height'):
+                if sha(data['surface'][k])!=data['surface'][k+'_sha256']:
+                    raise ValueError('Native surface map changed')
+        return data,ref
+    if record.exists() or receipt.exists():return checked()
+    with (folder/'claim.json').open('x') as f:json.dump({'key':key,'state':'CLAIMED'},f)
+    plane=moment['plane']
+    data=track_plane(plate,plane['corners'],plane['aspect'],plane.get('focal_px',460.))
+    data.update(source_sha256=identity['source_sha256'],rig_sha256=identity['rig_sha256'])
+    if plane.get('surface'):
+        data['surface']=sample_surface(plate,plane['corners'],plane['aspect'],plane['surface'],folder/'surface')
+        for k in ('color','height'):data['surface'][k+'_sha256']=sha(data['surface'][k])
+    with record.open('x') as f:json.dump(data,f,sort_keys=True)
+    with receipt.open('x') as f:json.dump({'key':key,'identity':identity,'binding_sha256':sha(record),'state':'COMPLETED'},f,sort_keys=True)
+    return checked()
+
+
 def base(src,at,frames):
     return {'piece':'footage','src':src,'at':at,'dur':frames/24,'output_frames':frames,'camera':'static','focal':[.5,.5]}
 
@@ -101,13 +136,7 @@ def render(spec,media,work,output):
             plate=stage/'media/stable.mp4'
             command(['ffmpeg','-v','error','-ss',str(at),'-i',media/src,'-t',str(frames/24),
                      '-vf','fps=24,scale=1080:1920','-c:v','libx264','-preset','fast','-crf','15','-c:a','aac',plate],stage)
-            data=track_plane(plate,moment['plane']['corners'],moment['plane']['aspect'],moment['plane'].get('focal_px',460.))
-            data['source_sha256']=sha(media/src)
-            data['rig_sha256']=sha(rig/'Tracked-Title.blend')
-            if moment['plane'].get('surface'):
-                data['surface']=sample_surface(plate,moment['plane']['corners'],moment['plane']['aspect'],moment['plane']['surface'],stage/'surface')
-                data['surface']['color_sha256']=sha(data['surface']['color'])
-                data['surface']['height_sha256']=sha(data['surface']['height'])
+            data,native_ref=native_binding(root,plate,media/src,moment,rig)
             (stage/'binding.json').write_text(json.dumps(data,indent=2))
             command(['blender','--disable-autoexec','-b',rig/'Tracked-Title.blend','-t','8','--python-exit-code','1',
                      '--python',HERE/'native_spatial_bind.py','--',stage/'binding.json',stage/'renders/frame-'],stage)
@@ -116,7 +145,7 @@ def render(spec,media,work,output):
             target=work/'arrival-treated.mp4'
             command(['ffmpeg','-v','error','-i',stage/'media/composited.mp4','-i',plate,'-map','0:v','-map','1:a?','-c','copy','-movflags','+faststart',target],stage)
             shots.append(base(target.name,0,frames))
-            receipt.append({'role':role,'source':src,'binding':'arrival/binding.json'})
+            receipt.append({'role':role,'source':src,'binding':'arrival/binding.json','native_context_receipt':native_ref})
         else:
             if role not in ('arrival','browse','inspection','exit'):raise ValueError('Unknown Hunt moment')
             target=work/src
@@ -126,7 +155,7 @@ def render(spec,media,work,output):
     plan={'motion':'b','owner_original_audio':True,'shots':shots}
     (work/'plan.json').write_text(json.dumps(plan,indent=2))
     (work/'receipt.json').write_text(json.dumps(receipt,indent=2))
-    command([sys.executable,HERE/'render.py',work/'plan.json',work,output],work)
+    command([sys.executable,HERE/'render.py',work/'plan.json',work,output,work/'rendered-plan.json'],work)
     return output
 
 if __name__=='__main__':

@@ -228,6 +228,39 @@ def check_staged(mapping, media, live, labels, blocked):
         record['source_scope'] = origin
 
 
+def stage_index_context(mapping, report=None, read=None):
+    """Read saved index snapshots only. No media fetch, analysis, or model invocation.
+    Owner bundles already carry the exact projection created by the importer.
+    Ordinary requests read the same existing private index via Studio's Drive connection.
+    """
+    if report is not None:
+        indexed={name:report[meta['sha256']]['indexed_context'] for name,meta in mapping.items()}
+    else:
+        sys.path.insert(0,str(ROOT/'scripts/story_history'))
+        from mobile_bundles import project_index
+        if read is None:
+            def read(*args):
+                return subprocess.check_output(['rclone',*args,'--drive-skip-shortcuts'],timeout=120)
+        listings=json.loads(read('lsjson',STUDIO_STORE,'--recursive','--files-only',
+                            '--include','/day-memory/*.json','--include','/capture-timeline.json'))
+        paths={r['Path']:r for r in listings}
+        keys=[k for k in paths if re.fullmatch(r'day-memory/[a-f0-9]{64}\.json',k)]
+        key=max(keys,key=lambda k:(paths[k]['ModTime'],k)) if keys else None
+        def saved(path):
+            if not path:return {}
+            if not 0<paths[path]['Size']<=64_000_000:raise ValueError('Private context index outside size bounds')
+            raw=read('cat',STUDIO_STORE+'/'+path)
+            if len(raw)!=paths[path]['Size']:raise ValueError('Private context index changed while reading')
+            return json.loads(raw)
+        memory=saved(key)
+        timeline=saved('capture-timeline.json' if 'capture-timeline.json' in paths else None)
+        projected=project_index(memory,timeline,[m['sha256'] for m in mapping.values()],key)
+        indexed={name:projected[meta['sha256']] for name,meta in mapping.items()}
+    if any(row.get('source_sha256')!=mapping[name]['sha256'] for name,row in indexed.items()):
+        raise ValueError('Staged context index source mismatch')
+    return indexed
+
+
 def stage(ids, media, transfers=1):
     """Separate each download. Vault originals frequently share the name source.MOV."""
     if not ids:
@@ -797,6 +830,8 @@ def main():
             Path('studio-base.json').write_text(json.dumps(dict(shots=selected,recipe=base['recipe'])))
         Path('studio-labels.json').write_text(json.dumps(dict(version=1,
             labels={r['sha256']:labels[r['sha256']] for r in mapping.values() if not r.get('owner_review')})))
+        indexed=stage_index_context(mapping,report if owner else None)
+        Path('studio-index-context.json').write_text(json.dumps(indexed,sort_keys=True))
         Path('studio-inputs.json').write_text(json.dumps(mapping))
     elif args.action == 'seal':
         path = Path('out/plan.json')
@@ -804,8 +839,16 @@ def main():
         reel=Path('out/reel.mp4')
         mapping=json.loads(Path('studio-inputs.json').read_text())
         if os.environ.get('TF_VERIFIED_STAGE')=='1':
-            from source_analysis import validate_handoff
+            from source_analysis import validate_handoff,shot_context
             validate_handoff(plan.get('source_context_handoff',{}),Path('media'),mapping)
+            shot_context(plan,'studio-analysis.json',mapping,plan['source_context_handoff']['evidence'])
+            for shot in plan['shots']:
+                if shot.get('vfx',{}).get('analysis'):
+                    from external_vfx import validate_receipt
+                    receipt=shot.get('vfx_analysis_receipt')
+                    validate_receipt(receipt)
+                    if receipt['source_sha256']!=shot['source_context_ref']['working_sha256']:
+                        raise ValueError('VFX source binding changed')
         if Path('studio-music.json').is_file(): mapping.update(json.loads(Path('studio-music.json').read_text()))
         if Path('studio-callback.json').is_file(): mapping.update(json.loads(Path('studio-callback.json').read_text()))
         attach(plan, mapping, reel)
