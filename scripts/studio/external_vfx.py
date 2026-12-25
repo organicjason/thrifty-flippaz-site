@@ -176,22 +176,8 @@ def depth(root, frames, provider):
 
 
 def cutout(root, frame):
-    """Existing rembg ONNX session, only the MIT BiRefNet lite weights."""
-    model=verified(root,'models/birefnet-general-lite.onnx')
-    os.environ['U2NET_HOME']=str(model.parent)
-    os.environ['OMP_NUM_THREADS']='2'
-    os.environ['DO_NOT_TRACK']='1'
-    import onnxruntime
-    onnxruntime.disable_telemetry_events()
-    from rembg.sessions.birefnet_general_lite import BiRefNetSessionGeneralLite
-    opts=onnxruntime.SessionOptions()
-    opts.enable_cpu_mem_arena=False
-    opts.enable_mem_pattern=False
-    opts.intra_op_num_threads=2
-    opts.inter_op_num_threads=1
-    opts.graph_optimization_level=onnxruntime.GraphOptimizationLevel.ORT_ENABLE_BASIC
-    sess=BiRefNetSessionGeneralLite('birefnet-general-lite',opts,providers=['CPUExecutionProvider'])
-    return np.asarray(sess.predict(Image.fromarray(frame))[0])
+    """Fail closed: downloaded BiRefNet weight is catalogued but not qualified."""
+    raise RuntimeError('BiRefNet preview is disabled: ONNX runtime attempted unexpected network egress even with telemetry disabled; qualify in a network-isolated runtime first')
 
 
 def point(value):

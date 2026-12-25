@@ -5,6 +5,4 @@ iopath==0.1.10
 einops==0.8.1
 dm-tree==0.1.9
 einshape==1.0
-rembg[cpu]==2.0.67
 easydict==1.13
-onnxruntime==1.32.0

@@ -28,8 +28,10 @@ Installer is explicit and checks each immutable source file SHA-256; render neve
 weights. Install only needed groups with `--group sam2`, `--group tapir`, `--group depth`,
 `--group video-depth`, `--group birefnet`, `--group camera`, `--group lighting` or
 `--group materials`. Use `--source /private/downloaded-cache` to import already downloaded
-matching files. Torch and ONNX inference are CPU-only in this trial; HF offline and telemetry
-opt-out and ONNX telemetry disabled before session creation. No external inference API.
+matching files. Torch inference is CPU-only in this trial; HF offline and telemetry opt-out are explicit.
+BiRefNet weights were downloaded and verified, but its ONNX runtime attempted unexpected
+outbound Microsoft traffic despite telemetry opt-out. The cutout path is disabled and
+ONNX/rembg are not part of the Studio model requirements. No external inference API.
 
 ## Use the normal Studio renderer
 
@@ -77,8 +79,8 @@ python scripts/studio/effects_library.py native product-reveal "$TF_VFX_LIBRARY"
 ```
 This preserves the calibrated source camera and choreography. The additional official rig
 is editable; selecting/animating it is a deliberate editorial step, never an automatic
-replacement of the matched camera. Optional `--birefnet` creates a product still matte
-using the existing native recipe; this CPU path is not yet qualified for production.
+replacement of the matched camera. The optional BiRefNet still-matte binding is disabled until a network-isolated runtime
+passes privacy and image-quality checks; the verified weight is available for that test.
 Use Paper001 as physical roughness/normal while retaining the brand cream color. Asphalt001
 and Studio Small 09 are available in the same catalog; do not replace actual camera footage
 with texture plates. Verify imported materials in new scenes before using them.

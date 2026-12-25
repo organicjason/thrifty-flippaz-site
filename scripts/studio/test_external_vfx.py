@@ -2,7 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 import numpy as np
-from external_vfx import validate, focus, lock, verified, install
+from external_vfx import validate, focus, lock, verified, install, cutout
 from effects_library import validate_shot
 
 class ExternalVFX(unittest.TestCase):
@@ -29,6 +29,9 @@ class ExternalVFX(unittest.TestCase):
         self.assertEqual(out.shape,frame.shape)
         self.assertTrue(np.array_equal(out[:,4:20],frame[:,4:20]))
         self.assertGreater(np.mean(np.abs(out[:,40:].astype(float)-frame[:,40:])),20)
+    def test_birefnet_fails_closed(self):
+        with self.assertRaisesRegex(RuntimeError, "network-isolated"):
+            cutout(None, None)
     def test_registry(self):
         self.assertEqual(len(lock()['files']),15)
         self.assertTrue(all(len(a['sha256'])==64 and a['bytes']>0 for a in lock()['files'].values()))
