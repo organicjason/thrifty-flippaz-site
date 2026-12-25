@@ -69,6 +69,8 @@ def camera_params(shot):
     z0, z1, fx, fy = CAMERA.get(shot['piece'], (1.0, 1.04, 0.5, 0.45))
     if shot.get('focal'):
         fx, fy = float(shot['focal'][0]), float(shot['focal'][1])
+    if shot.get('camera') == 'static':
+        return 1.0, 1.0, fx, fy
     if shot.get('camera') == 'pull' and z1 > z0 or shot.get('camera') == 'push' and z1 < z0:
         z0, z1 = z1, z0
     return z0, z1, fx, fy
