@@ -165,8 +165,9 @@ class Bridge:
                 strength=spec.get('focus_strength',.6)
                 if fade:strength*=ease(min(k,self.analysis_end-i-1)/fade)
                 if strength>0:
-                    frame[:]=focus(frame,self.analysis['depth'][k],target,strength,protected)
-                    self.applied_frames.add(i)
+                    focused=focus(frame,self.analysis['depth'][k],target,strength,protected)
+                    if not np.array_equal(frame,focused):self.applied_frames.add(i)
+                    frame[:]=focused
                     self.logs.append({'frame':i,'depth_focus':True,'protected_subject':protected is not None})
             else:self.logs.append({'frame':i,'depth_focus':False,'reason':'uncertain_track_or_mask'})
         nodes=self.nodes(frame,i)
@@ -176,11 +177,10 @@ class Bridge:
         quad=self.plane(frame,i)
         portal=interp_keys(self.plan['portal'],i) if self.plan.get('portal') else 0
         if not nodes and not portal:return None
-        self.applied_frames.add(i)
         req=json.dumps({'nodes':nodes,'dual':self.second is not None,'portal':portal}).encode()
         try:
             if self.plan.get('foreground') and not self.plan.get('projection') and getattr(self,'cached_req',None)==req:
-                return self.matte(frame,i,self.cached_layer)
+                return self.visible_layer(frame,i,self.matte(frame,i,self.cached_layer))
             self.p.stdin.write(struct.pack('<I',len(req))+req)
             self.p.stdin.write(cv2.cvtColor(frame,cv2.COLOR_RGB2RGBA).tobytes())
             if self.second is not None:self.p.stdin.write(cv2.cvtColor(secondary,cv2.COLOR_RGB2RGBA).tobytes())
@@ -196,10 +196,16 @@ class Bridge:
                 layer=cv2.warpPerspective(layer,M,(1080,1920),flags=cv2.INTER_LINEAR)
             if self.plan.get('foreground'):
                 self.cached_req=req;self.cached_layer=layer
-            return self.matte(frame,i,layer)
+            return self.visible_layer(frame,i,self.matte(frame,i,layer))
         except Exception:
             self.close()
             raise
+    def visible_layer(self,frame,i,layer):
+        # A node being requested is not proof that it changed a visible pixel.
+        # Alpha zero, exact matching pixels, and fully occluded effects don't count.
+        if layer.shape[:2]==frame.shape[:2] and np.any((layer[:,:,3]>0)&np.any(layer[:,:,:3]!=frame[:,:,:3],axis=2)):
+            self.applied_frames.add(i)
+        return layer
     def execution(self):
         frames=sorted(self.applied_frames)
         return dict(status='applied' if frames else 'withheld_no_visible_measurement',applied_frames=frames,

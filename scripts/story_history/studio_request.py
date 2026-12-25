@@ -31,7 +31,7 @@ def events_for(history, output):
     return [history["events"][k] for k in (unit or {}).get("events", []) if k in history["events"]]
 
 
-def notes(history, output, ids):
+def notes(history, output, ids, *, preserve_lines=False):
     """Facts only from events that contribute eligible footage to this request."""
     parts = []
     chosen = set(ids)
@@ -45,8 +45,8 @@ def notes(history, output, ids):
                 line += f" {name}: paid {money(paid)}."
             elif name:
                 line += f" {name}."
-        parts.append(" ".join(line.split()))
-    return " ".join(parts)
+        parts.append(line if preserve_lines else " ".join(line.split()))
+    return ("\n" if preserve_lines else " ").join(parts)
 
 
 def request(history, output):
@@ -99,7 +99,15 @@ def request(history, output):
             f"({output.get('series') or output.get('content_type')}, {output.get('plot_id')}). Edit by hand or regenerate.\n"
             "# Lines: \"motion: b\", \"notes: ...\" (recorded facts only) and Drive file IDs (videos and stills).\n")
     bundle = "bundle: "+output["subject"][7:]+"\n" if owner else ""
-    body = head + bundle + "motion: b\nnotes: " + text + "\n" + "".join(k + "\n" for k in ids)
+    intent = ''
+    if output.get('series'):
+        bible=json.loads((ROOT/'config/story_bible.json').read_text())
+        series=output['series']
+        spec=bible['series'].get(series)
+        if spec is None or (output.get('content_type') and output['content_type']!=spec['content_type']):
+            return None, "unknown or inconsistent series intent"
+        intent="series: "+series+"\n"
+    body = head + bundle + intent + "motion: b\nnotes: " + text + "\nnotes_json: " + json.dumps(notes(history,output,ids,preserve_lines=True),ensure_ascii=False) + "\n" + "".join(k + "\n" for k in ids)
     if list(dict.fromkeys(re.findall(r"^[A-Za-z0-9_-]{20,}$", body, re.M))) != ids:
         return None, "request parse mismatch"        # what workspace.request_ids() would stage
     return body, None

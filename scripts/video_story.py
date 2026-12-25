@@ -332,9 +332,23 @@ def render_story(d,graph,key):
     return 'private story draft'
 
 
+def context_segment(text,start_ms,end_ms):
+    from compile_scene_graph import context_text,safe_text
+    try:
+        context_text(text)
+    except Hold:
+        return dict(start_ms=start_ms,end_ms=end_ms,text='[withheld speech]',speaker='unverified',
+                    semantic_status='withheld_privacy_or_format')
+    try:
+        safe_text(text)
+        state='unattributed_context_only'
+    except Hold:
+        state='unverified_monetary_context_only'
+    return dict(start_ms=start_ms,end_ms=end_ms,text=text,speaker='unverified',semantic_status=state)
+
+
 def owner_context_transcript(source,h,provider,tmp):
     """Local speech context only. Never assert speaker identity or create publishable captions."""
-    from compile_scene_graph import safe_text
     info=json.loads(subprocess.check_output(['ffprobe','-v','error','-select_streams','a:0','-show_entries','stream=duration:format=duration','-of','json',str(source)]))
     if not info.get('streams'): return []
     stream_duration=info['streams'][0].get('duration')
@@ -347,9 +361,8 @@ def owner_context_transcript(source,h,provider,tmp):
         subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-ss',str(start),'-i',str(source),'-t',str(length),'-vn','-map','0:a:0','-ac','1','-ar','16000','-c:a','aac','-b:a','40k',str(p)],capture_output=True,check=True,timeout=60)
         for seg in provider.transcribe(p,length):
             text=seg['text'].strip()
-            try: safe_text(text)
-            except Hold: continue
-            if text: segments.append(dict(start_ms=round((start+seg['start'])*1000),end_ms=round((start+seg['end'])*1000),text=text,speaker='unverified'))
+            a,b=round((start+seg['start'])*1000),round((start+seg['end'])*1000)
+            if text and 0<=a<b:segments.append(context_segment(text,a,b))
     return segments
 
 

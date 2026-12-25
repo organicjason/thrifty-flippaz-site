@@ -18,6 +18,9 @@ def plan_brief(plan, run, attempt):
     series = plan.get('story', {}).get('series')
     brief = plan.get('creative_brief', {}).get('series', {})
     if series:
+        # Ordinary Director receives the shared menu; owner Director receives a selected brief.
+        if brief and 'name' not in brief:
+            brief=dict(brief.get(series,{}),name=series)
         series_map = json.loads((ROOT/'config/story_bible.json').read_text())['series']
         expected = series_map.get(series, {}).get('content_type')
         if expected not in PROFILES:

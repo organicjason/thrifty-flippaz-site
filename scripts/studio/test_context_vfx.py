@@ -129,7 +129,7 @@ class ContextVFX(unittest.TestCase):
         b.analysis['visible'][0,8]=False
         b.second=None;b.logs=[];b.applied_frames=set()
         frame=np.zeros((24,24,3),np.uint8)
-        with patch.object(E,'focus',return_value=frame) as focus:
+        with patch.object(E,'focus',return_value=np.full_like(frame,12)) as focus:
             for i in (11,12,18,20,35,36):b.apply(frame,i)
             focus.assert_called_once()
         self.assertEqual(b.execution(),dict(status='applied',applied_frames=[18],analysis_window=[12,36]))

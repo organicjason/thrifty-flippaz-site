@@ -1034,7 +1034,8 @@ def verify_context_inputs(plan,media):
     import hashlib
     bindings=handoff['binding']['sources']
     hashed={}
-    for shot in plan['shots']:
+    secondary=[s['vfx']['secondary'] for s in plan['shots'] if s.get('vfx',{}).get('secondary')]
+    for shot in plan['shots']+secondary:
         name=shot.get('src');ref=shot.get('source_context_ref',{})
         if not name:
             if ref!={'status':'generated_graphic_no_source'}:raise ValueError('Unbound generated shot')

@@ -9,23 +9,40 @@ import math
 
 FPS=24
 MAX_EFFECTS=3
-VERSION=2
+VERSION=3
+SUPPORTED_EFFECTS={'inspection':('evidence','emphasis'),'place_context':('place','emphasis')}
 # Existing labels are not synonyms: preserve the original timed role and
 # translate only to a capability grouping. Interior is place, not arrival.
-INSPECTION={'inspection','identification','denim_patch'}
-PLACE={'arrival','location_only','approach','interior'}
+
+
+
+def capability_summary(src):
+    """Existing automatic and explicit capabilities; no new inference or renderer."""
+    from video_labels import VFX_USE_GROUP
+    from effects_library import CATALOG
+    policy=src.get('policy',{})
+    uses={w['use'] for w in policy.get('windows') or []} or {policy.get('use')}
+    groups={VFX_USE_GROUP[u] for u in uses if u in VFX_USE_GROUP}
+    return dict(automatic_candidates={g:list(SUPPORTED_EFFECTS[g]) for g in sorted(groups)}
+                if src.get('kind')=='video' and policy.get('subject')!='screen' else {},
+                conditions='final exact shot interval, timed verified text or candidate emphasis geometry, privacy, speech, visibility',
+                registered_manual_node_ids=CATALOG['node_ids'],
+                native_recipes={k:v.get('reference_role') for k,v in CATALOG['blender'].items()},
+                manual_only='manual reviewed geometry, track/mask/plane/material and exact source required; registration is not automatic selection',
+                unmeasured=['hand-object interaction','pose','surface material','plane corners','environment layout'])
 
 
 def intent(plan,shot,index,src):
     policy=src.get('policy',{})
     use=shot.get('source_use') or policy.get('use')
-    group='inspection' if use in INSPECTION else 'place_context' if use in PLACE else None
+    from video_labels import VFX_USE_GROUP
+    group=VFX_USE_GROUP.get(use)
     beat=next((b for b in plan.get('story',{}).get('beats',[]) if b['beat']==shot.get('beat')), {})
     trace=next((r for r in plan.get('editorial_decisions',{}).get('shots',[]) if r['shot']==index), {})
     effect=beat.get('effect') or trace.get('effect')
     if beat.get('effect') and trace.get('effect') and beat['effect']!=trace['effect']:
         raise ValueError('Story and compiler viewer effect disagree')
-    return dict(source_use=use,subject=policy.get('subject'),context_role=group,
+    return dict(source_use=use,subject=policy.get('subject'),observed_subject=policy.get('observed_subject',policy.get('subject')),context_role=group,
                 beat=shot.get('beat'),effect=effect,purpose=beat.get('purpose'))
 def sha(v):
     return hashlib.sha256(json.dumps(v,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
@@ -72,7 +89,7 @@ def overlapping_speech(src,start,end):
                 a,b=r['start_ms']/1000,r['end_ms']/1000
             else:a,b=r.get('start'),r.get('end')
             if type(a) not in (int,float) or type(b) not in (int,float) or a<end and b>start:return True
-    if 'unattributed_speech_context' not in src and not src.get('verified_speech'):
+    if not src.get('unattributed_speech_context') and not src.get('verified_speech'):
         for a,b in src.get('full_audio_activity',src.get('technical_analysis',{}).get('audio_activity',[])):
             if a<end and b>start:return True
     return False
@@ -151,7 +168,7 @@ def proposal(shot,src,meaning):
     # An unlabelled detector box can direct attention, but isn't proof of identity.
     # Geometry supports the intended effect; it never chooses the story.
     if effect is None:return None,dict(status='intent_unavailable')
-    if effect not in ({'evidence','emphasis'} if role=='inspection' else {'place','emphasis'}):
+    if effect not in SUPPORTED_EFFECTS[role]:
         return None,dict(status='intent_not_supported_by_recipe')
     seed=text_seed(shot,ref,n,role)
     if seed is None and role=='inspection' and effect=='emphasis':
@@ -207,8 +224,17 @@ def resolve(plan,sources,*,apply=False):
         spec,decision=proposal(shot,src,meaning)
         decision['meaning']=meaning
         offers.append((i,spec,decision))
-    eligible=sorted((o for o in offers if o[1] is not None),key=lambda o:(o[2]['seed']['kind']!='verified_timed_text',o[0]))
-    chosen={i for i,_,_ in eligible[:MAX_EFFECTS]}
+    eligible=sorted((o for o in offers if o[1] is not None),
+                    key=lambda o:(o[2]['meaning']['effect'] not in ('evidence','place'),
+                                  o[2]['seed']['kind']!='verified_timed_text',o[0]))
+    # Give distinct planned viewer beats an opportunity before using the same
+    # optical treatment repeatedly. Preserve explicit authored effects.
+    first=[]; repeats=[]; seen=set()
+    for offer in eligible:
+        key=(offer[2]['meaning']['beat'],offer[2]['meaning']['effect'])
+        (repeats if key in seen else first).append(offer)
+        seen.add(key)
+    chosen={i for i,_,_ in (first+repeats)[:MAX_EFFECTS]}
     for i,spec,decision in offers:
         shot=plan['shots'][i]
         if spec is not None and i not in chosen:

@@ -27,6 +27,20 @@ RANGE_USES = {'approach':{'approach'}, 'storefront':{'location_only'}, 'entry':{
               'road':{'travel'}, 'coffee':{'morning'}}
 HUNT_RANGES = {'rollout','approach','location_only','interior','search'}
 
+# Capability groupings preserve exact source use; never treat them as identical actions.
+ARCHIVE_USES = {'arrival':('approach','location_only','interior'),
+                'browsing':('search','rollout'),'morning':('morning',),
+                'transition':('travel',)}
+VFX_USE_GROUP = {'inspection':'inspection','identification':'inspection',
+                 'denim_patch':'inspection','arrival':'place_context',
+                 'approach':'place_context','location_only':'place_context',
+                 'interior':'place_context'}
+
+def moment_use(moment):
+    """An indexed authorization rewrite must not erase the observed action."""
+    return moment.get('indexed_use',moment.get('use'))
+
+
 
 def number(n):
     return type(n) in (int,float) and math.isfinite(n)
@@ -187,8 +201,11 @@ def classify_shot(answer, reviewed=False):
                  subject in ('screen', 'unknown'), description=text.strip(),
                  origin='reviewed' if reviewed else 'vision')
     if isinstance(answer.get('objects'), list):
-        label['objects'] = [v for v in answer['objects'][:6] if isinstance(v, str)
-                            and re.fullmatch('[a-z][a-z -]{2,48}', v)]
+        # Model/brand names can contain upper-case characters and numerals.
+        # Normalize safe literal terms instead of silently discarding them.
+        terms = [' '.join(v.casefold().split()) for v in answer['objects'][:6] if isinstance(v,str)]
+        label['objects'] = list(dict.fromkeys(v for v in terms
+                                if re.fullmatch('[a-z0-9][a-z0-9 -]{2,48}',v)))
     if 'windows' in answer:
         ranges = [dict(w) for w in answer['windows']]
         if not reviewed:

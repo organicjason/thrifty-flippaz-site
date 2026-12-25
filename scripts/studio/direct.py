@@ -30,8 +30,7 @@ RECIPES = {name:[k for k in keys if k in TECHNIQUES]
 from edit_examples import catalog
 EXAMPLES = {key:example for group in catalog().values() for key,example in group.items()}
 BENCHMARK = hashlib.sha256((BENCH + json.dumps([LIBRARY,EXAMPLES],sort_keys=True)).encode()).hexdigest()
-BENCH_SHEETS = [os.path.join(ROOT, 'docs', 'video-benchmarks', f) for f in
-                ('major-score-frames-2s.jpg', 'patina-frames-1s.jpg')]
+
 PREFER = ['gpt-5.2', 'gpt-5.1', 'gpt-5', 'gpt-4.1', 'gpt-4o']
 API = 'https://api.openai.com/v1/'
 MODEL = None
@@ -217,7 +216,7 @@ def survey(media, work, labels):
             sys.path.insert(0,os.path.join(ROOT,'scripts/story_history'))
             from mobile_bundles import checked_review
             review=checked_review(review)
-            policy=dict(subject='screen' if review['use'] in ('buyer_message','account_check') else 'object',use=review['use'],windows=review['windows'],item_specific=False,sensitive_seconds=[],owner_review=True)
+            policy=dict(subject='screen' if review['use'] in ('buyer_message','account_check') else 'object',observed_subject=labels.get(digest,{}).get('subject'),use=review['use'],windows=review['windows'],item_specific=False,sensitive_seconds=[],owner_review=True)
         else:
             policy = source_policy(labels.get(digest), 'video' if is_video else 'photo')
         if not policy or any(src['digest']==digest for src in sources):
@@ -226,6 +225,8 @@ def survey(media, work, labels):
         context=dict(description=label.get('description',''),objects=label.get('objects',[]),
                      moments=label.get('moments',[]),capture_order=len(sources)+1)
         if verified: context.update(indexed_context=indexed[name],entity_ocr_context=entities[name])
+        if staged is not None and 'capture_clock' in staged[name]:
+            context['capture_clock']=staged[name]['capture_clock']
         if is_video:
             if name.lower().startswith(('screenrecording','screen recording')) and not review:
                 raise ValueError('Use a reviewed source crop before editing screen footage')
@@ -292,7 +293,7 @@ def survey(media, work, labels):
 
 
 SYSTEM = """You are the director of the Thrifty Flippaz video studio. You turn one day's raw footage into ONE
-finished vertical Reel that looks and feels like the two house benchmarks (Patina, Major Score), with its own story.
+finished vertical Reel that meets the house craft standards, with its own footage, story and treatment.
 You never draw anything: you write a plan of shots, each using ONE piece from the piece library; a script renders it.
 
 How to work:
@@ -314,11 +315,10 @@ Hard rules:
 - Set shot source_use to the exact visible use. If windows are supplied use one matching window, entirely within its times. Never use illustrative shots to prove an item or transaction. A product tag or reveal needs item_specific=true.
 - title_card must use a video src (its top strip shows footage).
 - Each shot's dur is a multiple of 1.25 s (1.25 / 2.5 / 3.75). Total 15-30 s (10-30 s if under 20 s of footage exists; shorter beats padded). 5-12 shots. Never reuse a moment.
-  Hook in the first 2.5 s, one payoff, a punchline ending (sticker or signoff).
+  Hook in the first 2.5 s and one earned payoff, as a punchline, actual result, meaningful detail or human connection. No forced joke or generic signoff.
 - Headline lines 2-6 words, end with a period. Line 1 white, line 2 gold. Kickers: 'PLACE / DATE' or 'SOURCE / PRICE'.
 - All owner-selected footage is intentional content material. People, names and real messages are not grounds for excluding a video. Never draw or rewrite messages. For reviewed screen video, use actual pixels as focused POV: a tight shot on the moving message bubbles, typing, or relevant sales figures, not the entire screen. Put it after the branded hook. Choose screen_crop={"x":int,"y":int,"w":int,"h":int} on a 0–1000 normalized grid relative to the whole source frame (x/y top-left, w/h extent). Crop away irrelevant UI and any phone numbers, account/card numbers, passwords, addresses or credentials. Do not include a crop whose region cannot be safely used. Only use ladder / stat with real numbers.
 
-""" + VOICE + """
 
 Return JSON: {"sources_seen": {...}, "treatment": "...", "why": "...", "shots": [ {"piece": "...", "src": "...",
 "at": 0, "dur": 2.5, ...piece fields} ]}
@@ -331,12 +331,35 @@ SYSTEM += "\nAvailable Studio B techniques by recipe:\n" + json.dumps(RECIPES)
 SYSTEM += "\n" + "\n".join(k+": "+x["rule"] for k,x in TECHNIQUES.items())
 
 
-SYSTEM += "\nMeasured examples (techniques, frames at 24 fps). Use the timing, never copy their story.\n" + json.dumps({
-    k:[[step['technique'],step['frames']] for step in v['steps']] for k,v in EXAMPLES.items()})
+SYSTEM += "\nDo not reuse a historical edit by default. Select a relevant reference only after identifying the story; actual source evidence governs every cut."
 
 
 def numbers(text):
-    return set(re.findall(r'\d+(?:\.\d+)?', text.replace(',', '')))
+    return {n.rstrip('0').rstrip('.') if '.' in n else n for n in re.findall(r'\d+(?:\.\d+)?', text.replace(',', ''))}
+
+
+def monetary_mentions(text):
+    """Conservative claim-type matching for explicitly currency-marked amounts.
+    This is a guard, not a parser for a transaction ledger or a fact proof."""
+    from decimal import Decimal
+    roles={'sold':'sale','sale':'sale','paid':'paid','cost':'paid','bought':'paid',
+           'asking':'asking','listed':'asking','list':'asking','worth':'valuation',
+           'value':'valuation','budget':'budget','bankroll':'budget','shipping':'shipping'}
+    out=set()
+    for chunk in re.split(r'[;!?\n]|(?<!\d)\.(?!\d)|(?<=\d)\.(?!\d)',text.casefold()):
+        for m in re.finditer(r'\$\s*(\d[\d,]*(?:\.\d{1,2})?)|\b(\d[\d,]*(?:\.\d{1,2})?)\s*(?:dollars?|bucks?)\b',chunk):
+            prior=chunk[max(0,m.start()-75):m.start()]
+            if re.search(r"\b(?:not|never|didn['’]t|haven['’]t|unsold)\b",prior):continue
+            markers=re.findall(r'\b('+'|'.join(roles)+r')\b',prior)
+            role=roles[markers[-1]] if markers else 'unspecified'
+            out.add((role,Decimal((m.group(1) or m.group(2)).replace(',',''))))
+    return out
+
+
+def monetary_problems(text,facts):
+    available=monetary_mentions(facts)
+    return [f'Unverified {role} amount in creative copy' for role,amount in monetary_mentions(text)
+            if (role,amount) not in available and not (role=='unspecified' and any(a==amount for _,a in available))]
 
 
 SKIP = ('source_use','piece', 'src', 'at', 'dur', 'frac', 'gold', 'struck', 'me', 'pos', 'beat', 'camera', 'focal','speed_ramp','sync_anchor','montage_curve','montage_slots','callback_flashback','moment_center')
@@ -358,9 +381,7 @@ def strings(shot):
 def validate(plan, sources, facts, sharp, *, activity_only=False, owner_bundle=False, owner_soft_slots=()):
     probs, known = [], {s['src']: s for s in sources}
     allowed = numbers(facts)
-    nums = [float(n) for n in allowed if len(n) < 6]
-    # simple sums/products of stated numbers are fine (two at $7 -> $14)
-    allowed |= {'%g' % (a + b) for a in nums for b in nums} | {'%g' % (a * b) for a in nums for b in nums if min(a, b) <= 10}
+    # Do not manufacture facts by combining unrelated observed numbers.
     total = video = 0
     used = []  # (src, start, end) windows already on screen
     bench = {part.strip().lower().rstrip('.') for l in re.findall(r'"([^"]{8,})"', VOICE) for part in l.split(' / ')}
@@ -424,7 +445,7 @@ def validate(plan, sources, facts, sharp, *, activity_only=False, owner_bundle=F
                     probs.append(f'shot {i}: choose a tight valid screen_crop focused on the relevant bubbles, typing or figures')
             elif 'screen_crop' in s:
                 probs.append(f'shot {i}: screen_crop is only for reviewed screen evidence')
-            if not free and s['piece'] in ('reveal','tag') and not (owner_item_picture(policy,s.get('source_use'))
+            if (s['piece']=='tag' or s['piece']=='reveal' and (not free or s.get('technique')=='sold_reveal_hold')) and not (owner_item_picture(policy,s.get('source_use'))
                     if owner_bundle else policy['item_specific']):
                 probs.append(f"shot {i}: missing item evidence")
             if not policy['windows'] and s.get('source_use')!=policy['use']:
@@ -458,7 +479,9 @@ def validate(plan, sources, facts, sharp, *, activity_only=False, owner_bundle=F
             video += s['dur']
         total += s['dur']
         # Speech cues are a separate, source-bound overlay, never a director-proposed fact.
-        for t in strings({k:v for k,v in s.items() if not (activity_only and k=='captions')}):
+        creative_strings=strings({k:v for k,v in s.items() if not (activity_only and k=='captions')})
+        if not activity_only:probs+=monetary_problems(' '.join(creative_strings),facts)
+        for t in creative_strings:
             if t.strip().lower().rstrip('.') in bench:
                 probs.append(f"shot {i}: '{t}' copies a benchmark line word for word; write a new one in that voice")
             if '!' in t:
@@ -651,12 +674,17 @@ def source_moments(src):
         if type(m.get('start_ms')) in (int,float) and type(m.get('end_ms')) in (int,float):
             a,b=m['start_ms']/1000,m['end_ms']/1000
         if type(a) in (int,float) and type(b) in (int,float) and 0<=a<b:
-            row=dict(m,start=a,end=b)
+            row=dict(m,start=a,end=b,start_ms=round(a*1000),end_ms=round(b*1000))
             if row not in out: out.append(row)
+    for w in src.get('policy',{}).get('windows') or []:
+        if w['start']<w['end']:
+            row=dict(start=w['start'],end=w['end'],start_ms=round(w['start']*1000),
+                     end_ms=round(w['end']*1000),use=w['use'],scope='illustration' if w.get('evergreen') else 'review')
+            if row not in out:out.append(row)
     return out
 
 
-def owner_slot_catalog(sources, sharp):
+def owner_slot_catalog(sources, sharp, *, preserve_onsets=()):
     """Enumerate mechanically legal choices; the Director still owns every editorial choice."""
     slots, aliases, view = {}, {}, []
     for index, src in enumerate(sources, 1):
@@ -672,7 +700,8 @@ def owner_slot_catalog(sources, sharp):
             row['editable_frame_ranges']=[dict(start_frame=math.ceil(w['start']*render.FPS-1e-7),
                 end_frame_exclusive=math.floor(min(w['end'],src['seconds'])*render.FPS+1e-7),use=w['use']) for w in windows]
             row['moment_frame_ranges']=[dict(start_frame=math.ceil(m['start']*render.FPS-1e-7),
-                end_frame_exclusive=math.floor(m['end']*render.FPS+1e-7),description=m.get('description',m.get('use',''))) for m in moments]
+                end_frame_exclusive=math.floor(m['end']*render.FPS+1e-7),description=m.get('description',m.get('use','')),
+                use=m.get('use'),indexed_use=m.get('indexed_use'),subject=m.get('subject'),scope=m.get('scope')) for m in moments]
         else:row['editable_frame_ranges']=[dict(start_frame=0,use=policy['use'])]
         if src['kind'] != 'video':
             for n,dur in enumerate((1.25,2.5,3.75,5.0,6.25),1):
@@ -741,6 +770,14 @@ def owner_slot_catalog(sources, sharp):
                         key=(at,dur,w['use'])
                         options.append(key)
                         if soft: soft_keys.add(key)
+                    # An explicit setup beat can need the start of an action, not
+                    # its sharpest later frame. Keep only requested legal onsets.
+                    if m.get('subject') in preserve_onsets:
+                        onset=next((z for z in semantic if abs(z[2]-m['start'])<1e-7),None)
+                        if onset and onset[2]+dur<=m['end']+1e-7:
+                            key=(onset[2],dur,w['use'])
+                            options.append(key)
+                            if onset[3]: soft_keys.add(key)
                 picks=[]
                 # A few separated candidates per duration per legal source interval.
                 for _,_,at in sorted(ranked,key=lambda x:(-x[0],-x[1],x[2])):
@@ -973,6 +1010,7 @@ def story_problems(plan, sources, facts="", aliases=None, verified_callbacks=())
         problems.append('Caption must be dry house voice, no exclamation marks, max 2200 characters')
     elif numbers(caption)-numbers(facts):
         problems.append('Caption includes a number not in verified notes/transcript')
+    if isinstance(caption,str):problems+=monetary_problems(caption,facts)
     if not isinstance(shots,list):
         return problems+['Return shot list']
     roles=story.get('shot_roles')
@@ -988,9 +1026,10 @@ def story_problems(plan, sources, facts="", aliases=None, verified_callbacks=())
         else:
             known_beats={b['beat'] for b in story['beats']}|{'hook','ending','screen_evidence'}
             if any(x.get('beat') not in known_beats for x in shots):problems.append('Name the story beat each shot serves')
+            if any(b['beat'] not in {x.get('beat') for x in shots} for b in story['beats']):problems.append('Every locked story beat must survive the cut')
         # A named source in the beat plan must appear in an actual shot carrying it.
         for beat in story.get('beats',[]):
-            if not plan.get('frame_authored') and isinstance(beat,dict) and beat.get('source') in aliases:
+            if isinstance(beat,dict) and beat.get('source') in aliases and (not plan.get('frame_authored') or beat.get('effect') in ('evidence','place')):
                 if not any(x.get('beat')==beat.get('beat') and x.get('src')==aliases[beat['source']] for x in shots):
                     problems.append('Story beat '+str(beat.get('beat'))+' does not use its named evidence source')
         if story.get('callback') and story['callback'].get('story_id') not in verified_callbacks:
@@ -1193,6 +1232,8 @@ def bind_frame_edit(raw,slots,aliases,sources):
             pieces=['footage']
         else:
             pieces=[k for k in render.PIECES if k!='chat' and (k!='title_card' or src['kind']=='video')]+['footage']
+        if piece=='tag' or piece=='reveal' and shot.get('technique')=='sold_reveal_hold':
+            if not owner_item_picture(policy,use):return {},[f'Shot {i}: missing item evidence for chosen technique']
         min_frames=4 if piece=='footage' else render.piece_min_frames(piece,rows=len(shot.get('rows') or []),tag=bool(shot.get('tag')))
         if piece not in pieces or n<min_frames:
             return {},[f'Shot {i}: piece cannot execute on selected media or needs {min_frames} readable frames']
@@ -1217,7 +1258,13 @@ def bind_frame_edit(raw,slots,aliases,sources):
     return plan,errors
 
 
-def direct_owner_episode(msgs, sources, facts, sharp, owner_choices, media=None):
+def editorial_gate(plan,sources):
+    """Hard, deterministic story/visual connection check; no subjective pass claim."""
+    import creative_brief as cb
+    return cb.editorial_problems(plan,sources)
+
+
+def direct_owner_episode(msgs, sources, facts, sharp, owner_choices, media=None, owner_notes="",requested_series=None):
     """Exactly two model decisions: story/evidence first, then the actual cut. Reuse the
     present Bible, recipe and validated slot catalog; no new queue or template. """
     import creative_brief as cb
@@ -1241,7 +1288,10 @@ def direct_owner_episode(msgs, sources, facts, sharp, owner_choices, media=None)
     thread_history=[dict(beat=c.get('receipt',{}).get('creative',{}).get('thread',{}).get('beat'),
                          published_at=c.get('published_at')) for c in history]
     history_part['text']+=' Published running-thread beats from the same verified receipt scan: '+json.dumps(thread_history)
+    from context_vfx import capability_summary
+    native_capabilities={alias:capability_summary(next(s for s in sources if s['src']==name)) for alias,name in aliases.items()}
     capability_part=dict(type='text',text=EC.GUIDANCE+'\nEXECUTABLE VIEWER EFFECTS BY SOURCE: '+json.dumps(source_effects)+
+        '\nNATIVE VFX CAPABILITIES (conditional; registered manual nodes are not automatic choices): '+json.dumps(native_capabilities)+
         '. Effects and suggested source slots are options, not required choices. '
         'For editing choose an actual source frame range or suggested slot, piece and technique together. '
         'Choose camera static to explicitly prevent a push/pull; null leaves camera direction automatic. '
@@ -1278,6 +1328,8 @@ def direct_owner_episode(msgs, sources, facts, sharp, owner_choices, media=None)
     # The first call sees the real source catalog/frames and the whole creative brief.
     raw=ai(story_prompt,schema=first_schema)
     locked=raw['story']
+    if requested_series and locked['series']!=requested_series:
+        raise ValueError('Story does not match requested canonical series')
     selected=cb.brief_for(locked['series'])
     locked['profile']=selected['profile']['name']
     if selected['series']['recipe']:
@@ -1299,7 +1351,10 @@ def direct_owner_episode(msgs, sources, facts, sharp, owner_choices, media=None)
         retain_owner_diagnostics([dict(attempt=1,raw=raw,errors=errors)])
         print('Director story rejected before editing: '+str(len(errors))+' problems',flush=True)
         return None
-    locked['thread_direction']=cb.resolve_thread(locked,facts,sources,aliases,os.environ.get('TF_OWNER_BUNDLE'),history or callbacks)
+    if locked['series']=='Empty_Handed' and not cb.owner_named_no_find_story(locked,owner_notes):
+        retain_owner_diagnostics([dict(attempt=1,raw=raw,errors=['Ordinary no-find trip: owner-identified notable story required'])])
+        return None
+    locked['thread_direction']=cb.resolve_thread(locked,owner_notes,sources,aliases,os.environ.get('TF_OWNER_BUNDLE'),history or callbacks)
     edit_schema=owner_plan_schema(slots,aliases,offered)
     for key in ('story','sources_seen'):
         edit_schema['properties'].pop(key);edit_schema['required'].remove(key)
@@ -1322,16 +1377,17 @@ def direct_owner_episode(msgs, sources, facts, sharp, owner_choices, media=None)
                 json.dumps(dict(title=music['title'],artist=music['artist'],**cues))+
                 '. Attack frames are absolute in the recording at 24 fps. Choose music_start_frame from start_frames. '
                 'Offset attack frames by your chosen music_start_frame; place emphasis near real attacks where the actual music and readable picture timing allow. Do not assume 96 BPM or claim exact beat sync.')]
-    # The second call gets both the actual source frames and the two existing visual
-    # gold standards, explicitly marked as references (not selectable source assets).
+    # The second call gets actual source frames and only applicable visual
+    # references. Never fall back to an unrelated benchmark.
     visual_references=[]
-    for path in BENCH_SHEETS:
+    for sheet in cb.benchmark_sheets_for(selected):
+        path=Path(ROOT)/'docs'/'video-benchmarks'/sheet
         visual_references.extend([
             dict(type='text',text='HOUSE VISUAL BENCHMARK (reference only, not source footage): '+Path(path).stem),
             img_part(path, 'high')])
     second=[dict(role='system',content=
         'You are the Thrifty Flippaz editor. Direct the entire episode using the shared creative brief, actual source frames, '
-        'owner note, indexed moments and both benchmark edits. Benchmarks are examples of craft, not templates or quotas. '
+        'owner note, indexed moments and applicable reference examples. Benchmarks are examples of craft, not templates or quotas. '
         'Return an ordered shots array and one boundary per adjacent pair. YOU decide shot count, order, repeats, timing, '
         'and effects; no fixed layout, no fixed grid or duration. Suggested slots are convenience only: choose an exact '
         'source alias, start_frame and duration_frames at 24 fps for any usable interval, or choose a slot ID. '
@@ -1339,7 +1395,7 @@ def direct_owner_episode(msgs, sources, facts, sharp, owner_choices, media=None)
         'Aim for a concise reel when the story warrants it; use as many cuts as communicate the story naturally. '
         'Use the existing techniques, source audio handles, real music attacks and verified callbacks when they help. '
         'Use the evidence and jokes for stake, action, contrast and payoff, not generic labels. Compose from the real frames. '
-        'The story arc is narrative intent; source aliases are evidence suggestions, not shot positions. '
+        'The story arc is narrative intent, not shot positions. Evidence/place beats must retain their named evidence source; other beat sources are suggestions. '
         'Use actual message pixels and a tight crop after establishing context, no fabricated dialogue, prices, purchases or sales. '
         'Write the companion caption in the same voice. Explain the visual or sound connection at each cut.'),
         dict(role='user',content=msgs[1]['content']+visual_references+music_parts+[history_part,capability_part]+
@@ -1363,7 +1419,10 @@ def direct_owner_episode(msgs, sources, facts, sharp, owner_choices, media=None)
         plan=EC.editorial_intent(plan,sources,selected,music)
         problems=validate(plan,sources,facts,sharp,owner_bundle=True,owner_soft_slots=soft)
         problems+=story_problems(plan,sources,facts,aliases,offered)
-        if not problems:plan['editorial_warnings']=cb.editorial_problems(plan,sources)
+        if not problems:
+            # A material missing stake/cut connection is a terminal editorial failure.
+            # Never pay for a retry or deliver a warning-only plan as complete.
+            problems+=editorial_gate(plan,sources)
     if not problems:
         soft_original=[x['src'] for x in plan['shots'] if tuple(x[k] for k in ('src','at','dur','source_use')) in soft]
         by_name={x['src']:x for x in sources}
@@ -1451,7 +1510,7 @@ REVIEW = """You review a Thrifty Flippaz Reel against the house benchmarks. Imag
 the new render, in order; (2) Major Score frames; (3) Patina frames. The render must look and read like the benchmarks.
 Check hard: reason to keep watching in the first 2.5 s; the subject clearly visible and sharp in every shot; footage not washed out or
 gray; text placement and hierarchy like the benchmarks; captions dry, specific, in the house voice (no hype, no
-condition claims); a real payoff; a punchline ending; no repeated or filler shots.
+condition claims); a real payoff; an earned ending appropriate to the story (no forced punchline); no repeated or filler shots.
 Judge the SELECTED thread and locked arc against actual visible copy and shot sequence, not piece names.
 Does the hook establish a specific stake, does each cut connect evidence to the next action, do graphics
 communicate a fact or joke, does the ending pay off the setup rather than merely repeat it?
@@ -1469,6 +1528,24 @@ def apply_motion(plan, motion):
     if motion == 'b':
         plan['motion'] = 'b'
     return plan
+
+
+def request_context(path,notes):
+    """Preserve exact private note line breaks and an optional canonical series."""
+    from creative_brief import BIBLE
+    raw=Path(path).read_text()
+    values=re.findall(r'^notes_json: *(.*)$',raw,re.M)
+    series=re.findall(r'^series: *([^\r\n]+)$',raw,re.M)
+    if len(values)>1 or len(series)>1 or series and series[0] not in BIBLE['series']:
+        raise ValueError('Invalid Studio request context')
+    if values:
+        exact=json.loads(values[0])
+        if not isinstance(exact,str) or not exact.strip() or len(exact)>16000:
+            raise ValueError('Invalid Studio request note')
+        if " ".join(exact.split())!=" ".join(notes.split()):
+            raise ValueError('Studio request note representations disagree')
+        notes=exact
+    return notes,series[0] if series else None
 
 
 def main(media, out, notes, motion=None):
@@ -1500,7 +1577,13 @@ def main(media, out, notes, motion=None):
             raise ValueError('Speech reference handoff missing')
         evidence_binding=handoff_manifest(media,staged_mapping)
         validate_handoff(dict(binding=evidence_binding,evidence=sources),media,staged_mapping)
-    facts = notes + '\n' + '\n'.join(words)
+    facts = notes + '\n' + '\n'.join(cue['text'] for src in sources for cue in src.get('verified_speech',[]))
+    for src in sources:
+        for sale in src.get('indexed_context',{}).get('confirmed_sales',{}).values():
+            if type(sale.get('price')) in (int,float):
+                facts+='\nVerified sale: sold $'+format(sale['price'],'.2f')
+            if type(sale.get('shipping')) in (int,float):
+                facts+='\nVerified shipping: $'+format(sale['shipping'],'.2f')
     owner_choices = None
     source_view=[{k:v for k,v in row.items() if k!='full_audio_activity'} for row in sources]
     if owner_bundle:
@@ -1521,23 +1604,40 @@ def main(media, out, notes, motion=None):
         base=json.loads(Path(original).read_text())
         user.append(dict(type='text',text='Alternate of this rules cut. Keep its story and evidence. '+
                          json.dumps(base,ensure_ascii=False)))
+    import creative_brief as cb
     system=SYSTEM
+    if requested_series:user.append(dict(type='text',text='Requested canonical series: '+requested_series+'; keep this exact series or hold if evidence cannot support it.'))
     if owner_choices:
         system=owner_system()
 
         system+="\nThe shared brief governs current identity and treatment; the benchmark voice lines above are reference examples only, never reusable copy."
         
+    else:
+        # Do not give the single generic request a second competing schema.
+        # It receives exactly the same voice authority and historical examples.
+        system+='\n\nCURRENT SHARED VOICE (wins over older sample copy):\n'+cb.identity_prompt(cb.menu())
+        if evidence_binding is not None:
+            system+='\nUse the canonical story series and viewer effects below. Return story.series, story.beats (beat, purpose, source: exact source filename, effect), and the beat for every shot. Do not invent proof or force a series.\n'+cb.as_prompt(cb.full())
     msgs = [dict(role='system', content=system), dict(role='user', content=user)]
-    plan = direct_owner_episode(msgs,sources,facts,sharp,owner_choices,media=media) if owner_choices else plan_until_valid(msgs,sources,facts,sharp)
+    plan = direct_owner_episode(msgs,sources,facts,sharp,owner_choices,media=media,owner_notes=notes,requested_series=requested_series) if owner_choices else plan_until_valid(msgs,sources,facts,sharp)
     if not plan:
         raise SystemExit('director could not produce a valid plan')
+    if evidence_binding is not None and not owner_choices:
+        story=plan.get('story',{})
+        if story.get('series') not in cb.BIBLE['series'] or not story.get('beats'):
+            raise ValueError('Verified Studio plan missing canonical story intent')
+        beats={b['beat']:b for b in story['beats']}
+        if (any(b.get('effect') not in LIBRARY['effects'] or not b.get('purpose') or b.get('source') not in {s['src'] for s in sources} for b in beats.values())
+            or any(s.get('beat') not in beats for s in plan['shots'])):
+            raise ValueError('Verified Studio plan missing bound viewer effect')
+    if requested_series and plan.get('story',{}).get('series')!=requested_series:
+        raise ValueError('Director did not preserve requested series')
     plan = apply_motion(plan, motion)
-    if owner_choices:
-        from creative_brief import brief_for
-        brief=brief_for(plan['story']['series'])
-        # Private sealed plan records precisely which shared direction was supplied.
-        plan['creative_brief']=brief
-        plan['creative_brief_sha256']=hashlib.sha256(json.dumps(brief,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+    if requested_series:plan['requested_series']=requested_series
+    # Private sealed plan records voice direction in both production model paths.
+    brief=cb.brief_for(plan['story']['series']) if owner_choices else cb.menu()
+    plan['creative_brief']=brief
+    plan['creative_brief_sha256']=hashlib.sha256(json.dumps(brief,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
     if evidence_binding is not None:
         validate_handoff(dict(binding=evidence_binding,evidence=sources),media,staged_mapping)
         # Private plan retains the semantic evidence supplied to the Director
@@ -1563,7 +1663,12 @@ def main(media, out, notes, motion=None):
     # Seal the same plan that was sent to the renderer, never the pre-render draft.
     json.dump(plan, open(os.path.join(out, 'plan.json'), 'w'), indent=1)
     print(f'Director render completed in {time.monotonic()-clock:.1f}s', flush=True)
-    assessment=dict(status='not_requested',score=None,revisions=[])
+    with open(reel,'rb') as result:
+        rendered_sha256=hashlib.file_digest(result,'sha256').hexdigest()
+    assessment=dict(status='awaiting_independent_voice_review',score=None,revisions=[],
+                    voice_brief_sha256=plan['creative_brief_sha256'],
+                    rendered_sha256=rendered_sha256,
+                    scope='private rendered MP4 needs actual copy, timing, image and audio judgement; no automatic creative pass')
     plan['benchmark_review']=assessment
     json.dump(plan,open(os.path.join(out,'plan.json'),'w'),indent=1)
     json.dump(dict(model=MODEL, reviews=[], status='awaiting_owner_review',benchmark=assessment),
@@ -1579,6 +1684,3 @@ if __name__ == '__main__':
         category = str(exc) if str(exc) in ('deferred: openai budget', 'Studio model request failed', 'unpriced Studio model') else 'pipeline hold'
         print('Director hold: '+category, flush=True)
         sys.exit(1)
-
-
-

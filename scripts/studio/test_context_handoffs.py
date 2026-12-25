@@ -62,10 +62,10 @@ class ContextHandoffs(unittest.TestCase):
         data={'seconds':6,'text':[{'at':1,'words':['Adidas']},{'at':5,'words':['Adidas']}],
               'subjects':[dict(at=i/2,detections=[dict(label='chair',confidence=.9,x=.7,y=.4,w=.2,h=.2)]) for i in range(12)],
               'scenes':[[0,3],[3,6]],'talk':[[2,3]],'dead':[[4,5]],'sharp':{'series':[10]*12}}
-        src=dict(src='source.jpg',kind='video',digest=self.h,policy={'subject':'object'},
+        src=dict(src='source.jpg',kind='video',digest=self.h,policy={'subject':'object','use':'inspection'},
                  indexed_context={'moments':self.memory['moment_index']['moments'].values()})
         src['indexed_context']['moments']=[dict(self.memory['moment_index']['moments']['moment'],moment_id='moment')]
-        plan=dict(motion='b',shots=[dict(src='source.jpg',piece='footage',at=1,dur=2),dict(piece='signoff',dur=1)],
+        plan=dict(motion='b',story=dict(beats=[dict(beat='detail',effect='emphasis')]),shots=[dict(src='source.jpg',piece='footage',beat='detail',at=1,dur=2),dict(piece='signoff',dur=1)],
                   source_context_handoff={'binding':{'sources':{'source.jpg':{'analysis_sha256':self.other,'working_sha256':self.h}}}})
         with patch.object(A,'load_manifest',return_value={'source.jpg':data}):
             A.shot_context(plan,'unused',self.mapping,[src],apply=True)

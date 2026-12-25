@@ -40,12 +40,12 @@ def write_kv(key,value):
     kv(key,json.dumps(value,ensure_ascii=False,separators=(",",":")).encode())
 
 
-def pending_keys():
+def pending_keys(prefix="studio:bundle:"):
     """Only the bundle prefix, using the existing private Cloudflare credential."""
     base=f"https://api.cloudflare.com/client/v4/accounts/{os.environ['CF_ACCOUNT_ID']}/storage/kv/namespaces/{os.environ['KV_ID']}/keys"
     cursor=None
     while True:
-        query=dict(prefix="studio:bundle:",limit=1000)
+        query=dict(prefix=prefix,limit=1000)
         if cursor: query["cursor"]=cursor
         req=Request(base+"?"+urlencode(query),headers={"Authorization":"Bearer "+os.environ["CF_TOKEN"].strip()})
         with urlopen(req,timeout=60) as response:
@@ -53,7 +53,7 @@ def pending_keys():
         if not page.get("success"): raise ValueError("Private bundle listing unavailable")
         for entry in page["result"]:
             key=entry["name"]
-            if key.startswith("studio:bundle:") and SHA.fullmatch(key[len("studio:bundle:"):]):
+            if key.startswith(prefix) and SHA.fullmatch(key[len(prefix):]):
                 yield key
         cursor=page.get("result_info",{}).get("cursor")
         if not cursor: break
@@ -172,12 +172,14 @@ def import_bundles(d,sources,keys,read=read_kv):
 
 
 def sync(d,days):
+    from phone_upload import import_uploads
     d.inventory()
     timeline=d.read_json("capture-timeline.json")
     if not timeline: raise ValueError("No capture timeline yet")
     prefix=WORK+"/day-memory/"
     keys=[k for k in d.known if k.startswith(prefix) and re.fullmatch(re.escape(prefix)+r"[a-f0-9]{64}\.json",k)]
     memory=d.record(max(keys,key=lambda k:d.known[k]["ModTime"])) if keys else {"labels":{}}
+    import_uploads(d,pending_keys('studio:phone-upload:'),read_kv,kv,memory)
     sources=source_map(d)
     imported,held=import_bundles(d,sources,pending_keys())
     for day in days:

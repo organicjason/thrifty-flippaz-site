@@ -428,6 +428,7 @@ def handoff_manifest(media,mapping,manifest='studio-analysis.json',labels='studi
                  receipt=meta['sha256']+'.json',claim_id=raw[name]['claim_id'],
                  analysis_sha256=raw[name]['analysis_sha256'],
                  object_candidates='measured' if 'subjects' in data else 'legacy_not_measured')
+        if 'capture_clock' in meta:row['capture_clock_sha256']=checksum(encoded(meta['capture_clock']))
         for role,suffix in (('context_speech','.context-transcript.json'),('verified_speech','.transcript.json')):
             path=source.with_suffix(suffix)
             if path.is_file():
@@ -509,6 +510,8 @@ def validate_handoff(handoff,media,mapping,manifest='studio-analysis.json',label
         row=indexed[name]; kind=identity(meta,name)['kind']
         if row.get('digest')!=meta['sha256'] or row.get('kind')!=kind or row.get('technical_analysis')!=director_summary(raw[name],kind):
             raise ValueError('Director source measurement changed or omitted')
+        if row.get('capture_clock')!=meta.get('capture_clock'):
+            raise ValueError('Director capture clock changed or omitted')
         if kind=='video' and row.get('full_audio_activity')!=raw[name]['talk']:
             raise ValueError('Director full audio activity changed or omitted')
         if name in entity_context and row.get('entity_ocr_context')!=entity_context[name]:
@@ -544,9 +547,12 @@ def shot_context(plan,manifest,mapping,sources,*,apply=False):
     full=load_manifest(manifest,mapping)
     rows={s['src']:s for s in sources}
     binding=plan['source_context_handoff']['binding']['sources']
-    for shot in plan['shots']:
+    primary=plan['shots']
+    secondary=[s['vfx']['secondary'] for s in primary if s.get('vfx',{}).get('secondary')]
+    for shot_index,shot in enumerate(primary+secondary):
         name=shot.get('src')
         if not name:
+            if any(shot is other for other in secondary):raise ValueError('Secondary shot has no source')
             if apply:shot['source_context_ref']={'status':'generated_graphic_no_source'}
             elif shot.get('source_context_ref')!={'status':'generated_graphic_no_source'}:raise ValueError('Graphic source context status missing')
             continue
@@ -555,6 +561,12 @@ def shot_context(plan,manifest,mapping,sources,*,apply=False):
         end=start+float(shot.get('source_dur',shot['dur'])) if src['kind']=='video' else 0
         if src['kind']=='video' and not 0<=start<end<=data['seconds']+.051:
             raise ValueError('Shot context outside original')
+        if any(shot is other for other in secondary):
+            policy=src.get('policy',{})
+            windows=policy.get('windows') or [dict(start=0,end=data['seconds'],use=policy.get('use'))]
+            if (src['kind']!='video' or policy.get('subject')=='screen' or not any(w['start']<=start and end<=w['end'] and w['use']==shot.get('source_use') for w in windows)
+                or any(start<c+1 and end>c for c in policy.get('sensitive_seconds',[]))):
+                raise ValueError('Unreviewed VFX secondary source window')
         def inside(t):return start<=t<end if src['kind']=='video' else t==0
         def overlap(a,b):return a<end and b>start
         def window_indices(values):return [i for i,r in enumerate(values) if inside(r['at'])]
@@ -566,6 +578,7 @@ def shot_context(plan,manifest,mapping,sources,*,apply=False):
                   index_moment_ids=[m['moment_id'] for m in src.get('indexed_context',{}).get('moments',[])
                                     if (type(m.get('end_ms')) is int and overlap(m['start_ms']/1000,m['end_ms']/1000))],
                   indexed_context_sha256=binding[name].get('index_context_sha256'),
+                  capture_clock_sha256=binding[name].get('capture_clock_sha256'),
                   spatial_samples=[dict(data['subjects'][i],sample_index=i) for i in window_indices(data.get('subjects',[]))],
                   stream_metadata=data.get('stream_metadata',{}),
                   named_text_candidates=[dict(c,at_seconds=[t for t in c['at_seconds'] if inside(t)]) for c in entity_ocr.saved_word_candidates(data['text']) if any(inside(t) for t in c['at_seconds'])])
@@ -592,7 +605,11 @@ def shot_context(plan,manifest,mapping,sources,*,apply=False):
             refs['framing_candidate']=[round(sum(b[k] for b in pts)/len(pts),4) for k in ('x','y')]
         if apply:
             shot['source_context_ref']=refs
-            if (refs.get('framing_candidate') and not shot.get('focal') and not shot.get('vfx')
+            # Candidate geometry can aid a specific emphasis, not decide what the
+            # viewer should look at in a calm, place, speech or evidentiary beat.
+            from context_vfx import intent
+            meaning=intent(plan,shot,shot_index if shot_index<len(primary) else -1,src)
+            if (meaning['effect']=='emphasis' and meaning['context_role']=='inspection' and shot.get('camera')!='static' and refs.get('framing_candidate') and not shot.get('focal') and not shot.get('vfx')
                 and not src.get('policy',{}).get('owner_review') and src.get('policy',{}).get('subject')!='screen'
                 and (plan.get('motion')=='b' or 'output_frames' in shot or 'profile_grade' in shot)
                 and shot.get('piece') in ('footage','tag','callout','reveal')):

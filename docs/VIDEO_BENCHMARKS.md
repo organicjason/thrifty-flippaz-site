@@ -52,8 +52,8 @@ These hold for every video, whatever the treatment.
   Finland Method).
 - **Real numbers only:** every price, date and total comes from real sale or
   purchase records. Never invented.
-- **Humor:** dry, understated, self-aware captions. Never explains the joke.
-- **Ending:** a punchline beat, not a CTA slide.
+- **Humor:** dry, specific, conversational and genuinely enthusiastic when warranted. Let evidence carry the joke; no manufactured incompetence or forced comedy.
+- **Ending:** an earned payoff — a joke, result, discovery or human connection — not a generic CTA slide.
 - **Audio:** visual and music are separate layers (Patina has no audio track).
 
 ## Variable: what the director chooses
@@ -126,11 +126,20 @@ get built, tested against the benchmarks, then added.
 - Every claim on screen must trace to footage, transcript or records. If a fact
   is missing, cut the beat; don't guess.
 - The Director chooses any executable frame range, order and number of cuts. Aim for 15–30 s when appropriate; no prescribed scene layout.
-- One open hook, one payoff, one punchline ending.
+- One open hook and one earned payoff. A punchline is optional; a sincere ending can be the correct voice.
+
+
+### Typography mask safety (Jay, 2026-12-17)
+
+- No image/video crop, transition mask, animated clipping path, or overflow container may slice through a visible glyph or hide a text line. Text and picture masks must be independent layers.
+- Animate complete text using opacity, translation, or whole-word/line entrances on the beat. A wipe may reveal complete words but must never expose a partial letter. Photo motion and mask transitions remain available.
+- Center centered-layout sign-off lines, including Santa Cruz, CA, by the actual rendered text width against the logo and canvas center; never position a centered line by an estimated left offset.
+- Validate text bounds and platform-safe margins with the actual selected font. Review the actual render at 0%, 25%, 50%, 75%, and 100% of every entrance, including transitions and final holds; a clipped glyph fails review even if the final card is clean.
+- For mask-only revisions preserve wording, photo selection/crops, all other graphics and animation, scene timing, cuts, music and mix. Keep the original and verify the revised export before replacing an approved review file. Use the established Remotion renderer, not a Pillow fallback.
 
 ## Review rules
 
 The reviewer compares contact sheets of the render with these benchmarks and
 checks: purposeful rhythm and connected evidence, type hierarchy (kicker / white line / gold line), logo
 placement, safe margins, text legible over footage, every number backed by a
-record, a clear hook in the first 2.5 s, a payoff, and an ending beat. It records its score and specific revision requests on the private preview receipt; no automatic paid rerender.
+record, a clear hook in the first 2.5 s, a payoff, and an ending beat. Inspect actual wording, motion, timing and audio; reference sheets alone cannot verify audio or delivery. Editorial warnings stop the owner-authored plan before rendering. The private preview receipt records the exact voice brief and rendered hash with independent review pending; no invented pass, automatic paid review, or rerender.

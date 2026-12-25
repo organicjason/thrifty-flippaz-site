@@ -37,10 +37,16 @@ Never infer a price, buyer, identity, joke, or purchase from appearance alone.""
     return data
 
 
-def safe_text(text):
+def context_text(text):
+    """Privacy/length gate for private unverified recognition, not factual approval."""
     need(isinstance(text,str) and 0 < len(text.strip()) <= 100 and text.isprintable(), 'unsuitable caption')
     need(not re.search(r'@|https?://|www\.|\d{4,}|\d[\d .()+-]{6,}\d|\b(street|avenue|road|lane|drive|boulevard|address|order|email)\b',text,re.I),
          'private caption')
+    return text
+
+
+def safe_text(text):
+    context_text(text)
     # A spoken claim cannot replace a verified sale record.
     need(not re.search(r'[$€£]|\b(dollars?|bucks?|worth|comps?|sold for)\b',text,re.I), 'unverified monetary dialogue')
     return text

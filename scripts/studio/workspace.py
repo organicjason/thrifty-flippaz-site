@@ -359,6 +359,15 @@ def verified_source_digest(path, meta):
     return meta['sha256']
 
 
+def attach_capture_clocks(mapping, media):
+    """Extract clock evidence from checksum-verified original bytes, before conversion."""
+    sys.path.insert(0, str(ROOT/'scripts'))
+    from video_timeline import capture_clock
+    for name, record in mapping.items():
+        record['capture_clock'] = capture_clock(media/name, record['sha256'])
+    return mapping
+
+
 def prepare_working_media(mapping, media):
     """After original eligibility/MD5 checks, hand verified working media to Studio."""
     prepared = {}
@@ -544,6 +553,7 @@ def stage_callback(candidate, media):
 
 def names(plan):
     used = {s['src'] for s in plan['shots'] if s.get('src')}
+    used.update(s['vfx']['secondary']['src'] for s in plan['shots'] if s.get('vfx',{}).get('secondary'))
     used.update(s['callback_media']['src'] for s in plan['shots'] if s.get('callback_media'))
     if isinstance(plan.get('audio_bed'),dict) and plan['audio_bed'].get('src'):
         used.add(plan['audio_bed']['src'])
@@ -820,6 +830,7 @@ def main():
             else:
                 ordinary[name]=record
         check_staged(ordinary,Path('media'),live,labels,blocked)
+        attach_capture_clocks(mapping,Path('media'))
         mapping = prepare_working_media(mapping,Path('media'))
         if owner: print(f'Exactly {len(mapping)} originals staged and checksum verified',flush=True)
         if references:

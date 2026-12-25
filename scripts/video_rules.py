@@ -124,7 +124,7 @@ def checked_label(answer,duration):
         return label_hold('invalid response')
     if answer.get('subject')=='screen':
         # Screens wait for a place in the editor (#294), not for a privacy rule.
-        return dict(label_hold('privacy'),privacy_status='screen')
+        return dict(label_hold('privacy'),privacy_status='screen',hold_detail='screen_requires_editor_crop_not_general_privacy')
     cut=answer.get('sensitive')
     if not isinstance(cut,list) or not all(type(c) is int and 0<=c<math.ceil(duration) for c in cut):
         return label_hold('invalid response')
@@ -183,8 +183,11 @@ def ai_label(info, sheet, budget=None):
               "cells where a phone number, a bank or card account number or a home address is readable; "
               "otherwise return []. "
               "Use high confidence only when the action is clear. Give one literal description under "
-              "120 characters without text, names or numbers. List at most six visible objects as "
-              "short lowercase noun phrases. Never infer a purchase, price or sale. "
+              "120 characters describing only visible action and objects. List at most six visible objects as "
+              "short noun phrases. Include a readable product brand/model or public storefront name when "
+              "it is actually visible; product model numbers are allowed. Never copy personal names, "
+              "phone/account numbers, home addresses or private message text into descriptions or object "
+              "terms. If branding is obscured, use the generic object. Never infer a purchase, price or sale. "
               "Windows use zero-based start cell inclusive and end cell exclusive, in order, no overlap. "
               "Give only visible action windows. Use these subject to window mappings: storefront to "
               "location_only, approach to approach, entry to interior, rack to search, fresh_rack to "
@@ -257,6 +260,8 @@ class ScriptProviders:
         return [dict(start=float(s.start), end=float(s.end), text=s.text.strip()) for s in segments]
 
     def decide(self, purpose, prompt, data, sheets):
+        # The legacy free-form prompt is not an executable instruction on this
+        # provider. Structured purpose/data and ai_label/compile own the semantics.
         need(purpose in ('classify', 'compile') and 1 <= len(sheets) <= 12, 'unbounded scene request')
         return self.classify(data['source'], sheets[0]) if purpose == 'classify' else self.compile(data, sheets)
 

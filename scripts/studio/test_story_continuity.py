@@ -137,13 +137,13 @@ class StoryContinuityTest(unittest.TestCase):
             texts=['\n'.join(p['text'] for p in msg if p['type']=='text') for msg in messages]
             # The actual outgoing requests contain the original owner evidence and
             # every example's measured timing, graphics mapping, and evidence needs.
-            for msg,text in zip(messages,texts):
+            for idx,(msg,text) in enumerate(zip(messages,texts)):
                 self.assertIn(catalog,text)
                 self.assertIn(source_image,msg)
                 self.assertIn(cb.JOKES['voice'],text)
                 self.assertIn(cb.JOKES['catch_up'],text)
                 self.assertIn(cb.LIBRARY['principles'][0]['rule'],text)
-                for example in cb._examples().values():
+                for example in (cb.brief_for('The_Hunt')['examples'] if idx else []):
                     for step in example['steps']:
                         self.assertIn(step['direction'],text)
                         self.assertIn('Evidence required: '+', '.join(step['requires'])+'.',text)
@@ -172,14 +172,15 @@ class StoryContinuityTest(unittest.TestCase):
             from_zero=render.compose_owner_audio(sound_shots,plan['boundaries'],tmp,music=dict(plan['music'],at=0))
             self.assertFalse(np.array_equal(mix,from_zero))
             # Reference JPEGs are the exact repo files, not their names or descriptions.
-            for path in direct.BENCH_SHEETS:
+            for sheet in cb.benchmark_sheets_for(cb.brief_for('The_Hunt')):
+                path=Path(direct.ROOT)/'docs'/'video-benchmarks'/sheet
                 label='HOUSE VISUAL BENCHMARK (reference only, not source footage): '+Path(path).stem
                 self.assertIn(label,texts[1])
                 expected=Path(path).read_bytes()
                 ref=next(p for p in messages[1] if p['type']=='image_url' and
                          base64.b64decode(p['image_url']['url'].split(',',1)[1])==expected)
                 self.assertEqual(ref['image_url']['detail'],'high')
-            self.assertEqual(sum(p['type']=='image_url' for p in messages[1]),1+len(direct.BENCH_SHEETS))
+            self.assertEqual(sum(p['type']=='image_url' for p in messages[1]),1+len(cb.benchmark_sheets_for(cb.brief_for('The_Hunt'))))
         self.assertEqual(plan['story']['profile'],cb.brief_for('The_Hunt')['profile']['name'])
         self.assertEqual(plan['story']['shot_roles'],['A hunt','Open the hunt','Open the hunt','Inspect it','Still looking'])
         self.assertEqual(plan['boundaries'][0]['sound'],'cut')

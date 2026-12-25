@@ -562,3 +562,70 @@ The findings below describe the baseline before the corrections above. Protected
 
 **Code:** [scripts/studio/creative_brief.py:67–101](https://github.com/organicjason/thrifty-flippaz-site/blob/4b440a950f93d1b09cbf85dcc37e9638e0c5d99a/scripts/studio/creative_brief.py#L67-L101); [scripts/studio/effects_catalog.json](https://github.com/organicjason/thrifty-flippaz-site/blob/e68ae313eead6567de4e5834bdc2d60d6b55320a/scripts/studio/effects_catalog.json); [scripts/studio/workspace.py:430–462](https://github.com/organicjason/thrifty-flippaz-site/blob/e68ae313eead6567de4e5834bdc2d60d6b55320a/scripts/studio/workspace.py#L430-L462)
 
+
+## Combined voice + VFX reconciliation — December 24, 2026
+
+Baseline #378 `2e310617ce911eeba9ee2df62f70a86a77bdd888`; voice #374 `4b440a950f93d1b09cbf85dcc37e9638e0c5d99a`; common ancestor `39c372d9d822a33fa076080470a1af644ec3fe88`. The existing #378 draft is the combined branch. Retain both parents, the newer verified native OCR adapter, catalog/renderer and all calibrated voice work; do not deploy or independently merge the older voice draft over this code.
+
+**All 54 reviewed dispositions:** 19 partial; 13 preserved; 20 corrected; 2 not built. Corrected means the stated translation/guard/contract is implemented and checked locally, not verified hosted output. Preserved means deliberate distinction/guardrail retained. Partial or not built is not a pass. No private footage, paid model, real upload or deployment occurred.
+
+**Offline verification:** 207 Python tests exercised (206 pass, one private effects-library plan test skips without installed archive), five owner worker contract tests passed. The Python suites cover native source/index and speech receipt binding, note/series, voice prompts with mock HTTP, legal slots, capture metadata, context/assembly, finance semantics, source-bound geometry, effect receipts, delivery and history; include synthetic fixture data only. The separate SceneDetect API compatibility and RapidFuzz/native OCR inference/runtime checks could not run on this source-only checkout because those packages/assets are absent. Private VFX archive/native runtime, hosted auth/Drive readback and actual cross-provider visual/semantic impact require the existing hosted preflight and subsequent owner-authorized footage review. A successful source-only test cannot authorize a footage test or a production merge.
+
+| ID | Combined draft disposition | Exact meaning / remaining boundary |
+|---|---|---|
+| A01 | Partial | Exact original private note reference (ID, SHA-256, scope) now survives word grouping. The raw dictated note is not automatically exposed to a model; owner batch notes use the separate verified path. |
+| A02 | Preserved | Capture order remains chronology not edit order; owner free-frame edit chooses sequence. Phone confirmation does not grant clearance. |
+| A03 | Corrected | Existing request carries canonical series and exact JSON-encoded multiline note; old flattened note is checked for agreement. Typed story mismatch holds before editing; Bible derives category. |
+| A04 | Partial | Voice branch phone-upload, sync, handoff and creative-library code incorporated. Private laptop/Zed transfer and hosted endpoint not exercised. |
+| A05 | Preserved | Exact capture clock now retained and checksum-bound from original to Director; date-only and GPS proximity remain separate. |
+| A06 | Partial | Existing exact action windows and original subject available in slot catalog; label producer still bounded to existing subjects and action vocabulary, not comprehensive action recognition. |
+| A07 | Corrected | Central semantic capability grouping in video_labels maps interior to place context, not approach or arrival; search never inspection. |
+| A08 | Corrected | Actual timed use and subject remain separate from capability group in Studio; archive results retain the exact source_use. |
+| A09 | Corrected | Legacy screen hold code kept for receipt compatibility; explicit editor-crop reason distinguishes screen placement from general privacy. |
+| A10 | Preserved | Active ScriptProviders documents that old free-form classify/compile prompt is not its executable contract; no DeepSeek retry or retired path revived. |
+| A11 | Partial | Retain honest unassociated B-roll vs verified hunt routing; qualified timed detail is available to Studio. Legacy hunt-only route is not broadened without outing evidence. |
+| A12 | Corrected | Broad arrival/browse archive queries admit exact prior approach/location_only/interior and search/rollout windows, retaining illustration-only status. |
+| A13 | Preserved | Indexed candidates, event/story association and exact-unit confirmed sales remain distinct. No candidate converted into item identity. |
+| A14 | Preserved | Context-only/illustration/review is not publication approval or retention permission. Context selector excludes context-only and does not use illustrative OCR as evidence. |
+| A15 | Corrected | Review retains original observed subject and indexed_use; selector reads observed use while respecting exact reviewed scope. |
+| A16 | Preserved | Exact index, source, moment and scoped sales references remain sealed and revalidated; raw private data stays out of public records. |
+| A17 | Corrected | Merged slot selector reads both legacy exact-interval OCR and native source-bound timed OCR, joins only actual overlapping legal actions; preserves kind and timestamps. |
+| B01 | Corrected | Analyzer docs call talk audio activity; withheld/unknown speech intervals and measured activity prevent claiming verified silence. |
+| B02 | Preserved | Scene cuts and sharpness are measurements, not story importance; retain exact source ranges and optional semantic onset. |
+| B03 | Preserved | Keep stronger native OCR adapter with source dimensions, model/runtime hash checks, verified repeats, and flat-word candidates separate. |
+| B04 | Partial | Only inspection emphasis can automatically use stable candidate framing/depth, not static/calm/evidence. Object association remains unmeasured, not guaranteed. |
+| B05 | Partial | New recognition preserves safe monetary context as unattributed/non-fact and time-only placeholder for withheld private speech. Existing immutable filtered receipts not rewritten; empty speech plus audio is uncertain. |
+| B06 | Partial | Unified Studio scoped caption/context receipts, no speaker identity from unapproved speech. Separate legacy Hunt analyzer caption flow remains a different contract. |
+| B07 | Not built | No established verified pose/gesture-object association, scene layout or surface-material producer. Explicit unmeasured list supplied to Director. Requires measurements, not a synonym. |
+| C01 | Corrected | All 41 voice branch paths reconciled against VFX branch common ancestor; stronger newer OCR implementation retained, both histories in merge commit. |
+| C02 | Corrected | Calibrated voice and 13 eligible historical references supplied to both model paths; selected-series-only measured examples; exact private brief hash retained. |
+| C03 | Partial | Studio 24fps and measured references' source fps remain explicit. Legacy 30fps path is not silently retimed or made identical to Studio. |
+| C04 | Partial | Canonical series and selected profile are bound; profile remains a shared story-default, not a free independent style choice. No unrequested creative style override. |
+| C05 | Partial | Locked story beats must appear; evidence/place beats retain named source, final source windows bound. Whole-file intent is not proof of an exact item/action. |
+| C06 | Partial | Remove invented pairwise arithmetic/timestamp facts; restrict currency amounts to matching explicit paid/sold/listed/budget/value/shipping context; scoped confirmed sales retained. Conservative text guard is not a complete proposition or unit-level claim validator. |
+| C07 | Partial | Owner-note aliases use actual notes, reject obvious negated quote clauses; quote hit still not universal proposition verification. |
+| C08 | Partial | Merged editorial checks gate missing connections, explicitly not a humor/semantic quality judge. Actual owner/independent visual review still required. |
+| C09 | Corrected | Director receives actual registered 31 node IDs and native reference roles, with conditional automatic vs reviewed-manual distinctions, instead of assuming old technique IDs mean all VFX. |
+| C10 | Corrected | Static is an explicit legal Director choice and compiler/framing preservation; exact 1-to-1 motion. |
+| C11 | Corrected | Tag and sale-specific reveal require real item evidence even for authored frame ranges; ordinary reveal remains available without sale claim. |
+| C11b | Corrected | Generic reveal/ending no longer implies sold/punchline/cliffhanger; receipt marks unverified creative meaning. |
+| C12 | Partial | Final source window bound after compilation; actual effect and beat retained. Timing validity does not prove that the intended visual event survived perceptually. |
+| D01 | Corrected | Exact beat effect/purpose controls auto VFX; distinct beats prioritized within existing budget, incompatible/unknown intent explicit. |
+| D02 | Partial | Two automatic recipes remain supported only for qualified inspection/place and evidence/emphasis. Remaining registered manual nodes/native rig do not gain invented automatic behavior. |
+| D03 | Preserved | Orientation, full-frame, speech, caption, ramp and measured-anchor restrictions kept; unknown audio conservatively guarded. |
+| D04 | Partial | Native OCR and tracking improve independent bindings; legacy HSV sign tracker remains geometry-only, never semantic identity. |
+| D05 | Preserved | TAPIR/SAM2/relative-depth meanings and BiRefNet fail-closed policy retained; exact private asset preflight still required. |
+| D06 | Not built | Surface title/material/plane requires verified corners and material label. No automatic qualified producer; available as explicit reviewed native geometry only. |
+| D07 | Preserved | Node IDs and primitive controls do not signify viewer impact. Existing catalog, registered node validation and manual qualification are retained. |
+| D08 | Corrected | Nested VFX secondary included in staged filenames, exact reviewed use/window, context and replay byte binding. Tampered secondary fails. |
+| D09 | Partial | Story beat and purpose govern automatic selection; multiple beats prioritized, timing and existing compiler boundaries preserved. No universal sequence-level artistic easing/material/surface control. |
+| D10 | Partial | Legacy Hunt, Remotion and Studio contracts kept distinct. No fabricated cross-engine implementation or silent fallback; legacy producers have not all adopted the shared private shot contract. |
+| E01 | Corrected | Canonical Bible series (selected brief or menu) dictates audio category; contradictory category holds, legacy fallback only where applicable. |
+| E02 | Preserved | Measured approved music attacks and room-tone/voice distinctions, no inferred 96 BPM; existing audio boundary checks. |
+| F01 | Corrected | Bridge reports an applied frame only for changed focus pixels or nontransparent nonmatching composited layer; technical change remains separate from creative success. |
+| F02 | Corrected | Private receipt includes exact viewer effect, source role, recipe, nodes and reported execution separately; review remains unapproved. |
+| F03 | Preserved | Technical quality seals neither imply editorial acceptance nor cause retries/publication. Calibrated voice awaiting independent review. |
+| F04 | Partial | Private receipt/approval and exact-byte delivery preserved; separate legacy activity first-hook caption contract not globally unified. |
+| F05 | Corrected | 13 eligible historical references only, reviewed/fixture/rejected entries separate; exact historical publication not new evidence. |
+
+**Readiness gate:** Do not describe the full pipeline as verified or run new footage merely because the local tests pass. The exact combined draft needs offline/hosted infrastructure preflight and the open limitations above must be clearly understood. No new scheduling, model provider, duplicate store, or renderer.

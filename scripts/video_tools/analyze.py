@@ -5,7 +5,7 @@
 
 Per video (all free, all on the GitHub runner's CPU):
   scenes      PySceneDetect ContentDetector: every cut or big change, as [start, end] seconds
-  talk        auto-editor, audio: where someone is speaking (kept ranges)
+  talk        auto-editor, audio activity (not recognized speech; kept ranges)
   dead        auto-editor, audio OR motion: ranges with neither -> cut candidates
   sharp       OpenCV Laplacian variance every 0.25 s: the sharpest moment of each scene (for covers,
               freeze-frame hooks and reveals), plus the 5 sharpest overall
