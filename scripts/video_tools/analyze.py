@@ -226,7 +226,7 @@ def subjects(path, step=0.5, studio_seconds=None):
             if not ok: break
             best,candidates=detection_candidates(f)
             raw.append(dict(at=r2(t),**{k:r2(best[k]) if best else None for k in ("x","y","w","h")},
-                            label=best["label"] if best else None,detections=candidates))
+                            label=best["label"] if best else None,detections=candidates,frame_width=int(f.shape[1]),frame_height=int(f.shape[0])))
     finally:
         cap.release()
     if studio_seconds is not None and len(raw)!=math.ceil(studio_seconds/step):
@@ -277,7 +277,7 @@ def soft(fn, *a):
 def technical_metadata(path):
     """Existing FFprobe: retain original stream geometry/clock/codec without private tags."""
     raw=subprocess.check_output(['ffprobe','-v','error','-show_entries',
-        'format=duration,size,bit_rate:stream=index,codec_type,codec_name,width,height,pix_fmt,avg_frame_rate,r_frame_rate,time_base,start_time,duration,bit_rate,color_range,color_space,color_transfer,color_primaries,sample_rate,channels:stream_side_data=rotation',
+        'format=duration,size,bit_rate:stream=index,codec_type,codec_name,width,height,sample_aspect_ratio,pix_fmt,avg_frame_rate,r_frame_rate,time_base,start_time,duration,bit_rate,color_range,color_space,color_transfer,color_primaries,sample_rate,channels:stream_side_data=rotation',
         '-of','json',str(path)],timeout=45)
     result=json.loads(raw)
     return dict(format=result.get('format',{}),streams=result.get('streams',[]))

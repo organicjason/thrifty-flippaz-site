@@ -842,7 +842,17 @@ def main():
             from source_analysis import validate_handoff,shot_context
             validate_handoff(plan.get('source_context_handoff',{}),Path('media'),mapping)
             shot_context(plan,'studio-analysis.json',mapping,plan['source_context_handoff']['evidence'])
+            if plan.get('context_vfx_policy'):
+                from context_vfx import resolve
+                resolve(plan,plan['source_context_handoff']['evidence'])
             for shot in plan['shots']:
+                if shot.get('context_vfx_decision',{}).get('status')=='selected':
+                    execution=shot.get('vfx_execution',{})
+                    if execution.get('status')!='applied' or not execution.get('applied_frames'):
+                        raise ValueError('Selected context VFX had no qualified visible effect; no delivery')
+                    a,b=shot['context_vfx_decision']['window']
+                    if any(not a<=f<b for f in execution['applied_frames']):
+                        raise ValueError('Context VFX applied outside selected interval')
                 if shot.get('vfx',{}).get('analysis'):
                     from external_vfx import validate_receipt
                     receipt=shot.get('vfx_analysis_receipt')

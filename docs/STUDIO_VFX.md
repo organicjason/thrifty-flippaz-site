@@ -160,7 +160,7 @@ environment, with the checksum-pinned YOLO11n weights (`YOLO_MODEL`), local base
 and `TF_VFX_LIBRARY`. It verifies the required source executables, imports, model files,
 registered VFX assets, Blender and exact Canvas package. No inference, claim, paid request or
 render. The existing Studio owner-only workflow provisions the source dependencies and runs
-the source-only check before staging; private effects still need the local verified library.
+the complete source/OCR/VFX check before staging after provisioning the exact private effects archive and checksum-locked assets. Hosted execution is not yet verified.
 
 One content-addressed source-analysis-v1 receipt preserves technical measurements, contact sheet,
 OCR candidates, and timed multi-object detector candidates. Existing receipts without detector
@@ -183,8 +183,7 @@ guesses; dense depth, tracking, mask and surface/camera measurements continue th
 shot-specific bridge/cache and previously verified native tools.
 
 Local dependency/asset preflight and fixture-only contract checks are readiness evidence, not
-an actual new media run or a creative quality pass. No automatic VFX seed/plane/material selection
-or semantic model retry. BiRefNet remains intentionally disabled; legacy rembg/RVM are not
+an actual new media run or a creative quality pass. The deterministic context resolver selects only qualified timed optical/relative-depth seeds; no automatic native plane/material selection or semantic model retry. BiRefNet remains intentionally disabled; legacy rembg/RVM are not
 qualified as Studio providers. A separately authorized real private input is required for
 full end-to-end verification. Do not rerun completed source or speech receipts.
 
@@ -192,3 +191,6 @@ Field-by-field source/index/shot consumption audit: [STUDIO_CONTEXT_HANDOFF.md](
 The existing capture and moment indexes now project into both staging routes; compiled shot
 windows retain full-receipt selection references. Exact VFX arrays are sealed with private
 content references, and safe OCR candidates are passed without raw arbitrary text.
+
+
+The draft Studio resolver uses saved native OCR geometry and stable detector observations only on qualified source windows. It routes to the existing Hunt optical recipe and TAPIR/SAM2/Video Depth Anything bridge, retains decision and execution evidence, and stores exact dense arrays in the private source-analysis-v1/spatial-v1 cache when configured. No guessed plane, new renderer or synthetic graphic substitute is introduced. Native Blender scene binding still needs an independently reviewed plane and canonical source window. The hosted workflow remains undispatched; fixture and local preflight evidence is not a footage-quality claim.

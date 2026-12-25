@@ -46,6 +46,9 @@ def check_tools(with_vfx=False):
     model=Path(os.environ.get('YOLO_MODEL','yolo11n.pt'))
     if not model.is_file() or checksum(model.read_bytes())!=YOLO_SHA256:
         raise ValueError('Required pinned YOLO11n weights unavailable or changed')
+    if os.environ.get('TF_ENTITY_OCR_PYTHON'):
+        subprocess.run([os.environ['TF_ENTITY_OCR_PYTHON'],str(ROOT/'scripts/video_tools/entity_ocr.py'),'--check-runtime'],
+                       check=True,capture_output=True,timeout=45)
     if with_vfx:
         from effects_library import root_from_env
         from external_vfx import lock,verified
@@ -266,7 +269,11 @@ def entity_projection(record,source_digest,analysis):
             poly=o.get('polygon')
             if (not isinstance(poly,list) or len(poly)<4 or any(not isinstance(pt,list) or len(pt)!=2 or not all(finite(x) and x>=0 for x in pt) for pt in poly)):
                 raise ValueError('Native OCR geometry invalid')
-            geometry.append(dict(canonical=v['canonical'],at_ms=o['ms'],polygon=poly,coordinate_space='native decoded frame pixels'))
+            dims={k:o[k] for k in ('frame_width','frame_height') if k in o}
+            if dims and (set(dims)!={'frame_width','frame_height'} or any(type(x) is not int or x<=0 for x in dims.values())
+                         or any(x>=dims['frame_width'] or y>=dims['frame_height'] for x,y in poly)):
+                raise ValueError('Native OCR observation outside decoded frame')
+            geometry.append(dict(canonical=v['canonical'],at_ms=o['ms'],polygon=poly,coordinate_space='native decoded frame pixels',**dims))
     return dict(status='saved_native_ocr',source_sha256=source_digest,receipt='entity-ocr-'+source_digest+'.json',
                 receipt_sha256=record['receipt_sha256'],verified_ocr_hints=evidence['verified_ocr_hints'],verified_geometry=geometry)
 
@@ -297,6 +304,42 @@ def import_entity_ocr(cache,receipt):
         if old is None:staged.append((name,record))
     for name,record in staged:cache.write(name,record)
     return len(staged)
+
+
+def collect_entity_ocr(cache,source,meta,analysis,*,screen=False,python=None):
+    """A separately claimed missing field, never a second original analysis.
+    Existing imported discoveries always win. No OCR on unapproved screen material.
+    The isolated benchmark runtime is invoked once for eligible missing scope only.
+    """
+    h=meta['sha256'];key='entity-ocr-'+h+'.json';claim=key.removesuffix('.json')+'.claim.json'
+    if screen:return dict(source_sha256=h,status='restricted_screen')
+    if 'seconds' not in analysis:return dict(source_sha256=h,status='not_applicable_still')
+    saved=cache.read(key)
+    if saved is not None:
+        if saved.get('state')=='FAILED':raise ValueError('Native OCR previously failed; no retry')
+        return entity_projection(saved,h,analysis)
+    if cache.read(claim) is not None:raise ValueError('Native OCR claim interrupted; no retry')
+    if not python:return entity_projection(None,h,analysis)
+    duration_ms=round(analysis['seconds']*1000)
+    if not 0<duration_ms<=180000:return dict(source_sha256=h,status='outside_qualified_native_ocr_duration')
+    if working_digest(meta)!=h:raise ValueError('Native OCR requires exact original video bytes')
+    verified_source_digest(source,meta)
+    cache.write(claim,dict(source_sha256=h,terminal_if_no_result='FAILED'))
+    try:
+        with tempfile.TemporaryDirectory() as temp:
+            manifest=Path(temp)/'input.json';out=Path(temp)/'receipt.json'
+            manifest.write_text(json.dumps([dict(n=0,path=str(source.resolve()),sha256=h,bounds=[[0,duration_ms]])]))
+            subprocess.run([python,str(ROOT/'scripts/video_tools/entity_ocr.py'),'--manifest',str(manifest),'--out',str(out)],
+                           check=True,capture_output=True,timeout=900)
+            receipt=json.loads(out.read_bytes())
+        verified_source_digest(source,meta)
+        record=dict(source_sha256=h,source=0,receipt=receipt,receipt_sha256=checksum(encoded(receipt)))
+        projection=entity_projection(record,h,analysis)
+    except Exception:
+        cache.write(key,dict(source_sha256=h,state='FAILED'))
+        raise ValueError('Native OCR failed; no retry') from None
+    cache.write(key,record)
+    return projection
 
 
 def calculate(path,kind):
@@ -523,6 +566,8 @@ def shot_context(plan,manifest,mapping,sources,*,apply=False):
                   index_moment_ids=[m['moment_id'] for m in src.get('indexed_context',{}).get('moments',[])
                                     if (type(m.get('end_ms')) is int and overlap(m['start_ms']/1000,m['end_ms']/1000))],
                   indexed_context_sha256=binding[name].get('index_context_sha256'),
+                  spatial_samples=[dict(data['subjects'][i],sample_index=i) for i in window_indices(data.get('subjects',[]))],
+                  stream_metadata=data.get('stream_metadata',{}),
                   named_text_candidates=[dict(c,at_seconds=[t for t in c['at_seconds'] if inside(t)]) for c in entity_ocr.saved_word_candidates(data['text']) if any(inside(t) for t in c['at_seconds'])])
         if src['kind']=='video':
             refs['scene_indices']=[i for i,(a,b) in enumerate(data['scenes']) if overlap(a,b)]
@@ -572,7 +617,7 @@ def director_summary(data,kind):
         indices=sorted({round(i*(len(rows)-1)/47) for i in range(48)}) if len(rows)>48 else range(len(rows))
         context=dict(status='candidates_only',total_samples=len(rows),included_samples=len(indices),samples=[dict(at=rows[i]['at'],detections=rows[i]['detections'][:3]) for i in indices])
     named_text=entity_ocr.saved_word_candidates(data['text'])
-    context['interpretation']='Detector guesses, not verified object identity or absence. Reconcile with reviewed description, moments and actual contact sheet. Never use a prediction alone for brand, action, privacy, price, narrative fact or automatic VFX seed.'
+    context['interpretation']='Detector guesses, not verified object identity or absence. Reconcile with reviewed description, moments and actual contact sheet. Never use a prediction alone for brand, action, privacy, price or narrative fact. Only the deterministic adapter can select a stable geometry candidate subject to independent tracking/mask/visibility checks.'
     if kind=='video':
         return dict(stream_metadata=data.get('stream_metadata',{'status':'legacy_not_measured'}),scene_ranges=data['scenes'][:48],audio_activity=data['talk'][:48],
                     inactive_ranges=data['dead'][:48],ocr_candidate_seconds=[r['at'] for r in data['text'][:48]],named_text_candidates=named_text,object_candidates=context)
@@ -606,7 +651,11 @@ def main():
         mapping=json.loads(args.manifest.read_bytes())
         cache=Cache(args.cache)
         records,new,reused=collect(args.media,mapping,cache)
-        entities={name:entity_projection(cache.read('entity-ocr-'+meta['sha256']+'.json'),meta['sha256'],records[name]['analysis'])
+        labels=json.loads(Path('studio-labels.json').read_bytes())['labels']
+        entities={name:collect_entity_ocr(cache,args.media/name,meta,records[name]['analysis'],
+                     screen=(labels.get(meta['sha256'],{}).get('subject')=='screen' or
+                             meta.get('owner_review',{}).get('use') in ('private','research','buyer_message','account_check','automation')),
+                     python=os.environ.get('TF_ENTITY_OCR_PYTHON'))
                   for name,meta in mapping.items()}
         with Path('studio-entity-ocr.json').open('xb') as out:out.write(encoded(entities))
         with args.output.open('xb') as out:

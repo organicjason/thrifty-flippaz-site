@@ -1,0 +1,194 @@
+"""Resolve saved Studio source context to existing registered VFX controls.
+
+No media reads, model calls, newly drawn graphics, factual inference or changed
+edit timing here. The existing Bridge receives exact rendered-window seeds.
+"""
+import hashlib
+import json
+import math
+
+FPS=24
+MAX_EFFECTS=3
+VERSION=1
+INSPECTION={'inspection','identification','denim_patch','tag','object'}
+ARRIVAL={'arrival','location_only','storefront','approach','entry'}
+def sha(v):
+    return hashlib.sha256(json.dumps(v,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
+
+def portrait(w,h):
+    return type(w) is int and type(h) is int and w>0 and h>0 and w*16==h*9
+
+def portrait_stream(ref):
+    videos=[s for s in ref.get('stream_metadata',{}).get('streams',[]) if s.get('codec_type')=='video']
+    if len(videos)!=1:return None
+    v=videos[0]
+    if v.get('sample_aspect_ratio','1:1') not in ('1:1','N/A'):return None
+    try:
+        if abs(float(v.get('start_time',0)))>.021:return None
+        rotations=[float(q['rotation']) for q in v.get('side_data_list',[]) if 'rotation' in q]
+        if len(rotations)>1 or (rotations and rotations[0]%90):return None
+        w,h=v.get('width'),v.get('height')
+        if rotations and int(rotations[0])%180:w,h=h,w
+        return (w,h) if portrait(w,h) else None
+    except (ValueError,TypeError):return None
+
+def project(shot,x,y,frame,n):
+    """Exact full-frame 9:16 cover followed by Studio's existing camera transform.
+    Never project unknown orientation, landscape cells, screen crops or ramps.
+    """
+    import motion
+    _,_,fx,fy=motion.camera_params(shot)
+    z=motion.zoom_at(shot,frame,n)
+    return [round(z*x-(z-1)*fx,6),round(z*y-(z-1)*fy,6)]
+
+def output_frame(shot,at,n):
+    f=round((at-float(shot.get('at',0)))*FPS)
+    return f if 0<=f<=n-24 else None
+
+def permitted_seed(point):
+    # Edge points and a crop with no visible target are intentionally not used.
+    return all(.09<=v<=.91 for v in point)
+
+def overlapping_speech(src,start,end):
+    for key in ('unattributed_speech_context','verified_speech','speech_cues'):
+        for r in src.get(key,[]):
+            if type(r.get('start_ms')) in (int,float) and type(r.get('end_ms')) in (int,float):
+                a,b=r['start_ms']/1000,r['end_ms']/1000
+            else:a,b=r.get('start'),r.get('end')
+            if type(a) not in (int,float) or type(b) not in (int,float) or a<end and b>start:return True
+    return False
+
+def text_seed(shot,ref,n,role):
+    by={(h['canonical'],h['at_ms']):h for h in ref.get('native_ocr_hints',[])}
+    hits=[]
+    for g in ref.get('native_ocr_geometry',[]):
+        hint=by.get((g.get('canonical'),g.get('at_ms')))
+        if not hint or hint.get('match')!='verified_text':continue
+        if role in ARRIVAL and hint.get('kind')!='store':continue
+        if role in INSPECTION and hint.get('kind')!='brand':continue
+        dim=(g.get('frame_width'),g.get('frame_height'))
+        if dim==(None,None):dim=portrait_stream(ref)
+        elif not portrait(*dim):continue
+        if not dim or g.get('coordinate_space')!='native decoded frame pixels':continue
+        w,h=dim
+        poly=g.get('polygon',[])
+        if len(poly)<4 or any(not 0<=x<w or not 0<=y<h for x,y in poly):continue
+        x0,x1=min(x for x,y in poly)/w,max(x for x,y in poly)/w
+        y0,y1=min(y for x,y in poly)/h,max(y for x,y in poly)/h
+        if x1-x0<.015 or y1-y0<.008 or x1-x0>.8 or y1-y0>.5:continue
+        f=output_frame(shot,g['at_ms']/1000,n)
+        if f is None:continue
+        point=project(shot,(x0+x1)/2,(y0+y1)/2,f,n)
+        if not permitted_seed(point):continue
+        tl,br=project(shot,x0,y0,f,n),project(shot,x1,y1,f,n)
+        if min(tl)<0 or max(br)>1:continue
+        hits.append((f,g['canonical'],point,[round((br[0]-tl[0])*540),round((br[1]-tl[1])*960)],g))
+    # Multiple different names in the window are ambiguous. Never pick a brand
+    # or store just because its box is largest.
+    if not hits or len({h[1] for h in hits})!=1:return None
+    f,canonical,point,size,g=min(hits,key=lambda x:x[0])
+    return dict(kind='verified_timed_text',frame=f,point=point,size=size,canonical=canonical,
+                observation_ms=g['at_ms'],geometry_sha256=sha(g))
+
+def stable_seed(shot,ref,n):
+    rows=ref.get('spatial_samples',[])
+    for i in range(len(rows)-1):
+        a,b=rows[i:i+2]
+        if not .49<=b['at']-a['at']<=.51:continue
+        f=output_frame(shot,a['at'],n)
+        if f is None:continue
+        boxes=[];dims=[]
+        for row in (a,b):
+            candidates=[v for v in row['detections'] if v['confidence']>=.8]
+            # Do not let a person/large surrounding object masquerade as the inspected thing.
+            if len(candidates)!=1 or candidates[0]['label']=='person':break
+            q=candidates[0]
+            if not .05<=q['w']<=.78 or not .05<=q['h']<=.78:break
+            dims.append((row.get('frame_width'),row.get('frame_height')))
+            boxes.append(q)
+        if len(boxes)!=2 or boxes[0]['label']!=boxes[1]['label']:continue
+        if any(d!=(None,None) and not portrait(*d) for d in dims):continue
+        if any(d==(None,None) for d in dims) and not portrait_stream(ref):continue
+        q,r=boxes
+        if max(abs(q[k]-r[k]) for k in ('x','y','w','h'))>.10:continue
+        point=project(shot,q['x'],q['y'],f,n)
+        if permitted_seed(point):
+            return dict(kind='stable_detector_geometry_only',frame=f,point=point,
+                        sample_indices=[a['sample_index'],b['sample_index']],
+                        observation_ms=round(a['at']*1000),geometry_sha256=sha([a,b]))
+    return None
+
+def proposal(shot,src):
+    ref=shot.get('source_context_ref') or {}
+    n=round(shot['dur']*FPS)
+    role=shot.get('source_use') or src.get('policy',{}).get('use')
+    policy=src.get('policy',{})
+    if (src.get('kind')!='video' or shot.get('piece')!='footage' or not ref.get('source_sha256')
+        or policy.get('subject')=='screen' or shot.get('owner_screen') or shot.get('screen_crop') or shot.get('captions') or shot.get('callback_media')
+        or shot.get('speed_ramp') not in (None,'none') or abs(shot.get('source_dur',shot['dur'])-shot['dur'])>.001
+        or n<24 or role not in INSPECTION|ARRIVAL):
+        return None,dict(status='not_applicable_shot')
+    # Select one clear evidence event. Do not overlap approved/contextual speech.
+    seed=text_seed(shot,ref,n,role)
+    if seed is None and role in INSPECTION:
+        seed=stable_seed(shot,ref,n)
+    if seed is None:return None,dict(status='no_qualified_spatial_anchor')
+    start=seed['frame'];end=min(n,start+48)
+    a=float(shot.get('at',0))+start/FPS;b=float(shot.get('at',0))+end/FPS
+    if overlapping_speech(src,float(shot.get('at',0)),float(shot.get('at',0))+n/FPS):return None,dict(status='speech_priority')
+    point=seed['point']
+    if seed['kind']=='verified_timed_text':
+        # Reuse the Hunt's reviewed optical controls, changing only timing and
+        # measured spatial parameters of registered nodes.
+        from hunt_treatments import inspection
+        spec=inspection(shot['src'],shot.get('at',0),end-start,point,None)['vfx']
+        spec.pop('trace',None)
+        for node in spec['nodes']:
+            for k in ('progress_frames','opacity_frames'):
+                node[k]=[[t+start,v] for t,v in node[k]]
+            if node['id']=='reticle.target':
+                node['w']=max(50,min(440,seed['size'][0]+24))
+                node['h']=max(32,min(360,seed['size'][1]+20))
+            elif node['id']=='optical.loupe':
+                node['center']=[390 if point[0]<.5 else 150,300 if point[1]>.40 else 670]
+        spec['analysis']['frame_window']=[start,end]
+        recipe='existing_hunt_optical_inspection'
+    else:
+        # Only nonsemantic attention: measured point -> existing TAPIR,
+        # SAM2 and relative video-depth focus. No displayed object name.
+        spec=dict(nodes=[],analysis=dict(frame_window=[start,end],track_points=[point],
+                  mask_point=point,protect_subject=True,depth_provider='video-depth-anything-small',
+                  focus_point=point,focus_track_point=0,focus_strength=.32,focus_fade_frames=6))
+        recipe='existing_tracked_subject_depth_focus'
+    return spec,dict(status='selected',recipe=recipe,seed=seed,window=[start,end],
+                     source_sha256=ref['source_sha256'],source_context_sha256=sha(ref),spec_sha256=sha(spec))
+
+def resolve(plan,sources,*,apply=False):
+    """Deterministic selection after compile. Each decision survives in the private plan.
+    Keep manual choices and explicitly mark ineligible/budget-deferred shots.
+    """
+    from effects_library import validate_shot
+    rows={s['src']:s for s in sources}
+    if apply:plan['context_vfx_policy']={'version':VERSION,'max_effects':MAX_EFFECTS}
+    elif plan.get('context_vfx_policy')!={'version':VERSION,'max_effects':MAX_EFFECTS}:
+        raise ValueError('Context VFX policy changed')
+    offers=[]
+    for i,shot in enumerate(plan['shots']):
+        decision=shot.get('context_vfx_decision',{})
+        if shot.get('vfx') and (apply or decision.get('status')=='manual'):
+            validate_shot(shot)
+            offers.append((i,None,dict(status='manual',spec_sha256=sha(shot['vfx']))));continue
+        spec,decision=proposal(shot,rows.get(shot.get('src'),{}))
+        offers.append((i,spec,decision))
+    eligible=sorted((o for o in offers if o[1] is not None),key=lambda o:(o[2]['seed']['kind']!='verified_timed_text',o[0]))
+    chosen={i for i,_,_ in eligible[:MAX_EFFECTS]}
+    for i,spec,decision in offers:
+        shot=plan['shots'][i]
+        if spec is not None and i not in chosen:
+            decision=dict(status='deferred_effect_budget',candidate_recipe=decision['recipe']);spec=None
+        if apply:
+            shot['context_vfx_decision']=decision
+            if spec is not None:shot['vfx']=spec;validate_shot(shot)
+        elif shot.get('context_vfx_decision')!=decision or (decision['status']!='manual' and shot.get('vfx')!=spec):
+            raise ValueError('Context-driven VFX decision or binding changed')
+    return plan

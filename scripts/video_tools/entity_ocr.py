@@ -53,7 +53,7 @@ def join_lines(rows):
                     raw=' '.join(p['raw'] for p in parts)
                     if len(norm(raw))>44:continue
                     x0,y0,x1,y1=rect([p for r in parts for p in r['polygon']])
-                    yield dict(n=a['n'],ms=a['ms'],tile=a['tile'],raw=raw,confidence=min(p['confidence'] for p in parts),polygon=[[x0,y0],[x1,y0],[x1,y1],[x0,y1]],parts=[p['raw'] for p in parts],method='adjacent_lines')
+                    yield dict(n=a['n'],ms=a['ms'],tile=a['tile'],raw=raw,confidence=min(p['confidence'] for p in parts),polygon=[[x0,y0],[x1,y0],[x1,y1],[x0,y1]],parts=[p['raw'] for p in parts],method='adjacent_lines',**{k:a[k] for k in ('frame_width','frame_height') if k in a})
 
 def candidate(r):
     from rapidfuzz import fuzz
@@ -247,7 +247,7 @@ def read_tiles(ocr,im,n,ms):
         result,_=ocr(crop,text_score=.35,box_thresh=.45)
         for box,raw,conf in result or []:
             rows.append(dict(n=n,ms=ms,tile=name,raw=str(raw),confidence=round(float(conf),4),
-                polygon=[[round(p[0]+x),round(p[1]+y)] for p in box]))
+                polygon=[[round(p[0]+x),round(p[1]+y)] for p in box],frame_width=int(im.shape[1]),frame_height=int(im.shape[0])))
     return rows
 
 
@@ -277,7 +277,7 @@ def recover_regions(ocr,im,rows):
                     for raw,confidence,*_ in result or []:
                         out.append(dict(n=r['n'],ms=r['ms'],tile='recovery',method='expanded_text_region',
                             raw=str(raw),confidence=round(float(confidence),4),polygon=[[l,a],[u,a],[u,b],[l,b]],
-                            rotation=rotation,expansion=exp,variant=variant,stretch=2))
+                            rotation=rotation,expansion=exp,variant=variant,stretch=2,frame_width=int(W),frame_height=int(H)))
     return out
 
 
@@ -330,13 +330,40 @@ def run_batch(sources):
         api_calls=0,originals_verified=len(sources),source_sha256={str(s['n']):s['sha256'] for s in sources})
 
 
+def check_runtime():
+    """Verify the exact already benchmarked isolated runtime and packaged weights.
+    No OCR engine construction, inference, media read or network request.
+    """
+    import hashlib,importlib.metadata,shutil
+    from pathlib import Path
+    lock_network()
+    versions={'rapidocr-onnxruntime':'1.4.4','rapidfuzz':'4.0.1','onnxruntime':'1.32.0',
+              'opencv-python':'5.1.0.95','numpy':'2.5.5'}
+    for package,expected in versions.items():
+        if importlib.metadata.version(package)!=expected:raise ValueError('Incorrect native OCR runtime: '+package)
+    import rapidocr_onnxruntime,rapidfuzz,onnxruntime,cv2,numpy
+    onnxruntime.disable_telemetry_events()
+    root=Path(rapidocr_onnxruntime.__file__).parent/'models'
+    locked={'ch_PP-OCRv4_det_infer.onnx':'d2a7720d45a54257208b1e13e36a8479894cb74155a5efe29462512d42f49da9',
+            'ch_PP-OCRv4_rec_infer.onnx':'48fc40f24f6d2a207a2b1091d3437eb3cc3eb6b676dc3ef9c37384005483683b',
+            'ch_ppocr_mobile_v2.0_cls_infer.onnx':'e47acedf663230f8863ff1ab0e64dd2d82b838fceb5957146dab185a89d6215c'}
+    for name,expected in locked.items():
+        with (root/name).open('rb') as f:
+            if hashlib.file_digest(f,'sha256').hexdigest()!=expected:raise ValueError('Native OCR weights changed')
+    if not shutil.which('ffmpeg') or not shutil.which('ffprobe'):raise ValueError('Missing native OCR decoder')
+    return True
+
+
 def main():
     import argparse,json
     from pathlib import Path
-    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--manifest',type=Path,required=True);ap.add_argument('--out',type=Path,required=True)
+    ap=argparse.ArgumentParser(description=__doc__);ap.add_argument('--manifest',type=Path);ap.add_argument('--out',type=Path);ap.add_argument('--check-runtime',action='store_true')
     args=ap.parse_args()
+    if args.check_runtime:
+        check_runtime();print('COMPLETED native OCR runtime and asset preflight');return
+    if not args.manifest or not args.out:ap.error('manifest and out required')
     if args.out.exists():raise SystemExit('Refuse to overwrite existing evidence')
-    lock_network()
+    check_runtime()
     result=run_batch(json.loads(args.manifest.read_text()))
     args.out.write_text(json.dumps(result,indent=2,allow_nan=False))
     print(f"COMPLETED OCR: {result['frame_count']} native samples, {len(result['verified'])} verified source entities, {len(result['candidates'])} candidates; 0 API calls")

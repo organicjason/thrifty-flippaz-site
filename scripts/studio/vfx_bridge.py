@@ -23,13 +23,24 @@ class Bridge:
         root=root_from_env()
         self.analysis={}
         self.analysis_receipt={}
+        self.applied_frames=set()
+        self.analysis_start=0;self.analysis_end=round(s['dur']*24)
         if 'analysis' in self.plan:
-            from external_vfx import prepare
+            from external_vfx import prepare,frame_window
             if renderer is None:raise RuntimeError('External VFX needs the actual Studio renderer')
+            self.analysis_start,self.analysis_end=frame_window(self.plan['analysis'],round(renderer.shot_duration(s)*24))
             self.analysis=prepare(s,media,renderer,receipt=self.analysis_receipt)
         self.p=subprocess.Popen(['node','--expose-gc',os.path.join(os.path.dirname(__file__),'vfx_bridge.cjs')],stdin=subprocess.PIPE,stdout=subprocess.PIPE,env={**os.environ,'TF_VFX_LIBRARY':str(root)})
         self.prior=None
         self.logs=[]
+    def analysis_index(self,i):
+        return i-self.analysis_start if self.analysis_start<=i<self.analysis_end else None
+    def tracked_point(self,point,i):
+        k=self.analysis_index(i)
+        if k is None or not self.analysis['visible'][point,k]:return None
+        xy=self.analysis['tracks'][point,k]
+        if not all(np.isfinite(xy)) or not all(0<=v<=1 for v in xy):return None
+        return [float(x) for x in xy]
     def sign_bounds(self,frame,i):
         # OpenCV source measurement only: search the physical green storefront sign.
         im=cv2.resize(frame,(540,960),interpolation=cv2.INTER_AREA)
@@ -63,10 +74,11 @@ class Bridge:
             if n.get('opacity',1)<=0:continue
             if 'track_point' in n:
                 point=n.pop('track_point')
-                if not self.analysis['visible'][point,i]:
+                xy=self.tracked_point(point,i)
+                if xy is None:
                     self.logs.append({'frame':i,'query':point,'tracked':False})
                     continue
-                x,y=self.analysis['tracks'][point,i]*np.array([540,960])
+                x,y=np.asarray(xy)*np.array([540,960])
                 self.logs.append({'frame':i,'query':point,'tracked':True,'xy':[float(x),float(y)]})
                 if n['id']=='reticle.target':n.update(x=float(x),y=float(y))
                 elif n['id']=='optical.loupe':n['target']=[float(x),float(y)]
@@ -109,8 +121,9 @@ class Bridge:
             dest=dest*(1-t)+np.float32([[-10,-10],[550,-10],[550,970],[-10,970]])*t
         return dest
     def matte(self,frame,i,layer):
-        if 'mask' in self.analysis and self.plan['analysis'].get('holdout'):
-            mask=cv2.resize(self.analysis['mask'][i],(1080,1920),interpolation=cv2.INTER_LINEAR)
+        k=self.analysis_index(i)
+        if k is not None and 'mask' in self.analysis and self.plan['analysis'].get('holdout'):
+            mask=cv2.resize(self.analysis['mask'][k],(1080,1920),interpolation=cv2.INTER_LINEAR)
             layer=layer.copy()
             layer[:,:,3]=np.round(layer[:,:,3]*(1-mask.astype(np.float32)/255)).astype(np.uint8)
             return layer
@@ -134,10 +147,28 @@ class Bridge:
         layer=layer.copy();layer[:,:,3]=np.round(layer[:,:,3]*(1-mask.astype(np.float32)/255)).astype(np.uint8)
         return layer
     def apply(self,frame,i):
-        if 'depth' in self.analysis:
+        k=self.analysis_index(i)
+        if 'depth' in self.analysis and k is not None:
             from external_vfx import focus
             spec=self.plan['analysis']
-            frame[:]=focus(frame,self.analysis['depth'][i],spec['focus_point'],spec.get('focus_strength',.6))
+            target=self.tracked_point(spec['focus_track_point'],i) if 'focus_track_point' in spec else spec['focus_point']
+            protected=None
+            if target is not None and spec.get('protect_subject'):
+                mask=self.analysis['mask'][k]
+                x=min(mask.shape[1]-1,round(target[0]*(mask.shape[1]-1)))
+                y=min(mask.shape[0]-1,round(target[1]*(mask.shape[0]-1)))
+                area=float(np.mean(mask>127))
+                if not .01<=area<=.80 or mask[y,x]<=127:target=None
+                else:protected=mask
+            if target is not None:
+                fade=spec.get('focus_fade_frames',0)
+                strength=spec.get('focus_strength',.6)
+                if fade:strength*=ease(min(k,self.analysis_end-i-1)/fade)
+                if strength>0:
+                    frame[:]=focus(frame,self.analysis['depth'][k],target,strength,protected)
+                    self.applied_frames.add(i)
+                    self.logs.append({'frame':i,'depth_focus':True,'protected_subject':protected is not None})
+            else:self.logs.append({'frame':i,'depth_focus':False,'reason':'uncertain_track_or_mask'})
         nodes=self.nodes(frame,i)
         secondary=next(self.second) if self.second is not None else None
         if secondary is not None and i>=self.plan.get('finish_secondary_at',10**9):
@@ -145,6 +176,7 @@ class Bridge:
         quad=self.plane(frame,i)
         portal=interp_keys(self.plan['portal'],i) if self.plan.get('portal') else 0
         if not nodes and not portal:return None
+        self.applied_frames.add(i)
         req=json.dumps({'nodes':nodes,'dual':self.second is not None,'portal':portal}).encode()
         try:
             if self.plan.get('foreground') and not self.plan.get('projection') and getattr(self,'cached_req',None)==req:
@@ -168,6 +200,10 @@ class Bridge:
         except Exception:
             self.close()
             raise
+    def execution(self):
+        frames=sorted(self.applied_frames)
+        return dict(status='applied' if frames else 'withheld_no_visible_measurement',applied_frames=frames,
+                    analysis_window=[self.analysis_start,self.analysis_end])
     def close(self):
         if getattr(self,'closed',False):return
         self.closed=True

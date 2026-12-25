@@ -1,7 +1,8 @@
 """Pinned third-party analysis/asset providers for the existing Studio VFX bridge.
 
-No network at render time. Explicit install populates the verified private library;
-real, camera-transformed Studio frames are analyzed once per exact shot.
+No model network access at render time; optional private receipt transport only. Explicit install populates the verified private library;
+real, camera-transformed Studio frames are analyzed once per exact shot;
+configured private cache transport preserves exact measurement bytes between runs.
 """
 import argparse
 import hashlib
@@ -185,11 +186,21 @@ def point(value):
             all(type(v) in (int,float) and np.isfinite(v) and 0<=v<=1 for v in value))
 
 
+def frame_window(spec,frames):
+    """A bounded measurement inside an exact compiled shot. Same output frame clock."""
+    window=spec.get('frame_window',[0,frames])
+    if (not isinstance(window,list) or len(window)!=2 or any(type(x) is not int for x in window)
+            or not 0<=window[0]<window[1]<=frames or window[1]-window[0]>MAX_FRAMES):
+        raise ValueError(f'External VFX analysis requires up to {MAX_FRAMES} exact frames')
+    return tuple(window)
+
+
 def validate(spec, frames):
-    if not isinstance(spec,dict) or not spec or set(spec)-{'mask_point','track_points','depth_provider','focus_point','focus_strength','holdout'}:
+    if not isinstance(spec,dict) or not spec or set(spec)-{'mask_point','track_points','depth_provider','focus_point','focus_strength','holdout','frame_window','focus_track_point','protect_subject','focus_fade_frames'}:
         raise ValueError('Invalid explicit external VFX controls')
-    if frames>MAX_FRAMES:
-        raise ValueError(f'External VFX analysis limited to {MAX_FRAMES} exact frames per shot')
+    start,end=frame_window(spec,frames)
+    if 'focus_fade_frames' in spec and (type(spec['focus_fade_frames']) is not int or not 0<=spec['focus_fade_frames']<=min(12,(end-start)//2)):
+        raise ValueError('Invalid focus fade')
     if 'mask_point' in spec and not point(spec['mask_point']):
         raise ValueError('SAM2 needs a normalized point on the first rendered frame')
     if spec.get('holdout') and 'mask_point' not in spec:
@@ -202,34 +213,82 @@ def validate(spec, frames):
         s=spec.get('focus_strength',.6)
         if type(s) not in (float,int) or not 0<=s<=1:
             raise ValueError('Invalid focus strength')
-    elif 'focus_point' in spec or 'focus_strength' in spec:
+        if 'focus_track_point' in spec and (type(spec['focus_track_point']) is not int or not 0<=spec['focus_track_point']<len(spec.get('track_points',[]))):
+            raise ValueError('Focus needs a registered TAPIR query')
+        if spec.get('protect_subject') and ('mask_point' not in spec or 'focus_track_point' not in spec):
+            raise ValueError('Subject protection requires SAM2 and TAPIR')
+    elif any(k in spec for k in ('focus_point','focus_strength','focus_track_point','protect_subject','focus_fade_frames')):
         raise ValueError('Focus parameters require a depth provider')
+
+
+class PrivateMeasurements:
+    """Exact-key persistence through Studio's existing private Drive credential.
+
+    Never read unrelated spatial observations or overwrite a prior claim. The
+    existing serialized production workflow remains the sole remote writer.
+    """
+    def __init__(self, remote, key):
+        from source_analysis import Cache
+        self.command=Cache.command
+        self.root=remote.rstrip('/')
+        self.command('mkdir',self.root)
+        listing=json.loads(self.command('lsjson',self.root,'--files-only','--include',key+'.*'))
+        self.names={r['Name'] for r in listing}
+        if len(self.names)!=len(listing):raise ValueError('Ambiguous private spatial receipts')
+    def restore(self,path):
+        if path.name not in self.names:return False
+        path.parent.mkdir(parents=True,exist_ok=True)
+        with tempfile.TemporaryDirectory(dir=path.parent) as td:
+            local=Path(td)/path.name
+            self.command('copyto',self.root+'/'+path.name,str(local),'--checksum')
+            if path.exists():
+                if hash_file(local)!=hash_file(path):raise ValueError('Private spatial cache conflict')
+            else:local.replace(path)
+        return True
+    def publish(self,path):
+        if path.name in self.names:
+            self.restore(path)
+            return
+        self.command('copyto',str(path),self.root+'/'+path.name,'--immutable','--checksum')
+        self.names.add(path.name)
+        self.restore(path)
 
 
 def prepare(shot, media, renderer, receipt=None):
     """Analyze Studio's own camera-transformed source frames, never a mismatched crop."""
     spec=shot['vfx']['analysis']
-    base={k:v for k,v in shot.items() if k not in ('vfx','source_context_ref','context_framing','vfx_analysis_receipt','vfx_geometry_trace')}
-    n=round(renderer.shot_duration(base)*24)
-    validate(spec,n)
+    base={k:v for k,v in shot.items() if k not in ('vfx','source_context_ref','context_framing','vfx_analysis_receipt','vfx_geometry_trace','context_vfx_decision','vfx_geometry_receipt','vfx_execution')}
+    total=round(renderer.shot_duration(base)*24)
+    validate(spec,total)
+    lo,hi=frame_window(spec,total);n=hi-lo
     root=cache_root()
     path=Path(media)/base['src']
     working_hash=hash_file(path)
     if shot.get('source_context_ref') and shot['source_context_ref'].get('working_sha256')!=working_hash:
         raise ValueError('VFX working source context changed')
-    identity={'source':working_hash,'shot':base,'analysis':{k:spec[k] for k in ('mask_point','track_points','depth_provider') if k in spec},
+    identity={'source':working_hash,'shot':base,'analysis':{k:spec[k] for k in ('mask_point','track_points','depth_provider','frame_window') if k in spec},
         'registry':hash_file(LOCK),'provider':hash_file(__file__),'tonemap':getattr(renderer,'TONEMAP',None),
         'renderer':hash_file(renderer.__file__),'motion':hash_file(HERE/'motion.py')}
     def cache_key(value):return hashlib.sha256(json.dumps(value,sort_keys=True).encode()).hexdigest()
     key=cache_key(identity)
     dest=root/'analysis'/f'{key}.npz'
-    # This particular revision changes only receipt plumbing, not rendered pixels or
-    # providers. Reuse prior exact cache keys on these known matching renderer revisions.
-    if identity['renderer'] in ('f38a3c986cf6eda1ea283ae0f8d43b9095a6841fe7e1504c2d400070ccbc5509','d714bb11bf4a4eeaf1ecdb7b3ae068e40ffec534e678b3401ae982b411c8a9dc'):
-        legacy=dict(identity,provider='2d442fad7539ec2d041b66f6e0e595baaa159a6d856d88c142fd660cecaf52c5',
-                    renderer='f38a3c986cf6eda1ea283ae0f8d43b9095a6841fe7e1504c2d400070ccbc5509')
-        legacy_dest=root/'analysis'/f'{cache_key(legacy)}.npz'
-        if not dest.exists() and legacy_dest.exists():dest=legacy_dest;key=dest.stem
+    # Receipt-only renderer revisions leave every legacy full-window measurement
+    # unchanged. Reuse only the exact known identities, never search by filename.
+    remote=os.environ.get('TF_VFX_CACHE_REMOTE')
+    private=PrivateMeasurements(remote,key) if remote else None
+    if 'frame_window' not in spec and identity['renderer'] in (
+            'f38a3c986cf6eda1ea283ae0f8d43b9095a6841fe7e1504c2d400070ccbc5509',
+            'd714bb11bf4a4eeaf1ecdb7b3ae068e40ffec534e678b3401ae982b411c8a9dc',
+            '25e8a4366be537b375aca8408c2e1abd485659b52d770c5752f7765a125cb877'):
+        for provider,renderer_sha in (
+            ('289937f560cd4124718197499f3759775179fcae6217e47a0ad724826be1083e','d714bb11bf4a4eeaf1ecdb7b3ae068e40ffec534e678b3401ae982b411c8a9dc'),
+            ('2d442fad7539ec2d041b66f6e0e595baaa159a6d856d88c142fd660cecaf52c5','f38a3c986cf6eda1ea283ae0f8d43b9095a6841fe7e1504c2d400070ccbc5509')):
+            if dest.exists() or (private and private.names):break
+            legacy_key=cache_key(dict(identity,provider=provider,renderer=renderer_sha))
+            legacy_dest=root/'analysis'/f'{legacy_key}.npz'
+            legacy_remote=PrivateMeasurements(remote,legacy_key) if remote else None
+            if legacy_dest.exists() or legacy_dest.with_suffix('.claim.json').exists() or (legacy_remote and legacy_remote.names):
+                dest=legacy_dest;key=legacy_key;private=legacy_remote;break
     def validate_results(out):
         expected={}
         if 'mask_point' in spec: expected['mask']=(n,*SIZE[::-1])
@@ -243,14 +302,26 @@ def prepare(shot, media, renderer, receipt=None):
                 raise ValueError(f'Invalid shape or values for {name}')
         return out
     index=dest.with_suffix('.json')
+    claim=dest.with_suffix('.claim.json')
+    if private:
+        # Incomplete remote claims are terminal, including missing receipt bytes.
+        found=[private.restore(p) for p in (claim,dest,index)]
+        if any(found) and not all(found):
+            raise ValueError('Incomplete private spatial analysis; no repeat')
     def recorded(out):
         record=dict(key=key,sha256=hash_file(dest),source_sha256=working_hash,frames=n,
                     coordinate_space='exact Studio rendered plate / 270x480 / 24fps',
                     fields=sorted(out),state='COMPLETED')
+        if 'frame_window' in spec:record['frame_window']=[lo,hi]
         if index.exists():
             if json.loads(index.read_bytes())!=record:raise ValueError('VFX receipt changed')
         else:
             with index.open('x') as f:json.dump(record,f,sort_keys=True)
+        if private:
+            if not claim.exists():
+                # Existing validated local measurements can be adopted once.
+                with claim.open('x') as f:json.dump(dict(key=key,source_sha256=working_hash,state='CLAIMED'),f)
+            for p in (claim,dest,index):private.publish(p)
         if receipt is not None:receipt.update(record)
         return out
     if dest.is_file():
@@ -258,10 +329,14 @@ def prepare(shot, media, renderer, receipt=None):
         return recorded(out)
     dest.parent.mkdir(parents=True,exist_ok=True)
     if index.exists():raise ValueError('VFX receipt missing cached measurements')
-    claim=dest.with_suffix('.claim.json')
     # A lost or interrupted dense analysis is terminal, not another silent pass.
     with claim.open('x') as f:json.dump(dict(key=key,source_sha256=working_hash,state='CLAIMED'),f)
-    frames=np.stack([cv2.resize(f,SIZE,interpolation=cv2.INTER_AREA) for f in renderer.shot_frames_b(base,media)])
+    if private:private.publish(claim)
+    from itertools import islice
+    iterator=renderer.shot_frames_b(base,media)
+    try:frames=np.stack([cv2.resize(f,SIZE,interpolation=cv2.INTER_AREA) for f in islice(iterator,lo,hi)])
+    finally:
+        if hasattr(iterator,'close'):iterator.close()
     if len(frames)!=n:
         raise ValueError('Unexpected Studio source frame count')
     out={}
@@ -288,7 +363,7 @@ def validate_receipt(record):
     return True
 
 
-def focus(frame, depth_map, p, strength):
+def focus(frame, depth_map, p, strength, protected=None):
     """Relative depth controls a photographic background defocus, not an estimate of meters."""
     y=min(depth_map.shape[0]-1,round(p[1]*(depth_map.shape[0]-1)))
     x=min(depth_map.shape[1]-1,round(p[0]*(depth_map.shape[1]-1)))
@@ -296,6 +371,11 @@ def focus(frame, depth_map, p, strength):
     scale=max(float(np.percentile(depth_map,95)-np.percentile(depth_map,5)),1e-6)
     blend=cv2.resize(np.clip((np.abs(depth_map-target)/scale-.06)*2.5,0,1),(frame.shape[1],frame.shape[0]))
     blend=cv2.GaussianBlur(blend,(0,0),3)[...,None]*strength
+    if protected is not None:
+        # Existing SAM2 holdout geometry also protects the measured subject from
+        # depth defocus; no invented mask or depth ordering.
+        keep=cv2.resize(protected.astype(np.float32)/255,(frame.shape[1],frame.shape[0]),interpolation=cv2.INTER_LINEAR)
+        blend*=1-np.clip(keep[...,None],0,1)
     blur=cv2.GaussianBlur(frame,(0,0),10)
     return np.round(frame*(1-blend)+blur*blend).astype(np.uint8)
 

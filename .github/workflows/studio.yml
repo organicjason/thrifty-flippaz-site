@@ -35,7 +35,7 @@ jobs:
         with:
           ref: ${{ github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'joint/') && github.sha || 'production/cloudflare' }}
           persist-credentials: false
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone libheif-examples tesseract-ocr python3-venv
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone libheif-examples tesseract-ocr python3-venv libseccomp2 blender nodejs npm
       - name: Install shared Studio dependencies and transcription
         run: |
           /usr/bin/python3 -m venv "$RUNNER_TEMP/studio"
@@ -43,6 +43,7 @@ jobs:
           # Reuse the existing headless OpenCV rather than install a second GUI build.
           "$RUNNER_TEMP/studio/bin/python" -m pip install -q torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cpu
           "$RUNNER_TEMP/studio/bin/python" -m pip install -q --no-deps scenedetect==0.7.4 ultralytics==8.3.100
+          "$RUNNER_TEMP/studio/bin/python" -m pip install -q -r scripts/studio/requirements-vfx.txt
           echo "$RUNNER_TEMP/studio/bin" >> "$GITHUB_PATH"
           echo "YOLO_MODEL=$RUNNER_TEMP/yolo11n.pt" >> "$GITHUB_ENV"
           echo "YOLO_CONFIG_DIR=$RUNNER_TEMP/yolo-config" >> "$GITHUB_ENV"
@@ -78,6 +79,24 @@ jobs:
           p.write_text('[g]\n' + base + '\n[tf]\n' + base + 'root_folder_id = 1swhlbQDTxVyrIR1T5yRi1SF0ACphTkTp\n')
           p.chmod(0o600)
           PY
+      - name: Provision existing Studio OCR and VFX before staging
+        env:
+          RCLONE_CONFIG: ${{ runner.temp }}/rclone.conf
+        run: |
+          umask 077
+          /usr/bin/python3 -m venv "$RUNNER_TEMP/entity-ocr"
+          "$RUNNER_TEMP/entity-ocr/bin/python" -m pip install -q -r scripts/video_tools/requirements-entity-ocr.txt
+          export TF_ENTITY_OCR_PYTHON="$RUNNER_TEMP/entity-ocr/bin/python"
+          rclone copyto tf:02_INDEXED_VAULT/_pipeline/TF-Effects-Library-v1.zip "$RUNNER_TEMP/TF-Effects-Library-v1.zip" --drive-skip-shortcuts
+          python3 scripts/studio/effects_library.py install "$RUNNER_TEMP/TF-Effects-Library-v1.zip" "$RUNNER_TEMP/studio-effects"
+          export TF_VFX_LIBRARY="$RUNNER_TEMP/studio-effects"
+          (cd "$TF_VFX_LIBRARY/kit" && npm install --no-save --package-lock=false @napi-rs/canvas@0.1.100)
+          python3 scripts/studio/external_vfx.py install
+          python3 scripts/studio/source_analysis.py --check-tools --with-vfx
+          echo "TF_ENTITY_OCR_PYTHON=$TF_ENTITY_OCR_PYTHON" >> "$GITHUB_ENV"
+          echo "TF_VFX_LIBRARY=$TF_VFX_LIBRARY" >> "$GITHUB_ENV"
+          echo "TF_CONTEXT_VFX=1" >> "$GITHUB_ENV"
+          echo "TF_VFX_CACHE_REMOTE=tf:02_INDEXED_VAULT/_pipeline/source-analysis-v1/spatial-v1" >> "$GITHUB_ENV"
       - name: Validate explicit review request
         if: inputs.review_bundle != ''
         env:

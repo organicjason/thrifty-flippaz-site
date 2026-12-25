@@ -1545,6 +1545,13 @@ def main(media, out, notes, motion=None):
         from source_analysis import shot_context
         shot_context(plan,'studio-analysis.json',staged_mapping,sources,apply=True)
         shot_context(plan,'studio-analysis.json',staged_mapping,sources)
+        if os.environ.get('TF_CONTEXT_VFX')=='1':
+            from context_vfx import resolve
+            resolve(plan,sources,apply=True)
+            resolve(plan,sources)
+            if any(s.get('vfx') for s in plan['shots']):
+                from source_analysis import check_tools
+                check_tools(with_vfx=True)
     reel = os.path.join(out, 'reel.mp4')
     # Preserve the first valid plan. Owner review is the actual delivered MP4,
     # not another paid review/rewrite loop which can discard a successful render.

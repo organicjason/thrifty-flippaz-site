@@ -735,6 +735,7 @@ def shot_frames_b(shot, media):
                 original_shot['vfx_analysis_receipt']=bridge.analysis_receipt
             if bridge.logs:
                 original_shot['vfx_geometry_trace']=bridge.logs
+            original_shot['vfx_execution']=bridge.execution()
 
 
 def transition_frame(old,new,kind,i,n,focal=None):
