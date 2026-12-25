@@ -90,6 +90,28 @@ def voice_references(series=None):
     return result
 
 
+def spoken_context(sources):
+    """Jay's own words as one more source for the Thrifty Flippaz voice (Jay, 2026-12-25): context to draw on
+    freely, never a script, a quota or a word-for-word requirement."""
+    here,near=[],[]
+    for s in sources:
+        name=s.get('src','clip')
+        for c in s.get('unattributed_speech_context') or []:
+            here.append(f"- {name} at {c['start_ms']/1000:.1f}s: {c['text']}")
+        for c in (s.get('indexed_context') or {}).get('said_nearby') or []:
+            line=f"- {abs(c['minutes_away'])} min {'later' if c['minutes_away']>0 else 'earlier'}: {c['text']}"
+            if line not in near:near.append(line)
+    if not here and not near:return ''
+    out=["JAY'S OWN WORDS WHILE FILMING: another layer of context for the Thrifty Flippaz voice.",
+         "Let them inform what the story is, what he cares about, the attitude, the rhythm and the joke. Quote a line, paraphrase it, "
+         "answer it, build on it, play against it or leave it out, whichever serves this piece. They are not a script and nothing here has to appear. "
+         "The finished copy is still Thrifty Flippaz.",
+         "The recognizer can mishear, and another person may be talking. A price, sale, brand or date said here still needs the usual evidence before it is shown as fact."]
+    if here:out+=["In these clips:"]+here[:60]
+    if near:out+=["Elsewhere on the same outing:"]+near[:24]
+    return "\n".join(out)
+
+
 def identity_prompt(brief):
     i=brief["identity"]
     out=["WHO THIS IS",i["title"],i["premise"],"Voice: "+i["voice"],

@@ -107,6 +107,22 @@ class Transcripts(unittest.TestCase):
             self.assertEqual(json.loads(Path('media/a.context-transcript.json').read_text()), dict(sha256=h, segments=segments))
             self.assertIn('context', json.loads(Path('studio-speech-references.json').read_text())['a.mov'])
 
+    def test_words_are_a_free_voice_layer_not_a_script(self):
+        import creative_brief as cb
+        clip = dict(src='a.mov', unattributed_speech_context=[dict(start_ms=400, end_ms=900, text='Little unknown honey hole.')],
+                    indexed_context=dict(said_nearby=[dict(minutes_away=-12, text='Round two, getting her done.')]))
+        said = cb.spoken_context([clip])
+        for part in ('Little unknown honey hole.', '12 min earlier: Round two', 'leave it out', 'not a script', 'still needs the usual evidence'):
+            self.assertIn(part, said)
+        self.assertEqual(cb.spoken_context([dict(src='b.mov', unattributed_speech_context=[])]), '')
+
+    def test_the_same_outing_lends_its_words_and_other_days_do_not(self):
+        line = lambda t: dict(status='speech', segments=[video_story.context_segment(t, 0, 900)])
+        memory = dict(labels={}, transcripts={QUIET: line('Round two.'), OLD: line('Another day.')})
+        timeline = dict(files={h: dict(sha256=h, captured=c) for h, c in ((TALK, 600), (QUIET, 1200), (OLD, 1300))},
+                        days={'2026-12-19': [dict(start=600, end=1200, sources=[TALK, QUIET])], '2026-12-20': [dict(start=1300, end=1300, sources=[OLD])]})
+        self.assertEqual(project_index(memory, timeline, [TALK])[TALK]['said_nearby'], [dict(minutes_away=10, text='Round two.')])
+
     def test_words_change_what_studio_does(self):
         import test_evidence_behavior as T
         quiet, spoken = T.slots(T.clip()), T.slots(T.clip(), speech=[(400, 6200)])

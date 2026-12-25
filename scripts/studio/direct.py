@@ -1662,7 +1662,7 @@ def main(media, out, notes, motion=None):
         slots,aliases,source_view=owner_slot_catalog(sources,sharp)
         owner_choices=(slots,aliases)
     user = [dict(type='text', text=f"Jay's notes: {notes or '(none)'}\nSources: {json.dumps(source_view)}\n"
-                 "Transcript:\n" + ('\n'.join(words) or '(no speech)') +
+                 "Transcript:\n" + ('\n'.join(words) or '(no approved voice captions)') +
                  ("\nImages: in listed source order, time-stamped video sheets and stills. "
                   if owner_bundle else "\nImages: video contact sheets, then stills. ") +
                  "Technical measurements and named_text_candidates are observations, not identity or clearance. Existing indexed context is reusable; visual candidates and context leads are not proof. Audio activity is not speech. OCR locations and flat word reads do not establish identity. "
@@ -1675,6 +1675,9 @@ def main(media, out, notes, motion=None):
                  "open_questions are unresolved; do not answer them on screen. "
                  "soft_ranges and flat_ranges are advice, not exclusions: soft footage can carry motion or a transition but never a tag, callout or reveal. "
                  "Framing, tracking, effects and sound read the same evidence themselves; give them narrative intent, not coordinates you are unsure of.")]
+    import creative_brief as cb
+    spoken=cb.spoken_context(sources)
+    if spoken:user.append(dict(type='text',text=spoken))
     if owner_bundle:
         user.append(dict(type='text',text='OWNER-CONFIRMED STORY: The note and source group establish the story. Capture order is context, not edit order. Select any useful moments, vary pacing and compose an intentional visual/sound sequence. Use the actual source-derived screen crops and verified speech; preserve meaning and real facts. All uploaded footage is material for editorial use; reviewed windows limit display of sensitive details, not creative direction.'))
     else:
@@ -1685,7 +1688,6 @@ def main(media, out, notes, motion=None):
         base=json.loads(Path(original).read_text())
         user.append(dict(type='text',text='Alternate of this rules cut. Keep its story and evidence. '+
                          json.dumps(base,ensure_ascii=False)))
-    import creative_brief as cb
     system=SYSTEM
     if requested_series:user.append(dict(type='text',text='Requested canonical series: '+requested_series+'; keep this exact series or hold if evidence cannot support it.'))
     if owner_choices:

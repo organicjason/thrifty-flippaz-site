@@ -190,6 +190,14 @@ def project_index(memory, timeline, digests, memory_key=None):
         else: captures[h]=safe
     groups={h:{'day':day,'outing_start':g['start'],'outing_end':g['end']}
             for day,items in timeline.get('days',{}).items() for g in items for h in g['sources'] if h in digests}
+    said=memory.get('transcripts',{})
+    outing={h:g['sources'] for items in timeline.get('days',{}).values() for g in items for h in g['sources'] if h in digests}
+    clock={r['sha256']:r['captured'] for r in timeline.get('files',{}).values() if r.get('sha256') and r.get('captured')}
+    def nearby(h):
+        """What was said in the other clips from the same outing, closest first: context, not footage."""
+        others=sorted((o for o in set(outing.get(h,[]))-{h} if said.get(o,{}).get('segments') and o in clock and h in clock),
+                      key=lambda o:(abs(clock[o]-clock[h]),o))
+        return [dict(minutes_away=round((clock[o]-clock[h])/60),text=s['text']) for o in others for s in said[o]['segments']][:12]
     idx=memory.get('moment_index',{})
     nodes=idx.get('moments',{})
     by_source=idx.get('by',{}).get('source',{})
@@ -203,7 +211,7 @@ def project_index(memory, timeline, digests, memory_key=None):
                    status='indexed' if row else 'not_indexed',moments=[],context_leads=[],
                    coverage=idx.get('retention',{}).get(h,{'status':'not_indexed'}),
                    # Said on camera. An unsure picture label never hides it.
-                   transcript=memory.get('transcripts',{}).get(h,{'status':'not_transcribed','segments':[]}))
+                   transcript=said.get(h,{'status':'not_transcribed','segments':[]}),said_nearby=nearby(h))
         hint=memory.get('chapter_hints',{}).get(h,{})
         ref=hint.get('note_ref',{})
         if row.get('private') is False and ref.get('scope')=='private_grouping_hint' and re.fullmatch('[a-f0-9]{64}',ref.get('sha256','')):

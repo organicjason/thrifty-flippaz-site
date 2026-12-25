@@ -35,7 +35,8 @@ A phone filename never establishes who spoke. Only Jay can confirm a sole-speake
 - **Once per original, free:** intake runs the local recognizer on every indexed clip, newest first, 25 a run, until the older library is done. Saved as `_pipeline/transcripts/<source SHA-256>.json` with a status: `speech`, `no_speech`, `no_audio` or `unreadable`. A lost connection stays waiting and is never saved as silence.
 - **Carried forward:** day memory `transcripts`, then each source's `transcript` in the Studio index projection, even when the picture label still needs review. Studio reuses the saved words for every request, not only owner bundles, and does not transcribe again.
 - **Whole sentences:** only an email or a phone or account length number is blanked. The old filter dropped a whole line for being over 100 characters or saying "street", "road" or "order".
-- **What it is for:** understanding, cut timing, room tone and effects. The speaker is not assumed. A voice caption on screen still uses the approved interval above, and a spoken price is not a verified sale.
+- **A voice layer, not a script:** `creative_brief.spoken_context` gives the Director his words from these clips and from other clips on the same outing, to draw on freely ([the Way](THRIFTY_FLIPPAZ_WAY.md)).
+- **What it is for:** understanding, brand voice, cut timing, room tone and effects. The speaker is not assumed. A voice caption on screen still uses the approved interval above, and a spoken price is not a verified sale.
 - **Left out:** screen recordings and excluded tests.
 
 ## Earlier 30 fps profiles and offline references
