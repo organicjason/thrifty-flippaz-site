@@ -219,8 +219,9 @@ def consume_attempt(d, event_id):
         raise ValueError("Studio attempt receipt readback failed")
 
 
-def prepare_next(d,out,review_bundle=None):
-    """Consume the imported owner receipt and already analyzed sources; never scan the whole story history."""
+def prepare_next(d,out,review_bundle=None,system_test=False):
+    """Consume the imported owner receipt and already analyzed sources; never scan the whole story history.
+    A system test is the same receipt under a name story history never reads, so a trial is not remembered as a story."""
     if review_bundle and not SHA.fullmatch(review_bundle):
         raise ValueError('Expected exact confirmed bundle ID for review')
     if out.resolve().is_relative_to(ROOT) or out.exists() or out.with_suffix('.context.json').exists():
@@ -234,12 +235,13 @@ def prepare_next(d,out,review_bundle=None):
     paths={p[len(WORK)+1:] for p in d.known if p.startswith(WORK+"/")}
     events={}
     held=0
+    kind='system-test-bundle-' if system_test else 'story-events-bundle-'
     for key in sorted(paths):
-        if not re.fullmatch(r'story-events-bundle-[a-f0-9]{64}\.json',key):
+        if not re.fullmatch(kind+r'[a-f0-9]{64}\.json',key):
             continue
         batch=d.read_json(key) or {}
         receipt=batch.get('bundle',{})
-        ident=key.removeprefix('story-events-bundle-').removesuffix('.json')
+        ident=key.removeprefix(kind).removesuffix('.json')
         if receipt.get('id')!=ident or receipt.get('version')!=1 or digest([receipt.get('date'),receipt.get('revision'),receipt.get('selected'),receipt.get('note')])!=ident:
             held+=1; continue
         ev=batch.get('events',[])
@@ -343,6 +345,7 @@ if __name__=="__main__":
     p.add_argument("--date",action="append",help="Capture day in Pacific time; default today")
     p.add_argument("--next-request",type=Path,help="Prepare the next confirmed bundle for the existing Studio workflow")
     p.add_argument("--review-bundle",help="Explicitly review one previously completed owner bundle, never overwrite its artifacts")
+    p.add_argument("--system-test",action="store_true",help="Read the next private system-test bundle instead of a story bundle")
     a=p.parse_args()
     if a.review_bundle and not a.next_request:
         p.error("--review-bundle requires --next-request")
@@ -353,6 +356,6 @@ if __name__=="__main__":
     from video_source import business_drive
     with tempfile.TemporaryDirectory() as tmp:
         d=business_drive()(Path(tmp))
-        if a.next_request: prepare_next(d,a.next_request,a.review_bundle)
+        if a.next_request: prepare_next(d,a.next_request,a.review_bundle,a.system_test)
         else: sync(d,a.date or [datetime.now(PT).date().isoformat()])
 

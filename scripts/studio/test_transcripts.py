@@ -111,6 +111,16 @@ class Transcripts(unittest.TestCase):
             with self.assertRaises(ValueError): project_report(dict(labels={OLD: row}), [OLD])
         with self.assertRaises(ValueError): project_report(memory, [SCREEN])
 
+    def test_the_story_check_counts_what_the_director_saw(self):
+        import creative_brief as cb
+        plan = dict(story=dict(beats=[dict(beat='b', purpose='x')]), sources_seen=dict(s01='A white sweatshirt with a print.', s02='A loaded cart.'),
+                    shots=[dict(src='1.mov', piece='footage', beat='b', at=0, dur=2), dict(src='2.mov', piece='footage', beat='b', at=0, dur=2)],
+                    boundaries=[dict(why='The sweatshirt gives way to the haul.')])
+        sources = [dict(src='1.mov', description=''), dict(src='2.mov', description='')]
+        self.assertEqual(cb.editorial_problems(plan, sources), [])
+        plan['boundaries'][0]['why'] = 'It flows nicely into another one.'
+        self.assertTrue(cb.editorial_problems(plan, sources))
+
     def test_the_picture_label_hears_the_words(self):
         import video_rules
         with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, OPENAI_API_KEY='x'):

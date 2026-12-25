@@ -457,8 +457,11 @@ def video_analysis(original, tmp, *, no_transcript=False, no_subjects=False, stu
         # burned into the cached sheet. Director binds it by manifest order.
         sheet = os.path.join(tmp,"source-sheet.jpg")
         step = max(0.5,total/48)
+        # A reader shrinks the whole sheet to fit. Give a short clip fewer, larger frames instead of an empty grid.
+        shown = math.ceil(total/step)
+        wide, grid, print_size = (384,f"4x{math.ceil(shown/4)}",22) if shown<=24 else (240,"8x6",14)
         subprocess.run(["ffmpeg","-v","error","-nostdin","-y","-i",path,
-            "-vf",f"fps=1/{step},scale=240:-1,drawtext=text='%{{pts\\:hms}}':x=4:y=4:fontsize=14:fontcolor=yellow:box=1:boxcolor=black,tile=8x6",
+            "-vf",f"fps=1/{step},scale={wide}:-1,drawtext=text='%{{pts\\:hms}}':x=4:y=4:fontsize={print_size}:fontcolor=yellow:box=1:boxcolor=black,tile={grid}",
             "-frames:v","1","-q:v","5",sheet],check=True,capture_output=True,timeout=90)
         from pathlib import Path
         raw=Path(sheet).read_bytes()

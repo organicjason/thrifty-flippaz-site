@@ -440,11 +440,19 @@ def editorial_problems(plan, sources):
         if src.get('moments') or indexed:return terms(' '.join(moments))
         return terms(str(src.get('description',''))+' '+str(src.get('objects',[])))
     visual=set().union(*(actual(s) for s in shots))
+    alias={s['src']:f's{n:02d}' for n,s in enumerate(sources,1)}
+    def observed(shot):
+        """Also what the Director saw in the frames and what is said in the shot. An unnamed clip has no saved
+        description, which is not a missing connection. This supports the story, never a fact or a thread."""
+        src=known.get(shot.get('src'),{});at=shot.get('at',0);end=at+shot.get('dur',0)
+        said=[c['text'] for c in src.get('unattributed_speech_context') or [] if c['start_ms']/1000<end and c['end_ms']/1000>at]
+        return actual(shot)|terms(str((plan.get('sources_seen') or {}).get(alias.get(shot.get('src')),''))+' '+' '.join(said))
+    observed_all=set().union(*(observed(s) for s in shots))
     # A real specific opening image can establish the stake better than a caption.
     # Never count a generic brand kicker or a poster caption as visual evidence.
-    if setup and not (terms(visible[0])|actual(shots[0])) & setup:
+    if setup and not (terms(visible[0])|observed(shots[0])) & setup:
         problems.append('Editorial: hook must establish a specific stake from the locked setup in copy or observed picture')
-    if arc and not (on_screen|visual) & arc:
+    if arc and not (on_screen|observed_all) & arc:
         problems.append('Editorial: visible copy and actual source observations never communicate the locked story')
     thread=story.get('thread_direction')
     if thread:
@@ -453,7 +461,7 @@ def editorial_problems(plan, sources):
         if cue and not (on_screen&cue or visual&picture_cue):
             problems.append('Editorial: resolved '+str(thread['beat'])+' never reaches visible copy or supporting observed picture')
     def context(shot):
-        return actual(shot)|terms(str(beats.get(shot.get('beat'),{}).get('purpose',''))+' '+copy(shot))
+        return observed(shot)|terms(str(beats.get(shot.get('beat'),{}).get('purpose',''))+' '+copy(shot))
     for i,j in enumerate(plan.get('boundaries',[])):
         why=str(j.get('why',''))
         if len(why.split())<4 or not terms(why)&(context(shots[i])|context(shots[i+1])|arc):
