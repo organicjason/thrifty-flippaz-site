@@ -1,0 +1,109 @@
+{
+  "files": {
+    "assets/add-on-add-camera-rigs-v1.9.2.zip": {
+      "url": "https://extensions.blender.org/download/sha256:548ecf6372563948f5b3cf292dd01a3209f77ef730eb38b0197cd50ffd7377cd/add-on-add-camera-rigs-v1.9.2.zip",
+      "group": "camera",
+      "license": "GPL-3.0-or-later",
+      "bytes": 15062,
+      "sha256": "548ecf6372563948f5b3cf292dd01a3209f77ef730eb38b0197cd50ffd7377cd"
+    },
+    "assets/studio_small_03_2k.hdr": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/studio_small_03_2k.hdr",
+      "group": "lighting",
+      "license": "CC0-1.0",
+      "bytes": 6673807,
+      "sha256": "156c2946a6cd0c1d8b662cd97e8a492436331ec2418a33901a324f4420618076"
+    },
+    "assets/studio_small_09_2k.hdr": {
+      "url": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/2k/studio_small_09_2k.hdr",
+      "group": "lighting",
+      "license": "CC0-1.0",
+      "bytes": 6312947,
+      "sha256": "36724313c0fc66dab126ff90f081b85a0b1ef47be65eda1417bd20b033f0573f"
+    },
+    "assets/Paper001_1K-JPG.zip": {
+      "url": "https://ambientcg.com/get?file=Paper001_1K-JPG.zip",
+      "group": "materials",
+      "license": "CC0-1.0",
+      "bytes": 5028873,
+      "sha256": "5be094ffad8a6343ed96ec728e6eda3d84ae542cd2b16c32bc2ad67bb57a0013"
+    },
+    "assets/Asphalt001_1K-JPG.zip": {
+      "url": "https://ambientcg.com/get?file=Asphalt001_1K-JPG.zip",
+      "group": "materials",
+      "license": "CC0-1.0",
+      "bytes": 5076861,
+      "sha256": "52c4f470e381c3ffee442880ad21f3b1dd5d70886c5bf566fa83f91746ae0f51"
+    },
+    "upstream/sam2.tar.gz": {
+      "url": "https://codeload.github.com/facebookresearch/sam2/tar.gz/2b90b9f5ceec907a1c18123530e92e794ad901a4",
+      "group": "sam2",
+      "license": "Apache-2.0",
+      "bytes": 55645345,
+      "sha256": "1f2fbfad3ffa38110368abac76c6ef9df9c282a66d5c2807bc94abf4d2fb30f8"
+    },
+    "models/sam2.1_hiera_tiny.pt": {
+      "url": "https://dl.fbaipublicfiles.com/segment_anything_2/092824/sam2.1_hiera_tiny.pt",
+      "group": "sam2",
+      "license": "Apache-2.0",
+      "bytes": 156008466,
+      "sha256": "7402e0d864fa82708a20fbd15bc84245c2f26dff0eb43a4b5b93452deb34be69"
+    },
+    "upstream/tapnet.tar.gz": {
+      "url": "https://codeload.github.com/google-deepmind/tapnet/tar.gz/ceedd60bb9f6c9f7c74796e4445aff6c6ddf7c9b",
+      "group": "tapir",
+      "license": "Apache-2.0",
+      "bytes": 2304021,
+      "sha256": "ed19b4e08213da2541f34aed7a5a4d8e2f27649440c28871c87dff5ef6efa58c"
+    },
+    "models/tapir_checkpoint_panning.pt": {
+      "url": "https://storage.googleapis.com/dm-tapnet/tapir_checkpoint_panning.pt",
+      "group": "tapir",
+      "license": "Apache-2.0",
+      "bytes": 124348474,
+      "sha256": "628611c656b3bd65d4a70fbf5526b62afe82d1b085ce6044685287fb78509daa"
+    },
+    "upstream/video-depth.tar.gz": {
+      "url": "https://codeload.github.com/DepthAnything/Video-Depth-Anything/tar.gz/4f5ae23172ba60fd7bc11ef671cca678842c7072",
+      "group": "video-depth",
+      "license": "Apache-2.0",
+      "bytes": 7868252,
+      "sha256": "c6b168840ef9c3bea586eb60cda474d01b840843cc68dee58eee36e11ab6c087"
+    },
+    "models/video_depth_anything_vits.pth": {
+      "url": "https://huggingface.co/depth-anything/Video-Depth-Anything-Small/resolve/256875362cff76724b920335dfb4b29dd611f66e/video_depth_anything_vits.pth",
+      "group": "video-depth",
+      "license": "Apache-2.0",
+      "bytes": 116440756,
+      "sha256": "13379300b739e659f076a59d52e9801bd8d38c541a7e71f73bbca4dcfb013609"
+    },
+    "models/birefnet-general-lite.onnx": {
+      "url": "https://github.com/danielgatis/rembg/releases/download/v0.0.0/BiRefNet-general-bb_swin_v1_tiny-epoch_232.onnx",
+      "group": "birefnet",
+      "license": "MIT",
+      "bytes": 224005088,
+      "sha256": "5600024376f572a557870a5eb0afb1e5961636bef4e1e22132025467d0f03333"
+    },
+    "models/depth-anything-v2-small-hf/config.json": {
+      "url": "https://huggingface.co/depth-anything/Depth-Anything-V2-Small-hf/resolve/5426e4f0f36572d16453bbda7a8389317b1bef99/config.json",
+      "group": "depth",
+      "license": "Apache-2.0",
+      "bytes": 950,
+      "sha256": "c56698d3643dde1f83ea2212759e6b31a22b8f827246a36dd007ee8a22b3ff75"
+    },
+    "models/depth-anything-v2-small-hf/model.safetensors": {
+      "url": "https://huggingface.co/depth-anything/Depth-Anything-V2-Small-hf/resolve/5426e4f0f36572d16453bbda7a8389317b1bef99/model.safetensors",
+      "group": "depth",
+      "license": "Apache-2.0",
+      "bytes": 99173660,
+      "sha256": "3152477ce0d8d6978d76b995120de97cb5b928701fd0f817769f59e249a16b70"
+    },
+    "models/depth-anything-v2-small-hf/preprocessor_config.json": {
+      "url": "https://huggingface.co/depth-anything/Depth-Anything-V2-Small-hf/resolve/5426e4f0f36572d16453bbda7a8389317b1bef99/preprocessor_config.json",
+      "group": "depth",
+      "license": "Apache-2.0",
+      "bytes": 775,
+      "sha256": "d41175c0d889477ca8fc67191e540faef14baf6275157b3fdecf78469e6bbf84"
+    }
+  }
+}

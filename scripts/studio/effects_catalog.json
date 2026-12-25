@@ -1,0 +1,68 @@
+{
+  "archive": "TF-Effects-Library-v1.zip",
+  "archive_sha256": "c94a1fbae81f161dba0bd913a89b37a7154e0883b0accb0acd4858dea64e11b7",
+  "manifest_sha256": "4904e6bde324bbbbfcc746fa32e53faf1aa3c0ced375e9b0756df4a073dbf083",
+  "canvas_version": "0.1.100",
+  "node_ids": [
+    "card.catalog",
+    "bar.structure",
+    "frame.grid",
+    "text.headline",
+    "tag.mono",
+    "counter.price",
+    "line.tether",
+    "reticle.target",
+    "rule.gold",
+    "sticker.stamp",
+    "badge.radio",
+    "wipe.slab",
+    "mask.peel",
+    "texture.analog",
+    "optical.plane",
+    "optical.rack",
+    "optical.occlude",
+    "optical.whip",
+    "optical.loupe",
+    "transition.accordion",
+    "transition.match",
+    "transition.tear",
+    "transition.flash",
+    "transition.marker",
+    "proof.receipt",
+    "proof.spider",
+    "proof.compare",
+    "proof.wave",
+    "tactile.ink",
+    "tactile.impact",
+    "tactile.timecode"
+  ],
+  "blender": {
+    "spatial-title": {
+      "scene": "Tracked-Title.blend",
+      "frames": 27,
+      "reference_role": "fixture"
+    },
+    "foreground-mask": {
+      "scene": "Foreground-Masking.blend",
+      "frames": 66,
+      "reference_role": "fixture"
+    },
+    "ground-pulse": {
+      "scene": "Ground-Pulse.blend",
+      "frames": 135,
+      "launcher": "render_manifest.py",
+      "reference_role": "fixture"
+    },
+    "product-reveal": {
+      "scene": "Product-Reveal.blend",
+      "frames": 108,
+      "launcher": "render_manifest.py",
+      "reference_role": "rejected"
+    }
+  },
+  "expanded_archive": {
+    "name": "TF-Effects-Library-v2.zip",
+    "sha256": "155680ee4926dda442e84ae90ecf67147e916c22750fedab25d879ff227a0b6d",
+    "contains": "Original sealed core plus five physical asset files; pinned model weights installed on demand"
+  }
+}
