@@ -24,13 +24,17 @@ on:
         description: Optional exact previously completed owner bundle ID for a new private review on a joint branch
         type: string
         default: ''
+      measure_only:
+        description: Measure the clips named in the private measure request; no model, story, render or publishing
+        type: boolean
+        default: false
 permissions:
   contents: read
 concurrency:
   # The draft's strictly no-media preflight only reads pinned assets and
   # roundtrips a unique temporary receipt. It must not replace a pending
   # serialized production intake, and production must not cancel its checks.
-  group: ${{ github.ref_name == 'codex/studio-optical-acquisition-20261224' && inputs.preflight_only && 'studio-draft-no-media-preflight' || 'video-pipeline-production' }}
+  group: ${{ inputs.measure_only && 'studio-measure-only' || github.ref_name == 'codex/studio-optical-acquisition-20261224' && inputs.preflight_only && 'studio-draft-no-media-preflight' || 'video-pipeline-production' }}
   cancel-in-progress: false
 jobs:
   reel:
@@ -278,3 +282,85 @@ jobs:
           export RCLONE_CONFIG="$RUNNER_TEMP/rclone.conf"
           /usr/bin/python3 scripts/studio/workspace.py deliver "$name"
           echo "Verified one private Studio draft and source receipt" >> "$GITHUB_STEP_SUMMARY"
+  # Measurements only (Jay, 2026-12-25). Same instruments as above, no provider key in this job.
+  measure:
+    if: >-
+      github.event_name == 'workflow_dispatch' && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && github.run_attempt == 1 &&
+      inputs.measure_only == true && inputs.authorize_ai == false && inputs.preflight_only == false &&
+      (github.ref_name == 'production/cloudflare' || github.ref_name == 'codex/studio-optical-acquisition-20261224')
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone libheif-examples tesseract-ocr python3-venv libgl1 libegl1
+      - name: Install shared Studio dependencies and transcription
+        run: |
+          /usr/bin/python3 -m venv "$RUNNER_TEMP/studio"
+          "$RUNNER_TEMP/studio/bin/python" -m pip install -q -r scripts/studio/requirements.txt "numpy<2.2" "opencv-python-headless<4.12" faster-whisper auto-editor==31.13.0 "click~=8.0,!=8.3.0" platformdirs tqdm matplotlib requests scipy psutil py-cpuinfo pandas seaborn ultralytics-thop rapidfuzz==4.0.1
+          # Reuse the existing headless OpenCV rather than install a second GUI build.
+          "$RUNNER_TEMP/studio/bin/python" -m pip install -q torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cpu
+          "$RUNNER_TEMP/studio/bin/python" -m pip install -q --no-deps scenedetect==0.7.4 ultralytics==8.3.100
+          "$RUNNER_TEMP/studio/bin/python" -m pip install -q -r scripts/studio/requirements-vfx.txt
+          echo "$RUNNER_TEMP/studio/bin" >> "$GITHUB_PATH"
+          echo "YOLO_MODEL=$RUNNER_TEMP/yolo11n.pt" >> "$GITHUB_ENV"
+          echo "YOLO_CONFIG_DIR=$RUNNER_TEMP/yolo-config" >> "$GITHUB_ENV"
+          curl --fail --location --max-time 90 --silent --show-error -o "$RUNNER_TEMP/yolo11n.pt" https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11n.pt
+          echo "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1  $RUNNER_TEMP/yolo11n.pt" | sha256sum -c -
+      - name: Provision pinned local hand and body landmarks
+        run: |
+          /usr/bin/python3 -m venv "$RUNNER_TEMP/studio-landmarks"
+          "$RUNNER_TEMP/studio-landmarks/bin/python" -m pip install -q -r scripts/video_tools/requirements-landmarks.txt
+          "$RUNNER_TEMP/studio-landmarks/bin/python" scripts/video_tools/studio_landmarks.py --root "$RUNNER_TEMP/landmark-assets" --install
+          echo "TF_LANDMARK_PYTHON=$RUNNER_TEMP/studio-landmarks/bin/python" >> "$GITHUB_ENV"
+          echo "TF_LANDMARK_ROOT=$RUNNER_TEMP/landmark-assets" >> "$GITHUB_ENV"
+      - name: Prepare the resale-word detector
+        run: |
+          # CLIP turns the words into numbers once; the saved detector then runs offline.
+          "$RUNNER_TEMP/studio/bin/python" -m pip install -q ftfy regex "git+https://github.com/ultralytics/CLIP.git"
+          curl --fail --location --max-time 120 --silent --show-error -o "$RUNNER_TEMP/yolov8s-worldv2.pt" https://github.com/ultralytics/assets/releases/download/v8.3.0/yolov8s-worldv2.pt
+          echo "9b2c17ab6124a913e9b3a5c170617920d91b0f01111a8479da69f00e2cf27792  $RUNNER_TEMP/yolov8s-worldv2.pt" | sha256sum -c -
+          python3 scripts/studio/measure.py --freeze "$RUNNER_TEMP/yolov8s-worldv2.pt" "$RUNNER_TEMP/resale-words.pt" | tail -n 1 > "$RUNNER_TEMP/resale-words.sha256"
+          grep -Eqx '[a-f0-9]{64}' "$RUNNER_TEMP/resale-words.sha256"
+          echo "TF_YOLO_WORLD_MODEL=$RUNNER_TEMP/resale-words.pt" >> "$GITHUB_ENV"
+          echo "TF_YOLO_WORLD_SHA256=$(cat "$RUNNER_TEMP/resale-words.sha256")" >> "$GITHUB_ENV"
+      - name: Drive sign-in
+        env:
+          VIDEO_DRIVE_JSON: ${{ secrets.VIDEO_DRIVE_JSON }}
+          G_ID: ${{ secrets.VIDEO_CLIENT_ID }}
+          G_SECRET: ${{ secrets.VIDEO_CLIENT_SECRET }}
+          G_TOKEN: ${{ secrets.VIDEO_REFRESH_TOKEN }}
+        run: |
+          /usr/bin/python3 - <<'PY'
+          import json, os, pathlib
+          raw = os.environ.get('VIDEO_DRIVE_JSON') or ''
+          c = lambda k: os.environ.get(k, '').strip().strip('"').strip()
+          cred = json.loads(raw) if raw.strip() else dict(client_id=c('G_ID'), client_secret=c('G_SECRET'), refresh_token=c('G_TOKEN'))
+          if cred.get('provider') == 'rclone':
+              cred.update(client_id='', client_secret='')
+          tok = json.dumps(dict(access_token='expired', refresh_token=cred['refresh_token'], token_type='Bearer', expiry='2000-01-01T00:00:00Z'))
+          base = 'type = drive\nscope = drive\nclient_id = %s\nclient_secret = %s\ntoken = %s\n' % (cred.get('client_id', ''), cred.get('client_secret', ''), tok)
+          p = pathlib.Path(os.environ['RUNNER_TEMP']) / 'rclone.conf'
+          p.write_text('[g]\n' + base + '\n[tf]\n' + base + 'root_folder_id = 1swhlbQDTxVyrIR1T5yRi1SF0ACphTkTp\n')
+          p.chmod(0o600)
+          PY
+      - name: Measure the requested clips and save the private report
+        env:
+          RCLONE_CONFIG: ${{ runner.temp }}/rclone.conf
+        run: |
+          umask 077
+          store=tf:02_INDEXED_VAULT/_pipeline
+          rclone copyto "$store/studio-measure-request.json" "$RUNNER_TEMP/measure-request.json" --drive-skip-shortcuts
+          set +e
+          python3 -u scripts/studio/measure.py --request "$RUNNER_TEMP/measure-request.json" --output "$RUNNER_TEMP/measure-report.json" > "$RUNNER_TEMP/measure.log" 2>&1
+          status=$?
+          set -e
+          grep -E '^COMPLETED measure only: [0-9]+ measured, [0-9]+ held, [0-9]+ not in the library$' "$RUNNER_TEMP/measure.log" | tee -a "$GITHUB_STEP_SUMMARY" || true
+          if [ "$status" -ne 0 ]; then
+            tail -n 1 "$RUNNER_TEMP/measure.log" | sed -n 's/^\([A-Za-z_][A-Za-z0-9_.]*\):.*/Measure failed: \1/p'
+            rclone copyto "$RUNNER_TEMP/measure.log" "$store/measure/failed-$GITHUB_RUN_ID.txt" --immutable --drive-skip-shortcuts
+            exit "$status"
+          fi
+          rclone copyto "$RUNNER_TEMP/measure-report.json" "$store/measure/report-$GITHUB_RUN_ID.json" --immutable --checksum --drive-skip-shortcuts

@@ -1,0 +1,55 @@
+"""Offline: the measure-only path stays private, skips held clips and requests no model."""
+import contextlib
+import io
+import json
+from pathlib import Path
+import re
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import yaml
+
+import measure
+import test_evidence_behavior as T
+import video_labels as L
+
+A, B, C = 'a'*24, 'b'*24, 'c'*24
+
+
+class Measure(unittest.TestCase):
+    def test_report_scores_eligible_clips_and_prints_counts_only(self):
+        data = dict(T.clip(**T.HELD), price_text=[])
+        staged = {'one.mov': dict(id=A, sha256='1'*64), 'held.mov': dict(id=B, sha256='2'*64)}
+        labels = {'1'*64: L.open_to_measurement({})}
+        def check(mapping, *_):
+            if 'held.mov' in mapping: raise ValueError('held')
+        with tempfile.TemporaryDirectory() as tmp, patch.object(measure.workspace, 'intake_ids', return_value=({A: 1, B: 1}, labels, {'2'*64})), \
+             patch.object(measure.workspace, 'stage', return_value=staged), patch.object(measure.workspace, 'check_staged', side_effect=check), \
+             patch.object(measure.workspace, 'prepare_working_media', side_effect=lambda m, _: m), \
+             patch.object(measure.source_analysis, 'collect', return_value=({'one.mov': dict(analysis=data)}, 1, 0)):
+            request, output = Path(tmp)/'r.json', Path(tmp)/'o.json'
+            request.write_text(json.dumps(dict(clips={A: dict(events=[dict(start=1, end=3, object='jacket')]), B: {}, C: {}})))
+            said = io.StringIO()
+            with contextlib.redirect_stdout(said):
+                measure.run(request, output, cache=object())
+            report = json.loads(output.read_text())
+        self.assertEqual(said.getvalue(), 'COMPLETED measure only: 1 measured, 1 held, 1 not in the library\n')
+        self.assertEqual((report['held'], report['not_in_library']), ([B], [C]))
+        row = report['clips'][0]
+        self.assertEqual((row['truth']['events_found'], row['truth']['object_right']), (1, 1))
+        self.assertTrue(row['detail']['offered'])
+
+    def test_workflow_job_has_no_model_key_and_never_directs_or_renders(self):
+        raw = (Path(__file__).resolve().parents[2]/'.github/workflows/studio.yml').read_text()
+        job = yaml.load(raw, Loader=yaml.BaseLoader)['jobs']['measure']
+        text = json.dumps(job)
+        self.assertNotRegex(text, r'OPENAI|CHATGBTAPI|direct\.py|workspace\.py|render')
+        for need in ('inputs.measure_only == true', 'github.actor == github.repository_owner', 'inputs.authorize_ai == false'):
+            self.assertIn(need, job['if'])
+        for line in job['steps'][-1]['run'].splitlines():
+            self.assertFalse(re.search(r'\b(cat|tee|echo)\b.*measure-(report|request)', line), line)
+
+
+if __name__ == '__main__':
+    unittest.main()
