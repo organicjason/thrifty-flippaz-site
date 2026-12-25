@@ -15,6 +15,8 @@ import base64, json, math, os, re, subprocess, sys, urllib.request, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import render
 import edit_compiler as EC
+import evidence
+import source_access
 import motion as MO
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -220,6 +222,8 @@ def survey(media, work, labels):
             policy=dict(subject='screen' if review['use'] in ('buyer_message','account_check') else 'object',observed_subject=labels.get(digest,{}).get('subject'),use=review['use'],windows=review['windows'],item_specific=False,sensitive_seconds=[],owner_review=True)
         else:
             policy = source_policy(labels.get(digest), 'video' if is_video else 'photo')
+            if policy and is_video:
+                policy = source_access.open_policy(policy, labels[digest], analyzed.get(name))
         if not policy or any(src['digest']==digest for src in sources):
             continue
         label=review or labels[digest]
@@ -235,7 +239,7 @@ def survey(media, work, labels):
             d = data['seconds'] if data is not None else duration(p)
             if review and any(w['end']>d for w in policy['windows']):
                 raise ValueError('Reviewed windows exceed original duration')
-            if not review and policy['windows'] and abs(labels[digest]['duration']-d) > .05:
+            if not review and labels[digest].get('windows') and abs(labels[digest]['duration']-d) > .05:
                 continue
             v = data['sharp']['series'] if data is not None else sharpness(p, work)
             sharp[name] = v
@@ -253,6 +257,9 @@ def survey(media, work, labels):
                     '-show_entries','stream=index','-of','csv=p=0',p]).strip())
             if data is not None:
                 context['technical_analysis']=director_summary(data,'video')
+                if policy.get('access')=='measured':
+                    asked=evidence.questions(data,labels[digest],policy['possible_number_seconds'])
+                    if asked: context['open_questions']=asked
                 context['full_audio_activity']=data['talk']
             sources.append(dict(src=name, kind='video', digest=digest, policy=policy, seconds=round(d, 2), has_audio=has_audio, sharpest_moments=sorted(moments),
                                 blurry_seconds=blurry[:60], **context))
@@ -474,6 +481,7 @@ def validate(plan, sources, facts, sharp, *, activity_only=False, owner_bundle=F
                     w['use']==s.get('source_use') and w['start']<=s['at']+1e-7
                     and s['at']+s['dur']<=w['end']+1e-7
                     and (owner_bundle or w['evergreen'] or policy['item_specific'] or
+                         (w.get('access')=='measured' and s['piece'] in source_access.OPEN_PIECES) or
                          (activity_only and s['piece'] in ('hook','footage','callout','gag_card','sticker','signoff')))
                     for w in policy['windows']):
                 probs.append(f"shot {i}: outside labeled range")
@@ -694,7 +702,10 @@ def add_slot_capabilities(slot,src):
 def source_moments(src):
     """Use both the existing label and the indexed, source-bound moment report."""
     out=[]
-    for m in list(src.get('moments') or [])+list(src.get('analyzed_report',{}).get('moments') or [])+list(src.get('indexed_context',{}).get('moments') or []):
+    measured=[dict(start_ms=m['start_ms'],end_ms=m['end_ms'],use=m['kind'],scope='measured',
+                   description=f"{m['hand_side']} hand with {m['object_candidate']} (candidate)",signals=m['signals'])
+              for m in (src.get('technical_analysis') or {}).get('evidence_moments') or []]
+    for m in list(src.get('moments') or [])+list(src.get('analyzed_report',{}).get('moments') or [])+list(src.get('indexed_context',{}).get('moments') or [])+measured:
         if not isinstance(m,dict): continue
         a,b=m.get('start'),m.get('end')
         if type(m.get('start_ms')) in (int,float) and type(m.get('end_ms')) in (int,float):
@@ -1640,7 +1651,11 @@ def main(media, out, notes, motion=None):
                  "Technical measurements and named_text_candidates are observations, not identity or clearance. Existing indexed context is reusable; visual candidates and context leads are not proof. Audio activity is not speech. OCR locations and flat word reads do not establish identity. "
                  "Visual-context track IDs are local image associations, not item identity. Image proximity and co-motion do not establish holding or ownership. "
                  "Timed action and material candidates describe appearance only, never proof or new clearance. "
-                 "Keep sequence timing and observed action distinct from editorial use. A planar patch does not identify a physical surface.")]
+                 "Keep sequence timing and observed action distinct from editorial use. A planar patch does not identify a physical surface. "
+                 "Windows with access=measured are open footage: choose any moment in them on its merits and set source_use to 'review'. "
+                 "Named label windows are suggestions from a small model that saw one frame per second, not limits. "
+                 "evidence_moments are where several instruments agree that a hand is with an object: look there first, but describe only what the frames show. "
+                 "open_questions are unresolved; do not answer them on screen.")]
     if owner_bundle:
         user.append(dict(type='text',text='OWNER-CONFIRMED STORY: The note and source group establish the story. Capture order is context, not edit order. Select any useful moments, vary pacing and compose an intentional visual/sound sequence. Use the actual source-derived screen crops and verified speech; preserve meaning and real facts. All uploaded footage is material for editorial use; reviewed windows limit display of sensitive details, not creative direction.'))
     else:

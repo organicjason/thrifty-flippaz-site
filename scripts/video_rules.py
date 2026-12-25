@@ -133,14 +133,16 @@ def checked_label(answer,duration):
     if not isinstance(cut,list) or not all(type(c) is int and 0<=c<math.ceil(duration) for c in cut):
         return label_hold('invalid response')
     cut=set(cut)
+    # Unsure about the action is not unsure about a readable number: a hold keeps the cut seconds.
+    held=lambda reason:dict(label_hold(reason),**({'sensitive_seconds':sorted(cut)} if cut else {}))
     if answer.get('confidence')!='high':
-        return label_hold('low confidence')
+        return held('low confidence')
     subject=answer.get('subject')
     if subject not in USES or subject=='unknown':
-        return label_hold('unrecognized subject')
+        return held('unrecognized subject')
     description=answer.get('description')
     if not isinstance(description,str) or not 0<len(description.strip())<=160:
-        return label_hold('invalid description')
+        return held('invalid description')
     row=dict(subject=subject,use=USES[subject],description=description,private=False,
              confidence='high',objects=answer.get('objects',[]))
     if cut:
@@ -148,16 +150,16 @@ def checked_label(answer,duration):
     windows=answer.get('windows')
     if subject in HUNT_SHOTS | {'road','coffee'} or windows:
         if not windows or not isinstance(windows,list):
-            return label_hold('no evidence windows')
+            return held('no evidence windows')
         spans=[]
         for w in windows:
             if (not isinstance(w,dict) or type(w.get('start'))!=int or type(w.get('end'))!=int
                     or not 0<=w['start']<w['end']<=math.ceil(duration)):
-                return label_hold('invalid timing')
+                return held('invalid timing')
             visual=None
             if 'visual_candidate' in w:
                 visual=checked_visual(w['visual_candidate'])
-                if visual is None:return label_hold('invalid visual candidate')
+                if visual is None:return held('invalid visual candidate')
             # Drop only the seconds showing a phone/account number or address.
             start=None
             for c in range(w['start'],w['end']+1):
@@ -169,12 +171,12 @@ def checked_label(answer,duration):
                     spans.append(span)
                     start=None
         if not spans:
-            return label_hold('no evidence windows')
+            return held('no evidence windows')
         if not valid_windows(subject,spans,duration):
-            return label_hold('unsupported or overlapping windows')
+            return held('unsupported or overlapping windows')
         row.update(duration=duration,windows=spans)
     elif windows!=[]:
-        return label_hold('unexpected windows')
+        return held('unexpected windows')
     return classify_shot(row)
 
 

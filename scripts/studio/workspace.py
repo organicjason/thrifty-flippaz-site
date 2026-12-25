@@ -132,7 +132,7 @@ def intake_ids(selected=None, inventory=None, reader=None):
     sys.path.insert(0, str(ROOT/'scripts'))
     from video_source import intake_remote
     from video_timeline import screen_name
-    from video_labels import normalize_rows
+    from video_labels import normalize_rows, open_to_measurement, measured_row
     def read(*args):
         if reader is not None:
             return json.loads(reader(*args,'--drive-skip-shortcuts'))
@@ -200,20 +200,30 @@ def intake_ids(selected=None, inventory=None, reader=None):
             if h in cleared or (not key.startswith('labels/v3/') and 'labels/v3/'+h+'.json' in paths):
                 continue
             row=read('cat',work+key)
-            if row.get('source')!=h or row.get('label',{}).get('private',True):
+            if row.get('source')!=h:
                 blocked.add(h)
+            elif row.get('label',{}).get('private',True):
+                # An unsure or interrupted label is not a reason to lose the original.
+                opened=open_to_measurement(row.get('label'))
+                if opened is None: blocked.add(h)
+                else: labels.setdefault(h,opened)
         elif re.fullmatch(r'pending/[a-f0-9]{32}\.json',key):
             row=read('cat',work+key)
             h=row['sha256']
             label=row.get('label',{})
             if h in cleared:
                 continue
-            if row['routing'].get('private',True) and (label.get('subject')!='unknown' or label.get('hold_reason')):
-                blocked.add(h)
-            elif not row['routing'].get('private',True) and label.get('windows'):
+            if row['routing'].get('private',True):
+                opened=open_to_measurement(label)
+                if opened is None: blocked.add(h)
+                else: labels.setdefault(h,opened)
+            else:
+                # A confident label without ranges used to vanish here.
                 labels.setdefault(h,dict(label,kind='video'))
     for h,label in phone_labels.items():
-        if h in labels and (label.get('subject')!=labels[h].get('subject') or
+        if h in labels and measured_row(labels[h]):
+            labels[h]=label  # a reviewed label always wins over "not named yet"
+        elif h in labels and (label.get('subject')!=labels[h].get('subject') or
                 (label.get('windows') and label['windows']!=labels[h].get('windows'))):
             blocked.add(h)
         elif label.get('windows') or label.get('kind')=='photo':

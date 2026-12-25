@@ -23,7 +23,9 @@ from workspace import ROOT, STUDIO_STORE, VIDEOS, NATIVE_STILLS, verified_source
 sys.path.insert(0,str(ROOT/'scripts'))
 from video_tools import analyze, entity_ocr
 import spatial_context
+import evidence
 import perception
+from video_tools import sensitive_text
 
 VERSION=1
 CACHE=STUDIO_STORE+'/source-analysis-v1'
@@ -135,6 +137,7 @@ def validate(record, expected):
                      or not all(finite(v) for v in r) or not 0<=r[0]<r[1]<=seconds for r in ranges):
                 raise ValueError('Invalid cached source ranges')
         sheet_bytes(data['sheet'])
+        sensitive_text.validate(data)
         spatial_context.validate_planes(data)
     else:
         if (any(type(data.get(k)) is not int or data[k]<=0 for k in ('width','height'))
@@ -665,6 +668,7 @@ def director_summary(data,kind):
     if kind=='video':
         return dict(stream_metadata=data.get('stream_metadata',{'status':'legacy_not_measured'}),scene_ranges=data['scenes'][:48],audio_activity=data['talk'][:48],
                     visual_context=spatial_context.context(data,compact=True),
+                    evidence_moments=evidence.moments(data),
                     inactive_ranges=data['dead'][:48],ocr_candidate_seconds=[r['at'] for r in data['text'][:48]],named_text_candidates=named_text,object_candidates=context)
     return dict(width=data['width'],height=data['height'],sharp_score=data['sharp_score'],
                 ocr_candidate=bool(data['text']),named_text_candidates=named_text,object_candidates=context)

@@ -138,24 +138,31 @@ def transcript(path):
     return out
 
 
-def ocr_words(path):
-    """Existing OCR confidence rule, shared by a still and each video frame."""
+def ocr_words(path, lines=None):
+    """Existing OCR confidence rule, shared by a still and each video frame.
+    `lines` collects every readable line, before the word list is shortened, for the private number check."""
     result = subprocess.run(["tesseract", str(path), "-", "--psm", "11", "tsv"],
                             capture_output=True, text=True, check=True, timeout=20)
-    words = []
+    words, grouped = [], {}
     for line in result.stdout.splitlines()[1:]:
         c = line.split("\t")
+        if lines is not None and len(c) == 12 and c[11].strip() and float(c[10]) >= 30:
+            grouped.setdefault(tuple(c[1:5]), []).append(c[11].strip())
         if len(c) == 12 and c[11].strip() and float(c[10]) >= 70:
             w = c[11].strip()
             if sum(ch.isalnum() for ch in w) >= 3:
                 words.append(w)
+    if lines is not None:
+        lines += [" ".join(g) for g in grouped.values()]
     return words[:20]
 
 
-def text_frames(path, step=1.0, min_words=2):
+def text_frames(path, step=1.0, min_words=2, sensitive=None):
     """OCR every `step` s on the proxy (upscaled 2x for small print). Keeps frames with >= min_words
     confident words of 3+ letters/digits."""
     import cv2
+    if sensitive is not None:
+        from video_tools.sensitive_text import kinds
     cap = cv2.VideoCapture(path)
     fps = cap.get(cv2.CAP_PROP_FPS) or 15
     n = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
@@ -171,7 +178,13 @@ def text_frames(path, step=1.0, min_words=2):
             g = cv2.cvtColor(f, cv2.COLOR_BGR2GRAY)
             g = cv2.resize(g, None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC)
             cv2.imwrite(img, g)
-            words = ocr_words(img)
+            lines = [] if sensitive is not None else None
+            words = ocr_words(img, lines)
+            if lines:
+                # Neighboring lines too: a number is often printed under its street or label.
+                certain, possible = kinds(lines + [" ".join(p) for p in zip(lines, lines[1:])])
+                if certain or possible:
+                    sensitive["seconds" if certain else "possible"].append(i / fps)
             if len(words) >= min_words:
                 out.append({"at": r2(i / fps), "words": words[:20]})
     cap.release()
@@ -356,7 +369,13 @@ def video_analysis(original, tmp, *, no_transcript=False, no_subjects=False, stu
     if err: e["errors"]["dead"] = err
     e["dead"] = complement(active,total) if active is not None else None
     measure("sharp",sharpness,path,e["scenes"],0.5 if studio else 0.25,total if studio else None)
-    measure("text",text_frames,path,1.0,1 if studio else 2)
+    numbers = {"seconds":[],"possible":[]} if studio else None
+    measure("text",text_frames,path,1.0,1 if studio else 2,numbers)
+    if studio:
+        from video_tools.sensitive_text import covered
+        cut = covered(numbers["seconds"],total)
+        e["sensitive_text"] = dict(status="measured",seconds=cut,
+            possible=[c for c in covered(numbers["possible"],total) if c not in cut])
     if not no_transcript: measure("transcript",transcript,original)
     if not no_subjects:
         if studio:

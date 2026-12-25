@@ -44,3 +44,17 @@ A manually selected, owner-only Studio workflow input `preflight_only` provision
 See [Semantic handoff audit](SEMANTIC_HANDOFF_AUDIT.md) for the baseline 54 handoffs, existing limitations, and first verified translation corrections. The private creative receipt separately reports VFX selection, node IDs and reported execution; this is not a judgment of whether the intended viewer effect was achieved.
 
 The voice and VFX drafts are reconciled on #378. The Director receives the same calibrated voice and actual registered manual/native capability vocabulary; exact source role, purpose, effect and VFX selection are separated. The 54-row audit includes each remaining limitation. Context receipt version 3 is deliberately incompatible with reinterpretation of old version-2 decisions. No live footage or hosted preflight in the combined pass.
+
+## Footage access: measurements decide, not the label model
+
+Jay, 2026-12-25: the contact-sheet model must not reduce detailed measurements to one constrained choice. It sees one small frame per second, runs at intake before the deep measurements, and receives none of them.
+
+- **What it can do now:** suggest. Its named ranges are kept unchanged beside the open footage. It cannot hold an original, shorten it or choose its use.
+- **What is editable:** the whole original minus sensitive seconds and flat (black or featureless) frames, as `use: review`, `access: measured`. Blur, stillness and silence are ranked, never removed. `scripts/studio/source_access.py`.
+- **What still blocks:** Jay's reviewed labels and ranges, screens, `exclude_test`, privacy verdicts, conflicts with a reviewed hint, a changed source. `video_labels.MODEL_HOLDS` lists the only reasons that open. Tag and reveal pieces still need item evidence; money, facts and final approval are unchanged.
+- **Sensitive seconds:** `scripts/video_tools/sensitive_text.py` checks every OCR line for phone, card/account numbers and street addresses before the word list is shortened. It saves seconds, never the text. The label's cuts are added to these, never replaced. A bare ten-digit number is a question, because style numbers look the same. Older receipts only have a shortened word list and say `saved_words_only`.
+- **Added-up evidence:** `scripts/studio/evidence.py` joins hand landmarks, object boxes, shared movement, mask and relative depth. Two or more agreeing signals become an `evidence_moments` candidate with its proof. One signal, or a disagreement with the label, becomes an `open_questions` entry.
+
+Limits: OCR reads about once a second at proxy size, so small or brief numbers can be missed and every draft still needs Jay's look. Hand and object samples are twice a second and thin out on clips over 32 seconds. The hand/object thresholds are untuned on real footage. The label model still runs at intake; open questions are recorded, and no model is asked them yet.
+
+Compare the old gate with measured access on saved receipts (counts only, no media or model): `python3 scripts/studio/source_access.py --labels studio-labels.json --analysis studio-analysis.json --inputs studio-inputs.json`.

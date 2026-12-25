@@ -39,7 +39,7 @@ A waiting batch lacks a clean opening or enough footage. It stays indexed and is
 
 The phone drop and the indexed vault are one pool of originals. Use the phone copy when both aliases match.
 A private activity review can suggest technically usable seconds without changing source permission.
-An unclassified clip still needs content evidence. A held source cannot be admitted by a note or a matching location.
+In Studio, an unclassified clip, or one held only because the label model was unsure, is opened from its own measurements (Jay 2026-12-25; see [Footage access](STUDIO_CONTEXT_HANDOFF.md#footage-access-measurements-decide-not-the-label-model)). Elsewhere an unclassified clip still needs content evidence. A held source cannot be admitted by a note or a matching location.
 The day files in the private review folder link back to the original sources. Use the date, revision and row to correct boundaries.
 
 ## Connect Drive once

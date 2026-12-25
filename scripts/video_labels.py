@@ -143,13 +143,42 @@ def crop_ok(row):
             and number(row.get('duration')) and c['start_ms']<c['end_ms']<=row['duration']*1000)
 
 
+# Reasons that mean only "the small model was unsure or answered badly". They say nothing
+# against the footage, so Studio measures it instead of losing it (Jay 2026-12-25).
+# A screen, a privacy verdict, a conflict with a reviewed hint and a test exclusion are not here.
+MODEL_HOLDS = {'low confidence','unrecognized subject','invalid description','no evidence windows',
+               'invalid timing','invalid visual candidate','unsupported or overlapping windows',
+               'unexpected windows','invalid response','refusal or incomplete','service unavailable'}
+
+
+def measured_row(row):
+    """An original the model could not name. Studio opens it from measurements, never from this row."""
+    return (isinstance(row,dict) and row.get('access')=='measured' and row.get('origin')=='vision'
+            and row.get('kind')=='video' and row.get('subject')=='unknown' and row.get('private') is False)
+
+
+def open_to_measurement(label):
+    """The row for a clip with no label, or one held only by the model. None keeps every other hold."""
+    label = label or {}
+    reason = label.get('hold_reason')
+    if reason not in MODEL_HOLDS and not (reason is None and label.get('subject','unknown')=='unknown'):
+        return None
+    row = dict(unknown(),private=False,kind='video',origin='vision',access='measured',
+               description='Not named yet. Use the frames and measurements.')
+    if reason: row['hold_reason'] = reason
+    cut = label.get('sensitive_seconds')
+    if isinstance(cut,list) and cut and all(type(c) is int and c>=0 for c in cut):
+        row['sensitive_seconds'] = sorted(set(cut))
+    return row
+
+
 def audit_row(row):
     """An invalid record cannot silently become an asset or a fallback."""
     if not isinstance(row,dict):
         return 'malformed'
     s = row.get('subject')
     kind = row.get('kind')
-    if not isinstance(s,str) or s not in USES or s=='unknown':
+    if not isinstance(s,str) or s not in USES or (s=='unknown' and not measured_row(row)):
         return 'unknown subject'
     if kind not in ('video','photo','screenshot') or type(row.get('private')) is not bool:
         return 'missing kind or privacy'
