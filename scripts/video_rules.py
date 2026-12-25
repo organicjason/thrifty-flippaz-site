@@ -102,9 +102,11 @@ def label_format():
         return dict(type='object',properties=fields,required=list(fields),additionalProperties=False)
     def choice(values):
         return dict(type='string',enum=list(values))
-    from video_labels import RANGE_USES
+    from video_labels import RANGE_USES, VISUAL_ACTIONS, VISUAL_RELATIONS, VISUAL_MATERIALS
     window_uses=sorted(set().union(*RANGE_USES.values(),*(set([v]) for k,v in USES.items() if k not in ('screen','unknown'))))
-    span=obj(dict(start=dict(type='integer'),end=dict(type='integer'),use=choice(window_uses)))
+    visual=obj(dict(action=choice(VISUAL_ACTIONS),relation=choice(VISUAL_RELATIONS),
+                    participants=dict(type='array',items=dict(type='string')),material=choice(VISUAL_MATERIALS)))
+    span=obj(dict(start=dict(type='integer'),end=dict(type='integer'),use=choice(window_uses),visual_candidate=visual))
     # Jay 2026-12-15: people, shoppers, staff and names never hold footage. Only readable
     # phone, bank/card account numbers or a home address are cut out, by second, not by clip.
     fields=dict(sensitive=dict(type='array',items=dict(type='integer')),subject=choice(USES),
@@ -120,7 +122,7 @@ def label_hold(reason):
 
 def checked_label(answer,duration):
     """No guessing at privacy or ranges. Only normalize the last partial contact-sheet cell."""
-    from video_labels import HUNT_SHOTS, valid_windows
+    from video_labels import HUNT_SHOTS, valid_windows, checked_visual
     if not isinstance(answer,dict):
         return label_hold('invalid response')
     if answer.get('subject')=='screen':
@@ -151,13 +153,19 @@ def checked_label(answer,duration):
             if (not isinstance(w,dict) or type(w.get('start'))!=int or type(w.get('end'))!=int
                     or not 0<=w['start']<w['end']<=math.ceil(duration)):
                 return label_hold('invalid timing')
+            visual=None
+            if 'visual_candidate' in w:
+                visual=checked_visual(w['visual_candidate'])
+                if visual is None:return label_hold('invalid visual candidate')
             # Drop only the seconds showing a phone/account number or address.
             start=None
             for c in range(w['start'],w['end']+1):
                 if c<w['end'] and c not in cut:
                     start=c if start is None else start
                 elif start is not None:
-                    spans.append(dict(start=start,end=min(duration,c),use=w.get('use'),evergreen=False))
+                    span=dict(start=start,end=min(duration,c),use=w.get('use'),evergreen=False)
+                    if visual is not None:span['visual_candidate']=visual
+                    spans.append(span)
                     start=None
         if not spans:
             return label_hold('no evidence windows')
@@ -198,7 +206,14 @@ def ai_label(info, sheet, budget=None):
               ", ".join(k+" to "+v for k,v in USES.items() if k not in ('screen','unknown','coffee','road') and k not in {'storefront','approach','entry','rack','fresh_rack','inspection'})+". Return [] only where no action is visible.")
     prompt += (" For coffee return morning windows showing the drink, for road return travel "
                "windows showing a walk or journey. Omit unrelated, black, frozen or unusable cells. "
-               "Include the entire continuous action where visible. Do not guess at hidden details.")
+               "Include the entire continuous action where visible. Do not guess at hidden details. "
+               "For each window give visual_candidate: choose the literal action only if visible across the cells "
+               "(otherwise unknown); split consecutive actions using the same permitted use. "
+               "Relation is only a visible apparent spatial interaction; give two generic lowercase noun phrases "
+               "in participants in actor/target order for a non-unknown relation, never brands, names or text. "
+               "For unknown use an empty participants array. Material is the apparent visible surface material "
+               "only if distinguishable in that window, otherwise unknown. A sidewalk alone does not establish "
+               "concrete; apparent holding does not establish ownership. These are candidates, not facts.")
     if info.get('candidate') in USES:
         prompt += (f" A prior activity hint is {info['candidate']}. Verify this independently against the frames. "
                    "The hint provides no permission, confidence or timing.")

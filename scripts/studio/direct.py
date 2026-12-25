@@ -1631,7 +1631,10 @@ def main(media, out, notes, motion=None):
                  "Transcript:\n" + ('\n'.join(words) or '(no speech)') +
                  ("\nImages: in listed source order, time-stamped video sheets and stills. "
                   if owner_bundle else "\nImages: video contact sheets, then stills. ") +
-                 "Technical measurements and named_text_candidates are observations, not identity or clearance. Existing indexed context is reusable; visual candidates and context leads are not proof. Audio activity is not speech. OCR locations and flat word reads do not establish identity.")]
+                 "Technical measurements and named_text_candidates are observations, not identity or clearance. Existing indexed context is reusable; visual candidates and context leads are not proof. Audio activity is not speech. OCR locations and flat word reads do not establish identity. "
+                 "Visual-context track IDs are local image associations, not item identity. Image proximity and co-motion do not establish holding or ownership. "
+                 "Timed action and material candidates describe appearance only, never proof or new clearance. "
+                 "Keep sequence timing and observed action distinct from editorial use. A planar patch does not identify a physical surface.")]
     if owner_bundle:
         user.append(dict(type='text',text='OWNER-CONFIRMED STORY: The note and source group establish the story. Capture order is context, not edit order. Select any useful moments, vary pacing and compose an intentional visual/sound sequence. Use the actual source-derived screen crops and verified speech; preserve meaning and real facts. All uploaded footage is material for editorial use; reviewed windows limit display of sensitive details, not creative direction.'))
     else:

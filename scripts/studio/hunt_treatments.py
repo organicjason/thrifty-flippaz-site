@@ -70,9 +70,20 @@ def native_binding(root,plate,source,moment,rig):
     """Reuse the exact existing native plane/material discovery, not a second renderer.
     A legacy loose binding cannot prove the original window/corners; never silently adopt it.
     """
-    identity=dict(source_sha256=sha(source),at=moment['at'],frames=moment['frames'],
+    source_sha=sha(source)
+    if 'source_context_ref' in moment:
+        from spatial_context import reviewed_native_plane
+        translated=reviewed_native_plane(moment,source_sha)
+        if moment.get('plane') is not None and moment['plane']!=translated:
+            raise ValueError('Native plane differs from reviewed context translation')
+        moment={**moment,'plane':translated}
+    identity=dict(source_sha256=source_sha,at=moment['at'],frames=moment['frames'],
         plate_sha256=sha(plate),plane=moment['plane'],rig_sha256=sha(rig/'Tracked-Title.blend'),
         provider_sha256=sha(Path(__file__)),surface_provider_sha256=sha(HERE/'surface_material.py'))
+    if 'source_context_ref' in moment:
+        from context_vfx import sha as context_sha
+        identity['source_context_sha256']=context_sha(moment['source_context_ref'])
+        identity['context_plane_review_sha256']=context_sha(moment['context_plane_review'])
     key=hashlib.sha256(json.dumps(identity,sort_keys=True).encode()).hexdigest()
     folder=root/'external'/'analysis'/('native-'+key)
     folder.mkdir(parents=True,exist_ok=True)
@@ -120,7 +131,7 @@ def inspection(src,at,frames,point,trace):
 def render(spec,media,work,output):
     root=root_from_env()
     if output.exists():raise ValueError("Choose a fresh review output")
-    if sum(m["role"]=="arrival" and bool(m.get("plane")) for m in spec["moments"])>1 or sum(m["role"]=="inspection" and bool(m.get("point")) for m in spec["moments"])>1:
+    if sum(m["role"]=="arrival" and bool(m.get("plane") or m.get("context_plane_review")) for m in spec["moments"])>1 or sum(m["role"]=="inspection" and bool(m.get("point")) for m in spec["moments"])>1:
         raise ValueError("This review entry point supports one bound arrival and one bound inspection")
     work.mkdir(parents=True,exist_ok=False)
     work=work.resolve();media=media.resolve();output=output.resolve()
@@ -130,7 +141,12 @@ def render(spec,media,work,output):
         src=moment['src'];at=moment['at'];frames=moment['frames']
         if Path(src).name!=src or not (media/src).is_file():raise ValueError('Stage a real media basename')
         role=moment['role']
-        if role=='arrival' and moment.get('plane'):
+        if role=='arrival' and (moment.get('plane') or moment.get('context_plane_review')):
+            if 'source_context_ref' in moment:
+                from spatial_context import reviewed_native_plane
+                reviewed_native_plane(moment,sha(media/src))
+            elif moment.get('context_plane_review'):
+                raise ValueError('Native plane review missing exact Studio source context')
             if frames<FRAMES:raise ValueError('Arrival shorter than native animation')
             stage=work/'arrival';stage.mkdir();(stage/'media').mkdir();(stage/'renders').mkdir()
             plate=stage/'media/stable.mp4'

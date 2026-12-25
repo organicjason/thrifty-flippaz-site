@@ -6,6 +6,7 @@ edit timing here. The existing Bridge receives exact rendered-window seeds.
 import hashlib
 import json
 import math
+import spatial_context
 
 FPS=24
 MAX_EFFECTS=3
@@ -29,7 +30,9 @@ def capability_summary(src):
                 registered_manual_node_ids=CATALOG['node_ids'],
                 native_recipes={k:dict(reference_role=v.get('reference_role'),selection='reviewed_manual_binding_only') for k,v in CATALOG['blender'].items()},
                 manual_only='manual reviewed geometry, track/mask/plane/material and exact source required; registration is not automatic selection',
-                unmeasured=['hand-object interaction','pose','surface material','plane corners','environment layout'])
+                visual_context_status={k:v for k,v in src.get('technical_analysis',{}).get('visual_context',{}).items()
+                                       if k in ('track_status','track_count','plane_status','material_identity','physical_interaction')},
+                unmeasured=['physical hand-object interaction','pose','material identity on a plane','metric environment layout'])
 
 
 def intent(plan,shot,index,src):
@@ -161,13 +164,21 @@ def stable_seed(shot,ref,n,src):
         if any(d!=(None,None) and not portrait(*d) for d in dims):continue
         if any(d==(None,None) for d in dims) and not portrait_stream(ref):continue
         q,r=boxes
+        visual=ref.get('visual_context')
+        track=None
+        if visual is not None:
+            same=[t for t in visual['tracks'] if t['label']==q['label'] and
+                  {a['sample_index'],b['sample_index']} <= {o['sample_index'] for o in t['observations']}]
+            if len(same)!=1:continue
+            track=same[0]['track_id']
         if not timed_object_match(src,q['label'],a['at'],b['at']):continue
         if max(abs(q[k]-r[k]) for k in ('x','y','w','h'))>.10:continue
         point=project(shot,q['x'],q['y'],f,n)
         if permitted_seed(point):
             return dict(kind='stable_detector_geometry_only',frame=f,point=point,
                         sample_indices=[a['sample_index'],b['sample_index']],
-                        observation_ms=round(a['at']*1000),geometry_sha256=sha([a,b]))
+                        observation_ms=round(a['at']*1000),geometry_sha256=sha([a,b]),
+                        **({'track_id':track} if track is not None else {}))
     return None
 
 def proposal(shot,src,meaning):
@@ -262,6 +273,12 @@ def resolve(plan,sources,*,apply=False):
         shot=plan['shots'][i]
         if spec is not None and i not in chosen:
             decision=dict(status='deferred_effect_budget',candidate_recipe=decision['recipe'],meaning=decision['meaning']);spec=None
+        if 'visual_context' in shot.get('source_context_ref',{}):
+            decision['surface_handoff']=spatial_context.surface_handoff(shot['source_context_ref'])
+            decision['surface_handoff']['native_eligibility']=(
+                'review_required' if shot['source_context_ref'].get('native_plane_geometry')=='full_frame_static_portrait_candidate'
+                and decision['meaning']['context_role']=='place_context' and decision['meaning']['effect'] in ('place','emphasis')
+                and round(shot['dur']*FPS)==27 else 'context_only_for_this_shot')
         if apply:
             shot['context_vfx_decision']=decision
             if spec is not None:shot['vfx']=spec;validate_shot(shot)

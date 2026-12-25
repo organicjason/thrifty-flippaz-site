@@ -657,3 +657,32 @@ The same combined draft now has an explicit regression for every one of the 19 f
 | F04 | Activity producer passes a companion caption composed from the actual episode opening and ending, scoped activity-only; private publisher refuses old first-hook-only records with no caption and preserves exact film check. | Corrected/verified; no social publication. |
 
 **Validation:** 19/19 targeted regressions passed using the actual existing Python entry points and the 6/6 worker tests (including phone-to-worker fixture). Broader offline suite: 205 discovered tests, 204 passed, one private asset check skipped. Native-dependent pixel and external provider tests were not run: local OpenCV/scenedetect/auto-editor and private packaged assets/production font files are not present in this checkout. Blender executable exists but this is not native scene asset readiness. Two previously unbuilt producer capabilities remain outside this follow-up. No new footage test until the live runtime/asset checks and owner review of the remaining capabilities are satisfactory.
+
+## Recognition handoff follow-up — 2026-12-25
+
+Four stages, same existing toolchain and private source receipts. The draft adds
+no new model request, renderer, provider, workflow, or persistent data store.
+
+| Stage | Producer → consumer | Evidence and limits |
+|---|---|---|
+| 1. Object continuity | Existing YOLO saved normalized boxes → `spatial_context.tracklets` → Director bounded summary → sealed shot references → existing optical/depth VFX seed selector | Mutual-unique adjacent same-class association; no scene-cut, missing-sample, or ambiguous association. These are local image tracklets, not item identity, re-identification, dense tracking or proof of hands. Existing rendered-plate TAPIR/SAM2/depth checks remain authoritative. |
+| 2. Action and relationships | Existing contact-sheet label call → canonical window + separate structured visual candidate → existing label window validator → moment index → private report / Studio source policy → exact shot context | Distinct visible action, relationship with ordered generic participants, appearance material, and unknown. Co-motion/proximity/overlap and image-position changes remain geometric hypotheses; never a transaction, physical interaction, pose or clearance. Existing cached labels are not rerun. Sensitive seconds remain excluded. |
+| 3. Plane and material | Existing OpenCV decoded detector sample loop → bounded feature flow + backward consistency + homography/inliers → existing immutable source receipt → Director/shot scope → explicit material/plane review handoff | At most 48 sampled pairs, one lower-frame patch per pair. A homography is not proof of ground, plane identity, physical depth or material; sampled appearance candidates and reviewed vocabulary do not establish association. Legacy receipts explicitly say unmeasured. Only concrete/asphalt have native material profiles. |
+| 4. Editing/native integration | Existing Director, compiler's final shot window, source-context sealing and VFX resolver → exact track seed or explicit native plane handoff → existing Hunt native binding, OpenCV per-frame plane pose, actual texture sampling, pinned Blender rig | Source and context hash, reviewed patch/material/aspect/focal, exact 27-frame static portrait interval required. Native binding consumes the reviewed translation and records the context hash in its existing receipt. Unqualified shots remain context-only; no automatic native rendering or unverified material claim. |
+
+Offline fixture verification: `test_spatial_context.py` ran 7 tests: 6 passed,
+1 skipped locally because OpenCV is not installed. Its local selector test
+exercises real proposal/replay logic but mocks the downstream CV-dependent
+validator when OpenCV is unavailable. The existing source-analysis suite ran 8
+passing tests and 1 blocked by absent SceneDetect. Existing context-handoff
+suite is also subject to missing OpenCV. Python compilation passed. The
+existing no-media Studio preflight now includes these fixtures and native
+array/receipt tests under installed runtime dependencies. Earlier base-connection
+preflight run 51806792025 passed, including pinned VFX/OCR installation and
+private receipt I/O; that is not proof of the new commit's runtime tests.
+
+No actual footage, inference, production merge, or publication. Existing
+physical action/hand pose recognition, metric environmental reconstruction,
+automatic material-to-plane association, general object tracking, and native
+animation visual quality remain unverified. These are explicit capability limits,
+not silently converted into verified facts or automatic effects.

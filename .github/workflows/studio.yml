@@ -67,6 +67,12 @@ jobs:
           echo "WHISPER_MODEL=$speech_model" >> "$GITHUB_ENV"
           echo "HF_HUB_OFFLINE=1" >> "$GITHUB_ENV"
           HF_HUB_OFFLINE=1 python3 scripts/studio/source_analysis.py --check-tools
+      - name: Verify recognition and native handoff contracts without footage
+        if: inputs.preflight_only
+        run: |
+          export PYTHONPATH=scripts/studio:scripts:scripts/story_history
+          python3 -m unittest -v test_spatial_context test_source_analysis test_context_handoffs test_context_vfx test_hunt_treatments test_surface_material
+          echo "Recognition, source/shot sealing, VFX selection and native plane/material fixture checks passed; no footage or model request" >> "$GITHUB_STEP_SUMMARY"
       - name: Drive sign-in
         env:
           VIDEO_DRIVE_JSON: ${{ secrets.VIDEO_DRIVE_JSON }}

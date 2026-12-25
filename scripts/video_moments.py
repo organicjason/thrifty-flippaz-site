@@ -227,6 +227,15 @@ def matrix(labels,events,links):
                 add('routine','morning')
             if r.get('use') in ('processing','storage','fulfillment','listing'):
                 add('routine','inventory')
+            from video_labels import checked_visual
+            visual=checked_visual(s.get('visual_candidate'))
+            if visual is not None:
+                # Separate from reviewed object tags and source/story eligibility.
+                add('visual_candidate_action',visual['action'])
+                add('visual_candidate_relation',visual['relation'])
+                add('visual_candidate_material',visual['material'])
+                for j,term in enumerate(visual['participants']):
+                    add('visual_candidate_participant_'+str(j+1),term)
             for term in s.get('objects',[]):
                 add('object',words(term))
             add('candidate',r.get('candidate_unit'))

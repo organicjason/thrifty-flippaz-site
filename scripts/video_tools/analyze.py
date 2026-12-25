@@ -210,7 +210,42 @@ def detection_candidates(frame):
     return best,ranked
 
 
-def subjects(path, step=0.5, studio_seconds=None):
+def planar_patch(first, second, first_ms, last_ms):
+    """Existing OpenCV flow/RANSAC; candidate patch, never ground or material ID."""
+    import cv2
+    import numpy as np
+    if first.shape != second.shape or first.ndim != 2:return None
+    h,w=first.shape
+    quad=np.float32([[.23*w,.58*h],[.77*w,.58*h],[.77*w,.88*h],[.23*w,.88*h]])
+    mask=np.zeros_like(first)
+    cv2.fillConvexPoly(mask,quad.astype('int32'),255)
+    points=cv2.goodFeaturesToTrack(first,120,.015,7,mask=mask)
+    if points is None or len(points)<16:return None
+    nxt,st,_=cv2.calcOpticalFlowPyrLK(first,second,points,None,winSize=(31,31),maxLevel=3)
+    if nxt is None or st is None:return None
+    back,sb,_=cv2.calcOpticalFlowPyrLK(second,first,nxt,None,winSize=(31,31),maxLevel=3)
+    if back is None or sb is None:return None
+    keep=(st.ravel()==1)&(sb.ravel()==1)&(np.linalg.norm((back-points).reshape(-1,2),axis=1)<1.5)
+    if keep.sum()<16:return None
+    a,b=points[keep],nxt[keep]
+    mat,inliers=cv2.findHomography(a,b,cv2.RANSAC,2.)
+    if mat is None or inliers is None or not np.isfinite(mat).all() or inliers.sum()<12 or inliers.mean()<.75:return None
+    inl=inliers.ravel().astype(bool)
+    # Exclude a tiny cluster of salient pixels masquerading as whole patch support.
+    if np.ptp(a[inl,0,0])<.22*w or np.ptp(a[inl,0,1])<.12*h:return None
+    reproj=cv2.perspectiveTransform(a[inl],mat)
+    rms=float(np.sqrt(np.mean(np.sum((reproj-b[inl])**2,axis=2))))
+    target=cv2.perspectiveTransform(quad[None],mat)[0]
+    if not np.isfinite(target).all() or not cv2.isContourConvex(target) or rms>2:return None
+    area=cv2.contourArea(target)/cv2.contourArea(quad)
+    if not .65<=area<=1.5 or (target<0).any() or (target>np.array([w-1,h-1])).any():return None
+    def normalized(q):return (q/np.array([w,h])).round(6).tolist()
+    return dict(first_ms=first_ms,last_ms=last_ms,first_quad=normalized(quad),
+                last_quad=normalized(target),inliers=int(inliers.sum()),rms_px=round(rms,4),
+                coordinate_space='normalized_decoded_proxy',frame_width=w,frame_height=h)
+
+
+def subjects(path, step=0.5, studio_seconds=None, plane_sink=None):
     """Detected object/person candidates per sample; original dominant-box contract retained."""
     import cv2
     cap=cv2.VideoCapture(path)
@@ -218,6 +253,7 @@ def subjects(path, step=0.5, studio_seconds=None):
     n=int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
     every=max(1,round(fps*step))
     raw=[]
+    previous_gray=None
     positions=((min(n-1,round(t*fps)),t) for t in (i*step for i in range(math.ceil(studio_seconds/step)))) if studio_seconds is not None else ((i,i/fps) for i in range(0,n,every))
     try:
         for i,t in positions:
@@ -225,6 +261,16 @@ def subjects(path, step=0.5, studio_seconds=None):
             ok,f=cap.read()
             if not ok: break
             best,candidates=detection_candidates(f)
+            if plane_sink is not None and plane_sink['status']!='unavailable':
+                # Use the same decoded frames as the detector, bounded to 48 pairs.
+                gray=cv2.cvtColor(f,cv2.COLOR_BGR2GRAY)
+                if previous_gray is not None and len(raw)%8==1 and len(plane_sink['patches'])<48:
+                    try:
+                        p=planar_patch(previous_gray,gray,round((t-step)*1000),round(t*1000))
+                        if p:plane_sink['patches'].append(p)
+                    except (cv2.error,ValueError,ArithmeticError):
+                        plane_sink.update(status='unavailable',patches=[])
+                previous_gray=gray
             raw.append(dict(at=r2(t),**{k:r2(best[k]) if best else None for k in ("x","y","w","h")},
                             label=best["label"] if best else None,detections=candidates,frame_width=int(f.shape[1]),frame_height=int(f.shape[0])))
     finally:
@@ -311,7 +357,12 @@ def video_analysis(original, tmp, *, no_transcript=False, no_subjects=False, stu
     measure("sharp",sharpness,path,e["scenes"],0.5 if studio else 0.25,total if studio else None)
     measure("text",text_frames,path,1.0,1 if studio else 2)
     if not no_transcript: measure("transcript",transcript,original)
-    if not no_subjects: measure("subjects",subjects,path,0.5,total if studio else None)
+    if not no_subjects:
+        if studio:
+            planes=dict(status='measured_candidates',patches=[])
+            measure("subjects",subjects,path,0.5,total,planes)
+            e['planar_observations']=planes
+        else:measure("subjects",subjects,path,0.5,None)
     if not e["errors"]: del e["errors"]
     if studio:
         # Pixel evidence from the same proxy; no source name or private ID is

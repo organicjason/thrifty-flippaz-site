@@ -22,6 +22,7 @@ import uuid
 from workspace import ROOT, STUDIO_STORE, VIDEOS, NATIVE_STILLS, verified_source_digest, working_digest
 sys.path.insert(0,str(ROOT/'scripts'))
 from video_tools import analyze, entity_ocr
+import spatial_context
 
 VERSION=1
 CACHE=STUDIO_STORE+'/source-analysis-v1'
@@ -126,6 +127,7 @@ def validate(record, expected):
                      or not all(finite(v) for v in r) or not 0<=r[0]<r[1]<=seconds for r in ranges):
                 raise ValueError('Invalid cached source ranges')
         sheet_bytes(data['sheet'])
+        spatial_context.validate_planes(data)
     else:
         if (any(type(data.get(k)) is not int or data[k]<=0 for k in ('width','height'))
                 or not finite(data.get('sharp_score')) or data['sharp_score']<0):
@@ -520,6 +522,11 @@ def validate_handoff(handoff,media,mapping,manifest='studio-analysis.json',label
             raise ValueError('Director indexed context changed or omitted')
         label=meta.get('owner_review') if owner else None
         if label is None: label=label_rows.get(meta['sha256'],{})
+        def visual_windows(windows):
+            return [dict(start=w['start'],end=w['end'],use=w['use'],visual_candidate=w['visual_candidate'])
+                    for w in windows or [] if 'visual_candidate' in w]
+        if visual_windows(row.get('policy',{}).get('windows'))!=visual_windows(label.get('windows')):
+            raise ValueError('Director timed visual candidate changed or omitted')
         for field,default in (('description',''),('objects',[]),('moments',[])):
             if row.get(field,default)!=label.get(field,default):
                 raise ValueError('Director reviewed source context changed or omitted')
@@ -547,6 +554,7 @@ def shot_context(plan,manifest,mapping,sources,*,apply=False):
     full=load_manifest(manifest,mapping)
     rows={s['src']:s for s in sources}
     binding=plan['source_context_handoff']['binding']['sources']
+    track_cache={name:spatial_context.tracklets(data) for name,data in full.items() if 'seconds' in data}
     primary=plan['shots']
     secondary=[s['vfx']['secondary'] for s in primary if s.get('vfx',{}).get('secondary')]
     for shot_index,shot in enumerate(primary+secondary):
@@ -583,6 +591,13 @@ def shot_context(plan,manifest,mapping,sources,*,apply=False):
                   stream_metadata=data.get('stream_metadata',{}),
                   named_text_candidates=[dict(c,at_seconds=[t for t in c['at_seconds'] if inside(t)]) for c in entity_ocr.saved_word_candidates(data['text']) if any(inside(t) for t in c['at_seconds'])])
         if src['kind']=='video':
+            refs['visual_context']=spatial_context.context(data,round(start*1000),round(end*1000),src=src,all_tracks=track_cache[name])
+            from context_vfx import portrait_stream
+            static=(shot.get('camera')=='static' and portrait_stream(refs) and
+                    not shot.get('owner_screen') and not shot.get('screen_crop') and not shot.get('captions') and
+                    src.get('policy',{}).get('subject')!='screen' and shot.get('speed_ramp') in (None,'none') and
+                    abs(shot.get('source_dur',shot['dur'])-shot['dur'])<.001)
+            refs['native_plane_geometry']='full_frame_static_portrait_candidate' if static else 'unqualified_shot_geometry'
             refs['scene_indices']=[i for i,(a,b) in enumerate(data['scenes']) if overlap(a,b)]
             refs['audio_activity_indices']=[i for i,(a,b) in enumerate(data['talk']) if overlap(a,b)]
             refs['inactive_indices']=[i for i,(a,b) in enumerate(data['dead']) if overlap(a,b)]
@@ -637,6 +652,7 @@ def director_summary(data,kind):
     context['interpretation']='Detector guesses, not verified object identity or absence. Reconcile with reviewed description, moments and actual contact sheet. Never use a prediction alone for brand, action, privacy, price or narrative fact. Only the deterministic adapter can select a stable geometry candidate subject to independent tracking/mask/visibility checks.'
     if kind=='video':
         return dict(stream_metadata=data.get('stream_metadata',{'status':'legacy_not_measured'}),scene_ranges=data['scenes'][:48],audio_activity=data['talk'][:48],
+                    visual_context=spatial_context.context(data,compact=True),
                     inactive_ranges=data['dead'][:48],ocr_candidate_seconds=[r['at'] for r in data['text'][:48]],named_text_candidates=named_text,object_candidates=context)
     return dict(width=data['width'],height=data['height'],sharp_score=data['sharp_score'],
                 ocr_candidate=bool(data['text']),named_text_candidates=named_text,object_candidates=context)

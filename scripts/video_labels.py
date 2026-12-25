@@ -36,6 +36,28 @@ VFX_USE_GROUP = {'inspection':'inspection','identification':'inspection',
                  'approach':'place_context','location_only':'place_context',
                  'interior':'place_context'}
 
+# Existing contact-sheet classifier vocabulary. These are visual hypotheses,
+# not new editorial uses, permissions, verified interaction or material physics.
+VISUAL_ACTIONS=('unknown','walking','reaching','grasping','holding','lifting','lowering',
+                'placing','turning','opening','closing','browsing','reading','pointing',
+                'carrying','packing','cleaning','stationary','other_visible')
+VISUAL_RELATIONS=('unknown','near','overlapping','held_candidate','on_candidate',
+                  'inside_candidate','attached_candidate')
+VISUAL_MATERIALS=('unknown','concrete','asphalt','wood','metal','glass','plastic',
+                  'fabric','leather','tile','paper','stone','cardboard','other_visible')
+
+def checked_visual(value):
+    if not isinstance(value,dict) or set(value)!= {'action','relation','participants','material'}:
+        return None
+    if value['action'] not in VISUAL_ACTIONS or value['relation'] not in VISUAL_RELATIONS or value['material'] not in VISUAL_MATERIALS:
+        return None
+    terms=value['participants']
+    if not isinstance(terms,list) or len(terms)>2 or any(not isinstance(t,str) or not re.fullmatch('[a-z][a-z -]{1,32}',t) for t in terms):
+        return None
+    if value['relation']!='unknown' and len(terms)!=2:return None
+    return dict(action=value['action'],relation=value['relation'],participants=terms,material=value['material'])
+
+
 def moment_use(moment):
     """An indexed authorization rewrite must not erase the observed action."""
     return moment.get('indexed_use',moment.get('use'))
@@ -58,6 +80,7 @@ def valid_windows(subject, windows, duration):
                 not number(a) or not number(b) or not last<=a<b<=duration or
                 type(w.get('evergreen')) is not bool):
             return False
+        if 'visual_candidate' in w and checked_visual(w['visual_candidate']) is None:return False
         if w['evergreen'] and (w.get('illustrative_only') is not True or
                 w['use'] not in HUNT_RANGES|{'morning','travel'}):
             return False
