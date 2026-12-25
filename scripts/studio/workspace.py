@@ -803,6 +803,9 @@ def main():
         plan = json.loads(path.read_text())
         reel=Path('out/reel.mp4')
         mapping=json.loads(Path('studio-inputs.json').read_text())
+        if os.environ.get('TF_VERIFIED_STAGE')=='1':
+            from source_analysis import validate_handoff
+            validate_handoff(plan.get('source_context_handoff',{}),Path('media'),mapping)
         if Path('studio-music.json').is_file(): mapping.update(json.loads(Path('studio-music.json').read_text()))
         if Path('studio-callback.json').is_file(): mapping.update(json.loads(Path('studio-callback.json').read_text()))
         attach(plan, mapping, reel)
@@ -833,6 +836,7 @@ def main():
                                                         for tech in shot['selected']}))
             receipt['music']=plan.get('music')
             receipt['music_status']=plan.get('music_status','not requested')
+        if 'source_context_handoff' in plan: receipt['source_context_handoff']=plan['source_context_handoff']['binding']
         speech=Path('studio-transcription-summary.json')
         if speech.is_file(): receipt['transcription']=json.loads(speech.read_text())
         Path('out/receipt.json').write_text(json.dumps(receipt,sort_keys=True))

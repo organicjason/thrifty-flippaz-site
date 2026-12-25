@@ -33,7 +33,10 @@ def r2(x):
 def scenes(path):
     from scenedetect import detect, ContentDetector
     out = detect(path, ContentDetector(threshold=27.0, min_scene_len=12))
-    return [[r2(a.seconds), r2(b.seconds)] for a, b in out]
+    # PySceneDetect 0.6 exposes get_seconds(); newer releases expose seconds.
+    def seconds(t):
+        return t.get_seconds() if callable(getattr(t, "get_seconds", None)) else t.seconds
+    return [[r2(seconds(a)), r2(seconds(b))] for a, b in out]
 
 
 def auto_ranges(path, edit, legacy_retry=True):
@@ -42,9 +45,16 @@ def auto_ranges(path, edit, legacy_retry=True):
         dst = os.path.join(tmp, "t.v1")
         r = subprocess.run(["auto-editor", path, "--edit", edit, "--margin", "0.3s", "--export", "v1", "-o", dst,
                             "--no-open", "--progress", "none"], capture_output=True, text=True, timeout=120)
+        # An entirely inactive interval is a valid negative measurement, not a provider failure.
+        # Recognize only auto-editor's documented empty-timeline diagnostic observed in the
+        # real Hunt test; all other errors still fail closed.
+        if r.returncode and (r.stderr or r.stdout).strip() == "Error! Timeline is empty, nothing to do.":
+            return []
         if legacy_retry and (r.returncode or not os.path.exists(dst)):
             # older/newer flags: retry with the minimum
             r = subprocess.run(["auto-editor", path, "--edit", edit, "--export", "v1", "-o", dst], capture_output=True, text=True, timeout=120)
+        if r.returncode and (r.stderr or r.stdout).strip() == "Error! Timeline is empty, nothing to do.":
+            return []
         if r.returncode or not os.path.exists(dst):
             raise RuntimeError((r.stderr or r.stdout)[-300:])
         j = json.load(open(dst))
@@ -171,48 +181,64 @@ def text_frames(path, step=1.0, min_words=2):
 _yolo = None
 
 
-def subjects(path, step=0.5):
-    """Main subject per sample: the biggest confident box, as centre x/y and size in 0..1, then smoothed."""
+def detection_candidates(frame):
+    """One existing YOLO call per frame; preserve multiple visible candidates, never facts."""
     global _yolo
-    import cv2
-    from ultralytics import YOLO
+    from ultralytics import YOLO, settings
     if _yolo is None:
+        settings.update({"sync": False})
         _yolo = YOLO(os.environ.get("YOLO_MODEL", "yolo11n.pt"))
-    cap = cv2.VideoCapture(path)
-    fps = cap.get(cv2.CAP_PROP_FPS) or 30
-    n = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
-    every = max(1, round(fps * step))
-    raw = []
-    for i in range(0, n, every):
-        cap.set(cv2.CAP_PROP_POS_FRAMES, i)
-        ok, f = cap.read()
-        if not ok:
-            break
-        h, w = f.shape[:2]
-        res = _yolo.predict(f, imgsz=640, conf=0.35, verbose=False)[0]
-        best = None
-        for b in res.boxes:
-            x0, y0, x1, y1 = (float(v) for v in b.xyxy[0])
-            area = (x1 - x0) * (y1 - y0)
-            # an item close to the centre beats a bigger box at the edge (hands hold the find mid-frame)
-            weight = area * (1.2 - abs((x0 + x1) / 2 / w - 0.5))
-            if best is None or weight > best[0]:
-                best = (weight, (x0 + x1) / 2 / w, (y0 + y1) / 2 / h, (x1 - x0) / w, (y1 - y0) / h, res.names[int(b.cls[0])])
-        raw.append({"at": r2(i / fps), "x": r2(best[1]) if best else None, "y": r2(best[2]) if best else None,
-                    "w": r2(best[3]) if best else None, "h": r2(best[4]) if best else None, "label": best[5] if best else None})
-    cap.release()
-    # smooth x/y (moving average over 5 samples, gaps filled from neighbours) so a crop glides, never jumps
-    xs = [r["x"] for r in raw]
-    last = 0.5
-    for i, x in enumerate(xs):
-        xs[i] = last if x is None else x
-        last = xs[i]
-    sm = []
-    for i in range(len(xs)):
-        win = xs[max(0, i - 2): i + 3]
-        sm.append(r2(sum(win) / len(win)))
-    for r, s in zip(raw, sm):
-        r["x_smooth"] = s
+    h, w = frame.shape[:2]
+    res = _yolo.predict(frame, imgsz=640, conf=0.35, verbose=False, device="cpu")[0]
+    candidates = []
+    for b in res.boxes:
+        x0,y0,x1,y1=(float(v) for v in b.xyxy[0])
+        x0,x1=max(0.,x0/w),min(1.,x1/w)
+        y0,y1=max(0.,y0/h),min(1.,y1/h)
+        conf=float(b.conf[0])
+        if not (x1>x0 and y1>y0 and math.isfinite(conf)):
+            continue
+        candidates.append(dict(label=str(res.names[int(b.cls[0])]),confidence=round(conf,4),
+                               x=round((x0+x1)/2,4),y=round((y0+y1)/2,4),
+                               w=round(x1-x0,4),h=round(y1-y0,4)))
+    # Preserve the original centered-largest selection for legacy reframe, and
+    # retain up to eight candidates including that selection for context.
+    best=max(candidates,key=lambda c:c["w"]*c["h"]*(1.2-abs(c["x"]-.5)),default=None)
+    ranked=sorted(candidates,key=lambda c:c["confidence"],reverse=True)[:8]
+    if best is not None and best not in ranked:
+        ranked[-1]=best
+    return best,ranked
+
+
+def subjects(path, step=0.5, studio_seconds=None):
+    """Detected object/person candidates per sample; original dominant-box contract retained."""
+    import cv2
+    cap=cv2.VideoCapture(path)
+    fps=cap.get(cv2.CAP_PROP_FPS) or 30
+    n=int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
+    every=max(1,round(fps*step))
+    raw=[]
+    positions=((min(n-1,round(t*fps)),t) for t in (i*step for i in range(math.ceil(studio_seconds/step)))) if studio_seconds is not None else ((i,i/fps) for i in range(0,n,every))
+    try:
+        for i,t in positions:
+            cap.set(cv2.CAP_PROP_POS_FRAMES,i)
+            ok,f=cap.read()
+            if not ok: break
+            best,candidates=detection_candidates(f)
+            raw.append(dict(at=r2(t),**{k:r2(best[k]) if best else None for k in ("x","y","w","h")},
+                            label=best["label"] if best else None,detections=candidates))
+    finally:
+        cap.release()
+    if studio_seconds is not None and len(raw)!=math.ceil(studio_seconds/step):
+        raise ValueError("Incomplete Studio subject sample grid")
+    xs=[]
+    last=.5
+    for r in raw:
+        last=r["x"] if r["x"] is not None else last
+        xs.append(last)
+    for i,r in enumerate(raw):
+        win=xs[max(0,i-2):i+3]
+        r["x_smooth"]=r2(sum(win)/len(win))
     return raw
 
 
@@ -249,9 +275,9 @@ def soft(fn, *a):
 
 
 def video_analysis(original, tmp, *, no_transcript=False, no_subjects=False, studio=False):
-    """One proxy and one pass through the existing tools. Studio opts out of
-    speech/YOLO: its existing owner speech path is separate, and object tracking
-    is only needed for an explicitly chosen effect."""
+    """One proxy and one pass through the existing tools. Studio uses candidate
+    detection while keeping speech in its separate verified owner speech path.
+    Dense shot-specific tracking/masks remain with the existing VFX bridge."""
     original = str(original)
     total = duration(original)
     if not math.isfinite(total) or total <= 0:
@@ -274,7 +300,7 @@ def video_analysis(original, tmp, *, no_transcript=False, no_subjects=False, stu
     measure("sharp",sharpness,path,e["scenes"],0.5 if studio else 0.25,total if studio else None)
     measure("text",text_frames,path)
     if not no_transcript: measure("transcript",transcript,original)
-    if not no_subjects: measure("subjects",subjects,path)
+    if not no_subjects: measure("subjects",subjects,path,0.5,total if studio else None)
     if not e["errors"]: del e["errors"]
     if studio:
         # Pixel evidence from the same proxy; no source name or private ID is
@@ -292,7 +318,7 @@ def video_analysis(original, tmp, *, no_transcript=False, no_subjects=False, stu
     return e
 
 
-def still_analysis(path,tmp):
+def still_analysis(path,tmp,*,detect_subjects=False):
     """Actual working still, using the same OpenCV sharpness and Tesseract OCR."""
     import cv2
     from PIL import Image
@@ -314,8 +340,14 @@ def still_analysis(path,tmp):
     if not cv2.imwrite(str(ocr_path),frame):
         raise ValueError("Still OCR input unavailable")
     words=ocr_words(ocr_path)
-    return {"width":width,"height":height,"sharp_score":round(float(cv2.Laplacian(gray,cv2.CV_64F).var()),4),
+    result={"width":width,"height":height,"sharp_score":round(float(cv2.Laplacian(gray,cv2.CV_64F).var()),4),
             "text":[{"at":0,"words":words}] if words else []}
+    if detect_subjects:
+        color=cv2.imread(str(path),cv2.IMREAD_COLOR)
+        if color is None: raise ValueError("Still detection input unavailable")
+        _,candidates=detection_candidates(color)
+        result["subjects"]=[{"at":0,"detections":candidates}]
+    return result
 
 
 def main():

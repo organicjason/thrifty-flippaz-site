@@ -7,6 +7,7 @@
   review      measured checks on the sampled rendered frames (brightness and contrast)
 """
 import math
+import os
 import subprocess
 
 import numpy as np
@@ -17,7 +18,7 @@ from video_api import Hold, need
 from video_labels import USES, classify_shot, route, unknown
 
 HUNT, SOLD = 'The_Hunt', 'What_Sold'
-WHISPER_MODEL = 'base.en'
+WHISPER_MODEL = os.environ.get('WHISPER_MODEL','base.en')
 _whisper = None
 
 

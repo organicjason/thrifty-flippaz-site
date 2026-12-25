@@ -39,14 +39,25 @@ jobs:
       - name: Install shared Studio dependencies and transcription
         run: |
           /usr/bin/python3 -m venv "$RUNNER_TEMP/studio"
-          "$RUNNER_TEMP/studio/bin/python" -m pip install -q -r scripts/studio/requirements.txt faster-whisper auto-editor==31.13.0 "click~=8.0,!=8.3.0" platformdirs tqdm
+          "$RUNNER_TEMP/studio/bin/python" -m pip install -q -r scripts/studio/requirements.txt "numpy<2.2" "opencv-python-headless<4.12" faster-whisper auto-editor==31.13.0 "click~=8.0,!=8.3.0" platformdirs tqdm matplotlib requests scipy psutil py-cpuinfo pandas seaborn ultralytics-thop
           # Reuse the existing headless OpenCV rather than install a second GUI build.
-          "$RUNNER_TEMP/studio/bin/python" -m pip install -q --no-deps scenedetect==0.7.4
+          "$RUNNER_TEMP/studio/bin/python" -m pip install -q torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cpu
+          "$RUNNER_TEMP/studio/bin/python" -m pip install -q --no-deps scenedetect==0.7.4 ultralytics==8.3.100
           echo "$RUNNER_TEMP/studio/bin" >> "$GITHUB_PATH"
+          echo "YOLO_MODEL=$RUNNER_TEMP/yolo11n.pt" >> "$GITHUB_ENV"
+          echo "YOLO_CONFIG_DIR=$RUNNER_TEMP/yolo-config" >> "$GITHUB_ENV"
+          curl --fail --location --max-time 90 --silent --show-error -o "$RUNNER_TEMP/yolo11n.pt" https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11n.pt
+          echo "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1  $RUNNER_TEMP/yolo11n.pt" | sha256sum -c -
       - uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
           key: whisper-base-en
+      - name: Provision and verify local analysis tools before staging media
+        run: |
+          speech_model=$(python3 -c "from huggingface_hub import snapshot_download; print(snapshot_download('Systran/faster-whisper-base.en', revision='3d3d5dee26484f91867d81cb899cfcf72b96be6c', allow_patterns=['model.bin','config.json','vocabulary.txt','tokenizer.json']))")
+          echo "WHISPER_MODEL=$speech_model" >> "$GITHUB_ENV"
+          echo "HF_HUB_OFFLINE=1" >> "$GITHUB_ENV"
+          HF_HUB_OFFLINE=1 python3 scripts/studio/source_analysis.py --check-tools
       - name: Drive sign-in
         env:
           VIDEO_DRIVE_JSON: ${{ secrets.VIDEO_DRIVE_JSON }}

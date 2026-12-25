@@ -117,3 +117,73 @@ auto-clamped Bezier keys and Blender motion blur. The final Studio shot uses
 second push. No new graphics renderer. Require fresh source tracking and
 choreography for another shot; this is a private recipe, not full automatic
 content treatment or volumetric reconstruction.
+
+
+### Hunt: evidence-bound treatment, not fixture replay
+
+`scripts/studio/hunt_treatments.py SPEC MEDIA WORK OUTPUT.mp4` is a private
+review entry point using the verified effects-library root, the existing
+spatial-title scene/alpha compositor and Studio renderer. Supply ordered
+`moments` with role (`arrival`, `browse`, `inspection`, `exit`), staged
+`src` basename, source `at` seconds and `frames` at 24fps.
+An arrival with a reviewed `plane` (`corners` in 540×960 TL/TR/BR/BL order,
+approximate width/height `aspect`, optional `focal_px`) regenerates the
+native camera animation from actual optical flow; failed pose quality stops
+the review, rather than replaying bundled footage. The Blender scene's
+original typography, lighting and reveal curves remain in use. A reviewed
+inspection `point` (normalized xy at the first frame) enables existing TAPIR
+reticle/loupe nodes. Roles without evidence pass through cleanly. Original
+source audio is preserved through Studio. This is a planar approximation,
+not full camera reconstruction, automatic moment detection, or editorial
+approval. No private input or generated video is committed. Product-reveal
+remains rejected, and other native scenes remain fixture-only.
+
+**Surface-matched title variant.** Add `"surface": "concrete"` (or
+`"asphalt"`) to the reviewed arrival plane. Studio rectifies the actual
+first-frame surface using the approved corners and extracts a robust median
+color and fine grain; coarse illumination and extreme debris contrast are
+suppressed. The generated, shot-private color/height maps are bound to the
+existing native title using fixed world-plane coordinates, a rough dielectric
+material, subtle bump, and reduced extrusion/height. Existing camera motion,
+type, bevel, light rig, shadow catcher, compositing and other Studio moments
+are retained. Omitting surface preserves the brass treatment. Concrete is
+the real-footage review case; asphalt is a parameter profile, not yet visually
+qualified. These photo-derived maps are approximations, not measured PBR
+scans, and the surface type and plane must be reviewed rather than inferred.
+
+
+## Context continuity and readiness (no footage test)
+
+Run the existing source adapter's read-only preflight before staging:
+`python scripts/studio/source_analysis.py --check-tools --with-vfx` in the existing private
+environment, with the checksum-pinned YOLO11n weights (`YOLO_MODEL`), local base.en snapshot,
+and `TF_VFX_LIBRARY`. It verifies the required source executables, imports, model files,
+registered VFX assets, Blender and exact Canvas package. No inference, claim, paid request or
+render. The existing Studio owner-only workflow provisions the source dependencies and runs
+the source-only check before staging; private effects still need the local verified library.
+
+One content-addressed source-analysis-v1 receipt preserves technical measurements, contact sheet,
+OCR candidates, and timed multi-object detector candidates. Existing receipts without detector
+data remain immutable and report legacy_not_measured; never analyze again implicitly. Reviewed
+semantic labels and owner-provided context remain authoritative; YOLO evidence is a candidate,
+not proof of identity, activity or absence. A completed speech scope is stored in the same
+private cache by source hash, context/verified-caption scope and exact approval hash. A changed
+approval is a different scope; unidentified speech never becomes owner captions. Empty successful
+results stay explicit; errors/interrupted claims fail terminally.
+
+The Director must consume every staged source. It receives actual label/moment context plus
+bounded candidate data and the contact sheet, and the completed private plan stores
+source_context_handoff with that evidence plus exact full receipt hashes/keys, label manifest,
+source/working bytes and speech receipt references. Existing descriptions, objects, indexed moments and scoped speech
+are retained and verified rather than reclassified. The render boundary and seal both verify
+this contract; missing or changed sources, measured fields or speech references block. Complete
+raw measurements stay in the immutable cache, not just the bounded Director packet. No new
+analysis on replay. The admitted edit spans and approved VFX seeds remain distinct from detector
+guesses; dense depth, tracking, mask and surface/camera measurements continue through the existing
+shot-specific bridge/cache and previously verified native tools.
+
+Local dependency/asset preflight and fixture-only contract checks are readiness evidence, not
+an actual new media run or a creative quality pass. No automatic VFX seed/plane/material selection
+or semantic model retry. BiRefNet remains intentionally disabled; legacy rembg/RVM are not
+qualified as Studio providers. A separately authorized real private input is required for
+full end-to-end verification. Do not rerun completed source or speech receipts.

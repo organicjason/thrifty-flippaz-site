@@ -364,20 +364,19 @@ def transcribe_staged():
         raise ValueError('Staged speech manifest mismatch')
     summary=dict(context_ok=0,context_failed=0,context_skipped=0,caption_ok=0,caption_failed=0,errors={})
     provider=ScriptProviders()
+    # Same immutable private receipt store as source analysis. Caption scope
+    # includes the exact speaker approval; context stays unattributed.
+    sys.path.insert(0,str(Path(__file__).resolve().parent/'studio'))
+    from source_analysis import Cache,CACHE,cached_speech,speech_receipt_ref
+    speech_cache=Cache(CACHE)
+    staged=json.loads(Path('studio-inputs.json').read_text())
+    speech_refs={name:{} for name in staged}
     def note_error(stage,exc):
         # Only fixed operation names and exception class, never captured speech, paths or tokens.
         name=stage+':'+type(exc).__name__
         summary['errors'][name]=summary['errors'].get(name,0)+1
         print(f'Studio transcription {name}',flush=True)
-    ready=True
-    if owner:
-        try:
-            start=time.monotonic()
-            provider.warm_transcriber()
-            print(f'Studio speech model ready in {time.monotonic()-start:.1f}s',flush=True)
-        except Exception as exc:
-            ready=False
-            note_error('model',exc)
+    # The existing provider loads lazily only on a cache miss.
     with tempfile.TemporaryDirectory() as folder:
         tmp=Path(folder)
         records=tmp/'approvals'
@@ -386,24 +385,24 @@ def transcribe_staged():
             subprocess.run(['rclone','copy','tf:'+WORK,str(records),'--drive-skip-shortcuts',
                             '--include','/owner-speech-v1/*.json','--max-size','256k'],
                            check=True,capture_output=True,timeout=120)
-        for stale in Path('media').glob('*.transcript.json'):
+        for stale in list(Path('media').glob('*.transcript.json'))+list(Path('media').glob('*.context-transcript.json')):
             stale.unlink()
-        for source in (list(Path('media')/name for name in mapping) if owner else list(Path('media').iterdir())):
+        for source in [Path('media')/name for name in staged]:
             if source.suffix.lower() not in ('.mov','.mp4','.m4v'):
                 continue
             h=file_hash(source)
-            if owner and mapping[source.name]['sha256']!=h:
+            if staged[source.name]['sha256']!=h:
                 raise ValueError('Staged speech source changed')
             record=records/'owner-speech-v1'/(h+'.json')
             approval=report[h].get('speech_approval') if owner else (json.loads(record.read_bytes()) if record.is_file() else None)
             screen=owner and mapping[source.name].get('owner_review',{}).get('use') in ('buyer_message','account_check')
-            if owner and not screen and not ready:
-                summary['context_failed']+=1
-            elif owner and not screen:
+            if owner and not screen:
                 started=time.monotonic()
                 try:
-                    context=owner_context_transcript(source,h,provider,tmp)
+                    context=cached_speech(speech_cache,source,h,'context',None,
+                                          lambda:owner_context_transcript(source,h,provider,tmp))
                     source.with_suffix('.context-transcript.json').write_text(json.dumps(dict(sha256=h,segments=context)))
+                    speech_refs[source.name]['context']=speech_receipt_ref(h,'context',None,context)
                     summary['context_ok']+=1
                     print(f'Context transcribed: source {summary["context_ok"]+summary["context_failed"]}, {len(context)} usable segments, {time.monotonic()-started:.1f}s',flush=True)
                 except Exception as exc:
@@ -413,19 +412,18 @@ def transcribe_staged():
                 summary['context_skipped']+=1
             if approval is None or screen:
                 continue
-            if not ready:
-                summary['caption_failed']+=1
-                continue
             try:
-                segments=captions(source,h,approval,provider,tmp)
-                if segments:
-                    source.with_suffix('.transcript.json').write_text(json.dumps([
-                        dict(s,start=s['start_ms']/1000,end=s['end_ms']/1000) for s in segments]))
+                segments=cached_speech(speech_cache,source,h,'caption',approval,
+                                       lambda:captions(source,h,approval,provider,tmp))
+                source.with_suffix('.transcript.json').write_text(json.dumps([
+                    dict(s,start=s['start_ms']/1000,end=s['end_ms']/1000) for s in segments]))
+                speech_refs[source.name]['caption']=speech_receipt_ref(h,'caption',approval,segments)
                 summary['caption_ok']+=1
             except Exception as exc:
                 if not owner: raise
                 summary['caption_failed']+=1
                 note_error('verified_caption',exc)
+    Path('studio-speech-references.json').write_text(json.dumps(speech_refs,sort_keys=True))
     if owner:
         # A failed recognizer must not spend money on a plan missing requested speech evidence.
         # No fabricated captions; retain the per-source diagnostics for repair.

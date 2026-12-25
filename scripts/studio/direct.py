@@ -267,7 +267,7 @@ def survey(media, work, labels):
                 for s in json.load(open(tp)):
                     if s.get('sha256')==digest and type(s.get('start_ms')) is int and type(s.get('end_ms')) is int and 0<=s['start_ms']<s['end_ms']<=d*1000+50:
                         words.append(f"{name} {s['start_ms']/1000:.1f}-{s['end_ms']/1000:.1f}s: {s['text']}")
-                        sources[-1].setdefault('verified_speech',[]).append(dict(start_ms=s['start_ms'],end_ms=s['end_ms']))
+                        sources[-1].setdefault('verified_speech',[]).append(dict(start_ms=s['start_ms'],end_ms=s['end_ms'],text=s['text']))
         elif name.lower().endswith(('.jpg', '.jpeg', '.png')):
             from PIL import Image
             data=analyzed.get(name)
@@ -290,8 +290,10 @@ finished vertical Reel that looks and feels like the two house benchmarks (Patin
 You never draw anything: you write a plan of shots, each using ONE piece from the piece library; a script renders it.
 
 How to work:
-1. First describe every source in "sources_seen": what each video shows over time (use the stamped contact
-   sheets), what each still/screenshot shows. Be literal.
+1. In "sources_seen", carry forward the existing source-bound description, objects and timed moments.
+   These are reusable discoveries, not a request to classify the same source again. Use the stamped
+   contact sheets to choose framing and resolve only context not already established. Mark unresolved
+   context unknown; do not overwrite established identities with detector guesses.
 2. Pick ONE treatment that fits what is actually there (hunt, product doc, sale reveal, comedy, BTS...).
 3. Write the plan.
 
@@ -658,7 +660,7 @@ def owner_slot_catalog(sources, sharp):
         screen = policy.get('subject') == 'screen'
         moments=source_moments(src)
         row = {k:v for k,v in src.items() if k not in ('src','digest','sharpest_moments','blurry_seconds')}
-        row.update(src=alias, image_stamp=src['src'], image_index=index, moments=moments, allowed_pieces=[], slots=[])
+        row.update(src=alias, image_stamp=src['src'], image_index=index, indexed_moments=src.get('moments',[]), moments=moments, allowed_pieces=[], slots=[])
         if src['kind']=='video':
             windows=policy.get('windows') or [dict(start=0,end=src['seconds'],use=policy['use'])]
             row['editable_frame_ranges']=[dict(start_frame=math.ceil(w['start']*render.FPS-1e-7),
@@ -1482,6 +1484,14 @@ def main(media, out, notes, motion=None):
         for src in sources:
             # No Drive identifiers are needed by the model.
             src['analyzed_report']={k:v for k,v in report[src['digest']].items() if k not in ('id','md5','source_scope','stage_label','speech_approval')}
+    evidence_binding=None
+    if os.environ.get('TF_VERIFIED_STAGE')=='1':
+        from source_analysis import handoff_manifest,validate_handoff
+        staged_mapping=json.loads(Path('studio-inputs.json').read_text())
+        if not Path('studio-speech-references.json').is_file():
+            raise ValueError('Speech reference handoff missing')
+        evidence_binding=handoff_manifest(media,staged_mapping)
+        validate_handoff(dict(binding=evidence_binding,evidence=sources),media,staged_mapping)
     facts = notes + '\n' + '\n'.join(words)
     owner_choices = None
     source_view=sources
@@ -1520,6 +1530,11 @@ def main(media, out, notes, motion=None):
         # Private sealed plan records precisely which shared direction was supplied.
         plan['creative_brief']=brief
         plan['creative_brief_sha256']=hashlib.sha256(json.dumps(brief,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
+    if evidence_binding is not None:
+        validate_handoff(dict(binding=evidence_binding,evidence=sources),media,staged_mapping)
+        # Private plan retains the semantic evidence supplied to the Director
+        # and exact content-addressed references to the complete native measurements.
+        plan['source_context_handoff']=dict(binding=evidence_binding,evidence=sources)
     reel = os.path.join(out, 'reel.mp4')
     # Preserve the first valid plan. Owner review is the actual delivered MP4,
     # not another paid review/rewrite loop which can discard a successful render.
