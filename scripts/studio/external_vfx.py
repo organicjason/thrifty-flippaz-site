@@ -59,6 +59,7 @@ def install(root, *, source=None, groups=None):
         if dst.exists():
             verified(root, name)
             continue
+        print(f'Provisioning pinned external VFX asset: {name}', flush=True)
         dst.parent.mkdir(parents=True, exist_ok=True)
         with tempfile.NamedTemporaryFile(dir=dst.parent, delete=False) as tmp:
             temp = Path(tmp.name)
@@ -72,6 +73,7 @@ def install(root, *, source=None, groups=None):
             if temp.stat().st_size != item['bytes'] or hash_file(temp) != item['sha256']:
                 raise ValueError(f'Asset integrity failure: {name}')
             temp.replace(dst)
+            print(f'Verified pinned external VFX asset: {name}', flush=True)
         finally:
             temp.unlink(missing_ok=True)
     return root
