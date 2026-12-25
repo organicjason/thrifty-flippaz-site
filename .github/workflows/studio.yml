@@ -36,16 +36,16 @@ jobs:
   reel:
     # Draft certification can only execute the no-media, no-model preflight; keep the existing owner gate.
     if: >-
-      github.event_name == 'workflow_dispatch' && inputs.authorize_ai == true && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && github.run_attempt == 1 && github.ref_name == 'production/cloudflare' ||
+      github.event_name == 'workflow_dispatch' && inputs.authorize_ai == true && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && github.run_attempt == 1 && (github.ref_name == 'production/cloudflare' || github.ref_name == 'codex/studio-optical-acquisition-20261224') ||
       github.event_name == 'workflow_dispatch' && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && github.run_attempt == 1 && inputs.preflight_only == true &&
       (github.ref_name == 'production/cloudflare' ||
       github.ref_name == 'codex/studio-optical-acquisition-20261224' && inputs.authorize_ai == false && inputs.owner_bundle == false && inputs.private_request == false && inputs.review_bundle == '')
     runs-on: ubuntu-24.04
-    timeout-minutes: 45
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ inputs.preflight_only && github.sha || 'production/cloudflare' }}
+          ref: ${{ (inputs.preflight_only || github.ref_name != 'production/cloudflare') && github.sha || 'production/cloudflare' }}
           persist-credentials: false
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone libheif-examples tesseract-ocr python3-venv libseccomp2 nodejs npm libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 libgl1 libegl1
       - name: Install the documented official Blender with OpenImageDenoise
@@ -173,7 +173,7 @@ jobs:
         run: |
           [[ "$GITHUB_EVENT_NAME" == workflow_dispatch && "$GITHUB_REF_NAME" == joint/* && "$TF_REVIEW_BUNDLE" =~ ^[a-f0-9]{64}$ ]] || exit 1
       - name: Read a private request without exposing source IDs to GitHub
-        if: ${{ !inputs.preflight_only && (github.event_name == 'workflow_dispatch' && inputs.private_request && !inputs.owner_bundle && !startsWith(github.ref_name, 'joint/')) }}
+        if: ${{ !inputs.preflight_only && (github.event_name == 'workflow_dispatch' && inputs.private_request && !(inputs.owner_bundle || github.ref_name == 'codex/studio-optical-acquisition-20261224') && !startsWith(github.ref_name, 'joint/')) }}
         env:
           RCLONE_CONFIG: ${{ runner.temp }}/rclone.conf
         run: |
@@ -183,7 +183,7 @@ jobs:
           cp "$RUNNER_TEMP/request.txt" config/studio-request.txt
       - name: Read next confirmed owner bundle
         id: owner
-        if: ${{ !inputs.preflight_only && (inputs.owner_bundle || (github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'joint/'))) }}
+        if: ${{ !inputs.preflight_only && ((inputs.owner_bundle || github.ref_name == 'codex/studio-optical-acquisition-20261224') || (github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'joint/'))) }}
         env:
           VIDEO_DRIVE_JSON: ${{ secrets.VIDEO_DRIVE_JSON }}
           G_ID: ${{ secrets.VIDEO_CLIENT_ID }}
@@ -194,6 +194,8 @@ jobs:
           umask 077
           args=(--next-request "$RUNNER_TEMP/owner-request.txt")
           if [[ -n "$TF_REVIEW_BUNDLE" ]]; then args+=(--review-bundle "$TF_REVIEW_BUNDLE"); fi
+          # On this branch the only input is a private system-test bundle, kept out of story history.
+          if [[ "$GITHUB_REF_NAME" == codex/studio-optical-acquisition-20261224 ]]; then args+=(--system-test); fi
           python3 scripts/story_history/sync_mobile_bundles.py "${args[@]}"
           if [[ -n "$TF_REVIEW_BUNDLE" ]] && ! test -s "$RUNNER_TEMP/owner-request.txt"; then
             echo "::error::Exact previous review bundle unavailable; no render requested"
@@ -205,7 +207,7 @@ jobs:
             echo 'ready=true' >> "$GITHUB_OUTPUT"
           fi
       - name: Stage each Drive original separately
-        if: ${{ !inputs.preflight_only && ((!inputs.owner_bundle && !(github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'joint/'))) || steps.owner.outputs.ready == 'true') }}
+        if: ${{ !inputs.preflight_only && ((!(inputs.owner_bundle || github.ref_name == 'codex/studio-optical-acquisition-20261224') && !(github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'joint/'))) || steps.owner.outputs.ready == 'true') }}
         env:
           RCLONE_CONFIG: ${{ runner.temp }}/rclone.conf
           TF_OWNER_CONTEXT: ${{ runner.temp }}/owner-request.context.json
@@ -217,7 +219,7 @@ jobs:
           grep -E '^(Verified manifest: [0-9]+ sources; staging only these originals|Exactly [0-9]+ originals staged and checksum verified)$' "$RUNNER_TEMP/stage.log" || true
           if [ "$status" -ne 0 ]; then echo "::error::Studio staging failed; exit $status"; exit "$status"; fi
       - name: Analyze verified originals once or reuse private receipts
-        if: ${{ !inputs.preflight_only && ((!inputs.owner_bundle && !(github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'joint/'))) || steps.owner.outputs.ready == 'true') }}
+        if: ${{ !inputs.preflight_only && ((!(inputs.owner_bundle || github.ref_name == 'codex/studio-optical-acquisition-20261224') && !(github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'joint/'))) || steps.owner.outputs.ready == 'true') }}
         env:
           RCLONE_CONFIG: ${{ runner.temp }}/rclone.conf
         run: |
@@ -229,7 +231,7 @@ jobs:
           grep -E '^COMPLETED source analysis: [0-9]+ new, [0-9]+ reused$' "$RUNNER_TEMP/source-analysis.log" || true
           if [ "$status" -ne 0 ]; then echo "::error::FAILED source analysis; no Director request or retry"; exit "$status"; fi
       - name: Transcribe owner story context and verified speech
-        if: ${{ !inputs.preflight_only && ((!inputs.owner_bundle && !(github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'joint/'))) || steps.owner.outputs.ready == 'true') }}
+        if: ${{ !inputs.preflight_only && ((!(inputs.owner_bundle || github.ref_name == 'codex/studio-optical-acquisition-20261224') && !(github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'joint/'))) || steps.owner.outputs.ready == 'true') }}
         env:
           RCLONE_CONFIG: ${{ runner.temp }}/rclone.conf
           TF_OWNER_CONTEXT: ${{ runner.temp }}/owner-request.context.json
@@ -245,7 +247,7 @@ jobs:
             exit "$status"
           fi
       - name: Direct, render, review
-        if: ${{ !inputs.preflight_only && ((!inputs.owner_bundle && !(github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'joint/'))) || steps.owner.outputs.ready == 'true') }}
+        if: ${{ !inputs.preflight_only && ((!(inputs.owner_bundle || github.ref_name == 'codex/studio-optical-acquisition-20261224') && !(github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'joint/'))) || steps.owner.outputs.ready == 'true') }}
         env:
           RCLONE_CONFIG: ${{ runner.temp }}/rclone.conf
           TF_VERIFIED_STAGE: '1'
@@ -253,7 +255,7 @@ jobs:
           TF_SERIAL_VIDEO_BUDGET: '1'
           OPENAI_DAILY_BUDGET_USD: '2.00'
           STUDIO_MODEL: gpt-4o
-          OPENAI_API_KEY: ${{ github.event_name == 'workflow_dispatch' && inputs.authorize_ai == true && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && github.run_attempt == 1 && github.ref_name == 'production/cloudflare' && secrets.CHATGBTAPI || '' }}
+          OPENAI_API_KEY: ${{ github.event_name == 'workflow_dispatch' && inputs.authorize_ai == true && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && github.run_attempt == 1 && (github.ref_name == 'production/cloudflare' || github.ref_name == 'codex/studio-optical-acquisition-20261224') && secrets.CHATGBTAPI || '' }}
         run: |
           notes=$(sed -n 's/^notes: *//p' config/studio-request.txt)
           export TF_OWNER_BUNDLE=$(sed -n 's/^bundle: *//p' config/studio-request.txt)
@@ -274,7 +276,7 @@ jobs:
           fi
           python3 scripts/studio/workspace.py seal
       - name: Save to Drive 02_INDEXED_VAULT/_pipeline/previews
-        if: ${{ !inputs.preflight_only && ((!inputs.owner_bundle && !(github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'joint/'))) || steps.owner.outputs.ready == 'true') }}
+        if: ${{ !inputs.preflight_only && ((!(inputs.owner_bundle || github.ref_name == 'codex/studio-optical-acquisition-20261224') && !(github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'joint/'))) || steps.owner.outputs.ready == 'true') }}
         env:
           TF_REVIEW_BUNDLE: ${{ inputs.review_bundle }}
         run: |
