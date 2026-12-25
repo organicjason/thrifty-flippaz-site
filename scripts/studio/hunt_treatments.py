@@ -10,6 +10,7 @@ import sys
 import cv2
 import numpy as np
 from effects_library import root_from_env, command, sha
+from surface_material import sample_surface
 
 HERE=Path(__file__).resolve().parent
 W,H,FRAMES=540,960,27
@@ -103,6 +104,10 @@ def render(spec,media,work,output):
             data=track_plane(plate,moment['plane']['corners'],moment['plane']['aspect'],moment['plane'].get('focal_px',460.))
             data['source_sha256']=sha(media/src)
             data['rig_sha256']=sha(rig/'Tracked-Title.blend')
+            if moment['plane'].get('surface'):
+                data['surface']=sample_surface(plate,moment['plane']['corners'],moment['plane']['aspect'],moment['plane']['surface'],stage/'surface')
+                data['surface']['color_sha256']=sha(data['surface']['color'])
+                data['surface']['height_sha256']=sha(data['surface']['height'])
             (stage/'binding.json').write_text(json.dumps(data,indent=2))
             command(['blender','--disable-autoexec','-b',rig/'Tracked-Title.blend','-t','8','--python-exit-code','1',
                      '--python',HERE/'native_spatial_bind.py','--',stage/'binding.json',stage/'renders/frame-'],stage)

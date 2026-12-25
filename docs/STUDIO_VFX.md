@@ -119,3 +119,16 @@ source audio is preserved through Studio. This is a planar approximation,
 not full camera reconstruction, automatic moment detection, or editorial
 approval. No private input or generated video is committed. Product-reveal
 remains rejected, and other native scenes remain fixture-only.
+
+**Surface-matched title variant.** Add `"surface": "concrete"` (or
+`"asphalt"`) to the reviewed arrival plane. Studio rectifies the actual
+first-frame surface using the approved corners and extracts a robust median
+color and fine grain; coarse illumination and extreme debris contrast are
+suppressed. The generated, shot-private color/height maps are bound to the
+existing native title using fixed world-plane coordinates, a rough dielectric
+material, subtle bump, and reduced extrusion/height. Existing camera motion,
+type, bevel, light rig, shadow catcher, compositing and other Studio moments
+are retained. Omitting surface preserves the brass treatment. Concrete is
+the real-footage review case; asphalt is a parameter profile, not yet visually
+qualified. These photo-derived maps are approximations, not measured PBR
+scans, and the surface type and plane must be reviewed rather than inferred.
