@@ -1,6 +1,6 @@
 """Capture-time index. Private Drive only. A neighboring clip never grants edit rights."""
 from collections import defaultdict
-from datetime import datetime
+from datetime import date, datetime
 import hashlib
 import json
 import math
@@ -123,13 +123,48 @@ def metadata(path):
     return dict(sha256=file_hash(path), captured=stamp, basis=basis, kind=kind)
 
 
+def filename_date(name):
+    """Date prefix on an archive video is a date hint, NOT a capture clock."""
+    path = Path(name)
+    match = re.match(r'^(20[0-9]{2}-[0-9]{2}-[0-9]{2})_', path.name)
+    if path.suffix.lower() not in VIDEOS or not match:
+        return None
+    try:
+        return date.fromisoformat(match[1]).isoformat()
+    except ValueError:
+        return None
+
+
+def with_filename_date(row, name):
+    """Reevaluate the current name even on a byte-identical cache hit."""
+    result = dict(row)
+    result.pop('filename_date', None)
+    day = filename_date(name) if result.get('captured') is None else None
+    if day:
+        result['filename_date'] = day
+    return result
+
+
+def capture_clock(path, expected_sha256):
+    """Studio's private staged-source clock, measured before conversion."""
+    row = with_filename_date(metadata(path), path.name)
+    need(row['sha256'] == expected_sha256, 'source changed during metadata handoff')
+    if path.name.lower().startswith(('studio-', 'copy_')) and row['captured']:
+        row['basis'] = 'export'
+    return {k: row[k] for k in ('captured', 'basis', 'filename_date') if k in row}
+
+
 def blocks(labels):
-    """Partition all kinds before eligibility filtering. Undated files never bridge a gap."""
-    dated, undated = [], []
+    """Partition exact clocks before eligibility; date hints never bridge a gap."""
+    dated, undated, date_only = [], [], defaultdict(list)
     for digest, row in labels.items():
         t = row.get('captured')
         if type(t) not in (int, float) or not math.isfinite(t) or t <= 0:
-            undated.append(digest)
+            day = row.get('filename_date')
+            if day:
+                date_only[day].append(digest)
+            else:
+                undated.append(digest)
             continue
         dated.append((t, digest))
     days = defaultdict(list)
@@ -140,7 +175,8 @@ def blocks(labels):
             groups.append(dict(start=t, end=t, sources=[]))
         groups[-1]['sources'].append(digest)
         groups[-1]['end'] = t
-    return dict(days=dict(days), undated=sorted(undated))
+    return dict(days=dict(days), undated=sorted(undated),
+                date_only={day: sorted(hashes) for day, hashes in sorted(date_only.items())})
 
 
 def memberships(timeline):
@@ -149,12 +185,18 @@ def memberships(timeline):
 
 
 def by_digest(files):
-    rows = {}
+    rows, hints = {}, defaultdict(set)
     for key, item in sorted(files.items()):
         h = item['sha256']
         row = rows.setdefault(h, dict(captured=item['captured'], basis=item['basis'],
                                       kind=item['kind'], ids=[]))
         row['ids'].append(key)
+        if item.get('filename_date'):
+            hints[h].add(item['filename_date'])
+    for h, days in hints.items():
+        # Conflicting alias names do not establish a date.
+        if rows[h]['captured'] is None and len(days) == 1:
+            rows[h]['filename_date'] = next(iter(days))
     return rows
 
 
@@ -170,7 +212,7 @@ def scan_sources(entries, cache, fetch, secret=None):
         need(key and re.fullmatch('[a-f0-9]{32}', md5 or ''), 'missing media identity')
         old = cache.get(key)
         if old and old['md5'] == md5:
-            files[key] = old
+            files[key] = with_filename_date(old, path.name)
             continue
         source = fetch(item)
         try:
@@ -180,7 +222,7 @@ def scan_sources(entries, cache, fetch, secret=None):
                 row['cells']=place_tokens(source,secret)
             if path.name.lower().startswith(('studio-', 'copy_')) and row['captured']:
                 row['basis'] = 'export'
-            files[key] = dict(row, md5=md5)
+            files[key] = with_filename_date(dict(row, md5=md5), path.name)
         finally:
             source.unlink(missing_ok=True)
     return files

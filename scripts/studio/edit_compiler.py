@@ -1,4 +1,4 @@
-"""Frame-exact optional owner Studio directives. No model calls or changes to source selection."""
+"""Frame-exact optional owner Studio directives and bounded context lookup. No model calls."""
 import math
 from copy import deepcopy
 
@@ -72,6 +72,80 @@ def eligible(s,src):
             if not isinstance(lo,(int,float)) or not isinstance(hi,(int,float)) or lo<end and hi>start:
                 return False
     return True
+
+def select_context_slot(slots, view, sharp, *, subject, duration, verified_text=None,
+                        allow_generic=False, used_sources=(), anchor="quality"):
+    """Rank existing legal footage slots. A named entity must occur inside the cut,
+    in an observation of the requested action, backed by timed verified OCR.
+    A source-wide tag or candidate text is not evidence. No approval or edit is created.
+    """
+    def norm(value):
+        return ' '.join(str(value).casefold().split())
+    if anchor not in ('quality','onset'):
+        raise ValueError('Unknown context anchor')
+    target = norm(verified_text) if verified_text else None
+    candidates = []
+    for row in view:
+        moments = [m for m in row.get('moments', []) if m.get('subject') == subject]
+        if not moments:
+            continue
+        # Independent unverified reclassifications cannot broaden the action.
+        # If a prior observation set is supplied, require agreement on generic
+        # roles; named evidence is still bound to current verified OCR.
+        if not target and 'prior_context_moments' in row:
+            prior = {(m.get('start_ms'),m.get('end_ms')) for m in row['prior_context_moments']
+                     if m.get('subject') == subject}
+            moments = [m for m in moments if (m.get('start_ms'),m.get('end_ms')) in prior]
+        if not moments:
+            continue
+        for ref in row.get('slots', []):
+            ident = ref['id']
+            slot = slots[ident]
+            name, at, dur = slot['src'], slot['at'], slot['dur']
+            if name in used_sources or abs(dur-duration)>1e-7 or 'footage' not in slot['allowed_pieces']:
+                continue
+            # Compute union of matching action intervals (duplicate reports cannot
+            # inflate coverage), clipped to the existing legal slot.
+            spans = sorted((max(at,m['start']), min(at+dur,m['end'])) for m in moments
+                           if m['start'] < at+dur and m['end'] > at)
+            coverage, last = 0., at
+            for lo, hi in spans:
+                coverage += max(0., hi-max(lo,last))
+                last = max(last,hi)
+            if coverage <= 0:
+                continue
+            hits = set()
+            if target:
+                for hint in (row.get('technical_analysis') or {}).get('verified_ocr_hints', []):
+                    ms = hint.get('at_ms')
+                    bounds = hint.get('observation_interval_ms')
+                    if (hint.get('match') != 'verified_text' or norm(hint.get('canonical')) != target
+                            or type(ms) is not int or not isinstance(bounds, list) or len(bounds)!=2
+                            or not all(type(v) is int for v in bounds)
+                            or not bounds[0]<=ms<bounds[1] or not at*1000<=ms<(at+dur)*1000):
+                        continue
+                    if any(m.get('start_ms')==bounds[0] and m.get('end_ms')==bounds[1]
+                           and norm(hint['canonical']) in {norm(o) for o in m.get('objects',[])}
+                           for m in moments):
+                        hits.add(ms)
+                if not hits and not allow_generic:
+                    continue
+            values = sharp.get(name, [])
+            win = values[int(at*2):int((at+dur)*2)]
+            clarity = sum(win)/len(win) if win else 0.
+            onset = min(abs(at-m['start']) for m in moments
+                        if m['start']<at+dur and m['end']>at)
+            rank = (bool(hits), len(hits), round(coverage/dur,6), -onset if anchor=='onset' else 0,
+                    not slot.get('soft'), clarity, -at, ident)
+            candidates.append((rank, dict(slot=ident, source=name, at=at, dur=dur,
+                subject=subject, verified_text=verified_text if hits else None,
+                evidence_ms=sorted(hits), action_coverage=round(coverage/dur,6),
+                clarity=round(clarity,3), owner_review=bool(slot.get('soft')),
+                fallback=bool(target and not hits))))
+    if not candidates:
+        return None
+    result = max(candidates,key=lambda x:x[0])[1]
+    return dict(result, candidate_count=len(candidates))
 
 
 # Executable bindings for the existing library, not a second library of creative rules.
@@ -333,3 +407,4 @@ def compile_plan(plan,sources,music=None):
     if changes:p['compiled_edits']=changes
     if sum(frames(s) for s in shots)<=0 or (not p.get('frame_authored') and sum(frames(s) for s in shots)>30*FPS):problems.append('Compiled timeline duration invalid')
     return p,problems
+

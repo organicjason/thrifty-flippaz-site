@@ -155,6 +155,12 @@ day memory and passes group membership to the editor.
 - Read original QuickTime dates first, then timezone-aware media creation times.
   Read EXIF Original or Digitized dates on stills. Offset-free phone dates use
   Los Angeles time. Ambiguous daylight-saving times stay undated.
+- Date-prefixed archive video filenames provide a `filename_date` hint only
+  when no embedded timestamp was recognized. The separate `date_only` index
+  makes those sources discoverable without creating a capture time or activity
+  group. Recheck the name on a byte-identical cache hit; conflicting alias dates
+  remain unresolved. Neither Drive arrival time nor a filename date establishes
+  acquisition or sale evidence.
 - Order by media time and SHA-256. Split at Pacific midnight or at least
   3,600 seconds between consecutive starts. Rebuild on each scan so late uploads
   land in their original place. Drive arrival times and file numbers never set order.
@@ -163,10 +169,17 @@ day memory and passes group membership to the editor.
   still apply. Unknown dates stay separate unless an editor supplied a session.
 - The owner-approved source in `_pipeline/capture-source.json` is read only.
   The private `capture-timeline.json` caches dates by Drive ID and checksum,
-  merges copies by SHA-256 and flags known exports. Only direct TF Intake files enter the production timeline today. Per Jay (2026-12-15) the Thrifty Flippaz library is the base and TF Intake is its phone drop. Widening is in #289. The shared workspace holds receipts and outputs. The only mutable output is
+  merges copies by SHA-256 and flags known exports. The production timeline joins
+  indexed library originals with TF Intake (#289); the library is the base and TF
+  Intake is its phone drop. The shared workspace holds receipts and outputs. The only mutable output is
   this index. An unchanged rescan writes nothing. Original files remain in place.
   A new phone-only item stays in review until it has eligible footage and labels.
   Keep both JSON files out of the repository.
+- Studio reads the clock from each staged, SHA-256 verified original before any
+  working-media conversion. The private input manifest carries `capture_clock`
+  (timestamp and basis, or a filename date hint); the Director receives it as
+  context only. Source authorization, selection windows and request order are
+  unchanged.
 
 ### Private capture review
 

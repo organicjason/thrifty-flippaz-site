@@ -1,3 +1,4 @@
+﻿import {receiveUpload,phonePicker} from "./studio-upload.js";
 // Owner-only camera-roll contact sheet. Independent of DayBook and Meta delivery.
 // Route under the existing /day owner origin only after coordinated review.
 const SHA=/^[a-f0-9]{64}$/;
@@ -39,6 +40,7 @@ export async function studioBundleReview(req,env,body=null) {
   // Re-check the existing pairing independently; no new password or cookie.
   const key=(req.headers.get("Cookie")||"").match(/(?:^|; *)__Host-tfday=([a-f0-9]{64})(?:;|$)/)?.[1];
   if(!key||await hash(key)!==await env.STATE.get("day:owner"))return json({error:"Open your paired Daily Review first."},401);
+  if(path.startsWith(NS+"/upload/"))return receiveUpload(req,env,json);
   if(req.method==="GET"&&path===NS)return new Response(HTML,{headers:{...HEADERS,"Content-Type":"text/html; charset=utf-8"}});
   if(req.method==="GET"&&path===NS+"/list"){
     const day=u.searchParams.get("date")||today(),sheet=await sheetFor(env,day);
@@ -85,7 +87,7 @@ textarea{width:100%;min-height:62px;resize:vertical;max-height:130px;background:
 .actions{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:7px}.save{background:#f5c843;color:#16261e;padding:10px 19px;border:0;border-radius:7px;font-weight:750}.save:disabled{opacity:.4}.clear{border:0;color:#f7f4e6;background:transparent;padding:8px}
 #status{font-size:13px;color:#c5dbc9;margin:6px 0 12px;min-height:20px}#progress{font-weight:650}small{font-size:11px;opacity:.8}a{color:#ffdc79}
 </style><header><div><h1>Studio bundles</h1><small>Camera-roll order · Pacific</small></div><input type="date" id="date" aria-label="Capture date"></header>
-<div id="status" role="status" aria-live="polite"></div><div id="grid" class="grid"></div>
+<section aria-label="Phone upload"><label style="display:inline-block;background:#f5c843;color:#16261e;border-radius:8px;padding:12px;font-weight:bold;cursor:pointer">Pick photos and videos<input id="phoneFiles" type="file" accept="image/*,video/*" multiple style="width:1px;opacity:0"></label><p><label for="uploadNote">Talk me through this batch like you just got back. What caught your eye or happened here? Point out anything in the photos I might miss. If you already know what you want to do with it, say that too.</label></p><button type="button" id="dictateBatch">Dictate batch note</button><textarea id="uploadNote" maxlength="2000" required placeholder="Tap here and dictate using the keyboard microphone"></textarea><button class="save" id="uploadBatch" disabled>Upload batch to Studio</button><p id="uploadStatus" role="status" aria-live="polite"></p></section><hr><div id="status" role="status" aria-live="polite"></div><div id="grid" class="grid"></div>
 <div class="bar"><textarea id="note" placeholder="Dictate or type why these go together…" aria-label="Story context" maxlength="2000"></textarea><div class="actions"><span id="progress">0 selected</span><button class="clear" id="clear">Clear</button><button class="save" id="save" disabled>Bundle</button></div></div>
 <script>
 const $=id=>document.getElementById(id), base="/day/studio";
@@ -136,5 +138,6 @@ $("save").onclick=async()=>{
     selected.clear();$("note").value="";draw();say("Bundle saved. "+a.selected+" media references; originals unchanged.");
   }catch(e){say(e.message)}finally{loading=false;sync()}
 };
+(${phonePicker.toString()})();
 load("");
 </script></html>`;

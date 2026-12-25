@@ -187,8 +187,11 @@ def classify_shot(answer, reviewed=False):
                  subject in ('screen', 'unknown'), description=text.strip(),
                  origin='reviewed' if reviewed else 'vision')
     if isinstance(answer.get('objects'), list):
-        label['objects'] = [v for v in answer['objects'][:6] if isinstance(v, str)
-                            and re.fullmatch('[a-z][a-z -]{2,48}', v)]
+        # Model/brand names can contain upper-case characters and numerals.
+        # Normalize safe literal terms instead of silently discarding them.
+        terms = [' '.join(v.casefold().split()) for v in answer['objects'][:6] if isinstance(v,str)]
+        label['objects'] = list(dict.fromkeys(v for v in terms
+                                if re.fullmatch('[a-z0-9][a-z0-9 -]{2,48}',v)))
     if 'windows' in answer:
         ranges = [dict(w) for w in answer['windows']]
         if not reviewed:
