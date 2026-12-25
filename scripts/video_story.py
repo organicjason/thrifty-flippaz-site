@@ -332,6 +332,18 @@ def render_story(d,graph,key):
     return 'private story draft'
 
 
+PRIVATE_DETAIL=re.compile(r'\S+@\S+|\d(?:[ .()+-]*\d){6,}')
+
+
+def context_segment(text,start_ms,end_ms):
+    """Keep what was said (Jay, 2026-12-25). Only an email or a phone or account length number is blanked, never the sentence."""
+    text=''.join(c if c.isprintable() else ' ' for c in text).strip()
+    text,removed=PRIVATE_DETAIL.subn('[number or email]',text)
+    money=re.search(r'[$€£]|\b(dollars?|bucks?|worth|comps?|sold for)\b',text,re.I)
+    state=('private_detail_removed' if removed else 'unverified_monetary_context_only' if money else 'unattributed_context_only')
+    return dict(start_ms=start_ms,end_ms=end_ms,text=text,speaker='unverified',semantic_status=state)
+
+
 def owner_context_transcript(source,h,provider,tmp):
     """Local speech context only. Never assert speaker identity or create publishable captions."""
     from compile_scene_graph import safe_text
