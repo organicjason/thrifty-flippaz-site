@@ -25,6 +25,8 @@ from video_tools import analyze, entity_ocr
 import spatial_context
 import evidence
 import perception
+import source_access
+import suitability
 from video_tools import sensitive_text
 
 VERSION=1
@@ -138,6 +140,12 @@ def validate(record, expected):
                 raise ValueError('Invalid cached source ranges')
         sheet_bytes(data['sheet'])
         sensitive_text.validate(data)
+        for r in data.get('price_text') or []:
+            if set(r)!={'x','y','w','h','at'} or not all(finite(v) for v in r.values()) or not 0<=r['at']<=seconds or not all(0<=r[k]<=1 for k in 'xywh'):
+                raise ValueError('Invalid cached price position')
+        speed=data.get('camera_speed')
+        if speed is not None and (not isinstance(speed,list) or len(speed)!=math.ceil(seconds*2) or not all(v is None or finite(v) and v>=0 for v in speed)):
+            raise ValueError('Invalid cached camera speed')
         spatial_context.validate_planes(data)
     else:
         if (any(type(data.get(k)) is not int or data[k]<=0 for k in ('width','height'))
@@ -590,6 +598,7 @@ def shot_context(plan,manifest,mapping,sources,*,apply=False):
             if (src['kind']!='video' or policy.get('subject')=='screen' or not any(w['start']<=start and end<=w['end'] and w['use']==shot.get('source_use') for w in windows)
                 or any(start<c+1 and end>c for c in policy.get('sensitive_seconds',[]))):
                 raise ValueError('Unreviewed VFX secondary source window')
+        if src['kind']=='video':source_access.check_private(src,data,start,end)
         def inside(t):return start<=t<end if src['kind']=='video' else t==0
         def overlap(a,b):return a<end and b>start
         def window_indices(values):return [i for i,r in enumerate(values) if inside(r['at'])]
@@ -606,6 +615,10 @@ def shot_context(plan,manifest,mapping,sources,*,apply=False):
                   stream_metadata=data.get('stream_metadata',{}),
                   named_text_candidates=[dict(c,at_seconds=[t for t in c['at_seconds'] if inside(t)]) for c in entity_ocr.saved_word_candidates(data['text']) if any(inside(t) for t in c['at_seconds'])])
         if src['kind']=='video':
+            from context_vfx import overlapping_speech as heard
+            refs['evidence_moments']=evidence.near(src,start,end)
+            refs['open_questions']=[q for q in src.get('open_questions',[]) if overlap(q['window_ms'][0]/1000,q['window_ms'][1]/1000)]
+            refs['suitability']=suitability.profile(data,start,end,speech=heard(src,start,end))
             refs['visual_context']=spatial_context.context(data,round(start*1000),round(end*1000),src=src,all_tracks=track_cache[name])
             from context_vfx import portrait_stream
             static=(shot.get('camera')=='static' and portrait_stream(refs) and
@@ -626,7 +639,8 @@ def shot_context(plan,manifest,mapping,sources,*,apply=False):
         # per sample, no label changes, no large jumps; preserve owner choices.
         pts=[]
         for i in refs['object_sample_indices']:
-            boxes=[b for b in data['subjects'][i]['detections'] if b['confidence']>=.75]
+            held=evidence.held_label(src,data['subjects'][refs['object_sample_indices'][0]]['at'],data['subjects'][refs['object_sample_indices'][-1]]['at']) if src['kind']=='video' else None
+            boxes=[b for b in data['subjects'][i]['detections'] if b['confidence']>=.75 and (held is None or b['label']==held)]
             if len(boxes)!=1:pts=[];break
             pts.append(boxes[0])
         if (len(pts)>=2 and len({b['label'] for b in pts})==1
@@ -668,7 +682,8 @@ def director_summary(data,kind):
     if kind=='video':
         return dict(stream_metadata=data.get('stream_metadata',{'status':'legacy_not_measured'}),scene_ranges=data['scenes'][:48],audio_activity=data['talk'][:48],
                     visual_context=spatial_context.context(data,compact=True),
-                    evidence_moments=evidence.moments(data),
+                    evidence_moments=evidence.moments(data),object_views=evidence.object_views(data),
+                    camera_motion=evidence.camera_states(data),readable_prices=(data.get('price_text') or [])[:48],
                     inactive_ranges=data['dead'][:48],ocr_candidate_seconds=[r['at'] for r in data['text'][:48]],named_text_candidates=named_text,object_candidates=context)
     return dict(width=data['width'],height=data['height'],sharp_score=data['sharp_score'],
                 ocr_candidate=bool(data['text']),named_text_candidates=named_text,object_candidates=context)

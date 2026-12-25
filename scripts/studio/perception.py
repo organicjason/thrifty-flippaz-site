@@ -20,7 +20,8 @@ MAX_SPARSE=64
 MAX_DENSE=15
 VOCABULARY=('jacket','coat','shirt','pants','shoe','handbag','hanger','clothing rack',
             'price tag','zipper','button','cardboard box','storage bin','shopping cart')
-MAX_WORLD_FRAMES=8
+# Same grid as the hands: eight frames across a clip could never corroborate a touch.
+MAX_WORLD_FRAMES=MAX_SPARSE
 MAX_SOURCE_DENSE_PER_BATCH=2
 _dense_remaining=MAX_SOURCE_DENSE_PER_BATCH
 

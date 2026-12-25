@@ -109,11 +109,12 @@ class LabelHasNoVeto(unittest.TestCase):
         reviewed = dict(VISION, origin='reviewed')
         self.assertEqual(A.open_policy(direct.source_policy(reviewed, 'video'), reviewed, analysis()), direct.source_policy(reviewed, 'video'))
 
-    def test_only_flat_frames_are_removed_and_no_measurement_means_no_access(self):
+    def test_quality_removes_nothing_and_no_measurement_means_no_access(self):
         data = analysis()
         data['sharp']['series'][:2] = [0, 0]
         data['sharp']['series'][8] = 5.  # blurry, still usable
-        self.assertEqual(A.measured_ranges(data, []), [(1., 8.)])
+        self.assertEqual(A.measured_ranges(data, []), [(0., 8.)])
+        self.assertEqual(A.measured_ranges(data, [3]), [(0., 3), (4, 8.)])
         row = L.open_to_measurement({})
         self.assertIsNone(A.open_policy(direct.source_policy(row, 'video'), row, None))
 
@@ -139,14 +140,6 @@ class LabelHasNoVeto(unittest.TestCase):
         moment = next(m for m in view[0]['moments'] if m['use'] == 'handling_candidate')
         self.assertTrue(any(s['at'] < moment['end'] and s['at']+s['dur'] > moment['start'] for s in slots.values()))
         self.assertFalse(any({'tag', 'reveal'} & set(s['allowed_pieces']) for s in slots.values()))
-
-    def test_comparison_counts_what_the_label_hid(self):
-        subjects, hands = handling()
-        data = analysis(subjects=subjects, hands=hands)
-        inputs, saved = {'a.mov': dict(sha256=SHA)}, {'a.mov': dict(analysis=data)}
-        held = A.compare({SHA: L.open_to_measurement({})}, saved, inputs)[0]
-        self.assertEqual((held['usable_before'], held['usable_now'], held['moments_visible_before'], held['moments_visible_now']), (0, 8, 0, 1))
-        self.assertEqual(A.compare({SHA: VISION}, saved, inputs)[0]['usable_before'], 2)
 
 
 class SurveyChain(unittest.TestCase):

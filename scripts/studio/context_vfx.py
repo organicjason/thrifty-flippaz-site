@@ -6,11 +6,12 @@ edit timing here. The existing Bridge receives exact rendered-window seeds.
 import hashlib
 import json
 import math
+import evidence
 import spatial_context
 from motion import F, FPS, to_frames
 
 MAX_EFFECTS=3
-VERSION=4
+VERSION=5
 SUPPORTED_EFFECTS={'inspection':('evidence','emphasis'),'place_context':('place','emphasis')}
 # Existing labels are not synonyms: preserve the original timed role and
 # translate only to a capability grouping. Interior is place, not arrival.
@@ -24,6 +25,9 @@ def capability_summary(src):
     policy=src.get('policy',{})
     uses={w['use'] for w in policy.get('windows') or []} or {policy.get('use')}
     groups={VFX_USE_GROUP[u] for u in uses if u in VFX_USE_GROUP}
+    if policy.get('subject')!='screen':
+        groups|={g for g,_ in evidence.roles(src,dict(native_ocr_hints=src.get('entity_ocr_context',{}).get('verified_ocr_hints',[])),0,src.get('seconds',0))}
+    visual=src.get('technical_analysis',{}).get('visual_context',{})
     return dict(automatic_candidates={g:list(SUPPORTED_EFFECTS[g]) for g in sorted(groups)}
                 if src.get('kind')=='video' and policy.get('subject')!='screen' else {},
                 conditions='final exact shot interval, timed verified text or candidate emphasis geometry, privacy, speech, visibility',
@@ -32,7 +36,8 @@ def capability_summary(src):
                 manual_only='manual reviewed geometry, track/mask/plane/material and exact source required; registration is not automatic selection',
                 visual_context_status={k:v for k,v in src.get('technical_analysis',{}).get('visual_context',{}).items()
                                        if k in ('track_status','track_count','plane_status','material_identity','physical_interaction')},
-                unmeasured=['physical hand-object interaction','pose','material identity on a plane','metric environment layout'])
+                measured_candidates=dict(handling=len(evidence.saved(src)),pose=visual.get('pose','unmeasured')),
+                unmeasured=(['physical hand-object interaction'] if not evidence.saved(src) else [])+(['pose'] if visual.get('pose','unmeasured')!='landmark_geometry_candidates' else [])+['material identity on a plane','metric environment layout'])
 
 
 def intent(plan,shot,index,src):
@@ -45,8 +50,16 @@ def intent(plan,shot,index,src):
     effect=beat.get('effect') or trace.get('effect')
     if beat.get('effect') and trace.get('effect') and beat['effect']!=trace['effect']:
         raise ValueError('Story and compiler viewer effect disagree')
+    basis='label' if group else None
+    if group is None and policy.get('subject')!='screen' and use in (None,'review','search','rollout','browsing'):
+        # No label names an inspection or a place here. Ask the measurements, and prefer
+        # the reading that the intended effect can actually use.
+        start=float(shot.get('at',0))
+        found=evidence.roles(src,shot.get('source_context_ref') or {} if use in (None,'review') else {},start,start+float(shot.get('source_dur',shot.get('dur',0))))
+        found.sort(key=lambda r:effect not in SUPPORTED_EFFECTS[r[0]])
+        if found:group,basis=found[0]
     return dict(source_use=use,subject=policy.get('subject'),observed_subject=policy.get('observed_subject',policy.get('subject')),context_role=group,
-                beat=shot.get('beat'),effect=effect,purpose=beat.get('purpose'),
+                context_basis=basis,beat=shot.get('beat'),effect=effect,purpose=beat.get('purpose'),
                 continuity={side:{k:join.get(k) for k in ('picture','sound','why','picture_frames')}
                             for side,j in (('incoming',index-1),('outgoing',index))
                             if index>=0 and 0<=j<len(plan.get('boundaries',[]))
@@ -134,6 +147,29 @@ def text_seed(shot,ref,n,role):
     return dict(kind='verified_timed_text',frame=f,point=point,size=size,canonical=canonical,
                 observation_ms=g['at_ms'],geometry_sha256=sha(g))
 
+def price_seed(shot,ref,n,src):
+    """Draw the eye to a price the footage itself shows legibly. The amount is never read out or claimed."""
+    if not portrait_stream(ref):return None
+    start=float(shot.get('at',0))
+    for r in evidence.price(src,start,start+n/FPS):
+        f=output_frame(shot,r['at'],n)
+        if f is None:continue
+        point=project(shot,r['x'],r['y'],f,n)
+        tl=project(shot,r['x']-r['w']/2,r['y']-r['h']/2,f,n);br=project(shot,r['x']+r['w']/2,r['y']+r['h']/2,f,n)
+        if permitted_seed(point) and min(tl)>=0 and max(br)<=1:
+            return dict(kind='readable_price_position',frame=f,point=point,size=[round((br[0]-tl[0])*540),round((br[1]-tl[1])*960)],
+                        observation_ms=round(r['at']*1000),geometry_sha256=sha(r))
+    return None
+
+
+def visible_until(shot,rows,after,label,n):
+    """First output frame where the object is no longer seen, or None. An effect never outlives its subject."""
+    for r in rows:
+        if r['at']>after and not any(v['label']==label for v in r['detections']):
+            return min(n,max(0,round((r['at']-float(shot.get('at',0)))*FPS)))
+    return None
+
+
 def timed_object_match(src,label,start,end):
     candidates=[]
     for m in src.get('indexed_context',{}).get('moments',[]):
@@ -141,6 +177,10 @@ def timed_object_match(src,label,start,end):
         a,b=m.get('start_ms'),m.get('end_ms')
         if type(a) is int and type(b) is int and a/1000<=start and end<b/1000:
             candidates.extend(m.get('tags',{}).get('object',[]))
+    if not candidates:
+        # Nothing reviewed names an object. Several instruments agreeing on one in the hand is enough
+        # to point the camera at it, never to name it on screen.
+        return evidence.held_label(src,start,end)==label
     return {str(v).strip().casefold() for v in candidates}=={str(label).strip().casefold()}
 
 
@@ -164,12 +204,14 @@ def stable_seed(shot,ref,n,src):
     rows=ref.get('spatial_samples',[])
     for i in range(len(rows)-1):
         a,b=rows[i:i+2]
+        held=evidence.held_label(src,a['at'],b['at'])
         if not .49<=b['at']-a['at']<=.51:continue
         f=output_frame(shot,a['at'],n)
         if f is None:continue
         boxes=[];dims=[]
         for row in (a,b):
-            candidates=[v for v in row['detections'] if v['confidence']>=.8]
+            # The person holding it is expected in frame once the held object is known.
+            candidates=[v for v in row['detections'] if v['confidence']>=.8 and (held is None or v['label']==held)]
             # Do not let a person/large surrounding object masquerade as the inspected thing.
             if len(candidates)!=1 or candidates[0]['label']=='person':break
             q=candidates[0]
@@ -192,7 +234,8 @@ def stable_seed(shot,ref,n,src):
         if max(abs(q[k]-r[k]) for k in ('x','y','w','h'))>.10:continue
         point=project(shot,q['x'],q['y'],f,n)
         if permitted_seed(point):
-            return dict(kind='stable_detector_geometry_only',frame=f,point=point,
+            gone=visible_until(shot,rows,b['at'],q['label'],n)
+            return dict(kind='stable_detector_geometry_only',frame=f,point=point,**({} if gone is None else dict(lost_frame=gone)),
                         sample_indices=[a['sample_index'],b['sample_index']],
                         observation_ms=round(a['at']*1000),geometry_sha256=sha([a,b]),
                         **({'track_id':track} if track is not None else {}))
@@ -216,9 +259,9 @@ def proposal(shot,src,meaning):
         return None,dict(status='intent_not_supported_by_recipe')
     seed=text_seed(shot,ref,n,role)
     if seed is None and role=='inspection' and effect=='emphasis':
-        seed=stable_seed(shot,ref,n,src)
+        seed=price_seed(shot,ref,n,src) or stable_seed(shot,ref,n,src)
     if seed is None:return None,dict(status='no_qualified_spatial_anchor')
-    start=seed['frame'];end=min(n,start+F(48))
+    start=seed['frame'];end=min(n,start+F(48),seed.get('lost_frame',n))
     # Preserve the existing transition's visible lead/tail. Do not start/stop
     # a tracked treatment inside a cross-shot animation.
     continuity=meaning.get('continuity',{})
@@ -228,7 +271,7 @@ def proposal(shot,src,meaning):
     a=float(shot.get('at',0))+start/FPS;b=float(shot.get('at',0))+end/FPS
     if overlapping_speech(src,float(shot.get('at',0)),float(shot.get('at',0))+n/FPS):return None,dict(status='speech_priority')
     point=seed['point']
-    if seed['kind']=='verified_timed_text':
+    if seed['kind'] in ('verified_timed_text','readable_price_position'):
         # Reuse the Hunt's reviewed optical controls, changing only timing and
         # measured spatial parameters of registered nodes.
         from hunt_treatments import inspection

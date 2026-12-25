@@ -2,6 +2,7 @@
 import math
 from copy import deepcopy
 
+import evidence
 from motion import F, FPS, BRIDGE_F, GRID_S, MIN_FOOTAGE_F, to_frames
 
 GRID_F=to_frames(GRID_S)
@@ -249,6 +250,12 @@ def editorial_intent(plan,sources,brief,music=None):
                 # Explicit choice of the already implemented technique, not a
                 # generic speed effect imposed on unrelated footage.
                 s['speed_ramp']='hero_slowmo' if effect in ('payoff','emphasis') else 'snap_in'
+        # An added push on top of a moving camera looks seasick; one that has just settled
+        # on a find earns it. Only when nobody chose a direction.
+        source_camera=evidence.camera(src,s['at'],s['at']+s.get('source_dur',s['dur'])) if src['kind']=='video' and src.get('policy',{}).get('subject')!='screen' else None
+        if 'camera' not in s and s['piece']=='footage':
+            if source_camera=='moving':s['camera']='static'
+            elif source_camera=='settles' and effect in ('emphasis','open_loop','evidence','payoff'):s['camera']='push'
         # Never invent a crop for the user, but use subject motion when the chosen
         # beat/preset expresses a real inspected object and a focal point is supplied.
         if 'camera' not in s and s.get('focal') and effect in ('emphasis','open_loop','evidence','payoff'):
@@ -264,7 +271,7 @@ def editorial_intent(plan,sources,brief,music=None):
             s['profile_grade']={k:settings['grade'][k] for k in ('contrast','red','blue') if k in settings['grade']}
         used=shot_uses(s,src)
         trace.append(dict(shot=i,beat=s.get('beat'),effect=effect,
-            purpose=beat.get('purpose'),piece=s['piece'],camera=s.get('camera'),
+            purpose=beat.get('purpose'),piece=s['piece'],camera=s.get('camera'),source_camera=source_camera,
             semantic_status='viewer_effect_not_verified',
             requested=requested,selected=used,
             requested_resolved=requested in used if requested else None,

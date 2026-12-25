@@ -20,7 +20,7 @@ Per hunt:
               times, so cuts can land on the beat (render.py "bpm"/"beats")
 Each tool fails soft: an error is written into the file's entry and the rest still runs.
 """
-import argparse, base64, hashlib, json, math, os, subprocess, sys, tempfile
+import argparse, base64, hashlib, json, math, os, re, subprocess, sys, tempfile
 
 VIDEO_EXT = (".mov", ".mp4", ".m4v", ".avi", ".mkv", ".webm")
 AUDIO_EXT = (".mp3", ".m4a", ".wav", ".aac", ".flac", ".ogg")
@@ -138,14 +138,24 @@ def transcript(path):
     return out
 
 
-def ocr_words(path, lines=None):
+PRICE = re.compile(r"\$\d{1,4}(?:[.,]\d{2})?$")
+
+
+def ocr_words(path, lines=None, prices=None):
     """Existing OCR confidence rule, shared by a still and each video frame.
-    `lines` collects every readable line, before the word list is shortened, for the private number check."""
+    `lines` collects every readable line, before the word list is shortened, for the private number check.
+    `prices` collects where a printed price is legible, never its amount."""
     result = subprocess.run(["tesseract", str(path), "-", "--psm", "11", "tsv"],
                             capture_output=True, text=True, check=True, timeout=20)
-    words, grouped = [], {}
+    words, grouped, page = [], {}, None
     for line in result.stdout.splitlines()[1:]:
         c = line.split("\t")
+        if prices is not None and len(c) == 12:
+            if c[0] == "1":
+                page = float(c[8]), float(c[9])
+            elif page and float(c[10]) >= 70 and PRICE.match(c[11].strip()):
+                x, y, w, h = (float(v) for v in c[6:10])
+                prices.append(dict(x=round((x+w/2)/page[0], 4), y=round((y+h/2)/page[1], 4), w=round(w/page[0], 4), h=round(h/page[1], 4)))
         if lines is not None and len(c) == 12 and c[11].strip() and float(c[10]) >= 30:
             grouped.setdefault(tuple(c[1:5]), []).append(c[11].strip())
         if len(c) == 12 and c[11].strip() and float(c[10]) >= 70:
@@ -157,7 +167,7 @@ def ocr_words(path, lines=None):
     return words[:20]
 
 
-def text_frames(path, step=1.0, min_words=2, sensitive=None):
+def text_frames(path, step=1.0, min_words=2, sensitive=None, prices=None):
     """OCR every `step` s on the proxy (upscaled 2x for small print). Keeps frames with >= min_words
     confident words of 3+ letters/digits."""
     import cv2
@@ -179,7 +189,10 @@ def text_frames(path, step=1.0, min_words=2, sensitive=None):
             g = cv2.resize(g, None, fx=2, fy=2, interpolation=cv2.INTER_CUBIC)
             cv2.imwrite(img, g)
             lines = [] if sensitive is not None else None
-            words = ocr_words(img, lines)
+            found = [] if prices is not None else None
+            words = ocr_words(img, lines, found)
+            if found:
+                prices += [dict(p, at=r2(i / fps)) for p in found]
             if lines:
                 # Neighboring lines too: a number is often printed under its street or label.
                 certain, possible = kinds(lines + [" ".join(p) for p in zip(lines, lines[1:])])
@@ -221,6 +234,42 @@ def detection_candidates(frame):
     if best is not None and best not in ranked:
         ranked[-1]=best
     return best,ranked
+
+
+def camera_speed(path, seconds):
+    """How fast the camera itself moves, every half second, in frame widths per second.
+    Existing OpenCV flow between two adjacent proxy frames; RANSAC keeps the background's
+    shared motion and drops a moving hand. None means it could not be measured, not still."""
+    import cv2
+    import numpy as np
+    cap=cv2.VideoCapture(path)
+    fps=cap.get(cv2.CAP_PROP_FPS) or 15
+    n=int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
+    out=[]
+    try:
+        for i in range(math.ceil(seconds*2)):
+            cap.set(cv2.CAP_PROP_POS_FRAMES,max(0,min(n-2,round(i/2*fps))))
+            pair=[]
+            for _ in range(2):
+                ok,f=cap.read()
+                if ok: pair.append(cv2.cvtColor(cv2.resize(f,(360,max(1,round(360*f.shape[0]/f.shape[1])))),cv2.COLOR_BGR2GRAY))
+            speed=None
+            if len(pair)==2:
+                points=cv2.goodFeaturesToTrack(pair[0],150,.01,8)
+                if points is not None and len(points)>=16:
+                    moved,st,_=cv2.calcOpticalFlowPyrLK(pair[0],pair[1],points,None,winSize=(31,31),maxLevel=3)
+                    keep=st.ravel()==1 if moved is not None else np.zeros(len(points),bool)
+                    if keep.sum()>=16:
+                        a,b=points[keep].reshape(-1,2),moved[keep].reshape(-1,2)
+                        mat,inliers=cv2.estimateAffinePartial2D(a,b,method=cv2.RANSAC,ransacReprojThreshold=1.5)
+                        if mat is not None and inliers.mean()>=.5:
+                            h,w=pair[0].shape
+                            center=np.array([w/2,h/2,1.])
+                            speed=round(float(np.linalg.norm(mat@center-center[:2]))/w*fps,4)
+            out.append(speed)
+    finally:
+        cap.release()
+    return out
 
 
 def planar_patch(first, second, first_ms, last_ms):
@@ -370,12 +419,15 @@ def video_analysis(original, tmp, *, no_transcript=False, no_subjects=False, stu
     e["dead"] = complement(active,total) if active is not None else None
     measure("sharp",sharpness,path,e["scenes"],0.5 if studio else 0.25,total if studio else None)
     numbers = {"seconds":[],"possible":[]} if studio else None
-    measure("text",text_frames,path,1.0,1 if studio else 2,numbers)
+    prices = [] if studio else None
+    measure("text",text_frames,path,1.0,1 if studio else 2,numbers,prices)
     if studio:
+        e["price_text"] = prices
         from video_tools.sensitive_text import covered
         cut = covered(numbers["seconds"],total)
         e["sensitive_text"] = dict(status="measured",seconds=cut,
             possible=[c for c in covered(numbers["possible"],total) if c not in cut])
+        measure("camera_speed",camera_speed,path,total)
     if not no_transcript: measure("transcript",transcript,original)
     if not no_subjects:
         if studio:

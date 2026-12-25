@@ -11,8 +11,66 @@ HAND, OBJECT = .65, .50
 TIPS = (4, 8, 12, 16, 20)
 CLOCK_MS = 70           # landmark frames are 15 fps, detector samples are every half second
 GAP_MS = 600
+EDGE = .02
+STEADY, MOVING = .08, .25   # frame widths per second; not yet tuned on real footage
 MAX_OBJECT = .5         # a box over half the frame is the room, not something in a hand
 HANDLING = {'reaching', 'grasping', 'holding', 'lifting', 'lowering', 'placing', 'turning', 'opening', 'closing', 'carrying', 'packing'}
+
+
+def detections(data):
+    """Both existing detectors on one clock: (ms, boxes)."""
+    rows = [(r['at']*1000, r['detections']) for r in data.get('subjects', [])]
+    # The general detector has no word for a jacket or a price tag. The resale vocabulary does, when provisioned.
+    samples = (data.get('perception') or {}).get('world', {}).get('samples', [])
+    world = [(r['at_ms'], [dict(label=c['label'], confidence=c['confidence'], x=(c['box'][0]+c['box'][2])/2, y=(c['box'][1]+c['box'][3])/2,
+                                w=c['box'][2]-c['box'][0], h=c['box'][3]-c['box'][1]) for c in r['candidates']]) for r in samples]
+    return rows, world
+
+
+def visible(rows, world, ms):
+    """Objects at one instant. Two of the same thing in view means which one matters is not known."""
+    seen = {}
+    for source in (rows, world):
+        near = min(source, key=lambda r: abs(r[0]-ms), default=None)
+        if near and abs(near[0]-ms) <= CLOCK_MS:
+            for d in near[1]:
+                seen.setdefault(d['label'], []).append(d)
+    return [d for same in seen.values() if len(same) == 1 for d in same]
+
+
+def object_views(data, limit=24):
+    """Stretches where one object is wholly inside the frame, not cut off by its edge."""
+    rows, world = detections(data)
+    runs_, active = [], {}
+    for ms in sorted({m for m, _ in rows}):
+        now = {}
+        for d in visible(rows, world, ms):
+            whole = (min(d['x']-d['w']/2, d['y']-d['h']/2) >= EDGE and max(d['x']+d['w']/2, d['y']+d['h']/2) <= 1-EDGE)
+            if d['label'] == 'person' or d['confidence'] < OBJECT or not whole or not .01 <= d['w']*d['h'] <= MAX_OBJECT:
+                continue
+            run = active.get(d['label'])
+            if run and ms-run['end_ms'] <= GAP_MS and scene(data, ms) == scene(data, run['end_ms']):
+                run['end_ms'] = round(ms)
+            else:
+                run = dict(object_candidate=d['label'], start_ms=round(ms), end_ms=round(ms), status='whole_box_in_frame_not_identity')
+                runs_.append(run)
+            now[d['label']] = run
+        active = now
+    keep = sorted((r for r in runs_ if r['end_ms'] > r['start_ms']), key=lambda r: r['start_ms']-r['end_ms'])[:limit]
+    return sorted(keep, key=lambda r: (r['start_ms'], r['object_candidate']))
+
+
+def camera_states(data, limit=48):
+    """Runs of the measured camera: steady, drifting, moving or not_measured."""
+    out = []
+    for i, v in enumerate(data.get('camera_speed') or []):
+        state = 'not_measured' if v is None else 'steady' if v <= STEADY else 'moving' if v >= MOVING else 'drifting'
+        a, b = i*500, min(round(data['seconds']*1000), (i+1)*500)
+        if out and out[-1]['state'] == state:
+            out[-1]['end_ms'] = b
+        else:
+            out.append(dict(state=state, start_ms=a, end_ms=b))
+    return out[:limit]
 
 
 def contacts(data):
@@ -21,18 +79,15 @@ def contacts(data):
     land = p.get('landmarks', {})
     if land.get('status') != 'measured_candidates':
         return []
-    rows = data.get('subjects', [])
+    rows, world = detections(data)
     out = []
     for s in land['samples']:
-        near = [r for r in rows if abs(r['at']*1000-s['at_ms']) <= CLOCK_MS]
-        if not near:
-            continue
-        row = min(near, key=lambda r: abs(r['at']*1000-s['at_ms']))
+        seen = visible(rows, world, s['at_ms'])
         for hand in s['hands']:
             if hand['confidence'] < HAND:
                 continue
             tips = [hand['points'][k] for k in TIPS]
-            for d in row['detections']:
+            for d in seen:
                 if d['label'] == 'person' or d['confidence'] < OBJECT or d['w']*d['h'] > MAX_OBJECT:
                     continue
                 inside = sum(abs(x-d['x']) <= d['w']/2 and abs(y-d['y']) <= d['h']/2 for x, y in tips)
@@ -133,3 +188,69 @@ def questions(data, row, possible=(), limit=12):
     for c in possible:
         ask('possible_phone_number', c*1000, (c+1)*1000, 'Is this a phone number or a product number?')
     return sorted(out, key=lambda q: (q['window_ms'], q['reason']))[:limit]
+
+
+# Direct lookups on a Director source row or a sealed shot, for any module.
+
+def saved(src):
+    return (src.get('technical_analysis') or {}).get('evidence_moments') or []
+
+
+def near(src, start, end):
+    return [m for m in saved(src) if m['start_ms'] < end*1000 and m['end_ms'] > start*1000]
+
+
+def held_label(src, start, end):
+    """The one object the instruments place in a hand for this whole interval, else None."""
+    labels = {m['object_candidate'] for m in saved(src)
+              if m['start_ms'] <= start*1000+CLOCK_MS and m['end_ms'] >= end*1000-CLOCK_MS}
+    return labels.pop() if len(labels) == 1 else None
+
+
+def price(src, start, end):
+    """Where a printed price is legible, one at a time. A rack of tags names none of them."""
+    rows = [r for r in (src.get('technical_analysis') or {}).get('readable_prices') or [] if start <= r['at'] < end]
+    return [r for r in rows if sum(o['at'] == r['at'] for o in rows) == 1]
+
+
+def roles(src, ref, start, end):
+    """Capability groups the measurements support when no label names the action. Ambiguity supports none."""
+    out = []
+    if near(src, start, end):
+        out.append(('inspection', 'measured_handling'))
+    if price(src, start, end):
+        out.append(('inspection', 'readable_price'))
+    if (src.get('policy') or {}).get('subject') == 'unknown' or (src.get('policy') or {}).get('access') == 'measured':
+        kinds = {h['kind'] for h in ref.get('native_ocr_hints', []) if h.get('match') == 'verified_text'}
+        if len(kinds) == 1:
+            out.append(({'brand': 'inspection', 'store': 'place_context'}[kinds.pop()], 'verified_text'))
+    return out
+
+
+def camera(src, start, end):
+    """What the source camera does inside one shot."""
+    states = [(max(start*1000, r['start_ms']), min(end*1000, r['end_ms']), r['state'])
+              for r in (src.get('technical_analysis') or {}).get('camera_motion') or [] if r['start_ms'] < end*1000 and r['end_ms'] > start*1000]
+    time = lambda *names: sum(b-a for a, b, s in states if s in names)
+    length = (end-start)*1000
+    if time('steady', 'drifting', 'moving') < length*.7:
+        return 'not_measured'
+    if states[-1][2] == 'steady' and time('moving') and states[-1][1]-states[-1][0] >= length*.25:
+        return 'settles'
+    if time('moving') >= length*.5 or states[-1][2] == 'moving':
+        return 'moving'
+    return 'steady' if time('steady') >= length*.7 else 'drifting'
+
+
+def interest(src, start, end):
+    """How much of a cut shows something measured: a handled object, a whole object, readable text."""
+    t = src.get('technical_analysis') or {}
+    def cover(rows):
+        at, total = start*1000, 0
+        for r in sorted(rows, key=lambda r: r['start_ms']):
+            a, b = max(at, r['start_ms']), min(end*1000, r['end_ms'])
+            if b > a:
+                total, at = total+b-a, b
+        return total/((end-start)*1000)
+    text = any(start <= t_ < end for t_ in t.get('ocr_candidate_seconds') or [])
+    return round(cover(saved(src))+.5*cover(t.get('object_views') or [])+.25*text, 1)

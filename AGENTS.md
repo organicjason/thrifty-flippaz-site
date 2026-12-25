@@ -383,3 +383,15 @@ No reply from Jay means pending, never approval.
 **Waking up:** neither assistant runs unless a session is open. Each keeps a scheduled check-in that reads open joint reviews,
 answers only when there is something new, and stops otherwise (Claude and Codex: four quiet check-ins a day each).
 
+## 14. Studio: evidence has to change behavior (Jay, 2026-12-25)
+
+"Prove contextual utilization, not just contextual availability." A field arriving in a module is not proof, and neither is a finished render.
+
+- **Every measurement needs a use:** anything offered to the Director or attached to a shot needs a test in which changing only that
+  measurement changes what a module does. If nothing acts on it yet, say so in `NOT_ACTED_ON`. `scripts/studio/test_evidence_behavior.py`
+  fails when a new field has neither, and Site check runs it.
+- **Every procedure answers to evidence:** a new effect, framing, timing or sound decision ships with a before/after test on its real decision
+  code. Switch the decision off once and confirm the test fails.
+- **Privacy is the only thing that removes footage.** Blur, motion and visibility are advice to each module about its own job.
+- **Unknown stays unknown.** A candidate can point the camera or an effect. It never becomes a name, price or claim on screen.
+- These tests prove the logic. Whether a cut is better takes real footage and Jay's eye.

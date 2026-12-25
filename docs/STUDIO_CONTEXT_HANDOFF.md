@@ -50,11 +50,34 @@ The voice and VFX drafts are reconciled on #378. The Director receives the same 
 Jay, 2026-12-25: the contact-sheet model must not reduce detailed measurements to one constrained choice. It sees one small frame per second, runs at intake before the deep measurements, and receives none of them.
 
 - **What it can do now:** suggest. Its named ranges are kept unchanged beside the open footage. It cannot hold an original, shorten it or choose its use.
-- **What is editable:** the whole original minus sensitive seconds and flat (black or featureless) frames, as `use: review`, `access: measured`. Blur, stillness and silence are ranked, never removed. `scripts/studio/source_access.py`.
+- **What is editable:** the whole original minus sensitive seconds, as `use: review`, `access: measured`. Nothing else is removed. `scripts/studio/source_access.py`.
 - **What still blocks:** Jay's reviewed labels and ranges, screens, `exclude_test`, privacy verdicts, conflicts with a reviewed hint, a changed source. `video_labels.MODEL_HOLDS` lists the only reasons that open. Tag and reveal pieces still need item evidence; money, facts and final approval are unchanged.
 - **Sensitive seconds:** `scripts/video_tools/sensitive_text.py` checks every OCR line for phone, card/account numbers and street addresses before the word list is shortened. It saves seconds, never the text. The label's cuts are added to these, never replaced. A bare ten-digit number is a question, because style numbers look the same. Older receipts only have a shortened word list and say `saved_words_only`.
 - **Added-up evidence:** `scripts/studio/evidence.py` joins hand landmarks, object boxes, shared movement, mask and relative depth. Two or more agreeing signals become an `evidence_moments` candidate with its proof. One signal, or a disagreement with the label, becomes an `open_questions` entry.
 
 Limits: OCR reads about once a second at proxy size, so small or brief numbers can be missed and every draft still needs Jay's look. Hand and object samples are twice a second and thin out on clips over 32 seconds. The hand/object thresholds are untuned on real footage. The label model still runs at intake; open questions are recorded, and no model is asked them yet.
 
-Compare the old gate with measured access on saved receipts (counts only, no media or model): `python3 scripts/studio/source_access.py --labels studio-labels.json --analysis studio-analysis.json --inputs studio-inputs.json`.
+## Connection audit: who acts on the evidence (2026-12-25)
+
+Opening the footage first left most modules blind: they still asked what the label had called the clip. Each now reads the evidence itself. The Director gives narrative intent and is not the gateway. The rule is AGENTS.md section 14; the proof is `scripts/studio/test_evidence_behavior.py`.
+
+| Module | Before | Now | Changed evidence, changed behavior |
+|---|---|---|---|
+| Clip selection (`direct.owner_slot_catalog`) | sharpest moment won | a handled object, a whole object in frame or readable text ranks first, then sharpness | move the jacket or the text and the offered cuts move |
+| Piece choice (`suitability.py`) | blurry moments hidden | blur bars tag, callout and reveal only; black or featureless frames bar anything that must show something | blur a stretch and it loses only those pieces |
+| Highlight and tracking (`context_vfx.py`) | needed a reviewed label | the object the instruments place in the hand; ends when the detector loses it | cover the object and the effect shortens, then stops |
+| Price emphasis | none | one legible printed price can get the existing loupe; the amount is never saved by this check or claimed | blurred tag or several prices: no effect |
+| Framing (`source_analysis.shot_context`) | failed when a person was in frame | follows the held object | move the object and the focal point moves |
+| Camera move (`edit_compiler.py`) | same push regardless | no added push over a moving camera; a push when it settles on an emphasis or evidence beat. A chosen direction wins | pan, settle or unmeasured give three results |
+| Room tone | label had to be on a list | unknown clips qualify when speech was checked and nothing audible overlaps | add speech or sound and it is refused |
+| Cuts and retiming | speech aware | unchanged, now covered | move the line and the cut moves; no ramp or effect over speech |
+| Title material (`surface_material.py`) | fixed preset per reviewed surface | relief, bump and roughness follow the grain measured on the plate, within 40% of the preset | smooth and rough plates differ |
+| Privacy | the plan's own list | also checked from the saved reading before render and at seal, for footage opened by measurement | a private second stops the cut even if the plan lost its list |
+
+New readings, same proxy and tools: camera speed (OpenCV flow) and the position of a legible price (Tesseract). Receipts saved before today lack both and report them as not measured.
+
+**Not acted on yet:** stillness ranges, open questions, and source-wide word or object lists reach the Director only. Graphics do not steer around hands or objects. Exposure is not measured. No reviewed plane is found automatically, so title material still needs Jay's reviewed surface. Spoken phone numbers are not detected. Evidence is not written back to day memory. The resale-word detector (jacket, price tag) is not provisioned on the runner; the general detector has no word for either, so clothing in a hand will often go unnamed there. Once provisioned it feeds moments and clip selection; highlighting and framing still need the general detector, by the earlier rule against acting on the resale detector alone. Legacy Hunt drafts (`video_story.py`) still use their label list.
+
+**Untuned on real footage:** hand and object thresholds, camera speeds `STEADY` and `MOVING`, `GRAIN`.
+
+Score saved receipts, counts only: `python3 scripts/studio/evidence_report.py --labels studio-labels.json --analysis studio-analysis.json --inputs studio-inputs.json --truth known-events.json`. The optional truth file (format in the script) adds events found, wrong moments, right object, private seconds missed and good seconds lost. Better cuts and house finish need a render and Jay.

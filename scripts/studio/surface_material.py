@@ -15,6 +15,18 @@ PROFILES = {
     'stone': {'roughness': .88, 'relief': .40, 'bump_strength': .32, 'bump_distance': .008, 'tone': .82},
 }
 
+GRAIN = .02             # typical fine detail of a rough phone-shot surface; not yet tuned on real plates
+
+
+def adapt(profile, detail):
+    """The reviewed kind sets the look; the actual surface decides how rough it is, within 40% either way."""
+    measured = float(np.std(detail))
+    scale = min(1.4, max(.6, measured/GRAIN))
+    out = dict(profile, bump_strength=round(profile['bump_strength']*scale, 4), relief=round(min(.6, profile['relief']*scale), 4),
+               roughness=round(min(1., profile['roughness']*(1+(scale-1)*.25)), 4))
+    return out, round(measured, 5)
+
+
 def sample_surface(plate, corners, aspect, surface, output):
     if surface not in PROFILES:
         raise ValueError('Select a reviewed opaque planar surface with an existing profile')
@@ -41,6 +53,7 @@ def sample_surface(plate, corners, aspect, surface, output):
     high=patch-cv2.GaussianBlur(patch,(0,0),5.5)
     detail=np.clip(high,-.14,.14)
     profile=PROFILES[surface]
+    profile,grain=adapt(profile,cv2.cvtColor(np.ascontiguousarray(detail[12:-12,12:-12]),cv2.COLOR_BGR2GRAY))
     color=np.clip(med*profile['tone']+detail*.80,0,1)
     gray=cv2.cvtColor(detail,cv2.COLOR_BGR2GRAY)
     bump=np.clip(.5+gray*2.2,0,1)
@@ -48,4 +61,4 @@ def sample_surface(plate, corners, aspect, surface, output):
     albedo=output/'surface-color.png';heightmap=output/'surface-height.png'
     if not cv2.imwrite(str(albedo),np.rint(color*255).astype(np.uint8)) or not cv2.imwrite(str(heightmap),np.rint(bump*255).astype(np.uint8)):
         raise RuntimeError('Surface maps failed to write')
-    return {**profile,'kind':surface,'color':str(albedo),'height':str(heightmap),'sample_rgb':med[::-1].tolist(),'dimensions':[width,height]}
+    return {**profile,'kind':surface,'measured_grain':grain,'color':str(albedo),'height':str(heightmap),'sample_rgb':med[::-1].tolist(),'dimensions':[width,height]}
