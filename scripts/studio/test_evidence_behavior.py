@@ -40,13 +40,14 @@ RESPONDS = dict(
     readable_prices=['test_readable_price_becomes_eligible_for_emphasis'],
     audio_activity=['test_speech_silences_effects_room_tone_and_retiming'],
     ocr_candidate_seconds=['test_frame_selection_favors_readable_text'],
+    inactive_ranges=['test_dead_time_ranks_below_the_same_view_with_something_happening'],
+    light=['test_a_tag_needs_light_and_a_dark_street_is_still_footage'],
     suitability=['test_blur_is_judged_per_piece_and_never_hides_footage'],
 )
 NOT_ACTED_ON = dict(
     stream_metadata='frame geometry guard, covered by test_context_vfx',
     visual_context='tracks, planes and dense masks, covered by test_spatial_context and test_context_vfx',
     scene_ranges='hard cuts bound every evidence run, covered by test_source_access',
-    inactive_ranges='Director reads it; no module acts on stillness yet',
     named_text_candidates='Director reads it; only verified native text drives an effect',
     object_candidates='Director reads it; modules use the per-shot samples',
     open_questions='recorded for review; nothing answers or acts on them yet',
@@ -236,11 +237,11 @@ class ChangedEvidenceChangesBehavior(unittest.TestCase):
         self.assertEqual([(w['start'], w['end']) for w in source(flat)['policy']['windows']], [(0, 10)])
         self.assertEqual(suitability.clarity([], 0, 1), 'not_measured')
 
-    def bind(self, data, at=0, dur=2, policy=None):
+    def bind(self, data, at=0, dur=2, policy=None, piece='footage', **shot):
         """The real last step before render, repeated the way sealing repeats it."""
         src = source(data)
         src['policy'].update(policy or {})
-        plan = dict(motion='b', story=dict(beats=[dict(beat='x', effect='emphasis')]), shots=[dict(src='a.mov', piece='footage', beat='x', at=at, dur=dur)],
+        plan = dict(motion='b', story=dict(beats=[dict(beat='x', effect='emphasis')]), shots=[dict(src='a.mov', piece=piece, beat='x', at=at, dur=dur, **shot)],
                     source_context_handoff=dict(binding=dict(sources={'a.mov': dict(analysis_sha256=SHA, working_sha256=SHA)})))
         with patch.object(source_analysis, 'load_manifest', return_value={'a.mov': data}):
             source_analysis.shot_context(plan, 'unused', {'a.mov': dict(sha256=SHA)}, [src], apply=True)
@@ -262,6 +263,42 @@ class ChangedEvidenceChangesBehavior(unittest.TestCase):
         self.bind(cut, at=2)
         with self.assertRaisesRegex(ValueError, 'sensitive'):
             self.bind(cut, at=3, policy=dict(sensitive_seconds=[]))
+
+    def test_dead_time_ranks_below_the_same_view_with_something_happening(self):
+        jacket = lambda **k: source(clip(boxes=lambda t: [box('jacket')], **k))
+        still = jacket(dead=[[5., 10.]])
+        self.assertGreater(evidence.interest(still, 1, 3.5), evidence.interest(still, 6, 8.5))
+        self.assertEqual(evidence.interest(jacket(), 1, 3.5), evidence.interest(jacket(), 6, 8.5))
+
+    def test_a_tag_needs_light_and_a_dark_street_is_still_footage(self):
+        def night(level, burned=0.):
+            data = clip()
+            data['sharp']['series'] = [90.]*12+[110.]*8
+            data['sharp']['light'] = [[120., 0.]]*12+[[level, burned]]*8
+            return [set(s['allowed_pieces']) for s in slots(data) if s['at'] >= 6]
+        for pieces in (night(12.), night(200., .6)):
+            self.assertTrue(pieces)
+            self.assertTrue(all('footage' in p and not p & suitability.DETAIL for p in pieces))
+        self.assertTrue(any(p & suitability.DETAIL for p in night(120.)))
+        self.assertEqual(suitability.exposure(None, 0, 1), 'not_measured')
+
+    def test_words_move_off_the_hand_and_object(self):
+        def held_at(y):
+            step = lambda t: .4+.04*(round(t*2) % 2)
+            return clip(boxes=lambda t: [box('jacket', x=step(t), y=y)], hands=lambda t: (step(t), y))
+        self.assertEqual(self.bind(held_at(.66), piece='hook').get('pos'), 'top')
+        self.assertIsNone(self.bind(held_at(.3), piece='hook').get('pos'))
+        self.assertIsNone(self.bind(clip(), piece='hook').get('pos'))
+        self.assertEqual(self.bind(held_at(.66), piece='hook', pos='bottom')['pos'], 'bottom')  # a chosen place wins
+
+    def test_a_number_said_out_loud_is_cut_like_one_on_screen(self):
+        from video_story import context_segment
+        data = clip()
+        policy = source(data)['policy']
+        cut = source_access.hear_private(policy, data, [context_segment('Call me at 831-555-0142', 3200, 4700)])
+        self.assertEqual([(w['start'], w['end']) for w in cut['windows']], [(0, 3), (5, 10)])
+        self.assertIs(source_access.hear_private(policy, data, [context_segment('Two jackets for 25 bucks', 3200, 4700)]), policy)
+        self.assertIsNone(source_access.hear_private(policy, data, [context_segment('831-555-0142', 0, 10000)]))
 
     def test_private_seconds_leave_every_module_and_the_final_gate(self):
         cut = clip(sensitive_text=dict(status='measured', seconds=[4], possible=[]), **HELD)

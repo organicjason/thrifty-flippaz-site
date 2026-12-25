@@ -253,4 +253,31 @@ def interest(src, start, end):
                 total, at = total+b-a, b
         return total/((end-start)*1000)
     text = any(start <= t_ < end for t_ in t.get('ocr_candidate_seconds') or [])
-    return round(cover(saved(src))+.5*cover(t.get('object_views') or [])+.25*text, 1)
+    still = [dict(start_ms=a*1000, end_ms=b*1000) for a, b in t.get('inactive_ranges') or []]
+    return round(cover(saved(src))+.5*cover(t.get('object_views') or [])+.25*text-.25*cover(still), 1)
+
+
+# Where render.py puts words on each piece, as shares of the frame: (top edge, bottom edge) low and high.
+TEXT_BANDS = dict(hook=((.55, .76), (.20, .40)), callout=((.74, .81), (.18, .25)))
+
+
+def clear_side(data, held, start, end, piece):
+    """Move words off the hands and the object when the usual place covers them and the other one does not."""
+    if piece not in TEXT_BANDS:
+        return None
+    covered = [0, 0]
+    shown = 0
+    marks = {round(s['at_ms']/500): [p for h in s['hands'] if h['confidence'] >= HAND for p in h['points']]
+             for s in (data.get('perception') or {}).get('landmarks', {}).get('samples', [])}
+    for i, row in enumerate(data.get('subjects', [])):
+        if not start <= row['at'] < end:
+            continue
+        shown += 1
+        boxes = [d for d in row['detections'] if d['label'] == held]
+        for side, (a, b) in enumerate(TEXT_BANDS[piece]):
+            box = max((max(0, min(b, d['y']+d['h']/2)-max(a, d['y']-d['h']/2))/(b-a) for d in boxes), default=0)
+            hand = any(a <= p[1] <= b for p in marks.get(i, []))
+            covered[side] += max(box, .5 if hand else 0)
+    if not shown or covered[0]/shown < .3 or covered[1] > covered[0]*.5:
+        return None
+    return 'top'

@@ -237,6 +237,10 @@ def survey(media, work, labels):
             if name.lower().startswith(('screenrecording','screen recording')) and not review:
                 raise ValueError('Use a reviewed source crop before editing screen footage')
             data=analyzed.get(name)
+            spoken_path=Path(p).with_suffix('.context-transcript.json')
+            if data is not None and spoken_path.is_file():
+                policy=source_access.hear_private(policy,data,json.loads(spoken_path.read_text())['segments'])
+                if policy is None: continue
             d = data['seconds'] if data is not None else duration(p)
             if review and any(w['end']>d for w in policy['windows']):
                 raise ValueError('Reviewed windows exceed original duration')
@@ -494,8 +498,9 @@ def validate(plan, sources, facts, sharp, *, activity_only=False, owner_bundle=F
                 win = v[int(s['at'] * 2):int((s['at'] + s['dur']) * 2)] or [med]
                 state=suitability.clarity(v,s['at'],s['at']+s['dur'])
                 measured=bool(policy) and policy.get('access')=='measured'
-                if measured and s['piece'] not in suitability.pieces(state,[s['piece']]):
-                    probs.append(f"shot {i}: {s['piece']} needs a readable view; this moment is {state}")
+                light=suitability.exposure((src.get('technical_analysis') or {}).get('light'),s['at'],s['at']+s['dur'])
+                if measured and s['piece'] not in suitability.pieces(state,[s['piece']],light):
+                    probs.append(f"shot {i}: {s['piece']} needs a readable view; this moment is {state if state!='clear' else light}")
                 elif not free and sum(win) / len(win) < 0.5 * med and not (measured and s['piece'] in ('gag_card','sticker','signoff')) and not (owner_bundle and
                         (s['src'],s['at'],s['dur'],s.get('source_use')) in owner_soft_slots):
                     probs.append(f"shot {i}: {s['src']} at {s['at']}s is blurry; pick a sharpest_moment")
@@ -849,7 +854,7 @@ def owner_slot_catalog(sources, sharp, *, preserve_onsets=()):
             ident=f'{alias}w{n:02d}'
             pieces=owner_pieces(policy,use,dur)
             if policy.get('access')=='measured':
-                pieces=suitability.pieces(suitability.clarity(v,at,at+dur),pieces)
+                pieces=suitability.pieces(suitability.clarity(v,at,at+dur),pieces,suitability.exposure(src.get('technical_analysis',{}).get('light'),at,at+dur))
             slots[ident]=dict(src=src['src'],at=at,dur=dur,source_use=use)
             # Only actual non-screen source audio with an examined speech context and
             # no detected speech in this chosen interval is a room-tone candidate.

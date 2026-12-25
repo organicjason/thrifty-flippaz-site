@@ -5,6 +5,7 @@ Its answer is kept as a note with its own time ranges. It cannot hold an
 original, shorten it or decide its use. Jay's reviewed labels, screens, test
 exclusions and sensitive seconds keep their existing authority. Only privacy removes footage here.
 """
+import math
 from pathlib import Path
 import sys
 
@@ -53,6 +54,19 @@ def open_policy(policy, row, data):
     return dict(policy, windows=windows+list(row.get('windows') or []), sensitive_seconds=cut,
                 access='measured', sensitive_check=status, possible_number_seconds=possible,
                 label_note=row.get('hold_reason') or 'label is a suggestion')
+
+
+def hear_private(policy, data, segments):
+    """A phone or account number said out loud is cut like one on screen, for footage opened by measurement."""
+    said = {c for s in segments if s.get('semantic_status') == 'private_detail_removed'
+            for c in range(int(s['start_ms']/1000), min(math.ceil(data['seconds']), math.ceil(s['end_ms']/1000)))}
+    if not policy or policy.get('access') != 'measured' or not said:
+        return policy
+    cut = sorted(said | set(policy['sensitive_seconds']))
+    measured = [dict(start=a, end=b, use=OPEN_USE, evergreen=False, access='measured') for a, b in measured_ranges(data, cut)]
+    if not measured:
+        return None
+    return dict(policy, sensitive_seconds=cut, windows=measured+[w for w in policy['windows'] if w.get('access') != 'measured'])
 
 
 def check_private(src, data, start, end):

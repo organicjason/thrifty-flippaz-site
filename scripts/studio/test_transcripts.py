@@ -81,6 +81,48 @@ class Transcripts(unittest.TestCase):
             self.run_intake(d, ai, limit=1)
             self.assertEqual(d.transcripts[TALK]['status'], 'speech')
 
+    def test_long_clips_are_heard_even_though_they_are_never_cut(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d, md5 = Drive(tmp), 'c'*32
+            d.phone_queue = {'TF Intake/IMG_1.MOV': {}}
+            d.known['TF Intake/IMG_1.MOV'] = dict(Hashes=dict(md5=md5))
+            key = f'clips/{md5}/duration-hold-180-v1.json'
+            d.known[I.WORK+'/'+key] = {}
+            d.fetch = lambda path, dest: (dest.write_bytes(b'long'), dest)[1]
+            h = I.hashlib.sha256(b'long').hexdigest()
+            d.saved[key] = dict(sha256=h, md5=md5, seconds=200.)
+            def tool(name, *args):
+                if name == 'ffprobe': return b'{"streams": [{"index": 1}]}'
+                Path(args[-1]).write_text('audio')
+            with patch.object(I, 'cmd', side_effect=tool):
+                self.run_intake(d, Recognizer())
+            self.assertEqual((d.transcripts[h]['status'], len(d.transcripts[h]['segments'])), ('speech', 7))
+            self.assertEqual(d.transcripts[h]['segments'][-1]['start_ms'], 180400)
+
+    def test_an_unnamed_clip_no_longer_blocks_a_chosen_bundle(self):
+        from mobile_bundles import project_report
+        memory = dict(labels={TALK: dict(kind='video', private=True, use='review'), QUIET: dict(kind='video', private=True, use='review'),
+                              SCREEN: dict(kind='screenshot', private=True, use='review')},
+                      transcripts={TALK: dict(status='speech', segments=[video_story.context_segment(SAID, 0, 900)])})
+        out = project_report(memory, [TALK, QUIET])
+        self.assertIn('storage unit', out[TALK]['description'])
+        self.assertIn('Not named yet', out[QUIET]['description'])
+        for row in (dict(kind='video', private=True, use='review', subject='rack', description='Held for privacy'),):
+            with self.assertRaises(ValueError): project_report(dict(labels={OLD: row}), [OLD])
+        with self.assertRaises(ValueError): project_report(memory, [SCREEN])
+
+    def test_the_picture_label_hears_the_words(self):
+        import video_rules
+        with tempfile.TemporaryDirectory() as tmp, patch.dict(os.environ, OPENAI_API_KEY='x'):
+            sheet = Path(tmp)/'s.jpg'; sheet.write_bytes(b'x')
+            sent = []
+            def stop(request, **_): sent.append(json.loads(request.data)); raise OSError('offline')
+            for said in (SAID, ''):
+                with patch('urllib.request.urlopen', side_effect=stop):
+                    with self.assertRaises(Exception): video_rules.ai_label(dict(duration=8.7, said=said), sheet, budget=lambda *_: (lambda *a: None))
+        prompts = [m['messages'][0]['content'][0]['text'] for m in sent]
+        self.assertIn('dope vintage', prompts[0]); self.assertNotIn('Recorded while filming', prompts[-1])
+
     def test_the_index_carries_it_even_when_the_label_needs_review(self):
         row = dict(status='speech', segments=[video_story.context_segment(SAID, 400, 6200)])
         memory = dict(labels={TALK: dict(private=True, use='review')}, transcripts={TALK: row})

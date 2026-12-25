@@ -143,6 +143,9 @@ def validate(record, expected):
         for r in data.get('price_text') or []:
             if set(r)!={'x','y','w','h','at'} or not all(finite(v) for v in r.values()) or not 0<=r['at']<=seconds or not all(0<=r[k]<=1 for k in 'xywh'):
                 raise ValueError('Invalid cached price position')
+        light=data['sharp'].get('light')
+        if light is not None and (len(light)!=len(data['sharp']['series']) or not all(isinstance(r,list) and len(r)==2 and all(finite(v) for v in r) and 0<=r[0]<=255 and 0<=r[1]<=1 for r in light)):
+            raise ValueError('Invalid cached light readings')
         speed=data.get('camera_speed')
         if speed is not None and (not isinstance(speed,list) or len(speed)!=math.ceil(seconds*2) or not all(v is None or finite(v) and v>=0 for v in speed)):
             raise ValueError('Invalid cached camera speed')
@@ -659,7 +662,13 @@ def shot_context(plan,manifest,mapping,sources,*,apply=False):
                 and shot.get('piece') in ('footage','tag','callout','reveal')):
                 shot['focal']=refs['framing_candidate']
                 shot['context_framing']='stable_candidate_geometry_only'
+            if src['kind']=='video' and shot.get('piece') in evidence.TEXT_BANDS and not shot.get('pos') and not shot.get('captions'):
+                from context_vfx import portrait_stream
+                held=evidence.held_label(src,data['subjects'][refs['object_sample_indices'][0]]['at'],data['subjects'][refs['object_sample_indices'][-1]]['at']) if refs['object_sample_indices'] else None
+                side=evidence.clear_side(data,held,start,end,shot['piece']) if portrait_stream(refs) else None
+                if side:shot['pos']=shot['context_text_side']=side
         else:
+            if shot.get('context_text_side') and shot.get('pos')!=shot['context_text_side']:raise ValueError('Context-derived text position changed')
             if shot.get('source_context_ref')!=refs:raise ValueError('Shot context reference changed or omitted')
             if shot.get('context_framing') and shot.get('focal')!=refs.get('framing_candidate'):
                 raise ValueError('Context-derived framing changed')
@@ -683,7 +692,7 @@ def director_summary(data,kind):
         return dict(stream_metadata=data.get('stream_metadata',{'status':'legacy_not_measured'}),scene_ranges=data['scenes'][:48],audio_activity=data['talk'][:48],
                     visual_context=spatial_context.context(data,compact=True),
                     evidence_moments=evidence.moments(data),object_views=evidence.object_views(data),
-                    camera_motion=evidence.camera_states(data),readable_prices=(data.get('price_text') or [])[:48],
+                    light=(data['sharp'].get('light') or [])[:240],camera_motion=evidence.camera_states(data),readable_prices=(data.get('price_text') or [])[:48],
                     inactive_ranges=data['dead'][:48],ocr_candidate_seconds=[r['at'] for r in data['text'][:48]],named_text_candidates=named_text,object_candidates=context)
     return dict(width=data['width'],height=data['height'],sharp_score=data['sharp_score'],
                 ocr_candidate=bool(data['text']),named_text_candidates=named_text,object_candidates=context)

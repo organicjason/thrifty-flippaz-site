@@ -315,7 +315,7 @@ def first_camera_label(d,ai,h,x,sheet_key,prior):
         d.put_json(attempt,record)
         return reservation
     try:
-        label=ai_label(dict(duration=x['seconds'],candidate=(prior or {}).get('subject')),sheet,budget=reserve)
+        label=ai_label(dict(duration=x['seconds'],candidate=(prior or {}).get('subject'),said=words(d,h)),sheet,budget=reserve)
     except Hold as exc:
         if not str(exc).startswith('label service unavailable:'):
             raise
@@ -401,7 +401,7 @@ def privacy_recheck(d,ai,h,x,sheet_key,held):
         d.known[WORK+'/'+attempt]={}
         return reservation
     try:
-        label=ai_label(dict(duration=x['seconds']),sheet,budget=reserve)
+        label=ai_label(dict(duration=x['seconds'],said=words(d,h)),sheet,budget=reserve)
     except Hold as exc:
         if not str(exc).startswith('label service unavailable:'):
             raise
@@ -595,6 +595,15 @@ def ingest(d, key, ai, active, preserve=False):
         source = {'duration':meta['seconds'],'transcript':segments if owner else []}
         if sale_slug and getattr(ai,'scripted',False):
             source['sale_slug'] = sale_slug  # the script editor routes a verified sale by its file name
+        if scripted and getattr(ai,'story_mode',False) and not screen and not owner:
+            # New footage is heard before it is named, so the words can help name it.
+            try:
+                if d.read_json('transcripts/'+meta['sha256']+'.json') is None:
+                    d.put_json('transcripts/'+meta['sha256']+'.json',heard(ai,meta['sha256'],meta['seconds'],meta['parts'],
+                               lambda name: d.fetch(WORK+'/'+cache+name,dest/name)))
+                source['said'] = words(d,meta['sha256'])
+            except Exception:
+                pass  # the transcript pass tries again; intake goes on
         if scripted and (correction or screen):
             source['reviewed_label'] = (classify_shot(correction, True) if correction else
                 classify_shot(dict(subject='screen',use='private',description='Screen capture for review',private=True), True))
@@ -662,14 +671,68 @@ def music_bed(d, style, batch):
     return 'none'  # no approved music: silent video, Jay adds music in Instagram (2026-12-13)
 
 
+LONG_AUDIO_SECONDS = 1800
 TRANSCRIPTS_PER_RUN = 25  # the first runs work through the older library without starving the rest of intake
+
+
+def heard(ai, h, seconds, parts, part):
+    """One transcript from the saved 30 second pieces. A drive error is raised, never saved as silence."""
+    from video_story import context_segment
+    said = []
+    for i,name in enumerate(parts):
+        need(name==f'audio-{i:02d}.m4a','bad audio part')
+        audio = part(name)
+        try:
+            cues = ai.transcribe(audio,min(30,seconds-30*i))
+        except (Hold,subprocess.CalledProcessError):
+            return dict(version=1,sha256=h,status='unreadable',segments=[])
+        for seg in cues:
+            a = max(0,round((30*i+seg['start'])*1000))
+            b = min(round(seconds*1000),round((30*i+seg['end'])*1000))
+            if a<b and seg['text'].strip():
+                said.append(context_segment(seg['text'],a,b))
+    return dict(version=1,sha256=h,status='speech' if said else 'no_speech' if parts else 'no_audio',segments=said)
+
+
+def words(d, h):
+    """Saved words for one original, as plain text for the picture label."""
+    return ' '.join(s['text'] for s in (d.read_json('transcripts/'+h+'.json') or {}).get('segments',[]))
+
+
+def long_transcript(d, ai, found, skip):
+    """A clip over the length limit is never indexed or cut, but what is said in it is still worth having. One a run."""
+    originals = {r.get('Hashes',{}).get('md5'):k for k,r in d.known.items() if k in getattr(d,'phone_queue',{})}
+    for key in sorted(k for k in d.known if re.fullmatch(WORK+r'/clips/[a-f0-9]{32}/duration-hold-\d+-v1\.json',k)):
+        try:
+            hold = d.read_json(key[len(WORK)+1:])
+            h, md5 = hold['sha256'], hold['md5']
+            if h in skip or screen_name(Path(originals.get(md5,'')).name):
+                continue
+            row = d.read_json('transcripts/'+h+'.json')
+            if row is None and md5 in originals and hold['seconds']<=LONG_AUDIO_SECONDS:
+                raw = d.fetch(originals[md5],d.temp/(md5+'-long.mov'))
+                need(file_hash(raw)==h,'source digest mismatch')
+                streams = json.loads(cmd('ffprobe','-v','error','-select_streams','a:0','-show_entries','stream=index','-of','json',str(raw)))['streams']
+                def part(name):
+                    i = int(name[6:-4])
+                    out = d.temp/(h+name)
+                    cmd('ffmpeg','-nostdin','-v','error','-y','-ss',str(i*30),'-t','30','-i',str(raw),'-map','0:a:0','-vn',
+                        '-map_metadata','-1','-ac','1','-ar','16000','-c:a','aac','-b:a','40k',str(out))
+                    return out
+                row = heard(ai,h,hold['seconds'],[f'audio-{i:02d}.m4a' for i in range(math.ceil(hold['seconds']/30))] if streams else [],part)
+                raw.unlink(missing_ok=True)
+                d.put_json('transcripts/'+h+'.json',row)
+                found[h] = dict(status=row['status'],segments=row['segments'])
+                return
+            if row: found[h] = dict(status=row['status'],segments=row['segments'])
+        except Exception:
+            continue
 
 
 def transcripts(d, ai, timeline, stop, limit=TRANSCRIPTS_PER_RUN):
     """What is said in every indexed clip, once per original, on the runner for free (Jay, 2026-12-25).
     The words travel with the clip whatever its label says. The speaker is not assumed, and captions
     still need their own approval. Screen recordings and excluded tests are left out."""
-    from video_story import context_segment
     files = {**getattr(d,'library',{}), **getattr(d,'library_audio',{}), **d.known}
     skip = set(getattr(d,'screen_digests',())) | {h for h,k in getattr(d,'intents',{}).items() if k=='exclude_test'}
     paths = {p.split('/')[2]:p for p in files if re.fullmatch(VAULT+r'/[A-Za-z_]+/[a-f0-9]{64}/_index.json',p)}
@@ -687,23 +750,10 @@ def transcripts(d, ai, timeline, stop, limit=TRANSCRIPTS_PER_RUN):
         need(x.get('sha256')==h,'index mismatch')
         if (x.get('label') or {}).get('subject')=='screen':
             return None
-        said = []
-        for i,name in enumerate(x['parts']):
-            need(name==f'audio-{i:02d}.m4a','bad audio part')
+        def part(name):
             cached = WORK+'/clips/'+x['md5']+'/'+name
-            audio = d.fetch(cached if cached in d.known else use(paths[h].rsplit('/',1)[0]+'/'+name),d.temp/(h+name))
-            try:
-                heard = ai.transcribe(audio,min(30,x['seconds']-30*i))
-            except (Hold,subprocess.CalledProcessError):
-                return dict(version=1,sha256=h,status='unreadable',segments=[])
-            finally:
-                audio.unlink(missing_ok=True)
-            for seg in heard:
-                a = max(0,round((30*i+seg['start'])*1000))
-                b = min(round(x['seconds']*1000),round((30*i+seg['end'])*1000))
-                if a<b and seg['text'].strip():
-                    said.append(context_segment(seg['text'],a,b))
-        return dict(version=1,sha256=h,status='speech' if said else 'no_speech' if x['parts'] else 'no_audio',segments=said)
+            return d.fetch(cached if cached in d.known else use(paths[h].rsplit('/',1)[0]+'/'+name),d.temp/(h+name))
+        return heard(ai,h,x['seconds'],x['parts'],part)
     for h in sorted(paths, key=lambda h:(-((timeline or {}).get(h,{}).get('captured') or 0), h)):
         if h in skip:
             continue
@@ -726,6 +776,8 @@ def transcripts(d, ai, timeline, stop, limit=TRANSCRIPTS_PER_RUN):
         finally:
             while borrowed:
                 d.known.pop(borrowed.pop(),None)
+    if not waiting and not stop():
+        long_transcript(d,ai,found,skip)
     print('[intake] transcripts',sum(r['status']=='speech' for r in found.values()),'with speech,',
           len(found),'done,',waiting,'waiting',file=sys.stderr,flush=True)
     return 'transcripts'

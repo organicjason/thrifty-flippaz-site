@@ -73,10 +73,19 @@ Opening the footage first left most modules blind: they still asked what the lab
 | Cuts and retiming | speech aware | unchanged, now covered | move the line and the cut moves; no ramp or effect over speech |
 | Title material (`surface_material.py`) | fixed preset per reviewed surface | relief, bump and roughness follow the grain measured on the plate, within 40% of the preset | smooth and rough plates differ |
 | Privacy | the plan's own list | also checked from the saved reading before render and at seal, for footage opened by measurement | a private second stops the cut even if the plan lost its list |
+| Dead time | Director only | a still, silent stretch ranks below the same view with something happening | mark a stretch still and it drops |
+| Light | not measured | average brightness and burned-out share every half second; a dark or burned-out moment cannot carry a tag, callout or reveal but stays usable as footage | darken a stretch and it loses only those pieces |
+| Words on a hook or callout | fixed place | moves to the top when the usual place covers the hand or held object and the top is clear. A chosen place wins | move the object and the words move |
+| Numbers said out loud | not detected | a phone or account length number the recognizer writes as digits is cut like one on screen | say one and those seconds go |
+| Naming a clip | picture only | the paid picture label, when Jay authorizes it, also gets what he said | words change the request |
+| Choosing a bundle | one unnamed clip refused the whole bundle | an unnamed clip is described by his words, or plainly as not named; real privacy holds are still refused | give it words and the description changes |
 
 New readings, same proxy and tools: camera speed (OpenCV flow) and the position of a legible price (Tesseract). Receipts saved before today lack both and report them as not measured.
 
-**Not acted on yet:** stillness ranges, open questions, and source-wide word or object lists reach the Director only. Graphics do not steer around hands or objects. Exposure is not measured. No reviewed plane is found automatically, so title material still needs Jay's reviewed surface. Spoken phone numbers are not detected. Evidence is not written back to day memory. The resale-word detector (jacket, price tag) is not provisioned on the runner; the general detector has no word for either, so clothing in a hand will often go unnamed there. Once provisioned it feeds moments and clip selection; highlighting and framing still need the general detector, by the earlier rule against acting on the resale detector alone. Legacy Hunt drafts (`video_story.py`) still use their label list.
+
+The resale-word detector is now prepared in the Studio job as well as the measure job. If it cannot be prepared the run continues and records `not_configured`. It feeds moments and clip selection; highlighting and framing still need the general detector until its accuracy is measured on real clips.
+
+**Still open:** open questions are recorded and nothing answers them. No surface plane is found automatically, so title material needs Jay's reviewed surface. A number spoken as words ("eight three one") may not be caught. Tag captions, captions and price panels keep their fixed places. Measurements are reused from their saved receipts, not copied into day memory. Legacy Hunt drafts (`video_story.py`) still use their label list.
 
 **First ten real clips (2026-12-25; camera, blur, text and cuts only, hands and objects still to run):** four faults the synthetic clips hid. An uncut take was saved with no scenes, so object tracks, planes and motion skipped it. Fast pans counted as cuts (eight false cuts in five clips, now none, and spliced real cuts are still found). Camera speed was unmeasured for 43 of 143 half seconds, now 5. A clip blurry throughout passed as readable, because blur was only compared with itself; `READABLE` is now a floor for tag, callout and reveal. Run the rest with the Studio workflow's `measure_only` input.
 

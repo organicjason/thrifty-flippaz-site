@@ -91,6 +91,7 @@ def sharpness(path, scene_list, step=0.25, studio_seconds=None):
     n = int(cap.get(cv2.CAP_PROP_FRAME_COUNT) or 0)
     every = max(1, round(fps * step))
     scores = []
+    light = []
     # Studio consumes a half-second grid. Use nominal times, not a rounded
     # frame stride (15 fps would otherwise drift by 0.033 s each sample).
     positions = ((min(n-1, round(t*fps)), t) for t in
@@ -103,6 +104,7 @@ def sharpness(path, scene_list, step=0.25, studio_seconds=None):
             break
         g = cv2.cvtColor(cv2.resize(f, (360, int(360 * f.shape[0] / f.shape[1]))), cv2.COLOR_BGR2GRAY)
         scores.append((r2(t), float(cv2.Laplacian(g, cv2.CV_64F).var())))
+        light.append([round(float(g.mean()), 1), round(float((g >= 250).mean()), 3)])
     cap.release()
     per_scene = []
     for a, b in scene_list or [[0, scores[-1][0] if scores else 0]]:
@@ -116,6 +118,7 @@ def sharpness(path, scene_list, step=0.25, studio_seconds=None):
         if len(scores) != math.ceil(studio_seconds*2):
             raise ValueError("Incomplete Studio sharpness grid")
         result["series"] = [round(v, 4) for _,v in scores]
+        result["light"] = light  # average brightness 0-255, share of the picture burned out
     return result
 
 

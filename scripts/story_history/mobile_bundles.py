@@ -280,6 +280,13 @@ def project_report(memory, digests, reviews=None, timeline=None, memory_key=None
                 moments=sorted(safe,key=lambda m:m["start_ms"]),owner_review=review,
                 analysis_state="Approved source windows; existing indexed moments retained when available")
             continue
+        if row and row.get("kind")=="video" and not row.get("description") and not row.get("subject"):
+            # The picture model never named it. That is not a privacy decision: the current eligibility check
+            # downstream still refuses a real hold. Use what Jay said, or say plainly that it has no name.
+            said=" ".join(s["text"] for s in memory.get("transcripts",{}).get(sha,{}).get("segments",[]))
+            report[sha]=dict(description=("Said while filming: "+said)[:600] if said else "Not named yet. Use the frames and measurements.",
+                             objects=[],moments=[],analysis_state="Not named from the picture; words and measurements only")
+            continue
         if not row or row.get("private") is not False or not isinstance(row.get("description"),str):
             raise ValueError("Selected original awaits its analyzed report")
         if not moments:
