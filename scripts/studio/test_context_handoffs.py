@@ -79,6 +79,18 @@ class ContextHandoffs(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'Shot context'):A.shot_context(plan,'unused',self.mapping,[src])
         self.assertFalse(EC.eligible({'at':1,'dur':2},{'technical_analysis':{'audio_activity':[[2,3]]},'policy':{}}))
 
+    def test_standalone_replay_checks_exact_working_bytes_without_rendering(self):
+        import render
+        with tempfile.TemporaryDirectory() as tmp:
+            p=Path(tmp)/'source.jpg';p.write_bytes(b'fixture bytes')
+            working=hashlib.sha256(p.read_bytes()).hexdigest()
+            bound=dict(sha256=self.h,working_sha256=working,analysis_sha256=self.other)
+            shot=dict(src=p.name,source_context_ref=dict(source_sha256=self.h,working_sha256=working,analysis_sha256=self.other))
+            plan=dict(shots=[shot],source_context_handoff=dict(binding=dict(sources={p.name:bound})))
+            render.verify_context_inputs(plan,tmp)
+            p.write_bytes(b'changed')
+            with self.assertRaisesRegex(ValueError,'bytes changed'):render.verify_context_inputs(plan,tmp)
+
     def test_native_ocr_receipt_binding_has_explicit_missing_state(self):
         self.assertEqual(A.entity_projection(None,self.h,{} )['status'],'no_saved_native_ocr_receipt')
         raw={'source_sha256':{'0':self.h}}

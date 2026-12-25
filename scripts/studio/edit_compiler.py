@@ -74,7 +74,7 @@ def eligible(s,src):
     # In non-owner / legacy recordings missing speech context, measured audible
     # activity is not proof of speech but is an uncertainty: avoid muting it.
     if 'unattributed_speech_context' not in src and not src.get('verified_speech'):
-        for a,b in src.get('technical_analysis',{}).get('audio_activity',[]):
+        for a,b in src.get('full_audio_activity',src.get('technical_analysis',{}).get('audio_activity',[])):
             if a<end and b>start:return False
     return True
 

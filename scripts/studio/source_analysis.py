@@ -466,6 +466,8 @@ def validate_handoff(handoff,media,mapping,manifest='studio-analysis.json',label
         row=indexed[name]; kind=identity(meta,name)['kind']
         if row.get('digest')!=meta['sha256'] or row.get('kind')!=kind or row.get('technical_analysis')!=director_summary(raw[name],kind):
             raise ValueError('Director source measurement changed or omitted')
+        if kind=='video' and row.get('full_audio_activity')!=raw[name]['talk']:
+            raise ValueError('Director full audio activity changed or omitted')
         if name in entity_context and row.get('entity_ocr_context')!=entity_context[name]:
             raise ValueError('Director native OCR evidence changed or omitted')
         if name in indexed_context and row.get('indexed_context')!=indexed_context[name]:
@@ -506,7 +508,7 @@ def shot_context(plan,manifest,mapping,sources,*,apply=False):
             elif shot.get('source_context_ref')!={'status':'generated_graphic_no_source'}:raise ValueError('Graphic source context status missing')
             continue
         if name not in rows or name not in full:raise ValueError('Shot missing source context')
-        src=rows[name]; data=full[name]; start=float(shot.get('at',0))
+        src=rows[name]; data=full[name]; start=float(shot.get('at',0)) if src['kind']=='video' else 0
         end=start+float(shot.get('source_dur',shot['dur'])) if src['kind']=='video' else 0
         if src['kind']=='video' and not 0<=start<end<=data['seconds']+.051:
             raise ValueError('Shot context outside original')

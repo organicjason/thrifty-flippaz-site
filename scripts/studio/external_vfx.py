@@ -225,7 +225,7 @@ def prepare(shot, media, renderer, receipt=None):
     dest=root/'analysis'/f'{key}.npz'
     # This particular revision changes only receipt plumbing, not rendered pixels or
     # providers. Reuse prior exact cache keys on these known matching renderer revisions.
-    if identity['renderer'] in ('f38a3c986cf6eda1ea283ae0f8d43b9095a6841fe7e1504c2d400070ccbc5509','3b879ebadf39fcedb0715945ea61c1f5bd8829a2e0ce68c5de60aefba4edd778'):
+    if identity['renderer'] in ('f38a3c986cf6eda1ea283ae0f8d43b9095a6841fe7e1504c2d400070ccbc5509','d714bb11bf4a4eeaf1ecdb7b3ae068e40ffec534e678b3401ae982b411c8a9dc'):
         legacy=dict(identity,provider='2d442fad7539ec2d041b66f6e0e595baaa159a6d856d88c142fd660cecaf52c5',
                     renderer='f38a3c986cf6eda1ea283ae0f8d43b9095a6841fe7e1504c2d400070ccbc5509')
         legacy_dest=root/'analysis'/f'{cache_key(legacy)}.npz'

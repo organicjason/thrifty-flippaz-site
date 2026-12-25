@@ -251,6 +251,7 @@ def survey(media, work, labels):
                     '-show_entries','stream=index','-of','csv=p=0',p]).strip())
             if data is not None:
                 context['technical_analysis']=director_summary(data,'video')
+                context['full_audio_activity']=data['talk']
             sources.append(dict(src=name, kind='video', digest=digest, policy=policy, seconds=round(d, 2), has_audio=has_audio, sharpest_moments=sorted(moments),
                                 blurry_seconds=blurry[:60], **context))
             sheet = os.path.join(work, name + '.sheet.jpg')
@@ -664,7 +665,7 @@ def owner_slot_catalog(sources, sharp):
         policy = src['policy']
         screen = policy.get('subject') == 'screen'
         moments=source_moments(src)
-        row = {k:v for k,v in src.items() if k not in ('src','digest','sharpest_moments','blurry_seconds')}
+        row = {k:v for k,v in src.items() if k not in ('src','digest','sharpest_moments','blurry_seconds','full_audio_activity')}
         row.update(src=alias, image_stamp=src['src'], image_index=index, indexed_moments=src.get('moments',[]), moments=moments, allowed_pieces=[], slots=[])
         if src['kind']=='video':
             windows=policy.get('windows') or [dict(start=0,end=src['seconds'],use=policy['use'])]
@@ -1500,7 +1501,7 @@ def main(media, out, notes, motion=None):
         validate_handoff(dict(binding=evidence_binding,evidence=sources),media,staged_mapping)
     facts = notes + '\n' + '\n'.join(words)
     owner_choices = None
-    source_view=sources
+    source_view=[{k:v for k,v in row.items() if k!='full_audio_activity'} for row in sources]
     if owner_bundle:
         slots,aliases,source_view=owner_slot_catalog(sources,sharp)
         owner_choices=(slots,aliases)

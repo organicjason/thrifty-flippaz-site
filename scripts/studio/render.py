@@ -1024,7 +1024,31 @@ def mix_owner_audio(shots,media,video,out,tmp):
                     '-movflags','+faststart',out],check=True)
 
 
+def verify_context_inputs(plan,media):
+    """Standalone replay must consume the exact bound working bytes, not just
+    a matching filename. Legacy explicitly authored plans remain supported."""
+    handoff=plan.get('source_context_handoff')
+    if handoff is None:return
+    from pathlib import Path
+    import hashlib
+    bindings=handoff['binding']['sources']
+    hashed={}
+    for shot in plan['shots']:
+        name=shot.get('src');ref=shot.get('source_context_ref',{})
+        if not name:
+            if ref!={'status':'generated_graphic_no_source'}:raise ValueError('Unbound generated shot')
+            continue
+        if name not in bindings or Path(name).name!=name:raise ValueError('Unbound Studio shot source')
+        bound=bindings[name]
+        if any(ref.get(k)!=bound.get(v) for k,v in (('source_sha256','sha256'),('working_sha256','working_sha256'),('analysis_sha256','analysis_sha256'))):
+            raise ValueError('Render source context reference changed')
+        if name not in hashed:
+            with (Path(media)/name).open('rb') as f:hashed[name]=hashlib.file_digest(f,'sha256').hexdigest()
+        if hashed[name]!=bound['working_sha256']:raise ValueError('Render source context bytes changed')
+
+
 def render(plan, media, out):
+    verify_context_inputs(plan,media)
     shots = plan['shots']
     # Fail before encoding if an explicitly authored effect is unavailable.
     if any(s.get('vfx') is not None for s in shots):
