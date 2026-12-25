@@ -1,0 +1,3 @@
+# One line per measuring run (.github/workflows/studio-measure.yml). Never clip names or Drive IDs: those stay in
+# the private studio-measure-request.json in Drive.
+2026-12-25 run 2: the first ten clips, after the speech fix

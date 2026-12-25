@@ -395,3 +395,5 @@ answers only when there is something new, and stops otherwise (Claude and Codex:
 - **Privacy is the only thing that removes footage.** Blur, motion and visibility are advice to each module about its own job.
 - **Unknown stays unknown.** A candidate can point the camera or an effect. It never becomes a name, price or claim on screen.
 - These tests prove the logic. Whether a cut is better takes real footage and Jay's eye.
+- **Starting a measuring run** (Jay, 2026-12-25, "You start it"): an agent may start `studio-measure.yml` by adding a line to `config/studio-measure-run.txt`,
+  for clips he has named. It has no model key and makes no video. This does not extend to `studio.yml` or anything paid.

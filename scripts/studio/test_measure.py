@@ -65,11 +65,13 @@ class Measure(unittest.TestCase):
         self.assertIsNone(report['clips'][0]['detail']['transcript'])
 
     def test_workflow_job_has_no_model_key_and_never_directs_or_renders(self):
-        raw = (Path(__file__).resolve().parents[2]/'.github/workflows/studio.yml').read_text()
+        raw = (Path(__file__).resolve().parents[2]/'.github/workflows/studio-measure.yml').read_text()
         job = yaml.load(raw, Loader=yaml.BaseLoader)['jobs']['measure']
         text = json.dumps(job)
+        self.assertEqual(yaml.load(raw, Loader=yaml.BaseLoader)['on']['push']['paths'], ['config/studio-measure-run.txt'])
+        self.assertNotIn('push', yaml.load((Path(__file__).resolve().parents[2]/'.github/workflows/studio.yml').read_text(), Loader=yaml.BaseLoader)['on'])
         self.assertNotRegex(text, r'OPENAI|CHATGBTAPI|direct\.py|workspace\.py|render')
-        for need in ('inputs.measure_only == true', 'github.actor == github.repository_owner', 'inputs.authorize_ai == false'):
+        for need in ('github.actor == github.repository_owner', 'github.run_attempt == 1'):
             self.assertIn(need, job['if'])
         names = [s.get('name') for s in job['steps']]
         self.assertLess(names.index('Load the speech model while online'), names.index('Measure the requested clips and save the private report'))
