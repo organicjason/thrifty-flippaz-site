@@ -44,6 +44,7 @@ if surface:
     bsdf=nodes.get('Principled BSDF')
     bsdf.inputs['Metallic'].default_value=0
     bsdf.inputs['Roughness'].default_value=surface['roughness']
+    bsdf.inputs['Metallic'].default_value=surface.get('metallic',0.)
     bsdf.inputs['Specular IOR Level'].default_value=.18
     geometry=nodes.new('ShaderNodeNewGeometry')
     mul=nodes.new('ShaderNodeVectorMath');mul.operation='MULTIPLY';mul.inputs[1].default_value=(1/data['aspect'],1,0)

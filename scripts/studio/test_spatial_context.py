@@ -145,6 +145,8 @@ class SpatialContext(unittest.TestCase):
         self.assertEqual(res['surface'],'concrete');self.assertEqual(res['corners'][0],[124.2,556.8])
         with self.assertRaisesRegex(ValueError,'bytes'):S.reviewed_native_plane(moment,'b'*64)
         moment['context_plane_review']['surface']='wood'
+        self.assertEqual(S.reviewed_native_plane(moment,HASH)['surface'],'wood')
+        moment['context_plane_review']['surface']='glass'
         with self.assertRaisesRegex(ValueError,'profile'):S.reviewed_native_plane(moment,HASH)
         moment['context_plane_review']['surface']='concrete';ref['visual_context']['planar_patches']=[]
         with self.assertRaisesRegex(ValueError,'context'):S.reviewed_native_plane(moment,HASH)

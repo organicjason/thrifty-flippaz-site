@@ -8,11 +8,16 @@ import numpy as np
 PROFILES = {
     'concrete': {'roughness': .92, 'relief': .50, 'bump_strength': .34, 'bump_distance': .009, 'tone': .78},
     'asphalt': {'roughness': .98, 'relief': .55, 'bump_strength': .55, 'bump_distance': .014, 'tone': .85},
+    # Artistic presets for explicitly reviewed planar surfaces, not measured PBR.
+    'wood': {'roughness': .68, 'relief': .25, 'bump_strength': .22, 'bump_distance': .005, 'tone': .86},
+    'metal': {'roughness': .45, 'relief': .10, 'bump_strength': .10, 'bump_distance': .002, 'tone': .90, 'metallic': .65},
+    'tile': {'roughness': .56, 'relief': .15, 'bump_strength': .14, 'bump_distance': .003, 'tone': .90},
+    'stone': {'roughness': .88, 'relief': .40, 'bump_strength': .32, 'bump_distance': .008, 'tone': .82},
 }
 
 def sample_surface(plate, corners, aspect, surface, output):
     if surface not in PROFILES:
-        raise ValueError('Select a reviewed concrete or asphalt surface')
+        raise ValueError('Select a reviewed opaque planar surface with an existing profile')
     corners=np.asarray(corners,dtype=np.float32)
     if corners.shape!=(4,2) or not np.isfinite(corners).all() or not cv2.isContourConvex(corners):
         raise ValueError('Surface needs a reviewed convex plane')

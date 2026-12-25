@@ -7,7 +7,7 @@ import math
 from itertools import combinations
 
 MATERIALS = {'concrete','asphalt','wood','metal','glass','plastic','fabric','leather','tile','paper','stone','cardboard'}
-NATIVE_MATERIALS = {'concrete','asphalt'}
+NATIVE_MATERIALS = {'concrete','asphalt','wood','metal','tile','stone'}
 MAX_TRACKS = 16
 MAX_RELATIONS = 24
 
@@ -83,7 +83,8 @@ def material_hints(src,start_ms,end_ms):
         guesses=set(m.get('tags',{}).get('visual_candidate_material',[]))&MATERIALS
         for material in sorted(guesses):
             out.append(dict(material=material,moment_id=m.get('moment_id'),window_ms=[a,b],
-                            status='vision_appearance_candidate_not_plane_identity'))
+                            status='vision_appearance_candidate_not_plane_identity',
+                            material_region='lower_center_patch' if m.get('tags',{}).get('visual_candidate_material_region')==['lower_center_patch'] else 'unknown'))
         for material in sorted(terms&MATERIALS):
             out.append(dict(material=material,moment_id=m.get('moment_id'),window_ms=[a,b],
                             status='timed_material_word_not_plane_identity'))
@@ -153,8 +154,28 @@ def context(data,start_ms=0,end_ms=None,*,src=None,compact=False,all_tracks=None
             result['label_visual_candidates'].append(dict(window_ms=[max(a,start_ms),min(b,end_ms)],
                                                           use=w['use'],status='vision_hypothesis',**v))
             if a<=start_ms and end_ms<=b and v['material'] in MATERIALS:
-                hint=dict(material=v['material'],window_ms=[a,b],status='vision_appearance_candidate_not_plane_identity')
+                hint=dict(material=v['material'],window_ms=[a,b],status='vision_appearance_candidate_not_plane_identity',material_region=v.get('material_region','unknown'))
                 if hint not in result['material_hints']:result['material_hints'].append(hint)
+    from perception import context as perception_context
+    result['perception']=perception_context(data,start_ms,end_ms,compact=compact)
+    pc=result['perception']
+    if pc.get('landmark_status')=='measured_candidates':
+        result['pose']='landmark_geometry_candidates' if any(r['pose_visible'] for r in pc['landmark_samples']) else 'not_observed_in_projected_samples'
+    elif pc.get('landmark_status'):result['pose']=pc['landmark_status']
+    if src is not None:
+        # A localized appearance candidate must independently identify the
+        # exact lower-center region and overlap the measured planar patch.
+        regions=result['perception'].get('region_evidence',[])
+        evidence=[]
+        for h in result['material_hints']:
+            if h.get('material_region')!='lower_center_patch':continue
+            for r in regions:
+                p=(data.get('planar_observations') or {}).get('patches',[])[r['patch_index']]
+                if p in result['planar_patches'] and h['window_ms'][0]<=p['first_ms']<=r['at_ms']<=p['last_ms']<h['window_ms'][1] and start_ms<=p['first_ms']<p['last_ms']<end_ms:
+                    evidence.append(dict(material=h['material'],source_patch_index=r['patch_index'],patch_index=result['planar_patches'].index(p),
+                        window_ms=[p['first_ms'],p['last_ms']],patch_sha256=r['patch_sha256'],
+                        status='localized_appearance_candidate_requires_review'))
+        result['localized_surface_candidates']=evidence[:8]
     return result
 
 
@@ -197,7 +218,7 @@ def surface_handoff(ref):
                         'material_unsupported_by_native_recipe' if patches and hints else
                         'material_unresolved' if patches else 'plane_unresolved'),
                 source_sha256=ref.get('source_sha256'),source_window_ms=ref.get('source_window_ms'),
-                material_hints=hints,planar_patches=patches,
+                material_hints=hints,planar_patches=patches,localized_surface_candidates=c.get('localized_surface_candidates',[]),
                 native_recipe='existing_hunt_native_spatial_title',
                 required_review=['plane corners in rendered plate','surface identity on selected plane','aspect','focal estimate'])
 

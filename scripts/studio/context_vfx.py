@@ -145,6 +145,22 @@ def timed_object_match(src,label,start,end):
 
 
 def stable_seed(shot,ref,n,src):
+    # Source observations are only seed candidates; the existing rendered-plate
+    # TAPIR/SAM2/visibility check must still independently pass. No identity
+    # continuity after an occlusion, and no world-detector-only authorization.
+    pv=ref.get('visual_context',{}).get('perception',{})
+    target=pv.get('dense_target')
+    dr=pv.get('dense_samples',[])
+    if target and portrait_stream(ref):
+        for a,b in zip(dr,dr[1:]):
+            if not (a['status']==b['status']=='visible_mask_supported' and b['frame']==a['frame']+1):continue
+            if not timed_object_match(src,target['label'],a['at_ms']/1000,b['at_ms']/1000):continue
+            f=output_frame(shot,a['at_ms']/1000,n)
+            if f is None:continue
+            point=project(shot,*a['point'],f,n)
+            if permitted_seed(point):
+                return dict(kind='source_dense_geometry_only',frame=f,point=point,
+                            observation_ms=a['at_ms'],track_id=target['track_id'],geometry_sha256=sha([a,b]))
     rows=ref.get('spatial_samples',[])
     for i in range(len(rows)-1):
         a,b=rows[i:i+2]
@@ -164,6 +180,7 @@ def stable_seed(shot,ref,n,src):
         if any(d!=(None,None) and not portrait(*d) for d in dims):continue
         if any(d==(None,None) for d in dims) and not portrait_stream(ref):continue
         q,r=boxes
+        if target and target['label']==q['label'] and any(a['at']<=r['at_ms']/1000<=b['at'] and r['status']!='visible_mask_supported' for r in dr):continue
         visual=ref.get('visual_context')
         track=None
         if visual is not None:

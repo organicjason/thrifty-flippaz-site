@@ -64,6 +64,14 @@ jobs:
         with:
           path: ~/.cache/huggingface
           key: whisper-base-en
+      - name: Provision pinned local hand and body landmarks
+        run: |
+          /usr/bin/python3 -m venv "$RUNNER_TEMP/studio-landmarks"
+          "$RUNNER_TEMP/studio-landmarks/bin/python" -m pip install -q -r scripts/video_tools/requirements-landmarks.txt
+          "$RUNNER_TEMP/studio-landmarks/bin/python" scripts/video_tools/studio_landmarks.py --root "$RUNNER_TEMP/landmark-assets" --install
+          echo "TF_LANDMARK_PYTHON=$RUNNER_TEMP/studio-landmarks/bin/python" >> "$GITHUB_ENV"
+          echo "TF_LANDMARK_ROOT=$RUNNER_TEMP/landmark-assets" >> "$GITHUB_ENV"
+          echo "TF_SOURCE_DENSE=1" >> "$GITHUB_ENV"
       - name: Provision and verify local analysis tools before staging media
         run: |
           speech_model=$(python3 -c "from huggingface_hub import snapshot_download; print(snapshot_download('Systran/faster-whisper-base.en', revision='3d3d5dee26484f91867d81cb899cfcf72b96be6c', allow_patterns=['model.bin','config.json','vocabulary.txt','tokenizer.json']))")
@@ -74,7 +82,7 @@ jobs:
         if: inputs.preflight_only
         run: |
           export PYTHONPATH=scripts/studio:scripts:scripts/story_history
-          python3 -m unittest -v test_spatial_context test_source_analysis test_context_handoffs test_context_vfx test_hunt_treatments test_surface_material video_identification_test video_memory_test
+          python3 -m unittest -v test_perception test_spatial_context test_source_analysis test_context_handoffs test_context_vfx test_hunt_treatments test_surface_material video_identification_test video_memory_test
           echo "Recognition, source/shot sealing, VFX selection and native plane/material fixture checks passed; no footage or model request" >> "$GITHUB_STEP_SUMMARY"
       - name: Drive sign-in
         env:

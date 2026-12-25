@@ -234,6 +234,7 @@ def matrix(labels,events,links):
                 add('visual_candidate_action',visual['action'])
                 add('visual_candidate_relation',visual['relation'])
                 add('visual_candidate_material',visual['material'])
+                add('visual_candidate_material_region',visual.get('material_region','unknown'))
                 for j,term in enumerate(visual['participants']):
                     add('visual_candidate_participant_'+str(j+1),term)
             for term in s.get('objects',[]):

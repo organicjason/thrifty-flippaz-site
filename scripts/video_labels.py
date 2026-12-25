@@ -47,7 +47,7 @@ VISUAL_MATERIALS=('unknown','concrete','asphalt','wood','metal','glass','plastic
                   'fabric','leather','tile','paper','stone','cardboard','other_visible')
 
 def checked_visual(value):
-    if not isinstance(value,dict) or set(value)!= {'action','relation','participants','material'}:
+    if not isinstance(value,dict) or not {'action','relation','participants','material'}<=set(value)<= {'action','relation','participants','material','material_region'}:
         return None
     if value['action'] not in VISUAL_ACTIONS or value['relation'] not in VISUAL_RELATIONS or value['material'] not in VISUAL_MATERIALS:
         return None
@@ -55,7 +55,10 @@ def checked_visual(value):
     if not isinstance(terms,list) or len(terms)>2 or any(not isinstance(t,str) or not re.fullmatch('[a-z][a-z -]{1,32}',t) for t in terms):
         return None
     if value['relation']!='unknown' and len(terms)!=2:return None
-    return dict(action=value['action'],relation=value['relation'],participants=terms,material=value['material'])
+    region=value.get('material_region','unknown')
+    if region not in ('unknown','lower_center_patch') or (value['material']=='unknown' and region!='unknown'):return None
+    return dict(action=value['action'],relation=value['relation'],participants=terms,material=value['material'],
+                **({'material_region':region} if 'material_region' in value else {}))
 
 
 def moment_use(moment):

@@ -105,7 +105,8 @@ def label_format():
     from video_labels import RANGE_USES, VISUAL_ACTIONS, VISUAL_RELATIONS, VISUAL_MATERIALS
     window_uses=sorted(set().union(*RANGE_USES.values(),*(set([v]) for k,v in USES.items() if k not in ('screen','unknown'))))
     visual=obj(dict(action=choice(VISUAL_ACTIONS),relation=choice(VISUAL_RELATIONS),
-                    participants=dict(type='array',items=dict(type='string')),material=choice(VISUAL_MATERIALS)))
+                    participants=dict(type='array',items=dict(type='string')),material=choice(VISUAL_MATERIALS),
+                    material_region=choice(('unknown','lower_center_patch'))))
     span=obj(dict(start=dict(type='integer'),end=dict(type='integer'),use=choice(window_uses),visual_candidate=visual))
     # Jay 2026-12-15: people, shoppers, staff and names never hold footage. Only readable
     # phone, bank/card account numbers or a home address are cut out, by second, not by clip.
@@ -212,7 +213,7 @@ def ai_label(info, sheet, budget=None):
                "Relation is only a visible apparent spatial interaction; give two generic lowercase noun phrases "
                "in participants in actor/target order for a non-unknown relation, never brands, names or text. "
                "For unknown use an empty participants array. Material is the apparent visible surface material "
-               "only if distinguishable in that window, otherwise unknown. A sidewalk alone does not establish "
+               "only if distinguishable in that window, otherwise unknown. Mark material_region lower_center_patch only if the same apparent material fills the patch from 23% to 77% of each cell width and 58% to 88% of its height across the window; otherwise unknown. A sidewalk alone does not establish "
                "concrete; apparent holding does not establish ownership. These are candidates, not facts.")
     if info.get('candidate') in USES:
         prompt += (f" A prior activity hint is {info['candidate']}. Verify this independently against the frames. "

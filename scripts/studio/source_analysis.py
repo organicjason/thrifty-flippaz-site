@@ -23,6 +23,7 @@ from workspace import ROOT, STUDIO_STORE, VIDEOS, NATIVE_STILLS, verified_source
 sys.path.insert(0,str(ROOT/'scripts'))
 from video_tools import analyze, entity_ocr
 import spatial_context
+import perception
 
 VERSION=1
 CACHE=STUDIO_STORE+'/source-analysis-v1'
@@ -47,6 +48,11 @@ def check_tools(with_vfx=False):
     model=Path(os.environ.get('YOLO_MODEL','yolo11n.pt'))
     if not model.is_file() or checksum(model.read_bytes())!=YOLO_SHA256:
         raise ValueError('Required pinned YOLO11n weights unavailable or changed')
+    landmark=perception.landmark_config()
+    if landmark and not with_vfx:
+        subprocess.run([landmark[0],str(perception.WORKER),'--root',landmark[1],'--check-runtime'],
+                       check=True,capture_output=True,timeout=90)
+        print('Verified MediaPipe hand/pose local runtime (blank control)')
     if os.environ.get('TF_ENTITY_OCR_PYTHON'):
         subprocess.run([os.environ['TF_ENTITY_OCR_PYTHON'],str(ROOT/'scripts/video_tools/entity_ocr.py'),'--check-runtime'],
                        check=True,capture_output=True,timeout=45)
@@ -148,6 +154,9 @@ def validate(record, expected):
                         or box['x']-box['w']/2<-.001 or box['x']+box['w']/2>1.001
                         or box['y']-box['h']/2<-.001 or box['y']+box['h']/2>1.001):
                     raise ValueError('Invalid object candidate geometry')
+    if 'perception' in data:
+        if expected['kind']!='video':raise ValueError('Perception receipt is video-only')
+        perception.validate(data,data['perception'])
     text=data.get('text')
     if not isinstance(text,list) or any(not isinstance(r,dict) or not finite(r.get('at'))
             or r['at']<0 or r['at']>(data['seconds'] if expected['kind']=='video' else 0)
@@ -348,7 +357,7 @@ def calculate(path,kind):
     with tempfile.TemporaryDirectory() as tmp:
         if kind=='still':
             return analyze.still_analysis(path,tmp,detect_subjects=True)
-        data=analyze.video_analysis(path,tmp,no_transcript=True,no_subjects=False,studio=True)
+        data=analyze.video_analysis(path,tmp,no_transcript=True,no_subjects=False,studio=True,perception_hook=perception.measure)
     if data.get('errors'):
         raise ValueError('Required source analysis tool failed')
     # The 15-fps analysis proxy may have a final padded frame. Clamp all
@@ -397,6 +406,7 @@ def get_or_analyze(cache,path,meta,name):
 def collect(media,mapping,cache):
     if not isinstance(mapping,dict) or not mapping:
         raise ValueError('No verified Studio sources')
+    perception.reset_batch()
     records,new,reused={},0,0
     for name,meta in mapping.items():
         record,fresh=get_or_analyze(cache,media/name,meta,name)

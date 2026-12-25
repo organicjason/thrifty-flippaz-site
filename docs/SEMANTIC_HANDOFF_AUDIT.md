@@ -696,3 +696,42 @@ draft's explicitly no-media preflight now uses its own concurrency group;
 production/media runs retain the original production lock. Its read-only
 asset checks and uniquely named temporary receipt roundtrip do not touch
 production sources or claims. No new workflow or schedule was introduced.
+
+### Bounded source perception extension (draft)
+
+- One 15 fps source proxy, one immutable source receipt. A separate pinned CPU
+  MediaPipe hand/pose runtime records 21 hand and 33 body landmarks on an exact
+  bounded sample grid (up to 64 sparse plus 15 dense frames). Upper-arm/wrist
+  geometry and scene-bounded relative wrist motion reach Director and final shot
+  context. No inferred physical action, face identity, or verified purchase.
+- One qualified portrait source window (up to 15 frames) per new original,
+  maximum two dense source windows per batch: reuse the registered SAM2, TAPIR
+  and Depth Anything V2 Small local providers. Mask and point must agree;
+  same-side fingertip overlap and within-frame relative-depth consistency are
+  candidate signals only. A gap terminates identity continuity; subsequent
+  visibility is explicitly not reidentification. Deferred/unavailable states
+  stay explicit. Rendered-plate tracking still independently verifies seeds.
+- Rectified pixel appearance from up to four measured lower-center planar
+  patches (RGB median, high-frequency variation, highlight fraction, patch
+  hash) travels with exact time and patch identity. Only the existing timed
+  vision label's explicitly localized material-region choice can form an
+  associated appearance hypothesis. Never infer PBR properties or automatic
+  plane clearance. Existing native Blender title path now accepts reviewed
+  concrete, asphalt, wood, metal, tile and stone with photo-derived textures
+  and artistic presets; glass/deformable surfaces remain unsupported.
+- Optional frozen-vocabulary YOLO-World evaluation adapter accepts only a
+  digest-pinned local checkpoint with the exact 14-term resale vocabulary.
+  No runtime text-model download, no auto-install, no promotion to verified
+  facts or replacement of YOLO11n. Disabled until the exact frozen checkpoint
+  has been provisioned and verified.
+- Existing old receipts are not silently modified or reanalyzed. Existing
+  privacy, timed story scope, source and shot hash binding, owner review and
+  exact 27-frame native geometry/focal/aspect gates remain intact. No new
+  scheduler, workflow, renderer, or paid model request.
+- Local fixture suite verifies source sample scope, loss/reacquisition,
+  relationship evidence, body geometry, material association, shot replay,
+  review refusal, optional vocabulary and budget. Runtime-dependent OpenCV
+  and SceneDetect checks are delegated to the existing no-media hosted Studio
+  preflight; real MediaPipe initialization and blank-array inference are
+  included there. Actual recognition quality and final optical placement on
+  footage are not certified by fixture tests.

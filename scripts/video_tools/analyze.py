@@ -330,7 +330,7 @@ def technical_metadata(path):
     return dict(format=result.get('format',{}),streams=result.get('streams',[]))
 
 
-def video_analysis(original, tmp, *, no_transcript=False, no_subjects=False, studio=False):
+def video_analysis(original, tmp, *, no_transcript=False, no_subjects=False, studio=False, perception_hook=None):
     """One proxy and one pass through the existing tools. Studio uses candidate
     detection while keeping speech in its separate verified owner speech path.
     Dense shot-specific tracking/masks remain with the existing VFX bridge."""
@@ -378,6 +378,9 @@ def video_analysis(original, tmp, *, no_transcript=False, no_subjects=False, stu
         if not 0 < len(raw) <= 2_000_000:
             raise ValueError("Studio contact sheet exceeds bounds")
         e["sheet"]={"sha256":hashlib.sha256(raw).hexdigest(),"jpeg":base64.b64encode(raw).decode("ascii")}
+        if perception_hook is not None and not e.get('errors'):
+            e['scenes']=[[max(0,a),min(total,b)] for a,b in e['scenes'] if max(0,a)<min(total,b)]
+            e['perception']=perception_hook(path,e)
     return e
 
 
