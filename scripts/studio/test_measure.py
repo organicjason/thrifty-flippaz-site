@@ -35,13 +35,34 @@ class Measure(unittest.TestCase):
             with contextlib.redirect_stdout(said):
                 measure.run(request, output, cache=object())
             report = json.loads(output.read_text())
-        self.assertEqual(said.getvalue(), 'COMPLETED measure only: 1 measured, 1 held, 1 not in the library\n')
+        self.assertEqual(said.getvalue(), 'COMPLETED measure only: 1 measured, 1 held, 1 not in the library, 0 failed\n')
         self.assertEqual((report['held'], report['not_in_library']), ([B], [C]))
         row = report['clips'][0]
         self.assertEqual((row['truth']['events_found'], row['truth']['object_right']), (1, 1))
         self.assertTrue(row['detail']['offered'])
         self.assertEqual(row['detail']['transcript'][0]['text'], 'Cool vintage.')
         self.assertNotIn('vintage', said.getvalue())
+
+    def test_one_bad_clip_or_no_speech_tool_keeps_the_rest(self):
+        data = dict(T.clip(**T.HELD), price_text=[])
+        staged = {n+'.mov': dict(id=i, sha256=n*64) for n, i in (('1', A), ('2', B))}
+        labels = {n*64: L.open_to_measurement({}) for n in '12'}
+        def collect(media, mapping, _):
+            name = next(iter(mapping))
+            if name == '1.mov': raise ValueError('Source analysis failed; no retry')
+            return {name: dict(analysis=data)}, 1, 0
+        with tempfile.TemporaryDirectory() as tmp, patch.object(measure.workspace, 'intake_ids', return_value=({A: 1, B: 1}, labels, set())), \
+             patch.object(measure.workspace, 'stage', return_value=staged), patch.object(measure.workspace, 'check_staged'), \
+             patch.object(measure.workspace, 'prepare_working_media', side_effect=lambda m, _: m), \
+             patch.object(measure, 'owner_context_transcript', side_effect=OSError('offline')), \
+             patch.object(measure.source_analysis, 'collect', side_effect=collect), contextlib.redirect_stdout(io.StringIO()):
+            request, output = Path(tmp)/'r.json', Path(tmp)/'o.json'
+            request.write_text(json.dumps(dict(clips={A: {}, B: {}})))
+            measure.run(request, output, cache=object())
+            report = json.loads(output.read_text())
+        self.assertEqual([c['detail']['id'] for c in report['clips']], [B])
+        self.assertEqual([f['id'] for f in report['failed']], [A])
+        self.assertIsNone(report['clips'][0]['detail']['transcript'])
 
     def test_workflow_job_has_no_model_key_and_never_directs_or_renders(self):
         raw = (Path(__file__).resolve().parents[2]/'.github/workflows/studio.yml').read_text()
@@ -50,6 +71,8 @@ class Measure(unittest.TestCase):
         self.assertNotRegex(text, r'OPENAI|CHATGBTAPI|direct\.py|workspace\.py|render')
         for need in ('inputs.measure_only == true', 'github.actor == github.repository_owner', 'inputs.authorize_ai == false'):
             self.assertIn(need, job['if'])
+        names = [s.get('name') for s in job['steps']]
+        self.assertLess(names.index('Load the speech model while online'), names.index('Measure the requested clips and save the private report'))
         for line in job['steps'][-1]['run'].splitlines():
             self.assertFalse(re.search(r'\b(cat|tee|echo)\b.*measure-(report|request)', line), line)
 

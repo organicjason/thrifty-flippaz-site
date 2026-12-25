@@ -76,28 +76,50 @@ def detail(name, meta, data, label, said=None):
                               camera=evidence.camera(src, s['at'], s['at']+s['dur']), room_tone=s['ambience'], soft=s.get('soft', False)) for s in slots])
 
 
+def hear(path, sha, provider, tmp):
+    """Missing words are reported as missing. They never cost the measurements."""
+    try:
+        return owner_context_transcript(path, sha, provider, tmp)
+    except Exception as exc:
+        print('Speech not available:', type(exc).__name__, flush=True)
+        return None
+
+
 def run(request, output, cache=None):
     clips = read_request(request)
     live, labels, blocked = workspace.intake_ids()
     ids = [i for i in clips if i in live]
+    rows, failed = [], []
+    held = []
+    def save():
+        # After every clip, so a late failure keeps what is already measured.
+        Path(output).write_text(json.dumps(dict(version=1, not_in_library=[i for i in clips if i not in live],
+                                                held=held, failed=failed, clips=rows)))
+    save()
     with tempfile.TemporaryDirectory() as tmp:
         media = Path(tmp)/'media'
         staged = workspace.stage(ids, media) if ids else {}
         mapping = eligible(staged, media, live, labels, blocked)
-        records = {}
+        held += [r['id'] for n, r in staged.items() if n not in mapping]
         if mapping:
             mapping = workspace.prepare_working_media(mapping, media)
-            records, _, _ = source_analysis.collect(media, mapping, cache or source_analysis.Cache(Path(tmp)/'receipts'))
-        rows = []
+            store = cache or source_analysis.Cache(Path(tmp)/'receipts')
+        # Words first: the detectors switch this process offline.
         provider = ScriptProviders()
+        said = {name: None if labels[meta['sha256']].get('subject') == 'screen' else hear(media/name, meta['sha256'], provider, Path(tmp))
+                for name, meta in mapping.items()}
         for name, meta in mapping.items():
-            data, label = records[name]['analysis'], labels[meta['sha256']]
-            if 'seconds' in data:
-                said = None if label.get('subject') == 'screen' else owner_context_transcript(media/name, meta['sha256'], provider, Path(tmp))
-                rows.append(dict(evidence_report.row(len(rows)+1, label, data, meta['sha256'], clips[meta['id']] or None), detail=detail(name, meta, data, label, said)))
-    Path(output).write_text(json.dumps(dict(version=1, not_in_library=[i for i in clips if i not in live],
-                                            held=[r['id'] for n, r in staged.items() if n not in mapping], clips=rows)))
-    print(f"COMPLETED measure only: {len(rows)} measured, {len(staged)-len(mapping)} held, {len(clips)-len(ids)} not in the library")
+            try:
+                data = source_analysis.collect(media, {name: meta}, store)[0][name]['analysis']
+                label = labels[meta['sha256']]
+                if 'seconds' in data:
+                    rows.append(dict(evidence_report.row(len(rows)+1, label, data, meta['sha256'], clips[meta['id']] or None),
+                                     detail=detail(name, meta, data, label, said[name])))
+            except Exception as exc:
+                failed.append(dict(id=meta['id'], why=f'{type(exc).__name__}: {exc}'[:300]))
+            save()
+    save()
+    print(f"COMPLETED measure only: {len(rows)} measured, {len(held)} held, {len(clips)-len(ids)} not in the library, {len(failed)} failed")
 
 
 def main():

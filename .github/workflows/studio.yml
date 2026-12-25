@@ -339,6 +339,15 @@ jobs:
           grep -Eqx '[a-f0-9]{64}' "$RUNNER_TEMP/resale-words.sha256"
           echo "TF_YOLO_WORLD_MODEL=$RUNNER_TEMP/resale-words.pt" >> "$GITHUB_ENV"
           echo "TF_YOLO_WORLD_SHA256=$(cat "$RUNNER_TEMP/resale-words.sha256")" >> "$GITHUB_ENV"
+      - uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: whisper-base-en
+      - name: Load the speech model while online
+        run: |
+          speech_model=$(python3 -c "from huggingface_hub import snapshot_download; print(snapshot_download('Systran/faster-whisper-base.en', revision='3d3d5dee26484f91867d81cb899cfcf72b96be6c', allow_patterns=['model.bin','config.json','vocabulary.txt','tokenizer.json']))")
+          HF_HUB_OFFLINE=1 python3 -c "import sys; from faster_whisper import WhisperModel; WhisperModel(sys.argv[1], device='cpu', compute_type='int8')" "$speech_model"
+          echo "WHISPER_MODEL=$speech_model" >> "$GITHUB_ENV"
       - name: Drive sign-in
         env:
           VIDEO_DRIVE_JSON: ${{ secrets.VIDEO_DRIVE_JSON }}
@@ -370,10 +379,13 @@ jobs:
           python3 -u scripts/studio/measure.py --request "$RUNNER_TEMP/measure-request.json" --output "$RUNNER_TEMP/measure-report.json" > "$RUNNER_TEMP/measure.log" 2>&1
           status=$?
           set -e
-          grep -E '^COMPLETED measure only: [0-9]+ measured, [0-9]+ held, [0-9]+ not in the library$' "$RUNNER_TEMP/measure.log" | tee -a "$GITHUB_STEP_SUMMARY" || true
+          grep -E '^COMPLETED measure only: [0-9]+ measured, [0-9]+ held, [0-9]+ not in the library, [0-9]+ failed$' "$RUNNER_TEMP/measure.log" | tee -a "$GITHUB_STEP_SUMMARY" || true
+          # Whatever was measured is saved first, even when a later part fails.
+          if test -s "$RUNNER_TEMP/measure-report.json"; then
+            rclone copyto "$RUNNER_TEMP/measure-report.json" "$store/measure/report-$GITHUB_RUN_ID.json" --immutable --checksum --drive-skip-shortcuts
+          fi
           if [ "$status" -ne 0 ]; then
             tail -n 1 "$RUNNER_TEMP/measure.log" | sed -n 's/^\([A-Za-z_][A-Za-z0-9_.]*\):.*/Measure failed: \1/p'
             rclone copyto "$RUNNER_TEMP/measure.log" "$store/measure/failed-$GITHUB_RUN_ID.txt" --immutable --drive-skip-shortcuts
             exit "$status"
           fi
-          rclone copyto "$RUNNER_TEMP/measure-report.json" "$store/measure/report-$GITHUB_RUN_ID.json" --immutable --checksum --drive-skip-shortcuts
