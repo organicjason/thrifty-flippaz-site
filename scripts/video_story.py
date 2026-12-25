@@ -340,19 +340,23 @@ def render_story(d,graph,key):
     return 'private story draft'
 
 
+PRIVATE_DETAIL=re.compile(r'\S+@\S+|\d(?:[ .()+-]*\d){6,}')
+
+
 def context_segment(text,start_ms,end_ms):
-    from compile_scene_graph import context_text,safe_text
-    try:
-        context_text(text)
-    except Hold:
-        return dict(start_ms=start_ms,end_ms=end_ms,text='[withheld speech]',speaker='unverified',
-                    semantic_status='withheld_privacy_or_format')
-    try:
-        safe_text(text)
-        state='unattributed_context_only'
-    except Hold:
-        state='unverified_monetary_context_only'
+    """Keep what was said (Jay, 2026-12-25). Only an email or a phone or account length number is blanked, never the sentence."""
+    text=''.join(c if c.isprintable() else ' ' for c in text).strip()
+    text,removed=PRIVATE_DETAIL.subn('[number or email]',text)
+    money=re.search(r'[$€£]|\b(dollars?|bucks?|worth|comps?|sold for)\b',text,re.I)
+    state=('private_detail_removed' if removed else 'unverified_monetary_context_only' if money else 'unattributed_context_only')
     return dict(start_ms=start_ms,end_ms=end_ms,text=text,speaker='unverified',semantic_status=state)
+
+
+def saved_transcripts(folder='.'):
+    """What intake already transcribed for these exact originals, by SHA-256."""
+    path=Path(folder)/'studio-index-context.json'
+    rows=json.loads(path.read_text()).values() if path.is_file() else []
+    return {r['source_sha256']:r['transcript']['segments'] for r in rows if (r.get('transcript') or {}).get('status') in ('speech','no_speech')}
 
 
 def owner_context_transcript(source,h,provider,tmp):
@@ -380,6 +384,8 @@ def transcribe_staged():
     import tempfile,os,time
     owner=bool(os.environ.get('TF_OWNER_BUNDLE'))
     mapping=json.loads(Path('studio-inputs.json').read_text()) if owner else {}
+    saved=saved_transcripts()
+    labels=json.loads(Path('studio-labels.json').read_text())['labels'] if Path('studio-labels.json').is_file() else {}
     report=json.loads(Path(os.environ['TF_OWNER_CONTEXT']).read_text()) if owner else {}
     if owner and set(report)!={r['sha256'] for r in mapping.values()}:
         raise ValueError('Staged speech manifest mismatch')
@@ -416,12 +422,13 @@ def transcribe_staged():
                 raise ValueError('Staged speech source changed')
             record=records/'owner-speech-v1'/(h+'.json')
             approval=report[h].get('speech_approval') if owner else (json.loads(record.read_bytes()) if record.is_file() else None)
-            screen=owner and mapping[source.name].get('owner_review',{}).get('use') in ('buyer_message','account_check')
-            if owner and not screen:
+            screen=(mapping[source.name].get('owner_review',{}).get('use') in ('buyer_message','account_check') if owner
+                    else labels.get(h,{}).get('subject')=='screen')
+            if not screen:
                 started=time.monotonic()
                 try:
                     context=cached_speech(speech_cache,source,h,'context',None,
-                                          lambda:owner_context_transcript(source,h,provider,tmp))
+                                          lambda:saved[h] if h in saved else owner_context_transcript(source,h,provider,tmp))
                     source.with_suffix('.context-transcript.json').write_text(json.dumps(dict(sha256=h,segments=context)))
                     speech_refs[source.name]['context']=speech_receipt_ref(h,'context',None,context)
                     summary['context_ok']+=1
@@ -429,7 +436,7 @@ def transcribe_staged():
                 except Exception as exc:
                     summary['context_failed']+=1
                     note_error('context',exc)
-            elif owner:
+            else:
                 summary['context_skipped']+=1
             if approval is None or screen:
                 continue

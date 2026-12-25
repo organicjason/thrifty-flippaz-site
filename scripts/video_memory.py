@@ -753,6 +753,7 @@ def record_memory(d, work, reviewed, observations, anchors=None, timeline=None, 
     result['chapter_hints']={h:{k:v for k,v in hint.items() if k in ('chapter','since','item','suggest','hunt','lead','note_ref')}
                              for h,hint in getattr(d,'hints',{}).items() if h in labels}
     result['match_ranges']=links
+    result['transcripts']={h:r for h,r in getattr(d,'transcripts',{}).items() if h in labels}
     if getattr(d,'story_context',False):
         excluded={h for h,k in d.intents.items() if k=='exclude_test'}
         d.find_context=find_context(labels,timeline or {},getattr(d,'screen_digests',set()),

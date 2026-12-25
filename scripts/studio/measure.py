@@ -2,7 +2,7 @@
 
 The request is a private JSON file: {"clips": {"<Drive ID>": {optional truth, see evidence_report.py}}}.
 Receipts stay in a throwaway local store, so a test never claims or alters a production receipt.
-Prints counts only; the detailed report is written for the private Drive folder. Speech is not transcribed here.
+Prints counts only; the detailed report, with what is said in each clip, goes to the private Drive folder.
 """
 import argparse
 from collections import Counter
@@ -19,6 +19,8 @@ import perception
 import source_access
 import source_analysis
 import workspace
+from video_rules import ScriptProviders
+from video_story import owner_context_transcript
 
 LIMIT = 24
 
@@ -52,15 +54,17 @@ def eligible(mapping, media, live, labels, blocked):
     return kept
 
 
-def detail(name, meta, data, label):
+def detail(name, meta, data, label, said=None):
     policy = source_access.open_policy(direct.source_policy(label, 'video'), label, data) or direct.source_policy(label, 'video')
     summary = source_analysis.director_summary(data, 'video')
     src = dict(src=name, digest=meta['sha256'], kind='video', seconds=data['seconds'], policy=policy, has_audio=data.get('has_audio'), capture_order=1,
                moments=[], description='', full_audio_activity=data['talk'], technical_analysis=summary)
+    if said is not None:
+        src['unattributed_speech_context'] = said
     slots = direct.owner_slot_catalog([src], {name: data['sharp']['series']})[0].values()
     p = data.get('perception') or {}
     count = lambda rows, key: dict(Counter(d['label'] for r in rows for d in r[key]))
-    return dict(id=meta['id'], label=dict(subject=label.get('subject'), windows=label.get('windows'), origin=label.get('origin')),
+    return dict(id=meta['id'], transcript=said, label=dict(subject=label.get('subject'), windows=label.get('windows'), origin=label.get('origin')),
                 access=policy.get('access', 'label'), windows=policy.get('windows'), moments=evidence.moments(data),
                 questions=evidence.questions(data, label, policy.get('possible_number_seconds', [])),
                 object_views=summary['object_views'], camera=summary['camera_motion'], speed=data.get('camera_speed'), prices=data.get('price_text'),
@@ -69,7 +73,7 @@ def detail(name, meta, data, label):
                 resale_status=p.get('world', {}).get('status'), hand_status=p.get('landmarks', {}).get('status'),
                 hands=[[s['at_ms'], [[h['side'], h['confidence']] for h in s['hands']]] for s in p.get('landmarks', {}).get('samples', []) if s['hands']],
                 offered=[dict(at=s['at'], dur=s['dur'], pieces=s['allowed_pieces'], interest=evidence.interest(src, s['at'], s['at']+s['dur']),
-                              camera=evidence.camera(src, s['at'], s['at']+s['dur']), soft=s.get('soft', False)) for s in slots])
+                              camera=evidence.camera(src, s['at'], s['at']+s['dur']), room_tone=s['ambience'], soft=s.get('soft', False)) for s in slots])
 
 
 def run(request, output, cache=None):
@@ -85,10 +89,12 @@ def run(request, output, cache=None):
             mapping = workspace.prepare_working_media(mapping, media)
             records, _, _ = source_analysis.collect(media, mapping, cache or source_analysis.Cache(Path(tmp)/'receipts'))
         rows = []
+        provider = ScriptProviders()
         for name, meta in mapping.items():
             data, label = records[name]['analysis'], labels[meta['sha256']]
             if 'seconds' in data:
-                rows.append(dict(evidence_report.row(len(rows)+1, label, data, meta['sha256'], clips[meta['id']] or None), detail=detail(name, meta, data, label)))
+                said = None if label.get('subject') == 'screen' else owner_context_transcript(media/name, meta['sha256'], provider, Path(tmp))
+                rows.append(dict(evidence_report.row(len(rows)+1, label, data, meta['sha256'], clips[meta['id']] or None), detail=detail(name, meta, data, label, said)))
     Path(output).write_text(json.dumps(dict(version=1, not_in_library=[i for i in clips if i not in live],
                                             held=[r['id'] for n, r in staged.items() if n not in mapping], clips=rows)))
     print(f"COMPLETED measure only: {len(rows)} measured, {len(staged)-len(mapping)} held, {len(clips)-len(ids)} not in the library")

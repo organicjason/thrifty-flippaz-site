@@ -27,6 +27,7 @@ class Measure(unittest.TestCase):
         with tempfile.TemporaryDirectory() as tmp, patch.object(measure.workspace, 'intake_ids', return_value=({A: 1, B: 1}, labels, {'2'*64})), \
              patch.object(measure.workspace, 'stage', return_value=staged), patch.object(measure.workspace, 'check_staged', side_effect=check), \
              patch.object(measure.workspace, 'prepare_working_media', side_effect=lambda m, _: m), \
+             patch.object(measure, 'owner_context_transcript', return_value=[dict(start_ms=1000, end_ms=2000, text='Cool vintage.')]), \
              patch.object(measure.source_analysis, 'collect', return_value=({'one.mov': dict(analysis=data)}, 1, 0)):
             request, output = Path(tmp)/'r.json', Path(tmp)/'o.json'
             request.write_text(json.dumps(dict(clips={A: dict(events=[dict(start=1, end=3, object='jacket')]), B: {}, C: {}})))
@@ -39,6 +40,8 @@ class Measure(unittest.TestCase):
         row = report['clips'][0]
         self.assertEqual((row['truth']['events_found'], row['truth']['object_right']), (1, 1))
         self.assertTrue(row['detail']['offered'])
+        self.assertEqual(row['detail']['transcript'][0]['text'], 'Cool vintage.')
+        self.assertNotIn('vintage', said.getvalue())
 
     def test_workflow_job_has_no_model_key_and_never_directs_or_renders(self):
         raw = (Path(__file__).resolve().parents[2]/'.github/workflows/studio.yml').read_text()

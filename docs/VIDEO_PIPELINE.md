@@ -26,7 +26,17 @@ People in the background, shoppers, staff, faces and names in chats never hold a
 
 The script chooses chronological, non-overlapping evidence windows from the same outing. Studio B supplies the hook, visible details, reveal and sign-off on the 24 fps grid. A private 15-second draft requires 360 decoded frames at 1080×1920. Verify its bytes, scene evidence, captions and ending before claiming success. A bare camera review fails this standard. New Studio plans and MP4s stay in `02_INDEXED_VAULT/_pipeline/previews`.
 
-A phone filename never establishes who spoke. Only Jay can confirm a sole-speaker interval in the access-controlled `_pipeline/owner-speech-v1/<source SHA-256>.json` record. The record requires `version` 1, the same `sha256`, `speaker` and `approved_by` both Jay, `private` false and sorted `ranges` with integer `start_ms`, exclusive `end_ms` and `only_speaker` true. Each span is at most 30 seconds. The runner transcribes only those spans locally and draws only safe complete cues within the actual selected frames. No receipt means no transcript and no voice caption. Story text is separate from speech.
+A phone filename never establishes who spoke. Only Jay can confirm a sole-speaker interval in the access-controlled `_pipeline/owner-speech-v1/<source SHA-256>.json` record. The record requires `version` 1, the same `sha256`, `speaker` and `approved_by` both Jay, `private` false and sorted `ranges` with integer `start_ms`, exclusive `end_ms` and `only_speaker` true. Each span is at most 30 seconds. The runner transcribes only those spans locally and draws only safe complete cues within the actual selected frames. No receipt means no voice caption. Story text is separate from speech.
+
+## Every clip is transcribed at intake (Jay, 2026-12-25)
+
+"I just want the transcripts for the clips to be available and included." Before this, intake only transcribed files named `JASON_`, so phone clips never had their words saved: 2 of 150 indexed videos had any speech.
+
+- **Once per original, free:** intake runs the local recognizer on every indexed clip, newest first, 25 a run, until the older library is done. Saved as `_pipeline/transcripts/<source SHA-256>.json` with a status: `speech`, `no_speech`, `no_audio` or `unreadable`. A lost connection stays waiting and is never saved as silence.
+- **Carried forward:** day memory `transcripts`, then each source's `transcript` in the Studio index projection, even when the picture label still needs review. Studio reuses the saved words for every request, not only owner bundles, and does not transcribe again.
+- **Whole sentences:** only an email or a phone or account length number is blanked. The old filter dropped a whole line for being over 100 characters or saying "street", "road" or "order".
+- **What it is for:** understanding, cut timing, room tone and effects. The speaker is not assumed. A voice caption on screen still uses the approved interval above, and a spoken price is not a verified sale.
+- **Left out:** screen recordings and excluded tests.
 
 ## Earlier 30 fps profiles and offline references
 

@@ -201,7 +201,9 @@ def project_index(memory, timeline, digests, memory_key=None):
                    memory_sha256=memory_hash,timeline_sha256=timeline_hash,
                    capture=captures.get(h,{'status':'not_indexed'}),chronology=groups.get(h),
                    status='indexed' if row else 'not_indexed',moments=[],context_leads=[],
-                   coverage=idx.get('retention',{}).get(h,{'status':'not_indexed'}))
+                   coverage=idx.get('retention',{}).get(h,{'status':'not_indexed'}),
+                   # Said on camera. An unsure picture label never hides it.
+                   transcript=memory.get('transcripts',{}).get(h,{'status':'not_transcribed','segments':[]}))
         hint=memory.get('chapter_hints',{}).get(h,{})
         ref=hint.get('note_ref',{})
         if row.get('private') is False and ref.get('scope')=='private_grouping_hint' and re.fullmatch('[a-f0-9]{64}',ref.get('sha256','')):

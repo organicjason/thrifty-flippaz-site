@@ -274,9 +274,9 @@ def survey(media, work, labels):
                                 '-frames:v', '1', sheet], check=True)
             sheets.append(sheet)
             context_path=Path(p).with_suffix('.context-transcript.json')
-            if context_path.is_file() and os.environ.get('TF_OWNER_BUNDLE'):
+            if context_path.is_file():
                 raw=json.loads(context_path.read_text())
-                if raw.get('sha256')!=digest: raise ValueError('Owner speech context changed')
+                if raw.get('sha256')!=digest: raise ValueError('Speech context changed')
                 sources[-1]['unattributed_speech_context']=raw['segments']
             tp = os.path.splitext(p)[0] + '.transcript.json'
             if os.path.exists(tp):

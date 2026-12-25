@@ -55,7 +55,11 @@ class SemanticHandoff(unittest.TestCase):
         b=video_story.context_segment('My email is example@example.test',900,1300)
         self.assertEqual(a['semantic_status'],'unverified_monetary_context_only')
         self.assertEqual(a['speaker'],'unverified')
-        self.assertEqual(b['text'],'[withheld speech]')
+        self.assertEqual(b['text'],'My email is [number or email]')
+        said="I'm on the street outside where you enter the building, got some cool vintage in this order, gonna go look at some more stuff."
+        self.assertEqual(video_story.context_segment(said,0,900)['text'],said)
+        self.assertEqual(video_story.context_segment('Call 831-555-0142 now',0,900)['text'],'Call [number or email] now')
+        self.assertEqual(video_story.context_segment('Levis 501 from 1967',0,900)['text'],'Levis 501 from 1967')
         self.assertTrue(cvfx.overlapping_speech({'unattributed_speech_context':[b]},.8,1.5))
         self.assertTrue(cvfx.overlapping_speech({'unattributed_speech_context':[],'full_audio_activity':[[0,2]]},0,1))
 

@@ -129,7 +129,7 @@ class Drive:
             if (key.startswith(VAULT+'/') and item['Size'] < 4_000_000 and
                     (self.root=='tf:' or not key.startswith(WORK+'/visual/stills-v2/')) and
                     (key.endswith('/_index.json') or re.fullmatch(re.escape(WORK)+
-                     r'/(?:pending|indexed|archive-delivered|visual/stills-v2)/[a-f0-9]{32}\.json',key))):
+                     r'/(?:(?:pending|indexed|archive-delivered|visual/stills-v2)/[a-f0-9]{32}|transcripts/[a-f0-9]{64})\.json',key))):
                 self.remote(key)
                 paths.append(key[len(VAULT)+1:])
         if paths:
@@ -662,6 +662,75 @@ def music_bed(d, style, batch):
     return 'none'  # no approved music: silent video, Jay adds music in Instagram (2026-12-13)
 
 
+TRANSCRIPTS_PER_RUN = 25  # the first runs work through the older library without starving the rest of intake
+
+
+def transcripts(d, ai, timeline, stop, limit=TRANSCRIPTS_PER_RUN):
+    """What is said in every indexed clip, once per original, on the runner for free (Jay, 2026-12-25).
+    The words travel with the clip whatever its label says. The speaker is not assumed, and captions
+    still need their own approval. Screen recordings and excluded tests are left out."""
+    from video_story import context_segment
+    files = {**getattr(d,'library',{}), **getattr(d,'library_audio',{}), **d.known}
+    skip = set(getattr(d,'screen_digests',())) | {h for h,k in getattr(d,'intents',{}).items() if k=='exclude_test'}
+    paths = {p.split('/')[2]:p for p in files if re.fullmatch(VAULT+r'/[A-Za-z_]+/[a-f0-9]{64}/_index.json',p)}
+    found = d.transcripts = {}
+    waiting = fresh = 0
+    borrowed = []
+    def use(path):
+        # Reading an older original must not make it eligible for a cut.
+        if path not in d.known:
+            d.known[path] = files[path]
+            borrowed.append(path)
+        return path
+    def listen(h):
+        x = d.record(use(paths[h]))
+        need(x.get('sha256')==h,'index mismatch')
+        if (x.get('label') or {}).get('subject')=='screen':
+            return None
+        said = []
+        for i,name in enumerate(x['parts']):
+            need(name==f'audio-{i:02d}.m4a','bad audio part')
+            cached = WORK+'/clips/'+x['md5']+'/'+name
+            audio = d.fetch(cached if cached in d.known else use(paths[h].rsplit('/',1)[0]+'/'+name),d.temp/(h+name))
+            try:
+                heard = ai.transcribe(audio,min(30,x['seconds']-30*i))
+            except (Hold,subprocess.CalledProcessError):
+                return dict(version=1,sha256=h,status='unreadable',segments=[])
+            finally:
+                audio.unlink(missing_ok=True)
+            for seg in heard:
+                a = max(0,round((30*i+seg['start'])*1000))
+                b = min(round(x['seconds']*1000),round((30*i+seg['end'])*1000))
+                if a<b and seg['text'].strip():
+                    said.append(context_segment(seg['text'],a,b))
+        return dict(version=1,sha256=h,status='speech' if said else 'no_speech' if x['parts'] else 'no_audio',segments=said)
+    for h in sorted(paths, key=lambda h:(-((timeline or {}).get(h,{}).get('captured') or 0), h)):
+        if h in skip:
+            continue
+        key = 'transcripts/'+h+'.json'
+        try:
+            row = d.read_json(key)
+            if row is None:
+                if fresh>=limit or stop():
+                    waiting += 1
+                    continue
+                fresh += 1
+                row = listen(h)
+                if row is None:
+                    continue
+                d.put_json(key,row)
+            need(row.get('version')==1 and row.get('sha256')==h,'invalid transcript')
+            found[h] = dict(status=row['status'],segments=row['segments'])
+        except Exception:
+            waiting += 1  # a lost connection or missing tool is not silence, and never stops intake
+        finally:
+            while borrowed:
+                d.known.pop(borrowed.pop(),None)
+    print('[intake] transcripts',sum(r['status']=='speech' for r in found.values()),'with speech,',
+          len(found),'done,',waiting,'waiting',file=sys.stderr,flush=True)
+    return 'transcripts'
+
+
 def speech_cues(d, x, ai):
     """VAD timestamps only. Do not treat every nearby speaker as the owner."""
     if (getattr(ai,'story_mode',False) or x.get('owner_audio') or not x['parts'] or (d.root!='tf:' and not getattr(ai,'local_cues',False)) or
@@ -960,6 +1029,9 @@ def sweep(d, mode, ai, now, budget=None):
         if any(k.startswith('held:') for k in events):
             return dict(events)
         beat('labels')
+    if scripted and getattr(ai,'story_mode',False):
+        attempt(lambda: transcripts(d,ai,timeline,out_of_time))
+        beat('transcripts')
     beat('collect')
     rows, observations, indexed = [], {}, {}
     for path in sorted(d.known):
