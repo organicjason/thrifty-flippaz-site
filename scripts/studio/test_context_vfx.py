@@ -14,7 +14,7 @@ def source():
     return dict(src='sample.mp4',kind='video',policy=dict(subject='object',use='inspection'))
 
 def shot():
-    return dict(src='sample.mp4',piece='footage',at=0,dur=3,camera='static',
+    return dict(src='sample.mp4',piece='footage',at=0,dur=3,camera='static',beat='detail',
                 source_context_ref=dict(source_sha256='a'*64,working_sha256='b'*64))
 
 def text_observation(s):
@@ -29,9 +29,13 @@ def detector(s):
           detections=[dict(label='chair',confidence=.92,x=.32,y=.45,w=.2,h=.3)]) for i,t in enumerate((.5,1))]
     return s
 
+def plan(shots,effect='evidence'):
+    return dict(shots=shots,story=dict(beats=[dict(beat='detail',effect=effect,purpose='Show the relevant detail')]))
+
+
 class ContextVFX(unittest.TestCase):
     def test_optical_selected_and_exact_replay(self):
-        s=text_observation(shot());p={'shots':[s]}
+        s=text_observation(shot());p=plan([s])
         C.resolve(p,[source()],apply=True)
         self.assertEqual(s['context_vfx_decision']['recipe'],'existing_hunt_optical_inspection')
         self.assertEqual(s['vfx']['analysis']['frame_window'],[12,60])
@@ -42,7 +46,7 @@ class ContextVFX(unittest.TestCase):
         s['vfx']['nodes'][0]['w']+=1
         with self.assertRaisesRegex(ValueError,'changed'):C.resolve(p,[source()])
     def test_detector_depth_existing_tools(self):
-        s=detector(shot());p={'shots':[s]};C.resolve(p,[source()],apply=True)
+        s=detector(shot());p=plan([s],'emphasis');C.resolve(p,[source()],apply=True)
         a=s['vfx']['analysis']
         self.assertEqual(a['depth_provider'],'video-depth-anything-small')
         self.assertEqual(a['track_points'],[[.32,.45]])
@@ -62,17 +66,58 @@ class ContextVFX(unittest.TestCase):
             elif change=='unknown_dims':
                 for r in rows:r.pop('frame_width');r.pop('frame_height')
             elif change=='captions':s['captions']=[dict(start=20,end=24,text='fixture')]
-            p={'shots':[s]};C.resolve(p,[src],apply=True);C.resolve(p,[src])
+            p=plan([s],'emphasis');C.resolve(p,[src],apply=True);C.resolve(p,[src])
             self.assertNotIn('vfx',s,change)
     def test_manual_and_budget(self):
-        p={'shots':[text_observation(shot()) for _ in range(4)]}
+        p=plan([text_observation(shot()) for _ in range(4)])
         C.resolve(p,[source()],apply=True)
         self.assertEqual(sum('vfx' in s for s in p['shots']),3)
         self.assertEqual(p['shots'][3]['context_vfx_decision']['status'],'deferred_effect_budget')
         C.resolve(p,[source()])
         manual=shot();manual['vfx']={'nodes':[{'id':'reticle.target'}]}
-        p={'shots':[manual]};C.resolve(p,[source()],apply=True);C.resolve(p,[source()])
+        p=plan([manual],'calm_ritual');C.resolve(p,[source()],apply=True);C.resolve(p,[source()])
         self.assertEqual(manual['context_vfx_decision']['status'],'manual')
+    def test_same_geometry_different_intent(self):
+        for effect,expected in [('evidence','selected'),('emphasis','selected'),
+                                ('calm_ritual','intent_not_supported_by_recipe'),
+                                ('deadpan_comedy','intent_not_supported_by_recipe'),
+                                ('momentum','intent_not_supported_by_recipe')]:
+            s=text_observation(shot());p=plan([s],effect)
+            C.resolve(p,[source()],apply=True);C.resolve(p,[source()])
+            self.assertEqual(s['context_vfx_decision']['status'],expected)
+            self.assertEqual(s['context_vfx_decision']['meaning']['effect'],effect)
+        s=detector(shot());p=plan([s],'evidence')
+        C.resolve(p,[source()],apply=True)
+        self.assertNotIn('vfx',s)  # a detector box does not prove identity
+        s=text_observation(shot());p={'shots':[s]}
+        C.resolve(p,[source()],apply=True)
+        self.assertEqual(s['context_vfx_decision']['status'],'intent_unavailable')
+        s=text_observation(shot());p=plan([s])
+        C.resolve(p,[source()],apply=True)
+        p['story']['beats'][0]['effect']='calm_ritual'
+        with self.assertRaisesRegex(ValueError,'changed'):C.resolve(p,[source()])
+
+    def test_timed_interior_and_search_remain_distinct(self):
+        for use,kind,effect,expected in [
+                ('interior','store','place','selected'),
+                ('interior','brand','place','no_qualified_spatial_anchor'),
+                ('search','brand','emphasis','not_applicable_shot')]:
+            s=text_observation(shot());s['source_use']=use
+            for hint in s['source_context_ref']['native_ocr_hints']:hint['kind']=kind
+            src=source();src['policy']=dict(subject='entry' if use=='interior' else 'inspection',
+                                           use='arrival' if use=='interior' else 'inspection')
+            p=plan([s],effect);C.resolve(p,[src],apply=True);C.resolve(p,[src])
+            decision=s['context_vfx_decision']
+            self.assertEqual(decision['meaning']['source_use'],use)
+            self.assertEqual(decision['meaning']['context_role'],'place_context' if use=='interior' else None)
+            self.assertEqual(decision['status'],expected)
+
+    def test_unknown_audio_is_not_silence(self):
+        src=source();src['full_audio_activity']=[[.2,.7]]
+        s=text_observation(shot());p=plan([s])
+        C.resolve(p,[src],apply=True)
+        self.assertEqual(s['context_vfx_decision']['status'],'speech_priority')
+
     def test_active_window_and_visibility(self):
         b=Bridge.__new__(Bridge)
         b.analysis_start,b.analysis_end=12,36

@@ -409,8 +409,8 @@ def validate(plan, sources, facts, sharp, *, activity_only=False, owner_bundle=F
             elif round(s['dur']*render.FPS)<need:
                 probs.append(f"shot {i}: {s['piece']} needs at least {need} readable frames")
         policy = src.get('policy') if src else None
-        if 'camera' in s and s['camera'] not in ('push','pull'):
-            probs.append(f'shot {i}: choose camera push or pull')
+        if 'camera' in s and s['camera'] not in ('push','pull','static'):
+            probs.append(f'shot {i}: choose camera push, pull or static')
         if 'focal' in s and (not isinstance(s['focal'],list) or len(s['focal'])!=2 or
                 any(type(v) not in (int,float) or not math.isfinite(v) or not 0<=v<=1 for v in s['focal'])):
             probs.append(f'shot {i}: focal is two normalized coordinates between 0 and 1')
@@ -1113,7 +1113,7 @@ def owner_plan_schema(slots, aliases, callback_ids=()):
               'piece':enum([k for k in render.PIECES if k!='chat']+['footage']),
               **{k:nullable(string) for k in ('kicker','pos','label','caption','header','foot','tag')},
               'lines':nullable(arr(string)), 'rows':nullable(arr(row)), 'screen_crop':nullable(crop),
-              'camera':nullable(enum(['push','pull'])), 'focal':nullable(arr(number)),
+              'camera':nullable(enum(['push','pull','static'])), 'focal':nullable(arr(number)),
               'speed_ramp':nullable(enum(EC.RAMPS)), 'sync_anchor':nullable(enum(EC.ANCHORS)),
               'montage_curve':nullable(enum(EC.CURVES)), 'montage_slots':nullable(arr(string)), 'callback_flashback':nullable(boolean)})
     boundary=obj({'picture':enum(EC.PICTURE),'why':string,'sync_anchor':nullable(enum(EC.ANCHORS)),
@@ -1244,6 +1244,7 @@ def direct_owner_episode(msgs, sources, facts, sharp, owner_choices, media=None)
     capability_part=dict(type='text',text=EC.GUIDANCE+'\nEXECUTABLE VIEWER EFFECTS BY SOURCE: '+json.dumps(source_effects)+
         '. Effects and suggested source slots are options, not required choices. '
         'For editing choose an actual source frame range or suggested slot, piece and technique together. '
+        'Choose camera static to explicitly prevent a push/pull; null leaves camera direction automatic. '
         'Auto sync/picture allows the compiler to apply the actual music and selected profile rather than require an effect.')
     full_schema=owner_plan_schema(slots,aliases,offered)
     story=full_schema['properties']['story']

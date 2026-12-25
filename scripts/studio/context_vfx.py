@@ -9,9 +9,24 @@ import math
 
 FPS=24
 MAX_EFFECTS=3
-VERSION=1
-INSPECTION={'inspection','identification','denim_patch','tag','object'}
-ARRIVAL={'arrival','location_only','storefront','approach','entry'}
+VERSION=2
+# Existing labels are not synonyms: preserve the original timed role and
+# translate only to a capability grouping. Interior is place, not arrival.
+INSPECTION={'inspection','identification','denim_patch'}
+PLACE={'arrival','location_only','approach','interior'}
+
+
+def intent(plan,shot,index,src):
+    policy=src.get('policy',{})
+    use=shot.get('source_use') or policy.get('use')
+    group='inspection' if use in INSPECTION else 'place_context' if use in PLACE else None
+    beat=next((b for b in plan.get('story',{}).get('beats',[]) if b['beat']==shot.get('beat')), {})
+    trace=next((r for r in plan.get('editorial_decisions',{}).get('shots',[]) if r['shot']==index), {})
+    effect=beat.get('effect') or trace.get('effect')
+    if beat.get('effect') and trace.get('effect') and beat['effect']!=trace['effect']:
+        raise ValueError('Story and compiler viewer effect disagree')
+    return dict(source_use=use,subject=policy.get('subject'),context_role=group,
+                beat=shot.get('beat'),effect=effect,purpose=beat.get('purpose'))
 def sha(v):
     return hashlib.sha256(json.dumps(v,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
 
@@ -51,11 +66,15 @@ def permitted_seed(point):
 
 def overlapping_speech(src,start,end):
     for key in ('unattributed_speech_context','verified_speech','speech_cues'):
-        for r in src.get(key,[]):
+        for r in src.get(key) or []:
+            if not isinstance(r,dict):return True
             if type(r.get('start_ms')) in (int,float) and type(r.get('end_ms')) in (int,float):
                 a,b=r['start_ms']/1000,r['end_ms']/1000
             else:a,b=r.get('start'),r.get('end')
             if type(a) not in (int,float) or type(b) not in (int,float) or a<end and b>start:return True
+    if 'unattributed_speech_context' not in src and not src.get('verified_speech'):
+        for a,b in src.get('full_audio_activity',src.get('technical_analysis',{}).get('audio_activity',[])):
+            if a<end and b>start:return True
     return False
 
 def text_seed(shot,ref,n,role):
@@ -64,8 +83,8 @@ def text_seed(shot,ref,n,role):
     for g in ref.get('native_ocr_geometry',[]):
         hint=by.get((g.get('canonical'),g.get('at_ms')))
         if not hint or hint.get('match')!='verified_text':continue
-        if role in ARRIVAL and hint.get('kind')!='store':continue
-        if role in INSPECTION and hint.get('kind')!='brand':continue
+        if role=='place_context' and hint.get('kind')!='store':continue
+        if role=='inspection' and hint.get('kind')!='brand':continue
         dim=(g.get('frame_width'),g.get('frame_height'))
         if dim==(None,None):dim=portrait_stream(ref)
         elif not portrait(*dim):continue
@@ -118,19 +137,24 @@ def stable_seed(shot,ref,n):
                         observation_ms=round(a['at']*1000),geometry_sha256=sha([a,b]))
     return None
 
-def proposal(shot,src):
+def proposal(shot,src,meaning):
     ref=shot.get('source_context_ref') or {}
     n=round(shot['dur']*FPS)
-    role=shot.get('source_use') or src.get('policy',{}).get('use')
+    role=meaning['context_role'];effect=meaning['effect']
     policy=src.get('policy',{})
     if (src.get('kind')!='video' or shot.get('piece')!='footage' or not ref.get('source_sha256')
         or policy.get('subject')=='screen' or shot.get('owner_screen') or shot.get('screen_crop') or shot.get('captions') or shot.get('callback_media')
         or shot.get('speed_ramp') not in (None,'none') or abs(shot.get('source_dur',shot['dur'])-shot['dur'])>.001
-        or n<24 or role not in INSPECTION|ARRIVAL):
+        or n<24 or role is None):
         return None,dict(status='not_applicable_shot')
-    # Select one clear evidence event. Do not overlap approved/contextual speech.
+    # A verified name identifies a brand/store, not purchase, ownership or value.
+    # An unlabelled detector box can direct attention, but isn't proof of identity.
+    # Geometry supports the intended effect; it never chooses the story.
+    if effect is None:return None,dict(status='intent_unavailable')
+    if effect not in ({'evidence','emphasis'} if role=='inspection' else {'place','emphasis'}):
+        return None,dict(status='intent_not_supported_by_recipe')
     seed=text_seed(shot,ref,n,role)
-    if seed is None and role in INSPECTION:
+    if seed is None and role=='inspection' and effect=='emphasis':
         seed=stable_seed(shot,ref,n)
     if seed is None:return None,dict(status='no_qualified_spatial_anchor')
     start=seed['frame'];end=min(n,start+48)
@@ -175,17 +199,20 @@ def resolve(plan,sources,*,apply=False):
     offers=[]
     for i,shot in enumerate(plan['shots']):
         decision=shot.get('context_vfx_decision',{})
+        src=rows.get(shot.get('src'),{})
+        meaning=intent(plan,shot,i,src)
         if shot.get('vfx') and (apply or decision.get('status')=='manual'):
             validate_shot(shot)
-            offers.append((i,None,dict(status='manual',spec_sha256=sha(shot['vfx']))));continue
-        spec,decision=proposal(shot,rows.get(shot.get('src'),{}))
+            offers.append((i,None,dict(status='manual',spec_sha256=sha(shot['vfx']),meaning=meaning)));continue
+        spec,decision=proposal(shot,src,meaning)
+        decision['meaning']=meaning
         offers.append((i,spec,decision))
     eligible=sorted((o for o in offers if o[1] is not None),key=lambda o:(o[2]['seed']['kind']!='verified_timed_text',o[0]))
     chosen={i for i,_,_ in eligible[:MAX_EFFECTS]}
     for i,spec,decision in offers:
         shot=plan['shots'][i]
         if spec is not None and i not in chosen:
-            decision=dict(status='deferred_effect_budget',candidate_recipe=decision['recipe']);spec=None
+            decision=dict(status='deferred_effect_budget',candidate_recipe=decision['recipe'],meaning=decision['meaning']);spec=None
         if apply:
             shot['context_vfx_decision']=decision
             if spec is not None:shot['vfx']=spec;validate_shot(shot)

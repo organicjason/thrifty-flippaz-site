@@ -65,6 +65,43 @@ class CompilerTest(unittest.TestCase):
         self.assertTrue(ec.eligible(dict(at=2,dur=1.25),clip))
         self.assertFalse(ec.eligible(dict(at=0,dur=1.25),clip))
 
+    def test_explicit_static_survives_conflicting_camera_technique(self):
+        import motion
+        clip=source('a.mp4')
+        brief=dict(profile=dict(name='test',parameters={}),techniques=[])
+        plan=dict(story=dict(beats=[dict(beat='detail',effect='emphasis',purpose='Hold still')]),
+                  shots=[dict(src='a.mp4',at=0,dur=2.5,piece='footage',beat='detail',
+                              camera='static',focal=[.4,.5],technique='slow_push_in')],
+                  boundaries=[])
+        p=ec.editorial_intent(plan,[clip],brief)
+        self.assertEqual(p['shots'][0]['camera'],'static')
+        self.assertEqual(motion.camera_params(p['shots'][0])[:2],(1.,1.))
+        self.assertFalse(p['editorial_decisions']['shots'][0]['requested_resolved'])
+        self.assertEqual(p['editorial_decisions']['shots'][0]['purpose'],'Hold still')
+        slots,aliases,_=direct.owner_slot_catalog([clip],{})
+        schema=direct.owner_plan_schema(slots,aliases)
+        self.assertIn('static',str(schema['properties']['shots']['items']['properties']['camera']))
+
+    def test_graphic_shape_is_not_an_editorial_claim(self):
+        clip=source('a.mp4')
+        self.assertNotIn('sold_reveal_hold',ec.shot_uses(dict(piece='reveal'),clip))
+        self.assertIn('sold_reveal_hold',ec.shot_uses(dict(piece='reveal',technique='sold_reveal_hold'),clip))
+        ending=dict(piece='signoff',dur=2,lines=['Really?'])
+        self.assertNotIn('cliffhanger_question',ec.shot_uses(ending,clip))
+        self.assertNotIn('hold_on_punchline',ec.shot_uses(ending,clip))
+        self.assertIn('cliffhanger_question',ec.shot_uses(dict(ending,technique='cliffhanger_question'),clip))
+
+    def test_vfx_receipt_distinguishes_execution_from_meaning(self):
+        p=dict(shots=[dict(beat='detail',vfx=dict(nodes=[dict(id='reticle.target')]),
+                           context_vfx_decision=dict(status='selected',recipe='existing_hunt_optical_inspection',
+                               meaning=dict(effect='evidence',source_use='identification',context_role='inspection')),
+                           vfx_execution=dict(status='applied',applied_frames=[1,2]))])
+        row=workspace.vfx_receipt_summary(p)[0]
+        self.assertEqual(row['intended_effect'],'evidence')
+        self.assertEqual(row['nodes'],['reticle.target'])
+        self.assertEqual(row['reported_applied_frames'],2)
+        self.assertFalse(row['editorial_effect_verified'])
+
     def test_all_shot_auto_sync_choices_resolve_before_compilation(self):
         import creative_brief as cb
         clip=source('a.mp4')

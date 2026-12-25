@@ -15,6 +15,19 @@ def plan_brief(plan, run, attempt):
             or not re.fullmatch('[a-f0-9]{64}', meta['reel'])):
         raise Hold('Studio plan identity mismatch')
     category = plan.get('content_type')
+    series = plan.get('story', {}).get('series')
+    brief = plan.get('creative_brief', {}).get('series', {})
+    if series:
+        series_map = json.loads((ROOT/'config/story_bible.json').read_text())['series']
+        expected = series_map.get(series, {}).get('content_type')
+        if expected not in PROFILES:
+            raise Hold('Unknown Studio story series; no audio category guess')
+        if (category is not None and category != expected
+                or brief and (brief.get('name') != series or brief.get('content_type') != expected)):
+            raise Hold('Studio story and audio category disagree')
+        category = expected
+    elif brief:
+        raise Hold('Studio creative brief missing story series')
     if category not in PROFILES:
         text = str(plan.get('treatment', '')).lower()
         for regex, key in [(r'hunt|thrift|goodwill|rack', 'the_hunt'),

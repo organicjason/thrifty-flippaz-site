@@ -33,6 +33,27 @@ def digest(path):
     return h.hexdigest()
 
 
+def vfx_receipt_summary(plan):
+    # Compact technical account, not editorial approval or new factual evidence.
+    # Full decisions (including private source evidence) remain in the sealed plan.
+    rows=[]
+    for i,shot in enumerate(plan.get('shots',[])):
+        decision=shot.get('context_vfx_decision') or {}
+        spec=shot.get('vfx') or {}
+        if not decision and not spec:continue
+        execution=shot.get('vfx_execution') or {}
+        meaning=decision.get('meaning',{})
+        rows.append(dict(shot=i,beat=meaning.get('beat',shot.get('beat')),
+                         intended_effect=meaning.get('effect'),source_use=meaning.get('source_use',shot.get('source_use')),
+                         context_role=meaning.get('context_role'),decision=decision.get('status','manual'),
+                         recipe=decision.get('recipe',decision.get('candidate_recipe')),
+                         nodes=[n['id'] for n in spec.get('nodes',[])],
+                         execution_status=execution.get('status','not_reported'),
+                         reported_applied_frames=len(execution.get('applied_frames') or []),
+                         editorial_effect_verified=False))
+    return rows
+
+
 def snapshot():
     rev = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
     return dict(revision=rev, request=digest(REQUEST), benchmarks=digest(BENCH),
@@ -887,6 +908,7 @@ def main():
                                      arc={k:story.get(k) for k in ('setup','turn','payoff','journey')},
                                      techniques=sorted({tech for shot in plan.get('editorial_decisions',{}).get('shots',[])
                                                         for tech in shot['selected']}))
+            receipt['creative']['context_vfx']=vfx_receipt_summary(plan)
             receipt['music']=plan.get('music')
             receipt['music_status']=plan.get('music_status','not requested')
         if 'source_context_handoff' in plan: receipt['source_context_handoff']=plan['source_context_handoff']['binding']

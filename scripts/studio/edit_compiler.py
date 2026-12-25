@@ -127,13 +127,17 @@ def shot_uses(s,src):
     if p in ('tag','callout'): used.append('cutaway_insert')
     if p=='callout':used.append('detail_callout_underline')
     if p=='ladder':used.append('price_ladder_strike')
-    if p=='reveal':used.append('sold_reveal_hold')
+    if p=='reveal' and s.get('technique')=='sold_reveal_hold':used.append('sold_reveal_hold')
     if p=='stat':used.append('stat_bars_grow')
     if p=='gag_card':used.append('glam_label_vs_reality')
     if p=='sticker' and s.get('tag'):used.append('sticker_pop_ending')
     if p in ('signoff','sticker'):
-        used.append('hold_on_punchline')
-        if '?' in ' '.join((s.get('lines') or [])+[s.get('tag') or s.get('foot') or '']):
+        # These are creative claims, not synonyms for shape or punctuation.
+        # Retain an explicit requested binding; a recipe match is not proof
+        # that a joke works, a sale occurred or an open question is genuine.
+        if s.get('technique')=='hold_on_punchline' and s['dur']>=1.5:
+            used.append('hold_on_punchline')
+        if s.get('technique')=='cliffhanger_question' and '?' in ' '.join((s.get('lines') or [])+[s.get('tag') or s.get('foot') or '']):
             used.append('cliffhanger_question')
     if s.get('profile_grade'):used.append('house_grade')
     if s.get('camera')=='push':used.append('slow_push_in')
@@ -160,8 +164,8 @@ def editorial_intent(plan,sources,brief,music=None):
         requested=s.get('technique')
         offered=slot_techniques(dict(s,allowed_pieces=[s['piece']]),src)
         if requested in offered:
-            if requested=='slow_push_in':s['camera']='push'
-            if requested=='pull_back_reveal':s['camera']='pull'
+            if requested=='slow_push_in' and s.get('camera')!='static':s['camera']='push'
+            if requested=='pull_back_reveal' and s.get('camera')!='static':s['camera']='pull'
             if requested=='speed_ramp' and s.get('speed_ramp') in (None,'none') and all(p['boundaries'][k].get('sound')=='cut' for k in (i-1,i) if 0<=k<len(p['boundaries'])):
                 # Explicit choice of the already implemented technique, not a
                 # generic speed effect imposed on unrelated footage.
@@ -181,6 +185,8 @@ def editorial_intent(plan,sources,brief,music=None):
             s['profile_grade']={k:settings['grade'][k] for k in ('contrast','red','blue') if k in settings['grade']}
         used=shot_uses(s,src)
         trace.append(dict(shot=i,beat=s.get('beat'),effect=effect,
+            purpose=beat.get('purpose'),piece=s['piece'],camera=s.get('camera'),
+            semantic_status='viewer_effect_not_verified',
             requested=requested,selected=used,
             requested_resolved=requested in used if requested else None,
             matched=[t for t in used if effect in library.get(t,{}).get('effects',[])],
