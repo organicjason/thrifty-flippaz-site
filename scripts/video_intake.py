@@ -1220,12 +1220,6 @@ if __name__=='__main__':
         budget = float(os.getenv('INTAKE_BUDGET_MIN') or 15)*60
         report = sweep(drive,mode,ai,time.time(),budget=budget)
         print(json.dumps(report))
-        if mode=='process' and getattr(ai,'story_mode',False):
-            try:
-                from video_report import save
-                print('[intake] report saved to Drive for',save(drive,WORK,VAULT,report,time.time()),'videos',file=sys.stderr)
-            except Exception as exc:
-                print('[intake] report not saved:',type(exc).__name__,file=sys.stderr)  # never stops intake
         if os.getenv('GITHUB_STEP_SUMMARY'):
             with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as summary:
                 print(json.dumps(report),file=summary)

@@ -47,4 +47,21 @@ class Report(unittest.TestCase):
         self.assertNotIn('--immutable',args)
         self.assertIn('coffee (AI)',text)
 
+    def test_the_script_the_live_workflow_runs_saves_the_report(self):
+        # The first version was attached to a script production never starts.
+        root=Path(__file__).resolve().parents[1]
+        workflow=(root/'.github/workflows/video-pipeline.yml').read_text()
+        self.assertIn('scripts/video_source.py ${{ steps.config.outputs.mode }}',workflow)
+        import runpy, video_intake, video_rules, video_source
+        from unittest.mock import patch
+        saved=[]
+        class Drive:
+            def __init__(self,temp): self.temp=temp
+        with patch.object(sys,'argv',['video_source.py','process']), patch.object(video_intake,'sweep',return_value={'completed':7}), \
+             patch.object(video_rules,'ScriptProviders',lambda d:None), patch.object(R,'save',side_effect=lambda d,w,v,e,n:saved.append((w,v,e['completed'])) or 3), \
+             patch.object(video_intake,'Drive',Drive), patch.dict('os.environ',{'GITHUB_STEP_SUMMARY':''}):
+            with self.assertRaises(SystemExit) as out: runpy.run_path(str(root/'scripts/video_source.py'),run_name='__main__')
+        self.assertEqual((out.exception.code,saved),(0,[(video_intake.WORK,video_intake.VAULT,7)]))
+        with patch.object(R,'save',side_effect=OSError('offline')): R.finish(None,{},NOW)   # never stops intake
+
 if __name__=='__main__': unittest.main()

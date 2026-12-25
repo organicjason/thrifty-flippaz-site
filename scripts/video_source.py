@@ -191,6 +191,8 @@ if __name__=='__main__':
                 report['editorial_status']='no new story - backlog lacks cleared story evidence'
             else:
                 report['editorial_status']='no new story'
+            from video_report import finish
+            finish(drive, report, time.time())
         print(json.dumps(report))
         if os.getenv('GITHUB_STEP_SUMMARY'):
             with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as out:
