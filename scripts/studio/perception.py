@@ -58,7 +58,7 @@ def select_target(data):
         fw,fh=row.get('frame_width',0),row.get('frame_height',0)
         if fw<=0 or fw*16!=fh*9 or not (.1<x<.9 and .1<y<.9 and .06<=w<=.7 and .06<=h<=.7):continue
         start=round(first['at_ms']*FPS/1000)
-        scene_end=data['scenes'][t['scene_index']][1]
+        scene_end=(data['scenes'] or [[0,data['seconds']]])[t['scene_index']][1]
         end=min(n,start+MAX_DENSE,math.ceil(scene_end*FPS))
         if end-start<8:continue
         if not all(S.scene_at(data['scenes'],i/FPS)==t['scene_index'] for i in range(start,end)):continue

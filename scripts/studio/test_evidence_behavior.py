@@ -311,6 +311,27 @@ class Instruments(unittest.TestCase):
             self.assertLess(max(analyze.camera_speed(self.film(tmp, waving), 4)), evidence.STEADY)
             self.assertEqual(analyze.camera_speed(self.film(tmp, blank), 4), [None]*8)
 
+    def test_a_fast_pan_is_not_a_cut_and_an_uncut_take_is_one_scene(self):
+        """Found on Jay's own clips: pans counted as cuts, and single takes had no scene, which hid them from tracking."""
+        rng = np.random.default_rng(5)
+        room = lambda tone: cv2.GaussianBlur(np.clip(rng.normal(tone, 60, (640, 3000, 3)), 0, 255).astype(np.uint8), (0, 0), 9)
+        a, b = room((60, 90, 200)), room((190, 160, 40))
+        a[:, 1200:] = np.clip(a[:, 1200:].astype(int)+70, 0, 255).astype(np.uint8)
+        pan = lambda i: a[:, min(max(i-15, 0), 25)*80:][:, :360].copy()
+        with tempfile.TemporaryDirectory() as tmp:
+            self.assertEqual(analyze.scenes(self.film(tmp, pan), 4.), [[0., 4.]])
+            two = analyze.scenes(self.film(tmp, lambda i: (a if i < 30 else b)[:, i:i+360].copy()), 4.)
+        self.assertEqual([r[0] for r in two], [0., 2.])
+        # Receipts saved before this fix still track.
+        old = clip(scenes=[], **HELD)
+        self.assertEqual(spatial_context.scene_at(old['scenes'], 1.), 0)
+        self.assertTrue(spatial_context.tracklets(old))
+
+    def test_a_clip_blurry_throughout_is_not_called_readable(self):
+        self.assertEqual(suitability.clarity([30.]*20, 2, 4), 'soft')
+        self.assertFalse(any(suitability.DETAIL & set(s['allowed_pieces']) for s in slots(clip(sharp=[30.]*20))))
+        self.assertTrue(slots(clip(sharp=[30.]*20)))
+
     @unittest.skipUnless(__import__('shutil').which('tesseract'), 'needs the pinned text reader')
     def test_price_position_only_when_legible(self):
         def tag(i):

@@ -8,6 +8,7 @@ import math
 
 FLAT = 1.0                                  # variance of Laplacian: black or featureless
 SOFT = .5                                   # against the clip's own median
+READABLE = 80.                              # a clip that is blurry throughout has no sharp moment to compare with
 DETAIL = {'tag', 'callout', 'reveal'}       # the viewer must be able to read the object
 SHOWS = DETAIL | {'footage', 'hook', 'title_card'}
 
@@ -21,7 +22,7 @@ def clarity(series, start, end):
         return 'not_measured'
     if sum(v < FLAT for v in window)*2 >= len(window):
         return 'flat'
-    return 'soft' if sum(window)/len(window) < SOFT*middle else 'clear'
+    return 'soft' if sum(window)/len(window) < max(SOFT*middle, READABLE) else 'clear'
 
 
 def pieces(state, allowed):

@@ -15,6 +15,7 @@ MAX_RELATIONS = 24
 
 
 def scene_at(scenes, t):
+    if not scenes:return 0  # earlier receipts record an uncut take as no scenes at all
     return next((i for i,(a,b) in enumerate(scenes) if a <= t < b), None)
 
 

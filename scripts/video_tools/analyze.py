@@ -30,9 +30,13 @@ def r2(x):
     return round(float(x), 2)
 
 
-def scenes(path):
-    from scenedetect import detect, ContentDetector
-    out = detect(path, ContentDetector(threshold=27.0, min_scene_len=12))
+def scenes(path, whole=None):
+    """Hard cuts. With `whole` (Studio): compared with the neighboring motion, because a fast pan in one phone take
+    is not a cut, and an uncut take is one scene of that length rather than none."""
+    from scenedetect import detect, AdaptiveDetector, ContentDetector
+    out = detect(path, ContentDetector(threshold=27.0, min_scene_len=12) if whole is None else AdaptiveDetector(min_scene_len=12))
+    if whole is not None and not out:
+        return [[0., whole]]
     # PySceneDetect 0.6 exposes get_seconds(); newer releases expose seconds.
     def seconds(t):
         return t.get_seconds() if callable(getattr(t, "get_seconds", None)) else t.seconds
@@ -257,15 +261,24 @@ def camera_speed(path, seconds):
             if len(pair)==2:
                 points=cv2.goodFeaturesToTrack(pair[0],150,.01,8)
                 if points is not None and len(points)>=16:
-                    moved,st,_=cv2.calcOpticalFlowPyrLK(pair[0],pair[1],points,None,winSize=(31,31),maxLevel=3)
-                    keep=st.ravel()==1 if moved is not None else np.zeros(len(points),bool)
+                    flow=lambda a,b,p:cv2.calcOpticalFlowPyrLK(a,b,p,None,winSize=(31,31),maxLevel=3)
+                    moved,st,_=flow(pair[0],pair[1],points)
+                    back,sb,_=flow(pair[1],pair[0],moved) if moved is not None else (None,None,None)
+                    # A point that does not come back to where it started was lost in the blur.
+                    keep=((st.ravel()==1)&(sb.ravel()==1)&(np.linalg.norm((back-points).reshape(-1,2),axis=1)<1.5)
+                          if back is not None else np.zeros(len(points),bool))
                     if keep.sum()>=16:
                         a,b=points[keep].reshape(-1,2),moved[keep].reshape(-1,2)
-                        mat,inliers=cv2.estimateAffinePartial2D(a,b,method=cv2.RANSAC,ransacReprojThreshold=1.5)
+                        h,w=pair[0].shape
+                        middle=np.median(b-a,axis=0)
+                        # Near and far things move by different amounts while walking; allow for it as speed rises.
+                        mat,inliers=cv2.estimateAffinePartial2D(a,b,method=cv2.RANSAC,ransacReprojThreshold=max(1.5,.15*float(np.linalg.norm(middle))))
                         if mat is not None and inliers.mean()>=.5:
-                            h,w=pair[0].shape
                             center=np.array([w/2,h/2,1.])
                             speed=round(float(np.linalg.norm(mat@center-center[:2]))/w*fps,4)
+                        elif keep.mean()>=.6:
+                            # No single motion fits, but most points survived: the typical one.
+                            speed=round(float(np.linalg.norm(middle))/w*fps,4)
             out.append(speed)
     finally:
         cap.release()
@@ -405,7 +418,7 @@ def video_analysis(original, tmp, *, no_transcript=False, no_subjects=False, stu
     def measure(key, fn, *args):
         e[key], err = soft(fn, *args)
         if err: e["errors"][key] = err
-    measure("scenes", scenes, path)
+    measure("scenes", scenes, path, total if studio else None)
     sound = has_audio(original)
     if studio:
         e["has_audio"] = sound
