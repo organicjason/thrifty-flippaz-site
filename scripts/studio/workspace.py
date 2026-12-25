@@ -14,7 +14,7 @@ ROOT = Path(__file__).resolve().parents[2]
 REQUEST = ROOT / 'config/studio-request.txt'
 BENCH = ROOT / 'docs/VIDEO_BENCHMARKS.md'
 INPUTS = ('scripts/studio/render.py', 'scripts/studio/motion.py', 'scripts/studio/edit_compiler.py',
-          'scripts/hunt_reels/tf_style.py',
+          'scripts/hunt_reels/tf_style.py', 'scripts/studio/effects_catalog.json',
           'reels/public/fonts/jakarta-800.woff2', 'reels/public/fonts/mono-700.woff2',
           'reels/public/logo.png')
 
@@ -897,12 +897,15 @@ def main():
         if Path('studio-base.json').is_file():
             plan['studio']['alternate_of']=re.search(r'^alternate:[ \t]*([a-f0-9]{64})',REQUEST.read_text(),re.M)[1]
         count=frames(reel)
+        acceptance=plan.get('technical_acceptance')
+        if plan.get('quality_profile')!='final' or not acceptance or acceptance.get('errors')!=[]:
+            raise SystemExit('Studio delivery needs a final-profile render that passed technical acceptance')
         if count<=0 or count!=round(sum(s['dur'] for s in plan['shots'])*24):
             raise SystemExit('Unexpected Studio output frame count')
         path.write_text(json.dumps(plan, indent=1))
         receipt=dict(version=1,run_id=os.environ.get('GITHUB_RUN_ID'),review_only=True,
                      sha256=digest(reel),plan_sha256=digest(path),sources=plan['studio']['sources'],
-                     qa=dict(frames=count,technical_checks=True,editorial_approval=None,
+                     qa=dict(frames=count,technical_checks=True,technical_acceptance=acceptance,editorial_approval=None,
                              benchmark=plan.get('benchmark_review',{'status':'unavailable'})))
         bundle=os.getenv('TF_OWNER_BUNDLE','')
         story=plan.get('story',{})

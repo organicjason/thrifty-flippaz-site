@@ -4,6 +4,8 @@ Bezier curves. No framewise generated graphics, no independent finishing rendere
 import argparse, json, sys, os
 from pathlib import Path
 import bpy
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from native_external import apply_quality
 
 p=argparse.ArgumentParser();p.add_argument('manifest');p.add_argument('--output',required=True);p.add_argument('--preview',type=int);p.add_argument('--scene-output')
 args=p.parse_args(sys.argv[sys.argv.index('--')+1:])
@@ -55,11 +57,11 @@ for f,h in [(1,True),(m['type_start']-1,True),(m['type_start'],False),(m['frames
 for name,body in zip(('Acquisition cue','Headline first line','Headline second line'),m['text']):
     bpy.data.objects[name].data.body=body
 s.render.resolution_x=m['resolution'][0];s.render.resolution_y=m['resolution'][1]
-s.render.resolution_percentage=100;s.render.fps=24;s.frame_start=1;s.frame_end=m['frames']
-s.render.filepath=os.path.abspath(args.output);s.cycles.use_denoising=False
+s.render.fps=24;s.frame_start=1;s.frame_end=m['frames']
+s.render.filepath=os.path.abspath(args.output)
 s.render.use_motion_blur=True;s.render.motion_blur_shutter=.27
-s.cycles.samples=6
-plate=s.view_layers['TF V7 Native Plate'];front=s.view_layers['TF V7 Foreground'];plate.samples=3;front.samples=6
+plate=s.view_layers['TF V7 Native Plate'];front=s.view_layers['TF V7 Foreground']
+apply_quality(s,plate)
 comp=s.node_tree;bg=next(n for n in comp.nodes if n.type=='R_LAYERS' and n.layer==plate.name);over=next(n for n in comp.nodes if n.type=='ALPHAOVER');out=next(n for n in comp.nodes if n.type=='COMPOSITE')
 s.frame_set(m['active_end'])
 if args.scene_output:
@@ -74,9 +76,9 @@ if args.preview is not None:
 else:
     # Transparent foreground pass is mathematically empty before the type starts.
     # Existing native compositor is restored for all active foreground frames.
-    front.use=False;comp.links.new(bg.outputs['Image'],out.inputs['Image']);s.cycles.samples=3
+    front.use=False;comp.links.new(bg.outputs['Image'],out.inputs['Image'])
     s.frame_start=1;s.frame_end=m['type_start']-1
     bpy.ops.render.render(animation=True)
-    front.use=True;comp.links.new(over.outputs[0],out.inputs['Image']);s.cycles.samples=6
+    front.use=True;comp.links.new(over.outputs[0],out.inputs['Image'])
     s.frame_start=m['type_start'];s.frame_end=m['active_end']
     bpy.ops.render.render(animation=True)

@@ -3,7 +3,7 @@ import os
 from pathlib import Path
 import tempfile
 import unittest
-from effects_library import CATALOG, install, validate_shot, verify, root_from_env, native
+from effects_library import CATALOG, quality_profile, native_env, install, validate_shot, verify, root_from_env, native
 
 def shot(**vfx):
     return {'piece':'footage','src':'source.mp4','dur':1,'output_frames':24,
@@ -64,6 +64,23 @@ class EffectsLibraryTest(unittest.TestCase):
         with tempfile.TemporaryDirectory() as t:
             (Path(t)/'manifest.json').write_text('{}')
             with self.assertRaises(ValueError):verify(t)
+    def test_quality_profiles_are_explicit(self):
+        final,preview=quality_profile(),quality_profile('preview')
+        self.assertEqual(final['name'],'final')
+        self.assertTrue(final['gate']);self.assertFalse(preview['gate'])
+        with self.assertRaisesRegex(ValueError,'Unknown Studio quality'):quality_profile('draft')
+        with self.assertRaisesRegex(ValueError,'Unknown Studio quality'):quality_profile('')
+        self.assertGreater(final['cycles']['samples'],preview['cycles']['samples'])
+        self.assertLess(final['cycles']['noise_threshold'],preview['cycles']['noise_threshold'])
+        self.assertLess(final['encode']['crf'],preview['encode']['crf'])
+        self.assertEqual(final['cycles']['resolution_scale'],100)
+        self.assertEqual(json.loads(native_env(final)['TF_NATIVE_QUALITY']),final)
+    def test_native_scripts_use_the_registered_quality_only(self):
+        here=Path(__file__).parent
+        for name in ('native_acquisition.py','native_spatial_bind.py'):
+            text=(here/name).read_text()
+            self.assertIn('apply_quality(s',text)
+            self.assertNotIn('cycles.samples',text);self.assertNotIn('use_denoising',text)
     @unittest.skipUnless(os.environ.get('TF_VFX_LIBRARY'),'private effects library not installed')
     def test_saved_plans(self):
         r=root_from_env()

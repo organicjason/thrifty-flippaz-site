@@ -225,3 +225,103 @@ class RemainingHandoffs(unittest.TestCase):
                 result=publisher_films.stage(receipt,video,0,lambda *args:writes.append(args))
             self.assertEqual(result['caption'],'Opening. Ending.')
             self.assertEqual(len(writes),1)
+
+
+class TechnicalAcceptance(unittest.TestCase):
+    """Synthetic sources only: moving test pattern and a tone."""
+    @classmethod
+    def setUpClass(cls):
+        import subprocess
+        cls.tmp=tempfile.TemporaryDirectory();cls.root=Path(cls.tmp.name)
+        def make(name,video,audio='sine=frequency=440:sample_rate=48000',extra=()):
+            subprocess.run(['ffmpeg','-v','error','-y','-f','lavfi','-i',video,'-f','lavfi','-i',audio,'-t','3','-c:v','libx264',
+                '-preset','ultrafast','-pix_fmt','yuv420p',*extra,'-c:a','aac',str(cls.root/name)],check=True)
+        make('move.mp4','testsrc2=s=540x960:r=24','anoisesrc=c=pink:r=48000:a=0.4:s=2')
+        make('gap.mp4',"testsrc2=s=540x960:r=24,geq=lum='if(between(N,30,40),16,lum(X,Y))':cb='if(between(N,30,40),128,cb(X,Y))':cr='if(between(N,30,40),128,cr(X,Y))'")
+    @classmethod
+    def tearDownClass(cls):cls.tmp.cleanup()
+    def plan(self,name='move.mp4',**extra):
+        return dict(motion='b',owner_original_audio=True,boundaries=[],shots=[dict(piece='footage',src=name,at=0,dur=2,output_frames=48,camera='static')],**extra)
+
+    def test_final_render_is_measured_and_recorded(self):
+        plan=self.plan();out=self.root/'final.mp4';render.render(plan,str(self.root),str(out))
+        report=plan['technical_acceptance']
+        self.assertEqual((plan['quality_profile'],report['errors']),('final',[]))
+        sound=report['metrics']['audio']['delivered']
+        self.assertAlmostEqual(sound['integrated_lufs'],-14,delta=1);self.assertLessEqual(sound['true_peak_dbtp'],-1)
+        self.assertEqual(report['metrics']['frames'],48)
+        render.accept(plan,str(self.root),str(out),__import__('effects_library').quality_profile(),dict(status='mastered'))
+        for change,reason in ((dict(shots=[dict(plan['shots'][0],dur=2.5)]),'frames'),):
+            with self.subTest(reason=reason):
+                import shutil
+                copy_=self.root/'bad.mp4';shutil.copyfile(out,copy_)
+                with self.assertRaisesRegex(ValueError,reason):
+                    render.accept(dict(plan,**change),str(self.root),str(copy_),__import__('effects_library').quality_profile(),dict(status='mastered'))
+                self.assertFalse(copy_.exists());self.assertTrue((self.root/'bad.rejected.mp4').exists())
+
+    def test_unplanned_black_frozen_corrupt_or_untagged_output_is_rejected(self):
+        import subprocess
+        from effects_library import quality_profile
+        from video_tools.qa import acceptance
+        q=quality_profile();plan=dict(shots=[dict(piece='footage',src='move.mp4',at=0,dur=2)])
+        def make(name,video,args):
+            subprocess.run(['ffmpeg','-v','error','-y','-f','lavfi','-i',video,'-frames:v','48',*args,'-movflags','+faststart',str(self.root/name)],check=True)
+            return acceptance(str(self.root/name),plan,str(self.root),q['delivery'],None,render.measure_loudness)['errors']
+        good=render.encode_args(q);pattern='testsrc2=s=1080x1920:r=24,format=rgb24'
+        self.assertEqual(make('ok.mp4',pattern,good),[])
+        self.assertIn('colour',' '.join(make('untagged.mp4',pattern,['-c:v','libx264','-pix_fmt','yuv420p'])))
+        self.assertIn('black','; '.join(make('black.mp4',pattern+",geq=r='if(between(N,20,26),0,r(X,Y))':g='if(between(N,20,26),0,g(X,Y))':b='if(between(N,20,26),0,b(X,Y))'",good)))
+        self.assertIn('freeze','; '.join(make('still.mp4','color=red:s=1080x1920:r=24,format=rgb24',good)))
+        data=bytearray((self.root/'ok.mp4').read_bytes());start=data.index(b'mdat')+5000
+        data[start:start+4000]=bytes(4000);(self.root/'corrupt.mp4').write_bytes(data)
+        self.assertIn('corrupt','; '.join(acceptance(str(self.root/'corrupt.mp4'),plan,str(self.root),q['delivery'],None,None)['errors']))
+
+    def test_quiet_original_sound_is_reported_but_planned_music_must_arrive(self):
+        from effects_library import quality_profile
+        from video_tools.qa import acceptance
+        plan=self.plan('gap.mp4');out=self.root/'level.mp4';render.render(plan,str(self.root),str(out))
+        q=quality_profile();low=lambda *_:dict(integrated_lufs=-30.,true_peak_dbtp=-9.)
+        quiet=acceptance(str(out),plan,str(self.root),q['delivery'],dict(status='gain_bounded'),low)
+        self.assertEqual(quiet['errors'],[]);self.assertIn('quiet original','; '.join(quiet['warnings']))
+        for p,status in ((dict(plan,music={}|dict(src='m')),'gain_bounded'),(plan,'mastered')):
+            self.assertIn('loudness','; '.join(acceptance(str(out),p,str(self.root),q['delivery'],dict(status=status),low)['errors']))
+
+    def test_black_in_the_real_footage_is_reported_not_rejected(self):
+        plan=self.plan('gap.mp4');render.render(plan,str(self.root),str(self.root/'gap-out.mp4'))
+        self.assertIn('black','; '.join(plan['technical_acceptance']['warnings']))
+
+    def test_delivery_colour_matches_the_brand_palette(self):
+        import subprocess
+        import numpy as np
+        from effects_library import quality_profile
+        out=self.root/'brand.mp4'
+        plan=dict(motion='b',quality_profile='preview',shots=[dict(piece='footage',dur=.5,output_frames=12)])
+        render.render(plan,str(self.root),str(out))
+        self.assertNotIn('technical_acceptance',plan)
+        raw=subprocess.check_output(['ffmpeg','-v','error','-i',str(out),'-frames:v','1','-vf','scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=rgb24','-f','rawvideo','-'])
+        shown=np.frombuffer(raw,np.uint8).reshape(1920,1080,3)[960,540].astype(int)
+        self.assertLessEqual(np.abs(shown-np.array(render.GREEN)).max(),2)
+
+    def test_mastering_never_boosts_silence_and_bounds_gain(self):
+        import numpy as np
+        from effects_library import quality_profile
+        q=quality_profile();out=str(self.root/'a.wav')
+        self.assertEqual(render.master_audio(np.zeros((96000,2),np.float32),out,q)['status'],'no_programme_sound')
+        t=np.arange(144000)/48000;tone=np.stack([np.sin(2*np.pi*440*t)]*2,axis=1).astype(np.float32)
+        self.assertEqual(render.master_audio(tone*.003,out,q)['status'],'gain_bounded')
+        peaky=tone*.05;peaky[::4800]=.95
+        report=render.master_audio(peaky,out,q)
+        self.assertLessEqual(report['after']['true_peak_dbtp'],-1.0)
+        self.assertEqual(len(render.get_samples(out,0,3)),144000)
+
+    def test_music_duck_is_smooth_and_open_before_speech(self):
+        import numpy as np
+        bed=np.zeros((48000*4,2),np.float32);bed[48000:96000]=.1;bed[106000:144000]=.1
+        g=render.duck_curve(bed,.22,.85)
+        self.assertAlmostEqual(float(g[48000]),.22,places=2)          # already down when speech starts
+        self.assertLess(float(g[96000:106000].max()),.23)              # holds through a short pause
+        self.assertAlmostEqual(float(g[0]),.85,places=2);self.assertGreater(float(g[-1]),.8)
+        self.assertLess(float(np.abs(np.diff(g)).max()),1e-4)
+
+
+if __name__=='__main__':unittest.main()

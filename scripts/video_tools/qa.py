@@ -119,6 +119,118 @@ def check(path, plan=None, story=False, ocr=True):
     return {"file": path, "seconds": round(dur, 2), "mb": round(size / 1e6, 1), "errors": errors, "warnings": warnings}
 
 
+def moov_first(path):
+    """Fast-start layout: the index atom sits before the media data."""
+    size = os.path.getsize(path)
+    with open(path, "rb") as f:
+        at = 0
+        while at + 8 <= size:
+            f.seek(at)
+            head = f.read(16)
+            n, kind = int.from_bytes(head[:4], "big"), head[4:8]
+            if kind in (b"moov", b"mdat"):
+                return kind == b"moov"
+            at += int.from_bytes(head[8:16], "big") if n == 1 else n or size
+    return False
+
+
+def spans(log, kind):
+    """(start, end or None) for blackdetect / freezedetect log output."""
+    if kind == "black":
+        return [(float(a), float(b)) for a, b in re.findall(r"black_start:([\d.]+) black_end:([\d.]+)", log)]
+    starts = [float(x) for x in re.findall(r"freeze_start: ([\d.]+)", log)]
+    ends = [float(x) for x in re.findall(r"freeze_end: ([\d.]+)", log)]
+    return list(zip(starts, ends + [None] * (len(starts) - len(ends))))
+
+
+DETECT = "blackdetect=d=0.08:pix_th=0.08,freezedetect=n=0.003:d=1.5"
+
+
+def acceptance(path, plan, media, want, audio, loudness):
+    """Measured pass/fail for a finished Studio render against its own plan (used by studio/render.py).
+    A black or frozen stretch is an error unless the actual source footage is black or still there too."""
+    errors, warnings = [], []
+    j = json.loads(subprocess.check_output(["ffprobe", "-v", "error", "-count_frames", "-show_entries",
+        "stream=codec_type,codec_name,profile,width,height,pix_fmt,sample_aspect_ratio,field_order,r_frame_rate,avg_frame_rate,"
+        "nb_read_frames,start_time,duration,bit_rate,color_range,color_space,color_transfer,color_primaries,sample_rate,channels",
+        "-of", "json", path]))
+    video = [s for s in j["streams"] if s["codec_type"] == "video"]
+    sound = [s for s in j["streams"] if s["codec_type"] == "audio"]
+    if len(video) != 1:
+        return dict(errors=["format: expected one video stream"], warnings=[], metrics={})
+    v = video[0]
+    def expect(name, got, wanted):
+        if got != wanted:
+            errors.append(f"{name}: {got}, needs {wanted}")
+    expect("size", (v["width"], v["height"]), (want["width"], want["height"]))
+    expect("codec", (v["codec_name"], v["pix_fmt"]), ("h264", "yuv420p"))
+    expect("scan", v.get("field_order", "progressive"), "progressive")
+    if v.get("sample_aspect_ratio", "1:1") not in ("1:1", "N/A", "0:1"):
+        errors.append("pixels are not square")
+    for k in ("r_frame_rate", "avg_frame_rate"):
+        expect(k, v[k], f"{want['fps']}/1")
+    expect("colour", tuple(v.get(k) for k in ("color_range", "color_space", "color_transfer", "color_primaries")),
+           ("tv", "bt709", "bt709", "bt709"))
+    frames = round(sum(s["dur"] for s in plan["shots"]) * want["fps"])
+    expect("frames", int(v["nb_read_frames"]), frames)
+    mbps = float(v.get("bit_rate") or 0) / 1e6
+    if mbps > want["max_video_mbps"]:
+        errors.append(f"bitrate: {mbps:.1f} Mb/s, over {want['max_video_mbps']}")
+    if not moov_first(path):
+        errors.append("index is not at the front of the file")
+    run = subprocess.run(["ffmpeg", "-nostdin", "-v", "info", "-xerror", "-err_detect", "explode", "-i", path,
+                          "-map", "0:v:0", "-vf", DETECT, "-f", "null", "-"], capture_output=True, text=True)
+    if run.returncode:
+        errors.append("corrupt frames: the file does not decode cleanly")
+    total, t = frames / want["fps"], 0.0
+    metrics = dict(frames=int(v["nb_read_frames"]), video_mbps=round(mbps, 2))
+    for shot in plan["shots"]:
+        a, b = t, t + shot["dur"]
+        t = b
+        src = os.path.join(media, shot.get("src") or "")
+        if not shot.get("src") or not src.lower().endswith((".mp4", ".mov", ".m4v")):
+            continue
+        for kind, least in (("black", 0.08), ("freeze", 1.5)):
+            for x, y in spans(run.stderr, kind):
+                lo, hi = max(a, x), min(b, total if y is None else y)
+                if hi - lo < least - 0.01:
+                    continue
+                source = subprocess.run(["ffmpeg", "-nostdin", "-v", "info", "-ss", str(shot.get("at", 0)), "-t",
+                                         str(shot.get("source_dur", shot["dur"])), "-i", src, "-map", "0:v:0", "-vf", DETECT,
+                                         "-f", "null", "-"], capture_output=True, text=True).stderr
+                where = f"{kind}: {lo:.2f}-{hi:.2f} s"
+                (warnings if spans(source, kind) else errors).append(
+                    where + (" (the source footage is the same there)" if spans(source, kind) else " is not in the source footage"))
+    if audio is None:
+        if sound:
+            errors.append("audio: unexpected sound stream")
+    elif len(sound) != 1:
+        errors.append("audio: expected one sound stream")
+    else:
+        s = sound[0]
+        expect("audio format", (s["codec_name"], s["sample_rate"], s["channels"]), ("aac", "48000", 2))
+        drift = max(abs(float(s.get("start_time", 0)) - float(v.get("start_time", 0))),
+                    abs(float(s["duration"]) - float(v["duration"]))) * 1000
+        metrics["av_difference_ms"] = round(drift, 1)
+        if drift > want["av_sync_ms"]:
+            errors.append(f"audio/video differ by {drift:.0f} ms")
+        metrics["audio"] = dict(audio, delivered=loudness(["-i", path]))
+        if audio["status"] == "no_programme_sound":
+            # Only planned music or room tone guarantees sound; muted or silent originals are legitimate.
+            (errors if plan.get("music") or plan.get("audio_bed") else warnings).append("audio: no audible programme sound")
+        else:
+            got = metrics["audio"]["delivered"]
+            if abs(got["integrated_lufs"] - want["integrated_lufs"]) > want["lufs_tolerance"]:
+                # Quiet original ambience alone is not amplified into noise; planned music must reach the target.
+                quiet = audio["status"] == "gain_bounded" and not plan.get("music")
+                (warnings if quiet else errors).append(
+                    f"loudness: {got['integrated_lufs']} LUFS, needs {want['integrated_lufs']} +/- {want['lufs_tolerance']}"
+                    + (" (quiet original sound, gain held at its limit)" if quiet else ""))
+            if got["true_peak_dbtp"] > want["true_peak_dbtp"]:
+                errors.append(f"true peak: {got['true_peak_dbtp']} dBTP, over {want['true_peak_dbtp']}")
+    return dict(errors=errors, warnings=warnings, metrics=metrics)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("files", nargs="+")

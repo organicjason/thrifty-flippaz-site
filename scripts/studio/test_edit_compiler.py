@@ -164,7 +164,8 @@ class CompilerTest(unittest.TestCase):
             a=dict(src='a.png',piece='footage',at=0,dur=13/24,output_frames=13)
             b=dict(src='b.png',piece='footage',at=0,dur=17/24,output_frames=17)
             out=Path(tmp)/'compiled.mp4'
-            p=dict(shots=[a,b],boundaries=[join(picture='cross_dissolve',picture_frames=6)])
+            # Thumbnail canvas: a preview, not a delivery that must pass acceptance.
+            p=dict(quality_profile='preview',shots=[a,b],boundaries=[join(picture='cross_dissolve',picture_frames=6)])
             with patch.object(render,'W',160),patch.object(render,'H',288):
                 render.render(p,tmp,str(out))
             self.assertEqual(workspace.frames(out),30)

@@ -115,7 +115,8 @@ class CachedSpatialReceipt(unittest.TestCase):
             renderer.shot_frames_b=lambda *_:self.fail('Never decode or infer on a cache hit')
             base=dict(src=src.name,piece='footage',dur=1,at=0)
             spec=dict(track_points=[[.5,.5]])
-            identity=dict(source=V.hash_file(src),shot=base,analysis=spec,registry=V.hash_file(V.LOCK),
+            from effects_library import quality_profile
+            identity=dict(quality=quality_profile()['analysis'],source=V.hash_file(src),shot=base,analysis=spec,registry=V.hash_file(V.LOCK),
                           provider=V.hash_file(V.__file__),tonemap=None,renderer=V.hash_file(renderer.__file__),
                           motion=V.hash_file(V.HERE/'motion.py'))
             key=hashlib.sha256(json.dumps(identity,sort_keys=True).encode()).hexdigest()

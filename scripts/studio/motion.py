@@ -84,14 +84,14 @@ def zoom_at(shot, f, n):
 
 def photo(src, w, h, z, fx, fy):
     """render.cjs photo(): cover-fit w x h, times zoom z, crop placed at the focal point.
-    src is a uint8 RGB array already at PRESCALE x cover size of (w, h)."""
+    src is an RGB array (8 or 16 bit) already at PRESCALE x cover size of (w, h)."""
     import cv2  # B only; the A path never needs OpenCV
     ih, iw = src.shape[:2]
     scale = max(w / iw, h / ih) * z
     sw, sh = w / scale, h / scale
     sx, sy = (iw - sw) * fx, (ih - sh) * fy
     m = np.float32([[scale, 0, -sx * scale], [0, scale, -sy * scale]])
-    return cv2.warpAffine(src, m, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    return cv2.warpAffine(src, m, (w, h), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
 
 
 def prescale(rgb, w, h):

@@ -40,13 +40,23 @@ jobs:
       ((github.ref_name == 'production/cloudflare' && (inputs.preflight_only == true || inputs.authorize_ai == true)) ||
       (github.ref_name == 'codex/studio-optical-acquisition-20261224' && inputs.preflight_only == true && inputs.authorize_ai == false && inputs.owner_bundle == false && inputs.private_request == false && inputs.review_bundle == ''))
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
           ref: ${{ inputs.preflight_only && github.sha || 'production/cloudflare' }}
           persist-credentials: false
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone libheif-examples tesseract-ocr python3-venv libseccomp2 blender nodejs npm
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone libheif-examples tesseract-ocr python3-venv libseccomp2 nodejs npm libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 libgl1 libegl1
+      - name: Install the documented official Blender with OpenImageDenoise
+        run: |
+          # Ubuntu's 4.0.2 package is built without any denoiser and predates the saved 4.3 scenes.
+          cd "$RUNNER_TEMP"
+          base=https://download.blender.org/release/Blender4.3
+          curl --fail --location --max-time 300 --silent --show-error -O "$base/blender-4.3.2-linux-x64.tar.xz"
+          curl --fail --location --max-time 60 --silent --show-error -O "$base/blender-4.3.2.sha256"
+          grep ' blender-4.3.2-linux-x64.tar.xz$' blender-4.3.2.sha256 | sha256sum -c -
+          tar xJf blender-4.3.2-linux-x64.tar.xz && rm blender-4.3.2-linux-x64.tar.xz
+          echo "$RUNNER_TEMP/blender-4.3.2-linux-x64" >> "$GITHUB_PATH"
       - name: Install shared Studio dependencies and transcription
         run: |
           /usr/bin/python3 -m venv "$RUNNER_TEMP/studio"
@@ -137,6 +147,12 @@ jobs:
           echo "TF_VFX_LIBRARY=$TF_VFX_LIBRARY" >> "$GITHUB_ENV"
           echo "TF_CONTEXT_VFX=1" >> "$GITHUB_ENV"
           echo "TF_VFX_CACHE_REMOTE=tf:02_INDEXED_VAULT/_pipeline/source-analysis-v1/spatial-v1" >> "$GITHUB_ENV"
+      - name: Verify production quality on synthetic input with the registered tools
+        if: inputs.preflight_only
+        run: |
+          export PYTHONPATH=scripts/studio:scripts:scripts/story_history
+          python3 -m unittest -v test_effects_library test_hunt_treatments test_context_vfx test_motion test_edit_compiler test_story_continuity test_remaining_handoffs test_workspace
+          echo "Quality profiles, delivery colour, loudness, acceptance gate, native title and tracking models verified on synthetic input; no footage or model request" >> "$GITHUB_STEP_SUMMARY"
       - name: Validate explicit review request
         if: ${{ !inputs.preflight_only && (inputs.review_bundle != '') }}
         env:

@@ -4,6 +4,8 @@ import json
 import sys
 from mathutils import Matrix
 from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from native_external import apply_quality
 
 binding, output=sys.argv[sys.argv.index('--')+1:]
 data=json.loads(Path(binding).read_text())
@@ -59,5 +61,7 @@ if surface:
 s.frame_start=1;s.frame_end=len(data['poses'])
 s.render.filepath=output
 s.render.image_settings.file_format='PNG'
+# Full delivery frame; the measured focal is resolution independent.
+apply_quality(s,resolution=(1080,1920))
 s.frame_set(1)
 bpy.ops.render.render(animation=True)

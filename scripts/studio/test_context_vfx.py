@@ -159,4 +159,67 @@ class ContextVFX(unittest.TestCase):
             p.write_bytes(b'changed')
             with self.assertRaisesRegex(ValueError,'conflict'):store.publish(p)
 
+class ExecutionQuality(unittest.TestCase):
+    def test_keys_are_hit_without_overshoot_or_velocity_jump(self):
+        from vfx_bridge import interp_keys
+        keys=[[0,0],[0,0],[7,1],[41,1],[48,0]]
+        for f,v in keys:self.assertAlmostEqual(interp_keys(keys,f),v)
+        path=np.array([interp_keys(keys,f) for f in np.arange(0,48.01,.05)])
+        self.assertTrue(((path>=0)&(path<=1)).all())
+        speed=np.diff(path)/.05
+        self.assertLess(np.abs(np.diff(speed)).max(),.01)       # linear keys jump by 1/7 per frame
+        self.assertTrue(np.allclose(path[160:800],1))             # holds stay held
+
+    def test_track_smoothing_removes_jitter_and_withholds_a_jump(self):
+        rng=np.random.default_rng(1);n=48;t=np.arange(n)
+        true=np.stack([.3+.004*t,.5+.05*np.sin(t/15)],axis=1).astype(np.float32)
+        raw=true+rng.normal(0,1,(n,2))*np.array([2/1080,2/1920])
+        raw[20]+=[60/1080,0]
+        visible=np.ones((1,n),bool);visible[0,33:36]=False
+        out,seen,report=E.stabilize(raw[None].astype(np.float32),visible,8.)
+        self.assertFalse(seen[0,20]);self.assertFalse(seen[0,33:36].any())
+        self.assertEqual(int(seen.sum()),n-4);self.assertEqual(report['withheld_frames'],1)
+        px=np.array([1080,1920]);ok=seen[0]
+        self.assertLess(np.linalg.norm((out[0]-true)*px,axis=1)[ok].mean(),np.linalg.norm((raw-true)*px,axis=1)[ok].mean())
+
+    def test_defocus_mixes_light_not_encoded_values(self):
+        frame=np.zeros((160,160,3),np.uint8);frame[:,80:]=255
+        d=np.zeros((160,160),np.float32);d[:80]=1.;d[80:]=0.
+        out=E.focus(frame,d,[.5,.95],1.)
+        # A half-covered blur is half the light: about 188 in sRGB, not 128.
+        self.assertGreater(int(out[10,80,0]),170);self.assertLess(int(out[10,80,0]),205)
+        self.assertTrue((out[150]==frame[150]).all())
+
+    def test_warped_graphics_have_no_dark_fringe(self):
+        import cv2
+        from vfx_bridge import warp_layer
+        layer=np.zeros((200,200,4),np.uint8);layer[50:150,50:150]=[255,199,44,255]
+        out=warp_layer(layer,np.float32([[1,0,.5],[0,1,.5],[0,0,1]]),(200,200))
+        edge=(out[:,:,3]>10)&(out[:,:,3]<245)
+        self.assertTrue(edge.any())
+        self.assertLess(np.abs(out[edge][:,:3].astype(int)-[255,199,44]).max(),3)
+
+    @unittest.skipUnless(__import__('os').environ.get('TF_VFX_LIBRARY'),'private model library not installed')
+    def test_registered_models_track_a_known_synthetic_motion(self):
+        import cv2
+        from effects_library import quality_profile
+        q=quality_profile()['analysis'];rng=np.random.default_rng(5);n=8
+        noise=lambda s:cv2.GaussianBlur(rng.integers(0,255,(1920,1080,3),np.uint8),(0,0),s)
+        back,face=noise(9)//2+60,noise(4)
+        frames=[];truth=[];masks=[]
+        for i in range(n):
+            c=(400+14*i,900+6*i);m=np.zeros((1920,1080),np.uint8);cv2.ellipse(m,c,(190,240),0,0,360,255,-1,cv2.LINE_AA)
+            obj=np.clip(np.roll(face,(6*i,14*i),(0,1)).astype(float)*[.4,.5,1.]+[0,20,60],0,255);a=m[...,None]/255
+            frames.append((back*(1-a)+obj*a).astype(np.uint8));truth.append([c[0]/1080,c[1]/1920]);masks.append(m)
+        frames=np.stack(frames);root=E.cache_root()
+        xy,visible=E.track(root,frames,[truth[0]],q['tapir'])
+        err=np.linalg.norm((xy[0]-truth)*[1080,1920],axis=1)
+        print('TAPIR synthetic error, delivery px: mean %.2f max %.2f visible %d/%d'%(err.mean(),err.max(),visible.sum(),n))
+        self.assertLess(err[visible[0]].max(),24)
+        mask=E.segment(root,frames[:3],truth[0],tuple(q['plate']),soft=True)
+        self.assertEqual(mask.shape,(3,1920,1080))
+        iou=[((m>127)&(t>127)).sum()/((m>127)|(t>127)).sum() for m,t in zip(mask,masks)]
+        print('SAM2 synthetic IoU:',[round(float(v),3) for v in iou])
+        self.assertGreater(min(iou),.5)
+
 if __name__=='__main__':unittest.main()

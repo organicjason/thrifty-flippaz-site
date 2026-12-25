@@ -127,7 +127,7 @@ def cpu():
     return torch
 
 
-def segment(root, frames, point):
+def segment(root, frames, point, size=SIZE, soft=False):
     cpu()
     add_import_path(source_path(root,'upstream/sam2.tar.gz'))
     add_import_path(HERE.parent / 'video_tools')
@@ -135,25 +135,55 @@ def segment(root, frames, point):
     return np.stack([np.asarray(m) for m in sam_masks(
         [Image.fromarray(f) for f in frames], point,
         checkpoint=verified(root,'models/sam2.1_hiera_tiny.pt'),
-        size=SIZE, output_size=SIZE, strict=True)])
+        size=size, output_size=size, strict=True, soft=soft)])
 
 
-def track(root, frames, points):
+def track(root, frames, points, size=256):
+    """TAPIR initialises at 256 and, given a larger input, refines at that resolution."""
     torch=cpu()
     add_import_path(source_path(root,'upstream/tapnet.tar.gz'))
     from tapnet.torch.tapir_model import TAPIR
     model=TAPIR(pyramid_level=0,extra_convs=False).eval()
     model.load_state_dict(torch.load(verified(root,'models/tapir_checkpoint_panning.pt'),map_location='cpu',weights_only=True))
-    video=torch.from_numpy(np.stack([cv2.resize(f,(256,256)) for f in frames])).float()[None]/127.5-1
-    queries=torch.tensor([[[0,y*256,x*256] for x,y in points]],dtype=torch.float32)
+    video=torch.from_numpy(np.stack([cv2.resize(f,(size,size),interpolation=cv2.INTER_AREA) for f in frames])).float()[None]/127.5-1
+    queries=torch.tensor([[[0,y*size,x*size] for x,y in points]],dtype=torch.float32)
     with torch.inference_mode():
         out=model(video,queries)
-        xy=out['tracks'][0].cpu().numpy()/256
+        xy=out['tracks'][0].cpu().numpy()/size
         visible=((1-out['occlusion'][0].sigmoid())*(1-out['expected_dist'][0].sigmoid())>.5).cpu().numpy()
     return xy.astype(np.float32), visible
 
 
-def depth(root, frames, provider):
+def stabilize(xy, visible, limit_px):
+    """Zero-lag smoothing inside each unbroken visible run, measured in delivery pixels.
+    A frame that jumps further than the limit from its own path is withheld, not smoothed over."""
+    delivery=np.array([1080,1920],np.float32)
+    out=xy.copy();seen=visible.copy();residuals=[]
+    kernel=np.array([-3,12,17,12,-3],np.float32)/35       # quadratic Savitzky-Golay, 5 frames
+    for p in range(len(xy)):
+        # Median first: one bad frame must not bend the path it is judged against.
+        i=0;n=len(xy[p])
+        while i<n:
+            if not visible[p,i]:i+=1;continue
+            j=i
+            while j<n and visible[p,j]:j+=1
+            if j-i>=5:
+                run=xy[p,i:j]
+                pad=np.pad(run,((2,2),(0,0)),mode='reflect',reflect_type='odd')
+                median=np.median(np.stack([pad[k:k+len(run)] for k in range(5)]),axis=0)
+                jump=np.linalg.norm((run-median)*delivery,axis=1)
+                bad=jump>limit_px
+                clean=np.where(bad[:,None],median,run)
+                pad=np.pad(clean,((2,2),(0,0)),mode='reflect',reflect_type='odd')
+                smooth=sum(kernel[k]*pad[k:k+len(run)] for k in range(5))
+                residuals.extend(np.linalg.norm((clean-smooth)*delivery,axis=1)[~bad])
+                out[p,i:j]=smooth;seen[p,i:j]=~bad
+            i=j
+    return out.astype(np.float32),seen,dict(rms_jitter_px=round(float(np.sqrt(np.mean(np.square(residuals)))),3) if residuals else None,
+                                             withheld_frames=int((visible&~seen).sum()),pixel_space='1080x1920 delivery')
+
+
+def depth(root, frames, provider, input_size=224):
     torch=cpu()
     if provider=='depth-anything-v2-small':
         from transformers import AutoImageProcessor, AutoModelForDepthEstimation
@@ -173,7 +203,8 @@ def depth(root, frames, provider):
         from video_depth_anything.video_depth import VideoDepthAnything
         model=VideoDepthAnything(encoder='vits',features=64,out_channels=[48,96,192,384]).eval()
         model.load_state_dict(torch.load(verified(root,'models/video_depth_anything_vits.pth'),map_location='cpu',weights_only=True),strict=True)
-        depths,_=model.infer_video_depth(np.asarray(frames),24,input_size=224,device='cpu',fp32=True)
+        depths,_=model.infer_video_depth(np.asarray(frames),24,input_size=input_size,device='cpu',fp32=True)
+        depths=[cv2.resize(d,SIZE,interpolation=cv2.INTER_AREA) if d.shape!=SIZE[::-1] else d for d in np.asarray(depths,dtype=np.float32)]
         return np.asarray(depths,dtype=np.float32)
     raise ValueError('Unknown depth provider')
 
@@ -256,8 +287,10 @@ class PrivateMeasurements:
         self.restore(path)
 
 
-def prepare(shot, media, renderer, receipt=None):
+def prepare(shot, media, renderer, receipt=None, profile=None):
     """Analyze Studio's own camera-transformed source frames, never a mismatched crop."""
+    from effects_library import quality_profile
+    quality=(profile or quality_profile())['analysis'];plate=tuple(quality['plate'])
     spec=shot['vfx']['analysis']
     base={k:v for k,v in shot.items() if k not in ('vfx','source_context_ref','context_framing','vfx_analysis_receipt','vfx_geometry_trace','context_vfx_decision','vfx_geometry_receipt','vfx_execution')}
     total=round(renderer.shot_duration(base)*24)
@@ -268,7 +301,7 @@ def prepare(shot, media, renderer, receipt=None):
     working_hash=hash_file(path)
     if shot.get('source_context_ref') and shot['source_context_ref'].get('working_sha256')!=working_hash:
         raise ValueError('VFX working source context changed')
-    identity={'source':working_hash,'shot':base,'analysis':{k:spec[k] for k in ('mask_point','track_points','depth_provider','frame_window') if k in spec},
+    identity={'quality':quality,'source':working_hash,'shot':base,'analysis':{k:spec[k] for k in ('mask_point','track_points','depth_provider','frame_window') if k in spec},
         'registry':hash_file(LOCK),'provider':hash_file(__file__),'tonemap':getattr(renderer,'TONEMAP',None),
         'renderer':hash_file(renderer.__file__),'motion':hash_file(HERE/'motion.py')}
     def cache_key(value):return hashlib.sha256(json.dumps(value,sort_keys=True).encode()).hexdigest()
@@ -293,7 +326,7 @@ def prepare(shot, media, renderer, receipt=None):
                 dest=legacy_dest;key=legacy_key;private=legacy_remote;break
     def validate_results(out):
         expected={}
-        if 'mask_point' in spec: expected['mask']=(n,*SIZE[::-1])
+        if 'mask_point' in spec: expected['mask']=(n,*plate[::-1])
         if 'track_points' in spec:
             expected['tracks']=(len(spec['track_points']),n,2)
             expected['visible']=(len(spec['track_points']),n)
@@ -312,7 +345,7 @@ def prepare(shot, media, renderer, receipt=None):
             raise ValueError('Incomplete private spatial analysis; no repeat')
     def recorded(out):
         record=dict(key=key,sha256=hash_file(dest),source_sha256=working_hash,frames=n,
-                    coordinate_space='exact Studio rendered plate / 270x480 / 24fps',
+                    coordinate_space=f'exact Studio rendered plate / {plate[0]}x{plate[1]} / 24fps',quality=quality,
                     fields=sorted(out),state='COMPLETED')
         if 'frame_window' in spec:record['frame_window']=[lo,hi]
         if index.exists():
@@ -336,15 +369,18 @@ def prepare(shot, media, renderer, receipt=None):
     if private:private.publish(claim)
     from itertools import islice
     iterator=renderer.shot_frames_b(base,media)
-    try:frames=np.stack([cv2.resize(f,SIZE,interpolation=cv2.INTER_AREA) for f in islice(iterator,lo,hi)])
+    try:frames=np.stack([f if f.shape[:2]==plate[::-1] else cv2.resize(f,plate,interpolation=cv2.INTER_AREA) for f in islice(iterator,lo,hi)])
     finally:
         if hasattr(iterator,'close'):iterator.close()
     if len(frames)!=n:
         raise ValueError('Unexpected Studio source frame count')
     out={}
-    if 'mask_point' in spec: out['mask']=segment(root,frames,spec['mask_point'])
-    if 'track_points' in spec: out['tracks'],out['visible']=track(root,frames,spec['track_points'])
-    if 'depth_provider' in spec: out['depth']=depth(root,frames,spec['depth_provider'])
+    if 'mask_point' in spec: out['mask']=segment(root,frames,spec['mask_point'],plate,soft=True)
+    if 'track_points' in spec: out['tracks'],out['visible']=track(root,frames,spec['track_points'],quality['tapir'])
+    if 'depth_provider' in spec:
+        # Depth only drives a soft defocus; SAM2 supplies the subject edge at delivery size.
+        half=np.stack([cv2.resize(f,(540,960),interpolation=cv2.INTER_AREA) for f in frames]) if plate[0]>540 else frames
+        out['depth']=depth(root,half,spec['depth_provider'],quality['video_depth'])
     validate_results(out)
     with tempfile.NamedTemporaryFile(dir=dest.parent,suffix='.npz',delete=False) as f: tmp=Path(f.name)
     try:
@@ -365,6 +401,10 @@ def validate_receipt(record):
     return True
 
 
+_s=np.arange(256,dtype=np.float32)/255
+LINEAR=np.where(_s<=.04045,_s/12.92,((_s+.055)/1.055)**2.4).astype(np.float32)
+
+
 def focus(frame, depth_map, p, strength, protected=None):
     """Relative depth controls a photographic background defocus, not an estimate of meters."""
     y=min(depth_map.shape[0]-1,round(p[1]*(depth_map.shape[0]-1)))
@@ -378,8 +418,11 @@ def focus(frame, depth_map, p, strength, protected=None):
         # depth defocus; no invented mask or depth ordering.
         keep=cv2.resize(protected.astype(np.float32)/255,(frame.shape[1],frame.shape[0]),interpolation=cv2.INTER_LINEAR)
         blend*=1-np.clip(keep[...,None],0,1)
-    blur=cv2.GaussianBlur(frame,(0,0),10)
-    return np.round(frame*(1-blend)+blur*blend).astype(np.uint8)
+    # Defocus is light spreading on a sensor: blur and mix in linear light, then re-encode once.
+    linear=LINEAR[frame];blur=cv2.GaussianBlur(linear,(0,0),10)
+    mixed=np.clip(linear*(1-blend)+blur*blend,0,1).astype(np.float32)
+    out=np.where(mixed<=.0031308,mixed*12.92,1.055*np.power(np.maximum(mixed,.0031308),1/2.4)-.055)
+    return np.round(out*255).astype(np.uint8)
 
 
 def main():

@@ -12,6 +12,7 @@ import json, math, os, subprocess, sys, tempfile
 from PIL import Image, ImageDraw, ImageFilter
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'hunt_reels'))
+sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from tf_style import J, M, logo  # house fonts (Plus Jakarta Sans 800, JetBrains Mono 700) + badge
 
 W, H, FPS, GRID = 1080, 1920, 24, 1.25
@@ -34,6 +35,31 @@ PIECES = {
     'sticker':    'footage + headline + tilted gold tag. fields: lines, tag',
     'signoff':    'footage strip + cream panel headline + mono sign-off. fields: lines, foot',
 }
+
+
+def encode_args(profile):
+    """One delivery encode: RGB is converted with the BT.709 matrix and tagged as such.
+    An untagged encode uses FFmpeg's BT.601 default, which HD players display with shifted colour."""
+    from effects_library import BT709
+    e,d=profile['encode'],profile['delivery']
+    rate=d['max_video_mbps']
+    return ['-vf','scale=out_color_matrix=bt709:out_range=tv:flags=accurate_rnd+full_chroma_int,format=yuv420p',
+            '-c:v','libx264','-profile:v','high','-preset',e['preset'],'-crf',str(e['crf']),
+            '-g',str(round(d['fps']*d['gop_seconds'])),'-flags','+cgop',
+            '-maxrate',f'{rate}M','-bufsize',f'{2*rate}M','-pix_fmt','yuv420p',*BT709]
+
+
+def source_filter(src):
+    """Tone-map HDR; give untagged HD video its BT.709 meaning. Tagged SDR is untouched."""
+    if hdr(src):return TONEMAP
+    # An unreadable source still fails at decode, with that stage's own error.
+    probe=subprocess.run(['ffprobe','-v','error','-select_streams','v:0','-show_entries',
+        'stream=color_space,width,height','-of','json',src],capture_output=True).stdout
+    out=json.loads(probe or '{}').get('streams') or [{}]
+    v=out[0]
+    if v.get('color_space','unknown') in ('unknown','unspecified') and min(v.get('width',0),v.get('height',0))>=720:
+        return 'setparams=color_primaries=bt709:color_trc=bt709:colorspace=bt709,'
+    return ''
 
 
 def snap(d):
@@ -560,7 +586,7 @@ def screen_crop_filter(shot):
 
 
 def _source_frames(shot, media, fh, n):
-    """Yield n prescaled RGB frames (video decoded at 24 fps, still repeated, or green when the
+    """Yield n prescaled RGB frames (16-bit video decoded at 24 fps, still repeated, or green when the
     shot has no src). A named source that is missing or decodes to no frames is an error, never
     black padding (#248)."""
     src = os.path.join(media, shot['src']) if shot.get('src') else None
@@ -568,7 +594,8 @@ def _source_frames(shot, media, fh, n):
         raise FileNotFoundError(f"shot source missing: {shot['src']}")
     pw, ph = int(W * MO.PRESCALE) // 2 * 2, int(fh * MO.PRESCALE) // 2 * 2
     if src and is_video(src):
-        tm = TONEMAP if hdr(src) else ''
+        tm = source_filter(src)
+        sws='flags=lanczos+accurate_rnd+full_chroma_int'
         # Retain the requested focal side in the original cover crop, before B motion.
         # Previous center-crop threw away off-centre subject pixels before camera_params ran.
         focal=shot.get('focal')
@@ -578,18 +605,18 @@ def _source_frames(shot, media, fh, n):
                     type(v) not in (int,float) or not math.isfinite(v) or not 0<=v<=1 for v in focal):
                 raise ValueError('Invalid normalized source focal')
             crop+=f':(iw-ow)*{focal[0]}:(ih-oh)*{focal[1]}'
-        vf = (f'{tm}fps={FPS},{screen_crop_filter(shot)}scale={pw}:{ph}:force_original_aspect_ratio=decrease,pad={pw}:{ph}:(ow-iw)/2:(oh-ih)/2,format=rgb24'
+        vf = (f'{tm}fps={FPS},{screen_crop_filter(shot)}scale={pw}:{ph}:force_original_aspect_ratio=decrease:{sws},pad={pw}:{ph}:(ow-iw)/2:(oh-ih)/2,format=rgb48le'
               if shot.get('owner_screen') is True else
-              f'{tm}fps={FPS},scale={pw}:{ph}:force_original_aspect_ratio=increase,{crop},format=rgb24')
+              f'{tm}fps={FPS},scale={pw}:{ph}:force_original_aspect_ratio=increase:{sws},{crop},format=rgb48le')
         from edit_compiler import ramp_positions
         m=round(shot.get('source_dur',n/FPS)*FPS)
         positions=(list(range(n)) if m==n and shot.get('speed_ramp') in (None,'none') else ramp_positions(n,m,shot.get('speed_ramp') or 'none'))
         p = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', str(float(shot.get('at', 0))), '-t', str(m/FPS+(0 if 'source_dur' in shot else .2)),
-                              '-i', src, '-vf', vf, '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-'],
+                              '-i', src, '-vf', vf, '-f', 'rawvideo', '-pix_fmt', 'rgb48le', '-'],
                              stdout=subprocess.PIPE, stderr=subprocess.PIPE)
         def read():
-            buf=p.stdout.read(pw*ph*3)
-            return np.frombuffer(buf,np.uint8).reshape(ph,pw,3) if len(buf)==pw*ph*3 else None
+            buf=p.stdout.read(pw*ph*6)
+            return np.frombuffer(buf,'<u2').reshape(ph,pw,3) if len(buf)==pw*ph*6 else None
         try:
             prior=read()
             if prior is None:raise RuntimeError('shot source decoded no frames: '+shot['src'])
@@ -601,7 +628,7 @@ def _source_frames(shot, media, fh, n):
                     if frame is not None:current=frame
                     index+=1
                 frac=pos-math.floor(pos)
-                yield ((prior.astype(np.float32)*(1-frac)+current*frac+.5).astype(np.uint8)
+                yield ((prior.astype(np.float32)*(1-frac)+current*frac+.5).astype(np.uint16)
                        if frac>1e-6 else current)
         finally:
             p.stdout.close();p.stderr.close();p.wait()
@@ -614,7 +641,7 @@ def _source_frames(shot, media, fh, n):
             yield still
 
 
-def shot_frames_b(shot, media):
+def shot_frames_b(shot, media, profile=None):
     """Every frame of one shot, B motion. Yields HxWx3 uint8."""
     original_shot=shot
     dur = shot_duration(shot)
@@ -677,20 +704,20 @@ def shot_frames_b(shot, media):
         from vfx_bridge import Bridge
         validate_shot(shot)
         secondary=shot['vfx'].get('secondary')
-        bridge=Bridge(shot,media,shot_frames_b(dict(secondary),media) if secondary else None,renderer=sys.modules[__name__])
+        bridge=Bridge(shot,media,shot_frames_b(dict(secondary),media,profile) if secondary else None,renderer=sys.modules[__name__],profile=profile)
     try:
         for f, src in enumerate(_source_frames(shot, media, fh, n)):
             frame = np.zeros((H, W, 3), np.uint8)
-            frame[:fh] = MO.photo(src, W, fh, 1 if shot.get('owner_screen') is True else MO.zoom_at(shot, f, n), 0.5 if shot.get('owner_screen') is True else fx, 0.5 if shot.get('owner_screen') is True else fy)
+            # Camera and grade stay in floating point; the picture is rounded to 8 bit once.
+            picture = MO.photo(src, W, fh, 1 if shot.get('owner_screen') is True else MO.zoom_at(shot, f, n), 0.5 if shot.get('owner_screen') is True else fx, 0.5 if shot.get('owner_screen') is True else fy).astype(np.float32)/(65535 if src.dtype==np.uint16 else 255)
             # Existing profile grades the photographic layer only. Brand typography
             # and the measured animation timings remain the benchmark's fixed tokens.
             grade=shot.get('profile_grade')
             if grade and not shot.get('owner_screen') and shot.get('src'):
-                picture=frame[:fh].astype(np.float32)/255
                 picture=(picture-.5)*float(grade.get('contrast',1))+.5
                 picture[:,:,0]+=float(grade.get('red',0))
                 picture[:,:,2]+=float(grade.get('blue',0))
-                frame[:fh]=(np.clip(picture,0,1)*255+.5).astype(np.uint8)
+            frame[:fh]=(np.clip(picture,0,1)*255+.5).astype(np.uint8)
             if B:
                 _over(frame, B)
             for arr, l in Ls:
@@ -759,13 +786,14 @@ def transition_frame(old,new,kind,i,n,focal=None):
     return new
 
 
-def render_shot_b(shot, media, out, incoming=None, tail=None):
+def render_shot_b(shot, media, out, incoming=None, tail=None, profile=None):
+    from effects_library import quality_profile
+    profile=profile or quality_profile()
     enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}',
-                            '-r', str(FPS), '-i', '-', '-c:v', 'libx264', '-preset', 'medium', '-crf', '17',
-                            '-pix_fmt', 'yuv420p', '-an', out], stdin=subprocess.PIPE)
+                            '-r', str(FPS), '-i', '-', '-an', *encode_args(profile), out], stdin=subprocess.PIPE)
     from collections import deque
     keep=deque(maxlen=6)
-    for i,fr in enumerate(shot_frames_b(shot, media)):
+    for i,fr in enumerate(shot_frames_b(shot, media, profile)):
         if incoming and i<6:
             fr=transition_frame(incoming[0][i],fr,incoming[1],i,6,shot.get('focal'))
         enc.stdin.write(fr.tobytes())
@@ -790,10 +818,12 @@ def hdr(path):
 
 
 TONEMAP = ('zscale=t=linear:npl=100,format=gbrpf32le,zscale=p=bt709,tonemap=hable:desat=0,'
-           'zscale=t=bt709:m=bt709:r=tv,format=yuv420p,')
+           'zscale=t=bt709:m=bt709:r=tv,format=yuv444p10le,')
 
 
-def shot_cmd(shot, media, tmp, idx):
+def shot_cmd(shot, media, tmp, idx, profile=None):
+    from effects_library import quality_profile
+    profile=profile or quality_profile()
     piece = shot['piece']
     original_shot=shot
     dur = shot_duration(shot)
@@ -808,7 +838,7 @@ def shot_cmd(shot, media, tmp, idx):
     args = ['ffmpeg', '-v', 'error', '-y']
     if src and is_video(src):
         args += ['-ss', str(float(shot.get('at', 0))), '-t', str(dur), '-i', src]
-        tm = TONEMAP if hdr(src) else ''
+        tm = source_filter(src)
         foot = f'[0:v]{tm}fps={FPS},scale={W}:{fh}:force_original_aspect_ratio=increase,crop={W}:{fh},setsar=1,eq=contrast=1.04:saturation=1.08[f];'
     elif src:
         args += ['-loop', '1', '-t', str(dur), '-i', src]
@@ -834,8 +864,11 @@ def shot_cmd(shot, media, tmp, idx):
                   f"[{cur}][l{i}]overlay=x=0:y='if(lt(t,{start}),40,max(0,40-40*(t-{start})/0.22))'[v{i+1}];")
         cur = f'v{i+1}'
     out = os.path.join(tmp, f'shot{idx:02d}.mp4')
-    args += ['-filter_complex', g.rstrip(';'), '-map', f'[{cur}]', '-t', str(dur), '-r', str(FPS),
-             '-c:v', 'libx264', '-preset', 'medium', '-crf', '17', '-pix_fmt', 'yuv420p', '-an', out]
+    enc = encode_args(profile)
+    g += f'[{cur}]{enc[1]}[vout];'   # the same delivery conversion, inside this graph
+    enc = enc[2:]
+    args += ['-filter_complex', g.rstrip(';'), '-map', '[vout]', '-t', str(dur), '-r', str(FPS), '-an',
+             *enc, out]
     return args, out
 
 
@@ -879,6 +912,65 @@ def audio_gain(samples,target_db=-20.0,max_gain_db=8.0):
     return float(10**(gain_db/20))
 
 
+def duck_curve(bed,low,high,threshold_db=-36.0):
+    """Gain for a bed under active original sound: opens before speech, holds through
+    short gaps and moves on a smooth curve, so the bed neither steps nor pumps."""
+    import numpy as np
+    n=4800
+    rms=np.array([np.sqrt(np.mean(bed[i:i+n]**2)) for i in range(0,len(bed),n)])
+    active=rms>10**(threshold_db/20)
+    held=active.copy()
+    for shift in (-3,-2,-1,1,2,3,4):
+        moved=np.zeros_like(active)
+        if shift>0:moved[shift:]=active[:-shift]
+        else:moved[:shift]=active[-shift:]
+        held|=moved
+    target=np.where(held,low,high)
+    kernel=np.hanning(7)[1:-1];kernel/=kernel.sum()
+    smooth=np.convolve(np.pad(target,2,mode='edge'),kernel,mode='valid')
+    return np.interp(np.arange(len(bed)),np.arange(len(smooth))*n+n/2,smooth)
+
+
+def measure_loudness(args):
+    """ITU-R BS.1770 programme measurement by FFmpeg's EBU R128 meter."""
+    import re
+    log=subprocess.run(['ffmpeg','-nostdin','-hide_banner','-v','info',*args,'-map','0:a:0','-af','ebur128=peak=true','-f','null','-'],
+                       capture_output=True,text=True,check=True).stderr
+    summary=log.rsplit('Summary:',1)[1]
+    number=lambda key:float(re.search(key+r':\s+(-?(?:[\d.]+|inf))',summary)[1])
+    # The 3 s window reads as a floor value until it has filled.
+    short=[x for v in re.findall(r' S:\s*(-?[\d.]+)',log.rsplit('Summary:',1)[0]) if (x:=float(v))>-70]
+    return dict(integrated_lufs=number(r'I'),true_peak_dbtp=number(r'Peak'),
+                loudness_range_lu=number(r'LRA'),max_short_term_lufs=max(short) if short else None)
+
+
+def master_audio(samples,out,profile):
+    """Bring the composed mix to the delivery loudness with a bounded gain and an
+    oversampled peak limiter. Balance and timing are unchanged; silence is never boosted."""
+    import numpy as np
+    d=profile['delivery'];count=len(samples)
+    raw=out+'.f32'
+    np.asarray(samples,dtype='<f4').tofile(raw)
+    source=['-f','f32le','-ar','48000','-ac','2','-i',raw]
+    try:
+        before=measure_loudness(source)
+        if not np.any(samples) or not math.isfinite(before['integrated_lufs']) or before['integrated_lufs']<=-60:
+            subprocess.run(['ffmpeg','-v','error','-y',*source,'-c:a','pcm_s24le',out],check=True)
+            return dict(status='no_programme_sound',before=before,gain_db=0.0)
+        gain=0.0;after=before
+        for _ in range(3):                      # limiting can lower loudness slightly; correct it, bounded
+            gain=max(-24.0,min(d['max_gain_db'],gain+d['integrated_lufs']-after['integrated_lufs']))
+            limit=10**(d['limiter_dbtp']/20)
+            chain=(f'volume={gain:.4f}dB:precision=float,aresample=192000,alimiter=limit={limit:.6f}:attack=5:release=80:level=0:latency=1,'
+                   f'aresample=48000,apad,atrim=end_sample={count}')
+            subprocess.run(['ffmpeg','-v','error','-y',*source,'-af',chain,'-c:a','pcm_s24le',out],check=True)
+            after=measure_loudness(['-i',out])
+            if abs(after['integrated_lufs']-d['integrated_lufs'])<=.3 or gain>=d['max_gain_db']:break
+        return dict(status='gain_bounded' if gain>=d['max_gain_db'] and after['integrated_lufs']<d['integrated_lufs']-d['lufs_tolerance'] else 'mastered',
+                    before=before,after=after,gain_db=round(gain,2))
+    finally:os.remove(raw)
+
+
 def room_tone(track,total):
     """Crossfade repetitions of an actual checked source interval; never generate sound."""
     import numpy as np
@@ -889,7 +981,8 @@ def room_tone(track,total):
     mix=np.zeros((total+len(track),2),dtype=np.float32)
     mask=np.ones((len(track),1),dtype=np.float32)
     if fade:
-        w=np.linspace(0,1,fade,dtype=np.float32)[:,None]
+        # Equal power: separate moments of room tone are uncorrelated, a linear blend dips.
+        w=np.sin(np.linspace(0,np.pi/2,fade,dtype=np.float32))[:,None]
         mask[:fade]=w;mask[-fade:]=w[::-1]
     for offset in range(0,total,step):
         mix[offset:offset+len(track)]+=track*mask
@@ -942,15 +1035,15 @@ def compose_owner_audio(shots,boundaries,media,ambience=None,music=None):
             if start<edges[i] or at<n/48000:
                 raise ValueError('Invalid audio lead range')
             handle=get_samples(sources[idx],at-n/48000,n/48000)
-            weight=np.linspace(0,1,n,dtype=np.float32)[:,None]
+            t=np.linspace(0,np.pi/2,n,dtype=np.float32)[:,None]
         else:
             start,end=cut,cut+n
             if end>edges[i+2]:
                 raise ValueError('Invalid audio tail range')
             handle=get_samples(sources[idx],at+shot_duration(shots[idx]),n/48000)
-            weight=np.linspace(1,0,n,dtype=np.float32)[:,None]
-        # Constant-duration linear crossfade; unvoiced/silent picture audio is naturally replaced.
-        bed[start:end]=bed[start:end]*(1-weight)+handle*gains[idx]*weight
+            t=np.linspace(np.pi/2,0,n,dtype=np.float32)[:,None]
+        # Constant-duration equal-power crossfade; unvoiced/silent picture audio is naturally replaced.
+        bed[start:end]=bed[start:end]*np.cos(t)+handle*gains[idx]*np.sin(t)
     if ambience:
         src=audio_source(ambience,media)
         if src is None:
@@ -959,10 +1052,7 @@ def compose_owner_audio(shots,boundaries,media,ambience=None,music=None):
         original*=audio_gain(original,target_db=-26.0,max_gain_db=6.0)
         tone=room_tone(original,len(bed))
         # Duck the bed underneath active original audio. Smooth the gain, not speech timing.
-        blocks=np.array([np.sqrt(np.mean(bed[i:i+4800]**2)) for i in range(0,len(bed),4800)])
-        gains=np.interp(np.arange(len(bed)),np.arange(len(blocks))*4800+2400,
-                        np.where(blocks>10**(-36/20),0.24,1.0))
-        bed+=tone*gains[:,None]
+        bed+=(tone*duck_curve(bed,.24,1.0)[:,None]).astype(np.float32)
     if music:
         from pathlib import Path
         import hashlib
@@ -974,55 +1064,48 @@ def compose_owner_audio(shots,boundaries,media,ambience=None,music=None):
         if not np.any(track):
             raise ValueError('Approved music decoded no sound')
         track*=audio_gain(track,target_db=-20,max_gain_db=6.0)*10**(float(music.get('profile_gain_db',0))/20)
-        blocks=np.array([np.sqrt(np.mean(bed[i:i+4800]**2)) for i in range(0,len(bed),4800)])
-        duck=np.interp(np.arange(len(bed)),np.arange(len(blocks))*4800+2400,
-                       np.where(blocks>10**(-36/20),0.22,0.85))
+        duck=duck_curve(bed,.22,.85)
         fade=min(24000,len(track)//2)
         if fade:
             track[:fade]*=np.linspace(0,1,fade,dtype=np.float32)[:,None]
             track[-fade:]*=np.linspace(1,0,fade,dtype=np.float32)[:,None]
-        bed+=track*duck[:,None]
+        bed+=(track*duck[:,None]).astype(np.float32)
     peak=float(np.max(np.abs(bed))) if bed.size else 0
     if peak>0.95:
         bed*=0.95/peak
     return bed
 
 
-def mix_continuity_audio(shots,boundaries,media,video,out,tmp,ambience=None,music=None):
-    import wave
-    import numpy as np
+def mix_continuity_audio(shots,boundaries,media,video,out,tmp,ambience=None,music=None,profile=None):
+    from effects_library import quality_profile
+    profile=profile or quality_profile()
     if len(boundaries)!=len(shots)-1:
         raise ValueError('Expected one audio decision per cut')
     samples=compose_owner_audio(shots,boundaries,media,ambience,music)
     path=os.path.join(tmp,'continuous.wav')
-    with wave.open(path,'wb') as f:
-        f.setnchannels(2);f.setsampwidth(2);f.setframerate(48000)
-        f.writeframes((np.clip(samples,-1,1)*32767).astype('<i2').tobytes())
+    return mux_audio(samples,video,out,path,profile)
+
+
+def mux_audio(samples,video,out,path,profile):
+    report=master_audio(samples,path,profile)
     subprocess.run(['ffmpeg','-v','error','-y','-i',video,'-i',path,'-map','0:v:0','-map','1:a:0',
-                    '-c:v','copy','-c:a','aac','-b:a','160k','-movflags','+faststart',out],check=True)
+                    '-c:v','copy','-c:a','aac','-b:a',f"{profile['encode']['audio_kbps']}k",'-movflags','+faststart',out],check=True)
+    return report
 
 
-def mix_owner_audio(shots,media,video,out,tmp):
+def mix_owner_audio(shots,media,video,out,tmp,profile=None):
     """Deterministic source sound for owner-only drafts, using the Director's exact cut."""
-    paths=[]
-    for i,shot in enumerate(shots):
-        duration=shot_duration(shot)
+    import numpy as np
+    from effects_library import quality_profile
+    parts=[]
+    for shot in shots:
         src=os.path.join(media,shot.get('src') or '')
         audio=False
         if not shot.get('owner_audio_mute') and is_video(src) and os.path.isfile(src):
             stream=subprocess.check_output(['ffprobe','-v','error','-select_streams','a:0','-show_entries','stream=index','-of','csv=p=0',src])
             audio=bool(stream.strip())
-        path=os.path.join(tmp,f'audio{i:02d}.wav')
-        args=(['-ss',str(shot.get('at',0)),'-i',src,'-map','0:a:0'] if audio else
-              ['-f','lavfi','-i','anullsrc=r=48000:cl=stereo'])
-        subprocess.run(['ffmpeg','-v','error','-y',*args,'-vn','-af','apad',
-                        '-t',str(duration),'-ar','48000','-ac','2','-c:a','pcm_s16le',path],check=True)
-        paths.append(path)
-    lst=os.path.join(tmp,'audio-list.txt')
-    with open(lst,'w') as f: f.write(''.join(f"file '{p}'\n" for p in paths))
-    subprocess.run(['ffmpeg','-v','error','-y','-i',video,'-f','concat','-safe','0','-i',lst,
-                    '-map','0:v:0','-map','1:a:0','-c:v','copy','-c:a','aac','-b:a','160k',
-                    '-movflags','+faststart',out],check=True)
+        parts.append(get_samples(src if audio else None,shot.get('at',0),shot_duration(shot)))
+    return mux_audio(np.concatenate(parts),video,out,os.path.join(tmp,'owner.wav'),profile or quality_profile())
 
 
 def verify_context_inputs(plan,media):
@@ -1049,7 +1132,22 @@ def verify_context_inputs(plan,media):
         if hashed[name]!=bound['working_sha256']:raise ValueError('Render source context bytes changed')
 
 
+def accept(plan,media,out,profile,audio):
+    """Final renders are complete only after the existing delivery checks pass. A failed
+    file is kept beside the output for private diagnosis, never under the delivery name."""
+    from video_tools.qa import acceptance
+    report=acceptance(out,plan,media,profile['delivery'],audio,measure_loudness)
+    plan['technical_acceptance']=dict(report,profile=profile['name'])
+    if report['errors']:
+        os.replace(out,os.path.splitext(out)[0]+'.rejected.mp4')
+        raise ValueError('Technical acceptance failed: '+'; '.join(report['errors']))
+
+
 def render(plan, media, out):
+    from effects_library import quality_profile
+    profile=quality_profile(plan.get('quality_profile'))
+    plan['quality_profile']=profile['name']
+    plan.pop('technical_acceptance',None)
     if plan.get('timeline_fps',plan.get('fps',FPS))!=FPS:raise ValueError('Studio requires its explicit 24fps plan; do not send legacy frames')
     if plan.get('source_context_handoff'):
         from edit_compiler import evidence_window_problems
@@ -1063,7 +1161,6 @@ def render(plan, media, out):
         for s in shots:validate_shot(s)
     with tempfile.TemporaryDirectory() as tmp:
         files = []
-        global TONEMAP
         joins=plan.get('boundaries',[])
         prior=[]
         for i, s in enumerate(shots):
@@ -1072,30 +1169,25 @@ def render(plan, media, out):
             if (plan.get('motion') == 'b' or s.get('owner_screen') is True or incoming or outgoing is not None
                     or any(k in s for k in ('output_frames','graphic_attack_frame','callback_media','profile_grade','vfx'))):
                 target=os.path.join(tmp, f'shot{i:02d}.mp4')
-                files.append(render_shot_b(s,media,target,incoming,outgoing) if incoming or outgoing is not None else render_shot_b(s,media,target))
+                files.append(render_shot_b(s,media,target,incoming,outgoing,profile))
                 prior=outgoing or []
                 continue
-            cmd, f = shot_cmd(s, media, tmp, i)
-            try:
-                subprocess.run(cmd, check=True)
-            except subprocess.CalledProcessError:
-                if not TONEMAP:
-                    raise
-                print('tone map unavailable, rendering without it')
-                TONEMAP = ''
-                cmd, f = shot_cmd(s, media, tmp, i)
-                subprocess.run(cmd, check=True)
+            cmd, f = shot_cmd(s, media, tmp, i, profile)
+            # A failed tone map is an error; never deliver HDR footage untreated instead.
+            subprocess.run(cmd, check=True)
             files.append(f)
         lst = os.path.join(tmp, 'list.txt')
         open(lst, 'w').write(''.join(f"file '{f}'\n" for f in files))
         silent=os.path.join(tmp,'silent.mp4') if plan.get('owner_original_audio') is True else out
         subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'concat', '-safe', '0', '-i', lst,
                         '-c', 'copy', '-movflags', '+faststart', silent], check=True)
+        audio=None
         if plan.get('owner_original_audio') is True:
             if 'boundaries' in plan:
-                mix_continuity_audio(shots,plan['boundaries'],media,silent,out,tmp,plan.get('audio_bed'),plan.get('music'))
+                audio=mix_continuity_audio(shots,plan['boundaries'],media,silent,out,tmp,plan.get('audio_bed'),plan.get('music'),profile)
             else:
-                mix_owner_audio(shots,media,silent,out,tmp)
+                audio=mix_owner_audio(shots,media,silent,out,tmp,profile)
+    if profile['gate']:accept(plan,media,out,profile,audio)
     return out
 
 

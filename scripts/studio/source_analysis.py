@@ -65,7 +65,9 @@ def check_tools(with_vfx=False):
         for name in ('node','blender'):
             if not shutil.which(name):
                 raise ValueError('Required Studio VFX executable unavailable: '+name)
-        subprocess.run(['blender','--version'],check=True,capture_output=True,timeout=15)
+        # A build without OpenImageDenoise cannot honour the final profile; stop before any media is staged.
+        subprocess.run(['blender','-b','--factory-startup','--python-exit-code','1','--python-expr',
+            "import bpy;bpy.context.scene.cycles.denoiser='OPENIMAGEDENOISE'"],check=True,capture_output=True,timeout=60)
         for name in ('hydra','iopath','einops','tree','einshape','easydict','transformers'):
             importlib.import_module(name)
         # Resolve the exact Canvas package and native library in the same kit context as Bridge.

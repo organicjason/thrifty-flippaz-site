@@ -1589,6 +1589,9 @@ def request_context(path,notes):
 def main(media, out, notes, motion=None):
     """motion: 'b' renders with the #248 frame-drawn motion (V4 timings); anything else keeps A."""
     motion = (motion if motion is not None else os.environ.get('STUDIO_MOTION', '')).strip().lower()
+    # The staged request carries the exact note and any owner-chosen series; a direct call has only its argument.
+    request = Path('config/studio-request.txt')
+    notes, requested_series = request_context(request, notes) if request.is_file() else (notes, None)
     work = os.path.join(out, 'work')
     clock = time.monotonic()
     sources, sheets, words, sharp = survey(media, work, studio_labels())

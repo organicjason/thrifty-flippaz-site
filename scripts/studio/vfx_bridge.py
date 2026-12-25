@@ -12,11 +12,30 @@ def ease(x):
 def interp_keys(keys,i):
     if i<=keys[0][0]:return keys[0][1]
     if i>=keys[-1][0]:return keys[-1][1]
-    for (a,v),(b,w) in zip(keys,keys[1:]):
-        if a<=i<=b:return v+(w-v)*(i-a)/(b-a)
+    # Monotone cubic (Fritsch-Carlson): passes through every authored key, never overshoots,
+    # and has no velocity jump at a key. Same idea as Blender's auto-clamped handles.
+    pts=[keys[0]]
+    for k in keys[1:]:
+        if k[0]>pts[-1][0]:pts.append(k)
+    d=[(w-v)/(b-a) for (a,v),(b,w) in zip(pts,pts[1:])]
+    m=[0.]+[0. if p*q<=0 else 2*p*q/(p+q) for p,q in zip(d,d[1:])]+[0.]
+    for j,((a,v),(b,w)) in enumerate(zip(pts,pts[1:])):
+        if a<=i<=b:
+            h=b-a;t=(i-a)/h
+            return min(max(v,w),max(min(v,w),(2*t**3-3*t*t+1)*v+(t**3-2*t*t+t)*h*m[j]+(3*t*t-2*t**3)*w+(t**3-t*t)*h*m[j+1]))
+
+def warp_layer(layer,M,size):
+    # Interpolate straight-alpha graphics premultiplied, or hidden colour bleeds into edges.
+    a=layer[:,:,3:4].astype(np.float32)/255
+    warped=cv2.warpPerspective(np.concatenate((layer[:,:,:3]*a,a*255),axis=2),M,size,flags=cv2.INTER_LINEAR)
+    alpha=warped[:,:,3:4]/255
+    rgb=np.divide(warped[:,:,:3],alpha,out=np.zeros_like(warped[:,:,:3]),where=alpha>1e-4)
+    return np.round(np.clip(np.concatenate((rgb,alpha*255),axis=2),0,255)).astype(np.uint8)
 
 class Bridge:
-    def __init__(self,s,media,second=None,renderer=None):
+    def __init__(self,s,media,second=None,renderer=None,profile=None):
+        from effects_library import quality_profile
+        self.profile=profile or quality_profile()
         self.s=s
         self.second=second
         self.plan=s['vfx']
@@ -29,10 +48,16 @@ class Bridge:
             from external_vfx import prepare,frame_window
             if renderer is None:raise RuntimeError('External VFX needs the actual Studio renderer')
             self.analysis_start,self.analysis_end=frame_window(self.plan['analysis'],round(renderer.shot_duration(s)*24))
-            self.analysis=prepare(s,media,renderer,receipt=self.analysis_receipt)
+            self.analysis=prepare(s,media,renderer,receipt=self.analysis_receipt,profile=self.profile)
         self.p=subprocess.Popen(['node','--expose-gc',os.path.join(os.path.dirname(__file__),'vfx_bridge.cjs')],stdin=subprocess.PIPE,stdout=subprocess.PIPE,env={**os.environ,'TF_VFX_LIBRARY':str(root)})
         self.prior=None
         self.logs=[]
+        if 'tracks' in self.analysis:
+            # Raw measurements stay in the receipt; only their use on screen is stabilised.
+            from external_vfx import stabilize
+            tracks,visible,report=stabilize(self.analysis['tracks'],self.analysis['visible'],self.profile['analysis']['track_jitter_px'])
+            self.analysis=dict(self.analysis,tracks=tracks,visible=visible)
+            self.logs.append({'tracking_quality':report})
     def analysis_index(self,i):
         return i-self.analysis_start if self.analysis_start<=i<self.analysis_end else None
     def tracked_point(self,point,i):
@@ -194,7 +219,7 @@ class Bridge:
                 x,y,w,h=self.plan['projection']['source_rect']
                 source=np.float32([[x,y],[x+w,y],[x+w,y+h],[x,y+h]])*2
                 M=cv2.getPerspectiveTransform(source,np.float32(quad)*2)
-                layer=cv2.warpPerspective(layer,M,(1080,1920),flags=cv2.INTER_LINEAR)
+                layer=warp_layer(layer,M,(1080,1920))
             if self.plan.get('foreground'):
                 self.cached_req=req;self.cached_layer=layer
             return self.visible_layer(frame,i,self.matte(frame,i,layer))

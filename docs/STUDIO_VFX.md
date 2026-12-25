@@ -152,6 +152,38 @@ qualified. These photo-derived maps are approximations, not measured PBR
 scans, and the surface type and plane must be reviewed rather than inferred.
 
 
+## Execution quality: preview and final
+
+`quality_profiles` in `scripts/studio/effects_catalog.json` is the only place these values live.
+A plan, Hunt spec or `effects_library.py native --profile` names `preview` or `final`; no name means
+`final`, and an unknown name stops. Preview is for looking at timing and never passes delivery.
+
+| Setting | preview | final |
+|---|---|---|
+| Cycles samples / noise threshold | 32 / 0.1 | 128 / 0.01, adaptive |
+| Denoise | OpenImageDenoise | OpenImageDenoise, albedo + normal; footage plate layer never denoised |
+| Native frame size | 50% | 1080x1920, 16-bit PNG |
+| SAM2 / TAPIR / video depth input | 270x480 / 256 / 224 | 1080x1920 soft mask / 512 / 392 |
+| Track jump withheld above | 24 px | 8 px (delivery pixels) |
+| Plane tracking / camera error limit | 4 / 24 px | 1.5 / 4 px (delivery pixels) |
+| H.264 | veryfast, CRF 23 | slow, CRF 16, closed 2 s GOP, 25 Mb/s cap |
+| Technical acceptance | off | required |
+
+- SAM2.1 tiny is kept: the pinned README lists 76.5 for tiny and 76.6 for small on SA-V. SAM2 resizes
+  every input to 1024x1024, so full-size frames cost the same as 270x480.
+- Colour: RGB is encoded with the BT.709 matrix and tagged. Untagged HD sources are read as BT.709. HDR goes
+  through the existing tone map; if it cannot run, the render fails.
+- Precision: camera and grade run above 8 bits and round once. Plates between FFmpeg and Blender are lossless 4:4:4.
+  The sealed `compose.sh` keeps its own encoder; its output is measured in the hosted preflight.
+- Sound: composed mixes go to -14 LUFS integrated, limited to -2 dBTP so the AAC file stays under -1. Gain is
+  bounded to 12 dB and silence is never boosted. Platforms do not publish a target; -14 is common practice.
+- Acceptance (`scripts/video_tools/qa.py`, called by `render.py`): size, frame count and rate, codec, colour tags,
+  clean decode, black/frozen spans compared with the source, sound sync, loudness, true peak, bitrate and file layout.
+  The report is sealed in the plan. A failed file is kept as `*.rejected.mp4`; `seal` refuses anything else.
+- Blender must be the official 4.3.2 build. Ubuntu's 4.0.2 package has no denoiser, and the tool check rejects it.
+- Measurement keys include these settings, so shot measurements made at the old size are not reused for final
+  renders. Immutable original-source receipts are unaffected and are never re-run.
+
 ## Context continuity and readiness (no footage test)
 
 Run the existing source adapter's read-only preflight before staging:

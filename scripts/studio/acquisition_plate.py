@@ -4,6 +4,7 @@ plate; all graphics/optical deformation remain in the existing Blender scene."""
 import json, subprocess
 from pathlib import Path
 from edit_compiler import ramp_positions
+from effects_library import lossless_args
 
 def prepare(root, manifest):
     root=Path(root);m=json.loads(Path(manifest).read_text())
@@ -13,7 +14,7 @@ def prepare(root, manifest):
     assert positions[0]==0 and positions[-1]==count-1
     src=root/'media'/'interpolated.mp4';out=root/'media'/'prepared-plate.mp4'
     dec=subprocess.Popen(['ffmpeg','-v','error','-i',str(src),'-frames:v',str(count),'-vf',f'scale={w}:{h}:flags=lanczos','-f','rawvideo','-pix_fmt','rgb24','-'],stdout=subprocess.PIPE)
-    enc=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{w}x{h}','-r','24','-i','-','-an','-c:v','libx264','-preset','fast','-crf','13','-pix_fmt','yuv420p',str(out)],stdin=subprocess.PIPE)
+    enc=subprocess.Popen(['ffmpeg','-v','error','-y','-f','rawvideo','-pix_fmt','rgb24','-s',f'{w}x{h}','-r','24','-i','-','-an','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv444p',*lossless_args(),str(out)],stdin=subprocess.PIPE)
     index=-1;frame=None;size=w*h*3
     try:
         for p in positions:
