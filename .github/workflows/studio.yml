@@ -4,6 +4,10 @@ name: Studio
 on:
   workflow_dispatch:
     inputs:
+      preflight_only:
+        description: Verify dependencies, private assets and receipt I/O; never stage media or request a model
+        type: boolean
+        default: false
       authorize_ai:
         description: Explicit owner authorization for one model pass; never set by automation
         type: boolean
@@ -27,7 +31,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   reel:
-    if: github.event_name == 'workflow_dispatch' && inputs.authorize_ai == true && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && github.run_attempt == 1 && github.ref_name == 'production/cloudflare'
+    if: github.event_name == 'workflow_dispatch' && (inputs.preflight_only == true || inputs.authorize_ai == true) && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && github.run_attempt == 1 && github.ref_name == 'production/cloudflare'
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
@@ -97,14 +101,28 @@ jobs:
           echo "TF_VFX_LIBRARY=$TF_VFX_LIBRARY" >> "$GITHUB_ENV"
           echo "TF_CONTEXT_VFX=1" >> "$GITHUB_ENV"
           echo "TF_VFX_CACHE_REMOTE=tf:02_INDEXED_VAULT/_pipeline/source-analysis-v1/spatial-v1" >> "$GITHUB_ENV"
+      - name: Verify private receipt roundtrip without any media
+        if: inputs.preflight_only
+        env:
+          RCLONE_CONFIG: ${{ runner.temp }}/rclone.conf
+        run: |
+          umask 077
+          remote="$TF_VFX_CACHE_REMOTE/preflight-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.txt"
+          printf '%s\n' "Studio connection fixture $GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" > "$RUNNER_TEMP/connection.txt"
+          rclone mkdir "$TF_VFX_CACHE_REMOTE" --drive-skip-shortcuts
+          rclone copyto "$RUNNER_TEMP/connection.txt" "$remote" --immutable --checksum --drive-skip-shortcuts
+          rclone copyto "$remote" "$RUNNER_TEMP/connection-readback.txt" --checksum --drive-skip-shortcuts
+          cmp "$RUNNER_TEMP/connection.txt" "$RUNNER_TEMP/connection-readback.txt"
+          rclone deletefile "$remote" --drive-skip-shortcuts
+          echo "Verified private receipt read/write and source/OCR/VFX dependency preflight; no footage or model request" >> "$GITHUB_STEP_SUMMARY"
       - name: Validate explicit review request
-        if: inputs.review_bundle != ''
+        if: ${{ !inputs.preflight_only && (inputs.review_bundle != '') }}
         env:
           TF_REVIEW_BUNDLE: ${{ inputs.review_bundle }}
         run: |
           [[ "$GITHUB_EVENT_NAME" == workflow_dispatch && "$GITHUB_REF_NAME" == joint/* && "$TF_REVIEW_BUNDLE" =~ ^[a-f0-9]{64}$ ]] || exit 1
       - name: Read a private request without exposing source IDs to GitHub
-        if: github.event_name == 'workflow_dispatch' && inputs.private_request && !inputs.owner_bundle && !startsWith(github.ref_name, 'joint/')
+        if: ${{ !inputs.preflight_only && (github.event_name == 'workflow_dispatch' && inputs.private_request && !inputs.owner_bundle && !startsWith(github.ref_name, 'joint/')) }}
         env:
           RCLONE_CONFIG: ${{ runner.temp }}/rclone.conf
         run: |
@@ -114,7 +132,7 @@ jobs:
           cp "$RUNNER_TEMP/request.txt" config/studio-request.txt
       - name: Read next confirmed owner bundle
         id: owner
-        if: inputs.owner_bundle || (github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'joint/'))
+        if: ${{ !inputs.preflight_only && (inputs.owner_bundle || (github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'joint/'))) }}
         env:
           VIDEO_DRIVE_JSON: ${{ secrets.VIDEO_DRIVE_JSON }}
           G_ID: ${{ secrets.VIDEO_CLIENT_ID }}
@@ -136,7 +154,7 @@ jobs:
             echo 'ready=true' >> "$GITHUB_OUTPUT"
           fi
       - name: Stage each Drive original separately
-        if: ${{ (!inputs.owner_bundle && !(github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'joint/'))) || steps.owner.outputs.ready == 'true' }}
+        if: ${{ !inputs.preflight_only && ((!inputs.owner_bundle && !(github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'joint/'))) || steps.owner.outputs.ready == 'true') }}
         env:
           RCLONE_CONFIG: ${{ runner.temp }}/rclone.conf
           TF_OWNER_CONTEXT: ${{ runner.temp }}/owner-request.context.json
@@ -148,7 +166,7 @@ jobs:
           grep -E '^(Verified manifest: [0-9]+ sources; staging only these originals|Exactly [0-9]+ originals staged and checksum verified)$' "$RUNNER_TEMP/stage.log" || true
           if [ "$status" -ne 0 ]; then echo "::error::Studio staging failed; exit $status"; exit "$status"; fi
       - name: Analyze verified originals once or reuse private receipts
-        if: ${{ (!inputs.owner_bundle && !(github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'joint/'))) || steps.owner.outputs.ready == 'true' }}
+        if: ${{ !inputs.preflight_only && ((!inputs.owner_bundle && !(github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'joint/'))) || steps.owner.outputs.ready == 'true') }}
         env:
           RCLONE_CONFIG: ${{ runner.temp }}/rclone.conf
         run: |
@@ -160,7 +178,7 @@ jobs:
           grep -E '^COMPLETED source analysis: [0-9]+ new, [0-9]+ reused$' "$RUNNER_TEMP/source-analysis.log" || true
           if [ "$status" -ne 0 ]; then echo "::error::FAILED source analysis; no Director request or retry"; exit "$status"; fi
       - name: Transcribe owner story context and verified speech
-        if: ${{ (!inputs.owner_bundle && !(github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'joint/'))) || steps.owner.outputs.ready == 'true' }}
+        if: ${{ !inputs.preflight_only && ((!inputs.owner_bundle && !(github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'joint/'))) || steps.owner.outputs.ready == 'true') }}
         env:
           RCLONE_CONFIG: ${{ runner.temp }}/rclone.conf
           TF_OWNER_CONTEXT: ${{ runner.temp }}/owner-request.context.json
@@ -176,7 +194,7 @@ jobs:
             exit "$status"
           fi
       - name: Direct, render, review
-        if: ${{ (!inputs.owner_bundle && !(github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'joint/'))) || steps.owner.outputs.ready == 'true' }}
+        if: ${{ !inputs.preflight_only && ((!inputs.owner_bundle && !(github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'joint/'))) || steps.owner.outputs.ready == 'true') }}
         env:
           RCLONE_CONFIG: ${{ runner.temp }}/rclone.conf
           TF_VERIFIED_STAGE: '1'
@@ -205,7 +223,7 @@ jobs:
           fi
           python3 scripts/studio/workspace.py seal
       - name: Save to Drive 02_INDEXED_VAULT/_pipeline/previews
-        if: ${{ (!inputs.owner_bundle && !(github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'joint/'))) || steps.owner.outputs.ready == 'true' }}
+        if: ${{ !inputs.preflight_only && ((!inputs.owner_bundle && !(github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'joint/'))) || steps.owner.outputs.ready == 'true') }}
         env:
           TF_REVIEW_BUNDLE: ${{ inputs.review_bundle }}
         run: |
