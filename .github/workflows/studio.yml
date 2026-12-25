@@ -87,28 +87,11 @@ jobs:
           p.write_text('[g]\n' + base + '\n[tf]\n' + base + 'root_folder_id = 1swhlbQDTxVyrIR1T5yRi1SF0ACphTkTp\n')
           p.chmod(0o600)
           PY
-      - name: Provision existing Studio OCR and VFX before staging
-        env:
-          RCLONE_CONFIG: ${{ runner.temp }}/rclone.conf
-        run: |
-          umask 077
-          /usr/bin/python3 -m venv "$RUNNER_TEMP/entity-ocr"
-          "$RUNNER_TEMP/entity-ocr/bin/python" -m pip install -q -r scripts/video_tools/requirements-entity-ocr.txt
-          export TF_ENTITY_OCR_PYTHON="$RUNNER_TEMP/entity-ocr/bin/python"
-          rclone copyto tf:02_INDEXED_VAULT/_pipeline/TF-Effects-Library-v1.zip "$RUNNER_TEMP/TF-Effects-Library-v1.zip" --drive-skip-shortcuts
-          python3 scripts/studio/effects_library.py install "$RUNNER_TEMP/TF-Effects-Library-v1.zip" "$RUNNER_TEMP/studio-effects"
-          export TF_VFX_LIBRARY="$RUNNER_TEMP/studio-effects"
-          (cd "$TF_VFX_LIBRARY/kit" && npm install --no-save --package-lock=false @napi-rs/canvas@0.1.100)
-          python3 scripts/studio/external_vfx.py install
-          python3 scripts/studio/source_analysis.py --check-tools --with-vfx
-          echo "TF_ENTITY_OCR_PYTHON=$TF_ENTITY_OCR_PYTHON" >> "$GITHUB_ENV"
-          echo "TF_VFX_LIBRARY=$TF_VFX_LIBRARY" >> "$GITHUB_ENV"
-          echo "TF_CONTEXT_VFX=1" >> "$GITHUB_ENV"
-          echo "TF_VFX_CACHE_REMOTE=tf:02_INDEXED_VAULT/_pipeline/source-analysis-v1/spatial-v1" >> "$GITHUB_ENV"
       - name: Verify private receipt roundtrip without any media
         if: inputs.preflight_only
         env:
           RCLONE_CONFIG: ${{ runner.temp }}/rclone.conf
+          TF_VFX_CACHE_REMOTE: tf:02_INDEXED_VAULT/_pipeline/source-analysis-v1/spatial-v1
         run: |
           umask 077
           remote="$TF_VFX_CACHE_REMOTE/preflight-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.txt"
@@ -118,7 +101,25 @@ jobs:
           rclone copyto "$remote" "$RUNNER_TEMP/connection-readback.txt" --checksum --drive-skip-shortcuts
           cmp "$RUNNER_TEMP/connection.txt" "$RUNNER_TEMP/connection-readback.txt"
           rclone deletefile "$remote" --drive-skip-shortcuts
-          echo "Verified private receipt read/write and source/OCR/VFX dependency preflight; no footage or model request" >> "$GITHUB_STEP_SUMMARY"
+          echo "Verified private receipt write, checksum readback, and cleanup; no footage or model request" >> "$GITHUB_STEP_SUMMARY"
+      - name: Provision existing Studio OCR and VFX before staging
+        env:
+          RCLONE_CONFIG: ${{ runner.temp }}/rclone.conf
+        run: |
+          umask 077
+          /usr/bin/python3 -m venv "$RUNNER_TEMP/entity-ocr"
+          "$RUNNER_TEMP/entity-ocr/bin/python" -m pip install -q -r scripts/video_tools/requirements-entity-ocr.txt
+          export TF_ENTITY_OCR_PYTHON="$RUNNER_TEMP/entity-ocr/bin/python"
+          rclone copyto tf:02_INDEXED_VAULT/_pipeline/TF-Effects-Library-v2.zip "$RUNNER_TEMP/TF-Effects-Library-v2.zip" --drive-skip-shortcuts
+          python3 scripts/studio/effects_library.py install "$RUNNER_TEMP/TF-Effects-Library-v2.zip" "$RUNNER_TEMP/studio-effects"
+          export TF_VFX_LIBRARY="$RUNNER_TEMP/studio-effects"
+          (cd "$TF_VFX_LIBRARY/kit" && npm install --no-save --package-lock=false @napi-rs/canvas@0.1.100)
+          python3 scripts/studio/external_vfx.py install
+          python3 scripts/studio/source_analysis.py --check-tools --with-vfx
+          echo "TF_ENTITY_OCR_PYTHON=$TF_ENTITY_OCR_PYTHON" >> "$GITHUB_ENV"
+          echo "TF_VFX_LIBRARY=$TF_VFX_LIBRARY" >> "$GITHUB_ENV"
+          echo "TF_CONTEXT_VFX=1" >> "$GITHUB_ENV"
+          echo "TF_VFX_CACHE_REMOTE=tf:02_INDEXED_VAULT/_pipeline/source-analysis-v1/spatial-v1" >> "$GITHUB_ENV"
       - name: Validate explicit review request
         if: ${{ !inputs.preflight_only && (inputs.review_bundle != '') }}
         env:
