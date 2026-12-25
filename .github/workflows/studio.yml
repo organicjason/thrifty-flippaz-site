@@ -31,13 +31,17 @@ concurrency:
   cancel-in-progress: false
 jobs:
   reel:
-    if: github.event_name == 'workflow_dispatch' && (inputs.preflight_only == true || inputs.authorize_ai == true) && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && github.run_attempt == 1 && github.ref_name == 'production/cloudflare'
+    # Draft certification can only execute the no-media, no-model preflight; keep the existing owner gate.
+    if: >-
+      github.event_name == 'workflow_dispatch' && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && github.run_attempt == 1 &&
+      ((github.ref_name == 'production/cloudflare' && (inputs.preflight_only == true || inputs.authorize_ai == true)) ||
+      (github.ref_name == 'codex/studio-optical-acquisition-20261224' && inputs.preflight_only == true && inputs.authorize_ai == false && inputs.owner_bundle == false && inputs.private_request == false && inputs.review_bundle == ''))
     runs-on: ubuntu-24.04
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'joint/') && github.sha || 'production/cloudflare' }}
+          ref: ${{ inputs.preflight_only && github.sha || 'production/cloudflare' }}
           persist-credentials: false
       - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone libheif-examples tesseract-ocr python3-venv libseccomp2 blender nodejs npm
       - name: Install shared Studio dependencies and transcription
