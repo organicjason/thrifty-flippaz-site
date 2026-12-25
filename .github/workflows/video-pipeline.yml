@@ -12,6 +12,7 @@ on:
       - scripts/video_chapters.py
       - scripts/video_story.py
       - scripts/video_intake.py
+      - scripts/video_report.py
       - scripts/video_rules.py
       - scripts/studio/direct.py
       - scripts/studio/render.py
@@ -63,6 +64,7 @@ jobs:
         run: |
           /usr/bin/python3 -m unittest discover -s scripts/story_history -p 'test_mobile_bundles.py'
           /usr/bin/python3 scripts/video_memory_test.py
+          /usr/bin/python3 scripts/video_report_test.py
           /usr/bin/python3 scripts/video_pipeline_test.py
   intake:
     if: github.event_name != 'pull_request' && (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/production/cloudflare')
