@@ -184,7 +184,7 @@ jobs:
             echo "::error::Director exited $status"
             exit "$status"
           fi
-          /usr/bin/python3 scripts/studio/workspace.py seal
+          python3 scripts/studio/workspace.py seal
       - name: Save to Drive 02_INDEXED_VAULT/_pipeline/previews
         if: ${{ (!inputs.owner_bundle && !(github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'joint/'))) || steps.owner.outputs.ready == 'true' }}
         env:
