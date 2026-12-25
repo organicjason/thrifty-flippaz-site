@@ -2,7 +2,7 @@
  "slug": "how-to-sell-inherited-jewelry",
  "guide": "src/content/guides/how-to-sell-inherited-jewelry.md",
  "title": "How to sell inherited jewelry",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "Gold karat stamps",
@@ -12,7 +12,10 @@
     "gold jewelry karat stamp"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "How do I sort an inherited jewelry box?",
+   "description": "Gold karat stamps",
+   "inconclusive": 1
   },
   {
    "point": "Silver marks",
@@ -24,7 +27,10 @@
    "seen": [
     "https://upload.wikimedia.org/wikipedia/commons/a/a4/Hallmarks_for_Sophies_Silver_in_Visby%2C_Sweden.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "How do I sort an inherited jewelry box?",
+   "description": "Silver marks",
+   "inconclusive": 1
   },
   {
    "point": "Platinum marks",
@@ -34,7 +40,10 @@
     "platinum jewelry stamp hallmark"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "How do I sort an inherited jewelry box?",
+   "description": "Platinum marks",
+   "inconclusive": 1
   },
   {
    "point": "Maker's name or logo",
@@ -44,7 +53,10 @@
     "Trifari jewelry signature mark"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "How do I sort an inherited jewelry box?",
+   "description": "Maker's name or logo",
+   "inconclusive": 1
   },
   {
    "point": "Old-style clasps",
@@ -56,7 +68,10 @@
    "seen": [
     "https://live.staticflickr.com/3615/3315764272_48491d830a_b.jpg"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "How do I sort an inherited jewelry box?",
+   "description": "Old-style clasps",
+   "inconclusive": 1
   },
   {
    "point": "Grading reports and receipts",
@@ -66,7 +81,10 @@
     "diamond grading report certificate"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "What about the stones?",
+   "description": "Grading reports and receipts",
+   "inconclusive": 1
   },
   {
    "point": "Photograph every stamp",
@@ -76,7 +94,10 @@
     "jewelry hallmark stamp photograph"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "What should I do before selling anything?",
+   "description": "Photograph every stamp",
+   "inconclusive": 1
   }
  ],
  "complete": false

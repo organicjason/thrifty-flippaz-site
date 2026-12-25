@@ -2,13 +2,13 @@
  "slug": "where-to-sell-antique-clocks",
  "guide": "src/content/guides/where-to-sell-antique-clocks.md",
  "title": "Where to sell antique clocks",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "What to check, ranked by how much it tells you",
-   "section": null,
+   "section": "What to check, ranked by how much it tells you",
    "query": "What to check, ranked by how much it tells you",
-   "description": null,
+   "description": "What to check, ranked by how much it tells you",
    "alt": null,
    "tag": null,
    "anchor": "What to check, ranked by how much it tells you",
@@ -16,23 +16,27 @@
     "What to check, ranked by how much it tells you"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Movement type",
-   "section": null,
+   "section": "What to check, ranked by how much it tells you",
    "query": "Movement type",
-   "description": null,
+   "description": "Movement type",
    "alt": null,
    "tag": null,
    "anchor": "Movement type",
    "tried": [
-    "Movement type"
+    "Movement type",
+    "Movement type label"
    ],
    "seen": [
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Damasko_DC56_-_German_analog_chronograph_wristwatch_with_mechanical_movement_type_Valjoux_7750.jpg/1280px-Damasko_DC56_-_German_analog_chronograph_wristwatch_with_mechanical_movement_type_Valjoux_7750.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Composite_movement_apparatus-943.006.9001-IMG_3573.JPG/1280px-Composite_movement_apparatus-943.006.9001-IMG_3573.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4f/Chronograph_watch_%22Guinand_60.50%22_with_automatic_movement_type_Valjoux_7750.jpg/1280px-Chronograph_watch_%22Guinand_60.50%22_with_automatic_movement_type_Valjoux_7750.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Chronograph_watch_%22Guinand_60.50%22_with_automatic_movement_type_Valjoux_7750_%28cropped%29.jpg/1280px-Chronograph_watch_%22Guinand_60.50%22_with_automatic_movement_type_Valjoux_7750_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Movement_in_Space_%28Matyushin%2C_before_1923%29.jpg/1280px-Movement_in_Space_%28Matyushin%2C_before_1923%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://upload.wikimedia.org/wikipedia/commons/f/fa/%22Chesno%22_civic_movement_logotype.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
    "dry": 0
@@ -90,9 +94,9 @@
   },
   {
    "point": "Movement material",
-   "section": null,
+   "section": "What to check, ranked by how much it tells you",
    "query": "Movement material",
-   "description": null,
+   "description": "Movement material",
    "alt": null,
    "tag": null,
    "anchor": "Movement material",
@@ -102,7 +106,8 @@
    "seen": [
     "https://live.staticflickr.com/8205/8246960244_94e9744a8e_b.jpg"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Name on the dial",

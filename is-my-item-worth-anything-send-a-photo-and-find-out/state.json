@@ -2,7 +2,7 @@
  "slug": "is-my-item-worth-anything-send-a-photo-and-find-out",
  "guide": "src/content/guides/is-my-item-worth-anything-send-a-photo-and-find-out.md",
  "title": "Is my item worth anything? Send a photo and find out",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "Label close-up",
@@ -15,7 +15,10 @@
     "https://live.staticflickr.com/3651/3638011059_517a91eba2.jpg",
     "https://live.staticflickr.com/65535/53928500921_ff841e0ff4_b.jpg"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "How the quick check works",
+   "description": "Label close-up",
+   "inconclusive": 1
   },
   {
    "point": "Maker's mark",
@@ -30,7 +33,10 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Roman_pottery_mortarium.jpg/1280px-Roman_pottery_mortarium.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://upload.wikimedia.org/wikipedia/commons/0/0f/Roman_imported_Samian_Ware-Terre_Sigillata_pottery_ware_base_fragment_no_makers_mark_70_%E2%80%93_240AD._-_%28FindID_289419%29.jpg"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "How the quick check works",
+   "description": "Maker's mark",
+   "inconclusive": 1
   },
   {
    "point": "Record label and deadwax",
@@ -40,7 +46,10 @@
     "vinyl record label deadwax"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "What photos get the best answer?",
+   "description": "Record label and deadwax",
+   "inconclusive": 1
   },
   {
    "point": "Card front and back",
@@ -52,7 +61,10 @@
    "seen": [
     "https://upload.wikimedia.org/wikipedia/commons/7/7a/Nintendo_Card_eReader.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "What photos get the best answer?",
+   "description": "Card front and back",
+   "inconclusive": 1
   },
   {
    "point": "Garment and every tag",
@@ -62,22 +74,29 @@
     "vintage garment clothing tags"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "What photos get the best answer?",
+   "description": "Garment and every tag",
+   "inconclusive": 1
   },
   {
    "point": "Model or serial number",
    "query": "camera serial number plate",
    "anchor": "a close-up of any label, tag, model number, serial number, or maker's mark",
    "tried": [
-    "camera serial number plate"
+    "camera serial number plate",
+    "camera serial number plate label"
    ],
    "seen": [
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/19/Camera%2C_plate_%28AM_1966.222-5%29.jpg/1280px-Camera%2C_plate_%28AM_1966.222-5%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Leica_camera_type_III_SS_3_from_WWII_in_Norwegian_military_museum%2C_with_enlarged_type_label_showing_SS_emblem_of_double_Siegrune_and_%27SS_Totenkopf%27.jpg/1280px-Leica_camera_type_III_SS_3_from_WWII_in_Norwegian_military_museum%2C_with_enlarged_type_label_showing_SS_emblem_of_double_Siegrune_and_%27SS_Totenkopf%27.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c1/Camera%2C_plate_%28AM_1966.222-4%29.jpg/1280px-Camera%2C_plate_%28AM_1966.222-4%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Camera%2C_plate_%28AM_1966.222-6%29.jpg/1280px-Camera%2C_plate_%28AM_1966.222-6%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Brush_Tractor_16304_Serial_Number_Plate.jpg/1280px-Brush_Tractor_16304_Serial_Number_Plate.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "What photos get the best answer?",
+   "description": "Model or serial number"
   },
   {
    "point": "Front and back photos",
@@ -90,7 +109,10 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/A._J._Blue%2C_cavalry_soldier_in_Union_shell_jacket_and_bummer_cap_with_three_Remington_revolvers_in_his_belt%2C_holding_a_sword_LCCN2011645425.jpg/1280px-A._J._Blue%2C_cavalry_soldier_in_Union_shell_jacket_and_bummer_cap_with_three_Remington_revolvers_in_his_belt%2C_holding_a_sword_LCCN2011645425.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://upload.wikimedia.org/wikipedia/commons/f/f1/Starter_dolphins-jacket.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "What photos get the best answer?",
+   "description": "Front and back photos",
+   "inconclusive": 1
   }
  ],
  "complete": false

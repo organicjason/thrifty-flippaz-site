@@ -2,7 +2,7 @@
  "slug": "where-to-sell-antiques-on-consignment",
  "guide": "src/content/guides/where-to-sell-antiques-on-consignment.md",
  "title": "Where to sell antiques on consignment",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "How does antique consignment work",
@@ -16,7 +16,8 @@
     "How does antique consignment work"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Which kind of consigner suits which antiques",
@@ -30,7 +31,8 @@
     "Which kind of consigner suits which antiques"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Antique and consignment shops",
@@ -44,7 +46,8 @@
     "Antique and consignment shops"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Auction houses",
@@ -55,12 +58,16 @@
    "tag": null,
    "anchor": "Auction houses",
    "tried": [
-    "Auction houses"
+    "Auction houses",
+    "Auction houses label"
    ],
    "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Hans_Sachs_label_-7782%2C_affixed_to_the_Karen_Zabel_poster_verso.jpg/1280px-Hans_Sachs_label_-7782%2C_affixed_to_the_Karen_Zabel_poster_verso.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5e/1939_Chevrolet_Sold_at_auction_by_Coast2Coast_Auctions.jpg/1280px-1939_Chevrolet_Sold_at_auction_by_Coast2Coast_Auctions.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/Auction_House%2C_Lakewood_Heritage_Center.jpg/1280px-Auction_House%2C_Lakewood_Heritage_Center.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/2/22/Plaza_Auction_House_1976_7.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/5/53/Auction_sales_are_frequent_because_as_farm_conditions_became_worse_families_move_into_smaller_houses_and_sell_excess_furniture_-_DPLA_-_6e32e643d9cbe3d07fb4aa0834db1f28.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/8/86/Keeley_Halswelle_%281832-1891%29_-_Fish_Auction_at_Newhaven_-_WAG_235_-_Sudley_House.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/a/ae/1940-11-19_Ravenscrag_Auction_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
    "dry": 0
@@ -82,7 +89,8 @@
     "https://upload.wikimedia.org/wikipedia/commons/4/41/Homes_for_sale_in_Hollywoodland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/a/ad/Home_for_Sale_%281909%29_%28ADVERT_87%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Online consignment sellers",
@@ -94,7 +102,7 @@
    "anchor": "Online consignment sellers",
    "tried": [],
    "seen": [],
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Tumbleweed Found",
@@ -111,7 +119,8 @@
     "https://live.staticflickr.com/3915/14736722018_49a30d717f_b.jpg",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/OpenSUSE_Tumbleweed_in_KDE_6.jpg/1280px-OpenSUSE_Tumbleweed_in_KDE_6.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "What should I ask before I sign a consignment agreement",
@@ -123,7 +132,7 @@
    "anchor": "What should I ask before I sign a consignment agreement",
    "tried": [],
    "seen": [],
-   "inconclusive": 1
+   "inconclusive": 2
   }
  ],
  "complete": false

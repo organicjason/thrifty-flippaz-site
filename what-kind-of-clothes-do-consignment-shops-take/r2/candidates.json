@@ -1,0 +1,108 @@
+{
+ "slug": "what-kind-of-clothes-do-consignment-shops-take",
+ "guide": "src/content/guides/what-kind-of-clothes-do-consignment-shops-take.md",
+ "round": 2,
+ "points": [
+  {
+   "point": "What do consignment shops take",
+   "section": "What do consignment shops take?",
+   "description": "What do consignment shops take",
+   "alt": null,
+   "tag": null,
+   "anchor": "What do consignment shops take",
+   "query": "What do consignment shops take label",
+   "candidates": []
+  },
+  {
+   "point": "Current styles",
+   "section": "What do consignment shops take?",
+   "description": "Current styles",
+   "alt": null,
+   "tag": null,
+   "anchor": "Current styles",
+   "query": "Current styles label",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Current-loop-field-3D.png",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Current-loop-field-3D.png/1280px-Current-loop-field-3D.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Geek3",
+     "title": "Current-loop-field-3D.png",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Robe_de_Style_MET_1976.30.1a_label.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c0/Robe_de_Style_MET_1976.30.1a_label.jpg/1280px-Robe_de_Style_MET_1976.30.1a_label.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "Lanvin / Jeanne Lanvin",
+     "title": "Robe de Style MET 1976.30.1a label.jpg",
+     "code": "1B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Robe_de_Style_MET_1976.30.2_label.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b7/Robe_de_Style_MET_1976.30.2_label.jpg/1280px-Robe_de_Style_MET_1976.30.2_label.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "Lanvin / Jeanne Lanvin",
+     "title": "Robe de Style MET 1976.30.2 label.jpg",
+     "code": "1C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Robe_de_Style_MET_1978.184.8_label.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Robe_de_Style_MET_1978.184.8_label.jpg/1280px-Robe_de_Style_MET_1978.184.8_label.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "Lanvin / Jeanne Lanvin",
+     "title": "Robe de Style MET 1978.184.8 label.jpg",
+     "code": "1D"
+    }
+   ]
+  },
+  {
+   "point": "In-season",
+   "section": "What do consignment shops take?",
+   "description": "In-season",
+   "alt": null,
+   "tag": null,
+   "anchor": "In-season",
+   "query": "In-season label",
+   "candidates": []
+  },
+  {
+   "point": "What do they usually turn down",
+   "section": "What do they usually turn down?",
+   "description": "What do they usually turn down",
+   "alt": null,
+   "tag": null,
+   "anchor": "What do they usually turn down",
+   "query": "What do they usually turn down label",
+   "candidates": []
+  },
+  {
+   "point": "How to sell clothes to consignment stores",
+   "section": "How to sell clothes to consignment stores",
+   "description": "How to sell clothes to consignment stores",
+   "alt": null,
+   "tag": null,
+   "anchor": "How to sell clothes to consignment stores",
+   "query": "How to sell clothes to consignment stores label",
+   "candidates": []
+  },
+  {
+   "point": "Local places that take clothes",
+   "section": "Local places that take clothes",
+   "description": "Local places that take clothes",
+   "alt": null,
+   "tag": null,
+   "anchor": "Local places that take clothes",
+   "query": "Local places that take clothes label",
+   "candidates": []
+  }
+ ]
+}

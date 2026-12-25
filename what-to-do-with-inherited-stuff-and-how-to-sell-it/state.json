@@ -2,13 +2,13 @@
  "slug": "what-to-do-with-inherited-stuff-and-how-to-sell-it",
  "guide": "src/content/guides/what-to-do-with-inherited-stuff-and-how-to-sell-it.md",
  "title": "What to do with inherited stuff, and how to sell inherited items",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "Do I have to deal with it all right away",
-   "section": null,
+   "section": "Do I have to deal with it all right away?",
    "query": "Do I have to deal with it all right away",
-   "description": null,
+   "description": "Do I have to deal with it all right away",
    "alt": null,
    "tag": null,
    "anchor": "Do I have to deal with it all right away",
@@ -16,13 +16,14 @@
     "Do I have to deal with it all right away"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "How do I sort inherited items",
-   "section": null,
+   "section": "How do I sort inherited items?",
    "query": "How do I sort inherited items",
-   "description": null,
+   "description": "How do I sort inherited items",
    "alt": null,
    "tag": null,
    "anchor": "How do I sort inherited items",
@@ -30,7 +31,8 @@
     "How do I sort inherited items"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Keep",
@@ -53,9 +55,9 @@
   },
   {
    "point": "Sell, high value",
-   "section": null,
+   "section": "How do I sort inherited items?",
    "query": "Sell, high value",
-   "description": null,
+   "description": "Sell, high value",
    "alt": null,
    "tag": null,
    "anchor": "Sell, high value",
@@ -63,13 +65,14 @@
     "Sell, high value"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Sell, household",
-   "section": null,
+   "section": "How do I sort inherited items?",
    "query": "Sell, household",
-   "description": null,
+   "description": "Sell, household",
    "alt": null,
    "tag": null,
    "anchor": "Sell, household",
@@ -82,13 +85,14 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9b/AUDIENCE_AT_AN_AUCTION_OF_HOUSEHOLD_GOODS_IN_A_RESIDENTIAL_AREA._THEY_USUALLY_ARE_HELD_IN_THE_SUMMER_MONTHS_TO_SELL..._-_NARA_-_558295.jpg/1280px-AUDIENCE_AT_AN_AUCTION_OF_HOUSEHOLD_GOODS_IN_A_RESIDENTIAL_AREA._THEY_USUALLY_ARE_HELD_IN_THE_SUMMER_MONTHS_TO_SELL..._-_NARA_-_558295.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/AUDIENCE_AT_AN_AUCTION_OF_HOUSEHOLD_GOODS_IN_A_RESIDENTIAL_AREA._THEY_USUALLY_ARE_HELD_IN_THE_SUMMER_MONTHS_TO_SELL..._-_NARA_-_558292.jpg/1280px-AUDIENCE_AT_AN_AUCTION_OF_HOUSEHOLD_GOODS_IN_A_RESIDENTIAL_AREA._THEY_USUALLY_ARE_HELD_IN_THE_SUMMER_MONTHS_TO_SELL..._-_NARA_-_558292.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Donate or recycle",
-   "section": null,
+   "section": "How do I sort inherited items?",
    "query": "Donate or recycle",
-   "description": null,
+   "description": "Donate or recycle",
    "alt": null,
    "tag": null,
    "anchor": "Donate or recycle",
@@ -98,25 +102,26 @@
    "seen": [
     "https://upload.wikimedia.org/wikipedia/commons/2/2d/Recycle_used_electronics_%2813765488823%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "What's the best way to sell inherited items",
-   "section": null,
+   "section": "What's the best way to sell inherited items?",
    "query": "What's the best way to sell inherited items",
-   "description": null,
+   "description": "What's the best way to sell inherited items",
    "alt": null,
    "tag": null,
    "anchor": "What's the best way to sell inherited items",
    "tried": [],
    "seen": [],
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Collectibles and named pieces",
-   "section": null,
+   "section": "What's the best way to sell inherited items?",
    "query": "Collectibles and named pieces",
-   "description": null,
+   "description": "Collectibles and named pieces",
    "alt": null,
    "tag": null,
    "anchor": "Collectibles and named pieces",
@@ -124,7 +129,8 @@
     "Collectibles and named pieces"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   }
  ],
  "complete": false

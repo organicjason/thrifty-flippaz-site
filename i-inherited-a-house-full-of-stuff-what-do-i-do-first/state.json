@@ -2,7 +2,7 @@
  "slug": "i-inherited-a-house-full-of-stuff-what-do-i-do-first",
  "guide": "src/content/guides/i-inherited-a-house-full-of-stuff-what-do-i-do-first.md",
  "title": "I inherited a house full of stuff \u2014 what do I do first?",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "The short answer",
@@ -24,7 +24,10 @@
     "The first steps, in order"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "The first steps, in order",
+   "description": "The first steps, in order",
+   "inconclusive": 1
   },
   {
    "point": "The early decisions, and what each one costs",
@@ -34,7 +37,10 @@
     "The early decisions, and what each one costs"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "The early decisions, and what each one costs",
+   "description": "The early decisions, and what each one costs",
+   "inconclusive": 1
   },
   {
    "point": "Pause and document first",
@@ -46,7 +52,10 @@
    "seen": [
     "https://live.staticflickr.com/5090/5244459241_f105c94f3d_b.jpg"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "The early decisions, and what each one costs",
+   "description": "Pause and document first",
+   "inconclusive": 1
   },
   {
    "point": "One flat offer for the contents",
@@ -58,7 +67,10 @@
    "seen": [
     "https://upload.wikimedia.org/wikipedia/commons/b/b8/Tiny_silver_coin_cleaned_for_ID%2C_June_2018._Coin_flat%2C_not_dished_like_others_of_similar_design_in_hoard._One_side_very_worn_and_undistinguishable%2C_other_elaborate_stepped_design._%28FindID_889614-1023017%29.jpg"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "The early decisions, and what each one costs",
+   "description": "One flat offer for the contents",
+   "inconclusive": 1
   },
   {
    "point": "Hauler takes \u201cthe lot\u201d",
@@ -70,7 +82,10 @@
    "seen": [
     "https://upload.wikimedia.org/wikipedia/commons/2/2e/Its_beginning_to_feel_a_lot_like_christmas_%282107947369%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "The early decisions, and what each one costs",
+   "description": "Hauler takes \u201cthe lot\u201d",
+   "inconclusive": 1
   },
   {
    "point": "DIY selling everything",
@@ -80,7 +95,10 @@
     "DIY selling everything"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "The early decisions, and what each one costs",
+   "description": "DIY selling everything",
+   "inconclusive": 1
   },
   {
    "point": "The Santa Cruz angle",
@@ -95,7 +113,10 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Balcones_de_la_Avenida_Maritima_-_Santa_Cruz_de_La_Palma_14.jpg/1280px-Balcones_de_la_Avenida_Maritima_-_Santa_Cruz_de_La_Palma_14.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Altar_of_Saint_Michael_the_Archangel_Church%2C_Santa_Cruz%2C_Zambales.jpg/1280px-Altar_of_Saint_Michael_the_Archangel_Church%2C_Santa_Cruz%2C_Zambales.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "The Santa Cruz angle",
+   "description": "The Santa Cruz angle",
+   "inconclusive": 1
   }
  ],
  "complete": false

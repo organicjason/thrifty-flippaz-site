@@ -1,0 +1,118 @@
+{
+ "slug": "where-to-sell-collectibles-near-me-for-cash",
+ "guide": "src/content/guides/where-to-sell-collectibles-near-me-for-cash.md",
+ "round": 2,
+ "points": [
+  {
+   "point": "Who buys collectibles near me",
+   "section": "Who buys collectibles near me?",
+   "description": "Who buys collectibles near me",
+   "alt": null,
+   "tag": null,
+   "anchor": "Who buys collectibles near me",
+   "query": "Who buys collectibles near me label",
+   "candidates": []
+  },
+  {
+   "point": "Local shops and dealers",
+   "section": "Who buys collectibles near me?",
+   "description": "Local shops and dealers",
+   "alt": null,
+   "tag": null,
+   "anchor": "Local shops and dealers",
+   "query": "Local shops and dealers label",
+   "candidates": []
+  },
+  {
+   "point": "Estate sale companies",
+   "section": "Who buys collectibles near me?",
+   "description": "Estate sale companies",
+   "alt": null,
+   "tag": null,
+   "anchor": "Estate sale companies",
+   "query": "Estate sale companies label",
+   "candidates": []
+  },
+  {
+   "point": "Thrifty Flippaz",
+   "section": "Who buys collectibles near me?",
+   "description": "Thrifty Flippaz",
+   "alt": null,
+   "tag": null,
+   "anchor": "Thrifty Flippaz",
+   "query": "Thrifty Flippaz",
+   "candidates": []
+  },
+  {
+   "point": "Category guides",
+   "section": "Category guides",
+   "description": "Category guides",
+   "alt": null,
+   "tag": null,
+   "anchor": "Category guides",
+   "query": "Category guides",
+   "candidates": []
+  },
+  {
+   "point": "How to price collectibles to sell",
+   "section": "How to price collectibles to sell",
+   "description": "How to price collectibles to sell",
+   "alt": null,
+   "tag": null,
+   "anchor": "How to price collectibles to sell",
+   "query": "How to price collectibles to sell label",
+   "candidates": []
+  },
+  {
+   "point": "sold",
+   "section": "How to price collectibles to sell",
+   "description": "sold",
+   "alt": null,
+   "tag": null,
+   "anchor": "sold",
+   "query": "sold label",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Back_label_of_a_bottle_of_Canada_Pure_maple_topping_sold_in_S%C3%A3o_Paulo.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Back_label_of_a_bottle_of_Canada_Pure_maple_topping_sold_in_S%C3%A3o_Paulo.jpg/1280px-Back_label_of_a_bottle_of_Canada_Pure_maple_topping_sold_in_S%C3%A3o_Paulo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "Wilfredo Rodr\u00edguez (Wilfredor)",
+     "title": "Back label of a bottle of Canada Pure maple topping sold in S\u00e3o Paulo.jpg",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Conference_pear_label_-_2025-12-03_-_Andy_Mabbett.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Conference_pear_label_-_2025-12-03_-_Andy_Mabbett.jpg/1280px-Conference_pear_label_-_2025-12-03_-_Andy_Mabbett.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Andy Mabbett",
+     "title": "Conference pear label - 2025-12-03 - Andy Mabbett.jpg",
+     "code": "1B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Damiano_Mascagni_Joseph_Sold_Into_Slavery_by_His_Brothers.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Damiano_Mascagni_Joseph_Sold_Into_Slavery_by_His_Brothers.jpg/1280px-Damiano_Mascagni_Joseph_Sold_Into_Slavery_by_His_Brothers.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Damiano Mascagni (1579-1636)",
+     "title": "Damiano Mascagni Joseph Sold Into Slavery by His Brothers.jpg",
+     "code": "1C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Fruit_label_used_on_a_honeydew_melon.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Fruit_label_used_on_a_honeydew_melon.jpg/1280px-Fruit_label_used_on_a_honeydew_melon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "Downtowngal",
+     "title": "Fruit label used on a honeydew melon.jpg",
+     "code": "1D"
+    }
+   ]
+  }
+ ]
+}

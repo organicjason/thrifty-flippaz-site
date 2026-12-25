@@ -1,0 +1,118 @@
+{
+ "slug": "where-to-sell-antiques-on-consignment",
+ "guide": "src/content/guides/where-to-sell-antiques-on-consignment.md",
+ "round": 2,
+ "points": [
+  {
+   "point": "How does antique consignment work",
+   "section": "How does antique consignment work?",
+   "description": "How does antique consignment work",
+   "alt": null,
+   "tag": null,
+   "anchor": "How does antique consignment work",
+   "query": "How does antique consignment work label",
+   "candidates": []
+  },
+  {
+   "point": "Which kind of consigner suits which antiques",
+   "section": "Which kind of consigner suits which antiques?",
+   "description": "Which kind of consigner suits which antiques",
+   "alt": null,
+   "tag": null,
+   "anchor": "Which kind of consigner suits which antiques",
+   "query": "Which kind of consigner suits which antiques label",
+   "candidates": []
+  },
+  {
+   "point": "Antique and consignment shops",
+   "section": "Which kind of consigner suits which antiques?",
+   "description": "Antique and consignment shops",
+   "alt": null,
+   "tag": null,
+   "anchor": "Antique and consignment shops",
+   "query": "Antique and consignment shops label",
+   "candidates": []
+  },
+  {
+   "point": "Auction houses",
+   "section": "Which kind of consigner suits which antiques?",
+   "description": "Auction houses",
+   "alt": null,
+   "tag": null,
+   "anchor": "Auction houses",
+   "query": "Auction houses label",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Hans_Sachs_label_-7782,_affixed_to_the_Karen_Zabel_poster_verso.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Hans_Sachs_label_-7782%2C_affixed_to_the_Karen_Zabel_poster_verso.jpg/1280px-Hans_Sachs_label_-7782%2C_affixed_to_the_Karen_Zabel_poster_verso.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Unknown authorUnknown author",
+     "title": "Hans Sachs label -7782, affixed to the Karen Zabel poster verso.jpg",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Keeley_Halswelle_(1832-1891)_-_Fish_Auction_at_Newhaven_-_WAG_235_-_Sudley_House.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/8/86/Keeley_Halswelle_%281832-1891%29_-_Fish_Auction_at_Newhaven_-_WAG_235_-_Sudley_House.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Keeley Halswelle",
+     "title": "Keeley Halswelle (1832-1891) - Fish Auction at Newhaven - WAG 235 - Sudley House.jpg",
+     "code": "1B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Plaza_Auction_House_1976_7.jpeg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/2/22/Plaza_Auction_House_1976_7.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Lionel S. Reiss",
+     "title": "Plaza Auction House 1976 7.jpeg",
+     "code": "1C"
+    }
+   ]
+  },
+  {
+   "point": "Estate sale companies",
+   "section": "Which kind of consigner suits which antiques?",
+   "description": "Estate sale companies",
+   "alt": null,
+   "tag": null,
+   "anchor": "Estate sale companies",
+   "query": "Estate sale companies label",
+   "candidates": []
+  },
+  {
+   "point": "Online consignment sellers",
+   "section": "Which kind of consigner suits which antiques?",
+   "description": "Online consignment sellers",
+   "alt": null,
+   "tag": null,
+   "anchor": "Online consignment sellers",
+   "query": "Online consignment sellers",
+   "candidates": []
+  },
+  {
+   "point": "Tumbleweed Found",
+   "section": "Which kind of consigner suits which antiques?",
+   "description": "Tumbleweed Found",
+   "alt": null,
+   "tag": null,
+   "anchor": "Tumbleweed Found",
+   "query": "Tumbleweed Found label",
+   "candidates": []
+  },
+  {
+   "point": "What should I ask before I sign a consignment agreement",
+   "section": "What should I ask before I sign a consignment agreement?",
+   "description": "What should I ask before I sign a consignment agreement",
+   "alt": null,
+   "tag": null,
+   "anchor": "What should I ask before I sign a consignment agreement",
+   "query": "What should I ask before I sign a consignment agreement",
+   "candidates": []
+  }
+ ]
+}

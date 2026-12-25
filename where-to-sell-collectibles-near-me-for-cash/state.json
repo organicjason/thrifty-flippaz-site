@@ -2,7 +2,7 @@
  "slug": "where-to-sell-collectibles-near-me-for-cash",
  "guide": "src/content/guides/where-to-sell-collectibles-near-me-for-cash.md",
  "title": "Where to sell collectibles near me for cash",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "Who buys collectibles near me",
@@ -16,7 +16,8 @@
     "Who buys collectibles near me"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Local shops and dealers",
@@ -30,7 +31,8 @@
     "Local shops and dealers"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Estate sale companies",
@@ -49,7 +51,8 @@
     "https://upload.wikimedia.org/wikipedia/commons/4/41/Homes_for_sale_in_Hollywoodland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/a/ad/Home_for_Sale_%281909%29_%28ADVERT_87%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Thrifty Flippaz",
@@ -61,7 +64,7 @@
    "anchor": "Thrifty Flippaz",
    "tried": [],
    "seen": [],
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Category guides",
@@ -73,7 +76,7 @@
    "anchor": "Category guides",
    "tried": [],
    "seen": [],
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "How to price collectibles to sell",
@@ -89,7 +92,8 @@
    "seen": [
     "https://live.staticflickr.com/65535/52736030550_8659ca3819_b.jpg"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "sold",
@@ -100,11 +104,16 @@
    "tag": null,
    "anchor": "sold",
    "tried": [
-    "sold"
+    "sold",
+    "sold label"
    ],
    "seen": [
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/12/Jeronimos_Monastery_Joseph_sold_by_his_brothers.jpg/1280px-Jeronimos_Monastery_Joseph_sold_by_his_brothers.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/33/Conference_pear_label_-_2025-12-03_-_Andy_Mabbett.jpg/1280px-Conference_pear_label_-_2025-12-03_-_Andy_Mabbett.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/Fruits_sold_at_the_roadside_-_Mahe_-_Seychelles.jpg/1280px-Fruits_sold_at_the_roadside_-_Mahe_-_Seychelles.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6b/Damiano_Mascagni_Joseph_Sold_Into_Slavery_by_His_Brothers.jpg/1280px-Damiano_Mascagni_Joseph_Sold_Into_Slavery_by_His_Brothers.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Fruit_label_used_on_a_honeydew_melon.jpg/1280px-Fruit_label_used_on_a_honeydew_melon.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Back_label_of_a_bottle_of_Canada_Pure_maple_topping_sold_in_S%C3%A3o_Paulo.jpg/1280px-Back_label_of_a_bottle_of_Canada_Pure_maple_topping_sold_in_S%C3%A3o_Paulo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Property_sold_-_estate_agency_London.jpg/1280px-Property_sold_-_estate_agency_London.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://upload.wikimedia.org/wikipedia/commons/8/86/Joseph_sold_to_the_Ishmaelites.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],

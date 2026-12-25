@@ -2,7 +2,7 @@
  "slug": "how-to-sell-autographs-and-signed-photos-in-santa-cruz",
  "guide": "src/content/guides/how-to-sell-autographs-and-signed-photos-in-santa-cruz.md",
  "title": "How to sell autographs and signed photos in Santa Cruz",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "Back of signed photo",
@@ -12,17 +12,24 @@
     "Eli Wallach signed photo verso"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "I inherited a stack of signed photos. Where do I start?",
+   "description": "Back of signed photo",
+   "inconclusive": 1
   },
   {
    "point": "Studio credit on back",
    "query": "Eli Wallach studio credit photo",
    "anchor": "A studio credit, a dated inscription or a numbered authentication sticker",
    "tried": [
-    "Eli Wallach studio credit photo"
+    "Eli Wallach studio credit photo",
+    "Eli Wallach studio credit photo label"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 2,
+   "section": "I inherited a stack of signed photos. Where do I start?",
+   "description": "Studio credit on back",
+   "done": true
   },
   {
    "point": "Dated inscription",
@@ -32,7 +39,10 @@
     "Eli Wallach Tuco inscription photo"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "I inherited a stack of signed photos. Where do I start?",
+   "description": "Dated inscription",
+   "inconclusive": 1
   },
   {
    "point": "Authentication sticker",
@@ -42,7 +52,10 @@
     "PSA/DNA authentication sticker autograph"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "I inherited a stack of signed photos. Where do I start?",
+   "description": "Authentication sticker",
+   "inconclusive": 1
   },
   {
    "point": "Inscription wording",
@@ -52,7 +65,10 @@
     "Eli Wallach Tuco signed inscription"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "What did Eli Wallach Tuco photos sell for?",
+   "description": "Inscription wording",
+   "inconclusive": 1
   },
   {
    "point": "Certificate issuer and number",
@@ -62,17 +78,24 @@
     "PSA/DNA certificate autograph"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "What should I do with a certificate?",
+   "description": "Certificate issuer and number",
+   "inconclusive": 1
   },
   {
    "point": "Size and image",
    "query": "Eli Wallach Tuco 8x10 photo",
    "anchor": "An 8 \u00d7 10 close-up and an 11 \u00d7 14 still are separate comparisons",
    "tried": [
-    "Eli Wallach Tuco 8x10 photo"
+    "Eli Wallach Tuco 8x10 photo",
+    "Eli Wallach Tuco 8x10 photo label"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 2,
+   "section": "What exactly am I selling?",
+   "description": "Size and image",
+   "done": true
   },
   {
    "point": "Damage",
@@ -82,7 +105,10 @@
     "vintage signed photo creases fading"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "What exactly am I selling?",
+   "description": "Damage",
+   "inconclusive": 1
   }
  ],
  "complete": false

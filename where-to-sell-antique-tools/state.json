@@ -2,7 +2,7 @@
  "slug": "where-to-sell-antique-tools",
  "guide": "src/content/guides/where-to-sell-antique-tools.md",
  "title": "Where to sell antique tools",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "Who buys old tools",
@@ -14,7 +14,7 @@
    "anchor": "Who buys old tools",
    "tried": [],
    "seen": [],
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Hand-tool woodworkers",
@@ -25,10 +25,13 @@
    "tag": null,
    "anchor": "Hand-tool woodworkers",
    "tried": [
-    "Hand-tool woodworkers"
+    "Hand-tool woodworkers",
+    "Hand-tool woodworkers label"
    ],
    "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1e/Mid_20th_century_geared_hand_drill_HESCH_by_Heinz_Schroer_Remscheid_Luettringhausen_Germany_view_1.jpg/1280px-Mid_20th_century_geared_hand_drill_HESCH_by_Heinz_Schroer_Remscheid_Luettringhausen_Germany_view_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Stanley_No._45_Combination_Hand_Plane.jpg/1280px-Stanley_No._45_Combination_Hand_Plane.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Mid_20th_century_geared_hand_drill_HESCH_by_Heinz_Schroer_Remscheid_Luettringhausen_Germany_view_2.jpg/1280px-Mid_20th_century_geared_hand_drill_HESCH_by_Heinz_Schroer_Remscheid_Luettringhausen_Germany_view_2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://upload.wikimedia.org/wikipedia/commons/2/20/Carpentry_hand_tools.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/3/37/Woodworking_hand_tools.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/7/78/Woodworking_Hand_Tools.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
@@ -49,7 +52,8 @@
    "seen": [
     "https://upload.wikimedia.org/wikipedia/commons/d/d7/Collectors_Lot_-_geograph.org.uk_-_528630.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Antique and vintage dealers",
@@ -63,7 +67,8 @@
     "Antique and vintage dealers"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Flea markets and swap meets",
@@ -82,7 +87,8 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Beaudesert_Swap_Meet.jpg/1280px-Beaudesert_Swap_Meet.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/20240907_Flea_Market_Izmailovo_Pressed_Glass_Borisov.jpg/1280px-20240907_Flea_Market_Izmailovo_Pressed_Glass_Borisov.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Local Marketplace and Craigslist buyers",
@@ -94,7 +100,7 @@
    "anchor": "Local Marketplace and Craigslist buyers",
    "tried": [],
    "seen": [],
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Estate sale companies",
@@ -113,7 +119,8 @@
     "https://upload.wikimedia.org/wikipedia/commons/4/41/Homes_for_sale_in_Hollywoodland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/a/ad/Home_for_Sale_%281909%29_%28ADVERT_87%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Which of my tools are worth selling one by one",
@@ -127,7 +134,8 @@
     "Which of my tools are worth selling one by one"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   }
  ],
  "complete": false

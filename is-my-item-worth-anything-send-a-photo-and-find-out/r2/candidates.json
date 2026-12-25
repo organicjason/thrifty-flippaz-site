@@ -1,0 +1,88 @@
+{
+ "slug": "is-my-item-worth-anything-send-a-photo-and-find-out",
+ "guide": "src/content/guides/is-my-item-worth-anything-send-a-photo-and-find-out.md",
+ "round": 2,
+ "points": [
+  {
+   "point": "Label close-up",
+   "section": "How the quick check works",
+   "description": "Label close-up",
+   "alt": null,
+   "tag": null,
+   "anchor": "a close-up of any label, tag, model number, serial, or maker's mark",
+   "query": "vintage clothing label tag label",
+   "candidates": []
+  },
+  {
+   "point": "Maker's mark",
+   "section": "How the quick check works",
+   "description": "Maker's mark",
+   "alt": null,
+   "tag": null,
+   "anchor": "from the marks on the item itself, not from a lookalike listing",
+   "query": "maker's mark stamp pottery label",
+   "candidates": []
+  },
+  {
+   "point": "Record label and deadwax",
+   "section": "What photos get the best answer?",
+   "description": "Record label and deadwax",
+   "alt": null,
+   "tag": null,
+   "anchor": "For records: the label and the deadwax",
+   "query": "vinyl record label deadwax label",
+   "candidates": []
+  },
+  {
+   "point": "Card front and back",
+   "section": "What photos get the best answer?",
+   "description": "Card front and back",
+   "alt": null,
+   "tag": null,
+   "anchor": "For cards: front and back, out of the sleeve if it's safe",
+   "query": "Pokemon card front back label",
+   "candidates": []
+  },
+  {
+   "point": "Garment and every tag",
+   "section": "What photos get the best answer?",
+   "description": "Garment and every tag",
+   "alt": null,
+   "tag": null,
+   "anchor": "For clothing: the garment and every tag",
+   "query": "vintage garment clothing tags label",
+   "candidates": []
+  },
+  {
+   "point": "Model or serial number",
+   "section": "What photos get the best answer?",
+   "description": "Model or serial number",
+   "alt": null,
+   "tag": null,
+   "anchor": "a close-up of any label, tag, model number, serial number, or maker's mark",
+   "query": "camera serial number plate label",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Leica_camera_type_III_SS_3_from_WWII_in_Norwegian_military_museum,_with_enlarged_type_label_showing_SS_emblem_of_double_Siegrune_and_%27SS_Totenkopf%27.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Leica_camera_type_III_SS_3_from_WWII_in_Norwegian_military_museum%2C_with_enlarged_type_label_showing_SS_emblem_of_double_Siegrune_and_%27SS_Totenkopf%27.jpg/1280px-Leica_camera_type_III_SS_3_from_WWII_in_Norwegian_military_museum%2C_with_enlarged_type_label_showing_SS_emblem_of_double_Siegrune_and_%27SS_Totenkopf%27.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "creator": "File:WW2 Norway. Leica camera 18X24 Nr. 357272 III-SS3 SS- runes Reichsadler lea",
+     "title": "Leica camera type III SS 3 from WWII in Norwegian military museum, with enlarged type label showing SS emblem of double Siegrune and 'SS Totenkopf'.jpg",
+     "code": "1A"
+    }
+   ]
+  },
+  {
+   "point": "Front and back photos",
+   "section": "What photos get the best answer?",
+   "description": "Front and back photos",
+   "alt": null,
+   "tag": null,
+   "anchor": "Front and back in decent light, plus a close-up",
+   "query": "vintage jacket front back label",
+   "candidates": []
+  }
+ ]
+}

@@ -1,0 +1,58 @@
+{
+ "slug": "where-to-sell-antique-clocks",
+ "guide": "src/content/guides/where-to-sell-antique-clocks.md",
+ "round": 2,
+ "points": [
+  {
+   "point": "What to check, ranked by how much it tells you",
+   "section": "What to check, ranked by how much it tells you",
+   "description": "What to check, ranked by how much it tells you",
+   "alt": null,
+   "tag": null,
+   "anchor": "What to check, ranked by how much it tells you",
+   "query": "What to check, ranked by how much it tells you label",
+   "candidates": []
+  },
+  {
+   "point": "Movement type",
+   "section": "What to check, ranked by how much it tells you",
+   "description": "Movement type",
+   "alt": null,
+   "tag": null,
+   "anchor": "Movement type",
+   "query": "Movement type label",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Composite_movement_apparatus-943.006.9001-IMG_3573.JPG",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4e/Composite_movement_apparatus-943.006.9001-IMG_3573.JPG/1280px-Composite_movement_apparatus-943.006.9001-IMG_3573.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 3.0 fr",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0/fr/deed.en",
+     "creator": "Rama",
+     "title": "Composite movement apparatus-943.006.9001-IMG 3573.JPG",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Movement_in_Space_(Matyushin,_before_1923).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d6/Movement_in_Space_%28Matyushin%2C_before_1923%29.jpg/1280px-Movement_in_Space_%28Matyushin%2C_before_1923%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Mikhail Matyushin",
+     "title": "Movement in Space (Matyushin, before 1923).jpg",
+     "code": "1B"
+    }
+   ]
+  },
+  {
+   "point": "Movement material",
+   "section": "What to check, ranked by how much it tells you",
+   "description": "Movement material",
+   "alt": null,
+   "tag": null,
+   "anchor": "Movement material",
+   "query": "Movement material label",
+   "candidates": []
+  }
+ ]
+}
