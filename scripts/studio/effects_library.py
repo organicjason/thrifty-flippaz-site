@@ -16,6 +16,8 @@ import sys
 import tempfile
 import zipfile
 
+from motion import F, FPS, K, to_frames
+
 HERE = Path(__file__).resolve().parent
 CATALOG = json.loads((HERE / 'effects_catalog.json').read_text())
 ENV = 'TF_VFX_LIBRARY'
@@ -109,8 +111,8 @@ def validate_shot(shot, *, allow_manual=True):
         raise ValueError('VFX is only enabled on full-frame footage shots')
     if not shot.get('src') or Path(shot['src']).name != shot['src']:
         raise ValueError('VFX source must be a staged media basename')
-    frames = shot.get('output_frames',round(float(shot.get('dur',0))*24))
-    if type(frames) is not int or frames<1 or frames>720:
+    frames = shot.get('output_frames',to_frames(shot.get('dur',0)))
+    if type(frames) is not int or frames<1 or frames>FPS*30:
         raise ValueError('Invalid VFX frame window')
     if 'analysis' in spec:
         from external_vfx import validate
@@ -127,7 +129,7 @@ def validate_shot(shot, *, allow_manual=True):
                 k = node[key]
                 if not isinstance(k,list) or not k or any(
                     not isinstance(pair,list) or len(pair)!=2 or type(pair[0]) is not int
-                    or not 0<=pair[0]<=720 or type(pair[1]) not in (float,int)
+                    or not 0<=pair[0]<=FPS*30 or type(pair[1]) not in (float,int)
                     or not math.isfinite(pair[1]) or not 0<=pair[1]<=1 for pair in k
                 ) or k[0][0]>=frames or any(a[0]>b[0] or (a[0]==b[0] and a[1]!=b[1]) or (b[0]>=frames and a[1]!=b[1]) for a,b in zip(k,k[1:])):
                     raise ValueError('VFX keyframes must be ordered within the shot; trailing constant holds are allowed')
@@ -142,7 +144,7 @@ def validate_shot(shot, *, allow_manual=True):
     if secondary:
         if not isinstance(secondary,dict) or secondary.get('vfx') or secondary.get('owner_screen') or secondary.get('piece')!='footage' or not secondary.get('src') or Path(secondary['src']).name!=secondary['src']:
             raise ValueError('VFX secondary requires a manually reviewed staged footage shot')
-        if round(float(secondary.get('dur',0))*24)!=frames:
+        if secondary.get('output_frames',to_frames(secondary.get('dur',0)))!=frames:
             raise ValueError('VFX secondary must have the same frame window')
     elif spec.get('portal') or 'finish_secondary_at' in spec:
         raise ValueError('VFX portal requires a reviewed secondary shot')
@@ -201,6 +203,8 @@ def native_acquisition(root,output,recipe,recipe_sha256,frame=None,scene_output=
         if m['frames']!=120 or not 1<=m['type_start']<=m['active_end']<=120:
             raise ValueError('Invalid native acquisition timeline')
         if frame is not None and not 1<=frame<=120:raise ValueError('Native preview frame outside timeline')
+        if frame is not None:frame=F(frame)
+        m=retime_choreography(m);(work/'choreography.json').write_text(json.dumps(m,indent=2))
         prepare(work,work/'choreography.json')
         (work/'frames').mkdir()
         base=['blender','--disable-autoexec','-b',work/'Optical-Acquisition.blend','-t','8','--python-exit-code','1','--python',HERE/'native_acquisition.py','--',work/'choreography.json']
@@ -218,7 +222,7 @@ def native_acquisition(root,output,recipe,recipe_sha256,frame=None,scene_output=
             command(base+['--preview',str(frame),'--output',output],work,native_env(quality))
             return output
         command(base+['--output',work/'frames'/'frame-'],work,native_env(quality))
-        command(['ffmpeg','-v','error','-y','-framerate','24','-i','frames/frame-%04d.png','-vf','tpad=stop_mode=clone:stop_duration=2,scale=out_color_matrix=bt709:out_range=tv,format=yuv444p','-frames:v','120','-an',*lossless_args(),'media/native-composite.mp4'],work)
+        command(['ffmpeg','-v','error','-y','-framerate',str(FPS),'-i','frames/frame-%04d.png','-vf','tpad=stop_mode=clone:stop_duration=2,scale=out_color_matrix=bt709:out_range=tv,format=yuv444p','-frames:v',str(m['frames']),'-an',*lossless_args(),'media/native-composite.mp4'],work)
         select_profile(work/'plan.json',quality)
         command([sys.executable,HERE/'render.py',work/'plan.json',work/'media',output],work,{**os.environ,ENV:str(root)})
     if not output.is_file() or not output.stat().st_size:raise RuntimeError('Acquisition did not reach Studio output')
@@ -229,9 +233,43 @@ def native_env(quality):
     return {**os.environ,'TF_NATIVE_QUALITY':json.dumps(quality)}
 
 
+def retime_plan(plan):
+    """A saved 24 fps effect plan, moved to the delivery clock: same seconds, same keys."""
+    if plan.get('timeline_fps')==FPS:return plan
+    keys=lambda rows:[[F(r[0]),*r[1:]] for r in rows]
+    def shot(s):
+        if 'output_frames' in s:s['output_frames']=F(s['output_frames']);s['dur']=s['output_frames']/FPS
+        v=s.get('vfx')
+        if not v:return
+        for node in v.get('nodes',[]):
+            for k in ('progress_frames','opacity_frames'):
+                if k in node:node[k]=keys(node[k])
+        if v.get('portal'):v['portal']=keys(v['portal'])
+        if 'finish_secondary_at' in v:v['finish_secondary_at']=F(v['finish_secondary_at'])
+        if v.get('foreground'):v['foreground'].update(keys=keys(v['foreground']['keys']),end_frame=F(v['foreground']['end_frame']))
+        if 'expand' in (v.get('projection') or {}):v['projection']['expand']=[F(x) for x in v['projection']['expand']]
+        a=v.get('analysis') or {}
+        if 'frame_window' in a:a['frame_window']=[F(x) for x in a['frame_window']]
+        if 'focus_fade_frames' in a:a['focus_fade_frames']=F(a['focus_fade_frames'])
+        if v.get('secondary'):shot(v['secondary'])
+    for s in plan['shots']:shot(s)
+    plan['timeline_fps']=FPS
+    return plan
+
+
+def retime_choreography(m):
+    """Sparse native keys authored from frame 1 at 24 fps, on the delivery clock."""
+    at=lambda f:1+(f-1)*K
+    m=dict(m)
+    for k in ('camera','growth','depth','type_position','type_opacity'):m[k]=[[at(r[0]),*r[1:]] for r in m[k]]
+    for k in ('type_start','active_end'):m[k]=math.floor(at(m[k])+.5)
+    for k in ('frames','approach_frames'):m[k]=F(m[k])
+    return m
+
+
 def select_profile(plan_path, quality):
     """Carry the selected profile in the staged work copy of a sealed plan."""
-    plan=json.loads(Path(plan_path).read_text());plan['quality_profile']=quality['name']
+    plan=retime_plan(json.loads(Path(plan_path).read_text()));plan['quality_profile']=quality['name']
     Path(plan_path).write_text(json.dumps(plan,indent=2))
 
 
@@ -326,7 +364,7 @@ def native(asset, root, output, frame=None, *, hdri=None, paper=False, camera_ri
                 command(['bash','compose.sh'],work)
             else:
                 plate='projected.mp4' if asset=='ground-pulse' else 'masked-plate.mp4'
-                command(['ffmpeg','-v','error','-y','-framerate','24','-i','frames/frame-%04d.png','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv444p',*lossless_args(),work/'media'/plate],work)
+                command(['ffmpeg','-v','error','-y','-framerate',str(FPS),'-i','frames/frame-%04d.png','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv444p',*lossless_args(),work/'media'/plate],work)
             command([sys.executable,HERE/'render.py',work/'plan.json',work/'media',output],work,{**os.environ,ENV:str(root)})
     if not output.is_file() or not output.stat().st_size:
         raise RuntimeError('Native effect replay did not reach Studio output')

@@ -57,10 +57,12 @@ for f,h in [(1,True),(m['type_start']-1,True),(m['type_start'],False),(m['frames
 for name,body in zip(('Acquisition cue','Headline first line','Headline second line'),m['text']):
     bpy.data.objects[name].data.body=body
 s.render.resolution_x=m['resolution'][0];s.render.resolution_y=m['resolution'][1]
-s.render.fps=24;s.frame_start=1;s.frame_end=m['frames']
+s.frame_start=1;s.frame_end=m['frames']
 s.render.filepath=os.path.abspath(args.output)
 s.render.use_motion_blur=True;s.render.motion_blur_shutter=.27
 plate=s.view_layers['TF V7 Native Plate'];front=s.view_layers['TF V7 Foreground']
+# The staged choreography is already on the delivery clock.
+s.render.fps=json.loads(os.environ['TF_NATIVE_QUALITY'])['delivery']['fps']
 apply_quality(s,plate)
 comp=s.node_tree;bg=next(n for n in comp.nodes if n.type=='R_LAYERS' and n.layer==plate.name);over=next(n for n in comp.nodes if n.type=='ALPHAOVER');out=next(n for n in comp.nodes if n.type=='COMPOSITE')
 s.frame_set(m['active_end'])

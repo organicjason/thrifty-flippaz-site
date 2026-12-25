@@ -2,20 +2,22 @@
 import math
 from copy import deepcopy
 
-FPS=24
+from motion import F, FPS, BRIDGE_F, GRID_S, MIN_FOOTAGE_F, to_frames
+
+GRID_F=to_frames(GRID_S)
 PICTURE=('cut','match_cut','whip_pan','flash_cut','zoom_punch','cross_dissolve')
 RAMPS=('none','snap_in','hero_slowmo','ramp_out')
 ANCHORS=('grid','attack')
 CURVES=('linear','exponential')
 GUIDANCE="""OPTIONAL DETERMINISTIC EDIT CONTROLS (use only when the story needs them):
-sync_anchor attack on a picture boundary snaps to a measured music attack within 11 frames;
+sync_anchor attack on a picture boundary snaps to a measured music attack within 14 frames;
 on a graphic shot it shifts an existing emphasis entrance, never truncating readable text.
 grid/null keeps original timing. No inferred downbeats. Only use boundary snap on
 non-screen, non-speaking footage/stills. speed_ramp snap_in / hero_slowmo / ramp_out
 remaps a selected video interval with a smooth curve; it mutes that shot's original sound,
 so never use it on speech or reviewed screen evidence. null/none keeps original speed.
 Boundary picture can be cut, match_cut, whip_pan, flash_cut, zoom_punch, cross_dissolve;
-six-frame visual bridges, no source-window expansion, avoid screen/evidence transitions.
+eight-frame visual bridges, no source-window expansion, avoid screen/evidence transitions.
 For an accelerating montage, set montage_curve to exponential or linear on at least three consecutive
 plain footage shots of the SAME beat (each uses a selected legal 1.25s slot, photo or video);
 or represent the same sequence as a single plain footage shot with montage_slots listing at least three ordered legal slot IDs (first equals slot). Other shots null. Compiler makes a 1.2s to 0.18s acceleration, preserving the meaningful
@@ -25,10 +27,10 @@ choose a confirmed offered story_id and reason in story.callback; place callback
 on exactly one non-screen footage shot >= 2.5s. A 1.5s muted inset uses the confirmed video;
 do not assert prices or facts beyond current verified evidence. Omit effects when unsuitable."""
 def frames(s):
-    return round(float(s['dur'])*FPS)
+    return to_frames(s['dur'])
 
 def source_frames(s):
-    return round(float(s.get('source_dur',s.get('dur',0)))*FPS)
+    return to_frames(s.get('source_dur',s.get('dur',0)))
 
 def ramp_positions(n,m,preset):
     """Monotonic source positions inside exactly m decoded frames; endpoint-preserving."""
@@ -46,7 +48,7 @@ def montage_lengths(count,curve):
     return [round(FPS*(1.2*(.18/1.2)**(i/(count-1)) if curve=='exponential' else
                        1.2+(.18-1.2)*i/(count-1))) for i in range(count)]
 
-def nearest(target, music, lo, hi, radius=11):
+def nearest(target, music, lo, hi, radius=F(11)):
     if not music: return None
     timing=music.get('timing',{})
     offset=round(music.get('at',0)*FPS)
@@ -187,9 +189,9 @@ def slot_techniques(slot,src):
             result.pop(key,None)
     if src['kind']!='video':
         result.pop('speed_ramp',None)
-    if frames(slot)!=30:
+    if frames(slot)!=GRID_F:
         result.pop('montage',None)
-    if frames(slot)<60:
+    if frames(slot)<F(60):
         result.pop('published_story_callback',None)
     return result
 
@@ -285,11 +287,11 @@ def editorial_intent(plan,sources,brief,music=None):
 
 def graphic_anchor(s):
     piece=s['piece']
-    if piece=='tag':return 5
-    if piece=='callout':return 11
-    if piece=='reveal' and len(s.get('lines',[]))>=2:return 5
-    if piece=='sticker' and s.get('tag'):return 45
-    if piece in ('ladder','stat') and len(s.get('rows',[]))>=2:return 30
+    if piece=='tag':return F(5)
+    if piece=='callout':return F(11)
+    if piece=='reveal' and len(s.get('lines',[]))>=2:return F(5)
+    if piece=='sticker' and s.get('tag'):return F(45)
+    if piece in ('ladder','stat') and len(s.get('rows',[]))>=2:return F(30)
     return None
 
 def evidence_window_problems(plan,sources):
@@ -337,7 +339,7 @@ def compile_plan(plan,sources,music=None):
         while j<len(shots) and shots[j].get('montage_curve')==c and shots[j].get('beat')==shots[i].get('beat'):j+=1
         group=shots[i:j]
         if (c not in CURVES or len(group)<3 or (not p.get('frame_authored') and len(group)>40) or len({s.get('beat') for s in group})!=1
-            or not all(s['piece']=='footage' and frames(s)==30 and ok(k) and no_bridge(k)
+            or not all(s['piece']=='footage' and frames(s)==GRID_F and ok(k) and no_bridge(k)
                        and s.get('speed_ramp') in (None,'none') for k,s in enumerate(group,i))):
             problems.append('Montage needs at least three contiguous compatible 1.25s footage/still selections, same nonspeech beat, cut sound')
         else:
@@ -355,8 +357,8 @@ def compile_plan(plan,sources,music=None):
                 s['owner_audio_mute']=True
                 if k<j-1 and music:
                     # Snap only without reversing the acceleration or exceeding the reserved slot.
-                    next_n=lengths[k-i+1]; prev=frames(shots[k-1]) if k>i else 30
-                    hit=nearest(start+n,music,start+next_n,start+min(prev,30),radius=3)
+                    next_n=lengths[k-i+1]; prev=frames(shots[k-1]) if k>i else GRID_F
+                    hit=nearest(start+n,music,start+next_n,start+min(prev,GRID_F),radius=F(3))
                     if hit is not None and hit-start<=n:
                         nn=hit-start
                         if src['kind']=='video':s['source_dur']=nn/FPS
@@ -378,9 +380,9 @@ def compile_plan(plan,sources,music=None):
         picture=b.get('picture')
         if picture not in PICTURE:problems.append('Unknown picture boundary');continue
         if picture not in ('cut','match_cut'):
-            if not ok(i) or not ok(i+1) or min(frames(shots[i]),frames(shots[i+1]))<12:
-                problems.append('Advanced transition needs two nonscreen nonspeech shots of at least 12 frames')
-            else:b['picture_frames']=6
+            if not ok(i) or not ok(i+1) or min(frames(shots[i]),frames(shots[i+1]))<F(12):
+                problems.append('Advanced transition needs two nonscreen nonspeech shots of at least half a second')
+            else:b['picture_frames']=BRIDGE_F
         anchor=b.get('sync_anchor') or 'grid'
         if anchor not in ANCHORS:problems.append('Unknown cut anchor')
         if anchor!='attack' or not music:continue
@@ -396,7 +398,7 @@ def compile_plan(plan,sources,music=None):
             continue
         left,right=frames(a),frames(c);edge=sum(frames(s) for s in shots[:i+1])
         def min_read(s):
-            return (4 if p.get('frame_authored') else 24) if s['piece']=='footage' else piece_min_frames(
+            return (MIN_FOOTAGE_F if p.get('frame_authored') else FPS) if s['piece']=='footage' else piece_min_frames(
                 s['piece'],rows=len(s.get('rows') or []),tag=bool(s.get('tag')))
         hit=nearest(edge,music,edge-max(0,left-min_read(a)),edge+max(0,right-min_read(c)))
         if hit is not None:
@@ -418,10 +420,10 @@ def compile_plan(plan,sources,music=None):
         from render import piece_min_frames
         start=sum(frames(x) for x in shots[:i]);target=start+cue
         if s['piece'] in ('reveal','callout','tag'):
-            latest=max(cue,min(cue+8,frames(s)-30))
+            latest=max(cue,min(cue+F(8),frames(s)-GRID_F))
         else:
             latest=cue+max(0,frames(s)-piece_min_frames(s['piece'],rows=len(s.get('rows') or []),tag=bool(s.get('tag'))))
-        hit=nearest(target,music,start+max(1,cue-8),start+latest,radius=8)
+        hit=nearest(target,music,start+max(1,cue-F(8)),start+latest,radius=F(8))
         if hit is not None:
             s['graphic_attack_frame']=hit-start;s['attack_status']='resolved'
             changes.append(dict(shot=i,kind='graphic_attack',frame=hit-start))

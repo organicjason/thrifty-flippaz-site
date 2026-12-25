@@ -35,7 +35,7 @@ class CompilerTest(unittest.TestCase):
         self.assertEqual(direct.bind_owner_slots(new,slots,aliases)[1],[])
         for slot in slots.values():
             for piece,count in slot['graphic_rows'].items():
-                self.assertLessEqual(render.piece_min_frames(piece,rows=count),round(slot['dur']*24))
+                self.assertLessEqual(render.piece_min_frames(piece,rows=count),render.MO.to_frames(slot['dur']))
 
     def test_effect_and_profile_reach_actual_pixels_and_music(self):
         import creative_brief as cb
@@ -45,11 +45,11 @@ class CompilerTest(unittest.TestCase):
                   shots=[dict(src='a.jpg',at=0,dur=2.5,piece='callout',beat='detail',
                               label='Detail',technique='detail_callout_underline')],
                   boundaries=[])
-        music=dict(src='fixture.wav',at=0,timing=dict(attack_frames=[8],attacks=[]))
+        music=dict(src='fixture.wav',at=0,timing=dict(attack_frames=[10],attacks=[]))
         bound=ec.editorial_intent(plan,[clip],brief,music)
         p,err=ec.compile_plan(bound,[clip],music)
         self.assertEqual(err,[])
-        self.assertEqual(p['shots'][0]['graphic_attack_frame'],8)
+        self.assertEqual(p['shots'][0]['graphic_attack_frame'],10)
         self.assertIn('detail_callout_underline',p['editorial_decisions']['shots'][0]['matched'])
         self.assertEqual(p['shots'][0]['profile_grade'],brief['profile']['parameters']['grade'])
         from PIL import Image
@@ -124,12 +124,12 @@ class CompilerTest(unittest.TestCase):
         src=[source('a.mp4'),source('b.mp4'),source('c.mp4')]
         shots=[dict(src=s['src'],at=0,dur=2.5,piece='footage',beat='a') for s in src]
         shots[2].update(piece='reveal',lines=['Found','A real find'],sync_anchor='attack')
-        music=dict(at=.5,timing=dict(attack_frames=[75,132+3],attacks=[dict(frame=75,strength=1.0)]))
+        music=dict(at=.5,timing=dict(attack_frames=[94,165+4],attacks=[dict(frame=94,strength=1.0)]))
         p,errors=ec.compile_plan(dict(shots=shots,boundaries=[join(sync_anchor='attack'),join()]),src,music)
         self.assertEqual(errors,[])
-        self.assertEqual([ec.frames(s) for s in p['shots']],[63,57,60])
-        self.assertEqual(p['boundaries'][0]['resolved_attack_frame'],63)
-        self.assertEqual(p['shots'][2]['graphic_attack_frame'],3)
+        self.assertEqual([ec.frames(s) for s in p['shots']],[79,71,75])
+        self.assertEqual(p['boundaries'][0]['resolved_attack_frame'],79)
+        self.assertEqual(p['shots'][2]['graphic_attack_frame'],4)
         # No music means no arbitrary snap or duration change.
         old=dict(shots=shots,boundaries=[join(),join()])
         self.assertEqual(ec.compile_plan(old,src)[0],old)
@@ -137,12 +137,12 @@ class CompilerTest(unittest.TestCase):
     def test_real_decoded_speed_curve_and_transition_pixels(self):
         with tempfile.TemporaryDirectory() as tmp:
             path=Path(tmp)/'test.mp4'
-            subprocess.run(['ffmpeg','-v','error','-f','lavfi','-i','testsrc2=size=160x90:rate=24','-t','1.25',
+            subprocess.run(['ffmpeg','-v','error','-f','lavfi','-i','testsrc2=size=160x90:rate=30','-t','1.3',
                             '-pix_fmt','yuv420p','-c:v','libx264',str(path)],check=True)
-            shot=dict(src=path.name,piece='footage',at=0,dur=1.25,source_dur=1.25,output_frames=30)
+            shot=dict(src=path.name,piece='footage',at=0,dur=36/30,source_dur=36/30,output_frames=36)
             with patch.object(render,'W',160):
-                plain=list(render._source_frames(shot,tmp,90,30))
-                ramp=list(render._source_frames(dict(shot,speed_ramp='hero_slowmo'),tmp,90,30))
+                plain=list(render._source_frames(shot,tmp,90,36))
+                ramp=list(render._source_frames(dict(shot,speed_ramp='hero_slowmo'),tmp,90,36))
             self.assertEqual(len(plain),len(ramp)); self.assertTrue(np.array_equal(plain[0],ramp[0]))
             self.assertTrue(np.array_equal(plain[-1],ramp[-1]))
             self.assertFalse(np.array_equal(plain[6],ramp[6]))
@@ -153,7 +153,7 @@ class CompilerTest(unittest.TestCase):
                 self.assertFalse(np.array_equal(render.transition_frame(old,pattern,kind,1,6,[.2,.7]),pattern))
             p,err=ec.compile_plan(dict(shots=[dict(shot,speed_ramp='snap_in'),dict(shot,src='b.mp4')],
                                       boundaries=[join(picture='cross_dissolve')]),[source(path.name),source('b.mp4')])
-            self.assertEqual(err,[]);self.assertEqual(p['boundaries'][0]['picture_frames'],6)
+            self.assertEqual(err,[]);self.assertEqual(p['boundaries'][0]['picture_frames'],8)
             self.assertTrue(p['shots'][0]['owner_audio_mute'])
 
     def test_compiled_render_exact_frames_and_graphic_pixel_sync(self):
@@ -161,11 +161,11 @@ class CompilerTest(unittest.TestCase):
             from PIL import Image
             for name,color in [('a.png','red'),('b.png','blue')]:
                 Image.new('RGB',(160,288),color).save(Path(tmp)/name)
-            a=dict(src='a.png',piece='footage',at=0,dur=13/24,output_frames=13)
-            b=dict(src='b.png',piece='footage',at=0,dur=17/24,output_frames=17)
+            a=dict(src='a.png',piece='footage',at=0,dur=13/30,output_frames=13)
+            b=dict(src='b.png',piece='footage',at=0,dur=17/30,output_frames=17)
             out=Path(tmp)/'compiled.mp4'
             # Thumbnail canvas: a preview, not a delivery that must pass acceptance.
-            p=dict(quality_profile='preview',shots=[a,b],boundaries=[join(picture='cross_dissolve',picture_frames=6)])
+            p=dict(quality_profile='preview',shots=[a,b],boundaries=[join(picture='cross_dissolve',picture_frames=8)])
             with patch.object(render,'W',160),patch.object(render,'H',288):
                 render.render(p,tmp,str(out))
             self.assertEqual(workspace.frames(out),30)
@@ -194,7 +194,7 @@ class CompilerTest(unittest.TestCase):
         self.assertEqual(err,[])
         lengths=[s['output_frames'] for s in p['shots']]
         self.assertEqual(lengths,ec.montage_lengths(4,'exponential'))
-        self.assertEqual(lengths[0],29);self.assertEqual(lengths[-1],4)
+        self.assertEqual(lengths[0],36);self.assertEqual(lengths[-1],5)
         for s in p['shots']:
             if s['src'].endswith('.mp4'):
                 self.assertGreaterEqual(s['at'],s['approved_interval'][0])
@@ -214,12 +214,12 @@ class CompilerTest(unittest.TestCase):
         self.assertEqual([x['story_id'] for x in c],['film-'+sha])
         with tempfile.TemporaryDirectory() as tmp:
             path=Path(tmp)/'published.mp4'
-            subprocess.run(['ffmpeg','-v','error','-f','lavfi','-i','color=c=red:s=180x320:r=24','-t','1.5',
+            subprocess.run(['ffmpeg','-v','error','-f','lavfi','-i','color=c=red:s=180x320:r=30','-t','1.5',
                             '-pix_fmt','yuv420p','-c:v','libx264',str(path)],check=True)
             shot=dict(piece='footage',dur=2.5,callback_media=dict(src=path.name,sha256=hashlib.sha256(path.read_bytes()).hexdigest(),at=0))
             gen=render.shot_frames_b(shot,tmp)
             try:
-                for i in range(7):frame=next(gen)
+                for i in range(9):frame=next(gen)
                 self.assertGreater(int(frame[300,700,0]),200);self.assertLess(int(frame[300,700,1]),40)
             finally:gen.close()
             self.assertEqual(workspace.names({'shots':[shot]}),[path.name])
@@ -294,7 +294,7 @@ class CompilerTest(unittest.TestCase):
              patch.object(workspace,'available_callbacks',return_value=[offered]), \
              patch.object(workspace,'stage_callback',return_value=dict(src='verified.mp4',sha256='a'*64,at=0)), \
              patch.object(workspace,'stage_owner_music',return_value=music), \
-             patch.object(workspace,'music_edit_cues',return_value=dict(attack_frames=list(range(5,720,5)),start_frames=[0],attacks=[])):
+             patch.object(workspace,'music_edit_cues',return_value=dict(attack_frames=list(range(5,900,5)),start_frames=[0],attacks=[])):
             reserve.return_value.__enter__.return_value=Mock()
             plan=direct.direct_owner_episode([{},dict(content=[dict(type='text',text=json.dumps(view))])],
                                                src,'Denim inspection',{},(slots,aliases),media=tmp)
@@ -315,7 +315,7 @@ class CompilerTest(unittest.TestCase):
         self.assertIn(key,json.dumps(calls[0]['messages']));self.assertIn('Previous denim inspection',json.dumps(calls[1]['messages']))
         self.assertEqual(plan['shots'][2]['callback_media']['src'],'verified.mp4')
         self.assertEqual(plan['shots'][1]['speed_ramp'],'hero_slowmo')
-        self.assertEqual(plan['boundaries'][1]['picture_frames'],6)
+        self.assertEqual(plan['boundaries'][1]['picture_frames'],8)
         self.assertIn('montage_curve',details)
         self.assertIn('graphic_attack_frame',plan['shots'][3])
         # All controls actually crossed the serialized API and passed normal plan validation.

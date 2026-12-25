@@ -21,6 +21,8 @@ import sys
 import json
 from pathlib import Path
 
+from motion import F, FPS
+
 ROOT = Path(__file__).resolve().parents[2]
 
 
@@ -136,9 +138,9 @@ def _technique(tid):
 
 def profile_parameters(profile):
     """Only active, benchmark-compatible controls from the existing profile.
-    24fps and house type stay measured Studio constants, not legacy Remotion values."""
+    30fps and house type stay measured Studio constants, not legacy Remotion values."""
     raw=_load(BIBLE['profiles'][profile])
-    return dict(fps=24, cut_rhythm_sec=raw['cut_rhythm_sec'], transition=raw['transition'],
+    return dict(fps=FPS, cut_rhythm_sec=raw['cut_rhythm_sec'], transition=raw['transition'],
                 grade={k:raw['grade'][k] for k in ('contrast','red','blue')},
                 quiet_bed_db=raw['quiet_bed_db'])
 
@@ -171,10 +173,10 @@ def brief_for(series, profile=None):
         principles=[p['rule'] for p in LIBRARY['principles']],
         threads=threads,
         examples=[dict(id=key, treatment=e['treatment'], category=e['category'], matches=e['category'] == content,
-                       use_when=e['use_when'], avoid_when=e['avoid_when'], fps=e['fps'], source=e['source'],
-                       steps=[dict(id=st['id'], technique=st['technique'], frames=st['frames'],
+                       use_when=e['use_when'], avoid_when=e['avoid_when'], fps=FPS, reference_fps=e['fps'], source=e['source'],
+                       steps=[dict(id=st['id'], technique=st['technique'], frames=F(st['frames']),
                                    seconds=round(st['frames'] / e['fps'], 2),
-                                   direction=st.get('direction', ''), cues=st.get('cues', {}),
+                                   direction=st.get('direction', ''), cues={k: F(v) for k, v in st.get('cues', {}).items()},
                                    requires=st['requires'], optional=st.get('optional'),
                                    repeat=st.get('repeat', 1), retime=st.get('retime', False)) for st in e['steps']])
                   for key, e in sorted(examples.items()) if e['category'] == content])
@@ -262,7 +264,7 @@ def as_prompt(brief):
                 'Beats in order: ' + ' > '.join(b['id'] for b in s['beats']), 'Note: ' + s['note'],
                 'Reference beat ranges (not a fixed script): '+json.dumps(s['beats']),
                 f"Look ({brief['profile']['name']}): {brief['profile']['look']}",
-                'Preferred rhythm in seconds (adapt to the current legal 24fps slots): '+json.dumps(brief['profile']['preferred_cut_seconds']), '', 'HOW A CUT IS JUDGED']
+                'Preferred rhythm in seconds (adapt to the current legal 30fps slots): '+json.dumps(brief['profile']['preferred_cut_seconds']), '', 'HOW A CUT IS JUDGED']
     out += ['- ' + p for p in brief['principles']]
     out += ['', 'VIEWER EFFECT -> EXISTING TECHNIQUES (choose the effect for each story beat first)']
     for effect,meaning in brief['effects'].items():
@@ -282,13 +284,14 @@ def as_prompt(brief):
         out.append(f"- {t['id']} ({t['title']}): {t['premise']} {t['visual']}".strip())
         out += [f"    {b['id']} [{b['stage']}] when: {b['trigger']}; needs: {', '.join(b['requires'])}; e.g. \"{b['example']}\""
                 for b in t['beats']]
+    out += ['', 'Frame counts inside technique notes are 24 fps reference measurements; multiply by 1.25 for this 30 fps timeline.']
     out += ['', 'MEASURED EXAMPLES (optional craft references, never templates or required timings)']
     if not brief['examples']:
         out.append('No measured edit selected for this decision. Use the actual footage, historical creative references and applicable techniques; do not fall back to an unrelated example.')
     for e in brief['examples']:
         out.append(f"- {e['id']} ({e['treatment']}{', same kind of story' if e['matches'] else ''}): use when {e['use_when']} "
                    f"Avoid when {e['avoid_when']}")
-        out.append(f"  Source: {e['source']}; reference timeline {e['fps']} fps. Cues are offsets from each shot start.")
+        out.append(f"  Source: {e['source']}; measured at {e['reference_fps']} fps, shown at Studio's {e['fps']} fps. Cues are offsets from each shot start.")
         for st in e['steps']:
             out.append(f"    {st['id']} {st['frames']} frames ({st['seconds']}s) {st['technique']}: {st['direction']}"
                        f" Evidence required: {', '.join(st['requires'])}."

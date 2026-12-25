@@ -38,14 +38,14 @@ ONNX/rembg are not part of the Studio model requirements. No external inference 
 Create a private reviewed shot in the same Studio plan; normalized seed points refer to
 the first rendered (cropped/framed) frame, not the original source pixel coordinates.
 Plan data is editor-authored, not a live AI Director default. Every analysis is bounded to
-48 output frames maximum, exact 24fps coverage; raw footage and model output stay private.
+60 output frames (two seconds) maximum, exact 30fps coverage; raw footage and model output stay private.
 
 ```json
 {
   "motion": "b",
   "shots": [{
     "piece": "footage", "src": "clip.mp4", "at": 0, "dur": 0.5,
-    "output_frames": 12, "camera": "static", "focal": [0.5, 0.5],
+    "output_frames": 15, "camera": "static", "focal": [0.5, 0.5],
     "vfx": {
       "analysis": {
         "track_points": [[0.46, 0.40]],
@@ -125,7 +125,7 @@ content treatment or volumetric reconstruction.
 review entry point using the verified effects-library root, the existing
 spatial-title scene/alpha compositor and Studio renderer. Supply ordered
 `moments` with role (`arrival`, `browse`, `inspection`, `exit`), staged
-`src` basename, source `at` seconds and `frames` at 24fps.
+`src` basename, source `at` seconds and `frames` at 30fps (a native-title arrival needs 34).
 An arrival with a reviewed `plane` (`corners` in 540×960 TL/TR/BR/BL order,
 approximate width/height `aspect`, optional `focal_px`) regenerates the
 native camera animation from actual optical flow; failed pose quality stops
@@ -169,6 +169,9 @@ A plan, Hunt spec or `effects_library.py native --profile` names `preview` or `f
 | H.264 | veryfast, CRF 23 | slow, CRF 16, closed 2 s GOP, 25 Mb/s cap |
 | Technical acceptance | off | required |
 
+- One clock: `FPS` in `scripts/studio/motion.py` is 30. Benchmark cues stay written in their measured 24 fps frames and
+  are scaled by time. Native scenes keep their 24 fps keys; Blender's time remapping plays them at the same speed.
+  A plan from another clock is refused; saved 24 fps effect recipes go through `effects_library.retime_plan`.
 - SAM2.1 tiny is kept: the pinned README lists 76.5 for tiny and 76.6 for small on SA-V. SAM2 resizes
   every input to 1024x1024, so full-size frames cost the same as 270x480.
 - Colour: RGB is encoded with the BT.709 matrix and tagged. Untagged HD sources are read as BT.709. HDR goes

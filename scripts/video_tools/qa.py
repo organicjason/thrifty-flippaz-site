@@ -171,7 +171,8 @@ def acceptance(path, plan, media, want, audio, loudness):
         expect(k, v[k], f"{want['fps']}/1")
     expect("colour", tuple(v.get(k) for k in ("color_range", "color_space", "color_transfer", "color_primaries")),
            ("tv", "bt709", "bt709", "bt709"))
-    frames = round(sum(s["dur"] for s in plan["shots"]) * want["fps"])
+    sizes = [s.get("output_frames") or int(s["dur"] * want["fps"] + 1e-6) for s in plan["shots"]]
+    frames = sum(sizes)
     expect("frames", int(v["nb_read_frames"]), frames)
     mbps = float(v.get("bit_rate") or 0) / 1e6
     if mbps > want["max_video_mbps"]:
@@ -184,8 +185,8 @@ def acceptance(path, plan, media, want, audio, loudness):
         errors.append("corrupt frames: the file does not decode cleanly")
     total, t = frames / want["fps"], 0.0
     metrics = dict(frames=int(v["nb_read_frames"]), video_mbps=round(mbps, 2))
-    for shot in plan["shots"]:
-        a, b = t, t + shot["dur"]
+    for shot, size in zip(plan["shots"], sizes):
+        a, b = t, t + size / want["fps"]
         t = b
         src = os.path.join(media, shot.get("src") or "")
         if not shot.get("src") or not src.lower().endswith((".mp4", ".mov", ".m4v")):

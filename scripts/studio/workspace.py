@@ -10,6 +10,8 @@ import subprocess
 import sys
 import tempfile
 
+from motion import FPS, total_frames
+
 ROOT = Path(__file__).resolve().parents[2]
 REQUEST = ROOT / 'config/studio-request.txt'
 BENCH = ROOT / 'docs/VIDEO_BENCHMARKS.md'
@@ -450,12 +452,12 @@ def music_edit_cues(path):
     for i in sorted(peaks,key=lambda i:(-delta[i],i)):
         if all(abs(i-k)>=6 for k in chosen): chosen.append(i)
         if len(chosen)>=160: break
-    attacks=sorted(set(round(i*24/50) for i in chosen))
+    attacks=sorted(set(round(i*FPS/50) for i in chosen))
     # At most five actual onset candidates in the intro, and zero. A complete reel
     # can start here only if the decoded track extends at least another 30 seconds.
-    starts=[0]+[f for f in attacks if 0<f<=120 and f+720<=n*24/50][:5]
+    starts=[0]+[f for f in attacks if 0<f<=FPS*5 and f+FPS*30<=n*FPS/50][:5]
     return dict(analysis='estimated prominent audio attacks from actual recording; not BPM/downbeat proof',
-                fps=24,attack_frames=attacks,attacks=[dict(frame=f,strength=round(float(delta[i]/max(np.max(delta),1e-5)),4)) for i in chosen for f in [round(i*24/50)]],start_frames=starts)
+                fps=FPS,attack_frames=attacks,attacks=[dict(frame=f,strength=round(float(delta[i]/max(np.max(delta),1e-5)),4)) for i in chosen for f in [round(i*FPS/50)]],start_frames=starts)
 
 def confirmed_films(posted):
     """Existing poster ledger, not draft or attempted remote IDs."""
@@ -900,7 +902,7 @@ def main():
         acceptance=plan.get('technical_acceptance')
         if plan.get('quality_profile')!='final' or not acceptance or acceptance.get('errors')!=[]:
             raise SystemExit('Studio delivery needs a final-profile render that passed technical acceptance')
-        if count<=0 or count!=round(sum(s['dur'] for s in plan['shots'])*24):
+        if count<=0 or count!=total_frames(plan['shots']):
             raise SystemExit('Unexpected Studio output frame count')
         path.write_text(json.dumps(plan, indent=1))
         receipt=dict(version=1,run_id=os.environ.get('GITHUB_RUN_ID'),review_only=True,

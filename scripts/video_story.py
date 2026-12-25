@@ -13,8 +13,16 @@ from video_api import Hold, need, file_hash, fingerprint
 from video_labels import HUNT_SHOTS, valid_windows
 from video_rules import seconds_scores
 
-FPS=24
-GRID=30
+from studio.motion import F, FPS, GRID_S, to_frames
+BEAT_F=math.ceil(GRID_S*FPS)   # source room one beat needs
+
+
+def beats(frames):
+    """How many 1.25 s benchmark beats a scene lasts, or 0 when it is not on the beat."""
+    n=round(frames/(GRID_S*FPS))
+    return n if n>0 and to_frames(n*GRID_S)==frames else 0
+
+
 WINDOWS={'approach','interior','location_only','search','rollout','inspection','denim_patch'}
 
 
@@ -91,7 +99,7 @@ def trimmed_broll(d,x,label):
         need(file_hash(source)==h,'B-roll source changed')
         # Analyze small luminance samples at the output frame rate, never original audio.
         raw=subprocess.check_output(['ffmpeg','-nostdin','-v','error','-xerror','-i',str(source),
-             '-an','-vf','fps=24,scale=72:128,format=gray','-f','rawvideo','-'],timeout=150,
+             '-an','-vf',f'fps={FPS},scale=72:128,format=gray','-f','rawvideo','-'],timeout=150,
              stderr=subprocess.DEVNULL)
         frames=np.frombuffer(raw,dtype=np.uint8).reshape((-1,128,72))
         ok=[]; last=None; still=0
@@ -101,7 +109,7 @@ def trimmed_broll(d,x,label):
             good=(10<a.mean()<246 and a.std()>6 and delta<65 and
                   cv2.Laplacian(a,cv2.CV_32F).var()>5)
             ok.append(good)
-            if still>=12:
+            if still>=F(12):
                 ok[-still:]=[False]*still
             last=a
         windows=[]
@@ -111,7 +119,7 @@ def trimmed_broll(d,x,label):
             start=left
             for i in range(left,right+1):
                 if i==right or not ok[i]:
-                    if i-start>=12:
+                    if i-start>=F(12):
                         windows.append(dict(w,start=start/FPS,end=i/FPS))
                     start=i+1
         d.put_json(key,dict(source=h,label=label,fps=FPS,kept=windows,review_only=True))
@@ -146,7 +154,7 @@ def detail(label):
 
 
 def compile_story(indexes,sheets):
-    """Allocate distinct, chronological sections of the approved windows, on the 24 fps grid."""
+    """Allocate distinct, chronological sections of the approved windows, on the benchmark beat."""
     from video_timeline import blocks
     need(len({x['label'].get('session') for x in indexes})==1,'mixed outings')
     need(len({x['sha256'] for x in indexes})==len(indexes),'duplicate story input')
@@ -185,10 +193,10 @@ def compile_story(indexes,sheets):
             right=math.floor(min(w['end'],x['seconds'])*FPS)
             # One bounded run of good picture per window. Avoid black or clipped footage.
             best=None
-            for start in range(left,right-GRID+1,6):
-                capacity=min(limit,(right-start)//GRID)
+            for start in range(left,right-BEAT_F+1,F(6)):
+                capacity=min(limit,(right-start)//BEAT_F)
                 while capacity:
-                    samples=scores[start//FPS:math.ceil((start+capacity*GRID)/FPS)]
+                    samples=scores[start//FPS:math.ceil((start+capacity*BEAT_F)/FPS)]
                     if samples and all(12<=s['bright']<=245 and s['spread']>=6 for s in samples):
                         if sum(s['sharp'] for s in samples)/len(samples)<.5*median:
                             capacity-=1
@@ -217,15 +225,15 @@ def compile_story(indexes,sheets):
         start=c['at']
         while remaining:
             # Keep the opening within the measured hook. Never pad a short original.
-            hook=direct.EXAMPLES['patina_v6']['steps'][0]['frames']//GRID
+            hook=direct.EXAMPLES['patina_v6']['steps'][0]['frames']//30   # reference frames per beat
             units=min(remaining,hook) if not spans else (2 if remaining%2==0 else min(3,remaining))
             x=c['x']
             spans.append(dict(sha256=x['sha256'],media_file=x['media'],source_frame=start,
-                              frames=units*GRID,evidence=c['w']['use'],subject=x['label']['subject'],
+                              frames=to_frames(units*GRID_S),evidence=c['w']['use'],subject=x['label']['subject'],
                               object=detail(x['label']),capture_time=x['captured'],
                               confirmed_walk=x.get('day_basis')=='note' and morning,
                               window=[c['w']['start'],c['w']['end']]))
-            start+=units*GRID
+            start+=units*BEAT_F
             remaining-=units
     need(len(spans)>=4,'missing beat evidence')
     date=datetime.fromtimestamp(spans[0]['capture_time'],ZoneInfo('America/Los_Angeles'))
@@ -241,7 +249,7 @@ def compile_story(indexes,sheets):
         span['card']={k:v for k,v in shot.items() if k not in ('src','source_use','at','dur')}
     return dict(series=series,version=2,story=True,
                 review_only=True,style_profile=direction['profile'],studio_plan=plan,day_window=list(window) if window else None,
-                motion=plan['motion'],fps=FPS,grid=GRID,scenes=spans,total_duration_sec=15,
+                motion=plan['motion'],fps=FPS,grid=GRID_S,scenes=spans,total_duration_sec=15,
                 audio_track=dict(music_bed='none',voice_clips=[]),qa_verification={})
 
 
@@ -279,8 +287,8 @@ def render_story(d,graph,key):
     need(plan['benchmark']==direct.BENCHMARK and plan['motion']=='b' and
          kinds[0]=='hook' and kinds[-1] in ('sticker','signoff') and
          kinds[plan['payoff']] in ('callout','gag_card') and
-         all(s['frames']%GRID==0 and s['frames']>0 for s in scenes) and
-         360<=sum(s['frames'] for s in scenes)<=720 and graph['fps']==direct.render.FPS==24,
+         all(beats(s['frames']) for s in scenes) and
+         12<=sum(beats(s['frames']) for s in scenes)<=24 and graph['fps']==direct.render.FPS==FPS,
          'incomplete editorial draft')
     ready=WORK+'/previews/'+key+'.mp4'
     rec=d.read_json('review/'+key+'.json')
@@ -299,7 +307,7 @@ def render_story(d,graph,key):
         a,b=s['window']
         need(a*FPS<=s['source_frame'] and s['source_frame']+s['frames']<=b*FPS,'outside evidence')
         shots.append(dict(s['card'],src=file.name,source_use=s['evidence'],at=s['source_frame']/FPS,
-                          dur=s['frames']/FPS,captions=s.get('captions',[])))
+                          dur=beats(s['frames'])*GRID_S,captions=s.get('captions',[])))
     output=work/'story.mp4'
     need(shots==plan['shots'],'Studio plan differs from verified scenes')
     direct.render_plan(plan,str(d.temp),str(output))
@@ -308,7 +316,7 @@ def render_story(d,graph,key):
           '-of','json',str(output)],timeout=100))['streams'][0]
     frames=int(probe['nb_read_frames'])
     need((probe['width'],probe['height'],probe['r_frame_rate'],frames)==
-         (1080,1920,'24/1',sum(s['frames'] for s in scenes)),'story encode failed')
+         (1080,1920,f'{FPS}/1',sum(s['frames'] for s in scenes)),'story encode failed')
     preview=work/'proof.jpg'
     subprocess.run(['ffmpeg','-nostdin','-y','-v','error','-xerror','-i',str(output),'-vf',
                     'fps=2,scale=144:256,tile=6x5','-frames:v','1',str(preview)],

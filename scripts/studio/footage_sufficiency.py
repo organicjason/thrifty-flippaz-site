@@ -10,6 +10,7 @@ import re
 import assembly_preview as A
 import direct, render
 
+from motion import F
 FPS=render.FPS
 # Distinct weekly walkthrough visual beats; repeated views of the same item
 # do not create extra footage capacity. Adjacent apparel reveals stay one beat.
@@ -20,8 +21,8 @@ HAUL_BEATS={
 # Unbound generic fabric and sorting views are activity context, not proof of
 # another distinct haul subject. They may be useful to an editor but may not
 # inflate this distinct-item footage readiness test.
-MIN_FRAMES=30
-MAX_FRAMES=102  # raw selects, not a final rhythm instruction
+MIN_FRAMES=F(30)
+MAX_FRAMES=F(102)  # raw selects, not a final rhythm instruction
 
 def frames(a,b):
     return math.ceil(a*FPS-1e-7),math.floor(b*FPS+1e-7)
@@ -189,7 +190,7 @@ def morning_picks(pool,mapping,sharp,target):
     for n,s in sorted(pool.items()):
         r=role(n)
         if not r:continue
-        x=best(n,[(w['use'],*frames(w['start'],w['end'])) for w in s['policy']['windows']],sharp,min_frames=24)
+        x=best(n,[(w['use'],*frames(w['start'],w['end'])) for w in s['policy']['windows']],sharp,min_frames=FPS)
         if x:bank.append((r,x))
     coffees=[x for r,x in bank if r=='morning' and x['output_frames']>=MIN_FRAMES]
     if not coffees:return [],[],[]

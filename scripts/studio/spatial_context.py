@@ -6,6 +6,8 @@ depth, or material classification. The existing reviewed index is authoritative.
 import math
 from itertools import combinations
 
+from motion import F, FPS
+
 MATERIALS = {'concrete','asphalt','wood','metal','glass','plastic','fabric','leather','tile','paper','stone','cardboard'}
 NATIVE_MATERIALS = {'concrete','asphalt','wood','metal','tile','stone'}
 MAX_TRACKS = 16
@@ -227,7 +229,7 @@ def reviewed_native_plane(moment, working_sha256):
     """Translate an explicitly reviewed Studio shot candidate to the native
     Hunt's existing 540x960 plate controls. Review must choose the patch,
     confirm its material and supply focal/aspect; the model cannot do this.
-    The existing native tracker independently measures all 27 rendered frames.
+    The existing native tracker independently measures every rendered frame.
     """
     from context_vfx import portrait_stream, sha
     ref=moment['source_context_ref']
@@ -239,9 +241,9 @@ def reviewed_native_plane(moment, working_sha256):
     if review.get('source_context_sha256')!=sha(ref):
         raise ValueError('Native plane review no longer matches exact context')
     start=round(moment['at']*1000)
-    end=round((moment['at']+moment['frames']/24)*1000)
-    if ref.get('source_window_ms')!=[start,end] or moment['frames']!=27:
-        raise ValueError('Native plane review requires the exact 27-frame native animation shot')
+    end=round((moment['at']+moment['frames']/FPS)*1000)
+    if ref.get('source_window_ms')!=[start,end] or moment['frames']!=F(27):
+        raise ValueError('Native plane review requires the exact native animation length')
     surface=review.get('surface')
     if surface not in NATIVE_MATERIALS:
         raise ValueError('Native plane material has no existing profile')

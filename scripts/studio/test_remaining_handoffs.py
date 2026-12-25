@@ -129,7 +129,7 @@ class RemainingHandoffs(unittest.TestCase):
         import render_video as legacy
         from video_api import Hold
         with self.assertRaisesRegex(Hold,'30fps'):legacy.render(dict(fps=24),{},None,None)
-        with self.assertRaisesRegex(ValueError,'24fps'):render.render(dict(timeline_fps=30),None,None)
+        with self.assertRaisesRegex(ValueError,'30fps'):render.render(dict(timeline_fps=24),None,None)
 
     def test_C04_existing_profile_selection_is_compatible_and_exact(self):
         self.assertEqual(cb.brief_for('From_The_Same_Box','Proof_Cut')['profile']['name'],'Proof_Cut')
@@ -208,7 +208,7 @@ class RemainingHandoffs(unittest.TestCase):
         import render_video as legacy
         from video_api import Hold
         with self.assertRaises(Hold):legacy.render(dict(timeline_fps=24),{},None,None)
-        with self.assertRaises(ValueError):render.render(dict(timeline_fps=30),None,None)
+        with self.assertRaises(ValueError):render.render(dict(timeline_fps=24),None,None)
 
     def test_F04_activity_preview_requires_explicit_companion_caption(self):
         with tempfile.TemporaryDirectory() as td:
@@ -236,12 +236,12 @@ class TechnicalAcceptance(unittest.TestCase):
         def make(name,video,audio='sine=frequency=440:sample_rate=48000',extra=()):
             subprocess.run(['ffmpeg','-v','error','-y','-f','lavfi','-i',video,'-f','lavfi','-i',audio,'-t','3','-c:v','libx264',
                 '-preset','ultrafast','-pix_fmt','yuv420p',*extra,'-c:a','aac',str(cls.root/name)],check=True)
-        make('move.mp4','testsrc2=s=540x960:r=24','anoisesrc=c=pink:r=48000:a=0.4:s=2')
-        make('gap.mp4',"testsrc2=s=540x960:r=24,geq=lum='if(between(N,30,40),16,lum(X,Y))':cb='if(between(N,30,40),128,cb(X,Y))':cr='if(between(N,30,40),128,cr(X,Y))'")
+        make('move.mp4','testsrc2=s=540x960:r=30','anoisesrc=c=pink:r=48000:a=0.4:s=2')
+        make('gap.mp4',"testsrc2=s=540x960:r=30,geq=lum='if(between(N,30,40),16,lum(X,Y))':cb='if(between(N,30,40),128,cb(X,Y))':cr='if(between(N,30,40),128,cr(X,Y))'")
     @classmethod
     def tearDownClass(cls):cls.tmp.cleanup()
     def plan(self,name='move.mp4',**extra):
-        return dict(motion='b',owner_original_audio=True,boundaries=[],shots=[dict(piece='footage',src=name,at=0,dur=2,output_frames=48,camera='static')],**extra)
+        return dict(motion='b',owner_original_audio=True,boundaries=[],shots=[dict(piece='footage',src=name,at=0,dur=2,output_frames=60,camera='static')],**extra)
 
     def test_final_render_is_measured_and_recorded(self):
         plan=self.plan();out=self.root/'final.mp4';render.render(plan,str(self.root),str(out))
@@ -249,9 +249,9 @@ class TechnicalAcceptance(unittest.TestCase):
         self.assertEqual((plan['quality_profile'],report['errors']),('final',[]))
         sound=report['metrics']['audio']['delivered']
         self.assertAlmostEqual(sound['integrated_lufs'],-14,delta=1);self.assertLessEqual(sound['true_peak_dbtp'],-1)
-        self.assertEqual(report['metrics']['frames'],48)
+        self.assertEqual(report['metrics']['frames'],60)
         render.accept(plan,str(self.root),str(out),__import__('effects_library').quality_profile(),dict(status='mastered'))
-        for change,reason in ((dict(shots=[dict(plan['shots'][0],dur=2.5)]),'frames'),):
+        for change,reason in ((dict(shots=[dict(plan['shots'][0],output_frames=75,dur=2.5)]),'frames'),):
             with self.subTest(reason=reason):
                 import shutil
                 copy_=self.root/'bad.mp4';shutil.copyfile(out,copy_)
@@ -265,15 +265,15 @@ class TechnicalAcceptance(unittest.TestCase):
         from video_tools.qa import acceptance
         q=quality_profile();plan=dict(shots=[dict(piece='footage',src='move.mp4',at=0,dur=2)])
         def make(name,video,args):
-            subprocess.run(['ffmpeg','-v','error','-y','-f','lavfi','-i',video,'-frames:v','48',*args,'-movflags','+faststart',str(self.root/name)],check=True)
+            subprocess.run(['ffmpeg','-v','error','-y','-f','lavfi','-i',video,'-frames:v','60',*args,'-movflags','+faststart',str(self.root/name)],check=True)
             return acceptance(str(self.root/name),plan,str(self.root),q['delivery'],None,render.measure_loudness)['errors']
-        good=render.encode_args(q);pattern='testsrc2=s=1080x1920:r=24,format=rgb24'
+        good=render.encode_args(q);pattern='testsrc2=s=1080x1920:r=30,format=rgb24'
         self.assertEqual(make('ok.mp4',pattern,good),[])
         self.assertIn('colour',' '.join(make('untagged.mp4',pattern,['-c:v','libx264','-pix_fmt','yuv420p'])))
         self.assertIn('black','; '.join(make('black.mp4',pattern+",geq=r='if(between(N,20,26),0,r(X,Y))':g='if(between(N,20,26),0,g(X,Y))':b='if(between(N,20,26),0,b(X,Y))'",good)))
-        self.assertIn('freeze','; '.join(make('still.mp4','color=red:s=1080x1920:r=24,format=rgb24',good)))
+        self.assertIn('freeze','; '.join(make('still.mp4','color=red:s=1080x1920:r=30,format=rgb24',good)))
         data=bytearray((self.root/'ok.mp4').read_bytes());start=data.index(b'mdat')+5000
-        data[start:start+4000]=bytes(4000);(self.root/'corrupt.mp4').write_bytes(data)
+        data[start:start+len(data)//3]=bytes(len(data)//3);(self.root/'corrupt.mp4').write_bytes(data)
         self.assertIn('corrupt','; '.join(acceptance(str(self.root/'corrupt.mp4'),plan,str(self.root),q['delivery'],None,None)['errors']))
 
     def test_quiet_original_sound_is_reported_but_planned_music_must_arrive(self):
@@ -295,7 +295,7 @@ class TechnicalAcceptance(unittest.TestCase):
         import numpy as np
         from effects_library import quality_profile
         out=self.root/'brand.mp4'
-        plan=dict(motion='b',quality_profile='preview',shots=[dict(piece='footage',dur=.5,output_frames=12)])
+        plan=dict(motion='b',quality_profile='preview',shots=[dict(piece='footage',dur=.5,output_frames=15)])
         render.render(plan,str(self.root),str(out))
         self.assertNotIn('technical_acceptance',plan)
         raw=subprocess.check_output(['ffmpeg','-v','error','-i',str(out),'-frames:v','1','-vf','scale=in_color_matrix=bt709:in_range=tv:out_range=pc,format=rgb24','-f','rawvideo','-'])

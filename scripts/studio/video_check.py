@@ -141,7 +141,7 @@ def film(path, plan, cache):
         ):
             raise ValueError("Gap, overlap or invalid cue")
         cursor = shot["end"]
-    if cursor != plan["frames"] or plan["fps"] != 24:
+    if cursor != plan["frames"] or plan["fps"] not in (24, 30):
         raise ValueError("Invalid timeline")
     key = sha(path)
     cached = key in cache
@@ -172,12 +172,12 @@ def film(path, plan, cache):
         cache[key] = streams[0]
     s = cache[key]
     if (s["width"], s["height"]) != (1080, 1920) or any(
-        Fraction(s[k]) != 24 for k in ("r_frame_rate", "avg_frame_rate")
+        Fraction(s[k]) != plan["fps"] for k in ("r_frame_rate", "avg_frame_rate")
     ):
         raise ValueError("Wrong size or rate")
     if (
         int(s["nb_read_frames"]) != cursor
-        or abs(float(s["duration"]) - cursor / 24) > 0.001
+        or abs(float(s["duration"]) - cursor / plan["fps"]) > 0.001
     ):
         raise ValueError("Movie length differs from timeline")
     print("Video", cursor, "frames", "cached" if cached else "decoded")

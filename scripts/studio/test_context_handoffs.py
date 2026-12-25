@@ -121,7 +121,7 @@ class CachedSpatialReceipt(unittest.TestCase):
                           motion=V.hash_file(V.HERE/'motion.py'))
             key=hashlib.sha256(json.dumps(identity,sort_keys=True).encode()).hexdigest()
             dest=root/'analysis'/(key+'.npz')
-            np.savez_compressed(dest,tracks=np.ones((1,24,2),dtype=np.float32)*.5,visible=np.ones((1,24),dtype=bool))
+            np.savez_compressed(dest,tracks=np.ones((1,30,2),dtype=np.float32)*.5,visible=np.ones((1,30),dtype=bool))
             shot=dict(base,vfx={'analysis':spec},source_context_ref={'working_sha256':V.hash_file(src)})
             receipt={}
             with patch.object(V,'cache_root',return_value=root):

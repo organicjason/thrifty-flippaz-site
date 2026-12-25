@@ -3,10 +3,10 @@ import os
 from pathlib import Path
 import tempfile
 import unittest
-from effects_library import CATALOG, quality_profile, native_env, install, validate_shot, verify, root_from_env, native
+from effects_library import CATALOG, quality_profile, retime_plan, native_env, install, validate_shot, verify, root_from_env, native
 
 def shot(**vfx):
-    return {'piece':'footage','src':'source.mp4','dur':1,'output_frames':24,
+    return {'piece':'footage','src':'source.mp4','dur':1,'output_frames':30,
             'vfx':{'nodes':[{'id':'reticle.target','progress_frames':[[0,0],[12,1]]}],**vfx}}
 
 class EffectsLibraryTest(unittest.TestCase):
@@ -75,6 +75,15 @@ class EffectsLibraryTest(unittest.TestCase):
         self.assertLess(final['encode']['crf'],preview['encode']['crf'])
         self.assertEqual(final['cycles']['resolution_scale'],100)
         self.assertEqual(json.loads(native_env(final)['TF_NATIVE_QUALITY']),final)
+    def test_saved_24fps_effects_keep_their_time(self):
+        from effects_library import retime_choreography
+        old=dict(shots=[dict(piece='footage',src='a.mp4',dur=1,output_frames=24,vfx=dict(nodes=[dict(id='rule.gold',progress_frames=[[0,0],[12,1]])],
+            analysis=dict(track_points=[[.5,.5]],frame_window=[0,24])))])
+        plan=retime_plan(old);s=plan['shots'][0]
+        self.assertEqual((s['output_frames'],s['dur'],s['vfx']['nodes'][0]['progress_frames'],s['vfx']['analysis']['frame_window']),(30,1,[[0,0],[15,1]],[0,30]))
+        self.assertIs(retime_plan(plan),plan);self.assertEqual(s['output_frames'],30)
+        m=retime_choreography(dict(frames=120,approach_frames=48,type_start=49,active_end=97,**{k:[[1,0],[25,1]] for k in ('camera','growth','depth','type_position','type_opacity')}))
+        self.assertEqual((m['frames'],m['approach_frames'],m['type_start'],m['active_end'],m['camera']),(150,60,61,121,[[1,0],[31,1]]))
     def test_native_scripts_use_the_registered_quality_only(self):
         here=Path(__file__).parent
         for name in ('native_acquisition.py','native_spatial_bind.py'):
@@ -87,6 +96,6 @@ class EffectsLibraryTest(unittest.TestCase):
         plans=list(r.glob('blender/*/plan.json'))+list(r.glob('studies/*/plans/*.json'))
         self.assertEqual(len(plans),10)
         for p in plans:
-            for s in json.loads(p.read_text())['shots']:validate_shot(s)
+            for s in retime_plan(json.loads(p.read_text()))['shots']:validate_shot(s)
 
 if __name__=='__main__':unittest.main()

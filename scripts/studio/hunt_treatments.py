@@ -11,11 +11,12 @@ import shutil
 import sys
 import cv2
 import numpy as np
+from motion import F, FPS, REF_FPS
 from effects_library import root_from_env, command, sha, quality_profile, lossless_args, native_env
 from surface_material import sample_surface
 
 HERE=Path(__file__).resolve().parent
-W,H,FRAMES=540,960,27
+W,H,FRAMES=540,960,F(27)       # the 27-frame native title at its original speed
 
 def fit_pose(target,aspect,focal):
     obj=np.array([[-aspect/2,.5,0],[aspect/2,.5,0],[aspect/2,-.5,0],[-aspect/2,-.5,0]],np.float64)
@@ -150,15 +151,15 @@ def native_binding(root,plate,source,moment,rig,quality=None):
 
 
 def base(src,at,frames):
-    return {'piece':'footage','src':src,'at':at,'dur':frames/24,'output_frames':frames,'camera':'static','focal':[.5,.5]}
+    return {'piece':'footage','src':src,'at':at,'dur':frames/FPS,'output_frames':frames,'camera':'static','focal':[.5,.5]}
 
 def inspection(src,at,frames,point,trace):
     shot=base(src,at,frames)
     if not point:return shot
-    if frames<24 or len(point)!=2 or any(not 0<=p<=1 for p in point):
-        raise ValueError('Need reviewed visible inspection point and >=24 frames')
+    if frames<FPS or len(point)!=2 or any(not 0<=p<=1 for p in point):
+        raise ValueError('Need reviewed visible inspection point and at least one second')
     end=frames-1
-    k=[[0,0],[7,1],[end-7,1],[end,0]]
+    k=[[0,0],[F(7),1],[end-F(7),1],[end,0]]
     shot['vfx']={'nodes':[{'id':'reticle.target','track_point':0,'w':122,'h':85,'stroke':2.5,
                           'progress_frames':k,'opacity_frames':k},
                          {'id':'optical.loupe','track_point':0,'center':[390,300],'radius':92,'zoom':1.8,
@@ -190,9 +191,13 @@ def render(spec,media,work,output):
             if frames<FRAMES:raise ValueError('Arrival shorter than native animation')
             stage=work/'arrival';stage.mkdir();(stage/'media').mkdir();(stage/'renders').mkdir()
             plate=stage/'media/stable.mp4'
-            command(['ffmpeg','-v','error','-ss',str(at),'-i',media/src,'-t',str(frames/24),
-                     '-vf',source_filter(str(media/src))+'fps=24,scale=1080:1920:flags=lanczos+accurate_rnd+full_chroma_int:out_color_matrix=bt709:out_range=tv,format=yuv444p',
-                     *lossless_args(),'-c:a','alac',plate],stage)
+            command(['ffmpeg','-v','error','-ss',str(at),'-i',media/src,'-t',str(frames/FPS),
+                     '-vf',source_filter(str(media/src))+f'fps={FPS},scale=1080:1920:flags=lanczos+accurate_rnd+full_chroma_int:out_color_matrix=bt709:out_range=tv,format=yuv444p',
+                     '-frames:v',str(frames),*lossless_args(),'-c:a','alac',stage/'media/real-time.mp4'],stage)
+            # The sealed compositor counts frames on its own 24 fps clock. Give it every 30 fps frame
+            # under that label, then restore real time below; no frame is dropped, repeated or re-encoded.
+            slow=FPS/REF_FPS
+            command(['ffmpeg','-v','error','-itsscale',str(slow),'-i',stage/'media/real-time.mp4','-map','0:v','-c','copy',plate],stage)
             data,native_ref=native_binding(root,plate,media/src,moment,rig,quality)
             (stage/'binding.json').write_text(json.dumps(data,indent=2))
             command(['blender','--disable-autoexec','-b',rig/'Tracked-Title.blend','-t','8','--python-exit-code','1',
@@ -200,7 +205,9 @@ def render(spec,media,work,output):
             shutil.copyfile(rig/'compose.sh',stage/'compose.sh')
             command(['bash','compose.sh'],stage)
             target=work/'arrival-treated.mp4'
-            command(['ffmpeg','-v','error','-i',stage/'media/composited.mp4','-i',plate,'-map','0:v','-map','1:a?','-c','copy','-movflags','+faststart',target],stage)
+            command(['ffmpeg','-v','error','-itsscale',str(1/slow),'-i',stage/'media/composited.mp4','-i',stage/'media/real-time.mp4','-map','0:v','-map','1:a?','-c','copy','-movflags','+faststart',target],stage)
+            from workspace import frames as decoded
+            if decoded(target)!=frames:raise ValueError('Native compositor changed the frame count')
             shots.append(base(target.name,0,frames))
             receipt.append({'role':role,'source':src,'binding':'arrival/binding.json','native_context_receipt':native_ref})
         else:

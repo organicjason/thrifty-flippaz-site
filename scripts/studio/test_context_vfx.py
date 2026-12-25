@@ -38,9 +38,9 @@ class ContextVFX(unittest.TestCase):
         s=text_observation(shot());p=plan([s])
         C.resolve(p,[source()],apply=True)
         self.assertEqual(s['context_vfx_decision']['recipe'],'existing_hunt_optical_inspection')
-        self.assertEqual(s['vfx']['analysis']['frame_window'],[12,60])
+        self.assertEqual(s['vfx']['analysis']['frame_window'],[15,75])
         self.assertEqual([n['id'] for n in s['vfx']['nodes']],['reticle.target','optical.loupe'])
-        self.assertEqual(s['vfx']['nodes'][0]['opacity_frames'][0],[12,0])
+        self.assertEqual(s['vfx']['nodes'][0]['opacity_frames'][0],[15,0])
         self.assertAlmostEqual(s['vfx']['analysis']['track_points'][0][0],310/1080,places=5)
         C.resolve(p,[source()])
         s['vfx']['nodes'][0]['w']+=1
@@ -135,8 +135,8 @@ class ContextVFX(unittest.TestCase):
         self.assertEqual(b.execution(),dict(status='applied',applied_frames=[18],analysis_window=[12,36]))
         self.assertIsNone(b.tracked_point(0,11))
         self.assertIsNone(b.tracked_point(0,20))
-        self.assertEqual(E.frame_window({'frame_window':[12,60]},72),(12,60))
-        with self.assertRaises(ValueError):E.frame_window({'frame_window':[12,61]},72)
+        self.assertEqual(E.frame_window({'frame_window':[12,72]},90),(12,72))
+        with self.assertRaises(ValueError):E.frame_window({'frame_window':[12,73]},90)
     def test_private_exact_cache_roundtrip_and_conflict(self):
         import source_analysis
         fake={}

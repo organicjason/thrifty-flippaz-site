@@ -2,7 +2,7 @@
 
 _Generated from `templates/edit_library.json` (#258). Edit the JSON, then run `python3 scripts/studio/edit_library_md.py`._
 
-The Studio director picks techniques by the effect a beat needs, from this map only. Frames are at 24 fps.
+The Studio director picks techniques by the effect a beat needs, from this map only. Frame counts are the 24 fps reference measurements; Studio delivers at 30 fps, so multiply by 1.25.
 
 ## Principles
 

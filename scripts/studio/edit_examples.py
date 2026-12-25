@@ -158,14 +158,14 @@ def timeline(example, inputs=None, before=False):
                 mode='reference' if inputs is None else 'private_preview', publish=False, shots=shots)
 
 
-def probe(path):
+def probe(path, fps=24):
     data = subprocess.check_output([
         'ffprobe', '-v', 'error', '-select_streams', 'v:0', '-count_frames',
         '-show_entries', 'stream=nb_read_frames,r_frame_rate,avg_frame_rate,width,height',
         '-of', 'json', str(path)])
     stream = json.loads(data)['streams'][0]
-    require(stream['r_frame_rate'] == stream['avg_frame_rate'] == '24/1',
-            'Prepare constant 24 fps picture before trimming')
+    require(stream['r_frame_rate'] == stream['avg_frame_rate'] == f'{fps}/1',
+            f'Prepare constant {fps} fps picture before trimming')
     require(stream['width'] * 16 == stream['height'] * 9, 'Prepare vertical 9 by 16 picture')
     return int(stream['nb_read_frames'])
 

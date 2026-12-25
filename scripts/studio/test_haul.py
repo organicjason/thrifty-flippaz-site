@@ -145,8 +145,8 @@ class Haul(unittest.TestCase):
 
     def test_real_text_onsets(self):
         d = example()
-        p = haul.assemble(d)
-        for index, frame in [(1, 37), (5, 28), (6, 39)]:
+        p = haul.on_delivery_clock(haul.assemble(d))
+        for index, frame in [(1, 46), (5, 35), (6, 49)]:
             s = p["shots"][index]
             layers = haul.plate(s, d, p)
 
@@ -176,14 +176,14 @@ class Haul(unittest.TestCase):
                 step["cues"] = {k: 1 for k in step.get("cues", {})}
             with patch.object(haul.edits, "catalog", return_value=recipe):
                 plan = haul.render(data, root, output)
-            self.assertEqual(plan["frames"], 18)
+            self.assertEqual(plan["frames"], 23)      # 18 reference frames, 0.75 s
             streams = json.loads(
                 subprocess.check_output(
                     ["ffprobe", "-v", "error", "-show_streams", "-of", "json", str(output)]
                 )
             )["streams"]
             self.assertEqual([s["codec_type"] for s in streams], ["video"])
-            self.assertEqual(streams[0]["nb_frames"], "18")
+            self.assertEqual(streams[0]["nb_frames"], "23")
             record = data["approved_media"]["arrival.jpg"]
             for field, value in [("role", "other"), ("private", True), ("sha256", "changed")]:
                 with patch.dict(record, {field: value}), self.assertRaises(ValueError):

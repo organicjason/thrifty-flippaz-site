@@ -15,6 +15,7 @@ import base64, json, math, os, re, subprocess, sys, urllib.request, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import render
 import edit_compiler as EC
+import motion as MO
 
 ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 sys.path.insert(0,os.path.join(ROOT,'scripts'))
@@ -434,14 +435,14 @@ def validate(plan, sources, facts, sharp, *, activity_only=False, owner_bundle=F
         if s['piece'] == 'title_card' and not (src and src['kind'] == 'video'):
             probs.append(f'shot {i}: title_card needs a video src')
         if not free:s['dur'] = render.snap(s.get('dur', 2.5))
-        elif type(s.get('output_frames')) is not int or s['output_frames']<4 or abs(s['dur']*render.FPS-s['output_frames'])>1e-6:
+        elif type(s.get('output_frames')) is not int or s['output_frames']<MO.MIN_FOOTAGE_F or abs(s['dur']*render.FPS-s['output_frames'])>1e-6:
             probs.append(f'Shot {i}: invalid authored frame duration')
         if s['piece'] in ('sticker','ladder','stat','reveal') or free and s['piece']!='footage':
             need=render.piece_min_frames(s['piece'],rows=len(s.get('rows') or []),
                                          tag=bool(s.get('tag')))
-            if round(s['dur']*render.FPS)<need and s['piece']=='ladder':
-                probs.append(f"shot {i}: ladder with {len(s.get('rows') or [])} rows needs dur >= {math.ceil(need/30)*1.25} s")
-            elif round(s['dur']*render.FPS)<need:
+            if MO.to_frames(s['dur'])<need and s['piece']=='ladder':
+                probs.append(f"shot {i}: ladder with {len(s.get('rows') or [])} rows needs dur >= {math.ceil(need/render.FPS/render.GRID)*render.GRID} s")
+            elif MO.to_frames(s['dur'])<need:
                 probs.append(f"shot {i}: {s['piece']} needs at least {need} readable frames")
         policy = src.get('policy') if src else None
         if 'camera' in s and s['camera'] not in ('push','pull','static'):
@@ -559,9 +560,10 @@ def activity_plan(spans, morning, date, sources, sharp):
     from video_api import BIBLE
     recipe=BIBLE['series']['Morning_Grind' if morning else 'The_Hunt']['studio_recipe']
     techniques=RECIPES[recipe]
-    need(4<=len(spans)<=14 and all(s['frames']>0 and s['frames']%30==0 for s in spans)
-         and 360<=sum(s['frames'] for s in spans)<=720,'invalid Studio timing')
-    need(render.FPS==24 and render.GRID==1.25 and
+    from video_story import beats
+    units=[beats(s['frames']) for s in spans]
+    need(4<=len(spans)<=14 and all(units) and 12<=sum(units)<=24,'invalid Studio timing')
+    need(render.FPS==MO.FPS and render.GRID==1.25 and
          'Patina' in BENCH and 'Major Score' in BENCH, 'missing Studio benchmarks')
     need(('staggered_two_line_hook' if morning else 'cold_open_on_item') in techniques,
          'missing opening technique')
@@ -587,7 +589,7 @@ def activity_plan(spans, morning, date, sources, sharp):
         elif i==len(spans)-1:
             lines=['I pay rent', 'by the cup.'] if morning else ['My willpower','waited outside.']
             if ('sticker_pop_ending' in techniques and
-                    s['frames']>=EXAMPLES['major_score_v4']['steps'][-1]['frames']):
+                    s['frames']>=MO.to_frames(EXAMPLES['major_score_v4']['steps'][-1]['frames']/MO.REF_FPS)):
                 card=dict(piece='sticker',lines=lines,tag='MORNING GRIND' if morning else 'JUST LOOKING')
             else:
                 card=dict(piece='signoff',lines=lines,foot='THRIFTY FLIPPAZ')
@@ -606,7 +608,7 @@ def activity_plan(spans, morning, date, sources, sharp):
         else:
             card=dict(piece='footage')
         shots.append(dict(card,src=s['sha256']+'.MOV',source_use=s['evidence'],
-                          at=s['source_frame']/render.FPS,dur=s['frames']/render.FPS))
+                          at=s['source_frame']/render.FPS,dur=units[i]*render.GRID))
     # Same selected episode's actual opening and ending, not a detached hook.
     caption=' '.join(' '.join(x['lines']) for x in (shots[0],shots[-1]))
     plan=apply_motion(dict(shots=shots,recipe=recipe,benchmark=BENCHMARK,payoff=payoff,
@@ -631,7 +633,7 @@ def render_plan(plan,media,reel):
                 with source.open('rb') as f:
                     h=hashlib.file_digest(f,'sha256').hexdigest()
                 s['captions']=shot_caption(json.loads(sidecar.read_text()),h,
-                    round(s['at']*render.FPS),round(s['dur']*render.FPS))
+                    round(s['at']*render.FPS),MO.to_frames(s['dur']))
     if os.environ.get('TF_OWNER_BUNDLE'):
         plan['owner_original_audio']=True
         mapping=json.loads(Path('studio-inputs.json').read_text())
@@ -678,13 +680,13 @@ def owner_pieces(policy, use, dur, kind='video'):
         if owner_item_picture(policy,use):
             pieces.extend(['tag','reveal'])
     # A sticker choice implies a tag; only offer the fully readable technique.
-    return [p for p in pieces if render.piece_min_frames(p,tag=p=='sticker')<=round(dur*render.FPS)]
+    return [p for p in pieces if render.piece_min_frames(p,tag=p=='sticker')<=MO.to_frames(dur)]
 
 
 def add_slot_capabilities(slot,src):
     """Precisely what this source window can execute, shared with the edit schema."""
     slot['techniques']=EC.slot_techniques(slot,src)
-    slot['graphic_rows']={p:render.graphic_capacity(p,round(slot['dur']*render.FPS))
+    slot['graphic_rows']={p:render.graphic_capacity(p,MO.to_frames(slot['dur']))
                           for p in slot['allowed_pieces'] if p in ('ladder','stat')}
     return slot
 
@@ -833,7 +835,7 @@ def owner_slot_catalog(sources, sharp, *, preserve_onsets=()):
             def handle_frames(side):
                 if screen or not src.get('has_audio'):
                     return 0
-                for n in range(30,2,-1):
+                for n in range(MO.HANDLE_F[1],MO.HANDLE_F[0]-1,-1):
                     lo,hi=(at-n/render.FPS,at) if side=='before' else (at+dur,at+dur+n/render.FPS)
                     if lo>=0 and hi<=seconds+1e-6 and any(
                             w['use']==use and w['start']<=lo+1e-6 and hi<=w['end']+1e-6 for w in windows
@@ -975,10 +977,10 @@ def bind_owner_slots(raw, slots, aliases):
             if not isinstance(j,dict): continue
             mode=j.get('sound')
             available=chosen[i+1].get('audio_before_frames',0) if mode=='lead' else chosen[i].get('audio_after_frames',0) if mode=='tail' else 0
-            limit=min(available,round(result[i if mode=='lead' else i+1]['dur']*render.FPS))
+            limit=min(available,MO.to_frames(result[i if mode=='lead' else i+1]['dur']))
             if mode in ('lead','tail') and type(j.get('frames')) is int:
-                n=min(j['frames'],limit,30)
-                if n<3: n=0
+                n=min(j['frames'],limit,MO.HANDLE_F[1])
+                if n<MO.HANDLE_F[0]: n=0
                 if n!=j['frames']:
                     adjustments.append(dict(boundary=i,reason='limit to legal original audio handle'))
                 j.update(sound=mode if n else 'cut',frames=n)
@@ -1072,8 +1074,8 @@ def story_problems(plan, sources, facts="", aliases=None, verified_callbacks=(),
             if frames!=0:
                 problems.append(f'Boundary {i+1}: cut requires frames 0')
             continue
-        if sound not in ('lead','tail') or type(frames) is not int or not 3<=frames<=30:
-            problems.append(f'Boundary {i+1}: sound lead/tail requires 3–30 frames')
+        if sound not in ('lead','tail') or type(frames) is not int or not MO.HANDLE_F[0]<=frames<=MO.HANDLE_F[1]:
+            problems.append(f'Boundary {i+1}: sound lead/tail requires {MO.HANDLE_F[0]}–{MO.HANDLE_F[1]} frames')
             continue
         # Incoming source audio before its picture (J), or outgoing audio after its picture (L).
         audio_shot=shots[i+1] if sound=='lead' else shots[i]
@@ -1114,7 +1116,7 @@ For each shot choose an exact legal slot ID. Use labeled moments and images to s
 not simply the sharpest frame; trim dead ends, keep complete gestures and speech when possible. Never pad
 with unrelated clips. Use an intentional hard cut or match cut, not arbitrary effects.
 Return boundaries (one per cut in order): [{picture:"cut"|"match_cut",why:"why outgoing and incoming
-pictures connect",sound:"cut"|"lead"|"tail",frames:0 or 3-30}].
+pictures connect",sound:"cut"|"lead"|"tail",frames:0 or 4-38}].
 The slot catalog lists audio_before_frames and audio_after_frames. Never exceed them.
 Set top-level ambience_slot to one marked ambience_candidate for quiet natural background sound under the
 episode if appropriate, especially during screen evidence; otherwise null. No generated dialogue or commercial
@@ -1242,8 +1244,8 @@ def bind_frame_edit(raw,slots,aliases,sources):
                 return {},[f'Shot {i}: technique cannot execute on suggested slot']
             continue
         src=known.get(aliases.get(sel['source']));start=sel.get('start_frame');n=sel.get('duration_frames')
-        if not src or type(start) is not int or type(n) is not int or start<0 or n<4:
-            return {},[f'Shot {i}: invalid source/frame selection (minimum four output frames)']
+        if not src or type(start) is not int or type(n) is not int or start<0 or n<MO.MIN_FOOTAGE_F:
+            return {},[f'Shot {i}: invalid source/frame selection (minimum {MO.MIN_FOOTAGE_F} output frames)']
         policy=src['policy'];at=start/render.FPS;dur=n/render.FPS;end=(start+n)/render.FPS
         windows=policy.get('windows') or [dict(start=0,end=src.get('seconds',0),use=policy['use'])]
         if src['kind']=='video':
@@ -1262,14 +1264,14 @@ def bind_frame_edit(raw,slots,aliases,sources):
             pieces=[k for k in render.PIECES if k!='chat' and (k!='title_card' or src['kind']=='video')]+['footage']
         if piece=='tag' or piece=='reveal' and shot.get('technique')=='sold_reveal_hold':
             if not owner_item_picture(policy,use):return {},[f'Shot {i}: missing item evidence for chosen technique']
-        min_frames=4 if piece=='footage' else render.piece_min_frames(piece,rows=len(shot.get('rows') or []),tag=bool(shot.get('tag')))
+        min_frames=MO.MIN_FOOTAGE_F if piece=='footage' else render.piece_min_frames(piece,rows=len(shot.get('rows') or []),tag=bool(shot.get('tag')))
         if piece not in pieces or n<min_frames:
             return {},[f'Shot {i}: piece cannot execute on selected media or needs {min_frames} readable frames']
         slot=dict(src=src['src'],at=at,dur=dur,source_use=use,allowed_pieces=pieces,
                   audio_before_frames=0,audio_after_frames=0)
         if src['kind']=='video' and src.get('has_audio') and policy.get('subject')!='screen':
             for side in ('before','after'):
-                for k in range(30,2,-1):
+                for k in range(MO.HANDLE_F[1],MO.HANDLE_F[0]-1,-1):
                     lo,hi=(at-k/render.FPS,at) if side=='before' else (end,end+k/render.FPS)
                     if window['start']-1e-7<=lo and hi<=min(window['end'],src['seconds'])+1e-7 and not any(lo<c+1 and hi>c for c in policy.get('sensitive_seconds') or []):
                         slot['audio_'+side+'_frames']=k;break
@@ -1281,7 +1283,8 @@ def bind_frame_edit(raw,slots,aliases,sources):
     plan,errors=bind_owner_slots(raw,slots,aliases)
     if not errors:
         for shot in plan['shots']:
-            shot['output_frames']=round(shot['dur']*render.FPS)
+            # Suggested slots sit on the 1.25 s beat; keep whole frames inside their window.
+            shot['output_frames']=MO.to_frames(shot['dur']);shot['dur']=shot['output_frames']/render.FPS
             shot['source_dur']=shot['dur']
     return plan,errors
 
@@ -1413,7 +1416,7 @@ def direct_owner_episode(msgs, sources, facts, sharp, owner_choices, media=None,
             edit_schema['required'].append('music_start_frame')
             music_parts=[dict(type='text',text='ACTUAL APPROVED MUSIC FOR THIS EDIT: '+
                 json.dumps(dict(title=music['title'],artist=music['artist'],**cues))+
-                '. Attack frames are absolute in the recording at 24 fps. Choose music_start_frame from start_frames. '
+                '. Attack frames are absolute in the recording at 30 fps. Choose music_start_frame from start_frames. '
                 'Offset attack frames by your chosen music_start_frame; place emphasis near real attacks where the actual music and readable picture timing allow. Do not assume 96 BPM or claim exact beat sync.')]
     # The second call gets actual source frames and only applicable visual
     # references. Never fall back to an unrelated benchmark.
@@ -1428,8 +1431,8 @@ def direct_owner_episode(msgs, sources, facts, sharp, owner_choices, media=None,
         'owner note, indexed moments and applicable reference examples. Benchmarks are examples of craft, not templates or quotas. '
         'Return an ordered shots array and one boundary per adjacent pair. YOU decide shot count, order, repeats, timing, '
         'and effects; no fixed layout, no fixed grid or duration. Suggested slots are convenience only: choose an exact '
-        'source alias, start_frame and duration_frames at 24 fps for any usable interval, or choose a slot ID. '
-        'Photos start at zero. Ordinary footage can be as short as four frames; graphic pieces need readable holds. '
+        'source alias, start_frame and duration_frames at 30 fps for any usable interval, or choose a slot ID. '
+        'Photos start at zero. Ordinary footage can be as short as five frames; graphic pieces need readable holds. '
         'Aim for a concise reel when the story warrants it; use as many cuts as communicate the story naturally. '
         'Use the existing techniques, source audio handles, real music attacks and verified callbacks when they help. '
         'Use the evidence and jokes for stake, action, contrast and payoff, not generic labels. Compose from the real frames. '

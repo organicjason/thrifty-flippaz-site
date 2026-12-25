@@ -25,6 +25,9 @@ def apply_quality(s,plate=None,resolution=None):
         for layer in s.view_layers:layer.samples=0
         if plate is not None:
             plate.samples=q['plate_samples'];plate.cycles.use_denoising=False
+    # Native scenes are keyed at 24 fps; Blender's time remapping keeps their speed at the delivery rate.
+    fps=profile['delivery']['fps']
+    s.render.frame_map_old=s.render.fps;s.render.frame_map_new=fps;s.render.fps=fps;s.render.fps_base=1
     if resolution:s.render.resolution_x,s.render.resolution_y=resolution
     s.render.resolution_percentage=q['resolution_scale']
     if s.render.image_settings.file_format=='PNG':s.render.image_settings.color_depth='16'

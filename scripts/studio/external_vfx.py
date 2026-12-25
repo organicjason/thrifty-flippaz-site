@@ -21,10 +21,12 @@ import cv2
 import numpy as np
 from PIL import Image
 
+from motion import F, FPS, to_frames
+
 HERE = Path(__file__).resolve().parent
 LOCK = HERE / 'external_vfx_assets.json'
 SIZE = (270, 480)
-MAX_FRAMES = 48
+MAX_FRAMES = F(48)   # two seconds
 
 
 def hash_file(path):
@@ -203,7 +205,7 @@ def depth(root, frames, provider, input_size=224):
         from video_depth_anything.video_depth import VideoDepthAnything
         model=VideoDepthAnything(encoder='vits',features=64,out_channels=[48,96,192,384]).eval()
         model.load_state_dict(torch.load(verified(root,'models/video_depth_anything_vits.pth'),map_location='cpu',weights_only=True),strict=True)
-        depths,_=model.infer_video_depth(np.asarray(frames),24,input_size=input_size,device='cpu',fp32=True)
+        depths,_=model.infer_video_depth(np.asarray(frames),FPS,input_size=input_size,device='cpu',fp32=True)
         depths=[cv2.resize(d,SIZE,interpolation=cv2.INTER_AREA) if d.shape!=SIZE[::-1] else d for d in np.asarray(depths,dtype=np.float32)]
         return np.asarray(depths,dtype=np.float32)
     raise ValueError('Unknown depth provider')
@@ -232,7 +234,7 @@ def validate(spec, frames):
     if not isinstance(spec,dict) or not spec or set(spec)-{'mask_point','track_points','depth_provider','focus_point','focus_strength','holdout','frame_window','focus_track_point','protect_subject','focus_fade_frames'}:
         raise ValueError('Invalid explicit external VFX controls')
     start,end=frame_window(spec,frames)
-    if 'focus_fade_frames' in spec and (type(spec['focus_fade_frames']) is not int or not 0<=spec['focus_fade_frames']<=min(12,(end-start)//2)):
+    if 'focus_fade_frames' in spec and (type(spec['focus_fade_frames']) is not int or not 0<=spec['focus_fade_frames']<=min(F(12),(end-start)//2)):
         raise ValueError('Invalid focus fade')
     if 'mask_point' in spec and not point(spec['mask_point']):
         raise ValueError('SAM2 needs a normalized point on the first rendered frame')
@@ -293,7 +295,7 @@ def prepare(shot, media, renderer, receipt=None, profile=None):
     quality=(profile or quality_profile())['analysis'];plate=tuple(quality['plate'])
     spec=shot['vfx']['analysis']
     base={k:v for k,v in shot.items() if k not in ('vfx','source_context_ref','context_framing','vfx_analysis_receipt','vfx_geometry_trace','context_vfx_decision','vfx_geometry_receipt','vfx_execution')}
-    total=round(renderer.shot_duration(base)*24)
+    total=to_frames(renderer.shot_duration(base))
     validate(spec,total)
     lo,hi=frame_window(spec,total);n=hi-lo
     root=cache_root()
@@ -345,7 +347,7 @@ def prepare(shot, media, renderer, receipt=None, profile=None):
             raise ValueError('Incomplete private spatial analysis; no repeat')
     def recorded(out):
         record=dict(key=key,sha256=hash_file(dest),source_sha256=working_hash,frames=n,
-                    coordinate_space=f'exact Studio rendered plate / {plate[0]}x{plate[1]} / 24fps',quality=quality,
+                    coordinate_space=f'exact Studio rendered plate / {plate[0]}x{plate[1]} / {FPS}fps',quality=quality,
                     fields=sorted(out),state='COMPLETED')
         if 'frame_window' in spec:record['frame_window']=[lo,hi]
         if index.exists():

@@ -210,9 +210,9 @@ def assemble(rows, measurements, metadata, *, before=False):
             # In baseline helper a different source must never silently fill a requested source.
             if slot['src']!=name:continue
             picks.append(dict(pick,source_hash=h,private_preview_only=scope[name]))
-            shots.append(dict(src=name,piece='footage',at=slot['at'],dur=slot['dur'],
-                      source_dur=slot['dur'],source_use=slot['source_use'],
-                      output_frames=round(slot['dur']*render.FPS)))
+            n=render.MO.to_frames(slot['dur']);dur=n/render.FPS
+            shots.append(dict(src=name,piece='footage',at=slot['at'],dur=dur,
+                      source_dur=dur,source_use=slot['source_use'],output_frames=n))
         if not before and g['kind']=='hunt':
             # A verified detail is a natural ending; don't dilute it with a
             # generic trailing rack. Preserve capture order, and use the existing
@@ -230,9 +230,9 @@ def assemble(rows, measurements, metadata, *, before=False):
                         picks.insert(end,dict(browse,source_hash=d['source_hash'],
                                               private_preview_only=scope[d['source']]))
                         s=slots[browse['slot']]
-                        shots.insert(end,dict(src=s['src'],piece='footage',at=s['at'],dur=s['dur'],
-                            source_dur=s['dur'],source_use=s['source_use'],
-                            output_frames=round(s['dur']*render.FPS)))
+                        n=render.MO.to_frames(s['dur']);dur=n/render.FPS
+                        shots.insert(end,dict(src=s['src'],piece='footage',at=s['at'],dur=dur,
+                            source_dur=dur,source_use=s['source_use'],output_frames=n))
         # Source reuse is legal only as non-overlapping reviewed windows.
         for i,x in enumerate(shots):
             if any(x['src']==y['src'] and x['at']<y['at']+y['dur']-1e-7

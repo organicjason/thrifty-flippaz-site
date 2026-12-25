@@ -135,9 +135,9 @@ class SpatialContext(unittest.TestCase):
 
     def test_reviewed_native_translation_and_refusal(self):
         d=data();d['planar_observations']=dict(status='measured_candidates',patches=[candidate()])
-        ref=dict(source_sha256=HASH,working_sha256=HASH,source_window_ms=[0,1125],native_plane_geometry='full_frame_static_portrait_candidate',
-                 stream_metadata=d['stream_metadata'],visual_context=S.context(d,0,1125))
-        moment=dict(at=0,frames=27,source_context_ref=ref)
+        ref=dict(source_sha256=HASH,working_sha256=HASH,source_window_ms=[0,1133],native_plane_geometry='full_frame_static_portrait_candidate',
+                 stream_metadata=d['stream_metadata'],visual_context=S.context(d,0,1133))
+        moment=dict(at=0,frames=34,source_context_ref=ref)
         with self.assertRaisesRegex(ValueError,'review'):S.reviewed_native_plane(moment,HASH)
         moment['context_plane_review']=dict(confirmed=True,source_context_sha256=V.sha(ref),patch_index=0,
                                            surface='concrete',aspect=1.2,focal_px=460)
@@ -173,9 +173,9 @@ class SpatialContext(unittest.TestCase):
             for row in d['subjects']:row.update(frame_width=270,frame_height=480)
             d['planar_observations']=dict(status='measured_candidates',patches=[measured])
             S.validate_planes(d)
-            ref=dict(source_sha256=HASH,working_sha256=sha(sourcefile),source_window_ms=[0,1125],native_plane_geometry='full_frame_static_portrait_candidate',
-                stream_metadata=d['stream_metadata'],visual_context=S.context(d,0,1125))
-            moment=dict(at=0,frames=27,source_context_ref=ref,
+            ref=dict(source_sha256=HASH,working_sha256=sha(sourcefile),source_window_ms=[0,1133],native_plane_geometry='full_frame_static_portrait_candidate',
+                stream_metadata=d['stream_metadata'],visual_context=S.context(d,0,1133))
+            moment=dict(at=0,frames=34,source_context_ref=ref,
                context_plane_review=dict(confirmed=True,source_context_sha256=V.sha(ref),patch_index=0,
                                           surface='asphalt',aspect=1.2,focal_px=460))
             def sample(plate,corners,aspect,material,out):

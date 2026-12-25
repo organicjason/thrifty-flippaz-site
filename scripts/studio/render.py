@@ -1,6 +1,6 @@
 """Thrifty Flippaz studio renderer (Jay 2026-12-13, docs/VIDEO_BENCHMARKS.md).
 
-Plan JSON in, finished 1080x1920 24 fps silent MP4 out. Deterministic: same plan + same
+Plan JSON in, finished 1080x1920 30 fps silent MP4 out. Deterministic: same plan + same
 footage = same video. The AI director only writes the plan; every pixel comes from here.
 
     python3 scripts/studio/render.py plan.json media_dir out.mp4
@@ -9,13 +9,15 @@ Pieces (the capability library): title_card, hook, tag, callout, reveal, gag_car
 ladder, stat, sticker, signoff. See PIECES below for each piece's fields.
 """
 import json, math, os, subprocess, sys, tempfile
+
+import motion as MO
 from PIL import Image, ImageDraw, ImageFilter
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), 'hunt_reels'))
 sys.path.append(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 from tf_style import J, M, logo  # house fonts (Plus Jakarta Sans 800, JetBrains Mono 700) + badge
 
-W, H, FPS, GRID = 1080, 1920, 24, 1.25
+W, H, FPS, GRID = 1080, 1920, MO.FPS, MO.GRID_S
 GREEN, GOLD, CREAM, WHITE, BLACK, INK = (11, 61, 36), (255, 199, 44), (255, 246, 224), (255, 255, 255), (0, 0, 0), (11, 61, 36)
 X = 75                 # left text margin (benchmarks: 25/360 of width)
 STRIP = 730            # photo strip height on card layouts
@@ -69,15 +71,15 @@ def snap(d):
 def piece_min_frames(piece, *, rows=1, tag=False):
     """The same animation/readability limits at catalog, validator and renderer."""
     if piece == 'sticker' and tag:
-        return 60  # measured entrance at F45, then settle/read
+        return MO.F(60)  # measured entrance at reference F45, then settle/read
     if piece == 'ladder':
         return MO.ladder_min_frames(rows)
     if piece == 'stat':
         return math.ceil((max(1, rows)-1)*MO.STAT_ROW_STEP_F +
-                         MO.STAT_BAR_GROW_F[min(max(1, rows)-1,1)] + 6)
+                         MO.STAT_BAR_GROW_F[min(max(1, rows)-1,1)] + 6*MO.K)
     if piece == 'reveal':
-        return 60  # existing sold/reveal hold, not a flash of unreadable text
-    return 30
+        return MO.F(60)  # existing sold/reveal hold, not a flash of unreadable text
+    return MO.to_frames(GRID)
 
 
 def graphic_capacity(piece, frames):
@@ -90,10 +92,10 @@ def graphic_capacity(piece, frames):
 def shot_duration(s):
     if 'output_frames' in s:
         n=s['output_frames']
-        if type(n) is not int or n<4 or abs(n/FPS-s['dur'])>1e-7:
+        if type(n) is not int or n<MO.MIN_FOOTAGE_F or abs(n/FPS-s['dur'])>1e-7:
             raise ValueError('Invalid compiled shot duration')
         return n/FPS
-    return snap(s['dur'])
+    return MO.to_frames(snap(s['dur']))/FPS
 
 
 def canvas():
@@ -397,11 +399,10 @@ BUILD = {k: globals()['p_' + k] for k in PIECES}
 # The price ladder gets its own B layout: rows, jokes and strikes as separate timed layers.
 
 import numpy as np
-import motion as MO
 
 
 def p_ladder_b(s):
-    """V4 stack timing: rows every 30 frames, joke +3, strike on superseded asks at next row +1."""
+    """V4 stack timing in reference frames: rows every 30, joke +3, strike on superseded asks at next row +1."""
     base = panel(GREEN, strip=MO.LADDER_STRIP)
     t = canvas()
     y = 120
@@ -586,7 +587,7 @@ def screen_crop_filter(shot):
 
 
 def _source_frames(shot, media, fh, n):
-    """Yield n prescaled RGB frames (16-bit video decoded at 24 fps, still repeated, or green when the
+    """Yield n prescaled RGB frames (16-bit video decoded at the delivery rate, still repeated, or green when the
     shot has no src). A named source that is missing or decodes to no frames is an error, never
     black padding (#248)."""
     src = os.path.join(media, shot['src']) if shot.get('src') else None
@@ -609,7 +610,7 @@ def _source_frames(shot, media, fh, n):
               if shot.get('owner_screen') is True else
               f'{tm}fps={FPS},scale={pw}:{ph}:force_original_aspect_ratio=increase:{sws},{crop},format=rgb48le')
         from edit_compiler import ramp_positions
-        m=round(shot.get('source_dur',n/FPS)*FPS)
+        m=MO.to_frames(shot.get('source_dur',n/FPS))
         positions=(list(range(n)) if m==n and shot.get('speed_ramp') in (None,'none') else ramp_positions(n,m,shot.get('speed_ramp') or 'none'))
         p = subprocess.Popen(['ffmpeg', '-v', 'error', '-ss', str(float(shot.get('at', 0))), '-t', str(m/FPS+(0 if 'source_dur' in shot else .2)),
                               '-i', src, '-vf', vf, '-f', 'rawvideo', '-pix_fmt', 'rgb48le', '-'],
@@ -695,9 +696,9 @@ def shot_frames_b(shot, media, profile=None):
         if hashlib.sha256(path.read_bytes()).hexdigest()!=callback['sha256']:
             raise ValueError('Published callback source changed')
         raw=subprocess.check_output(['ffmpeg','-v','error','-ss',str(callback['at']),'-i',str(path),
-             '-t','1.5','-vf','fps=24,scale=324:576','-f','rawvideo','-pix_fmt','rgb24','-'])
+             '-t','1.5','-vf',f'fps={FPS},scale=324:576','-f','rawvideo','-pix_fmt','rgb24','-'])
         inset=np.frombuffer(raw,np.uint8).reshape(-1,576,324,3)
-        if len(inset)!=36:raise ValueError('Published callback needs 36 actual frames')
+        if len(inset)!=MO.F(36):raise ValueError('Published callback needs 1.5 seconds of actual frames')
     bridge=None
     if shot.get('vfx') is not None:
         from effects_library import validate_shot
@@ -743,10 +744,10 @@ def shot_frames_b(shot, media, profile=None):
             for start,end,tile in caption_layers:
                 if start<=f<end:
                     _over(frame,tile)
-            if inset is not None and 6<=f<42:
+            if inset is not None and MO.F(6)<=f<MO.F(6)+len(inset):
                 x,y=W-400,260
                 frame[y-8:y+584,x-8:x+332]=GOLD
-                frame[y:y+576,x:x+324]=inset[f-6]
+                frame[y:y+576,x:x+324]=inset[f-MO.F(6)]
                 label=Image.fromarray(frame);ImageDraw.Draw(label).text((x,y-55),'PREVIOUSLY',font=M(30),fill=GOLD)
                 frame=np.asarray(label).copy()
             if bridge is not None:
@@ -766,7 +767,7 @@ def shot_frames_b(shot, media, profile=None):
 
 
 def transition_frame(old,new,kind,i,n,focal=None):
-    """Six-frame transition over existing outgoing tail and incoming head; no extra source reads."""
+    """Quarter-second transition over existing outgoing tail and incoming head; no extra source reads."""
     t=(i+1)/n
     if kind=='cross_dissolve':
         return (old.astype(np.float32)*(1-t)+new*t+.5).astype(np.uint8)
@@ -792,10 +793,10 @@ def render_shot_b(shot, media, out, incoming=None, tail=None, profile=None):
     enc = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}',
                             '-r', str(FPS), '-i', '-', '-an', *encode_args(profile), out], stdin=subprocess.PIPE)
     from collections import deque
-    keep=deque(maxlen=6)
+    keep=deque(maxlen=MO.BRIDGE_F)
     for i,fr in enumerate(shot_frames_b(shot, media, profile)):
-        if incoming and i<6:
-            fr=transition_frame(incoming[0][i],fr,incoming[1],i,6,shot.get('focal'))
+        if incoming and i<MO.BRIDGE_F:
+            fr=transition_frame(incoming[0][i],fr,incoming[1],i,MO.BRIDGE_F,shot.get('focal'))
         enc.stdin.write(fr.tobytes())
         if tail is not None:keep.append(fr.copy())
     if tail is not None:tail.extend(keep)
@@ -842,7 +843,7 @@ def shot_cmd(shot, media, tmp, idx, profile=None):
         foot = f'[0:v]{tm}fps={FPS},scale={W}:{fh}:force_original_aspect_ratio=increase,crop={W}:{fh},setsar=1,eq=contrast=1.04:saturation=1.08[f];'
     elif src:
         args += ['-loop', '1', '-t', str(dur), '-i', src]
-        n = int(dur * FPS)
+        n = MO.to_frames(dur)
         # slow push-in on stills (Ken Burns), deterministic
         foot = (f"[0:v]scale={W*2}:{fh*2}:force_original_aspect_ratio=increase,crop={W*2}:{fh*2},"
                 f"zoompan=z='1+0.0008*on':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)':d={n}:s={W}x{fh}:fps={FPS},setsar=1[f];")
@@ -1022,7 +1023,7 @@ def compose_owner_audio(shots,boundaries,media,ambience=None,music=None):
             continue
         frames=join['frames']
         n=round(frames*48000/FPS)
-        if mode not in ('lead','tail') or type(frames) is not int or not 3<=frames<=30:
+        if mode not in ('lead','tail') or type(frames) is not int or not MO.HANDLE_F[0]<=frames<=MO.HANDLE_F[1]:
             raise ValueError('Invalid planned audio handle')
         idx=i+1 if mode=='lead' else i
         if sources[idx] is None:
@@ -1148,7 +1149,7 @@ def render(plan, media, out):
     profile=quality_profile(plan.get('quality_profile'))
     plan['quality_profile']=profile['name']
     plan.pop('technical_acceptance',None)
-    if plan.get('timeline_fps',plan.get('fps',FPS))!=FPS:raise ValueError('Studio requires its explicit 24fps plan; do not send legacy frames')
+    if plan.get('timeline_fps',plan.get('fps',FPS))!=FPS:raise ValueError('Studio requires a 30fps plan; frames from another clock are never reinterpreted')
     if plan.get('source_context_handoff'):
         from edit_compiler import evidence_window_problems
         if evidence_window_problems(plan,plan['source_context_handoff'].get('evidence',[])):raise ValueError('Locked evidence interval missing before render')
@@ -1164,8 +1165,8 @@ def render(plan, media, out):
         joins=plan.get('boundaries',[])
         prior=[]
         for i, s in enumerate(shots):
-            incoming=(prior,joins[i-1]['picture']) if i and joins and joins[i-1].get('picture_frames')==6 else None
-            outgoing=[] if i<len(joins) and joins[i].get('picture_frames')==6 else None
+            incoming=(prior,joins[i-1]['picture']) if i and joins and joins[i-1].get('picture_frames')==MO.BRIDGE_F else None
+            outgoing=[] if i<len(joins) and joins[i].get('picture_frames')==MO.BRIDGE_F else None
             if (plan.get('motion') == 'b' or s.get('owner_screen') is True or incoming or outgoing is not None
                     or any(k in s for k in ('output_frames','graphic_attack_frame','callback_media','profile_grade','vfx'))):
                 target=os.path.join(tmp, f'shot{i:02d}.mp4')

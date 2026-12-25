@@ -32,7 +32,7 @@ def complete_fixture(schema, preferences=(), caption='Still looking'):
     for i,pref in enumerate(preferences):
         piece=pref.get('piece','hook' if i==0 else 'signoff' if i==len(preferences)-1 else 'footage')
         sel=pref.get('selection',dict(source=pref.get('source','s01'),start_frame=pref.get('start',0),
-                       duration_frames=pref.get('frames',60),piece=piece))
+                       duration_frames=pref.get('frames',75),piece=piece))
         data={k:None for k in details}
         data.update(selection=sel,technique=pref.get('technique'),beat=pref.get('beat','hook' if i==0 else 'ending' if i==len(preferences)-1 else 'hunt_opening'))
         if piece in ('hook','tag','reveal','sticker','signoff','gag_card'):data['lines']=['Still on the hunt.','Inspection.']
@@ -93,7 +93,7 @@ class StoryContinuityTest(unittest.TestCase):
                 schema=requests[-1]['response_format']['json_schema']['schema']
                 allowed=schema['properties']['music_start_frame']['enum']
                 self.assertGreater(len(allowed),1)
-                reply=complete_fixture(schema,[{},dict(start=60),dict(start=84),dict(source='s02',beat='hunt_moment',piece='gag_card',details=dict(camera='pull',focal=[.2,.8])),dict(source='s02',start=72)])
+                reply=complete_fixture(schema,[{},dict(start=75),dict(start=105),dict(source='s02',beat='hunt_moment',piece='gag_card',details=dict(camera='pull',focal=[.2,.8])),dict(source='s02',start=90)])
                 reply['music_start_frame']=allowed[1]
             return io.BytesIO(json.dumps(dict(choices=[dict(message=dict(content=json.dumps(reply)))],
                                               usage={})).encode())
@@ -162,7 +162,7 @@ class StoryContinuityTest(unittest.TestCase):
             self.assertIn('focal',edit_schema['properties']['shots']['items']['properties'])
             self.assertEqual(plan['music']['sha256'],music['sha256'])
             self.assertGreater(plan['music']['at'],0)
-            self.assertEqual(plan['music']['at']*24,edit_schema['properties']['music_start_frame']['enum'][1])
+            self.assertEqual(plan['music']['at']*30,edit_schema['properties']['music_start_frame']['enum'][1])
             self.assertEqual(plan['shots'][3]['focal'],[0.2,0.8])
             self.assertEqual(plan['shots'][3]['camera'],'pull')
             self.assertEqual(render.MO.camera_params(plan['shots'][3])[2:],(.2,.8))
@@ -197,14 +197,14 @@ class StoryContinuityTest(unittest.TestCase):
         for key in ('story','sources_seen'):
             schema['properties'].pop(key);schema['required'].remove(key)
         schema['properties']['caption']={'type':'string'};schema['required'].append('caption')
-        preferences=[dict(source='s03',frames=60),dict(source='s01',piece='footage',frames=37,technique='message_crop')]
-        preferences += [dict(source='s08' if i%2 else 's03',start=5,frames=4+i%8,beat='hunt_moment') for i in range(20)]
-        preferences += [dict(source='s02',frames=60)]
+        preferences=[dict(source='s03',frames=75),dict(source='s01',piece='footage',frames=46,technique='message_crop')]
+        preferences += [dict(source='s08' if i%2 else 's03',start=5,frames=5+i%8,beat='hunt_moment') for i in range(20)]
+        preferences += [dict(source='s02',frames=75)]
         cut=complete_fixture(schema,preferences)
         jsonschema.Draft202012Validator(schema).validate(cut)
         plan,errors=direct.bind_frame_edit(dict(cut,story=arc,sources_seen={a:'Observed' for a in aliases}),slots,aliases,sources)
         self.assertEqual(errors,[]);self.assertEqual(len(plan['shots']),23)
-        self.assertEqual([s['output_frames'] for s in plan['shots'][2:22]],[4+i%8 for i in range(20)])
+        self.assertEqual([s['output_frames'] for s in plan['shots'][2:22]],[5+i%8 for i in range(20)])
         self.assertEqual(plan['shots'][2]['src'],plan['shots'][4]['src'])
         plan=direct.EC.editorial_intent(plan,sources,cb.brief_for(arc['series']))
         self.assertEqual(direct.validate(plan,sources,'',{},owner_bundle=True),[])
@@ -225,7 +225,7 @@ class StoryContinuityTest(unittest.TestCase):
         slots,aliases,_=direct.owner_slot_catalog(sources,{})
         schema=direct.free_edit_choices(direct.owner_plan_schema(slots,aliases),slots,aliases)
         ids=[next(k for k,v in slots.items() if v['src']==src['src'] and v['dur']==1.25) for src in sources[1:4]]
-        cut=complete_fixture(schema,[dict(frames=60),dict(piece='footage',selection=dict(slot=ids[0],piece='footage'),technique='montage',beat='accelerating_distinct_photo_or_find_montage',details=dict(montage_slots=ids,montage_curve='exponential')),dict(source='s05',frames=60)])
+        cut=complete_fixture(schema,[dict(frames=75),dict(piece='footage',selection=dict(slot=ids[0],piece='footage'),technique='montage',beat='accelerating_distinct_photo_or_find_montage',details=dict(montage_slots=ids,montage_curve='exponential')),dict(source='s05',frames=75)])
         plan,errors=direct.bind_frame_edit(cut,slots,aliases,sources)
         self.assertEqual(errors,[])
         compiled,errors=direct.EC.compile_plan(plan,sources)
@@ -324,7 +324,7 @@ class StoryContinuityTest(unittest.TestCase):
             for shot in shots: shot['owner_audio_mute']=True
             cuts=[dict(sound='cut',frames=0)]
             mixed=render.compose_owner_audio(shots,cuts,tmp,music=bed)
-            self.assertEqual(mixed.shape,(120000,2))
+            self.assertEqual(mixed.shape,(118400,2))
             self.assertGreater(float(np.max(np.abs(mixed[30000:90000]))),.01)
             bed['sha256']='0'*64
             with self.assertRaisesRegex(ValueError,'checksum|bytes changed'):
@@ -379,8 +379,8 @@ class StoryContinuityTest(unittest.TestCase):
         self.assertTrue(any(x['audio_before_frames']>0 for x in view[1]['slots']))
         for row in view:
             for slot in row['slots']:
-                self.assertGreaterEqual(slot['at']-slot['audio_before_frames']/24,-1e-6)
-                self.assertLessEqual(slot['at']+slot['dur']+slot['audio_after_frames']/24,6+1e-6)
+                self.assertGreaterEqual(slot['at']-slot['audio_before_frames']/30,-1e-6)
+                self.assertLessEqual(slot['at']+slot['dur']+slot['audio_after_frames']/30,6+1e-6)
         bad=copy.deepcopy(self.sources);bad[1]['policy']['subject']='screen'
         _,_,view=direct.owner_slot_catalog(bad,{})
         self.assertTrue(all(x['audio_before_frames']==x['audio_after_frames']==0 for x in view[1]['slots']))
@@ -395,13 +395,13 @@ class StoryContinuityTest(unittest.TestCase):
             shots=copy.deepcopy(self.plan['shots'])
             shots[0]['owner_audio_mute']=True
             lead=render.compose_owner_audio(shots,self.plan['boundaries'],tmp)
-            self.assertEqual(lead.shape,(120000,2))
+            self.assertEqual(lead.shape,(118400,2))
             self.assertEqual(float(np.max(np.abs(lead[:35000]))),0)
             self.assertGreater(float(np.max(np.abs(lead[40000:60000]))),0.01)
             shots[0]['owner_audio_mute']=False
             shots[1]['owner_audio_mute']=True
             tail=render.compose_owner_audio(shots,[dict(sound='tail',frames=12)],tmp)
-            self.assertEqual(tail.shape,(120000,2))
+            self.assertEqual(tail.shape,(118400,2))
             self.assertGreater(float(np.max(np.abs(tail[60000:80000]))),0.01)
             self.assertEqual(float(np.max(np.abs(tail[90000:]))),0)
             cut=render.compose_owner_audio(shots,[dict(sound='cut',frames=0)],tmp)
@@ -487,7 +487,7 @@ class StoryContinuityTest(unittest.TestCase):
             return np.full((round(dur*48000),2),0.12 if src else 0,dtype=np.float32)
         with patch.object(render,'audio_source',fake_source),patch.object(render,'get_samples',fake_samples):
             audio=render.compose_owner_audio(shots,[dict(sound='cut',frames=0)],'',ambience)
-        self.assertEqual(audio.shape,(120000,2))
+        self.assertEqual(audio.shape,(118400,2))
         self.assertGreater(float(np.mean(np.abs(audio[75000:105000]))),0.01)
         self.assertLess(float(np.max(np.abs(audio))),0.95)
 

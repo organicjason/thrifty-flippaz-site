@@ -33,8 +33,8 @@ Only Studio renders new production drafts. An unsupported or incomplete sequence
 
 These hold for every video, whatever the treatment.
 
-- **Format:** 1080x1920 vertical, 24 fps.
-- **Reference timing:** the two example edits land on a 1.25 s grid (30 frames at 24 fps). New Director cuts may land on any executable frame.
+- **Format:** 1080x1920 vertical, 30 fps delivery (Jay, 2026-12-25). The two references were measured at 24 fps; Studio converts their cues by time.
+- **Reference timing:** the two example edits land on a 1.25 s grid (30 frames at the references' 24 fps, 37 at 30 fps). New Director cuts may land on any executable frame.
   Patina cuts exactly every 2.5 s (12 shots). Major Score cuts at
   1.25, 2.5, 5, 10, 12.5, 16.25 s. Measured with ffmpeg scene detection.
 - **Headline:** heavy sans (Plus Jakarta Sans 800), 1-2 short lines, line 1

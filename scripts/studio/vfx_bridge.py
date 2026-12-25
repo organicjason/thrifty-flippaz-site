@@ -5,6 +5,7 @@ import json, os, struct, subprocess, math
 from effects_library import root_from_env
 import cv2
 import numpy as np
+from motion import to_frames
 
 def ease(x):
     x=max(0,min(1,x))
@@ -43,11 +44,11 @@ class Bridge:
         self.analysis={}
         self.analysis_receipt={}
         self.applied_frames=set()
-        self.analysis_start=0;self.analysis_end=round(s['dur']*24)
+        self.analysis_start=0;self.analysis_end=to_frames(s['dur'])
         if 'analysis' in self.plan:
             from external_vfx import prepare,frame_window
             if renderer is None:raise RuntimeError('External VFX needs the actual Studio renderer')
-            self.analysis_start,self.analysis_end=frame_window(self.plan['analysis'],round(renderer.shot_duration(s)*24))
+            self.analysis_start,self.analysis_end=frame_window(self.plan['analysis'],to_frames(renderer.shot_duration(s)))
             self.analysis=prepare(s,media,renderer,receipt=self.analysis_receipt,profile=self.profile)
         self.p=subprocess.Popen(['node','--expose-gc',os.path.join(os.path.dirname(__file__),'vfx_bridge.cjs')],stdin=subprocess.PIPE,stdout=subprocess.PIPE,env={**os.environ,'TF_VFX_LIBRARY':str(root)})
         self.prior=None

@@ -7,8 +7,8 @@ import hashlib
 import json
 import math
 import spatial_context
+from motion import F, FPS, to_frames
 
-FPS=24
 MAX_EFFECTS=3
 VERSION=4
 SUPPORTED_EFFECTS={'inspection':('evidence','emphasis'),'place_context':('place','emphasis')}
@@ -82,7 +82,7 @@ def project(shot,x,y,frame,n):
 
 def output_frame(shot,at,n):
     f=round((at-float(shot.get('at',0)))*FPS)
-    return f if 0<=f<=n-24 else None
+    return f if 0<=f<=n-FPS else None
 
 def permitted_seed(point):
     # Edge points and a crop with no visible target are intentionally not used.
@@ -200,13 +200,13 @@ def stable_seed(shot,ref,n,src):
 
 def proposal(shot,src,meaning):
     ref=shot.get('source_context_ref') or {}
-    n=round(shot['dur']*FPS)
+    n=to_frames(shot['dur'])
     role=meaning['context_role'];effect=meaning['effect']
     policy=src.get('policy',{})
     if (src.get('kind')!='video' or shot.get('piece')!='footage' or not ref.get('source_sha256')
         or policy.get('subject')=='screen' or shot.get('owner_screen') or shot.get('screen_crop') or shot.get('captions') or shot.get('callback_media')
         or shot.get('speed_ramp') not in (None,'none') or abs(shot.get('source_dur',shot['dur'])-shot['dur'])>.001
-        or n<24 or role is None):
+        or n<FPS or role is None):
         return None,dict(status='not_applicable_shot')
     # A verified name identifies a brand/store, not purchase, ownership or value.
     # An unlabelled detector box can direct attention, but isn't proof of identity.
@@ -218,7 +218,7 @@ def proposal(shot,src,meaning):
     if seed is None and role=='inspection' and effect=='emphasis':
         seed=stable_seed(shot,ref,n,src)
     if seed is None:return None,dict(status='no_qualified_spatial_anchor')
-    start=seed['frame'];end=min(n,start+48)
+    start=seed['frame'];end=min(n,start+F(48))
     # Preserve the existing transition's visible lead/tail. Do not start/stop
     # a tracked treatment inside a cross-shot animation.
     continuity=meaning.get('continuity',{})
@@ -249,7 +249,7 @@ def proposal(shot,src,meaning):
         # SAM2 and relative video-depth focus. No displayed object name.
         spec=dict(nodes=[],analysis=dict(frame_window=[start,end],track_points=[point],
                   mask_point=point,protect_subject=True,depth_provider='video-depth-anything-small',
-                  focus_point=point,focus_track_point=0,focus_strength=.32,focus_fade_frames=6))
+                  focus_point=point,focus_track_point=0,focus_strength=.32,focus_fade_frames=F(6)))
         recipe='existing_tracked_subject_depth_focus'
     return spec,dict(status='selected',recipe=recipe,seed=seed,window=[start,end],
                      source_sha256=ref['source_sha256'],source_context_sha256=sha(ref),spec_sha256=sha(spec))
@@ -295,7 +295,7 @@ def resolve(plan,sources,*,apply=False):
             decision['surface_handoff']['native_eligibility']=(
                 'review_required' if shot['source_context_ref'].get('native_plane_geometry')=='full_frame_static_portrait_candidate'
                 and decision['meaning']['context_role']=='place_context' and decision['meaning']['effect'] in ('place','emphasis')
-                and round(shot['dur']*FPS)==27 else 'context_only_for_this_shot')
+                and to_frames(shot['dur'])==F(27) else 'context_only_for_this_shot')
         if apply:
             shot['context_vfx_decision']=decision
             if spec is not None:shot['vfx']=spec;validate_shot(shot)

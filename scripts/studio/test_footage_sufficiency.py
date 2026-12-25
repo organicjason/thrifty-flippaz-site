@@ -8,20 +8,20 @@ def source(name):
                 description='Reviewed visual',policy=dict(subject='inspection',use='search',windows=[dict(start=0,end=30,use='search',evergreen=True)],sensitive_seconds=[]))
 class TestSufficiency(unittest.TestCase):
     def test_exact_frames_and_duration(self):
-        self.assertEqual(frames(.35,1.6),(9,38))
+        self.assertEqual(frames(.35,1.6),(11,48))
         self.assertEqual(merged([(0,3),(1,4),(5,6)]),[(0,4),(5,6)])
-        self.assertIsNone(best('a',[('search',0,29)],{'a':[20]*60}))
-        s=best('a',[('search',0,240)],{'a':[20]*60})
-        self.assertEqual(s['output_frames'],102)
+        self.assertIsNone(best('a',[('search',0,37)],{'a':[20]*60}))
+        s=best('a',[('search',0,300)],{'a':[20]*60})
+        self.assertEqual(s['output_frames'],128)
     def test_short_held(self):
-        r=episode('hunt',[12,15],[shot('a','search',0,90)],{'a':source('a')},{'a':[20]*60})
-        self.assertFalse(r['raw_ready']);self.assertEqual(r['shortfall'],8.25)
+        r=episode('hunt',[12,15],[shot('a','search',0,105)],{'a':source('a')},{'a':[20]*60})
+        self.assertFalse(r['raw_ready']);self.assertEqual(r['shortfall'],8.5)
     def test_single_source_duration_is_not_episode_readiness(self):
-        r=episode('haul',[15,30],[shot('a','search',0,96),shot('a','search',96,192),shot('a','search',192,288),shot('a','search',288,360)],{'a':source('a')},{'a':[20]*60})
+        r=episode('haul',[15,30],[shot('a','search',0,120),shot('a','search',120,240),shot('a','search',240,360),shot('a','search',360,450)],{'a':source('a')},{'a':[20]*60})
         self.assertTrue(r['raw_ready']);self.assertFalse(r['episode_footage_ready'])
     def test_two_sources_and_required_beats(self):
         sources={k:source(k) for k in ('a','b')}
-        shots=[shot('a','search',0,96),shot('a','search',96,192),shot('b','search',0,96),shot('b','search',96,168)]
+        shots=[shot('a','search',0,120),shot('a','search',120,240),shot('b','search',0,120),shot('b','search',120,210)]
         sharp={k:[20]*60 for k in sources}
         self.assertTrue(episode('haul',[15,30],shots,sources,sharp,required=('detail',),present=('detail',))['episode_footage_ready'])
         self.assertFalse(episode('haul',[15,30],shots,sources,sharp,required=('detail','sale'),present=('detail',))['raw_ready'])
@@ -38,7 +38,7 @@ class TestSufficiency(unittest.TestCase):
         sharp={k:[20]*60 for k in sources}
         out=distinct_hunt_sources(list(sources),sources,mapping,sharp,[12,15])
         self.assertEqual(set(x['src'] for x in out),{'store','rack','detail','glass'})
-        self.assertEqual(sum(x['output_frames'] for x in out),360)
+        self.assertEqual(sum(x['output_frames'] for x in out),448)       # four equal 112-frame selects inside 15 s
     def test_existing_receipts_distinguish_used_and_exposed(self):
         a,b,c='a'*64,'b'*64,'c'*64
         with tempfile.TemporaryDirectory() as directory:
@@ -64,7 +64,7 @@ class TestSufficiency(unittest.TestCase):
         self.assertEqual({x['src'] for x in picks},{'road','shop','cup'})
         self.assertEqual(set(roles),{'travel','cafe_exterior','morning'})
         self.assertEqual([x['shot']['src'] for x in alts],['short'])
-        self.assertEqual(sum(x['output_frames'] for x in picks),288)
+        self.assertEqual(sum(x['output_frames'] for x in picks),360)
         del sources['shop']
         picks,roles,_=morning_picks(sources,mapping,sharp,[15,15]);self.assertEqual(set(roles),{'travel','morning'})
         mapping['road']['capture']['cells']=['other']
@@ -72,5 +72,5 @@ class TestSufficiency(unittest.TestCase):
         picks,roles,_=morning_picks(sources,mapping,sharp,[15,15]);self.assertEqual(roles,['morning'])
     def test_repeated_time_rejected(self):
         with self.assertRaisesRegex(ValueError,'overlap'):
-            episode('haul',[15,30],[shot('a','search',0,96),shot('a','search',60,144)],{'a':source('a')},{'a':[20]*60})
+            episode('haul',[15,30],[shot('a','search',0,120),shot('a','search',75,180)],{'a':source('a')},{'a':[20]*60})
 if __name__=='__main__':unittest.main()
