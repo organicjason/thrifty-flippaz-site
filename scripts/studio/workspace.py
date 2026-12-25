@@ -10,6 +10,7 @@ import subprocess
 import sys
 import tempfile
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # intake imports this file as studio.workspace
 from motion import FPS, total_frames
 
 ROOT = Path(__file__).resolve().parents[2]
