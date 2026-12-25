@@ -70,17 +70,20 @@ No overlay on reviewed owner-screen evidence. No silent fallback on missing requ
 
 ## Native assets
 
-The four registered native Blender scenes are saved authoring examples with bundled media, not production-ready rigs for arbitrary footage. The existing catalog marks three as fixture-only. Explicit diagnostic replay requires `--fixture`:
+Use the existing scene and launcher, with actual HDRI lighting, paper maps and camera
+add-on in the scene's temporary working copy:
 ```sh
-python scripts/studio/effects_library.py native spatial-title "$TF_VFX_LIBRARY" /private/preview.png --frame 12 --fixture
+python scripts/studio/effects_library.py native product-reveal "$TF_VFX_LIBRARY" /private/preview.png \
+  --frame 48 --hdri studio_small_03 --paper --camera-rig DOLLY \
+  --scene-output /private/editable.blend
 ```
-The legacy product-reveal scene is rejected because of the embedded paper card and
-sample plate. Its archive and dependency bindings are preserved for authoring
-diagnosis; native replay is blocked even with `--fixture`. Do not use it in production
-or quietly substitute its original sample. The registered HDRIs, PBR maps and camera
-rig remain available independently; the old material/camera binding test does not
-establish a reusable scene for new footage. The Canvas node and real-footage analysis
-paths are unchanged. No asset files were moved or deleted.
+This preserves the calibrated source camera and choreography. The additional official rig
+is editable; selecting/animating it is a deliberate editorial step, never an automatic
+replacement of the matched camera. The optional BiRefNet still-matte binding is disabled until a network-isolated runtime
+passes privacy and image-quality checks; the verified weight is available for that test.
+Use Paper001 as physical roughness/normal while retaining the brand cream color. Asphalt001
+and Studio Small 09 are available in the same catalog; do not replace actual camera footage
+with texture plates. Verify imported materials in new scenes before using them.
 
 ## Bounded real-footage verification
 
@@ -97,3 +100,22 @@ These are private capability tests, not final creative output or live workflow d
 
 Paid Instant Compositor, license-gated ActionVFX and Blender-version-incompatible packs
 remain outside this install. No purchase or Blender upgrade.
+
+### Hunt: evidence-bound treatment, not fixture replay
+
+`scripts/studio/hunt_treatments.py SPEC MEDIA WORK OUTPUT.mp4` is a private
+review entry point using the verified effects-library root, the existing
+spatial-title scene/alpha compositor and Studio renderer. Supply ordered
+`moments` with role (`arrival`, `browse`, `inspection`, `exit`), staged
+`src` basename, source `at` seconds and `frames` at 24fps.
+An arrival with a reviewed `plane` (`corners` in 540×960 TL/TR/BR/BL order,
+approximate width/height `aspect`, optional `focal_px`) regenerates the
+native camera animation from actual optical flow; failed pose quality stops
+the review, rather than replaying bundled footage. The Blender scene's
+original typography, lighting and reveal curves remain in use. A reviewed
+inspection `point` (normalized xy at the first frame) enables existing TAPIR
+reticle/loupe nodes. Roles without evidence pass through cleanly. Original
+source audio is preserved through Studio. This is a planar approximation,
+not full camera reconstruction, automatic moment detection, or editorial
+approval. No private input or generated video is committed. Product-reveal
+remains rejected, and other native scenes remain fixture-only.
