@@ -272,7 +272,7 @@ class CompilerTest(unittest.TestCase):
         arc=dict(series='The_Hunt',recipe='sourcing_run',setup='A hunt',turn='Inspection',
                  payoff='A decision',journey='Another hunt',ending='Still looking',caption='On the hunt',
                  beats=[dict(beat='hunt_opening',purpose='Open the hunt',source='s01',effect='open_loop'),
-                        dict(beat='hunt_moment',purpose='Inspect it',source='s02',effect='evidence')],callback=cb)
+                        dict(beat='hunt_moment',purpose='Inspect it',source='s02',effect='evidence',evidence_slot=next(k for k,v in slots.items() if v['src']=='1.mp4' and v['at']==0 and v['dur']==1.25))],callback=cb)
         replies=[dict(story=arc,sources_seen={a:'Denim' for a in aliases})];calls=[]
         def respond(req,**kwargs):
             calls.append(json.loads(req.data))
@@ -280,9 +280,9 @@ class CompilerTest(unittest.TestCase):
             else:
                 schema=calls[-1]['response_format']['json_schema']['schema']
                 result=complete_fixture(schema,[dict(piece='hook'),
-                    dict(piece='footage',source='s02',technique='speed_ramp',details=dict(speed_ramp='hero_slowmo')),
+                    dict(piece='footage',source='s04',beat='hunt_opening',technique='speed_ramp',details=dict(speed_ramp='hero_slowmo')),
                     dict(piece='footage',source='s03',technique='published_story_callback',details=dict(callback_flashback=True),incoming=dict(picture='whip_pan')),
-                    dict(piece='reveal',source='s04',beat='hunt_moment',details=dict(lines=['Denim','The details'],sync_anchor='attack')),
+                    dict(piece='reveal',source='s02',beat='hunt_moment',details=dict(lines=['Denim','The details'],sync_anchor='attack')),
                     dict(piece='footage',source='s05'),dict(piece='signoff',source='s06')])
             return io.BytesIO(json.dumps(dict(choices=[dict(message=dict(content=json.dumps(result)))],usage={})).encode())
         offered=dict(story_id=key,series='The_Hunt',summary='Previous denim inspection',published_at=10,sha256='a'*64)

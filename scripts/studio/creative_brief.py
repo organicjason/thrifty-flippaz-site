@@ -122,7 +122,7 @@ def menu():
     return dict(identity=identity(), voice_references=voice_references(), series={
         name: dict(content_type=s['content_type'], goal=JOKES['surfaces'][s['content_type']]['goal'],
                    plot=BIBLE['plots'].get(s.get('plot_id'), ''), beats=[b[2] for b in s['beats']],
-                   seconds=s.get('seconds'), note=s.get('note', ''))
+                   seconds=s.get('seconds'), note=s.get('note', ''),profiles=s['profiles'])
         for name, s in BIBLE['series'].items()},
         recipes=sorted(LIBRARY['episode_recipes']))
 
@@ -143,13 +143,14 @@ def profile_parameters(profile):
                 quiet_bed_db=raw['quiet_bed_db'])
 
 
-def brief_for(series):
+def brief_for(series, profile=None):
     if series not in BIBLE['series']:
         raise ValueError('Unknown series: ' + str(series))
     s = BIBLE['series'][series]
     content = s['content_type']
     surface = JOKES['surfaces'][content]
-    profile = s['profiles'][0]
+    profile = profile or s['profiles'][0]
+    if profile not in s['profiles']:raise ValueError('Profile is not offered for this series')
     threads = [dict(id=t['id'], title=t['title'], premise=t['premise'], visual=t.get('visual', ''),
                     bridge=t.get('bridge', ''), beats=[dict(id=b['id'], stage=b['stage'], trigger=b['trigger'],
                                                             requires=b['requires'], example=b['example'])
@@ -206,10 +207,10 @@ def resolve_thread(story, facts, sources, aliases, bundle, callbacks):
         phrase=quote.rstrip('.!?')
         match=re.search(r'(?<![\w$])'+re.escape(phrase)+r'(?=$|\s|[,;:!?](?!\d)|\.(?!\d)|["}\]])',actual) if len(phrase)>=6 else None
         if match:
-            clause=re.split(r'[.;!?\n]',actual[:match.start()])[-1]
+            clause=re.split(r'[;!?\n]|\.(?!\d)',actual[:match.start()])[-1]+phrase+re.split(r'[;!?\n]|\.(?!\d)',actual[match.end():])[0]
             # A quotation embedded in a negated clause is not positive evidence.
             # No truth inference from a substring. Keep negative/ambiguous cases out.
-            if re.search(r"\b(?:not|never|no|didn['’]t|wasn['’]t|haven['’]t|cannot|can['’]t)\b",clause+' '+phrase):
+            if re.search(r"\b(?:not|never|no|didn['’]t|wasn['’]t|haven['’]t|cannot|can['’]t|if|might|may|could|maybe|hypothetical|supposedly|allegedly)\b",clause):
                 continue
             evidence[row['key']]=str(alias)+':'+hashlib.sha256(match.group().encode()).hexdigest()[:16]
     receipts=[]
@@ -250,7 +251,7 @@ def as_prompt(brief):
     if 'series' in brief and isinstance(brief['series'], dict) and 'name' not in brief['series']:
         out += ['', 'CHOOSE ONE SERIES THE FOOTAGE ACTUALLY SUPPORTS']
         for name, s in brief['series'].items():
-            out.append(f"- {name} ({s['content_type']}): {s['goal']} Beats: {' > '.join(s['beats'])}. {s['plot']} {s['note']}".strip())
+            out.append(f"- {name} ({s['content_type']}): {s['goal']} Beats: {' > '.join(s['beats'])}. {s['plot']} {s['note']} Compatible profiles: {', '.join(s['profiles'])}.".strip())
         if not isinstance(brief['recipes'], dict):
             out.append('Recipes: ' + ', '.join(brief['recipes']))
             return '\n'.join(out)
@@ -306,6 +307,8 @@ def check_story(story, brief):
     s = brief['series']
     if story.get('series') != s['name']:
         problems.append(f"series must be {s['name']}")
+    if story.get('profile') and story['profile'] != brief['profile']['name']:
+        problems.append('Profile must match the selected series brief')
     recipe = story.get('recipe')
     if recipe not in brief['recipes']:
         problems.append('recipe must be one of ' + ', '.join(brief['recipes']))
@@ -405,7 +408,12 @@ def editorial_problems(plan, sources):
         moments=[str(m.get('description') or '') for m in (src.get('moments') or []) if
                  isinstance(m,dict) and isinstance(m.get('start'),(int,float))
                  and isinstance(m.get('end'),(int,float)) and m['start']<end and m['end']>at]
-        return terms(str(src.get('description',''))+' '+str(src.get('objects',[]))+' '+' '.join(moments))
+        indexed=src.get('indexed_context',{}).get('moments',[])
+        moments += [str(m.get('evidence') or '')+' '+str(m.get('tags',{}).get('object',[])) for m in indexed
+                    if m.get('scope')=='review' and type(m.get('start_ms')) is int and type(m.get('end_ms')) is int
+                       and m['start_ms']/1000<end and m['end_ms']/1000>at]
+        if src.get('moments') or indexed:return terms(' '.join(moments))
+        return terms(str(src.get('description',''))+' '+str(src.get('objects',[])))
     visual=set().union(*(actual(s) for s in shots))
     # A real specific opening image can establish the stake better than a caption.
     # Never count a generic brand kicker or a poster caption as visual evidence.
@@ -435,7 +443,9 @@ def story_problems(plan, sources=()):
     story = plan.get('story')
     if not isinstance(story, dict) or story.get('series') not in BIBLE['series']:
         return ['Start with "story": choose a series from the menu, then its recipe, beats, ending']
-    return check_story(story, brief_for(story['series'])) + check_shots(story, plan.get('shots') or [], sources)
+    try:brief=brief_for(story['series'],story.get('profile'))
+    except ValueError:return ['Profile is not offered for this series']
+    return check_story(story, brief) + check_shots(story, plan.get('shots') or [], sources)
 
 
 if __name__ == '__main__':

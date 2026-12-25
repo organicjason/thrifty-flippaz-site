@@ -70,7 +70,11 @@ def hunt_ranges(label):
         return []
     if not valid_windows(label['subject'],label.get('windows'),label.get('duration')):
         return []
-    return [(w['start'],w['end']) for w in label['windows'] if w['use'] in HUNT_RANGES]
+    uses=set(HUNT_RANGES)
+    sequence=label.get('sequence') or {}
+    if label.get('origin')=='reviewed' and sequence.get('series')==HUNT and 'hunt_moment' in sequence.get('roles',[]):
+        uses.update(('inspection','denim_patch'))
+    return [(w['start'],w['end']) for w in label['windows'] if w['use'] in uses]
 
 
 def without_seconds(ranges, cut, fps):
@@ -92,7 +96,11 @@ def without_seconds(ranges, cut, fps):
 def allowed_frames(label, frames, fps, series):
     cut = label.get('sensitive_seconds') or []
     if series != HUNT:
-        return without_seconds([(0,frames)], cut, fps) if not label.get('windows') else []
+        if not label.get('windows'):return without_seconds([(0,frames)],cut,fps)
+        if label.get('private',True) or not valid_windows(label['subject'],label['windows'],label.get('duration')):return []
+        # A reviewed non-Hunt sequence keeps only its authorized action intervals.
+        if label.get('origin')!='reviewed' or (label.get('sequence') or {}).get('series')!=series:return []
+        return without_seconds([(math.ceil(w['start']*fps),min(frames,math.floor(w['end']*fps))) for w in label['windows'] if math.ceil(w['start']*fps)<min(frames,math.floor(w['end']*fps))],cut,fps)
     return without_seconds([(math.ceil(start*fps),min(frames,math.floor(end*fps)))
             for start,end in hunt_ranges(label) if math.ceil(start*fps)<min(frames,math.floor(end*fps))], cut, fps)
 

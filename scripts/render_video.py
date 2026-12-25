@@ -107,6 +107,7 @@ def detail_pin(pin,work,number,color):
 
 
 def render(graph,sources,bed,out):
+    need(graph.get('timeline_fps',graph.get('fps',30))==30,'legacy renderer requires its explicit 30fps graph; do not send Studio frames')
     work = out.parent
     style = profile_for(graph['style_profile'])
     need(graph['style_digest']==fingerprint(style),'template changed since compilation')

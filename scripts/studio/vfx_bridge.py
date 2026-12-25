@@ -42,7 +42,8 @@ class Bridge:
         if not all(np.isfinite(xy)) or not all(0<=v<=1 for v in xy):return None
         return [float(x) for x in xy]
     def sign_bounds(self,frame,i):
-        # OpenCV source measurement only: search the physical green storefront sign.
+        # OpenCV HSV contour geometry only. Greenness cannot identify a sign,
+        # a store, or any named entity. Context-driven effects use timed OCR/TAPIR instead.
         im=cv2.resize(frame,(540,960),interpolation=cv2.INTER_AREA)
         hsv=cv2.cvtColor(im,cv2.COLOR_RGB2HSV)
         m=cv2.inRange(hsv[:180],np.array([65,32,18]),np.array([110,255,160]))
@@ -60,7 +61,7 @@ class Bridge:
         b=np.array(b,dtype=float)
         if self.prior is not None:b=.68*b+.32*self.prior
         self.prior=b
-        self.logs.append({'frame':i,'tracked':True,'bounds':b.tolist()})
+        self.logs.append({'frame':i,'tracked':True,'bounds':b.tolist(),'semantic_status':'manual_hsv_geometry_only'})
         return b.tolist()
     def nodes(self,frame,i):
         # Direct explicit nodes, not automatic creative selection.

@@ -349,11 +349,25 @@ def monetary_mentions(text):
     for chunk in re.split(r'[;!?\n]|(?<!\d)\.(?!\d)|(?<=\d)\.(?!\d)',text.casefold()):
         for m in re.finditer(r'\$\s*(\d[\d,]*(?:\.\d{1,2})?)|\b(\d[\d,]*(?:\.\d{1,2})?)\s*(?:dollars?|bucks?)\b',chunk):
             prior=chunk[max(0,m.start()-75):m.start()]
-            if re.search(r"\b(?:not|never|didn['’]t|haven['’]t|unsold)\b",prior):continue
+            if re.search(r"\b(?:not|never|didn['’]t|haven['’]t|unsold|if|might|could|maybe|hypothetically)\b",prior):continue
             markers=re.findall(r'\b('+'|'.join(roles)+r')\b',prior)
             role=roles[markers[-1]] if markers else 'unspecified'
             out.add((role,Decimal((m.group(1) or m.group(2)).replace(',',''))))
     return out
+
+
+def scoped_sale_facts(src,shot):
+    """Only ledger facts tied to one exact unit in the selected original interval."""
+    index=src.get('indexed_context',{})
+    at=shot.get('at',0);end=at+shot.get('source_dur',shot['dur'])
+    units={u for m in index.get('moments',[]) if m.get('scope')=='review' and
+           type(m.get('end_ms')) is int and m['start_ms']/1000<end and m['end_ms']/1000>at
+           for u in m.get('tags',{}).get('unit',[])}
+    if len(units)!=1:return ''
+    sale=index.get('confirmed_sales',{}).get(next(iter(units)),{})
+    return '\n'.join('Verified '+role+': '+word+'$'+format(sale[key],'.2f')
+                     for key,role,word in [('price','sale','sold '),('shipping','shipping','')]
+                     if type(sale.get(key)) in (int,float))
 
 
 def monetary_problems(text,facts):
@@ -378,7 +392,7 @@ def strings(shot):
     return out
 
 
-def validate(plan, sources, facts, sharp, *, activity_only=False, owner_bundle=False, owner_soft_slots=()):
+def validate(plan, sources, facts, sharp, *, activity_only=False, owner_bundle=False, owner_soft_slots=(), owner_notes=None):
     probs, known = [], {s['src']: s for s in sources}
     allowed = numbers(facts)
     # Do not manufacture facts by combining unrelated observed numbers.
@@ -480,7 +494,14 @@ def validate(plan, sources, facts, sharp, *, activity_only=False, owner_bundle=F
         total += s['dur']
         # Speech cues are a separate, source-bound overlay, never a director-proposed fact.
         creative_strings=strings({k:v for k,v in s.items() if not (activity_only and k=='captions')})
-        if not activity_only:probs+=monetary_problems(' '.join(creative_strings),facts)
+        if not activity_only:
+            # Owner notes remain primary. Generated global ledger summaries cannot
+            # authorize another item's amount on this shot.
+            nonledger='\n'.join(line for line in facts.splitlines() if not line.startswith(('Verified sale:','Verified shipping:'))) if owner_notes is None else owner_notes
+            src=known.get(s.get('src'),{})
+            at=s.get('at',0);end=at+s['dur']
+            speech='\n'.join(c['text'] for c in src.get('verified_speech',[]) if type(c.get('start_ms')) is int and type(c.get('end_ms')) is int and at<=c['start_ms']/1000 and c['end_ms']/1000<=end)
+            probs+=monetary_problems(' '.join(creative_strings),nonledger+'\n'+speech+'\n'+scoped_sale_facts(src,s))
         for t in creative_strings:
             if t.strip().lower().rstrip('.') in bench:
                 probs.append(f"shot {i}: '{t}' copies a benchmark line word for word; write a new one in that voice")
@@ -586,7 +607,10 @@ def activity_plan(spans, morning, date, sources, sharp):
             card=dict(piece='footage')
         shots.append(dict(card,src=s['sha256']+'.MOV',source_use=s['evidence'],
                           at=s['source_frame']/render.FPS,dur=s['frames']/render.FPS))
-    plan=apply_motion(dict(shots=shots,recipe=recipe,benchmark=BENCHMARK,payoff=payoff),'b')
+    # Same selected episode's actual opening and ending, not a detached hook.
+    caption=' '.join(' '.join(x['lines']) for x in (shots[0],shots[-1]))
+    plan=apply_motion(dict(shots=shots,recipe=recipe,benchmark=BENCHMARK,payoff=payoff,
+                          story=dict(series='Morning_Grind' if morning else 'The_Hunt',caption=caption,caption_scope='activity_only')),'b')
     original=[(s['at'],s['dur']) for s in shots]
     errors=validate(plan,sources,stamp+' '+clock,sharp,activity_only=True)
     need(not errors and original==[(s['at'],s['dur']) for s in shots], 'Studio rejected scene plan')
@@ -686,6 +710,7 @@ def source_moments(src):
 
 def owner_slot_catalog(sources, sharp, *, preserve_onsets=()):
     """Enumerate mechanically legal choices; the Director still owns every editorial choice."""
+    from context_vfx import overlapping_speech
     slots, aliases, view = {}, {}, []
     for index, src in enumerate(sources, 1):
         alias = f's{index:02d}'
@@ -802,9 +827,7 @@ def owner_slot_catalog(sources, sharp, *, preserve_onsets=()):
             ambient=(not screen and src.get('has_audio') is True and dur>=1.25
                      and policy.get('subject') in ('road','coffee','carry','storefront','approach','entry','rack','fresh_rack','storage','work')
                      and isinstance(src.get('unattributed_speech_context'),list)
-                     and not any(isinstance(z,dict) and type(z.get('start_ms')) is int
-                                 and type(z.get('end_ms')) is int and z['start_ms']/1000<at+dur
-                                 and z['end_ms']/1000>at for z in speech))
+                     and not overlapping_speech(src,at,at+dur))
             slots[ident]['ambience']=ambient
             cut_seconds=policy.get('sensitive_seconds') or []
             def handle_frames(side):
@@ -995,7 +1018,7 @@ def _nonempty(value):
     return isinstance(value,str) and bool(value.strip())
 
 
-def story_problems(plan, sources, facts="", aliases=None, verified_callbacks=()):
+def story_problems(plan, sources, facts="", aliases=None, verified_callbacks=(), owner_notes=None):
     """Validate the episode contract and the adjacent-cut contract against exact source intervals."""
     problems=[]
     story=plan.get('story')
@@ -1010,7 +1033,11 @@ def story_problems(plan, sources, facts="", aliases=None, verified_callbacks=())
         problems.append('Caption must be dry house voice, no exclamation marks, max 2200 characters')
     elif numbers(caption)-numbers(facts):
         problems.append('Caption includes a number not in verified notes/transcript')
-    if isinstance(caption,str):problems+=monetary_problems(caption,facts)
+    if isinstance(caption,str):
+        problems+=monetary_problems(caption,facts)
+        indexed_units={unit for src in sources for unit in src.get('indexed_context',{}).get('confirmed_sales',{})}
+        if owner_notes is not None and len(indexed_units)>1:
+            problems+=monetary_problems(caption,owner_notes)
     if not isinstance(shots,list):
         return problems+['Return shot list']
     roles=story.get('shot_roles')
@@ -1034,6 +1061,7 @@ def story_problems(plan, sources, facts="", aliases=None, verified_callbacks=())
                     problems.append('Story beat '+str(beat.get('beat'))+' does not use its named evidence source')
         if story.get('callback') and story['callback'].get('story_id') not in verified_callbacks:
             problems.append('No verified callback evidence references supplied; use the series premise and voice without claiming a specific callback')
+    problems+=EC.evidence_window_problems(plan,sources)
     for i,join in enumerate(boundaries):
         if not isinstance(join,dict) or not _nonempty(join.get('why')) or join.get('picture') not in EC.PICTURE:
             problems.append(f'Boundary {i+1}: give a cut or match_cut and why the actual pictures connect')
@@ -1302,8 +1330,10 @@ def direct_owner_episode(msgs, sources, facts, sharp, owner_choices, media=None,
     story['required'].remove('shot_roles')
     story['properties']['series']={'type':'string','enum':list(cb.BIBLE['series'])}
     story['properties']['recipe']={'type':'string','enum':list(cb.LIBRARY['episode_recipes'])}
-    # The series establishes its profile. Do not ask the model to guess this metadata.
-    story['properties'].pop('profile');story['required'].remove('profile')
+    # The series supplies the allowed profiles. Null means its established default.
+    story['properties']['profile']={'anyOf':[{'type':'string','enum':list(cb.BIBLE['profiles'])},{'type':'null'}]}
+    story['properties']['beats']['items']['properties']['evidence_slot']={'anyOf':[{'type':'string','enum':list(slots)},{'type':'null'}]}
+    story['properties']['beats']['items']['required'].append('evidence_slot')
     # The conversation-derived thread requirements already exist in the Bible.
     # Obtain exact supporting excerpts in the same first story call; the shared
     # continuity chooser validates them against actual owner/indexed evidence.
@@ -1320,7 +1350,7 @@ def direct_owner_episode(msgs, sources, facts, sharp, owner_choices, media=None,
              'Use the owner note and observed footage as truth. Choose the most specific series whose complete beats are evidenced. '
              'Never switch a verified dollar amount to fit a different series; if the note describes an exact $20 sale reinvested in a hunt, '
              'Twenty_Dollar_Come_Up fits, not Forty_Dollars_Entered_Chat. An unfinished flip is an honest cliffhanger. '
-             'Plan every prescribed series beat in order with the exact evidence alias, purpose and primary viewer effect from the shared effect map. Never invent transactions or past posts. '
+             'Plan every prescribed series beat in order with the exact evidence alias, purpose and primary viewer effect from the shared effect map. Choose a compatible profile or null for the series default. For evidence and place effects, choose the exact supporting catalog evidence_slot from that source; keep its full interval visible in the edit. Other beats may use null. Never invent transactions or past posts. '
              'Use the source catalog, including the original screen evidence, to tell one continuous story. '
              'For thread_evidence, identify only required running-thread evidence keys supported by exact verbatim owner notes or the indexed source descriptions; otherwise return an empty array. Never use your own sources_seen summary as proof. '
              'Write original dry copy; no recycled benchmark phrasing.'),
@@ -1330,7 +1360,9 @@ def direct_owner_episode(msgs, sources, facts, sharp, owner_choices, media=None,
     locked=raw['story']
     if requested_series and locked['series']!=requested_series:
         raise ValueError('Story does not match requested canonical series')
-    selected=cb.brief_for(locked['series'])
+    try:selected=cb.brief_for(locked['series'],locked.get('profile'))
+    except ValueError:
+        retain_owner_diagnostics([dict(attempt=1,raw=raw,errors=['Profile not offered for series'])]);return None
     locked['profile']=selected['profile']['name']
     if selected['series']['recipe']:
         locked['recipe']=selected['series']['recipe']
@@ -1343,6 +1375,12 @@ def direct_owner_episode(msgs, sources, facts, sharp, owner_choices, media=None,
         # Prior receipt verifies prior publication, not newly asserted current joke evidence.
         errors.append('Historical callback cannot supply unverified beat evidence; use null/empty')
     for b in locked['beats']:
+        if b.get('effect') in ('evidence','place') or 'evidence_slot' in b:
+            slot=slots.get(b.pop('evidence_slot',None))
+            if slot and slot['src']==aliases.get(b.get('source')):
+                b['evidence_window']=dict(src=slot['src'],start=slot['at'],end=slot['at']+slot['dur'],use=slot['source_use'])
+            elif b.get('effect') in ('evidence','place') or slot:
+                errors.append('Evidence/place beat needs a valid supporting interval from its named source')
         if b.get('effect') not in LIBRARY['effects']:
             errors.append('Every locked story beat must name one existing viewer effect')
     if locked['series']=='Forty_Dollars_Entered_Chat' and '40' not in numbers(facts):
@@ -1417,8 +1455,8 @@ def direct_owner_episode(msgs, sources, facts, sharp, owner_choices, media=None,
     soft={tuple(s[k] for k in ('src','at','dur','source_use')) for s in slots.values() if s.get('soft')}
     if not problems:
         plan=EC.editorial_intent(plan,sources,selected,music)
-        problems=validate(plan,sources,facts,sharp,owner_bundle=True,owner_soft_slots=soft)
-        problems+=story_problems(plan,sources,facts,aliases,offered)
+        problems=validate(plan,sources,facts,sharp,owner_bundle=True,owner_soft_slots=soft,owner_notes=owner_notes)
+        problems+=story_problems(plan,sources,facts,aliases,offered,owner_notes=owner_notes)
         if not problems:
             # A material missing stake/cut connection is a terminal editorial failure.
             # Never pay for a retry or deliver a warning-only plan as complete.
@@ -1633,9 +1671,10 @@ def main(media, out, notes, motion=None):
     if requested_series and plan.get('story',{}).get('series')!=requested_series:
         raise ValueError('Director did not preserve requested series')
     plan = apply_motion(plan, motion)
+    plan['timeline_fps']=render.FPS
     if requested_series:plan['requested_series']=requested_series
     # Private sealed plan records voice direction in both production model paths.
-    brief=cb.brief_for(plan['story']['series']) if owner_choices else cb.menu()
+    brief=cb.brief_for(plan['story']['series'],plan['story'].get('profile')) if owner_choices else cb.menu()
     plan['creative_brief']=brief
     plan['creative_brief_sha256']=hashlib.sha256(json.dumps(brief,sort_keys=True,ensure_ascii=False).encode()).hexdigest()
     if evidence_binding is not None:

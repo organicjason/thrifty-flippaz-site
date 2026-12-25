@@ -607,9 +607,9 @@ def shot_context(plan,manifest,mapping,sources,*,apply=False):
             shot['source_context_ref']=refs
             # Candidate geometry can aid a specific emphasis, not decide what the
             # viewer should look at in a calm, place, speech or evidentiary beat.
-            from context_vfx import intent
+            from context_vfx import intent,timed_object_match,overlapping_speech
             meaning=intent(plan,shot,shot_index if shot_index<len(primary) else -1,src)
-            if (meaning['effect']=='emphasis' and meaning['context_role']=='inspection' and shot.get('camera')!='static' and refs.get('framing_candidate') and not shot.get('focal') and not shot.get('vfx')
+            if (meaning['effect']=='emphasis' and meaning['context_role']=='inspection' and shot.get('camera')!='static' and refs.get('framing_candidate') and pts and not overlapping_speech(src,start,end) and timed_object_match(src,pts[0]['label'],data['subjects'][refs['object_sample_indices'][0]]['at'],data['subjects'][refs['object_sample_indices'][-1]]['at']) and not shot.get('focal') and not shot.get('vfx')
                 and not src.get('policy',{}).get('owner_review') and src.get('policy',{}).get('subject')!='screen'
                 and (plan.get('motion')=='b' or 'output_frames' in shot or 'profile_grade' in shot)
                 and shot.get('piece') in ('footage','tag','callout','reveal')):

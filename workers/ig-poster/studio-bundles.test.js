@@ -1,7 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import {phonePicker} from "./studio-upload.js";
-import {readFileSync,writeFileSync} from "node:fs";
+import {writeFileSync} from "node:fs";
 import path from "node:path";
 import {studioBundleReview,confirmSheet} from "./studio-bundles.js";
 const base="https://tf-ig-poster.thriftyflippaz.workers.dev";
@@ -60,8 +60,8 @@ test("one selected original or all originals are valid bundles",async()=>{
 test("phone picker requires context and sends the original files with one batch note",async()=>{
   const {env,db}=await fixture();
   env.STATE.put=async(k,v)=>db.set(k,v);
-  const originals=["asolo-acadia-mid-gtx-wide-front.jpg","asolo-acadia-mid-gtx-wide-size-label.jpg"];
-  const files=originals.map(name=>new File([readFileSync(new URL("../../public/assets/"+name,import.meta.url))],name));
+  const originals=["fixture-original.jpg","fixture-detail.jpg"];
+  const files=originals.map((name,i)=>new File([new Uint8Array([255,216,255,224,i,42,255,217])],name));
   const ui=Object.fromEntries(["phoneFiles","uploadBatch","uploadNote","uploadStatus","dictateBatch"].map(k=>[k,{value:""}]));
   ui.phoneFiles.files=files;
   const saved={document:globalThis.document,window:globalThis.window,fetch:globalThis.fetch};

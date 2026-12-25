@@ -1050,6 +1050,10 @@ def verify_context_inputs(plan,media):
 
 
 def render(plan, media, out):
+    if plan.get('timeline_fps',plan.get('fps',FPS))!=FPS:raise ValueError('Studio requires its explicit 24fps plan; do not send legacy frames')
+    if plan.get('source_context_handoff'):
+        from edit_compiler import evidence_window_problems
+        if evidence_window_problems(plan,plan['source_context_handoff'].get('evidence',[])):raise ValueError('Locked evidence interval missing before render')
     verify_context_inputs(plan,media)
     shots = plan['shots']
     # Fail before encoding if an explicitly authored effect is unavailable.

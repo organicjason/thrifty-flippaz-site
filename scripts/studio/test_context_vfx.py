@@ -11,7 +11,7 @@ import external_vfx as E
 from vfx_bridge import Bridge
 
 def source():
-    return dict(src='sample.mp4',kind='video',policy=dict(subject='object',use='inspection'))
+    return dict(src='sample.mp4',kind='video',policy=dict(subject='object',use='inspection'),indexed_context=dict(moments=[dict(scope='review',use='inspection',start_ms=0,end_ms=2000,tags=dict(object=['chair']))]))
 
 def shot():
     return dict(src='sample.mp4',piece='footage',at=0,dur=3,camera='static',beat='detail',

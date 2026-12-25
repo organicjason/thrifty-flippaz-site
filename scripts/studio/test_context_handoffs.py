@@ -72,7 +72,7 @@ class ContextHandoffs(unittest.TestCase):
             shot=plan['shots'][0]
             self.assertEqual(shot['source_context_ref']['ocr_sample_indices'],[0])
             self.assertEqual(shot['source_context_ref']['object_sample_indices'],[2,3,4,5])
-            self.assertEqual(shot['focal'],[.7,.4])
+            self.assertNotIn('focal',shot) # source-wide chair words cannot qualify unrelated samples
             self.assertEqual(plan['shots'][1]['source_context_ref']['status'],'generated_graphic_no_source')
             self.assertTrue(A.shot_context(plan,'unused',self.mapping,[src]))
             shot['source_context_ref']['ocr_sample_indices']=[]

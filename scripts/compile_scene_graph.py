@@ -248,7 +248,7 @@ a current status, tally, item detail or outcome. Do not infer events, prices or 
             need(proof.get(role),'missing outcome evidence')
     if series=='Treasure_Acquired':
         need(len(proof.get('detail_1_and_2',()))>=2,'need two distinct supported details')
-    return dict(project=BIBLE['project'],series=series,content_type=route['content_type'],plot_id=route['plot_id'],
+    return dict(project=BIBLE['project'],timeline_fps=FPS,series=series,content_type=route['content_type'],plot_id=route['plot_id'],
                 style_profile=name,style_version=style['version'],style_digest=fingerprint(style),format='Reel',viewer_payoff=plan['payoff'],total_duration_sec=sum(s['frames'] for s in scenes)/FPS,
                 audio_track=dict(voice_clips=voices,music_bed=style['default_music_bed'],ducking_db=-18),
                 scenes=scenes,qa_verification=dict(object_shown_first_clean=True,zero_invented_dialogue=True,

@@ -9,7 +9,7 @@ import math
 
 FPS=24
 MAX_EFFECTS=3
-VERSION=3
+VERSION=4
 SUPPORTED_EFFECTS={'inspection':('evidence','emphasis'),'place_context':('place','emphasis')}
 # Existing labels are not synonyms: preserve the original timed role and
 # translate only to a capability grouping. Interior is place, not arrival.
@@ -27,7 +27,7 @@ def capability_summary(src):
                 if src.get('kind')=='video' and policy.get('subject')!='screen' else {},
                 conditions='final exact shot interval, timed verified text or candidate emphasis geometry, privacy, speech, visibility',
                 registered_manual_node_ids=CATALOG['node_ids'],
-                native_recipes={k:v.get('reference_role') for k,v in CATALOG['blender'].items()},
+                native_recipes={k:dict(reference_role=v.get('reference_role'),selection='reviewed_manual_binding_only') for k,v in CATALOG['blender'].items()},
                 manual_only='manual reviewed geometry, track/mask/plane/material and exact source required; registration is not automatic selection',
                 unmeasured=['hand-object interaction','pose','surface material','plane corners','environment layout'])
 
@@ -43,7 +43,11 @@ def intent(plan,shot,index,src):
     if beat.get('effect') and trace.get('effect') and beat['effect']!=trace['effect']:
         raise ValueError('Story and compiler viewer effect disagree')
     return dict(source_use=use,subject=policy.get('subject'),observed_subject=policy.get('observed_subject',policy.get('subject')),context_role=group,
-                beat=shot.get('beat'),effect=effect,purpose=beat.get('purpose'))
+                beat=shot.get('beat'),effect=effect,purpose=beat.get('purpose'),
+                continuity={side:{k:join.get(k) for k in ('picture','sound','why','picture_frames')}
+                            for side,j in (('incoming',index-1),('outgoing',index))
+                            if index>=0 and 0<=j<len(plan.get('boundaries',[]))
+                            for join in [plan['boundaries'][j]]})
 def sha(v):
     return hashlib.sha256(json.dumps(v,sort_keys=True,separators=(',',':'),allow_nan=False).encode()).hexdigest()
 
@@ -89,9 +93,10 @@ def overlapping_speech(src,start,end):
                 a,b=r['start_ms']/1000,r['end_ms']/1000
             else:a,b=r.get('start'),r.get('end')
             if type(a) not in (int,float) or type(b) not in (int,float) or a<end and b>start:return True
-    if not src.get('unattributed_speech_context') and not src.get('verified_speech'):
-        for a,b in src.get('full_audio_activity',src.get('technical_analysis',{}).get('audio_activity',[])):
-            if a<end and b>start:return True
+    # A partial legacy recognition receipt cannot certify silence between cues.
+    # Audible activity stays uncertain unless the exact interval is silent.
+    for a,b in src.get('full_audio_activity',src.get('technical_analysis',{}).get('audio_activity',[])):
+        if a<end and b>start:return True
     return False
 
 def text_seed(shot,ref,n,role):
@@ -126,7 +131,17 @@ def text_seed(shot,ref,n,role):
     return dict(kind='verified_timed_text',frame=f,point=point,size=size,canonical=canonical,
                 observation_ms=g['at_ms'],geometry_sha256=sha(g))
 
-def stable_seed(shot,ref,n):
+def timed_object_match(src,label,start,end):
+    candidates=[]
+    for m in src.get('indexed_context',{}).get('moments',[]):
+        if m.get('scope')!='review' or m.get('use') not in ('inspection','identification','denim_patch'):continue
+        a,b=m.get('start_ms'),m.get('end_ms')
+        if type(a) is int and type(b) is int and a/1000<=start and end<b/1000:
+            candidates.extend(m.get('tags',{}).get('object',[]))
+    return {str(v).strip().casefold() for v in candidates}=={str(label).strip().casefold()}
+
+
+def stable_seed(shot,ref,n,src):
     rows=ref.get('spatial_samples',[])
     for i in range(len(rows)-1):
         a,b=rows[i:i+2]
@@ -146,6 +161,7 @@ def stable_seed(shot,ref,n):
         if any(d!=(None,None) and not portrait(*d) for d in dims):continue
         if any(d==(None,None) for d in dims) and not portrait_stream(ref):continue
         q,r=boxes
+        if not timed_object_match(src,q['label'],a['at'],b['at']):continue
         if max(abs(q[k]-r[k]) for k in ('x','y','w','h'))>.10:continue
         point=project(shot,q['x'],q['y'],f,n)
         if permitted_seed(point):
@@ -172,9 +188,15 @@ def proposal(shot,src,meaning):
         return None,dict(status='intent_not_supported_by_recipe')
     seed=text_seed(shot,ref,n,role)
     if seed is None and role=='inspection' and effect=='emphasis':
-        seed=stable_seed(shot,ref,n)
+        seed=stable_seed(shot,ref,n,src)
     if seed is None:return None,dict(status='no_qualified_spatial_anchor')
     start=seed['frame'];end=min(n,start+48)
+    # Preserve the existing transition's visible lead/tail. Do not start/stop
+    # a tracked treatment inside a cross-shot animation.
+    continuity=meaning.get('continuity',{})
+    incoming=continuity.get('incoming',{}).get('picture_frames') or 0
+    outgoing=continuity.get('outgoing',{}).get('picture_frames') or 0
+    if start<incoming or end>n-outgoing:return None,dict(status='continuity_transition_priority')
     a=float(shot.get('at',0))+start/FPS;b=float(shot.get('at',0))+end/FPS
     if overlapping_speech(src,float(shot.get('at',0)),float(shot.get('at',0))+n/FPS):return None,dict(status='speech_priority')
     point=seed['point']
@@ -220,7 +242,8 @@ def resolve(plan,sources,*,apply=False):
         meaning=intent(plan,shot,i,src)
         if shot.get('vfx') and (apply or decision.get('status')=='manual'):
             validate_shot(shot)
-            offers.append((i,None,dict(status='manual',spec_sha256=sha(shot['vfx']),meaning=meaning)));continue
+            manual_status='manual_hsv_geometry_only' if any(n.get('track_sign') for n in shot['vfx']['nodes']) else 'manual_review_required'
+            offers.append((i,None,dict(status='manual',spec_sha256=sha(shot['vfx']),meaning=meaning,semantic_status=manual_status)));continue
         spec,decision=proposal(shot,src,meaning)
         decision['meaning']=meaning
         offers.append((i,spec,decision))

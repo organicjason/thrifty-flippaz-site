@@ -202,6 +202,13 @@ def project_index(memory, timeline, digests, memory_key=None):
                    capture=captures.get(h,{'status':'not_indexed'}),chronology=groups.get(h),
                    status='indexed' if row else 'not_indexed',moments=[],context_leads=[],
                    coverage=idx.get('retention',{}).get(h,{'status':'not_indexed'}))
+        hint=memory.get('chapter_hints',{}).get(h,{})
+        ref=hint.get('note_ref',{})
+        if row.get('private') is False and ref.get('scope')=='private_grouping_hint' and re.fullmatch('[a-f0-9]{64}',ref.get('sha256','')):
+            # Keep meaning (chapter and grouping relation), not the private Drive ID
+            # or raw note in the model-facing projection. Owner batch notes remain distinct.
+            entry['chapter_context']={k:hint[k] for k in ('chapter','since','item','suggest','hunt','lead') if k in hint}
+            entry['chapter_context']['note_ref']={'sha256':ref['sha256'],'scope':ref['scope']}
         # Match relationships are leads, not clearance. Private source nodes stay in
         # the referenced memory, not in the editorial packet.
         if row.get('private') is False:

@@ -60,23 +60,9 @@ def eligible(s,src):
         return False
     start=float(s.get('at',0))
     end=start+float(s.get('source_dur',s['dur']))
-    for key in ('unattributed_speech_context','speech_cues','verified_speech'):
-        for cue in src.get(key) or []:
-            if not isinstance(cue,dict):
-                return False
-            lo,hi=cue.get('start_ms'),cue.get('end_ms')
-            if isinstance(lo,(int,float)) and isinstance(hi,(int,float)):
-                lo,hi=lo/1000,hi/1000
-            else:
-                lo,hi=cue.get('start'),cue.get('end')
-            if not isinstance(lo,(int,float)) or not isinstance(hi,(int,float)) or lo<end and hi>start:
-                return False
-    # In non-owner / legacy recordings missing speech context, measured audible
-    # activity is not proof of speech but is an uncertainty: avoid muting it.
-    if not src.get('unattributed_speech_context') and not src.get('verified_speech'):
-        for a,b in src.get('full_audio_activity',src.get('technical_analysis',{}).get('audio_activity',[])):
-            if a<end and b>start:return False
-    return True
+    from context_vfx import overlapping_speech
+    return not overlapping_speech(src,start,end)
+
 
 def select_context_slot(slots, view, sharp, *, subject=None, source_use=None, duration, verified_text=None,
                         allow_generic=False, used_sources=(), anchor="quality"):
@@ -293,7 +279,7 @@ def editorial_intent(plan,sources,brief,music=None):
         if j.get('sync_anchor') in (None,'auto'):
             j['sync_anchor']='attack' if music and ok and effect in ('momentum','emphasis','continuity') else 'grid'
         if j.get('picture') not in PICTURE: raise ValueError('Unknown selected picture technique')
-    p['editorial_decisions']=dict(profile=brief['profile']['name'],shots=trace,
+    p['editorial_decisions']=dict(profile=brief['profile']['name'],shots=trace,editorial_status='technical_binding_only_review_required',
         profile_parameters=settings,beat_effects={b['beat']:b.get('effect') for b in story['beats']})
     return p
 
@@ -305,6 +291,27 @@ def graphic_anchor(s):
     if piece=='sticker' and s.get('tag'):return 45
     if piece in ('ladder','stat') and len(s.get('rows',[]))>=2:return 30
     return None
+
+def evidence_window_problems(plan,sources):
+    """Technical preservation of the chosen evidence interval, not a claim of visual truth."""
+    known={s['src']:s for s in sources}
+    out=[]
+    for beat in plan.get('story',{}).get('beats',[]):
+        w=beat.get('evidence_window')
+        if w is None:continue # historical plans have no explicitly locked interval
+        matched=[]
+        for shot in plan['shots']:
+            if shot.get('beat')!=beat.get('beat') or shot.get('src')!=w.get('src') or shot.get('source_use')!=w.get('use'):continue
+            start=shot.get('at',0);end=start+shot.get('source_dur',shot['dur'])
+            if (start<=w['start']+1e-6 and end>=w['end']-1e-6 and not shot.get('callback_media')
+                    and shot.get('speed_ramp') in (None,'none') and not shot.get('montage_curve')
+                    and abs(shot.get('source_dur',shot['dur'])-shot['dur'])<1e-6):
+                # Stills have a single source frame; output duration is irrelevant.
+                matched.append(shot)
+            elif known.get(shot.get('src'),{}).get('kind')!='video' and start==w['start']==0:matched.append(shot)
+        if not matched:out.append('Locked evidence interval missing from beat '+str(beat.get('beat')))
+    return out
+
 
 def compile_plan(plan,sources,music=None):
     """Called after normal #335 validation. No raw model clocks or new source reads.
@@ -378,6 +385,9 @@ def compile_plan(plan,sources,music=None):
         if anchor not in ANCHORS:problems.append('Unknown cut anchor')
         if anchor!='attack' or not music:continue
         a,c=shots[i:i+2]
+        protected={beat['beat'] for beat in p.get('story',{}).get('beats',[]) if beat.get('evidence_window')}
+        if a.get('beat') in protected or c.get('beat') in protected:
+            b['attack_status']='unavailable: locked evidence hold';continue
         from render import piece_min_frames
         if not (ok(i) and ok(i+1) and no_bridge(i) and no_bridge(i+1)
                 and not a.get('montage_curve') and not c.get('montage_curve')
@@ -432,6 +442,7 @@ def compile_plan(plan,sources,music=None):
             for i,b in enumerate(joins)]
         if music:audit['music']=dict(applied=True,source=music.get('src'),offset=music.get('at'),profile_gain_db=music.get('profile_gain_db'))
         audit['unmatched_shots']=[r['shot'] for r in audit['shots'] if not r['matched'] and r.get('requested_resolved') is not True]
+    problems+=evidence_window_problems(p,sources)
     if changes:p['compiled_edits']=changes
     if sum(frames(s) for s in shots)<=0 or (not p.get('frame_authored') and sum(frames(s) for s in shots)>30*FPS):problems.append('Compiled timeline duration invalid')
     return p,problems

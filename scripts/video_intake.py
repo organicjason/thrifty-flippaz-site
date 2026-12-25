@@ -754,7 +754,7 @@ def review_cut(d, ai, batch, indexed, checkpoint):
                    effect_preset='raw_clean' if i==1 else 'detail_hold',
                    overlay_text=None,callout_pin=None)
               for i,(s,c) in enumerate(zip(slots,plan['cuts']),1)]
-    graph = dict(series='The_Hunt',review_only=True,capture_order=batch,style_profile=name,
+    graph = dict(series='The_Hunt',timeline_fps=30,review_only=True,capture_order=batch,style_profile=name,
                  style_digest=fingerprint(style),total_duration_sec=sum(s['frames'] for s in scenes)/30,
                  scenes=scenes,audio_track=dict(music_bed='none',voice_clips=[]),qa_verification={})
     checkpoint()

@@ -81,7 +81,7 @@ class StoryContinuityTest(unittest.TestCase):
         arc=dict(series='The_Hunt',recipe='sourcing_run',setup='A hunt',turn='Inspection',
                  payoff='Decision',journey='Another hunt',ending='Still looking',caption='On the hunt',
                  beats=[dict(beat='hunt_opening',purpose='Open the hunt',source='s01',effect='open_loop'),
-                        dict(beat='hunt_moment',purpose='Inspect it',source='s02',effect='evidence')],callback=None)
+                        dict(beat='hunt_moment',purpose='Inspect it',source='s02',effect='evidence',evidence_slot=next(k for k,v in slots.items() if v['src']=='b.mp4' and v['at']==0 and v['dur']==1.25))],callback=None)
         # Capture the actual JSON at the HTTP boundary. No paid model, Drive or rendering.
         import openai_budget
         requests=[]

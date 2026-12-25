@@ -748,6 +748,10 @@ def record_memory(d, work, reviewed, observations, anchors=None, timeline=None, 
             del visual_labels[h]
     links,_=connect(d,visual_labels,original,features,events,checkpoint, membership)
     result['moment_index']=matrix(labels,events,links)
+    # Preserve the original chapter receipt reference in the private memory, not
+    # its lossy grouping vocabulary or a reinterpreted claim.
+    result['chapter_hints']={h:{k:v for k,v in hint.items() if k in ('chapter','since','item','suggest','hunt','lead','note_ref')}
+                             for h,hint in getattr(d,'hints',{}).items() if h in labels}
     result['match_ranges']=links
     if getattr(d,'story_context',False):
         excluded={h for h,k in d.intents.items() if k=='exclude_test'}

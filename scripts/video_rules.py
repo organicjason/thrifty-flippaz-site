@@ -102,8 +102,9 @@ def label_format():
         return dict(type='object',properties=fields,required=list(fields),additionalProperties=False)
     def choice(values):
         return dict(type='string',enum=list(values))
-    span=obj(dict(start=dict(type='integer'),end=dict(type='integer'),
-                  use=choice(['approach','interior','location_only','search','rollout','inspection','denim_patch','morning','travel'])))
+    from video_labels import RANGE_USES
+    window_uses=sorted(set().union(*RANGE_USES.values(),*(set([v]) for k,v in USES.items() if k not in ('screen','unknown'))))
+    span=obj(dict(start=dict(type='integer'),end=dict(type='integer'),use=choice(window_uses)))
     # Jay 2026-12-15: people, shoppers, staff and names never hold footage. Only readable
     # phone, bank/card account numbers or a home address are cut out, by second, not by clip.
     fields=dict(sensitive=dict(type='array',items=dict(type='integer')),subject=choice(USES),
@@ -142,7 +143,7 @@ def checked_label(answer,duration):
     if cut:
         row['sensitive_seconds']=sorted(cut)
     windows=answer.get('windows')
-    if subject in HUNT_SHOTS | {'road','coffee'}:
+    if subject in HUNT_SHOTS | {'road','coffee'} or windows:
         if not windows or not isinstance(windows,list):
             return label_hold('no evidence windows')
         spans=[]
@@ -193,7 +194,8 @@ def ai_label(info, sheet, budget=None):
               "location_only, approach to approach, entry to interior, rack to search, fresh_rack to "
               "rollout while it moves then search, inspection to search while browsing then inspection "
               "for actual detail. Never count a label close-up as browsing. Use inspection only in store. "
-              "A separate object outside the store is object. Return [] for subjects without a mapping.")
+              "A separate object outside the store is object. For other physical subjects use only their canonical action, when visible: "+
+              ", ".join(k+" to "+v for k,v in USES.items() if k not in ('screen','unknown','coffee','road') and k not in {'storefront','approach','entry','rack','fresh_rack','inspection'})+". Return [] only where no action is visible.")
     prompt += (" For coffee return morning windows showing the drink, for road return travel "
                "windows showing a walk or journey. Omit unrelated, black, frozen or unusable cells. "
                "Include the entire continuous action where visible. Do not guess at hidden details.")
