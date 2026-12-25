@@ -10,7 +10,8 @@ class TestCreativeBrief(unittest.TestCase):
             brief = cb.brief_for(name)
             text = cb.as_prompt(brief)
             self.assertTrue(brief['threads'], name)
-            self.assertTrue(brief['examples'], name)
+            self.assertTrue(brief['voice_references'], name)
+            self.assertTrue(all(e['matches'] for e in brief['examples']), name)
             for needle in (cb.JOKES['voice'], cb.JOKES['catch_up'], cb.BIBLE['story'], 'HOW A CUT IS JUDGED',
                            'MEASURED EXAMPLES', name):
                 self.assertIn(needle, text, name)
@@ -18,7 +19,7 @@ class TestCreativeBrief(unittest.TestCase):
     def test_brief_carries_the_sources_it_claims(self):
         brief = cb.brief_for('What_Sold')
         self.assertEqual(brief['identity']['standards'], cb.STANDARDS)
-        self.assertEqual({e['id'] for e in brief['examples']}, set(cb._examples()))
+        self.assertEqual({e['id'] for e in brief['examples']}, {'major_score_v4'})
         self.assertEqual(brief['examples'][0]['category'], 'results_followups')  # same kind of story first
         technique = brief['recipes']['sale_reveal'][0]
         self.assertTrue(technique['why'] and technique['avoid'])
@@ -43,7 +44,8 @@ class TestCreativeBrief(unittest.TestCase):
 
     def test_actual_annotated_moments_reach_both_prompts_without_drive_ids(self):
         refs=cb.voice_references()
-        self.assertGreaterEqual(len(refs),12)
+        self.assertEqual(len(refs),13)
+        self.assertNotIn("voice-14-", cb.identity_prompt(cb.menu()))
         all_text=cb.identity_prompt(cb.menu())
         self.assertIn("HISTORICAL GOLDEN SNAPSHOTS",all_text)
         self.assertIn("voice-10-1",all_text)
@@ -54,6 +56,20 @@ class TestCreativeBrief(unittest.TestCase):
         self.assertNotIn("voice-13-1",selected)
         self.assertIn("[Expertise]",selected)
         self.assertIn("[Expertise]",all_text)
+
+    def test_reference_selection_does_not_force_unrelated_examples(self):
+        cases={'The_Hunt': (['goodwill_haul_v1'], []),
+               'What_Sold': (['major_score_v4'], ['major-score-frames-2s.jpg']),
+               'Treasure_Acquired': (['patina_v6'], ['patina-frames-1s.jpg']),
+               'Morning_Grind': ([], [])}
+        for series,(ids,sheets) in cases.items():
+            brief=cb.brief_for(series)
+            self.assertEqual([e['id'] for e in brief['examples']],ids)
+            self.assertEqual(cb.benchmark_sheets_for(brief),sheets)
+            self.assertTrue(brief['voice_references'])
+        self.assertEqual(cb.full()['examples'],[])
+        self.assertEqual(cb.benchmark_sheets_for(cb.full()),[])
+        self.assertNotIn('voice-14-',cb.as_prompt(cb.brief_for('Morning_Grind')))
 
     def test_deterministic_visual_gate_accepts_evidence_not_a_forced_joke(self):
         import direct

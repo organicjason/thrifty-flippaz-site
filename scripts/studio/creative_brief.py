@@ -74,7 +74,7 @@ def voice_references(series=None):
     result=[]
     for record in records:
         ref=manifest.get(record["video_id"])
-        if not ref or ref["name"]!=record["video"]:
+        if not ref or ref.get("reference_role") != "reference" or ref["name"]!=record["video"]:
             continue
         moments=[m for m in record["moments"]
                  if not series or m["id"].split("-")[1] in chosen]
@@ -95,7 +95,7 @@ def identity_prompt(brief):
     if i["standards"]:
         out += ["Jay's editorial standards:"]+[f"- {k}: {v}" for k,v in i["standards"].items()]
     out += ["Rhythm:"]+["- "+r for r in i["rhythm"]]+["Rules:"]+["- "+r for r in i["rules"]]
-    out += ["", "HISTORICAL GOLDEN SNAPSHOTS — ACTUAL WORDS AND DELIVERY; references only, not facts about today's footage. Adapt the mechanism; do not borrow the lines, evidence or historical numbers."]
+    out += ["", "HISTORICAL GOLDEN SNAPSHOTS — ACTUAL WORDS AND DELIVERY; references only, not facts about today's footage. Adapt the editorial mechanism and visual delivery to the actual footage; never recreate a reference scene, card or layout, or borrow the lines, evidence or historical numbers."]
     for r in brief.get("voice_references",[]):
         out.append("- Decision: "+r["choice"])
         for m in r["moments"]:
@@ -176,7 +176,7 @@ def brief_for(series):
                                    direction=st.get('direction', ''), cues=st.get('cues', {}),
                                    requires=st['requires'], optional=st.get('optional'),
                                    repeat=st.get('repeat', 1), retime=st.get('retime', False)) for st in e['steps']])
-                  for key, e in sorted(examples.items(), key=lambda kv: kv[1]['category'] != content)])
+                  for key, e in sorted(examples.items()) if e['category'] == content])
 
 
 def resolve_thread(story, facts, sources, aliases, bundle, callbacks):
@@ -220,7 +220,7 @@ def resolve_thread(story, facts, sources, aliases, bundle, callbacks):
 
 def full():
     """Everything a story step needs before it has chosen a series: the series menu plus the
-    series-independent craft (recipes, principles, every thread, every measured example)."""
+    series-independent craft (recipes, principles, every thread). Exact edit timing waits until a series is chosen."""
     any_series = next(iter(BIBLE['series']))
     craft = brief_for(any_series)
     threads = [dict(id=t['id'], title=t['title'], premise=t['premise'], visual=t.get('visual', ''),
@@ -229,7 +229,14 @@ def full():
                                                        for b in t['beats']]) for t in JOKES['threads']]
     return dict(menu(), recipes=craft['recipes'], principles=craft['principles'], threads=threads,
                 effects=craft['effects'], techniques=craft['techniques'],
-                examples=[dict(e, matches=False) for e in craft['examples']], looks=JOKES['visual_language'])
+                examples=[], looks=JOKES['visual_language'])
+
+
+def benchmark_sheets_for(brief):
+    """Only show visual timing sheets linked to the selected measured examples."""
+    sheets={'major_score_v4': 'major-score-frames-2s.jpg',
+            'patina_v6': 'patina-frames-1s.jpg'}
+    return [sheets[e['id']] for e in brief['examples'] if e['matches'] and e['id'] in sheets]
 
 
 def as_prompt(brief):
@@ -269,7 +276,9 @@ def as_prompt(brief):
         out.append(f"- {t['id']} ({t['title']}): {t['premise']} {t['visual']}".strip())
         out += [f"    {b['id']} [{b['stage']}] when: {b['trigger']}; needs: {', '.join(b['requires'])}; e.g. \"{b['example']}\""
                 for b in t['beats']]
-    out += ['', 'MEASURED EXAMPLES THAT WORKED (copy the timing and purpose, never the story)']
+    out += ['', 'MEASURED EXAMPLES (optional craft references, never templates or required timings)']
+    if not brief['examples']:
+        out.append('No measured edit selected for this decision. Use the actual footage, historical creative references and applicable techniques; do not fall back to an unrelated example.')
     for e in brief['examples']:
         out.append(f"- {e['id']} ({e['treatment']}{', same kind of story' if e['matches'] else ''}): use when {e['use_when']} "
                    f"Avoid when {e['avoid_when']}")

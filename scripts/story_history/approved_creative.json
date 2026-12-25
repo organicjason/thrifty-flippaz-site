@@ -1,6 +1,7 @@
 ﻿[
     {
         "name":  "Thrifty-Flippaz-Do-We-Make-Deals-Scientific-Community-Approved.mp4",
+        "reference_role": "reference",
         "id":  "1BRiONzbudm8F8hby1YebTc9vBMqAoMKa",
         "seconds":  20.958333333333332,
         "notes":  {
@@ -18,6 +19,7 @@
     },
     {
         "name":  "Thrifty-Flippaz-Do-We-Make-Deals-Accepted-Payment-Approved.mp4",
+        "reference_role": "reference",
         "id":  "1sIsjl4Og21dbNTIKMGpTEIOk8Zx3WkmH",
         "seconds":  15.458333333333334,
         "notes":  {
@@ -33,6 +35,7 @@
     },
     {
         "name":  "Thrifty-Flippaz-Will-We-Make-Deals-Approved.mp4",
+        "reference_role": "reference",
         "id":  "1hEgWBzaqEVWoWZNQt3N_0lZ6FV-aAyb8",
         "seconds":  25,
         "notes":  {
@@ -48,6 +51,7 @@
     },
     {
         "name":  "Thrifty-Flippaz-BOLO-Hidden-in-Plain-Sight-Approved.mp4",
+        "reference_role": "reference",
         "id":  "1Q1hH0fhyzcuSd3szQQACAuCc1bY3-tfg",
         "seconds":  27,
         "notes":  {
@@ -66,6 +70,7 @@
     },
     {
         "name":  "Thrifty-Flippaz-Corporate-Overview-V9-Approved.mp4",
+        "reference_role": "reference",
         "id":  "1f2VF-uMKL9uIOxCVyTUdUeLBU7ofDf8P",
         "seconds":  54.5,
         "notes":  {
@@ -81,6 +86,7 @@
     },
     {
         "name":  "Thrifty-Flippaz-20-Come-Up-Value-Reveal.mp4",
+        "reference_role": "reference",
         "id":  "1U-k4yI86ya3yHlAbANEUpEHDsUrW1GoQ",
         "seconds":  28.5,
         "notes":  {
@@ -96,6 +102,7 @@
     },
     {
         "name":  "Thrifty-Flippaz-PSA-Be-Like-Alexandra.mp4",
+        "reference_role": "reference",
         "id":  "1mNoKBQBufGLIPcdl-epi0KZtyocrkaQ6",
         "seconds":  37.5,
         "notes":  {
@@ -111,6 +118,7 @@
     },
     {
         "name":  "Thrifty-Flippaz-Questionable-Shopping-Habits-Corporate-Headquarters.mp4",
+        "reference_role": "reference",
         "id":  "1ktYBIH0hPB_R6Ewm0SJ89GUfDfbdtr5Y",
         "seconds":  22.5,
         "notes":  {
@@ -126,6 +134,7 @@
     },
     {
         "name":  "Thrifty-Flippaz-Lowered-Expectations-Episode-1-Bin-Context.mp4",
+        "reference_role": "reference",
         "id":  "19yLjYlEJZpJdDedrFaypx-sdWWNKqann",
         "seconds":  31.166666666666668,
         "notes":  {
@@ -144,6 +153,7 @@
     },
     {
         "name":  "Thrifty-Flippaz-Major-Score-Refresh.mp4",
+        "reference_role": "reference",
         "id":  "1QOycQRv_TbC6bM_9XaHuElp8OZCUWVsS",
         "seconds":  19.625011337868482,
         "notes":  {
@@ -159,6 +169,7 @@
     },
     {
         "name":  "Thrifty-Flippaz-Morning-Grind-Final.mp4",
+        "reference_role": "reference",
         "id":  "1UmgZvliKpRRMpHXN46Z6OEwAYAgfxrp2",
         "seconds":  43.791666666666664,
         "notes":  {
@@ -175,6 +186,7 @@
     },
     {
         "name":  "Thrifty-Flippaz-Patina-Refresh.mp4",
+        "reference_role": "reference",
         "id":  "1Qc-r6urFKYcVscBWdhMrRWLRC-NSIJm0",
         "seconds":  22.75,
         "notes":  {
@@ -190,6 +202,7 @@
     },
     {
         "name":  "Thrifty-Flippaz-Local-Sales-Calendar-V2-Approved.mp4",
+        "reference_role": "reference",
         "id":  "1dZNA6vKZHaielSGUmMm-nD6Ssgv8cYa_",
         "seconds":  23.5,
         "notes":  {
@@ -205,6 +218,7 @@
     },
     {
         "name":  "Thrifty-Flippaz-Photography-Department-Review.mp4",
+        "reference_role": "review",
         "id":  "1Fnsuy9THO1JZXGgmzzgn1Knr0fKrdxOI",
         "seconds":  17.429002267573697,
         "notes":  {

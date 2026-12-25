@@ -30,8 +30,7 @@ RECIPES = {name:[k for k in keys if k in TECHNIQUES]
 from edit_examples import catalog
 EXAMPLES = {key:example for group in catalog().values() for key,example in group.items()}
 BENCHMARK = hashlib.sha256((BENCH + json.dumps([LIBRARY,EXAMPLES],sort_keys=True)).encode()).hexdigest()
-BENCH_SHEETS = [os.path.join(ROOT, 'docs', 'video-benchmarks', f) for f in
-                ('major-score-frames-2s.jpg', 'patina-frames-1s.jpg')]
+
 PREFER = ['gpt-5.2', 'gpt-5.1', 'gpt-5', 'gpt-4.1', 'gpt-4o']
 API = 'https://api.openai.com/v1/'
 MODEL = None
@@ -288,7 +287,7 @@ def survey(media, work, labels):
 
 
 SYSTEM = """You are the director of the Thrifty Flippaz video studio. You turn one day's raw footage into ONE
-finished vertical Reel that looks and feels like the two house benchmarks (Patina, Major Score), with its own story.
+finished vertical Reel that meets the house craft standards, with its own footage, story and treatment.
 You never draw anything: you write a plan of shots, each using ONE piece from the piece library; a script renders it.
 
 How to work:
@@ -312,7 +311,6 @@ Hard rules:
 - Headline lines 2-6 words, end with a period. Line 1 white, line 2 gold. Kickers: 'PLACE / DATE' or 'SOURCE / PRICE'.
 - All owner-selected footage is intentional content material. People, names and real messages are not grounds for excluding a video. Never draw or rewrite messages. For reviewed screen video, use actual pixels as focused POV: a tight shot on the moving message bubbles, typing, or relevant sales figures, not the entire screen. Put it after the branded hook. Choose screen_crop={"x":int,"y":int,"w":int,"h":int} on a 0–1000 normalized grid relative to the whole source frame (x/y top-left, w/h extent). Crop away irrelevant UI and any phone numbers, account/card numbers, passwords, addresses or credentials. Do not include a crop whose region cannot be safely used. Only use ladder / stat with real numbers.
 
-""" + VOICE + """
 
 Return JSON: {"sources_seen": {...}, "treatment": "...", "why": "...", "shots": [ {"piece": "...", "src": "...",
 "at": 0, "dur": 2.5, ...piece fields} ]}
@@ -325,8 +323,7 @@ SYSTEM += "\nAvailable Studio B techniques by recipe:\n" + json.dumps(RECIPES)
 SYSTEM += "\n" + "\n".join(k+": "+x["rule"] for k,x in TECHNIQUES.items())
 
 
-SYSTEM += "\nMeasured examples (techniques, frames at 24 fps). Use the timing, never copy their story.\n" + json.dumps({
-    k:[[step['technique'],step['frames']] for step in v['steps']] for k,v in EXAMPLES.items()})
+SYSTEM += "\nDo not reuse a historical edit by default. Select a relevant reference only after identifying the story; actual source evidence governs every cut."
 
 
 def numbers(text):
@@ -1332,16 +1329,17 @@ def direct_owner_episode(msgs, sources, facts, sharp, owner_choices, media=None,
                 json.dumps(dict(title=music['title'],artist=music['artist'],**cues))+
                 '. Attack frames are absolute in the recording at 24 fps. Choose music_start_frame from start_frames. '
                 'Offset attack frames by your chosen music_start_frame; place emphasis near real attacks where the actual music and readable picture timing allow. Do not assume 96 BPM or claim exact beat sync.')]
-    # The second call gets both the actual source frames and the two existing visual
-    # gold standards, explicitly marked as references (not selectable source assets).
+    # The second call gets actual source frames and only applicable visual
+    # references. Never fall back to an unrelated benchmark.
     visual_references=[]
-    for path in BENCH_SHEETS:
+    for sheet in cb.benchmark_sheets_for(selected):
+        path=Path(ROOT)/'docs'/'video-benchmarks'/sheet
         visual_references.extend([
             dict(type='text',text='HOUSE VISUAL BENCHMARK (reference only, not source footage): '+Path(path).stem),
             img_part(path, 'high')])
     second=[dict(role='system',content=
         'You are the Thrifty Flippaz editor. Direct the entire episode using the shared creative brief, actual source frames, '
-        'owner note, indexed moments and both benchmark edits. Benchmarks are examples of craft, not templates or quotas. '
+        'owner note, indexed moments and applicable reference examples. Benchmarks are examples of craft, not templates or quotas. '
         'Return an ordered shots array and one boundary per adjacent pair. YOU decide shot count, order, repeats, timing, '
         'and effects; no fixed layout, no fixed grid or duration. Suggested slots are convenience only: choose an exact '
         'source alias, start_frame and duration_frames at 24 fps for any usable interval, or choose a slot ID. '
