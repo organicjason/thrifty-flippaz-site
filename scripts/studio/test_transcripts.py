@@ -1,0 +1,80 @@
+"""Offline: what Jay says in a clip is saved once with the clip."""
+import json
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import video_intake as I
+
+TALK, QUIET, SCREEN, OLD = ('1'*64, '2'*64, '3'*64, '4'*64)
+SAID = "Got some dope vintage stuff here, I'm on the street outside the storage unit, gonna go look at some more."
+
+
+class Drive:
+    def __init__(self, tmp):
+        self.temp, self.saved, self.known, self.library, self.library_audio = Path(tmp), {}, {}, {}, {}
+        self.records, self.fail = {}, set()
+
+    def add(self, h, library=False, parts=('audio-00.m4a',), **row):
+        folder = f'{I.VAULT}/Unsorted_B_Roll/{h}/'
+        self.records[folder+'_index.json'] = dict(dict(sha256=h, md5=h[:32], seconds=8.7, parts=list(parts), label=dict(subject='unknown', private=True)), **row)
+        (self.library if library else self.known)[folder+'_index.json'] = {}
+        for p in parts:
+            (self.library_audio if library else self.known)[folder+p] = {}
+
+    def record(self, path):
+        assert path in self.known
+        return self.records[path]
+
+    def fetch(self, path, dest):
+        assert path in self.known
+        if path.split('/')[2] in self.fail: raise I.Hold('drive 503')
+        dest.write_bytes(path.encode())
+        return dest
+
+    def read_json(self, key): return self.saved.get(key)
+
+    def put_json(self, key, row): self.saved[key] = json.loads(json.dumps(row))
+
+
+class Recognizer:
+    calls = 0
+    def transcribe(self, audio, seconds):
+        self.calls += 1
+        return [dict(start=.4, end=6.2, text=SAID)] if QUIET not in audio.read_text() else []
+
+
+class Transcripts(unittest.TestCase):
+    def run_intake(self, d, ai, **k):
+        return I.transcripts(d, ai, {TALK: dict(captured=9)}, lambda: False, **k)
+
+    def test_every_clip_is_heard_once_whatever_its_label(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d, ai = Drive(tmp), Recognizer()
+            d.add(TALK); d.add(QUIET); d.add(OLD, library=True); d.add(SCREEN, label=dict(subject='screen'))
+            eligible = set(d.known)
+            self.run_intake(d, ai)
+            self.assertEqual({h: r['status'] for h, r in d.transcripts.items()}, {TALK: 'speech', QUIET: 'no_speech', OLD: 'speech'})
+            self.assertEqual(d.transcripts[TALK]['segments'][0]['text'], SAID)
+            self.assertEqual(set(d.known), eligible)  # an older original did not become usable for cuts
+            calls = ai.calls
+            self.run_intake(d, ai)
+            self.assertEqual(ai.calls, calls)
+
+    def test_a_lost_connection_is_not_silence_and_the_batch_is_bounded(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            d, ai = Drive(tmp), Recognizer()
+            d.add(TALK); d.add(OLD); d.fail = {TALK}
+            self.assertEqual(self.run_intake(d, ai), 'transcripts')
+            self.assertEqual(set(d.transcripts), {OLD})
+            d.fail = set()
+            self.run_intake(d, ai, limit=0)
+            self.assertNotIn(TALK, d.transcripts)
+            self.run_intake(d, ai, limit=1)
+            self.assertEqual(d.transcripts[TALK]['status'], 'speech')
+
+
+if __name__ == '__main__':
+    unittest.main()
