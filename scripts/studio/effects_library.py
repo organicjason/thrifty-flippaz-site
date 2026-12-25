@@ -144,11 +144,16 @@ def command(args, cwd, env=None):
     subprocess.run([str(x) for x in args], cwd=cwd, env=env, check=True)
 
 
-def native(asset, root, output, frame=None, *, hdri=None, paper=False, camera_rig=None, scene_output=None, birefnet=False):
+def native(asset, root, output, frame=None, *, hdri=None, paper=False, camera_rig=None, scene_output=None, birefnet=False, fixture=False):
     """Replay a registered scene using its existing native rig and launchers.
     No automatic track/matte reuse across different footage."""
-    root = verify(str(Path(root).resolve()))
     item = CATALOG['blender'][asset]
+    role=item.get('reference_role')
+    if role == 'rejected':
+        raise ValueError('Rejected native scene; archived only, no replay')
+    if role != 'fixture' or not fixture:
+        raise ValueError('Native scene contains bundled example media; explicit --fixture required')
+    root = verify(str(Path(root).resolve()))
     output = Path(output).resolve()
     if output.exists():
         raise ValueError('Choose a fresh effects output')
@@ -236,14 +241,14 @@ def main():
     sub.add_parser('list')
     v=sub.add_parser('verify');v.add_argument('root')
     i=sub.add_parser('install');i.add_argument('archive');i.add_argument('target')
-    n=sub.add_parser('native');n.add_argument('asset',choices=CATALOG['blender']);n.add_argument('root');n.add_argument('output');n.add_argument('--frame',type=int);n.add_argument('--hdri',choices=['studio_small_03','studio_small_09']);n.add_argument('--paper',action='store_true');n.add_argument('--camera-rig',choices=['DOLLY','CRANE','2D']);n.add_argument('--scene-output');n.add_argument('--birefnet',action='store_true')
+    n=sub.add_parser('native');n.add_argument('asset',choices=CATALOG['blender']);n.add_argument('root');n.add_argument('output');n.add_argument('--frame',type=int);n.add_argument('--hdri',choices=['studio_small_03','studio_small_09']);n.add_argument('--paper',action='store_true');n.add_argument('--camera-rig',choices=['DOLLY','CRANE','2D']);n.add_argument('--scene-output');n.add_argument('--birefnet',action='store_true');n.add_argument('--fixture',action='store_true')
     args=p.parse_args()
     if args.cmd=='list':
         from external_vfx import lock
         print(json.dumps({'nodes':CATALOG['node_ids'],'blender':CATALOG['blender'],'external':lock()['files']},indent=2))
     elif args.cmd=='verify':print('COMPLETED verified effects library',verify(str(Path(args.root).resolve())))
     elif args.cmd=='install':print('COMPLETED installed effects library',install(args.archive,args.target))
-    else:print('COMPLETED native effect',native(args.asset,args.root,args.output,args.frame,hdri=args.hdri,paper=args.paper,camera_rig=args.camera_rig,scene_output=args.scene_output,birefnet=args.birefnet))
+    else:print('COMPLETED native effect',native(args.asset,args.root,args.output,args.frame,hdri=args.hdri,paper=args.paper,camera_rig=args.camera_rig,scene_output=args.scene_output,birefnet=args.birefnet,fixture=args.fixture))
 
 
 if __name__=='__main__':main()

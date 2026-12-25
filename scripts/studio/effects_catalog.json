@@ -39,21 +39,25 @@
   "blender": {
     "spatial-title": {
       "scene": "Tracked-Title.blend",
-      "frames": 27
+      "frames": 27,
+      "reference_role": "fixture"
     },
     "foreground-mask": {
       "scene": "Foreground-Masking.blend",
-      "frames": 66
+      "frames": 66,
+      "reference_role": "fixture"
     },
     "ground-pulse": {
       "scene": "Ground-Pulse.blend",
       "frames": 135,
-      "launcher": "render_manifest.py"
+      "launcher": "render_manifest.py",
+      "reference_role": "fixture"
     },
     "product-reveal": {
       "scene": "Product-Reveal.blend",
       "frames": 108,
-      "launcher": "render_manifest.py"
+      "launcher": "render_manifest.py",
+      "reference_role": "rejected"
     }
   },
   "expanded_archive": {

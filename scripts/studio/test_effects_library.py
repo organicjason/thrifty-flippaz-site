@@ -3,7 +3,7 @@ import os
 from pathlib import Path
 import tempfile
 import unittest
-from effects_library import CATALOG, install, validate_shot, verify, root_from_env
+from effects_library import CATALOG, install, validate_shot, verify, root_from_env, native
 
 def shot(**vfx):
     return {'piece':'footage','src':'source.mp4','dur':1,'output_frames':24,
@@ -14,6 +14,16 @@ class EffectsLibraryTest(unittest.TestCase):
         self.assertEqual(len(CATALOG['node_ids']),31)
         self.assertEqual(len(set(CATALOG['node_ids'])),31)
         self.assertEqual(len(CATALOG['blender']),4)
+    def test_native_studies_are_not_production_assets(self):
+        self.assertEqual(CATALOG['blender']['product-reveal']['reference_role'],'rejected')
+        for key in CATALOG['blender']:
+            with self.subTest(key=key):
+                with self.assertRaisesRegex(ValueError, 'Rejected|explicit --fixture'):
+                    native(key,'missing-root','never-created.png',1)
+        with self.assertRaisesRegex(ValueError,'Rejected'):
+            native('product-reveal','missing-root','never-created.png',1,fixture=True)
+        with self.assertRaisesRegex(ValueError,'manifest'):
+            native('spatial-title','missing-root','never-created.png',1,fixture=True)
     def test_valid(self):
         validate_shot(shot())
     def test_unknown(self):
