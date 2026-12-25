@@ -144,11 +144,75 @@ def command(args, cwd, env=None):
     subprocess.run([str(x) for x in args], cwd=cwd, env=env, check=True)
 
 
-def native(asset, root, output, frame=None, *, hdri=None, paper=False, camera_rig=None, scene_output=None, birefnet=False, fixture=False):
+def acquisition_recipe(recipe, digest):
+    """Resolve the explicitly selected private owner-shot package, not an example fixture."""
+    if recipe is None or not isinstance(digest,str) or len(digest)!=64:
+        raise ValueError('Optical acquisition requires an owner-authored recipe and manifest SHA-256')
+    source=Path(recipe).resolve()
+    manifest=source/'recipe_manifest.json'
+    if not manifest.is_file() or sha(manifest)!=digest:
+        raise ValueError('Acquisition recipe manifest does not match')
+    record=json.loads(manifest.read_text())
+    if record.get('asset')!='optical-acquisition':
+        raise ValueError('Wrong native asset recipe')
+    required={'Optical-Acquisition.blend','choreography.json','media/source.mp4','media/interpolated.mp4','plan.json','track-evidence.json'}
+    if not required.issubset(record.get('files',{})):
+        raise ValueError('Incomplete acquisition recipe')
+    for name,h in record['files'].items():
+        rel=PurePosixPath(name);path=source/name
+        if rel.is_absolute() or '..' in rel.parts or path.is_symlink() or not path.is_file() or not path.resolve().is_relative_to(source) or sha(path)!=h:
+            raise ValueError('Invalid acquisition asset bytes')
+    return source,record
+
+
+def native_acquisition(root,output,recipe,recipe_sha256,frame=None,scene_output=None):
+    from acquisition_plate import prepare
+    root=verify(str(Path(root).resolve()))
+    source,record=acquisition_recipe(recipe,recipe_sha256)
+    output=Path(output).resolve()
+    if output.exists() or output.suffix.lower()!=('.png' if frame is not None else '.mp4'):
+        raise ValueError('Choose a fresh acquisition output with the appropriate extension')
+    output.parent.mkdir(parents=True,exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix='tf-native-acquisition-') as temp:
+        work=Path(temp)/'optical-acquisition';work.mkdir()
+        for name in record['files']:
+            dest=work/name;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source/name,dest)
+        m=json.loads((work/'choreography.json').read_text())
+        if m['frames']!=120 or not 1<=m['type_start']<=m['active_end']<=120:
+            raise ValueError('Invalid native acquisition timeline')
+        if frame is not None and not 1<=frame<=120:raise ValueError('Native preview frame outside timeline')
+        prepare(work,work/'choreography.json')
+        (work/'frames').mkdir()
+        base=['blender','--disable-autoexec','-b',work/'Optical-Acquisition.blend','-t','8','--python-exit-code','1','--python',HERE/'native_acquisition.py','--',work/'choreography.json']
+        # Optional portable native asset delivery; staged actual plate accompanies the scene.
+        if scene_output:
+            scene_output=Path(scene_output).resolve()
+            if scene_output.exists() or scene_output.suffix!='.blend':raise ValueError('Choose fresh native scene output')
+            scene_output.parent.mkdir(parents=True,exist_ok=True)
+            (scene_output.parent/'media').mkdir(exist_ok=True)
+            dest=scene_output.parent/'media'/'prepared-plate.mp4'
+            if dest.exists():raise ValueError('Choose fresh native asset directory')
+            shutil.copyfile(work/'media'/'prepared-plate.mp4',dest)
+            base+=['--scene-output',scene_output]
+        if frame is not None:
+            command(base+['--preview',str(frame),'--output',output],work)
+            return output
+        command(base+['--output',work/'frames'/'frame-'],work)
+        command(['ffmpeg','-v','error','-y','-framerate','24','-i','frames/frame-%04d.png','-vf','tpad=stop_mode=clone:stop_duration=2','-frames:v','120','-an','-c:v','libx264','-preset','fast','-crf','14','-pix_fmt','yuv420p','-movflags','+faststart','media/native-composite.mp4'],work)
+        command([sys.executable,HERE/'render.py',work/'plan.json',work/'media',output],work,{**os.environ,ENV:str(root)})
+    if not output.is_file() or not output.stat().st_size:raise RuntimeError('Acquisition did not reach Studio output')
+    return output
+
+
+def native(asset, root, output, frame=None, *, hdri=None, paper=False, camera_rig=None, scene_output=None, birefnet=False, fixture=False, recipe=None, recipe_sha256=None):
     """Replay a registered scene using its existing native rig and launchers.
     No automatic track/matte reuse across different footage."""
     item = CATALOG['blender'][asset]
     role=item.get('reference_role')
+    if role=='owner-recipe':
+        if fixture or hdri or paper or camera_rig or birefnet:raise ValueError('Owner-shot recipe cannot replay a fixture or substitute scene assets')
+        return native_acquisition(root,output,recipe,recipe_sha256,frame,scene_output)
+    if recipe or recipe_sha256:raise ValueError('Recipe only applies to registered owner-shot native assets')
     if role == 'rejected':
         raise ValueError('Rejected native scene; archived only, no replay')
     if role != 'fixture' or not fixture:
@@ -241,14 +305,14 @@ def main():
     sub.add_parser('list')
     v=sub.add_parser('verify');v.add_argument('root')
     i=sub.add_parser('install');i.add_argument('archive');i.add_argument('target')
-    n=sub.add_parser('native');n.add_argument('asset',choices=CATALOG['blender']);n.add_argument('root');n.add_argument('output');n.add_argument('--frame',type=int);n.add_argument('--hdri',choices=['studio_small_03','studio_small_09']);n.add_argument('--paper',action='store_true');n.add_argument('--camera-rig',choices=['DOLLY','CRANE','2D']);n.add_argument('--scene-output');n.add_argument('--birefnet',action='store_true');n.add_argument('--fixture',action='store_true')
+    n=sub.add_parser('native');n.add_argument('asset',choices=CATALOG['blender']);n.add_argument('root');n.add_argument('output');n.add_argument('--frame',type=int);n.add_argument('--hdri',choices=['studio_small_03','studio_small_09']);n.add_argument('--paper',action='store_true');n.add_argument('--camera-rig',choices=['DOLLY','CRANE','2D']);n.add_argument('--scene-output');n.add_argument('--birefnet',action='store_true');n.add_argument('--fixture',action='store_true');n.add_argument('--recipe');n.add_argument('--recipe-sha256')
     args=p.parse_args()
     if args.cmd=='list':
         from external_vfx import lock
         print(json.dumps({'nodes':CATALOG['node_ids'],'blender':CATALOG['blender'],'external':lock()['files']},indent=2))
     elif args.cmd=='verify':print('COMPLETED verified effects library',verify(str(Path(args.root).resolve())))
     elif args.cmd=='install':print('COMPLETED installed effects library',install(args.archive,args.target))
-    else:print('COMPLETED native effect',native(args.asset,args.root,args.output,args.frame,hdri=args.hdri,paper=args.paper,camera_rig=args.camera_rig,scene_output=args.scene_output,birefnet=args.birefnet,fixture=args.fixture))
+    else:print('COMPLETED native effect',native(args.asset,args.root,args.output,args.frame,hdri=args.hdri,paper=args.paper,camera_rig=args.camera_rig,scene_output=args.scene_output,birefnet=args.birefnet,fixture=args.fixture,recipe=args.recipe,recipe_sha256=args.recipe_sha256))
 
 
 if __name__=='__main__':main()
