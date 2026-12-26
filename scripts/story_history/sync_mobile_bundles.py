@@ -40,12 +40,12 @@ def write_kv(key,value):
     kv(key,json.dumps(value,ensure_ascii=False,separators=(",",":")).encode())
 
 
-def pending_keys():
+def pending_keys(prefix="studio:bundle:"):
     """Only the bundle prefix, using the existing private Cloudflare credential."""
     base=f"https://api.cloudflare.com/client/v4/accounts/{os.environ['CF_ACCOUNT_ID']}/storage/kv/namespaces/{os.environ['KV_ID']}/keys"
     cursor=None
     while True:
-        query=dict(prefix="studio:bundle:",limit=1000)
+        query=dict(prefix=prefix,limit=1000)
         if cursor: query["cursor"]=cursor
         req=Request(base+"?"+urlencode(query),headers={"Authorization":"Bearer "+os.environ["CF_TOKEN"].strip()})
         with urlopen(req,timeout=60) as response:
@@ -53,7 +53,7 @@ def pending_keys():
         if not page.get("success"): raise ValueError("Private bundle listing unavailable")
         for entry in page["result"]:
             key=entry["name"]
-            if key.startswith("studio:bundle:") and SHA.fullmatch(key[len("studio:bundle:"):]):
+            if key.startswith(prefix) and SHA.fullmatch(key[len(prefix):]):
                 yield key
         cursor=page.get("result_info",{}).get("cursor")
         if not cursor: break
@@ -172,12 +172,14 @@ def import_bundles(d,sources,keys,read=read_kv):
 
 
 def sync(d,days):
+    from phone_upload import import_uploads
     d.inventory()
     timeline=d.read_json("capture-timeline.json")
     if not timeline: raise ValueError("No capture timeline yet")
     prefix=WORK+"/day-memory/"
     keys=[k for k in d.known if k.startswith(prefix) and re.fullmatch(re.escape(prefix)+r"[a-f0-9]{64}\.json",k)]
     memory=d.record(max(keys,key=lambda k:d.known[k]["ModTime"])) if keys else {"labels":{}}
+    import_uploads(d,pending_keys('studio:phone-upload:'),read_kv,kv,memory)
     sources=source_map(d)
     imported,held=import_bundles(d,sources,pending_keys())
     for day in days:
@@ -217,8 +219,9 @@ def consume_attempt(d, event_id):
         raise ValueError("Studio attempt receipt readback failed")
 
 
-def prepare_next(d,out,review_bundle=None):
-    """Consume the imported owner receipt and already analyzed sources; never scan the whole story history."""
+def prepare_next(d,out,review_bundle=None,system_test=False):
+    """Consume the imported owner receipt and already analyzed sources; never scan the whole story history.
+    A system test is the same receipt under a name story history never reads, so a trial is not remembered as a story."""
     if review_bundle and not SHA.fullmatch(review_bundle):
         raise ValueError('Expected exact confirmed bundle ID for review')
     if out.resolve().is_relative_to(ROOT) or out.exists() or out.with_suffix('.context.json').exists():
@@ -232,12 +235,13 @@ def prepare_next(d,out,review_bundle=None):
     paths={p[len(WORK)+1:] for p in d.known if p.startswith(WORK+"/")}
     events={}
     held=0
+    kind='system-test-bundle-' if system_test else 'story-events-bundle-'
     for key in sorted(paths):
-        if not re.fullmatch(r'story-events-bundle-[a-f0-9]{64}\.json',key):
+        if not re.fullmatch(kind+r'[a-f0-9]{64}\.json',key):
             continue
         batch=d.read_json(key) or {}
         receipt=batch.get('bundle',{})
-        ident=key.removeprefix('story-events-bundle-').removesuffix('.json')
+        ident=key.removeprefix(kind).removesuffix('.json')
         if receipt.get('id')!=ident or receipt.get('version')!=1 or digest([receipt.get('date'),receipt.get('revision'),receipt.get('selected'),receipt.get('note')])!=ident:
             held+=1; continue
         ev=batch.get('events',[])
@@ -253,7 +257,8 @@ def prepare_next(d,out,review_bundle=None):
             excluded.update(h for h,n in record.get('notes',{}).items() if n.get('purpose')=='exclude_test')
             excluded.update(record.get('boundaries',{}).get('exclude',[]))
     keys=[k for k in d.known if re.fullmatch(re.escape(WORK+"/day-memory/")+r"[a-f0-9]{64}\.json",k)]
-    memory=d.record(max(keys,key=lambda k:d.known[k]["ModTime"])) if keys else {}
+    memory_key=max(keys,key=lambda k:d.known[k]["ModTime"]) if keys else None
+    memory=d.record(memory_key) if memory_key else {}
     print(f'Pinned inventory and saved reports read in {time.monotonic()-started:.1f}s',flush=True)
     for event in sorted(events.values(),key=lambda e:(e["date"],e["id"])):
         name="studio-"+event["id"]
@@ -295,7 +300,7 @@ def prepare_next(d,out,review_bundle=None):
                     checked_review(reviewed[sha])
                 if ref.get('kind')!='screenshot':
                     candidate["assets"][ident]=dict(name=source["Path"],sha256=sha,cleared=True,private=False)
-            report=project_report(memory,[r["sha256"] for r in refs if r.get("kind")!='screenshot'],reviewed)
+            report=project_report(memory,[r["sha256"] for r in refs if r.get("kind")!='screenshot'],reviewed,timeline,memory_key)
             # Same eligibility implementation the standalone stager used, but limited to
             # this receipt and this inventory. No catalog rebuilding or unrelated per-source fetches.
             started_check=time.monotonic()
@@ -340,6 +345,7 @@ if __name__=="__main__":
     p.add_argument("--date",action="append",help="Capture day in Pacific time; default today")
     p.add_argument("--next-request",type=Path,help="Prepare the next confirmed bundle for the existing Studio workflow")
     p.add_argument("--review-bundle",help="Explicitly review one previously completed owner bundle, never overwrite its artifacts")
+    p.add_argument("--system-test",action="store_true",help="Read the next private system-test bundle instead of a story bundle")
     a=p.parse_args()
     if a.review_bundle and not a.next_request:
         p.error("--review-bundle requires --next-request")
@@ -350,5 +356,6 @@ if __name__=="__main__":
     from video_source import business_drive
     with tempfile.TemporaryDirectory() as tmp:
         d=business_drive()(Path(tmp))
-        if a.next_request: prepare_next(d,a.next_request,a.review_bundle)
+        if a.next_request: prepare_next(d,a.next_request,a.review_bundle,a.system_test)
         else: sync(d,a.date or [datetime.now(PT).date().isoformat()])
+

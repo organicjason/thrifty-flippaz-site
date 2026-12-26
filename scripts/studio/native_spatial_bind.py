@@ -1,9 +1,12 @@
 """Run within Blender against the verified native spatial-title scene."""
 import bpy
 import json
+import os
 import sys
 from mathutils import Matrix
 from pathlib import Path
+sys.path.insert(0,str(Path(__file__).resolve().parent))
+from native_external import apply_quality
 
 binding, output=sys.argv[sys.argv.index('--')+1:]
 data=json.loads(Path(binding).read_text())
@@ -14,13 +17,15 @@ camera.animation_data_clear()
 camera.rotation_mode='QUATERNION'
 camera.data.lens=data['focal_px']*camera.data.sensor_width/540
 last=None
+# One measured pose per delivered frame, written on the scene's own remapped clock.
+step=s.render.fps/json.loads(os.environ['TF_NATIVE_QUALITY'])['delivery']['fps']
 for i,p in enumerate(data['poses'],1):
     camera.location=p['camera_location']
     q=Matrix(p['camera_rotation']).to_quaternion()
     if last is not None and q.dot(last)<0:q.negate()
     camera.rotation_quaternion=q;last=q.copy()
-    camera.keyframe_insert(data_path='location',frame=i)
-    camera.keyframe_insert(data_path='rotation_quaternion',frame=i)
+    camera.keyframe_insert(data_path='location',frame=i*step)
+    camera.keyframe_insert(data_path='rotation_quaternion',frame=i*step)
 for f in camera.animation_data.action.fcurves:
     for k in f.keyframe_points:k.interpolation='LINEAR'
 width=max(v[0] for v in title.bound_box)-min(v[0] for v in title.bound_box)
@@ -44,6 +49,7 @@ if surface:
     bsdf=nodes.get('Principled BSDF')
     bsdf.inputs['Metallic'].default_value=0
     bsdf.inputs['Roughness'].default_value=surface['roughness']
+    bsdf.inputs['Metallic'].default_value=surface.get('metallic',0.)
     bsdf.inputs['Specular IOR Level'].default_value=.18
     geometry=nodes.new('ShaderNodeNewGeometry')
     mul=nodes.new('ShaderNodeVectorMath');mul.operation='MULTIPLY';mul.inputs[1].default_value=(1/data['aspect'],1,0)
@@ -58,5 +64,7 @@ if surface:
 s.frame_start=1;s.frame_end=len(data['poses'])
 s.render.filepath=output
 s.render.image_settings.file_format='PNG'
+# Full delivery frame; the measured focal is resolution independent.
+apply_quality(s,resolution=(1080,1920))
 s.frame_set(1)
 bpy.ops.render.render(animation=True)

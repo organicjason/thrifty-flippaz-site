@@ -2,15 +2,40 @@
 
 Every constant names its source: the archived Major Score V4 renderer (render.cjs, in the
 Drive handoff 00-Claude-Video-Reference-Logic.txt) or the handoff's Patina/V4 cue index.
-Times are frames at 24 fps (the benchmark timebase). Convert seconds once; never carry raw
-frame counts to another frame rate.
+Studio delivers at 30 fps (Jay, 2026-12-25). The benchmarks were measured at 24 fps, so every
+frame count from them is written as measured and scaled by K: the same time on screen, more frames.
+Never carry a raw frame count to another frame rate.
 
 The plan may only choose content, focal point and push/pull direction. Easing and timing
 live here, so the AI director cannot drift them.
 """
+import math
+
 import numpy as np
 
-FPS = 24
+FPS = 30                # the one Studio delivery clock
+REF_FPS = 24            # clock of the Patina and Major Score measurements
+K = FPS / REF_FPS
+GRID_S = 1.25           # benchmark beat
+
+
+def F(n):
+    """Whole delivery frame nearest to a benchmark frame count or cue."""
+    return math.floor(n * K + .5)
+
+
+def to_frames(seconds):
+    """Whole frames inside a duration. Rounds down, so a cut never leaves its approved window."""
+    return math.floor(float(seconds) * FPS + 1e-6)
+
+
+def total_frames(shots):
+    return sum(s['output_frames'] if 'output_frames' in s else to_frames(s['dur']) for s in shots)
+
+
+MIN_FOOTAGE_F = F(4)    # shortest authored cut
+BRIDGE_F = F(6)         # picture transition
+HANDLE_F = (F(3), F(30))  # shortest and longest sound lead or tail
 
 
 def clamp(x):
@@ -31,15 +56,15 @@ def pop(x):
 # render.cjs enter(): alpha = ease(u*1.65), offset = dy*(1-ease(u*1.3)), u in scene units.
 # In a 60-frame scene one unit is 15 frames, so alpha settles in 15/1.65 = 9 frames and the
 # lift in 15/1.3 = 11.5 frames.
-ENTER_FADE_F = 15 / 1.65   # 9.09 frames
-ENTER_MOVE_F = 15 / 1.3    # 11.5 frames
+ENTER_FADE_F = 15 / 1.65 * K   # 9.09 reference frames
+ENTER_MOVE_F = 15 / 1.3 * K    # 11.5 reference frames
 TEXT_LIFT = 62          # render.cjs enter() default dy
 ROW_LIFT = 35           # stack rows: enter(..., 35)
 JOKE_LIFT = 22          # stack joke: enter(..., 22)
-JOKE_DELAY_F = 0.19 * 15  # enter((elapsed-.19)*2): 2.85 frames after its row (cue F123 = first whole frame)
-ROW_STEP_F = 30         # rows every 30 frames (beat 0,2,4,6 at 15 frames per beat)
-STRIKE_DELAY_F = 1      # strikes start F151/181: next row + 1
-STRIKE_GROW_F = 7       # ease((beat-start)*2.2) settles in 15/2.2 = 6.8 frames
+JOKE_DELAY_F = 0.19 * 15 * K  # enter((elapsed-.19)*2): 2.85 frames after its row (cue F123 = first whole frame)
+ROW_STEP_F = 30 * K     # rows every 30 frames (beat 0,2,4,6 at 15 frames per beat)
+STRIKE_DELAY_F = 1 * K  # strikes start F151/181: next row + 1
+STRIKE_GROW_F = 7 * K   # ease((beat-start)*2.2) settles in 15/2.2 = 6.8 frames
 STRIKE_PX = 7           # 7 px gold line
 
 # Camera per piece: (zoom_start, zoom_end, focal_x, focal_y). Linear over the shot, as in
@@ -59,7 +84,7 @@ CAMERA = {
 }
 # Patina's parking-lot pullback is faster than the detail pushes: it completes in 25 frames
 # (F425 -> F450), then holds.
-FAST_PULL_F = {'gag_card': 25}
+FAST_PULL_F = {'gag_card': 25 * K}
 
 PRESCALE = 1.25         # decode sources at 1.25x cover size so the push never upsamples
 
@@ -69,6 +94,8 @@ def camera_params(shot):
     z0, z1, fx, fy = CAMERA.get(shot['piece'], (1.0, 1.04, 0.5, 0.45))
     if shot.get('focal'):
         fx, fy = float(shot['focal'][0]), float(shot['focal'][1])
+    if shot.get('camera') == 'static':
+        return 1.0, 1.0, fx, fy
     if shot.get('camera') == 'pull' and z1 > z0 or shot.get('camera') == 'push' and z1 < z0:
         z0, z1 = z1, z0
     return z0, z1, fx, fy
@@ -82,14 +109,14 @@ def zoom_at(shot, f, n):
 
 def photo(src, w, h, z, fx, fy):
     """render.cjs photo(): cover-fit w x h, times zoom z, crop placed at the focal point.
-    src is a uint8 RGB array already at PRESCALE x cover size of (w, h)."""
+    src is an RGB array (8 or 16 bit) already at PRESCALE x cover size of (w, h)."""
     import cv2  # B only; the A path never needs OpenCV
     ih, iw = src.shape[:2]
     scale = max(w / iw, h / ih) * z
     sw, sh = w / scale, h / scale
     sx, sy = (iw - sw) * fx, (ih - sh) * fy
     m = np.float32([[scale, 0, -sx * scale], [0, scale, -sy * scale]])
-    return cv2.warpAffine(src, m, (w, h), flags=cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT)
+    return cv2.warpAffine(src, m, (w, h), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
 
 
 def prescale(rgb, w, h):
@@ -102,8 +129,8 @@ def prescale(rgb, w, h):
 
 # Stack entrances are faster than the default: rows enter(elapsed*1.6, .., 35) and jokes
 # enter((elapsed-.19)*2, .., 22), with elapsed in beats of 15 frames (120-frame stack scene).
-ROW_FADE_F, ROW_MOVE_F = 15 / (1.6 * 1.65), 15 / (1.6 * 1.3)     # 5.68 / 7.21 frames
-JOKE_FADE_F, JOKE_MOVE_F = 15 / (2 * 1.65), 15 / (2 * 1.3)       # 4.55 / 5.77 frames
+ROW_FADE_F, ROW_MOVE_F = 15 / (1.6 * 1.65) * K, 15 / (1.6 * 1.3) * K     # 5.68 / 7.21 frames
+JOKE_FADE_F, JOKE_MOVE_F = 15 / (2 * 1.65) * K, 15 / (2 * 1.3) * K       # 4.55 / 5.77 frames
 
 # Ladder layout (V4 stack, settled positions measured on the archived master at F151/F230, #248):
 # first strike top y=889, buyer-counter band top y=1374, rows 202 px apart.
@@ -134,19 +161,19 @@ def entrance(f, start_f, lift, fade_f=None, move_f=None):
 
 # ---- Proof_Cut piece timings (V4 render.cjs, frames from each shot's own start; #248) ----
 # hook: line b enter(u-.75) in a 60-frame scene -> 0.75*15 = 11.25 -> first visible F12
-HOOK_LINE2_F = 11.25
+HOOK_LINE2_F = 11.25 * K
 # price/reveal: line b enter(u-.35) -> 0.35*15 = 5.25 -> visible F6 (V4 F246 = 240 + 6)
-REVEAL_LINE2_F = 5.25
+REVEAL_LINE2_F = 5.25 * K
 # math/stat (90 frames, beat = u*1.5 -> 15 frames per beat): row 2 enter((beat-2)*1.6) -> 30 frames;
 # bar 1 ease(beat*.72) settles in 15/.72 = 20.8 frames; bar 2 ease((beat-2)*.62) in 15/.62 = 24.2
-STAT_ROW_STEP_F = 30
-STAT_BAR_GROW_F = (15 / 0.72, 15 / 0.62)
+STAT_ROW_STEP_F = 30 * K
+STAT_BAR_GROW_F = (15 / 0.72 * K, 15 / 0.62 * K)
 # joke/sticker (90 frames, 22.5 frames per unit): gold line enter(u-.28) -> 6.3; last lines
 # enter(u-.75) -> 16.9; sticker when u > 2 -> 45, scale pop((u-2)*3.7) settles in 22.5/3.7 = 6.1
-STICKER_LINE2_F = 6.3
-STICKER_LINE3_F = 16.875
-STICKER_TAG_F = 45
-STICKER_POP_F = 22.5 / 3.7
+STICKER_LINE2_F = 6.3 * K
+STICKER_LINE3_F = 16.875 * K
+STICKER_TAG_F = 45 * K
+STICKER_POP_F = 22.5 / 3.7 * K
 
 
 def entrance_at(f, start_f, lift):

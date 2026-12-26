@@ -38,14 +38,14 @@ ONNX/rembg are not part of the Studio model requirements. No external inference 
 Create a private reviewed shot in the same Studio plan; normalized seed points refer to
 the first rendered (cropped/framed) frame, not the original source pixel coordinates.
 Plan data is editor-authored, not a live AI Director default. Every analysis is bounded to
-48 output frames maximum, exact 24fps coverage; raw footage and model output stay private.
+60 output frames (two seconds) maximum, exact 30fps coverage; raw footage and model output stay private.
 
 ```json
 {
   "motion": "b",
   "shots": [{
     "piece": "footage", "src": "clip.mp4", "at": 0, "dur": 0.5,
-    "output_frames": 12, "camera": "static", "focal": [0.5, 0.5],
+    "output_frames": 15, "camera": "static", "focal": [0.5, 0.5],
     "vfx": {
       "analysis": {
         "track_points": [[0.46, 0.40]],
@@ -70,20 +70,17 @@ No overlay on reviewed owner-screen evidence. No silent fallback on missing requ
 
 ## Native assets
 
-Use the existing scene and launcher, with actual HDRI lighting, paper maps and camera
-add-on in the scene's temporary working copy:
+The four registered native Blender scenes are saved authoring examples with bundled media, not production-ready rigs for arbitrary footage. The existing catalog marks three as fixture-only. Explicit diagnostic replay requires `--fixture`:
 ```sh
-python scripts/studio/effects_library.py native product-reveal "$TF_VFX_LIBRARY" /private/preview.png \
-  --frame 48 --hdri studio_small_03 --paper --camera-rig DOLLY \
-  --scene-output /private/editable.blend
+python scripts/studio/effects_library.py native spatial-title "$TF_VFX_LIBRARY" /private/preview.png --frame 12 --fixture
 ```
-This preserves the calibrated source camera and choreography. The additional official rig
-is editable; selecting/animating it is a deliberate editorial step, never an automatic
-replacement of the matched camera. The optional BiRefNet still-matte binding is disabled until a network-isolated runtime
-passes privacy and image-quality checks; the verified weight is available for that test.
-Use Paper001 as physical roughness/normal while retaining the brand cream color. Asphalt001
-and Studio Small 09 are available in the same catalog; do not replace actual camera footage
-with texture plates. Verify imported materials in new scenes before using them.
+The legacy product-reveal scene is rejected because of the embedded paper card and
+sample plate. Its archive and dependency bindings are preserved for authoring
+diagnosis; native replay is blocked even with `--fixture`. Do not use it in production
+or quietly substitute its original sample. The registered HDRIs, PBR maps and camera
+rig remain available independently; the old material/camera binding test does not
+establish a reusable scene for new footage. The Canvas node and real-footage analysis
+paths are unchanged. No asset files were moved or deleted.
 
 ## Bounded real-footage verification
 
@@ -101,13 +98,34 @@ These are private capability tests, not final creative output or live workflow d
 Paid Instant Compositor, license-gated ActionVFX and Blender-version-incompatible packs
 remain outside this install. No purchase or Blender upgrade.
 
+## Owner-shot optical acquisition (review only)
+Register the existing native optical rig as `optical-acquisition`, not a fixture
+or an automatic Director reference. The supplied private recipe must include
+the actual source, stabilized and motion-interpolated plate, track evidence,
+editable native scene, sparse choreography, and checksum manifest. The sealed
+core library is verified separately; no source or scene bytes enter Git.
+```sh
+python scripts/studio/effects_library.py native optical-acquisition "$TF_VFX_LIBRARY" /private/review.mp4 \
+  --recipe /private/owner-shot --recipe-sha256 SHA256_OF_RECIPE_MANIFEST \
+  --scene-output /private/editable/Optical-Acquisition.blend
+```
+The source adapter reuses Studio's `snap_in` time map with dense FFmpeg optical
+interpolation, so the source decelerates into the real held inspection frame.
+The established native camera/geometry/type controls use only sparse
+auto-clamped Bezier keys and Blender motion blur. The final Studio shot uses
+`camera: "static"` to preserve authored camera movement without applying a
+second push. No new graphics renderer. Require fresh source tracking and
+choreography for another shot; this is a private recipe, not full automatic
+content treatment or volumetric reconstruction.
+
+
 ### Hunt: evidence-bound treatment, not fixture replay
 
 `scripts/studio/hunt_treatments.py SPEC MEDIA WORK OUTPUT.mp4` is a private
 review entry point using the verified effects-library root, the existing
 spatial-title scene/alpha compositor and Studio renderer. Supply ordered
 `moments` with role (`arrival`, `browse`, `inspection`, `exit`), staged
-`src` basename, source `at` seconds and `frames` at 24fps.
+`src` basename, source `at` seconds and `frames` at 30fps (a native-title arrival needs 34).
 An arrival with a reviewed `plane` (`corners` in 540×960 TL/TR/BR/BL order,
 approximate width/height `aspect`, optional `focal_px`) regenerates the
 native camera animation from actual optical flow; failed pose quality stops
@@ -132,3 +150,82 @@ are retained. Omitting surface preserves the brass treatment. Concrete is
 the real-footage review case; asphalt is a parameter profile, not yet visually
 qualified. These photo-derived maps are approximations, not measured PBR
 scans, and the surface type and plane must be reviewed rather than inferred.
+
+
+## Execution quality: preview and final
+
+`quality_profiles` in `scripts/studio/effects_catalog.json` is the only place these values live.
+A plan, Hunt spec or `effects_library.py native --profile` names `preview` or `final`; no name means
+`final`, and an unknown name stops. Preview is for looking at timing and never passes delivery.
+
+| Setting | preview | final |
+|---|---|---|
+| Cycles samples / noise threshold | 32 / 0.1 | 128 / 0.01, adaptive |
+| Denoise | OpenImageDenoise | OpenImageDenoise, albedo + normal; footage plate layer never denoised |
+| Native frame size | 50% | 1080x1920, 16-bit PNG |
+| SAM2 / TAPIR / video depth input | 270x480 / 256 / 224 | 1080x1920 soft mask / 512 / 392 |
+| Track jump withheld above | 24 px | 8 px (delivery pixels) |
+| Plane tracking / camera error limit | 4 / 24 px | 1.5 / 4 px (delivery pixels) |
+| H.264 | veryfast, CRF 23 | slow, CRF 16, closed 2 s GOP, 25 Mb/s cap |
+| Technical acceptance | off | required |
+
+- One clock: `FPS` in `scripts/studio/motion.py` is 30. Benchmark cues stay written in their measured 24 fps frames and
+  are scaled by time. Native scenes keep their 24 fps keys; Blender's time remapping plays them at the same speed.
+  A plan from another clock is refused; saved 24 fps effect recipes go through `effects_library.retime_plan`.
+- SAM2.1 tiny is kept: the pinned README lists 76.5 for tiny and 76.6 for small on SA-V. SAM2 resizes
+  every input to 1024x1024, so full-size frames cost the same as 270x480.
+- Colour: RGB is encoded with the BT.709 matrix and tagged. Untagged HD sources are read as BT.709. HDR goes
+  through the existing tone map; if it cannot run, the render fails.
+- Precision: camera and grade run above 8 bits and round once. Plates between FFmpeg and Blender are lossless 4:4:4.
+  The sealed `compose.sh` keeps its own encoder; its output is measured in the hosted preflight.
+- Sound: composed mixes go to -14 LUFS integrated, limited to -2 dBTP so the AAC file stays under -1. Gain is
+  bounded to 12 dB and silence is never boosted. Platforms do not publish a target; -14 is common practice.
+- Acceptance (`scripts/video_tools/qa.py`, called by `render.py`): size, frame count and rate, codec, colour tags,
+  clean decode, black/frozen spans compared with the source, sound sync, loudness, true peak, bitrate and file layout.
+  The report is sealed in the plan. A failed file is kept as `*.rejected.mp4`; `seal` refuses anything else.
+- Blender must be the official 4.3.2 build. Ubuntu's 4.0.2 package has no denoiser, and the tool check rejects it.
+- Measurement keys include these settings, so shot measurements made at the old size are not reused for final
+  renders. Immutable original-source receipts are unaffected and are never re-run.
+
+## Context continuity and readiness (no footage test)
+
+Run the existing source adapter's read-only preflight before staging:
+`python scripts/studio/source_analysis.py --check-tools --with-vfx` in the existing private
+environment, with the checksum-pinned YOLO11n weights (`YOLO_MODEL`), local base.en snapshot,
+and `TF_VFX_LIBRARY`. It verifies the required source executables, imports, model files,
+registered VFX assets, Blender and exact Canvas package. No inference, claim, paid request or
+render. The existing Studio owner-only workflow provisions the source dependencies and runs
+the complete source/OCR/VFX check before staging after provisioning the exact private effects archive and checksum-locked assets. Hosted execution is not yet verified.
+
+One content-addressed source-analysis-v1 receipt preserves technical measurements, contact sheet,
+OCR candidates, and timed multi-object detector candidates. Existing receipts without detector
+data remain immutable and report legacy_not_measured; never analyze again implicitly. Reviewed
+semantic labels and owner-provided context remain authoritative; YOLO evidence is a candidate,
+not proof of identity, activity or absence. A completed speech scope is stored in the same
+private cache by source hash, context/verified-caption scope and exact approval hash. A changed
+approval is a different scope; unidentified speech never becomes owner captions. Empty successful
+results stay explicit; errors/interrupted claims fail terminally.
+
+The Director must consume every staged source. It receives actual label/moment context plus
+bounded candidate data and the contact sheet, and the completed private plan stores
+source_context_handoff with that evidence plus exact full receipt hashes/keys, label manifest,
+source/working bytes and speech receipt references. Existing descriptions, objects, indexed moments and scoped speech
+are retained and verified rather than reclassified. The render boundary and seal both verify
+this contract; missing or changed sources, measured fields or speech references block. Complete
+raw measurements stay in the immutable cache, not just the bounded Director packet. No new
+analysis on replay. The admitted edit spans and approved VFX seeds remain distinct from detector
+guesses; dense depth, tracking, mask and surface/camera measurements continue through the existing
+shot-specific bridge/cache and previously verified native tools.
+
+Local dependency/asset preflight and fixture-only contract checks are readiness evidence, not
+an actual new media run or a creative quality pass. The deterministic context resolver selects only qualified timed optical/relative-depth seeds; no automatic native plane/material selection or semantic model retry. BiRefNet remains intentionally disabled; legacy rembg/RVM are not
+qualified as Studio providers. A separately authorized real private input is required for
+full end-to-end verification. Do not rerun completed source or speech receipts.
+
+Field-by-field source/index/shot consumption audit: [STUDIO_CONTEXT_HANDOFF.md](STUDIO_CONTEXT_HANDOFF.md).
+The existing capture and moment indexes now project into both staging routes; compiled shot
+windows retain full-receipt selection references. Exact VFX arrays are sealed with private
+content references, and safe OCR candidates are passed without raw arbitrary text.
+
+
+The draft Studio resolver uses saved native OCR geometry and stable detector observations only on qualified source windows. It routes to the existing Hunt optical recipe and TAPIR/SAM2/Video Depth Anything bridge, retains decision and execution evidence, and stores exact dense arrays in the private source-analysis-v1/spatial-v1 cache when configured. No guessed plane, new renderer or synthetic graphic substitute is introduced. Native Blender scene binding still needs an independently reviewed plane and canonical source window. The hosted workflow remains undispatched; fixture and local preflight evidence is not a footage-quality claim.

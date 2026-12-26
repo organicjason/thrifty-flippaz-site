@@ -8,6 +8,7 @@ import unittest
 from video_api import Hold
 from video_intake import Drive, ROOT_ID, WORK
 from video_memory import record_memory
+from video_identification_test import Identification
 
 
 class FindContext(unittest.TestCase):

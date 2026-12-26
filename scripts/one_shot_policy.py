@@ -9,6 +9,10 @@ AUTH = ("github.event_name == 'workflow_dispatch' && inputs.authorize_ai == true
         "github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && "
         "github.run_attempt == 1 && github.ref_name == 'production/cloudflare'")
 KEY = "${{ " + AUTH + " && secrets.CHATGBTAPI || '' }}"
+# Approved by Jay, 2026-12-25: Studio may also run on this one draft branch, still only when he starts it by hand,
+# one try, under the same daily cap. Remove when the branch merges.
+TEST_AUTH = AUTH.replace("github.ref_name == 'production/cloudflare'", "(github.ref_name == 'production/cloudflare' || github.ref_name == 'codex/studio-optical-acquisition-20261224')")
+TEST_KEY = "${{ " + TEST_AUTH + " && secrets.CHATGBTAPI || '' }}"
 ALLOWED = {'guide-improve.yml': ('build-guide', 3), 'studio.yml': ('reel', 1),
            'video-pipeline.yml': ('intake', 1)}
 PROVIDER = re.compile(r'secrets\.(?:CHATGBTAPI|OPENAI[^\s}]*|DEEPSEEK[^\s}]*|ANTHROPIC[^\s}]*|GEMINI[^\s}]*|CLAUDE[^\s}]*|AI_API_KEY)', re.I)
@@ -38,13 +42,14 @@ def audit(root):
                 job_id=keyed[0]
             job=w['jobs'][job_id]
             keyed=[st['env']['OPENAI_API_KEY'] for st in job.get('steps',[]) if 'OPENAI_API_KEY' in (st.get('env') or {})]
-            if keyed != [KEY]*max_count or len(matches)!=max_count:
+            auth,gate=(TEST_AUTH,TEST_KEY) if path.name=='studio.yml' else (AUTH,KEY)
+            if keyed != [gate]*max_count or len(matches)!=max_count:
                 errors.append(f'{path.name}: model key must use exact owner/dispatch/first-attempt gate')
             counts[path.name]=len(keyed)
             if not job.get('timeout-minutes') or int(job['timeout-minutes']) > 90:
                 errors.append(f'{path.name}: missing bounded timeout')
             if path.name!='video-pipeline.yml':
-                if not str(job.get('if','')).startswith(AUTH): errors.append(f'{path.name}: model job is not owner-only')
+                if not str(job.get('if','')).startswith(auth): errors.append(f'{path.name}: model job is not owner-only')
                 if set(w['on'])-{'workflow_dispatch','schedule'}: errors.append(f'{path.name}: recursive trigger')
             if w['on']['workflow_dispatch']['inputs']['authorize_ai'].get('default')!='false':
                 errors.append(f'{path.name}: authorization must default false')

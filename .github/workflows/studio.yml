@@ -4,6 +4,10 @@ name: Studio
 on:
   workflow_dispatch:
     inputs:
+      preflight_only:
+        description: Verify dependencies, private assets and receipt I/O; never stage media or request a model
+        type: boolean
+        default: false
       authorize_ai:
         description: Explicit owner authorization for one model pass; never set by automation
         type: boolean
@@ -23,30 +27,86 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: video-pipeline-production
+  # The draft's strictly no-media preflight only reads pinned assets and
+  # roundtrips a unique temporary receipt. It must not replace a pending
+  # serialized production intake, and production must not cancel its checks.
+  group: ${{ github.ref_name == 'codex/studio-optical-acquisition-20261224' && inputs.preflight_only && 'studio-draft-no-media-preflight' || 'video-pipeline-production' }}
   cancel-in-progress: false
 jobs:
   reel:
-    if: github.event_name == 'workflow_dispatch' && inputs.authorize_ai == true && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && github.run_attempt == 1 && github.ref_name == 'production/cloudflare'
+    # Draft certification can only execute the no-media, no-model preflight; keep the existing owner gate.
+    if: >-
+      github.event_name == 'workflow_dispatch' && inputs.authorize_ai == true && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && github.run_attempt == 1 && (github.ref_name == 'production/cloudflare' || github.ref_name == 'codex/studio-optical-acquisition-20261224') ||
+      github.event_name == 'workflow_dispatch' && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && github.run_attempt == 1 && inputs.preflight_only == true &&
+      (github.ref_name == 'production/cloudflare' ||
+      github.ref_name == 'codex/studio-optical-acquisition-20261224' && inputs.authorize_ai == false && inputs.owner_bundle == false && inputs.private_request == false && inputs.review_bundle == '')
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 90
     steps:
       - uses: actions/checkout@v4
         with:
-          ref: ${{ github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'joint/') && github.sha || 'production/cloudflare' }}
+          ref: ${{ (inputs.preflight_only || github.ref_name != 'production/cloudflare') && github.sha || 'production/cloudflare' }}
           persist-credentials: false
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone libheif-examples tesseract-ocr python3-venv
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone libheif-examples tesseract-ocr python3-venv libseccomp2 nodejs npm libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 libgl1 libegl1
+      - name: Install the documented official Blender with OpenImageDenoise
+        run: |
+          # Ubuntu's 4.0.2 package is built without any denoiser and predates the saved 4.3 scenes.
+          cd "$RUNNER_TEMP"
+          base=https://download.blender.org/release/Blender4.3
+          curl --fail --location --max-time 300 --silent --show-error -O "$base/blender-4.3.2-linux-x64.tar.xz"
+          curl --fail --location --max-time 60 --silent --show-error -O "$base/blender-4.3.2.sha256"
+          grep ' blender-4.3.2-linux-x64.tar.xz$' blender-4.3.2.sha256 | sha256sum -c -
+          tar xJf blender-4.3.2-linux-x64.tar.xz && rm blender-4.3.2-linux-x64.tar.xz
+          echo "$RUNNER_TEMP/blender-4.3.2-linux-x64" >> "$GITHUB_PATH"
       - name: Install shared Studio dependencies and transcription
         run: |
           /usr/bin/python3 -m venv "$RUNNER_TEMP/studio"
-          "$RUNNER_TEMP/studio/bin/python" -m pip install -q -r scripts/studio/requirements.txt faster-whisper auto-editor==31.13.0 "click~=8.0,!=8.3.0" platformdirs tqdm
+          "$RUNNER_TEMP/studio/bin/python" -m pip install -q -r scripts/studio/requirements.txt "numpy<2.2" "opencv-python-headless<4.12" faster-whisper auto-editor==31.13.0 "click~=8.0,!=8.3.0" platformdirs tqdm matplotlib requests scipy psutil py-cpuinfo pandas seaborn ultralytics-thop rapidfuzz==4.0.1
           # Reuse the existing headless OpenCV rather than install a second GUI build.
-          "$RUNNER_TEMP/studio/bin/python" -m pip install -q --no-deps scenedetect==0.7.4
+          "$RUNNER_TEMP/studio/bin/python" -m pip install -q torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cpu
+          "$RUNNER_TEMP/studio/bin/python" -m pip install -q --no-deps scenedetect==0.7.4 ultralytics==8.3.100
+          "$RUNNER_TEMP/studio/bin/python" -m pip install -q -r scripts/studio/requirements-vfx.txt
           echo "$RUNNER_TEMP/studio/bin" >> "$GITHUB_PATH"
+          echo "YOLO_MODEL=$RUNNER_TEMP/yolo11n.pt" >> "$GITHUB_ENV"
+          echo "YOLO_CONFIG_DIR=$RUNNER_TEMP/yolo-config" >> "$GITHUB_ENV"
+          curl --fail --location --max-time 90 --silent --show-error -o "$RUNNER_TEMP/yolo11n.pt" https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11n.pt
+          echo "0ebbc80d4a7680d14987a577cd21342b65ecfd94632bd9a8da63ae6417644ee1  $RUNNER_TEMP/yolo11n.pt" | sha256sum -c -
       - uses: actions/cache@v4
         with:
           path: ~/.cache/huggingface
           key: whisper-base-en
+      - name: Provision pinned local hand and body landmarks
+        run: |
+          /usr/bin/python3 -m venv "$RUNNER_TEMP/studio-landmarks"
+          "$RUNNER_TEMP/studio-landmarks/bin/python" -m pip install -q -r scripts/video_tools/requirements-landmarks.txt
+          "$RUNNER_TEMP/studio-landmarks/bin/python" scripts/video_tools/studio_landmarks.py --root "$RUNNER_TEMP/landmark-assets" --install
+          echo "TF_LANDMARK_PYTHON=$RUNNER_TEMP/studio-landmarks/bin/python" >> "$GITHUB_ENV"
+          echo "TF_LANDMARK_ROOT=$RUNNER_TEMP/landmark-assets" >> "$GITHUB_ENV"
+          echo "TF_SOURCE_DENSE=1" >> "$GITHUB_ENV"
+      - name: Provision and verify local analysis tools before staging media
+        run: |
+          speech_model=$(python3 -c "from huggingface_hub import snapshot_download; print(snapshot_download('Systran/faster-whisper-base.en', revision='3d3d5dee26484f91867d81cb899cfcf72b96be6c', allow_patterns=['model.bin','config.json','vocabulary.txt','tokenizer.json']))")
+          echo "WHISPER_MODEL=$speech_model" >> "$GITHUB_ENV"
+          echo "HF_HUB_OFFLINE=1" >> "$GITHUB_ENV"
+          HF_HUB_OFFLINE=1 python3 scripts/studio/source_analysis.py --check-tools
+      - name: Prepare the resale-word detector
+        # An extra reader: if it cannot be prepared, the run goes on and records it as not configured.
+        continue-on-error: true
+        run: |
+          # CLIP turns the words into numbers once; the saved detector then runs offline.
+          "$RUNNER_TEMP/studio/bin/python" -m pip install -q ftfy regex "git+https://github.com/ultralytics/CLIP.git"
+          curl --fail --location --max-time 120 --silent --show-error -o "$RUNNER_TEMP/yolov8s-worldv2.pt" https://github.com/ultralytics/assets/releases/download/v8.3.0/yolov8s-worldv2.pt
+          echo "9b2c17ab6124a913e9b3a5c170617920d91b0f01111a8479da69f00e2cf27792  $RUNNER_TEMP/yolov8s-worldv2.pt" | sha256sum -c -
+          python3 scripts/studio/measure.py --freeze "$RUNNER_TEMP/yolov8s-worldv2.pt" "$RUNNER_TEMP/resale-words.pt" | tail -n 1 > "$RUNNER_TEMP/resale-words.sha256"
+          grep -Eqx '[a-f0-9]{64}' "$RUNNER_TEMP/resale-words.sha256"
+          echo "TF_YOLO_WORLD_MODEL=$RUNNER_TEMP/resale-words.pt" >> "$GITHUB_ENV"
+          echo "TF_YOLO_WORLD_SHA256=$(cat "$RUNNER_TEMP/resale-words.sha256")" >> "$GITHUB_ENV"
+      - name: Verify recognition and native handoff contracts without footage
+        if: inputs.preflight_only
+        run: |
+          export PYTHONPATH=scripts/studio:scripts:scripts/story_history
+          python3 -m unittest -v test_perception test_spatial_context test_source_analysis test_context_handoffs test_context_vfx test_hunt_treatments test_surface_material video_identification_test video_memory_test
+          echo "Recognition, source/shot sealing, VFX selection and native plane/material fixture checks passed; no footage or model request" >> "$GITHUB_STEP_SUMMARY"
       - name: Drive sign-in
         env:
           VIDEO_DRIVE_JSON: ${{ secrets.VIDEO_DRIVE_JSON }}
@@ -67,14 +127,53 @@ jobs:
           p.write_text('[g]\n' + base + '\n[tf]\n' + base + 'root_folder_id = 1swhlbQDTxVyrIR1T5yRi1SF0ACphTkTp\n')
           p.chmod(0o600)
           PY
+      - name: Verify private receipt roundtrip without any media
+        if: inputs.preflight_only
+        env:
+          RCLONE_CONFIG: ${{ runner.temp }}/rclone.conf
+          TF_VFX_CACHE_REMOTE: tf:02_INDEXED_VAULT/_pipeline/source-analysis-v1/spatial-v1
+        run: |
+          umask 077
+          remote="$TF_VFX_CACHE_REMOTE/preflight-$GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT.txt"
+          printf '%s\n' "Studio connection fixture $GITHUB_RUN_ID-$GITHUB_RUN_ATTEMPT" > "$RUNNER_TEMP/connection.txt"
+          rclone mkdir "$TF_VFX_CACHE_REMOTE" --drive-skip-shortcuts
+          rclone copyto "$RUNNER_TEMP/connection.txt" "$remote" --immutable --checksum --drive-skip-shortcuts
+          rclone copyto "$remote" "$RUNNER_TEMP/connection-readback.txt" --checksum --drive-skip-shortcuts
+          cmp "$RUNNER_TEMP/connection.txt" "$RUNNER_TEMP/connection-readback.txt"
+          rclone deletefile "$remote" --drive-skip-shortcuts
+          echo "Verified private receipt write, checksum readback, and cleanup; no footage or model request" >> "$GITHUB_STEP_SUMMARY"
+      - name: Provision existing Studio OCR and VFX before staging
+        env:
+          RCLONE_CONFIG: ${{ runner.temp }}/rclone.conf
+        run: |
+          umask 077
+          /usr/bin/python3 -m venv "$RUNNER_TEMP/entity-ocr"
+          "$RUNNER_TEMP/entity-ocr/bin/python" -m pip install -q -r scripts/video_tools/requirements-entity-ocr.txt
+          export TF_ENTITY_OCR_PYTHON="$RUNNER_TEMP/entity-ocr/bin/python"
+          rclone copyto tf:02_INDEXED_VAULT/_pipeline/TF-Effects-Library-v2.zip "$RUNNER_TEMP/TF-Effects-Library-v2.zip" --drive-skip-shortcuts
+          python3 scripts/studio/effects_library.py install "$RUNNER_TEMP/TF-Effects-Library-v2.zip" "$RUNNER_TEMP/studio-effects"
+          export TF_VFX_LIBRARY="$RUNNER_TEMP/studio-effects"
+          (cd "$TF_VFX_LIBRARY/kit" && npm install --no-save --package-lock=false @napi-rs/canvas@0.1.100)
+          python3 scripts/studio/external_vfx.py install
+          python3 scripts/studio/source_analysis.py --check-tools --with-vfx
+          echo "TF_ENTITY_OCR_PYTHON=$TF_ENTITY_OCR_PYTHON" >> "$GITHUB_ENV"
+          echo "TF_VFX_LIBRARY=$TF_VFX_LIBRARY" >> "$GITHUB_ENV"
+          echo "TF_CONTEXT_VFX=1" >> "$GITHUB_ENV"
+          echo "TF_VFX_CACHE_REMOTE=tf:02_INDEXED_VAULT/_pipeline/source-analysis-v1/spatial-v1" >> "$GITHUB_ENV"
+      - name: Verify production quality on synthetic input with the registered tools
+        if: inputs.preflight_only
+        run: |
+          export PYTHONPATH=scripts/studio:scripts:scripts/story_history
+          python3 -m unittest -v test_effects_library test_hunt_treatments test_context_vfx test_motion test_edit_compiler test_story_continuity test_remaining_handoffs test_workspace
+          echo "Quality profiles, delivery colour, loudness, acceptance gate, native title and tracking models verified on synthetic input; no footage or model request" >> "$GITHUB_STEP_SUMMARY"
       - name: Validate explicit review request
-        if: inputs.review_bundle != ''
+        if: ${{ !inputs.preflight_only && (inputs.review_bundle != '') }}
         env:
           TF_REVIEW_BUNDLE: ${{ inputs.review_bundle }}
         run: |
           [[ "$GITHUB_EVENT_NAME" == workflow_dispatch && "$GITHUB_REF_NAME" == joint/* && "$TF_REVIEW_BUNDLE" =~ ^[a-f0-9]{64}$ ]] || exit 1
       - name: Read a private request without exposing source IDs to GitHub
-        if: github.event_name == 'workflow_dispatch' && inputs.private_request && !inputs.owner_bundle && !startsWith(github.ref_name, 'joint/')
+        if: ${{ !inputs.preflight_only && (github.event_name == 'workflow_dispatch' && inputs.private_request && !(inputs.owner_bundle || github.ref_name == 'codex/studio-optical-acquisition-20261224') && !startsWith(github.ref_name, 'joint/')) }}
         env:
           RCLONE_CONFIG: ${{ runner.temp }}/rclone.conf
         run: |
@@ -84,7 +183,7 @@ jobs:
           cp "$RUNNER_TEMP/request.txt" config/studio-request.txt
       - name: Read next confirmed owner bundle
         id: owner
-        if: inputs.owner_bundle || (github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'joint/'))
+        if: ${{ !inputs.preflight_only && ((inputs.owner_bundle || github.ref_name == 'codex/studio-optical-acquisition-20261224') || (github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'joint/'))) }}
         env:
           VIDEO_DRIVE_JSON: ${{ secrets.VIDEO_DRIVE_JSON }}
           G_ID: ${{ secrets.VIDEO_CLIENT_ID }}
@@ -95,6 +194,8 @@ jobs:
           umask 077
           args=(--next-request "$RUNNER_TEMP/owner-request.txt")
           if [[ -n "$TF_REVIEW_BUNDLE" ]]; then args+=(--review-bundle "$TF_REVIEW_BUNDLE"); fi
+          # On this branch the only input is a private system-test bundle, kept out of story history.
+          if [[ "$GITHUB_REF_NAME" == codex/studio-optical-acquisition-20261224 ]]; then args+=(--system-test); fi
           python3 scripts/story_history/sync_mobile_bundles.py "${args[@]}"
           if [[ -n "$TF_REVIEW_BUNDLE" ]] && ! test -s "$RUNNER_TEMP/owner-request.txt"; then
             echo "::error::Exact previous review bundle unavailable; no render requested"
@@ -106,7 +207,7 @@ jobs:
             echo 'ready=true' >> "$GITHUB_OUTPUT"
           fi
       - name: Stage each Drive original separately
-        if: ${{ (!inputs.owner_bundle && !(github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'joint/'))) || steps.owner.outputs.ready == 'true' }}
+        if: ${{ !inputs.preflight_only && ((!(inputs.owner_bundle || github.ref_name == 'codex/studio-optical-acquisition-20261224') && !(github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'joint/'))) || steps.owner.outputs.ready == 'true') }}
         env:
           RCLONE_CONFIG: ${{ runner.temp }}/rclone.conf
           TF_OWNER_CONTEXT: ${{ runner.temp }}/owner-request.context.json
@@ -118,7 +219,7 @@ jobs:
           grep -E '^(Verified manifest: [0-9]+ sources; staging only these originals|Exactly [0-9]+ originals staged and checksum verified)$' "$RUNNER_TEMP/stage.log" || true
           if [ "$status" -ne 0 ]; then echo "::error::Studio staging failed; exit $status"; exit "$status"; fi
       - name: Analyze verified originals once or reuse private receipts
-        if: ${{ (!inputs.owner_bundle && !(github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'joint/'))) || steps.owner.outputs.ready == 'true' }}
+        if: ${{ !inputs.preflight_only && ((!(inputs.owner_bundle || github.ref_name == 'codex/studio-optical-acquisition-20261224') && !(github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'joint/'))) || steps.owner.outputs.ready == 'true') }}
         env:
           RCLONE_CONFIG: ${{ runner.temp }}/rclone.conf
         run: |
@@ -130,7 +231,7 @@ jobs:
           grep -E '^COMPLETED source analysis: [0-9]+ new, [0-9]+ reused$' "$RUNNER_TEMP/source-analysis.log" || true
           if [ "$status" -ne 0 ]; then echo "::error::FAILED source analysis; no Director request or retry"; exit "$status"; fi
       - name: Transcribe owner story context and verified speech
-        if: ${{ (!inputs.owner_bundle && !(github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'joint/'))) || steps.owner.outputs.ready == 'true' }}
+        if: ${{ !inputs.preflight_only && ((!(inputs.owner_bundle || github.ref_name == 'codex/studio-optical-acquisition-20261224') && !(github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'joint/'))) || steps.owner.outputs.ready == 'true') }}
         env:
           RCLONE_CONFIG: ${{ runner.temp }}/rclone.conf
           TF_OWNER_CONTEXT: ${{ runner.temp }}/owner-request.context.json
@@ -146,7 +247,7 @@ jobs:
             exit "$status"
           fi
       - name: Direct, render, review
-        if: ${{ (!inputs.owner_bundle && !(github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'joint/'))) || steps.owner.outputs.ready == 'true' }}
+        if: ${{ !inputs.preflight_only && ((!(inputs.owner_bundle || github.ref_name == 'codex/studio-optical-acquisition-20261224') && !(github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'joint/'))) || steps.owner.outputs.ready == 'true') }}
         env:
           RCLONE_CONFIG: ${{ runner.temp }}/rclone.conf
           TF_VERIFIED_STAGE: '1'
@@ -154,7 +255,7 @@ jobs:
           TF_SERIAL_VIDEO_BUDGET: '1'
           OPENAI_DAILY_BUDGET_USD: '2.00'
           STUDIO_MODEL: gpt-4o
-          OPENAI_API_KEY: ${{ github.event_name == 'workflow_dispatch' && inputs.authorize_ai == true && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && github.run_attempt == 1 && github.ref_name == 'production/cloudflare' && secrets.CHATGBTAPI || '' }}
+          OPENAI_API_KEY: ${{ github.event_name == 'workflow_dispatch' && inputs.authorize_ai == true && github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && github.run_attempt == 1 && (github.ref_name == 'production/cloudflare' || github.ref_name == 'codex/studio-optical-acquisition-20261224') && secrets.CHATGBTAPI || '' }}
         run: |
           notes=$(sed -n 's/^notes: *//p' config/studio-request.txt)
           export TF_OWNER_BUNDLE=$(sed -n 's/^bundle: *//p' config/studio-request.txt)
@@ -166,16 +267,16 @@ jobs:
           python3 -u scripts/studio/direct.py media out "$notes" > "$RUNNER_TEMP/direct.log" 2>&1
           status=$?
           set -e
-          grep -E '^(Director (model request started|model request completed in [0-9.]+s|model failure: [A-Za-z_]+|plan attempt [0-9]+: [0-9]+ validation problems|survey completed in [0-9.]+s|render completed in [0-9.]+s|hold: [A-Za-z :]+)|OpenAI settlement: reserved [0-9]+ actual [0-9]+ microdollars|OpenAI settlement unconfirmed: [A-Za-z_]+)$' "$RUNNER_TEMP/direct.log" || true
+          grep -E '^(Director (model request started|model request completed in [0-9.]+s|model failure: [A-Za-z_]+|plan attempt [0-9]+: [0-9]+ validation problems|survey completed in [0-9.]+s|render completed in [0-9.]+s|hold: [A-Za-z :]+|decisions rejected: [a-z_=0-9 ]+)|Evidence assembly( stopped)?: [a-z_=0-9, ]*( from the Director)?|OpenAI settlement: reserved [0-9]+ actual [0-9]+ microdollars|OpenAI settlement unconfirmed: [A-Za-z_]+)$' "$RUNNER_TEMP/direct.log" || true
           if [ "$status" -ne 0 ]; then
             tail -n 1 "$RUNNER_TEMP/direct.log" | sed -n 's/^\([A-Za-z_][A-Za-z0-9_]*\):.*/Director failed: \1/p'
             grep -Fx -e 'director could not produce a valid plan' -e 'no model answered' -e 'Selected source could not be surveyed; hold the entire story' "$RUNNER_TEMP/direct.log" || true
             echo "::error::Director exited $status"
             exit "$status"
           fi
-          /usr/bin/python3 scripts/studio/workspace.py seal
+          python3 scripts/studio/workspace.py seal
       - name: Save to Drive 02_INDEXED_VAULT/_pipeline/previews
-        if: ${{ (!inputs.owner_bundle && !(github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'joint/'))) || steps.owner.outputs.ready == 'true' }}
+        if: ${{ !inputs.preflight_only && ((!(inputs.owner_bundle || github.ref_name == 'codex/studio-optical-acquisition-20261224') && !(github.event_name == 'workflow_dispatch' && startsWith(github.ref_name, 'joint/'))) || steps.owner.outputs.ready == 'true') }}
         env:
           TF_REVIEW_BUNDLE: ${{ inputs.review_bundle }}
         run: |

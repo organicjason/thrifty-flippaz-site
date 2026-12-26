@@ -10,11 +10,14 @@ import subprocess
 import sys
 import tempfile
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))  # intake imports this file as studio.workspace
+from motion import FPS, total_frames
+
 ROOT = Path(__file__).resolve().parents[2]
 REQUEST = ROOT / 'config/studio-request.txt'
 BENCH = ROOT / 'docs/VIDEO_BENCHMARKS.md'
 INPUTS = ('scripts/studio/render.py', 'scripts/studio/motion.py', 'scripts/studio/edit_compiler.py',
-          'scripts/hunt_reels/tf_style.py',
+          'scripts/hunt_reels/tf_style.py', 'scripts/studio/effects_catalog.json',
           'reels/public/fonts/jakarta-800.woff2', 'reels/public/fonts/mono-700.woff2',
           'reels/public/logo.png')
 
@@ -31,6 +34,27 @@ def digest(path):
         for chunk in iter(lambda: f.read(1024 * 1024), b''):
             h.update(chunk)
     return h.hexdigest()
+
+
+def vfx_receipt_summary(plan):
+    # Compact technical account, not editorial approval or new factual evidence.
+    # Full decisions (including private source evidence) remain in the sealed plan.
+    rows=[]
+    for i,shot in enumerate(plan.get('shots',[])):
+        decision=shot.get('context_vfx_decision') or {}
+        spec=shot.get('vfx') or {}
+        if not decision and not spec:continue
+        execution=shot.get('vfx_execution') or {}
+        meaning=decision.get('meaning',{})
+        rows.append(dict(shot=i,beat=meaning.get('beat',shot.get('beat')),
+                         intended_effect=meaning.get('effect'),source_use=meaning.get('source_use',shot.get('source_use')),
+                         context_role=meaning.get('context_role'),decision=decision.get('status','manual'),
+                         recipe=decision.get('recipe',decision.get('candidate_recipe')),
+                         nodes=[n['id'] for n in spec.get('nodes',[])],
+                         execution_status=execution.get('status','not_reported'),
+                         reported_applied_frames=len(execution.get('applied_frames') or []),
+                         editorial_effect_verified=False))
+    return rows
 
 
 def snapshot():
@@ -109,7 +133,7 @@ def intake_ids(selected=None, inventory=None, reader=None):
     sys.path.insert(0, str(ROOT/'scripts'))
     from video_source import intake_remote
     from video_timeline import screen_name
-    from video_labels import normalize_rows
+    from video_labels import normalize_rows, open_to_measurement, measured_row
     def read(*args):
         if reader is not None:
             return json.loads(reader(*args,'--drive-skip-shortcuts'))
@@ -177,20 +201,30 @@ def intake_ids(selected=None, inventory=None, reader=None):
             if h in cleared or (not key.startswith('labels/v3/') and 'labels/v3/'+h+'.json' in paths):
                 continue
             row=read('cat',work+key)
-            if row.get('source')!=h or row.get('label',{}).get('private',True):
+            if row.get('source')!=h:
                 blocked.add(h)
+            elif row.get('label',{}).get('private',True):
+                # An unsure or interrupted label is not a reason to lose the original.
+                opened=open_to_measurement(row.get('label'))
+                if opened is None: blocked.add(h)
+                else: labels.setdefault(h,opened)
         elif re.fullmatch(r'pending/[a-f0-9]{32}\.json',key):
             row=read('cat',work+key)
             h=row['sha256']
             label=row.get('label',{})
             if h in cleared:
                 continue
-            if row['routing'].get('private',True) and (label.get('subject')!='unknown' or label.get('hold_reason')):
-                blocked.add(h)
-            elif not row['routing'].get('private',True) and label.get('windows'):
+            if row['routing'].get('private',True):
+                opened=open_to_measurement(label)
+                if opened is None: blocked.add(h)
+                else: labels.setdefault(h,opened)
+            else:
+                # A confident label without ranges used to vanish here.
                 labels.setdefault(h,dict(label,kind='video'))
     for h,label in phone_labels.items():
-        if h in labels and (label.get('subject')!=labels[h].get('subject') or
+        if h in labels and measured_row(labels[h]):
+            labels[h]=label  # a reviewed label always wins over "not named yet"
+        elif h in labels and (label.get('subject')!=labels[h].get('subject') or
                 (label.get('windows') and label['windows']!=labels[h].get('windows'))):
             blocked.add(h)
         elif label.get('windows') or label.get('kind')=='photo':
@@ -226,6 +260,39 @@ def check_staged(mapping, media, live, labels, blocked):
             if hashlib.file_digest(f,'md5').hexdigest()!=md5:
                 raise ValueError('Studio source changed during staging')
         record['source_scope'] = origin
+
+
+def stage_index_context(mapping, report=None, read=None):
+    """Read saved index snapshots only. No media fetch, analysis, or model invocation.
+    Owner bundles already carry the exact projection created by the importer.
+    Ordinary requests read the same existing private index via Studio's Drive connection.
+    """
+    if report is not None:
+        indexed={name:report[meta['sha256']]['indexed_context'] for name,meta in mapping.items()}
+    else:
+        sys.path.insert(0,str(ROOT/'scripts/story_history'))
+        from mobile_bundles import project_index
+        if read is None:
+            def read(*args):
+                return subprocess.check_output(['rclone',*args,'--drive-skip-shortcuts'],timeout=120)
+        listings=json.loads(read('lsjson',STUDIO_STORE,'--recursive','--files-only',
+                            '--include','/day-memory/*.json','--include','/capture-timeline.json'))
+        paths={r['Path']:r for r in listings}
+        keys=[k for k in paths if re.fullmatch(r'day-memory/[a-f0-9]{64}\.json',k)]
+        key=max(keys,key=lambda k:(paths[k]['ModTime'],k)) if keys else None
+        def saved(path):
+            if not path:return {}
+            if not 0<paths[path]['Size']<=64_000_000:raise ValueError('Private context index outside size bounds')
+            raw=read('cat',STUDIO_STORE+'/'+path)
+            if len(raw)!=paths[path]['Size']:raise ValueError('Private context index changed while reading')
+            return json.loads(raw)
+        memory=saved(key)
+        timeline=saved('capture-timeline.json' if 'capture-timeline.json' in paths else None)
+        projected=project_index(memory,timeline,[m['sha256'] for m in mapping.values()],key)
+        indexed={name:projected[meta['sha256']] for name,meta in mapping.items()}
+    if any(row.get('source_sha256')!=mapping[name]['sha256'] for name,row in indexed.items()):
+        raise ValueError('Staged context index source mismatch')
+    return indexed
 
 
 def stage(ids, media, transfers=1):
@@ -305,6 +372,15 @@ def verified_source_digest(path, meta):
     return meta['sha256']
 
 
+def attach_capture_clocks(mapping, media):
+    """Extract clock evidence from checksum-verified original bytes, before conversion."""
+    sys.path.insert(0, str(ROOT/'scripts'))
+    from video_timeline import capture_clock
+    for name, record in mapping.items():
+        record['capture_clock'] = capture_clock(media/name, record['sha256'])
+    return mapping
+
+
 def prepare_working_media(mapping, media):
     """After original eligibility/MD5 checks, hand verified working media to Studio."""
     prepared = {}
@@ -323,6 +399,39 @@ def prepare_working_media(mapping, media):
             name = target.name
         prepared[name] = record
     return prepared
+
+
+def music_history(bundle, limit=16):
+    """Songs on the latest private Studio films, newest first, as (bundle, sha256). Read only.
+    Unreadable history is an empty history; it never blocks a film."""
+    root='tf:02_INDEXED_VAULT/_pipeline/review'
+    try:
+        def rc(*args):
+            return subprocess.check_output(['rclone',*args,'--drive-skip-shortcuts'],text=True,stderr=subprocess.DEVNULL,timeout=30)
+        rows=[(x.get('ModTime',''),m[1],x['Name']) for x in json.loads(rc('lsjson',root,'--files-only'))
+              if (m:=re.fullmatch(r'studio-bundle-([a-f0-9]{64})(?:-review-\d+)?\.json',x.get('Name','')))]
+        rows.sort(reverse=True)
+        used=[]
+        for i,(_,key,name) in enumerate(rows):
+            if i>=limit and key!=bundle: continue
+            sha=(json.loads(rc('cat',root+'/'+name)).get('music') or {}).get('sha256')
+            if sha: used.append((key,sha))
+        return used
+    except (OSError,ValueError,KeyError,TypeError,AttributeError,subprocess.SubprocessError):
+        print('Owner music: earlier songs unavailable; choosing without history',flush=True)
+        return []
+
+
+def next_track(available, used, bundle):
+    """A revision keeps its film's song. A new film takes the song heard longest ago, unheard songs first."""
+    same=next((sha for key,sha in used if key==bundle),None)
+    for t in available:
+        if t['sha256']==same: return t
+    age={}
+    for i,(_,sha) in enumerate(used): age.setdefault(sha,i)
+    rest=[t for t in available if t['sha256'] not in age]
+    if rest: return rest[int(bundle,16)%len(rest)]
+    return max(available,key=lambda t:age[t['sha256']])
 
 
 def stage_owner_music(media, profile, bundle):
@@ -352,7 +461,7 @@ def stage_owner_music(media, profile, bundle):
     if not available:
         print('Owner music: approved source MP3s not yet in Drive',flush=True)
         return None
-    t=available[int(bundle,16)%len(available)]
+    t=next_track(available,music_history(bundle),bundle)
     entry=by_md5[t['md5']]
     name='approved-music-'+t['sha256'][:16]+'.mp3'
     target=Path(media)/name
@@ -387,12 +496,12 @@ def music_edit_cues(path):
     for i in sorted(peaks,key=lambda i:(-delta[i],i)):
         if all(abs(i-k)>=6 for k in chosen): chosen.append(i)
         if len(chosen)>=160: break
-    attacks=sorted(set(round(i*24/50) for i in chosen))
+    attacks=sorted(set(round(i*FPS/50) for i in chosen))
     # At most five actual onset candidates in the intro, and zero. A complete reel
     # can start here only if the decoded track extends at least another 30 seconds.
-    starts=[0]+[f for f in attacks if 0<f<=120 and f+720<=n*24/50][:5]
+    starts=[0]+[f for f in attacks if 0<f<=FPS*5 and f+FPS*30<=n*FPS/50][:5]
     return dict(analysis='estimated prominent audio attacks from actual recording; not BPM/downbeat proof',
-                fps=24,attack_frames=attacks,attacks=[dict(frame=f,strength=round(float(delta[i]/max(np.max(delta),1e-5)),4)) for i in chosen for f in [round(i*24/50)]],start_frames=starts)
+                fps=FPS,attack_frames=attacks,attacks=[dict(frame=f,strength=round(float(delta[i]/max(np.max(delta),1e-5)),4)) for i in chosen for f in [round(i*FPS/50)]],start_frames=starts)
 
 def confirmed_films(posted):
     """Existing poster ledger, not draft or attempted remote IDs."""
@@ -490,6 +599,7 @@ def stage_callback(candidate, media):
 
 def names(plan):
     used = {s['src'] for s in plan['shots'] if s.get('src')}
+    used.update(s['vfx']['secondary']['src'] for s in plan['shots'] if s.get('vfx',{}).get('secondary'))
     used.update(s['callback_media']['src'] for s in plan['shots'] if s.get('callback_media'))
     if isinstance(plan.get('audio_bed'),dict) and plan['audio_bed'].get('src'):
         used.add(plan['audio_bed']['src'])
@@ -766,6 +876,7 @@ def main():
             else:
                 ordinary[name]=record
         check_staged(ordinary,Path('media'),live,labels,blocked)
+        attach_capture_clocks(mapping,Path('media'))
         mapping = prepare_working_media(mapping,Path('media'))
         if owner: print(f'Exactly {len(mapping)} originals staged and checksum verified',flush=True)
         if references:
@@ -797,24 +908,50 @@ def main():
             Path('studio-base.json').write_text(json.dumps(dict(shots=selected,recipe=base['recipe'])))
         Path('studio-labels.json').write_text(json.dumps(dict(version=1,
             labels={r['sha256']:labels[r['sha256']] for r in mapping.values() if not r.get('owner_review')})))
+        indexed=stage_index_context(mapping,report if owner else None)
+        Path('studio-index-context.json').write_text(json.dumps(indexed,sort_keys=True))
         Path('studio-inputs.json').write_text(json.dumps(mapping))
     elif args.action == 'seal':
         path = Path('out/plan.json')
         plan = json.loads(path.read_text())
         reel=Path('out/reel.mp4')
         mapping=json.loads(Path('studio-inputs.json').read_text())
+        if os.environ.get('TF_VERIFIED_STAGE')=='1':
+            from source_analysis import validate_handoff,shot_context
+            validate_handoff(plan.get('source_context_handoff',{}),Path('media'),mapping)
+            shot_context(plan,'studio-analysis.json',mapping,plan['source_context_handoff']['evidence'])
+            if plan.get('context_vfx_policy'):
+                from context_vfx import resolve
+                resolve(plan,plan['source_context_handoff']['evidence'])
+            for shot in plan['shots']:
+                if shot.get('context_vfx_decision',{}).get('status')=='selected':
+                    execution=shot.get('vfx_execution',{})
+                    if execution.get('status')!='applied' or not execution.get('applied_frames'):
+                        raise ValueError('Selected context VFX had no qualified visible effect; no delivery')
+                    a,b=shot['context_vfx_decision']['window']
+                    if any(not a<=f<b for f in execution['applied_frames']):
+                        raise ValueError('Context VFX applied outside selected interval')
+                if shot.get('vfx',{}).get('analysis'):
+                    from external_vfx import validate_receipt
+                    receipt=shot.get('vfx_analysis_receipt')
+                    validate_receipt(receipt)
+                    if receipt['source_sha256']!=shot['source_context_ref']['working_sha256']:
+                        raise ValueError('VFX source binding changed')
         if Path('studio-music.json').is_file(): mapping.update(json.loads(Path('studio-music.json').read_text()))
         if Path('studio-callback.json').is_file(): mapping.update(json.loads(Path('studio-callback.json').read_text()))
         attach(plan, mapping, reel)
         if Path('studio-base.json').is_file():
             plan['studio']['alternate_of']=re.search(r'^alternate:[ \t]*([a-f0-9]{64})',REQUEST.read_text(),re.M)[1]
         count=frames(reel)
-        if count<=0 or count!=round(sum(s['dur'] for s in plan['shots'])*24):
+        acceptance=plan.get('technical_acceptance')
+        if plan.get('quality_profile')!='final' or not acceptance or acceptance.get('errors')!=[]:
+            raise SystemExit('Studio delivery needs a final-profile render that passed technical acceptance')
+        if count<=0 or count!=total_frames(plan['shots']):
             raise SystemExit('Unexpected Studio output frame count')
         path.write_text(json.dumps(plan, indent=1))
         receipt=dict(version=1,run_id=os.environ.get('GITHUB_RUN_ID'),review_only=True,
                      sha256=digest(reel),plan_sha256=digest(path),sources=plan['studio']['sources'],
-                     qa=dict(frames=count,technical_checks=True,editorial_approval=None,
+                     qa=dict(frames=count,technical_checks=True,technical_acceptance=acceptance,editorial_approval=None,
                              benchmark=plan.get('benchmark_review',{'status':'unavailable'})))
         bundle=os.getenv('TF_OWNER_BUNDLE','')
         story=plan.get('story',{})
@@ -831,8 +968,10 @@ def main():
                                      arc={k:story.get(k) for k in ('setup','turn','payoff','journey')},
                                      techniques=sorted({tech for shot in plan.get('editorial_decisions',{}).get('shots',[])
                                                         for tech in shot['selected']}))
+            receipt['creative']['context_vfx']=vfx_receipt_summary(plan)
             receipt['music']=plan.get('music')
             receipt['music_status']=plan.get('music_status','not requested')
+        if 'source_context_handoff' in plan: receipt['source_context_handoff']=plan['source_context_handoff']['binding']
         speech=Path('studio-transcription-summary.json')
         if speech.is_file(): receipt['transcription']=json.loads(speech.read_text())
         Path('out/receipt.json').write_text(json.dumps(receipt,sort_keys=True))

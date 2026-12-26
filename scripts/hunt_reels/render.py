@@ -18,7 +18,7 @@ Video-level options (all optional; scripts/video_tools/ and fx.py):
   bpm         snap every segment length to this beat grid; "beats": true uses the music file's tempo
               from the analysis. A segment with "keep_dur": true is left as written.
 Segment options when render.py gets --analysis (analysis.json from scripts/video_tools/analyze.py):
-  captions    clip/tagline: word-by-word captions of what was said (default on when words exist; false = off)
+  captions    clip/tagline: only source-bound approved first-party cues; legacy unverified transcript never becomes captions
   reframe     clip/tagline: the 9:16 crop follows the item (default on when subjects exist; false = off)
   push        how much extra room portrait footage gets for following (default 1.15)
   spotlight / cutout   clip/tagline: composite the masks made by scripts/video_tools/masks.py (--masks)
@@ -88,7 +88,44 @@ def still(path, at=0.0):
     return S.cover(ImageOps.exif_transpose(Image.open(path)).convert("RGB"))
 
 
-def render_video(v, src_dir, out_path, analysis=None, masks_dir=None):
+def approved_caption_groups(source, start, duration, approvals, cache_dir):
+    if not approvals or not cache_dir:return None
+    import sys
+    from pathlib import Path
+    scripts=Path(__file__).resolve().parents[1]
+    sys.path.insert(0,str(scripts));sys.path.insert(0,str(scripts/'studio'))
+    from video_api import file_hash
+    from video_story import verified_ranges
+    from source_analysis import cached_speech,speech_receipt_ref
+    from compile_scene_graph import safe_text
+    h=file_hash(Path(source));record=Path(approvals)/(h+'.json')
+    if not record.is_file():return None
+    approval=json.loads(record.read_text())
+    ranges=verified_ranges(approval,h)
+    if not ranges:return None
+    # Same immutable receipt and claim Studio consumes. This offline adapter
+    # must never analyze missing speech, create a receipt, or call a model.
+    name=speech_receipt_ref(h,'caption',approval,[])['receipt']
+    if not (Path(cache_dir)/name).is_file():return None
+    class ReadOnly:
+        def read(self,key):
+            p=Path(cache_dir)/key
+            return json.loads(p.read_text()) if p.is_file() else None
+    def unavailable():raise ValueError('Caption receipt not available; no retry')
+    cues=cached_speech(ReadOnly(),Path(source),h,'caption',approval,unavailable)
+    groups=[]
+    for cue in cues:
+        a,b=cue['start_ms'],cue['end_ms']
+        if not any(lo<=a<b<=hi for lo,hi in ranges):raise ValueError('Caption exceeds approved source interval')
+        safe_text(cue['text'])
+        if start*1000<=a<b<=(start+duration)*1000:
+            # Segment timing is known; individual word timing is not. Do not
+            # fabricate it. Existing renderer displays the complete cue together.
+            groups.append([dict(w=cue['text'],start=a/1000,end=b/1000)])
+    return groups or None
+
+
+def render_video(v, src_dir, out_path, analysis=None, masks_dir=None, approvals=None, speech_cache=None):
     tmp = out_path + ".tmp.mp4"
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{S.W}x{S.H}",
                             "-r", str(S.FPS), "-i", "-", "-f", "lavfi", "-i", "anullsrc=r=48000:cl=stereo", "-shortest",
@@ -129,10 +166,8 @@ def render_video(v, src_dir, out_path, analysis=None, masks_dir=None):
             return effect(fr, m, f) if m is not None else fr
 
         def captions_for(start, d):
-            if seg.get("captions") is False or not info or not info.get("transcript"):
-                return None
-            words = fx.words_between(info["transcript"], start, start + d)
-            return fx.caption_groups(words) if words else None
+            if seg.get("captions") is False or not path:return None
+            return approved_caption_groups(path,start,d,approvals,speech_cache)
 
         if t == "hook":
             base = still(path, seg.get("at", 0))
@@ -223,7 +258,9 @@ def main():
     ap.add_argument("--src", required=True)
     ap.add_argument("--out", required=True)
     ap.add_argument("--only", help="render just this video name")
-    ap.add_argument("--analysis", help="analysis.json from scripts/video_tools/analyze.py (captions, reframe, beats)")
+    ap.add_argument("--analysis", help="analysis.json from scripts/video_tools/analyze.py (context, reframe, beats; not caption approval)")
+    ap.add_argument("--speech-approvals", help="Existing private owner-speech-v1 directory")
+    ap.add_argument("--speech-cache", help="Existing private immutable Studio speech receipts; read only")
     ap.add_argument("--masks", help="masks/ from scripts/video_tools/masks.py (spotlight, cutout)")
     a = ap.parse_args()
     plan = json.load(open(a.plan))
@@ -232,7 +269,7 @@ def main():
     vids = [v for v in plan["videos"] if not a.only or v["name"] == a.only]
     for v in vids:
         path = os.path.join(a.out, v["name"] + ".mp4")
-        secs = render_video(v, a.src, path, analysis, a.masks)
+        secs = render_video(v, a.src, path, analysis, a.masks, a.speech_approvals, a.speech_cache)
         print(f"{v['name']}: {secs:.1f}s, {os.path.getsize(path) / 1e6:.1f} MB")
     page(plan.get("slug", "hunt"), plan["videos"], a.out)
 

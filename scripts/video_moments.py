@@ -1,11 +1,9 @@
 """Timed observations are the join between a source, its supporting media and each edit."""
 from collections import defaultdict
 import math
+import re
 from datetime import datetime
 from zoneinfo import ZoneInfo
-
-import cv2
-import numpy as np
 
 from video_api import file_hash, fingerprint, need
 from video_memory import describe, compare
@@ -18,6 +16,8 @@ STEP = 200  # ms. Include frame zero and continue to the tail.
 
 def thumbnails(rgb):
     """Isolate the user's embedded photo on a dark research page. No OCR or UI features."""
+    import cv2
+    import numpy as np
     h,w = rgb.shape[:2]
     if h < 1.4*w:
         return
@@ -37,6 +37,7 @@ def thumbnails(rgb):
 
 def frames(path, step=STEP):
     """Use timestamps, not frame number / nominal rate, for phone VFR."""
+    import cv2
     cap = cv2.VideoCapture(str(path))
     try:
         due, prev = 0, -1
@@ -55,6 +56,7 @@ def frames(path, step=STEP):
 
 def references(path, video):
     """Return private matching features only. A screen is never a rack or a product shot."""
+    import cv2
     stream = frames(path,1000) if video else [(0,cv2.cvtColor(cv2.imread(str(path)),cv2.COLOR_BGR2RGB))]
     kept = []
     for t,rgb in stream:
@@ -128,9 +130,50 @@ def choose(row, links, frames30):
     return min(choices,key=lambda x:x[:2])[2] if choices else None
 
 
+def words(text):
+    """Literal, case-insensitive tokens. Never infer an object from prose."""
+    return ' '.join(re.findall(r'[a-z0-9]+',text.casefold())) if isinstance(text,str) else ''
+
+
+def identification_leads(index, query):
+    """Exact phrase leads from existing observations, not identity or edit clearance.
+
+    Description and moment-basis text may contain negations or spoken claims. A
+    text match is only a pointer for verification. Untimed hits have no cut bounds.
+    """
+    phrase=words(query)
+    if not phrase:
+        return []
+    def contains(text):
+        return ' '+phrase+' ' in ' '+words(text)+' '
+    out=[]
+    for node in index['moments'].values():
+        tags=node['tags']
+        if any(words(v)==phrase for v in tags.get('object',[])):
+            match='object'
+        elif node['use']=='source_context' and contains(node.get('evidence')):
+            match='description'
+        elif node['use']!='source_context' and node['end_ms'] is not None and contains(node.get('evidence')):
+            match='moment_evidence'
+        else:
+            continue
+        out.append(dict(source=node['source'],start_ms=node['start_ms'] if node['end_ms'] is not None else None,
+                        end_ms=node['end_ms'],use=node['use'],match=match,scope='context_only',
+                        evidence=node.get('evidence')))
+    return out
+
+
 def matrix(labels,events,links):
     """Inverted indexes join overlapping uses without turning coincidence into identity."""
     nodes, by = {},defaultdict(lambda:defaultdict(list))
+    def remember(node):
+        key=fingerprint(node)
+        if key in nodes:
+            return
+        nodes[key]=node
+        for dim,values in node['tags'].items():
+            for value in values:
+                by[dim][value].append(key)
     index={i:k for k,r in labels.items() for i in r.get('ids',[]) if i}
     associations=defaultdict(list)
     for e in events:
@@ -138,6 +181,16 @@ def matrix(labels,events,links):
             associations[index.get(ref['id'])].append((e,ref))
     for digest,r in labels.items():
         stamp=r.get('captured')
+        # Descriptions and source-wide objects are searchable, but never describe
+        # every timed slice. Do not add these context nodes to story/use indexes.
+        description=r.get('description') if r.get('subject') not in (None,'unknown') else None
+        terms=sorted({words(term) for term in r.get('objects',[]) if words(term)})
+        if description or terms:
+            tags={'source':[digest]}
+            if terms:
+                tags['object']=terms
+            remember(dict(source=digest,start_ms=0,end_ms=None,use='source_context',
+                          scope='context_only',tags=tags,evidence=description,retain='unresolved'))
         slices=list(r.get('moments',[]))+list(r.get('windows',[]))
         for hit in links.get(digest,[]):
             slices.append(dict(hit,use='visual_lead'))
@@ -174,8 +227,18 @@ def matrix(labels,events,links):
                 add('routine','morning')
             if r.get('use') in ('processing','storage','fulfillment','listing'):
                 add('routine','inventory')
-            for term in r.get('objects',[]):
-                add('object',term)
+            from video_labels import checked_visual
+            visual=checked_visual(s.get('visual_candidate'))
+            if visual is not None:
+                # Separate from reviewed object tags and source/story eligibility.
+                add('visual_candidate_action',visual['action'])
+                add('visual_candidate_relation',visual['relation'])
+                add('visual_candidate_material',visual['material'])
+                add('visual_candidate_material_region',visual.get('material_region','unknown'))
+                for j,term in enumerate(visual['participants']):
+                    add('visual_candidate_participant_'+str(j+1),term)
+            for term in s.get('objects',[]):
+                add('object',words(term))
             add('candidate',r.get('candidate_unit'))
             for unit in s.get('units',[]):
                 add('unit',unit)
@@ -191,13 +254,7 @@ def matrix(labels,events,links):
                       scope='context_only' if context else 'illustration' if s.get('evergreen') else 'review',
                       tags={k:sorted(v) for k,v in types.items()},evidence=s.get('basis'),
                       retain='evergreen' if s.get('evergreen') else 'protect' if b or types.get('unit') else 'unresolved')
-            key=fingerprint(node)
-            if key in nodes:
-                continue
-            nodes[key]=node
-            for dim,values in node['tags'].items():
-                for value in values:
-                    by[dim][value].append(key)
+            remember(node)
     # A missing match, unknown audio or a gap between observations is never deletion evidence.
     retention={}
     for digest,r in labels.items():

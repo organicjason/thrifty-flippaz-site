@@ -49,12 +49,15 @@ def business_drive():
                         del self.known[key]
             # The library base: indexed originals only, one per SHA-256 folder.
             self.library = {}
+            self.library_audio = {}  # for transcripts only; never a source for a cut
             for item in json.loads(self.rc('lsjson',self.remote(VAULT),'-R','--files-only','--hash-type','md5',
                                            '--drive-skip-shortcuts')):
                 key = VAULT+'/'+item['Path']
                 if re.fullmatch(VAULT+r'/[A-Za-z_]+/[a-f0-9]{64}/(source\.MOV|_index\.json|_contact_sheet\.jpg)',key):
                     need(key not in self.library,'duplicate library entry')
                     self.library[key] = item
+                elif re.fullmatch(VAULT+r'/[A-Za-z_]+/[a-f0-9]{64}/audio-\d\d\.m4a',key):
+                    self.library_audio[key] = item
             config = self.read_json('capture-source.json')
             need(config,'missing TF Intake configuration')
             self.source = intake_remote(config)

@@ -8,14 +8,14 @@ from effects_library import validate_shot
 class ExternalVFX(unittest.TestCase):
     def test_bounds(self):
         validate({'mask_point':[0.4,.5],'holdout':True},24)
-        validate({'track_points':[[.1,.2]]},48)
+        validate({'track_points':[[.1,.2]]},60)
         validate({'depth_provider':'depth-anything-v2-small','focus_point':[.5,.5]},12)
         for bad in ({'mask_point':[-.1,.5]}, {'holdout':True},
                     {'track_points':[]}, {'depth_provider':'large','focus_point':[.5,.5]}):
             with self.assertRaises(ValueError): validate(bad,24)
-        with self.assertRaises(ValueError): validate({'mask_point':[.5,.5]},49)
+        with self.assertRaises(ValueError): validate({'mask_point':[.5,.5]},61)
     def test_node_binding(self):
-        shot={'piece':'footage','src':'clip.mp4','output_frames':12,'dur':.5,
+        shot={'piece':'footage','src':'clip.mp4','output_frames':15,'dur':.5,
               'vfx':{'nodes':[{'id':'reticle.target','track_point':0}],
                      'analysis':{'track_points':[[.5,.4]]}}}
         validate_shot(shot)

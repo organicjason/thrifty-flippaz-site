@@ -1,0 +1,114 @@
+[
+  {
+    "id": "6dcd011f79",
+    "case": "A coat bought for $29 sells for $375 eight days later; the real price changes and sale are shown. The closing observation is 'This did absolutely nothing to discourage my shopping habits.'",
+    "expected": "accept",
+    "reason": "Verified success reinforces a recurring shopping habit; the outcome earns the payoff.",
+    "source": "docs/VIDEO_BENCHMARKS.md — Major Score, approved benchmark"
+  },
+  {
+    "id": "b93d1f3652",
+    "case": "After a brief $17 acquisition-budget setup, the morning story moves through coffee and the real hunt with energetic music. Keep the actual stakes visible rather than treating the day as a tragedy.",
+    "expected": "accept",
+    "reason": "The ambition/resource contrast and enthusiasm are the joke, not desperation.",
+    "source": "Owner-approved Morning Grind $17 Day, Dec 15–17 review; workbench #5"
+  },
+  {
+    "id": "9d65d8c83f",
+    "case": "A business infrastructure milestone shows the moving department is still one person, a rolling cart, the new inventory area and actual overhead lighting. End on the real improvement.",
+    "expected": "accept",
+    "reason": "Corporate satire contrasts scale with resources and celebrates progress.",
+    "source": "https://github.com/organicjason/thrifty-flippaz-site/issues/5#issuecomment-7868892080 — approved Corporate HQ Now With Infrastructure"
+  },
+  {
+    "id": "3a30e80203",
+    "case": "After intending to exercise restraint and just look, the footage reveals a full cart. The last caption is 'I looked. Extensively.'",
+    "expected": "accept",
+    "reason": "Intent versus evidence produces the visual payoff without a long explanation.",
+    "source": "https://github.com/organicjason/thrifty-flippaz-site/issues/5#issuecomment-7869278079 — approved Just Looking"
+  },
+  {
+    "id": "e6ff73d361",
+    "case": "Let viewers inspect the $29 jacket's worn cuff, label, hardware and actual sale evidence. The $80 national listing turns out to have sold to a friend locally; the final observation is 'THAT'S SANTA CRUZ.'",
+    "expected": "accept",
+    "reason": "Appreciation and expertise lead to a real local reversal; no invented coffee date.",
+    "source": "docs/VIDEO_BENCHMARKS.md — Patina, approved benchmark"
+  },
+  {
+    "id": "dc90072c60",
+    "case": "An initially optimistic listing is followed by documented time and markdowns to a real completed sale. Let the comedic sting play over the still-continuous upbeat music bed.",
+    "expected": "accept",
+    "reason": "The asking price and actual outcome create the contrast; preserve music continuity.",
+    "source": "https://github.com/organicjason/thrifty-flippaz-site/issues/315#issuecomment-7797908942 — Lowered Expectations approved winner; owner audio correction Dec 16"
+  },
+  {
+    "id": "a1be38b556",
+    "case": "A buyer sends a definitive purchase message rather than the usual availability question and silence. A text-only mock PSA compares the behavior and says 'Be like Alexandria.'",
+    "expected": "accept",
+    "reason": "The user-authored premise turns a real marketplace behavior into a concise format joke.",
+    "source": "Owner-authored Be Like Alexandria concept, Dec 16 (concept, not final-video approval)"
+  },
+  {
+    "id": "671c4138b3",
+    "case": "A sincere instrument performance retains its actual audio. A playful retro meditation-program treatment places recontextualized spiritual sayings about the real Thrifty Flippaz story around the performance.",
+    "expected": "accept",
+    "reason": "The performance is real; satire comes from presentation and juxtaposition.",
+    "source": "https://github.com/organicjason/thrifty-flippaz-site/pull/362 — Meditative Moments approvals"
+  },
+  {
+    "id": "d42c422e9e",
+    "case": "The reseller sees something amazing but the joke is how he can never bear to part with his finds and secretly keeps everything intended for resale.",
+    "expected": "reject",
+    "reason": "Invents a keeping problem; the real tension is whether there is money for the purchase.",
+    "source": "Owner voice calibration, Dec 20 — explicit correction about purchasing and not retaining stock"
+  },
+  {
+    "id": "2443ab7f8a",
+    "case": "A research video turns identification and checking prices into a running joke about the reseller's inability to know what an item is worth.",
+    "expected": "reject",
+    "reason": "Research is necessary work and his expertise can beat internet estimates.",
+    "source": "Owner voice calibration, Dec 20 — explicit research correction"
+  },
+  {
+    "id": "8891f562d7",
+    "case": "No interesting item or unusual incident was found, so make a standalone comedy video about a completely ordinary unsuccessful hunt.",
+    "expected": "reject",
+    "reason": "An uneventful hunt is not normally content. Hold rather than manufacture a joke.",
+    "source": "Owner voice calibration, Dec 20 — explicit no-find correction"
+  },
+  {
+    "id": "38d78bbf17",
+    "case": "The storage unit upgrade is played as proof that the business isn't a real business; every video is presented as an exaggerated corporate board meeting.",
+    "expected": "reject",
+    "reason": "The contrast is scale versus resources, not legitimacy; corporate framing is occasional.",
+    "source": "Owner voice calibration, Dec 20 — business scale and occasional corporate satire correction"
+  },
+  {
+    "id": "6deb8ab68d",
+    "case": "A national listing is bought by a local acquaintance, but the punchline is a fictional social coffee date and a deal negotiated over coffee.",
+    "expected": "reject",
+    "reason": "Coffee is the pickup location, not a social event. The national-to-local reversal is the story.",
+    "source": "Owner voice calibration, Dec 20 — local buyer and coffee pickup correction"
+  },
+  {
+    "id": "7dcfa839d1",
+    "case": "Making lots of social media content is portrayed as a failure to do real work, with the reseller avoiding the job by filming.",
+    "expected": "reject",
+    "reason": "The owner considers making content work. Do not invent avoidance or incompetence.",
+    "source": "Owner voice calibration, Dec 20 — explicit social media correction"
+  },
+  {
+    "id": "1abf60871f",
+    "case": "A limited purchasing budget is used as an overt plea for someone, anyone, to buy something from the reseller.",
+    "expected": "reject",
+    "reason": "The owner rejects obvious thirsty appeals. Use playful audience participation and actual stakes.",
+    "source": "Owner voice calibration, Dec 20 — explicit rejection of a desperate sales plea"
+  },
+  {
+    "id": "32f998ec16",
+    "case": "A batch of videos uses disconnected generic corporate montages, repeat footage and text-only payoff cards in place of the actual evidence and action.",
+    "expected": "reject",
+    "reason": "A visual must serve the specific narrative; generic brand styling cannot substitute for the story or the earned payoff.",
+    "source": "https://github.com/organicjason/thrifty-flippaz-site/issues/315#issuecomment-7797908942 — rejected seven-day preview bank"
+  }
+]

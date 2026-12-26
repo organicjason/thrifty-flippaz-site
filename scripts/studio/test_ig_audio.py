@@ -112,6 +112,20 @@ class Review(unittest.TestCase):
             with self.assertRaises(audio.Hold):
                 source.plan_brief(plan, run, attempt)
 
+    def test_owner_series_controls_audio_not_treatment_keywords(self):
+        import ig_audio_plan as source
+        plan = dict(studio=dict(version=1,run='62',attempt='1',reel='c'*64),
+                    story=dict(series='Still_On_The_Hunt'),
+                    treatment='Goodwill hunt',
+                    creative_brief=dict(series=dict(name='Still_On_The_Hunt',content_type='photography_vintage_soul')),
+                    shots=[dict(dur=1.25)])
+        self.assertEqual(source.plan_brief(plan,'62','1')['content_type'],'photography_vintage_soul')
+        plan['content_type']='the_hunt'
+        with self.assertRaises(audio.Hold):source.plan_brief(plan,'62','1')
+        plan.pop('content_type')
+        plan['creative_brief']['series']['content_type']='the_hunt'
+        with self.assertRaises(audio.Hold):source.plan_brief(plan,'62','1')
+
     def test_soul_and_funk_have_separate_places(self):
         rows = {}
         def fetch(path, **args):

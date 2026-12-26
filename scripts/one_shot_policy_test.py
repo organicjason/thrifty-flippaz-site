@@ -22,7 +22,13 @@ class PolicyTests(unittest.TestCase):
         self.assertEqual(audit(self.root),[])
 
     def test_unguarded_key(self):
-        self.mutate('studio.yml',"github.run_attempt == 1 && github.ref_name == 'production/cloudflare' && secrets.CHATGBTAPI","secrets.CHATGBTAPI")
+        self.mutate('studio.yml',"github.run_attempt == 1 && (github.ref_name == 'production/cloudflare' || github.ref_name == 'codex/studio-optical-acquisition-20261224') && secrets.CHATGBTAPI","secrets.CHATGBTAPI")
+
+    def test_no_other_branch(self):
+        self.mutate('studio.yml',"github.ref_name == 'codex/studio-optical-acquisition-20261224') && secrets.CHATGBTAPI","github.ref_name == 'any') && secrets.CHATGBTAPI")
+
+    def test_no_automatic_start(self):
+        self.mutate('studio.yml','  workflow_dispatch:','  push:\n  workflow_dispatch:')
 
     def test_recursive_agent(self):
         self.mutate('deepseek-agent.yml','  workflow_dispatch:', '  issue_comment:')

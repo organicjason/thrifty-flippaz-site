@@ -37,10 +37,16 @@ Never infer a price, buyer, identity, joke, or purchase from appearance alone.""
     return data
 
 
-def safe_text(text):
+def context_text(text):
+    """Privacy/length gate for private unverified recognition, not factual approval."""
     need(isinstance(text,str) and 0 < len(text.strip()) <= 100 and text.isprintable(), 'unsuitable caption')
     need(not re.search(r'@|https?://|www\.|\d{4,}|\d[\d .()+-]{6,}\d|\b(street|avenue|road|lane|drive|boulevard|address|order|email)\b',text,re.I),
          'private caption')
+    return text
+
+
+def safe_text(text):
+    context_text(text)
     # A spoken claim cannot replace a verified sale record.
     need(not re.search(r'[$€£]|\b(dollars?|bucks?|worth|comps?|sold for)\b',text,re.I), 'unverified monetary dialogue')
     return text
@@ -242,7 +248,7 @@ a current status, tally, item detail or outcome. Do not infer events, prices or 
             need(proof.get(role),'missing outcome evidence')
     if series=='Treasure_Acquired':
         need(len(proof.get('detail_1_and_2',()))>=2,'need two distinct supported details')
-    return dict(project=BIBLE['project'],series=series,content_type=route['content_type'],plot_id=route['plot_id'],
+    return dict(project=BIBLE['project'],timeline_fps=FPS,series=series,content_type=route['content_type'],plot_id=route['plot_id'],
                 style_profile=name,style_version=style['version'],style_digest=fingerprint(style),format='Reel',viewer_payoff=plan['payoff'],total_duration_sec=sum(s['frames'] for s in scenes)/FPS,
                 audio_track=dict(voice_clips=voices,music_bed=style['default_music_bed'],ducking_db=-18),
                 scenes=scenes,qa_verification=dict(object_shown_first_clean=True,zero_invented_dialogue=True,

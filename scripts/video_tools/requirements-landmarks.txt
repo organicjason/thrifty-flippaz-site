@@ -1,0 +1,6 @@
+# Separate CPU environment to avoid conflicting OpenCV/numpy with Studio.
+mediapipe==0.10.21
+numpy==1.26.4
+opencv-contrib-python==4.11.0.86
+jax==0.4.38
+jaxlib==0.4.38

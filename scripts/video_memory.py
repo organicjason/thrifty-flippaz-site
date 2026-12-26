@@ -166,8 +166,10 @@ def memory(labels, events, matches, sales, plans=()):
         if item.get('issue') or item.get('use')=='review':
             review[digest] = item.get('issue','unresolved classification')
         if day == 'undated':
-            review.setdefault(digest,'unknown capture day')
-        days[day].append(dict(source=digest, captured=stamp, use=item['use'],
+            review.setdefault(digest, 'filename date only; capture time unknown'
+                              if item.get('filename_date') else 'unknown capture day')
+        clock = {k: item[k] for k in ('time_basis', 'filename_date') if k in item}
+        days[day].append(dict(source=digest, captured=stamp, use=item['use'], **clock,
                               events=source_events.get(digest,[]),
                               selection='crop_only' if crop_ok(item) else
                               'context_only' if item.get('private',True) else 'review'))
@@ -202,8 +204,9 @@ def memory(labels, events, matches, sales, plans=()):
                            for ref in r['events'])]
             fallback = []
             if not beat.get('unit') and not beat.get('thread') and beat.get('use') in ('morning','arrival','browsing','transition'):
-                category = {'arrival':'approach','browsing':'search','morning':'morning','transition':'travel'}[beat['use']]
-                fallback = [b for b in evergreen.get(category,[]) if b['capture_day'] < day]
+                from video_labels import ARCHIVE_USES
+                fallback = [dict(b,source_use=category) for category in ARCHIVE_USES[beat['use']]
+                            for b in evergreen.get(category,[]) if b['capture_day'] < day]
             fallback.sort(key=lambda b: b['previous_edits'])
             outlines.append(dict(date=day, requested=beat, observations=choices, illustrative_only=fallback))
     return dict(capture_groups=blocks(labels), days=days, review=review, intent=list(plans), outlines=outlines, evergreen=evergreen,
@@ -612,6 +615,19 @@ def write_day_review(d,work,day,view,labels,events,live_ids):
     return path
 
 
+def merge_capture_clock(prior, row):
+    """Join source identity and clock without inventing an exact filename timestamp."""
+    stamp = row['captured'] if row['captured'] is not None else prior.get('captured')
+    basis = (row['basis'] if row['captured'] is not None or stamp is None else
+             prior.get('time_basis') or 'reviewed_label')
+    result = dict(prior, captured=stamp, time_basis=basis,
+                  ids=sorted(set(filter(None, prior.get('ids', []) + row['ids']))))
+    result.pop('filename_date', None)
+    if stamp is None and row.get('filename_date'):
+        result['filename_date'] = row['filename_date']
+    return result
+
+
 def record_memory(d, work, reviewed, observations, anchors=None, timeline=None, activity=None,
                   candidates=None, checkpoint=lambda: None):
     """Incrementally cache local features. Keep originals and review records immutable."""
@@ -668,9 +684,7 @@ def record_memory(d, work, reviewed, observations, anchors=None, timeline=None, 
     selectable = set(labels)
     for h, row in (timeline or {}).items():
         prior = labels.get(h, dict(use='review', private=True, kind=row['kind'], ids=[]))
-        stamp = row['captured'] if row['captured'] is not None else prior.get('captured')
-        labels[h] = dict(prior, captured=stamp, time_basis=row['basis'],
-                         ids=sorted(set(filter(None, prior.get('ids', []) + row['ids']))))
+        labels[h] = merge_capture_clock(prior, row)
         if row['kind'] in ('photo','screenshot'):
             hint = getattr(d,'phone_labels',{}).get(h)
             if row['kind']=='screenshot' or (hint and (hint.get('private',True) or
@@ -734,7 +748,12 @@ def record_memory(d, work, reviewed, observations, anchors=None, timeline=None, 
             del visual_labels[h]
     links,_=connect(d,visual_labels,original,features,events,checkpoint, membership)
     result['moment_index']=matrix(labels,events,links)
+    # Preserve the original chapter receipt reference in the private memory, not
+    # its lossy grouping vocabulary or a reinterpreted claim.
+    result['chapter_hints']={h:{k:v for k,v in hint.items() if k in ('chapter','since','item','suggest','hunt','lead','note_ref')}
+                             for h,hint in getattr(d,'hints',{}).items() if h in labels}
     result['match_ranges']=links
+    result['transcripts']={h:r for h,r in getattr(d,'transcripts',{}).items() if h in labels}
     if getattr(d,'story_context',False):
         excluded={h for h,k in d.intents.items() if k=='exclude_test'}
         d.find_context=find_context(labels,timeline or {},getattr(d,'screen_digests',set()),

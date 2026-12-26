@@ -1501,7 +1501,7 @@ class StudioEntry(unittest.TestCase):
         for morning,uses in [(True,('travel','morning')),(False,('search','inspection'))]:
             sources=[dict(src=h+'.MOV',digest=h,kind='video',seconds=10,policy=dict(item_specific=False,
                 windows=[dict(start=0,end=8,use=u,evergreen=False)])) for h,u in zip((a,b),uses)]
-            spans=[dict(sha256=h,evidence=u,source_frame=i*60,frames=60,
+            spans=[dict(sha256=h,evidence=u,source_frame=i*75,frames=75,
                          object=None,subject='rack') for h,u in zip((a,b),uses) for i in range(3)]
             with patch.object(direct,'call',side_effect=AssertionError):
                 plan=direct.activity_plan(spans,morning,datetime(2026,1,1,7,30),sources,{})
@@ -1542,10 +1542,10 @@ class ReviewOnly(unittest.TestCase):
                     dict(r,ranges=[dict(row,only_speaker=False)])]:
             self.assertFalse(verified_ranges(bad,h))
         words=[dict(row,sha256=h,text='One more rack.')]
-        self.assertEqual(shot_caption(words,h,0,30)[0]['start'],12)
-        self.assertFalse(shot_caption(words,h,13,30))
-        self.assertFalse(shot_caption(words,h,0,24))
-        self.assertFalse(shot_caption(words,'b'*64,0,30))
+        self.assertEqual(shot_caption(words,h,0,38)[0]['start'],15)
+        self.assertFalse(shot_caption(words,h,16,38))
+        self.assertFalse(shot_caption(words,h,0,30))
+        self.assertFalse(shot_caption(words,'b'*64,0,38))
 
 
 if __name__=='__main__':

@@ -27,6 +27,45 @@ RANGE_USES = {'approach':{'approach'}, 'storefront':{'location_only'}, 'entry':{
               'road':{'travel'}, 'coffee':{'morning'}}
 HUNT_RANGES = {'rollout','approach','location_only','interior','search'}
 
+# Capability groupings preserve exact source use; never treat them as identical actions.
+ARCHIVE_USES = {'arrival':('approach','location_only','interior'),
+                'browsing':('search','rollout'),'morning':('morning',),
+                'transition':('travel',)}
+VFX_USE_GROUP = {'inspection':'inspection','identification':'inspection',
+                 'denim_patch':'inspection','arrival':'place_context',
+                 'approach':'place_context','location_only':'place_context',
+                 'interior':'place_context'}
+
+# Existing contact-sheet classifier vocabulary. These are visual hypotheses,
+# not new editorial uses, permissions, verified interaction or material physics.
+VISUAL_ACTIONS=('unknown','walking','reaching','grasping','holding','lifting','lowering',
+                'placing','turning','opening','closing','browsing','reading','pointing',
+                'carrying','packing','cleaning','stationary','other_visible')
+VISUAL_RELATIONS=('unknown','near','overlapping','held_candidate','on_candidate',
+                  'inside_candidate','attached_candidate')
+VISUAL_MATERIALS=('unknown','concrete','asphalt','wood','metal','glass','plastic',
+                  'fabric','leather','tile','paper','stone','cardboard','other_visible')
+
+def checked_visual(value):
+    if not isinstance(value,dict) or not {'action','relation','participants','material'}<=set(value)<= {'action','relation','participants','material','material_region'}:
+        return None
+    if value['action'] not in VISUAL_ACTIONS or value['relation'] not in VISUAL_RELATIONS or value['material'] not in VISUAL_MATERIALS:
+        return None
+    terms=value['participants']
+    if not isinstance(terms,list) or len(terms)>2 or any(not isinstance(t,str) or not re.fullmatch('[a-z][a-z -]{1,32}',t) for t in terms):
+        return None
+    if value['relation']!='unknown' and len(terms)!=2:return None
+    region=value.get('material_region','unknown')
+    if region not in ('unknown','lower_center_patch') or (value['material']=='unknown' and region!='unknown'):return None
+    return dict(action=value['action'],relation=value['relation'],participants=terms,material=value['material'],
+                **({'material_region':region} if 'material_region' in value else {}))
+
+
+def moment_use(moment):
+    """An indexed authorization rewrite must not erase the observed action."""
+    return moment.get('indexed_use',moment.get('use'))
+
+
 
 def number(n):
     return type(n) in (int,float) and math.isfinite(n)
@@ -44,6 +83,7 @@ def valid_windows(subject, windows, duration):
                 not number(a) or not number(b) or not last<=a<b<=duration or
                 type(w.get('evergreen')) is not bool):
             return False
+        if 'visual_candidate' in w and checked_visual(w['visual_candidate']) is None:return False
         if w['evergreen'] and (w.get('illustrative_only') is not True or
                 w['use'] not in HUNT_RANGES|{'morning','travel'}):
             return False
@@ -56,7 +96,11 @@ def hunt_ranges(label):
         return []
     if not valid_windows(label['subject'],label.get('windows'),label.get('duration')):
         return []
-    return [(w['start'],w['end']) for w in label['windows'] if w['use'] in HUNT_RANGES]
+    uses=set(HUNT_RANGES)
+    sequence=label.get('sequence') or {}
+    if label.get('origin')=='reviewed' and sequence.get('series')==HUNT and 'hunt_moment' in sequence.get('roles',[]):
+        uses.update(('inspection','denim_patch'))
+    return [(w['start'],w['end']) for w in label['windows'] if w['use'] in uses]
 
 
 def without_seconds(ranges, cut, fps):
@@ -78,7 +122,11 @@ def without_seconds(ranges, cut, fps):
 def allowed_frames(label, frames, fps, series):
     cut = label.get('sensitive_seconds') or []
     if series != HUNT:
-        return without_seconds([(0,frames)], cut, fps) if not label.get('windows') else []
+        if not label.get('windows'):return without_seconds([(0,frames)],cut,fps)
+        if label.get('private',True) or not valid_windows(label['subject'],label['windows'],label.get('duration')):return []
+        # A reviewed non-Hunt sequence keeps only its authorized action intervals.
+        if label.get('origin')!='reviewed' or (label.get('sequence') or {}).get('series')!=series:return []
+        return without_seconds([(math.ceil(w['start']*fps),min(frames,math.floor(w['end']*fps))) for w in label['windows'] if math.ceil(w['start']*fps)<min(frames,math.floor(w['end']*fps))],cut,fps)
     return without_seconds([(math.ceil(start*fps),min(frames,math.floor(end*fps)))
             for start,end in hunt_ranges(label) if math.ceil(start*fps)<min(frames,math.floor(end*fps))], cut, fps)
 
@@ -95,13 +143,42 @@ def crop_ok(row):
             and number(row.get('duration')) and c['start_ms']<c['end_ms']<=row['duration']*1000)
 
 
+# Reasons that mean only "the small model was unsure or answered badly". They say nothing
+# against the footage, so Studio measures it instead of losing it (Jay 2026-12-25).
+# A screen, a privacy verdict, a conflict with a reviewed hint and a test exclusion are not here.
+MODEL_HOLDS = {'low confidence','unrecognized subject','invalid description','no evidence windows',
+               'invalid timing','invalid visual candidate','unsupported or overlapping windows',
+               'unexpected windows','invalid response','refusal or incomplete','service unavailable'}
+
+
+def measured_row(row):
+    """An original the model could not name. Studio opens it from measurements, never from this row."""
+    return (isinstance(row,dict) and row.get('access')=='measured' and row.get('origin')=='vision'
+            and row.get('kind')=='video' and row.get('subject')=='unknown' and row.get('private') is False)
+
+
+def open_to_measurement(label):
+    """The row for a clip with no label, or one held only by the model. None keeps every other hold."""
+    label = label or {}
+    reason = label.get('hold_reason')
+    if reason not in MODEL_HOLDS and not (reason is None and label.get('subject','unknown')=='unknown'):
+        return None
+    row = dict(unknown(),private=False,kind='video',origin='vision',access='measured',
+               description='Not named yet. Use the frames and measurements.')
+    if reason: row['hold_reason'] = reason
+    cut = label.get('sensitive_seconds')
+    if isinstance(cut,list) and cut and all(type(c) is int and c>=0 for c in cut):
+        row['sensitive_seconds'] = sorted(set(cut))
+    return row
+
+
 def audit_row(row):
     """An invalid record cannot silently become an asset or a fallback."""
     if not isinstance(row,dict):
         return 'malformed'
     s = row.get('subject')
     kind = row.get('kind')
-    if not isinstance(s,str) or s not in USES or s=='unknown':
+    if not isinstance(s,str) or s not in USES or (s=='unknown' and not measured_row(row)):
         return 'unknown subject'
     if kind not in ('video','photo','screenshot') or type(row.get('private')) is not bool:
         return 'missing kind or privacy'
@@ -187,8 +264,11 @@ def classify_shot(answer, reviewed=False):
                  subject in ('screen', 'unknown'), description=text.strip(),
                  origin='reviewed' if reviewed else 'vision')
     if isinstance(answer.get('objects'), list):
-        label['objects'] = [v for v in answer['objects'][:6] if isinstance(v, str)
-                            and re.fullmatch('[a-z][a-z -]{2,48}', v)]
+        # Model/brand names can contain upper-case characters and numerals.
+        # Normalize safe literal terms instead of silently discarding them.
+        terms = [' '.join(v.casefold().split()) for v in answer['objects'][:6] if isinstance(v,str)]
+        label['objects'] = list(dict.fromkeys(v for v in terms
+                                if re.fullmatch('[a-z0-9][a-z0-9 -]{2,48}',v)))
     if 'windows' in answer:
         ranges = [dict(w) for w in answer['windows']]
         if not reviewed:

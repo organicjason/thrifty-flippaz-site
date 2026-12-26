@@ -15,7 +15,7 @@ Pass = both onsets present and within one frame. Cues marked * sit over moving p
 import json, subprocess, sys
 import numpy as np
 
-W, H, FPS = 1080, 1920, 24
+W, H, FPS = 1080, 1920, 24      # the archived V4 master's clock; both inputs are read on it
 S = 4                    # decode at quarter size (270x480)
 MIN_RISE = 40            # quarter-size pixels
 
@@ -76,7 +76,7 @@ OVER_PHOTO = {'hook gold line', 'sale gold line', 'sticker'}
 
 def frames(path, a, b):
     out = subprocess.run(['ffmpeg', '-v', 'error', '-i', path, '-vf',
-                          f"select='between(n\\,{a}\\,{b - 1})',scale={W // S}:{H // S},format=rgb24",
+                          f"fps={FPS},select='between(n\\,{a}\\,{b - 1})',scale={W // S}:{H // S},format=rgb24",
                           '-vsync', '0', '-f', 'rawvideo', '-'], capture_output=True, check=True).stdout
     return np.frombuffer(out, np.uint8).reshape(-1, H // S, W // S, 3)
 
