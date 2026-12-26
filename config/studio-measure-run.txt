@@ -9,3 +9,4 @@
 2026-12-25 run 8: the Goodwill trip again, now that Drive has room
 2026-12-25 run 9: the late orders day; old working copies are replaced, not left in the trash
 2026-12-25 run 10: the storage unit build
+2026-12-25 run 11: the pinned effects library, so the real tools draw the graphics
