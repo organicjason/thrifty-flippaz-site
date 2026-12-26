@@ -369,6 +369,7 @@ TRAVEL_GAP=2.0          # seconds of original footage worth keeping between two 
 TRAVEL_SECONDS=(.8,2.2) # how long a squeezed stretch may play
 TRAVEL_SPEED=(3.0,12.0)
 TRAVEL_SHARE=.4         # travel supports the moments; it never outweighs them
+TRAVEL_MOST=3           # Jay, 2026-12-25: the speed-shake is good "when used moderately"
 
 
 def travel_shots(plan,sources):
@@ -398,7 +399,7 @@ def travel_shots(plan,sources):
             add(i+1,a,stop(a),b['at'])
     budget=TRAVEL_SHARE*sum(frames(s) for s in shots);kept=[]
     for position,_,shot in sorted(found,key=lambda x:-x[1]):
-        if shot['output_frames']<=budget:kept.append((position,shot));budget-=shot['output_frames']
+        if shot['output_frames']<=budget and len(kept)<TRAVEL_MOST:kept.append((position,shot));budget-=shot['output_frames']
     return sorted(kept,key=lambda x:x[0])
 
 
