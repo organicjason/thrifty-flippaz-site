@@ -2,7 +2,7 @@
  "slug": "is-my-old-stereo-equipment-worth-anything",
  "guide": "src/content/guides/is-my-old-stereo-equipment-worth-anything.md",
  "title": "Is my old stereo equipment worth anything?",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "Metal faceplate and wood case",
@@ -12,7 +12,10 @@
     "vintage stereo receiver wood case"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Name what kind of piece it is and who made it",
+   "description": "Metal faceplate and wood case",
+   "inconclusive": 1
   },
   {
    "point": "Back panel model plate",
@@ -57,7 +60,10 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/03/Details_of_a_classic_guitar_amplifier_showing_control_knobs_and_switches_resting_on_a_wooden_surface.jpg/1280px-Details_of_a_classic_guitar_amplifier_showing_control_knobs_and_switches_resting_on_a_wooden_surface.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Keith_Richards%27_1959_Gibson_Les_Paul_Standard%28serial_9_3182%29_-_Play_It_Loud._MET_%282019-05-13_19-09-12_by_Eden%2C_Janine_and_Jim%29.jpg/1280px-Keith_Richards%27_1959_Gibson_Les_Paul_Standard%28serial_9_3182%29_-_Play_It_Loud._MET_%282019-05-13_19-09-12_by_Eden%2C_Janine_and_Jim%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "Look it over before you plug it in",
+   "description": "Original knobs",
+   "inconclusive": 1
   },
   {
    "point": "Dial lamps and meters",

@@ -2,7 +2,7 @@
  "slug": "how-to-price-collectibles-to-sell",
  "guide": "src/content/guides/how-to-price-collectibles-to-sell.md",
  "title": "How to price collectibles to sell",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "Maker mark",
@@ -12,7 +12,10 @@
     "collectible maker mark backstamp"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "How do I match my item to the right comparables?",
+   "description": "Maker mark",
+   "inconclusive": 1
   },
   {
    "point": "Model number",
@@ -25,7 +28,10 @@
     "https://live.staticflickr.com/7032/6734141033_c507f4d884_b.jpg",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Babylonian_-_Model_of_Chariot_-_Walters_481965.jpg/1280px-Babylonian_-_Model_of_Chariot_-_Walters_481965.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "How do I match my item to the right comparables?",
+   "description": "Model number",
+   "inconclusive": 1
   },
   {
    "point": "Pattern",
@@ -37,7 +43,10 @@
    "seen": [
     "https://upload.wikimedia.org/wikipedia/commons/d/d8/Carl_Hirschberg_-_NAME_The_Veteran_YEAR_1893_MEDIUM_oil_on_canvas_CONDITION_Relined.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "How do I match my item to the right comparables?",
+   "description": "Pattern",
+   "inconclusive": 1
   },
   {
    "point": "Condition flaws",
@@ -47,7 +56,10 @@
     "collectible chip crack flaw closeup"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "How do I match my item to the right comparables?",
+   "description": "Condition flaws",
+   "inconclusive": 1
   },
   {
    "point": "Box and packaging",
@@ -57,7 +69,10 @@
     "vintage collectible original box packaging"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "How do I match my item to the right comparables?",
+   "description": "Box and packaging",
+   "inconclusive": 1
   },
   {
    "point": "Labels",
@@ -69,7 +84,10 @@
    "seen": [
     "https://live.staticflickr.com/3651/3638011059_517a91eba2.jpg"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "What makes collectors pay more?",
+   "description": "Labels",
+   "inconclusive": 1
   },
   {
    "point": "Title name and number",
@@ -79,7 +97,10 @@
     "collectible title name number listing"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "What makes collectors pay more?",
+   "description": "Title name and number",
+   "inconclusive": 1
   }
  ],
  "complete": false

@@ -2,7 +2,7 @@
  "slug": "how-to-tell-if-antique-glass-is-valuable",
  "guide": "src/content/guides/how-to-tell-if-antique-glass-is-valuable.md",
  "title": "How to tell if antique glass is valuable",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "Maker's mark or label",
@@ -17,7 +17,10 @@
     "https://upload.wikimedia.org/wikipedia/commons/3/34/A_post_medieval_lead_alloy_fragment_of_window_came_dating_AD1500_-_1800_%28FindID_570167%29.jpg",
     "https://upload.wikimedia.org/wikipedia/commons/f/fb/Post_Medieval_window_came_%28FindID_519688%29.jpg"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "Look for a mark or label",
+   "description": "Maker's mark or label",
+   "inconclusive": 1
   },
   {
    "point": "Pontil mark",
@@ -104,7 +107,10 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Roman_glass_bead_from_above_%28FindID_78041%29.jpg/1280px-Roman_glass_bead_from_above_%28FindID_78041%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Roman_glass_bead_%28FindID_78041%29.jpg/1280px-Roman_glass_bead_%28FindID_78041%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "Check for damage",
+   "description": "Cracks catching light",
+   "inconclusive": 1
   },
   {
    "point": "Sick glass staining",

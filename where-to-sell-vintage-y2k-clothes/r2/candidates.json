@@ -1,0 +1,128 @@
+{
+ "slug": "where-to-sell-vintage-y2k-clothes",
+ "guide": "src/content/guides/where-to-sell-vintage-y2k-clothes.md",
+ "round": 2,
+ "points": [
+  {
+   "point": "What counts as Y2K clothing",
+   "section": "What counts as Y2K clothing?",
+   "description": "What counts as Y2K clothing",
+   "alt": null,
+   "tag": null,
+   "anchor": "What counts as Y2K clothing",
+   "query": "What counts as Y2K clothing label",
+   "candidates": []
+  },
+  {
+   "point": "aesthetic",
+   "section": "What counts as Y2K clothing?",
+   "description": "aesthetic",
+   "alt": null,
+   "tag": null,
+   "anchor": "aesthetic",
+   "query": "aesthetic label",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:DINOv2_embeddings_%E2%80%94_aesthetic_vs_unaesthetic,_2D_projection.png",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/a/ab/DINOv2_embeddings_%E2%80%94_aesthetic_vs_unaesthetic%2C_2D_projection.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "AMeijerMe",
+     "title": "DINOv2 embeddings \u2014 aesthetic vs unaesthetic, 2D projection.png",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Jumbo_aesthetic._Clark%27s_O.N.T._Spool_Cotton_(front).jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/f/f6/Jumbo_aesthetic._Clark%27s_O.N.T._Spool_Cotton_%28front%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "creator": "Boston Public Library",
+     "title": "Jumbo aesthetic. Clark's O.N.T. Spool Cotton (front).jpg",
+     "code": "1B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Warner_Bros._Coraline_Corsets,_the_latest_aesthetic_craze_LCCN2001701479.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Warner_Bros._Coraline_Corsets%2C_the_latest_aesthetic_craze_LCCN2001701479.jpg/1280px-Warner_Bros._Coraline_Corsets%2C_the_latest_aesthetic_craze_LCCN2001701479.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Miscellaneous Items in High Demand, PPOC, Library of Congress",
+     "title": "Warner Bros. Coraline Corsets, the latest aesthetic craze LCCN2001701479.jpg",
+     "code": "1C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Warner_Bros._Coraline_corsets._The_latest_aesthetic_craze._(back).jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/4/45/Warner_Bros._Coraline_corsets._The_latest_aesthetic_craze._%28back%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "creator": "Boston Public Library",
+     "title": "Warner Bros. Coraline corsets. The latest aesthetic craze. (back).jpg",
+     "code": "1D"
+    }
+   ]
+  },
+  {
+   "point": "Which Y2K pieces sell",
+   "section": "Which Y2K pieces sell?",
+   "description": "Which Y2K pieces sell",
+   "alt": null,
+   "tag": null,
+   "anchor": "Which Y2K pieces sell",
+   "query": "Which Y2K pieces sell",
+   "candidates": []
+  },
+  {
+   "point": "Designer and logo pieces",
+   "section": "Which Y2K pieces sell?",
+   "description": "Designer and logo pieces",
+   "alt": null,
+   "tag": null,
+   "anchor": "Designer and logo pieces",
+   "query": "Designer and logo pieces",
+   "candidates": []
+  },
+  {
+   "point": "Signature mall-brand items",
+   "section": "Which Y2K pieces sell?",
+   "description": "Signature mall-brand items",
+   "alt": null,
+   "tag": null,
+   "anchor": "Signature mall-brand items",
+   "query": "Signature mall-brand items label",
+   "candidates": []
+  },
+  {
+   "point": "Denim",
+   "section": "Which Y2K pieces sell?",
+   "description": "Denim",
+   "alt": null,
+   "tag": null,
+   "anchor": "Denim",
+   "query": "Denim label",
+   "candidates": []
+  },
+  {
+   "point": "Accessories",
+   "section": "Which Y2K pieces sell?",
+   "description": "Accessories",
+   "alt": null,
+   "tag": null,
+   "anchor": "Accessories",
+   "query": "Accessories label",
+   "candidates": []
+  },
+  {
+   "point": "Where can I sell Y2K clothes",
+   "section": "Where can I sell Y2K clothes?",
+   "description": "Where can I sell Y2K clothes",
+   "alt": null,
+   "tag": null,
+   "anchor": "Where can I sell Y2K clothes",
+   "query": "Where can I sell Y2K clothes label",
+   "candidates": []
+  }
+ ]
+}

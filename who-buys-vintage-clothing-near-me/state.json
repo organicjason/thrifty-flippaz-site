@@ -2,7 +2,7 @@
  "slug": "who-buys-vintage-clothing-near-me",
  "guide": "src/content/guides/who-buys-vintage-clothing-near-me.md",
  "title": "Who buys vintage clothing near me?",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "Does anyone buy vintage clothing",
@@ -16,7 +16,8 @@
     "Does anyone buy vintage clothing"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Who buys vintage clothing in Santa Cruz",
@@ -30,7 +31,8 @@
     "Who buys vintage clothing in Santa Cruz"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Buy-sell-trade counters",
@@ -44,7 +46,8 @@
     "Buy-sell-trade counters"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Crossroads Trading",
@@ -63,7 +66,8 @@
     "https://upload.wikimedia.org/wikipedia/commons/2/2f/Crossroads_at_Green_Ore_-_geograph.org.uk_-_1266939.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/3/3e/Crossroads_Bar%2C_Malin_Head_-_geograph.org.uk_-_1382746.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Freestyle Clothing Exchange",
@@ -77,7 +81,8 @@
     "Freestyle Clothing Exchange"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Vintage shops",
@@ -93,7 +98,8 @@
    "seen": [
     "https://upload.wikimedia.org/wikipedia/commons/0/00/Vintage_shops%2C_Dublin.jpg"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Thrifty Flippaz",
@@ -107,7 +113,8 @@
     "Thrifty Flippaz"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "What vintage clothing sells best",
@@ -121,7 +128,8 @@
     "What vintage clothing sells best"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   }
  ],
  "complete": false

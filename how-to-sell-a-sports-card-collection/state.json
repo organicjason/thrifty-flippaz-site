@@ -2,7 +2,7 @@
  "slug": "how-to-sell-a-sports-card-collection",
  "guide": "src/content/guides/how-to-sell-a-sports-card-collection.md",
  "title": "How to sell a sports card collection",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "Graded card slab",
@@ -12,7 +12,10 @@
     "PSA graded sports card slab"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "The sort: era, player, condition \u2014 in that order",
+   "description": "Graded card slab",
+   "inconclusive": 1
   },
   {
    "point": "Serial number print run",
@@ -22,7 +25,10 @@
     "sports card serial number parallel"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "What sports cards actually sell for \u2014 the shape of it",
+   "description": "Serial number print run",
+   "inconclusive": 1
   },
   {
    "point": "Sealed wax box",
@@ -32,7 +38,10 @@
     "sealed wax box sports cards"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "What sports cards actually sell for \u2014 the shape of it",
+   "description": "Sealed wax box",
+   "inconclusive": 1
   },
   {
    "point": "Autograph certification",
@@ -42,7 +51,10 @@
     "autographed sports card certificate authentication"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "What about autographed cards and memorabilia cards?",
+   "description": "Autograph certification",
+   "inconclusive": 1
   },
   {
    "point": "Patch card",
@@ -52,7 +64,10 @@
     "jersey patch sports card memorabilia"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "What about autographed cards and memorabilia cards?",
+   "description": "Patch card",
+   "inconclusive": 1
   },
   {
    "point": "Grading company condition checks",
@@ -62,7 +77,10 @@
     "PSA card grading centering corners edges"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "The sort: era, player, condition \u2014 in that order",
+   "description": "Grading company condition checks",
+   "inconclusive": 1
   }
  ],
  "complete": false

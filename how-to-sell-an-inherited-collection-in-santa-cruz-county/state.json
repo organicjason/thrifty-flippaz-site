@@ -2,7 +2,7 @@
  "slug": "how-to-sell-an-inherited-collection-in-santa-cruz-county",
  "guide": "src/content/guides/how-to-sell-an-inherited-collection-in-santa-cruz-county.md",
  "title": "How to sell an inherited collection in Santa Cruz County",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "Don't throw anything away yet",
@@ -16,7 +16,8 @@
     "Don't throw anything away yet"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "If you're in the middle of this right now",
@@ -32,7 +33,8 @@
    "seen": [
     "https://live.staticflickr.com/8457/8028133221_ccd674b727_b.jpg"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Sort into three piles \u2014 that's the whole strategy",
@@ -46,7 +48,8 @@
     "Sort into three piles \u2014 that's the whole strategy"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Exact-search collectibles",
@@ -58,7 +61,7 @@
    "anchor": "Exact-search collectibles",
    "tried": [],
    "seen": [],
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Bulky & household",
@@ -77,7 +80,8 @@
     "https://upload.wikimedia.org/wikipedia/commons/1/17/Entrance_to_Stourpaine_Bulky_Household_Waste_Landfill_Site_-_geograph.org.uk_-_3468671.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/f/f9/Electronics_in_bulky_waste.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Not worth listing one by one",
@@ -93,7 +97,8 @@
    "seen": [
     "https://live.staticflickr.com/3647/3409499906_6bea8b3c0d_b.jpg"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "How pricing really works: sold prices, not asking prices",
@@ -105,7 +110,7 @@
    "anchor": "How pricing really works: sold prices, not asking prices",
    "tried": [],
    "seen": [],
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "completed, sold listings",
@@ -117,7 +122,7 @@
    "anchor": "completed, sold listings",
    "tried": [],
    "seen": [],
-   "inconclusive": 1
+   "inconclusive": 2
   }
  ],
  "complete": false

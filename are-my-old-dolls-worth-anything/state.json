@@ -2,7 +2,7 @@
  "slug": "are-my-old-dolls-worth-anything",
  "guide": "src/content/guides/are-my-old-dolls-worth-anything.md",
  "title": "Are my old dolls worth anything?",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "Head or neck mark",
@@ -12,7 +12,10 @@
     "antique bisque doll head mark"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Find the maker's mark",
+   "description": "Head or neck mark",
+   "inconclusive": 1
   },
   {
    "point": "Shoulder plate mark",

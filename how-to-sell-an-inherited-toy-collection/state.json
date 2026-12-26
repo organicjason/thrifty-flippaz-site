@@ -2,7 +2,7 @@
  "slug": "how-to-sell-an-inherited-toy-collection",
  "guide": "src/content/guides/how-to-sell-an-inherited-toy-collection.md",
  "title": "How to sell an inherited toy collection",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "The sort: how a collection becomes singles and lots",
@@ -14,7 +14,7 @@
    "anchor": "The sort: how a collection becomes singles and lots",
    "tried": [],
    "seen": [],
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Group by line and era first",
@@ -28,7 +28,8 @@
     "Group by line and era first"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Pull the boxed, carded, and complete pieces",
@@ -42,7 +43,8 @@
     "Pull the boxed, carded, and complete pieces"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Check each candidate against sold listings",
@@ -56,7 +58,8 @@
     "Check each candidate against sold listings"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Keep the family's pieces out of the sale pile entirely",
@@ -70,7 +73,8 @@
     "Keep the family's pieces out of the sale pile entirely"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "What the main lines actually sell for \u2014 sold-price guidance",
@@ -84,7 +88,8 @@
     "What the main lines actually sell for \u2014 sold-price guidance"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Hot Wheels Redlines (1968\u201377)",
@@ -96,7 +101,7 @@
    "anchor": "Hot Wheels Redlines (1968\u201377)",
    "tried": [],
    "seen": [],
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Original Star Wars figures (1977\u201385)",
@@ -108,7 +113,7 @@
    "anchor": "Original Star Wars figures (1977\u201385)",
    "tried": [],
    "seen": [],
-   "inconclusive": 1
+   "inconclusive": 2
   }
  ],
  "complete": false
