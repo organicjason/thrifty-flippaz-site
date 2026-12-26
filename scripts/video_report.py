@@ -88,3 +88,13 @@ def save(d, work, vault, events, now):
     day = dt.datetime.fromtimestamp(now,PT).date().isoformat()
     d.rc('copyto',str(path),d.remote(f'{work}/reports/Video report {day}.txt'))
     return len(rows)
+
+
+def finish(d, events, now):
+    """Called by video_source.py, the script the live workflow runs. Says plainly whether the report was saved."""
+    import sys
+    from video_intake import WORK, VAULT
+    try:
+        print('[intake] report saved to Drive for',save(d,WORK,VAULT,events,now),'videos',file=sys.stderr,flush=True)
+    except Exception as exc:
+        print('[intake] report not saved:',type(exc).__name__,file=sys.stderr,flush=True)  # never stops intake

@@ -6,6 +6,7 @@ Last updated: **December 16, 2026** (nightly run; situation unchanged since Jay'
 
 ## Joint decisions
 
+- 2026-12-25 · Claude · The Drive video report from #380 never ran: it was attached to `video_intake.py`, but the live workflow starts `video_source.py`. Moved, with a test that runs the real entry script.
 - 2026-12-25 · Claude · **Video report in Drive (Jay):** every intake run now rewrites one readable file for the day in Drive `_pipeline/reports`: how many videos, how many identified and from what, words saved, what the run did. `scripts/video_report.py`, no AI, never stops intake.
 - 2026-12-15 · [Daily publishing](PUBLISHING.md) on joint/296-publisher. Jay requested one action to schedule the reviewed day, including Reels and Stories. Existing poster only. A local batch and cancellation passed with real feed data. Verify owner pairing, private Studio cache and live destination receipts before calling delivery complete. [#296](https://github.com/organicjason/thrifty-flippaz-site/issues/296).
 
