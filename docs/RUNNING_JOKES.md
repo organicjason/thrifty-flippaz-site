@@ -30,7 +30,7 @@ The coffee shop can be a real workspace or an actual pickup location. Occasional
 
 **Where we are**  Established by Jay. Morning Grind is the daily opening.
 
-**What to watch for**  Use the real pickup, work or message context. A national listing bought by a known local person has its own payoff; do not invent a coffee date.
+**What to watch for**  Use the real pickup, work or message context. A national listing bought by a known local person has its own payoff; do not invent a coffee date. The usual day: coffee, messages and sales, let the day unfold, likely Goodwill, client work that brings in money, then often Goodwill again. The bins, an estate sale or a yard sale is a special day. A day without an amazing find does not need a video.
 
 **Catch-up line**  “The coffee shop doubles as my office.”
 
@@ -387,6 +387,8 @@ Occasional challenge: a genuine $20 sale or clearly stated $20 starting bankroll
 - For Lowered Expectations, distinguish research/asking from sold prices and use only accurate elapsed time and real markdown history. Audio requires the existing approval and platform clearance.
 - An archive counter counts the distinct photos or catalog subjects on screen; 'thousands' is Jay's rough lifetime statement, not an exact ledger total. Sold historical finds are not current offers.
 - [Foreshadow] When Jay says in a clip what it is for or what it connects to, use that to place the clip in its story and to link it to the next one. It is context, not a line he has to be quoted on.
+- [Journey] Jay documents every stage on purpose. Start from the whole sequence, in the order it happened, and condense it: the best moments play at full speed and the travel between them moves fast. Never reduce a stage to the one piece that supports a line. His own words, songs and commentary along the way carry it before any new caption does. Travel is only as long as it takes to reach the good part: ramp through it, land at real speed as the good line or sound starts, play that hit clean, then ramp away and cut to the next scene.
+- [Chain] The stories connect. Things he bought were sold, those sales paid for more things, and that brought the business here. When the record shows what a sale paid for or where the money came from, end on that link so the next video can pick it up. A link needs its record; closeness in time alone is not one.
 
 ## How Claude and Codex carry a joke forward
 

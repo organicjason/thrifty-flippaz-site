@@ -7,7 +7,7 @@ from motion import F, FPS, BRIDGE_F, GRID_S, HANDLE_F, MIN_FOOTAGE_F, to_frames
 
 GRID_F=to_frames(GRID_S)
 PICTURE=('cut','match_cut','whip_pan','flash_cut','zoom_punch','cross_dissolve')
-RAMPS=('none','snap_in','hero_slowmo','ramp_out')
+RAMPS=('none','snap_in','hero_slowmo','ramp_out','land','launch')
 ANCHORS=('grid','attack')
 CURVES=('linear','exponential')
 GUIDANCE="""OPTIONAL DETERMINISTIC EDIT CONTROLS (use only when the story needs them):
@@ -16,7 +16,7 @@ on a graphic shot it shifts an existing emphasis entrance, never truncating read
 grid/null keeps original timing. No inferred downbeats. Only use boundary snap on
 non-screen, non-speaking footage/stills. speed_ramp snap_in / hero_slowmo / ramp_out
 remaps a selected video interval with a smooth curve; it mutes that shot's original sound,
-so never use it on speech or reviewed screen evidence. null/none keeps original speed.
+so never use it on speech or reviewed screen evidence. land eases from fast to exactly real speed so a spoken or sung line can start clean on the next shot; launch speeds away after it. null/none keeps original speed.
 Boundary picture can be cut, match_cut, whip_pan, flash_cut, zoom_punch, cross_dissolve;
 eight-frame visual bridges, no source-window expansion, avoid screen/evidence transitions.
 For an accelerating montage, set montage_curve to exponential or linear on at least three consecutive
@@ -26,7 +26,11 @@ selected instant, with attack snapping only if it retains the acceleration. Neve
 transaction, speech or screen crop. Photo focal motion remains available. History callback:
 choose a confirmed offered story_id and reason in story.callback; place callback_flashback
 on exactly one non-screen footage shot >= 2.5s. A 1.5s muted inset uses the confirmed video;
-do not assert prices or facts beyond current verified evidence. Omit effects when unsuitable."""
+do not assert prices or facts beyond current verified evidence. Omit effects when unsuitable.
+CONDENSE THE JOURNEY: lay a stage out in full first, then squeeze it. From a clip that travels (a walk, a drive, a carry),
+choose at least two moments in the order they happened, such as where it starts and where it arrives or what he says on the way.
+The compiler plays the movement between them, sped up and muted, instead of cutting it out. Do not settle for the one piece
+that supports a line, and do not repeat one view of the same thing while footage of it moving goes unused."""
 def frames(s):
     return to_frames(s['dur'])
 
@@ -37,6 +41,11 @@ def ramp_positions(n,m,preset):
     """Monotonic source positions inside exactly m decoded frames; endpoint-preserving."""
     if n<=0 or m<=0 or preset not in RAMPS:
         raise ValueError('Invalid source time map')
+    if preset in ('land','launch') and m>n:
+        # land: fast, easing to exactly real speed as the next moment starts. launch: the reverse, leaving one.
+        u=[i/max(1,n-1) for i in range(n)];extra=(m-1)/max(1,n-1)-1
+        ease=lambda v:v+extra*(1-(1-v)**3)
+        return [(n-1)*(ease(v) if preset=='land' else (m-1)/max(1,n-1)-ease(1-v)) for v in u]
     def curve(u):
         if preset=='snap_in': return 1-(1-u)**2
         if preset=='ramp_out': return u*u
@@ -353,10 +362,67 @@ def evidence_window_problems(plan,sources):
     return out
 
 
+# Jay, 2026-12-25: "if you play them all back to back and make a really long sequence instead of condensing that and
+# using the best parts you just get there the quickest." What the camera walked through between two chosen moments is
+# the journey. It is squeezed, not thrown away.
+TRAVEL_GAP=2.0          # seconds of original footage worth keeping between two moments
+TRAVEL_SECONDS=(.8,2.2) # how long a squeezed stretch may play
+TRAVEL_SPEED=(3.0,12.0)
+TRAVEL_SHARE=.4         # travel supports the moments; it never outweighs them
+
+
+def travel_shots(plan,sources):
+    """Stretches the camera moved through that the chosen shots skip: [(position, shot)], biggest first within the share.
+    Measured movement only, inside one open window, clear of anything held back. Picture only; his words are never sped up."""
+    lookup={s['src']:s for s in sources};shots=plan['shots'];joins=plan['boundaries'];found=[]
+    plain=lambda s:s.get('src') and s.get('piece')!='photo_card' and not s.get('montage_curve') and not s.get('callback_flashback') and not s.get('owner_screen')
+    stop=lambda s:s['at']+s.get('source_dur',s['dur'])
+    def add(position,near,a,b):
+        src=lookup.get(near['src'])
+        if not src or src['kind']!='video' or src['policy'].get('subject')=='screen' or b-a<TRAVEL_GAP:return
+        a,b=math.ceil(a*FPS)/FPS,math.floor(min(b,src['seconds'])*FPS)/FPS
+        if b-a<TRAVEL_GAP or not travels(src,a,b):return
+        windows=src['policy'].get('windows') or [dict(start=0,end=src['seconds'],use=near.get('source_use'))]
+        if not any(w['start']-1e-6<=a and b<=w['end']+1e-6 for w in windows):return
+        if any(a<c+1 and b>c for c in src['policy'].get('sensitive_seconds') or []):return
+        if any(s.get('src')==near['src'] and s['at']<b-1e-6 and stop(s)>a+1e-6 for s in shots):return
+        seconds=min(max((b-a)/5,TRAVEL_SECONDS[0]),TRAVEL_SECONDS[1])
+        b=min(b,a+seconds*TRAVEL_SPEED[1])
+        if (b-a)/seconds<TRAVEL_SPEED[0]:seconds=max(MIN_FOOTAGE_F/FPS,(b-a)/TRAVEL_SPEED[0])
+        n=F(24*seconds)
+        found.append((position,b-a,dict(piece='footage',src=near['src'],at=a,dur=n/FPS,output_frames=n,source_dur=round((b-a)*FPS)/FPS,
+            source_use=near.get('source_use'),beat=near.get('beat'),camera='static',sync_anchor='grid',owner_audio_mute=True,travel=True,speed_ramp='land')))
+    for i in range(len(shots)-1):
+        a,b=shots[i:i+2]
+        if plain(a) and plain(b) and a['src']==b['src'] and joins[i].get('sound')=='cut' and joins[i].get('picture') in ('cut','match_cut'):
+            add(i+1,a,stop(a),b['at'])
+    budget=TRAVEL_SHARE*sum(frames(s) for s in shots);kept=[]
+    for position,_,shot in sorted(found,key=lambda x:-x[1]):
+        if shot['output_frames']<=budget:kept.append((position,shot));budget-=shot['output_frames']
+    return sorted(kept,key=lambda x:x[0])
+
+
+def condense_travel(plan,sources):
+    """Put the squeezed journey back between the moments it connects. Audit rows and cuts stay aligned."""
+    added=travel_shots(plan,sources)
+    rows=(plan.get('editorial_decisions') or {}).get('shots')
+    for position,shot in reversed(added):
+        plan['shots'].insert(position,shot)
+        cut=plan['boundaries'][position-1]
+        plan['boundaries'].insert(position,dict(picture='cut',sound='cut',frames=0,sync_anchor='attack',why='arrives at the next moment'))
+        plan['boundaries'][position-1]=dict(cut,picture='cut',frames=0,sync_anchor='attack')
+        if rows is not None:rows.insert(position,dict(shot=position,matched=True,requested_resolved=True,selected=['condensed_travel'],travel=True))
+    if rows is not None:
+        for i,r in enumerate(rows):r['shot']=i
+    return len(added)
+
+
 def compile_plan(plan,sources,music=None):
     """Called after normal #335 validation. No raw model clocks or new source reads.
     Keep approved source duration separate; old plans are unchanged when no directives."""
-    p=deepcopy(plan); shots=p['shots']; joins=p['boundaries']
+    p=deepcopy(plan)
+    if p.get('frame_authored') and p.get('owner_original_audio'):condense_travel(p,sources)
+    shots=p['shots']; joins=p['boundaries']
     lookup={s['src']:s for s in sources}; changes=[]
     problems=[]
     def ok(i):
@@ -409,7 +475,7 @@ def compile_plan(plan,sources,music=None):
     for i,s in enumerate(shots):
         ramp=s.get('speed_ramp') or 'none'
         if ramp not in RAMPS:problems.append('Unknown speed ramp')
-        elif ramp!='none':
+        elif ramp!='none' and not s.get('travel'):
             if not ok(i) or lookup[s['src']]['kind']!='video' or not no_bridge(i) or s.get('montage_curve'):
                 problems.append('Speed ramp needs nonspeech physical video and sound cuts')
             else:

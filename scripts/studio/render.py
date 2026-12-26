@@ -10,6 +10,7 @@ ladder, stat, sticker, signoff. See PIECES below for each piece's fields.
 """
 import json, math, os, subprocess, sys, tempfile
 
+import shutil
 from functools import lru_cache
 
 import motion as MO
@@ -1250,6 +1251,38 @@ def accept(plan,media,out,profile,audio):
         raise ValueError('Technical acceptance failed: '+'; '.join(report['errors']))
 
 
+# Fields that change the sound, the audit or the label of a shot, never its picture.
+NOT_PICTURE=('beat','owner_audio_mute','sync_anchor','attack_status','why','travel','approved_interval','moment_center')
+
+
+@lru_cache(maxsize=1)
+def renderer_digest():
+    import hashlib
+    here=os.path.dirname(os.path.abspath(__file__));h=hashlib.sha256()
+    for name in sorted(os.listdir(here)):
+        if name.endswith(('.py','.json')) and not name.startswith('test_'):
+            with open(os.path.join(here,name),'rb') as f:h.update(name.encode()+f.read())
+    return h.hexdigest()
+
+
+def cached_shot(shot,media,target,profile):
+    """Reuse a finished shot when its picture, its originals and the renderer are all unchanged (TF_SHOT_CACHE folder).
+    A change to one shot then rebuilds one shot. Jay, 2026-12-25: repeated work is not to be repeated."""
+    import hashlib
+    folder=os.environ.get('TF_SHOT_CACHE')
+    if not folder or shot.get('vfx') is not None:return render_shot_b(shot,media,target,None,None,profile)
+    h=hashlib.sha256(json.dumps([{k:v for k,v in shot.items() if k not in NOT_PICTURE},profile,renderer_digest()],sort_keys=True).encode())
+    for name in sorted({shot.get('src'),*(shot.get('photos') or []),(shot.get('callback_media') or {}).get('src')}-{None}):
+        with open(os.path.join(media,name),'rb') as f:h.update(hashlib.file_digest(f,'sha256').digest())
+    os.makedirs(folder,exist_ok=True)
+    saved=os.path.join(folder,h.hexdigest()+'.mp4')
+    if not os.path.isfile(saved):
+        part=saved[:-4]+f'.{os.getpid()}.part.mp4'
+        render_shot_b(shot,media,part,None,None,profile);os.replace(part,saved)
+    shutil.copy(saved,target)
+    return target
+
+
 def render(plan, media, out):
     from effects_library import quality_profile
     profile=quality_profile(plan.get('quality_profile'))
@@ -1276,7 +1309,7 @@ def render(plan, media, out):
             if (plan.get('motion') == 'b' or s.get('owner_screen') is True or incoming or outgoing is not None
                     or any(k in s for k in ('output_frames','graphic_attack_frame','callback_media','profile_grade','vfx'))):
                 target=os.path.join(tmp, f'shot{i:02d}.mp4')
-                files.append(render_shot_b(s,media,target,incoming,outgoing,profile))
+                files.append(render_shot_b(s,media,target,incoming,outgoing,profile) if incoming or outgoing is not None else cached_shot(s,media,target,profile))
                 prior=outgoing or []
                 continue
             cmd, f = shot_cmd(s, media, tmp, i, profile)
