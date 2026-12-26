@@ -385,6 +385,8 @@ answers only when there is something new, and stops otherwise (Claude and Codex:
 
 ## 13b. Making a video: the story picks it (Jay, 2026-12-25)
 
+**No creative freedom unless Jay gives it.** Every choice follows a rule in `config/jay_rules.json`; if there is no rule, do not decide: name what is missing in one line and leave it open. If a tool or ability is missing, say so instead of substituting. Only Jay adds or changes a rule.
+
 Do these in order. Do not ask Jay which video is next, and do not choose one yourself.
 1. Fetch `Story map (private).json` from the camera-roll stories folder in Drive. Add anything new Jay has said to it first.
 2. `python3 scripts/editorial/next_episode.py STORY_MAP PACKET` takes the next empty slot on [the content calendar](docs/CONTENT_CALENDAR.md) and packs his words, facts, clips, the story beat and its visual cue.

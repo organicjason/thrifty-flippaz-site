@@ -1,0 +1,121 @@
+{
+ "note": "Jay's rules, in his words or the documented decision. No rule, no decision: say so and leave it open. Only Jay adds or changes one.",
+ "rules": [
+  {
+   "id": "chain",
+   "said": "episodes that come one after another",
+   "covers": "order"
+  },
+  {
+   "id": "chronological",
+   "said": "how all this is supposed to work chronologically",
+   "covers": "order"
+  },
+  {
+   "id": "fill_schedule",
+   "said": "we make content to fill a schedule",
+   "covers": "order"
+  },
+  {
+   "id": "filler",
+   "said": "things I passed on ... all works for filler stuff",
+   "covers": "filler"
+  },
+  {
+   "id": "no_remake",
+   "said": "You're just remaking videos",
+   "covers": "subject"
+  },
+  {
+   "id": "his_info",
+   "said": "use the things that are available to inform the decisions",
+   "covers": "subject"
+  },
+  {
+   "id": "tools",
+   "said": "utilizing tool sets in the pipeline that can produce the level of quality",
+   "covers": "graphics"
+  },
+  {
+   "id": "examples",
+   "said": "There's tons of footage to work from for examples",
+   "covers": "graphics"
+  },
+  {
+   "id": "choreographed",
+   "said": "a hodgepodge, not choreographed; the first one was clean",
+   "covers": "graphics"
+  },
+  {
+   "id": "no_popups",
+   "said": "rejected: word-pop captions, clock, brackets, stamp",
+   "covers": "graphics"
+  },
+  {
+   "id": "condense",
+   "said": "condense the full sequence using the best parts",
+   "covers": "pace"
+  },
+  {
+   "id": "ramp",
+   "said": "ramp in fast, slow to real speed, play the hit, ramp out, cut",
+   "covers": "pace"
+  },
+  {
+   "id": "shake",
+   "said": "use the shake effect moderately",
+   "covers": "pace"
+  },
+  {
+   "id": "card_time",
+   "said": "the joke gets its own card, about 3 seconds",
+   "covers": "pace"
+  },
+  {
+   "id": "music_rotate",
+   "said": "the same song over and over is annoying",
+   "covers": "music"
+  },
+  {
+   "id": "music_level",
+   "said": "the music is a little loud, Instagram ups the audio",
+   "covers": "music"
+  },
+  {
+   "id": "read",
+   "said": "yellow does not read; words must be readable",
+   "covers": "words"
+  },
+  {
+   "id": "own_words",
+   "said": "his spoken words add context and voice; nothing made up",
+   "covers": "words"
+  },
+  {
+   "id": "buyers",
+   "said": "buyers names, photos and voices stay out",
+   "covers": "words"
+  },
+  {
+   "id": "payoff",
+   "said": "one payoff, an earned ending",
+   "covers": "ending"
+  },
+  {
+   "id": "morning",
+   "said": "Morning Grind ready about 6:30 to 7 AM daily",
+   "covers": "morning"
+  },
+  {
+   "id": "approve",
+   "said": "nothing is scheduled or posted without his clear yes",
+   "covers": "posting"
+  }
+ ],
+ "open": [
+  "How many story videos a day",
+  "The date the first one goes out",
+  "What time story videos go out",
+  "Which finished videos count as filler besides things he passed on"
+ ]
+}

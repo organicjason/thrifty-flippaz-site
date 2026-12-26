@@ -67,7 +67,7 @@ def choose(story, ledger, book, calendar=None):
     slots = {s['title']: s for s in (calendar or {}).get('story', []) if not s.get('covered_by')}
     if calendar:
         ready = [r for r in ready if r[0]['title'] in slots]
-    ready.sort(key=lambda r: (slots.get(r[0]['title'], r[0])['date'], -len(r[0].get('said', []))))
+    ready.sort(key=lambda r: (slots[r[0]['title']]['slot'] if calendar else r[0]['date'], -len(r[0].get('said', []))))
     waiting = [dict(title=e['title'], date=e['date'], needs=m) for e, _, m in waiting]
     if not ready:
         return None, waiting
@@ -80,10 +80,11 @@ def choose(story, ledger, book, calendar=None):
                   line=[beat['example'], thread['bridge']], facts=event.get('facts', []), said=event.get('said', []),
                   clips=event['clips'], rules=book['rules'], voice=book['voice'],
                   queue=[dict(title=e['title'], date=e['date']) for e, _, _ in ready[1:]])
-    packet['slot'] = {k: slots[event['title']][k] for k in ('date', 'bucket')} if calendar else None
+    packet['slot'] = {k: slots[event['title']][k] for k in ('slot', 'bucket')} if calendar else None
     packet['examples'], packet['callbacks'] = examples(event, references())
     packet['techniques'] = [dict(id=t['id'], what=t['what'], rule=t.get('rule')) for t in
                             json.loads((ROOT/'templates'/'edit_library.json').read_text())['techniques'] if t.get('status') == 'studio_b']
+    packet['jay_rules'] = json.loads((ROOT/'config'/'jay_rules.json').read_text())['rules']
     packet['id'] = seal(packet)
     return packet, waiting
 
@@ -96,7 +97,7 @@ if __name__ == '__main__':
     if not packet:
         raise SystemExit('No untold event is ready')
     Path(sys.argv[2]).write_text(json.dumps(packet, indent=1))
-    print('NEXT:', packet['slot']['date'], packet['slot']['bucket'], '|', packet['title'], '|', packet['beat'], '| after', packet['follows'], '| before', packet['leads_to'])
+    print('NEXT:', packet['slot']['slot'], packet['slot']['bucket'], '|', packet['title'], '|', packet['beat'], '| after', packet['follows'], '| before', packet['leads_to'])
     print('his words:', len(packet['said']), '| facts:', len(packet['facts']), '| clips:', len(packet['clips']), '| examples:', len(packet['examples']), '| techniques:', len(packet['techniques']), '| then:', [q['title'] for q in packet['queue']])
     for c in packet['callbacks'][:6]:
         print('  calls back to', c['video']+':', c['words'])

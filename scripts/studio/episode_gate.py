@@ -12,6 +12,7 @@ import re
 ROOT = Path(__file__).resolve().parents[2]
 LEDGER = ROOT/'config'/'finished_videos.json'
 PLAIN = {'hook', 'photo_card', 'footage'}      # captions, cards and clips: the base, never the whole idea
+DECISIONS = ('order', 'subject', 'graphics', 'pace', 'music', 'words', 'ending')
 TOOL_SHOTS = 3                                 # shots drawn by the owner's own effects library
 PLAIN_RUN, FULL_SECONDS, REUSE_SECONDS, HOOK_FRAMES = 3, 12, 1.0, 75
 SMALL = {'the', 'a', 'an', 'and', 'with', 'of', 'to', 'in', 'on', 'my', 'i', 'thrifty', 'flippaz', 'department', 'episode'}
@@ -44,8 +45,14 @@ def packet_problems(ep, shots):
         return ['the story packet was changed after it was picked']
     if 'slot' in packet:
         book = json.loads((ROOT/'config'/'content_calendar.json').read_text())
-        if not any(x['title'] == packet['title'] and x['date'] == (packet['slot'] or {}).get('date') for x in book['story']):
+        if not any(x['title'] == packet['title'] and x['slot'] == (packet['slot'] or {}).get('slot') for x in book['story']):
             out.append('this episode has no slot on the content calendar')
+    if packet.get('jay_rules'):
+        # Every decision names the rule of his it follows. A choice with no rule is a guess, and a guess stops here.
+        covers, why = {r['id']: r['covers'] for r in packet['jay_rules']}, ep.get('because') or {}
+        for decision in DECISIONS:
+            if not any(covers.get(r) == decision for r in why.get(decision, [])):
+                out.append(f"because.{decision}: no rule of Jay's is behind this choice")
     for field in ('title', 'beat', 'follows'):
         if ep.get(field) != packet.get(field):
             out.append(f"episode.{field} is not what the story picked ({packet.get(field)!r})")
