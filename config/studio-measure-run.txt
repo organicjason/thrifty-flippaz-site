@@ -7,3 +7,4 @@
 2026-12-25 run 6: the pinned effects library in private pieces
 2026-12-25 run 7: the Goodwill trip after the bear
 2026-12-25 run 8: the Goodwill trip again, now that Drive has room
+2026-12-25 run 9: the late orders day; old working copies are replaced, not left in the trash

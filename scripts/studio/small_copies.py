@@ -65,7 +65,7 @@ def library_parts():
         parts = [data[i:i+9_000_000] for i in range(0, len(data), 9_000_000)]
         for i, part in enumerate(parts):
             (out/f'effects-library-{i:02d}.part').write_bytes(part)
-        subprocess.run(['rclone', 'sync', str(out), FOLDER, '--checksum', '--drive-skip-shortcuts', '--max-delete', str(MOMENTS)], check=True, timeout=900)
+        subprocess.run(['rclone', 'sync', str(out), FOLDER, '--checksum', '--drive-skip-shortcuts', '--drive-use-trash=false', '--max-delete', str(MOMENTS)], check=True, timeout=900)
     print(f'COMPLETED small copies: {len(parts)} saved, 0 not in the library')
 
 
@@ -88,7 +88,7 @@ def run(request):
                 for at, seconds in moments:
                     shrink(src, at, seconds, out/f'{key[:12]}-{round(at*1000):06d}.mp4'); saved += 1
         if saved:
-            subprocess.run(['rclone', 'sync', str(out), FOLDER, '--checksum', '--drive-skip-shortcuts', '--max-delete', str(MOMENTS)], check=True, timeout=900)
+            subprocess.run(['rclone', 'sync', str(out), FOLDER, '--checksum', '--drive-skip-shortcuts', '--drive-use-trash=false', '--max-delete', str(MOMENTS)], check=True, timeout=900)
     print(f'COMPLETED small copies: {saved} saved, {sum(k not in live for k in copies)} not in the library')
     if not saved:
         raise SystemExit('No requested clip is in the library')
