@@ -1,10 +1,15 @@
 # Listing completeness audit
 
-192 active listings · average score 71/100 · 32 complete
+191 active listings · average score 71/100 · 32 complete
+
+## Availability conflicts to hold
+
+- werner-klemperer-signed-photo (eBay 257807165549)
+
 
 | Gap | Listings |
 |---|---|
-| photos | 120 |
+| photos | 119 |
 | hedging | 72 |
 | size | 50 |
 | condition | 19 |

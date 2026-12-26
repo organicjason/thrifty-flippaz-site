@@ -50,7 +50,7 @@
    }
   ],
   "price": "39.99",
-  "shortDescription": "Bin B-20, #13.",
+  "shortDescription": null,
   "title": "Vintage Diving Swimming Medals w-Ribbons Pins 1970's AAU Lot of 10"
  },
  "257800379626": {
@@ -1926,10 +1926,10 @@
     "deliveryOptions": [
      "SELLER_ARRANGED_LOCAL_PICKUP"
     ],
-    "estimatedAvailabilityStatus": "IN_STOCK",
-    "estimatedAvailableQuantity": 1,
-    "estimatedRemainingQuantity": 1,
-    "estimatedSoldQuantity": 0
+    "estimatedAvailabilityStatus": "OUT_OF_STOCK",
+    "estimatedAvailableQuantity": 0,
+    "estimatedRemainingQuantity": 0,
+    "estimatedSoldQuantity": 1
    }
   ],
   "images": [
@@ -1937,7 +1937,7 @@
    "https://i.ebayimg.com/images/g/PM0AAeSwSgxq1pEu/s-l1600.jpg",
    "https://i.ebayimg.com/images/g/WgQAAeSw4nRq1pEt/s-l1600.jpg"
   ],
-  "itemEndDate": null,
+  "itemEndDate": "2026-12-25T19:28:19.000Z",
   "localizedAspects": [
    {
     "name": "Country of Origin",
