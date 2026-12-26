@@ -210,7 +210,8 @@
           20,
           "honest_recap"
         ]
-      ]
+      ],
+      "note": "Not a default hunt outcome or a routine comedy episode. Only select on an explicit owner-identified noteworthy incident with real evidence; otherwise hold ordinary no-find footage."
     },
     "From_The_Same_Box": {
       "seconds": null,
@@ -480,7 +481,7 @@
         "Story_Cut"
       ],
       "editorial_threads": [
-        "backlog_savings",
+        "backlog_savings", "treasure_tsunami",
         "warehouse"
       ],
       "repeatable": true,
@@ -515,7 +516,7 @@
         "Story_Cut"
       ],
       "editorial_threads": [
-        "backlog_savings"
+        "backlog_savings", "treasure_tsunami"
       ],
       "repeatable": true,
       "beats": [

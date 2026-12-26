@@ -13,8 +13,16 @@ from video_api import Hold, need, file_hash, fingerprint
 from video_labels import HUNT_SHOTS, valid_windows
 from video_rules import seconds_scores
 
-FPS=24
-GRID=30
+from studio.motion import F, FPS, GRID_S, to_frames
+BEAT_F=math.ceil(GRID_S*FPS)   # source room one beat needs
+
+
+def beats(frames):
+    """How many 1.25 s benchmark beats a scene lasts, or 0 when it is not on the beat."""
+    n=round(frames/(GRID_S*FPS))
+    return n if n>0 and to_frames(n*GRID_S)==frames else 0
+
+
 WINDOWS={'approach','interior','location_only','search','rollout','inspection','denim_patch'}
 
 
@@ -91,7 +99,7 @@ def trimmed_broll(d,x,label):
         need(file_hash(source)==h,'B-roll source changed')
         # Analyze small luminance samples at the output frame rate, never original audio.
         raw=subprocess.check_output(['ffmpeg','-nostdin','-v','error','-xerror','-i',str(source),
-             '-an','-vf','fps=24,scale=72:128,format=gray','-f','rawvideo','-'],timeout=150,
+             '-an','-vf',f'fps={FPS},scale=72:128,format=gray','-f','rawvideo','-'],timeout=150,
              stderr=subprocess.DEVNULL)
         frames=np.frombuffer(raw,dtype=np.uint8).reshape((-1,128,72))
         ok=[]; last=None; still=0
@@ -101,7 +109,7 @@ def trimmed_broll(d,x,label):
             good=(10<a.mean()<246 and a.std()>6 and delta<65 and
                   cv2.Laplacian(a,cv2.CV_32F).var()>5)
             ok.append(good)
-            if still>=12:
+            if still>=F(12):
                 ok[-still:]=[False]*still
             last=a
         windows=[]
@@ -111,7 +119,7 @@ def trimmed_broll(d,x,label):
             start=left
             for i in range(left,right+1):
                 if i==right or not ok[i]:
-                    if i-start>=12:
+                    if i-start>=F(12):
                         windows.append(dict(w,start=start/FPS,end=i/FPS))
                     start=i+1
         d.put_json(key,dict(source=h,label=label,fps=FPS,kept=windows,review_only=True))
@@ -146,7 +154,7 @@ def detail(label):
 
 
 def compile_story(indexes,sheets):
-    """Allocate distinct, chronological sections of the approved windows, on the 24 fps grid."""
+    """Allocate distinct, chronological sections of the approved windows, on the benchmark beat."""
     from video_timeline import blocks
     need(len({x['label'].get('session') for x in indexes})==1,'mixed outings')
     need(len({x['sha256'] for x in indexes})==len(indexes),'duplicate story input')
@@ -185,10 +193,10 @@ def compile_story(indexes,sheets):
             right=math.floor(min(w['end'],x['seconds'])*FPS)
             # One bounded run of good picture per window. Avoid black or clipped footage.
             best=None
-            for start in range(left,right-GRID+1,6):
-                capacity=min(limit,(right-start)//GRID)
+            for start in range(left,right-BEAT_F+1,F(6)):
+                capacity=min(limit,(right-start)//BEAT_F)
                 while capacity:
-                    samples=scores[start//FPS:math.ceil((start+capacity*GRID)/FPS)]
+                    samples=scores[start//FPS:math.ceil((start+capacity*BEAT_F)/FPS)]
                     if samples and all(12<=s['bright']<=245 and s['spread']>=6 for s in samples):
                         if sum(s['sharp'] for s in samples)/len(samples)<.5*median:
                             capacity-=1
@@ -217,15 +225,15 @@ def compile_story(indexes,sheets):
         start=c['at']
         while remaining:
             # Keep the opening within the measured hook. Never pad a short original.
-            hook=direct.EXAMPLES['patina_v6']['steps'][0]['frames']//GRID
+            hook=direct.EXAMPLES['patina_v6']['steps'][0]['frames']//30   # reference frames per beat
             units=min(remaining,hook) if not spans else (2 if remaining%2==0 else min(3,remaining))
             x=c['x']
             spans.append(dict(sha256=x['sha256'],media_file=x['media'],source_frame=start,
-                              frames=units*GRID,evidence=c['w']['use'],subject=x['label']['subject'],
+                              frames=to_frames(units*GRID_S),evidence=c['w']['use'],subject=x['label']['subject'],
                               object=detail(x['label']),capture_time=x['captured'],
                               confirmed_walk=x.get('day_basis')=='note' and morning,
                               window=[c['w']['start'],c['w']['end']]))
-            start+=units*GRID
+            start+=units*BEAT_F
             remaining-=units
     need(len(spans)>=4,'missing beat evidence')
     date=datetime.fromtimestamp(spans[0]['capture_time'],ZoneInfo('America/Los_Angeles'))
@@ -241,7 +249,7 @@ def compile_story(indexes,sheets):
         span['card']={k:v for k,v in shot.items() if k not in ('src','source_use','at','dur')}
     return dict(series=series,version=2,story=True,
                 review_only=True,style_profile=direction['profile'],studio_plan=plan,day_window=list(window) if window else None,
-                motion=plan['motion'],fps=FPS,grid=GRID,scenes=spans,total_duration_sec=15,
+                motion=plan['motion'],fps=FPS,grid=GRID_S,scenes=spans,total_duration_sec=15,
                 audio_track=dict(music_bed='none',voice_clips=[]),qa_verification={})
 
 
@@ -279,8 +287,8 @@ def render_story(d,graph,key):
     need(plan['benchmark']==direct.BENCHMARK and plan['motion']=='b' and
          kinds[0]=='hook' and kinds[-1] in ('sticker','signoff') and
          kinds[plan['payoff']] in ('callout','gag_card') and
-         all(s['frames']%GRID==0 and s['frames']>0 for s in scenes) and
-         360<=sum(s['frames'] for s in scenes)<=720 and graph['fps']==direct.render.FPS==24,
+         all(beats(s['frames']) for s in scenes) and
+         12<=sum(beats(s['frames']) for s in scenes)<=24 and graph['fps']==direct.render.FPS==FPS,
          'incomplete editorial draft')
     ready=WORK+'/previews/'+key+'.mp4'
     rec=d.read_json('review/'+key+'.json')
@@ -299,7 +307,7 @@ def render_story(d,graph,key):
         a,b=s['window']
         need(a*FPS<=s['source_frame'] and s['source_frame']+s['frames']<=b*FPS,'outside evidence')
         shots.append(dict(s['card'],src=file.name,source_use=s['evidence'],at=s['source_frame']/FPS,
-                          dur=s['frames']/FPS,captions=s.get('captions',[])))
+                          dur=beats(s['frames'])*GRID_S,captions=s.get('captions',[])))
     output=work/'story.mp4'
     need(shots==plan['shots'],'Studio plan differs from verified scenes')
     direct.render_plan(plan,str(d.temp),str(output))
@@ -308,7 +316,7 @@ def render_story(d,graph,key):
           '-of','json',str(output)],timeout=100))['streams'][0]
     frames=int(probe['nb_read_frames'])
     need((probe['width'],probe['height'],probe['r_frame_rate'],frames)==
-         (1080,1920,'24/1',sum(s['frames'] for s in scenes)),'story encode failed')
+         (1080,1920,f'{FPS}/1',sum(s['frames'] for s in scenes)),'story encode failed')
     preview=work/'proof.jpg'
     subprocess.run(['ffmpeg','-nostdin','-y','-v','error','-xerror','-i',str(output),'-vf',
                     'fps=2,scale=144:256,tile=6x5','-frames:v','1',str(preview)],
@@ -332,9 +340,27 @@ def render_story(d,graph,key):
     return 'private story draft'
 
 
+PRIVATE_DETAIL=re.compile(r'\S+@\S+|\d(?:[ .()+-]*\d){6,}')
+
+
+def context_segment(text,start_ms,end_ms):
+    """Keep what was said (Jay, 2026-12-25). Only an email or a phone or account length number is blanked, never the sentence."""
+    text=''.join(c if c.isprintable() else ' ' for c in text).strip()
+    text,removed=PRIVATE_DETAIL.subn('[number or email]',text)
+    money=re.search(r'[$€£]|\b(dollars?|bucks?|worth|comps?|sold for)\b',text,re.I)
+    state=('private_detail_removed' if removed else 'unverified_monetary_context_only' if money else 'unattributed_context_only')
+    return dict(start_ms=start_ms,end_ms=end_ms,text=text,speaker='unverified',semantic_status=state)
+
+
+def saved_transcripts(folder='.'):
+    """What intake already transcribed for these exact originals, by SHA-256."""
+    path=Path(folder)/'studio-index-context.json'
+    rows=json.loads(path.read_text()).values() if path.is_file() else []
+    return {r['source_sha256']:r['transcript']['segments'] for r in rows if (r.get('transcript') or {}).get('status') in ('speech','no_speech')}
+
+
 def owner_context_transcript(source,h,provider,tmp):
     """Local speech context only. Never assert speaker identity or create publishable captions."""
-    from compile_scene_graph import safe_text
     info=json.loads(subprocess.check_output(['ffprobe','-v','error','-select_streams','a:0','-show_entries','stream=duration:format=duration','-of','json',str(source)]))
     if not info.get('streams'): return []
     stream_duration=info['streams'][0].get('duration')
@@ -347,9 +373,8 @@ def owner_context_transcript(source,h,provider,tmp):
         subprocess.run(['ffmpeg','-nostdin','-v','error','-y','-ss',str(start),'-i',str(source),'-t',str(length),'-vn','-map','0:a:0','-ac','1','-ar','16000','-c:a','aac','-b:a','40k',str(p)],capture_output=True,check=True,timeout=60)
         for seg in provider.transcribe(p,length):
             text=seg['text'].strip()
-            try: safe_text(text)
-            except Hold: continue
-            if text: segments.append(dict(start_ms=round((start+seg['start'])*1000),end_ms=round((start+seg['end'])*1000),text=text,speaker='unverified'))
+            a,b=round((start+seg['start'])*1000),round((start+seg['end'])*1000)
+            if text and 0<=a<b:segments.append(context_segment(text,a,b))
     return segments
 
 
@@ -359,25 +384,26 @@ def transcribe_staged():
     import tempfile,os,time
     owner=bool(os.environ.get('TF_OWNER_BUNDLE'))
     mapping=json.loads(Path('studio-inputs.json').read_text()) if owner else {}
+    saved=saved_transcripts()
+    labels=json.loads(Path('studio-labels.json').read_text())['labels'] if Path('studio-labels.json').is_file() else {}
     report=json.loads(Path(os.environ['TF_OWNER_CONTEXT']).read_text()) if owner else {}
     if owner and set(report)!={r['sha256'] for r in mapping.values()}:
         raise ValueError('Staged speech manifest mismatch')
     summary=dict(context_ok=0,context_failed=0,context_skipped=0,caption_ok=0,caption_failed=0,errors={})
     provider=ScriptProviders()
+    # Same immutable private receipt store as source analysis. Caption scope
+    # includes the exact speaker approval; context stays unattributed.
+    sys.path.insert(0,str(Path(__file__).resolve().parent/'studio'))
+    from source_analysis import Cache,CACHE,cached_speech,speech_receipt_ref
+    speech_cache=Cache(CACHE)
+    staged=json.loads(Path('studio-inputs.json').read_text())
+    speech_refs={name:{} for name in staged}
     def note_error(stage,exc):
         # Only fixed operation names and exception class, never captured speech, paths or tokens.
         name=stage+':'+type(exc).__name__
         summary['errors'][name]=summary['errors'].get(name,0)+1
         print(f'Studio transcription {name}',flush=True)
-    ready=True
-    if owner:
-        try:
-            start=time.monotonic()
-            provider.warm_transcriber()
-            print(f'Studio speech model ready in {time.monotonic()-start:.1f}s',flush=True)
-        except Exception as exc:
-            ready=False
-            note_error('model',exc)
+    # The existing provider loads lazily only on a cache miss.
     with tempfile.TemporaryDirectory() as folder:
         tmp=Path(folder)
         records=tmp/'approvals'
@@ -386,46 +412,46 @@ def transcribe_staged():
             subprocess.run(['rclone','copy','tf:'+WORK,str(records),'--drive-skip-shortcuts',
                             '--include','/owner-speech-v1/*.json','--max-size','256k'],
                            check=True,capture_output=True,timeout=120)
-        for stale in Path('media').glob('*.transcript.json'):
+        for stale in list(Path('media').glob('*.transcript.json'))+list(Path('media').glob('*.context-transcript.json')):
             stale.unlink()
-        for source in (list(Path('media')/name for name in mapping) if owner else list(Path('media').iterdir())):
+        for source in [Path('media')/name for name in staged]:
             if source.suffix.lower() not in ('.mov','.mp4','.m4v'):
                 continue
             h=file_hash(source)
-            if owner and mapping[source.name]['sha256']!=h:
+            if staged[source.name]['sha256']!=h:
                 raise ValueError('Staged speech source changed')
             record=records/'owner-speech-v1'/(h+'.json')
             approval=report[h].get('speech_approval') if owner else (json.loads(record.read_bytes()) if record.is_file() else None)
-            screen=owner and mapping[source.name].get('owner_review',{}).get('use') in ('buyer_message','account_check')
-            if owner and not screen and not ready:
-                summary['context_failed']+=1
-            elif owner and not screen:
+            screen=(mapping[source.name].get('owner_review',{}).get('use') in ('buyer_message','account_check') if owner
+                    else labels.get(h,{}).get('subject')=='screen')
+            if not screen:
                 started=time.monotonic()
                 try:
-                    context=owner_context_transcript(source,h,provider,tmp)
+                    context=cached_speech(speech_cache,source,h,'context',None,
+                                          lambda:saved[h] if h in saved else owner_context_transcript(source,h,provider,tmp))
                     source.with_suffix('.context-transcript.json').write_text(json.dumps(dict(sha256=h,segments=context)))
+                    speech_refs[source.name]['context']=speech_receipt_ref(h,'context',None,context)
                     summary['context_ok']+=1
                     print(f'Context transcribed: source {summary["context_ok"]+summary["context_failed"]}, {len(context)} usable segments, {time.monotonic()-started:.1f}s',flush=True)
                 except Exception as exc:
                     summary['context_failed']+=1
                     note_error('context',exc)
-            elif owner:
+            else:
                 summary['context_skipped']+=1
             if approval is None or screen:
                 continue
-            if not ready:
-                summary['caption_failed']+=1
-                continue
             try:
-                segments=captions(source,h,approval,provider,tmp)
-                if segments:
-                    source.with_suffix('.transcript.json').write_text(json.dumps([
-                        dict(s,start=s['start_ms']/1000,end=s['end_ms']/1000) for s in segments]))
+                segments=cached_speech(speech_cache,source,h,'caption',approval,
+                                       lambda:captions(source,h,approval,provider,tmp))
+                source.with_suffix('.transcript.json').write_text(json.dumps([
+                    dict(s,start=s['start_ms']/1000,end=s['end_ms']/1000) for s in segments]))
+                speech_refs[source.name]['caption']=speech_receipt_ref(h,'caption',approval,segments)
                 summary['caption_ok']+=1
             except Exception as exc:
                 if not owner: raise
                 summary['caption_failed']+=1
                 note_error('verified_caption',exc)
+    Path('studio-speech-references.json').write_text(json.dumps(speech_refs,sort_keys=True))
     if owner:
         # A failed recognizer must not spend money on a plan missing requested speech evidence.
         # No fabricated captions; retain the per-source diagnostics for repair.

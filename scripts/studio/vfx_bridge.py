@@ -5,6 +5,7 @@ import json, os, struct, subprocess, math
 from effects_library import root_from_env
 import cv2
 import numpy as np
+from motion import to_frames
 
 def ease(x):
     x=max(0,min(1,x))
@@ -12,25 +13,63 @@ def ease(x):
 def interp_keys(keys,i):
     if i<=keys[0][0]:return keys[0][1]
     if i>=keys[-1][0]:return keys[-1][1]
-    for (a,v),(b,w) in zip(keys,keys[1:]):
-        if a<=i<=b:return v+(w-v)*(i-a)/(b-a)
+    # Monotone cubic (Fritsch-Carlson): passes through every authored key, never overshoots,
+    # and has no velocity jump at a key. Same idea as Blender's auto-clamped handles.
+    pts=[keys[0]]
+    for k in keys[1:]:
+        if k[0]>pts[-1][0]:pts.append(k)
+    d=[(w-v)/(b-a) for (a,v),(b,w) in zip(pts,pts[1:])]
+    m=[0.]+[0. if p*q<=0 else 2*p*q/(p+q) for p,q in zip(d,d[1:])]+[0.]
+    for j,((a,v),(b,w)) in enumerate(zip(pts,pts[1:])):
+        if a<=i<=b:
+            h=b-a;t=(i-a)/h
+            return min(max(v,w),max(min(v,w),(2*t**3-3*t*t+1)*v+(t**3-2*t*t+t)*h*m[j]+(3*t*t-2*t**3)*w+(t**3-t*t)*h*m[j+1]))
+
+def warp_layer(layer,M,size):
+    # Interpolate straight-alpha graphics premultiplied, or hidden colour bleeds into edges.
+    a=layer[:,:,3:4].astype(np.float32)/255
+    warped=cv2.warpPerspective(np.concatenate((layer[:,:,:3]*a,a*255),axis=2),M,size,flags=cv2.INTER_LINEAR)
+    alpha=warped[:,:,3:4]/255
+    rgb=np.divide(warped[:,:,:3],alpha,out=np.zeros_like(warped[:,:,:3]),where=alpha>1e-4)
+    return np.round(np.clip(np.concatenate((rgb,alpha*255),axis=2),0,255)).astype(np.uint8)
 
 class Bridge:
-    def __init__(self,s,media,second=None,renderer=None):
+    def __init__(self,s,media,second=None,renderer=None,profile=None):
+        from effects_library import quality_profile
+        self.profile=profile or quality_profile()
         self.s=s
         self.second=second
         self.plan=s['vfx']
         root=root_from_env()
         self.analysis={}
+        self.analysis_receipt={}
+        self.applied_frames=set()
+        self.analysis_start=0;self.analysis_end=to_frames(s['dur'])
         if 'analysis' in self.plan:
-            from external_vfx import prepare
+            from external_vfx import prepare,frame_window
             if renderer is None:raise RuntimeError('External VFX needs the actual Studio renderer')
-            self.analysis=prepare(s,media,renderer)
+            self.analysis_start,self.analysis_end=frame_window(self.plan['analysis'],to_frames(renderer.shot_duration(s)))
+            self.analysis=prepare(s,media,renderer,receipt=self.analysis_receipt,profile=self.profile)
         self.p=subprocess.Popen(['node','--expose-gc',os.path.join(os.path.dirname(__file__),'vfx_bridge.cjs')],stdin=subprocess.PIPE,stdout=subprocess.PIPE,env={**os.environ,'TF_VFX_LIBRARY':str(root)})
         self.prior=None
         self.logs=[]
+        if 'tracks' in self.analysis:
+            # Raw measurements stay in the receipt; only their use on screen is stabilised.
+            from external_vfx import stabilize
+            tracks,visible,report=stabilize(self.analysis['tracks'],self.analysis['visible'],self.profile['analysis']['track_jitter_px'])
+            self.analysis=dict(self.analysis,tracks=tracks,visible=visible)
+            self.logs.append({'tracking_quality':report})
+    def analysis_index(self,i):
+        return i-self.analysis_start if self.analysis_start<=i<self.analysis_end else None
+    def tracked_point(self,point,i):
+        k=self.analysis_index(i)
+        if k is None or not self.analysis['visible'][point,k]:return None
+        xy=self.analysis['tracks'][point,k]
+        if not all(np.isfinite(xy)) or not all(0<=v<=1 for v in xy):return None
+        return [float(x) for x in xy]
     def sign_bounds(self,frame,i):
-        # OpenCV source measurement only: search the physical green storefront sign.
+        # OpenCV HSV contour geometry only. Greenness cannot identify a sign,
+        # a store, or any named entity. Context-driven effects use timed OCR/TAPIR instead.
         im=cv2.resize(frame,(540,960),interpolation=cv2.INTER_AREA)
         hsv=cv2.cvtColor(im,cv2.COLOR_RGB2HSV)
         m=cv2.inRange(hsv[:180],np.array([65,32,18]),np.array([110,255,160]))
@@ -48,7 +87,7 @@ class Bridge:
         b=np.array(b,dtype=float)
         if self.prior is not None:b=.68*b+.32*self.prior
         self.prior=b
-        self.logs.append({'frame':i,'tracked':True,'bounds':b.tolist()})
+        self.logs.append({'frame':i,'tracked':True,'bounds':b.tolist(),'semantic_status':'manual_hsv_geometry_only'})
         return b.tolist()
     def nodes(self,frame,i):
         # Direct explicit nodes, not automatic creative selection.
@@ -62,10 +101,11 @@ class Bridge:
             if n.get('opacity',1)<=0:continue
             if 'track_point' in n:
                 point=n.pop('track_point')
-                if not self.analysis['visible'][point,i]:
+                xy=self.tracked_point(point,i)
+                if xy is None:
                     self.logs.append({'frame':i,'query':point,'tracked':False})
                     continue
-                x,y=self.analysis['tracks'][point,i]*np.array([540,960])
+                x,y=np.asarray(xy)*np.array([540,960])
                 self.logs.append({'frame':i,'query':point,'tracked':True,'xy':[float(x),float(y)]})
                 if n['id']=='reticle.target':n.update(x=float(x),y=float(y))
                 elif n['id']=='optical.loupe':n['target']=[float(x),float(y)]
@@ -108,8 +148,9 @@ class Bridge:
             dest=dest*(1-t)+np.float32([[-10,-10],[550,-10],[550,970],[-10,970]])*t
         return dest
     def matte(self,frame,i,layer):
-        if 'mask' in self.analysis and self.plan['analysis'].get('holdout'):
-            mask=cv2.resize(self.analysis['mask'][i],(1080,1920),interpolation=cv2.INTER_LINEAR)
+        k=self.analysis_index(i)
+        if k is not None and 'mask' in self.analysis and self.plan['analysis'].get('holdout'):
+            mask=cv2.resize(self.analysis['mask'][k],(1080,1920),interpolation=cv2.INTER_LINEAR)
             layer=layer.copy()
             layer[:,:,3]=np.round(layer[:,:,3]*(1-mask.astype(np.float32)/255)).astype(np.uint8)
             return layer
@@ -133,10 +174,29 @@ class Bridge:
         layer=layer.copy();layer[:,:,3]=np.round(layer[:,:,3]*(1-mask.astype(np.float32)/255)).astype(np.uint8)
         return layer
     def apply(self,frame,i):
-        if 'depth' in self.analysis:
+        k=self.analysis_index(i)
+        if 'depth' in self.analysis and k is not None:
             from external_vfx import focus
             spec=self.plan['analysis']
-            frame[:]=focus(frame,self.analysis['depth'][i],spec['focus_point'],spec.get('focus_strength',.6))
+            target=self.tracked_point(spec['focus_track_point'],i) if 'focus_track_point' in spec else spec['focus_point']
+            protected=None
+            if target is not None and spec.get('protect_subject'):
+                mask=self.analysis['mask'][k]
+                x=min(mask.shape[1]-1,round(target[0]*(mask.shape[1]-1)))
+                y=min(mask.shape[0]-1,round(target[1]*(mask.shape[0]-1)))
+                area=float(np.mean(mask>127))
+                if not .01<=area<=.80 or mask[y,x]<=127:target=None
+                else:protected=mask
+            if target is not None:
+                fade=spec.get('focus_fade_frames',0)
+                strength=spec.get('focus_strength',.6)
+                if fade:strength*=ease(min(k,self.analysis_end-i-1)/fade)
+                if strength>0:
+                    focused=focus(frame,self.analysis['depth'][k],target,strength,protected)
+                    if not np.array_equal(frame,focused):self.applied_frames.add(i)
+                    frame[:]=focused
+                    self.logs.append({'frame':i,'depth_focus':True,'protected_subject':protected is not None})
+            else:self.logs.append({'frame':i,'depth_focus':False,'reason':'uncertain_track_or_mask'})
         nodes=self.nodes(frame,i)
         secondary=next(self.second) if self.second is not None else None
         if secondary is not None and i>=self.plan.get('finish_secondary_at',10**9):
@@ -147,7 +207,7 @@ class Bridge:
         req=json.dumps({'nodes':nodes,'dual':self.second is not None,'portal':portal}).encode()
         try:
             if self.plan.get('foreground') and not self.plan.get('projection') and getattr(self,'cached_req',None)==req:
-                return self.matte(frame,i,self.cached_layer)
+                return self.visible_layer(frame,i,self.matte(frame,i,self.cached_layer))
             self.p.stdin.write(struct.pack('<I',len(req))+req)
             self.p.stdin.write(cv2.cvtColor(frame,cv2.COLOR_RGB2RGBA).tobytes())
             if self.second is not None:self.p.stdin.write(cv2.cvtColor(secondary,cv2.COLOR_RGB2RGBA).tobytes())
@@ -160,13 +220,23 @@ class Bridge:
                 x,y,w,h=self.plan['projection']['source_rect']
                 source=np.float32([[x,y],[x+w,y],[x+w,y+h],[x,y+h]])*2
                 M=cv2.getPerspectiveTransform(source,np.float32(quad)*2)
-                layer=cv2.warpPerspective(layer,M,(1080,1920),flags=cv2.INTER_LINEAR)
+                layer=warp_layer(layer,M,(1080,1920))
             if self.plan.get('foreground'):
                 self.cached_req=req;self.cached_layer=layer
-            return self.matte(frame,i,layer)
+            return self.visible_layer(frame,i,self.matte(frame,i,layer))
         except Exception:
             self.close()
             raise
+    def visible_layer(self,frame,i,layer):
+        # A node being requested is not proof that it changed a visible pixel.
+        # Alpha zero, exact matching pixels, and fully occluded effects don't count.
+        if layer.shape[:2]==frame.shape[:2] and np.any((layer[:,:,3]>0)&np.any(layer[:,:,:3]!=frame[:,:,:3],axis=2)):
+            self.applied_frames.add(i)
+        return layer
+    def execution(self):
+        frames=sorted(self.applied_frames)
+        return dict(status='applied' if frames else 'withheld_no_visible_measurement',applied_frames=frames,
+                    analysis_window=[self.analysis_start,self.analysis_end])
     def close(self):
         if getattr(self,'closed',False):return
         self.closed=True

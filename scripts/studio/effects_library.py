@@ -16,9 +16,30 @@ import sys
 import tempfile
 import zipfile
 
+from motion import F, FPS, K, to_frames
+
 HERE = Path(__file__).resolve().parent
 CATALOG = json.loads((HERE / 'effects_catalog.json').read_text())
 ENV = 'TF_VFX_LIBRARY'
+
+
+def quality_profile(name=None):
+    """Registered execution quality. An absent name means the final profile; an
+    unknown one is an error, so nothing silently renders at a lower setting."""
+    registry = CATALOG['quality_profiles']
+    name = registry['default'] if name is None else name
+    if name not in registry['profiles']:
+        raise ValueError('Unknown Studio quality profile')
+    return dict(registry['profiles'][name], name=name, delivery=registry['delivery'])
+
+
+BT709 = ['-color_range','tv','-colorspace','bt709','-color_primaries','bt709','-color_trc','bt709']
+
+
+def lossless_args():
+    """Intermediate plates: mathematically lossless 4:4:4, tagged so Blender and
+    FFmpeg decode the same colour. Never a delivery encode."""
+    return ['-c:v','libx264','-preset','ultrafast','-qp','0','-pix_fmt','yuv444p',*BT709]
 
 
 def sha(path):
@@ -90,8 +111,8 @@ def validate_shot(shot, *, allow_manual=True):
         raise ValueError('VFX is only enabled on full-frame footage shots')
     if not shot.get('src') or Path(shot['src']).name != shot['src']:
         raise ValueError('VFX source must be a staged media basename')
-    frames = shot.get('output_frames',round(float(shot.get('dur',0))*24))
-    if type(frames) is not int or frames<1 or frames>720:
+    frames = shot.get('output_frames',to_frames(shot.get('dur',0)))
+    if type(frames) is not int or frames<1 or frames>FPS*30:
         raise ValueError('Invalid VFX frame window')
     if 'analysis' in spec:
         from external_vfx import validate
@@ -108,7 +129,7 @@ def validate_shot(shot, *, allow_manual=True):
                 k = node[key]
                 if not isinstance(k,list) or not k or any(
                     not isinstance(pair,list) or len(pair)!=2 or type(pair[0]) is not int
-                    or not 0<=pair[0]<=720 or type(pair[1]) not in (float,int)
+                    or not 0<=pair[0]<=FPS*30 or type(pair[1]) not in (float,int)
                     or not math.isfinite(pair[1]) or not 0<=pair[1]<=1 for pair in k
                 ) or k[0][0]>=frames or any(a[0]>b[0] or (a[0]==b[0] and a[1]!=b[1]) or (b[0]>=frames and a[1]!=b[1]) for a,b in zip(k,k[1:])):
                     raise ValueError('VFX keyframes must be ordered within the shot; trailing constant holds are allowed')
@@ -123,7 +144,7 @@ def validate_shot(shot, *, allow_manual=True):
     if secondary:
         if not isinstance(secondary,dict) or secondary.get('vfx') or secondary.get('owner_screen') or secondary.get('piece')!='footage' or not secondary.get('src') or Path(secondary['src']).name!=secondary['src']:
             raise ValueError('VFX secondary requires a manually reviewed staged footage shot')
-        if round(float(secondary.get('dur',0))*24)!=frames:
+        if secondary.get('output_frames',to_frames(secondary.get('dur',0)))!=frames:
             raise ValueError('VFX secondary must have the same frame window')
     elif spec.get('portal') or 'finish_secondary_at' in spec:
         raise ValueError('VFX portal requires a reviewed secondary shot')
@@ -144,15 +165,128 @@ def command(args, cwd, env=None):
     subprocess.run([str(x) for x in args], cwd=cwd, env=env, check=True)
 
 
-def native(asset, root, output, frame=None, *, hdri=None, paper=False, camera_rig=None, scene_output=None, birefnet=False, fixture=False):
+def acquisition_recipe(recipe, digest):
+    """Resolve the explicitly selected private owner-shot package, not an example fixture."""
+    if recipe is None or not isinstance(digest,str) or len(digest)!=64:
+        raise ValueError('Optical acquisition requires an owner-authored recipe and manifest SHA-256')
+    source=Path(recipe).resolve()
+    manifest=source/'recipe_manifest.json'
+    if not manifest.is_file() or sha(manifest)!=digest:
+        raise ValueError('Acquisition recipe manifest does not match')
+    record=json.loads(manifest.read_text())
+    if record.get('asset')!='optical-acquisition':
+        raise ValueError('Wrong native asset recipe')
+    required={'Optical-Acquisition.blend','choreography.json','media/source.mp4','media/interpolated.mp4','plan.json','track-evidence.json'}
+    if not required.issubset(record.get('files',{})):
+        raise ValueError('Incomplete acquisition recipe')
+    for name,h in record['files'].items():
+        rel=PurePosixPath(name);path=source/name
+        if rel.is_absolute() or '..' in rel.parts or path.is_symlink() or not path.is_file() or not path.resolve().is_relative_to(source) or sha(path)!=h:
+            raise ValueError('Invalid acquisition asset bytes')
+    return source,record
+
+
+def native_acquisition(root,output,recipe,recipe_sha256,frame=None,scene_output=None,profile=None):
+    quality=quality_profile(profile)
+    from acquisition_plate import prepare
+    root=verify(str(Path(root).resolve()))
+    source,record=acquisition_recipe(recipe,recipe_sha256)
+    output=Path(output).resolve()
+    if output.exists() or output.suffix.lower()!=('.png' if frame is not None else '.mp4'):
+        raise ValueError('Choose a fresh acquisition output with the appropriate extension')
+    output.parent.mkdir(parents=True,exist_ok=True)
+    with tempfile.TemporaryDirectory(prefix='tf-native-acquisition-') as temp:
+        work=Path(temp)/'optical-acquisition';work.mkdir()
+        for name in record['files']:
+            dest=work/name;dest.parent.mkdir(parents=True,exist_ok=True);shutil.copyfile(source/name,dest)
+        m=json.loads((work/'choreography.json').read_text())
+        if m['frames']!=120 or not 1<=m['type_start']<=m['active_end']<=120:
+            raise ValueError('Invalid native acquisition timeline')
+        if frame is not None and not 1<=frame<=120:raise ValueError('Native preview frame outside timeline')
+        if frame is not None:frame=F(frame)
+        m=retime_choreography(m);(work/'choreography.json').write_text(json.dumps(m,indent=2))
+        prepare(work,work/'choreography.json')
+        (work/'frames').mkdir()
+        base=['blender','--disable-autoexec','-b',work/'Optical-Acquisition.blend','-t','8','--python-exit-code','1','--python',HERE/'native_acquisition.py','--',work/'choreography.json']
+        # Optional portable native asset delivery; staged actual plate accompanies the scene.
+        if scene_output:
+            scene_output=Path(scene_output).resolve()
+            if scene_output.exists() or scene_output.suffix!='.blend':raise ValueError('Choose fresh native scene output')
+            scene_output.parent.mkdir(parents=True,exist_ok=True)
+            (scene_output.parent/'media').mkdir(exist_ok=True)
+            dest=scene_output.parent/'media'/'prepared-plate.mp4'
+            if dest.exists():raise ValueError('Choose fresh native asset directory')
+            shutil.copyfile(work/'media'/'prepared-plate.mp4',dest)
+            base+=['--scene-output',scene_output]
+        if frame is not None:
+            command(base+['--preview',str(frame),'--output',output],work,native_env(quality))
+            return output
+        command(base+['--output',work/'frames'/'frame-'],work,native_env(quality))
+        command(['ffmpeg','-v','error','-y','-framerate',str(FPS),'-i','frames/frame-%04d.png','-vf','tpad=stop_mode=clone:stop_duration=2,scale=out_color_matrix=bt709:out_range=tv,format=yuv444p','-frames:v',str(m['frames']),'-an',*lossless_args(),'media/native-composite.mp4'],work)
+        select_profile(work/'plan.json',quality)
+        command([sys.executable,HERE/'render.py',work/'plan.json',work/'media',output],work,{**os.environ,ENV:str(root)})
+    if not output.is_file() or not output.stat().st_size:raise RuntimeError('Acquisition did not reach Studio output')
+    return output
+
+
+def native_env(quality):
+    return {**os.environ,'TF_NATIVE_QUALITY':json.dumps(quality)}
+
+
+def retime_plan(plan):
+    """A saved 24 fps effect plan, moved to the delivery clock: same seconds, same keys."""
+    if plan.get('timeline_fps')==FPS:return plan
+    keys=lambda rows:[[F(r[0]),*r[1:]] for r in rows]
+    def shot(s):
+        if 'output_frames' in s:s['output_frames']=F(s['output_frames']);s['dur']=s['output_frames']/FPS
+        v=s.get('vfx')
+        if not v:return
+        for node in v.get('nodes',[]):
+            for k in ('progress_frames','opacity_frames'):
+                if k in node:node[k]=keys(node[k])
+        if v.get('portal'):v['portal']=keys(v['portal'])
+        if 'finish_secondary_at' in v:v['finish_secondary_at']=F(v['finish_secondary_at'])
+        if v.get('foreground'):v['foreground'].update(keys=keys(v['foreground']['keys']),end_frame=F(v['foreground']['end_frame']))
+        if 'expand' in (v.get('projection') or {}):v['projection']['expand']=[F(x) for x in v['projection']['expand']]
+        a=v.get('analysis') or {}
+        if 'frame_window' in a:a['frame_window']=[F(x) for x in a['frame_window']]
+        if 'focus_fade_frames' in a:a['focus_fade_frames']=F(a['focus_fade_frames'])
+        if v.get('secondary'):shot(v['secondary'])
+    for s in plan['shots']:shot(s)
+    plan['timeline_fps']=FPS
+    return plan
+
+
+def retime_choreography(m):
+    """Sparse native keys authored from frame 1 at 24 fps, on the delivery clock."""
+    at=lambda f:1+(f-1)*K
+    m=dict(m)
+    for k in ('camera','growth','depth','type_position','type_opacity'):m[k]=[[at(r[0]),*r[1:]] for r in m[k]]
+    for k in ('type_start','active_end'):m[k]=math.floor(at(m[k])+.5)
+    for k in ('frames','approach_frames'):m[k]=F(m[k])
+    return m
+
+
+def select_profile(plan_path, quality):
+    """Carry the selected profile in the staged work copy of a sealed plan."""
+    plan=retime_plan(json.loads(Path(plan_path).read_text()));plan['quality_profile']=quality['name']
+    Path(plan_path).write_text(json.dumps(plan,indent=2))
+
+
+def native(asset, root, output, frame=None, *, hdri=None, paper=False, camera_rig=None, scene_output=None, birefnet=False, fixture=False, recipe=None, recipe_sha256=None, profile=None):
     """Replay a registered scene using its existing native rig and launchers.
     No automatic track/matte reuse across different footage."""
     item = CATALOG['blender'][asset]
     role=item.get('reference_role')
+    if role=='owner-recipe':
+        if fixture or hdri or paper or camera_rig or birefnet:raise ValueError('Owner-shot recipe cannot replay a fixture or substitute scene assets')
+        return native_acquisition(root,output,recipe,recipe_sha256,frame,scene_output,profile)
+    if recipe or recipe_sha256:raise ValueError('Recipe only applies to registered owner-shot native assets')
     if role == 'rejected':
         raise ValueError('Rejected native scene; archived only, no replay')
     if role != 'fixture' or not fixture:
         raise ValueError('Native scene contains bundled example media; explicit --fixture required')
+    quality = quality_profile(profile)
     root = verify(str(Path(root).resolve()))
     output = Path(output).resolve()
     if output.exists():
@@ -200,7 +334,8 @@ def native(asset, root, output, frame=None, *, hdri=None, paper=False, camera_ri
                 spec['scene_output']=str(scene_output)
             # The existing choreography still owns the matched camera and render.
             os.environ['TF_NATIVE_VFX_ASSETS']=json.dumps(spec)
-            base+=['--python',HERE/'native_external.py']
+        os.environ['TF_NATIVE_QUALITY']=json.dumps(quality)
+        base+=['--python',HERE/'native_external.py']
         if frame is not None:
             # Existing product and ground launchers own their native controls.
             if asset=='product-reveal':
@@ -224,11 +359,12 @@ def native(asset, root, output, frame=None, *, hdri=None, paper=False, camera_ri
                 dest='renders' if asset=='spatial-title' else 'frames'
                 (work/dest).mkdir(exist_ok=True)
                 command(base+['-o',work/dest/'frame-','-F','PNG','-a'],work)
+            select_profile(work/'plan.json',quality)
             if asset=='spatial-title':
                 command(['bash','compose.sh'],work)
             else:
                 plate='projected.mp4' if asset=='ground-pulse' else 'masked-plate.mp4'
-                command(['ffmpeg','-v','error','-y','-framerate','24','-i','frames/frame-%04d.png','-c:v','libx264','-preset','fast','-crf','16','-pix_fmt','yuv420p','-movflags','+faststart',work/'media'/plate],work)
+                command(['ffmpeg','-v','error','-y','-framerate',str(FPS),'-i','frames/frame-%04d.png','-vf','scale=out_color_matrix=bt709:out_range=tv,format=yuv444p',*lossless_args(),work/'media'/plate],work)
             command([sys.executable,HERE/'render.py',work/'plan.json',work/'media',output],work,{**os.environ,ENV:str(root)})
     if not output.is_file() or not output.stat().st_size:
         raise RuntimeError('Native effect replay did not reach Studio output')
@@ -241,14 +377,14 @@ def main():
     sub.add_parser('list')
     v=sub.add_parser('verify');v.add_argument('root')
     i=sub.add_parser('install');i.add_argument('archive');i.add_argument('target')
-    n=sub.add_parser('native');n.add_argument('asset',choices=CATALOG['blender']);n.add_argument('root');n.add_argument('output');n.add_argument('--frame',type=int);n.add_argument('--hdri',choices=['studio_small_03','studio_small_09']);n.add_argument('--paper',action='store_true');n.add_argument('--camera-rig',choices=['DOLLY','CRANE','2D']);n.add_argument('--scene-output');n.add_argument('--birefnet',action='store_true');n.add_argument('--fixture',action='store_true')
+    n=sub.add_parser('native');n.add_argument('asset',choices=CATALOG['blender']);n.add_argument('root');n.add_argument('output');n.add_argument('--frame',type=int);n.add_argument('--hdri',choices=['studio_small_03','studio_small_09']);n.add_argument('--paper',action='store_true');n.add_argument('--camera-rig',choices=['DOLLY','CRANE','2D']);n.add_argument('--scene-output');n.add_argument('--birefnet',action='store_true');n.add_argument('--fixture',action='store_true');n.add_argument('--recipe');n.add_argument('--recipe-sha256');n.add_argument('--profile',choices=CATALOG['quality_profiles']['profiles'])
     args=p.parse_args()
     if args.cmd=='list':
         from external_vfx import lock
         print(json.dumps({'nodes':CATALOG['node_ids'],'blender':CATALOG['blender'],'external':lock()['files']},indent=2))
     elif args.cmd=='verify':print('COMPLETED verified effects library',verify(str(Path(args.root).resolve())))
     elif args.cmd=='install':print('COMPLETED installed effects library',install(args.archive,args.target))
-    else:print('COMPLETED native effect',native(args.asset,args.root,args.output,args.frame,hdri=args.hdri,paper=args.paper,camera_rig=args.camera_rig,scene_output=args.scene_output,birefnet=args.birefnet,fixture=args.fixture))
+    else:print('COMPLETED native effect',native(args.asset,args.root,args.output,args.frame,hdri=args.hdri,paper=args.paper,camera_rig=args.camera_rig,scene_output=args.scene_output,birefnet=args.birefnet,fixture=args.fixture,recipe=args.recipe,recipe_sha256=args.recipe_sha256,profile=args.profile))
 
 
 if __name__=='__main__':main()

@@ -10,7 +10,8 @@ class TestCreativeBrief(unittest.TestCase):
             brief = cb.brief_for(name)
             text = cb.as_prompt(brief)
             self.assertTrue(brief['threads'], name)
-            self.assertTrue(brief['examples'], name)
+            self.assertTrue(brief['voice_references'], name)
+            self.assertTrue(all(e['matches'] for e in brief['examples']), name)
             for needle in (cb.JOKES['voice'], cb.JOKES['catch_up'], cb.BIBLE['story'], 'HOW A CUT IS JUDGED',
                            'MEASURED EXAMPLES', name):
                 self.assertIn(needle, text, name)
@@ -18,7 +19,7 @@ class TestCreativeBrief(unittest.TestCase):
     def test_brief_carries_the_sources_it_claims(self):
         brief = cb.brief_for('What_Sold')
         self.assertEqual(brief['identity']['standards'], cb.STANDARDS)
-        self.assertEqual({e['id'] for e in brief['examples']}, set(cb._examples()))
+        self.assertEqual({e['id'] for e in brief['examples']}, {'major_score_v4'})
         self.assertEqual(brief['examples'][0]['category'], 'results_followups')  # same kind of story first
         technique = brief['recipes']['sale_reveal'][0]
         self.assertTrue(technique['why'] and technique['avoid'])
@@ -40,6 +41,60 @@ class TestCreativeBrief(unittest.TestCase):
         self.assertIsNone(cb.resolve_thread(story,facts,src,aliases,'bundle',[received]))
         received.pop('destination_id')
         self.assertEqual(cb.resolve_thread(story,facts,src,aliases,'bundle',[received])['beat'],'twenty_come_up/start')
+
+    def test_actual_annotated_moments_reach_both_prompts_without_drive_ids(self):
+        refs=cb.voice_references()
+        self.assertEqual(len(refs),13)
+        self.assertNotIn("voice-14-", cb.identity_prompt(cb.menu()))
+        all_text=cb.identity_prompt(cb.menu())
+        self.assertIn("HISTORICAL GOLDEN SNAPSHOTS",all_text)
+        self.assertIn("voice-10-1",all_text)
+        for row in cb._load("config/jays_voice.json"):
+            self.assertNotIn(row["video_id"],all_text)
+        selected=cb.as_prompt(cb.brief_for("Lowered_Expectations"))
+        self.assertIn("voice-09-1",selected)
+        self.assertNotIn("voice-13-1",selected)
+        self.assertIn("[Expertise]",selected)
+        self.assertIn("[Expertise]",all_text)
+
+    def test_reference_selection_does_not_force_unrelated_examples(self):
+        cases={'The_Hunt': (['goodwill_haul_v1'], []),
+               'What_Sold': (['major_score_v4'], ['major-score-frames-2s.jpg']),
+               'Treasure_Acquired': (['patina_v6'], ['patina-frames-1s.jpg']),
+               'Morning_Grind': ([], [])}
+        for series,(ids,sheets) in cases.items():
+            brief=cb.brief_for(series)
+            self.assertEqual([e['id'] for e in brief['examples']],ids)
+            self.assertEqual(cb.benchmark_sheets_for(brief),sheets)
+            self.assertTrue(brief['voice_references'])
+        self.assertEqual(cb.full()['examples'],[])
+        self.assertEqual(cb.benchmark_sheets_for(cb.full()),[])
+        self.assertNotIn('voice-14-',cb.as_prompt(cb.brief_for('Morning_Grind')))
+
+    def test_deterministic_visual_gate_accepts_evidence_not_a_forced_joke(self):
+        import direct
+        story=dict(setup="Pendleton jacket cuff",turn="woven tag",payoff="distinct weave",
+                   journey="appreciate the jacket",beats=[])
+        plan=dict(story=story,shots=[
+            dict(src="jacket.mov",piece="footage",at=0,dur=2.5),
+            dict(src="tag.mov",piece="tag",lines=["Woven label."],at=0,dur=2.5)],
+            boundaries=[dict(why="The Pendleton jacket reveals its woven tag")])
+        sources=[dict(src="jacket.mov",description="Pendleton jacket cuff"),
+                 dict(src="tag.mov",description="woven tag")]
+        self.assertEqual(direct.editorial_gate(plan,sources),[])
+        wrong=[dict(src="jacket.mov",description="generic coffee cup"),
+               dict(src="tag.mov",description="unrelated pavement")]
+        bad=dict(plan,shots=[dict(plan["shots"][0]),dict(plan["shots"][1],lines=["Great stuff."])])
+        self.assertTrue(any("hook must establish" in result for result in direct.editorial_gate(bad,wrong)))
+        self.assertTrue(any("never communicate" in result for result in direct.editorial_gate(bad,wrong)))
+        self.assertTrue(direct.editorial_gate(dict(plan,boundaries=[dict(why="next shot")]),sources))
+
+    def test_no_find_owner_evidence_cannot_come_from_a_model_summary(self):
+        story=dict(thread_evidence=[dict(key="owner_requested_empty_handed_story",
+                                        source="owner_notes",quote="This specific pass is the story")])
+        self.assertTrue(cb.owner_named_no_find_story(story,"This specific pass is the story."))
+        self.assertFalse(cb.owner_named_no_find_story(story,"Routine trip, no purchase."))
+        self.assertFalse(cb.owner_named_no_find_story(dict(thread_evidence=[dict(story["thread_evidence"][0],source="s01")]),"This specific pass is the story."))
 
     def test_menu_offers_every_series(self):
         text = cb.as_prompt(cb.menu())

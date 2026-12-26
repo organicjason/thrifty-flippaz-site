@@ -1,5 +1,5 @@
 import unittest
-from continuity import BIBLE, BOOK, BEATS, ROOT, THREADS, brief, reference
+from continuity import BIBLE, BOOK, BEATS, ROOT, THREADS, brief, reference, voice_cases, blind_voice_cases, score_voice
 
 
 def req(kind="weekly_recap", **kwargs):
@@ -105,6 +105,64 @@ class TestContinuity(unittest.TestCase):
         facts={"trunk_history":"photo","unit_rented":"owner","tracking_started":"log"}
         out=brief(req(evidence=facts),[sent("warehouse/count")])
         self.assertEqual(out["callback"]["beat"],"progress/baseline")
+
+
+    def test_voice_rules_reach_every_editorial_surface_and_studio_prompt(self):
+        import sys
+        from pathlib import Path
+        sys.path.insert(0,str(ROOT/"scripts/studio"))
+        import creative_brief as cb
+        expected={"Perspective","Purchasing","Expertise","Ambition","Hunt","Local sale",
+                  "Language","Delivery","Format","Approval","Foreshadow","Journey","Chain"}
+        rules={r.split("]",1)[0][1:]:r for r in BOOK["rules"] if r.startswith("[")}
+        self.assertEqual(set(rules),expected)
+        for series in BIBLE["series"]:
+            preview=brief(req(None,series=series),[])
+            self.assertEqual(preview["rules"],BOOK["rules"])
+            self.assertEqual(preview["voice"],BOOK["voice"])
+            prompt=cb.as_prompt(cb.brief_for(series))
+            for rule in rules.values():
+                self.assertIn(rule,prompt,series)
+        for kind in BOOK["post_kinds"]:
+            self.assertEqual(brief(req(kind),[])["rules"],BOOK["rules"])
+        for rule in rules.values():
+            self.assertIn(rule,cb.as_prompt(cb.full()))
+        # Held-out labels and case IDs are never part of the creative brief.
+        for case in voice_cases():
+            self.assertNotIn(case["id"],cb.as_prompt(cb.full()))
+
+    def test_owner_corrections_change_reachable_callback(self):
+        ordinary={"work_paid":"checked pay","no_buy":"checked trip","goodwill_visit":"checked location"}
+        request=req(None,series="Empty_Handed",evidence=ordinary)
+        result=brief(request,[])
+        self.assertEqual(result["status"],"hold")
+        self.assertIsNone(result["callback"])
+        self.assertIsNone(brief(req(None,content_type="the_hunt",evidence=ordinary),[])["callback"])
+        endorsed=dict(request,evidence=dict(ordinary,owner_requested_empty_handed_story="owner note"))
+        self.assertEqual(brief(endorsed,[])["callback"]["beat"],"runway/pass")
+        self.assertFalse(brief(endorsed,[])["publish"])
+        self.assertIn("Making content is work",THREADS["first_dibs"]["premise"])
+        self.assertIn("not a social meeting",BEATS["office/branch"]["trigger"])
+        self.assertIn("music bed flowing",THREADS["lowered_expectations"]["visual"])
+
+    def test_blind_voice_benchmark_and_strict_scoring(self):
+        truth=voice_cases()
+        blind=blind_voice_cases()
+        self.assertEqual({r["id"] for r in blind},{r["id"] for r in truth})
+        self.assertTrue(all(set(r)=={"id","case"} for r in blind))
+        self.assertEqual(len(truth),16)
+        # These are mocked judge receipts to validate scoring, not paid model results.
+        verdicts=[dict(id=c["id"],verdict=c["expected"],reason="mock test result") for c in truth]
+        good=score_voice(verdicts)
+        self.assertEqual(good["status"],"COMPLETED")
+        self.assertEqual(good["correct"],len(truth))
+        bad=[dict(v,verdict="accept") for v in verdicts]
+        self.assertEqual(score_voice(bad)["status"],"FAILED")
+        self.assertEqual(score_voice(bad)["false_accepts"],8)
+        self.assertEqual(score_voice([dict(v,verdict="reject") for v in verdicts])["status"],"FAILED")
+        for problem in (verdicts[:-1],verdicts+[verdicts[0]], [dict(verdicts[0],reason=""),*verdicts[1:]]):
+            with self.assertRaises(ValueError):
+                score_voice(problem)
 
 
 if __name__=="__main__":

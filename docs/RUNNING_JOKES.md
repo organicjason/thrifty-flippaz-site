@@ -1,6 +1,6 @@
 # Professional treasure hunter. Empire under construction.
 
-Jay is building a resale business from scratch in Santa Cruz. Some days he has to earn the money for the hunt that morning. The departments have impressive names. The same guy runs all of them. The part that keeps surprising him is how much work gets done while he’s busy sharing the hunt. The buying is consistent, the selling isn't, and the same guy oscillates between marketing genius and wondering how he will make the next week work. The audience is in on that joke.
+Jay is building a real resale business from scratch in Santa Cruz. He has an experienced eye for interesting objects, genuine enthusiasm for the hunt, and more ambition than purchasing capital. The vision can be enormous while the infrastructure is modest. Successes, setbacks, local connections and the ongoing work are real. The audience is invited into the adventure; the contradiction is funny, not his competence or the legitimacy of his business.
 
 ## Catch someone up in one post
 
@@ -14,29 +14,33 @@ Jay is building a resale business from scratch in Santa Cruz. Some days he has t
 - The weekly recap compares one documented starting point with one current result. Bring a newcomer up to speed in one line. Leave one honest question open.
 - Interleave personality comedy and archive-only music montages when the footage or records support them. Not every video needs a sales pitch or a lesson.
 
+## Voice
+
+First person, conversational, dry, specific, playful and enthusiastic when the subject deserves it. Use short observations, familiar rhetorical questions, a natural turn or an understated reveal; let actual footage and sound carry a joke. The situation can be ridiculous without Jay being incompetent. Keep the people he buys from, works for and sells to out of the line of fire. Sincere appreciation, useful information and community may stand without a joke.
+
 ## The running jokes
 
 These are writing references. Examples are drafts. Use a line only when its trigger is true.
 
 ### The office
 
-The coffee shop is headquarters. The real business happens between sips.
+The coffee shop can be a real workspace or an actual pickup location. Occasional headquarters language plays on the modest scale of the operation, not an invented social event.
 
 **Origin**  Morning Grind. The cup starts the day. The counter doubles as a desk.
 
 **Where we are**  Established by Jay. Morning Grind is the daily opening.
 
-**What to watch for**  When a real buyer interrupts the routine, let the message and the coffee appear in the same sequence.
+**What to watch for**  Use the real pickup, work or message context. A national listing bought by a known local person has its own payoff; do not invent a coffee date. The usual day: coffee, messages and sales, let the day unfold, likely Goodwill, client work that brings in money, then often Goodwill again. The bins, an estate sale or a yard sale is a special day. A day without an amazing find does not need a video.
 
 **Catch-up line**  “The coffee shop doubles as my office.”
 
-**Visual cue**  Frame the same cup at the start. Later, cut straight from a buyer inquiry to the cup. The audience can supply the word office.
+**Visual cue**  Open on Jay walking up to the coffee shop, the pan toward people's coffee and the slow pan off; that is the part he uses. Then the same cup. Then the message and sales screenshots, which decide the day. Frame the same cup at the start. Later, cut straight from a buyer inquiry to the cup. The audience can supply the word office.
 
 | Stage | What happened | Possible line |
 | --- | --- | --- |
 | Setup | Coffee shop workday | Made it to the office. The rent’s by the cup. |
 | Callback | A real buyer message during coffee | First meeting of the day. Somebody wants to know if it’s still available. |
-| Advance | A verified handoff at the coffee shop | Made the handoff. I didn’t even have to leave the office. |
+| Advance | A verified handoff at the coffee shop, not a social meeting | Made the handoff. I didn’t even have to leave the office. |
 
 ### The photo studio
 
@@ -66,25 +70,27 @@ The trunk is inventory, the car is the building and the storage unit is expansio
 
 **Where we are**  The trunk haul and storage rental are established. A completed move needs its own proof.
 
-**What to watch for**  Repeat the trunk angle when stock moves and the car gets its space back.
+**What to watch for**  Repeat the trunk angle when stock moves and the car gets its space back. The unit is not at the rendering yet. Outgrowing the 5 x 10 is a possibility, not an event.
 
 **Catch-up line**  “I’ve been running the warehouse out of my trunk.”
 
-**Visual cue**  Use the trunk latch as a transition. Match it to the storage door on moving day. Let the empty trunk be the reveal.
+**Visual cue**  Use the trunk latch as a transition. Match it to the storage door on moving day. Let the empty trunk be the reveal. Every storage unit photo belongs to its progress. Jay's own 3D renderings show the bigger vision next to where it really is.
 
 | Stage | What happened | Possible line |
 | --- | --- | --- |
 | Setup | The weekly pile appears in the trunk | I forgot how much I bought this week. Then I opened the warehouse. |
 | Callback | The storage rental is new and the move is underway | Big news. We’re opening a second location. |
 | Advance | Stock has actually moved out of the car | I can finally drive away from work without taking the warehouse with me. |
+| Callback | Jay's 3D rendering of the unit is beside a real, dated photo of it | This is the plan. This is the unit. |
+| Advance | Two dated photos of the unit show real progress | The second location is starting to look like the brochure. |
 
-### Procrastination with benefits
+### First Dibs / Sharing the hunt
 
-Sharing a find can do some of the selling while the formal listing waits. Followers get the first chance.
+Making content is work. Sharing a find can reach buyers before the formal listing is complete; the audience gets first dibs.
 
-**Origin**  Jay enjoys sharing finds. A photo and a price can reach the person who wants one before the formal listing is finished.
+**Origin**  Jay enjoys sharing finds. Posting and listing are both work; a photo and a price can reach the person who wants one before the formal listing is finished.
 
-**Where we are**  First Dibs is Jay’s chosen premise. The internal first_look identity stays the same. Each caption is a draft.
+**Where we are**  First Dibs is Jay’s chosen premise. Keep the first_look identity and actual sale evidence. Do not frame making content as avoiding real work.
 
 **What to watch for**  Come back to the same item when it gets an inquiry, sells early or finally gets listed.
 
@@ -94,7 +100,7 @@ Sharing a find can do some of the selling while the formal listing waits. Follow
 
 | Stage | What happened | Possible line |
 | --- | --- | --- |
-| Setup | An eligible, priced, never-listed item is cleared for a first social preview | I was gonna put this on Marketplace. But you guys are already here. First dibs. Message me if you want it. Save me the trouble of listing it. |
+| Setup | An eligible, priced, never-listed item is cleared for a first social preview | I was gonna put this on Marketplace. But you guys are already here. First dibs. Message me if you want it. |
 | Callback | A buyer actually replies to that preview | I was gonna sit down and write the listing. Now I’m answering questions about it. |
 | Advance | A confirmed sale attributable to the preview preceded any formal listing | I can finally cross ‘list it’ off my to-do list. It sold. |
 
@@ -119,6 +125,26 @@ A risky buy works out quickly enough to encourage the very habit Jay was questio
 | Advance | A second verified result reinforces the original decision | Once could’ve been luck. Twice is starting to sound like a business plan. |
 | Reversal | Another item is still sitting after a verified interval | The coat sold in eight days. This one apparently has a longer-term vision. |
 
+### What I Didn't Buy
+
+Jay finds a lot more cool stuff than he buys. Somebody who just wanted to own something cool would buy it; he passes when the margin is not there. The standard is the story, not the seller, the store or the buyer.
+
+**Origin**  Jay, Dec 25: the research windows show he does not buy everything and does not find treasure every time. His example: $60 at Goodwill on two items to make $40 on one is not enough meat.
+
+**Where we are**  Research windows and in-store photos of passed items are kept on purpose.
+
+**What to watch for**  Record bought, passed or fake for each lookup, with his reason. A lookup alone does not say which.
+
+**Catch-up line**  “I pass on more cool stuff than I buy.”
+
+**Visual cue**  The object in the store first, then the real lookup, then the pass. The store photo may come from his own Google AI identification screenshot.
+
+| Stage | What happened | Possible line |
+| --- | --- | --- |
+| Setup | Jay passed on a researched item because the margin was not there | Cool? Yes. Not enough meat there. |
+| Callback | Jay passed on a researched item for its condition | Right piece. Wrong condition. Back on the rack. |
+| Callback | The item was checked and Jay called it fake | This one's a lesson, not a find. |
+
 ### Fumes and a dream
 
 Sometimes the sourcing budget depends on that morning’s work. The comedy is in the logistics. The persistence is real.
@@ -127,7 +153,7 @@ Sometimes the sourcing budget depends on that morning’s work. The comedy is in
 
 **Where we are**  Jay’s recurring premise. Confirm the circumstances for each day.
 
-**What to watch for**  Show the day the budget survives a trip intact. A pass is a result.
+**What to watch for**  A pass is part of the hunt. Only tell this as an episode when Jay has identified a real noteworthy event or decision.
 
 **Catch-up line**  “Some days I have to go earn the money for the hunt first.”
 
@@ -137,27 +163,29 @@ Sometimes the sourcing budget depends on that morning’s work. The comedy is in
 | --- | --- | --- |
 | Setup | Today’s hunt depends on work still to be done | Running on fumes and a dream. I’ve got big plans for this afternoon. This morning I’ve gotta go pay for ’em. |
 | Callback | The day’s work has actually been paid | The finance department just got off work. Let’s go shopping. |
-| Advance | Jay leaves empty-handed with the budget intact | Got paid. Went to Goodwill. Still have the money. Weird day. |
+| Advance | Jay explicitly identifies a noteworthy story about a documented decision to pass; a routine empty-handed trip is not content. | Got paid. Went to Goodwill. Still have the money. Weird day. |
 
 ### The empire, so far
 
 The work predates the tracking. Let an ordinary milestone show the scale of the operation and how far it has come.
 
-**Origin**  Jay was already working on the business when tracking began.
+**Origin**  Jay was already working on the business when tracking began. He started flipping again around April 7; the wooden easel photo from that day is the earliest marker.
 
 **Where we are**  Start with a dated baseline. Earlier unknowns stay unknown. The comparison comes after a second observation.
 
-**What to watch for**  Compare two dated observations of the same measure. Count the work that got finished, including the work done by sharing the hunt.
+**What to watch for**  Compare two dated observations of the same measure. Count the work that got finished, including the work done by sharing the hunt. Keep every package drop-off, even four or five packages, over about three months. Jay, Dec 25: six months earlier he carried them all in one arm; now it takes four giant shopping totes.
 
 **Catch-up line**  “I’ve been building this thing for a while. We just started keeping score.”
 
-**Visual cue**  Pair the same action, object or place across two dates. Keep the first and latest states visible long enough to compare.
+**Visual cue**  Pair the same action, object or place across two dates. Keep the first and latest states visible long enough to compare. Package drop-offs are the running measure: a small one now is the before for later.
 
 | Stage | What happened | Possible line |
 | --- | --- | --- |
 | Setup | The first reliable tracking record is in hand | I’ve been doing this a while. I just started keeping score. |
 | Callback | The same measure shows documented progress over a week | I was going to tell you I got nothing done this week. Unfortunately, I kept records. |
 | Advance | A completed milestone frees up time for another hunt | Finally got caught up. So I went out and found more work. |
+| Setup | A real package drop-off is on camera while the count is still small | This is what a drop-off looks like right now. Remember it. |
+| Advance | Two dated drop-offs show the packages have grown | I used to carry these in one arm. |
 
 ### Still on the Hunt
 
@@ -239,9 +267,30 @@ Jay buys, researches, puts finds aside, keeps selling previous inventory, redisc
 | Advance | A real listing drop from the backlog with distinct item count | Procrastination finally paying off. I actually listed it. |
 | Advance | Actual completed sales after the drop are linked to that stock | My procrastination is basically a savings account. |
 
+### The Treasure Tsunami
+
+Told as mythical lore, Ancient Greek style, the Thrifty Flippaz way: the thrift gods, Goodwiltiets and Thrift Maximus, foretold it. Jay hoards the treasure, buying every opportunity that presents itself, until the tsunami of listed product lands. It is the big arc over the hoarding, not a claim about sales.
+
+**Origin**  Jay, Dec 25: much treasure gathered and hoarded until there is a treasure tsunami; prophecy by the thrift gods, Goodwiltiets and Thrift Maximus.
+
+**Where we are**  Dec 25: still hoarding. A lot of good stuff collected, not listed yet. The tsunami is coming and has not landed.
+
+**What to watch for**  Collect the hoarding as it happens. Hold landfall until the mass listing is real; then more sales, more motion, estate sales and yard sales.
+
+**Catch-up line**  “I've been hoarding treasure. There's a tsunami coming.”
+
+**Visual cue**  Real hauls, carloads, bins and the storage unit filling up carry the legend. The lore is in the telling; the treasure on screen is always the real thing. The mass listing is the wave.
+
+| Stage | What happened | Possible line |
+| --- | --- | --- |
+| Setup | A real carload, haul or pile of unlisted finds is on camera | The thrift gods foretold it. Hoard the treasure, and the tsunami will come. |
+| Callback | Another real haul joins the hoard, or the backlog is being organized and inventoried | The prophecy speaks of a man with no more room in the car. |
+| Advance | The mass listing actually happens, with a real count | And so it was written. The treasure tsunami has landed. |
+| Advance | Real sales, or estate and yard sale buying, after the mass listing | The gods were paid. Back to the hunt. |
+
 ### Lowered Expectations
 
-Reseller internet optimism versus the actual completed sale. Jay is the joke, not the buyer or seller.
+A documented ambitious asking price meets an actual completed sale. Jay’s expertise and the buyer are not the joke.
 
 **Origin**  Jay, Dec 16: found footage, real research, overoptimistic expectation, day counter and price strike-through timed to a comedic audio cue.
 
@@ -251,7 +300,7 @@ Reseller internet optimism versus the actual completed sale. Jay is the joke, no
 
 **Catch-up line**  “I was pretty optimistic about this one.”
 
-**Visual cue**  Open like Major Score; score falls away, days tick, historical prices strike out over the approved comedic cue. End on the actual gross sale, no explanation.
+**Visual cue**  Open like Major Score; reveal the verified days and historical prices over the approved comedic audio cue, keeping the upbeat music bed flowing underneath. End on the actual gross sale, no explanation.
 
 | Stage | What happened | Possible line |
 | --- | --- | --- |
@@ -299,16 +348,16 @@ Occasional challenge: a genuine $20 sale or clearly stated $20 starting bankroll
 
 | Content | Viewer payoff | Direction |
 | --- | --- | --- |
-| The hunt | Let viewers make the buy or pass call. | Show the deciding detail before the answer. End with the actual choice. |
+| The hunt | Let viewers make the buy or pass call. | Show the deciding detail before the answer. End with the actual choice. Routine empty-handed footage alone is not a story. |
 | The find | Make the viewer curious about the find. | Open on the piece. Reveal the size of the pile only when the haul is the joke. |
-| Id and value | Give the viewer an identification detail worth saving. | Keep the mark or verified sold comparison legible. Use the wide studio shot as the last beat. |
+| Id and value | Give the viewer an identification detail worth saving. | Keep the mark or verified sold comparison legible. Let expertise and curiosity lead; a studio callback is optional when the actual setting supports it. |
 | The shop | Let a buyer see the item, price and next action. | First Dibs is a single social introduction. Regular listings lead with current availability. Use a studio callback only when the real shoot supports it. |
 | Selling consignment | Make the next step for a local seller clear. | Show the actual intake or photo process. Keep terms and contact details clear. |
 | Behind the scenes | Show how Jay makes the day work. | Morning Grind asks what needs to happen today. The weekly recap answers what changed. |
 | Results followups | Close an earlier question with evidence. | Return to the original decision. Show the receipt or elapsed time. Keep sale price, shipping and net distinct. |
 | Santa cruz resources | Give people a route they can use. | Lead with the verified date, route and hours. A coffee stop is optional. A planned stop is not a visit. |
 | Photography vintage soul | Give a photograph room to tell the story. | Let the real image carry it. The hood reflection may be all the callback you need. |
-| Community | Let the person or place be the reason to watch. | Lead with the maker’s work. Keep Jay’s joke on Jay and leave it out if it steals the moment. |
+| Community | Let the person or place be the reason to watch. | Lead with the maker’s work. Let sincere appreciation or the real local connection land without a forced joke. |
 
 ## How it looks
 
@@ -318,6 +367,16 @@ Occasional challenge: a genuine $20 sale or clearly stated $20 starting bankroll
 
 ## Editorial checks
 
+- [Perspective] Before writing, identify what actually happened and why this is worth telling. Find the real contradiction, discovery, accomplishment or human connection. If there is no meaningful story, hold it; never make an ordinary activity funny by invention.
+- [Purchasing] The tension is limited acquisition money versus recognizing something worth buying, not keeping resale inventory for himself, shopping addiction, inability to control himself, or desperate requests for someone to buy something. Use only the documented budget and buying decision. A successful flip can validate the shopping habits.
+- [Expertise] Research, photographing, listing, shipping and making social media content are real work. Research is not normally the joke; Jay can disagree with an internet estimate and be right. Do not portray him as inept at his own job or imply content creation is avoidance of work.
+- [Ambition] Contrast the scale of the operation or vision with the actual resources. Celebrate genuine progress; never imply the business is fake, illegitimate or a failure. Grand corporate labels are occasional satire, not the default treatment or personality.
+- [Hunt] Sometimes the hunt yields nothing. An ordinary unsuccessful trip is not a story or a gag by itself. Only use an empty-handed episode when Jay explicitly identifies a noteworthy, evidenced incident or reason to tell it.
+- [Local sale] A sale listed nationally that happens to go to a local person Jay already knows can be the funny reversal. A coffee shop may be a pickup location or actual workspace; do not turn pickup into a social coffee date or invent a friendship, meeting or negotiation.
+- [Language] Prefer concrete Santa Cruz details, exact evidence and short natural phrasing. Conversational fragments, a rhetorical question and a well-timed turn such as 'anyway' may fit; never mechanically repeat them. Specific analogies beat generic reseller jokes. Do not copy known reference punchlines into unrelated stories.
+- [Delivery] Establish the situation, show the real detail or evidence, reveal what changed and let the payoff follow. Use the shot, price change, silence, sound or cut when it delivers better than another explanatory caption. No forced punchline or callback when sincere storytelling is stronger.
+- [Format] Let satire borrow a format only when it fits: an occasional corporate presentation, a mock public service announcement, an absurd commercial or a meditative saying recontextualized through the real business story. Preserve sincere musical performance and community appreciation; no invented spiritual crisis or footage/narration unrelated to the premise.
+- [Approval] Treat Jay's actual words and explicit corrections as authoritative. Approved edits demonstrate how to deliver a story; sample copy in this file is not necessarily his words and is never proof of an event. Prefer a matched example's mechanism, not its wording.
 - One running joke is enough. Sometimes the only callback is the cup, the hood or the trunk latch.
 - Every line here is sample copy. For a new use, write from the verified detail that changed. Never treat draft copy as a quote, transaction, receipt or instruction to post.
 - Use real evidence for any amount, clock time, scarcity, offer, location, item, purchase, availability or outcome. Never turn a rough morning into a permanent hardship claim.
@@ -327,6 +386,9 @@ Occasional challenge: a genuine $20 sale or clearly stated $20 starting bankroll
 - Rationalization is the joke, not an endorsement or implication of theft, deception, or irresponsible financial advice. Use actual work, sale, listing, and purchase evidence.
 - For Lowered Expectations, distinguish research/asking from sold prices and use only accurate elapsed time and real markdown history. Audio requires the existing approval and platform clearance.
 - An archive counter counts the distinct photos or catalog subjects on screen; 'thousands' is Jay's rough lifetime statement, not an exact ledger total. Sold historical finds are not current offers.
+- [Foreshadow] When Jay says in a clip what it is for or what it connects to, use that to place the clip in its story and to link it to the next one. It is context, not a line he has to be quoted on.
+- [Journey] Jay documents every stage on purpose. Start from the whole sequence, in the order it happened, and condense it: the best moments play at full speed and the travel between them moves fast. Never reduce a stage to the one piece that supports a line. His own words, songs and commentary along the way carry it before any new caption does. Travel is only as long as it takes to reach the good part: ramp through it, land at real speed as the good line or sound starts, play that hit clean, then ramp away and cut to the next scene. Use the fast handheld shake moderately, a few times in a video at most; between those, use a plain cut.
+- [Chain] The stories connect. Things he bought were sold, those sales paid for more things, and that brought the business here. When the record shows what a sale paid for or where the money came from, end on that link so the next video can pick it up. A link needs its record; closeness in time alone is not one.
 
 ## How Claude and Codex carry a joke forward
 

@@ -1,0 +1,115 @@
+{
+ "note": "Story order only. No dates: Jay has not set how many a day or when they start.",
+ "morning": {
+  "time": "6:30 to 7 AM",
+  "bucket": "Morning_Grind",
+  "what": "Morning Grind, from that morning's own coffee clips, messages and sales"
+ },
+ "story": [
+  {
+   "slot": 1,
+   "title": "Supposed To Be Working",
+   "bucket": "The_Hunt",
+   "because": [
+    "chain",
+    "chronological"
+   ]
+  },
+  {
+   "slot": 2,
+   "title": "The Heelys Wheel",
+   "bucket": "Inside_The_Storage_Unit",
+   "because": [
+    "chain",
+    "chronological"
+   ]
+  },
+  {
+   "slot": 3,
+   "title": "The Storage Unit Build",
+   "bucket": "Inside_The_Storage_Unit",
+   "because": [
+    "chain",
+    "chronological"
+   ]
+  },
+  {
+   "slot": 4,
+   "title": "The Honey Hole",
+   "bucket": "Treasure_Acquired",
+   "because": [
+    "chain",
+    "chronological"
+   ]
+  },
+  {
+   "slot": 5,
+   "title": "Photography Department 2",
+   "bucket": "Inside_The_Storage_Unit",
+   "because": [
+    "chain",
+    "chronological"
+   ]
+  },
+  {
+   "slot": 6,
+   "title": "The Bear Deal",
+   "bucket": "What_Sold",
+   "because": [
+    "chain",
+    "chronological"
+   ]
+  },
+  {
+   "slot": 7,
+   "title": "Goodwill with Bear Money",
+   "bucket": "The_Hunt",
+   "because": [
+    "chain",
+    "chronological"
+   ]
+  },
+  {
+   "slot": 8,
+   "title": "The RefrigiWear Jacket",
+   "bucket": "Forgot_I_Bought_That",
+   "because": [
+    "chain",
+    "chronological"
+   ]
+  },
+  {
+   "slot": 9,
+   "title": "The Empire So Far",
+   "bucket": "Unreasonable_Ambition",
+   "needs": "needs his package drop-off and easel pictures matched",
+   "because": [
+    "chain",
+    "chronological"
+   ]
+  },
+  {
+   "slot": 10,
+   "title": "The Dec 25 Carload",
+   "bucket": "Procrastination_Dividend",
+   "needs": "needs the carload footage",
+   "because": [
+    "chain",
+    "chronological"
+   ]
+  },
+  {
+   "slot": 11,
+   "title": "The Listing Rehearsal",
+   "bucket": "Procrastination_Dividend",
+   "needs": "needs its clips matched",
+   "because": [
+    "chain",
+    "chronological"
+   ]
+  }
+ ],
+ "filler": [
+  "What I Didn't Buy"
+ ]
+}

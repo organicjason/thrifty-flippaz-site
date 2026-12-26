@@ -6,7 +6,7 @@ This is the one standard for everything Thrifty Flippaz *creates*: videos, posts
 
 ## 1. The end product
 
-- **Quality bar: Patina and Major Score.** Every video is judged side by side against them ([benchmarks](VIDEO_BENCHMARKS.md)). The look and quality are constant. Subject, story, tone, humor, order, pacing and payoff change with each video.
+- **Quality bar: every finished video** (Jay, 2026-12-25: "It's not just two samples"). Patina and Major Score are the two with measured timing ([benchmarks](VIDEO_BENCHMARKS.md)); the notes on how the others were built are in `scripts/story_history/approved_creative.json` and `config/jays_voice.json`, and `next_episode.py` hands all of them to each new video. The look and quality are constant. Subject, story, tone, humor, order, pacing and payoff change with each video.
 - **What every finished video has:**
   - a hook in the first 2.5 s;
   - real evidence beats (tags, details, the find);
@@ -14,9 +14,10 @@ This is the one standard for everything Thrifty Flippaz *creates*: videos, posts
   - the logo;
   - Jay's own words as captions when he speaks;
   - one payoff;
-  - a punchline ending, never a call-to-action slide.
-- **Format:** 1080×1920 vertical, **24 fps**, frame-authored cuts (the reference 1.25 s grid is optional), generally 15–30 s when the story warrants it. The Director chooses the sequence, shot count, timing and techniques; source/audio safety and graphic readability constrain execution, not storytelling. Music: until a better option is chosen, use royalty-free tracks in the house genre (funk, soul, lo-fi) that Jay has approved. Candidates already land in `03_GOLDEN_SNAPSHOTS/music_candidates`, and the approved ones rotate per style. With no approved track, the export is silent and Jay adds music in Instagram. A better music source is a later project, not a blocker.
-- **Voice:** first person, dry, specific, in on the joke. Jay is the punchline. The people he buys from, works for and sells to are never the target ([running jokes](../config/running_jokes.json)).
+  - an earned ending: a punchline if the story warrants it, otherwise the actual result, discovery or human connection; no generic call-to-action slide.
+- **Format:** 1080×1920 vertical, **30 fps** (Jay, 2026-12-25; the 24 fps benchmarks keep their timing in seconds), frame-authored cuts (the reference 1.25 s grid is optional), generally 15–30 s when the story warrants it. The Director chooses the sequence, shot count, timing and techniques; source/audio safety and graphic readability constrain execution, not storytelling. Music: until a better option is chosen, use royalty-free tracks in the house genre (funk, soul, lo-fi) that Jay has approved. Candidates already land in `03_GOLDEN_SNAPSHOTS/music_candidates`, and the approved ones rotate per style. With no approved track, the export is silent and Jay adds music in Instagram. A better music source is a later project, not a blocker.
+- **Jay's own words while filming** (Jay, 2026-12-25) are one more source for that voice: context that shows what a story is, what he cares about and how he'd say it. Quote, paraphrase, answer or build on them freely where they help, or leave them out. Never a word-for-word script or a required line; the finished copy is Thrifty Flippaz.
+- **Voice:** first person, conversational, dry, specific and genuinely enthusiastic. The contradiction is funny, not Jay’s competence or the legitimacy of his business. A joke is optional; useful information, art and community can stand sincerely. The people he buys from, works for and sells to are never the target. Use [the shared running-jokes rules](../config/running_jokes.json) for the actual creative decision, source evidence and delivery. Jay’s Dec 20 corrections override older broad “Jay is the punchline” and mandatory-punchline language, including in the old benchmark prompt; no generic reseller jokes.
 - **Real numbers only:** every price, date and total comes from a record (a purchase note or receipt, a sale record, a verified comp). If the record is missing, the beat is cut. It is never guessed and never left out silently.
 
 ## Live today vs target
@@ -25,7 +26,7 @@ Use [#296](https://github.com/organicjason/thrifty-flippaz-site/issues/296) for 
 
 | Area | Production behavior | Evidence still required |
 |---|---|---|
-| Finished video | The Hunt and the Morning Grind opening use Studio B at 24 fps on eligible windows. Other legacy templates still have their earlier timebases. | Verify the new private MP4 against §1. |
+| Finished video | The Hunt and the Morning Grind opening use Studio B at 30 fps on eligible windows. Other legacy templates still have their earlier timebases. | Verify the new private MP4 against §1. |
 | Labels | Intake indexes originals in place. The first paid pass held nine generic unknowns and excluded two screens. | Exclude tests first. Use notes as context, then check privacy and visible windows. Store B-roll trims without changing the original. |
 | Captions | Only approved sole-speaker intervals on the exact source can supply captions. Unknown speakers stay silent. | Verify complete caption cues on selected frames. |
 | Budget | Intake and Studio share one serialized $2 daily OpenAI reservation ledger. Owner-confirmed Studio bundles are counted in it but not deferred by the cap (Jay 2026-12-16); labelling and other routine callers stay capped. | Use private receipts for totals. |
@@ -64,6 +65,22 @@ A job is finished only when the result is checked at its destination against thi
 
 A bare cut with no graphics, captions or story **fails**, and is reported as a failure.
 
+### Voice acceptance (owner calibration, 2026-12-20)
+
+Use the actual approved Major Score, Patina, Morning Grind, Corporate HQ, Just Looking, Lowered Expectations and Meditative Moments references; the owner’s PSA concept is a story-direction example, not a video approval. The shared voice rules are in the existing running-jokes file. The held-out judgement cases are in the [offline benchmark](../scripts/editorial/voice_benchmark.json), with provenance and expected decisions; never inject those labelled cases into the generating prompt.
+
+Run the existing editorial script locally, without model credentials:
+
+```sh
+python3 scripts/editorial/continuity.py --voice-cases > /tmp/tf-voice-cases.json
+python3 scripts/editorial/continuity.py --score-voice /path/to/independent-verdicts.json
+python3 -m unittest discover -s scripts/editorial -p test_continuity.py
+python3 -m unittest discover -s scripts/studio -p test_creative_brief.py
+```
+
+An independent reviewer receives only the blind cases (not the labelled fixture), and returns a JSON array of decisions with id, verdict (accept or reject) and reason for each. One false acceptance or less than 90% of positive cases recognized fails; incomplete or duplicate decisions fail. This first benchmark measures judgement on known premises, not new-script naturalness or final-video delivery. The next owner-authorized existing Studio run must use an unseen real source packet, keep the actual rendered MP4 private, and compare its wording, story, evidence, timing, audio and visual delivery against matched approved content; record specific failures and never publish or retry on benchmark failure. Do not consume extra model calls or change a review receipt merely to report a pass. The rules and offline scorer are not, by themselves, a final-render gate.
+
+
 ## 5. Editorial use of screen footage (Jay, 2026-12-16)
 
 - All footage Jay intentionally uploads is source material for content. Do not classify whole videos as private because they show people, messages, names, or a sales/account screen. Use each source according to its editorial purpose; the normal final-cut approval still applies.
@@ -97,6 +114,6 @@ A bare cut with no graphics, captions or story **fails**, and is reported as a f
 | 01 Inbox is the only drop (2026-12-13) | TF Intake is the drop |
 | The_Hunt "visual only: no item names, prices or claims" | Names and prices appear when a record backs them (purchase note, receipt, sale). Otherwise they are cut. |
 | Music added only by Jay in Instagram | Jay-approved royalty-free tracks are used. Silent plus Instagram music only when none is approved. |
-| Pipeline templates at 30 fps | 24 fps, the benchmark grid. Templates convert when they fold into the engine. |
+| Studio at 24 fps | 30 fps everywhere (Jay, 2026-12-25). Benchmark cues are converted by time, never copied as frame numbers. |
 | AI labelling removed from the video workflow (#288) | Restored under the $2/day cap (#296) |
 | Feed posts without approval | Every output goes through the one approval queue |

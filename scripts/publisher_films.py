@@ -85,9 +85,10 @@ def stage(receipt, video, now, write, plan_path=None):
         # Existing activity episodes do not offer a product or claim a sale.
         if graph.get("series") not in ("The_Hunt", "Morning_Grind") or graph.get("sale_slug"):
             return None
-        hook=graph["studio_plan"]["shots"][0]
-        caption=" ".join(hook.get("lines",[])).strip()
-        if not caption or hook.get("piece")!="hook":
+        story=graph["studio_plan"].get("story",{})
+        caption=story.get("caption")
+        if (story.get("caption_scope")!="activity_only" or story.get("series")!=graph["series"]
+                or not isinstance(caption,str) or not caption.strip() or len(caption)>2200):
             return None
     size = video.stat().st_size
     if not 0 < size <= CHUNK * 8:

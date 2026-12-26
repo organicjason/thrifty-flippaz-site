@@ -163,7 +163,86 @@ def checked_review(row):
     return row
 
 
-def project_report(memory, digests, reviews=None):
+def project_index(memory, timeline, digests, memory_key=None):
+    """A source-bound projection of the existing private indexes, not a second index.
+    No unrelated source pixels, private text, Drive IDs or GPS cell tokens go to Studio.
+    The immutable memory key and timeline checksum retain the complete upstream record.
+    """
+    def sha(value):
+        return hashlib.sha256(json.dumps(value,sort_keys=True,allow_nan=False).encode()).hexdigest()
+    memory_hash=sha(memory) if memory else None
+    timeline_hash=sha(timeline) if timeline else None
+    if memory_key and memory_hash!=Path(memory_key).stem:
+        raise ValueError('Day-memory snapshot hash mismatch')
+    captures={}
+    for row in timeline.get('files',{}).values():
+        h=row.get('sha256')
+        if h not in digests: continue
+        safe={k:row[k] for k in ('captured','basis','kind','camera_order','capture_day','metadata') if k in row}
+        # Metadata from the existing timeline may contain location or device IDs;
+        # retain only explicit media geometry/codec/orientation fields.
+        if 'metadata' in safe:
+            safe['metadata']={k:v for k,v in safe['metadata'].items() if k in ('width','height','fps','duration','codec','rotation','color_space','color_transfer','color_primaries','orientation')}
+        safe['location_token_available']=bool(row.get('cells'))
+        if h in captures and captures[h]!=safe:
+            # Alias disagreement never becomes a guessed time or place.
+            captures[h]={'status':'alias_conflict'}
+        else: captures[h]=safe
+    groups={h:{'day':day,'outing_start':g['start'],'outing_end':g['end']}
+            for day,items in timeline.get('days',{}).items() for g in items for h in g['sources'] if h in digests}
+    said=memory.get('transcripts',{})
+    outing={h:g['sources'] for items in timeline.get('days',{}).values() for g in items for h in g['sources'] if h in digests}
+    clock={r['sha256']:r['captured'] for r in timeline.get('files',{}).values() if r.get('sha256') and r.get('captured')}
+    def nearby(h):
+        """What was said in the other clips from the same outing, closest first: context, not footage."""
+        others=sorted((o for o in set(outing.get(h,[]))-{h} if said.get(o,{}).get('segments') and o in clock and h in clock),
+                      key=lambda o:(abs(clock[o]-clock[h]),o))
+        return [dict(minutes_away=round((clock[o]-clock[h])/60),text=s['text']) for o in others for s in said[o]['segments']][:12]
+    idx=memory.get('moment_index',{})
+    nodes=idx.get('moments',{})
+    by_source=idx.get('by',{}).get('source',{})
+    labels=memory.get('labels',{})
+    out={}
+    for h in digests:
+        row=labels.get(h,{})
+        entry=dict(source_sha256=h,memory_reference=('day-memory/'+Path(memory_key).name) if memory_key else None,
+                   memory_sha256=memory_hash,timeline_sha256=timeline_hash,
+                   capture=captures.get(h,{'status':'not_indexed'}),chronology=groups.get(h),
+                   status='indexed' if row else 'not_indexed',moments=[],context_leads=[],
+                   coverage=idx.get('retention',{}).get(h,{'status':'not_indexed'}),
+                   # Said on camera. An unsure picture label never hides it.
+                   transcript=said.get(h,{'status':'not_transcribed','segments':[]}),said_nearby=nearby(h))
+        hint=memory.get('chapter_hints',{}).get(h,{})
+        ref=hint.get('note_ref',{})
+        if row.get('private') is False and ref.get('scope')=='private_grouping_hint' and re.fullmatch('[a-f0-9]{64}',ref.get('sha256','')):
+            # Keep meaning (chapter and grouping relation), not the private Drive ID
+            # or raw note in the model-facing projection. Owner batch notes remain distinct.
+            entry['chapter_context']={k:hint[k] for k in ('chapter','since','item','suggest','hunt','lead') if k in hint}
+            entry['chapter_context']['note_ref']={'sha256':ref['sha256'],'scope':ref['scope']}
+        # Match relationships are leads, not clearance. Private source nodes stay in
+        # the referenced memory, not in the editorial packet.
+        if row.get('private') is False:
+            entry['source_tags']={k:row[k] for k in ('subject','use','objects','place','session','thread','confirmed_unit','candidate_unit','sale_slug','sequence','edit_history','captured','duration') if k in row}
+            for key in by_source.get(h,[]):
+                n=nodes.get(key,{})
+                if n.get('source')!=h: raise ValueError('Moment index source reference mismatch')
+                target='context_leads' if n.get('scope')=='context_only' else 'moments'
+                # No raw text from context-only nodes; link IDs are safe opaque references.
+                item={k:n[k] for k in ('start_ms','end_ms','use','scope','retain','tags') if k in n}
+                item['moment_id']=key
+                if target=='moments' and n.get('evidence') is not None:item['evidence']=n['evidence']
+                entry[target].append(item)
+            # Related visual source IDs only when that source is independently non-private.
+            entry['visual_candidates']=[c for c in memory.get('candidates',[]) if h in c.get('sources',[]) and all(labels.get(x,{}).get('private') is False for x in c['sources'])]
+            entry['cut_target']=memory.get('cut_targets',{}).get(h)
+            units={u for m in entry['moments'] for u in m.get('tags',{}).get('unit',[])}
+            entry['confirmed_sales']={u:memory.get('sales',{})[u] for u in units if u in memory.get('sales',{})}
+        else: entry['status']='restricted' if row else 'not_indexed'
+        out[h]=entry
+    return out
+
+
+def project_report(memory, digests, reviews=None, timeline=None, memory_key=None):
     """Project the actual existing moment-index report onto the exact selected originals.
 
     Untied reference leads, unverified speech and private source pixels are not facts.
@@ -201,12 +280,22 @@ def project_report(memory, digests, reviews=None):
                 moments=sorted(safe,key=lambda m:m["start_ms"]),owner_review=review,
                 analysis_state="Approved source windows; existing indexed moments retained when available")
             continue
+        if row and row.get("kind")=="video" and not row.get("description") and not row.get("subject"):
+            # The picture model never named it. That is not a privacy decision: the current eligibility check
+            # downstream still refuses a real hold. Use what Jay said, or say plainly that it has no name.
+            said=" ".join(s["text"] for s in memory.get("transcripts",{}).get(sha,{}).get("segments",[]))
+            report[sha]=dict(description=("Said while filming: "+said)[:600] if said else "Not named yet. Use the frames and measurements.",
+                             objects=[],moments=[],analysis_state="Not named from the picture; words and measurements only")
+            continue
         if not row or row.get("private") is not False or not isinstance(row.get("description"),str):
             raise ValueError("Selected original awaits its analyzed report")
         if not moments:
             raise ValueError("Selected original awaits its moment index")
         report[sha]=dict(description=row["description"],objects=row.get("objects",[]),
                          moments=sorted(moments,key=lambda n:(n["start_ms"],n.get("end_ms") or 0,n["use"])))
+    if timeline is not None:
+        indexed=project_index(memory,timeline,digests,memory_key)
+        for h in report:report[h]['indexed_context']=indexed[h]
     return report
 
 
@@ -257,3 +346,4 @@ def main():
                           uncertain_order=sum(r["order_uncertain"] for r in sheet["rows"]))))
 if __name__=="__main__":
     main()
+

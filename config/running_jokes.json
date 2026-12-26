@@ -1,8 +1,8 @@
 {
   "version": 1,
   "title": "Professional treasure hunter. Empire under construction.",
-  "premise": "Jay is building a resale business from scratch in Santa Cruz. Some days he has to earn the money for the hunt that morning. The departments have impressive names. The same guy runs all of them. The part that keeps surprising him is how much work gets done while he’s busy sharing the hunt. The buying is consistent, the selling isn't, and the same guy oscillates between marketing genius and wondering how he will make the next week work. The audience is in on that joke.",
-  "voice": "First person. Dry, specific and in on the joke. Give the audience one detail they can see. Let Jay be the punchline. Keep the people he buys from, works for and sells to out of the line of fire.",
+  "premise": "Jay is building a real resale business from scratch in Santa Cruz. He has an experienced eye for interesting objects, genuine enthusiasm for the hunt, and more ambition than purchasing capital. The vision can be enormous while the infrastructure is modest. Successes, setbacks, local connections and the ongoing work are real. The audience is invited into the adventure; the contradiction is funny, not his competence or the legitimacy of his business.",
+  "voice": "First person, conversational, dry, specific, playful and enthusiastic when the subject deserves it. Use short observations, familiar rhetorical questions, a natural turn or an understated reveal; let actual footage and sound carry a joke. The situation can be ridiculous without Jay being incompetent. Keep the people he buys from, works for and sells to out of the line of fire. Sincere appreciation, useful information and community may stand without a joke.",
   "catch_up": "If you're just tuning in, let me catch you up. If you've ever dreamed of quitting your nine-to-five and spending your days wandering through thrift stores, yard sales and estate sales looking for treasures, you're in the right place. Join me as I make the irresponsible decisions most people only dream of making. The journey is every bit as ridiculous as it sounds. The budget is microscopic. The vision is enormous. There may never have been a greater mismatch between ambition and available funds. And yet, here we are. Welcome to Thrifty Flippaz.",
   "rhythm": [
     "Morning Grind opens with what today depends on. Let a real sound, the cup or the first message start the day.",
@@ -12,6 +12,16 @@
     "Interleave personality comedy and archive-only music montages when the footage or records support them. Not every video needs a sales pitch or a lesson."
   ],
   "rules": [
+    "[Perspective] Before writing, identify what actually happened and why this is worth telling. Find the real contradiction, discovery, accomplishment or human connection. If there is no meaningful story, hold it; never make an ordinary activity funny by invention.",
+    "[Purchasing] The tension is limited acquisition money versus recognizing something worth buying, not keeping resale inventory for himself, shopping addiction, inability to control himself, or desperate requests for someone to buy something. Use only the documented budget and buying decision. A successful flip can validate the shopping habits.",
+    "[Expertise] Research, photographing, listing, shipping and making social media content are real work. Research is not normally the joke; Jay can disagree with an internet estimate and be right. Do not portray him as inept at his own job or imply content creation is avoidance of work.",
+    "[Ambition] Contrast the scale of the operation or vision with the actual resources. Celebrate genuine progress; never imply the business is fake, illegitimate or a failure. Grand corporate labels are occasional satire, not the default treatment or personality.",
+    "[Hunt] Sometimes the hunt yields nothing. An ordinary unsuccessful trip is not a story or a gag by itself. Only use an empty-handed episode when Jay explicitly identifies a noteworthy, evidenced incident or reason to tell it.",
+    "[Local sale] A sale listed nationally that happens to go to a local person Jay already knows can be the funny reversal. A coffee shop may be a pickup location or actual workspace; do not turn pickup into a social coffee date or invent a friendship, meeting or negotiation.",
+    "[Language] Prefer concrete Santa Cruz details, exact evidence and short natural phrasing. Conversational fragments, a rhetorical question and a well-timed turn such as 'anyway' may fit; never mechanically repeat them. Specific analogies beat generic reseller jokes. Do not copy known reference punchlines into unrelated stories.",
+    "[Delivery] Establish the situation, show the real detail or evidence, reveal what changed and let the payoff follow. Use the shot, price change, silence, sound or cut when it delivers better than another explanatory caption. No forced punchline or callback when sincere storytelling is stronger.",
+    "[Format] Let satire borrow a format only when it fits: an occasional corporate presentation, a mock public service announcement, an absurd commercial or a meditative saying recontextualized through the real business story. Preserve sincere musical performance and community appreciation; no invented spiritual crisis or footage/narration unrelated to the premise.",
+    "[Approval] Treat Jay's actual words and explicit corrections as authoritative. Approved edits demonstrate how to deliver a story; sample copy in this file is not necessarily his words and is never proof of an event. Prefer a matched example's mechanism, not its wording.",
     "One running joke is enough. Sometimes the only callback is the cup, the hood or the trunk latch.",
     "Every line here is sample copy. For a new use, write from the verified detail that changed. Never treat draft copy as a quote, transaction, receipt or instruction to post.",
     "Use real evidence for any amount, clock time, scarcity, offer, location, item, purchase, availability or outcome. Never turn a rough morning into a permanent hardship claim.",
@@ -20,15 +30,18 @@
     "Track the whole audience across channels. Editing an asset does not mean anyone saw it. A receipt records delivery. When context is unclear, leave the joke out.",
     "Rationalization is the joke, not an endorsement or implication of theft, deception, or irresponsible financial advice. Use actual work, sale, listing, and purchase evidence.",
     "For Lowered Expectations, distinguish research/asking from sold prices and use only accurate elapsed time and real markdown history. Audio requires the existing approval and platform clearance.",
-    "An archive counter counts the distinct photos or catalog subjects on screen; 'thousands' is Jay's rough lifetime statement, not an exact ledger total. Sold historical finds are not current offers."
+    "An archive counter counts the distinct photos or catalog subjects on screen; 'thousands' is Jay's rough lifetime statement, not an exact ledger total. Sold historical finds are not current offers.",
+    "[Foreshadow] When Jay says in a clip what it is for or what it connects to, use that to place the clip in its story and to link it to the next one. It is context, not a line he has to be quoted on.",
+    "[Journey] Jay documents every stage on purpose. Start from the whole sequence, in the order it happened, and condense it: the best moments play at full speed and the travel between them moves fast. Never reduce a stage to the one piece that supports a line. His own words, songs and commentary along the way carry it before any new caption does. Travel is only as long as it takes to reach the good part: ramp through it, land at real speed as the good line or sound starts, play that hit clean, then ramp away and cut to the next scene. Use the fast handheld shake moderately, a few times in a video at most; between those, use a plain cut.",
+    "[Chain] The stories connect. Things he bought were sold, those sales paid for more things, and that brought the business here. When the record shows what a sale paid for or where the money came from, end on that link so the next video can pick it up. A link needs its record; closeness in time alone is not one."
   ],
   "threads": [
     {
       "id": "office",
       "title": "The office",
-      "premise": "The coffee shop is headquarters. The real business happens between sips.",
+      "premise": "The coffee shop can be a real workspace or an actual pickup location. Occasional headquarters language plays on the modest scale of the operation, not an invented social event.",
       "status": "Established by Jay. Morning Grind is the daily opening.",
-      "visual": "Frame the same cup at the start. Later, cut straight from a buyer inquiry to the cup. The audience can supply the word office.",
+      "visual": "Open on Jay walking up to the coffee shop, the pan toward people's coffee and the slow pan off; that is the part he uses. Then the same cup. Then the message and sales screenshots, which decide the day. Frame the same cup at the start. Later, cut straight from a buyer inquiry to the cup. The audience can supply the word office.",
       "beats": [
         {
           "id": "clock_in",
@@ -51,7 +64,7 @@
         },
         {
           "id": "branch",
-          "trigger": "A verified handoff at the coffee shop",
+          "trigger": "A verified handoff at the coffee shop, not a social meeting",
           "requires": [
             "coffee_office",
             "pickup_here"
@@ -62,7 +75,7 @@
       ],
       "bridge": "The coffee shop doubles as my office.",
       "origin": "Morning Grind. The cup starts the day. The counter doubles as a desk.",
-      "next_step": "When a real buyer interrupts the routine, let the message and the coffee appear in the same sequence."
+      "next_step": "Use the real pickup, work or message context. A national listing bought by a known local person has its own payoff; do not invent a coffee date. The usual day: coffee, messages and sales, let the day unfold, likely Goodwill, client work that brings in money, then often Goodwill again. The bins, an estate sale or a yard sale is a special day. A day without an amazing find does not need a video."
     },
     {
       "id": "studio",
@@ -110,7 +123,7 @@
       "title": "The warehouse",
       "premise": "The trunk is inventory, the car is the building and the storage unit is expansion.",
       "status": "The trunk haul and storage rental are established. A completed move needs its own proof.",
-      "visual": "Use the trunk latch as a transition. Match it to the storage door on moving day. Let the empty trunk be the reveal.",
+      "visual": "Use the trunk latch as a transition. Match it to the storage door on moving day. Let the empty trunk be the reveal. Every storage unit photo belongs to its progress. Jay's own 3D renderings show the bigger vision next to where it really is.",
       "beats": [
         {
           "id": "count",
@@ -140,17 +153,37 @@
           ],
           "example": "I can finally drive away from work without taking the warehouse with me.",
           "stage": "advance"
+        },
+        {
+          "id": "vision",
+          "trigger": "Jay's 3D rendering of the unit is beside a real, dated photo of it",
+          "requires": [
+            "unit_rendering",
+            "unit_photo_now"
+          ],
+          "example": "This is the plan. This is the unit.",
+          "stage": "callback"
+        },
+        {
+          "id": "unit_progress",
+          "trigger": "Two dated photos of the unit show real progress",
+          "requires": [
+            "unit_photo_before",
+            "unit_photo_now"
+          ],
+          "example": "The second location is starting to look like the brochure.",
+          "stage": "advance"
         }
       ],
       "bridge": "I’ve been running the warehouse out of my trunk.",
       "origin": "The trunk recap starts with forgetting the size of the haul. The pile reminds Jay.",
-      "next_step": "Repeat the trunk angle when stock moves and the car gets its space back."
+      "next_step": "Repeat the trunk angle when stock moves and the car gets its space back. The unit is not at the rendering yet. Outgrowing the 5 x 10 is a possibility, not an event."
     },
     {
       "id": "first_dibs",
-      "title": "Procrastination with benefits",
-      "premise": "Sharing a find can do some of the selling while the formal listing waits. Followers get the first chance.",
-      "status": "First Dibs is Jay’s chosen premise. The internal first_look identity stays the same. Each caption is a draft.",
+      "title": "First Dibs / Sharing the hunt",
+      "premise": "Making content is work. Sharing a find can reach buyers before the formal listing is complete; the audience gets first dibs.",
+      "status": "First Dibs is Jay’s chosen premise. Keep the first_look identity and actual sale evidence. Do not frame making content as avoiding real work.",
       "visual": "Start with the real item and the actual asking price. Follow up with the real outcome. No imitation message bubbles.",
       "beats": [
         {
@@ -159,7 +192,7 @@
           "requires": [
             "first_look_ready"
           ],
-          "example": "I was gonna put this on Marketplace. But you guys are already here. First dibs. Message me if you want it. Save me the trouble of listing it.",
+          "example": "I was gonna put this on Marketplace. But you guys are already here. First dibs. Message me if you want it.",
           "stage": "setup"
         },
         {
@@ -183,7 +216,7 @@
         }
       ],
       "bridge": "You follow the hunt, you get first dibs.",
-      "origin": "Jay enjoys sharing finds. A photo and a price can reach the person who wants one before the formal listing is finished.",
+      "origin": "Jay enjoys sharing finds. Posting and listing are both work; a photo and a price can reach the person who wants one before the formal listing is finished.",
       "next_step": "Come back to the same item when it gets an inquiry, sells early or finally gets listed."
     },
     {
@@ -239,6 +272,48 @@
       "next_step": "The next time the math works, show why. When it fails, give the unsold piece the last word."
     },
     {
+      "id": "passed_on",
+      "title": "What I Didn't Buy",
+      "premise": "Jay finds a lot more cool stuff than he buys. Somebody who just wanted to own something cool would buy it; he passes when the margin is not there. The standard is the story, not the seller, the store or the buyer.",
+      "status": "Research windows and in-store photos of passed items are kept on purpose.",
+      "visual": "The object in the store first, then the real lookup, then the pass. The store photo may come from his own Google AI identification screenshot.",
+      "beats": [
+        {
+          "id": "no_meat",
+          "trigger": "Jay passed on a researched item because the margin was not there",
+          "requires": [
+            "passed_item",
+            "passed_for_margin"
+          ],
+          "example": "Cool? Yes. Not enough meat there.",
+          "stage": "setup"
+        },
+        {
+          "id": "condition",
+          "trigger": "Jay passed on a researched item for its condition",
+          "requires": [
+            "passed_item",
+            "passed_for_condition"
+          ],
+          "example": "Right piece. Wrong condition. Back on the rack.",
+          "stage": "callback"
+        },
+        {
+          "id": "fake",
+          "trigger": "The item was checked and Jay called it fake",
+          "requires": [
+            "passed_item",
+            "passed_as_fake"
+          ],
+          "example": "This one's a lesson, not a find.",
+          "stage": "callback"
+        }
+      ],
+      "bridge": "I pass on more cool stuff than I buy.",
+      "origin": "Jay, Dec 25: the research windows show he does not buy everything and does not find treasure every time. His example: $60 at Goodwill on two items to make $40 on one is not enough meat.",
+      "next_step": "Record bought, passed or fake for each lookup, with his reason. A lookup alone does not say which."
+    },
+    {
       "id": "runway",
       "title": "Fumes and a dream",
       "premise": "Sometimes the sourcing budget depends on that morning’s work. The comedy is in the logistics. The persistence is real.",
@@ -266,11 +341,12 @@
         },
         {
           "id": "pass",
-          "trigger": "Jay leaves empty-handed with the budget intact",
+          "trigger": "Jay explicitly identifies a noteworthy story about a documented decision to pass; a routine empty-handed trip is not content.",
           "requires": [
             "work_paid",
             "no_buy",
-            "goodwill_visit"
+            "goodwill_visit",
+            "owner_requested_empty_handed_story"
           ],
           "example": "Got paid. Went to Goodwill. Still have the money. Weird day.",
           "stage": "advance"
@@ -278,14 +354,14 @@
       ],
       "bridge": "Some days I have to go earn the money for the hunt first.",
       "origin": "Coffee First. Goodwill Twice. Client work funds the hunt and going back to get footage leads to another purchase.",
-      "next_step": "Show the day the budget survives a trip intact. A pass is a result."
+      "next_step": "A pass is part of the hunt. Only tell this as an episode when Jay has identified a real noteworthy event or decision."
     },
     {
       "id": "progress",
       "title": "The empire, so far",
       "premise": "The work predates the tracking. Let an ordinary milestone show the scale of the operation and how far it has come.",
       "status": "Start with a dated baseline. Earlier unknowns stay unknown. The comparison comes after a second observation.",
-      "visual": "Pair the same action, object or place across two dates. Keep the first and latest states visible long enough to compare.",
+      "visual": "Pair the same action, object or place across two dates. Keep the first and latest states visible long enough to compare. Package drop-offs are the running measure: a small one now is the before for later.",
       "beats": [
         {
           "id": "baseline",
@@ -315,11 +391,30 @@
           ],
           "example": "Finally got caught up. So I went out and found more work.",
           "stage": "advance"
+        },
+        {
+          "id": "small_dropoff",
+          "trigger": "A real package drop-off is on camera while the count is still small",
+          "requires": [
+            "package_dropoff_before"
+          ],
+          "example": "This is what a drop-off looks like right now. Remember it.",
+          "stage": "setup"
+        },
+        {
+          "id": "dropoff_growth",
+          "trigger": "Two dated drop-offs show the packages have grown",
+          "requires": [
+            "package_dropoff_before",
+            "package_dropoff_later"
+          ],
+          "example": "I used to carry these in one arm.",
+          "stage": "advance"
         }
       ],
       "bridge": "I’ve been building this thing for a while. We just started keeping score.",
-      "origin": "Jay was already working on the business when tracking began.",
-      "next_step": "Compare two dated observations of the same measure. Count the work that got finished, including the work done by sharing the hunt."
+      "origin": "Jay was already working on the business when tracking began. He started flipping again around April 7; the wooden easel photo from that day is the earliest marker.",
+      "next_step": "Compare two dated observations of the same measure. Count the work that got finished, including the work done by sharing the hunt. Keep every package drop-off, even four or five packages, over about three months. Jay, Dec 25: six months earlier he carried them all in one arm; now it takes four giant shopping totes."
     },
     {
       "id": "archive_hunt",
@@ -486,14 +581,65 @@
       ]
     },
     {
+      "id": "treasure_tsunami",
+      "title": "The Treasure Tsunami",
+      "premise": "Told as mythical lore, Ancient Greek style, the Thrifty Flippaz way: the thrift gods, Goodwiltiets and Thrift Maximus, foretold it. Jay hoards the treasure, buying every opportunity that presents itself, until the tsunami of listed product lands. It is the big arc over the hoarding, not a claim about sales.",
+      "status": "Dec 25: still hoarding. A lot of good stuff collected, not listed yet. The tsunami is coming and has not landed.",
+      "visual": "Real hauls, carloads, bins and the storage unit filling up carry the legend. The lore is in the telling; the treasure on screen is always the real thing. The mass listing is the wave.",
+      "beats": [
+        {
+          "id": "hoard",
+          "trigger": "A real carload, haul or pile of unlisted finds is on camera",
+          "requires": [
+            "tsunami_hoard_footage"
+          ],
+          "example": "The thrift gods foretold it. Hoard the treasure, and the tsunami will come.",
+          "stage": "setup"
+        },
+        {
+          "id": "signs",
+          "trigger": "Another real haul joins the hoard, or the backlog is being organized and inventoried",
+          "requires": [
+            "tsunami_hoard_footage",
+            "tsunami_hoard_growth"
+          ],
+          "example": "The prophecy speaks of a man with no more room in the car.",
+          "stage": "callback"
+        },
+        {
+          "id": "landfall",
+          "trigger": "The mass listing actually happens, with a real count",
+          "requires": [
+            "tsunami_mass_listing",
+            "tsunami_listing_count"
+          ],
+          "example": "And so it was written. The treasure tsunami has landed.",
+          "stage": "advance"
+        },
+        {
+          "id": "aftermath",
+          "trigger": "Real sales, or estate and yard sale buying, after the mass listing",
+          "requires": [
+            "tsunami_mass_listing",
+            "tsunami_after_event"
+          ],
+          "example": "The gods were paid. Back to the hunt.",
+          "stage": "advance"
+        }
+      ],
+      "bridge": "I've been hoarding treasure. There's a tsunami coming.",
+      "origin": "Jay, Dec 25: much treasure gathered and hoarded until there is a treasure tsunami; prophecy by the thrift gods, Goodwiltiets and Thrift Maximus.",
+      "next_step": "Collect the hoarding as it happens. Hold landfall until the mass listing is real; then more sales, more motion, estate sales and yard sales."
+    },
+    {
       "id": "lowered_expectations",
       "title": "Lowered Expectations",
-      "premise": "Reseller internet optimism versus the actual completed sale. Jay is the joke, not the buyer or seller.",
+      "premise": "A documented ambitious asking price meets an actual completed sale. Jay’s expertise and the buyer are not the joke.",
       "origin": "Jay, Dec 16: found footage, real research, overoptimistic expectation, day counter and price strike-through timed to a comedic audio cue.",
       "status": "The example $140 to $50–60 is hypothetical; find a genuine transaction with recorded history.",
       "next_step": "Only render a completed episode from actual item footage, research, listing dates, documented markdowns and a confirmed sale.",
       "bridge": "I was pretty optimistic about this one.",
-      "visual": "Open like Major Score; score falls away, days tick, historical prices strike out over the approved comedic cue. End on the actual gross sale, no explanation.",
+      "visual": "Open like Major Score; reveal the verified days and historical prices over the approved comedic audio cue, keeping the upbeat music bed flowing underneath. End on the actual gross sale, no explanation.",
       "beats": [
         {
           "id": "sale",
@@ -582,10 +728,11 @@
       "threads": [
         "runway",
         "shopping",
+        "passed_on",
         "finance_department",
         "twenty_come_up"
       ],
-      "treatment": "Show the deciding detail before the answer. End with the actual choice."
+      "treatment": "Show the deciding detail before the answer. End with the actual choice. Routine empty-handed footage alone is not a story."
     },
     "the_find": {
       "goal": "Make the viewer curious about the find.",
@@ -593,7 +740,8 @@
         "shopping",
         "warehouse",
         "archive_hunt",
-        "backlog_savings"
+        "backlog_savings",
+        "treasure_tsunami"
       ],
       "treatment": "Open on the piece. Reveal the size of the pile only when the haul is the joke."
     },
@@ -601,9 +749,10 @@
       "goal": "Give the viewer an identification detail worth saving.",
       "threads": [
         "studio",
-        "shopping"
+        "shopping",
+        "passed_on"
       ],
-      "treatment": "Keep the mark or verified sold comparison legible. Use the wide studio shot as the last beat."
+      "treatment": "Keep the mark or verified sold comparison legible. Let expertise and curiosity lead; a studio callback is optional when the actual setting supports it."
     },
     "the_shop": {
       "goal": "Let a buyer see the item, price and next action.",
@@ -633,6 +782,7 @@
         "ambition",
         "marketing_cycle",
         "backlog_savings",
+        "treasure_tsunami",
         "finance_department"
       ],
       "treatment": "Morning Grind asks what needs to happen today. The weekly recap answers what changed."
@@ -647,6 +797,7 @@
         "marketing_cycle",
         "lowered_expectations",
         "backlog_savings",
+        "treasure_tsunami",
         "twenty_come_up"
       ],
       "treatment": "Return to the original decision. Show the receipt or elapsed time. Keep sale price, shipping and net distinct."
@@ -674,7 +825,7 @@
         "office",
         "progress"
       ],
-      "treatment": "Lead with the maker’s work. Keep Jay’s joke on Jay and leave it out if it steals the moment."
+      "treatment": "Lead with the maker’s work. Let sincere appreciation or the real local connection land without a forced joke."
     }
   },
   "post_kinds": {

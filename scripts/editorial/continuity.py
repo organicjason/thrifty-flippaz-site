@@ -28,10 +28,16 @@ def brief(request, receipts):
                 "video":BOOK["visual_language"][style]}
     result = dict(story=request["story"], content_type=content, goal=surface["goal"],
                   treatment=surface["treatment"], profile=style, formats=channels,
+                  voice=BOOK["voice"], rules=list(BOOK["rules"]),
                   callback=None, status="preview", publish=False)
     if not request.get("story") or request.get("stage") != "review" or not request.get("sources"):
         return dict(result,status="hold")
     evidence = request.get("evidence",{})
+    # An ordinary no-find trip is not an editorial story. The reference must be
+    # a checked owner note, not a model-written explanation or inferred mood.
+    if series == "Empty_Handed" and not (isinstance(evidence.get("owner_requested_empty_handed_story"), str)
+                                          and evidence["owner_requested_empty_handed_story"].strip()):
+        return dict(result,status="hold")
     if kind == "first_look":
         preview = request.get("preview",{})
         if not (request.get("unit") and request["unit"]==preview.get("subject") and
@@ -101,6 +107,7 @@ def reference():
     lines = ["# "+BOOK["title"],"",BOOK["premise"],"","## Catch someone up in one post","",
              "> "+BOOK["catch_up"],"","## The week",""]
     lines += ["- "+r for r in BOOK["rhythm"]]
+    lines += ["", "## Voice", "", BOOK["voice"]]
     lines += ["","## The running jokes","","These are writing references. Examples are drafts. Use a line only when its trigger is true.",""]
     for t in THREADS.values():
         lines += ["### "+t["title"],"",t["premise"],"","**Origin**  "+t["origin"],"",
@@ -134,14 +141,69 @@ def reference():
     return "\n".join(lines)
 
 
+def voice_cases():
+    """Offline, owner-derived judgement fixtures; never injected into a writing prompt."""
+    cases=json.loads((Path(__file__).with_name("voice_benchmark.json")).read_text())
+    ids=[c["id"] for c in cases]
+    if len(ids)!=len(set(ids)) or {c["expected"] for c in cases}!={"accept","reject"}:
+        raise ValueError("Voice benchmark has duplicate IDs or missing classes")
+    if not all(c["case"].strip() and c["reason"].strip() and c["source"].strip() for c in cases):
+        raise ValueError("Incomplete voice benchmark case")
+    return cases
+
+
+def blind_voice_cases():
+    # Stable mixed order, no labels or source provenance to leak the answer.
+    import random
+    cases=[dict(id=c["id"],case=c["case"]) for c in voice_cases()]
+    random.Random(20261220).shuffle(cases)
+    return cases
+
+
+def score_voice(predictions):
+    """Score independent evaluator decisions, not writing quality or a finished MP4."""
+    cases={c["id"]:c for c in voice_cases()}
+    if not isinstance(predictions,list):
+        raise ValueError("Voice decisions must be a list")
+    supplied={}
+    for p in predictions:
+        if (not isinstance(p,dict) or p.get("id") not in cases or
+                p["id"] in supplied or p.get("verdict") not in ("accept","reject") or
+                not isinstance(p.get("reason"),str) or not p["reason"].strip()):
+            raise ValueError("Each benchmark case needs exactly one verdict and reason")
+        supplied[p["id"]]=p
+    if set(supplied)!=set(cases):
+        raise ValueError("Incomplete voice benchmark decisions")
+    wrong=[dict(id=id,expected=c["expected"],verdict=supplied[id]["verdict"],
+                reason=c["reason"],source=c["source"])
+           for id,c in cases.items() if supplied[id]["verdict"]!=c["expected"]]
+    positives=sum(c["expected"]=="accept" for c in cases.values())
+    false_accept=sum(w["expected"]=="reject" for w in wrong)
+    false_reject=sum(w["expected"]=="accept" for w in wrong)
+    # Do not pass a reviewer that holds all content, or admits a known off-voice case.
+    accepted=positives-false_reject
+    return dict(status="COMPLETED" if false_accept==0 and accepted*10>=positives*9 else "FAILED",
+                cases=len(cases),correct=len(cases)-len(wrong),false_accepts=false_accept,
+                false_rejects=false_reject,approved_recognized=accepted,approved_total=positives,
+                mismatches=wrong,scope="offline judgement labels; no generated copy, audio or final render verified")
+
+
 if __name__=="__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     arg = parser.add_mutually_exclusive_group(required=True)
     arg.add_argument("--reference",action="store_true")
+    arg.add_argument("--voice-cases",action="store_true")
+    arg.add_argument("--score-voice",type=Path)
     arg.add_argument("input",type=Path,nargs="?")
     args = parser.parse_args()
     if args.reference:
         print(reference(),end="")
+    elif args.voice_cases:
+        print(json.dumps(blind_voice_cases(),indent=2,ensure_ascii=False))
+    elif args.score_voice:
+        report=score_voice(json.loads(args.score_voice.read_text()))
+        print(json.dumps(report,indent=2,ensure_ascii=False))
+        raise SystemExit(report["status"]!="COMPLETED")
     else:
         data = json.loads(args.input.read_text())
         print(json.dumps(brief(data["request"],data["receipts"]),indent=2,ensure_ascii=False))

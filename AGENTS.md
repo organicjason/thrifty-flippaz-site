@@ -383,3 +383,29 @@ No reply from Jay means pending, never approval.
 **Waking up:** neither assistant runs unless a session is open. Each keeps a scheduled check-in that reads open joint reviews,
 answers only when there is something new, and stops otherwise (Claude and Codex: four quiet check-ins a day each).
 
+## 13b. Making a video: the story picks it (Jay, 2026-12-25)
+
+**No creative freedom unless Jay gives it.** Every choice follows a rule in `config/jay_rules.json`; if there is no rule, do not decide: name what is missing in one line and leave it open. If a tool or ability is missing, say so instead of substituting. Only Jay adds or changes a rule.
+
+Do these in order. Do not ask Jay which video is next, and do not choose one yourself.
+1. Fetch `Story map (private).json` from the camera-roll stories folder in Drive. Add anything new Jay has said to it first.
+2. `python3 scripts/editorial/next_episode.py STORY_MAP PACKET` takes the next empty slot on [the content calendar](docs/CONTENT_CALENDAR.md) and packs his words, facts, clips, the story beat and its visual cue.
+3. Plan one visual idea from that beat, using the Studio pieces. Put the packet in `plan.episode.packet`; every shot with words says where they came from (`from: said:0`, `fact:2`, `line:0`).
+4. The pipeline's own tools draw it: the effects library, tracking, depth and Blender, on the workbench (`studio-episode.yml`, free, no model key; started by a line in `config/studio-episode-run.txt` when Jay asks for a video). Put `plan.json` and media in Drive `_pipeline/episode`. No hand-drawn substitutes.
+5. `scripts/studio/render.py` refuses the video if any of that is missing, invented, already made or plain captions and cards. Fix the video, never the lock.
+6. When Jay approves, add it to `config/finished_videos.json` with its date, beat and used ranges. Then `scripts/editorial/content_calendar.py` marks the slot filled and names the next one; start that one. Filler only covers a slot that is due and cannot be made.
+
+## 14. Studio: evidence has to change behavior (Jay, 2026-12-25)
+
+"Prove contextual utilization, not just contextual availability." A field arriving in a module is not proof, and neither is a finished render.
+
+- **Every measurement needs a use:** anything offered to the Director or attached to a shot needs a test in which changing only that
+  measurement changes what a module does. If nothing acts on it yet, say so in `NOT_ACTED_ON`. `scripts/studio/test_evidence_behavior.py`
+  fails when a new field has neither, and Site check runs it.
+- **Every procedure answers to evidence:** a new effect, framing, timing or sound decision ships with a before/after test on its real decision
+  code. Switch the decision off once and confirm the test fails.
+- **Privacy is the only thing that removes footage.** Blur, motion and visibility are advice to each module about its own job.
+- **Unknown stays unknown.** A candidate can point the camera or an effect. It never becomes a name, price or claim on screen.
+- These tests prove the logic. Whether a cut is better takes real footage and Jay's eye.
+- **Starting a measuring run** (Jay, 2026-12-25, "You start it"): an agent may start `studio-measure.yml` by adding a line to `config/studio-measure-run.txt`,
+  for clips he has named. It has no model key and makes no video. This does not extend to `studio.yml` or anything paid.

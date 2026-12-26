@@ -11,6 +11,7 @@ notes and late uploads regroup on the next pass.
 """
 from datetime import datetime
 import re
+import hashlib
 
 from video_timeline import PT
 
@@ -66,8 +67,10 @@ def read_notes(entries, cat):
         if not 0 < item.get('Size', 0) <= MAX_NOTE_BYTES:
             continue  # empty or oversized: not a Shortcut note
         stamp, kind = parsed
-        body = cat(item['Path']).decode('utf8', 'replace')
-        notes.append(dict(t=stamp, kind=kind, id=item.get('ID') or '', words=words(body, kind)))
+        raw = cat(item['Path'])
+        body = raw.decode('utf8', 'replace')
+        notes.append(dict(t=stamp, kind=kind, id=item.get('ID') or '', words=words(body, kind),
+                          note_ref=dict(id=item.get('ID') or '',sha256=hashlib.sha256(raw).hexdigest(),scope='private_grouping_hint')))
     return sorted(notes, key=lambda n: (n['t'], n['id']))
 
 
@@ -104,6 +107,7 @@ def assign(timeline, notes, now):
         item, last = 0, None
         for stamp, h in inside:
             hint = dict(chapter=c['kind'], since=c['t'], **link)
+            if c.get('note_ref'): hint['note_ref']=c['note_ref']
             if c['kind'] == 'HUNT':
                 if last is None or stamp - last > ITEM_GAP:
                     item += 1

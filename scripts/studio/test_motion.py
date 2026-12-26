@@ -1,7 +1,8 @@
 """Offline tests for B motion (issue #248). Run: python3 -m unittest discover -s scripts/studio -p 'test_motion.py'
 
 V4 cue index (handoff, 24 fps): the stack scene starts at F120; rows F120/150/180/210,
-jokes F123/153/183/213, strikes F151/181 (first two asks only). Tested relative to F120.
+jokes F123/153/183/213, strikes F151/181 (first two asks only). Tested relative to F120 in reference frames,
+then on the 30 fps delivery clock: every cue must land at the same time, within one delivered frame.
 """
 import os
 import sys
@@ -19,12 +20,17 @@ V4 = dict(piece='ladder', dur=5.0, kicker='EBAY / I PAID $29', header='My pricin
 STACK = 120
 
 
+def ref(start):
+    """A delivered start, read back on the benchmark clock."""
+    return start / MO.K
+
+
 class TestLadderCues(unittest.TestCase):
     def setUp(self):
         _, _, self.layers = R.p_ladder_b(V4)
 
     def starts(self, lift=None, wipe=False):
-        return [STACK + l['start_f'] for l in self.layers[1:]
+        return [round(STACK + ref(l['start_f']), 6) for l in self.layers[1:]
                 if bool(l.get('wipe')) == wipe and (lift is None or l['lift'] == lift)]
 
     def test_rows(self):
@@ -32,15 +38,17 @@ class TestLadderCues(unittest.TestCase):
 
     def test_jokes(self):
         # first whole frame with the joke visible: F123/153/183/213
-        firsts = [next(f for f in range(240) if MO.entrance(f, l['start_f'], l['lift'], l.get('fade_f'))[0] > 0) + STACK
+        # and at 30 fps the first delivered frame at or after the same instant.
+        firsts = [next(f for f in range(240) if MO.entrance(f, l['start_f'], l['lift'], l.get('fade_f'))[0] > 0)
                   for l in self.layers[1:] if l['lift'] == MO.JOKE_LIFT]
-        self.assertEqual(firsts, [123, 153, 183, 213])
+        for first, v4 in zip(firsts, [3, 33, 63, 93]):
+            self.assertLess(abs(first / MO.FPS - v4 / MO.REF_FPS), 1 / MO.REF_FPS)
 
     def test_stack_fades_match_render_cjs(self):
         row = [l for l in self.layers if l.get('lift') == MO.ROW_LIFT][0]
         # rows: alpha = ease(elapsed_beats*1.6*1.65), 15 frames per beat
         for t in (1, 2, 4):
-            self.assertAlmostEqual(MO.entrance(t, 0, 35, row['fade_f'])[0], MO.ease(t / 15 * 1.6 * 1.65), places=6)
+            self.assertAlmostEqual(MO.entrance(t * MO.K, 0, 35, row['fade_f'])[0], MO.ease(t / 15 * 1.6 * 1.65), places=6)
 
     def test_strikes_only_superseded_asks(self):
         self.assertEqual(self.starts(wipe=True), [151, 181])
@@ -51,10 +59,10 @@ class TestLadderCues(unittest.TestCase):
 
     def test_strike_grows_then_holds(self):
         frames = list(R.shot_frames_b(V4, '/nonexistent'))
-        self.assertEqual(len(frames), 120)
+        self.assertEqual(len(frames), 5 * MO.FPS)
         y, x = MO.LADDER_ROW0_Y + 98 + 3, R.X + 40          # inside the first strike
-        self.assertNotEqual(tuple(frames[31 + 6][y, x]), tuple(frames[30][y, x]))
-        self.assertEqual(tuple(frames[60][y, x]), tuple(frames[119][y, x]))
+        self.assertNotEqual(tuple(frames[MO.F(31 + 6)][y, x]), tuple(frames[MO.F(30)][y, x]))
+        self.assertEqual(tuple(frames[MO.F(60)][y, x]), tuple(frames[-1][y, x]))
 
     def test_settled_layout_matches_v4_master(self):
         # Codex's frame comparison: first strike top y=889 at F151+, counter band top y=1374 at F230.
@@ -69,7 +77,7 @@ class TestLadderCues(unittest.TestCase):
     def test_short_ladder_rejected(self):
         with self.assertRaises(ValueError):
             list(R.shot_frames_b(dict(V4, dur=1.25), '/nonexistent'))
-        self.assertLessEqual(MO.ladder_min_frames(4), 120)   # the V4 fixture (5 s) still fits
+        self.assertLessEqual(MO.ladder_min_frames(4), 5 * MO.FPS)   # the V4 fixture (5 s) still fits
 
 
 class TestSourceErrors(unittest.TestCase):
@@ -89,14 +97,29 @@ class TestSourceErrors(unittest.TestCase):
 class TestEntrance(unittest.TestCase):
     def test_hidden_before_start_settled_after(self):
         self.assertEqual(MO.entrance(9, 10, 35)[0], 0.0)
-        a, dy = MO.entrance(10 + 12, 10, 35)
+        a, dy = MO.entrance(10 + MO.F(12), 10, 35)
         self.assertAlmostEqual(a, 1.0)
         self.assertAlmostEqual(dy, 0.0)
 
     def test_same_curve_as_render_cjs(self):
         # enter(): alpha = ease(u*1.65), 15 frames per unit in a 60-frame scene
         for t in (1, 3, 5, 8):
-            self.assertAlmostEqual(MO.entrance(t, 0, 62)[0], MO.ease(t / 15 * 1.65), places=6)
+            self.assertAlmostEqual(MO.entrance(t * MO.K, 0, 62)[0], MO.ease(t / 15 * 1.65), places=6)
+
+
+class TestDeliveryClock(unittest.TestCase):
+    def test_whole_frames_never_leave_the_window(self):
+        for seconds in (1.25, 2.5, 3.75, 5.0, 6.25, 0.2, 7.3):
+            n = MO.to_frames(seconds)
+            self.assertLessEqual(n / MO.FPS, seconds + 1e-6)
+            self.assertLess(seconds - n / MO.FPS, 1 / MO.FPS)
+        self.assertEqual([MO.to_frames(n / MO.FPS) for n in range(1, 900)], list(range(1, 900)))
+
+    def test_one_clock_everywhere(self):
+        import context_vfx, edit_compiler, external_vfx, footage_sufficiency, haul
+        from effects_library import quality_profile
+        clocks = [m.FPS for m in (R, context_vfx, edit_compiler, external_vfx, footage_sufficiency, haul)]
+        self.assertEqual(set(clocks + [quality_profile()['delivery']['fps']]), {30})
 
 
 class TestCamera(unittest.TestCase):
@@ -111,7 +134,7 @@ class TestCamera(unittest.TestCase):
         self.assertGreater(z0, z1)
 
     def test_parking_lot_pullback_is_fast(self):
-        self.assertEqual(MO.zoom_at({'piece': 'gag_card'}, 24, 60), 1.0)
+        self.assertEqual(MO.zoom_at({'piece': 'gag_card'}, MO.F(25), MO.F(60)), 1.0)
 
 
 class TestControlUnchanged(unittest.TestCase):
@@ -136,27 +159,27 @@ class TestProofPieceTimings(unittest.TestCase):
 
     def test_hook_line2_at_12(self):
         _, _, L = R.p_hook_b(dict(piece='hook', lines=['This $29 coat', 'is a problem.'], kicker='Goodwill / Nov 5'))
-        self.assertEqual([self.first_visible(l) for l in L], [0, 12])
+        self.assertEqual([self.first_visible(l) for l in L], [0, 15])   # 0.50 s, as in V4
 
     def test_sale_line_at_6(self):
         _, _, L = R.p_reveal_b(dict(piece='reveal', lines=['Eight days later.', '$375. Sold.'], kicker='Nov 13 / eBay'))
-        self.assertEqual([self.first_visible(l) for l in L], [0, 6])
+        self.assertEqual([self.first_visible(l) for l in L], [0, 7])    # V4 0.25 s
 
     def test_stat_second_row_at_30_and_bars_grow(self):
         _, _, L = R.p_stat_b(dict(piece='stat', kicker='Nov 2026', rows=[
             dict(label='All month', value='$349.91', frac=0.93), dict(label='One coat', value='$375', frac=1, gold=True)]))
         rows = [l for l in L if l.get('lift') == MO.TEXT_LIFT and not l.get('wipe')]
         bars = [l for l in L if l.get('wipe')]
-        self.assertEqual(rows[0]['start_f'], 30)
-        self.assertEqual([b['start_f'] for b in bars], [0, 30])
+        self.assertEqual(ref(rows[0]['start_f']), 30)
+        self.assertEqual([ref(b['start_f']) for b in bars], [0, 30])
 
     def test_sticker_lines_and_pop(self):
         _, _, L = R.p_sticker_b(dict(piece='sticker', lines=['This did', 'absolutely nothing', 'to discourage my shopping habits.'],
                                      tag='Anyway, back to Goodwill.'))
         text = [l for l in L if 'img' in l]
-        self.assertEqual([self.first_visible(l) for l in text], [0, 7, 17])
+        self.assertEqual([self.first_visible(l) for l in text], [0, 8, 22])   # V4 0.29 s and 0.71 s
         tag = [l for l in L if 'tag' in l][0]
-        self.assertEqual(tag['start_f'], 45)
+        self.assertEqual(ref(tag['start_f']), 45)
         self.assertAlmostEqual(MO.pop(0), 0.0)
         self.assertGreater(max(MO.pop(i / 10) for i in range(11)), 1.0)   # overshoots
         self.assertAlmostEqual(MO.pop(1), 1.0)
@@ -189,6 +212,10 @@ class TestMotionAuthority(unittest.TestCase):
                                     windows=[dict(start=0,end=4,use='inspection',evergreen=False)],
                                     sensitive_seconds=[])) for i in (1, 2)]
         seen = []
+        rendered = b'mocked-render-output'
+        def fake_render(plan, media, destination):
+            seen.append(plan.get('motion', 'a'))
+            Path(destination).write_bytes(rendered)
         with tempfile.TemporaryDirectory() as out, chdir(out), \
                 mock.patch.dict(os.environ, {'TF_OWNER_BUNDLE': 'test' if owner else '',
                                              'TF_OWNER_CONTEXT': str(Path(out, 'context.json')),
@@ -200,7 +227,7 @@ class TestMotionAuthority(unittest.TestCase):
                 mock.patch.object(direct, 'shot_ends', return_value='sheet.jpg'), \
                 mock.patch.object(direct, 'img_part', return_value={}), \
                 mock.patch.object(direct, 'ai', return_value=dict(score=5, revisions=['x'])) as review, \
-                mock.patch.object(direct.render, 'render', side_effect=lambda p, m, o: seen.append(p.get('motion', 'a'))):
+                mock.patch.object(direct.render, 'render', side_effect=fake_render):
             Path('studio-inputs.json').write_text(json.dumps({s['src']: {} for s in sources}))
             Path('context.json').write_text(json.dumps({s['digest']: {} for s in sources}))
             if deferred:
@@ -210,7 +237,13 @@ class TestMotionAuthority(unittest.TestCase):
             receipt = json.loads(Path(out, 'review.json').read_text())
             self.assertEqual(receipt['status'], 'awaiting_owner_review')
             self.assertEqual(receipt['reviews'], [])
-            self.assertEqual(receipt['benchmark']['status'],'not_requested')
+            import hashlib
+            self.assertEqual(receipt['benchmark']['status'],'awaiting_independent_voice_review')
+            self.assertIsNone(receipt['benchmark']['score'])
+            self.assertEqual(receipt['benchmark']['rendered_sha256'],hashlib.sha256(rendered).hexdigest())
+            sealed=json.loads(Path(out,'plan.json').read_text())
+            self.assertEqual(receipt['benchmark']['voice_brief_sha256'],sealed['creative_brief_sha256'])
+            self.assertTrue(sealed['creative_brief'])
             self.assertEqual(json.loads(Path(out,'plan.json').read_text())['benchmark_review'],receipt['benchmark'])
             self.assertEqual(plan.call_count, 1)
             review.assert_not_called()

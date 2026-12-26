@@ -25,6 +25,6 @@ python3 scripts/studio/haul.py "$PRIVATE/edit.json" --preview "$PRIVATE/new.mp4"
 
 ## Acceptance
 
-The full reference uses 980 frames at 24 fps. A two-card single visit uses 467 frames. Check the exported frame count, each reveal and the total. The output is a silent 1080 × 1920 private review with no publishing step. A timed preview is insufficient evidence of automatic delivery.
+The full reference uses 980 frames at 24 fps. A two-card single visit uses 467 frames. The sheet stays in those reference frames; the export and any prepared clip are 30 fps (1225 and 584 frames). Check the exported frame count, each reveal and the total. The output is a silent 1080 × 1920 private review with no publishing step. A timed preview is insufficient evidence of automatic delivery.
 
 Run `python3 -m unittest discover -s scripts/studio -p test_haul.py` to check receipt changes, missing evidence, timing, visual onsets and actual encoding.

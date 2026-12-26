@@ -15,9 +15,10 @@ from PIL import Image, ImageDraw, ImageOps
 import edit_examples as edits
 from edit_examples import require, filled, frame
 import motion
-from render import GREEN, GOLD, CREAM, WHITE, J, M, logo
+from effects_library import quality_profile
+from render import GREEN, GOLD, CREAM, WHITE, J, M, logo, encode_args
 
-FPS = 24
+FPS = motion.FPS
 W, H = 1080, 1920
 
 
@@ -174,6 +175,16 @@ def assemble(data):
     return plan
 
 
+def on_delivery_clock(plan):
+    """The hand edit is written in 24 fps reference frames. Same seconds at the delivery rate."""
+    plan = deepcopy(plan)
+    for s in plan["shots"]:
+        s["cues"] = {k: motion.F(v) for k, v in s["cues"].items()}
+        s["start"], s["end"] = motion.F(s["start"]), motion.F(s["end"])
+    plan.update(fps=FPS, frames=motion.F(plan["frames"]))
+    return plan
+
+
 def checked_media(data, plan, directory):
     """Bind each prepared clip to the exact bytes reviewed, before decoding any picture."""
     seen = set()
@@ -196,7 +207,7 @@ def checked_media(data, plan, directory):
             seen.add(digest)
         if path.suffix.lower() == ".mp4":
             require(
-                edits.probe(path) == shot["end"] - shot["start"], "Conform clip to reviewed shot length"
+                edits.probe(path, FPS) == shot["end"] - shot["start"], "Conform clip to reviewed shot length"
             )
         else:
             require(
@@ -259,23 +270,23 @@ def plate(shot, data, plan):
         line(f'{plan["first_count"]} finds.', 1080, 110)
         line(money(plan["paid_cents"]) + " total.", 1228, 114, GOLD, cues["cost"])
         if data.get("observation"):
-            line(data["observation"], 1400, 59, WHITE, cues["cost"] + 20)
+            line(data["observation"], 1400, 59, WHITE, cues["cost"] + motion.F(20))
     elif name == "return":
         line(trip["reason"], 1170, 88)
-        line(trip["purpose"], 1290, 90, GOLD, 7)
+        line(trip["purpose"], 1290, 90, GOLD, motion.F(7))
     elif name == "discovery":
         line(trip["first"], 1450, 84, WHITE, cues["first_mark"], cues["second_item"])
         line(trip["second"], 1450, 84, GOLD, cues["second_item"])
     elif name == "second_cost":
         line(trip["unit_name"], 1130)
-        line(money(trip["unit_cents"]) + " each.", 1260, 100, GOLD, 5)
+        line(money(trip["unit_cents"]) + " each.", 1260, 100, GOLD, motion.F(5))
     elif name == "close":
         a, b = plan["paid_cents"], plan["extra_cents"]
         total = f"{money(a)} + {money(b)} = {money(a+b)}" if trip else f"TOTAL   {money(a)}"
         line(total, 1025, 47, GOLD, mono=True)
         line(data["closing"], 1148, 86)
-        line(data["last_line"].replace("{extra}", money(plan["extra_cents"])), 1270, 86, GOLD, 7)
-        line("@thriftyflippaz", 1460, 37, CREAM, 13, mono=True)
+        line(data["last_line"].replace("{extra}", money(plan["extra_cents"])), 1270, 86, GOLD, motion.F(7))
+        line("@thriftyflippaz", 1460, 37, CREAM, motion.F(13), mono=True)
     return layers
 
 
@@ -336,7 +347,7 @@ def composite(s, image, layers, f):
     for tile, x, y, at, until in layers:
         if f < at or (until is not None and f >= until):
             continue
-        a = motion.ease((f - at + 1) / 9)
+        a = motion.ease((f - at + 1) / motion.F(9))
         mask = tile.getchannel("A")
         if a < 1:
             mask = mask.point(lambda p: round(p * a))
@@ -350,7 +361,7 @@ def shade():
 
 
 def render(data, directory, output):
-    plan = assemble(data)
+    plan = on_delivery_clock(assemble(data))
     checked_media(data, plan, directory)
     require(output.suffix == ".mp4" and not output.exists(), "Choose a fresh .mp4")
     with tempfile.TemporaryDirectory(dir=output.parent) as tmp:
@@ -367,18 +378,11 @@ def render(data, directory, output):
             "-s",
             f"{W}x{H}",
             "-r",
-            "24",
+            str(FPS),
             "-i",
             "pipe:0",
             "-an",
-            "-c:v",
-            "libx264",
-            "-preset",
-            "veryfast",
-            "-crf",
-            "17",
-            "-pix_fmt",
-            "yuv420p",
+            *encode_args(quality_profile()),
             "-movflags",
             "+faststart",
             str(result),
@@ -392,7 +396,7 @@ def render(data, directory, output):
             finally:
                 enc.stdin.close()
         require(
-            enc.returncode == 0 and edits.probe(result) == plan["frames"], "Incorrect delivery length"
+            enc.returncode == 0 and edits.probe(result, FPS) == plan["frames"], "Incorrect delivery length"
         )
         output.hardlink_to(result)
     return plan

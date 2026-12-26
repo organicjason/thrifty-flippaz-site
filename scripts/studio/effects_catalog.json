@@ -58,11 +58,93 @@
       "frames": 108,
       "launcher": "render_manifest.py",
       "reference_role": "rejected"
+    },
+    "optical-acquisition": {
+      "scene": "Optical-Acquisition.blend",
+      "frames": 120,
+      "launcher": "native_acquisition.py",
+      "reference_role": "owner-recipe"
     }
   },
   "expanded_archive": {
     "name": "TF-Effects-Library-v2.zip",
     "sha256": "155680ee4926dda442e84ae90ecf67147e916c22750fedab25d879ff227a0b6d",
     "contains": "Original sealed core plus five physical asset files; pinned model weights installed on demand"
+  },
+  "quality_profiles": {
+    "default": "final",
+    "profiles": {
+      "preview": {
+        "cycles": {
+          "samples": 32,
+          "min_samples": 0,
+          "noise_threshold": 0.1,
+          "plate_samples": 8,
+          "denoise": true,
+          "resolution_scale": 50
+        },
+        "encode": {
+          "preset": "veryfast",
+          "crf": 23,
+          "audio_kbps": 128
+        },
+        "analysis": {
+          "plate": [
+            270,
+            480
+          ],
+          "tapir": 256,
+          "video_depth": 224,
+          "track_jitter_px": 24.0
+        },
+        "plane": {
+          "flow_rms_px": 4.0,
+          "pose_rms_px": 24.0
+        },
+        "gate": false
+      },
+      "final": {
+        "cycles": {
+          "samples": 128,
+          "min_samples": 32,
+          "noise_threshold": 0.01,
+          "plate_samples": 64,
+          "denoise": true,
+          "resolution_scale": 100
+        },
+        "encode": {
+          "preset": "slow",
+          "crf": 16,
+          "audio_kbps": 256
+        },
+        "analysis": {
+          "plate": [
+            1080,
+            1920
+          ],
+          "tapir": 512,
+          "video_depth": 392,
+          "track_jitter_px": 8.0
+        },
+        "plane": {
+          "flow_rms_px": 1.5,
+          "pose_rms_px": 4.0
+        },
+        "gate": true
+      }
+    },
+    "delivery": {
+      "width": 1080,
+      "height": 1920,
+      "fps": 30,
+      "gop_seconds": 2,
+      "max_video_mbps": 25,
+      "integrated_lufs": -18.0,
+      "lufs_tolerance": 1.0,
+      "true_peak_dbtp": -1.0,
+      "limiter_dbtp": -2.0,
+      "max_gain_db": 12.0,
+      "av_sync_ms": 42
+    }
   }
 }
