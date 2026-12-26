@@ -5,6 +5,11 @@
 name: Studio episode
 on:
   workflow_dispatch:
+    inputs:
+      toolset_only:
+        description: Verify tools without rendering
+        type: boolean
+        default: false
   push:
     branches: [codex/studio-optical-acquisition-20261224]
     paths: [config/studio-episode-run.txt]
@@ -77,15 +82,19 @@ jobs:
           echo "TF_VFX_LIBRARY=$TF_VFX_LIBRARY" >> "$GITHUB_ENV"
       - name: Check the tools, then render the episode
         env:
+          TOOLSET_ONLY: ${{ inputs.toolset_only }}
           RCLONE_CONFIG: ${{ runner.temp }}/rclone.conf
         run: |
           umask 077
           blender --version | head -1
-          count=$(python3 scripts/studio/effects_library.py list | grep -cE '^[a-z]+\.[a-z]+' || true)
+          python3 scripts/studio/effects_library.py verify "$TF_VFX_LIBRARY"
+          count=$(python3 scripts/studio/effects_library.py list | python3 -c 'import json,sys; print(len(json.load(sys.stdin)["nodes"]))')
+          test "$count" -gt 0
           echo "Toolset ready: Blender, effects pieces listed: $count" | tee -a "$GITHUB_STEP_SUMMARY"
+          if [ "$TOOLSET_ONLY" = true ]; then echo "COMPLETED toolset verification only" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
           mkdir -p "$RUNNER_TEMP/ep"
-          rclone copy tf:02_INDEXED_VAULT/_pipeline/episode "$RUNNER_TEMP/ep" --drive-skip-shortcuts || true
-          if ! test -s "$RUNNER_TEMP/ep/plan.json"; then echo "Toolset check only: no episode waiting" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          rclone copy tf:02_INDEXED_VAULT/_pipeline/episode "$RUNNER_TEMP/ep" --drive-skip-shortcuts
+          if ! test -s "$RUNNER_TEMP/ep/plan.json"; then echo "::error::Episode input plan missing"; exit 1; fi
           cd "$RUNNER_TEMP/ep"
           set +e
           python3 "$GITHUB_WORKSPACE/scripts/studio/render.py" plan.json . episode.mp4 rendered.json > render.log 2>&1
