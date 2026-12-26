@@ -65,10 +65,8 @@ jobs:
           status=$?
           set -e
           grep -E '^COMPLETED small copies: [0-9]+ saved, [0-9]+ not in the library$' "$RUNNER_TEMP/copies.log" | tee -a "$GITHUB_STEP_SUMMARY" || true
-          if [ "$status" -ne 0 ]; then
-            rclone copyto "$RUNNER_TEMP/copies.log" "tf:02_INDEXED_VAULT/_pipeline/measure/copies-failed-$GITHUB_RUN_ID.txt" --immutable --drive-skip-shortcuts
-            exit "$status"
-          fi
+          rclone copyto "$RUNNER_TEMP/copies.log" "tf:02_INDEXED_VAULT/_pipeline/measure/copies-$GITHUB_RUN_ID.txt" --immutable --drive-skip-shortcuts
+          exit "$status"
   measure:
     needs: copies
     if: >-

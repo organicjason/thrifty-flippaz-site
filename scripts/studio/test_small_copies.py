@@ -34,12 +34,18 @@ class TestSmallCopies(unittest.TestCase):
                 for p in Path(args[2]).iterdir():
                     kept[p.name] = float(real(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(p)], capture_output=True, text=True).stdout)
             said = io.StringIO()
-            with patch.object(C.workspace, 'intake_ids', return_value=({A: 1}, {}, set())), patch.object(C.subprocess, 'run', side_effect=run), \
+            with patch.object(C, 'library', return_value={A}), patch.object(C.subprocess, 'run', side_effect=run), \
                  patch.object(C.workspace, 'fetch', side_effect=lambda _, d: Path(shutil.copy(src, d))), contextlib.redirect_stdout(said):
                 C.run(request)
         self.assertEqual(sorted(kept), ['A'*12+'-000000.mp4', 'A'*12+'-001500.mp4'])
         self.assertTrue(all(abs(v-1) < .1 for v in kept.values()), kept)
         self.assertEqual(said.getvalue().strip(), 'COMPLETED small copies: 2 saved, 1 not in the library')
+
+    def test_the_library_is_camera_clips_only(self):
+        rows = [dict(Path='IMG_1.MOV', ID=A), dict(Path='ScreenRecording_12-23-2026 1.mp4', ID=B), dict(Path='x.png', ID='C'*28)]
+        out = lambda args, **kw: subprocess.CompletedProcess(args, 0, json.dumps(rows if args[1] == 'lsjson' else dict(folder='f')).encode())
+        with patch.object(C.subprocess, 'run', side_effect=out), patch('video_source.intake_remote', return_value='tf,root_folder_id=f:'):
+            self.assertEqual(C.library(), {A})
 
     def test_long_or_malformed_requests_are_refused(self):
         with tempfile.TemporaryDirectory() as tmp:

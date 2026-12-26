@@ -28,11 +28,22 @@ def read_request(path):
     return copies
 
 
+def library():
+    """IDs of the owner's camera clips in his one approved intake folder. One listing; no label is read or changed."""
+    from video_source import intake_remote
+    from video_timeline import screen_name
+    def read(*args):
+        return json.loads(subprocess.run(['rclone', *args, '--drive-skip-shortcuts'], check=True, capture_output=True, timeout=150).stdout)
+    remote = intake_remote(read('cat', 'tf:02_INDEXED_VAULT/_pipeline/capture-source.json'))
+    return {r['ID'] for r in read('lsjson', remote, '--files-only') if Path(r['Path']).suffix.lower() in ('.mov', '.mp4', '.m4v')
+            and not screen_name(r['Path']) and not r['Path'].lower().startswith(('studio-', 'copy_'))}
+
+
 def shrink(src, at, seconds, out):
     from render import TONEMAP, hdr
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(at), '-i', str(src), '-t', str(seconds), '-map', '0:v:0', '-map', '0:a:0?',
                     '-vf', (TONEMAP if hdr(str(src)) else '') + "scale='if(gt(iw,ih),1920,1080)':-2,format=yuv420p",
-                    '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-maxrate', '6500k', '-bufsize', '6500k', '-r', '30',
+                    '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-maxrate', '6500k', '-bufsize', '6500k', '-r', '30',
                     '-c:a', 'aac', '-b:a', '128k', '-ac', '2', '-ar', '48000', '-map_metadata', '-1', str(out)], check=True, timeout=600)
     if not 0 < out.stat().st_size <= BYTES:
         raise ValueError('Copy is too large')
@@ -43,7 +54,7 @@ def run(request):
     if not copies:
         print('COMPLETED small copies: 0 saved, 0 not in the library')
         return
-    live = workspace.intake_ids()[0]
+    live = library()
     saved = 0
     with tempfile.TemporaryDirectory() as tmp:
         out = Path(tmp)/'out'; out.mkdir()
@@ -57,6 +68,8 @@ def run(request):
         if saved:
             subprocess.run(['rclone', 'sync', str(out), FOLDER, '--checksum', '--drive-skip-shortcuts', '--max-delete', str(MOMENTS)], check=True, timeout=900)
     print(f'COMPLETED small copies: {saved} saved, {sum(k not in live for k in copies)} not in the library')
+    if not saved:
+        raise SystemExit('No requested clip is in the library')
 
 
 if __name__ == '__main__':
