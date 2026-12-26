@@ -92,6 +92,7 @@ Use the [running jokes and business milestones](RUNNING_JOKES.md) alongside the 
 - Craigslist, Posting fees: https://www.craigslist.org/about/help/posting_fees
 
 ## Log (newest first; one line per change)
+- 2026-12-25: Two finished videos with code names in the review folder are Just Looking (Dec 14) and Just Looking (Dec 18). The Dec 18 one uses the same Goodwill walk-up clip as Supposed To Be Working; Jay decides which stays. The Heelys video is in neither Drive by title, text or date.
 - 2026-12-25: No creative freedom unless Jay gives it. `config/jay_rules.json` holds his rules; the lock refuses any choice of order, subject, graphics, pace, music, words or ending with no rule behind it. Guessed calendar dates and guessed filler removed. The studio-episode toolset check passed on GitHub (Blender, effects library, tracking weights installed); no episode rendered there yet.
 - 2026-12-25: The content calendar exists now (docs/CONTENT_CALENDAR.md). Every episode fills a dated slot tied to a bucket in story_bible.json; filler is held for gaps. Social posting has been stopped since Dec 18 (#357) and stays stopped until Jay resumes it.
 - 2026-12-25: Every finished video with notes (14) is now an example, not just Patina and Major Score. `next_episode.py` packs how each was built, its lines, callbacks that share something concrete with the new story, and the 26 built techniques. The lock requires one callback, lessons from three finished videos and three library moves.
