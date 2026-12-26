@@ -1,0 +1,103 @@
+# Render one episode with the full toolset: official Blender, the 31-piece effects library, tracking, masks and depth.
+# Jay, 2026-12-25: asking for a video means the pipeline's own tools make it. Free: no model key, no Director, no publishing.
+# An agent starts it by adding a line to config/studio-episode-run.txt. The private plan and media sit in Drive
+# _pipeline/episode; scripts/studio/episode_gate.py refuses anything not made from his story or without these tools.
+name: Studio episode
+on:
+  workflow_dispatch:
+  push:
+    branches: [codex/studio-optical-acquisition-20261224]
+    paths: [config/studio-episode-run.txt]
+permissions:
+  contents: read
+concurrency:
+  group: studio-episode
+  cancel-in-progress: false
+jobs:
+  episode:
+    if: >-
+      github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && github.run_attempt == 1 &&
+      github.ref_name == 'codex/studio-optical-acquisition-20261224'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone libheif-examples python3-venv nodejs npm libxi6 libxxf86vm1 libxfixes3 libxrender1 libxkbcommon0 libsm6 libice6 libgl1 libegl1
+      - name: Install the documented official Blender with OpenImageDenoise
+        run: |
+          # Ubuntu's 4.0.2 package is built without any denoiser and predates the saved 4.3 scenes.
+          cd "$RUNNER_TEMP"
+          base=https://download.blender.org/release/Blender4.3
+          curl --fail --location --max-time 300 --silent --show-error -O "$base/blender-4.3.2-linux-x64.tar.xz"
+          curl --fail --location --max-time 60 --silent --show-error -O "$base/blender-4.3.2.sha256"
+          grep ' blender-4.3.2-linux-x64.tar.xz$' blender-4.3.2.sha256 | sha256sum -c -
+          tar xJf blender-4.3.2-linux-x64.tar.xz && rm blender-4.3.2-linux-x64.tar.xz
+          echo "$RUNNER_TEMP/blender-4.3.2-linux-x64" >> "$GITHUB_PATH"
+      - name: Install Studio, tracking and depth
+        run: |
+          /usr/bin/python3 -m venv "$RUNNER_TEMP/studio"
+          "$RUNNER_TEMP/studio/bin/python" -m pip install -q -r scripts/studio/requirements.txt "numpy<2.2" "opencv-python-headless<4.12"
+          "$RUNNER_TEMP/studio/bin/python" -m pip install -q torch==2.5.1 torchvision==0.20.1 --index-url https://download.pytorch.org/whl/cpu
+          "$RUNNER_TEMP/studio/bin/python" -m pip install -q -r scripts/studio/requirements-vfx.txt
+          echo "$RUNNER_TEMP/studio/bin" >> "$GITHUB_PATH"
+      - name: Drive sign-in
+        env:
+          VIDEO_DRIVE_JSON: ${{ secrets.VIDEO_DRIVE_JSON }}
+          G_ID: ${{ secrets.VIDEO_CLIENT_ID }}
+          G_SECRET: ${{ secrets.VIDEO_CLIENT_SECRET }}
+          G_TOKEN: ${{ secrets.VIDEO_REFRESH_TOKEN }}
+        run: |
+          /usr/bin/python3 - <<'PY'
+          import json, os, pathlib
+          raw = os.environ.get('VIDEO_DRIVE_JSON') or ''
+          c = lambda k: os.environ.get(k, '').strip().strip('"').strip()
+          cred = json.loads(raw) if raw.strip() else dict(client_id=c('G_ID'), client_secret=c('G_SECRET'), refresh_token=c('G_TOKEN'))
+          if cred.get('provider') == 'rclone':
+              cred.update(client_id='', client_secret='')
+          tok = json.dumps(dict(access_token='expired', refresh_token=cred['refresh_token'], token_type='Bearer', expiry='2000-01-01T00:00:00Z'))
+          base = 'type = drive\nscope = drive\nclient_id = %s\nclient_secret = %s\ntoken = %s\n' % (cred.get('client_id', ''), cred.get('client_secret', ''), tok)
+          p = pathlib.Path(os.environ['RUNNER_TEMP']) / 'rclone.conf'
+          p.write_text('[g]\n' + base + '\n[tf]\n' + base + 'root_folder_id = 1swhlbQDTxVyrIR1T5yRi1SF0ACphTkTp\n')
+          p.chmod(0o600)
+          PY
+      - name: Install the owner's effects library
+        env:
+          RCLONE_CONFIG: ${{ runner.temp }}/rclone.conf
+        run: |
+          umask 077
+          rclone copyto tf:02_INDEXED_VAULT/_pipeline/TF-Effects-Library-v2.zip "$RUNNER_TEMP/fx.zip" --drive-skip-shortcuts
+          python3 scripts/studio/effects_library.py install "$RUNNER_TEMP/fx.zip" "$RUNNER_TEMP/studio-effects"
+          export TF_VFX_LIBRARY="$RUNNER_TEMP/studio-effects"
+          (cd "$TF_VFX_LIBRARY/kit" && npm install --no-save --package-lock=false @napi-rs/canvas@0.1.100)
+          python3 scripts/studio/external_vfx.py install
+          python3 scripts/studio/external_vfx.py verify
+          echo "TF_VFX_LIBRARY=$TF_VFX_LIBRARY" >> "$GITHUB_ENV"
+      - name: Check the tools, then render the episode
+        env:
+          RCLONE_CONFIG: ${{ runner.temp }}/rclone.conf
+        run: |
+          umask 077
+          blender --version | head -1
+          count=$(python3 scripts/studio/effects_library.py list | grep -cE '^[a-z]+\.[a-z]+' || true)
+          echo "Toolset ready: Blender, effects pieces listed: $count" | tee -a "$GITHUB_STEP_SUMMARY"
+          mkdir -p "$RUNNER_TEMP/ep"
+          rclone copy tf:02_INDEXED_VAULT/_pipeline/episode "$RUNNER_TEMP/ep" --drive-skip-shortcuts || true
+          if ! test -s "$RUNNER_TEMP/ep/plan.json"; then echo "Toolset check only: no episode waiting" | tee -a "$GITHUB_STEP_SUMMARY"; exit 0; fi
+          cd "$RUNNER_TEMP/ep"
+          set +e
+          python3 "$GITHUB_WORKSPACE/scripts/studio/render.py" plan.json . episode.mp4 rendered.json > render.log 2>&1
+          status=$?
+          set -e
+          if [ "$status" -ne 0 ]; then
+            # Fixed reasons only: the private log goes to Drive.
+            if grep -q 'EPISODE LOCK' render.log; then echo "::error::Episode lock refused this plan"; else echo "::error::Episode render stopped"; fi
+            rclone copyto render.log "tf:02_INDEXED_VAULT/_pipeline/episode-out/render-$GITHUB_RUN_ID.txt" --drive-skip-shortcuts || true
+            exit "$status"
+          fi
+          ffmpeg -v error -y -i episode.mp4 -c:v libx264 -preset slow -b:v 1700k -maxrate 2200k -bufsize 4400k -vf scale=720:-2 -c:a aac -b:a 128k -movflags +faststart phone.mp4
+          rclone copyto episode.mp4 "tf:02_INDEXED_VAULT/_pipeline/episode-out/episode.mp4" --drive-skip-shortcuts --drive-use-trash=false
+          rclone copyto phone.mp4 "tf:02_INDEXED_VAULT/_pipeline/episode-out/phone.mp4" --drive-skip-shortcuts --drive-use-trash=false
+          echo "Rendered one private episode with the full toolset" | tee -a "$GITHUB_STEP_SUMMARY"

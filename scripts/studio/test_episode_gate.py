@@ -13,6 +13,10 @@ PACKET=dict(title='The Warehouse',beat='warehouse/unit_progress',follows='The Be
 PACKET['id']=seal(PACKET);GOOD['episode'].update(packet=PACKET,clips={'a.mp4':['IMG_2',0],'b.mp4':['IMG_3',0]})
 GOOD['shots']=[dict(piece='hook',src='a.mp4',at=0,dur=3,kicker='K',lines=['Nearly','empty.'],graphic_attack_frame=40,**{'from':'fact:0'}),dict(piece='ladder',src='a.mp4',at=3,dur=7,lines=['The totes.'],**{'from':'said:0'}),
  dict(piece='footage',src='b.mp4',at=0,dur=2),dict(piece='hook',src='b.mp4',at=2,dur=2,lines=['A rod.'],**{'from':'said:1'}),dict(piece='hook',src='a.mp4',at=10,dur=4,lines=['Shelf.'],**{'from':'said:2'})]
+fx=dict(nodes=[dict(id='rule.gold')])
+GOOD['shots'][0:0]=[];GOOD['shots']+=[]
+for n in (1,2,4):GOOD['shots'][n]['vfx']=dict(fx)
+GOOD['shots'][2]['vfx']=dict(fx,analysis=dict(track_points=[[.5,.5]]))
 class Lock(unittest.TestCase):
     def bad(self,text,change):
         p=copy.deepcopy(GOOD);change(p);self.assertTrue(any(text in x for x in G.problems(p,LEDGER)),G.problems(p,LEDGER))
@@ -42,7 +46,9 @@ class Lock(unittest.TestCase):
         led['videos'].append(dict(title='Two',date='2026-12-03',order=2));self.assertEqual(choose(story,led,book)[0]['title'],'Three')
         led['videos'][-1]['beat']='treasure_tsunami/hoard';b,w=choose(story,led,book);self.assertIsNone(b);self.assertEqual(w[0]['needs'],['a story beat'])
     def test_look(self):
-        self.bad('only captions, cards',lambda p:p['shots'][1].update(piece='footage'))
+        self.bad('only captions, cards',lambda p:[(x.pop('vfx',None),x.update(piece='footage')) for x in p['shots'][1:]])
+        self.bad('come from it',lambda p:p['shots'][1].pop('vfx'))
+        self.bad('nothing is tracked',lambda p:p['shots'][2]['vfx'].pop('analysis'))
         self.bad('in a row',lambda p:p.update(shots=[p['shots'][0]]*4+p['shots'][1:]))
         self.bad('not a pile',lambda p:p.update(boundaries=[dict(picture=k) for k in('whip_pan','flash_cut','zoom_punch')]))
         self.bad('no hook',lambda p:p['shots'][0].pop('kicker'))

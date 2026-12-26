@@ -12,6 +12,7 @@ import re
 ROOT = Path(__file__).resolve().parents[2]
 LEDGER = ROOT/'config'/'finished_videos.json'
 PLAIN = {'hook', 'photo_card', 'footage'}      # captions, cards and clips: the base, never the whole idea
+TOOL_SHOTS = 3                                 # shots drawn by the owner's own effects library
 PLAIN_RUN, FULL_SECONDS, REUSE_SECONDS, HOOK_FRAMES = 3, 12, 1.0, 75
 SMALL = {'the', 'a', 'an', 'and', 'with', 'of', 'to', 'in', 'on', 'my', 'i', 'thrifty', 'flippaz', 'department', 'episode'}
 
@@ -111,8 +112,13 @@ def problems(plan, ledger=None):
                     out.append(f"shot {i}: this footage is already in {v['title']}")
                     break
     kinds = [s.get('piece') for s in shots]
-    if not set(kinds)-PLAIN:
+    if not set(kinds)-PLAIN and not any(s.get('vfx') for s in shots):
         out.append('only captions, cards and clips: the visual idea is not on screen')
+    drawn = [s for s in shots if (s.get('vfx') or {}).get('nodes')]
+    if len(drawn) < TOOL_SHOTS:
+        out.append(f'only {len(drawn)} shots use the effects library; the graphics have to come from it')
+    if not any((s.get('vfx') or {}).get('analysis') or (s.get('vfx') or {}).get('projection') or s.get('native_scene') for s in shots):
+        out.append('nothing is tracked to the footage and no Blender scene is used')
     run = 0
     for i, k in enumerate(kinds):
         run = run+1 if k in ('hook', 'photo_card') else 0
@@ -140,5 +146,10 @@ def check(plan):
     if not is_full_video(plan):
         return
     found = problems(plan)
+    try:
+        from effects_library import root_from_env
+        root_from_env()
+    except Exception:
+        found.append('the toolset is not installed here: send it through .github/workflows/studio-episode.yml')
     if found:
         raise SystemExit('EPISODE LOCK: not rendering.\n- '+'\n- '.join(dict.fromkeys(found)))
