@@ -47,6 +47,12 @@ class TestSmallCopies(unittest.TestCase):
         with patch.object(C.subprocess, 'run', side_effect=out), patch('video_source.intake_remote', return_value='tf,root_folder_id=f:'):
             self.assertEqual(C.library(), {A})
 
+    def test_it_runs_on_its_own_like_the_job_does(self):
+        # The job starts this file directly, without the test runner's import paths.
+        code = "import runpy,sys; m=runpy.run_path(sys.argv[1]); import video_source, video_timeline, render"
+        done = subprocess.run([sys.executable, '-c', code, str(Path(C.__file__).resolve())], capture_output=True, text=True, cwd='/')
+        self.assertEqual(done.returncode, 0, done.stderr[-400:])
+
     def test_long_or_malformed_requests_are_refused(self):
         with tempfile.TemporaryDirectory() as tmp:
             for bad in ({A: [[0, 30]]}, {'x': [[0, 1]]}, {A: []}, {A: [[0, 1]]*25}):

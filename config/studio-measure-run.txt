@@ -3,3 +3,4 @@
 2026-12-25 run 2: the first ten clips, after the speech fix
 2026-12-25 run 3: small private copies for one episode, no measuring
 2026-12-25 run 4: same copies, reading one folder list instead of every label
+2026-12-25 run 5: the rest of the same morning

@@ -9,8 +9,10 @@ import json
 from pathlib import Path
 import re
 import subprocess
+import sys
 import tempfile
 
+sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parents[1])]
 import workspace
 
 FOLDER = 'tf:02_INDEXED_VAULT/_pipeline/small-copies'
