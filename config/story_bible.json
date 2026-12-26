@@ -481,7 +481,7 @@
         "Story_Cut"
       ],
       "editorial_threads": [
-        "backlog_savings",
+        "backlog_savings", "treasure_tsunami",
         "warehouse"
       ],
       "repeatable": true,
@@ -516,7 +516,7 @@
         "Story_Cut"
       ],
       "editorial_threads": [
-        "backlog_savings"
+        "backlog_savings", "treasure_tsunami"
       ],
       "repeatable": true,
       "beats": [

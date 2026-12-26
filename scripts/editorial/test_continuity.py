@@ -113,7 +113,7 @@ class TestContinuity(unittest.TestCase):
         sys.path.insert(0,str(ROOT/"scripts/studio"))
         import creative_brief as cb
         expected={"Perspective","Purchasing","Expertise","Ambition","Hunt","Local sale",
-                  "Language","Delivery","Format","Approval"}
+                  "Language","Delivery","Format","Approval","Foreshadow"}
         rules={r.split("]",1)[0][1:]:r for r in BOOK["rules"] if r.startswith("[")}
         self.assertEqual(set(rules),expected)
         for series in BIBLE["series"]:

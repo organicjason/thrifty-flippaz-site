@@ -439,6 +439,8 @@ def validate(plan, sources, facts, sharp, *, activity_only=False, owner_bundle=F
         if s.get('piece') == 'chat' or 'bubbles' in s:
             probs.append('Use the original message crop only')
             continue
+        if s.get('piece')=='photo_card' and any(x['src']==s.get('src') and x['kind']=='video' for x in sources):
+            probs.append(f"shot {i}: piece cannot hold a video: photo_card frames a still photo")
         if s.get('piece') not in render.PIECES and not ((activity_only or owner_bundle) and s.get('piece')=='footage'):
             probs.append(f"shot {i}: unknown piece {s.get('piece')}"); continue
         src = known.get(s.get('src'))
@@ -1299,7 +1301,7 @@ def bind_shot(i,shot,slots,aliases,known):
     if policy.get('subject')=='screen':
         pieces=['footage']
     else:
-        pieces=[k for k in render.PIECES if k!='chat' and (k!='title_card' or src['kind']=='video')]+['footage']
+        pieces=[k for k in render.PIECES if k!='chat' and (k!='title_card' or src['kind']=='video') and (k!='photo_card' or src['kind']!='video')]+['footage']
     if piece=='tag' or piece=='reveal' and shot.get('technique')=='sold_reveal_hold':
         if not owner_item_picture(policy,use):return Problem(f'Shot {i}: missing item evidence for chosen technique',chose=sel)
     min_frames=MO.MIN_FOOTAGE_F if piece=='footage' else render.piece_min_frames(piece,rows=len(shot.get('rows') or []),tag=bool(shot.get('tag')))

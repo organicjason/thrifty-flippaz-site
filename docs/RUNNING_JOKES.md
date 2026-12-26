@@ -34,7 +34,7 @@ The coffee shop can be a real workspace or an actual pickup location. Occasional
 
 **Catch-up line**  “The coffee shop doubles as my office.”
 
-**Visual cue**  Frame the same cup at the start. Later, cut straight from a buyer inquiry to the cup. The audience can supply the word office.
+**Visual cue**  Open on Jay walking up to the coffee shop, the pan toward people's coffee and the slow pan off; that is the part he uses. Then the same cup. Then the message and sales screenshots, which decide the day. Frame the same cup at the start. Later, cut straight from a buyer inquiry to the cup. The audience can supply the word office.
 
 | Stage | What happened | Possible line |
 | --- | --- | --- |
@@ -70,17 +70,19 @@ The trunk is inventory, the car is the building and the storage unit is expansio
 
 **Where we are**  The trunk haul and storage rental are established. A completed move needs its own proof.
 
-**What to watch for**  Repeat the trunk angle when stock moves and the car gets its space back.
+**What to watch for**  Repeat the trunk angle when stock moves and the car gets its space back. The unit is not at the rendering yet. Outgrowing the 5 x 10 is a possibility, not an event.
 
 **Catch-up line**  “I’ve been running the warehouse out of my trunk.”
 
-**Visual cue**  Use the trunk latch as a transition. Match it to the storage door on moving day. Let the empty trunk be the reveal.
+**Visual cue**  Use the trunk latch as a transition. Match it to the storage door on moving day. Let the empty trunk be the reveal. Every storage unit photo belongs to its progress. Jay's own 3D renderings show the bigger vision next to where it really is.
 
 | Stage | What happened | Possible line |
 | --- | --- | --- |
 | Setup | The weekly pile appears in the trunk | I forgot how much I bought this week. Then I opened the warehouse. |
 | Callback | The storage rental is new and the move is underway | Big news. We’re opening a second location. |
 | Advance | Stock has actually moved out of the car | I can finally drive away from work without taking the warehouse with me. |
+| Callback | Jay's 3D rendering of the unit is beside a real, dated photo of it | This is the plan. This is the unit. |
+| Advance | Two dated photos of the unit show real progress | The second location is starting to look like the brochure. |
 
 ### First Dibs / Sharing the hunt
 
@@ -123,6 +125,26 @@ A risky buy works out quickly enough to encourage the very habit Jay was questio
 | Advance | A second verified result reinforces the original decision | Once could’ve been luck. Twice is starting to sound like a business plan. |
 | Reversal | Another item is still sitting after a verified interval | The coat sold in eight days. This one apparently has a longer-term vision. |
 
+### What I Didn't Buy
+
+Jay finds a lot more cool stuff than he buys. Somebody who just wanted to own something cool would buy it; he passes when the margin is not there. The standard is the story, not the seller, the store or the buyer.
+
+**Origin**  Jay, Dec 25: the research windows show he does not buy everything and does not find treasure every time. His example: $60 at Goodwill on two items to make $40 on one is not enough meat.
+
+**Where we are**  Research windows and in-store photos of passed items are kept on purpose.
+
+**What to watch for**  Record bought, passed or fake for each lookup, with his reason. A lookup alone does not say which.
+
+**Catch-up line**  “I pass on more cool stuff than I buy.”
+
+**Visual cue**  The object in the store first, then the real lookup, then the pass. The store photo may come from his own Google AI identification screenshot.
+
+| Stage | What happened | Possible line |
+| --- | --- | --- |
+| Setup | Jay passed on a researched item because the margin was not there | Cool? Yes. Not enough meat there. |
+| Callback | Jay passed on a researched item for its condition | Right piece. Wrong condition. Back on the rack. |
+| Callback | The item was checked and Jay called it fake | This one's a lesson, not a find. |
+
 ### Fumes and a dream
 
 Sometimes the sourcing budget depends on that morning’s work. The comedy is in the logistics. The persistence is real.
@@ -147,21 +169,23 @@ Sometimes the sourcing budget depends on that morning’s work. The comedy is in
 
 The work predates the tracking. Let an ordinary milestone show the scale of the operation and how far it has come.
 
-**Origin**  Jay was already working on the business when tracking began.
+**Origin**  Jay was already working on the business when tracking began. He started flipping again around April 7; the wooden easel photo from that day is the earliest marker.
 
 **Where we are**  Start with a dated baseline. Earlier unknowns stay unknown. The comparison comes after a second observation.
 
-**What to watch for**  Compare two dated observations of the same measure. Count the work that got finished, including the work done by sharing the hunt.
+**What to watch for**  Compare two dated observations of the same measure. Count the work that got finished, including the work done by sharing the hunt. Keep every package drop-off, even four or five packages, over about three months. Jay, Dec 25: six months earlier he carried them all in one arm; now it takes four giant shopping totes.
 
 **Catch-up line**  “I’ve been building this thing for a while. We just started keeping score.”
 
-**Visual cue**  Pair the same action, object or place across two dates. Keep the first and latest states visible long enough to compare.
+**Visual cue**  Pair the same action, object or place across two dates. Keep the first and latest states visible long enough to compare. Package drop-offs are the running measure: a small one now is the before for later.
 
 | Stage | What happened | Possible line |
 | --- | --- | --- |
 | Setup | The first reliable tracking record is in hand | I’ve been doing this a while. I just started keeping score. |
 | Callback | The same measure shows documented progress over a week | I was going to tell you I got nothing done this week. Unfortunately, I kept records. |
 | Advance | A completed milestone frees up time for another hunt | Finally got caught up. So I went out and found more work. |
+| Setup | A real package drop-off is on camera while the count is still small | This is what a drop-off looks like right now. Remember it. |
+| Advance | Two dated drop-offs show the packages have grown | I used to carry these in one arm. |
 
 ### Still on the Hunt
 
@@ -242,6 +266,27 @@ Jay buys, researches, puts finds aside, keeps selling previous inventory, redisc
 | Callback | An actual backlog/haul is documented before listing | I've been making deposits into my procrastination account. |
 | Advance | A real listing drop from the backlog with distinct item count | Procrastination finally paying off. I actually listed it. |
 | Advance | Actual completed sales after the drop are linked to that stock | My procrastination is basically a savings account. |
+
+### The Treasure Tsunami
+
+Told as mythical lore, Ancient Greek style, the Thrifty Flippaz way: the thrift gods, Goodwiltiets and Thrift Maximus, foretold it. Jay hoards the treasure, buying every opportunity that presents itself, until the tsunami of listed product lands. It is the big arc over the hoarding, not a claim about sales.
+
+**Origin**  Jay, Dec 25: much treasure gathered and hoarded until there is a treasure tsunami; prophecy by the thrift gods, Goodwiltiets and Thrift Maximus.
+
+**Where we are**  Dec 25: still hoarding. A lot of good stuff collected, not listed yet. The tsunami is coming and has not landed.
+
+**What to watch for**  Collect the hoarding as it happens. Hold landfall until the mass listing is real; then more sales, more motion, estate sales and yard sales.
+
+**Catch-up line**  “I've been hoarding treasure. There's a tsunami coming.”
+
+**Visual cue**  Real hauls, carloads, bins and the storage unit filling up carry the legend. The lore is in the telling; the treasure on screen is always the real thing. The mass listing is the wave.
+
+| Stage | What happened | Possible line |
+| --- | --- | --- |
+| Setup | A real carload, haul or pile of unlisted finds is on camera | The thrift gods foretold it. Hoard the treasure, and the tsunami will come. |
+| Callback | Another real haul joins the hoard, or the backlog is being organized and inventoried | The prophecy speaks of a man with no more room in the car. |
+| Advance | The mass listing actually happens, with a real count | And so it was written. The treasure tsunami has landed. |
+| Advance | Real sales, or estate and yard sale buying, after the mass listing | The gods were paid. Back to the hunt. |
 
 ### Lowered Expectations
 
@@ -341,6 +386,7 @@ Occasional challenge: a genuine $20 sale or clearly stated $20 starting bankroll
 - Rationalization is the joke, not an endorsement or implication of theft, deception, or irresponsible financial advice. Use actual work, sale, listing, and purchase evidence.
 - For Lowered Expectations, distinguish research/asking from sold prices and use only accurate elapsed time and real markdown history. Audio requires the existing approval and platform clearance.
 - An archive counter counts the distinct photos or catalog subjects on screen; 'thousands' is Jay's rough lifetime statement, not an exact ledger total. Sold historical finds are not current offers.
+- [Foreshadow] When Jay says in a clip what it is for or what it connects to, use that to place the clip in its story and to link it to the next one. It is context, not a line he has to be quoted on.
 
 ## How Claude and Codex carry a joke forward
 

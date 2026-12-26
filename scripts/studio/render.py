@@ -10,6 +10,8 @@ ladder, stat, sticker, signoff. See PIECES below for each piece's fields.
 """
 import json, math, os, subprocess, sys, tempfile
 
+from functools import lru_cache
+
 import motion as MO
 from PIL import Image, ImageDraw, ImageFilter
 
@@ -35,6 +37,7 @@ PIECES = {
     'ladder':     'green panel price ladder rows build in order. fields: kicker, header, rows[{label,price,note,struck,gold}]',
     'stat':       'cream panel totals with bars. fields: kicker, rows[{label,value,frac,gold}], foot',
     'sticker':    'footage + headline + tilted gold tag. fields: lines, tag',
+    'photo_card': 'green brand card: framed photo, gold rule, kicker, white setup line, gold payoff line. fields: kicker, lines',
     'signoff':    'footage strip + cream panel headline + mono sign-off. fields: lines, foot',
 }
 
@@ -390,7 +393,7 @@ def p_signoff(s):
     return STRIP, base, layers
 
 
-BUILD = {k: globals()['p_' + k] for k in PIECES}
+BUILD = {k: globals()['p_' + k] for k in PIECES if k != 'photo_card'}
 
 
 # ---------- B: frame-drawn motion (issue #248), opt-in with plan "motion": "b" ----------
@@ -542,6 +545,97 @@ B_PIECES = {'ladder': p_ladder_b, 'hook': p_hook_b, 'reveal': p_reveal_b, 'stat'
             'sticker': p_sticker_b}
 
 
+CARD_X, CARD_BOX, CARD_RULE = 78, (215, 1065), 1103   # measured on the approved Patina and Photography masters
+
+
+@lru_cache(None)
+def card_base():
+    """The approved green card: lighter at the top, darker toward the bottom corners."""
+    yy, xx = np.mgrid[0:H, 0:W].astype(np.float32)
+    r = np.clip(np.hypot((xx - W / 2) / (W * .95), (yy - H * .2) / (H * .75)), 0, 1)[..., None]
+    return (np.array([20, 69, 45], np.float32) * (1 - r) + np.array([8, 40, 25], np.float32) * r + .5).astype(np.uint8)
+
+
+def photo_card_frames(shot, media, n):
+    """Framed photo (or up to three side by side), gold rule, kicker, white line, gold line.
+    With no photo it is the closing card: logo, rule, centered lines, then the `after` lines."""
+    import cv2
+    names = shot.get('photos') or ([shot['src']] if shot.get('src') else [])
+    if len(names) > 3:
+        raise ValueError('photo_card holds at most three photos')
+    y0, y1 = CARD_BOX
+    gap = 14
+    bw = (W - 2 * CARD_X - gap * (len(names) - 1)) // max(1, len(names))
+    _, _, fx, fy = MO.camera_params(shot)
+    pics = []
+    for name in names:
+        path = os.path.join(media, name)
+        if is_video(path):
+            raise ValueError('photo_card needs a still photo')
+        with Image.open(path) as im:
+            pics.append(MO.prescale(np.asarray(im.convert('RGB')), bw, y1 - y0))
+    grade = shot.get('profile_grade') or {}
+    mask = Image.new('L', (bw, y1 - y0), 0)
+    ImageDraw.Draw(mask).rounded_rectangle((0, 0, bw - 1, y1 - y0 - 1), 16, fill=255)
+    mask = np.asarray(mask, np.float32)[..., None] / 255
+    lines, layers = shot.get('lines', []), []
+    a, b = _split_lines(lines, max(1, len(lines) - 1))
+    # A line that nearly fits is set slightly smaller; only a truly long line wraps.
+    size = HEAD
+    while size > 84 and any(W - 2 * CARD_X < J(size).getlength(l) for l in lines if J(84).getlength(l) <= W - 2 * CARD_X):
+        size -= 2
+    if names:
+        rule = (CARD_X, CARD_RULE, W - CARD_X)
+        tile = canvas(); y = CARD_RULE + 48
+        if shot.get('kicker'):
+            y = kicker(tile, CARD_X, y, shot['kicker'], size=28)
+        y = text_block(tile, CARD_X, y, a, size=size, colors=(WHITE,), shadow=False, maxw=W - 2 * CARD_X)
+        layers.append((_arr(tile), MO.F(5), MO.TEXT_LIFT))
+        if b:
+            tile = canvas(); text_block(tile, CARD_X, y, b, size=size, colors=(GOLD,), shadow=False, maxw=W - 2 * CARD_X)
+            layers.append((_arr(tile), shot.get('graphic_attack_frame', MO.F(16)), MO.TEXT_LIFT))
+        badge = canvas(); put_logo(badge, cx=CARD_X + 86, y=y0 - 75, w=172)
+        layers.append((_arr(badge), MO.F(2), MO.JOKE_LIFT))
+    else:
+        rule = (240, 840, W - 240)
+        badge = canvas(); put_logo(badge, cx=W // 2, y=390, w=350)
+        layers.append((_arr(badge), MO.F(1), MO.JOKE_LIFT))
+        y = 900
+        rows = [(l, 84, WHITE) for l in a] + [(l, 96, GOLD) for l in b] + [(l, 60, WHITE) for l in shot.get('after', [])]
+        starts = [MO.F(7), shot.get('graphic_attack_frame', MO.F(18))]
+        for i, (line, size, col) in enumerate(rows):
+            while J(size).getlength(line) > W - 2 * CARD_X:
+                size -= 2
+            tile = canvas()
+            ImageDraw.Draw(tile).text((W // 2, y), line, font=J(size), fill=col, anchor='ma')
+            start = starts[i] if i < 2 else shot.get('after_frames', {}).get(str(i - 2), starts[1] + MO.F(18) * (i - 1))
+            layers.append((_arr(tile), start, MO.TEXT_LIFT)); y += round(size * (1.45 if i != 1 else 1.7))
+    for f in range(n):
+        frame = card_base().copy()
+        for i, pic in enumerate(pics):
+            al, dy = MO.entrance(f, 1 + i * MO.F(4), MO.TEXT_LIFT)
+            if shot.get('hold_photo'):
+                al, dy = 1.0, 0
+            if al <= 0:
+                continue
+            view = MO.photo(pic, bw, y1 - y0, 1 + .045 * f / max(n - 1, 1), fx, fy).astype(np.float32) / 255
+            if grade:
+                view = (view - .5) * float(grade.get('contrast', 1)) + .5
+                view[:, :, 0] += float(grade.get('red', 0)); view[:, :, 2] += float(grade.get('blue', 0))
+            x, top = CARD_X + i * (bw + gap), y0 + round(dy)
+            m = mask * al
+            region = frame[top:top + y1 - y0, x:x + bw]
+            region[:] = (np.clip(view, 0, 1) * 255 * m + region * (1 - m) + .5).astype(np.uint8)
+        grow = MO.ease((f - MO.F(3)) / MO.STRIKE_GROW_F / 2)
+        if grow > 0:
+            frame[rule[1]:rule[1] + 4, rule[0]:rule[0] + round((rule[2] - rule[0]) * grow)] = GOLD
+        for arr, start, lift in layers:
+            al, dy = MO.entrance(f, start, lift)
+            if arr and al > 0:
+                _over(frame, arr, al, dy)
+        yield frame
+
+
 def _arr(img):
     bb = img.getbbox()
     if not bb:
@@ -655,6 +749,9 @@ def shot_frames_b(shot, media, profile=None):
             raise ValueError(f"ladder with {len(shot.get('rows') or [])} rows needs at least {need} frames ({need / FPS:.2f} s); shot dur is {dur} s")
         if n < need:
             raise ValueError(f"{shot['piece']} needs at least {need} readable frames; got {n}")
+    if shot['piece']=='photo_card':
+        yield from photo_card_frames(shot,media,n)
+        return
     if shot['piece']=='footage':
         fh, base, layers = H, None, []
     elif shot['piece'] in B_PIECES:
