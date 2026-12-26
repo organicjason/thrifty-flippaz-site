@@ -367,7 +367,9 @@ def events(src, note='', before=None, after=None):
 
 def correlate(sources, note=''):
     """Read every source together, so words in one clip can explain the next. Saved on each source for every module."""
-    clock = lambda s: (s.get('capture_clock') or {}).get('captured')
+    def clock(s):
+        capture = s.get('indexed_context', {}).get('capture_context')
+        return capture['captured'] if capture else (s.get('capture_clock') or {}).get('captured')
     said = lambda s: set().union(set(), *(subjects(c.get('text')) for c in s.get('unattributed_speech_context') or []))
     ordered = sorted((s for s in sources if clock(s) is not None), key=clock)
     links = {}

@@ -263,36 +263,57 @@ def check_staged(mapping, media, live, labels, blocked):
 
 
 def stage_index_context(mapping, report=None, read=None):
-    """Read saved index snapshots only. No media fetch, analysis, or model invocation.
-    Owner bundles already carry the exact projection created by the importer.
-    Ordinary requests read the same existing private index via Studio's Drive connection.
-    """
+    """Both owner and ordinary requests join the same current private timeline."""
+    sys.path.insert(0,str(ROOT/'scripts/story_history'))
+    from mobile_bundles import project_index
+    from capture_context import records, connect
+    if read is None:
+        def read(*args):
+            return subprocess.check_output(['rclone',*args,'--drive-skip-shortcuts'],timeout=120)
+    listings=json.loads(read('lsjson',STUDIO_STORE,'--recursive','--files-only',
+                        '--include','/day-memory/*.json','--include','/capture-timeline.json'))
+    paths={r['Path']:r for r in listings}
+    keys=[k for k in paths if re.fullmatch(r'day-memory/[a-f0-9]{64}\.json',k)]
+    key=max(keys,key=lambda k:(paths[k]['ModTime'],k)) if keys else None
+    def saved(path):
+        if not path:return {}
+        if not 0<paths[path]['Size']<=64_000_000:raise ValueError('Private context index outside size bounds')
+        raw=read('cat',STUDIO_STORE+'/'+path)
+        if len(raw)!=paths[path]['Size']:raise ValueError('Private context index changed while reading')
+        return json.loads(raw)
+    timeline = saved('capture-timeline.json' if 'capture-timeline.json' in paths else None)
+    window, context = connect(records(timeline), mapping)
     if report is not None:
-        indexed={name:report[meta['sha256']]['indexed_context'] for name,meta in mapping.items()}
+        indexed = {}
+        for name, meta in mapping.items():
+            source = report[meta['sha256']]
+            if source['id'] != meta['id']:
+                raise ValueError('Owner source identity changed')
+            indexed[name] = dict(source['indexed_context'])
     else:
-        sys.path.insert(0,str(ROOT/'scripts/story_history'))
-        from mobile_bundles import project_index
-        if read is None:
-            def read(*args):
-                return subprocess.check_output(['rclone',*args,'--drive-skip-shortcuts'],timeout=120)
-        listings=json.loads(read('lsjson',STUDIO_STORE,'--recursive','--files-only',
-                            '--include','/day-memory/*.json','--include','/capture-timeline.json'))
-        paths={r['Path']:r for r in listings}
-        keys=[k for k in paths if re.fullmatch(r'day-memory/[a-f0-9]{64}\.json',k)]
-        key=max(keys,key=lambda k:(paths[k]['ModTime'],k)) if keys else None
-        def saved(path):
-            if not path:return {}
-            if not 0<paths[path]['Size']<=64_000_000:raise ValueError('Private context index outside size bounds')
-            raw=read('cat',STUDIO_STORE+'/'+path)
-            if len(raw)!=paths[path]['Size']:raise ValueError('Private context index changed while reading')
-            return json.loads(raw)
-        memory=saved(key)
-        timeline=saved('capture-timeline.json' if 'capture-timeline.json' in paths else None)
-        projected=project_index(memory,timeline,[m['sha256'] for m in mapping.values()],key)
-        indexed={name:projected[meta['sha256']] for name,meta in mapping.items()}
+        projected = project_index(saved(key), timeline, [m['sha256'] for m in mapping.values()], key)
+        indexed = {name: projected[meta['sha256']] for name, meta in mapping.items()}
+    snapshot = hashlib.sha256(json.dumps(timeline, sort_keys=True, allow_nan=False).encode()).hexdigest()
+    for name, entry in indexed.items():
+        if entry.get('timeline_sha256') != snapshot:
+            raise ValueError('Capture timeline changed since projection')
+        entry['capture_context'] = context[name]
     if any(row.get('source_sha256')!=mapping[name]['sha256'] for name,row in indexed.items()):
         raise ValueError('Staged context index source mismatch')
+    Path('studio-captures.json').write_text(json.dumps(window))
     return indexed
+
+
+def validate_captures():
+    sys.path.insert(0, str(ROOT/'scripts/story_history'))
+    from capture_context import connect
+    mapping = json.loads(Path('studio-inputs.json').read_bytes())
+    index = json.loads(Path('studio-index-context.json').read_bytes())
+    rows = json.loads(Path('studio-captures.json').read_bytes())
+    window, expected = connect(rows, mapping)
+    if rows != window or expected != {k:v.get('capture_context') for k,v in index.items()}:
+        raise ValueError('Capture evidence changed after staging')
+    return expected
 
 
 def stage(ids, media, transfers=1):
@@ -912,6 +933,7 @@ def main():
         Path('studio-index-context.json').write_text(json.dumps(indexed,sort_keys=True))
         Path('studio-inputs.json').write_text(json.dumps(mapping))
     elif args.action == 'seal':
+        validate_captures()
         path = Path('out/plan.json')
         plan = json.loads(path.read_text())
         reel=Path('out/reel.mp4')

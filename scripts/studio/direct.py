@@ -1693,9 +1693,24 @@ def request_context(path,notes):
     return notes,series[0] if series else None
 
 
+def capture_sequence(sources, sheets, capture_context):
+    """Keep the picture, its metadata and the editorial order together."""
+    if {s['src'] for s in sources} != set(capture_context):
+        raise ValueError('Incomplete capture survey')
+    paired = sorted(zip(sources, sheets, strict=True), key=lambda pair: capture_context[pair[0]['src']]['position'])
+    sources, sheets = map(list, zip(*paired))
+    for rank, source in enumerate(sources, 1):
+        source['capture_order'] = rank
+    return sources, sheets
+
+
 def main(media, out, notes, motion=None):
     """motion: 'b' renders with the #248 frame-drawn motion (V4 timings); anything else keeps A."""
     motion = (motion if motion is not None else os.environ.get('STUDIO_MOTION', '')).strip().lower()
+    from workspace import validate_captures
+    if os.environ.get('TF_VERIFIED_STAGE') != '1':
+        raise ValueError('Run workspace stage before directing')
+    capture_context = validate_captures()
     # The staged request carries the exact note and any owner-chosen series; a direct call has only its argument.
     request = Path('config/studio-request.txt')
     notes, requested_series = request_context(request, notes) if request.is_file() else (notes, None)
@@ -1733,6 +1748,7 @@ def main(media, out, notes, motion=None):
             if type(sale.get('shipping')) in (int,float):
                 facts+='\nVerified shipping: $'+format(sale['shipping'],'.2f')
     # Every module reads the same correlated events, with or without a Director.
+    sources, sheets = capture_sequence(sources, sheets, capture_context)
     evidence.correlate(sources,notes)
     owner_choices = None
     source_view=[{k:v for k,v in row.items() if k!='full_audio_activity'} for row in sources]
@@ -1743,6 +1759,7 @@ def main(media, out, notes, motion=None):
                  "Transcript:\n" + ('\n'.join(words) or '(no approved voice captions)') +
                  ("\nImages: in listed source order, time-stamped video sheets and stills. "
                   if owner_bundle else "\nImages: video contact sheets, then stills. ") +
+                 "Capture positions and daily counts include unselected copies. Use them for chronology only. They establish no events, sales, or display permissions. "
                  "Technical measurements and named_text_candidates are observations, not identity or clearance. Existing indexed context is reusable; visual candidates and context leads are not proof. Audio activity is not speech. OCR locations and flat word reads do not establish identity. "
                  "Visual-context track IDs are local image associations, not item identity. Image proximity and co-motion do not establish holding or ownership. "
                  "Timed action and material candidates describe appearance only, never proof or new clearance. "
