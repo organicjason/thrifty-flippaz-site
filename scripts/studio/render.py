@@ -789,10 +789,6 @@ def shot_frames_b(shot, media, profile=None):
         for j,line in enumerate(lines):
             draw.text((540,y+70*j),line,anchor='mt',font=font,fill=WHITE)
         caption_layers.append((cue['start'],cue['end'],_arr(tile)))
-    if shot.get('overlays'):
-        import overlays
-        wrong=overlays.problems(shot['overlays'],n)
-        if wrong:raise ValueError('; '.join(wrong))
     B = _arr(base) if base is not None else None
     Ls = [(_arr(l['img']) if 'img' in l else None, l) for l in layers]
     _, _, fx, fy = MO.camera_params(shot)
@@ -859,9 +855,6 @@ def shot_frames_b(shot, media, profile=None):
                 frame[y:y+576,x:x+324]=inset[f-MO.F(6)]
                 label=Image.fromarray(frame);ImageDraw.Draw(label).text((x,y-55),'PREVIOUSLY',font=M(30),fill=GOLD)
                 frame=np.asarray(label).copy()
-            if shot.get('overlays'):
-                import overlays
-                overlays.draw(frame,shot['overlays'],f,n)
             if bridge is not None:
                 layer=bridge.apply(frame,f)
                 if layer is not None:

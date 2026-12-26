@@ -65,7 +65,13 @@ jobs:
           status=$?
           set -e
           grep -E '^COMPLETED small copies: [0-9]+ saved, [0-9]+ not in the library$' "$RUNNER_TEMP/copies.log" | tee -a "$GITHUB_STEP_SUMMARY" || true
-          rclone copyto "$RUNNER_TEMP/copies.log" "tf:02_INDEXED_VAULT/_pipeline/measure/copies-$GITHUB_RUN_ID.txt" --immutable --drive-skip-shortcuts
+          # A fixed reason word only, so a failure is readable without opening the private log.
+          if [ "$status" -ne 0 ]; then
+            for why in storageQuotaExceeded insufficientFilePermissions userRateLimitExceeded max-delete TimeoutExpired CalledProcessError ValueError; do
+              if grep -q "$why" "$RUNNER_TEMP/copies.log"; then echo "::error::small copies stopped: $why"; break; fi
+            done
+          fi
+          rclone copyto "$RUNNER_TEMP/copies.log" "tf:02_INDEXED_VAULT/_pipeline/measure/copies-$GITHUB_RUN_ID.txt" --immutable --drive-skip-shortcuts || echo "::warning::private log not saved"
           exit "$status"
   measure:
     needs: copies

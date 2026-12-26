@@ -45,7 +45,7 @@ def shrink(src, at, seconds, out):
     from render import TONEMAP, hdr
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(at), '-i', str(src), '-t', str(seconds), '-map', '0:v:0', '-map', '0:a:0?',
                     '-vf', (TONEMAP if hdr(str(src)) else '') + "scale='if(gt(iw,ih),1920,1080)':-2,format=yuv420p",
-                    '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '20', '-maxrate', '6500k', '-bufsize', '6500k', '-r', '30',
+                    '-c:v', 'libx264', '-preset', 'veryfast', '-crf', '22', '-maxrate', '4500k', '-bufsize', '4500k', '-r', '30',
                     '-c:a', 'aac', '-b:a', '128k', '-ac', '2', '-ar', '48000', '-map_metadata', '-1', str(out)], check=True, timeout=600)
     if not 0 < out.stat().st_size <= BYTES:
         raise ValueError('Copy is too large')
