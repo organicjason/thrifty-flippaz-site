@@ -45,7 +45,8 @@ def packet_problems(ep, shots):
     for field in ('title', 'beat', 'follows'):
         if ep.get(field) != packet.get(field):
             out.append(f"episode.{field} is not what the story picked ({packet.get(field)!r})")
-    pools = {'said': packet['said'], 'fact': packet['facts'], 'line': packet['line']}
+    pools = {'said': packet['said'], 'fact': packet['facts'], 'line': packet['line'],
+             'callback': [c['words']+' '+c['screen'] for c in packet.get('callbacks', [])]}
     used = set()
     for i, s in enumerate(shots):
         if not s.get('lines'):
@@ -61,6 +62,14 @@ def packet_problems(ep, shots):
         out.append("fewer than three of Jay's own lines are used")
     if packet['facts'] and not any(k == 'fact' for k, _ in used):
         out.append('no fact from the story is used')
+    if packet.get('callbacks') and not any(k == 'callback' for k, _ in used):
+        out.append('nothing calls back to a finished video, and this story has '+str(len(packet['callbacks']))+' to choose from')
+    known, tricks = {r['video'] for r in packet.get('examples', [])}, {t['id'] for t in packet.get('techniques', [])}
+    learned, moves = ep.get('learned') or {}, set(ep.get('techniques') or [])
+    if known and (len(learned) < 3 or set(learned)-known or not all(str(v).strip() for v in learned.values())):
+        out.append('episode.learned must say what it takes from at least three finished videos')
+    if tricks and (len(moves) < 3 or moves-tricks):
+        out.append('episode.techniques must name at least three moves from the edit library')
     names = {str(v[0]).upper() for v in (ep.get('clips') or {}).values()}
     strange = names-{c.upper() for c in packet['clips']}
     if strange:

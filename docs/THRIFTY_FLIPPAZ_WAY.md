@@ -6,7 +6,7 @@ This is the one standard for everything Thrifty Flippaz *creates*: videos, posts
 
 ## 1. The end product
 
-- **Quality bar: Patina and Major Score.** Every video is judged side by side against them ([benchmarks](VIDEO_BENCHMARKS.md)). The look and quality are constant. Subject, story, tone, humor, order, pacing and payoff change with each video.
+- **Quality bar: every finished video** (Jay, 2026-12-25: "It's not just two samples"). Patina and Major Score are the two with measured timing ([benchmarks](VIDEO_BENCHMARKS.md)); the notes on how the others were built are in `scripts/story_history/approved_creative.json` and `config/jays_voice.json`, and `next_episode.py` hands all of them to each new video. The look and quality are constant. Subject, story, tone, humor, order, pacing and payoff change with each video.
 - **What every finished video has:**
   - a hook in the first 2.5 s;
   - real evidence beats (tags, details, the find);

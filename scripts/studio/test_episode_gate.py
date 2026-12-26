@@ -39,6 +39,16 @@ class Lock(unittest.TestCase):
         self.bad("fewer than three",lambda p:p['shots'][3].update({'lines':['The totes.'],'from':'said:0'}))
         self.bad('not part of this story',lambda p:p['episode']['clips'].update({'a.mp4':['IMG_9',0]}))
         self.bad('bare minimum',lambda p:p['episode'].update(clips={'a.mp4':['IMG_2',0]}))
+    def test_every_finished_video_is_an_example(self):
+        from next_episode import examples,references
+        refs,calls=examples(dict(title='Bins',facts=['He bought bins and a desk']),references())
+        self.assertGreaterEqual(len(refs),14);self.assertTrue({'Corporate Overview V9','Questionable Shopping Habits Corporate Headquarters'}<={c['video'] for c in calls},calls)
+        def rich(p,**k):
+            q=p['episode']['packet'];q.update(examples=[dict(video=v) for v in 'ABC'],callbacks=[dict(video='A',words='Bins',screen='x')],techniques=[dict(id=i) for i in 'xyz']);q['id']=seal(q)
+            p['episode'].update(dict(learned=dict(A='1',B='2',C='3'),techniques=list('xyz')),**k)
+        self.bad('calls back',rich)
+        self.bad('at least three finished videos',lambda p:rich(p,learned=dict(A='1')))
+        self.bad('three moves',lambda p:rich(p,techniques=['made_up']))
     def test_the_picker_follows_the_story(self):
         book=json.loads((G.ROOT/'config'/'running_jokes.json').read_text());ev=lambda t,d,**k:dict(title=t,date=d,evidence=dict(tsunami_hoard_footage='x'),clips={'IMG_2':'x'},**k)
         led=dict(videos=[dict(title='One',date='2026-12-01',order=1)]);story=dict(events=[ev('Three','2026-12-05'),ev('Two','2026-12-03'),ev('One','2026-12-01')])
