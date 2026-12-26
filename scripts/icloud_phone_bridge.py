@@ -21,7 +21,10 @@ from urllib.request import Request, urlopen
 ALBUM = 'icloudphotos:PrimarySync/TF Studio Queue/'
 LEDGER_NAME = 'icloud-intake-state.json'
 LEDGER_ID_SHA = '5415829fd56966aac0ca6351d17734e6db91596111b96b6432a96c290626384c'
-MEDIA = {'.mov': 'video/quicktime', '.mp4': 'video/mp4', '.m4v': 'video/x-m4v'}
+MEDIA = {'.mov': 'video/quicktime', '.mp4': 'video/mp4', '.m4v': 'video/x-m4v',
+         '.heic': 'image/heic', '.heif': 'image/heif', '.jpg': 'image/jpeg',
+         '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp',
+         '.dng': 'image/x-adobe-dng'}
 FIELDS = 'id,name,parents,size,md5Checksum,sha256Checksum,trashed,mimeType'
 DRIVE = 'https://www.googleapis.com/drive/v3/'
 UPLOAD = 'https://www.googleapis.com/upload/drive/v3/'
@@ -54,7 +57,7 @@ def valid_remote(row, entry, folder):
         return False
     return (int(row.get('size', -1)) == entry['size'] and
             row.get('md5Checksum') == entry['md5'] and
-            row.get('sha256Checksum', entry['sha256']) == entry['sha256'])
+            row.get('sha256Checksum') == entry['sha256'])
 
 
 def photo_key(row):
@@ -117,6 +120,9 @@ def sync(source, dest, work, limit=0, check=False):
                     ensure(prior.get('status') == 'reserved', 'verified original missing')
                     duplicate = False
             else:
+                ensure(not any(e.get('md5Checksum') == data['md5'] and
+                               int(e.get('size', -1)) == data['size'] and not e.get('sha256Checksum')
+                               for e in existing), 'possible duplicate lacks SHA-256')
                 aliases = [e for e in existing if valid_remote(e, data, dest.folder)]
                 if aliases:
                     prior = dict(data, id=aliases[0]['id'], status='verified', name=aliases[0]['name'])
@@ -332,7 +338,7 @@ def main():
         print(json.dumps(report), flush=True)
         if os.getenv('GITHUB_STEP_SUMMARY'):
             with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as f:
-                print('iCloud selected album → TF Intake:', json.dumps(report), file=f)
+                print('iCloud selected album â†’ TF Intake:', json.dumps(report), file=f)
         return int(bool(report['pending'] or report['deferred']) and not args.check)
 
 

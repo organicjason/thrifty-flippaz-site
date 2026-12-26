@@ -77,6 +77,28 @@ class BridgeTest(unittest.TestCase):
     def run_sync(self, **kw):
         return bridge.sync(self.src, self.dest, self.work, **kw)
 
+    def test_mixed_originals_and_live_pair(self):
+        expected = set(".mov .mp4 .m4v .heic .heif .jpeg .jpg .png .webp .dng".split())
+        self.assertEqual(set(bridge.MEDIA), expected)
+        assets = {'IMG_0001' + ext.upper(): ext.encode() for ext in bridge.MEDIA}
+        self.src = Album(dict(assets, other=b'ignore'))
+        self.assertEqual(self.run_sync(check=True)['selected'], len(assets))
+        self.assertEqual(self.run_sync()['uploaded'], len(assets))
+        self.assertEqual(self.run_sync()['already_verified'], len(assets))
+        self.assertEqual(self.dest.writes, len(assets))
+        for row in self.dest.files.values():
+            ext = Path(row['name']).suffix
+            self.assertEqual(row['sha256Checksum'], bridge.hashlib.sha256(ext.encode()).hexdigest())
+            self.assertEqual(row['mimeType'], bridge.MEDIA[ext])
+
+    def test_unverified_still_alias_blocks_new_id(self):
+        self.src = Album({'screen.PNG': b'original'})
+        self.run_sync()
+        self.dest.files['1'].pop('sha256Checksum')
+        self.dest.state = Drive().state
+        self.assertEqual(self.run_sync()['pending'], 1)
+        self.assertEqual(self.dest.allocations, 1)
+
     def test_complete_then_repeat(self):
         a = self.run_sync()
         b = self.run_sync()

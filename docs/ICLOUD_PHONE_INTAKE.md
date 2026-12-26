@@ -42,21 +42,17 @@ model, rerender, new storage hierarchy, or publishing change.
   service `photos`), enter credentials and 2FA directly, and set the config
   encryption password. Confirm with
   `rclone lsjson 'icloudphotos:PrimarySync/TF Studio Queue/' --files-only`.
-  The owner must explicitly approve using the encrypted config and decryption
-  passphrase as secrets in a restricted Actions environment `icloud-intake`
-  (production/cloudflare only); never print them. Secrets are named
-  `TF_ICLOUD_RCLONE_CONF` and `TF_ICLOUD_RCLONE_PASS`. Repository/workflow
-  administrators can run code accessing environment secrets, so if this is
-  unacceptable use the bridge on a trusted private host instead. Do not store
-  Apple credentials in a public repository file, use a public login tunnel,
-  or expose a web UI accepting a password.
-- Manual check first: after reviewed merge and owner setup, run iCloud selected
-  phone intake on production/cloudflare with mode check; verify ten selected.
-  Then mode transfer, inspect ten matching unique full files in TF Intake;
-  repeat with the same selected album and require zero new files. Retry an
-  actual interrupted locked-phone sync; confirm missing captures arrive,
-  and that Apple capture times are retained in the existing index. No schedule
-  or auto-delete until real proof. The local test is a fault-injection test, not
-  proof of connectivity/device behavior. A scheduled workflow after successful
-  proof must continue full album reconciliation rather than cap old unfinished
-  files or use a date cutoff.
+
+- Local execution only. Keep the encrypted configuration and its key on the
+  trusted laptop. Do not populate Actions secrets or dispatch the workflow.
+  Use TF_ICLOUD_CONFIG_PATH and supply TF_ICLOUD_CONFIG_PASS privately to the
+  process. Use the existing local VIDEO_DRIVE_JSON credential for Drive.
+- Run scripts/icloud_phone_bridge.py with --check before transfer. Require
+  successful phone sync and verify the selected cohort includes videos, stills
+  and screenshots. Supported formats match video_timeline (MOV, MP4, M4V,
+  HEIC, HEIF, JPEG, JPG, PNG, WebP, DNG). A Live Photo companion is a separate
+  original. Preserve embedded time and location by copying unchanged bytes.
+  A matching size and MD5 without Drive SHA-256 requires review.
+- Before scheduling, verify original hashes, capture chronology, interrupted
+  delivery recovery and zero new uploads on repeat with real selected media.
+  Check downstream discovery separately. Never delete phone or iCloud originals.
