@@ -1,0 +1,60 @@
+"""Small private copies: exact moments, small files, only library originals. Offline."""
+import contextlib
+import io
+import json
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import yaml
+
+sys.path.insert(0, str(Path(__file__).parent))
+import small_copies as C
+
+A, B = 'A'*28, 'B'*28
+
+
+class TestSmallCopies(unittest.TestCase):
+    def test_only_library_moments_are_copied_and_the_last_run_is_replaced(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            src = Path(tmp)/'big.mov'
+            subprocess.run(['ffmpeg', '-v', 'error', '-f', 'lavfi', '-i', 'testsrc2=s=1080x1920:r=30', '-f', 'lavfi', '-i', 'sine=440',
+                            '-t', '3', '-c:v', 'libx264', '-preset', 'ultrafast', '-c:a', 'aac', str(src)], check=True)
+            request = Path(tmp)/'r.json'; request.write_text(json.dumps(dict(copies={A: [[0, 1], [1.5, 1]], B: [[0, 1]]})))
+            kept, real = {}, subprocess.run
+
+            def run(args, **kw):
+                if args[0] != 'rclone':
+                    return real(args, **kw)
+                self.assertEqual((args[1], args[3]), ('sync', C.FOLDER))
+                for p in Path(args[2]).iterdir():
+                    kept[p.name] = float(real(['ffprobe', '-v', 'error', '-show_entries', 'format=duration', '-of', 'csv=p=0', str(p)], capture_output=True, text=True).stdout)
+            said = io.StringIO()
+            with patch.object(C.workspace, 'intake_ids', return_value=({A: 1}, {}, set())), patch.object(C.subprocess, 'run', side_effect=run), \
+                 patch.object(C.workspace, 'fetch', side_effect=lambda _, d: Path(shutil.copy(src, d))), contextlib.redirect_stdout(said):
+                C.run(request)
+        self.assertEqual(sorted(kept), ['A'*12+'-000000.mp4', 'A'*12+'-001500.mp4'])
+        self.assertTrue(all(abs(v-1) < .1 for v in kept.values()), kept)
+        self.assertEqual(said.getvalue().strip(), 'COMPLETED small copies: 2 saved, 1 not in the library')
+
+    def test_long_or_malformed_requests_are_refused(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            for bad in ({A: [[0, 30]]}, {'x': [[0, 1]]}, {A: []}, {A: [[0, 1]]*25}):
+                p = Path(tmp)/'r.json'; p.write_text(json.dumps(dict(copies=bad)))
+                with self.assertRaises(ValueError):
+                    C.read_request(p)
+
+    def test_the_job_stays_owner_only_and_cannot_direct_render_or_publish(self):
+        raw = yaml.load((Path(__file__).resolve().parents[2]/'.github/workflows/studio-measure.yml').read_text(), Loader=yaml.BaseLoader)
+        job = raw['jobs']['copies']; text = json.dumps(job)
+        self.assertIn('github.actor == github.repository_owner', job['if'])
+        self.assertNotRegex(text, r'OPENAI|CHATGBTAPI|direct\.py|METATOKEN|04_READY_TO_POST')
+        self.assertEqual(raw['jobs']['measure']['needs'], 'copies')
+
+
+if __name__ == '__main__':
+    unittest.main()

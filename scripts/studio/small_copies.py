@@ -1,0 +1,65 @@
+"""Save small private working copies of named moments, so an episode can be cut where large originals cannot be downloaded.
+
+Same private request file as measure.py: {"copies": {"<Drive ID>": [[start seconds, seconds], ...]}}.
+Originals are only read. The copies folder holds one episode's copies: each run replaces the last run's, so it never piles up.
+No model, no story, no edit. Prints counts only.
+"""
+import argparse
+import json
+from pathlib import Path
+import re
+import subprocess
+import tempfile
+
+import workspace
+
+FOLDER = 'tf:02_INDEXED_VAULT/_pipeline/small-copies'
+MOMENTS, SECONDS, BYTES = 24, 9.0, 9_500_000
+
+
+def read_request(path):
+    copies = json.loads(Path(path).read_text()).get('copies') or {}
+    if not isinstance(copies, dict) or sum(len(v) for v in copies.values()) > MOMENTS:
+        raise ValueError('Unusable copies request')
+    for key, moments in copies.items():
+        if not re.fullmatch(r'[A-Za-z0-9_-]{20,}', key) or not moments or any(
+                len(m) != 2 or not m[0] >= 0 or not 0 < m[1] <= SECONDS for m in moments):
+            raise ValueError('Unusable copies request')
+    return copies
+
+
+def shrink(src, at, seconds, out):
+    from render import TONEMAP, hdr
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-ss', str(at), '-i', str(src), '-t', str(seconds), '-map', '0:v:0', '-map', '0:a:0?',
+                    '-vf', (TONEMAP if hdr(str(src)) else '') + "scale='if(gt(iw,ih),1920,1080)':-2,format=yuv420p",
+                    '-c:v', 'libx264', '-preset', 'medium', '-crf', '20', '-maxrate', '6500k', '-bufsize', '6500k', '-r', '30',
+                    '-c:a', 'aac', '-b:a', '128k', '-ac', '2', '-ar', '48000', '-map_metadata', '-1', str(out)], check=True, timeout=600)
+    if not 0 < out.stat().st_size <= BYTES:
+        raise ValueError('Copy is too large')
+
+
+def run(request):
+    copies = read_request(request)
+    if not copies:
+        print('COMPLETED small copies: 0 saved, 0 not in the library')
+        return
+    live = workspace.intake_ids()[0]
+    saved = 0
+    with tempfile.TemporaryDirectory() as tmp:
+        out = Path(tmp)/'out'; out.mkdir()
+        for key, moments in copies.items():
+            if key not in live:
+                continue
+            with tempfile.TemporaryDirectory(dir=tmp) as one:
+                src = workspace.fetch(key, Path(one))
+                for at, seconds in moments:
+                    shrink(src, at, seconds, out/f'{key[:12]}-{round(at*1000):06d}.mp4'); saved += 1
+        if saved:
+            subprocess.run(['rclone', 'sync', str(out), FOLDER, '--checksum', '--drive-skip-shortcuts', '--max-delete', str(MOMENTS)], check=True, timeout=900)
+    print(f'COMPLETED small copies: {saved} saved, {sum(k not in live for k in copies)} not in the library')
+
+
+if __name__ == '__main__':
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument('--request', type=Path, required=True)
+    run(p.parse_args().request)

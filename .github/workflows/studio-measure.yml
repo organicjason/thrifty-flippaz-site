@@ -13,8 +13,66 @@ concurrency:
   group: studio-measure-only
   cancel-in-progress: false
 jobs:
-  measure:
+  # Small private working copies of named moments, for cutting where a large original cannot be downloaded.
+  # Reads originals, writes one small private folder that each run replaces. No model, story, edit or publishing.
+  copies:
     if: >-
+      github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && github.run_attempt == 1 &&
+      github.ref_name == 'codex/studio-optical-acquisition-20261224'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    outputs:
+      measure: ${{ steps.want.outputs.measure }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg rclone python3-venv
+      - run: |
+          /usr/bin/python3 -m venv "$RUNNER_TEMP/copies"
+          "$RUNNER_TEMP/copies/bin/python" -m pip install -q -r scripts/studio/requirements.txt
+      - name: Drive sign-in
+        env:
+          VIDEO_DRIVE_JSON: ${{ secrets.VIDEO_DRIVE_JSON }}
+          G_ID: ${{ secrets.VIDEO_CLIENT_ID }}
+          G_SECRET: ${{ secrets.VIDEO_CLIENT_SECRET }}
+          G_TOKEN: ${{ secrets.VIDEO_REFRESH_TOKEN }}
+        run: |
+          /usr/bin/python3 - <<'PY'
+          import json, os, pathlib
+          raw = os.environ.get('VIDEO_DRIVE_JSON') or ''
+          c = lambda k: os.environ.get(k, '').strip().strip('"').strip()
+          cred = json.loads(raw) if raw.strip() else dict(client_id=c('G_ID'), client_secret=c('G_SECRET'), refresh_token=c('G_TOKEN'))
+          if cred.get('provider') == 'rclone':
+              cred.update(client_id='', client_secret='')
+          tok = json.dumps(dict(access_token='expired', refresh_token=cred['refresh_token'], token_type='Bearer', expiry='2000-01-01T00:00:00Z'))
+          base = 'type = drive\nscope = drive\nclient_id = %s\nclient_secret = %s\ntoken = %s\n' % (cred.get('client_id', ''), cred.get('client_secret', ''), tok)
+          p = pathlib.Path(os.environ['RUNNER_TEMP']) / 'rclone.conf'
+          p.write_text('[g]\n' + base + '\n[tf]\n' + base + 'root_folder_id = 1swhlbQDTxVyrIR1T5yRi1SF0ACphTkTp\n')
+          p.chmod(0o600)
+          PY
+      - name: Save the requested small copies
+        id: want
+        env:
+          RCLONE_CONFIG: ${{ runner.temp }}/rclone.conf
+        run: |
+          umask 077
+          rclone copyto tf:02_INDEXED_VAULT/_pipeline/studio-measure-request.json "$RUNNER_TEMP/request.json" --drive-skip-shortcuts
+          python3 -c 'import json,sys; print("measure="+str(bool(json.load(open(sys.argv[1])).get("clips"))).lower())' "$RUNNER_TEMP/request.json" >> "$GITHUB_OUTPUT"
+          set +e
+          "$RUNNER_TEMP/copies/bin/python" -u scripts/studio/small_copies.py --request "$RUNNER_TEMP/request.json" > "$RUNNER_TEMP/copies.log" 2>&1
+          status=$?
+          set -e
+          grep -E '^COMPLETED small copies: [0-9]+ saved, [0-9]+ not in the library$' "$RUNNER_TEMP/copies.log" | tee -a "$GITHUB_STEP_SUMMARY" || true
+          if [ "$status" -ne 0 ]; then
+            rclone copyto "$RUNNER_TEMP/copies.log" "tf:02_INDEXED_VAULT/_pipeline/measure/copies-failed-$GITHUB_RUN_ID.txt" --immutable --drive-skip-shortcuts
+            exit "$status"
+          fi
+  measure:
+    needs: copies
+    if: >-
+      needs.copies.outputs.measure == 'true' &&
       github.actor == github.repository_owner && github.triggering_actor == github.repository_owner && github.run_attempt == 1 &&
       github.ref_name == 'codex/studio-optical-acquisition-20261224'
     runs-on: ubuntu-24.04
