@@ -383,6 +383,15 @@ No reply from Jay means pending, never approval.
 **Waking up:** neither assistant runs unless a session is open. Each keeps a scheduled check-in that reads open joint reviews,
 answers only when there is something new, and stops otherwise (Claude and Codex: four quiet check-ins a day each).
 
+## 13b. Making a video: the story picks it (Jay, 2026-12-25)
+
+Do these in order. Do not ask Jay which video is next, and do not choose one yourself.
+1. Fetch `Story map (private).json` from the camera-roll stories folder in Drive. Add anything new Jay has said to it first.
+2. `python3 scripts/editorial/next_episode.py STORY_MAP PACKET` picks the next episode and packs his words, facts, clips, the story beat and its visual cue.
+3. Plan one visual idea from that beat, using the Studio pieces. Put the packet in `plan.episode.packet`; every shot with words says where they came from (`from: said:0`, `fact:2`, `line:0`).
+4. `scripts/studio/render.py` refuses the video if any of that is missing, invented, already made or plain captions and cards. Fix the video, never the lock.
+5. When Jay approves, add it to `config/finished_videos.json` with its date, beat and used ranges. That moves the story forward.
+
 ## 14. Studio: evidence has to change behavior (Jay, 2026-12-25)
 
 "Prove contextual utilization, not just contextual availability." A field arriving in a module is not proof, and neither is a finished render.

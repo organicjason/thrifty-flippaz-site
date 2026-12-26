@@ -1333,6 +1333,8 @@ def render(plan, media, out):
 
 if __name__ == '__main__':
     plan = json.load(open(sys.argv[1]))
+    from episode_gate import check
+    check(plan)  # the lock on full videos: no skip switch
     render(plan, sys.argv[2], sys.argv[3])
     if len(sys.argv)>4:
         with open(sys.argv[4],'x') as f:json.dump(plan,f,indent=2)

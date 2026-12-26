@@ -1,0 +1,435 @@
+{
+ "note": "Every finished video. Never remake one. Clip names are fingerprints; ranges are seconds already used.",
+ "videos": [
+  {
+   "title": "The $20 Come Up",
+   "order": 1,
+   "date": "2026-12-14",
+   "beat": "twenty_come_up/start"
+  },
+  {
+   "title": "Major Score",
+   "order": 2
+  },
+  {
+   "title": "Lowered Expectations Episode 1",
+   "order": 3
+  },
+  {
+   "title": "Questionable Shopping Habits: Corporate Headquarters",
+   "order": 4
+  },
+  {
+   "title": "Corporate Overview",
+   "order": 5
+  },
+  {
+   "title": "Photography Department",
+   "order": 6
+  },
+  {
+   "title": "Local Sales Calendar",
+   "order": 7
+  },
+  {
+   "title": "Morning Grind",
+   "order": 8,
+   "beat": "office/clock_in"
+  },
+  {
+   "title": "Will We Make Deals",
+   "order": 9
+  },
+  {
+   "title": "Do We Make Deals: Accepted Payment",
+   "order": 10
+  },
+  {
+   "title": "Do We Make Deals: Scientific Community",
+   "order": 11
+  },
+  {
+   "title": "PSA: Be Like Alexandra",
+   "order": 12
+  },
+  {
+   "title": "Patina",
+   "order": 13
+  },
+  {
+   "title": "BOLO: Hidden in Plain Sight",
+   "order": 14
+  },
+  {
+   "title": "Meditative Sounds: Bowl",
+   "order": 15
+  },
+  {
+   "title": "Meditative Sounds: Steel Tongue Drum",
+   "order": 16
+  },
+  {
+   "title": "Meditative Sounds: Branch Office Guitar",
+   "order": 17
+  },
+  {
+   "title": "Meditative Sounds: Break Room",
+   "order": 18
+  },
+  {
+   "title": "Meditative Sounds: Camouflage",
+   "order": 19
+  },
+  {
+   "title": "Meditative Sounds: Late Night Broadcast",
+   "order": 20
+  },
+  {
+   "title": "Meditative Sounds: Relax",
+   "order": 21
+  },
+  {
+   "title": "Meditative Sounds: Twin Lakes",
+   "order": 22
+  },
+  {
+   "title": "From Buck Knife to Copper Plate",
+   "order": 23
+  },
+  {
+   "title": "Procrastination Dividend",
+   "order": 24
+  },
+  {
+   "title": "Still on the Hunt",
+   "order": 25
+  },
+  {
+   "title": "Under the Right Circumstances",
+   "order": 26
+  },
+  {
+   "title": "Coffee First Goodwill Twice",
+   "order": 27
+  },
+  {
+   "title": "Goodwill Santa Cruz",
+   "order": 28
+  },
+  {
+   "title": "Sourcing Run",
+   "order": 29
+  },
+  {
+   "title": "Weekly Haul",
+   "order": 30,
+   "date": "2026-12-14"
+  },
+  {
+   "title": "With Receipts",
+   "order": 31
+  },
+  {
+   "title": "Parking Lot Studio",
+   "order": 32
+  },
+  {
+   "title": "Fats Domino: The $125 Counter",
+   "order": 33
+  },
+  {
+   "title": "The Heelys Wheel",
+   "subjects": [
+    "\\bhe[ea]l(e)?y"
+   ],
+   "order": 34,
+   "date": "2026-12-19"
+  },
+  {
+   "title": "Photography Department 2",
+   "order": 35
+  },
+  {
+   "title": "The Bear Deal",
+   "subjects": [
+    "\\bbear (deal|friend)\\b"
+   ],
+   "used": {
+    "061e56ffeabec988": [
+     [
+      0,
+      9999
+     ]
+    ],
+    "ae38550b307536d8": [
+     [
+      0,
+      9999
+     ]
+    ],
+    "53c46ce0664d96fc": [
+     [
+      0,
+      9999
+     ]
+    ],
+    "046b2c961b3817d5": [
+     [
+      0,
+      9999
+     ]
+    ],
+    "cca49579ec19086c": [
+     [
+      0,
+      9999
+     ]
+    ],
+    "62aee75e24100bd9": [
+     [
+      0,
+      9999
+     ]
+    ],
+    "00986840bc786353": [
+     [
+      0,
+      9999
+     ]
+    ],
+    "69ef61f480a07ba9": [
+     [
+      0,
+      9999
+     ]
+    ],
+    "19b75d65fdec629d": [
+     [
+      0,
+      9999
+     ]
+    ],
+    "3b89511bb3eb5b68": [
+     [
+      0,
+      9999
+     ]
+    ]
+   },
+   "order": 36,
+   "date": "2026-12-23"
+  },
+  {
+   "title": "Goodwill with Bear Money",
+   "used": {
+    "c4f2a59165734a04": [
+     [
+      0.9,
+      4.7
+     ],
+     [
+      4.75,
+      6.28
+     ],
+     [
+      6.4,
+      9.1
+     ],
+     [
+      9.1,
+      15.3
+     ],
+     [
+      15.4,
+      17.6
+     ]
+    ],
+    "0f26956ff270e76b": [
+     [
+      0.2,
+      4.4
+     ],
+     [
+      4.4,
+      12.8
+     ],
+     [
+      12.8,
+      30.4
+     ],
+     [
+      41.4,
+      43.3
+     ],
+     [
+      45.5,
+      51.8
+     ],
+     [
+      51.95,
+      53.48
+     ],
+     [
+      54,
+      62.8
+     ]
+    ],
+    "6c9cc94c84cfc372": [
+     [
+      0.05,
+      2.78
+     ],
+     [
+      2.8,
+      14.4
+     ],
+     [
+      15.85,
+      17.88
+     ]
+    ],
+    "03ae1342cfee96e1": [
+     [
+      0.1,
+      3.97
+     ],
+     [
+      4.2,
+      8.9
+     ],
+     [
+      46.3,
+      49.5
+     ],
+     [
+      49.55,
+      51.82
+     ],
+     [
+      53.75,
+      56.42
+     ],
+     [
+      56.5,
+      59.6
+     ],
+     [
+      59.7,
+      63.5
+     ]
+    ],
+    "7f9742c009135cf3": [
+     [
+      0.5,
+      4.1
+     ],
+     [
+      4.1,
+      17.8
+     ],
+     [
+      45,
+      52.0
+     ],
+     [
+      172.5,
+      176.9
+     ]
+    ]
+   },
+   "order": 37,
+   "date": "2026-12-23"
+  },
+  {
+   "title": "What I Didn't Buy",
+   "used": {
+    "7f9742c009135cf3": [
+     [
+      135,
+      137.9
+     ],
+     [
+      90,
+      98.8
+     ],
+     [
+      10.0,
+      12.7
+     ],
+     [
+      12.7,
+      18.0
+     ],
+     [
+      140.0,
+      142.6
+     ]
+    ],
+    "28fae461e02bdcf7": [
+     [
+      0.7,
+      2.9
+     ],
+     [
+      2.9,
+      5.0
+     ]
+    ]
+   },
+   "order": 38,
+   "date": "2026-12-20",
+   "beat": "passed_on/condition"
+  },
+  {
+   "title": "Supposed To Be Working",
+   "used": {
+    "08e6fdc826dda883": [
+     [
+      0.4,
+      4.5
+     ],
+     [
+      4.5,
+      7.7
+     ]
+    ],
+    "d710dca55a1c293c": [
+     [
+      0.2,
+      2.5
+     ]
+    ],
+    "75055ecf06202d29": [
+     [
+      0,
+      8.1
+     ]
+    ],
+    "36b588a5c6f9877d": [
+     [
+      2.15,
+      6.48
+     ],
+     [
+      6.6,
+      8.6
+     ]
+    ],
+    "a67d58788f3c4126": [
+     [
+      0,
+      3.5
+     ]
+    ],
+    "649272ea3e9a0678": [
+     [
+      0.05,
+      5.58
+     ]
+    ]
+   },
+   "order": 39,
+   "date": "2026-12-18"
+  }
+ ]
+}
