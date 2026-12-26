@@ -139,7 +139,7 @@
       "fps": 30,
       "gop_seconds": 2,
       "max_video_mbps": 25,
-      "integrated_lufs": -14.0,
+      "integrated_lufs": -18.0,
       "lufs_tolerance": 1.0,
       "true_peak_dbtp": -1.0,
       "limiter_dbtp": -2.0,

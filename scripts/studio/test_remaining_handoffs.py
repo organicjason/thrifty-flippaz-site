@@ -248,7 +248,7 @@ class TechnicalAcceptance(unittest.TestCase):
         report=plan['technical_acceptance']
         self.assertEqual((plan['quality_profile'],report['errors']),('final',[]))
         sound=report['metrics']['audio']['delivered']
-        self.assertAlmostEqual(sound['integrated_lufs'],-14,delta=1);self.assertLessEqual(sound['true_peak_dbtp'],-1)
+        self.assertAlmostEqual(sound['integrated_lufs'],-18,delta=1);self.assertLessEqual(sound['true_peak_dbtp'],-1)
         self.assertEqual(report['metrics']['frames'],60)
         render.accept(plan,str(self.root),str(out),__import__('effects_library').quality_profile(),dict(status='mastered'))
         for change,reason in ((dict(shots=[dict(plan['shots'][0],output_frames=75,dur=2.5)]),'frames'),):
