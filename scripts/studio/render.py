@@ -601,15 +601,22 @@ def photo_card_frames(shot, media, n):
         badge = canvas(); put_logo(badge, cx=W // 2, y=390, w=350)
         layers.append((_arr(badge), MO.F(1), MO.JOKE_LIFT))
         y = 900
-        rows = [(l, 84, WHITE) for l in a] + [(l, 96, GOLD) for l in b] + [(l, 60, WHITE) for l in shot.get('after', [])]
+        if shot.get('kicker'):
+            tile = canvas()
+            ImageDraw.Draw(tile).text((W // 2, 780), shot['kicker'], font=M(34), fill=GOLD, anchor='ma')
+            layers.append((_arr(tile), MO.F(4), MO.TEXT_LIFT))
+        a, b = _split_lines(lines, shot.get('white_lines', max(1, len(lines) - 1)))
         starts = [MO.F(7), shot.get('graphic_attack_frame', MO.F(18))]
-        for i, (line, size, col) in enumerate(rows):
+        rows = ([(l, 84, WHITE, starts[0]) for l in a] + [(l, 96, GOLD, starts[1]) for l in b] +
+                [(l, 60, WHITE, shot.get('after_frames', {}).get(str(i), starts[1] + MO.F(18) * (i + 1)))
+                 for i, l in enumerate(shot.get('after', []))])
+        for i, (line, size, col, start) in enumerate(rows):
             while J(size).getlength(line) > W - 2 * CARD_X:
                 size -= 2
             tile = canvas()
             ImageDraw.Draw(tile).text((W // 2, y), line, font=J(size), fill=col, anchor='ma')
-            start = starts[i] if i < 2 else shot.get('after_frames', {}).get(str(i - 2), starts[1] + MO.F(18) * (i - 1))
-            layers.append((_arr(tile), start, MO.TEXT_LIFT)); y += round(size * (1.45 if i != 1 else 1.7))
+            layers.append((_arr(tile), start, MO.TEXT_LIFT))
+            y += round(size * (1.7 if i == len(a) + len(b) - 1 else 1.25 if col == GOLD else 1.45))
     for f in range(n):
         frame = card_base().copy()
         for i, pic in enumerate(pics):

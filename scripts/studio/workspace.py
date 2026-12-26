@@ -401,6 +401,39 @@ def prepare_working_media(mapping, media):
     return prepared
 
 
+def music_history(bundle, limit=16):
+    """Songs on the latest private Studio films, newest first, as (bundle, sha256). Read only.
+    Unreadable history is an empty history; it never blocks a film."""
+    root='tf:02_INDEXED_VAULT/_pipeline/review'
+    try:
+        def rc(*args):
+            return subprocess.check_output(['rclone',*args,'--drive-skip-shortcuts'],text=True,stderr=subprocess.DEVNULL,timeout=30)
+        rows=[(x.get('ModTime',''),m[1],x['Name']) for x in json.loads(rc('lsjson',root,'--files-only'))
+              if (m:=re.fullmatch(r'studio-bundle-([a-f0-9]{64})(?:-review-\d+)?\.json',x.get('Name','')))]
+        rows.sort(reverse=True)
+        used=[]
+        for i,(_,key,name) in enumerate(rows):
+            if i>=limit and key!=bundle: continue
+            sha=(json.loads(rc('cat',root+'/'+name)).get('music') or {}).get('sha256')
+            if sha: used.append((key,sha))
+        return used
+    except (OSError,ValueError,KeyError,TypeError,AttributeError,subprocess.SubprocessError):
+        print('Owner music: earlier songs unavailable; choosing without history',flush=True)
+        return []
+
+
+def next_track(available, used, bundle):
+    """A revision keeps its film's song. A new film takes the song heard longest ago, unheard songs first."""
+    same=next((sha for key,sha in used if key==bundle),None)
+    for t in available:
+        if t['sha256']==same: return t
+    age={}
+    for i,(_,sha) in enumerate(used): age.setdefault(sha,i)
+    rest=[t for t in available if t['sha256'] not in age]
+    if rest: return rest[int(bundle,16)%len(rest)]
+    return max(available,key=lambda t:age[t['sha256']])
+
+
 def stage_owner_music(media, profile, bundle):
     """Read the owner's existing hash-pinned music rotation; stage the exact approved source.
     No candidate search, synthesized music, or extra AI calls. Missing audio stays explicit."""
@@ -428,7 +461,7 @@ def stage_owner_music(media, profile, bundle):
     if not available:
         print('Owner music: approved source MP3s not yet in Drive',flush=True)
         return None
-    t=available[int(bundle,16)%len(available)]
+    t=next_track(available,music_history(bundle),bundle)
     entry=by_md5[t['md5']]
     name='approved-music-'+t['sha256'][:16]+'.mp3'
     target=Path(media)/name
