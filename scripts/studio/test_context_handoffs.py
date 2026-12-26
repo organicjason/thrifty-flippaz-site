@@ -8,7 +8,7 @@ import unittest
 from unittest.mock import patch
 import sys
 
-from workspace import stage_index_context
+from workspace import stage_index_context, validate_captures
 from video_tools.entity_ocr import saved_word_candidates
 import source_analysis as A
 import edit_compiler as EC
@@ -20,7 +20,7 @@ class ContextHandoffs(unittest.TestCase):
     def setUp(self):
         self.h='a'*64
         self.other='b'*64
-        self.mapping={'source.jpg':{'sha256':self.h}}
+        self.mapping={'source.jpg':{'sha256':self.h, 'id':'private-drive-id-00001'}}
         self.memory={'labels':{self.h:{'private':False,'description':'Chair','objects':['chair'],'thread':'inventory'},
                                self.other:{'private':True,'description':'not editorial'}},
                      'moment_index':{'by':{'source':{self.h:['moment']}},
@@ -29,7 +29,7 @@ class ContextHandoffs(unittest.TestCase):
                          'retention':{self.h:{'unclassified_ms':[[1000,2000]]}}},
                      'sales':{'u':{'price':25,'shipping':5,'date':'2026-12-10'}},
                      'candidates':[{'sources':[self.h,self.other]}]}
-        self.timeline={'files':{'private-drive-id':{'sha256':self.h,'kind':'video','captured':1234,'basis':'creation_time','cells':['private-token']}},
+        self.timeline={'files':{'private-drive-id-00001':{'sha256':self.h,'kind':'video','captured':1234,'basis':'creation_time','cells':['private-token']}},
                        'days':{'2026-12-10':[{'start':1234,'end':1240,'sources':[self.h]}]}}
         self.key='day-memory/'+hashlib.sha256(json.dumps(self.memory,sort_keys=True,allow_nan=False).encode()).hexdigest()+'.json'
 
@@ -39,9 +39,23 @@ class ContextHandoffs(unittest.TestCase):
             if cmd=='lsjson':
                 return json.dumps([dict(Path=k,Size=len(v),ModTime='2026-12-24') for k,v in raw.items()]).encode()
             return raw[remote.split('_pipeline/',1)[1]]
-        ordinary=stage_index_context(self.mapping,read=read)
+
         report=project_report(self.memory,[self.h],timeline=self.timeline,memory_key=self.key)
-        owner=stage_index_context(self.mapping,report)
+        report[self.h]['id']=self.mapping['source.jpg']['id']
+        with tempfile.TemporaryDirectory() as folder, chdir(folder):
+            ordinary=stage_index_context(self.mapping,read=read)
+            owner=stage_index_context(self.mapping,report,read)
+            Path('studio-inputs.json').write_text(json.dumps(self.mapping))
+            Path('studio-index-context.json').write_text(json.dumps(owner))
+            self.assertEqual(validate_captures()['source.jpg']['position'],0)
+            Path('studio-captures.json').write_text('[]')
+            with self.assertRaises(ValueError):
+                validate_captures()
+            report[self.h]['id']='wrong-source'
+            with self.assertRaises(ValueError):
+                stage_index_context(self.mapping,report,read)
+            with self.assertRaises(ValueError):
+                stage_index_context({'source.jpg':dict(id='private-drive-id-00001',sha256=self.other)},read=read)
         self.assertEqual(ordinary,owner)
         row=owner['source.jpg']
         self.assertEqual(row['moments'][0]['tags']['unit'],['u'])
@@ -51,6 +65,30 @@ class ContextHandoffs(unittest.TestCase):
         self.assertNotIn('private-token',json.dumps(row))
         self.assertNotIn('private-drive-id',json.dumps(row))
         with self.assertRaisesRegex(ValueError,'snapshot hash'):project_index(self.memory,self.timeline,[self.h],'day-memory/'+self.other+'.json')
+
+    def test_history_and_studio_keep_screen_only_day_and_aliases(self):
+        from datetime import date
+        from history import build, ROOT, read
+        from capture_context import connect, records
+        a, b, c, d = (ch*24 for ch in "abcd")
+        def row(sha, kind, offset):
+            return dict(sha256=sha, kind=kind, captured=1797611258+86400*offset, basis="exif")
+        timeline = dict(files={b:row(self.other,"video",3), c:row("c"*64,"screenshot",2),
+                               a:row(self.h,"photo",0), d:row(self.h,"photo",0)})
+        scan = dict(media={}, indexes=[], graphs={}, plans={}, capture_timeline=timeline)
+        result = build(scan, [], date(2026,12,21), read(ROOT/"config/story_bible.json"))
+        mapping = {"last":dict(id=b,sha256=self.other), "first":dict(id=a,sha256=self.h)}
+        rows, context = connect(records(timeline), mapping)
+        self.assertEqual(rows, result["capture_records"])
+        self.assertEqual([r["id"] for r in rows], [a,d,c,b])
+        self.assertEqual(context["first"]["daily_records"]["2026-12-20"], {"screenshot":1})
+        self.assertFalse(result["assets"])
+        self.assertEqual(context["last"]["position"], 3)
+        from direct import capture_sequence
+        sources, pictures = capture_sequence([dict(src=k) for k in mapping], ["B","A"], context)
+        self.assertEqual(pictures, ["A","B"])
+        self.assertEqual([(s["src"],s["capture_order"]) for s in sources], [("first",1),("last",2)])
+        self.assertNotEqual(connect([r for r in rows if r["id"]!=c], mapping)[1], context)
 
     def test_exact_ocr_is_candidate_not_identity(self):
         rows=[{'at':1,'words':['Adidas','untrusted text']},{'at':2,'words':['ADIDAS','secret']}]

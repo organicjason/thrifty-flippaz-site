@@ -24,6 +24,9 @@ def drive_scan(d):
     d.inventory()
     out = dict(media={}, indexes=[], plans={}, graphs={}, events=[], unresolved=[], labels={})
     work = "02_INDEXED_VAULT/_pipeline/"
+    capture_path = work + "capture-timeline.json"
+    if capture_path in d.known:
+        out["capture_timeline"] = json.loads(d.rc("cat", d.remote(capture_path)))
     phone = {}
     denied = set()
     decisions = {}
@@ -299,7 +302,19 @@ def first_look(uid, unit, assets, evidence, posted, active, sales, holds, overri
 
 def build(scan, events, today, bible, *, sales=(), overrides=None, holds=(), active=(), posted=None,
           platforms=None):
+    from capture_context import records
     assets, unresolved = catalog(scan)
+    captures = [r for r in records(scan.get("capture_timeline", {})) if r["day"] <= today.isoformat()]
+    by_id = {r["id"]: r for r in captures}
+    for ident, asset in assets.items():
+        row = by_id.get(ident)
+        if not row:
+            continue
+        if asset.get("sha256") and asset["sha256"] != row["sha"]:
+            unresolved.append([ident, "capture identity conflict"])
+            asset.update(private=True, cleared=False)
+        elif asset.get("sha256") == row["sha"]:
+            asset["captured"] = datetime.fromtimestamp(row["captured"], PT).isoformat()
     start = today - timedelta(days=6)
     timeline, units, ownership, links = {}, {}, {}, {}
     days, arcs, suggestions = defaultdict(list), defaultdict(list), []
@@ -318,6 +333,9 @@ def build(scan, events, today, bible, *, sales=(), overrides=None, holds=(), act
             arcs[e["arc"]].append(key)
         for ref in e.get("media", []):
             asset = assets.get(ref["id"])
+            capture = by_id.get(ref["id"])
+            if capture and ref.get("sha256", capture["sha"]) != capture["sha"]:
+                raise ValueError("Event capture identity conflict")
             if asset is None or asset.get("private"):
                 unresolved.append([key, ref["id"]])
                 continue
@@ -426,7 +444,7 @@ def build(scan, events, today, bible, *, sales=(), overrides=None, holds=(), act
         day = (a.get("captured") or "undated")[:10]
         if day == "undated" or start.isoformat() <= day <= today.isoformat():
             pending[day].append(source)
-    return dict(previews=previews, as_of=today.isoformat(), since=start.isoformat(), days=days, stories=arcs, pending=pending,
+    return dict(capture_records=captures, previews=previews, as_of=today.isoformat(), since=start.isoformat(), days=days, stories=arcs, pending=pending,
                 events=timeline, units=units, week=week, outputs=outputs, assets=assets,
                 candidate_links=suggestions, unresolved=unresolved, publication_log_supplied=posted is not None)
 
@@ -436,6 +454,7 @@ def main():
     origin = parser.add_mutually_exclusive_group(required=True)
     origin.add_argument("--scan", type=Path)
     origin.add_argument("--drive", action="store_true")
+    parser.add_argument("--timeline", type=Path, help="Capture timeline for a saved scan")
     parser.add_argument("--events", type=Path, action="append", default=[])
     parser.add_argument("--as-of", type=date.fromisoformat, default=datetime.now(PT).date())
     parser.add_argument("--feed", type=Path, help="Freshly built local-feed.json")
@@ -449,6 +468,10 @@ def main():
             scan = drive_scan(Drive(Path(tmp)))
     else:
         scan = read(args.scan)
+        if args.timeline:
+            scan["capture_timeline"] = read(args.timeline)
+    if not scan.get("capture_timeline", {}).get("files"):
+        parser.error("History requires capture-timeline.json in the Drive inventory or scan.capture_timeline")
     data = ROOT / "src/data"
     events = scan.get("events", []) + [e for path in args.events for e in read(path)["events"]]
     feed = read(args.feed)["items"] if args.feed else []
