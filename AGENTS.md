@@ -387,11 +387,11 @@ answers only when there is something new, and stops otherwise (Claude and Codex:
 
 Do these in order. Do not ask Jay which video is next, and do not choose one yourself.
 1. Fetch `Story map (private).json` from the camera-roll stories folder in Drive. Add anything new Jay has said to it first.
-2. `python3 scripts/editorial/next_episode.py STORY_MAP PACKET` picks the next episode and packs his words, facts, clips, the story beat and its visual cue.
+2. `python3 scripts/editorial/next_episode.py STORY_MAP PACKET` takes the next empty slot on [the content calendar](docs/CONTENT_CALENDAR.md) and packs his words, facts, clips, the story beat and its visual cue.
 3. Plan one visual idea from that beat, using the Studio pieces. Put the packet in `plan.episode.packet`; every shot with words says where they came from (`from: said:0`, `fact:2`, `line:0`).
 4. The pipeline's own tools draw it: the effects library, tracking, depth and Blender, on the workbench (`studio-episode.yml`, free, no model key; started by a line in `config/studio-episode-run.txt` when Jay asks for a video). Put `plan.json` and media in Drive `_pipeline/episode`. No hand-drawn substitutes.
 5. `scripts/studio/render.py` refuses the video if any of that is missing, invented, already made or plain captions and cards. Fix the video, never the lock.
-6. When Jay approves, add it to `config/finished_videos.json` with its date, beat and used ranges. That moves the story forward.
+6. When Jay approves, add it to `config/finished_videos.json` with its date, beat and used ranges. Then `scripts/editorial/content_calendar.py` marks the slot filled and names the next one; start that one. Filler only covers a slot that is due and cannot be made.
 
 ## 14. Studio: evidence has to change behavior (Jay, 2026-12-25)
 

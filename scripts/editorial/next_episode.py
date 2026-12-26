@@ -47,7 +47,7 @@ def examples(event, refs):
     return refs, calls
 
 
-def choose(story, ledger, book):
+def choose(story, ledger, book, calendar=None):
     told = {v['title'] for v in ledger['videos']}
     used = {v['beat'] for v in ledger['videos'] if v.get('beat')}
     last = max((v for v in ledger['videos'] if v.get('order')), key=lambda v: v['order'], default={'title': None})
@@ -63,8 +63,11 @@ def choose(story, ledger, book):
                     beats.append((depth, key, thread, beat))
         missing = [n for n, ok in (('footage', event.get('clips')), ('a story beat', beats)) if not ok]
         (waiting if missing else ready).append((event, beats, missing))
-    # The chain runs in date order: the earliest untold event that is ready comes next.
-    ready.sort(key=lambda r: (r[0]['date'], -len(r[0].get('said', []))))
+    # The calendar decides. An event with no slot is never made ahead of one that has a slot.
+    slots = {s['title']: s for s in (calendar or {}).get('story', []) if not s.get('covered_by')}
+    if calendar:
+        ready = [r for r in ready if r[0]['title'] in slots]
+    ready.sort(key=lambda r: (slots.get(r[0]['title'], r[0])['date'], -len(r[0].get('said', []))))
     waiting = [dict(title=e['title'], date=e['date'], needs=m) for e, _, m in waiting]
     if not ready:
         return None, waiting
@@ -77,6 +80,7 @@ def choose(story, ledger, book):
                   line=[beat['example'], thread['bridge']], facts=event.get('facts', []), said=event.get('said', []),
                   clips=event['clips'], rules=book['rules'], voice=book['voice'],
                   queue=[dict(title=e['title'], date=e['date']) for e, _, _ in ready[1:]])
+    packet['slot'] = {k: slots[event['title']][k] for k in ('date', 'bucket')} if calendar else None
     packet['examples'], packet['callbacks'] = examples(event, references())
     packet['techniques'] = [dict(id=t['id'], what=t['what'], rule=t.get('rule')) for t in
                             json.loads((ROOT/'templates'/'edit_library.json').read_text())['techniques'] if t.get('status') == 'studio_b']
@@ -86,13 +90,13 @@ def choose(story, ledger, book):
 
 if __name__ == '__main__':
     read = lambda p: json.loads(Path(p).read_text())
-    packet, waiting = choose(read(sys.argv[1]), read(ROOT/'config'/'finished_videos.json'), read(ROOT/'config'/'running_jokes.json'))
+    packet, waiting = choose(read(sys.argv[1]), read(ROOT/'config'/'finished_videos.json'), read(ROOT/'config'/'running_jokes.json'), read(ROOT/'config'/'content_calendar.json'))
     for w in waiting:
         print('not ready:', w['date'], w['title'], '- needs', ' and '.join(w['needs']))
     if not packet:
         raise SystemExit('No untold event is ready')
     Path(sys.argv[2]).write_text(json.dumps(packet, indent=1))
-    print('NEXT:', packet['title'], '|', packet['beat'], '| after', packet['follows'], '| before', packet['leads_to'])
+    print('NEXT:', packet['slot']['date'], packet['slot']['bucket'], '|', packet['title'], '|', packet['beat'], '| after', packet['follows'], '| before', packet['leads_to'])
     print('his words:', len(packet['said']), '| facts:', len(packet['facts']), '| clips:', len(packet['clips']), '| examples:', len(packet['examples']), '| techniques:', len(packet['techniques']), '| then:', [q['title'] for q in packet['queue']])
     for c in packet['callbacks'][:6]:
         print('  calls back to', c['video']+':', c['words'])

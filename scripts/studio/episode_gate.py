@@ -42,6 +42,10 @@ def packet_problems(ep, shots):
         return ['no story packet: run scripts/editorial/next_episode.py on the story map first']
     if packet.get('id') != seal(packet):
         return ['the story packet was changed after it was picked']
+    if 'slot' in packet:
+        book = json.loads((ROOT/'config'/'content_calendar.json').read_text())
+        if not any(x['title'] == packet['title'] and x['date'] == (packet['slot'] or {}).get('date') for x in book['story']):
+            out.append('this episode has no slot on the content calendar')
     for field in ('title', 'beat', 'follows'):
         if ep.get(field) != packet.get(field):
             out.append(f"episode.{field} is not what the story picked ({packet.get(field)!r})")

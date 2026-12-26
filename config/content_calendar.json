@@ -1,0 +1,76 @@
+{
+ "note": "One story episode a day, in story order. Dates are the plan, not a posting order; nothing posts from here.",
+ "morning": {
+  "time": "6:30 to 7 AM",
+  "bucket": "Morning_Grind",
+  "what": "Morning Grind, from that morning's own coffee clips, messages and sales"
+ },
+ "story": [
+  {
+   "date": "2026-12-26",
+   "title": "Supposed To Be Working",
+   "bucket": "The_Hunt"
+  },
+  {
+   "date": "2026-12-27",
+   "title": "The Heelys Wheel",
+   "bucket": "Inside_The_Storage_Unit"
+  },
+  {
+   "date": "2026-12-28",
+   "title": "The Storage Unit Build",
+   "bucket": "Inside_The_Storage_Unit"
+  },
+  {
+   "date": "2026-12-29",
+   "title": "The Honey Hole",
+   "bucket": "Treasure_Acquired"
+  },
+  {
+   "date": "2026-12-30",
+   "title": "Photography Department 2",
+   "bucket": "Inside_The_Storage_Unit"
+  },
+  {
+   "date": "2026-12-31",
+   "title": "The Bear Deal",
+   "bucket": "What_Sold"
+  },
+  {
+   "date": "2027-01-01",
+   "title": "Goodwill with Bear Money",
+   "bucket": "The_Hunt"
+  },
+  {
+   "date": "2027-01-02",
+   "title": "The RefrigiWear Jacket",
+   "bucket": "Forgot_I_Bought_That"
+  },
+  {
+   "date": "2027-01-03",
+   "title": "The Empire So Far",
+   "bucket": "Unreasonable_Ambition",
+   "needs": "needs his package drop-off and easel pictures matched"
+  },
+  {
+   "date": "2027-01-04",
+   "title": "The Dec 25 Carload",
+   "bucket": "Procrastination_Dividend",
+   "needs": "needs the carload footage"
+  },
+  {
+   "date": "2027-01-05",
+   "title": "The Listing Rehearsal",
+   "bucket": "Procrastination_Dividend",
+   "needs": "needs its clips matched"
+  }
+ ],
+ "filler": [
+  "What I Didn't Buy",
+  "BOLO: Hidden in Plain Sight",
+  "Local Sales Calendar",
+  "Still on the Hunt",
+  "Meditative Sounds: Bowl",
+  "Meditative Sounds: Twin Lakes"
+ ]
+}

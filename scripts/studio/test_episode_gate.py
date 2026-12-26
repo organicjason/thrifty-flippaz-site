@@ -49,6 +49,17 @@ class Lock(unittest.TestCase):
         self.bad('calls back',rich)
         self.bad('at least three finished videos',lambda p:rich(p,learned=dict(A='1')))
         self.bad('three moves',lambda p:rich(p,techniques=['made_up']))
+    def test_the_calendar_decides(self):
+        import content_calendar as C
+        self.bad('no slot',lambda p:(p['episode']['packet'].update(slot=dict(date='2020-01-01')),p['episode']['packet'].update(id=seal(p['episode']['packet']))))
+        book=json.loads((G.ROOT/'config'/'running_jokes.json').read_text());ev=lambda t,d:dict(title=t,date=d,evidence=dict(tsunami_hoard_footage='x'),clips={'IMG_2':'x'})
+        story=dict(events=[ev('Early','2026-12-01'),ev('Later','2026-12-09'),ev('Loose','2026-11-01')]);cal=dict(story=[dict(date='2027-01-02',title='Early',bucket='B'),dict(date='2027-01-01',title='Later',bucket='A')])
+        p,_=choose(story,dict(videos=[]),book,cal);self.assertEqual((p['title'],p['slot']['bucket'],[q['title'] for q in p['queue']]),('Later','A',['Early']))
+        real=json.loads(C.BOOK.read_text());series=set(json.loads((G.ROOT/'config'/'story_bible.json').read_text())['series'])
+        self.assertTrue(all(s['bucket'] in series for s in real['story']));self.assertEqual(len({s['date'] for s in real['story']}),len(real['story']))
+        slot,_=C.next_slot(real);import datetime as d;day=d.date.fromisoformat(slot['date'])
+        self.assertIsNone(C.filler_for(real,slot,day-d.timedelta(3)));self.assertIn(C.filler_for(real,slot,day),real['filler'])
+        with self.assertRaises(SystemExit):C.place(real,slot['date'],'The Bear Deal')
     def test_the_picker_follows_the_story(self):
         book=json.loads((G.ROOT/'config'/'running_jokes.json').read_text());ev=lambda t,d,**k:dict(title=t,date=d,evidence=dict(tsunami_hoard_footage='x'),clips={'IMG_2':'x'},**k)
         led=dict(videos=[dict(title='One',date='2026-12-01',order=1)]);story=dict(events=[ev('Three','2026-12-05'),ev('Two','2026-12-03'),ev('One','2026-12-01')])
