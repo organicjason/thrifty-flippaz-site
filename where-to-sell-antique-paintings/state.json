@@ -2,20 +2,23 @@
  "slug": "where-to-sell-antique-paintings",
  "guide": "src/content/guides/where-to-sell-antique-paintings.md",
  "title": "Where to sell antique paintings",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "Is it an original painting or a print",
-   "section": null,
+   "section": "Is it an original painting or a print?",
    "query": "Is it an original painting or a print",
-   "description": null,
+   "description": "Is it an original painting or a print",
    "alt": null,
    "tag": null,
    "anchor": "Is it an original painting or a print",
    "tried": [
-    "Is it an original painting or a print"
+    "Is it an original painting or a print",
+    "Is it an original painting or a print label"
    ],
    "seen": [
+    "https://live.staticflickr.com/3715/9511096860_03d78a38f7_b.jpg",
+    "https://live.staticflickr.com/3772/9508299655_f11d0fc214_b.jpg",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/A._Adams_-_from_an_original_painting_by_Gilbert_Stuart._LCCN96525381.jpg/1280px-A._Adams_-_from_an_original_painting_by_Gilbert_Stuart._LCCN96525381.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/Lundy%27s_Lane_-_from_an_original_painting_by_Chappel._LCCN2012645298.jpg/1280px-Lundy%27s_Lane_-_from_an_original_painting_by_Chappel._LCCN2012645298.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Archduke_Charles_-_estampe_-_from_an_original_painting_done_at_Frankfort_%3B_J._Chapman_sculp.t_-_btv1b103360048.jpg/1280px-Archduke_Charles_-_estampe_-_from_an_original_painting_done_at_Frankfort_%3B_J._Chapman_sculp.t_-_btv1b103360048.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -25,9 +28,9 @@
   },
   {
    "point": "Look with a magnifier",
-   "section": null,
+   "section": "Is it an original painting or a print?",
    "query": "Look with a magnifier",
-   "description": null,
+   "description": "Look with a magnifier",
    "alt": null,
    "tag": null,
    "anchor": "Look with a magnifier",
@@ -35,57 +38,67 @@
     "Look with a magnifier"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Tilt it in the light",
-   "section": null,
+   "section": "Is it an original painting or a print?",
    "query": "Tilt it in the light",
-   "description": null,
+   "description": "Tilt it in the light",
    "alt": null,
    "tag": null,
    "anchor": "Tilt it in the light",
    "tried": [
-    "Tilt it in the light"
+    "Tilt it in the light",
+    "Tilt it in the light label"
    ],
    "seen": [
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5a/Hotel_Terminus_-_open_tilt_and_turn_windows_-_afternoon_golden_hour_light_-_Jernbanebakken%2C_Bergen%2C_Norway_2017-10-23_c.jpg/1280px-Hotel_Terminus_-_open_tilt_and_turn_windows_-_afternoon_golden_hour_light_-_Jernbanebakken%2C_Bergen%2C_Norway_2017-10-23_c.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/86/Hotel_Terminus_-_open_tilt_and_turn_windows_-_afternoon_golden_hour_light_-_Jernbanebakken%2C_Bergen%2C_Norway_2017-10-23_d.jpg/1280px-Hotel_Terminus_-_open_tilt_and_turn_windows_-_afternoon_golden_hour_light_-_Jernbanebakken%2C_Bergen%2C_Norway_2017-10-23_d.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a2/Hotel_Terminus_-_open_tilt_and_turn_windows_-_afternoon_golden_hour_light_-_Jernbanebakken%2C_Bergen%2C_Norway_2017-10-23_f.jpg/1280px-Hotel_Terminus_-_open_tilt_and_turn_windows_-_afternoon_golden_hour_light_-_Jernbanebakken%2C_Bergen%2C_Norway_2017-10-23_f.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Hotel_Terminus_-_open_tilt_and_turn_windows_-_afternoon_golden_hour_light_-_Jernbanebakken%2C_Bergen%2C_Norway_2017-10-23_a.jpg/1280px-Hotel_Terminus_-_open_tilt_and_turn_windows_-_afternoon_golden_hour_light_-_Jernbanebakken%2C_Bergen%2C_Norway_2017-10-23_a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Hotel_Terminus_-_open_tilt_and_turn_windows_-_afternoon_golden_hour_light_-_Jernbanebakken%2C_Bergen%2C_Norway_2017-10-23_a.jpg/1280px-Hotel_Terminus_-_open_tilt_and_turn_windows_-_afternoon_golden_hour_light_-_Jernbanebakken%2C_Bergen%2C_Norway_2017-10-23_a.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/5/57/NASA%27s_Chandra_Finds_Source_of_Star%27s_Mysterious_Outbursts_%28AT_2016blu_in_X-ray_%26_Optical_Light%2C_labeled%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
    "dry": 0
   },
   {
    "point": "Look at the edges",
-   "section": null,
+   "section": "Is it an original painting or a print?",
    "query": "Look at the edges",
-   "description": null,
+   "description": "Look at the edges",
    "alt": null,
    "tag": null,
    "anchor": "Look at the edges",
    "tried": [
-    "Look at the edges"
+    "Look at the edges",
+    "Look at the edges label"
    ],
    "seen": [
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a6/President_Clinton_and_musician_the_Edge_look_at_a_book_during_the_President_and_First_Lady%27s_visit_with_the_band_U2_at_the_U.S._Ambassador%27s_residence_in_Dublin%2C_Ireland._-_DPLA_-_195a541ecbc7d3d5a0c96a829f5b7509.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Risking_a_look_over_the_edge_-_geograph.org.uk_-_7918250.jpg/1280px-Risking_a_look_over_the_edge_-_geograph.org.uk_-_7918250.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Risking_a_look_over_the_edge_-_geograph.org.uk_-_7918250.jpg/1280px-Risking_a_look_over_the_edge_-_geograph.org.uk_-_7918250.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/a/a7/Place_one_edge_of_a_visiting_card_along_the_line_between_the_girl_and_the_corset%2C_so_no_shadows_falls_on_either_side%2C_rest_the_tip_of_your_nose_against_the_other_edge%2C_look_at_the_corset_and_the_girl_will_appear_with_the_corset_on._%28fro.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
    "dry": 0
   },
   {
    "point": "Check the back",
-   "section": null,
+   "section": "Is it an original painting or a print?",
    "query": "Check the back",
-   "description": null,
+   "description": "Check the back",
    "alt": null,
    "tag": null,
    "anchor": "Check the back",
    "tried": [
-    "Check the back"
+    "Check the back",
+    "Check the back label"
    ],
    "seen": [
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0d/A_dubious_police_check_on_the_way_back_from_Chiang_Rai.jpg/1280px-A_dubious_police_check_on_the_way_back_from_Chiang_Rai.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/23_0072749_Convair_Negative_Image_-_Labeled_components_on_back_of_panel_%2854254598759%29.jpg/1280px-23_0072749_Convair_Negative_Image_-_Labeled_components_on_back_of_panel_%2854254598759%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/23_0072750_Convair_Negative_Image_-_Labeled_components_on_back_of_panel_%2854254364251%29.jpg/1280px-23_0072750_Convair_Negative_Image_-_Labeled_components_on_back_of_panel_%2854254364251%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/23_0072751_Convair_Negative_Image_-_Labeled_components_on_back_of_panel_%2854254598749%29.jpg/1280px-23_0072751_Convair_Negative_Image_-_Labeled_components_on_back_of_panel_%2854254598749%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/23_0072752_Convair_Negative_Image_-_Labeled_components_on_back_of_panel_%2854254786110%29.jpg/1280px-23_0072752_Convair_Negative_Image_-_Labeled_components_on_back_of_panel_%2854254786110%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://upload.wikimedia.org/wikipedia/commons/0/09/Back_in_1973.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/4/41/Back_side_of_a_check_to_Miyoshi_Umeki%2C_November_1959.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/b/b4/Birding_at_Grand_Isle%2C_Louisiana_USA--2023-_a_Scarlet_Tanager_looks_back_to_check_me_out.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
@@ -94,9 +107,9 @@
   },
   {
    "point": "How do I find out who painted it",
-   "section": null,
+   "section": "How do I find out who painted it?",
    "query": "How do I find out who painted it",
-   "description": null,
+   "description": "How do I find out who painted it",
    "alt": null,
    "tag": null,
    "anchor": "How do I find out who painted it",
@@ -104,13 +117,14 @@
     "How do I find out who painted it"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Find the signature",
-   "section": null,
+   "section": "How do I find out who painted it?",
    "query": "Find the signature",
-   "description": null,
+   "description": "Find the signature",
    "alt": null,
    "tag": null,
    "anchor": "Find the signature",
@@ -123,13 +137,14 @@
     "https://upload.wikimedia.org/wikipedia/commons/0/06/Henning_Frenzel_signature_%28croppped%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/6/6c/Signature_-_Milovan_Danojli%C4%87.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Read the back",
-   "section": null,
+   "section": "How do I find out who painted it?",
    "query": "Read the back",
-   "description": null,
+   "description": "Read the back",
    "alt": null,
    "tag": null,
    "anchor": "Read the back",
@@ -142,7 +157,8 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Reads_Landing_School-back-3qt_right.jpg/1280px-Reads_Landing_School-back-3qt_right.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ef/Reads_Landing_School-back-3qt_left.jpg/1280px-Reads_Landing_School-back-3qt_left.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   }
  ],
  "complete": false

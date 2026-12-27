@@ -2,13 +2,13 @@
  "slug": "where-to-sell-antique-pocket-watches",
  "guide": "src/content/guides/where-to-sell-antique-pocket-watches.md",
  "title": "Where to sell antique pocket watches",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "What to check, ranked by how much it tells you",
-   "section": null,
+   "section": "What to check, ranked by how much it tells you",
    "query": "What to check, ranked by how much it tells you",
-   "description": null,
+   "description": "What to check, ranked by how much it tells you",
    "alt": null,
    "tag": null,
    "anchor": "What to check, ranked by how much it tells you",
@@ -16,7 +16,8 @@
     "What to check, ranked by how much it tells you"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Maker and movement markings",
@@ -50,9 +51,9 @@
   },
   {
    "point": "Case metal stamps",
-   "section": null,
+   "section": "What to check, ranked by how much it tells you",
    "query": "Case metal stamps",
-   "description": null,
+   "description": "Case metal stamps",
    "alt": null,
    "tag": null,
    "anchor": "Case metal stamps",
@@ -65,7 +66,8 @@
     "https://upload.wikimedia.org/wikipedia/commons/b/be/The_Soviet_Union_1948_CPA_1288_stamp_%28Fourth_Five-Year_Plan_-_Cast_Iron_and_Rolled-metal._Pouring_molten_metal%29_small_resolution.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/e/e2/The_Soviet_Union_1948_CPA_1287_stamp_%28Fourth_Five-Year_Plan_-_Cast_Iron_and_Rolled-metal._Pouring_molten_metal%29_small_resolution.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Railroad features",

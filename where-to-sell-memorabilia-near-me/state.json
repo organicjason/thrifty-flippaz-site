@@ -2,7 +2,7 @@
  "slug": "where-to-sell-memorabilia-near-me",
  "guide": "src/content/guides/where-to-sell-memorabilia-near-me.md",
  "title": "Where to sell memorabilia near me",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "What counts as memorabilia, and who buys each kind",
@@ -16,7 +16,8 @@
     "What counts as memorabilia, and who buys each kind"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Music",
@@ -35,7 +36,8 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bb/Kaohsiung_Music_Center_and_Great_Tiger_Bridge_during_2022_Taiwan_Lantern_Festival.jpg/1280px-Kaohsiung_Music_Center_and_Great_Tiger_Bridge_during_2022_Taiwan_Lantern_Festival.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Man_playing_Brazilian_folk_music_of_Recife.jpg/1280px-Man_playing_Brazilian_folk_music_of_Recife.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Movies and TV",
@@ -54,7 +56,8 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Movies_on_TV_in_snow_-_Hillsboro%2C_Oregon.JPG/1280px-Movies_on_TV_in_snow_-_Hillsboro%2C_Oregon.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://upload.wikimedia.org/wikipedia/commons/d/df/Movies_on_TV_at_night_tower_-_Hillsboro%2C_Oregon.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Political",
@@ -71,7 +74,8 @@
     "https://live.staticflickr.com/3625/3293309513_5b7b57c119_b.jpg",
     "https://live.staticflickr.com/4005/4459879028_9294b7d642_b.jpg"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Advertising and brands",
@@ -82,13 +86,18 @@
    "tag": null,
    "anchor": "Advertising and brands",
    "tried": [
-    "Advertising and brands"
+    "Advertising and brands",
+    "Advertising and brands label"
    ],
    "seen": [
     "https://collections.museumsvictoria.com.au/content/media/18/485918-large.jpg",
     "https://live.staticflickr.com/1946/43505840160_b41c830001_b.jpg",
     "https://live.staticflickr.com/3157/2337598549_a5ae829a34_b.jpg",
-    "https://live.staticflickr.com/5555/15011898958_82a4e69978.jpg"
+    "https://live.staticflickr.com/5555/15011898958_82a4e69978.jpg",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Bicycle_Brand_Extra_Small_Lima_Beans_Can_Label_-_NARA_-_22475187.jpg/1280px-Bicycle_Brand_Extra_Small_Lima_Beans_Can_Label_-_NARA_-_22475187.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Leo_Cigars_star_brand_label%2C_1870.jpg/1280px-Leo_Cigars_star_brand_label%2C_1870.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/2/24/Darby_and_Joan_cigar_label%2C_Tampa%2C_1895.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/2/29/Canoe_Club_Brand_strawberry_soda_label_%28E._Ducharme_Bottle_Works%2C_Aldenville%2C_Mass.%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
    "dry": 0
   },
@@ -109,7 +118,8 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6d/Saky_Museum_of_History_and_Local_Lore_02.jpg/1280px-Saky_Museum_of_History_and_Local_Lore_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Local_history_exhibit%2C_St._Petersburg_Museum_of_History%2C_St._Petersburg%2C_FL_09.jpg/1280px-Local_history_exhibit%2C_St._Petersburg_Museum_of_History%2C_St._Petersburg%2C_FL_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "How do I tell if my memorabilia is real or a reproduction",
@@ -123,7 +133,8 @@
     "How do I tell if my memorabilia is real or a reproduction"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Look for printer and studio information",
@@ -137,7 +148,8 @@
     "Look for printer and studio information"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   }
  ],
  "complete": false

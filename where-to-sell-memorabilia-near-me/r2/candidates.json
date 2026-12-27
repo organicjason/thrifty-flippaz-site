@@ -1,0 +1,128 @@
+{
+ "slug": "where-to-sell-memorabilia-near-me",
+ "guide": "src/content/guides/where-to-sell-memorabilia-near-me.md",
+ "round": 2,
+ "points": [
+  {
+   "point": "What counts as memorabilia, and who buys each kind",
+   "section": "What counts as memorabilia, and who buys each kind?",
+   "description": "What counts as memorabilia, and who buys each kind",
+   "alt": null,
+   "tag": null,
+   "anchor": "What counts as memorabilia, and who buys each kind",
+   "query": "What counts as memorabilia, and who buys each kind label",
+   "candidates": []
+  },
+  {
+   "point": "Music",
+   "section": "What counts as memorabilia, and who buys each kind?",
+   "description": "Music",
+   "alt": null,
+   "tag": null,
+   "anchor": "Music",
+   "query": "Music label",
+   "candidates": []
+  },
+  {
+   "point": "Movies and TV",
+   "section": "What counts as memorabilia, and who buys each kind?",
+   "description": "Movies and TV",
+   "alt": null,
+   "tag": null,
+   "anchor": "Movies and TV",
+   "query": "Movies and TV label",
+   "candidates": []
+  },
+  {
+   "point": "Political",
+   "section": "What counts as memorabilia, and who buys each kind?",
+   "description": "Political",
+   "alt": null,
+   "tag": null,
+   "anchor": "Political",
+   "query": "Political label",
+   "candidates": []
+  },
+  {
+   "point": "Advertising and brands",
+   "section": "What counts as memorabilia, and who buys each kind?",
+   "description": "Advertising and brands",
+   "alt": null,
+   "tag": null,
+   "anchor": "Advertising and brands",
+   "query": "Advertising and brands label",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Bicycle_Brand_Extra_Small_Lima_Beans_Can_Label_-_NARA_-_22475187.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Bicycle_Brand_Extra_Small_Lima_Beans_Can_Label_-_NARA_-_22475187.jpg/1280px-Bicycle_Brand_Extra_Small_Lima_Beans_Can_Label_-_NARA_-_22475187.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Unknown authorUnknown author or not provided",
+     "title": "Bicycle Brand Extra Small Lima Beans Can Label - NARA - 22475187.jpg",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Canoe_Club_Brand_strawberry_soda_label_(E._Ducharme_Bottle_Works,_Aldenville,_Mass.).jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/2/29/Canoe_Club_Brand_strawberry_soda_label_%28E._Ducharme_Bottle_Works%2C_Aldenville%2C_Mass.%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Unknown authorUnknown author",
+     "title": "Canoe Club Brand strawberry soda label (E. Ducharme Bottle Works, Aldenville, Mass.).jpg",
+     "code": "1B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Darby_and_Joan_cigar_label,_Tampa,_1895.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/2/24/Darby_and_Joan_cigar_label%2C_Tampa%2C_1895.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "M. Bustillo and Company (Tampa, Florida)",
+     "title": "Darby and Joan cigar label, Tampa, 1895.jpg",
+     "code": "1C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Leo_Cigars_star_brand_label,_1870.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7c/Leo_Cigars_star_brand_label%2C_1870.jpg/1280px-Leo_Cigars_star_brand_label%2C_1870.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "M. R. Pearsall, New York (publisher, as printed on the label)",
+     "title": "Leo Cigars star brand label, 1870.jpg",
+     "code": "1D"
+    }
+   ]
+  },
+  {
+   "point": "Local history",
+   "section": "What counts as memorabilia, and who buys each kind?",
+   "description": "Local history",
+   "alt": null,
+   "tag": null,
+   "anchor": "Local history",
+   "query": "Local history label",
+   "candidates": []
+  },
+  {
+   "point": "How do I tell if my memorabilia is real or a reproduction",
+   "section": "How do I tell if my memorabilia is real or a reproduction?",
+   "description": "How do I tell if my memorabilia is real or a reproduction",
+   "alt": null,
+   "tag": null,
+   "anchor": "How do I tell if my memorabilia is real or a reproduction",
+   "query": "How do I tell if my memorabilia is real or a reproduction label",
+   "candidates": []
+  },
+  {
+   "point": "Look for printer and studio information",
+   "section": "How do I tell if my memorabilia is real or a reproduction?",
+   "description": "Look for printer and studio information",
+   "alt": null,
+   "tag": null,
+   "anchor": "Look for printer and studio information",
+   "query": "Look for printer and studio information label",
+   "candidates": []
+  }
+ ]
+}

@@ -2,7 +2,7 @@
  "slug": "where-to-sell-sports-collectibles-near-me",
  "guide": "src/content/guides/where-to-sell-sports-collectibles-near-me.md",
  "title": "Where to sell sports collectibles near me",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "What to check, ranked by how much it tells you",
@@ -16,7 +16,8 @@
     "What to check, ranked by how much it tells you"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Grade (cards)",
@@ -27,12 +28,15 @@
    "tag": null,
    "anchor": "Grade (cards)",
    "tried": [
-    "Grade (cards)"
+    "Grade (cards)",
+    "Grade (cards) label"
    ],
    "seen": [
     "https://live.staticflickr.com/2295/2152056582_a93f9d06ee_b.jpg",
     "https://live.staticflickr.com/8028/6956178128_f5f20c74ed_b.jpg",
-    "https://live.staticflickr.com/8150/6956176154_1bb6c0175e_b.jpg"
+    "https://live.staticflickr.com/8150/6956176154_1bb6c0175e_b.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/5/52/Williams_%26_Clark_Co%27s_high_grade_bone_fertilizers_are_the_best_and_have_the_right_smell_to_make_the_crops_grow._%28front%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/5/59/Williams_%26_Clark_Co%27s_high_grade_bone_fertilizers_are_the_best_and_have_the_right_smell_to_make_the_crops_grow._%28back%29_%288962093150%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
    "dry": 0
   },
@@ -46,7 +50,7 @@
    "anchor": "What kind of sports collectible is it",
    "tried": [],
    "seen": [],
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Game-used and team-issued",
@@ -65,7 +69,8 @@
     "https://live.staticflickr.com/3904/14362427457_3d78a4af2f_b.jpg",
     "https://live.staticflickr.com/3916/14568998423_72b1795d61_b.jpg"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Programs, tickets and media guides",
@@ -79,7 +84,8 @@
     "Programs, tickets and media guides"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Vintage equipment",
@@ -98,7 +104,8 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/Detailed_view_of_vintage_audio_equipment_highlighting_various_electrical_components_and_circuits.jpg/1280px-Detailed_view_of_vintage_audio_equipment_highlighting_various_electrical_components_and_circuits.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://upload.wikimedia.org/wikipedia/commons/b/b0/Haslingfield%2C_vintage_agricultural_equipment_-_geograph.org.uk_-_8298414.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Medals",
@@ -114,7 +121,8 @@
    "seen": [
     "https://live.staticflickr.com/3091/2564676913_def3fd292f.jpg"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Is the autograph authenticated",
@@ -131,7 +139,8 @@
     "https://live.staticflickr.com/5337/10146825623_c168e4e717.jpg",
     "https://live.staticflickr.com/7297/10146596314_eca963328c.jpg"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   }
  ],
  "complete": false

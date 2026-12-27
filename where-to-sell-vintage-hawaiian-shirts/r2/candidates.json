@@ -1,0 +1,128 @@
+{
+ "slug": "where-to-sell-vintage-hawaiian-shirts",
+ "guide": "src/content/guides/where-to-sell-vintage-hawaiian-shirts.md",
+ "round": 2,
+ "points": [
+  {
+   "point": "How do I tell if my Hawaiian shirt is actually vintage",
+   "section": "How do I tell if my Hawaiian shirt is actually vintage?",
+   "description": "How do I tell if my Hawaiian shirt is actually vintage",
+   "alt": null,
+   "tag": null,
+   "anchor": "How do I tell if my Hawaiian shirt is actually vintage",
+   "query": "How do I tell if my Hawaiian shirt is actually vintage",
+   "candidates": []
+  },
+  {
+   "point": "Buttonholes",
+   "section": "How do I tell if my Hawaiian shirt is actually vintage?",
+   "description": "Buttonholes",
+   "alt": null,
+   "tag": null,
+   "anchor": "Buttonholes",
+   "query": "Buttonholes label",
+   "candidates": []
+  },
+  {
+   "point": "Pocket",
+   "section": "How do I tell if my Hawaiian shirt is actually vintage?",
+   "description": "Pocket",
+   "alt": null,
+   "tag": null,
+   "anchor": "Pocket",
+   "query": "Pocket label",
+   "candidates": []
+  },
+  {
+   "point": "Which Hawaiian shirt labels do collectors look for",
+   "section": "Which Hawaiian shirt labels do collectors look for?",
+   "description": "Which Hawaiian shirt labels do collectors look for",
+   "alt": null,
+   "tag": null,
+   "anchor": "Which Hawaiian shirt labels do collectors look for",
+   "query": "Which Hawaiian shirt labels do collectors look for",
+   "candidates": []
+  },
+  {
+   "point": "Background color",
+   "section": "What makes one vintage Hawaiian shirt worth more than another?",
+   "description": "Background color",
+   "alt": null,
+   "tag": null,
+   "anchor": "Background color",
+   "query": "Background color label",
+   "candidates": []
+  },
+  {
+   "point": "Number of colors",
+   "section": "What makes one vintage Hawaiian shirt worth more than another?",
+   "description": "Number of colors",
+   "alt": null,
+   "tag": null,
+   "anchor": "Number of colors",
+   "query": "Number of colors label",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Broccoli-label-with-GlobalGapNumber.JPG",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/d/dc/Broccoli-label-with-GlobalGapNumber.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "this derived image:DeWikiMan,\noriginal label: unknown,\n\"heavy cane\" image used f",
+     "title": "Broccoli-label-with-GlobalGapNumber.JPG",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Scribe%27s_palette_with_styluses_and_residues_of_colors,_wood,_vegetable_fibers_-_Museo_Egizio_Turin_S_8387_p01.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/81/Scribe%27s_palette_with_styluses_and_residues_of_colors%2C_wood%2C_vegetable_fibers_-_Museo_Egizio_Turin_S_8387_p01.jpg/1280px-Scribe%27s_palette_with_styluses_and_residues_of_colors%2C_wood%2C_vegetable_fibers_-_Museo_Egizio_Turin_S_8387_p01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "",
+     "title": "Scribe's palette with styluses and residues of colors, wood, vegetable fibers - Museo Egizio Turin S 8387 p01.jpg",
+     "code": "1B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Scribe%27s_palette_with_styluses_and_residues_of_colors,_wood,_vegetable_fibers_-_Museo_Egizio_Turin_S_8387_p03.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Scribe%27s_palette_with_styluses_and_residues_of_colors%2C_wood%2C_vegetable_fibers_-_Museo_Egizio_Turin_S_8387_p03.jpg/1280px-Scribe%27s_palette_with_styluses_and_residues_of_colors%2C_wood%2C_vegetable_fibers_-_Museo_Egizio_Turin_S_8387_p03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "",
+     "title": "Scribe's palette with styluses and residues of colors, wood, vegetable fibers - Museo Egizio Turin S 8387 p03.jpg",
+     "code": "1C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Scribe%27s_palette_with_styluses_and_residues_of_colors,_wood,_vegetable_fibers_-_Museo_Egizio_Turin_S_8388_p03.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2d/Scribe%27s_palette_with_styluses_and_residues_of_colors%2C_wood%2C_vegetable_fibers_-_Museo_Egizio_Turin_S_8388_p03.jpg/1280px-Scribe%27s_palette_with_styluses_and_residues_of_colors%2C_wood%2C_vegetable_fibers_-_Museo_Egizio_Turin_S_8388_p03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "",
+     "title": "Scribe's palette with styluses and residues of colors, wood, vegetable fibers - Museo Egizio Turin S 8388 p03.jpg",
+     "code": "1D"
+    }
+   ]
+  },
+  {
+   "point": "Size",
+   "section": "What makes one vintage Hawaiian shirt worth more than another?",
+   "description": "Size",
+   "alt": null,
+   "tag": null,
+   "anchor": "Size",
+   "query": "Size label",
+   "candidates": []
+  },
+  {
+   "point": "Border prints",
+   "section": "What makes one vintage Hawaiian shirt worth more than another?",
+   "description": "Border prints",
+   "alt": null,
+   "tag": null,
+   "anchor": "Border prints",
+   "query": "Border prints label",
+   "candidates": []
+  }
+ ]
+}

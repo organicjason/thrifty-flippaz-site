@@ -2,7 +2,7 @@
  "slug": "where-to-sell-figurines-near-me",
  "guide": "src/content/guides/where-to-sell-figurines-near-me.md",
  "title": "Where to sell figurines near me",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "How do I find out who made my figurine",
@@ -16,7 +16,8 @@
     "How do I find out who made my figurine"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "What makes a figurine worth selling",
@@ -28,7 +29,7 @@
    "anchor": "What makes a figurine worth selling",
    "tried": [],
    "seen": [],
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Retired or limited pieces",
@@ -40,7 +41,7 @@
    "anchor": "Retired or limited pieces",
    "tried": [],
    "seen": [],
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Condition",
@@ -54,7 +55,8 @@
     "Condition"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Original box and paperwork",
@@ -70,7 +72,8 @@
    "seen": [
     "https://upload.wikimedia.org/wikipedia/commons/f/f1/EFTA00002338_-_Cluttered_office_storage_area_with_shelves_filled_with_supplies_boxes_and_equipment_featuring_a_desk_with_paperwork_and_an_office_chair_in_the_background.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Size and complexity",
@@ -86,7 +89,8 @@
    "seen": [
     "https://live.staticflickr.com/8687/28220126892_65ae6d94b9.jpg"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "How do I check for damage",
@@ -100,7 +104,8 @@
     "How do I check for damage"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Where can I sell figurines near Santa Cruz",
@@ -112,7 +117,7 @@
    "anchor": "Where can I sell figurines near Santa Cruz",
    "tried": [],
    "seen": [],
-   "inconclusive": 1
+   "inconclusive": 2
   }
  ],
  "complete": false

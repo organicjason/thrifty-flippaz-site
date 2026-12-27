@@ -2,7 +2,7 @@
  "slug": "where-to-sell-vintage-toys-near-me",
  "guide": "src/content/guides/where-to-sell-vintage-toys-near-me.md",
  "title": "Where to sell vintage toys near me",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "Who actually buys vintage toys locally",
@@ -14,7 +14,7 @@
    "anchor": "Who actually buys vintage toys locally",
    "tried": [],
    "seen": [],
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Collectible and comic shops",
@@ -31,7 +31,8 @@
     "https://live.staticflickr.com/4061/4385119699_82464de12f_b.jpg",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/15_Pike_Place_Market_Golden_Age_Collectables_comic_book_store.jpg/1280px-15_Pike_Place_Market_Golden_Age_Collectables_comic_book_store.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Antique malls and dealers",
@@ -43,7 +44,7 @@
    "anchor": "Antique malls and dealers",
    "tried": [],
    "seen": [],
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Local Marketplace or Craigslist listings",
@@ -57,7 +58,8 @@
     "Local Marketplace or Craigslist listings"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Toy and collectible shows",
@@ -73,7 +75,8 @@
    "seen": [
     "https://live.staticflickr.com/4048/4457914004_ea38231f54_b.jpg"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Estate sale companies",
@@ -84,7 +87,8 @@
    "tag": null,
    "anchor": "Estate sale companies",
    "tried": [
-    "Estate sale companies"
+    "Estate sale companies",
+    "Estate sale companies label"
    ],
    "seen": [
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox%2C_Hillegersberg%2C_Rotterdam_%282023%29_02.jpg/1280px-De_Rotterdamsche_Vastgoed_Maatschappij_%22for_sale%22_on_a_mailbox%2C_Hillegersberg%2C_Rotterdam_%282023%29_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -92,7 +96,7 @@
     "https://upload.wikimedia.org/wikipedia/commons/4/41/Homes_for_sale_in_Hollywoodland.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/a/ad/Home_for_Sale_%281909%29_%28ADVERT_87%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 1
   },
   {
    "point": "When should I sell online instead of locally",
@@ -104,7 +108,7 @@
    "anchor": "When should I sell online instead of locally",
    "tried": [],
    "seen": [],
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "A maker's mark and date",
@@ -115,10 +119,15 @@
    "tag": null,
    "anchor": "A maker's mark and date",
    "tried": [
-    "A maker's mark and date"
+    "A maker's mark and date",
+    "A maker's mark and date label"
    ],
    "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/%22Look_for_the_Union_Label_on_the_box%22_compliments_of_Cigarmakers_Union_number_97%2C_Boston._Massachusetts_-_Matchsafe_patented_1905_%28cropped%29.jpg/1280px-%22Look_for_the_Union_Label_on_the_box%22_compliments_of_Cigarmakers_Union_number_97%2C_Boston._Massachusetts_-_Matchsafe_patented_1905_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Advertisement_for_Cigar_Maker%27s_Union_-97%2C_Boston_Matchsafe%2C_patented_1905_%28CH_18494839%29.jpg/1280px-Advertisement_for_Cigar_Maker%27s_Union_-97%2C_Boston_Matchsafe%2C_patented_1905_%28CH_18494839%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/1/17/EFTA00002168_-_Cluttered_desk_with_a_computer_monitor_printer_keyboard_and_various_office_supplies_including_a_funnel_and_a_label_maker.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/5/53/A_post_medieval_copper_alloy_sewing_ring_with_maker%27s_mark_probably_dating_AD1520-1620_%28FindID_573986%29.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/b/b1/British_School_-_A_Cabinet-Maker%27s_Office_-_P.1-1961_-_Victoria_and_Albert_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/b/b6/Greyfriars_Bridge%2C_maker%27s_mark_and_date_-_geograph.org.uk_-_1726769.jpg"
    ],
    "dry": 0

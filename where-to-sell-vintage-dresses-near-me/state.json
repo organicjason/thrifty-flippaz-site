@@ -2,7 +2,7 @@
  "slug": "where-to-sell-vintage-dresses-near-me",
  "guide": "src/content/guides/where-to-sell-vintage-dresses-near-me.md",
  "title": "Where to sell vintage dresses near me",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "Who buys vintage dresses around Santa Cruz",
@@ -14,7 +14,7 @@
    "anchor": "Who buys vintage dresses around Santa Cruz",
    "tried": [],
    "seen": [],
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Thrifty Flippaz",
@@ -26,7 +26,7 @@
    "anchor": "Thrifty Flippaz",
    "tried": [],
    "seen": [],
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "How do I know if my dress is vintage",
@@ -38,7 +38,7 @@
    "anchor": "How do I know if my dress is vintage",
    "tried": [],
    "seen": [],
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "A metal zipper,",
@@ -57,7 +57,8 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Zipper_-_metal_-_blue_-_00000_03.jpg/1280px-Zipper_-_metal_-_blue_-_00000_03.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Zipper_-_metal_-_blue_-_00000_02.jpg/1280px-Zipper_-_metal_-_blue_-_00000_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "A union label",
@@ -68,13 +69,18 @@
    "tag": null,
    "anchor": "A union label",
    "tried": [
-    "A union label"
+    "A union label",
+    "A union label label"
    ],
    "seen": [
     "https://live.staticflickr.com/5086/5279747640_c900f9f18b_b.jpg",
     "https://live.staticflickr.com/5166/5279755274_8aa4766a0b_b.jpg",
     "https://live.staticflickr.com/5204/5279747794_37ba3ec16c_b.jpg",
-    "https://live.staticflickr.com/5206/5279747228_f03a6b255b_b.jpg"
+    "https://live.staticflickr.com/5206/5279747228_f03a6b255b_b.jpg",
+    "https://upload.wikimedia.org/wikipedia/commons/0/07/Matchbox_label_-_Cyclist_-_Soviet_Union_%28circa_1960s%29_-_MBP1187095311.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/4/43/Lawrence_Typographical_Union_Label_1912.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/d/d0/AFL-label.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/f/f7/%22ALLIED_PRINTERS_TRADE_COUNCIL_CHICAGO_27%22_%22UNION_LABEL%22_in_1914_detail%2C_from-.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
    "dry": 0
   },
@@ -95,7 +101,8 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/2021-05_Shopping_Queen_Label_bei_Elvie_%26_Ignaz.jpg/1280px-2021-05_Shopping_Queen_Label_bei_Elvie_%26_Ignaz.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://upload.wikimedia.org/wikipedia/commons/f/f4/Drina_Sa_Denifine_cigar_pack_wt_Serb_Cro_Bos_lg_warn_label.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Hand-finished details",
@@ -111,7 +118,8 @@
    "seen": [
     "https://upload.wikimedia.org/wikipedia/commons/f/f0/Hand_%28motor_effect%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Which vintage dresses sell best",
@@ -125,7 +133,8 @@
     "Which vintage dresses sell best"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   }
  ],
  "complete": false

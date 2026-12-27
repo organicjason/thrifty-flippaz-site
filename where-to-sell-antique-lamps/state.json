@@ -2,13 +2,13 @@
  "slug": "where-to-sell-antique-lamps",
  "guide": "src/content/guides/where-to-sell-antique-lamps.md",
  "title": "Where to sell antique lamps",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "Who buys antique and vintage lamps",
-   "section": null,
+   "section": "Who buys antique and vintage lamps?",
    "query": "Who buys antique and vintage lamps",
-   "description": null,
+   "description": "Who buys antique and vintage lamps",
    "alt": null,
    "tag": null,
    "anchor": "Who buys antique and vintage lamps",
@@ -16,13 +16,14 @@
     "Who buys antique and vintage lamps"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Antique dealers and antique malls",
-   "section": null,
+   "section": "Who buys antique and vintage lamps?",
    "query": "Antique dealers and antique malls",
-   "description": null,
+   "description": "Antique dealers and antique malls",
    "alt": null,
    "tag": null,
    "anchor": "Antique dealers and antique malls",
@@ -30,13 +31,14 @@
     "Antique dealers and antique malls"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Lighting restorers and specialist lighting dealers",
-   "section": null,
+   "section": "Who buys antique and vintage lamps?",
    "query": "Lighting restorers and specialist lighting dealers",
-   "description": null,
+   "description": "Lighting restorers and specialist lighting dealers",
    "alt": null,
    "tag": null,
    "anchor": "Lighting restorers and specialist lighting dealers",
@@ -44,13 +46,14 @@
     "Lighting restorers and specialist lighting dealers"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Mid-century and vintage furniture dealers",
-   "section": null,
+   "section": "Who buys antique and vintage lamps?",
    "query": "Mid-century and vintage furniture dealers",
-   "description": null,
+   "description": "Mid-century and vintage furniture dealers",
    "alt": null,
    "tag": null,
    "anchor": "Mid-century and vintage furniture dealers",
@@ -58,13 +61,14 @@
     "Mid-century and vintage furniture dealers"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Estate sale companies",
-   "section": null,
+   "section": "Who buys antique and vintage lamps?",
    "query": "Estate sale companies",
-   "description": null,
+   "description": "Estate sale companies",
    "alt": null,
    "tag": null,
    "anchor": "Estate sale companies",
@@ -77,13 +81,14 @@
     "https://upload.wikimedia.org/wikipedia/commons/a/a6/Beautiful_Homes_for_Sale_%281909%29_%28ADVERT_89%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/a/ad/Home_for_Sale_%281909%29_%28ADVERT_87%29.jpeg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Local Marketplace and Craigslist buyers",
-   "section": null,
+   "section": "Who buys antique and vintage lamps?",
    "query": "Local Marketplace and Craigslist buyers",
-   "description": null,
+   "description": "Local Marketplace and Craigslist buyers",
    "alt": null,
    "tag": null,
    "anchor": "Local Marketplace and Craigslist buyers",
@@ -91,13 +96,14 @@
     "Local Marketplace and Craigslist buyers"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Online collectors",
-   "section": null,
+   "section": "Who buys antique and vintage lamps?",
    "query": "Online collectors",
-   "description": null,
+   "description": "Online collectors",
    "alt": null,
    "tag": null,
    "anchor": "Online collectors",
@@ -109,21 +115,24 @@
     "https://upload.wikimedia.org/wikipedia/commons/6/67/Quentin_Massys_-_Two_Tax_Collectors%2C_ex-Hagley_Hall%2C_now_Liechtenstein.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/7/73/Star_trek_online_logo.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "What makes an old lamp worth more",
-   "section": null,
+   "section": "What makes an old lamp worth more?",
    "query": "What makes an old lamp worth more",
-   "description": null,
+   "description": "What makes an old lamp worth more",
    "alt": null,
    "tag": null,
    "anchor": "What makes an old lamp worth more",
    "tried": [
-    "What makes an old lamp worth more"
+    "What makes an old lamp worth more",
+    "What makes an old lamp worth more label"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 2,
+   "done": true
   }
  ],
  "complete": false

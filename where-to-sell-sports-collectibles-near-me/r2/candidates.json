@@ -1,0 +1,108 @@
+{
+ "slug": "where-to-sell-sports-collectibles-near-me",
+ "guide": "src/content/guides/where-to-sell-sports-collectibles-near-me.md",
+ "round": 2,
+ "points": [
+  {
+   "point": "What to check, ranked by how much it tells you",
+   "section": "What to check, ranked by how much it tells you",
+   "description": "What to check, ranked by how much it tells you",
+   "alt": null,
+   "tag": null,
+   "anchor": "What to check, ranked by how much it tells you",
+   "query": "What to check, ranked by how much it tells you label",
+   "candidates": []
+  },
+  {
+   "point": "Grade (cards)",
+   "section": "What to check, ranked by how much it tells you",
+   "description": "Grade (cards)",
+   "alt": null,
+   "tag": null,
+   "anchor": "Grade (cards)",
+   "query": "Grade (cards) label",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Williams_%26_Clark_Co%27s_high_grade_bone_fertilizers_are_the_best_and_have_the_right_smell_to_make_the_crops_grow._(back)_(8962093150).jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/5/59/Williams_%26_Clark_Co%27s_high_grade_bone_fertilizers_are_the_best_and_have_the_right_smell_to_make_the_crops_grow._%28back%29_%288962093150%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "creator": "Boston Public Library",
+     "title": "Williams & Clark Co's high grade bone fertilizers are the best and have the right smell to make the crops grow. (back) (8962093150).jpg",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Williams_%26_Clark_Co%27s_high_grade_bone_fertilizers_are_the_best_and_have_the_right_smell_to_make_the_crops_grow._(front).jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/5/52/Williams_%26_Clark_Co%27s_high_grade_bone_fertilizers_are_the_best_and_have_the_right_smell_to_make_the_crops_grow._%28front%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "creator": "Boston Public Library",
+     "title": "Williams & Clark Co's high grade bone fertilizers are the best and have the right smell to make the crops grow. (front).jpg",
+     "code": "1B"
+    }
+   ]
+  },
+  {
+   "point": "What kind of sports collectible is it",
+   "section": "What kind of sports collectible is it?",
+   "description": "What kind of sports collectible is it",
+   "alt": null,
+   "tag": null,
+   "anchor": "What kind of sports collectible is it",
+   "query": "What kind of sports collectible is it",
+   "candidates": []
+  },
+  {
+   "point": "Game-used and team-issued",
+   "section": "What kind of sports collectible is it?",
+   "description": "Game-used and team-issued",
+   "alt": null,
+   "tag": null,
+   "anchor": "Game-used and team-issued",
+   "query": "Game-used and team-issued label",
+   "candidates": []
+  },
+  {
+   "point": "Programs, tickets and media guides",
+   "section": "What kind of sports collectible is it?",
+   "description": "Programs, tickets and media guides",
+   "alt": null,
+   "tag": null,
+   "anchor": "Programs, tickets and media guides",
+   "query": "Programs, tickets and media guides label",
+   "candidates": []
+  },
+  {
+   "point": "Vintage equipment",
+   "section": "What kind of sports collectible is it?",
+   "description": "Vintage equipment",
+   "alt": null,
+   "tag": null,
+   "anchor": "Vintage equipment",
+   "query": "Vintage equipment label",
+   "candidates": []
+  },
+  {
+   "point": "Medals",
+   "section": "What kind of sports collectible is it?",
+   "description": "Medals",
+   "alt": null,
+   "tag": null,
+   "anchor": "Medals",
+   "query": "Medals label",
+   "candidates": []
+  },
+  {
+   "point": "Is the autograph authenticated",
+   "section": "Is the autograph authenticated?",
+   "description": "Is the autograph authenticated",
+   "alt": null,
+   "tag": null,
+   "anchor": "Is the autograph authenticated",
+   "query": "Is the autograph authenticated label",
+   "candidates": []
+  }
+ ]
+}

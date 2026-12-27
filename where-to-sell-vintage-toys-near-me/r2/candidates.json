@@ -1,0 +1,128 @@
+{
+ "slug": "where-to-sell-vintage-toys-near-me",
+ "guide": "src/content/guides/where-to-sell-vintage-toys-near-me.md",
+ "round": 2,
+ "points": [
+  {
+   "point": "Who actually buys vintage toys locally",
+   "section": "Who actually buys vintage toys locally?",
+   "description": "Who actually buys vintage toys locally",
+   "alt": null,
+   "tag": null,
+   "anchor": "Who actually buys vintage toys locally",
+   "query": "Who actually buys vintage toys locally",
+   "candidates": []
+  },
+  {
+   "point": "Collectible and comic shops",
+   "section": "Who actually buys vintage toys locally?",
+   "description": "Collectible and comic shops",
+   "alt": null,
+   "tag": null,
+   "anchor": "Collectible and comic shops",
+   "query": "Collectible and comic shops label",
+   "candidates": []
+  },
+  {
+   "point": "Antique malls and dealers",
+   "section": "Who actually buys vintage toys locally?",
+   "description": "Antique malls and dealers",
+   "alt": null,
+   "tag": null,
+   "anchor": "Antique malls and dealers",
+   "query": "Antique malls and dealers",
+   "candidates": []
+  },
+  {
+   "point": "Local Marketplace or Craigslist listings",
+   "section": "Who actually buys vintage toys locally?",
+   "description": "Local Marketplace or Craigslist listings",
+   "alt": null,
+   "tag": null,
+   "anchor": "Local Marketplace or Craigslist listings",
+   "query": "Local Marketplace or Craigslist listings label",
+   "candidates": []
+  },
+  {
+   "point": "Toy and collectible shows",
+   "section": "Who actually buys vintage toys locally?",
+   "description": "Toy and collectible shows",
+   "alt": null,
+   "tag": null,
+   "anchor": "Toy and collectible shows",
+   "query": "Toy and collectible shows label",
+   "candidates": []
+  },
+  {
+   "point": "Estate sale companies",
+   "section": "Who actually buys vintage toys locally?",
+   "description": "Estate sale companies",
+   "alt": null,
+   "tag": null,
+   "anchor": "Estate sale companies",
+   "query": "Estate sale companies label",
+   "candidates": []
+  },
+  {
+   "point": "When should I sell online instead of locally",
+   "section": "When should I sell online instead of locally?",
+   "description": "When should I sell online instead of locally",
+   "alt": null,
+   "tag": null,
+   "anchor": "When should I sell online instead of locally",
+   "query": "When should I sell online instead of locally",
+   "candidates": []
+  },
+  {
+   "point": "A maker's mark and date",
+   "section": "How do I know which of my toys are worth selling individually?",
+   "description": "A maker's mark and date",
+   "alt": null,
+   "tag": null,
+   "anchor": "A maker's mark and date",
+   "query": "A maker's mark and date label",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:%22Look_for_the_Union_Label_on_the_box%22_compliments_of_Cigarmakers_Union_number_97,_Boston._Massachusetts_-_Matchsafe_patented_1905_(cropped).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/21/%22Look_for_the_Union_Label_on_the_box%22_compliments_of_Cigarmakers_Union_number_97%2C_Boston._Massachusetts_-_Matchsafe_patented_1905_%28cropped%29.jpg/1280px-%22Look_for_the_Union_Label_on_the_box%22_compliments_of_Cigarmakers_Union_number_97%2C_Boston._Massachusetts_-_Matchsafe_patented_1905_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Made by Whitehead & Hoag Company",
+     "title": "\"Look for the Union Label on the box\" compliments of Cigarmakers Union number 97, Boston. Massachusetts - Matchsafe patented 1905 (cropped).jpg",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Advertisement_for_Cigar_Maker%27s_Union_-97,_Boston_Matchsafe,_patented_1905_(CH_18494839).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/37/Advertisement_for_Cigar_Maker%27s_Union_-97%2C_Boston_Matchsafe%2C_patented_1905_%28CH_18494839%29.jpg/1280px-Advertisement_for_Cigar_Maker%27s_Union_-97%2C_Boston_Matchsafe%2C_patented_1905_%28CH_18494839%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Made by Whitehead & Hoag Company",
+     "title": "Advertisement for Cigar Maker's Union -97, Boston Matchsafe, patented 1905 (CH 18494839).jpg",
+     "code": "1B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:British_School_-_A_Cabinet-Maker%27s_Office_-_P.1-1961_-_Victoria_and_Albert_Museum.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/b/b1/British_School_-_A_Cabinet-Maker%27s_Office_-_P.1-1961_-_Victoria_and_Albert_Museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "anonymous",
+     "title": "British School - A Cabinet-Maker's Office - P.1-1961 - Victoria and Albert Museum.jpg",
+     "code": "1C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:EFTA00002168_-_Cluttered_desk_with_a_computer_monitor_printer_keyboard_and_various_office_supplies_including_a_funnel_and_a_label_maker.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/1/17/EFTA00002168_-_Cluttered_desk_with_a_computer_monitor_printer_keyboard_and_various_office_supplies_including_a_funnel_and_a_label_maker.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Federal Bureau of Investigation",
+     "title": "EFTA00002168 - Cluttered desk with a computer monitor printer keyboard and various office supplies including a funnel and a label maker.jpg",
+     "code": "1D"
+    }
+   ]
+  }
+ ]
+}

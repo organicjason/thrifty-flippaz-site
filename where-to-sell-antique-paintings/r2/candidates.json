@@ -1,0 +1,171 @@
+{
+ "slug": "where-to-sell-antique-paintings",
+ "guide": "src/content/guides/where-to-sell-antique-paintings.md",
+ "round": 2,
+ "points": [
+  {
+   "point": "Is it an original painting or a print",
+   "section": "Is it an original painting or a print?",
+   "description": "Is it an original painting or a print",
+   "alt": null,
+   "tag": null,
+   "anchor": "Is it an original painting or a print",
+   "query": "Is it an original painting or a print label",
+   "candidates": [
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/24029425@N06/9511096860",
+     "image": "https://live.staticflickr.com/3715/9511096860_03d78a38f7_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Boston Public Library",
+     "title": "Hall's Vegetable Sicilian Hair Renewer restores gray hair to its original color ",
+     "code": "1A"
+    },
+    {
+     "source": "flickr",
+     "page": "https://www.flickr.com/photos/24029425@N06/9508299655",
+     "image": "https://live.staticflickr.com/3772/9508299655_f11d0fc214_b.jpg",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0/",
+     "creator": "Boston Public Library",
+     "title": "Fountain of Youth - Original Florida Water [front]",
+     "code": "1B"
+    }
+   ]
+  },
+  {
+   "point": "Look with a magnifier",
+   "section": "Is it an original painting or a print?",
+   "description": "Look with a magnifier",
+   "alt": null,
+   "tag": null,
+   "anchor": "Look with a magnifier",
+   "query": "Look with a magnifier label",
+   "candidates": []
+  },
+  {
+   "point": "Tilt it in the light",
+   "section": "Is it an original painting or a print?",
+   "description": "Tilt it in the light",
+   "alt": null,
+   "tag": null,
+   "anchor": "Tilt it in the light",
+   "query": "Tilt it in the light label",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:NASA%27s_Chandra_Finds_Source_of_Star%27s_Mysterious_Outbursts_(AT_2016blu_in_X-ray_%26_Optical_Light,_labeled).jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/5/57/NASA%27s_Chandra_Finds_Source_of_Star%27s_Mysterious_Outbursts_%28AT_2016blu_in_X-ray_%26_Optical_Light%2C_labeled%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "X-ray: NASA/CXC/Univ. of Virgina/M. Aghakhanloo et al.; Optical: SDSS; Image Pro",
+     "title": "NASA's Chandra Finds Source of Star's Mysterious Outbursts (AT 2016blu in X-ray & Optical Light, labeled).jpg",
+     "code": "2A"
+    }
+   ]
+  },
+  {
+   "point": "Look at the edges",
+   "section": "Is it an original painting or a print?",
+   "description": "Look at the edges",
+   "alt": null,
+   "tag": null,
+   "anchor": "Look at the edges",
+   "query": "Look at the edges label",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Place_one_edge_of_a_visiting_card_along_the_line_between_the_girl_and_the_corset,_so_no_shadows_falls_on_either_side,_rest_the_tip_of_your_nose_against_the_other_edge,_look_at_the_corset_and_the_girl_will_appear_with_the_corset_on._(fro.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/a/a7/Place_one_edge_of_a_visiting_card_along_the_line_between_the_girl_and_the_corset%2C_so_no_shadows_falls_on_either_side%2C_rest_the_tip_of_your_nose_against_the_other_edge%2C_look_at_the_corset_and_the_girl_will_appear_with_the_corset_on._%28fro.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "creator": "Boston Public Library",
+     "title": "Place one edge of a visiting card along the line between the girl and the corset, so no shadows falls on either side, rest the tip of your nose against the other edge, look at the corset and the girl will appear with the corset on. (fro.jpg",
+     "code": "3A"
+    }
+   ]
+  },
+  {
+   "point": "Check the back",
+   "section": "Is it an original painting or a print?",
+   "description": "Check the back",
+   "alt": null,
+   "tag": null,
+   "anchor": "Check the back",
+   "query": "Check the back label",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:23_0072749_Convair_Negative_Image_-_Labeled_components_on_back_of_panel_(54254598759).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/69/23_0072749_Convair_Negative_Image_-_Labeled_components_on_back_of_panel_%2854254598759%29.jpg/1280px-23_0072749_Convair_Negative_Image_-_Labeled_components_on_back_of_panel_%2854254598759%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "San Diego Air & Space Museum Archives",
+     "title": "23 0072749 Convair Negative Image - Labeled components on back of panel (54254598759).jpg",
+     "code": "4A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:23_0072750_Convair_Negative_Image_-_Labeled_components_on_back_of_panel_(54254364251).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/23_0072750_Convair_Negative_Image_-_Labeled_components_on_back_of_panel_%2854254364251%29.jpg/1280px-23_0072750_Convair_Negative_Image_-_Labeled_components_on_back_of_panel_%2854254364251%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "San Diego Air & Space Museum Archives",
+     "title": "23 0072750 Convair Negative Image - Labeled components on back of panel (54254364251).jpg",
+     "code": "4B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:23_0072751_Convair_Negative_Image_-_Labeled_components_on_back_of_panel_(54254598749).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/23_0072751_Convair_Negative_Image_-_Labeled_components_on_back_of_panel_%2854254598749%29.jpg/1280px-23_0072751_Convair_Negative_Image_-_Labeled_components_on_back_of_panel_%2854254598749%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "San Diego Air & Space Museum Archives",
+     "title": "23 0072751 Convair Negative Image - Labeled components on back of panel (54254598749).jpg",
+     "code": "4C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:23_0072752_Convair_Negative_Image_-_Labeled_components_on_back_of_panel_(54254786110).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e7/23_0072752_Convair_Negative_Image_-_Labeled_components_on_back_of_panel_%2854254786110%29.jpg/1280px-23_0072752_Convair_Negative_Image_-_Labeled_components_on_back_of_panel_%2854254786110%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "San Diego Air & Space Museum Archives",
+     "title": "23 0072752 Convair Negative Image - Labeled components on back of panel (54254786110).jpg",
+     "code": "4D"
+    }
+   ]
+  },
+  {
+   "point": "How do I find out who painted it",
+   "section": "How do I find out who painted it?",
+   "description": "How do I find out who painted it",
+   "alt": null,
+   "tag": null,
+   "anchor": "How do I find out who painted it",
+   "query": "How do I find out who painted it label",
+   "candidates": []
+  },
+  {
+   "point": "Find the signature",
+   "section": "How do I find out who painted it?",
+   "description": "Find the signature",
+   "alt": null,
+   "tag": null,
+   "anchor": "Find the signature",
+   "query": "Find the signature label",
+   "candidates": []
+  },
+  {
+   "point": "Read the back",
+   "section": "How do I find out who painted it?",
+   "description": "Read the back",
+   "alt": null,
+   "tag": null,
+   "anchor": "Read the back",
+   "query": "Read the back label",
+   "candidates": []
+  }
+ ]
+}
