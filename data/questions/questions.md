@@ -1,6 +1,6 @@
-# Real search questions (2026-12-21)
+# Real search questions (2026-12-28)
 
-2764 distinct autocomplete queries from 28 seeds; 1548 are phrased as questions.
+2762 distinct autocomplete queries from 28 seeds; 1548 are phrased as questions.
 
 - best buy calle santa cruz
 - best buy in santa barbara
@@ -61,7 +61,6 @@
 - how many years till something is vintage
 - how many years to be considered vintage
 - how many years to consider something vintage
-- how much are old videos worth
 - how much does it cost to repair a vintage watch
 - how much does vintage story cost
 - how much is a vintage
@@ -443,7 +442,7 @@
 - how to tell if vintage marbles are valuable
 - how to tell if vintage nike is real
 - how to tell if vintage oakleys are real
-- how to tell if vintage omega watch is real
+- how to tell if vintage omega is real
 - how to tell if vintage pearl necklace is real
 - how to tell if vintage pearls are real
 - how to tell if vintage plates have lead
@@ -773,6 +772,7 @@
 - where to sell my collectibles near me online
 - where to sell nascar collectibles near me
 - where to sell nascar collectibles near me for cash
+- where to sell rare collectibles
 - where to sell sports collectibles near me
 - where to sell toy collectibles near me
 - where to sell video game collectibles near me
@@ -986,7 +986,6 @@
 - best way to inherit a house
 - best way to inherit parents home
 - best way to spend inheritance
-- can i spend my inheritance
 - how do i protect my inheritance
 - how is it inherited
 - how to get rid of stuff without throwing it away
@@ -1201,6 +1200,7 @@
 - where to sell antiques in des moines
 - where to sell antiques in edmonton
 - where to sell antiques in houston
+- where to sell antiques in las vegas
 - where to sell antiques in mn
 - where to sell antiques in omaha
 - where to sell antiques in phoenix
