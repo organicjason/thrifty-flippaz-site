@@ -2,7 +2,7 @@
  "slug": "where-to-sell-antique-radios",
  "guide": "src/content/guides/where-to-sell-antique-radios.md",
  "title": "Where to sell antique radios",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "What to check, ranked by how much it tells you",
@@ -14,7 +14,7 @@
    "anchor": "What to check, ranked by how much it tells you",
    "tried": [],
    "seen": [],
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Cabinet condition",
@@ -24,9 +24,12 @@
    "alt": null,
    "tag": null,
    "anchor": "Cabinet condition",
-   "tried": [],
+   "tried": [
+    "Cabinet condition"
+   ],
    "seen": [],
-   "inconclusive": 1
+   "inconclusive": 1,
+   "dry": 1
   },
   {
    "point": "Completeness and originality",
@@ -37,10 +40,13 @@
    "tag": null,
    "anchor": "Completeness and originality",
    "tried": [
-    "Completeness and originality"
+    "Completeness and originality",
+    "Completeness and originality label"
    ],
-   "seen": [],
-   "dry": 1
+   "seen": [
+    "https://upload.wikimedia.org/wikipedia/commons/2/21/Allied_Printing_Chicago_Trades_Council_Union_Label.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0
   },
   {
    "point": "Restored or original electronics",
@@ -52,7 +58,7 @@
    "anchor": "Restored or original electronics",
    "tried": [],
    "seen": [],
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Finding the maker and model number",
@@ -66,7 +72,8 @@
     "Finding the maker and model number"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "Cabinet material: Bakelite, Catalin or wood",
@@ -80,7 +87,8 @@
     "Cabinet material: Bakelite, Catalin or wood"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "inconclusive": 1
   },
   {
    "point": "How it ages",
@@ -92,7 +100,7 @@
    "anchor": "How it ages",
    "tried": [],
    "seen": [],
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Typical damage",
@@ -109,7 +117,8 @@
     "https://upload.wikimedia.org/wikipedia/commons/2/22/Typical_damage_boundary_curve.png",
     "https://upload.wikimedia.org/wikipedia/commons/3/3e/Figure-2-typical-damage-cases-of-laminates-and-sandwich-structures.jpg"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   }
  ],
  "complete": false

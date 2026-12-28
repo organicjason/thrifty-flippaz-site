@@ -2,7 +2,7 @@
  "slug": "best-way-to-sell-an-inherited-coin-collection",
  "guide": "src/content/guides/best-way-to-sell-an-inherited-coin-collection.md",
  "title": "Best way to sell an inherited coin collection",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "Graded coin holder",
@@ -17,7 +17,10 @@
     "https://upload.wikimedia.org/wikipedia/commons/3/37/1904_Barber_Half_PCGS_CAC_AU50_Obverse.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/c/cf/1904_Barber_Half_PCGS_CAC_AU50_Reverse.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "How do I sort an inherited coin collection?",
+   "description": "Graded coin holder",
+   "inconclusive": 1
   },
   {
    "point": "Mint/proof set packaging",
@@ -29,7 +32,10 @@
    "seen": [
     "https://upload.wikimedia.org/wikipedia/commons/0/05/A_1969_United_States_Mint_Proof_Set.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "How do I sort an inherited coin collection?",
+   "description": "Mint/proof set packaging",
+   "inconclusive": 1
   },
   {
    "point": "Silver coin date",
@@ -44,7 +50,10 @@
     "https://upload.wikimedia.org/wikipedia/commons/6/6c/AmCyc_Quarter_Dollar.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/d/d5/Washington_Quarter_Silver_1944S_Obverse.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "How do I sort an inherited coin collection?",
+   "description": "Silver coin date",
+   "inconclusive": 1
   },
   {
    "point": "Mint mark",
@@ -59,7 +68,10 @@
     "https://upload.wikimedia.org/wikipedia/commons/a/a8/Chile_20_Cents_1892_mint_mark_error.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/c/ce/Cent_year_and_mint_mark_closeup.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "What makes a coin valuable?",
+   "description": "Mint mark",
+   "inconclusive": 1
   },
   {
    "point": "Coin condition/grade",
@@ -69,7 +81,10 @@
     "coin grade wear high points"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "What makes a coin valuable?",
+   "description": "Coin condition/grade",
+   "inconclusive": 1
   },
   {
    "point": "Error/variety",
@@ -84,7 +99,10 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Doubled_die1955_Lincoln_cent.jpg/1280px-Doubled_die1955_Lincoln_cent.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://upload.wikimedia.org/wikipedia/commons/3/3a/Doubled_Die_Reverse_on_1958_Chile_1_Peso_coin.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "What makes a coin valuable?",
+   "description": "Error/variety",
+   "inconclusive": 1
   },
   {
    "point": "Coin album/folder",
@@ -94,7 +112,10 @@
     "Lincoln cent coin folder album"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "How do I sort an inherited coin collection?",
+   "description": "Coin album/folder",
+   "inconclusive": 1
   },
   {
    "point": "Paperwork/receipts",
@@ -104,7 +125,10 @@
     "old coin receipt inventory paperwork"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "What mistakes should I avoid?",
+   "description": "Paperwork/receipts",
+   "inconclusive": 1
   }
  ],
  "complete": false

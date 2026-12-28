@@ -2,21 +2,23 @@
  "slug": "where-to-sell-antique-quilts",
  "guide": "src/content/guides/where-to-sell-antique-quilts.md",
  "title": "Where to sell antique quilts",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "What to check, ranked by how much it tells you",
-   "section": null,
+   "section": "What to check, ranked by how much it tells you",
    "query": "What to check, ranked by how much it tells you",
-   "description": null,
+   "description": "What to check, ranked by how much it tells you",
    "alt": null,
    "tag": null,
    "anchor": "What to check, ranked by how much it tells you",
    "tried": [
-    "What to check, ranked by how much it tells you"
+    "What to check, ranked by how much it tells you",
+    "What to check, ranked by how much it tells you label"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 2,
+   "done": true
   },
   {
    "point": "newest",
@@ -39,9 +41,9 @@
   },
   {
    "point": "Batting (the filling)",
-   "section": null,
+   "section": "What to check, ranked by how much it tells you",
    "query": "Batting (the filling)",
-   "description": null,
+   "description": "Batting (the filling)",
    "alt": null,
    "tag": null,
    "anchor": "Batting (the filling)",
@@ -49,7 +51,11 @@
     "Batting (the filling)"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "thumb_fail": {
+    "https://upload.wikimedia.org/wikipedia/commons/0/0c/Aravinda_de_Silva_Test_batting_graph_10_innings_average.svg": 1
+   },
+   "inconclusive": 1
   },
   {
    "point": "Quilting stitches",
@@ -72,9 +78,9 @@
   },
   {
    "point": "Fabrics and dyes",
-   "section": null,
+   "section": "What to check, ranked by how much it tells you",
    "query": "Fabrics and dyes",
-   "description": null,
+   "description": "Fabrics and dyes",
    "alt": null,
    "tag": null,
    "anchor": "Fabrics and dyes",
@@ -86,7 +92,8 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Fabric_Dyes_in_Glastonbury_M74_Roundhouse_-_55404163195.jpg/1280px-Fabric_Dyes_in_Glastonbury_M74_Roundhouse_-_55404163195.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bd/NATURAL_DYES.jpg/1280px-NATURAL_DYES.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Black light",

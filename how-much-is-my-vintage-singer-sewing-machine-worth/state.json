@@ -2,32 +2,40 @@
  "slug": "how-much-is-my-vintage-singer-sewing-machine-worth",
  "guide": "src/content/guides/how-much-is-my-vintage-singer-sewing-machine-worth.md",
  "title": "How much is my vintage Singer sewing machine worth?",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "Serial number",
    "query": "Singer sewing machine serial number",
    "anchor": "Singer stamped a serial number on its machines",
    "tried": [
-    "Singer sewing machine serial number"
+    "Singer sewing machine serial number",
+    "Singer sewing machine serial number label"
    ],
    "seen": [
+    "https://collections.museumsvictoria.com.au/content/media/30/171630-large.jpg",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0a/Singer_Model_27_1910_08.jpg/1280px-Singer_Model_27_1910_08.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3c/CANVAS_AND_FABRIC_WORKSHOP_-_FORWARD_LOOKING_AFT_STARBOARD_TO_PORT_SHOWING_WOOD_WORKTABLE_AND_HEAVY_DUTY_SINGER_SEWING_MACHINE_SERIAL_-4329._-_U.S.S._HORNET%2C_Puget_Sound_Naval_HAER_WASH%2C18-BREM%2C3-92.tif/lossy-page1-1280px-thumbnail.tif.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/96/Singer_Model_27_1910_07.jpg/1280px-Singer_Model_27_1910_07.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/eb/Singer_Model_27_1910_06.jpg/1280px-Singer_Model_27_1910_06.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "Find the serial number and date it",
+   "description": "Serial number"
   },
   {
    "point": "Letter prefix",
    "query": "vintage Singer sewing machine badge",
    "anchor": "identified by letter prefixes (such as AA, AE, EE or JE)",
    "tried": [
-    "vintage Singer sewing machine badge"
+    "vintage Singer sewing machine badge",
+    "vintage Singer sewing machine badge label"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 2,
+   "section": "Find the serial number and date it",
+   "description": "Letter prefix",
+   "done": true
   },
   {
    "point": "Featherweight serial location",

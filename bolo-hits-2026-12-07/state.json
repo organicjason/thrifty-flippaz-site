@@ -2,7 +2,7 @@
  "slug": "bolo-hits-2026-12-07",
  "guide": "src/content/guides/bolo-hits-2026-12-07.md",
  "title": "BOLO hits for Monday, December 7: thrift finds with real sold prices",
- "round": 1,
+ "round": 2,
  "points": [
   {
    "point": "Griswold incised logo",
@@ -17,7 +17,10 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/Griswold-Erie-Cast-Iron-Skillet.png/1280px-Griswold-Erie-Cast-Iron-Skillet.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/db/Griswold-Slant-Logo.jpg/1280px-Griswold-Slant-Logo.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "Griswold cast iron skillets",
+   "description": "Griswold incised logo",
+   "inconclusive": 1
   },
   {
    "point": "Griswold size number",
@@ -27,7 +30,10 @@
     "Griswold cast iron skillet size number"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Griswold cast iron skillets",
+   "description": "Griswold size number",
+   "inconclusive": 1
   },
   {
    "point": "Griswold heat ring",
@@ -37,7 +43,10 @@
     "Griswold cast iron skillet heat ring"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Griswold cast iron skillets",
+   "description": "Griswold heat ring",
+   "inconclusive": 1
   },
   {
    "point": "Roseville base mark and shape number",
@@ -47,7 +56,10 @@
     "Roseville pottery backstamp base"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Roseville art pottery",
+   "description": "Roseville base mark and shape number",
+   "inconclusive": 1
   },
   {
    "point": "Jadeite milk glass color",
@@ -57,7 +69,10 @@
     "Fire-King Jadeite Jane Ray dish"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Fire-King Jadeite and green Depression glass",
+   "description": "Jadeite milk glass color",
+   "inconclusive": 1
   },
   {
    "point": "Uranium glass black light glow",
@@ -70,7 +85,10 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/36/U_glass_with_black_light.jpg/1280px-U_glass_with_black_light.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Uranium_glass.jpg/1280px-Uranium_glass.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
    ],
-   "dry": 0
+   "dry": 0,
+   "section": "Fire-King Jadeite and green Depression glass",
+   "description": "Uranium glass black light glow",
+   "inconclusive": 1
   },
   {
    "point": "Boxed Jadeite starter set",
@@ -80,7 +98,10 @@
     "Fire-King Jadeite Jane Ray starter set box"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Fire-King Jadeite and green Depression glass",
+   "description": "Boxed Jadeite starter set",
+   "inconclusive": 1
   },
   {
    "point": "Michael Kors bag style",
@@ -90,7 +111,10 @@
     "Michael Kors Jet Set tote handbag"
    ],
    "seen": [],
-   "dry": 1
+   "dry": 1,
+   "section": "Didn't make the cut: Michael Kors handbags",
+   "description": "Michael Kors bag style",
+   "inconclusive": 1
   }
  ],
  "complete": false

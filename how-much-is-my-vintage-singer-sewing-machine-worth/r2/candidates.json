@@ -1,0 +1,38 @@
+{
+ "slug": "how-much-is-my-vintage-singer-sewing-machine-worth",
+ "guide": "src/content/guides/how-much-is-my-vintage-singer-sewing-machine-worth.md",
+ "round": 2,
+ "points": [
+  {
+   "point": "Serial number",
+   "section": "Find the serial number and date it",
+   "description": "Serial number",
+   "alt": null,
+   "tag": null,
+   "anchor": "Singer stamped a serial number on its machines",
+   "query": "Singer sewing machine serial number label",
+   "candidates": [
+    {
+     "source": "museumsvictoria",
+     "page": "https://collections.museumsvictoria.com.au/items/256693",
+     "image": "https://collections.museumsvictoria.com.au/content/media/30/171630-large.jpg",
+     "license": "CC BY 4.0",
+     "license_url": "https://creativecommons.org/licenses/by/4.0/",
+     "creator": "",
+     "title": "Sewing Machine - Singer, Motorised, Model 591, D305A, circa 1960s",
+     "code": "1A"
+    }
+   ]
+  },
+  {
+   "point": "Letter prefix",
+   "section": "Find the serial number and date it",
+   "description": "Letter prefix",
+   "alt": null,
+   "tag": null,
+   "anchor": "identified by letter prefixes (such as AA, AE, EE or JE)",
+   "query": "vintage Singer sewing machine badge label",
+   "candidates": []
+  }
+ ]
+}

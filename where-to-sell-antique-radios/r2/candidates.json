@@ -1,0 +1,98 @@
+{
+ "slug": "where-to-sell-antique-radios",
+ "guide": "src/content/guides/where-to-sell-antique-radios.md",
+ "round": 2,
+ "points": [
+  {
+   "point": "What to check, ranked by how much it tells you",
+   "section": "What to check, ranked by how much it tells you",
+   "description": "What to check, ranked by how much it tells you",
+   "alt": null,
+   "tag": null,
+   "anchor": "What to check, ranked by how much it tells you",
+   "query": "What to check, ranked by how much it tells you",
+   "candidates": []
+  },
+  {
+   "point": "Cabinet condition",
+   "section": "What to check, ranked by how much it tells you",
+   "description": "Cabinet condition",
+   "alt": null,
+   "tag": null,
+   "anchor": "Cabinet condition",
+   "query": "Cabinet condition",
+   "candidates": []
+  },
+  {
+   "point": "Completeness and originality",
+   "section": "What to check, ranked by how much it tells you",
+   "description": "Completeness and originality",
+   "alt": null,
+   "tag": null,
+   "anchor": "Completeness and originality",
+   "query": "Completeness and originality label",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Allied_Printing_Chicago_Trades_Council_Union_Label.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/2/21/Allied_Printing_Chicago_Trades_Council_Union_Label.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Unknown authorUnknown author",
+     "title": "Allied Printing Chicago Trades Council Union Label.jpg",
+     "code": "1A"
+    }
+   ]
+  },
+  {
+   "point": "Restored or original electronics",
+   "section": "What to check, ranked by how much it tells you",
+   "description": "Restored or original electronics",
+   "alt": null,
+   "tag": null,
+   "anchor": "Restored or original electronics",
+   "query": "Restored or original electronics",
+   "candidates": []
+  },
+  {
+   "point": "Finding the maker and model number",
+   "section": "Finding the maker and model number",
+   "description": "Finding the maker and model number",
+   "alt": null,
+   "tag": null,
+   "anchor": "Finding the maker and model number",
+   "query": "Finding the maker and model number label",
+   "candidates": []
+  },
+  {
+   "point": "Cabinet material: Bakelite, Catalin or wood",
+   "section": "Cabinet material: Bakelite, Catalin or wood?",
+   "description": "Cabinet material: Bakelite, Catalin or wood",
+   "alt": null,
+   "tag": null,
+   "anchor": "Cabinet material: Bakelite, Catalin or wood",
+   "query": "Cabinet material: Bakelite, Catalin or wood label",
+   "candidates": []
+  },
+  {
+   "point": "How it ages",
+   "section": "Cabinet material: Bakelite, Catalin or wood?",
+   "description": "How it ages",
+   "alt": null,
+   "tag": null,
+   "anchor": "How it ages",
+   "query": "How it ages",
+   "candidates": []
+  },
+  {
+   "point": "Typical damage",
+   "section": "Cabinet material: Bakelite, Catalin or wood?",
+   "description": "Typical damage",
+   "alt": null,
+   "tag": null,
+   "anchor": "Typical damage",
+   "query": "Typical damage label",
+   "candidates": []
+  }
+ ]
+}
