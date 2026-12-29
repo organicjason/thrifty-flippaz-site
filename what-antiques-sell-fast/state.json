@@ -2,7 +2,7 @@
  "slug": "what-antiques-sell-fast",
  "guide": "src/content/guides/what-antiques-sell-fast.md",
  "title": "What antiques sell fast?",
- "round": 2,
+ "round": 3,
  "points": [
   {
    "point": "What do fast-selling antiques have in common",
@@ -17,7 +17,7 @@
    ],
    "seen": [],
    "dry": 1,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "A name buyers search for",
@@ -28,12 +28,13 @@
    "tag": null,
    "anchor": "A name buyers search for",
    "tried": [
-    "A name buyers search for"
+    "A name buyers search for",
+    "A name buyers search for label"
    ],
    "seen": [
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/97/SLNSW_31881_Wool_classing_for_Newcastle_auctions_buyers_appraising_pieces_in_a_Wickham_store.jpg/1280px-SLNSW_31881_Wool_classing_for_Newcastle_auctions_buyers_appraising_pieces_in_a_Wickham_store.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
    ],
-   "dry": 0,
+   "dry": 1,
    "inconclusive": 1
   },
   {
@@ -58,7 +59,8 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Clear_Air_-_Wassily_Kandinsky%2C_GAC.jpg/1280px-Clear_Air_-_Wassily_Kandinsky%2C_GAC.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://upload.wikimedia.org/wikipedia/commons/a/a6/Bench_Mark_On_-The_Gate_St_Clears_-_geograph.org.uk_-_7100557.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Use or display today",
@@ -78,7 +80,7 @@
     "https://upload.wikimedia.org/wikipedia/commons/9/92/Not_many_pay_and_display_parkers_today_-_geograph.org.uk_-_4179797.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
    "dry": 0,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Easy to ship",
@@ -98,7 +100,7 @@
     "https://upload.wikimedia.org/wikipedia/commons/f/f3/Ship_to_ship_oil_transfer_jetty_four_Sullom_Voe_-_geograph.org.uk_-_1477964.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
    "dry": 0,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "A value floor",
@@ -119,7 +121,8 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Groud_floor_of_the_jesuit_church_and_the_Ath%C3%A9n%C3%A9e_de_Luxembourg.jpg/1280px-Groud_floor_of_the_jesuit_church_and_the_Ath%C3%A9n%C3%A9e_de_Luxembourg.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fe/First_floor%2C_Alma_de_Cuba_1.jpg/1280px-First_floor%2C_Alma_de_Cuba_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Which antiques usually move quickly",
@@ -134,7 +137,7 @@
    ],
    "seen": [],
    "dry": 1,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Sterling silver and gold jewelry",
@@ -154,7 +157,7 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d5/Silver_and_gold_cufflinks_with_lychee_by_ASQ.jpg/1280px-Silver_and_gold_cufflinks_with_lychee_by_ASQ.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
    ],
    "dry": 0,
-   "inconclusive": 1
+   "inconclusive": 2
   }
  ],
  "complete": false

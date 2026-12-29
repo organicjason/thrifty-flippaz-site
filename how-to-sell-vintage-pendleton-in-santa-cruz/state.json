@@ -2,7 +2,7 @@
  "slug": "how-to-sell-vintage-pendleton-in-santa-cruz",
  "guide": "src/content/guides/how-to-sell-vintage-pendleton-in-santa-cruz.md",
  "title": "How to sell vintage Pendleton in Santa Cruz",
- "round": 2,
+ "round": 3,
  "points": [
   {
    "point": "City on the label",
@@ -15,7 +15,7 @@
    "dry": 1,
    "section": "How a Pendleton piece gets identified, label first",
    "description": "City on the label",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Wool wording",
@@ -38,7 +38,7 @@
    "dry": 1,
    "section": "How a Pendleton piece gets identified, label first",
    "description": "Made in country",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Woolmark symbol",
@@ -51,7 +51,7 @@
    "dry": 1,
    "section": "How a Pendleton piece gets identified, label first",
    "description": "Woolmark symbol",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Since 1863 phrase",
@@ -64,7 +64,7 @@
    "dry": 1,
    "section": "How a Pendleton piece gets identified, label first",
    "description": "Since 1863 phrase",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "RN 29685 number",
@@ -77,7 +77,7 @@
    "dry": 1,
    "section": "How a Pendleton piece gets identified, label first",
    "description": "RN 29685 number",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Care tag",
@@ -93,7 +93,7 @@
    "dry": 0,
    "section": "How a Pendleton piece gets identified, label first",
    "description": "Care tag",
-   "inconclusive": 1
+   "inconclusive": 2
   }
  ],
  "complete": false

@@ -2,7 +2,7 @@
  "slug": "where-to-sell-vintage-clothes-for-cash-in-person",
  "guide": "src/content/guides/where-to-sell-vintage-clothes-for-cash-in-person.md",
  "title": "Where to sell vintage clothes for cash in person",
- "round": 2,
+ "round": 3,
  "points": [
   {
    "point": "Where to sell vintage clothes near me for cash",
@@ -17,7 +17,7 @@
    ],
    "seen": [],
    "dry": 1,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Crossroads Trading",
@@ -37,7 +37,7 @@
     "https://upload.wikimedia.org/wikipedia/commons/c/c1/The_Valley_Crossroads_Trading_Estate_-_geograph.org.uk_-_1391977.jpg"
    ],
    "dry": 0,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Freestyle Clothing Exchange",
@@ -52,7 +52,7 @@
    ],
    "seen": [],
    "dry": 1,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Thrifty Flippaz",
@@ -67,7 +67,7 @@
    ],
    "seen": [],
    "dry": 1,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "17th & Brommer at People's Coffee",
@@ -79,7 +79,7 @@
    "anchor": "17th & Brommer at People's Coffee",
    "tried": [],
    "seen": [],
-   "inconclusive": 2
+   "inconclusive": 3
   },
   {
    "point": "What to bring",
@@ -99,7 +99,8 @@
     "https://live.staticflickr.com/6083/6084439018_a35591d108_b.jpg",
     "https://upload.wikimedia.org/wikipedia/commons/7/79/4_a.m._Go_and_fetch_the_horses%3B_Hard_to_catch%3B_Harder_to_hold_--_cross_purposes_%3B_Oh_dear%3B_What_sir_You_couldn%27t_bring_them.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Counter or collector",
@@ -117,7 +118,7 @@
     "https://upload.wikimedia.org/wikipedia/commons/0/0f/OCP71%2C_collector_side.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
    "dry": 0,
-   "inconclusive": 1
+   "inconclusive": 2
   }
  ],
  "complete": false

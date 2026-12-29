@@ -2,7 +2,7 @@
  "slug": "how-to-sell-pokemon-cards-in-santa-cruz",
  "guide": "src/content/guides/how-to-sell-pokemon-cards-in-santa-cruz.md",
  "title": "How to sell Pok\u00e9mon cards in Santa Cruz",
- "round": 2,
+ "round": 3,
  "points": [
   {
    "point": "First-edition stamp",
@@ -99,7 +99,7 @@
    "dry": 1,
    "section": "The sort: era, rarity, condition \u2014 in that order",
    "description": "Alternate-art chase cards",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Fake cards",
