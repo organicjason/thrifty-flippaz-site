@@ -2,7 +2,7 @@
  "slug": "how-to-tell-if-an-antique-is-valuable",
  "guide": "src/content/guides/how-to-tell-if-an-antique-is-valuable.md",
  "title": "How to tell if an antique is valuable",
- "round": 2,
+ "round": 3,
  "points": [
   {
    "point": "Maker's mark or signature",
@@ -10,15 +10,17 @@
    "anchor": "a known maker's mark or signature is the biggest single factor",
    "tried": [
     "antique maker's mark signature",
-    "antique maker's mark signature label"
+    "antique maker's mark signature label",
+    "antique maker's mark signature close up"
    ],
    "seen": [
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/53/1635_Blaeu_Map_Guiana%2C_Venezuela%2C_and_El_Dorado_-_Geographicus_-_Guiana-blaeu-1635.jpg/1280px-1635_Blaeu_Map_Guiana%2C_Venezuela%2C_and_El_Dorado_-_Geographicus_-_Guiana-blaeu-1635.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ec/Europe_and_Elsewhere_%281923%29_by_Mark_Twain.djvu/page1-960px-Europe_and_Elsewhere_%281923%29_by_Mark_Twain.djvu.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
    ],
-   "dry": 1,
+   "dry": 2,
    "section": "Find the maker's mark or signature",
-   "description": "Maker's mark or signature"
+   "description": "Maker's mark or signature",
+   "done": true
   },
   {
    "point": "Original finish",
@@ -31,7 +33,7 @@
    "dry": 1,
    "section": "Check condition and originality",
    "description": "Original finish",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Original parts and hardware",
@@ -44,7 +46,7 @@
    "dry": 1,
    "section": "Check condition and originality",
    "description": "Original parts and hardware",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Repairs and refinishing",

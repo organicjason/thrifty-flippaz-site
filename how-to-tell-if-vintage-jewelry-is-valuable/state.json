@@ -2,7 +2,7 @@
  "slug": "how-to-tell-if-vintage-jewelry-is-valuable",
  "guide": "src/content/guides/how-to-tell-if-vintage-jewelry-is-valuable.md",
  "title": "How to tell if vintage jewelry is valuable",
- "round": 2,
+ "round": 3,
  "points": [
   {
    "point": "Metal stamps",
@@ -59,7 +59,7 @@
    "dry": 1,
    "section": "Look at the stones and how they're set",
    "description": "Rhinestone construction",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Condition flaws",

@@ -2,7 +2,7 @@
  "slug": "what-are-old-porcelain-signs-worth",
  "guide": "src/content/guide-data/what-are-old-porcelain-signs-worth.json",
  "title": "What are old porcelain signs worth? Texaco Fire-Chief pump plates as the test case",
- "round": 2,
+ "round": 3,
  "points": [
   {
    "point": "Texaco Fire-Chief logo and product name",
@@ -29,7 +29,7 @@
    "dry": 1,
    "section": "Read the small print along the edge",
    "description": "Stamped date on lower edge",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Porcelain enamel surface and chips",
@@ -42,7 +42,7 @@
    "dry": 1,
    "section": "Check that it's porcelain",
    "description": "Porcelain enamel surface and chips",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Mounting hole chips",
@@ -55,7 +55,7 @@
    "dry": 1,
    "section": "Grade the enamel",
    "description": "Mounting hole chips",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Field chips through lettering or graphics",
@@ -68,7 +68,7 @@
    "dry": 1,
    "section": "Grade the enamel",
    "description": "Field chips through lettering or graphics",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Curved pump plate shape and size",
@@ -81,7 +81,7 @@
    "dry": 1,
    "section": "Grade the enamel",
    "description": "Curved pump plate shape and size",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Paint touched in over chips",
@@ -94,7 +94,7 @@
    "dry": 1,
    "section": "Grade the enamel",
    "description": "Paint touched in over chips",
-   "inconclusive": 1
+   "inconclusive": 2
   }
  ],
  "complete": false

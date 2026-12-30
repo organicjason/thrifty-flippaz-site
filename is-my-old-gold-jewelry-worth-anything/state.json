@@ -2,7 +2,7 @@
  "slug": "is-my-old-gold-jewelry-worth-anything",
  "guide": "src/content/guide-data/is-my-old-gold-jewelry-worth-anything.json",
  "title": "Is my old gold jewelry worth anything?",
- "round": 2,
+ "round": 3,
  "points": [
   {
    "point": "Karat stamp",
@@ -15,7 +15,7 @@
    "dry": 1,
    "section": "Find the karat stamp",
    "description": "Karat stamp",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Parts-per-thousand number",
@@ -28,19 +28,20 @@
    "dry": 1,
    "section": "Find the karat stamp",
    "description": "Parts-per-thousand number",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Gold filled mark",
    "query": "gold filled jewelry mark",
    "anchor": "GF or \"gold filled\", often with a fraction such as 1/20",
    "tried": [
-    "gold filled jewelry mark"
+    "gold filled jewelry mark",
+    "gold filled jewelry mark label"
    ],
    "seen": [
     "https://upload.wikimedia.org/wikipedia/commons/6/6b/Etruscan_Jewelry_%282%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0,
+   "dry": 1,
    "section": "Look for letters that mean it isn't solid",
    "description": "Gold filled mark",
    "inconclusive": 1
@@ -56,7 +57,7 @@
    "dry": 1,
    "section": "Look for letters that mean it isn't solid",
    "description": "Rolled gold plate mark",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Plated marks",
@@ -69,7 +70,7 @@
    "dry": 1,
    "section": "Look for letters that mean it isn't solid",
    "description": "Plated marks",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Designer name on clasp",
@@ -98,7 +99,8 @@
    ],
    "dry": 1,
    "section": "Pull out anything worth more than its gold",
-   "description": "Gemstones"
+   "description": "Gemstones",
+   "inconclusive": 1
   },
   {
    "point": "Weight in grams",

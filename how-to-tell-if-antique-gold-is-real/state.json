@@ -2,7 +2,7 @@
  "slug": "how-to-tell-if-antique-gold-is-real",
  "guide": "src/content/guides/how-to-tell-if-antique-gold-is-real.md",
  "title": "How to tell if antique gold is real",
- "round": 2,
+ "round": 3,
  "points": [
   {
    "point": "Karat stamp",
@@ -69,13 +69,15 @@
    "query": "peeling gold plated jewelry",
    "anchor": "Solid gold doesn't flake, peel or turn green",
    "tried": [
-    "peeling gold plated jewelry"
+    "peeling gold plated jewelry",
+    "peeling gold plated jewelry label"
    ],
    "seen": [],
-   "dry": 1,
+   "dry": 2,
    "section": "Look at the surface and colour",
    "description": "Colour and flaking",
-   "inconclusive": 1
+   "inconclusive": 1,
+   "done": true
   },
   {
    "point": "Acid test stone",

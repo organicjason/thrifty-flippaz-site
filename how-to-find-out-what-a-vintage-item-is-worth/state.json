@@ -2,7 +2,7 @@
  "slug": "how-to-find-out-what-a-vintage-item-is-worth",
  "guide": "src/content/guides/how-to-find-out-what-a-vintage-item-is-worth.md",
  "title": "How to find out what a vintage item is worth",
- "round": 2,
+ "round": 3,
  "points": [
   {
    "point": "Maker's marks and stamps",
@@ -32,7 +32,7 @@
    "dry": 0,
    "section": "Find every mark, label and number",
    "description": "Labels and tags",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Model and serial numbers",
@@ -87,7 +87,7 @@
    "dry": 0,
    "section": "Match condition and completeness",
    "description": "Original box and paperwork",
-   "inconclusive": 1
+   "inconclusive": 2
   }
  ],
  "complete": false
