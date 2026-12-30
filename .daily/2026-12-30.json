@@ -1,0 +1,3910 @@
+{
+ "day": "2026-12-30",
+ "run": "52806974859",
+ "counts": {
+  "guides": 124,
+  "searched": 97,
+  "with_candidates": 25,
+  "unique_sources": 88,
+  "without_figures": 9
+ },
+ "guides": {
+  "how-to-identify-vintage-band-t-shirts": {
+   "photos": 0,
+   "query": "t-shirt hem",
+   "offset": 0,
+   "held": false,
+   "candidates": [],
+   "title": "How to identify vintage band T-shirts",
+   "attempts": [
+    {
+     "query": "vintage band shirt",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "screen printed t-shirt",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "t-shirt hem",
+     "offset": 0,
+     "response": "ok",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "how-to-identify-vintage-coach-court-and-station-bags": {
+   "photos": 0,
+   "query": "Coach leather bag",
+   "offset": 10,
+   "held": false,
+   "candidates": [],
+   "title": "How to identify a vintage Coach Court or Station bag",
+   "attempts": [
+    {
+     "query": "brass turnlock",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "leather handbag buckle",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "Coach leather bag",
+     "offset": 10,
+     "response": "ok",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "how-to-identify-vintage-pokemon-cards": {
+   "photos": 0,
+   "query": "trading card hologram",
+   "offset": 10,
+   "held": false,
+   "candidates": [],
+   "title": "How to identify vintage Pokémon cards",
+   "attempts": [
+    {
+     "query": "Pokemon trading cards",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "Pokemon card collection",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "trading card hologram",
+     "offset": 10,
+     "response": "ok",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "how-to-identify-vintage-polo-ralph-lauren": {
+   "photos": 0,
+   "query": "polo shirt label",
+   "offset": 20,
+   "held": false,
+   "candidates": [],
+   "title": "How to identify vintage Polo Ralph Lauren",
+   "attempts": [
+    {
+     "query": "Polo Ralph Lauren shirt",
+     "offset": 20,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "Ralph Lauren logo",
+     "offset": 20,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "polo shirt label",
+     "offset": 20,
+     "response": "error",
+     "matches": 0
+    }
+   ],
+   "status": "provider error"
+  },
+  "how-to-sell-pokemon-cards-in-santa-cruz": {
+   "photos": 0,
+   "query": "Pokemon cards",
+   "offset": 10,
+   "held": false,
+   "candidates": [],
+   "title": "How to sell Pokémon cards in Santa Cruz",
+   "attempts": [
+    {
+     "query": "trading card sleeves",
+     "offset": 0,
+     "response": "ok",
+     "matches": 0
+    },
+    {
+     "query": "Pokemon cards",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "how-to-sell-vintage-pendleton-in-santa-cruz": {
+   "photos": 0,
+   "query": "Pendleton blanket label",
+   "offset": 20,
+   "held": false,
+   "candidates": [],
+   "title": "How to sell vintage Pendleton in Santa Cruz",
+   "attempts": [
+    {
+     "query": "plaid wool shirt",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "Pendleton wool shirt",
+     "offset": 20,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "Pendleton blanket label",
+     "offset": 20,
+     "response": "error",
+     "matches": 0
+    }
+   ],
+   "status": "provider error"
+  },
+  "what-antiques-sell-fast": {
+   "photos": 0,
+   "query": "silverware hallmark",
+   "offset": 10,
+   "held": false,
+   "candidates": [],
+   "title": "What antiques sell fast?",
+   "attempts": [
+    {
+     "query": "antique clock movement",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "silverware hallmark",
+     "offset": 10,
+     "response": "ok",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "what-is-this-old-ice-crusher-a-1950s-rival-ice-o-mat-and-this-one-is-for-sale-in-santa-cruz": {
+   "photos": 0,
+   "query": "Ice O Mat",
+   "offset": 0,
+   "held": false,
+   "candidates": [],
+   "title": "What is this old ice crusher? A 1950s Rival Ice-O-Mat — and this one is for sale in Santa Cruz",
+   "attempts": [
+    {
+     "query": "Rival ice crusher",
+     "offset": 0,
+     "response": "ok",
+     "matches": 0
+    },
+    {
+     "query": "Ice O Mat",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "where-to-sell-vintage-clothes-for-cash-in-person": {
+   "photos": 0,
+   "query": "vintage zipper",
+   "offset": 0,
+   "held": false,
+   "candidates": [],
+   "title": "Where to sell vintage clothes for cash in person",
+   "attempts": [
+    {
+     "query": "vintage garment labels",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "vintage zipper",
+     "offset": 0,
+     "response": "ok",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "are-vintage-ties-worth-anything": {
+   "photos": 1,
+   "query": "necktie stitching",
+   "offset": 10,
+   "held": false,
+   "candidates": [],
+   "title": "Are vintage ties worth anything?",
+   "attempts": [
+    {
+     "query": "silk necktie label",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "vintage necktie",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "necktie stitching",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    }
+   ],
+   "status": "provider error"
+  },
+  "how-much-is-my-vintage-louis-vuitton-worth": {
+   "photos": 1,
+   "query": "Louis Vuitton lock",
+   "offset": 20,
+   "held": false,
+   "candidates": [],
+   "title": "How much is my vintage Louis Vuitton worth?",
+   "attempts": [
+    {
+     "query": "Louis Vuitton monogram",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "Louis Vuitton trunk",
+     "offset": 20,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "Louis Vuitton lock",
+     "offset": 20,
+     "response": "ok",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "how-to-find-out-what-a-vintage-item-is-worth": {
+   "photos": 1,
+   "query": "maker's mark",
+   "offset": 0,
+   "held": false,
+   "candidates": [],
+   "title": "How to find out what a vintage item is worth",
+   "attempts": [
+    {
+     "query": "silver hallmark",
+     "offset": 0,
+     "response": "ok",
+     "matches": 0
+    },
+    {
+     "query": "maker's mark",
+     "offset": 0,
+     "response": "ok",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "how-to-identify-vintage-denim-beyond-levis-lee-wrangler-and-other-brands": {
+   "photos": 1,
+   "query": "Lee jeans label",
+   "offset": 0,
+   "held": true,
+   "candidates": [],
+   "title": "How to identify vintage denim — beyond Levi's: Lee, Wrangler, and other brands",
+   "attempts": [
+    {
+     "query": "Blue Bell jeans",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "Wrangler jeans patch",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "Lee jeans label",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    }
+   ],
+   "status": "provider error"
+  },
+  "how-to-identify-vintage-pyrex": {
+   "photos": 1,
+   "query": "Pyrex glass mark",
+   "offset": 10,
+   "held": false,
+   "candidates": [],
+   "title": "How to identify vintage Pyrex",
+   "attempts": [
+    {
+     "query": "Pyrex casserole",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "Pyrex bowls",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "Pyrex glass mark",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    }
+   ],
+   "status": "provider error"
+  },
+  "how-to-tell-if-an-antique-is-valuable": {
+   "photos": 1,
+   "query": "pottery maker marks",
+   "offset": 10,
+   "held": false,
+   "candidates": [],
+   "title": "How to tell if an antique is valuable",
+   "attempts": [
+    {
+     "query": "silver hallmark",
+     "offset": 0,
+     "response": "ok",
+     "matches": 0
+    },
+    {
+     "query": "pottery maker marks",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "how-to-tell-if-antique-gold-is-real": {
+   "photos": 1,
+   "query": "gold hallmark",
+   "offset": 0,
+   "held": false,
+   "candidates": [],
+   "title": "How to tell if antique gold is real",
+   "attempts": [
+    {
+     "query": "gold plating wear",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "gold jewellery stamps",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "gold hallmark",
+     "offset": 0,
+     "response": "ok",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "how-to-tell-if-antique-is-silver": {
+   "photos": 1,
+   "query": "silver plate marks",
+   "offset": 20,
+   "held": false,
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Royal_plate_polish._Makes_silver_white,_keeps_silver_bright_LCCN2015646527.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9e/Royal_plate_polish._Makes_silver_white%2C_keeps_silver_bright_LCCN2015646527.jpg/1280px-Royal_plate_polish._Makes_silver_white%2C_keeps_silver_bright_LCCN2015646527.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Artist Posters",
+     "title": "Royal plate polish. Makes silver white, keeps silver bright LCCN2015646527.jpg"
+    }
+   ],
+   "title": "How to tell if antique silver is real",
+   "attempts": [
+    {
+     "query": "silver plate marks",
+     "offset": 20,
+     "response": "ok",
+     "matches": 1
+    }
+   ],
+   "status": "review"
+  },
+  "how-to-tell-if-its-vintage-clothing": {
+   "photos": 1,
+   "query": "care label",
+   "offset": 20,
+   "held": false,
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Home_Care_Plate_Scooper.png",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/a/ad/Home_Care_Plate_Scooper.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "BruceBlaus",
+     "title": "Home Care Plate Scooper.png"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Home_Care_Plate_Sectioned.png",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/a/a4/Home_Care_Plate_Sectioned.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "BruceBlaus",
+     "title": "Home Care Plate Sectioned.png"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Home_Care_Transfer_Draw_sheet_Step_1.png",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b6/Home_Care_Transfer_Draw_sheet_Step_1.png/1280px-Home_Care_Transfer_Draw_sheet_Step_1.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "BruceBlaus",
+     "title": "Home Care Transfer Draw sheet Step 1.png"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Home_Care_Transfer_Drawsheet_Step_2.png",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e8/Home_Care_Transfer_Drawsheet_Step_2.png/1280px-Home_Care_Transfer_Drawsheet_Step_2.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "BruceBlaus",
+     "title": "Home Care Transfer Drawsheet Step 2.png"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Home_Care_Utensils.png",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/b/bd/Home_Care_Utensils.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "BruceBlaus",
+     "title": "Home Care Utensils.png"
+    }
+   ],
+   "title": "How to tell if it’s vintage clothing",
+   "attempts": [
+    {
+     "query": "union label clothing",
+     "offset": 20,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "vintage zipper",
+     "offset": 20,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "care label",
+     "offset": 20,
+     "response": "ok",
+     "matches": 5
+    }
+   ],
+   "status": "review"
+  },
+  "how-to-tell-if-vintage-jewelry-is-valuable": {
+   "photos": 1,
+   "query": "brooch clasp",
+   "offset": 0,
+   "held": false,
+   "candidates": [],
+   "title": "How to tell if vintage jewelry is valuable",
+   "attempts": [
+    {
+     "query": "costume jewelry",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "brooch clasp",
+     "offset": 0,
+     "response": "ok",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "how-to-tell-if-you-have-vintage-levis": {
+   "photos": 1,
+   "query": "Levi's 501 red tab",
+   "offset": 0,
+   "held": true,
+   "candidates": [],
+   "title": "How to tell if you have vintage Levi's",
+   "attempts": [
+    {
+     "query": "Levi's leather patch",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "selvedge jeans",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "Levi's 501 red tab",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    }
+   ],
+   "status": "provider error"
+  },
+  "is-my-old-gold-jewelry-worth-anything": {
+   "photos": 1,
+   "query": "gold karat mark",
+   "offset": 0,
+   "held": false,
+   "candidates": [],
+   "title": "Is my old gold jewelry worth anything?",
+   "attempts": [
+    {
+     "query": "ring stamp",
+     "offset": 20,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "gold jewellery hallmark",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "gold karat mark",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    }
+   ],
+   "status": "provider error"
+  },
+  "what-are-old-porcelain-signs-worth": {
+   "photos": 1,
+   "query": "enamel advertising sign",
+   "offset": 10,
+   "held": false,
+   "candidates": [],
+   "title": "What are old porcelain signs worth? Texaco Fire-Chief pump plates as the test case",
+   "attempts": [
+    {
+     "query": "enameled sign damage",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "porcelain enamel sign",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "enamel advertising sign",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    }
+   ],
+   "status": "provider error"
+  },
+  "what-is-my-vintage-barbie-worth": {
+   "photos": 1,
+   "query": "Barbie doll feet",
+   "offset": 0,
+   "held": false,
+   "candidates": [],
+   "title": "What is my vintage Barbie worth?",
+   "attempts": [
+    {
+     "query": "Barbie doll vintage",
+     "offset": 0,
+     "response": "ok",
+     "matches": 0
+    },
+    {
+     "query": "Barbie doll feet",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "what-is-my-vintage-coach-bag-worth": {
+   "photos": 1,
+   "query": "Coach purse",
+   "offset": 0,
+   "held": false,
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Black_coach_side.JPG",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Black_coach_side.JPG/1280px-Black_coach_side.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "creator": "Tinton5",
+     "title": "Black coach side.JPG"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Brown_coach_side.JPG",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/52/Brown_coach_side.JPG/1280px-Brown_coach_side.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "creator": "Tinton5",
+     "title": "Brown coach side.JPG"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Coach_House_-_NYC_(48155637632).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fb/Coach_House_-_NYC_%2848155637632%29.jpg/1280px-Coach_House_-_NYC_%2848155637632%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "creator": "Ajay Suresh from New York, NY, USA",
+     "title": "Coach House - NYC (48155637632).jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Coach_Logo_(32861521267).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Coach_Logo_%2832861521267%29.jpg/1280px-Coach_Logo_%2832861521267%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "creator": "Ajay Suresh from New York, NY, USA",
+     "title": "Coach Logo (32861521267).jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Coach_at_Mitsui_Outlet_Park_Osaka-Kadoma.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/6c/Coach_at_Mitsui_Outlet_Park_Osaka-Kadoma.jpg/1280px-Coach_at_Mitsui_Outlet_Park_Osaka-Kadoma.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Mr.ちゅらさん",
+     "title": "Coach at Mitsui Outlet Park Osaka-Kadoma.jpg"
+    }
+   ],
+   "title": "What is my vintage Coach bag worth?",
+   "attempts": [
+    {
+     "query": "Coach purse",
+     "offset": 0,
+     "response": "ok",
+     "matches": 5
+    }
+   ],
+   "status": "review"
+  },
+  "what-is-my-vintage-pyrex-worth": {
+   "photos": 1,
+   "query": "Pyrex patterns",
+   "offset": 20,
+   "held": false,
+   "candidates": [],
+   "title": "What is my vintage Pyrex worth?",
+   "attempts": [
+    {
+     "query": "Pyrex mixing bowl",
+     "offset": 20,
+     "response": "ok",
+     "matches": 0
+    },
+    {
+     "query": "Pyrex patterns",
+     "offset": 20,
+     "response": "ok",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "what-is-my-vintage-watch-worth": {
+   "photos": 1,
+   "query": "watch movement serial",
+   "offset": 10,
+   "held": true,
+   "candidates": [],
+   "title": "What is my vintage watch worth?",
+   "attempts": [
+    {
+     "query": "pocket watch movement",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "watch movement serial",
+     "offset": 10,
+     "response": "ok",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "best-antique-stores-in-santa-cruz": {
+   "photos": 1,
+   "query": "sterling silver hallmark",
+   "offset": 10,
+   "held": false,
+   "candidates": [],
+   "title": "Best antique stores in Santa Cruz",
+   "attempts": [
+    {
+     "query": "antique furniture joinery",
+     "offset": 10,
+     "response": "ok",
+     "matches": 0
+    },
+    {
+     "query": "sterling silver hallmark",
+     "offset": 10,
+     "response": "ok",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "best-consignment-stores-in-santa-cruz": {
+   "photos": 1,
+   "query": "leather handbag",
+   "offset": 0,
+   "held": false,
+   "candidates": [],
+   "title": "Best consignment stores in Santa Cruz",
+   "attempts": [
+    {
+     "query": "antique chair",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "clothing label",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "leather handbag",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    }
+   ],
+   "status": "provider error"
+  },
+  "best-vintage-stores-in-santa-cruz": {
+   "photos": 1,
+   "query": "vintage Hawaiian shirt",
+   "offset": 0,
+   "held": false,
+   "candidates": [],
+   "title": "Best vintage stores in Santa Cruz",
+   "attempts": [
+    {
+     "query": "denim jacket",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "vintage clothing label",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "vintage Hawaiian shirt",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    }
+   ],
+   "status": "provider error"
+  },
+  "bolo-hits-2026-12-05": {
+   "photos": 1,
+   "query": "vintage pottery base",
+   "offset": 10,
+   "held": false,
+   "candidates": [],
+   "title": "BOLO hits for Saturday, December 5: thrift finds with real sold prices",
+   "attempts": [
+    {
+     "query": "ceramic glaze",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "porcelain mark",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "vintage pottery base",
+     "offset": 10,
+     "response": "ok",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "bolo-hits-2026-12-08": {
+   "photos": 1,
+   "query": "Pokemon cards",
+   "offset": 0,
+   "held": false,
+   "candidates": [],
+   "title": "BOLO hits for Tuesday, December 8: thrift finds with real sold prices",
+   "attempts": [
+    {
+     "query": "Game Boy cartridge",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "Nintendo cartridge",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "Pokemon cards",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    }
+   ],
+   "status": "provider error"
+  },
+  "buying-and-selling-antiques-collectibles-in-santa-cruz": {
+   "photos": 1,
+   "query": "silver maker mark",
+   "offset": 0,
+   "held": false,
+   "candidates": [],
+   "title": "Buying and selling antiques and collectibles in Santa Cruz",
+   "attempts": [
+    {
+     "query": "antique furniture",
+     "offset": 20,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "collectible coins",
+     "offset": 20,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "silver maker mark",
+     "offset": 0,
+     "response": "ok",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "how-long-does-it-really-take-to-sell-an-inherited-collection-yourself": {
+   "photos": 1,
+   "query": "record collection",
+   "offset": 0,
+   "held": false,
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Police_Record,_John_Fox_slnsw.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Police_Record%2C_John_Fox_slnsw.jpg/1280px-Police_Record%2C_John_Fox_slnsw.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Unknown authorUnknown author",
+     "title": "Police Record, John Fox slnsw.jpg"
+    }
+   ],
+   "title": "How long does it really take to sell an inherited collection yourself?",
+   "attempts": [
+    {
+     "query": "record collection",
+     "offset": 0,
+     "response": "ok",
+     "matches": 1
+    }
+   ],
+   "status": "review"
+  },
+  "how-to-sell-a-comic-book-collection": {
+   "photos": 1,
+   "query": "comic book spine",
+   "offset": 0,
+   "held": false,
+   "candidates": [],
+   "title": "How to sell a comic book collection",
+   "attempts": [
+    {
+     "query": "comic book cover",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "comic book spine",
+     "offset": 0,
+     "response": "ok",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "how-to-sell-designer-clothes-in-santa-cruz": {
+   "photos": 1,
+   "query": "designer clothing label",
+   "offset": 0,
+   "held": false,
+   "candidates": [],
+   "title": "How to sell designer clothes in Santa Cruz",
+   "attempts": [
+    {
+     "query": "wool label",
+     "offset": 20,
+     "response": "ok",
+     "matches": 0
+    },
+    {
+     "query": "designer clothing label",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "how-to-sell-designer-handbags-in-santa-cruz": {
+   "photos": 1,
+   "query": "Louis Vuitton stamp",
+   "offset": 10,
+   "held": false,
+   "candidates": [],
+   "title": "How to sell designer handbags in Santa Cruz",
+   "attempts": [
+    {
+     "query": "handbag clasp",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "Louis Vuitton stamp",
+     "offset": 10,
+     "response": "ok",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "how-to-sell-vintage-jackets-in-santa-cruz": {
+   "photos": 1,
+   "query": "Talon zipper",
+   "offset": 0,
+   "held": false,
+   "candidates": [],
+   "title": "How to sell vintage jackets in Santa Cruz",
+   "attempts": [
+    {
+     "query": "vintage leather jacket",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "Talon zipper",
+     "offset": 0,
+     "response": "ok",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "is-my-old-china-worth-anything": {
+   "photos": 1,
+   "query": "teacup saucer pattern",
+   "offset": 0,
+   "held": false,
+   "candidates": [],
+   "title": "Is my old china worth anything?",
+   "attempts": [
+    {
+     "query": "china backstamp",
+     "offset": 0,
+     "response": "ok",
+     "matches": 0
+    },
+    {
+     "query": "teacup saucer pattern",
+     "offset": 0,
+     "response": "ok",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "is-my-old-silverware-worth-anything": {
+   "photos": 1,
+   "query": "silver spoon hallmarks",
+   "offset": 20,
+   "held": false,
+   "candidates": [],
+   "title": "Is my old silverware worth anything?",
+   "attempts": [
+    {
+     "query": "sterling flatware pattern",
+     "offset": 0,
+     "response": "ok",
+     "matches": 0
+    },
+    {
+     "query": "silver spoon hallmarks",
+     "offset": 20,
+     "response": "error",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "is-selling-inherited-items-taxable": {
+   "photos": 1,
+   "query": "auction invoice",
+   "offset": 10,
+   "held": false,
+   "candidates": [],
+   "title": "Is selling inherited items taxable?",
+   "attempts": [
+    {
+     "query": "appraisal document",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "estate inventory",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "auction invoice",
+     "offset": 10,
+     "response": "ok",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "selling-an-inherited-jewelry-box-one-lot-or-piece-by-piece": {
+   "photos": 1,
+   "query": "gold chain clasp",
+   "offset": 0,
+   "held": false,
+   "candidates": [],
+   "title": "Selling an inherited jewelry box: one lot or piece by piece?",
+   "attempts": [
+    {
+     "query": "vintage brooch",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "jewelry hallmark",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "gold chain clasp",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    }
+   ],
+   "status": "provider error"
+  },
+  "what-is-an-estate-cleanout-and-how-much-does-it-cost": {
+   "photos": 1,
+   "query": "antique tools",
+   "offset": 20,
+   "held": false,
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Cigar-making_tools,_c._1900_-_Wisconsin_Historical_Museum_-_DSC03353.JPG",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c2/Cigar-making_tools%2C_c._1900_-_Wisconsin_Historical_Museum_-_DSC03353.JPG/1280px-Cigar-making_tools%2C_c._1900_-_Wisconsin_Historical_Museum_-_DSC03353.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "Daderot",
+     "title": "Cigar-making tools, c. 1900 - Wisconsin Historical Museum - DSC03353.JPG"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Paris_-_Vintage_tools_seller_at_the_marche_Dauphine_-_5195.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/aa/Paris_-_Vintage_tools_seller_at_the_marche_Dauphine_-_5195.jpg/1280px-Paris_-_Vintage_tools_seller_at_the_marche_Dauphine_-_5195.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "creator": "Jorge Royan (talk · contribs)",
+     "title": "Paris - Vintage tools seller at the marche Dauphine - 5195.jpg"
+    }
+   ],
+   "title": "What is an estate cleanout, and how much does it cost?",
+   "attempts": [
+    {
+     "query": "antique tools",
+     "offset": 20,
+     "response": "ok",
+     "matches": 2
+    }
+   ],
+   "status": "review"
+  },
+  "what-sells-best-at-estate-sales": {
+   "photos": 1,
+   "query": "vintage ceramic marks",
+   "offset": 0,
+   "held": false,
+   "candidates": [],
+   "title": "What sells best at estate sales?",
+   "attempts": [
+    {
+     "query": "vintage hand tools",
+     "offset": 0,
+     "response": "ok",
+     "matches": 0
+    },
+    {
+     "query": "vintage ceramic marks",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "what-to-do-with-leftover-estate-sale-items": {
+   "photos": 1,
+   "query": "vintage hand tools",
+   "offset": 10,
+   "held": false,
+   "candidates": [],
+   "title": "What to do with leftover estate sale items",
+   "attempts": [
+    {
+     "query": "coin book",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "estate sale",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "vintage hand tools",
+     "offset": 10,
+     "response": "ok",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "what-vintage-clothing-sells-best": {
+   "photos": 1,
+   "query": "vintage denim jacket",
+   "offset": 20,
+   "held": false,
+   "candidates": [],
+   "title": "What vintage clothing sells best?",
+   "attempts": [
+    {
+     "query": "clothing label",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "vintage denim jacket",
+     "offset": 20,
+     "response": "ok",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "where-can-i-sell-my-clothes-for-cash-today": {
+   "photos": 1,
+   "query": "vintage jeans",
+   "offset": 0,
+   "held": false,
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Skinny_jeans_02.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/1/15/Skinny_jeans_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "creator": "https://www.flickr.com/people/castawayvintage/",
+     "title": "Skinny jeans 02.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:VINTAGE_Gloria_Jeans;_Rivergate_Mall;_Goodletsville_TN.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a3/VINTAGE_Gloria_Jeans%3B_Rivergate_Mall%3B_Goodletsville_TN.jpg/1280px-VINTAGE_Gloria_Jeans%3B_Rivergate_Mall%3B_Goodletsville_TN.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Larry Hachucka",
+     "title": "VINTAGE Gloria Jeans; Rivergate Mall; Goodletsville TN.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Veste_vintage_en_jeans.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2c/Veste_vintage_en_jeans.jpg/1280px-Veste_vintage_en_jeans.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Vintic clothing",
+     "title": "Veste vintage en jeans.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Woman_wearing_high-waisted_jeans_with_exposed_button_fly.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Woman_wearing_high-waisted_jeans_with_exposed_button_fly.jpg/1280px-Woman_wearing_high-waisted_jeans_with_exposed_button_fly.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "Pyelno",
+     "title": "Woman wearing high-waisted jeans with exposed button fly.jpg"
+    }
+   ],
+   "title": "Where can I sell my clothes for cash today?",
+   "attempts": [
+    {
+     "query": "clothing tag",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "vintage jeans",
+     "offset": 0,
+     "response": "ok",
+     "matches": 4
+    }
+   ],
+   "status": "review"
+  },
+  "where-to-sell-antique-furniture": {
+   "photos": 1,
+   "query": "antique cabinet back",
+   "offset": 0,
+   "held": false,
+   "candidates": [],
+   "title": "Where to sell antique furniture",
+   "attempts": [
+    {
+     "query": "dovetail drawer",
+     "offset": 0,
+     "response": "ok",
+     "matches": 0
+    },
+    {
+     "query": "antique cabinet back",
+     "offset": 0,
+     "response": "ok",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "where-to-sell-antique-jewelry-near-me-for-cash": {
+   "photos": 1,
+   "query": "brooch hallmark",
+   "offset": 0,
+   "held": false,
+   "candidates": [],
+   "title": "Where to sell antique jewelry near me for cash",
+   "attempts": [
+    {
+     "query": "jewelry maker mark",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "brooch hallmark",
+     "offset": 0,
+     "response": "ok",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "where-to-sell-antiques-and-collectibles-in-santa-cruz": {
+   "photos": 1,
+   "query": "silver makers marks",
+   "offset": 10,
+   "held": false,
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Chalice,_British,_makers_mark_RB,_pellet_below,_in_shield-shaped_punch,_c._1640,_silver,_parcel-gilt_-_Fogg_Art_Museum,_Harvard_University_-_DSC01379.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a5/Chalice%2C_British%2C_makers_mark_RB%2C_pellet_below%2C_in_shield-shaped_punch%2C_c._1640%2C_silver%2C_parcel-gilt_-_Fogg_Art_Museum%2C_Harvard_University_-_DSC01379.jpg/1280px-Chalice%2C_British%2C_makers_mark_RB%2C_pellet_below%2C_in_shield-shaped_punch%2C_c._1640%2C_silver%2C_parcel-gilt_-_Fogg_Art_Museum%2C_Harvard_University_-_DSC01379.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Daderot",
+     "title": "Chalice, British, makers mark RB, pellet below, in shield-shaped punch, c. 1640, silver, parcel-gilt - Fogg Art Museum, Harvard University - DSC01379.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Pair_of_Candlesticks,_British,_makers_mark_HW_in_escutcheon-shaped_punch_with_two_pellets_above_and_escallop_below,_c._1665-1670,_silver,_1_of_2_-_Fogg_Art_Museum,_Harvard_University_-_DSC01354.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/62/Pair_of_Candlesticks%2C_British%2C_makers_mark_HW_in_escutcheon-shaped_punch_with_two_pellets_above_and_escallop_below%2C_c._1665-1670%2C_silver%2C_1_of_2_-_Fogg_Art_Museum%2C_Harvard_University_-_DSC01354.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Daderot",
+     "title": "Pair of Candlesticks, British, makers mark HW in escutcheon-shaped punch with two pellets above and escallop below, c. 1665-1670, silver, 1 of 2 - Fogg Art Museum, Harvard University - DSC01354.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Rimmon_(Torah_finial),_British,_makers_mark_IT_in_rectangle,_possibly_for_James_Trender,_1806-1807,_silver,_parcel-gilt_-_Fogg_Art_Museum,_Harvard_University_-_DSC01373.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/45/Rimmon_%28Torah_finial%29%2C_British%2C_makers_mark_IT_in_rectangle%2C_possibly_for_James_Trender%2C_1806-1807%2C_silver%2C_parcel-gilt_-_Fogg_Art_Museum%2C_Harvard_University_-_DSC01373.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Daderot",
+     "title": "Rimmon (Torah finial), British, makers mark IT in rectangle, possibly for James Trender, 1806-1807, silver, parcel-gilt - Fogg Art Museum, Harvard University - DSC01373.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Spice_Box,_British,_makers_mark_BT_with_two_staves_in_saltire,_1609,_silver_-_Fogg_Art_Museum,_Harvard_University_-_DSC01361.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/13/Spice_Box%2C_British%2C_makers_mark_BT_with_two_staves_in_saltire%2C_1609%2C_silver_-_Fogg_Art_Museum%2C_Harvard_University_-_DSC01361.jpg/1280px-Spice_Box%2C_British%2C_makers_mark_BT_with_two_staves_in_saltire%2C_1609%2C_silver_-_Fogg_Art_Museum%2C_Harvard_University_-_DSC01361.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Daderot",
+     "title": "Spice Box, British, makers mark BT with two staves in saltire, 1609, silver - Fogg Art Museum, Harvard University - DSC01361.jpg"
+    }
+   ],
+   "title": "Where to sell antiques and collectibles in Santa Cruz",
+   "attempts": [
+    {
+     "query": "silver makers marks",
+     "offset": 10,
+     "response": "ok",
+     "matches": 4
+    }
+   ],
+   "status": "review"
+  },
+  "where-to-sell-antiques-near-me-for-cash": {
+   "photos": 1,
+   "query": "porcelain mark",
+   "offset": 20,
+   "held": false,
+   "candidates": [],
+   "title": "Where to sell antiques near me for cash",
+   "attempts": [
+    {
+     "query": "antique cabinet hardware",
+     "offset": 20,
+     "response": "ok",
+     "matches": 0
+    },
+    {
+     "query": "porcelain mark",
+     "offset": 20,
+     "response": "error",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "where-to-sell-clothes-in-santa-cruz": {
+   "photos": 1,
+   "query": "wool label",
+   "offset": 0,
+   "held": false,
+   "candidates": [],
+   "title": "Where to sell clothes in Santa Cruz",
+   "attempts": [
+    {
+     "query": "vintage clothes tag",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "vintage denim",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "wool label",
+     "offset": 0,
+     "response": "ok",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "where-to-sell-used-clothes-in-san-jose": {
+   "photos": 1,
+   "query": "denim jacket",
+   "offset": 10,
+   "held": false,
+   "candidates": [],
+   "title": "Where to sell used clothes in San Jose",
+   "attempts": [
+    {
+     "query": "vintage clothing",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "garment label",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "denim jacket",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    }
+   ],
+   "status": "provider error"
+  },
+  "where-to-sell-vintage-and-old-designer-clothes": {
+   "photos": 1,
+   "query": "vintage garment tag",
+   "offset": 10,
+   "held": false,
+   "candidates": [],
+   "title": "Where to sell vintage designer clothes and old designer clothes",
+   "attempts": [
+    {
+     "query": "clothing care tag",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "designer label",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "vintage garment tag",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    }
+   ],
+   "status": "provider error"
+  },
+  "where-to-sell-vintage-mens-clothes": {
+   "photos": 1,
+   "query": "wool shirt",
+   "offset": 0,
+   "held": false,
+   "candidates": [],
+   "title": "Where to sell vintage men's clothes",
+   "attempts": [
+    {
+     "query": "men's suit label",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "vintage denim jacket",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "wool shirt",
+     "offset": 0,
+     "response": "ok",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "where-to-sell-vintage-records-near-me": {
+   "photos": 1,
+   "query": "gatefold sleeve",
+   "offset": 10,
+   "held": false,
+   "candidates": [],
+   "title": "Where to sell vintage records near me",
+   "attempts": [
+    {
+     "query": "record deadwax",
+     "offset": 10,
+     "response": "ok",
+     "matches": 0
+    },
+    {
+     "query": "gatefold sleeve",
+     "offset": 10,
+     "response": "ok",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "where-to-sell-vintage-shirts": {
+   "photos": 1,
+   "query": "T-shirt screen print",
+   "offset": 20,
+   "held": false,
+   "candidates": [],
+   "title": "Where to sell vintage shirts",
+   "attempts": [
+    {
+     "query": "single stitch sleeve",
+     "offset": 20,
+     "response": "ok",
+     "matches": 0
+    },
+    {
+     "query": "T-shirt screen print",
+     "offset": 20,
+     "response": "error",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "are-my-old-records-worth-anything": {
+   "photos": 2,
+   "query": "vinyl record label",
+   "offset": 20,
+   "held": false,
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Jack_White_No_Name_vinyl_label.png",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/3/3e/Jack_White_No_Name_vinyl_label.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Third Man Records",
+     "title": "Jack White No Name vinyl label.png"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Vintage_vinyl_records_(Unsplash).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Vintage_vinyl_records_%28Unsplash%29.jpg/1280px-Vintage_vinyl_records_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "Umberto Cofini umbe",
+     "title": "Vintage vinyl records (Unsplash).jpg"
+    }
+   ],
+   "title": "Are my old records worth anything?",
+   "attempts": [
+    {
+     "query": "vinyl record label",
+     "offset": 20,
+     "response": "ok",
+     "matches": 2
+    }
+   ],
+   "status": "review"
+  },
+  "are-old-sports-medals-worth-anything": {
+   "photos": 2,
+   "query": "athletics medal",
+   "offset": 0,
+   "held": false,
+   "candidates": [],
+   "title": "Are old sports medals worth anything?",
+   "attempts": [
+    {
+     "query": "Olympic medal reverse",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "sports medal ribbon",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "athletics medal",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    }
+   ],
+   "status": "provider error"
+  },
+  "are-pogs-worth-anything": {
+   "photos": 2,
+   "query": "Pog slammer",
+   "offset": 0,
+   "held": false,
+   "candidates": [],
+   "title": "Are pogs worth anything?",
+   "attempts": [
+    {
+     "query": "milk bottle caps",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "Pog slammer",
+     "offset": 0,
+     "response": "ok",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "how-much-are-vintage-levis-worth": {
+   "photos": 2,
+   "query": "Levi's 501 patch",
+   "offset": 20,
+   "held": false,
+   "candidates": [],
+   "title": "How much are vintage Levi's worth? Are my old Levi's worth anything?",
+   "attempts": [
+    {
+     "query": "selvedge denim",
+     "offset": 0,
+     "response": "ok",
+     "matches": 0
+    },
+    {
+     "query": "Levi's 501 patch",
+     "offset": 20,
+     "response": "ok",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "how-to-identify-gold-jewelry-marks-and-karat-stamps": {
+   "photos": 2,
+   "query": "gold hallmarks",
+   "offset": 0,
+   "held": false,
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:West_Bromwich_Charity_Cup_medal_1901-1902_-_02_(hallmarks).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/56/West_Bromwich_Charity_Cup_medal_1901-1902_-_02_%28hallmarks%29.jpg/500px-West_Bromwich_Charity_Cup_medal_1901-1902_-_02_%28hallmarks%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "creator": "Lloyd Davis from London, UK",
+     "title": "West Bromwich Charity Cup medal 1901-1902 - 02 (hallmarks).jpg"
+    }
+   ],
+   "title": "How to identify gold jewelry: marks and karat stamps",
+   "attempts": [
+    {
+     "query": "gold ring hallmark",
+     "offset": 20,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "jewellery hallmark",
+     "offset": 20,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "gold hallmarks",
+     "offset": 0,
+     "response": "ok",
+     "matches": 1
+    }
+   ],
+   "status": "review"
+  },
+  "how-to-identify-vintage-designer-handbags": {
+   "photos": 2,
+   "query": "designer handbag buckle",
+   "offset": 0,
+   "held": false,
+   "candidates": [],
+   "title": "How to identify vintage designer handbags",
+   "attempts": [
+    {
+     "query": "Louis Vuitton bag",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "designer handbag buckle",
+     "offset": 0,
+     "response": "ok",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "how-to-identify-vintage-levis-the-tag-guide": {
+   "photos": 2,
+   "query": "Levi's 501 patch",
+   "offset": 0,
+   "held": false,
+   "candidates": [],
+   "title": "How to identify vintage Levi's: the tag guide",
+   "attempts": [
+    {
+     "query": "Levi's 501 big E",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "Levi's 501 small e",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "Levi's 501 patch",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    }
+   ],
+   "status": "provider error"
+  },
+  "how-to-identify-vintage-nike": {
+   "photos": 2,
+   "query": "Nike Air Jordan",
+   "offset": 20,
+   "held": false,
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Nike_Air_Jordan_XX_(cropped).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Nike_Air_Jordan_XX_%28cropped%29.jpg/1280px-Nike_Air_Jordan_XX_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "2Pacalyp",
+     "title": "Nike Air Jordan XX (cropped).jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Nike_Air_Jordan_X_Steel_(cropped).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/70/Nike_Air_Jordan_X_Steel_%28cropped%29.jpg/1280px-Nike_Air_Jordan_X_Steel_%28cropped%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "2Pacalyp",
+     "title": "Nike Air Jordan X Steel (cropped).jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Air_Jordan_XV.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8b/Air_Jordan_XV.jpg/1280px-Air_Jordan_XV.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "2Pacalyp",
+     "title": "Air Jordan XV.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Air_Jordan_XVI.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Air_Jordan_XVI.jpg/1280px-Air_Jordan_XVI.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "2Pacalyp",
+     "title": "Air Jordan XVI.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Air_Jordan_XX1.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Air_Jordan_XX1.jpg/1280px-Air_Jordan_XX1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "2Pacalyp",
+     "title": "Air Jordan XX1.jpg"
+    }
+   ],
+   "title": "How to identify vintage Nike",
+   "attempts": [
+    {
+     "query": "Nike Air Jordan",
+     "offset": 20,
+     "response": "ok",
+     "matches": 5
+    }
+   ],
+   "status": "review"
+  },
+  "how-to-identify-vintage-sneakers": {
+   "photos": 2,
+   "query": "Adidas shoe sole",
+   "offset": 0,
+   "held": false,
+   "candidates": [],
+   "title": "How to identify vintage sneakers",
+   "attempts": [
+    {
+     "query": "sneaker tongue",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "Nike Air Max",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "Adidas shoe sole",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    }
+   ],
+   "status": "provider error"
+  },
+  "how-to-tell-if-an-antique-book-is-a-first-edition": {
+   "photos": 2,
+   "query": "first edition title page",
+   "offset": 10,
+   "held": false,
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Salamone_Rossi,_Hashirim_asher_leSholomon_first_edition_title_page.png",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/6/6b/Salamone_Rossi%2C_Hashirim_asher_leSholomon_first_edition_title_page.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Pietro e Lorenzo Bragadino (illustrations and printing)",
+     "title": "Salamone Rossi, Hashirim asher leSholomon first edition title page.png"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Title_page_of_the_first_edition_of_Veranilda.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/8/89/Title_page_of_the_first_edition_of_Veranilda.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Not stated",
+     "title": "Title page of the first edition of Veranilda.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Frankenstein_1818_edition_title_page.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/35/Frankenstein_1818_edition_title_page.jpg/1280px-Frankenstein_1818_edition_title_page.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Author Mary Shelley; publisher Lackington, Hughes, Harding, Mavor & Jones",
+     "title": "Frankenstein 1818 edition title page.jpg"
+    }
+   ],
+   "title": "How to tell if an antique book is a first edition",
+   "attempts": [
+    {
+     "query": "book dust jacket",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "first edition title page",
+     "offset": 10,
+     "response": "ok",
+     "matches": 3
+    }
+   ],
+   "status": "review"
+  },
+  "how-to-tell-if-something-is-antique": {
+   "photos": 2,
+   "query": "dovetail drawer",
+   "offset": 0,
+   "held": true,
+   "candidates": [],
+   "title": "How to tell if something is antique",
+   "attempts": [
+    {
+     "query": "porcelain mark",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "antique furniture screw",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "dovetail drawer",
+     "offset": 0,
+     "response": "ok",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "how-to-tell-if-vintage-corningware-is-valuable": {
+   "photos": 2,
+   "query": "Corning ware blue cornflower",
+   "offset": 20,
+   "held": false,
+   "candidates": [],
+   "title": "How to tell if vintage CorningWare is valuable",
+   "attempts": [
+    {
+     "query": "casserole dish lid",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "Corningware",
+     "offset": 20,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "Corning ware blue cornflower",
+     "offset": 20,
+     "response": "error",
+     "matches": 0
+    }
+   ],
+   "status": "provider error"
+  },
+  "is-my-old-rolex-worth-anything": {
+   "photos": 2,
+   "query": "Rolex movement",
+   "offset": 0,
+   "held": false,
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Rolex_Caliber_59_FHF30.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/c/cf/Rolex_Caliber_59_FHF30.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Matteo sacch",
+     "title": "Rolex Caliber 59 FHF30.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Rolex_GMT_Master_II_126710BLRO.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/f/fb/Rolex_GMT_Master_II_126710BLRO.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "Qubeek",
+     "title": "Rolex GMT Master II 126710BLRO.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Solar_Aqua_Rolex_1.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/d/d4/Solar_Aqua_Rolex_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Matteo sacch",
+     "title": "Solar Aqua Rolex 1.jpg"
+    }
+   ],
+   "title": "Is my old Rolex worth anything?",
+   "attempts": [
+    {
+     "query": "Rolex bracelet clasp",
+     "offset": 0,
+     "response": "ok",
+     "matches": 0
+    },
+    {
+     "query": "Rolex movement",
+     "offset": 0,
+     "response": "ok",
+     "matches": 3
+    }
+   ],
+   "status": "review"
+  },
+  "what-collectibles-are-worth-money": {
+   "photos": 2,
+   "query": "rare coin reverse",
+   "offset": 0,
+   "held": true,
+   "candidates": [],
+   "title": "What collectibles are worth money?",
+   "attempts": [
+    {
+     "query": "vintage watch face",
+     "offset": 0,
+     "response": "ok",
+     "matches": 0
+    },
+    {
+     "query": "rare coin reverse",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "best-place-to-sell-coins-for-cash": {
+   "photos": 2,
+   "query": "coin mint marks",
+   "offset": 0,
+   "held": false,
+   "candidates": [],
+   "title": "Best place to sell coins for cash",
+   "attempts": [
+    {
+     "query": "American gold eagle coin",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "coin mint marks",
+     "offset": 0,
+     "response": "ok",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "best-thrift-stores-in-santa-cruz": {
+   "photos": 2,
+   "query": "vintage Pyrex",
+   "offset": 10,
+   "held": false,
+   "candidates": [],
+   "title": "Best thrift stores in Santa Cruz",
+   "attempts": [
+    {
+     "query": "Levi's red tab",
+     "offset": 10,
+     "response": "ok",
+     "matches": 0
+    },
+    {
+     "query": "vintage Pyrex",
+     "offset": 10,
+     "response": "ok",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "bolo-hits-2026-12-06": {
+   "photos": 2,
+   "query": "red tab Levi",
+   "offset": 0,
+   "held": false,
+   "candidates": [],
+   "title": "BOLO hits for Sunday, December 6: thrift finds with real sold prices",
+   "attempts": [
+    {
+     "query": "jeans patch",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "red tab Levi",
+     "offset": 0,
+     "response": "ok",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "do-antique-shops-buy-from-individuals": {
+   "photos": 2,
+   "query": "dovetail joint",
+   "offset": 0,
+   "held": false,
+   "candidates": [],
+   "title": "Do antique shops buy from individuals?",
+   "attempts": [
+    {
+     "query": "porcelain backstamp",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "dovetail joint",
+     "offset": 0,
+     "response": "ok",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "downsizing-in-santa-cruz-selling-a-lifetime-collection": {
+   "photos": 2,
+   "query": "silver flatware",
+   "offset": 20,
+   "held": false,
+   "candidates": [],
+   "title": "Downsizing in Santa Cruz: selling a lifetime collection",
+   "attempts": [
+    {
+     "query": "coin collection",
+     "offset": 20,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "silver flatware",
+     "offset": 20,
+     "response": "ok",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "estate-cleanout-in-santa-cruz-county-what-to-do-with-a-house-full-of-stuff": {
+   "photos": 2,
+   "query": "art pottery",
+   "offset": 20,
+   "held": false,
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Pottery_Moulds_for_making_faience_figures,_Late_Period,_1000-300_BCE_Birmingham_Museum_and_Art_Gallery.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/9/9a/Pottery_Moulds_for_making_faience_figures%2C_Late_Period%2C_1000-300_BCE_Birmingham_Museum_and_Art_Gallery.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "SpeakingArch",
+     "title": "Pottery Moulds for making faience figures, Late Period, 1000-300 BCE Birmingham Museum and Art Gallery.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Fragment_of_Pottery_depicting_a_soldier_with_a_spear_and_shield,_leading_a_horse,_Kawa_,Meroitic_Period,_Ashmolean_Museum,_Oxford.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/e/e5/Fragment_of_Pottery_depicting_a_soldier_with_a_spear_and_shield%2C_leading_a_horse%2C_Kawa_%2CMeroitic_Period%2C_Ashmolean_Museum%2C_Oxford.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "SpeakingArch",
+     "title": "Fragment of Pottery depicting a soldier with a spear and shield, leading a horse, Kawa ,Meroitic Period, Ashmolean Museum, Oxford.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Pottery_jug_painting_swalows_1730-1700_BC,_MPTh_101_0503169.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Pottery_jug_painting_swalows_1730-1700_BC%2C_MPTh_101_0503169.jpg/1280px-Pottery_jug_painting_swalows_1730-1700_BC%2C_MPTh_101_0503169.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "creator": "Zde",
+     "title": "Pottery jug painting swalows 1730-1700 BC, MPTh 101 0503169.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Pottery_of_the_Amorgos_group,_EC_II,_MCA,_190575.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Pottery_of_the_Amorgos_group%2C_EC_II%2C_MCA%2C_190575.jpg/1280px-Pottery_of_the_Amorgos_group%2C_EC_II%2C_MCA%2C_190575.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Zde",
+     "title": "Pottery of the Amorgos group, EC II, MCA, 190575.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Relief_pottery,_7th_century_BC._Kanellopoulos_Museum,_225137.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f8/Relief_pottery%2C_7th_century_BC._Kanellopoulos_Museum%2C_225137.jpg/1280px-Relief_pottery%2C_7th_century_BC._Kanellopoulos_Museum%2C_225137.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Zde",
+     "title": "Relief pottery, 7th century BC. Kanellopoulos Museum, 225137.jpg"
+    }
+   ],
+   "title": "Estate cleanout in Santa Cruz County: what to do with a house full of stuff",
+   "attempts": [
+    {
+     "query": "vintage camera",
+     "offset": 20,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "art pottery",
+     "offset": 20,
+     "response": "ok",
+     "matches": 5
+    }
+   ],
+   "status": "review"
+  },
+  "how-much-do-you-get-in-cash-for-clothes": {
+   "photos": 2,
+   "query": "clothing care label",
+   "offset": 0,
+   "held": false,
+   "candidates": [],
+   "title": "How much do you get in cash for clothes?",
+   "attempts": [
+    {
+     "query": "denim label",
+     "offset": 20,
+     "response": "ok",
+     "matches": 0
+    },
+    {
+     "query": "clothing care label",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "how-to-sell-a-vintage-fur-coat-in-california": {
+   "photos": 2,
+   "query": "fur coat lining",
+   "offset": 0,
+   "held": true,
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Kangaroo_fur_coat_(3).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/bc/Kangaroo_fur_coat_%283%29.jpg/1280px-Kangaroo_fur_coat_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Kürschner (talk) 16:07, 24 June 2013 (UTC)",
+     "title": "Kangaroo fur coat (3).jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Male_fur_coat,_musquash,_double_breasted_(3).jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/c/c2/Male_fur_coat%2C_musquash%2C_double_breasted_%283%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "Kürschner (talk) 21:13, 9 January 2026 (UTC)",
+     "title": "Male fur coat, musquash, double breasted (3).jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Mexican_Ocelot_fur_coat_3.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/Mexican_Ocelot_fur_coat_3.jpg/1280px-Mexican_Ocelot_fur_coat_3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Libricool (talk) 16:31, 11 October 2010 (UTC)",
+     "title": "Mexican Ocelot fur coat 3.jpg"
+    }
+   ],
+   "title": "How to sell a vintage fur coat in California",
+   "attempts": [
+    {
+     "query": "fur coat lining",
+     "offset": 0,
+     "response": "ok",
+     "matches": 3
+    }
+   ],
+   "status": "review"
+  },
+  "how-to-sell-autographs-and-signed-photos-in-santa-cruz": {
+   "photos": 2,
+   "query": "autograph letter",
+   "offset": 20,
+   "held": false,
+   "candidates": [],
+   "title": "How to sell autographs and signed photos in Santa Cruz",
+   "attempts": [
+    {
+     "query": "autographed baseball",
+     "offset": 20,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "signed photograph",
+     "offset": 20,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "autograph letter",
+     "offset": 20,
+     "response": "error",
+     "matches": 0
+    }
+   ],
+   "status": "provider error"
+  },
+  "how-to-sell-inherited-jewelry": {
+   "photos": 2,
+   "query": "jewellery clasp",
+   "offset": 20,
+   "held": false,
+   "candidates": [],
+   "title": "How to sell inherited jewelry",
+   "attempts": [
+    {
+     "query": "silver brooch hallmark",
+     "offset": 20,
+     "response": "ok",
+     "matches": 0
+    },
+    {
+     "query": "jewellery clasp",
+     "offset": 20,
+     "response": "error",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "i-inherited-a-house-full-of-stuff-what-do-i-do-first": {
+   "photos": 2,
+   "query": "coin collection album",
+   "offset": 0,
+   "held": false,
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:A_coin_album_page.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9d/A_coin_album_page.jpg/1280px-A_coin_album_page.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Billjones94",
+     "title": "A coin album page.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:A_coin_album_page_with_silver_coins.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/A_coin_album_page_with_silver_coins.jpg/1280px-A_coin_album_page_with_silver_coins.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Billjones94",
+     "title": "A coin album page with silver coins.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Chinese_cash_coins_in_a_coin_album_page.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Chinese_cash_coins_in_a_coin_album_page.jpg/1280px-Chinese_cash_coins_in_a_coin_album_page.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Billjones94",
+     "title": "Chinese cash coins in a coin album page.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Coin_!_Coin_!_-_album_%C3%A0_colorier_-_Gaston_Mar%C3%A9chaux_-_btv1b10509243w_(03_of_12).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Coin_%21_Coin_%21_-_album_%C3%A0_colorier_-_Gaston_Mar%C3%A9chaux_-_btv1b10509243w_%2803_of_12%29.jpg/1280px-Coin_%21_Coin_%21_-_album_%C3%A0_colorier_-_Gaston_Mar%C3%A9chaux_-_btv1b10509243w_%2803_of_12%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Maréchaux, Gaston. Illustrateur\n\nÉditions Capendu. Éditeur scientifique",
+     "title": "Coin ! Coin ! - album à colorier - Gaston Maréchaux - btv1b10509243w (03 of 12).jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Coin_!_Coin_!_-_album_%C3%A0_colorier_-_Gaston_Mar%C3%A9chaux_-_btv1b10509243w_(05_of_12).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/60/Coin_%21_Coin_%21_-_album_%C3%A0_colorier_-_Gaston_Mar%C3%A9chaux_-_btv1b10509243w_%2805_of_12%29.jpg/1280px-Coin_%21_Coin_%21_-_album_%C3%A0_colorier_-_Gaston_Mar%C3%A9chaux_-_btv1b10509243w_%2805_of_12%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Maréchaux, Gaston. Illustrateur\n\nÉditions Capendu. Éditeur scientifique",
+     "title": "Coin ! Coin ! - album à colorier - Gaston Maréchaux - btv1b10509243w (05 of 12).jpg"
+    }
+   ],
+   "title": "I inherited a house full of stuff — what do I do first?",
+   "attempts": [
+    {
+     "query": "silver hallmarks",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "coin collection album",
+     "offset": 0,
+     "response": "ok",
+     "matches": 5
+    }
+   ],
+   "status": "review"
+  },
+  "is-my-item-worth-anything-send-a-photo-and-find-out": {
+   "photos": 2,
+   "query": "maker mark",
+   "offset": 20,
+   "held": false,
+   "candidates": [],
+   "title": "Is my item worth anything? Send a photo and find out",
+   "attempts": [
+    {
+     "query": "pottery base",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "watch serial number",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "maker mark",
+     "offset": 20,
+     "response": "error",
+     "matches": 0
+    }
+   ],
+   "status": "provider error"
+  },
+  "what-kind-of-clothes-do-consignment-shops-take": {
+   "photos": 2,
+   "query": "wool coat",
+   "offset": 0,
+   "held": false,
+   "candidates": [],
+   "title": "What kind of clothes do consignment shops take?",
+   "attempts": [
+    {
+     "query": "clothing seam",
+     "offset": 0,
+     "response": "ok",
+     "matches": 0
+    },
+    {
+     "query": "wool coat",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "what-to-do-with-inherited-stuff-and-how-to-sell-it": {
+   "photos": 2,
+   "query": "coin albums",
+   "offset": 0,
+   "held": false,
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Coin_collection.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/16/Coin_collection.jpg/1280px-Coin_collection.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Anemonemma, Generalissima, 3df",
+     "title": "Coin collection.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Page_of_a_coin_album_with_various_coins.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ae/Page_of_a_coin_album_with_various_coins.jpg/1280px-Page_of_a_coin_album_with_various_coins.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Billjones94",
+     "title": "Page of a coin album with various coins.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Various_antique_and_rare_coins_in_a_coin_album.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/26/Various_antique_and_rare_coins_in_a_coin_album.jpg/1280px-Various_antique_and_rare_coins_in_a_coin_album.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Billjones94",
+     "title": "Various antique and rare coins in a coin album.jpg"
+    }
+   ],
+   "title": "What to do with inherited stuff, and how to sell inherited items",
+   "attempts": [
+    {
+     "query": "coin albums",
+     "offset": 0,
+     "response": "ok",
+     "matches": 3
+    }
+   ],
+   "status": "review"
+  },
+  "where-to-sell-antique-clocks": {
+   "photos": 2,
+   "query": "clock movement",
+   "offset": 0,
+   "held": false,
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Obelisk_clock_with_a_Franklin_movement_MET_DP-896-001.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Obelisk_clock_with_a_Franklin_movement_MET_DP-896-001.jpg/1280px-Obelisk_clock_with_a_Franklin_movement_MET_DP-896-001.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "David Roentgen",
+     "title": "Obelisk clock with a Franklin movement MET DP-896-001.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Obelisk_clock_with_a_Franklin_movement_MET_DP-896-002.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/38/Obelisk_clock_with_a_Franklin_movement_MET_DP-896-002.jpg/1280px-Obelisk_clock_with_a_Franklin_movement_MET_DP-896-002.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "David Roentgen",
+     "title": "Obelisk clock with a Franklin movement MET DP-896-002.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Obelisk_clock_with_a_Franklin_movement_MET_DP-896-004.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Obelisk_clock_with_a_Franklin_movement_MET_DP-896-004.jpg/1280px-Obelisk_clock_with_a_Franklin_movement_MET_DP-896-004.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "David Roentgen",
+     "title": "Obelisk clock with a Franklin movement MET DP-896-004.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Obelisk_clock_with_a_Franklin_movement_MET_DP-896-007.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/04/Obelisk_clock_with_a_Franklin_movement_MET_DP-896-007.jpg/1280px-Obelisk_clock_with_a_Franklin_movement_MET_DP-896-007.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "David Roentgen",
+     "title": "Obelisk clock with a Franklin movement MET DP-896-007.jpg"
+    }
+   ],
+   "title": "Where to sell antique clocks",
+   "attempts": [
+    {
+     "query": "antique clock mechanism",
+     "offset": 0,
+     "response": "ok",
+     "matches": 0
+    },
+    {
+     "query": "clock movement",
+     "offset": 0,
+     "response": "ok",
+     "matches": 4
+    }
+   ],
+   "status": "review"
+  },
+  "where-to-sell-antique-tools": {
+   "photos": 2,
+   "query": "Stanley plane",
+   "offset": 0,
+   "held": false,
+   "candidates": [],
+   "title": "Where to sell antique tools",
+   "attempts": [
+    {
+     "query": "antique hand drill",
+     "offset": 20,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "wood plane iron",
+     "offset": 20,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "Stanley plane",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    }
+   ],
+   "status": "provider error"
+  },
+  "where-to-sell-antiques-on-consignment": {
+   "photos": 2,
+   "query": "furniture label",
+   "offset": 0,
+   "held": false,
+   "candidates": [],
+   "title": "Where to sell antiques on consignment",
+   "attempts": [
+    {
+     "query": "antique chair underside",
+     "offset": 20,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "ceramic marks",
+     "offset": 20,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "furniture label",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    }
+   ],
+   "status": "provider error"
+  },
+  "where-to-sell-collectibles-near-me-for-cash": {
+   "photos": 2,
+   "query": "toy box",
+   "offset": 0,
+   "held": false,
+   "candidates": [],
+   "title": "Where to sell collectibles near me for cash",
+   "attempts": [
+    {
+     "query": "vinyl label",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "toy box",
+     "offset": 0,
+     "response": "ok",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "where-to-sell-vintage-y2k-clothes": {
+   "photos": 2,
+   "query": "low rise jeans",
+   "offset": 0,
+   "held": false,
+   "candidates": [],
+   "title": "Where to sell vintage Y2K clothes",
+   "attempts": [
+    {
+     "query": "Juicy Couture",
+     "offset": 20,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "Y2K fashion jeans",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "low rise jeans",
+     "offset": 0,
+     "response": "ok",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "who-buys-vintage-clothing-near-me": {
+   "photos": 2,
+   "query": "vintage dress",
+   "offset": 0,
+   "held": false,
+   "candidates": [],
+   "title": "Who buys vintage clothing near me?",
+   "attempts": [
+    {
+     "query": "jeans label",
+     "offset": 20,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "vintage clothing label",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "vintage dress",
+     "offset": 0,
+     "response": "ok",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "are-my-old-dolls-worth-anything": {
+   "photos": 3,
+   "query": "porcelain doll markings",
+   "offset": 10,
+   "held": false,
+   "candidates": [],
+   "title": "Are my old dolls worth anything?",
+   "attempts": [
+    {
+     "query": "bisque doll head",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "porcelain doll markings",
+     "offset": 10,
+     "response": "ok",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "are-my-old-legos-worth-anything": {
+   "photos": 3,
+   "query": "Lego brick logo",
+   "offset": 20,
+   "held": false,
+   "candidates": [],
+   "title": "Are my old Legos worth anything?",
+   "attempts": [
+    {
+     "query": "Lego set box",
+     "offset": 20,
+     "response": "ok",
+     "matches": 0
+    },
+    {
+     "query": "Lego brick logo",
+     "offset": 20,
+     "response": "error",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "how-to-identify-vintage-vinyl-records": {
+   "photos": 3,
+   "query": "vinyl matrix number",
+   "offset": 20,
+   "held": true,
+   "candidates": [],
+   "title": "How to identify vintage vinyl records",
+   "attempts": [
+    {
+     "query": "Capitol record label",
+     "offset": 20,
+     "response": "ok",
+     "matches": 0
+    },
+    {
+     "query": "vinyl matrix number",
+     "offset": 20,
+     "response": "error",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "how-to-tell-if-antique-furniture-is-valuable": {
+   "photos": 3,
+   "query": "dovetail joints",
+   "offset": 0,
+   "held": false,
+   "candidates": [],
+   "title": "How to tell if antique furniture is valuable",
+   "attempts": [
+    {
+     "query": "mortise tenon",
+     "offset": 20,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "antique drawer",
+     "offset": 20,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "dovetail joints",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    }
+   ],
+   "status": "provider error"
+  },
+  "how-to-tell-if-antique-glass-is-valuable": {
+   "photos": 3,
+   "query": "pressed glass pattern",
+   "offset": 20,
+   "held": false,
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Ruby_Stained_Shot_Glass_With_Pressed_Nail_Pattern.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/09/Ruby_Stained_Shot_Glass_With_Pressed_Nail_Pattern.jpg/1280px-Ruby_Stained_Shot_Glass_With_Pressed_Nail_Pattern.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Unknown authorUnknown author",
+     "title": "Ruby Stained Shot Glass With Pressed Nail Pattern.jpg"
+    }
+   ],
+   "title": "How to tell if antique glass is valuable",
+   "attempts": [
+    {
+     "query": "pressed glass pattern",
+     "offset": 20,
+     "response": "ok",
+     "matches": 1
+    }
+   ],
+   "status": "review"
+  },
+  "is-my-old-newspaper-worth-anything": {
+   "photos": 3,
+   "query": "newspaper masthead",
+   "offset": 0,
+   "held": true,
+   "candidates": [],
+   "title": "Is my old newspaper worth anything?",
+   "attempts": [
+    {
+     "query": "newspaper date",
+     "offset": 20,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "newspaper front page",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "newspaper masthead",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    }
+   ],
+   "status": "provider error"
+  },
+  "is-my-old-stereo-equipment-worth-anything": {
+   "photos": 3,
+   "query": "vintage loudspeaker",
+   "offset": 10,
+   "held": false,
+   "candidates": [],
+   "title": "Is my old stereo equipment worth anything?",
+   "attempts": [
+    {
+     "query": "stereo rear panel",
+     "offset": 10,
+     "response": "ok",
+     "matches": 0
+    },
+    {
+     "query": "vintage loudspeaker",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "how-to-price-collectibles-to-sell": {
+   "photos": 3,
+   "query": "antique pottery marks",
+   "offset": 0,
+   "held": false,
+   "candidates": [],
+   "title": "How to price collectibles to sell",
+   "attempts": [
+    {
+     "query": "collectible labels",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "antique pottery marks",
+     "offset": 0,
+     "response": "ok",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "how-to-sell-a-sports-card-collection": {
+   "photos": 3,
+   "query": "baseball card reverse",
+   "offset": 0,
+   "held": false,
+   "candidates": [],
+   "title": "How to sell a sports card collection",
+   "attempts": [
+    {
+     "query": "graded baseball card",
+     "offset": 10,
+     "response": "ok",
+     "matches": 0
+    },
+    {
+     "query": "baseball card reverse",
+     "offset": 0,
+     "response": "ok",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "how-to-sell-a-stamp-collection": {
+   "photos": 3,
+   "query": "postage stamp album",
+   "offset": 20,
+   "held": true,
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:British_postage_stamps_on_album_pages-2.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/e/e2/British_postage_stamps_on_album_pages-2.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "bomont57",
+     "title": "British postage stamps on album pages-2.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Swedish_postage_stamps_on_album_pages.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/c/c8/Swedish_postage_stamps_on_album_pages.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "creator": "bomont57",
+     "title": "Swedish postage stamps on album pages.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:US_postage_stamps_on_album_pages-3.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/e/e2/US_postage_stamps_on_album_pages-3.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "bomont57",
+     "title": "US postage stamps on album pages-3.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:US_postage_stamps_on_album_pages-4.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/a/a1/US_postage_stamps_on_album_pages-4.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "bomont57",
+     "title": "US postage stamps on album pages-4.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:US_postage_stamps_on_album_pages-5.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/e/eb/US_postage_stamps_on_album_pages-5.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "bomont57",
+     "title": "US postage stamps on album pages-5.jpg"
+    }
+   ],
+   "title": "How to sell a stamp collection",
+   "attempts": [
+    {
+     "query": "first day cover",
+     "offset": 20,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "postage stamp album",
+     "offset": 20,
+     "response": "ok",
+     "matches": 5
+    }
+   ],
+   "status": "review"
+  },
+  "how-to-sell-an-inherited-collection-in-santa-cruz-county": {
+   "photos": 1,
+   "query": "stamp collection",
+   "offset": 0,
+   "held": false,
+   "candidates": [],
+   "title": "How to sell an inherited collection in Santa Cruz County",
+   "attempts": [
+    {
+     "query": "antique silver marks",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "pocket watch movement",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "stamp collection",
+     "offset": 0,
+     "response": "ok",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "how-to-sell-an-inherited-toy-collection": {
+   "photos": 2,
+   "query": "Matchbox car base",
+   "offset": 10,
+   "held": false,
+   "candidates": [],
+   "title": "How to sell an inherited toy collection",
+   "attempts": [
+    {
+     "query": "tinplate toy",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "Matchbox car base",
+     "offset": 10,
+     "response": "ok",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "how-to-sell-an-inherited-vinyl-record-collection": {
+   "photos": 3,
+   "query": "vinyl record grooves",
+   "offset": 0,
+   "held": true,
+   "candidates": [],
+   "title": "How to sell an inherited vinyl record collection",
+   "attempts": [
+    {
+     "query": "record sleeve",
+     "offset": 20,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "record label variation",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "vinyl record grooves",
+     "offset": 0,
+     "response": "ok",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "where-to-sell-antique-lamps": {
+   "photos": 3,
+   "query": "lamp base mark",
+   "offset": 10,
+   "held": false,
+   "candidates": [],
+   "title": "Where to sell antique lamps",
+   "attempts": [
+    {
+     "query": "antique lamp shade",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "Tiffany lamp",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "lamp base mark",
+     "offset": 10,
+     "response": "ok",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "where-to-sell-antique-paintings": {
+   "photos": 3,
+   "query": "painting verso",
+   "offset": 0,
+   "held": false,
+   "candidates": [],
+   "title": "Where to sell antique paintings",
+   "attempts": [
+    {
+     "query": "canvas stretcher",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "painting signature",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "painting verso",
+     "offset": 0,
+     "response": "ok",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "where-to-sell-antique-pocket-watches": {
+   "photos": 3,
+   "query": "pocket watch case mark",
+   "offset": 0,
+   "held": false,
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Pocket_watch_in_display_case,_Collegium_Maius_Krakow.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f0/Pocket_watch_in_display_case%2C_Collegium_Maius_Krakow.jpg/1280px-Pocket_watch_in_display_case%2C_Collegium_Maius_Krakow.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "creator": "S. Woźniak\n\nuploaded on Flickr by: mik Krakow",
+     "title": "Pocket watch in display case, Collegium Maius Krakow.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Pocket_watch_owned_by_Louis-Alexandre_Tascherau,_Premier_of_Quebec,_early_1900s,_gold_case_-_Ch%C3%A2teau_Ramezay_-_Montreal,_Canada_-_DSC07585.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/18/Pocket_watch_owned_by_Louis-Alexandre_Tascherau%2C_Premier_of_Quebec%2C_early_1900s%2C_gold_case_-_Ch%C3%A2teau_Ramezay_-_Montreal%2C_Canada_-_DSC07585.jpg/1280px-Pocket_watch_owned_by_Louis-Alexandre_Tascherau%2C_Premier_of_Quebec%2C_early_1900s%2C_gold_case_-_Ch%C3%A2teau_Ramezay_-_Montreal%2C_Canada_-_DSC07585.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Daderot",
+     "title": "Pocket watch owned by Louis-Alexandre Tascherau, Premier of Quebec, early 1900s, gold case - Château Ramezay - Montreal, Canada - DSC07585.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Longines_4_Grand_Prix_pocket_watch_-_clockwork_visible_-_enhanced_resolution_DSF3402-PSMS.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4c/Longines_4_Grand_Prix_pocket_watch_-_clockwork_visible_-_enhanced_resolution_DSF3402-PSMS.jpg/1280px-Longines_4_Grand_Prix_pocket_watch_-_clockwork_visible_-_enhanced_resolution_DSF3402-PSMS.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Franz van Duns",
+     "title": "Longines 4 Grand Prix pocket watch - clockwork visible - enhanced resolution DSF3402-PSMS.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Watch_(Pair_Case_Verge_Watch)_(48709266653).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/91/Watch_%28Pair_Case_Verge_Watch%29_%2848709266653%29.jpg/1280px-Watch_%28Pair_Case_Verge_Watch%29_%2848709266653%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "creator": "Auckland Museum  Collections from Auckland, Aotearoa New Zealand",
+     "title": "Watch (Pair Case Verge Watch) (48709266653).jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Watch_(Pair_Case_Verge_Watch)_(48709608221).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Watch_%28Pair_Case_Verge_Watch%29_%2848709608221%29.jpg/1280px-Watch_%28Pair_Case_Verge_Watch%29_%2848709608221%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "creator": "Auckland Museum  Collections from Auckland, Aotearoa New Zealand",
+     "title": "Watch (Pair Case Verge Watch) (48709608221).jpg"
+    }
+   ],
+   "title": "Where to sell antique pocket watches",
+   "attempts": [
+    {
+     "query": "pocket watch case mark",
+     "offset": 0,
+     "response": "ok",
+     "matches": 5
+    }
+   ],
+   "status": "review"
+  },
+  "where-to-sell-figurines-near-me": {
+   "photos": 3,
+   "query": "Meissen figurine",
+   "offset": 20,
+   "held": false,
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Porzellanmanufaktur_Mei%C3%9Fen_-_Wunderv%C3%B6gel.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/99/Porzellanmanufaktur_Mei%C3%9Fen_-_Wunderv%C3%B6gel.jpg/1280px-Porzellanmanufaktur_Mei%C3%9Fen_-_Wunderv%C3%B6gel.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "fl.schmitt",
+     "title": "Porzellanmanufaktur Meißen - Wundervögel.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Sculpture_%27Money_match%27_in_Meissen_porcelain_museum.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Sculpture_%27Money_match%27_in_Meissen_porcelain_museum.jpg/1280px-Sculpture_%27Money_match%27_in_Meissen_porcelain_museum.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "JopkeB",
+     "title": "Sculpture 'Money match' in Meissen porcelain museum.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Sweetmeat_Stand_by_Meissen_Porcelain_Manufactory.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Sweetmeat_Stand_by_Meissen_Porcelain_Manufactory.jpg/1280px-Sweetmeat_Stand_by_Meissen_Porcelain_Manufactory.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 4.0",
+     "license_url": "https://creativecommons.org/licenses/by/4.0",
+     "creator": "APK",
+     "title": "Sweetmeat Stand by Meissen Porcelain Manufactory.jpg"
+    }
+   ],
+   "title": "Where to sell figurines near me",
+   "attempts": [
+    {
+     "query": "Meissen figurine",
+     "offset": 20,
+     "response": "ok",
+     "matches": 3
+    }
+   ],
+   "status": "review"
+  },
+  "where-to-sell-memorabilia-near-me": {
+   "photos": 3,
+   "query": "concert ticket stub",
+   "offset": 0,
+   "held": false,
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Ticket_stub_souvenir_of_Elvis_Presley_concert_performance,_Crisler_Arena,_Ann_Arbor,_Michigan_--_April_24,_1977._(18999036976).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cc/Ticket_stub_souvenir_of_Elvis_Presley_concert_performance%2C_Crisler_Arena%2C_Ann_Arbor%2C_Michigan_--_April_24%2C_1977._%2818999036976%29.jpg/1280px-Ticket_stub_souvenir_of_Elvis_Presley_concert_performance%2C_Crisler_Arena%2C_Ann_Arbor%2C_Michigan_--_April_24%2C_1977._%2818999036976%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "creator": "Wystan from Ann Arbor",
+     "title": "Ticket stub souvenir of Elvis Presley concert performance, Crisler Arena, Ann Arbor, Michigan -- April 24, 1977. (18999036976).jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Barbarians_Ticket_Stub.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/6/61/Barbarians_Ticket_Stub.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "LJA123",
+     "title": "Barbarians Ticket Stub.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Fillmore_East_ticket_stub_(Jeff_Beck_Group,_Tim_Buckley,_Albert_King).jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/a/a5/Fillmore_East_ticket_stub_%28Jeff_Beck_Group%2C_Tim_Buckley%2C_Albert_King%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Grant Gouldon",
+     "title": "Fillmore East ticket stub (Jeff Beck Group, Tim Buckley, Albert King).jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Iggy_Pop_%26_The_Stooges_Ticket_Stub_2003_NYC_(120371866).jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/d/de/Iggy_Pop_%26_The_Stooges_Ticket_Stub_2003_NYC_%28120371866%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "creator": "Coastal Elite from Halifax, Canada",
+     "title": "Iggy Pop & The Stooges Ticket Stub 2003 NYC (120371866).jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Ozzy_112921991_Ticket_Stub.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/08/Ozzy_112921991_Ticket_Stub.jpg/1280px-Ozzy_112921991_Ticket_Stub.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Dick Cinnamon",
+     "title": "Ozzy 112921991 Ticket Stub.jpg"
+    }
+   ],
+   "title": "Where to sell memorabilia near me",
+   "attempts": [
+    {
+     "query": "signed photo",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "concert ticket stub",
+     "offset": 0,
+     "response": "ok",
+     "matches": 5
+    }
+   ],
+   "status": "review"
+  },
+  "where-to-sell-sports-collectibles-near-me": {
+   "photos": 3,
+   "query": "signed baseball",
+   "offset": 0,
+   "held": false,
+   "candidates": [],
+   "title": "Where to sell sports collectibles near me",
+   "attempts": [
+    {
+     "query": "baseball card back",
+     "offset": 0,
+     "response": "ok",
+     "matches": 0
+    },
+    {
+     "query": "signed baseball",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "where-to-sell-vintage-cameras-near-me": {
+   "photos": 3,
+   "query": "camera lens mount",
+   "offset": 10,
+   "held": false,
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Canon_Lens_Mount_Adapter_EF-EOS_M-uncapped-back_oblique-fs_PNr%C2%B00735.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d4/Canon_Lens_Mount_Adapter_EF-EOS_M-uncapped-back_oblique-fs_PNr%C2%B00735.jpg/1280px-Canon_Lens_Mount_Adapter_EF-EOS_M-uncapped-back_oblique-fs_PNr%C2%B00735.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "D-Kuru",
+     "title": "Canon Lens Mount Adapter EF-EOS M-uncapped-back oblique-fs PNr°0735.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Five_D-mount_Cinema_Camera_Lenses_02.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e9/Five_D-mount_Cinema_Camera_Lenses_02.jpg/1280px-Five_D-mount_Cinema_Camera_Lenses_02.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "JosephCoston",
+     "title": "Five D-mount Cinema Camera Lenses 02.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Mountain_lake_in_camera_lens_(Unsplash).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/78/Mountain_lake_in_camera_lens_%28Unsplash%29.jpg/1280px-Mountain_lake_in_camera_lens_%28Unsplash%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC0",
+     "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+     "creator": "Paul Skorupskas pawelskor",
+     "title": "Mountain lake in camera lens (Unsplash).jpg"
+    }
+   ],
+   "title": "Where to sell vintage cameras near me",
+   "attempts": [
+    {
+     "query": "camera bellows",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "camera lens mount",
+     "offset": 10,
+     "response": "ok",
+     "matches": 3
+    }
+   ],
+   "status": "review"
+  },
+  "where-to-sell-vintage-dresses-near-me": {
+   "photos": 3,
+   "query": "vintage dress seams",
+   "offset": 20,
+   "held": false,
+   "candidates": [],
+   "title": "Where to sell vintage dresses near me",
+   "attempts": [
+    {
+     "query": "metal zipper",
+     "offset": 20,
+     "response": "ok",
+     "matches": 0
+    },
+    {
+     "query": "vintage dress seams",
+     "offset": 20,
+     "response": "error",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "where-to-sell-vintage-hawaiian-shirts": {
+   "photos": 3,
+   "query": "Hawaiian shirt label",
+   "offset": 0,
+   "held": false,
+   "candidates": [],
+   "title": "Where to sell vintage Hawaiian shirts",
+   "attempts": [
+    {
+     "query": "Hawaiian shirt button",
+     "offset": 0,
+     "response": "ok",
+     "matches": 0
+    },
+    {
+     "query": "Hawaiian shirt label",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "where-to-sell-vintage-toys-near-me": {
+   "photos": 3,
+   "query": "diecast car underside",
+   "offset": 0,
+   "held": false,
+   "candidates": [],
+   "title": "Where to sell vintage toys near me",
+   "attempts": [
+    {
+     "query": "tin toy car",
+     "offset": 0,
+     "response": "ok",
+     "matches": 0
+    },
+    {
+     "query": "diecast car underside",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "are-my-old-coins-worth-anything": {
+   "photos": 4,
+   "query": "Lincoln cent reverse",
+   "offset": 0,
+   "held": false,
+   "candidates": [],
+   "title": "Are my old coins worth anything?",
+   "attempts": [
+    {
+     "query": "Morgan dollar mint mark",
+     "offset": 0,
+     "response": "ok",
+     "matches": 0
+    },
+    {
+     "query": "Lincoln cent reverse",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "are-my-old-stamps-worth-money": {
+   "photos": 4,
+   "query": "stamp watermark",
+   "offset": 20,
+   "held": false,
+   "candidates": [],
+   "title": "Are my old stamps worth money?",
+   "attempts": [
+    {
+     "query": "postage stamp perforation",
+     "offset": 20,
+     "response": "ok",
+     "matches": 0
+    },
+    {
+     "query": "stamp watermark",
+     "offset": 20,
+     "response": "error",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "are-old-videos-worth-anything": {
+   "photos": 4,
+   "query": "VHS tape label",
+   "offset": 10,
+   "held": false,
+   "candidates": [],
+   "title": "Are old videos worth anything?",
+   "attempts": [
+    {
+     "query": "Betamax cassette",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "VHS cassette",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "VHS tape label",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    }
+   ],
+   "status": "provider error"
+  },
+  "how-much-is-my-vintage-singer-sewing-machine-worth": {
+   "photos": 4,
+   "query": "Singer treadle",
+   "offset": 0,
+   "held": false,
+   "candidates": [],
+   "title": "How much is my vintage Singer sewing machine worth?",
+   "attempts": [
+    {
+     "query": "Singer Featherweight",
+     "offset": 0,
+     "response": "ok",
+     "matches": 0
+    },
+    {
+     "query": "Singer treadle",
+     "offset": 0,
+     "response": "ok",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "how-to-identify-vintage-watches": {
+   "photos": 4,
+   "query": "watch dial",
+   "offset": 0,
+   "held": false,
+   "candidates": [],
+   "title": "How to identify vintage watches",
+   "attempts": [
+    {
+     "query": "mechanical watch movement",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "watch case back",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "watch dial",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    }
+   ],
+   "status": "provider error"
+  },
+  "is-my-old-book-worth-anything": {
+   "photos": 4,
+   "query": "antique book binding",
+   "offset": 10,
+   "held": true,
+   "candidates": [],
+   "title": "Is my old book worth anything?",
+   "attempts": [
+    {
+     "query": "book foxing",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "first edition dust jacket",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "antique book binding",
+     "offset": 10,
+     "response": "ok",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "where-to-sell-antique-quilts": {
+   "photos": 4,
+   "query": "quilt stitching",
+   "offset": 0,
+   "held": false,
+   "candidates": [],
+   "title": "Where to sell antique quilts",
+   "attempts": [
+    {
+     "query": "hand quilting",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "quilt stitching",
+     "offset": 0,
+     "response": "ok",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "where-to-sell-antique-radios": {
+   "photos": 4,
+   "query": "radio model label",
+   "offset": 20,
+   "held": false,
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Vintage_Candle_Transistor_Radio,_Model_PTR-85C,_AM_Band_Only,_8_Transistors,_Made_In_Japan,_Circa_1963_(8315827914).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/00/Vintage_Candle_Transistor_Radio%2C_Model_PTR-85C%2C_AM_Band_Only%2C_8_Transistors%2C_Made_In_Japan%2C_Circa_1963_%288315827914%29.jpg/1280px-Vintage_Candle_Transistor_Radio%2C_Model_PTR-85C%2C_AM_Band_Only%2C_8_Transistors%2C_Made_In_Japan%2C_Circa_1963_%288315827914%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 2.0",
+     "license_url": "https://creativecommons.org/licenses/by/2.0",
+     "creator": "Joe Haupt from USA",
+     "title": "Vintage Candle Transistor Radio, Model PTR-85C, AM Band Only, 8 Transistors, Made In Japan, Circa 1963 (8315827914).jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Vintage_Golden-Tone_6-Transistor_Radio,_Model_YRM-6,_Made_in_Japan,_Circa_1960s_(8450488022).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7d/Vintage_Golden-Tone_6-Transistor_Radio%2C_Model_YRM-6%2C_Made_in_Japan%2C_Circa_1960s_%288450488022%29.jpg/1280px-Vintage_Golden-Tone_6-Transistor_Radio%2C_Model_YRM-6%2C_Made_in_Japan%2C_Circa_1960s_%288450488022%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "creator": "Joe Haupt from USA",
+     "title": "Vintage Golden-Tone 6-Transistor Radio, Model YRM-6, Made in Japan, Circa 1960s (8450488022).jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Vintage_Golden-Tone_6-Transistor_Radio,_Model_YRM-6,_Made_in_Japan_(8450488022).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/Vintage_Golden-Tone_6-Transistor_Radio%2C_Model_YRM-6%2C_Made_in_Japan_%288450488022%29.jpg/1280px-Vintage_Golden-Tone_6-Transistor_Radio%2C_Model_YRM-6%2C_Made_in_Japan_%288450488022%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "creator": "Joe Haupt from USA",
+     "title": "Vintage Golden-Tone 6-Transistor Radio, Model YRM-6, Made in Japan (8450488022).jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Vintage_Kaytone_6-Transistor_Radio,_Made_in_Japan_(No_Model_Number),_Circa_1960s_(8345793368).jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/89/Vintage_Kaytone_6-Transistor_Radio%2C_Made_in_Japan_%28No_Model_Number%29%2C_Circa_1960s_%288345793368%29.jpg/1280px-Vintage_Kaytone_6-Transistor_Radio%2C_Made_in_Japan_%28No_Model_Number%29%2C_Circa_1960s_%288345793368%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "creator": "Joe Haupt from USA",
+     "title": "Vintage Kaytone 6-Transistor Radio, Made in Japan (No Model Number), Circa 1960s (8345793368).jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Vintage_Kaytone_6-Transistor_Radio,_Made_in_Japan_(No_Model_Number)_(8345793368).jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/9/98/Vintage_Kaytone_6-Transistor_Radio%2C_Made_in_Japan_%28No_Model_Number%29_%288345793368%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 2.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/2.0",
+     "creator": "Joe Haupt from USA",
+     "title": "Vintage Kaytone 6-Transistor Radio, Made in Japan (No Model Number) (8345793368).jpg"
+    }
+   ],
+   "title": "Where to sell antique radios",
+   "attempts": [
+    {
+     "query": "antique radio dial",
+     "offset": 20,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "radio model label",
+     "offset": 20,
+     "response": "ok",
+     "matches": 5
+    }
+   ],
+   "status": "review"
+  },
+  "how-to-identify-vintage-cameras": {
+   "photos": 5,
+   "query": "Leica lens",
+   "offset": 0,
+   "held": false,
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Leica_M_(Typ_262)_front_with_a_Leitz_28mm_Elmarit_lens.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/Leica_M_%28Typ_262%29_front_with_a_Leitz_28mm_Elmarit_lens.jpg/1280px-Leica_M_%28Typ_262%29_front_with_a_Leitz_28mm_Elmarit_lens.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Matthew T Rader",
+     "title": "Leica M (Typ 262) front with a Leitz 28mm Elmarit lens.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Leica_M_(Typ_262)_front_with_a_Leitz_28mm_Elmarit_lens_and_a_leather_strap.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Leica_M_%28Typ_262%29_front_with_a_Leitz_28mm_Elmarit_lens_and_a_leather_strap.jpg/1280px-Leica_M_%28Typ_262%29_front_with_a_Leitz_28mm_Elmarit_lens_and_a_leather_strap.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Matthew T Rader",
+     "title": "Leica M (Typ 262) front with a Leitz 28mm Elmarit lens and a leather strap.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Leica_Noctilux-M_lens_50_mm_f1.0_for_Leica_M_cameras,_extremely_fast_due_to_large_entry_opening.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/f/ff/Leica_Noctilux-M_lens_50_mm_f1.0_for_Leica_M_cameras%2C_extremely_fast_due_to_large_entry_opening.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY 3.0",
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "creator": "Joi",
+     "title": "Leica Noctilux-M lens 50 mm f1.0 for Leica M cameras, extremely fast due to large entry opening.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Leica_90mm_f-2.8_Tele-Elmarit-M_(1969)_Black.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Leica_90mm_f-2.8_Tele-Elmarit-M_%281969%29_Black.jpg/1280px-Leica_90mm_f-2.8_Tele-Elmarit-M_%281969%29_Black.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Sodacan",
+     "title": "Leica 90mm f-2.8 Tele-Elmarit-M (1969) Black.jpg"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Leica_M1.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/Leica_M1.jpg/1280px-Leica_M1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY 3.0",
+     "license_url": "https://creativecommons.org/licenses/by/3.0",
+     "creator": "pjt56",
+     "title": "Leica M1.jpg"
+    }
+   ],
+   "title": "How to identify vintage cameras",
+   "attempts": [
+    {
+     "query": "35mm camera back",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "Rolleiflex camera",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "Leica lens",
+     "offset": 0,
+     "response": "ok",
+     "matches": 5
+    }
+   ],
+   "status": "review"
+  },
+  "bolo-hits-2026-12-07": {
+   "photos": 5,
+   "query": "cast iron skillet bottom",
+   "offset": 0,
+   "held": false,
+   "candidates": [],
+   "title": "BOLO hits for Monday, December 7: thrift finds with real sold prices",
+   "attempts": [
+    {
+     "query": "Griswold cast iron",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "uranium glass UV",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "cast iron skillet bottom",
+     "offset": 0,
+     "response": "ok",
+     "matches": 0
+    }
+   ],
+   "status": "no new match"
+  },
+  "best-way-to-sell-an-inherited-coin-collection": {
+   "photos": 7,
+   "query": "coin proof set",
+   "offset": 10,
+   "held": false,
+   "candidates": [],
+   "title": "Best way to sell an inherited coin collection",
+   "attempts": [
+    {
+     "query": "coin slab",
+     "offset": 0,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "coin album",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    },
+    {
+     "query": "coin proof set",
+     "offset": 10,
+     "response": "error",
+     "matches": 0
+    }
+   ],
+   "status": "provider error"
+  }
+ }
+}
