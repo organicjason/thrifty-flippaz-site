@@ -2,138 +2,149 @@
   "schemaVersion": 1,
   "guideSlug": "how-to-identify-vintage-denim-beyond-levis-lee-wrangler-and-other-brands",
   "status": "draft",
-  "exactQuery": "how to date Wrangler jeans",
+  "exactQuery": "how to date wrangler jeans",
   "searchIntent": "Identify and date Wrangler jeans from labels and construction details.",
   "searcherQuestion": "How can I date a pair of Wrangler jeans from details I can see and photograph?",
-  "readerCan": "Separate pre-1986 Blue Bell-era Wrangler jeans from later pairs, recognize what does not prove age, and know the exact confirming photos to take.",
+  "readerCan": "Identify a Wrangler style separately from its age, compare actual tag and construction details, detect a modern Blue Bell heritage label, and state a defensible date range or the precise missing evidence.",
   "productionUrl": "https://thriftyflippaz.com/guides/how-to-identify-vintage-denim-beyond-levis-lee-wrangler-and-other-brands/",
-  "productionRevision": "fb2a8702a02331c8a927bd0cde9306e6fbbdcb16",
+  "productionRevision": "35b9c113ec5e351bc389b36d038963523ddf0846",
   "searchConsoleBaseline": {
     "startDate": "2026-11-25",
-    "endDate": "2026-12-04",
+    "endDate": "2026-12-15",
     "searchType": "Web",
     "clicks": 1,
     "impressions": 4,
     "ctr": 25,
-    "averagePosition": null,
-    "evidence": "Issue #136 records the exact-query clicks and impressions. Average position was not recorded, so this remains draft."
+    "averagePosition": 12.3,
+    "evidence": "Signed-in Search Console Web report inspected Dec 17, 2026 with exact query and page filters both active; chart spans Nov 25–Dec 15. The figure is rounded as displayed. The day breakdown confirms all 4 impressions and 1 click occurred on December 3–4, inside the original baseline window; the actual source query row is lowercase. https://search.google.com/search-console/performance/search-analytics?resource_id=sc-domain%3Athriftyflippaz.com&query=!how%20to%20date%20wrangler%20jeans&breakdown=query&page=!https%3A%2F%2Fthriftyflippaz.com%2Fguides%2Fhow-to-identify-vintage-denim-beyond-levis-lee-wrangler-and-other-brands%2F"
   },
   "topOrganicResults": [
     {
       "rank": 1,
-      "title": "Vintage Wrangler Tags by Year: Date Your Wranglers",
-      "url": "https://www.underpriced.app/tools/vintage-wrangler-tags",
-      "observedDate": "2026-12-11",
-      "searchIntentMatch": "Exact: dates Wrangler jeans from visible label details.",
-      "firstScreenAnswer": "Gives an era immediately, then asks the reader to combine tag style, country, care tag, and RN rather than trust one clue.",
+      "title": "How To Tell If Wranglers Are Vintage – LootFam",
+      "url": "https://www.youtube.com/watch?v=fV096hmudOg",
+      "observedDate": "2026-12-17",
+      "searchIntentMatch": "Exact dating question; a specialist walks through label eras and corroborating clues for Wrangler denim, with explicit uncertainty. The ranked YouTube transcript was opened and read from 0:00 through 18:59; visual demonstrations themselves were not independently inspected.",
+      "firstScreenAnswer": "Video title asks the exact question; description warns that date ranges have exceptions. Viewer must play or open chaptered instructions to obtain the answer.",
       "requiredSections": [
-        "Interactive clue selector",
-        "Wrangler label-era table",
-        "Non-dating and conflicting clues",
-        "General US garment-label dates",
-        "Worked next steps and FAQs",
-        "Dated source list"
+        "Early original-era labels and trademark presentation",
+        "Care-text and fly-tag format transitions",
+        "Later code position and brand-line changes",
+        "Unverified code-decoding hypothesis distinguished from a date"
       ],
-      "decisionMethod": "Intersect several visible clues and return the narrowest shared date range; state uncertainty when clues disagree.",
+      "decisionMethod": "Start with maker and label layout, cross-check label care text, placement relative to fly, hardware, country, line and period-specific marketing details. At 15:46–18:35 the presenter tests a possible year-ending digit, explicitly as a hypothesis rather than a verified code scheme.",
       "evidence": [
-        "Label era ranges",
-        "Model-number limits",
-        "RN/WPL owner lookup",
-        "Government care-label and textile dates",
-        "Wrangler history and plant-closing sources"
+        "Chapter and full caption-transcript review: early label clues 2:47–5:59; tag orientation transition 6:23–8:08; late label position 12:23–13:10; code hypothesis 15:46–18:35.",
+        "Presenter distinguishes gradual transitions and exceptions (1:59–2:30).",
+        "Current manufacturer heritage product documentation in the guide independently confirms reissue risk."
       ],
       "visualInstruction": [
-        "Describes each tag's color, material, lettering, and maker line precisely enough to compare with the garment",
-        "Keeps the clue and date range in the same table row"
+        "Photograph the entire fly tag in relation to the zipper, including the maker line, care text and position of sideways number characters. The presenter describes comparing multiple label forms; the video frames were not licensed or republished."
       ],
       "failureModes": [
-        "Reissued or copied labels",
-        "Model number mistaken for a date",
-        "RN mistaken for an issue year",
-        "Conflicting broken-twill claims",
-        "One clue used as proof"
+        "Treating a gradual manufacturing transition as an exact cutoff",
+        "Treating experimental number patterns as verified dates",
+        "Ignoring other factories, markets, or modern heritage reissues"
       ],
-      "freshness": "States that the source set was checked December 5, 2026.",
-      "usability": "Direct answer, interactive selector, compact era table, FAQs, and source links.",
-      "commercialPressure": "Free-trial CTA appears near the answer and sales links appear after the dating result.",
+      "freshness": "Video published about four years earlier as displayed Dec 17, 2026; transcript opened Dec 17, 2026; modern collection checks are separately sourced.",
+      "usability": "Chaptered expert walkthrough; readers can compare several details but must watch a lengthy video rather than use a quick diagnostic table.",
+      "commercialPressure": "Video has ordinary platform ads, channel subscription and a product mention; its instructions are accessible without buying an item.",
       "strengths": [
-        "Answers the exact query above the fold",
-        "Covers Wrangler-specific tag eras through current date codes",
-        "Separates identifying clues from proof",
-        "Names conflicts and uncertainty",
-        "Shows current source dates"
+        "Specific clues about the physical layout of labels, not just typeface or color",
+        "Explicit caveat about exceptions and a clearly labeled experimental code hypothesis"
       ],
       "requirements": [
-        "Give an immediate Wrangler-specific dating path",
-        "Show a readable label-era comparison",
-        "Explain four-digit care-tag date codes",
-        "Resolve model, RN, care-label, country, and reproduction traps",
-        "Attach dated named sources to the claims"
+        "Provide a side-by-side visual guide to original and later fly tags, including orientation relative to the zipper and position of smaller code characters",
+        "Teach corroboration rather than a date from one string",
+        "Make label decision steps usable without watching a long video"
       ],
       "weaknesses": [
-        "The extracted page does not provide the side-by-side real label photographs Jason requires",
-        "Commercial prompts interrupt the educational flow",
-        "Some tag-era ranges rely on dealer guides rather than a Wrangler-published chart"
+        "A number-string theory is not established manufacturer documentation",
+        "An approximate date range cannot replace matching documented examples from the same product line and market"
+      ]
+    },
+    {
+      "rank": 2,
+      "title": "Can you help me date these Wrangler jeans",
+      "url": "https://www.reddit.com/r/VintageClothing/comments/1mcmkaa/can_you_help_me_date_these_wrangler_jeans/",
+      "observedDate": "2026-12-17",
+      "searchIntentMatch": "Exact reader problem: an actual pair with incomplete identification and uncertainty about era and fit.",
+      "firstScreenAnswer": "Shows the real item and describes an uncertain prior automated identification rather than a settled date.",
+      "requiredSections": [
+        "Actual label and garment details",
+        "Date uncertainty",
+        "Evidence needed to resolve disputed age"
+      ],
+      "decisionMethod": "Readers inspect the item photos and compare style and tag details; comments are hypotheses, not proof.",
+      "evidence": [
+        "Actual submitted item photos",
+        "Reader's uncertainty about era and fit",
+        "Discussion of prior unreliable guesses"
+      ],
+      "visualInstruction": [
+        "Show the actual label details readers should match; do not substitute a general jeans photo for a tag."
+      ],
+      "failureModes": [
+        "Guessing dates from automated identification",
+        "Confusing fit and manufacture era",
+        "Treating a forum date as verified"
+      ],
+      "freshness": "Thread is about a year old as displayed Dec 17, 2026; no verified final date.",
+      "usability": "Accessible concrete question and photos; discussion scattered and not a structured guide.",
+      "commercialPressure": "Forum interface; no item-specific purchase requirement for the visible question.",
+      "strengths": [
+        "Authentic reader problem with item photos",
+        "Shows why generic identification guesses are insufficient"
+      ],
+      "requirements": [
+        "Show specific distinguishing details and a clear unresolved outcome",
+        "Separate a model identification from dating"
+      ],
+      "weaknesses": [
+        "Comments do not establish a verified manufacture year",
+        "No reproducible decision chart"
       ]
     },
     {
       "rank": 3,
-      "title": "How to date vintage Levi's, Wrangler, and Lee",
-      "url": "https://worthapp.app/blog/how-to-date-vintage-jeans",
-      "observedDate": "2026-12-11",
-      "searchIntentMatch": "Partial: strong denim identification method, but Wrangler is one section in a three-brand article.",
-      "firstScreenAnswer": "Explains that pocket, rivet, patch, and ticket evidence dates jeans while wash and fading do not.",
+      "title": "How Do You Identify Authentic Wrangler Jeans?",
+      "url": "https://www.prinevillemenswear.com/blogs/news/how-to-identify-authentic-wrangler-jeans",
+      "observedDate": "2026-12-17",
+      "searchIntentMatch": "Related: authenticity, product-code lookup and vintage label details rather than pure dating.",
+      "firstScreenAnswer": "Directs readers to inside labels, product information and construction features.",
       "requiredSections": [
-        "Pocket-stitch brand sort",
-        "Rivets and hardware",
-        "Patch, ticket, and lot number",
-        "Brand-specific dating sections",
-        "Measurements and alterations",
-        "Required photo checklist",
-        "Common questions"
+        "Find a product code",
+        "Compare fit and construction",
+        "Check labels and logos"
       ],
-      "decisionMethod": "Identify the maker first, then use the ticket and patch for age while treating construction and condition as corroboration or failure checks.",
+      "decisionMethod": "Read the inside label above the size, search the style or SKU, then compare the fit and features against Wrangler references.",
       "evidence": [
-        "Visible pocket stitch",
-        "Patch and ticket wording",
-        "Lot/model number",
-        "Care and country labels",
-        "Twill direction",
-        "Replacement and alteration evidence"
+        "Five-digit style or seven-digit SKU guidance",
+        "Inside label location",
+        "Manufacturer product comparison"
       ],
       "visualInstruction": [
-        "Names the exact garment areas and camera frames needed to settle each question",
-        "Explains what a photograph cannot prove"
+        "Locate the code above the size on the inside label; compare the actual garment details."
       ],
       "failureModes": [
-        "Wash or fading mistaken for age",
-        "Pocket stitch mistaken for a year",
-        "Replaced rivet, zipper, tag, or pocket",
-        "Reproduction features",
-        "Missing or unreadable ticket",
-        "Altered hem"
+        "Style code mistaken for date",
+        "Incorrect product listing",
+        "Superficial appearance taken as proof"
       ],
-      "freshness": "Published October 17, 2026 and updated October 20, 2026.",
-      "usability": "Strong sequence and concrete warnings, but long paragraphs and only partial Wrangler coverage slow a phone user.",
-      "commercialPressure": "App and affiliate-sale prompts appear after the educational sections.",
+      "freshness": "Search result dated Dec 3, 2026; opened Dec 17, 2026.",
+      "usability": "Stepwise code lookup and clear named checks; retail links interspersed.",
+      "commercialPressure": "Retailer guide includes links to its collections.",
       "strengths": [
-        "Clear hierarchy of clue, corroboration, and proof",
-        "Explains disagreement instead of averaging clues",
-        "Specifies useful photographs and limitations",
-        "Covers alterations and condition without confusing them with age"
+        "Concrete first task: find and look up the code",
+        "Pairs code with garment details rather than name alone"
       ],
       "requirements": [
-        "Separate brand identification from dating",
-        "Say what each visible clue can and cannot prove",
-        "Include replacements, reproductions, and alterations",
-        "Give a complete photo checklist",
-        "Keep the final conclusion no narrower than the evidence"
+        "Give a reader an exact code location and worked model example",
+        "Distinguish style lookup from manufacture date"
       ],
       "weaknesses": [
-        "Wrangler receives only a short section",
-        "No Wrangler label-era table",
-        "Dense copy is less scannable than a compact decision guide",
-        "No section-by-section photo comparisons"
+        "Authenticity-focused rather than a full dating atlas",
+        "Commercial navigation and links do not help with the dating decision"
       ]
     }
   ],
@@ -143,52 +154,58 @@
       "requirement": "Answer the exact Wrangler dating question before the first scroll with a usable decision path.",
       "sourceRanks": [
         1,
+        2,
         3
       ],
       "acceptance": "The opening tells the reader which label details to inspect, how to combine them, and when the result must remain a range.",
       "status": "open",
-      "evidence": ""
+      "evidence": "Draft answer and Wrangler check distinguish maker, style code and corroborating date clues; independent review outstanding."
     },
     {
       "id": "R2",
-      "requirement": "Compare the major Wrangler label eras and modern date-code format visually.",
+      "requirement": "Compare major Wrangler label formats with actual, readable close-up photos; cite the supplemental rank-4 label gallery as estimates, not factory dates. Include label orientation and small-code placement relative to the zipper.",
       "sourceRanks": [
-        1
+        1,
+        2,
+        3
       ],
-      "acceptance": "A phone-readable table and real side-by-side label photos cover Blue Bell, black/yellow, No Fault, navy, and four-digit care-tag eras without unsupported precision.",
+      "acceptance": "At mobile width the reader can compare original Blue Bell, No-Fault, later label and heritage/reissue clues, with a documented code scheme before decoding date digits. Include a readable full fly-tag photograph with zipper context and distinguish an estimate from proven date-code decoding.",
       "status": "open",
-      "evidence": ""
+      "evidence": "Draft includes No-Fault and black/gold label clues and an explicit refusal to guess a four-digit date; no licensed label pair obtained. Rank-1 full transcript now reviewed and tag layout comparison added; physical comparison pair still missing."
     },
     {
       "id": "R3",
       "requirement": "Distinguish identifying clues, corroboration, and proof while resolving common false positives.",
       "sourceRanks": [
         1,
+        2,
         3
       ],
       "acceptance": "13MWZ/W stitching, RN/WPL, Made in USA, broken twill, care labels, replacements, and reproductions each say exactly what they support and what they do not prove.",
       "status": "open",
-      "evidence": ""
+      "evidence": "Draft cites official current 13MWZ and Blue Bell heritage catalog to correct early-date false positives; RN and care text limitations clarified. Rank-1 experimental code hypothesis explicitly labeled unverified."
     },
     {
       "id": "R4",
       "requirement": "Give the reader the exact photographs needed for a defensible result.",
       "sourceRanks": [
+        1,
+        2,
         3
       ],
       "acceptance": "Every section pairs its instruction with readable evidence photos and the final checklist covers label fronts/backs, patch, pockets, hardware, cuff, country, model, and measurements.",
       "status": "open",
-      "evidence": ""
+      "evidence": "Three visually inspected licensed examples staged for Lee patch, metal teeth, and selvedge. Existing Wrangler W-stitch photo retained. Label photos and comparison mates missing."
     },
     {
       "id": "R5",
       "requirement": "Make sourcing and freshness visible without interrupting the answer.",
       "sourceRanks": [
-        1
+        3
       ],
       "acceptance": "Date-sensitive claims have named sources and review dates; commercial prompts are limited to one restrained end CTA.",
       "status": "open",
-      "evidence": ""
+      "evidence": "Primary manufacturer and FTC links added; independent source and copy review outstanding."
     }
   ],
   "sectionRequirements": [
@@ -196,7 +213,7 @@
       "title": "Read every label inside",
       "requiredPhotos": 2,
       "comparisonRequired": true,
-      "acceptance": "Readable close-ups compare an older word-only or Blue Bell-era label with a later care-symbol or VF-era label at 390 px. Verify the period against the source. Construction alone cannot establish a date.",
+      "acceptance": "Readable photos compare older words-only care labeling with later symbols; verify garment and market, and do not infer a precise date from a label style alone.",
       "photoTargets": [
         {
           "query": "vintage jeans care label",
@@ -236,17 +253,17 @@
       "title": "If it's a Wrangler, find \"Blue Bell\"",
       "requiredPhotos": 2,
       "comparisonRequired": true,
-      "acceptance": "A readable pre-1986 Blue Bell maker label is compared directly with a later Wrangler/VF label; pocket stitching alone is explicitly shown as non-dating evidence. Verify the period against the source. Construction alone cannot establish a date.",
+      "acceptance": "Readable original-era Blue Bell maker line versus a later or current heritage label; establish provenance, interpret brand name separately from manufacturer, and explicitly show the W stitch is non-dating. Include fly-tag direction relative to zipper and readable code placement.",
       "photoTargets": [
         {
           "query": "Wrangler Blue Bell label",
-          "description": "The Blue Bell name on the inside maker label of an older Wrangler pair.",
+          "description": "The Blue Bell name on the inside maker label of an older Wrangler pair. Include tag orientation relative to the fly zipper if visible.",
           "anchor": "If it's a Wrangler, find \"Blue Bell\"",
           "tag": "Older"
         },
         {
-          "query": "Wrangler VF label",
-          "description": "A later Wrangler label with VF printed on the tag.",
+          "query": "Wrangler current Blue Bell heritage jeans inside manufacturer care label",
+          "description": "A documented later Wrangler or current Blue Bell heritage label with clear manufacturer and care information. Include the entire later fly-tag layout and code position.",
           "anchor": "If it's a Wrangler, find \"Blue Bell\"",
           "tag": "Later"
         }
@@ -293,7 +310,7 @@
       ]
     }
   ],
-  "measurableAdvantage": "",
+  "measurableAdvantage": "Target: exact lookup path and an explicit unsupported-date outcome; evidence photos positioned by identification checks rather than a generic brand overview. Not claimed achieved until comparisons, visual reviews and independent review pass.",
   "copyReview": {
     "reviewer": "",
     "reviewedAt": "",
@@ -304,10 +321,56 @@
     "desktop1280": ""
   },
   "openItems": [
-    "Record the Search Console average position for the same query and date range.",
-    "Open and document current organic rank 2; the search result was found on 2026-12-11 but the page was inaccessible, so it is not counted as reviewed evidence.",
-    "Add the two-photo comparisons defined for all five identification checks; only the Wrangler check has one non-comparison photo now.",
-    "Run independent copy review against the locked guide standard.",
-    "Capture 390px mobile and 1280px desktop screenshots."
-  ]
+    "Automatic guide pipeline run 50110989247 skipped generation: missing GSC OAuth secrets, rank-search provider, enabled generation and generation authorization. Signed-in GSC data was collected interactively; this is not zero-manual-step proof.",
+    "Acquire a licensed readable original Blue Bell label and later/current heritage label, and both care-label examples. Do not republish unlicensed competitor photographs.",
+    "Add corroborated comparison mates to the Lee, zipper and cuff figures. The present section targets remain unmet; three real images added in draft, not a complete set.",
+    "Independent copy/evidence audit and 390/1280 visual proof. Preserve automatic pipeline and deployment gates.",
+    "Rank-1 full transcript reviewed on Dec 17, including complete chapter sequence. The video frames were not inspected or licensed; obtain actual rights-cleared independent fly-tag comparison photos. No automatic research receipt claimed."
+  ],
+  "rankingObservation": {
+    "date": "2026-12-17",
+    "query": "how to date wrangler jeans",
+    "url": "https://www.google.com/search?q=how+to+date+wrangler+jeans",
+    "method": "Signed-in Google web search, Live Oak, California as displayed; first three distinct main organic results, excluding AI Overview, image blocks and related links. Mixed formats; not an unpersonalized national ranking.",
+    "results": [
+      {
+        "rank": 1,
+        "type": "video",
+        "title": "How To Tell If Wranglers Are Vintage",
+        "url": "https://www.youtube.com/watch?v=fV096hmudOg",
+        "review": "Result and video description opened; full walkthrough not watched. Do not mark fully reviewed."
+      },
+      {
+        "rank": 2,
+        "type": "forum",
+        "title": "Can you help me date these Wrangler jeans",
+        "url": "https://www.reddit.com/r/VintageClothing/comments/1mcmkaa/can_you_help_me_date_these_wrangler_jeans/",
+        "review": "Thread and comments read; example photos are not licensed for reuse; crowd date assertions not authoritative."
+      },
+      {
+        "rank": 3,
+        "type": "article",
+        "title": "How Do You Identify Authentic Wrangler Jeans?",
+        "url": "https://www.prinevillemenswear.com/blogs/news/how-to-identify-authentic-wrangler-jeans",
+        "review": "Written article opened and checked, product code guidance corroborated with Wrangler official lookup."
+      },
+      {
+        "rank": 4,
+        "type": "reference guide",
+        "title": "Wrangler Tags by Year: How to Date Vintage Wrangler",
+        "url": "https://flippertools.com/vintage-tags/wrangler",
+        "review": "Opened label gallery, tag ranges, model and code sections; supplemental written benchmark, not recast as a top-three result."
+      }
+    ]
+  },
+  "supplementalBenchmark": {
+    "rankObserved": 4,
+    "url": "https://flippertools.com/vintage-tags/wrangler",
+    "notes": "19 label examples across decades; estimated overlapping ranges, descriptions, location, code and reissue sections. Match tag designs, state that dealer estimates are not factory dates, and add readable owned/licensed label photos. Images from this page are not copied or assumed commercial-use licensed."
+  },
+  "pipeline": {
+    "mode": "interactive",
+    "manualSteps": 3,
+    "stages": {}
+  }
 }
