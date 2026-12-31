@@ -2,7 +2,7 @@
  "slug": "best-antique-stores-in-santa-cruz",
  "guide": "src/content/guides/best-antique-stores-in-santa-cruz.md",
  "title": "Best antique stores in Santa Cruz",
- "round": 2,
+ "round": 3,
  "points": [
   {
    "point": "Which antique stores are in downtown Santa Cruz",
@@ -15,7 +15,7 @@
    "dry": 1,
    "section": "Which antique stores are in downtown Santa Cruz?",
    "description": "Which antique stores are in downtown Santa Cruz",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Shen's Gallery, 1521 Pacific Ave",
@@ -28,7 +28,7 @@
    "dry": 1,
    "section": "Which antique stores are in downtown Santa Cruz?",
    "description": "Shen's Gallery, 1521 Pacific Ave",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Miss Jessie May's",
@@ -47,7 +47,8 @@
    ],
    "dry": 0,
    "section": "Which antique stores are in downtown Santa Cruz?",
-   "description": "Miss Jessie May's"
+   "description": "Miss Jessie May's",
+   "inconclusive": 1
   },
   {
    "point": "Tumbleweed Found, Center Street",
@@ -60,7 +61,7 @@
    "dry": 1,
    "section": "Which antique stores are in downtown Santa Cruz?",
    "description": "Tumbleweed Found, Center Street",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Where can I go antiquing in Soquel",
@@ -73,7 +74,7 @@
    "dry": 1,
    "section": "Where can I go antiquing in Soquel?",
    "description": "Where can I go antiquing in Soquel",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Center Street Antiques",
@@ -91,7 +92,7 @@
    "dry": 0,
    "section": "Where can I go antiquing in Soquel?",
    "description": "Center Street Antiques",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Trader's Emporium",
@@ -104,7 +105,7 @@
    "dry": 1,
    "section": "Where can I go antiquing in Soquel?",
    "description": "Trader's Emporium",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Salvage Hut",
@@ -119,7 +120,7 @@
    "dry": 0,
    "section": "Where can I go antiquing in Soquel?",
    "description": "Salvage Hut",
-   "inconclusive": 1
+   "inconclusive": 2
   }
  ],
  "complete": false

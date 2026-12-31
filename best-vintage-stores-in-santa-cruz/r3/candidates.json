@@ -1,0 +1,88 @@
+{
+ "slug": "best-vintage-stores-in-santa-cruz",
+ "guide": "src/content/guides/best-vintage-stores-in-santa-cruz.md",
+ "round": 3,
+ "points": [
+  {
+   "point": "Label",
+   "section": "How do I get the most from a Santa Cruz vintage shop when selling?",
+   "description": "Label",
+   "alt": null,
+   "tag": null,
+   "anchor": "Look at the label, the union tag, the zipper brand",
+   "query": "vintage clothing label label",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Matchbox_label_-_Dancing_Men_-_Czechoslovakia_(circa_1940s)_-_MBP1405989116.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/9/9d/Matchbox_label_-_Dancing_Men_-_Czechoslovakia_%28circa_1940s%29_-_MBP1405989116.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Unknown (commercial matchbox manufacturer)",
+     "title": "Matchbox label - Dancing Men - Czechoslovakia (circa 1940s) - MBP1405989116.jpg",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Matchbox_label_-_Serbian_Man_-_Czechoslovakia_(circa_1940s)_-_MBP1473678668.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/2/2a/Matchbox_label_-_Serbian_Man_-_Czechoslovakia_%28circa_1940s%29_-_MBP1473678668.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Unknown (commercial matchbox manufacturer)",
+     "title": "Matchbox label - Serbian Man - Czechoslovakia (circa 1940s) - MBP1473678668.jpg",
+     "code": "1B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Matchbox_label_-_Three_Monkeys_-_Sweden_(circa_1920s)_-_MBP1535818777.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/a/a6/Matchbox_label_-_Three_Monkeys_-_Sweden_%28circa_1920s%29_-_MBP1535818777.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Unknown (commercial matchbox manufacturer)",
+     "title": "Matchbox label - Three Monkeys - Sweden (circa 1920s) - MBP1535818777.jpg",
+     "code": "1C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Matchbox_label_-_Tsuya_Clothing_Store_(circa_1920s)_-_MBP1628537521.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/4/4d/Matchbox_label_-_Tsuya_Clothing_Store_%28circa_1920s%29_-_MBP1628537521.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Unknown (commercial matchbox manufacturer)",
+     "title": "Matchbox label - Tsuya Clothing Store (circa 1920s) - MBP1628537521.jpg",
+     "code": "1D"
+    }
+   ]
+  },
+  {
+   "point": "Union tag",
+   "section": "How do I get the most from a Santa Cruz vintage shop when selling?",
+   "description": "Union tag",
+   "alt": null,
+   "tag": null,
+   "anchor": "Look at the label, the union tag, the zipper brand",
+   "query": "vintage clothing union tag label",
+   "candidates": []
+  },
+  {
+   "point": "Zipper brand",
+   "section": "How do I get the most from a Santa Cruz vintage shop when selling?",
+   "description": "Zipper brand",
+   "alt": null,
+   "tag": null,
+   "anchor": "the union tag, the zipper brand and the fabric content",
+   "query": "vintage zipper brand label",
+   "candidates": []
+  },
+  {
+   "point": "Fabric content",
+   "section": "How do I get the most from a Santa Cruz vintage shop when selling?",
+   "description": "Fabric content",
+   "alt": null,
+   "tag": null,
+   "anchor": "the zipper brand and the fabric content",
+   "query": "vintage clothing fabric content tag label",
+   "candidates": []
+  }
+ ]
+}

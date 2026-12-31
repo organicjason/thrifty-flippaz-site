@@ -2,7 +2,7 @@
  "slug": "what-is-my-vintage-pyrex-worth",
  "guide": "src/content/guide-data/what-is-my-vintage-pyrex-worth.json",
  "title": "What is my vintage Pyrex worth?",
- "round": 2,
+ "round": 3,
  "points": [
   {
    "point": "Backstamp with model number",
@@ -15,7 +15,7 @@
    "dry": 1,
    "section": "Turn it over and read the base",
    "description": "Backstamp with model number",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Pattern name",
@@ -28,7 +28,7 @@
    "dry": 1,
    "section": "Name the pattern",
    "description": "Pattern name",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Glossy shine on pattern",
@@ -41,7 +41,7 @@
    "dry": 1,
    "section": "Tilt it to the light",
    "description": "Glossy shine on pattern",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Dishwasher dullness",
@@ -54,7 +54,7 @@
    "dry": 1,
    "section": "Tilt it to the light",
    "description": "Dishwasher dullness",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Rim chips or cracks",
@@ -67,7 +67,7 @@
    "dry": 1,
    "section": "Run a finger around the rim",
    "description": "Rim chips or cracks",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Correct original lid",
@@ -80,7 +80,7 @@
    "dry": 1,
    "section": "Check the lid and the set",
    "description": "Correct original lid",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Complete nesting set",
@@ -93,7 +93,7 @@
    "dry": 1,
    "section": "Check the lid and the set",
    "description": "Complete nesting set",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Original box or labels",
@@ -106,7 +106,7 @@
    "dry": 1,
    "section": "Check the lid and the set",
    "description": "Original box or labels",
-   "inconclusive": 1
+   "inconclusive": 2
   }
  ],
  "complete": false

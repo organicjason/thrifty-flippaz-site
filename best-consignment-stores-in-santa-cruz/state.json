@@ -2,7 +2,7 @@
  "slug": "best-consignment-stores-in-santa-cruz",
  "guide": "src/content/guides/best-consignment-stores-in-santa-cruz.md",
  "title": "Best consignment stores in Santa Cruz",
- "round": 2,
+ "round": 3,
  "points": [
   {
    "point": "Which Santa Cruz shops take things on consignment",
@@ -15,7 +15,7 @@
    "dry": 1,
    "section": "Which Santa Cruz shops take things on consignment?",
    "description": "Which Santa Cruz shops take things on consignment",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Jet Set Bohemian \u2013 Aptos",
@@ -41,7 +41,7 @@
    "dry": 0,
    "section": "Which Santa Cruz shops take things on consignment?",
    "description": "Tumbleweed Found",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Crossroads Trading",
@@ -79,7 +79,7 @@
    "dry": 1,
    "section": "How is consignment different from selling to a store?",
    "description": "How is consignment different from selling to a store",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "What's the split",
@@ -97,7 +97,7 @@
    "dry": 0,
    "section": "What should I ask a consignment shop before I hand anything over?",
    "description": "What's the split",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "How long is the selling window",
@@ -110,7 +110,7 @@
    "dry": 1,
    "section": "What should I ask a consignment shop before I hand anything over?",
    "description": "How long is the selling window",
-   "inconclusive": 1
+   "inconclusive": 2
   }
  ],
  "complete": false

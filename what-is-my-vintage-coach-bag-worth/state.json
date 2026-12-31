@@ -2,7 +2,7 @@
  "slug": "what-is-my-vintage-coach-bag-worth",
  "guide": "src/content/guide-data/what-is-my-vintage-coach-bag-worth.json",
  "title": "What is my vintage Coach bag worth?",
- "round": 2,
+ "round": 3,
  "points": [
   {
    "point": "Creed patch",
@@ -15,7 +15,7 @@
    "dry": 1,
    "section": "Find the creed patch and read the number",
    "description": "Creed patch",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Style number format",
@@ -28,7 +28,7 @@
    "dry": 1,
    "section": "Find the creed patch and read the number",
    "description": "Style number format",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Digits-only number",
@@ -41,7 +41,7 @@
    "dry": 1,
    "section": "Find the creed patch and read the number",
    "description": "Digits-only number",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Blank creed with white fabric tag",
@@ -54,7 +54,7 @@
    "dry": 1,
    "section": "Find the creed patch and read the number",
    "description": "Blank creed with white fabric tag",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "F before style number",
@@ -67,7 +67,7 @@
    "dry": 1,
    "section": "Find the creed patch and read the number",
    "description": "F before style number",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Turnlock closure",
@@ -80,7 +80,7 @@
    "dry": 1,
    "section": "Name the style",
    "description": "Turnlock closure",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Brass hardware",
@@ -93,7 +93,7 @@
    "dry": 1,
    "section": "Look for the red flags",
    "description": "Brass hardware",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Raw suede interior",
@@ -106,7 +106,7 @@
    "dry": 1,
    "section": "Look for the red flags",
    "description": "Raw suede interior",
-   "inconclusive": 1
+   "inconclusive": 2
   }
  ],
  "complete": false

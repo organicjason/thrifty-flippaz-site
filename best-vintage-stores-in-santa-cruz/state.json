@@ -2,16 +2,21 @@
  "slug": "best-vintage-stores-in-santa-cruz",
  "guide": "src/content/guides/best-vintage-stores-in-santa-cruz.md",
  "title": "Best vintage stores in Santa Cruz",
- "round": 2,
+ "round": 3,
  "points": [
   {
    "point": "Label",
    "query": "vintage clothing label",
    "anchor": "Look at the label, the union tag, the zipper brand",
    "tried": [
-    "vintage clothing label"
+    "vintage clothing label",
+    "vintage clothing label label"
    ],
    "seen": [
+    "https://upload.wikimedia.org/wikipedia/commons/2/2a/Matchbox_label_-_Serbian_Man_-_Czechoslovakia_%28circa_1940s%29_-_MBP1473678668.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/4/4d/Matchbox_label_-_Tsuya_Clothing_Store_%28circa_1920s%29_-_MBP1628537521.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/9/9d/Matchbox_label_-_Dancing_Men_-_Czechoslovakia_%28circa_1940s%29_-_MBP1405989116.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+    "https://upload.wikimedia.org/wikipedia/commons/a/a6/Matchbox_label_-_Three_Monkeys_-_Sweden_%28circa_1920s%29_-_MBP1535818777.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/a/af/Matchbox_label_-_Folk_Musicians_-_Czechoslovakia_%28circa_1940s%29_-_MBP1406876892.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/b/b7/Matchbox_label_-_Mask_%28circa_1920s%29_-_MBP1524910583.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/c/c2/Matchbox_label_-_Prone_Shooter_-_Czechoslovakia_%28circa_1940s%29_-_MBP1613983622.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
@@ -36,7 +41,7 @@
    "dry": 0,
    "section": "How do I get the most from a Santa Cruz vintage shop when selling?",
    "description": "Union tag",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Zipper brand",
@@ -49,7 +54,7 @@
    "dry": 1,
    "section": "How do I get the most from a Santa Cruz vintage shop when selling?",
    "description": "Zipper brand",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Fabric content",
@@ -62,7 +67,7 @@
    "dry": 1,
    "section": "How do I get the most from a Santa Cruz vintage shop when selling?",
    "description": "Fabric content",
-   "inconclusive": 1
+   "inconclusive": 2
   }
  ],
  "complete": false

@@ -2,7 +2,7 @@
  "slug": "buying-and-selling-antiques-collectibles-in-santa-cruz",
  "guide": "src/content/guides/buying-and-selling-antiques-collectibles-in-santa-cruz.md",
  "title": "Buying and selling antiques and collectibles in Santa Cruz",
- "round": 2,
+ "round": 3,
  "points": [
   {
    "point": "Maker's mark",
@@ -15,7 +15,7 @@
    "dry": 1,
    "section": "Buy furniture and antiques",
    "description": "Maker's mark",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Brand glass marks",
@@ -58,7 +58,8 @@
    ],
    "dry": 1,
    "section": "High-value pieces: the auction route (outside the county)",
-   "description": "Buyer's premium terms"
+   "description": "Buyer's premium terms",
+   "inconclusive": 1
   },
   {
    "point": "Coin dealer spot pricing",
@@ -71,7 +72,7 @@
    "dry": 1,
    "section": "Sell coins and jewelry",
    "description": "Coin dealer spot pricing",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Comic and toy inventory",
@@ -103,7 +104,7 @@
    "dry": 0,
    "section": "Sell records, comics, and toys",
    "description": "Record buying hours",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Antique postcards and jewelry",

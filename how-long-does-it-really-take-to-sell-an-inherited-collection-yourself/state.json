@@ -2,7 +2,7 @@
  "slug": "how-long-does-it-really-take-to-sell-an-inherited-collection-yourself",
  "guide": "src/content/guides/how-long-does-it-really-take-to-sell-an-inherited-collection-yourself.md",
  "title": "How long does it really take to sell an inherited collection yourself?",
- "round": 2,
+ "round": 3,
  "points": [
   {
    "point": "The short answer",
@@ -45,7 +45,8 @@
    ],
    "dry": 0,
    "section": "The time math, item by item",
-   "description": "1. Identify & research"
+   "description": "1. Identify & research",
+   "inconclusive": 1
   },
   {
    "point": "10\u201320 min",
@@ -80,7 +81,8 @@
    ],
    "dry": 0,
    "section": "The time math, item by item",
-   "description": "2. Photograph"
+   "description": "2. Photograph",
+   "inconclusive": 1
   },
   {
    "point": "~5 min",
@@ -98,7 +100,7 @@
    "dry": 0,
    "section": "The time math, item by item",
    "description": "~5 min",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "3. Write & list",
@@ -111,7 +113,7 @@
    "dry": 1,
    "section": "The time math, item by item",
    "description": "3. Write & list",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "~5\u20137 min",
@@ -133,7 +135,8 @@
    ],
    "dry": 0,
    "section": "The time math, item by item",
-   "description": "~5\u20137 min"
+   "description": "~5\u20137 min",
+   "inconclusive": 1
   }
  ],
  "complete": false

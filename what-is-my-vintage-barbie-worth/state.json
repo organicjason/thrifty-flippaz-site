@@ -2,20 +2,22 @@
  "slug": "what-is-my-vintage-barbie-worth",
  "guide": "src/content/guide-data/what-is-my-vintage-barbie-worth.json",
  "title": "What is my vintage Barbie worth?",
- "round": 2,
+ "round": 3,
  "points": [
   {
    "point": "Body mark",
    "query": "Barbie doll body markings",
    "anchor": "Look on the doll's right buttock",
    "tried": [
-    "Barbie doll body markings"
+    "Barbie doll body markings",
+    "Barbie doll body markings label"
    ],
    "seen": [],
-   "dry": 1,
+   "dry": 2,
    "section": "Read the mark on the body",
    "description": "Body mark",
-   "inconclusive": 1
+   "inconclusive": 1,
+   "done": true
   },
   {
    "point": "Foot holes and JAPAN",
@@ -28,20 +30,22 @@
    "dry": 1,
    "section": "Look under the feet",
    "description": "Foot holes and JAPAN",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Leg tubes",
    "query": "Barbie doll metal leg tubes",
    "anchor": "Metal (copper) tubes inside the legs",
    "tried": [
-    "Barbie doll metal leg tubes"
+    "Barbie doll metal leg tubes",
+    "Barbie doll metal leg tubes label"
    ],
    "seen": [],
-   "dry": 1,
+   "dry": 2,
    "section": "Look at the legs",
    "description": "Leg tubes",
-   "inconclusive": 1
+   "inconclusive": 1,
+   "done": true
   },
   {
    "point": "Leg mould line",
@@ -54,7 +58,7 @@
    "dry": 1,
    "section": "Look at the legs",
    "description": "Leg mould line",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Face and eyebrows",
@@ -67,7 +71,7 @@
    "dry": 1,
    "section": "Look at the face and hair",
    "description": "Face and eyebrows",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Hair type",
@@ -82,7 +86,7 @@
    "dry": 0,
    "section": "Look at the face and hair",
    "description": "Hair type",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Green ear",
@@ -95,7 +99,7 @@
    "dry": 1,
    "section": "Check condition and what came with it",
    "description": "Green ear",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Barbie outfit tags",
@@ -108,7 +112,7 @@
    "dry": 1,
    "section": "Check condition and what came with it",
    "description": "Barbie outfit tags",
-   "inconclusive": 1
+   "inconclusive": 2
   }
  ],
  "complete": false

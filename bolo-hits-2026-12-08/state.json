@@ -2,7 +2,7 @@
  "slug": "bolo-hits-2026-12-08",
  "guide": "src/content/guides/bolo-hits-2026-12-08.md",
  "title": "BOLO hits for Tuesday, December 8: thrift finds with real sold prices",
- "round": 2,
+ "round": 3,
  "points": [
   {
    "point": "Heller underside embossing",
@@ -15,7 +15,7 @@
    "dry": 1,
    "section": "Heller melamine dinnerware by Massimo Vignelli",
    "description": "Heller underside embossing",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Heller Maxmug mark",
@@ -28,7 +28,7 @@
    "dry": 1,
    "section": "Heller melamine dinnerware by Massimo Vignelli",
    "description": "Heller Maxmug mark",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Heller mold seams",
@@ -41,7 +41,7 @@
    "dry": 1,
    "section": "Heller melamine dinnerware by Massimo Vignelli",
    "description": "Heller mold seams",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Pok\u00e9mon card number",
@@ -54,7 +54,7 @@
    "dry": 1,
    "section": "Pok\u00e9mon cards in binders and boxes",
    "description": "Pok\u00e9mon card number",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Pok\u00e9mon card variant",
@@ -67,7 +67,7 @@
    "dry": 1,
    "section": "Pok\u00e9mon cards in binders and boxes",
    "description": "Pok\u00e9mon card variant",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Pok\u00e9mon card language",
@@ -85,7 +85,7 @@
    "dry": 0,
    "section": "Pok\u00e9mon cards in binders and boxes",
    "description": "Pok\u00e9mon card language",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Cathrineholm Lotus pattern",
@@ -98,7 +98,7 @@
    "dry": 1,
    "section": "Cathrineholm Lotus enamel",
    "description": "Cathrineholm Lotus pattern",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Cathrineholm spelling",
@@ -111,7 +111,7 @@
    "dry": 1,
    "section": "Cathrineholm Lotus enamel",
    "description": "Cathrineholm spelling",
-   "inconclusive": 1
+   "inconclusive": 2
   }
  ],
  "complete": false

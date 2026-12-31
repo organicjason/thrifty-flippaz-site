@@ -2,7 +2,7 @@
  "slug": "bolo-hits-2026-12-05",
  "guide": "src/content/guides/bolo-hits-2026-12-05.md",
  "title": "BOLO hits for Saturday, December 5: thrift finds with real sold prices",
- "round": 2,
+ "round": 3,
  "points": [
   {
    "point": "Pyrex printed pattern",
@@ -15,7 +15,7 @@
    "dry": 1,
    "section": "Vintage Pyrex: Pink Gooseberry and Amish Butterprint",
    "description": "Pyrex printed pattern",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Pyrex moulded backstamp",
@@ -28,7 +28,7 @@
    "dry": 1,
    "section": "Vintage Pyrex: Pink Gooseberry and Amish Butterprint",
    "description": "Pyrex moulded backstamp",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Pyrex piece number",
@@ -41,7 +41,7 @@
    "dry": 1,
    "section": "Vintage Pyrex: Pink Gooseberry and Amish Butterprint",
    "description": "Pyrex piece number",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Texas Ware raised logo",
@@ -56,7 +56,7 @@
    "dry": 0,
    "section": "Texas Ware confetti mixing bowls",
    "description": "Texas Ware raised logo",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Texas Ware size number",
@@ -69,7 +69,7 @@
    "dry": 1,
    "section": "Texas Ware confetti mixing bowls",
    "description": "Texas Ware size number",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Patagonia neck label",
@@ -82,7 +82,7 @@
    "dry": 1,
    "section": "Older Patagonia fleece (Synchilla, Retro Pile)",
    "description": "Patagonia neck label",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Patagonia style name",
@@ -97,7 +97,7 @@
    "dry": 0,
    "section": "Older Patagonia fleece (Synchilla, Retro Pile)",
    "description": "Patagonia style name",
-   "inconclusive": 1
+   "inconclusive": 2
   }
  ],
  "complete": false
