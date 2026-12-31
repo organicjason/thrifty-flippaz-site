@@ -1,3 +1,4 @@
+import {isGenericGuide,guideGapAvailable} from "../../src/lib/routineMix.mjs";
 import {review,safePhoto} from "./review.js";
 import {dispatch} from "./delivery.js";
 import {book,calendarWeek,calendarPrior,clock,previousPace,IG,PAGE} from "./day.js";
@@ -139,7 +140,8 @@ async function routineGuard(env,q,channel,slot,token){
     const [ids,item,reserved,posted]=await Promise.all([fresh(env.SITE+"/feeds/ig-ids.json"),
       fresh(env.SITE+"/feeds/ig/"+encodeURIComponent(q.id)+".json"),routineReserved(env),env.STATE.get("posted","json")]);
     return Array.isArray(ids)&&ids.includes(q.id)&&JSON.stringify(item)===JSON.stringify(q)&&
-      !reserved.has(subjectKey(q.id))&&!calendarPrior(posted,q.id,channel,slot,true);
+      !reserved.has(subjectKey(q.id))&&!calendarPrior(posted,q.id,channel,slot,true)&&
+      (slot!=="feed"||!isGenericGuide(q.id)||guideGapAvailable(posted,channel));
   };
   const hashes=async()=>{
     const out=[];
@@ -309,18 +311,23 @@ async function run(env, wait=sleep) {
     // Facebook retry gets its own later stamp and retains the anti-hammer hold.
     const legacyFbPreclaim = (r) => !!r.media_id && !r.fb_id && !r.fb_claim &&
       !!r.attempt_at && r.fb_attempt_at === r.attempt_at;
+    // The HTML feed is a build snapshot. Re-evaluate the distinct-subject
+    // guide budget against the actual current destination receipts on every tick.
+    // Skip held guide IDs instead of using them to pin unrelated work.
+    const guideSlot = {instagram:guideGapAvailable(posted,"instagram"),facebook:guideGapAvailable(posted,"facebook")};
     const done = (id) => {
       const r = posted[id] || {};
-      const igDone = !!r.media_id || igBlocked || recent(r.attempt_at) || calendarPrior(posted,id,"instagram");
+      const guide = isGenericGuide(id);
+      const igDone = !!r.media_id || igBlocked || recent(r.attempt_at) || calendarPrior(posted,id,"instagram") || (guide&&!guideSlot.instagram);
       const recoveryDeferred = legacyFbPreclaim(r) && r.fb_recovery_after > now;
-      const fbDone = !!r.fb_id || fbBlocked || recoveryDeferred || (!legacyFbPreclaim(r) && recent(r.fb_attempt_at)) || calendarPrior(posted,id,"facebook");
+      const fbDone = !!r.fb_id || fbBlocked || recoveryDeferred || (!legacyFbPreclaim(r) && recent(r.fb_attempt_at)) || calendarPrior(posted,id,"facebook") || (guide&&!guideSlot.facebook);
       return igDone && fbDone;
     };
     const reposts = JSON.parse((await env.STATE.get("reposts")) || "[]");
     const nPosts = Object.values(posted).filter((r) => r.media_id).length;
     let qid = ids.find(id => !done(id));
     let repost = false;
-    const rid = reposts.find(id => !calendarWeek(id) && ids.includes(id) && posted[id] && rows.some(r=>r.subject===id && r.purpose.endsWith("_repost")));   // still for sale
+    const rid = reposts.find(id => !calendarWeek(id) && ids.includes(id) && posted[id] && (!isGenericGuide(id)||(guideSlot.instagram&&guideSlot.facebook)) && rows.some(r=>r.subject===id && r.purpose.endsWith("_repost")));   // still for sale
     if (rid && !igBlocked && !fbBlocked && (!qid || nPosts % REPOST_EVERY === REPOST_EVERY - 1)) { qid = rid; repost = true; }
     if (!qid) return [igBlocked ? "Instagram paused; nothing left for Facebook" : "no due routine revision",
       ...(!igBlocked&&rows.length?await soldStory(env,meta,now,prior,wait):[])];
@@ -373,7 +380,7 @@ async function run(env, wait=sleep) {
       // (Meta sometimes publishes and still returns an error). Never post the same caption twice.
       const recent = await call(`${FB}/${igId}/media?fields=id,caption,permalink,timestamp&limit=15&access_token=${tok}`);
       const hit = (recent.data || []).find((m) => (m.caption || "").startsWith(head));
-      if (hit) { Object.assign(rec, { media_id: hit.id, permalink: hit.permalink, at: Math.floor(Date.parse(hit.timestamp) / 1000) || now, found_live: true, story_id: rec.story_id || "skipped (found live)" }); log.push(`instagram: already live, not posting again: ${hit.permalink}`); }
+      if (hit) { Object.assign(rec, { media_id: hit.id, permalink: hit.permalink, at: Math.floor(Date.parse(hit.timestamp) / 1000) || now, category: q.category, found_live: true, story_id: rec.story_id || "skipped (found live)" }); log.push(`instagram: already live, not posting again: ${hit.permalink}`); }
     }
     if (!rec.fb_id && fbCheck) {
       const fbHead = caption.split("\n")[0].slice(0, 60);
@@ -430,7 +437,7 @@ async function run(env, wait=sleep) {
       posted[q.id] = rec;
       await env.STATE.put("posted", JSON.stringify(posted));
       const r = await postFacebook(q,page,fbCheck);
-      if (r.post_id || r.id) { rec.fb_id = r.post_id || r.id; rec.fb_published_at = Math.floor(Date.now() / 1000); log.push(`facebook: https://www.facebook.com/${rec.fb_id}`); posted[q.id] = rec; await env.STATE.put("posted", JSON.stringify(posted)); }
+      if (r.post_id || r.id) { rec.fb_id = r.post_id || r.id; rec.category = q.category; rec.fb_published_at = Math.floor(Date.now() / 1000); log.push(`facebook: https://www.facebook.com/${rec.fb_id}`); posted[q.id] = rec; await env.STATE.put("posted", JSON.stringify(posted)); }
       else log.push(`facebook failed: ${JSON.stringify(r.error).slice(0, 200)}`);
     }
     if (rec.fb_id && !rec.fb_story_id) rec.fb_story_id = "off";   // Jay 2026-12-03: no Facebook Stories

@@ -371,3 +371,60 @@ test("interrupted writer holds through a full gap after lease expiration",async(
  Date.now=()=>group.busyUntil+a.gap+1;
  assert.ok(await book(env,"legacyStart",{subject:"other",prior:0}));
 });
+
+
+test("stale guide backlog cannot flood either feed; unrelated fresh inventory advances",async()=>{
+ const {env,active,data,calls}=fixture();
+ const t=Math.floor(Date.now()/1000)-7200;
+ const guide=id=>({...item,id,kind:"guide",category:"guide",caption:id});
+ active.items={"guide-next":guide("guide-next"),"guide-next2":guide("guide-next2"),shirt:{...item,category:"clothes"}};
+ active.ids=["guide-next","guide-next2","shirt"];
+ const history=Object.fromEntries(Array.from({length:9},(_,i)=>["guide-old-"+i,{category:"guide",media_id:"ig-"+i,fb_id:"fb-"+i,at:t+i}]));
+ data.set("posted",history);
+ const log=await tools.run(env,async()=>{});
+ assert.match(log.join(" "),/item: shirt/);
+ assert.ok(data.get("posted").shirt.media_id,log.join(" "));
+ assert.ok(data.get("posted").shirt.fb_id,log.join(" "));
+ assert.equal(data.get("posted")["guide-next"],undefined);
+ assert.equal(data.get("posted")["guide-next2"],undefined);
+ assert.ok(!calls.some(([p])=>p.includes("/feeds/ig/guide-next")));
+});
+test("one new guide uses its slot on each feed, second guide idles even with stale queue",async()=>{
+ const {env,active,data,calls,advance}=fixture();
+ const t=Math.floor(Date.now()/1000)-7200;
+ const guide=id=>({...item,id,kind:"guide",category:"guide",caption:id});
+ active.items={"guide-first":guide("guide-first"),"guide-second":guide("guide-second")};
+ active.ids=["guide-first","guide-second"];
+ data.set("posted",Object.fromEntries(Array.from({length:5},(_,i)=>["diverse-"+i,{category:"clothes",media_id:"ig-"+i,fb_id:"fb-"+i,at:t+i,fb_published_at:t+i}])));
+ let log=await tools.run(env,async()=>{});
+ assert.ok(data.get("posted")["guide-first"].media_id,log.join(" "));
+ assert.ok(data.get("posted")["guide-first"].fb_id,log.join(" "));
+ const writes=calls.filter(([p])=>p.endsWith("/media_publish")).length;
+ advance(80);
+ log=await tools.run(env,async()=>{});
+ assert.match(log.join(" "),/no due routine revision/);
+ assert.equal(data.get("posted")["guide-second"],undefined);
+ assert.equal(calls.filter(([p])=>p.endsWith("/media_publish")).length,writes);
+});
+test("a guide companion is held on the destination without credit, even if the other already received it",async()=>{
+ const {env,active,data}=fixture();
+ const t=Math.floor(Date.now()/1000)-7200;
+ const q={...item,id:"guide-delayed",kind:"guide",category:"guide"};
+ active.item=q;active.ids=[q.id];
+ data.set("posted",{[q.id]:{category:"guide",media_id:"old-ig",at:t,story_id:"story"}, "guide-fb-last":{category:"guide",fb_id:"last-fb",fb_published_at:t+1}});
+ const log=await tools.run(env,async()=>{});
+ assert.match(log.join(" "),/no due routine revision/);
+ assert.equal(data.get("posted")[q.id].fb_id,undefined);
+});
+test("recheck guide credit immediately before a final irreversible write",async()=>{
+ const {env,active,data}=fixture();
+ const t=Math.floor(Date.now()/1000)-7200;
+ const q={...item,id:"guide-current",kind:"guide",category:"guide"};
+ active.item=q;active.ids=[q.id];
+ const p=Object.fromEntries(Array.from({length:5},(_,i)=>["diverse-"+i,{category:"clothes",media_id:"ig-"+i,at:t+i}]));
+ data.set("posted",p);
+ const guard=await tools.routineGuard(env,q,"instagram","feed");
+ assert.ok(guard);
+ data.set("posted",{...p,"guide-recent":{category:"guide",media_id:"posted-now",at:t+6}});
+ await assert.rejects(guard(true),/approval or stock changed/);
+});
