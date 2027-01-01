@@ -2,7 +2,7 @@
  "slug": "selling-an-inherited-jewelry-box-one-lot-or-piece-by-piece",
  "guide": "src/content/guides/selling-an-inherited-jewelry-box-one-lot-or-piece-by-piece.md",
  "title": "Selling an inherited jewelry box: one lot or piece by piece?",
- "round": 2,
+ "round": 3,
  "points": [
   {
    "point": "The short answer",
@@ -35,7 +35,7 @@
     "https://live.staticflickr.com/3287/3131177464_3a7d82f212.jpg"
    ],
    "dry": 0,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "14K RGP",
@@ -50,7 +50,7 @@
    ],
    "seen": [],
    "dry": 1,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "What did buyers actually pay",
@@ -65,7 +65,7 @@
    ],
    "seen": [],
    "dry": 1,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "What these show",
@@ -85,7 +85,7 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/ce/IVE_%22Show_What_I_Am%22_Kuala_Lumpur_09.jpg/1280px-IVE_%22Show_What_I_Am%22_Kuala_Lumpur_09.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
    ],
    "dry": 0,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "One local offer or several listings",
@@ -100,7 +100,7 @@
    ],
    "seen": [],
    "dry": 1,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Can I start with one picture",
@@ -121,7 +121,8 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/One_International_Place%2C_Boston_MA.jpg/1280px-One_International_Place%2C_Boston_MA.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://upload.wikimedia.org/wikipedia/commons/7/74/I_am_on_my_own_side_but_I_can_listen.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   }
  ],
  "complete": false

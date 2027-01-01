@@ -2,7 +2,7 @@
  "slug": "how-to-sell-vintage-jackets-in-santa-cruz",
  "guide": "src/content/guides/how-to-sell-vintage-jackets-in-santa-cruz.md",
  "title": "How to sell vintage jackets in Santa Cruz",
- "round": 2,
+ "round": 3,
  "points": [
   {
    "point": "Brand label",
@@ -15,7 +15,7 @@
    "dry": 1,
    "section": "How a vintage jacket gets identified \u2014 labels, zippers, construction",
    "description": "Brand label",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Union label",
@@ -33,7 +33,7 @@
    "dry": 0,
    "section": "How a vintage jacket gets identified \u2014 labels, zippers, construction",
    "description": "Union label",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Care label",
@@ -46,7 +46,7 @@
    "dry": 1,
    "section": "How a vintage jacket gets identified \u2014 labels, zippers, construction",
    "description": "Care label",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Zipper brand and pull",
@@ -59,7 +59,7 @@
    "dry": 1,
    "section": "How a vintage jacket gets identified \u2014 labels, zippers, construction",
    "description": "Zipper brand and pull",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Seam stitching",
@@ -72,7 +72,7 @@
    "dry": 1,
    "section": "How a vintage jacket gets identified \u2014 labels, zippers, construction",
    "description": "Seam stitching",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Leather condition",
@@ -85,7 +85,7 @@
    "dry": 1,
    "section": "How a vintage jacket gets identified \u2014 labels, zippers, construction",
    "description": "Leather condition",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Levi's red tab",
@@ -98,7 +98,7 @@
    "dry": 1,
    "section": "How a vintage jacket gets identified \u2014 labels, zippers, construction",
    "description": "Levi's red tab",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Measurements",
@@ -111,7 +111,7 @@
    "dry": 1,
    "section": "How a vintage jacket gets identified \u2014 labels, zippers, construction",
    "description": "Measurements",
-   "inconclusive": 1
+   "inconclusive": 2
   }
  ],
  "complete": false

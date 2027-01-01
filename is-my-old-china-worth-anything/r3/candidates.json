@@ -1,0 +1,139 @@
+{
+ "slug": "is-my-old-china-worth-anything",
+ "guide": "src/content/guides/is-my-old-china-worth-anything.md",
+ "round": 3,
+ "points": [
+  {
+   "point": "How to tell what china you have",
+   "section": "How to tell what china you have",
+   "description": "How to tell what china you have",
+   "alt": null,
+   "tag": null,
+   "anchor": "How to tell what china you have",
+   "query": "How to tell what china you have label",
+   "candidates": []
+  },
+  {
+   "point": "What decides the value",
+   "section": "What decides the value",
+   "description": "What decides the value",
+   "alt": null,
+   "tag": null,
+   "anchor": "What decides the value",
+   "query": "What decides the value label",
+   "candidates": []
+  },
+  {
+   "point": "Maker and pattern",
+   "section": "What decides the value",
+   "description": "Maker and pattern",
+   "alt": null,
+   "tag": null,
+   "anchor": "Maker and pattern",
+   "query": "Maker and pattern close up",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Realistic_photographs_of_model_wearing_dress_with_Floral_pattern,_medium_close_up_shot_,_inside_studio_,_plain_empty_background.png",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Realistic_photographs_of_model_wearing_dress_with_Floral_pattern%2C_medium_close_up_shot_%2C_inside_studio_%2C_plain_empty_background.png/1280px-Realistic_photographs_of_model_wearing_dress_with_Floral_pattern%2C_medium_close_up_shot_%2C_inside_studio_%2C_plain_empty_background.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Auto1111- AI Art maker",
+     "title": "Realistic photographs of model wearing dress with Floral pattern, medium close up shot , inside studio , plain empty background.png",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Realistic_photographs_of_model_wearing_dress_with_Herringbone_pattern,_medium_close_up_shot_,_inside_studio_,_plain_empty_background.png",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Realistic_photographs_of_model_wearing_dress_with_Herringbone_pattern%2C_medium_close_up_shot_%2C_inside_studio_%2C_plain_empty_background.png/1280px-Realistic_photographs_of_model_wearing_dress_with_Herringbone_pattern%2C_medium_close_up_shot_%2C_inside_studio_%2C_plain_empty_background.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Auto1111- AI Art maker",
+     "title": "Realistic photographs of model wearing dress with Herringbone pattern, medium close up shot , inside studio , plain empty background.png",
+     "code": "1B"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Realistic_photographs_of_model_wearing_dress_with_Houndstooth_pattern,_medium_close_up_shot_,_inside_studio_,_plain_empty_background.png",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Realistic_photographs_of_model_wearing_dress_with_Houndstooth_pattern%2C_medium_close_up_shot_%2C_inside_studio_%2C_plain_empty_background.png/1280px-Realistic_photographs_of_model_wearing_dress_with_Houndstooth_pattern%2C_medium_close_up_shot_%2C_inside_studio_%2C_plain_empty_background.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Auto1111- AI Art maker",
+     "title": "Realistic photographs of model wearing dress with Houndstooth pattern, medium close up shot , inside studio , plain empty background.png",
+     "code": "1C"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Realistic_photographs_of_model_wearing_dress_with_Ogee_pattern,_medium_close_up_shot_,_inside_studio_,_plain_empty_background.png",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Realistic_photographs_of_model_wearing_dress_with_Ogee_pattern%2C_medium_close_up_shot_%2C_inside_studio_%2C_plain_empty_background.png/1280px-Realistic_photographs_of_model_wearing_dress_with_Ogee_pattern%2C_medium_close_up_shot_%2C_inside_studio_%2C_plain_empty_background.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "Ai Art Maker - Automatic1111",
+     "title": "Realistic photographs of model wearing dress with Ogee pattern, medium close up shot , inside studio , plain empty background.png",
+     "code": "1D"
+    }
+   ]
+  },
+  {
+   "point": "Condition",
+   "section": "What decides the value",
+   "description": "Condition",
+   "alt": null,
+   "tag": null,
+   "anchor": "Condition",
+   "query": "Condition label",
+   "candidates": []
+  },
+  {
+   "point": "Completeness",
+   "section": "What decides the value",
+   "description": "Completeness",
+   "alt": null,
+   "tag": null,
+   "anchor": "Completeness",
+   "query": "Completeness label",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Graphical_type_label_(masthead)_on_top_of_minicomputer_DEC_PDP-11_(precise_11-40),_1973.jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Graphical_type_label_%28masthead%29_on_top_of_minicomputer_DEC_PDP-11_%28precise_11-40%29%2C_1973.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "CC BY-SA 3.0",
+     "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+     "creator": "Stefan_K\u00f6gl",
+     "title": "Graphical type label (masthead) on top of minicomputer DEC PDP-11 (precise 11-40), 1973.jpg",
+     "code": "2A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Private_label_products_in_Swedish_Hemk%C3%B6p_store.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Private_label_products_in_Swedish_Hemk%C3%B6p_store.jpg/1280px-Private_label_products_in_Swedish_Hemk%C3%B6p_store.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 3.0",
+     "license_url": "http://creativecommons.org/licenses/by-sa/3.0/",
+     "creator": "V\u00e4sk",
+     "title": "Private label products in Swedish Hemk\u00f6p store.jpg",
+     "code": "2B"
+    }
+   ]
+  },
+  {
+   "point": "Replacement demand",
+   "section": "What decides the value",
+   "description": "Replacement demand",
+   "alt": null,
+   "tag": null,
+   "anchor": "Replacement demand",
+   "query": "Replacement demand label",
+   "candidates": []
+  },
+  {
+   "point": "Where to sell antique dishes",
+   "section": "Where to sell antique dishes",
+   "description": "Where to sell antique dishes",
+   "alt": null,
+   "tag": null,
+   "anchor": "Where to sell antique dishes",
+   "query": "Where to sell antique dishes label",
+   "candidates": []
+  }
+ ]
+}

@@ -2,7 +2,7 @@
  "slug": "is-my-old-silverware-worth-anything",
  "guide": "src/content/guides/is-my-old-silverware-worth-anything.md",
  "title": "Is my old silverware worth anything?",
- "round": 2,
+ "round": 3,
  "points": [
   {
    "point": "Is it sterling or plate",
@@ -22,7 +22,7 @@
     "https://upload.wikimedia.org/wikipedia/commons/1/17/PS5_sterling_silver_plates.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=original"
    ],
    "dry": 0,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Sterling",
@@ -56,7 +56,7 @@
    ],
    "seen": [],
    "dry": 1,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "What sterling silverware is worth",
@@ -71,7 +71,7 @@
    ],
    "seen": [],
    "dry": 1,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "At least its metal",
@@ -86,7 +86,7 @@
    ],
    "seen": [],
    "dry": 1,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "More for the right pattern",
@@ -105,7 +105,7 @@
     "https://upload.wikimedia.org/wikipedia/commons/b/bc/StateLibQld_2_199287_Wirraway_aircraft_flying_in_the_formation_pattern%2C_Flights_Echelon_Right_during_the_WWII.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
    "dry": 0,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Knives are different",
@@ -125,7 +125,7 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Pocket_knive_%28penknife%29_from_German_bicycle_retailer_Polo_in_three_different_states_%28photomontage%29.jpg/1280px-Pocket_knive_%28penknife%29_from_German_bicycle_retailer_Polo_in_three_different_states_%28photomontage%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
    ],
    "dry": 0,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Where to sell antique silverware",
@@ -140,7 +140,7 @@
    ],
    "seen": [],
    "dry": 1,
-   "inconclusive": 1
+   "inconclusive": 2
   }
  ],
  "complete": false

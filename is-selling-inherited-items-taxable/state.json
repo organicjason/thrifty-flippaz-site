@@ -2,7 +2,7 @@
  "slug": "is-selling-inherited-items-taxable",
  "guide": "src/content/guides/is-selling-inherited-items-taxable.md",
  "title": "Is selling inherited items taxable?",
- "round": 2,
+ "round": 3,
  "points": [
   {
    "point": "What is my basis in something I inherited",
@@ -17,7 +17,7 @@
    ],
    "seen": [],
    "dry": 1,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "fair market value at the date of the person's death",
@@ -34,7 +34,7 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c6/Rosa_Bonheur%2C_The_Horse_Fair%2C_1852%E2%80%9355.jpg/1280px-Rosa_Bonheur%2C_The_Horse_Fair%2C_1852%E2%80%9355.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
    ],
    "dry": 0,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "fair market value on the alternate valuation date",
@@ -49,7 +49,7 @@
    ],
    "seen": [],
    "dry": 1,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "When do I owe tax on selling inherited items",
@@ -64,7 +64,7 @@
    ],
    "seen": [],
    "dry": 1,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Is there a different rate for collectibles",
@@ -81,7 +81,7 @@
     "https://live.staticflickr.com/7796/17149153828_a5ba09529b_b.jpg"
    ],
    "dry": 0,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Do I need to report the sale even if there's no gain",
@@ -96,7 +96,7 @@
    ],
    "seen": [],
    "dry": 1,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "What records should I keep",
@@ -113,7 +113,7 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a8/The_Existence_of_What_Should_Be.jpg/1280px-The_Existence_of_What_Should_Be.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
    ],
    "dry": 0,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Write down the date of death",
@@ -134,7 +134,8 @@
     "https://upload.wikimedia.org/wikipedia/commons/7/7c/Domenico_Ghirlandaio_-_Zacharias_Writes_Down_the_Name_of_his_Son_-_WGA8861.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/d/d5/Cappella_Tornabuoni%2C_Zacharias_Writes_Down_the_Name_of_his_Son_01.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   }
  ],
  "complete": false

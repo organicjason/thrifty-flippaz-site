@@ -2,7 +2,7 @@
  "slug": "what-sells-best-at-estate-sales",
  "guide": "src/content/guides/what-sells-best-at-estate-sales.md",
  "title": "What sells best at estate sales?",
- "round": 2,
+ "round": 3,
  "points": [
   {
    "point": "What do estate sale shoppers come for",
@@ -17,7 +17,7 @@
    ],
    "seen": [],
    "dry": 1,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Tools",
@@ -48,13 +48,15 @@
    "anchor": "Furniture with style or quality",
    "tried": [
     "Furniture with style or quality",
-    "Furniture with style or quality label"
+    "Furniture with style or quality label",
+    "Furniture with style or quality close up"
    ],
    "seen": [
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Furniture_support-_female_sphinx_with_Hathor-style_curls_MET_DP110464.jpg/1280px-Furniture_support-_female_sphinx_with_Hathor-style_curls_MET_DP110464.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Social_distancing_Tottenham_style_for_Coronavirus_Covid-19_pandemic_1.jpg/1280px-Social_distancing_Tottenham_style_for_Coronavirus_Covid-19_pandemic_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cf/Pendulum_clock_by_Jacob_Kock%2C_antique_furniture_photography%2C_IMG_0931_edit.jpg/1280px-Pendulum_clock_by_Jacob_Kock%2C_antique_furniture_photography%2C_IMG_0931_edit.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
    ],
-   "dry": 1
+   "dry": 0
   },
   {
    "point": "Jewelry",
@@ -90,7 +92,7 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/01/Vintage_Amity_Coordinated_Fashion_Accessories_Set_-_Cigarette_Lighter_and_Case%2C_Glasses_Case%2C_Billfold_and_Key_Case_%2810274998854%29.jpg/1280px-Vintage_Amity_Coordinated_Fashion_Accessories_Set_-_Cigarette_Lighter_and_Case%2C_Glasses_Case%2C_Billfold_and_Key_Case_%2810274998854%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
    ],
    "dry": 0,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Records, cameras and audio gear",
@@ -125,7 +127,7 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b2/Floris_van_Schooten_-_A_kitchen_still_life_with_pots_and_pans_on_a_stone_ledge_and_animated_figures_in_the_background.jpg/1280px-Floris_van_Schooten_-_A_kitchen_still_life_with_pots_and_pans_on_a_stone_ledge_and_animated_figures_in_the_background.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
    ],
    "dry": 0,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Art, lamps and decor",
@@ -144,7 +146,7 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Le_d%C3%A9cor_art_nouveau_de_la_brasserie_Excelsior_%28Nancy%29_%283991419940%29.jpg/1280px-Le_d%C3%A9cor_art_nouveau_de_la_brasserie_Excelsior_%28Nancy%29_%283991419940%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
    ],
    "dry": 0,
-   "inconclusive": 1
+   "inconclusive": 2
   }
  ],
  "complete": false

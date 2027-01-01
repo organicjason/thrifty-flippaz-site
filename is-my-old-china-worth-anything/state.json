@@ -2,7 +2,7 @@
  "slug": "is-my-old-china-worth-anything",
  "guide": "src/content/guides/is-my-old-china-worth-anything.md",
  "title": "Is my old china worth anything?",
- "round": 2,
+ "round": 3,
  "points": [
   {
    "point": "How to tell what china you have",
@@ -17,7 +17,7 @@
    ],
    "seen": [],
    "dry": 1,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "backstamp",
@@ -53,7 +53,7 @@
     "https://live.staticflickr.com/5605/15822575575_a36cc05d66_b.jpg"
    ],
    "dry": 0,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Maker and pattern",
@@ -65,13 +65,18 @@
    "anchor": "Maker and pattern",
    "tried": [
     "Maker and pattern",
-    "Maker and pattern label"
+    "Maker and pattern label",
+    "Maker and pattern close up"
    ],
    "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0f/Realistic_photographs_of_model_wearing_dress_with_Herringbone_pattern%2C_medium_close_up_shot_%2C_inside_studio_%2C_plain_empty_background.png/1280px-Realistic_photographs_of_model_wearing_dress_with_Herringbone_pattern%2C_medium_close_up_shot_%2C_inside_studio_%2C_plain_empty_background.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/15/Quilt%2C_Center_Square_and_Bars_pattern_MET_ADA3351.jpg/1280px-Quilt%2C_Center_Square_and_Bars_pattern_MET_ADA3351.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/6/61/Realistic_photographs_of_model_wearing_dress_with_Houndstooth_pattern%2C_medium_close_up_shot_%2C_inside_studio_%2C_plain_empty_background.png/1280px-Realistic_photographs_of_model_wearing_dress_with_Houndstooth_pattern%2C_medium_close_up_shot_%2C_inside_studio_%2C_plain_empty_background.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/73/Quilt%2C_Center_Square_and_Bars_pattern_MET_200584.jpg/1280px-Quilt%2C_Center_Square_and_Bars_pattern_MET_200584.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b1/Pattern-makers_of_Ganz_parent_factory_in_the_begionning_of_the_20th_century.jpg/1280px-Pattern-makers_of_Ganz_parent_factory_in_the_begionning_of_the_20th_century.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c5/Realistic_photographs_of_model_wearing_dress_with_Floral_pattern%2C_medium_close_up_shot_%2C_inside_studio_%2C_plain_empty_background.png/1280px-Realistic_photographs_of_model_wearing_dress_with_Floral_pattern%2C_medium_close_up_shot_%2C_inside_studio_%2C_plain_empty_background.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d7/%22Pattern_Makers%22_Laburnum_Street-Prinny_Hill_Road%2C_Haslingden_-_geograph.org.uk_-_2140198.jpg/1280px-%22Pattern_Makers%22_Laburnum_Street-Prinny_Hill_Road%2C_Haslingden_-_geograph.org.uk_-_2140198.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/ed/Realistic_photographs_of_model_wearing_dress_with_Ogee_pattern%2C_medium_close_up_shot_%2C_inside_studio_%2C_plain_empty_background.png/1280px-Realistic_photographs_of_model_wearing_dress_with_Ogee_pattern%2C_medium_close_up_shot_%2C_inside_studio_%2C_plain_empty_background.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://upload.wikimedia.org/wikipedia/commons/2/29/Kit_by_Unknown_Maker_made_in_the_17th_Century.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/6/69/Arthur_Jackson_%5E_Co_Ltd%2C_Pattern_Makers%2C_Rastrick_Common_-_geograph.org.uk_-_6006455.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/f/f7/Kit_by_Unknown_Maker_made_in_the_17th_Century_%28cropped%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
@@ -91,7 +96,7 @@
    ],
    "seen": [],
    "dry": 1,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Completeness",
@@ -102,10 +107,14 @@
    "tag": null,
    "anchor": "Completeness",
    "tried": [
-    "Completeness"
+    "Completeness",
+    "Completeness label"
    ],
-   "seen": [],
-   "dry": 1,
+   "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3b/Private_label_products_in_Swedish_Hemk%C3%B6p_store.jpg/1280px-Private_label_products_in_Swedish_Hemk%C3%B6p_store.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/b/b9/Graphical_type_label_%28masthead%29_on_top_of_minicomputer_DEC_PDP-11_%28precise_11-40%29%2C_1973.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
+   ],
+   "dry": 0,
    "inconclusive": 1
   },
   {
@@ -121,7 +130,7 @@
    ],
    "seen": [],
    "dry": 1,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Where to sell antique dishes",
@@ -136,7 +145,7 @@
    ],
    "seen": [],
    "dry": 1,
-   "inconclusive": 1
+   "inconclusive": 2
   }
  ],
  "complete": false

@@ -2,7 +2,7 @@
  "slug": "how-to-sell-a-comic-book-collection",
  "guide": "src/content/guides/how-to-sell-a-comic-book-collection.md",
  "title": "How to sell a comic book collection",
- "round": 2,
+ "round": 3,
  "points": [
   {
    "point": "Spine stress and detached covers",
@@ -15,33 +15,37 @@
    "dry": 1,
    "section": "The sort: keys, runs, bulk \u2014 in that order",
    "description": "Spine stress and detached covers",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Box labels",
    "query": "comic book long box label",
    "anchor": "Photograph spines and box labels for the first read",
    "tried": [
-    "comic book long box label"
+    "comic book long box label",
+    "comic book long box label label"
    ],
    "seen": [],
-   "dry": 1,
+   "dry": 2,
    "section": "The sort: keys, runs, bulk \u2014 in that order",
    "description": "Box labels",
-   "inconclusive": 1
+   "inconclusive": 1,
+   "done": true
   },
   {
    "point": "Missing pages and cut coupons",
    "query": "comic book missing coupon",
    "anchor": "completeness (no missing pages, no cut coupons, no marker)",
    "tried": [
-    "comic book missing coupon"
+    "comic book missing coupon",
+    "comic book missing coupon label"
    ],
    "seen": [],
-   "dry": 1,
+   "dry": 2,
    "section": "The sort: keys, runs, bulk \u2014 in that order",
    "description": "Missing pages and cut coupons",
-   "inconclusive": 1
+   "inconclusive": 1,
+   "done": true
   },
   {
    "point": "Colour touch restoration",
@@ -54,7 +58,7 @@
    "dry": 1,
    "section": "The sort: keys, runs, bulk \u2014 in that order",
    "description": "Colour touch restoration",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Trimmed edges",
@@ -67,20 +71,22 @@
    "dry": 1,
    "section": "The sort: keys, runs, bulk \u2014 in that order",
    "description": "Trimmed edges",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Graded sold prices",
    "query": "CGC graded comic book label",
    "anchor": "priced book by book from recent sold prices at the honest grade",
    "tried": [
-    "CGC graded comic book label"
+    "CGC graded comic book label",
+    "CGC graded comic book label label"
    ],
    "seen": [],
-   "dry": 1,
+   "dry": 2,
    "section": "What comics actually sell for \u2014 the shape of it",
    "description": "Graded sold prices",
-   "inconclusive": 1
+   "inconclusive": 1,
+   "done": true
   },
   {
    "point": "Signed book documentation",
@@ -93,7 +99,7 @@
    "dry": 1,
    "section": "What about signed books?",
    "description": "Signed book documentation",
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Undocumented signature",
@@ -109,7 +115,7 @@
    "dry": 0,
    "section": "What about signed books?",
    "description": "Undocumented signature",
-   "inconclusive": 1
+   "inconclusive": 2
   }
  ],
  "complete": false

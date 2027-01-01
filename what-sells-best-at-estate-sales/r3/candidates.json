@@ -1,0 +1,68 @@
+{
+ "slug": "what-sells-best-at-estate-sales",
+ "guide": "src/content/guides/what-sells-best-at-estate-sales.md",
+ "round": 3,
+ "points": [
+  {
+   "point": "What do estate sale shoppers come for",
+   "section": "What do estate sale shoppers come for?",
+   "description": "What do estate sale shoppers come for",
+   "alt": null,
+   "tag": null,
+   "anchor": "What do estate sale shoppers come for",
+   "query": "What do estate sale shoppers come for label",
+   "candidates": []
+  },
+  {
+   "point": "Furniture with style or quality",
+   "section": "What do estate sale shoppers come for?",
+   "description": "Furniture with style or quality",
+   "alt": null,
+   "tag": null,
+   "anchor": "Furniture with style or quality",
+   "query": "Furniture with style or quality close up",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Social_distancing_Tottenham_style_for_Coronavirus_Covid-19_pandemic_1.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/4d/Social_distancing_Tottenham_style_for_Coronavirus_Covid-19_pandemic_1.jpg/1280px-Social_distancing_Tottenham_style_for_Coronavirus_Covid-19_pandemic_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 4.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/4.0",
+     "creator": "Acabashi",
+     "title": "Social distancing Tottenham style for Coronavirus Covid-19 pandemic 1.jpg",
+     "code": "1A"
+    }
+   ]
+  },
+  {
+   "point": "Vintage clothing and accessories",
+   "section": "What do estate sale shoppers come for?",
+   "description": "Vintage clothing and accessories",
+   "alt": null,
+   "tag": null,
+   "anchor": "Vintage clothing and accessories",
+   "query": "Vintage clothing and accessories label",
+   "candidates": []
+  },
+  {
+   "point": "Kitchenware people still use",
+   "section": "What do estate sale shoppers come for?",
+   "description": "Kitchenware people still use",
+   "alt": null,
+   "tag": null,
+   "anchor": "Kitchenware people still use",
+   "query": "Kitchenware people still use label",
+   "candidates": []
+  },
+  {
+   "point": "Art, lamps and decor",
+   "section": "What do estate sale shoppers come for?",
+   "description": "Art, lamps and decor",
+   "alt": null,
+   "tag": null,
+   "anchor": "Art, lamps and decor",
+   "query": "Art, lamps and decor label",
+   "candidates": []
+  }
+ ]
+}
