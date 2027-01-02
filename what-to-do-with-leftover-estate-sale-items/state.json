@@ -2,7 +2,7 @@
  "slug": "what-to-do-with-leftover-estate-sale-items",
  "guide": "src/content/guides/what-to-do-with-leftover-estate-sale-items.md",
  "title": "What to do with leftover estate sale items",
- "round": 2,
+ "round": 3,
  "points": [
   {
    "point": "What should I check before anything leaves",
@@ -17,7 +17,7 @@
    ],
    "seen": [],
    "dry": 1,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "What are my options for leftovers",
@@ -32,7 +32,7 @@
    ],
    "seen": [],
    "dry": 1,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Ask the estate sale company",
@@ -49,7 +49,7 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b4/House_being_sold_by_no_less_than_five_real_estate_companies.jpg/1280px-House_being_sold_by_no_less_than_five_real_estate_companies.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
    ],
    "dry": 0,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Consign or sell the good pieces",
@@ -64,7 +64,7 @@
    ],
    "seen": [],
    "dry": 1,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "List bulky items locally",
@@ -75,11 +75,13 @@
    "tag": null,
    "anchor": "List bulky items locally",
    "tried": [
-    "List bulky items locally"
+    "List bulky items locally",
+    "List bulky items locally label"
    ],
    "seen": [],
-   "dry": 1,
-   "inconclusive": 1
+   "dry": 2,
+   "inconclusive": 1,
+   "done": true
   },
   {
    "point": "Donate usable goods",
@@ -90,7 +92,8 @@
    "tag": null,
    "anchor": "Donate usable goods",
    "tried": [
-    "Donate usable goods"
+    "Donate usable goods",
+    "Donate usable goods label"
    ],
    "seen": [
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/85/Donated_Goods_Collection_%2851815984902%29.jpg/1280px-Donated_Goods_Collection_%2851815984902%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -98,7 +101,7 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b9/Donated_Goods_Collection_%2851815984217%29.jpg/1280px-Donated_Goods_Collection_%2851815984217%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://upload.wikimedia.org/wikipedia/commons/9/9b/Crane_and_Former_Goods_Shed_at_Clare_%28geograph_3591314%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0,
+   "dry": 1,
    "inconclusive": 1
   },
   {
@@ -119,7 +122,7 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/72/Bryanna_Vaughn_%28right%29_discusses_the_harmful_effects_of_plastics_to_wildlife%2C_oceans%2C_and_to_people_Minimizing_their_impact_to_campsite%2C_the_kids_properly_store_food_away_from_wildlife%2C_recycle%2C_and_use_biodegradable_pr_%2836300905672%29.jpg/1280px-thumbnail.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
    ],
    "dry": 0,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Haul the rest",
@@ -139,7 +142,7 @@
     "https://upload.wikimedia.org/wikipedia/commons/5/5e/Beginning_the_long_haul_-_geograph.org.uk_-_384939.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
    "dry": 0,
-   "inconclusive": 1
+   "inconclusive": 2
   }
  ],
  "complete": false

@@ -2,7 +2,7 @@
  "slug": "what-vintage-clothing-sells-best",
  "guide": "src/content/guides/what-vintage-clothing-sells-best.md",
  "title": "What vintage clothing sells best?",
- "round": 2,
+ "round": 3,
  "points": [
   {
    "point": "The short answer",
@@ -29,7 +29,8 @@
    "tag": null,
    "anchor": "The categories that move",
    "tried": [
-    "The categories that move"
+    "The categories that move",
+    "The categories that move label"
    ],
    "seen": [
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d0/MOVE_members_1978.jpg/1280px-MOVE_members_1978.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -37,7 +38,7 @@
     "https://upload.wikimedia.org/wikipedia/commons/9/9d/Azat_Simonyan_-_Move_Forward.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/f/f0/Daihatsu_Move_Latte.JPG?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0,
+   "dry": 1,
    "inconclusive": 1
   },
   {
@@ -53,7 +54,7 @@
    ],
    "seen": [],
    "dry": 1,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Denim",
@@ -93,7 +94,8 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e3/Jacket_MET_C.I.57.20.2_label.jpg/1280px-Jacket_MET_C.I.57.20.2_label.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://upload.wikimedia.org/wikipedia/commons/c/c1/Evening_jacket_MET_CI66.58.1_label.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Sportswear",
@@ -113,7 +115,7 @@
     "https://upload.wikimedia.org/wikipedia/commons/b/b8/Columbia_Sportswear_Jacket.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
    "dry": 0,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Designer",
@@ -133,7 +135,7 @@
     "https://upload.wikimedia.org/wikipedia/commons/a/ad/A_fashion_designer_showing_her_clothes_in_Tanzania.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
    "dry": 0,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "What decides the price",
@@ -148,7 +150,7 @@
    ],
    "seen": [],
    "dry": 1,
-   "inconclusive": 1
+   "inconclusive": 2
   }
  ],
  "complete": false

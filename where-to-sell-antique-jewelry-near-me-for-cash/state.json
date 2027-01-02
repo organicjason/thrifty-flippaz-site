@@ -2,7 +2,7 @@
  "slug": "where-to-sell-antique-jewelry-near-me-for-cash",
  "guide": "src/content/guides/where-to-sell-antique-jewelry-near-me-for-cash.md",
  "title": "Where to sell antique jewelry near me for cash",
- "round": 2,
+ "round": 3,
  "points": [
   {
    "point": "Who buys antique jewelry for cash",
@@ -17,7 +17,7 @@
    ],
    "seen": [],
    "dry": 1,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Gold and silver buyers",
@@ -37,7 +37,7 @@
     "https://upload.wikimedia.org/wikipedia/commons/a/aa/Gold_buyers_group_logo.png": 1
    },
    "dry": 0,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Jewelers",
@@ -57,7 +57,7 @@
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/Jewelers_clock_3559.jpg/1280px-Jewelers_clock_3559.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
    ],
    "dry": 0,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Thrifty Flippaz",
@@ -72,7 +72,7 @@
    ],
    "seen": [],
    "dry": 1,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Sort before you sell",
@@ -87,7 +87,7 @@
    ],
    "seen": [],
    "dry": 1,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Solid gold and silver",
@@ -107,7 +107,7 @@
     "https://upload.wikimedia.org/wikipedia/commons/2/2a/Gold_and_quartz_%28Broadway_Mine%2C_Silver_Star%2C_Montana%2C_USA%29_%2816579576493%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
    "dry": 0,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Signed pieces",
@@ -127,7 +127,7 @@
     "https://live.staticflickr.com/4091/4839454263_a44b447652_b.jpg"
    ],
    "dry": 0,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Everything else",
@@ -148,7 +148,8 @@
     "https://upload.wikimedia.org/wikipedia/commons/7/73/When_I_was_given_up_to_die%2C_by_the_most_skillful_physicians%2C_Parker%27s_Tonic_kept_me_alive_and_raised_me_up_after_everything_else_failed._It_is_just_as_good_for_children._Try_it_and_be_convinced._%28front%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/f/f8/Carmel_O%27Meara_-_Everything_Else%2C_Coalisland_-_geograph.org.uk_-_1413495.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   }
  ],
  "complete": false

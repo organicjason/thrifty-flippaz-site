@@ -2,7 +2,7 @@
  "slug": "where-to-sell-used-clothes-in-san-jose",
  "guide": "src/content/guides/where-to-sell-used-clothes-in-san-jose.md",
  "title": "Where to sell used clothes in San Jose",
- "round": 2,
+ "round": 3,
  "points": [
   {
    "point": "Which San Jose stores buy used clothes",
@@ -14,7 +14,7 @@
    "anchor": "Which San Jose stores buy used clothes",
    "tried": [],
    "seen": [],
-   "inconclusive": 2
+   "inconclusive": 3
   },
   {
    "point": "Crossroads Trading \u2013 West San Carlos",
@@ -29,7 +29,7 @@
    ],
    "seen": [],
    "dry": 1,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Crossroads Trading \u2013 Blossom Hill",
@@ -44,7 +44,7 @@
    ],
    "seen": [],
    "dry": 1,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "2nd STREET \u2013 Strawberry Park",
@@ -63,7 +63,7 @@
     "https://upload.wikimedia.org/wikipedia/commons/2/29/Gate_Ornamentation%2C_Dunraven_Park._-_geograph.org.uk_-_1215451.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
    "dry": 0,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "What do San Jose resale stores pay",
@@ -75,7 +75,7 @@
    "anchor": "What do San Jose resale stores pay",
    "tried": [],
    "seen": [],
-   "inconclusive": 2
+   "inconclusive": 3
   },
   {
    "point": "What will they turn down",
@@ -95,7 +95,7 @@
     "https://upload.wikimedia.org/wikipedia/commons/f/fb/DJ_Snake_and_Lil_Jon_-_Turn_Down_for_What_%28Remix%29_Featuring_Juicy_J%2C_2_Chainz_and_French_Montana_%28cover%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
    "dry": 0,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "How do I make the trip worth it",
@@ -110,7 +110,7 @@
    ],
    "seen": [],
    "dry": 1,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "What about vintage pieces",
@@ -122,7 +122,7 @@
    "anchor": "What about vintage pieces",
    "tried": [],
    "seen": [],
-   "inconclusive": 2
+   "inconclusive": 3
   }
  ],
  "complete": false

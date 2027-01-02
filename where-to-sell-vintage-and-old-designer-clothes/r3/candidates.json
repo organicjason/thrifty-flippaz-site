@@ -1,0 +1,119 @@
+{
+ "slug": "where-to-sell-vintage-and-old-designer-clothes",
+ "guide": "src/content/guides/where-to-sell-vintage-and-old-designer-clothes.md",
+ "round": 3,
+ "points": [
+  {
+   "point": "Why won't a resale store take my old designer clothes",
+   "section": "Why won't a resale store take my old designer clothes?",
+   "description": "Why won't a resale store take my old designer clothes",
+   "alt": null,
+   "tag": null,
+   "anchor": "Why won't a resale store take my old designer clothes",
+   "query": "Why won't a resale store take my old designer clothes label",
+   "candidates": []
+  },
+  {
+   "point": "What makes old designer clothing worth selling",
+   "section": "What makes old designer clothing worth selling?",
+   "description": "What makes old designer clothing worth selling",
+   "alt": null,
+   "tag": null,
+   "anchor": "What makes old designer clothing worth selling",
+   "query": "What makes old designer clothing worth selling label",
+   "candidates": []
+  },
+  {
+   "point": "The label and its era",
+   "section": "What makes old designer clothing worth selling?",
+   "description": "The label and its era",
+   "alt": null,
+   "tag": null,
+   "anchor": "The label and its era",
+   "query": "The label and its era label",
+   "candidates": []
+  },
+  {
+   "point": "Runway or signature pieces",
+   "section": "What makes old designer clothing worth selling?",
+   "description": "Runway or signature pieces",
+   "alt": null,
+   "tag": null,
+   "anchor": "Runway or signature pieces",
+   "query": "Runway or signature pieces label",
+   "candidates": []
+  },
+  {
+   "point": "Condition",
+   "section": "What makes old designer clothing worth selling?",
+   "description": "Condition",
+   "alt": null,
+   "tag": null,
+   "anchor": "Condition",
+   "query": "Condition close up",
+   "candidates": []
+  },
+  {
+   "point": "Size and measurements",
+   "section": "What makes old designer clothing worth selling?",
+   "description": "Size and measurements",
+   "alt": null,
+   "tag": null,
+   "anchor": "Size and measurements",
+   "query": "Size and measurements close up",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Quaoar_Close-Up_(opo0217e).jpg",
+     "image": "https://upload.wikimedia.org/wikipedia/commons/2/24/Quaoar_Close-Up_%28opo0217e%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "NASA/ESA and M. Brown (Caltech)",
+     "title": "Quaoar Close-Up (opo0217e).jpg",
+     "code": "1A"
+    },
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Saturn%27s_Rings_Close_Up_from_Voyager_1.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Saturn%27s_Rings_Close_Up_from_Voyager_1.jpg/1280px-Saturn%27s_Rings_Close_Up_from_Voyager_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "Public domain",
+     "license_url": "",
+     "creator": "NASA",
+     "title": "Saturn's Rings Close Up from Voyager 1.jpg",
+     "code": "1B"
+    }
+   ]
+  },
+  {
+   "point": "Authenticity",
+   "section": "What makes old designer clothing worth selling?",
+   "description": "Authenticity",
+   "alt": null,
+   "tag": null,
+   "anchor": "Authenticity",
+   "query": "Authenticity label",
+   "candidates": [
+    {
+     "source": "Wikimedia Commons",
+     "page": "https://commons.wikimedia.org/wiki/File:Erik_Pevernagie_-_Mr_Jones%27s_label.jpg",
+     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Erik_Pevernagie_-_Mr_Jones%27s_label.jpg/1280px-Erik_Pevernagie_-_Mr_Jones%27s_label.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+     "license": "CC BY-SA 3.0",
+     "license_url": "https://creativecommons.org/licenses/by-sa/3.0",
+     "creator": "Onlysilence",
+     "title": "Erik Pevernagie - Mr Jones's label.jpg",
+     "code": "2A"
+    }
+   ]
+  },
+  {
+   "point": "Where can I sell vintage designer clothes",
+   "section": "Where can I sell vintage designer clothes?",
+   "description": "Where can I sell vintage designer clothes",
+   "alt": null,
+   "tag": null,
+   "anchor": "Where can I sell vintage designer clothes",
+   "query": "Where can I sell vintage designer clothes label",
+   "candidates": []
+  }
+ ]
+}

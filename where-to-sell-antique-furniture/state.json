@@ -2,7 +2,7 @@
  "slug": "where-to-sell-antique-furniture",
  "guide": "src/content/guides/where-to-sell-antique-furniture.md",
  "title": "Where to sell antique furniture",
- "round": 2,
+ "round": 3,
  "points": [
   {
    "point": "What to check first, ranked by how much it tells you",
@@ -17,7 +17,7 @@
    ],
    "seen": [],
    "dry": 1,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Maker's mark or label",
@@ -39,7 +39,8 @@
     "https://upload.wikimedia.org/wikipedia/commons/5/52/Mathias_Albani_Violin_Label_and_Violin_Shape.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/9/9e/Marcin_Groblicz_violin_label_1601.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Dovetails on the drawers",
@@ -54,7 +55,7 @@
    ],
    "seen": [],
    "dry": 1,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Original finish",
@@ -77,7 +78,8 @@
     "https://upload.wikimedia.org/wikipedia/commons/2/22/Finish_logotyp.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled",
     "https://upload.wikimedia.org/wikipedia/commons/d/df/Boston_Fire_Truck_Boston_Marathon_Finish_Line.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Tool marks on backs and drawer bottoms",
@@ -92,7 +94,7 @@
    ],
    "seen": [],
    "dry": 1,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Screws and nails",
@@ -150,7 +152,7 @@
     "https://upload.wikimedia.org/wikipedia/commons/8/8c/Oak_veneer_01_-_Preview_%28Jandre_van_Heerden_via_Poly_Haven%29.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
    "dry": 0,
-   "inconclusive": 1
+   "inconclusive": 2
   }
  ],
  "complete": false

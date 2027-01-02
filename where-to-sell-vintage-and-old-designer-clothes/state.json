@@ -2,7 +2,7 @@
  "slug": "where-to-sell-vintage-and-old-designer-clothes",
  "guide": "src/content/guides/where-to-sell-vintage-and-old-designer-clothes.md",
  "title": "Where to sell vintage designer clothes and old designer clothes",
- "round": 2,
+ "round": 3,
  "points": [
   {
    "point": "Why won't a resale store take my old designer clothes",
@@ -17,7 +17,7 @@
    ],
    "seen": [],
    "dry": 1,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "What makes old designer clothing worth selling",
@@ -32,7 +32,7 @@
    ],
    "seen": [],
    "dry": 1,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "The label and its era",
@@ -49,7 +49,7 @@
     "https://live.staticflickr.com/3668/12858152323_9f778fd888_b.jpg"
    ],
    "dry": 0,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Runway or signature pieces",
@@ -63,7 +63,7 @@
     "Runway or signature pieces"
    ],
    "seen": [],
-   "inconclusive": 1,
+   "inconclusive": 2,
    "dry": 1
   },
   {
@@ -83,7 +83,8 @@
     "https://live.staticflickr.com/1424/1465155265_b4efff7e49_b.jpg",
     "https://live.staticflickr.com/3668/12858152323_9f778fd888_b.jpg"
    ],
-   "dry": 0
+   "dry": 0,
+   "inconclusive": 1
   },
   {
    "point": "Size and measurements",
@@ -95,14 +96,17 @@
    "anchor": "Size and measurements",
    "tried": [
     "Size and measurements",
-    "Size and measurements label"
+    "Size and measurements label",
+    "Size and measurements close up"
    ],
    "seen": [
     "https://live.staticflickr.com/3668/12858152323_9f778fd888_b.jpg",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1c/Diplobune_size_comparison_chart.png/1280px-Diplobune_size_comparison_chart.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Flaccid_and_Erect_Size_Comparison.jpg/1280px-Flaccid_and_Erect_Size_Comparison.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/34/Choeropotamus_Size_Comparison.png/1280px-Choeropotamus_Size_Comparison.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
-    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Average_home_size_in_the_European_Union.jpg/1280px-Average_home_size_in_the_European_Union.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail"
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b3/Average_home_size_in_the_European_Union.jpg/1280px-Average_home_size_in_the_European_Union.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fd/Saturn%27s_Rings_Close_Up_from_Voyager_1.jpg/1280px-Saturn%27s_Rings_Close_Up_from_Voyager_1.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
+    "https://upload.wikimedia.org/wikipedia/commons/2/24/Quaoar_Close-Up_%28opo0217e%29.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
    "dry": 0
   },
@@ -115,9 +119,11 @@
    "tag": null,
    "anchor": "Authenticity",
    "tried": [
-    "Authenticity"
+    "Authenticity",
+    "Authenticity label"
    ],
    "seen": [
+    "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0e/Erik_Pevernagie_-_Mr_Jones%27s_label.jpg/1280px-Erik_Pevernagie_-_Mr_Jones%27s_label.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/20/An_inquiry_into_the_authenticity_of_certain_miscellaneous_papers_and_legal_instruments%2C_published_Dec_Fleuron_T037242-8.png/1280px-An_inquiry_into_the_authenticity_of_certain_miscellaneous_papers_and_legal_instruments%2C_published_Dec_Fleuron_T037242-8.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/30/Accuracy_and_authenticity_on_St_Peter%27s_-_geograph.org.uk_-_6039856.jpg/1280px-Accuracy_and_authenticity_on_St_Peter%27s_-_geograph.org.uk_-_6039856.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
     "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/d9/20th_Century_Fox_Certificate_of_Authenticity_Titanic.png/1280px-20th_Century_Fox_Certificate_of_Authenticity_Titanic.png?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail",
@@ -139,7 +145,7 @@
    ],
    "seen": [],
    "dry": 1,
-   "inconclusive": 1
+   "inconclusive": 2
   }
  ],
  "complete": false

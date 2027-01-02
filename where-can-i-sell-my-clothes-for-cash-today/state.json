@@ -2,7 +2,7 @@
  "slug": "where-can-i-sell-my-clothes-for-cash-today",
  "guide": "src/content/guides/where-can-i-sell-my-clothes-for-cash-today.md",
  "title": "Where can I sell my clothes for cash today?",
- "round": 2,
+ "round": 3,
  "points": [
   {
    "point": "The short answer",
@@ -33,7 +33,7 @@
    ],
    "seen": [],
    "dry": 1,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Crossroads Trading",
@@ -53,7 +53,7 @@
     "https://upload.wikimedia.org/wikipedia/commons/3/3e/Crossroads_Bar%2C_Malin_Head_-_geograph.org.uk_-_1382746.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo&utm_content=thumbnail_unscaled"
    ],
    "dry": 0,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Freestyle Clothing Exchange",
@@ -68,7 +68,7 @@
    ],
    "seen": [],
    "dry": 1,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "How much do you get for selling clothes for cash",
@@ -83,7 +83,7 @@
    ],
    "seen": [],
    "dry": 1,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "picks",
@@ -117,7 +117,7 @@
    ],
    "seen": [],
    "dry": 1,
-   "inconclusive": 1
+   "inconclusive": 2
   }
  ],
  "complete": false

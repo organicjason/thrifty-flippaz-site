@@ -2,7 +2,7 @@
  "slug": "where-to-sell-clothes-in-santa-cruz",
  "guide": "src/content/guides/where-to-sell-clothes-in-santa-cruz.md",
  "title": "Where to sell clothes in Santa Cruz",
- "round": 2,
+ "round": 3,
  "points": [
   {
    "point": "Where can I sell my clothes in Santa Cruz today",
@@ -17,7 +17,7 @@
    ],
    "seen": [],
    "dry": 1,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Crossroads Trading",
@@ -37,7 +37,7 @@
     "https://upload.wikimedia.org/wikipedia/commons/c/c1/The_Valley_Crossroads_Trading_Estate_-_geograph.org.uk_-_1391977.jpg"
    ],
    "dry": 0,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Freestyle Clothing Exchange",
@@ -49,7 +49,7 @@
    "anchor": "Freestyle Clothing Exchange",
    "tried": [],
    "seen": [],
-   "inconclusive": 2
+   "inconclusive": 3
   },
   {
    "point": "cash or trade",
@@ -66,7 +66,7 @@
     "https://live.staticflickr.com/2904/14246146592_560e79d1c6_b.jpg"
    ],
    "dry": 0,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "What's the best place to sell clothes in Santa Cruz",
@@ -81,7 +81,7 @@
    ],
    "seen": [],
    "dry": 1,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Current, in-season, name-brand clothes",
@@ -96,7 +96,7 @@
    ],
    "seen": [],
    "dry": 1,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Designer pieces",
@@ -116,7 +116,7 @@
     "https://live.staticflickr.com/7671/26635725323_10a7651172_b.jpg"
    ],
    "dry": 0,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "A whole closet from a cleanout",
@@ -131,7 +131,7 @@
    ],
    "seen": [],
    "dry": 1,
-   "inconclusive": 1
+   "inconclusive": 2
   }
  ],
  "complete": false

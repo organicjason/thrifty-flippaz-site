@@ -2,7 +2,7 @@
  "slug": "where-to-sell-antiques-and-collectibles-in-santa-cruz",
  "guide": "src/content/guides/where-to-sell-antiques-and-collectibles-in-santa-cruz.md",
  "title": "Where to sell antiques and collectibles in Santa Cruz",
- "round": 2,
+ "round": 3,
  "points": [
   {
    "point": "Every option, compared on what you actually keep",
@@ -17,7 +17,7 @@
    ],
    "seen": [],
    "dry": 1,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Estate sale company",
@@ -37,7 +37,7 @@
     "https://live.staticflickr.com/8240/8608590365_8a9d785fb7_m.jpg"
    ],
    "dry": 0,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Antique shops (sell outright)",
@@ -52,7 +52,7 @@
    ],
    "seen": [],
    "dry": 1,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Local consignment shops",
@@ -69,7 +69,7 @@
     "https://live.staticflickr.com/65535/51323691510_eba92b5db1_b.jpg"
    ],
    "dry": 0,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "DIY \u2014 eBay & Marketplace",
@@ -81,7 +81,7 @@
    "anchor": "DIY \u2014 eBay & Marketplace",
    "tried": [],
    "seen": [],
-   "inconclusive": 2
+   "inconclusive": 3
   },
   {
    "point": "Consignment with me",
@@ -96,7 +96,7 @@
    ],
    "seen": [],
    "dry": 1,
-   "inconclusive": 1
+   "inconclusive": 2
   },
   {
    "point": "Which pile goes where \u2014 the routing rule",
@@ -108,7 +108,7 @@
    "anchor": "Which pile goes where \u2014 the routing rule",
    "tried": [],
    "seen": [],
-   "inconclusive": 2
+   "inconclusive": 3
   },
   {
    "point": "To eBay (singly)",
@@ -120,7 +120,7 @@
    "anchor": "To eBay (singly)",
    "tried": [],
    "seen": [],
-   "inconclusive": 2
+   "inconclusive": 3
   }
  ],
  "complete": false
